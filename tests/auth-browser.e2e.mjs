@@ -17,6 +17,15 @@ const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'pla
 const dbUrl = localDatabaseUrl('KERNEL_AUTH_E2E_DATABASE_URL');
 assert.ok(dbUrl, 'Set KERNEL_AUTH_E2E_DATABASE_URL to a fresh, disposable PostgreSQL 18 database on localhost.');
 const db = new pg.Pool({ connectionString: dbUrl });
+// The application never authenticates as the table owner. Migration 0047 provisions
+// this least-privilege login with SET ROLE aigas_runtime and no direct grants; the
+// owner connection above only prepares fixtures. A pre-provisioned credential can be
+// supplied when the disposable cluster does not use trust authentication.
+const appUrl = new URL(process.env.KERNEL_AUTH_E2E_APP_DATABASE_URL ?? dbUrl);
+if (!process.env.KERNEL_AUTH_E2E_APP_DATABASE_URL) {
+  appUrl.username = 'aigas_app_login';
+  appUrl.password = '';
+}
 const { privateKey, publicKey } = await generateKeyPair('EdDSA');
 const jwks = { keys: [{ ...await exportJWK(publicKey), kid: 'fixture-key', alg: 'EdDSA' }] };
 const directory = await mkdtemp(join(tmpdir(), 'brightai-auth-browser-'));
@@ -132,7 +141,7 @@ async function startApp({ enabled, configured, cert }) {
     env: {
       PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
       AIGAS_APP_ENABLED: String(enabled), NODE_EXTRA_CA_CERTS: cert,
-      DATABASE_URL: dbUrl, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+      DATABASE_URL: appUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
       NEON_AUTH_BASE_URL: configured ? endpoint : '', NEON_AUTH_JWKS_URL: configured ? `${endpoint}/jwks` : '',
     },
     stdio: ['ignore', 'ignore', 'inherit'],

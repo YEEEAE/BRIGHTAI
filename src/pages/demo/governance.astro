@@ -368,7 +368,11 @@ const views = [
     #governance-lab { display: flex; flex-direction: column; }
     .ag-sidebar { position: static; min-block-size: 0; block-size: auto; padding: var(--spacing-12); border-inline-start: 0; border-block-end: 1px solid var(--ag-line); }
     .ag-brand { padding-block-end: var(--spacing-6); }
-    .ag-navlabel, .ag-sidebottom { display: none; }
+    .ag-navlabel { display: none; }
+    /* Keep the announced enterprise CTA reachable at narrow widths; only the
+       sandbox/version chrome is dropped from the stacked sidebar. */
+    .ag-sidebottom { padding-block-start: var(--spacing-12); }
+    .ag-sandbox, .ag-version { display: none; }
     .governance-drawer > summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; padding-inline: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); color: var(--color-text-copy); list-style: none; cursor: pointer; }
     .governance-drawer > summary::-webkit-details-marker { display: none; }
     .governance-drawer nav { grid-template-columns: repeat(2,minmax(0,1fr)); }

@@ -3,69 +3,9 @@
 
 ---
 
-## P11 — تجربة 48 ساعة والرحلة التجارية والمصادقة
-
-**التبعيات:** P02 P03 P05 P10. **معايير الإغلاق:** PJ-01 PJ-02 PJ-03 PJ-04 PJ-05 PJ-06 SE-02.
-
-**الملفات المستهدفة من شجرة المصدر:**
-- `src/server/kernel/auth.mjs`
-- `src/server/kernel/auth-proxy.mjs`
-- `src/server/kernel/sso.mjs`
-- `src/server/kernel/self-service-trial.mjs`
-- `src/server/kernel/trial-service.mjs`
-- `src/server/kernel/operator-exploration.mjs`
-- `src/pages/auth/**`
-- `src/pages/app/trial/index.astro`
-- `src/pages/app/operator/trials/index.astro`
-- `src/pages/api/trial-availability.ts`
-- `src/pages/api/enterprise-inquiry.ts`
-- `src/scripts/trial-home.ts`
-- `src/scripts/enterprise-request-modal.ts`
-- `src/pages/request-access.astro`
-- `src/pages/pricing.astro`
-- `src/pages/contact.astro`
-- `tests/auth-browser.e2e.mjs`
-- `tests/trial*.mjs`
-
-**حدود التنفيذ:** نفّذ أساس هذه المهمة؛ أكمل التحقق والتعديلات المتخصصة في P17, P18, P19. لا تعِد تنفيذ إصلاح أو اختبار ثبت على نفس النسخة والبيئة.
-
-**أوامر العمل:**
-
-أكمل رحلة sign-in/verified identity/JWT issuer/expiry/CSRF/origin/SSO والمصادقة الإضافية حسب السياسة، دون تعطيل gate للتحقق من البريد. على البيئة المعزولة استخدم حسابات اختبار مخصصة وتحقق حقيقي من التوكن لا fixture emailVerified؛ اختبر عضوًا ومالكًا ومؤسسة أخرى. اربط trial availability والتفعيل الحقيقي وquota/cancel/expire/one per identity وoperator review وامتناع auto-charge؛ 48h SQL والexpiry/idempotency ثبتت سابقًا، أعد الاختبارات المتأثرة وأثبت HTTP E2E. اقفل المسار عند الإلغاء والانتهاء. اجعل الاستقبال الإلكتروني حقيقيًا عبر قناة معتمدة أو اعرض البديل صراحة ولا تسجل نجاح إرسال وهميًا. حدّث صفحات العرض والسعر وPoV/SLA/consent/deletion/عدم تدريب دون ادعاء غير معتمد. لا ترسل طلبات حقيقية للعميل أثناء التحقق.
-
-**معيار التسليم:**
-- `PJ-01` — المختبرات الخمسة والموحد تظهر محتوى عام → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `PJ-02` — إتاحة trial JSON على النطاق → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `PJ-03` — 48h synthetic read-only، انتهاء/إلغاء/حصص وعدم دفع تلقائي E2E → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `PJ-04` — PoV وعرض تجاري وSLA/دعم وقنوات التواصل مثبتة → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `PJ-05` — مسارات المختبرات 7 وcomplaint 5 وrequest-access متاحة HTTP → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `PJ-06` — رابط status المعلن في المختبرات يعمل على النشر → دليل PASS_VERIFIED في البيئة المطلوبة.
-- `SE-02` — SSO/MFA/RBAC وCSRF/session/origin في بيئة مستهدفة → دليل PASS_VERIFIED في البيئة المطلوبة.
 
 ---
 
-## P17 — المصادقة الفعلية والجلسات وSSO/MFA
-
-**التبعيات:** P03 P11 P16. **معايير الإغلاق:** SE-02 BE-08. **الموانع المرتبطة:** F08 F16.
-
-**الملفات المستهدفة:**
-- `src/server/kernel/auth.mjs`
-- `src/server/kernel/auth-proxy.mjs`
-- `src/server/kernel/sso.mjs`
-- `src/server/kernel/access.mjs`
-- `src/pages/auth/**`
-- `src/scripts/auth-page.ts`
-- `src/scripts/auth-validation.ts`
-- `src/scripts/workspace-context.ts`
-- `tests/auth-browser.e2e.mjs`
-
-**أوامر العمل:**
-
-أكمل auth proxy وcallback وtrusted origins وcookie/session boundaries وissuer/audience وفق عقد Neon المعتمد؛ راجع JWT EdDSA وexpiry/iat/revocation. نفّذ sign-in وsign-out وsign-up/verification وSSO/MFA حسب السياسة المعتمدة، وإدارة الأدوار وتبديل المؤسسة دون توريث سياق. أنشئ حسابات اختبار مع بريد اختبار معتمد في المرشح؛ لا تعتبر تعديل emailVerified في SQL اختبارًا للهوية. اضبط redirect allowlist ومنع open redirect وCSRF/session fixation. لا تخفّض شرط التوثيق ولا تعرض كلمة سر أو JWT في الأدلة.
-
-**معيار التسليم:**
-
-جلسة متصفح حقيقية لكل دور منطبق؛ verified JWT، رفض token مزور/منتهي/issuer خاطئ، منع cross-tenant وتبديل الدور غير المصرح، إبطال جلسة فعلي، نجاح SSO/MFA المعتمد أو مانع موثق يمنع بيع هذه الميزة.
 
 ---
 
