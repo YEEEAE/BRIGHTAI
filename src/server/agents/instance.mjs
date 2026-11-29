@@ -6,6 +6,10 @@ import { createAgentRuntime } from './runtime.mjs';
 import { createOrchestrator } from './orchestrator.mjs';
 import { firewallTools, createFirewallAgent } from './firewall-agent.mjs';
 
-export const runtime = createAgentRuntime({ tools: firewallTools });
+import { createSecureChatAgent, secureChatTools } from './secure-chat-agent.mjs';
+
+export const runtime = createAgentRuntime({ tools: { ...firewallTools, ...secureChatTools } });
 export const orchestrator = createOrchestrator({ runtime });
 export const firewallAgent = createFirewallAgent({ runtime });
+
+export const secureChatAgent = createSecureChatAgent({ runtime });

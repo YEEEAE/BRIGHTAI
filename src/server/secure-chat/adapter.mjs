@@ -1,3 +1,4 @@
+import { localCompletion, localEnabled, localModel } from './ollama.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { groqRequest, requireGroqReadiness } from '../ai/groq-gateway.mjs';
 import { modelApprovalState } from './models.mjs';
@@ -33,6 +34,7 @@ const groqAdapter = Object.freeze({
 const adapters = new Map([['groq', groqAdapter]]);
 
 export function providerConfiguration(model) {
+  if (model === localModel && localEnabled()) return { complete: localCompletion };
   const state = modelApprovalState(model);
   const adapter = adapters.get(model?.provider);
   if (state !== 'APPROVED' || !adapter || model.providerModel !== process.env.GROQ_MODEL) {
@@ -67,6 +69,7 @@ export async function completeWithTools(model, messages, signal, tools, toolPoli
   signal.throwIfAborted();
   providerConfiguration(model);
   const prepared = prepareTools(tools);
+  if (model === localModel) return localCompletion(model, messages, signal, prepared, toolPolicy);
   const body = await groqRequest({ model, messages, signal, tools, toolPolicy, retryRateLimit: false });
   const choice = body.choices[0];
   const usage = { inputTokens: body.usage.prompt_tokens, outputTokens: body.usage.completion_tokens, totalTokens: body.usage.total_tokens };

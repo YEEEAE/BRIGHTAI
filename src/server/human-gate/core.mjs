@@ -52,6 +52,12 @@ export function binding(request) {
   if(!uuid(payload.decision_id)||(!uuid(payload.rule_id) && !(typeof payload.rule_id==='string' && /^[a-z][a-z0-9-]{1,63}$/.test(payload.rule_id)))||!Number.isInteger(payload.rule_version)||payload.rule_version<1||!/^[0-9a-f]{64}$/.test(payload.request_fingerprint)) throw new KernelError(409,'INVALID_BINDING','Invalid Firewall metadata');
   fields=[payload.decision_id,payload.rule_id,payload.rule_version,payload.request_fingerprint];
  }
+ else if(request.operation_type === 'SECURE_CHAT_RESUME') {
+  exact(payload,['checkpoint','version','correlation']);
+  if(!uuid(request.subject_ref)||!uuid(payload.correlation)||!Number.isSafeInteger(payload.version)||payload.version<1||
+     !/^[a-f0-9]{32}$/.test(payload.checkpoint)) throw new KernelError(409,'INVALID_BINDING','Invalid chat checkpoint');
+  fields=[payload.checkpoint,payload.version,payload.correlation];
+ }
  else if(request.operation_type === riskReviewOperation) {
   exact(payload,['asset_id','asset_version','method_version']);
   if(!uuid(payload.asset_id)||!Number.isInteger(payload.asset_version)||payload.asset_version<1||typeof payload.method_version!=='string'||!/^[a-zA-Z0-9_.:-]{1,120}$/.test(payload.method_version)) throw new KernelError(409,'INVALID_BINDING','Invalid risk assessment metadata');

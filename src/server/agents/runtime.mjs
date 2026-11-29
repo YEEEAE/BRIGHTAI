@@ -1,3 +1,4 @@
+import { createChatReview } from '../secure-chat/review.mjs';
 // P03 — bounded run/step/tool lifecycle. Identity and tenant always arrive from
 // the verified Kernel session through the caller; this module never reads them
 // from a body, never stores content, and never manufactures success.
@@ -5,6 +6,7 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
+import { setTenantScope } from '../kernel/db.mjs';
 import { requireProductAccess } from '../kernel/access.mjs';
 import { evaluateKernelPolicy } from '../kernel/policies.mjs';
 import { audit } from '../kernel/service.mjs';
@@ -99,10 +101,14 @@ export function createAgentRuntime({
 
   const load = async (tx, identity, tenantId, runId, operation) => {
     if (!isUuid(runId)) throw new KernelError(400, 'INVALID_RUN_ID', 'معرّف التشغيل غير صالح.');
+    if (tx.db) await setTenantScope(tx.db, tenantId, identity.userId);
     const run = await tx.getRun(tenantId, runId);
     if (!run) throw new KernelError(404, 'RUN_NOT_FOUND', 'التشغيل غير موجود.');
     if (run.tenant_id !== tenantId) throw new KernelError(403, 'TENANT_MISMATCH', 'التشغيل ليس من مؤسستك.');
     await authorize(tx, identity, tenantId, manifestFor(run.agent_key)?.product, operation);
+    if (run.agent_key === 'secure-chat-agent' && run.actor_id !== identity.userId) {
+      throw new KernelError(404, 'RUN_NOT_FOUND', 'التشغيل غير موجود.');
+    }
     if (!RUN_STATUSES.includes(run.status)) throw new KernelError(409, 'AGENT_STATE_INVALID', 'حالة التشغيل غير صالحة.');
     if (new Date(run.expires_at).getTime() <= now().getTime() && !['COMPLETED','FAILED','CANCELLED','EXPIRED'].includes(run.status)) {
       await tx.updateRun(tenantId, runId, { status: 'EXPIRED' }, run.status);
@@ -136,7 +142,8 @@ export function createAgentRuntime({
           parentRunId: input.parentRunId ?? null, agentKey: input.agentKey, policyVersion: policyVersion(input.agentKey),
           status: 'QUEUED', idempotencyKey: input.idempotencyKey, requestFingerprint: fingerprintValue,
           expiresAt, correlation_id: input.correlationId, handoff, agent_version: agentVersion(input.agentKey) });
-        if (run.request_fingerprint !== fingerprintValue || run.agent_key !== input.agentKey || run.policy_version !== policyVersion(input.agentKey)) {
+        if (run.request_fingerprint !== fingerprintValue || run.agent_key !== input.agentKey || run.policy_version !== policyVersion(input.agentKey)
+          || (run.agent_key === 'secure-chat-agent' && run.actor_id !== identity.userId)) {
           throw new KernelError(409, 'AGENT_IDEMPOTENCY_CONFLICT', 'مفتاح منع التكرار مرتبط بتشغيل مختلف.');
         }
         if (run.status !== 'QUEUED') return publicRun({ ...run, handoff: run.handoff ?? handoff }, { replayed: true });
@@ -161,7 +168,7 @@ export function createAgentRuntime({
         }
         const decision = await evaluatePolicy(tx, identity, tenantId, { productSlug: manifest.product,
           operation: 'agent.step.' + input.kind, resource_type: 'agent-step' });
-        if (!decision || decision.decision !== 'ALLOW') {
+        if (!decision || decision.decision !== 'ALLOW' || decision.obligations?.some(item => item !== 'WARN')) {
           const needsApproval = decision?.obligations?.includes('REQUEST_APPROVAL') === true;
           const step = await tx.appendStep({ tenantId, runId, stepNo, kind: 'POLICY', status: 'FAILED',
             summary: summarize('policy', needsApproval ? 'approval required' : 'denied'), policyVersion: run.policy_version,
@@ -172,7 +179,9 @@ export function createAgentRuntime({
             const checkpoint = await tx.checkpoint({ tenantId, runId, version: stepNo,
               stateRef: reference(tenantId, 'checkpoint', randomId()), approvalFingerprint: shortReference([runId, stepNo, input.correlationId]), expiresAt: run.expires_at });
             await tx.updateRun(tenantId, runId, { status: 'PAUSED' }, 'RUNNING');
-            return { status: 'PAUSED', step_id: step.id, step_no: stepNo, reason: 'APPROVAL_REQUIRED',
+            const reviewId = tx.db && run.agent_key === 'secure-chat-agent' && input.kind === 'PLAN'
+              ? await createChatReview(tx.db, identity, tenantId, run, checkpoint, input.correlationId) : null;
+            return { status: 'PAUSED', reviewId, step_id: step.id, step_no: stepNo, reason: 'APPROVAL_REQUIRED',
               approval_fingerprint: checkpoint.approval_fingerprint, handoff: run.handoff ?? null };
           }
           await tx.updateRun(tenantId, runId, { status: 'FAILED' }, 'RUNNING');
@@ -222,7 +231,8 @@ export function createAgentRuntime({
           }
           const failed = toolResult && ['FAILED','CANCELLED','DENIED'].includes(toolResult.status);
           const step = await tx.appendStep({ tenantId, runId, stepNo, kind: input.kind,
-            status: failed ? 'FAILED' : 'DONE', summary: summarize(input.kind.toLowerCase(), toolResult ? toolResult.reason : input.note ?? 'recorded'),
+            status: failed ? 'FAILED' : 'DONE', summary: summarize(input.kind.toLowerCase(), toolResult ? toolResult.reason
+              : run.agent_key === 'secure-chat-agent' ? 'recorded' : input.note ?? 'recorded'),
             inputRef: reference(tenantId, 'run', runId), outputRef: toolResult?.result_ref ?? null,
             policyVersion: run.policy_version, idempotencyKey: input.idempotencyKey, expiresAt: run.expires_at });
           await writeEvidence(tx, identity, tenantId, { runId, action: 'kernel.agent.step.' + (failed ? 'failed' : 'completed'),
@@ -271,7 +281,7 @@ export function createAgentRuntime({
         const stepNo = await tx.countSteps(tenantId, runId);
         const checkpoint = await tx.getCheckpoint(tenantId, runId, stepNo);
         if (!checkpoint) throw new KernelError(409, 'CHECKPOINT_MISSING', 'نقطة الاستئناف غير موجودة.');
-        const approval = await verifyApproval(tx, identity, tenantId, { approvalRef: input.approvalRef, fingerprint: checkpoint.approval_fingerprint });
+        const approval = await verifyApproval(tx, identity, tenantId, { approvalRef: input.approvalRef, fingerprint: checkpoint.approval_fingerprint, version: checkpoint.version, run });
         if (approval.approved !== true) throw new KernelError(403, 'APPROVAL_NOT_VERIFIED', approval.reason ?? 'لم يتم التحقق من الاعتماد البشري.');
         const decision = await evaluatePolicy(tx, identity, tenantId, { productSlug: manifestFor(run.agent_key).product,
           operation: 'agent.resume', resource_type: 'agent-step' });
@@ -288,10 +298,10 @@ export function createAgentRuntime({
     async cancel(identity, tenantId, runId, body) {
       const input = parse(cancelSchema, body);
       if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
-      abort(runId);
       return store.transact(async tx => {
         const run = await load(tx, identity, tenantId, runId, 'agent.cancel');
         if (!canTransition(RUN_TRANSITIONS, run.status, 'CANCELLED')) throw new KernelError(409, 'AGENT_TERMINAL', 'لا يمكن إلغاء تشغيل منتهٍ.');
+        abort(runId);
         tx.agentKey = run.agent_key;
         await tx.updateRun(tenantId, runId, { status: 'CANCELLED' }, run.status);
         await writeEvidence(tx, identity, tenantId, { runId, action: 'kernel.agent.run.cancelled', correlationId: input.correlationId,

@@ -56,7 +56,7 @@ function pgStore(db) {
       return one(`INSERT INTO public.aigas_agent_steps
         (id,tenant_id,run_id,step_no,kind,status,summary,input_ref,output_ref,policy_version,idempotency_key,expires_at)
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
-        [input.id, input.tenantId, input.runId, input.stepNo, input.kind, input.status, input.summary,
+        [input.id ?? randomUUID(), input.tenantId, input.runId, input.stepNo, input.kind, input.status, input.summary,
           input.inputRef ?? null, input.outputRef ?? null, input.policyVersion, input.idempotencyKey, asIso(input.expiresAt)]);
     },
     updateStep(tenantId, stepId, patch, expectedStatus) {
@@ -75,7 +75,7 @@ function pgStore(db) {
       return one(`INSERT INTO public.aigas_tool_invocations
         (id,tenant_id,run_id,step_id,tool_name,tool_version,arguments_ref,result_ref,status,idempotency_key,request_fingerprint,expires_at)
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
-        [input.id, input.tenantId, input.runId, input.stepId, input.toolName, input.toolVersion,
+        [input.id ?? randomUUID(), input.tenantId, input.runId, input.stepId, input.toolName, input.toolVersion,
           input.argumentsRef ?? null, input.resultRef ?? null, input.status, input.idempotencyKey,
           input.requestFingerprint, asIso(input.expiresAt)]);
     },
@@ -94,7 +94,7 @@ function pgStore(db) {
       return one(`INSERT INTO public.aigas_checkpoints
         (id,tenant_id,run_id,version,state_ref,approval_fingerprint,expires_at)
         VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
-        [input.id, input.tenantId, input.runId, input.version, input.stateRef, input.approvalFingerprint ?? null, asIso(input.expiresAt)]);
+        [input.id ?? randomUUID(), input.tenantId, input.runId, input.version, input.stateRef, input.approvalFingerprint ?? null, asIso(input.expiresAt)]);
     },
     getCheckpoint(tenantId, runId, version) {
       return one('SELECT * FROM public.aigas_checkpoints WHERE tenant_id=$1 AND run_id=$2 AND version=$3 AND expires_at>now()', [tenantId, runId, version]);

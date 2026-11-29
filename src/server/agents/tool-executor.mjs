@@ -50,7 +50,7 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
     const decision = await evaluatePolicy(tx, identity, tenantId, {
       productSlug: manifest.product, operation: 'agent.tool.' + message.action, resource_type: resourceType,
     });
-    if (!decision || decision.decision !== 'ALLOW') {
+    if (!decision || decision.decision !== 'ALLOW' || decision.obligations?.some(item => item !== 'WARN')) {
       return { allowed: false, reason: decision?.reason ?? 'POLICY_UNAVAILABLE', obligations: decision?.obligations ?? [] };
     }
     return { allowed: true, reason: 'POLICY_ALLOW', obligations: decision.obligations ?? [] };
@@ -101,7 +101,10 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
       const resultRef = status === 'EXECUTED' && isUuid(toolId) ? reference(tenantId, 'tool', toolId) : null;
       return toolResultSchema.parse({
         tool: call.tool, status, outcome: !post.allowed ? 'DENY' : raw.outcome,
-        summary: String(raw.summary ?? '').slice(0, LIMITS.maxSummaryChars) || 'نتيجة أداة محدودة',
+        // Secure Chat treats tool output as untrusted data. Do not expose or
+        // feed arbitrary handler text back into a conversation or model.
+        summary: agentKey === 'secure-chat-agent' ? (status === 'EXECUTED' ? 'اكتمل فحص الأداة.' : 'لم تُعتمد نتيجة الأداة.')
+          : String(raw.summary ?? '').slice(0, LIMITS.maxSummaryChars) || 'نتيجة أداة محدودة',
         result_ref: resultRef, policy_version: policyVersion(agentKey),
         reason: !post.allowed ? 'POLICY_BLOCKED_AFTER' : raw.outcome === 'ALLOW' ? 'TOOL_EXECUTED' : 'TOOL_DENIED',
       });

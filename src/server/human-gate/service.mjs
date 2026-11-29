@@ -1,3 +1,5 @@
+import { createAgentStore } from '../agents/repository.mjs';
+import { createAgentRuntime } from '../agents/runtime.mjs';
 import { matcherNotes } from '../../shared/firewall-policy.mjs';
 import { registry, registryVersion } from '../firewall/agent-registry.mjs';
 import { reviewGrantCommitment } from '../firewall/binding.mjs';
@@ -418,6 +420,21 @@ export function createHumanGateService(transact=transaction) {
     const changed=(await db.query('UPDATE public.aigas_tenants SET name=$2 WHERE id=$1 AND profile_version=$3 RETURNING id,profile_version',[tenantId,request.payload.new_name,request.payload.expected_version])).rows[0];
     if(!changed) throw new KernelError(409,'TARGET_CHANGED','تغيرت المساحة؛ لم تُنفّذ العملية.');
     executionResult={kind:'KERNEL_WORKSPACE_RENAME',subject_ref:changed.id,profile_version:String(changed.profile_version)};
+   }
+   if(request.operation_type==='SECURE_CHAT_RESUME'){
+    const { checkpoint, version, correlation }=request.payload;
+    const runtime=createAgentRuntime({
+     store:createAgentStore({transact:work=>work(db)}),
+     verifyApproval:async(_tx,_identity,_tenant,current)=>({
+      approved:current.approvalRef===id && current.fingerprint===checkpoint && current.version===version &&
+       current.run.agent_key==='secure-chat-agent' && current.run.id===request.subject_ref &&
+       current.run.actor_id===request.requester_id && current.run.correlation_id===correlation
+     })
+    });
+    const resumed=await runtime.resume(identity,tenantId,request.subject_ref,{
+     approvalRef:id,correlationId:correlation,idempotencyKey:'hg:'+id
+    });
+    executionResult={kind:'SECURE_CHAT_RESUME',subject_ref:request.subject_ref,status:resumed.status};
    }
    // Consume exactly once, after all binding checks and inside the same transaction as the effect.
    const consumed=(await db.query("UPDATE public.aigas_hg_grants SET status='CONSUMED',consumed_at=clock_timestamp(),consumed_by=$3 WHERE tenant_id=$1 AND request_id=$2 AND status='ACTIVE' AND expires_at>clock_timestamp() RETURNING *",[tenantId,id,identity.userId])).rows[0];

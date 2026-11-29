@@ -196,6 +196,7 @@ const methodSchemas = {
   ]),
   'POST /app/api/secure-chat/messages': z.strictObject({
     requestId: id, modelId: z.string().min(1).max(120), message: z.string().min(1).max(48000),
+    sessionId: id.optional(), contextReceipt: z.string().regex(/^\d{13}\.[a-f0-9]{64}$/).optional(),
     history: z.array(z.strictObject({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(32000) })).max(12).nullish(),
     syntheticAcknowledged: z.boolean(),
   }),

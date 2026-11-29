@@ -24,6 +24,8 @@ let selectedTenant = '';
 let busy = false;
 let available = false;
 let activeRequestId = '';
+let sessionId: string | undefined;
+let contextReceipt: string | undefined;
 let history: Array<{ role: 'user' | 'assistant'; content: string }> = [];
 let epoch = 0;
 const consent = root.querySelector<HTMLInputElement>('[data-synthetic]')!;
@@ -70,6 +72,8 @@ function clearPrivate() {
   controller?.abort();
   available = false;
   history = [];
+  sessionId = undefined;
+  contextReceipt = undefined;
   consent.checked = false;
   consent.disabled = true;
   usageLabel.textContent = 'الرموز الفعلية: غير متاح. التكلفة: غير متاح.';
@@ -128,7 +132,8 @@ async function api(path: string, method = 'GET', body?: object, signal?: AbortSi
   try { data = await response.json(); }
   catch { throw new Error('تعذر قراءة استجابة الخادم؛ لم يُؤكد اكتمال الطلب. حدّث الحالة قبل المحاولة.'); }
   if (!response.ok) {
-    const error = new Error(data.message || 'تعذر إكمال الطلب.');
+    const paused = data.code === 'CHAT_APPROVAL_REQUIRED' && data.agentRun?.status === 'PAUSED';
+    const error = new Error(paused ? `توقف التشغيل للمراجعة البشرية. مرجع التشغيل ${data.agentRun.id}${data.agentRun.reviewId ? ' · طلب Human Gate ' + data.agentRun.reviewId : ''}` : data.message || 'تعذر إكمال الطلب.');
     Object.assign(error, { status: response.status, code: data.code, unauthorized: response.status === 401 });
     throw error;
   }
@@ -282,6 +287,8 @@ root.querySelector('[data-new-chat]')!.addEventListener('click', () => {
   controller?.abort();
   epoch++;
   history = [];
+  sessionId = undefined;
+  contextReceipt = undefined;
   usageLabel.textContent = 'الرموز الفعلية: غير متاح. التكلفة: غير متاح.';
   message.value = '';
   messageList.replaceChildren();
@@ -342,7 +349,8 @@ composer.addEventListener('submit', event => {
   cancelButton.hidden = false;
   status.textContent = 'جارٍ التحقق من النموذج قبل الإرسال…';
   setComposerState('LOADING', 'جارٍ التحقق ثم الإرسال ضمن إجراء محمي. لا تغلق الصفحة قبل تأكيد النتيجة أو طلب الإيقاف.');
-  void api('messages', 'POST', { requestId, message: draft, modelId: model.value, history, syntheticAcknowledged: consent.checked }, controller.signal)
+  sessionId ??= crypto.randomUUID();
+  void api('messages', 'POST', { requestId, sessionId, contextReceipt, message: draft, modelId: model.value, history, syntheticAcknowledged: consent.checked }, controller.signal)
     .then(data => {
       if (submittedEpoch !== epoch) return;
       if (typeof data.reply !== 'string' || typeof data.submittedText !== 'string') throw new Error('تعذر تأكيد رد مكتمل من المزود.');
@@ -354,7 +362,9 @@ composer.addEventListener('submit', event => {
       item.dataset.role = 'assistant';
       item.textContent = data.reply;
       messageList.append(userMessage, item);
-      history.push({ role:'user', content:data.submittedText }, { role:'assistant', content:data.reply });
+      contextReceipt = typeof data.contextReceipt === 'string' ? data.contextReceipt : undefined;
+      if (!contextReceipt) history = [];
+      else history.push({ role:'user', content:data.submittedText }, { role:'assistant', content:data.reply });
       // Bounded ephemeral context; only complete turns, no silent partial reply.
       while (history.length > 12 || (history.length > 2 && history.reduce((sum,item) => sum + Array.from(item.content).length,0) > 18000)) history.splice(0,2);
       usageLabel.textContent = data.usage ? `آخر طلب — إدخال: ${data.usage.inputTokens}، إخراج: ${data.usage.outputTokens}، الإجمالي: ${data.usage.totalTokens} رمز. التكلفة: غير متاح.` : 'الرموز الفعلية: غير متاح. التكلفة: غير متاح.';
@@ -362,6 +372,13 @@ composer.addEventListener('submit', event => {
       message.value = '';
       updateCount();
       status.textContent = data.redacted ? 'وصل رد من النموذج بعد تنقيح المدخلات أو المخرجات وفق سياسة الحماية. السياق المؤقت يقتصر على أحدث الأدوار ضمن الحد التقني.' : 'وصل رد من النموذج. يُرسل أحدث سياق مؤقت ضمن الحد التقني؛ لا يُحفظ المتن في التطبيق.';
+      if (data.agentRun?.status === 'COMPLETED') {
+        const trace = document.createElement('small');
+        trace.textContent = data.agentRun.tool
+          ? `اكتمل التشغيل ${data.agentRun.id} · ${data.agentRun.tool} · ${data.agentRun.reference}`
+          : `اكتمل التشغيل ${data.agentRun.id}`;
+        item.append(document.createElement('br'), trace);
+      }
       setComposerState('READY');
     })
     .catch(error => {

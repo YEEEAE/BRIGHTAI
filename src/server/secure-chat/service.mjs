@@ -1,3 +1,4 @@
+import { contextReceipt, nextContext, requireOwnedContext } from './context.mjs';
 import { requireProductAccess } from '../kernel/access.mjs';
 import { authenticate } from '../kernel/auth.mjs';
 import { audit, tenantGuard } from '../kernel/service.mjs';
@@ -8,7 +9,8 @@ import { contractHeaders, errorBody, HTTP_CONTRACT_VERSION } from '../kernel/con
 import { env } from '../kernel/env.mjs';
 import { captureProductEvent, captureServerFailure } from '../observability/index.mjs';
 import { modelApprovalState, tenantModels, listApprovedModels } from './models.mjs';
-import { complete, providerConfiguration, providerState } from './adapter.mjs';
+import { secureChatAgent } from '../agents/instance.mjs';
+import { providerConfiguration, providerState } from './adapter.mjs';
 import { INPUT_POLICY, protectText, usagePolicy, usagePolicyStatus } from './policy.mjs';
 import { reserve, settleUnknown, cancel, cancellationRequested, requireChatStorage } from './requests.mjs';
 import { uuid } from '../kernel/http.mjs';
@@ -217,6 +219,8 @@ export async function sendMessage(request, body) {
     }
     throw error;
   }
+  const contextScope = { tenantId: tenant.tenant_id, userId: identity.userId, sessionId: body.sessionId };
+  requireOwnedContext(contextScope, validatedInput.slice(0, -1), body.contextReceipt);
   await reserve(identity,tenant.tenant_id,requestId,model);
   const controller = new AbortController();
   let timeout = false, polling = false, watcherFailed = false;
@@ -247,8 +251,23 @@ export async function sendMessage(request, body) {
     if (await cancellationRequested(identity,tenant.tenant_id,requestId)) abort();
     controller.signal.throwIfAborted();
     usagePolicy(); // Recheck the emergency quota gate immediately before egress.
-    dispatched=true;
-    const result = await complete(model,outbound,controller.signal);
+    const result = await secureChatAgent({
+      onProviderAttempt: () => { dispatched = true; },
+      identity, tenantId: tenant.tenant_id, requestId, model, messages: outbound, signal: controller.signal,
+      gateOutput: reply => protectModelReply(identity, tenant.tenant_id, model, reply),
+      recheck: async () => {
+        controller.signal.throwIfAborted();
+        usagePolicy();
+        const current = await accessContext(request);
+        if (current.identity.userId !== identity.userId || current.tenant.tenant_id !== tenant.tenant_id ||
+            modelApprovalState(model) !== 'APPROVED' || await cancellationRequested(identity, tenant.tenant_id, requestId)) return false;
+        return transaction(async db => {
+          await requireProductAccess(db, identity, tenant.tenant_id, 'secure-chat');
+          const { ready, rules } = await chatPolicyContext(db, identity, tenant.tenant_id, model);
+          return ready && protectContext(outbound, rules).every((item, index) => item.content === outbound[index].content);
+        });
+      },
+    });
     usage=result.usage;
     controller.signal.throwIfAborted();
     let output;
@@ -266,7 +285,8 @@ export async function sendMessage(request, body) {
     const state = await settleUnknown(identity,tenant.tenant_id,requestId,'SUCCEEDED',usage);
     settled=true;
     if (state === 'CANCELLED' || controller.signal.aborted) throw new KernelError(409,'REQUEST_CANCELLED','أُوقفت إتاحة الرد؛ قد يكون المزود استهلك الطلب بالفعل.');
-    return { requestId, reply:output.text, submittedText:outbound.at(-1).content, modelId:model.id, usage, redacted:output.redacted || outbound.some((item,index) => item.content !== validatedInput[index].content), saved:false, contentStored:false, message:'وصل رد مفحوص أوليًا. يحتفظ التطبيق ببيانات الطلب الوصفية.' };
+    const receipt = contextReceipt(contextScope, nextContext(validatedInput.slice(0, -1), outbound.at(-1).content, output.text));
+    return { requestId, contextReceipt: receipt, ...(result.agentRun ? { agentRun: result.agentRun } : {}), reply:output.text, submittedText:outbound.at(-1).content, modelId:model.id, usage, redacted:output.redacted || outbound.some((item,index) => item.content !== validatedInput[index].content), saved:false, contentStored:false, message:'وصل رد مفحوص أوليًا. يحتفظ التطبيق ببيانات الطلب الوصفية.' };
   } catch (error) {
     if (!settled) {
       // Unknown usage remains conservatively reserved. Never claim zero cost
@@ -298,5 +318,9 @@ export function errorResponse(error, operation = 'POST') {
   const dependencyStatus=known?dependencyStatusForError(error):code==='SECURE_CHAT_SCHEMA_MISSING'?'not configured':code==='SECURE_CHAT_DB_PRIVILEGE'?'access denied':'temporarily unavailable';
   void captureServerFailure(null, { surface: 'secure-chat', code, status, pathname: '/app/api/secure-chat', dependency: dependencyStatus, operation });
   const responseHeaders=known&&error.status===429?{...privateHeaders,'Retry-After':'60'}:privateHeaders;
-  return Response.json(errorBody({status,code,message,dependencyStatus}),{status,headers:responseHeaders});
+  const payload = { ...errorBody({status,code,message,dependencyStatus}) };
+  if (known && code === 'CHAT_APPROVAL_REQUIRED' && error.pausedRunId) {
+    payload.agentRun = { id: uuid(error.pausedRunId), status: 'PAUSED', reviewId: error.reviewId ? uuid(error.reviewId) : null };
+  }
+  return Response.json(payload,{status,headers:responseHeaders});
 }

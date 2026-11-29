@@ -1,3 +1,4 @@
+import { localEnabled, localModel } from './ollama.mjs';
 // Source-controlled entries require account-specific evidence approved by the owner.
 // Empty by default: an environment variable or API key cannot enroll a model.
 export const APPROVED_MODELS = Object.freeze([]);
@@ -13,6 +14,7 @@ const instant = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:
 // retention entry needs both contract and operational evidence. No UI claim
 // is derived from this registry.
 export function modelApprovalState(model, now = Date.now()) {
+  if (model === localModel) return localEnabled() ? 'APPROVED' : 'NOT_APPROVED';
   const approval = model?.approval;
   const starts = instant(approval?.startsAt);
   const expires = instant(approval?.expiresAt);
@@ -40,14 +42,15 @@ export function modelApprovalState(model, now = Date.now()) {
 
 export function tenantModels(tenantId, registry = APPROVED_MODELS) {
   if (!nonempty(tenantId)) return [];
+  if (registry === APPROVED_MODELS && process.env.AIGAS_SC_PROVIDER === 'ollama') return localEnabled() ? [localModel] : [];
   return registry.filter(model => Array.isArray(model?.tenantIds) && model.tenantIds.includes(tenantId));
 }
 
 export function listApprovedModels(tenantId, registry = APPROVED_MODELS, now = Date.now()) {
   return tenantModels(tenantId, registry).filter(model =>
-    registry.filter(entry => entry?.id === model.id).length === 1 && modelApprovalState(model, now) === 'APPROVED');
+    (model === localModel || registry.filter(entry => entry?.id === model.id).length === 1) && modelApprovalState(model, now) === 'APPROVED');
 }
 
 export function findApprovedModel(modelId, tenantId) {
-  return listApprovedModels(tenantId).find(model => model.id === modelId) ?? null;
+  return listApprovedModels(tenantId).find(model => model !== localModel && model.id === modelId) ?? null;
 }

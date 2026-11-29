@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { randomUUID, createHash } from 'node:crypto';
+import { randomUUID, createHash, generateKeyPairSync } from 'node:crypto';
 import pg from 'pg';
 import { installSchema, localDatabaseUrl, grantProduct, runtime } from './helpers/database.mjs';
 import { requireProductAccess } from '../src/server/kernel/access.mjs';
@@ -12,8 +12,13 @@ test('Chat policy, durable metadata, refusal and conservative cancellation on re
   const connectionString = localDatabaseUrl('CHAT_TEST_DATABASE_URL');
   const db = new pg.Client({ connectionString });
   await db.connect();
+  let poolStarted = false;
   try {
     await installSchema(db);
+    const { privateKey } = generateKeyPairSync('ed25519');
+    process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY = privateKey.export({ type: 'pkcs8', format: 'pem' });
+    process.env.AIGAS_LEDGER_SIGNING_KEY_ID = 'secure-chat-fixture-key';
+    process.env.AIGAS_LEDGER_RETENTION_POLICY_REF = 'SYNTHETIC-TEST-POLICY';
     const tenant = randomUUID(), user = { userId: randomUUID() }, reviewer = randomUUID(), outsider = { userId: randomUUID() };
     for (const id of [user.userId, reviewer, outsider.userId]) await db.query('INSERT INTO neon_auth."user"(id) VALUES($1)', [id]);
     await db.query("INSERT INTO aigas_tenants(id,name) VALUES($1,'BRIGHT AI synthetic local T05')", [tenant]);
@@ -64,7 +69,13 @@ test('Chat policy, durable metadata, refusal and conservative cancellation on re
     process.env.AIGAS_SC_LIMITS_APPROVAL_REF = 'OWNER_2026_11_11_5_REQUESTS_30000_TOKENS_DAY_48H';
     process.env.AIGAS_SC_TENANT_REQUESTS_PER_DAY = '5';
     process.env.AIGAS_SC_TENANT_TOKENS_PER_DAY = '30000';
-    process.env.DATABASE_URL = connectionString;
+    await db.query('CREATE ROLE secure_chat_fixture_login LOGIN NOINHERIT');
+    await db.query('GRANT aigas_runtime TO secure_chat_fixture_login');
+    const runtimeUrl = new URL(connectionString);
+    runtimeUrl.username = 'secure_chat_fixture_login';
+    runtimeUrl.password = '';
+    process.env.DATABASE_URL = runtimeUrl.href;
+    poolStarted = true;
     process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
     const cancellationId = randomUUID();
     await reserve(user, tenant, cancellationId, model);
@@ -102,5 +113,5 @@ test('Chat policy, durable metadata, refusal and conservative cancellation on re
     await db.query("UPDATE aigas_product_grants SET expires_at=now()-interval '1 second',approved_at=now()-interval '2 days' WHERE tenant_id=$1 AND product_slug='secure-chat'", [tenant]);
     await assert.rejects(authorize(user, randomUUID(), [{ role: 'user', content: 'SYNTHETIC safe' }]), { status: 403 });
     console.log(JSON.stringify({ at: new Date().toISOString(), requestId, deniedId, cancellationId, providerStatus: 'NOT_CALLED', usage: null, conservativeQuotaCharge: 4096, result: 'LOCAL_POLICY_ONLY_PASS' }));
-  } finally { await database().end().catch(() => {}); await db.end(); }
+  } finally { if (poolStarted) await database().end(); await db.end(); }
 });
