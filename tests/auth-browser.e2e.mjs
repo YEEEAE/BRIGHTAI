@@ -1,6 +1,6 @@
 // Run after npm run build. BRIGHTAI_PLAYWRIGHT_MODULE can point to a local Playwright installation.
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -9,7 +9,7 @@ import { createServer as createTcpServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { exportJWK, generateKeyPair, SignJWT } from 'jose';
+import { decodeJwt, exportJWK, generateKeyPair, SignJWT } from 'jose';
 import pg from 'pg';
 import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
 
@@ -27,28 +27,45 @@ if (!process.env.KERNEL_AUTH_E2E_APP_DATABASE_URL) {
   appUrl.password = '';
 }
 const { privateKey, publicKey } = await generateKeyPair('EdDSA');
+const otherPrivateKey = (await generateKeyPair('EdDSA')).privateKey;
 const jwks = { keys: [{ ...await exportJWK(publicKey), kid: 'fixture-key', alg: 'EdDSA' }] };
+const jwtIssuer = () => `https://127.0.0.1:${upstream.address().port}`;
+const mintJwt = (userId, { key = privateKey, issuer = jwtIssuer(), audience = issuer, exp = '10m', iat } = {}) =>
+  new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'fixture-key' })
+    .setIssuer(issuer).setAudience(audience).setSubject(userId).setIssuedAt(iat).setExpirationTime(exp).sign(key);
 const directory = await mkdtemp(join(tmpdir(), 'brightai-auth-browser-'));
 const appProcesses = [];
 const cookie = '__Secure-neon-auth.session_token';
 const browserCookie = '__Host-brightai-auth.session_token';
 const email = 'journey@example.test';
 const password = 'fixture-password';
+const ownerEmail = 'owner@example.test';
+const outsiderEmail = 'outsider@example.test';
+const ownerPassword = 'fixture-owner-password';
+const outsiderPassword = 'fixture-outsider-password';
 const id = '11111111-1111-4111-8111-111111111111';
 const invitation = '22222222-2222-4222-8222-222222222222';
 const workspace = '33333333-3333-4333-8333-333333333333';
 const cookieHeader = `${cookie}=fixture-session; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
+const sessionHeader = token => `${cookie}=${token}; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
+const extraAccounts = new Map([[ownerEmail, { id: null, password: ownerPassword }], [outsiderEmail, { id: null, password: outsiderPassword }]]);
+const sessions = new Map();
 let created = false, verified = false, allowUnverified = false, expiresAt = 0, otpUses = 0, signupCalls = 0, nativeAccepts = 0;
 const organization = randomUUID();
 const inviter = randomUUID();
+const outsider = randomUUID();
+const foreignWorkspace = randomUUID();
+const jwts = new Map();
+extraAccounts.get(ownerEmail).id = inviter;
+extraAccounts.get(outsiderEmail).id = outsider;
 let reloads = 0, upstreamOrigin, jwt, malformedSession = false;
 const memberCount = async () => (await db.query('SELECT count(*)::int AS count FROM aigas_memberships WHERE user_id=$1 AND tenant_id=$2', [id, workspace])).rows[0].count;
 
 async function seedInvitation() {
   await installSchema(db);
-  await db.query('INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified") VALUES($1,$2,$3,false,false),($4,$5,$6,false,true)', [id, 'Synthetic User', email, inviter, 'Synthetic Owner', 'owner@example.test']);
-  await db.query('INSERT INTO aigas_tenants(id,name) VALUES($1,$2)', [workspace, 'Synthetic Workspace']);
-  await db.query("INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES($1,$2,'OWNER')", [workspace, inviter]);
+  await db.query('INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified") VALUES($1,$2,$3,false,false),($4,$5,$6,false,true),($7,$8,$9,false,true)', [id, 'Synthetic User', email, inviter, 'Synthetic Owner', ownerEmail, outsider, 'Synthetic Outsider', outsiderEmail]);
+  await db.query('INSERT INTO aigas_tenants(id,name) VALUES($1,$2),($3,$4)', [workspace, 'Synthetic Workspace', foreignWorkspace, 'Foreign Workspace']);
+  await db.query("INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES($1,$2,'OWNER'),($3,$4,'OWNER')", [workspace, inviter, foreignWorkspace, outsider]);
   await db.query('INSERT INTO neon_auth.organization(id,name) VALUES($1,$2)', [organization, 'Synthetic Workspace']);
   await db.query("INSERT INTO neon_auth.member(id,\"organizationId\",\"userId\",role) VALUES($1,$2,$3,'owner')", [randomUUID(), organization, inviter]);
   await db.query('INSERT INTO aigas_auth_organizations(tenant_id,organization_id,linked_by) VALUES($1,$2,$3)', [workspace, organization, inviter]);
@@ -63,10 +80,15 @@ const respond = (res, data, status = 200, headers = {}) => {
   res.writeHead(status, { 'Content-Type': 'application/json', ...headers });
   res.end(JSON.stringify(data));
 };
-const user = () => ({ id, email, emailVerified: verified, name: 'Synthetic User' });
-const issue = res => {
-  expiresAt = Date.now() + 600000;
-  respond(res, { user: user(), token: 'raw-fixture-session-token' }, 200, { 'Set-Cookie': cookieHeader });
+const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail]]);
+const userFor = (userId, isVerified = verified) => ({ id: userId, email: emailForId.get(userId) ?? email, emailVerified: isVerified, name: 'Synthetic User' });
+const user = () => userFor(id);
+const issue = async (res, userId = id) => {
+  const token = userId === id ? 'fixture-session' : randomBytes(16).toString('base64url');
+  sessions.set(token, userId);
+  jwts.set(userId, await mintJwt(userId));
+  if (userId === id) expiresAt = Date.now() + 600000;
+  respond(res, { user: userFor(userId, userId === id ? verified : true), token: 'raw-fixture-session-token' }, 200, { 'Set-Cookie': sessionHeader(token) });
 };
 
 async function provider(req, res) {
@@ -75,11 +97,13 @@ async function provider(req, res) {
   if (url.pathname === '/branch/auth/.well-known/jwks.json') return respond(res, jwks);
   assert.equal(req.headers.origin, upstreamOrigin);
   assert.equal(req.headers['x-neon-auth-middleware'], 'true');
-  assert.ok(!req.headers.cookie || req.headers.cookie === `${cookie}=fixture-session`);
+  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.session_token=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = raw ? JSON.parse(raw) : {};
-  const signedIn = req.headers.cookie === `${cookie}=fixture-session` && expiresAt > Date.now();
+  const sessionToken = req.headers.cookie?.split(';').map(x => x.trim()).find(x => x.startsWith(cookie + '='))?.slice(cookie.length + 1);
+  const sessionUserId = sessionToken ? sessions.get(sessionToken) : null;
+  const signedIn = Boolean(sessionUserId) && (sessionUserId !== id || expiresAt > Date.now());
 
   switch (url.pathname) {
     case '/branch/auth/sign-up/email':
@@ -98,7 +122,12 @@ async function provider(req, res) {
       await db.query('UPDATE neon_auth."user" SET "emailVerified"=true WHERE id=$1', [id]);
       return respond(res, { status: true, user: user() });
     case '/branch/auth/sign-in/email':
-      if (body.email === 'mfa@example.test') return respond(res, { twoFactorRedirect: true }, 200, { 'Set-Cookie': cookieHeader });
+      if (body.email === 'mfa@example.test') return respond(res, { twoFactorRedirect: true }, 200, { 'Set-Cookie': sessionHeader('mfa-pending') });
+      const extra = [...extraAccounts.entries()].find(([address]) => address === body.email);
+      if (extra) {
+        if (body.password !== extra[1].password) return respond(res, { code: 'INVALID_USER' }, 400);
+        return issue(res, extra[1].id);
+      }
       if (body.email !== email || body.password !== password) return respond(res, { code: 'INVALID_USER' }, 400);
       if (!verified && !allowUnverified) return respond(res, { code: 'EMAIL_NOT_VERIFIED' }, 403);
       return issue(res);
@@ -112,12 +141,13 @@ async function provider(req, res) {
         res.writeHead(200, { 'Content-Type': 'text/html' });
         return res.end('<html>fixture outage</html>');
       }
-      return respond(res, signedIn ? { user: user(), session: { id, userId: id, expiresAt: new Date(expiresAt), token: 'raw-fixture-token' } } : null);
+      return respond(res, signedIn ? { user: userFor(sessionUserId), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
     case '/branch/auth/sign-out':
-      expiresAt = 0;
+      if (sessionToken) sessions.delete(sessionToken);
+      if (sessionUserId === id) expiresAt = 0;
       return respond(res, { success: true }, signedIn ? 200 : 401);
     case '/branch/auth/token':
-      return signedIn ? respond(res, { token: jwt }) : respond(res, { code: 'NO_SESSION' }, 401);
+      return signedIn ? respond(res, { token: jwts.get(sessionUserId) }) : respond(res, { code: 'NO_SESSION' }, 401);
     case '/branch/auth/organization/accept-invitation':
       assert.equal(body.invitationId, invitation);
       assert.ok(signedIn && verified);
@@ -165,8 +195,9 @@ try {
     provider(req, res).catch(error => { process.stderr.write(`${error.stack}\n`); respond(res, { code: 'FIXTURE_ERROR' }, 500); });
   }).listen(0, '127.0.0.1');
   await once(upstream, 'listening');
-  jwt = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'fixture-key' })
-    .setIssuer(`https://127.0.0.1:${upstream.address().port}`).setSubject(id).setIssuedAt().setExpirationTime('10m').sign(privateKey);
+  const issuer = jwtIssuer();
+  for (const userId of [id, inviter, outsider]) jwts.set(userId, await mintJwt(userId));
+  jwt = jwts.get(id);
   const base = await startApp({ enabled: true, configured: true, cert });
   upstreamOrigin = base;
   browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -302,6 +333,7 @@ try {
   await page.locator('[data-accept-status]').filter({ hasText: /اعتمد الخادم عضويتك/ }).waitFor();
   assert.equal(nativeAccepts, 1);
   assert.equal(await memberCount(), 1);
+  jwt = jwts.get(id);
   const acceptAgain = await fetch(`${base}/app/api/kernel/members/`, {
     method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
     body: JSON.stringify({ operation: 'accept', invitationId: invitation }),
@@ -311,6 +343,72 @@ try {
   assert.ok((await page.locator('[data-open-workspace]').getAttribute('href')).endsWith(workspace));
   await page.locator('[data-reload]').click();
   await page.locator('[data-accept-status]').filter({ hasText: /لا توجد دعوة مؤهلة/ }).waitFor();
+
+  // Real browser sessions for every applicable role: owner of A, member of A and
+  // owner of an unrelated workspace B. No claim from a URL is trusted.
+  const signInAs = async (address, secret) => {
+    const roleContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await roleContext.route(/^https:\/\//, route => route.abort());
+    const rolePage = await roleContext.newPage();
+    await rolePage.goto(`${base}/auth/sign-up/?mode=sign-in`);
+    await rolePage.locator('#auth-email').fill(address);
+    await rolePage.locator('#auth-password').fill(secret);
+    await rolePage.locator('[data-submit]').click();
+    await rolePage.locator('[data-auth-session]').waitFor({ timeout: 5000 });
+    const response = await rolePage.request.get(`${base}/auth/api/token/`);
+    assert.ok(response.ok());
+    return { roleContext, rolePage, token: (await response.json()).token };
+  };
+  const kernelGet = (token, target) => fetch(`${base}/app/api/kernel/members/?workspace=${target}`, { headers: { Authorization: `Bearer ${token}` } });
+  const kernelWrite = (token, target, payload) => fetch(`${base}/app/api/kernel/members/?workspace=${target}`, {
+    method: 'POST', headers: { Authorization: `Bearer ${token}`, Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+  });
+  const owner = await signInAs(ownerEmail, ownerPassword);
+  const foreign = await signInAs(outsiderEmail, outsiderPassword);
+  const ownerRoster = await kernelGet(owner.token, workspace);
+  assert.equal(ownerRoster.status, 200);
+  assert.equal((await ownerRoster.json()).canManage, true);
+  const memberRoster = await kernelGet(jwt, workspace);
+  assert.equal(memberRoster.status, 200);
+  const memberBody = await memberRoster.json();
+  assert.equal(memberBody.canManage, false);
+  assert.ok(memberBody.members.every(item => item.userId === id || !item.email));
+  const selfRole = await kernelWrite(jwt, workspace, { operation: 'set-role', userId: id, role: 'ADMIN' });
+  assert.equal(selfRole.status, 409);
+  assert.equal((await selfRole.json()).code, 'SELF_ROLE_CHANGE_REJECTED');
+  const escalation = await kernelWrite(jwt, workspace, { operation: 'set-role', userId: inviter, role: 'MEMBER' });
+  assert.equal(escalation.status, 403);
+  const crossTenant = await kernelGet(jwt, foreignWorkspace);
+  assert.equal(crossTenant.status, 403);
+  assert.equal((await crossTenant.json()).code, 'FORBIDDEN');
+  const ownerCross = await kernelWrite(owner.token, workspace, { operation: 'set-role', userId: outsider, role: 'MEMBER' });
+  assert.equal(ownerCross.status, 404);
+  assert.equal((await ownerCross.json()).code, 'MEMBER_NOT_FOUND');
+  assert.equal((await kernelWrite(owner.token, workspace, { operation: 'set-role', userId: id, role: 'ADMIN' })).status, 200);
+  assert.equal((await kernelWrite(owner.token, workspace, { operation: 'set-role', userId: id, role: 'MEMBER' })).status, 200);
+  assert.equal((await kernelGet(foreign.token, foreignWorkspace)).status, 200);
+  assert.equal((await kernelGet(foreign.token, workspace)).status, 403);
+
+  // The JWT must carry Neon's issuer/audience and bounded lifetime.
+  const claims = decodeJwt(foreign.token);
+  assert.equal(claims.iss, issuer);
+  assert.equal(claims.aud, issuer);
+  assert.equal(claims.sub, outsider);
+  assert.ok(claims.exp - claims.iat <= 900);
+  const forged = [
+    await mintJwt(outsider, { key: otherPrivateKey }),
+    await mintJwt(outsider, { exp: '-1s' }),
+    await mintJwt(outsider, { issuer: 'https://evil.example.test' }),
+    await mintJwt(outsider, { audience: 'https://evil.example.test' }),
+  ];
+  for (const token of forged) assert.equal((await kernelGet(token, foreignWorkspace)).status, 401);
+
+  // Sign-out revokes the already issued bearer token, not only the browser cookie.
+  await foreign.rolePage.locator('[data-sign-out]').click();
+  await foreign.rolePage.locator('[data-auth-status]').filter({ hasText: /تم تسجيل الخروج/ }).waitFor();
+  assert.equal((await kernelGet(foreign.token, foreignWorkspace)).status, 401);
+  await foreign.roleContext.close();
+  await owner.roleContext.close();
 
   await grantProduct(db, workspace, 'firewall');
   await page.goto(`${base}/app/firewall/?workspace=${workspace}`);
@@ -349,9 +447,12 @@ try {
   await page.getByRole('link', { name: 'تابع إلى تجربة 48 ساعة' }).click();
   await page.waitForURL(`${base}/app/trial/?product=firewall`);
   assert.match(await page.locator('[data-trial-home]').innerText(), /المنتج المختار.*Firewall/);
-  await page.goto(`${base}/auth/sign-up/?returnTo=%2F%2Fevil.example.test`);
-  await waitStatus(/جلسة الدخول نشطة/);
-  assert.match(page.url(), /\/auth\/sign-up/);
+  for (const target of ['%2F%2Fevil.example.test', 'https%3A%2F%2Fevil.example.test', '%2F%2F%5Cevil.example.test']) {
+    await page.goto(`${base}/auth/sign-up/?returnTo=${target}`);
+    await waitStatus(/جلسة الدخول نشطة/);
+    assert.match(page.url(), /\/auth\/sign-up/);
+    assert.equal(new URL(page.url()).origin, new URL(base).origin);
+  }
 
   await logout();
   verified = false;
@@ -366,6 +467,7 @@ try {
   await page.locator('#verify-otp').fill('123456');
   await page.locator('[data-verify-form] [type=submit]').click();
   await page.waitForURL(`${base}/app/trial/`);
+  jwt = jwts.get(id);
 
   const trialApi = (body, selected = '') => fetch(`${base}/app/api/trial/${selected ? `?workspace=${selected}` : ''}`, {
     headers: { Authorization: `Bearer ${jwt}`, ...(body ? { Origin: base, 'Content-Type': 'application/json' } : {}) },

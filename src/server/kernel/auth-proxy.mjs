@@ -3,12 +3,14 @@ import { errorBody } from './contracts.mjs';
 import { readJsonObject, validateBody } from '../api/json.mjs';
 import { authBodySchemas } from '../api/request-schemas.mjs';
 import { trustedApiOrigin } from '../api/origin.mjs';
-import { authConfig } from './auth.mjs';
+import { authConfig, revokeSubjectTokens } from './auth.mjs';
 import { isPortalEnabled } from './env.mjs';
+import { isUuid } from './core.mjs';
 
 const upstreamPrefix = '__Secure-neon-auth.';
 const browserPrefix = '__Host-brightai-auth.';
 const allowedCookie = /^(?:session_token(?:\.\d+)?|session_data(?:\.\d+)?|dont_remember)$/;
+const sessionEstablishing = new Set(['sign-in/email', 'sign-in/email-otp', 'sign-up/email']);
 const setupErrors = new Set(['INVALID_ORIGIN', 'INVALID_DOMAIN', 'EMAIL_PASSWORD_DISABLED', 'EMAIL_PASSWORD_SIGN_UP_DISABLED']);
 const privateHeaders = { 'Cache-Control': 'private, no-store, max-age=0' };
 const json = (body, status = 200) => Response.json(body, { status, headers: privateHeaders });
@@ -28,6 +30,36 @@ function browserCookie(raw) {
   return [browserPrefix + pair.slice(upstreamPrefix.length), ...lifetime, 'Path=/', 'Secure', 'HttpOnly', 'SameSite=Lax'].join('; ');
 }
 
+// A duplicated auth cookie is ambiguous: forwarding it could let one value
+// establish a session while another is treated as the active one. Reject it
+// instead of choosing a winner.
+function forwardedCookies(request, dropSession) {
+  const values = new Map();
+  for (const raw of (request.headers.get('cookie') ?? '').split(';')) {
+    const pair = raw.trim();
+    if (!pair.startsWith(browserPrefix)) continue;
+    const separator = pair.indexOf('=');
+    const name = pair.slice(0, separator);
+    if (!allowedCookie.test(name.slice(browserPrefix.length))) continue;
+    values.set(name, [...(values.get(name) ?? []), pair.slice(separator + 1)]);
+  }
+  for (const [name, list] of values) if (list.length !== 1) throw Object.assign(new Error('duplicate cookie'), { code: 'INVALID_COOKIE', status: 400 });
+  if (dropSession) return [];
+  return [...values].map(([name, list]) => upstreamPrefix + name.slice(browserPrefix.length) + '=' + list[0]);
+}
+
+async function activeSessionUser(request, config, headers, fetchUpstream) {
+  if (!(request.headers.get('cookie') ?? '').includes(browserPrefix + 'session_token')) return null;
+  const url = new URL(`${config.base.replace(/\/+$/, '')}/get-session`);
+  url.searchParams.set('disableCookieCache', 'true');
+  try {
+    const response = await fetchUpstream(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return isUuid(data?.user?.id) ? data.user.id : null;
+  } catch { return null; }
+}
+
 export async function proxyAuth(request, path, fetchUpstream = fetch) {
   const url = new URL(request.url);
   const method = request.method;
@@ -42,9 +74,13 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     return failure('ORIGIN_REJECTED', 403);
   }
   const headers = new Headers({ Origin: expectedOrigin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json' });
-  const cookies = (request.headers.get('cookie') ?? '').split(';').map(cookie => cookie.trim())
-    .filter(cookie => cookie.startsWith(browserPrefix) && allowedCookie.test(cookie.split('=')[0].slice(browserPrefix.length)))
-    .map(cookie => upstreamPrefix + cookie.slice(browserPrefix.length));
+  let cookies;
+  try {
+    // A new credential must not inherit a session planted before sign-in.
+    cookies = forwardedCookies(request, sessionEstablishing.has(path));
+  } catch (error) {
+    return failure(error.code ?? 'INVALID_BODY', error.status ?? 400);
+  }
   if (cookies.length) headers.set('Cookie', cookies.join('; '));
   const clientInfo = request.headers.get('x-neon-client-info');
   if (clientInfo) headers.set('X-Neon-Client-Info', clientInfo);
@@ -68,6 +104,11 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     upstreamUrl.searchParams.set('organizationId', url.searchParams.get('organizationId'));
   }
 
+  // Record the subject before the upstream session is destroyed, so bearer
+  // tokens already held by the browser stop working at the Kernel boundary.
+  const signedOutUser = path === 'sign-out' ? await activeSessionUser(request, config, headers, fetchUpstream) : null;
+  if (signedOutUser) revokeSubjectTokens(signedOutUser);
+
   try {
     const upstream = await fetchUpstream(upstreamUrl, {
       method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000),
@@ -76,8 +117,8 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     if (path === 'get-session' && upstream.status === 401) return json(null);
     if (path === 'sign-out' && (upstream.ok || [401, 404].includes(upstream.status))) {
       const response = json({ success: true });
-      for (const name of ['__Host-brightai-oidc-proof','__Host-brightai-oidc-flow']) {
-        response.headers.append('Set-Cookie', name+'=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
+        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
       }
       for (const name of new Set(['__Secure-neon-auth.session_token', ...cookies.map(cookie => cookie.split('=')[0])])) {
         response.headers.append('Set-Cookie', browserCookie(`${name}=; Max-Age=0`));
@@ -105,6 +146,13 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
       if (data.session) delete data.session.token;
     }
     const response = json(data);
+    // An SSO proof belongs to the previous sign-in. It must never follow a new
+    // credential into a different session or tenant.
+    if (sessionEstablishing.has(path) || path === 'sign-up/email') {
+      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
+        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+      }
+    }
     for (const raw of upstream.headers.getSetCookie()) {
       const cookie = browserCookie(raw);
       if (cookie) response.headers.append('Set-Cookie', cookie);

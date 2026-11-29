@@ -51,9 +51,9 @@ test('signed identity verifies signature, issuer, expiry and anonymous denial', 
   const {privateKey,publicKey}=await generateKeyPair('EdDSA');
   const other=await generateKeyPair('EdDSA');
   const userId=randomUUID();
-  const sign=(claims={},issuer='https://auth.example.test',exp='5m')=>new SignJWT(claims).setProtectedHeader({alg:'EdDSA'}).setIssuer(issuer).setSubject(claims.sub ?? userId).setIssuedAt().setExpirationTime(exp).sign(privateKey);
+  const sign=(claims={},issuer='https://auth.example.test',exp='5m')=>new SignJWT(claims).setProtectedHeader({alg:'EdDSA'}).setIssuer(issuer).setAudience(issuer).setSubject(claims.sub ?? userId).setIssuedAt().setExpirationTime(exp).sign(privateKey);
   const token=await sign();
-  assert.deepEqual(await verifyIdentity(token,publicKey,'https://auth.example.test'),{userId});
+  assert.equal((await verifyIdentity(token,publicKey,'https://auth.example.test')).userId,userId);
   await assert.rejects(verifyIdentity(await sign({is_anonymous:true}),publicKey,'https://auth.example.test'));
   await assert.rejects(verifyIdentity(await sign({sub:'test-user'}),publicKey,'https://auth.example.test'));
   await assert.rejects(verifyIdentity(token,other.publicKey,'https://auth.example.test'));

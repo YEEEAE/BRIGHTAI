@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPair, SignJWT } from 'jose';
-import { authenticate, authConfig, verifyIdentity } from '../src/server/kernel/auth.mjs';
+import { exportJWK, generateKeyPair, SignJWT } from 'jose';
+import { authenticate, authConfig, verifyIdentity, revokeSubjectTokens, authAudience } from '../src/server/kernel/auth.mjs';
 import { grantKindClass, productGrantState, resolveProductAccess } from '../src/server/kernel/access.mjs';
 import { POLICY_SCOPE_ORDER, resolveKernelPolicy } from '../src/server/kernel/policies.mjs';
 
@@ -10,6 +10,7 @@ const issuer = 'https://auth.example.test';
 const sign = (key, claims = {}, options = {}) => new SignJWT(claims)
   .setProtectedHeader({ alg: options.alg ?? 'EdDSA' })
   .setIssuer(options.issuer ?? issuer)
+  .setAudience(options.audience ?? (options.issuer ?? issuer))
   .setSubject(claims.sub ?? randomUUID())
   .setIssuedAt(options.iat)
   .setExpirationTime(options.exp ?? '5m')
@@ -20,18 +21,21 @@ test('AU01 identity: EdDSA only, required claims, bounded age, issuer and UUID s
   const other = await generateKeyPair('EdDSA');
   const userId = randomUUID();
   const token = await sign(privateKey, { sub: userId });
-  assert.deepEqual(await verifyIdentity(token, publicKey, issuer), { userId });
+  const identity = await verifyIdentity(token, publicKey, issuer);
+  assert.equal(identity.userId, userId);
+  assert.equal(typeof identity.issuedAt, 'number');
 
   // A token minted with a different algorithm is not accepted by the EdDSA verifier.
   const hs = await new SignJWT({}).setProtectedHeader({ alg: 'HS256' }).setIssuer(issuer).setSubject(userId).setIssuedAt().setExpirationTime('5m').sign(new TextEncoder().encode('local-test-secret'));
   await assert.rejects(verifyIdentity(hs, publicKey, issuer));
 
   // Missing iat (required for maxTokenAge), missing exp and a non-UUID subject are rejected.
-  const noIssuedAt = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA' }).setIssuer(issuer).setSubject(userId).setExpirationTime('5m').sign(privateKey);
+  const noIssuedAt = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA' }).setIssuer(issuer).setAudience(issuer).setSubject(userId).setExpirationTime('5m').sign(privateKey);
   await assert.rejects(verifyIdentity(noIssuedAt, publicKey, issuer));
   await assert.rejects(verifyIdentity(await sign(privateKey, { sub: 'not-a-uuid' }), publicKey, issuer));
   await assert.rejects(verifyIdentity(await sign(privateKey, { sub: userId }, { exp: '-1s' }), publicKey, issuer));
   await assert.rejects(verifyIdentity(await sign(privateKey, { sub: userId }, { issuer: 'https://other.example.test' }), publicKey, issuer));
+  await assert.rejects(verifyIdentity(await sign(privateKey, { sub: userId }, { audience: 'https://other.example.test' }), publicKey, issuer));
   await assert.rejects(verifyIdentity(token, other.publicKey, issuer));
 
   // A token older than the 15-minute maximum age is rejected even when exp is still valid.
@@ -64,6 +68,37 @@ test('AU01/AU02 auth setup: same-origin HTTPS JWKS only, no false readiness, bou
     if (previous.base === undefined) delete process.env.NEON_AUTH_BASE_URL; else process.env.NEON_AUTH_BASE_URL = previous.base;
     if (previous.jwks === undefined) delete process.env.NEON_AUTH_JWKS_URL; else process.env.NEON_AUTH_JWKS_URL = previous.jwks;
   }
+});
+
+test('AU02 sign-out revokes already issued bearer tokens until their 15-minute expiry', async () => {
+  const { privateKey, publicKey } = await generateKeyPair('EdDSA');
+  const userId = randomUUID();
+  const token = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'revoke-key' })
+    .setIssuer(issuer).setAudience(issuer).setSubject(userId).setIssuedAt().setExpirationTime('5m').sign(privateKey);
+  process.env.NEON_AUTH_BASE_URL = 'https://auth.example.test/auth';
+  process.env.NEON_AUTH_JWKS_URL = 'https://auth.example.test/auth/jwks';
+  const request = () => new Request('https://local/app/api/kernel/', { headers: { authorization: `Bearer ${token}` } });
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ keys: [{ ...await exportJWK(publicKey), kid: 'revoke-key', alg: 'EdDSA' }] });
+  try {
+    assert.equal((await authenticate(request())).userId, userId);
+    assert.equal(revokeSubjectTokens(userId), true);
+    await assert.rejects(authenticate(request()), { code: 'UNAUTHORIZED' });
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete process.env.NEON_AUTH_BASE_URL;
+    delete process.env.NEON_AUTH_JWKS_URL;
+  }
+});
+
+test('AU02 audience is pinned to the Neon issuer origin', () => {
+  const config = { issuer: 'https://auth.example.test' };
+  assert.equal(authAudience(config), config.issuer);
+  process.env.NEON_AUTH_AUDIENCE = 'https://other.example.test';
+  assert.equal(authAudience(config), null, 'a foreign audience must fail closed');
+  process.env.NEON_AUTH_AUDIENCE = 'https://auth.example.test/app';
+  assert.equal(authAudience(config), 'https://auth.example.test/app');
+  delete process.env.NEON_AUTH_AUDIENCE;
 });
 
 test('AU07 entitlement: purchase, trial, administrative grant and licence stay separate', () => {

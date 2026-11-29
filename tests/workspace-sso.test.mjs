@@ -35,6 +35,7 @@ test('OIDC workspace proof binds issuer, client, nonce, membership identity and 
   const result = await callback(state,await sign('pilot',nonce));
   assert.equal(result.status,302);
   const cookie = result.headers.getSetCookie().find(v=>v.startsWith('__Host-brightai-oidc-proof=')).split(';')[0];
+  assert.equal((await callback(state,await sign('pilot',nonce))).status,403,'a completed flow must not be replayable');
   const sso = await ssoProof(new Request(base,{headers:{Cookie:cookie}}));
   requireWorkspaceSso({userId,sso},workspace);
   assert.throws(()=>requireWorkspaceSso({userId},workspace));

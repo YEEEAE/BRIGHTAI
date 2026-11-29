@@ -49,7 +49,7 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   const { privateKey, publicKey } = await generateKeyPair('EdDSA');
   const issuer = 'https://auth.example.invalid';
   const token = await new SignJWT({ role: 'authenticated' }).setProtectedHeader({ alg: 'EdDSA', kid: 'fixture' })
-    .setSubject(user).setIssuer(issuer).setIssuedAt().setExpirationTime('5m').sign(privateKey);
+    .setSubject(user).setIssuer(issuer).setAudience(issuer).setIssuedAt().setExpirationTime('5m').sign(privateKey);
   const jwk = { ...await exportJWK(publicKey), kid: 'fixture', alg: 'EdDSA' };
   Object.assign(process.env, {
     DATABASE_URL: connectionString, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',

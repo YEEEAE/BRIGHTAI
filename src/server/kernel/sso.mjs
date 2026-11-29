@@ -6,6 +6,14 @@ import { trustedApiOrigin } from '../api/origin.mjs';
 const pending = '__Host-brightai-oidc-flow';
 const proof = '__Host-brightai-oidc-proof';
 const nonce = () => randomBytes(32).toString('base64url');
+// A captured flow cookie must not be replayable even when two callbacks race.
+const consumed = new Set();
+function consumeState(state) {
+  if (typeof state !== 'string' || consumed.has(state)) return false;
+  consumed.add(state);
+  if (consumed.size > 2000) consumed.clear();
+  return true;
+}
 const unavailable = () => new KernelError(503, 'SSO_UNAVAILABLE', 'تعذر الاتصال بخدمة الدخول المؤسسي.');
 function configuration() {
   try {
@@ -79,7 +87,7 @@ export async function oidcRoute(request, callback, fetchToken = fetch, keysFor =
       headers.append('Set-Cookie',await seal(pending,{workspace,state,verifier,challenge,redirect,issuer:row.issuer,revision:row.revision},5));
       headers.set('Location',url.href);
     } else {
-      if (!flow || params.get('state') !== flow.state || !params.get('code') || flow.redirect !== redirect ||
+      if (!flow || !isUuid(flow.workspace) || params.get('state') !== flow.state || !params.get('code') || flow.redirect !== redirect ||
           (new Set([...connections.values()].map(c => c.issuer)).size > 1 && params.get('iss') !== row.issuer) ||
           flow.issuer !== row.issuer || flow.revision !== row.revision || (params.has('iss') && params.get('iss') !== row.issuer)) throw unavailable();
       const body = new URLSearchParams({grant_type:'authorization_code',code:params.get('code'),client_id:row.clientId,
@@ -88,10 +96,11 @@ export async function oidcRoute(request, callback, fetchToken = fetch, keysFor =
       if (!response.ok) throw unavailable();
       const {id_token} = await response.json();
       const {payload} = await jwtVerify(id_token,keysFor(row.jwks),{issuer:row.issuer,audience:row.clientId,
-        algorithms:['RS256','ES256'],requiredClaims:['sub','nonce','iat','exp'],maxTokenAge:'5m'});
+        algorithms:['RS256','ES256'],requiredClaims:['sub','nonce','iat','exp'],maxTokenAge:'5m',clockTolerance:'5s'});
       if (payload.nonce !== flow.challenge || ((Array.isArray(payload.aud) && payload.aud.length>1 || payload.azp !== undefined) && payload.azp !== row.clientId) ||
           !row.bindings.some(b => b.subject === payload.sub)) throw unavailable();
-      headers.append('Set-Cookie',await seal(proof,{workspace,issuer:row.issuer,subject:payload.sub,userId:row.bindings.find(b => b.subject === payload.sub).userId,clientId:row.clientId,revision:row.revision},10));
+      if (!consumeState(flow.state)) throw unavailable();
+      headers.append('Set-Cookie',await seal(proof,{workspace,issuer:row.issuer,subject:payload.sub,userId:row.bindings.find(b => b.subject === payload.sub).userId,clientId:row.clientId,revision:row.revision,issuedAt:Math.floor(Date.now()/1000)},10));
       headers.set('Location','/app/kernel/?workspace='+workspace);
     }
     return new Response(null,{status:302,headers});
