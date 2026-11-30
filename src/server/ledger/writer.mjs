@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { signingKey, signEvent, verifyEventSignature } from './signing.mjs';
+import { loadKeyring, signingKey, signEvent, verifyEventSignature } from './signing.mjs';
 import { assertTenantMembership, productGrants } from '../kernel/access.mjs';
 import { KernelError, requireRole } from '../kernel/core.mjs';
 import { buildProductEvent, eventDefinition, eventLedgerFields, publicEventEnvelope } from '../kernel/events.mjs';
@@ -41,19 +41,23 @@ export async function appendEvent(db, identity, tenantId, input) {
   await db.query("SELECT pg_advisory_xact_lock(hashtextextended('ledger:' || $1,0))",[tenantId]);
   const event = {event_id:randomUUID(),tenant_id:tenantId,source:input.source,event_type:input.event_type,policy_version:input.policy_version,metadata_json:metadata(input.metadata_json,input.source,input.event_type),created_by:identity.userId,hash_profile:profile,idempotency_key:input.idempotency_key};
   const signer = signingKey();
+  // Rotation must not make an existing tail unusable: verification resolves the
+  // receipt's own key, so a RETIRED key still authenticates history while signing
+  // always uses the single ACTIVE key.
+  const registry = loadKeyring();
   const existing = (await db.query(`SELECT ${columns} FROM public.aigas_ld_events WHERE tenant_id=$1 AND source=$2 AND idempotency_key=$3`,[tenantId,event.source,event.idempotency_key])).rows[0];
   if (existing) {
     // A legacy v1 row with the same scoped key is not a replay of a v2 event.
     // Treat any profile drift as a conflicting key, never as success.
     if (existing.hash_profile!==event.hash_profile || existing.created_by!==event.created_by || existing.event_type!==event.event_type || existing.policy_version!==event.policy_version || JSON.stringify(metadata(existing.metadata_json,existing.source,existing.event_type))!==JSON.stringify(event.metadata_json) || verifyEvent(existing)!=='MATCH') throw new KernelError(409,'EVIDENCE_KEY_CONFLICT','مرجع العملية مرتبط بدليل مختلف أو تعذر فحصه.');
     const receipt = (await db.query('SELECT key_id,signature FROM public.aigas_ld_event_signatures WHERE tenant_id=$1 AND event_id=$2',[tenantId,existing.event_id])).rows[0];
-    if (!verifyEventSignature(existing,receipt,signer)) throw new KernelError(503,'LEDGER_SIGNATURE_UNAVAILABLE','تعذر التحقق من توقيع الحدث السابق.');
+    if (!verifyEventSignature(existing,receipt,registry)) throw new KernelError(503,'LEDGER_SIGNATURE_UNAVAILABLE','تعذر التحقق من توقيع الحدث السابق.');
     return {...existing,replayed:true};
   }
   const tail = (await db.query(`SELECT ${columns} FROM public.aigas_ld_events WHERE tenant_id=$1 ORDER BY sequence_no DESC LIMIT 1`,[tenantId])).rows[0];
   if (tail) {
     const receipt=(await db.query('SELECT key_id,signature FROM public.aigas_ld_event_signatures WHERE tenant_id=$1 AND event_id=$2',[tenantId,tail.event_id])).rows[0];
-    if (verifyEvent(tail)!=='MATCH' || !verifyEventSignature(tail,receipt,signer)) throw new KernelError(503,'LEDGER_INTEGRITY_UNAVAILABLE','تعذر فحص آخر دليل وتوقيعه؛ لم تكتمل العملية.');
+    if (verifyEvent(tail)!=='MATCH' || !verifyEventSignature(tail,receipt,registry)) throw new KernelError(503,'LEDGER_INTEGRITY_UNAVAILABLE','تعذر فحص آخر دليل وتوقيعه؛ لم تكتمل العملية.');
   }
   event.sequence_no = String(BigInt(tail?.sequence_no ?? 0)+1n);
   event.previous_hash = tail?.integrity_hash ?? null;

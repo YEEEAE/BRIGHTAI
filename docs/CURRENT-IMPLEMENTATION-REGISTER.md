@@ -155,11 +155,11 @@
 | ID | APPROVED_REQ | SOURCE_PRESENT | SCHEMA_PRESENT | BLOCKED_BY | دليل الكود |
 |---|---|---|---|---|---|
 | LD-01 | نعم | P | Y | يُقبل الحدث من خدمات داخلية فقط؛ لا مصدر خارجي موثق | `ledger/writer.mjs:appendEvent`, `ledger/core.mjs:metadata` |
-| LD-02 | نعم | P | P | سلسلة SHA-256 بلا توقيع مستقل؛ trigger الحماية `0013` غير مطبّق | `ledger/core.mjs:hashEvent/verifyEvent`, `public/downloads/aigas-ledger-verifier.mjs` |
+| LD-02 | نعم | P | P | سلسلة SHA-256 + توقيع Ed25519 لكل حدث مع keyring/rotation/revocation محليًا؛ لا إثبات مصدر/ساعة ولا custody تشغيلي | `ledger/core.mjs:hashEvent/verifyEvent`, `ledger/signing.mjs`, `public/downloads/aigas-ledger-verifier.mjs` |
 | LD-03 | نعم | P | Y | savepoint للتدهور؛ لا مسار تخزين احتياطي دائم | `ledger/writer.mjs:recordProductEvent` |
 | LD-04 | نعم | Y | Y | metadata allowlist فقط؛ بلا متن | `ledger/core.mjs:metadata/publicMetadata` |
 | LD-05 | نعم | N | N | لا احتفاظ/Legal Hold/حذف | — |
-| LD-06 | نعم | P | Y | تصدير + فاحص offline؛ لا توقيع ولا anchor خارجي | `ledger/service.mjs:chainThrough/bundleFor` |
+| LD-06 | نعم | P | Y | تصدير موقع + فاحص مستقل يقبل keyring/تثبيتات؛ التثبيت محلي المشغّل لا مرساة خارجية | `ledger/service.mjs:chainThrough/bundleFor`, `ledger/anchor.mjs`, `public/downloads/aigas-ledger-signed-verifier.mjs` |
 | LD-07 | نعم | N | N | لا ربط مستندات امتثال/حوادث | — |
 
 ### 4.3 AIGAS Human Gate — `HG-*`

@@ -12,9 +12,12 @@ export const PROFILE = 'aigas-ledger-sha256-chain-v2';
 export const VERIFIER_VERSION = '2.2.0';
 export const MAX_EVENTS = 10000;
 export const ASSURANCE = 'INTEGRITY_ONLY_NO_SIGNATURE';
+export const ANCHOR_FORMAT = 'aigas-ledger-anchor-v1';
 const fields = ['event_id','tenant_id','source','event_type','policy_version','metadata_json','created_at','created_by','hash_profile','sequence_no','previous_hash','idempotency_key','integrity_hash'];
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const policyVersion = value => typeof value === 'string' && /^[a-zA-Z0-9_.:-]{1,120}$/.test(value);
+const keyId = value => typeof value === 'string' && /^[A-Za-z0-9_.:-]{1,120}$/.test(value);
+const anchorShape = value => value && value.format === ANCHOR_FORMAT && keyId(value.key_id) && typeof value.tenant_id === 'string' && uuid(value.tenant_id) && /^[1-9]\d*$/.test(String(value.sequence_no)) && /^[0-9a-f]{64}$/.test(value.head_hash) && Number.isFinite(new Date(value.anchored_at).getTime()) && /^[A-Za-z0-9+/]{86}==$/.test(value.signature);
 const hash = value => createHash('sha256').update(value,'utf8').digest('hex');
 export function canonicalInputs(event) {
   if (!event || Object.keys(event).length !== fields.length || fields.some(k=>!Object.hasOwn(event,k))) throw new Error('Unsupported event fields');
@@ -37,6 +40,15 @@ export function verifyBundle(bundle) {
     const pinned = !!m.verifier;
     if (pinned && (typeof m.verifier!=='object' || m.verifier.version!==VERIFIER_VERSION)) return fail('INDETERMINATE','VERIFIER_VERSION_MISMATCH',{pinned:true});
     if (!Number.isSafeInteger(m.event_count) || m.event_count!==entries.length || String(m.first_sequence)!=='1' || String(m.last_sequence)!==String(entries.length)) return fail('MISMATCH','MANIFEST_RANGE');
+    const anchors = bundle.anchors;
+    if (anchors !== undefined) {
+      if (!Array.isArray(anchors) || anchors.length > MAX_EVENTS) return fail('MISMATCH','ANCHOR_STRUCTURE_INVALID');
+      const seen = new Set();
+      for (const anchor of anchors) {
+        if (!anchorShape(anchor) || anchor.tenant_id !== m.tenant_id || seen.has(String(anchor.sequence_no))) return fail('MISMATCH','ANCHOR_STRUCTURE_INVALID');
+        seen.add(String(anchor.sequence_no));
+      }
+    }
     let previous=null;
     const ids=new Set(),keys=new Set(),versions=new Set();
     for (let i=0;i<entries.length;i++) {
@@ -48,10 +60,17 @@ export function verifyBundle(bundle) {
       if (canonical!==canonical_hash_inputs || hash(canonical)!==event.integrity_hash) return fail('MISMATCH','HASH_INPUTS');
       ids.add(event.event_id);keys.add(key);versions.add(event.policy_version);previous=event.integrity_hash;
     }
+    // A checkpoint inside the supplied range must name that exact head. Signature
+    // verification is separate; this check prevents a rewritten prefix from
+    // passing only because it rehashed consistently with itself.
+    for (const anchor of anchors ?? []) {
+      const sequence=Number(anchor.sequence_no);
+      if (sequence <= entries.length && entries[sequence-1].event.integrity_hash !== anchor.head_hash) return fail('MISMATCH','ANCHOR_HEAD_MISMATCH');
+    }
     const target=entries.at(-1).event;
     if (m.head_hash!==previous || m.target_event_id!==target.event_id) return fail('MISMATCH','MANIFEST_TARGET');
     if (Array.isArray(m.policy_versions) && (m.policy_versions.length!==versions.size || m.policy_versions.some(v=>!versions.has(v)))) return fail('MISMATCH','MANIFEST_POLICY_VERSIONS');
-    return {...fail('MATCH','CONSISTENT_SUPPLIED_PREFIX',{pinned,...(pinned?{}:{warnings:['VERIFIER_VERSION_NOT_DECLARED']})}),chain_version:PROFILE,scope:'SUPPLIED_PREFIX_ONLY',eventCount:entries.length,limits:'No independent signature or external anchor. Cannot prove source truth, timestamp truth, omitted tail, legal validity, or detect administrator rewrite of the entire supplied chain. No retention guarantee.'};
+    return {...fail('MATCH','CONSISTENT_SUPPLIED_PREFIX',{pinned,...(pinned?{}:{warnings:['VERIFIER_VERSION_NOT_DECLARED']})}),chain_version:PROFILE,scope:'SUPPLIED_PREFIX_ONLY',eventCount:entries.length,anchors:{count:anchors?.length??0,scope:'OPERATOR_LOCAL',signaturesVerified:false},limits:'No independent signature or external anchor. Checkpoint signatures require the signed verifier and a separately trusted anchor key. Cannot prove source truth, timestamp truth, omitted tail, legal validity, or detect an administrator rewriting the entire supplied chain. No retention guarantee.'};
   } catch { return fail('INDETERMINATE','MALFORMED_BUNDLE'); }
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

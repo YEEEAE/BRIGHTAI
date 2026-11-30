@@ -36,6 +36,8 @@ async function ledgerVerify({ tx, identity, tenantId }, { eventId }) {
     integrity: detail.integrity ?? 'INDETERMINATE',
     chain: detail.chain?.result ?? 'INDETERMINATE',
     assurance: detail.assurance ?? 'UNVERIFIED_SIGNATURE',
+    anchoring: detail.anchoring ?? 'UNANCHORED',
+    signature_authority: false,
     mismatch: detail.mismatch === true,
     reasons: Array.isArray(detail.reasons) ? detail.reasons.length : 0,
   });
