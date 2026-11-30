@@ -45,9 +45,21 @@ services:
         value: "true"
       - key: AIGAS_DB_RUNTIME_ROLE
         value: aigas_runtime
+      # Server-only Groq. Use the single credential name GROQ_API_KEY; never add
+      # AIGAS_SC_GROQ_API_KEY here. No model/provider entry is enrolled in source
+      # yet, so live AI stays blocked until an owner approval record is added and
+      # the model is verified against this account. Budget values are operator
+      # inputs; do not invent them. AIGAS_GROQ_BUDGET_FILE must point at an
+      # existing durable shared ledger (never auto-created).
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
+        sync: false
+      - key: AIGAS_GROQ_DAILY_BUDGET_USD
+        sync: false
+      - key: AIGAS_GROQ_MONTHLY_BUDGET_USD
+        sync: false
+      - key: AIGAS_GROQ_BUDGET_FILE
         sync: false
       # Traceability: RENDER_SERVICE_ID / RENDER_SERVICE_NAME / RENDER_GIT_COMMIT
       # are injected by Render; AIGAS_DEPLOY_ID and AIGAS_IMAGE_DIGEST are

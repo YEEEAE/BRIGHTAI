@@ -5,6 +5,10 @@ export const APPROVED_MODELS = Object.freeze([]);
 
 export const GROQ_CHAT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 
+// Server-owned allowlist of tool capabilities a chat model may be enrolled for.
+// A provider metadata list can never extend it.
+export const CHAT_TOOL_CAPABILITIES = Object.freeze(['policy-check']);
+
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 const positivePrice = value => Number.isFinite(value) && value > 0;
@@ -38,6 +42,44 @@ export function modelApprovalState(model, now = Date.now()) {
       model.apiKeyEnv !== 'GROQ_API_KEY' || model.protocol !== 'CHAT_COMPLETIONS_V1' ||
       !Array.isArray(model.tenantIds) || !model.tenantIds.length || !model.tenantIds.every(nonempty)) return 'NOT_APPROVED';
   return 'APPROVED';
+}
+
+// Tool enrollment is explicit. A reviewed Groq entry must carry
+// `approval.toolCapabilities = { tools: [...], reference }`; the local/synthetic
+// adapter keeps its separate `secureChatToolEvidence` marker. Anything else gets
+// no tools, so a text-only approval can never be reused for a tool loop.
+function declaredTools(model) {
+  const approval = model?.approval;
+  const caps = approval?.toolCapabilities;
+  if (caps !== undefined) {
+    if (!Array.isArray(caps?.tools) || !nonempty(caps?.reference)) return [];
+    if (!caps.tools.length || new Set(caps.tools).size !== caps.tools.length) return [];
+    if (!caps.tools.every(name => CHAT_TOOL_CAPABILITIES.includes(name))) return [];
+    return [...caps.tools];
+  }
+  return nonempty(approval?.secureChatToolEvidence) ? ['policy-check'] : [];
+}
+
+export const enrolledTools = model => Object.freeze(declaredTools(model));
+
+// Enrollment report for operators. It never enforces approval by itself; it
+// exposes which owner evidence is still missing before a registry entry can be
+// enabled. `state` stays derived from modelApprovalState.
+export function modelEnrollment(model, now = Date.now()) {
+  const approval = model?.approval ?? {};
+  const retention = model?.retention ?? {};
+  const tools = declaredTools(model);
+  const checks = Object.freeze({
+    approvalReference: nonempty(approval.reference),
+    providerReference: nonempty(approval.providerReference),
+    dataResidency: nonempty(model?.region) && nonempty(approval.regionReference),
+    retention: nonempty(retention.contractReference) && Number.isSafeInteger(retention.maxContentDays) &&
+      retention.maxContentDays >= 0 && (retention.maxContentDays !== 0 || nonempty(retention.operationalReference)),
+    toolCapabilities: tools.length > 0,
+  });
+  const gaps = Object.freeze(Object.entries(checks).filter(([, ok]) => !ok).map(([field]) => field));
+  const state = modelApprovalState(model, now);
+  return Object.freeze({ state, approved: state === 'APPROVED', complete: gaps.length === 0, gaps, tools });
 }
 
 export function tenantModels(tenantId, registry = APPROVED_MODELS) {

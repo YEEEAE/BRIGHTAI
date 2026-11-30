@@ -11,16 +11,37 @@ const approvedProviders = Object.freeze([]);
 // not an approved provider SLA; it must be reviewed before any adapter is enabled.
 export const PROVIDER_TIMEOUT_MS = 15000;
 const isDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
+const text = value => typeof value === 'string' && value.trim().length > 0;
+
+// Every field mirrors an owner-supplied evidence reference. A model name or an
+// API key alone is not enrollment. `toolCapabilities` must name the reviewed
+// tools; no provider metadata can extend it.
+export function providerEnrollment(provider) {
+  const retention = provider?.retention;
+  const caps = provider?.toolCapabilities;
+  const checks = Object.freeze({
+    approvalReference: text(provider?.approvalReference),
+    approvalWindow: isDate(provider?.approvedUntil) && Date.parse(provider.approvedUntil) > Date.now(),
+    providerReference: text(provider?.providerReference),
+    model: text(provider?.model),
+    region: text(provider?.region),
+    dataResidency: text(provider?.dataResidency),
+    retention: text(retention?.contractReference) && Number.isSafeInteger(retention?.maxContentDays) &&
+      retention.maxContentDays >= 0,
+    toolCapabilities: Array.isArray(caps?.tools) && caps.tools.length > 0 &&
+      caps.tools.every(name => typeof name === 'string' && name.length > 0) && text(caps?.reference),
+    noTraining: provider?.noTraining === true,
+    external: provider?.external === true,
+    adapter: typeof provider?.generate === 'function',
+  });
+  const gaps = Object.freeze(Object.entries(checks).filter(([, ok]) => !ok).map(([field]) => field));
+  return Object.freeze({ complete: gaps.length === 0, gaps });
+}
+
 function valid(provider, tenantId) {
-  return Array.isArray(provider.tenantIds) && provider.tenantIds.includes(tenantId)
-    && typeof provider.approvalReference === 'string' && provider.approvalReference.length > 0
-    && isDate(provider.approvedUntil) && Date.parse(provider.approvedUntil) > Date.now()
-    && typeof provider.model === 'string' && provider.model.length > 0
-    && typeof provider.region === 'string' && provider.region.length > 0
-    && provider.noTraining === true
-    && provider.external === true
-    && provider.localSandbox !== true
-    && typeof provider.generate === 'function';
+  return Array.isArray(provider?.tenantIds) && provider.tenantIds.includes(tenantId)
+    && providerEnrollment(provider).complete
+    && provider.localSandbox !== true;
 }
 export function approvedProvider(tenantId) {
   return approvedProviders.find(provider => valid(provider, tenantId)) ?? null;

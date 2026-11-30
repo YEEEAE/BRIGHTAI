@@ -23,3 +23,17 @@ export function resolveProviderSecret(apiKeyEnv) {
   if (!key?.trim() || /[\r\n]/.test(key)) throw new Error('PROVIDER_SECRET_UNAVAILABLE');
   return key;
 }
+
+// Sanitized credential status for readiness and operator tooling. It never
+// returns, hashes or truncates the secret value; only which single server-side
+// name is in use and whether the environment is ambiguous.
+export function providerCredentialStatus() {
+  const canonical = process.env.GROQ_API_KEY?.trim();
+  const alias = process.env.AIGAS_SC_GROQ_API_KEY?.trim();
+  return Object.freeze({
+    configured: Boolean(canonical || alias),
+    source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
+    conflict: Boolean(canonical && alias && canonical !== alias),
+    publicLeak: Object.keys(process.env).some(name => name.startsWith('PUBLIC_GROQ')),
+  });
+}

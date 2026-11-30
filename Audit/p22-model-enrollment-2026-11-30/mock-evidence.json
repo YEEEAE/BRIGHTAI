@@ -1,0 +1,18 @@
+{
+  "mode": "MOCK",
+  "live": false,
+  "warning": "Local stub only. Not provider evidence and not a live PASS.",
+  "model": "synthetic-model",
+  "tool": "policy-check",
+  "latencyMs": 21.058,
+  "tokens": {
+    "input": 1900,
+    "output": 100,
+    "total": 2000
+  },
+  "costUsd": 0.00021,
+  "providerCalls": 1,
+  "ledger": {
+    "active": 0
+  }
+}

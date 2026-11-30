@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { complete, completeWithTools } from '../secure-chat/adapter.mjs';
+import { enrolledTools } from '../secure-chat/models.mjs';
 import { manifestFor, referenceTenant, toolFor } from './contracts.mjs';
 
 const agentKey = 'secure-chat-agent';
@@ -23,7 +24,7 @@ export function createSecureChatAgent({ runtime, request = completeWithTools, te
     signal.throwIfAborted();
     // A reviewed tool capability must be enrolled explicitly. Standalone text
     // remains on its existing policy and quota path.
-    if (!model.approval?.secureChatToolEvidence?.trim()) {
+    if (!enrolledTools(model).includes(toolName)) {
       onProviderAttempt();
       return textRequest(model, messages, signal);
     }

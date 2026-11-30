@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 BLOCKED حيًا P22: سجلا النموذج/المزود فارغان بلا مرجع موافقة مالك؛ probe `qwen/qwen3.8-27b` والاعتماد أعاد 401 → UNVERIFIED؛ لا inference (ميزانية 0)؛ enrollment وأدوات/مالية محليًا فقط.
 - 2026-11-30 PARTIAL P21 outbox/تعافٍ: `0055` lease+provider attempts+usage (غير مطبق على بيئة)؛ dispatcher بlease وrecover يحوّل عدم يقين المزوّد بلا نداء ثانٍ، retry آمن فقط، resume يعيد فحص policy/quota/fingerprint، وإعادة الخطوة/الأداة لا تنفّذ مجددًا؛ unit 39/39 وagent suite 56/56 وbuild PASS؛ sink حقيقي/worker مجدول وstaging NOT VERIFIED. `Audit/p21-outbox-recovery-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL ذاكرة الوكلاء (P20): 0054 يضيف ACL على tenant/user/agent/run/session وrole binding وconsent/TTL/versioning وreceipts حذف؛ `agents/memory.mjs` يفصل السياق القصير عن الدائم وينقّح قبل التخزين ويبطل cache عند الحذف/تبديل الدور ويرفض الأسرار/hidden reasoning؛ unit 13/13 وDB PG18.6 1/1 وagent regression 61/61 وbuild PASS؛ staging/production وموفر embeddings حي NOT VERIFIED. `Audit/p20-agent-memory-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB PG18.6 1/1 وconversion E2E PASS وbuild 67 صفحة؛ staging/production وقناة الإنتاج NOT VERIFIED. `Audit/commercial-entitlements-pov-2026-11-30/REPORT.md`.
@@ -33,6 +34,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — P22 enrollment وعقود الأدوات والمالية
+- **تم:** enrollment يشترط approval/provider/residency/retention/toolCapabilities؛ توحيد `GROQ_API_KEY` وسطح حالة بلا قيمة؛ probe مجاني وعقود لكل وكيل.
+- **التحقق:** PASS محلي — 95/95 (14 جديدة) وbuild 67 صفحة؛ الحي 401 → UNVERIFIED؛ لا inference (ميزانية 0).
+- **الحالة:** BLOCKED حيًا / PARTIAL مصدريًا؛ SC-02/FW-02 FAIL_VERIFIED وSC-05/FW-03 NOT VERIFIED.
+- **ملفات:** `src/server/secure-chat/models.mjs`, `src/server/firewall/provider.mjs`, `tests/agent-contract-matrix.test.mjs`.
+- **مفتوح:** اعتماد مالك وcredential صالح وسجل ميزانية مشترك ثم إثبات حي لكل وكيل. `Audit/p22-model-enrollment-2026-11-30/REPORT.md`.
+
 ## [2026-11-30] — Outbox/تعافٍ وتدفق الوكلاء (P21)
 - **تم:** event registry versioned + event_id UUID حتمي؛ lease/dispatch/recover؛ retry للآمن فقط وعدم إعادة حدث المزوّد؛ محاولات مزوّد idempotent مع reconcile بلا نداء؛ resume recheck policy/quota/fingerprint؛ replay الخطوة/الأداة بلا أثر، ومنع tool بعد cancel/revoke.
 - **التحقق:** PASS محلي — 39/39 جديدة و56/56 agent و574/3 قديمة (GA4×2/secure-chat-db) و16 SKIP؛ build 67 صفحة.
