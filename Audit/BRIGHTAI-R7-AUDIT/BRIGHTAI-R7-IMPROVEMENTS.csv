@@ -1,0 +1,7 @@
+﻿task_id,priority,area,title,benefit,dependency,measurement,status
+IM-01,P1,Architecture,Publish canonical environment/ownership map,"Removes ambiguity across static site, Node, Neon branches and provider.",Owner confirmation,"Every service maps to environment, SHA, data region, owner and boundary.",RECOMMENDED
+IM-02,P1,API,Generate API contract coverage from one registry,"Avoids mismatch between route files, OpenAPI and clients.",FX-06,Automated coverage for every operation and auth/error shape.,RECOMMENDED
+IM-03,P1,Agent governance,Standard per-agent execution evidence envelope,"Makes policy decision, tools, provider call, approval and ledger trace auditable.",FX-02;FX-12,Correlation-bound receipts across allowed/denied paths.,RECOMMENDED
+IM-04,P1,Testing,"Separate mock, synthetic, integration and live evidence classes",Prevents local fixture success being marketed as live agent readiness.,FX-08,Report per-environment results and failure categories.,RECOMMENDED
+IM-05,P2,SEO/Analytics,Maintain explicit URL and event denominator registries,"Separates page presence, crawlability, indexing, and analytics receipt.",FX-07;FX-11,Versioned counts and attributable observations.,RECOMMENDED
+IM-06,P2,UX,Add release-safe visual/interaction baselines,Reduces regression risk in RTL public and governance experiences.,FX-10,Approved reference and stable region thresholds; accessibility manual coverage.,RECOMMENDED

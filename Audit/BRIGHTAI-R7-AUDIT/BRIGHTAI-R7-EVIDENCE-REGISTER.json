@@ -1,0 +1,139 @@
+{
+  "audit": "BRIGHT AI / AIGAS R7",
+  "as_of": "2026-11-30T12:50:00+03:00",
+  "status_vocabulary": [
+    "PASS_VERIFIED",
+    "FAIL_VERIFIED",
+    "NOT_VERIFIED",
+    "BLOCKED",
+    "N/A"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "title": "Git and package baseline",
+      "environment": "SOURCE",
+      "status": "PASS_VERIFIED",
+      "detail": "main at cc75f568d4b27cd8d7c85e76e79fb69301f3fac6; package 2.0.0; declared Node 22.23.5.",
+      "source": "Git local + public GitHub; package.json",
+      "limitations": "Git fsmonitor emitted a non-fatal IPC warning; no local changed paths observed."
+    },
+    {
+      "evidence_id": "E-002",
+      "title": "Render release and live health/readiness",
+      "environment": "LIVE",
+      "status": "FAIL_VERIFIED",
+      "detail": "Static site deployment matches cc75f568; separate Node service runs 5387cdf; direct origin health/readiness ready, but site-domain healthz/readyz return 404.",
+      "source": "Render MCP metadata; read-only HTTP probes; EXTERNAL-SOURCES.md",
+      "limitations": "Health is point-in-time and not functional product acceptance."
+    },
+    {
+      "evidence_id": "E-003",
+      "title": "Cloudflare zone and Worker routes",
+      "environment": "LIVE",
+      "status": "PASS_VERIFIED",
+      "detail": "brightai.live active; apex/www proxied to Render; brightai-ga4-edge routes observed.",
+      "source": "Cloudflare read-only API; EXTERNAL-SOURCES.md",
+      "limitations": "DNS/Worker configuration does not prove GA4 event ingestion."
+    },
+    {
+      "evidence_id": "E-004",
+      "title": "Isolated build and public messaging",
+      "environment": "LOCAL/LIVE",
+      "status": "PASS_VERIFIED",
+      "detail": "Isolated build generated 67 public pages; public pages distinguish synthetic demo from live operations and say trial/pricing/SLA are not approved/enabled.",
+      "source": "isolated Astro build; live public pages; EXTERNAL-SOURCES.md",
+      "limitations": "Build success is not runtime, UAT, accessibility, or production certification."
+    },
+    {
+      "evidence_id": "E-005",
+      "title": "OpenAPI and source inventory",
+      "environment": "SOURCE/LOCAL",
+      "status": "PASS_VERIFIED",
+      "detail": "Generated OpenAPI has 90 operations across 71 paths; 49 source route files, 55 migrations, 84 test files, 23 .env.example variable names.",
+      "source": "isolated dist/client/docs/openapi.json; read-only inventory",
+      "limitations": "Inventory counts do not prove handler binding or operation behavior."
+    },
+    {
+      "evidence_id": "E-006",
+      "title": "Selected isolated automated suite",
+      "environment": "LOCAL",
+      "status": "PASS_VERIFIED",
+      "detail": "90/90 selected assertions pass; zero failures, cancellations, or skips.",
+      "source": "Node test runner in /tmp/BRIGHTAI-R7-ISOLATED",
+      "limitations": "Focused suite only; not full suite, browser E2E, DB suite, load or supported Node 22 runtime."
+    },
+    {
+      "evidence_id": "E-007",
+      "title": "Selected source review and product controls",
+      "environment": "SOURCE",
+      "status": "PARTIAL",
+      "detail": "Reviewed bounded source areas for the six products; provider registry empty, Risk Engine method draft/unapproved, and Human Gate action cannot execute Firewall without configured provider.",
+      "source": "read-only source review and frozen Phase A notes",
+      "limitations": "Not an exhaustive file-by-file security or architecture review."
+    },
+    {
+      "evidence_id": "E-008",
+      "title": "Neon catalog/environment mapping",
+      "environment": "STAGING/LIVE",
+      "status": "BLOCKED",
+      "detail": "qc-staging branch is archived; other ready Neon project has QC schema and no confirmed AIGAS environment mapping; no customer rows were read.",
+      "source": "Neon MCP metadata/catalog only; EXTERNAL-SOURCES.md",
+      "limitations": "No AIGAS schema, runtime role, grants, or migration parity verified."
+    },
+    {
+      "evidence_id": "E-009",
+      "title": "Robots, sitemap, and current page inventory",
+      "environment": "LIVE/LOCAL",
+      "status": "PARTIAL",
+      "detail": "robots.txt and sitemap-index/sitemap-0 are served; sitemap-0 observation contained 61 URLs; isolated build emitted 67 pages.",
+      "source": "read-only Firecrawl; isolated build; EXTERNAL-SOURCES.md",
+      "limitations": "Sitemap membership is not indexing; no complete live HTTP crawl of all discovered URLs."
+    },
+    {
+      "evidence_id": "E-010",
+      "title": "Trial availability and commercial terms",
+      "environment": "LIVE",
+      "status": "FAIL_VERIFIED",
+      "detail": "Direct Node origin trial availability is false; public pricing says no approved price, license, SLA and no enabled trial.",
+      "source": "read-only HTTP + live pricing/product pages",
+      "limitations": "No attempt to submit forms or initiate paid/commercial action."
+    },
+    {
+      "evidence_id": "E-011",
+      "title": "MagicPath interactive comparison",
+      "environment": "LOCAL/LIVE",
+      "status": "BLOCKED",
+      "detail": "MagicPath MCP quota at 50/50; public reference URL returned a wrapper rather than usable interactive screens.",
+      "source": "MagicPath MCP and Firecrawl; EXTERNAL-SOURCES.md",
+      "limitations": "Historical R6.3 comparison is not treated as current R7 re-test."
+    },
+    {
+      "evidence_id": "E-012",
+      "title": "Search Console / SEO external metrics",
+      "environment": "LIVE",
+      "status": "BLOCKED",
+      "detail": "Ahrefs GSC history returned Insufficient plan; no current Search Console indexing/performance evidence.",
+      "source": "Ahrefs MCP",
+      "limitations": "Ahrefs Domain Rating 0.0 is not Google rank, traffic, or indexing."
+    },
+    {
+      "evidence_id": "E-013",
+      "title": "Regulatory and compliance evidence",
+      "environment": "SOURCE/LIVE",
+      "status": "NOT_VERIFIED",
+      "detail": "Official reference links recorded for PDPL, SDAIA, NCA ECC-2:2024, ISO/IEC 42001, and NIST AI RMF.",
+      "source": "EXTERNAL-SOURCES.md links to official bodies",
+      "limitations": "No organizational control evidence, legal applicability determination, or certification review."
+    },
+    {
+      "evidence_id": "E-014",
+      "title": "Ollama/local inference reachability",
+      "environment": "LOCAL",
+      "status": "BLOCKED",
+      "detail": "Local Ollama CLI/API probes were blocked by execution environment permissions or connection refusal.",
+      "source": "read-only local probes; EXTERNAL-SOURCES.md",
+      "limitations": "Cannot infer that Ollama is absent or broken; no inference run in R7."
+    }
+  ]
+}

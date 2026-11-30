@@ -1,0 +1,197 @@
+{
+  "id": "R7-PHASE-A-FROZEN-2026-11-30",
+  "frozen_at": "2026-11-30T12:50:00+03:00",
+  "independent_phase": "Phase A — Independent Audit",
+  "repository": {
+    "path": "/Users/yzydalshmry/Desktop/BRIGHTAI",
+    "branch": "main",
+    "head": "cc75f568d4b27cd8d7c85e76e79fb69301f3fac6",
+    "worktree": "git status showed ## main...origin/main and no changed paths; fsmonitor produced a non-fatal error during ls-files"
+  },
+  "version": {
+    "package": "2.0.0",
+    "required_node": "22.23.5",
+    "observed_local_node": "v24.20.0",
+    "astro": "7.4.13",
+    "astro_node_adapter": "11.1.14"
+  },
+  "source_inventory": {
+    "tracked_files_reported": 6082,
+    "api_source_route_files": 49,
+    "compiled_openapi_paths": 71,
+    "compiled_openapi_operations": 90,
+    "local_migrations": 55,
+    "test_files": 84,
+    "environment_variable_names_in_example": 23,
+    "source_files_under_src": 371,
+    "public_build_pages": 67
+  },
+  "weights": [
+    {
+      "domain": "Backend & API",
+      "weight_percent": 10
+    },
+    {
+      "domain": "Kernel & Governance Gateway",
+      "weight_percent": 10
+    },
+    {
+      "domain": "Neon & Database",
+      "weight_percent": 9
+    },
+    {
+      "domain": "Security & Privacy",
+      "weight_percent": 10
+    },
+    {
+      "domain": "Registry & Policy Packs",
+      "weight_percent": 6
+    },
+    {
+      "domain": "Firewall",
+      "weight_percent": 6
+    },
+    {
+      "domain": "Human Gate",
+      "weight_percent": 5
+    },
+    {
+      "domain": "Risk Engine",
+      "weight_percent": 7
+    },
+    {
+      "domain": "Ledger",
+      "weight_percent": 6
+    },
+    {
+      "domain": "Secure Chat & AI Provider",
+      "weight_percent": 7
+    },
+    {
+      "domain": "UI/UX & MagicPath",
+      "weight_percent": 7
+    },
+    {
+      "domain": "Public Trial & Commercial",
+      "weight_percent": 5
+    },
+    {
+      "domain": "Infrastructure",
+      "weight_percent": 5
+    },
+    {
+      "domain": "Quality & Performance",
+      "weight_percent": 4
+    },
+    {
+      "domain": "SEO & Analytics",
+      "weight_percent": 3
+    }
+  ],
+  "requirement_count": 45,
+  "requirements_status_counts": {
+    "PASS_VERIFIED": 23,
+    "FAIL_VERIFIED": 8,
+    "NOT_VERIFIED": 9,
+    "BLOCKED": 5,
+    "N/A": 0
+  },
+  "metrics": {
+    "verified_completion_percent": 51.333331,
+    "evidence_coverage_percent": 67.999998,
+    "verified_failure_percent": 16.666667,
+    "remaining_gap_percent": 48.666669,
+    "blocked_weight_percent": 10.000001,
+    "not_verified_weight_percent": 22.000001,
+    "n_a_weight_percent": 0.0,
+    "formula": "PASS / all in-scope weight; coverage=(PASS+FAIL)/all in-scope weight; failure=FAIL/all; gap=100-PASS. Weighted values only describe this 45-probe checklist."
+  },
+  "environment_snapshots": {
+    "SOURCE": {
+      "status": "PARTIAL",
+      "facts": [
+        "GitHub public HEAD and local HEAD match cc75f568d4b27cd8d7c85e76e79fb69301f3fac6",
+        "package version 2.0.0",
+        "package engine Node 22.23.5",
+        "55 migration files",
+        "selected source units reviewed"
+      ]
+    },
+    "LOCAL": {
+      "status": "PARTIAL",
+      "facts": [
+        "isolated build generated 67 pages under observed Node v24.20.0",
+        "selected focused suite 90/90 PASS",
+        "full E2E/browser/performance not run",
+        "three SEO tests blocked by listen EPERM"
+      ]
+    },
+    "STAGING": {
+      "status": "BLOCKED",
+      "facts": [
+        "visible qc-staging branch is archived",
+        "no AIGAS schema/environment mapping established"
+      ]
+    },
+    "LIVE": {
+      "status": "PARTIAL",
+      "facts": [
+        "static site deployed at current SHA",
+        "direct Node health/readiness ready at older SHA 5387cdf6282cc3775f73ade30c82f199967d9409",
+        "portal DISABLED and trial unavailable",
+        "Cloudflare domain records and Worker routes read"
+      ]
+    }
+  },
+  "release_decisions": [
+    {
+      "scope": "Local Development",
+      "decision": "GO_WITH_CONDITIONS",
+      "reason": "Build and 90 focused tests pass in isolated copy, but runtime is Node 24.20.0 rather than package contract 22.23.5; DB/browser/full-suite validation incomplete."
+    },
+    {
+      "scope": "Public Synthetic Demo",
+      "decision": "GO_WITH_CONDITIONS",
+      "reason": "Live content expressly identifies synthetic/local-only behavior; keep claims and data boundaries unchanged and do not imply live AI."
+    },
+    {
+      "scope": "Public Live AI Demo",
+      "decision": "NO_GO",
+      "reason": "Approved model/provider not available in inspected source state; backend deployment is on an older SHA; no live inference evidence."
+    },
+    {
+      "scope": "Enterprise Trial",
+      "decision": "NO_GO",
+      "reason": "Direct trial-availability returns available=false; no confirmed target AIGAS database/service parity."
+    },
+    {
+      "scope": "Enterprise Production",
+      "decision": "NO_GO",
+      "reason": "Critical release SHA parity, database identity/RLS, provider, and operational acceptance are unverified or failed."
+    },
+    {
+      "scope": "Commercial Launch",
+      "decision": "NO_GO",
+      "reason": "Live pricing page states prices/license/SLA are not approved and trial is not active; operational support/SLA evidence is absent."
+    }
+  ],
+  "phase_a_inputs_sha256": {
+    "/Users/yzydalshmry/Desktop/BRIGHTAI/package.json": "a4a8aefec417f55a35dc870aa6c95e73141a72657e67ed377d444548a3ffcaa5",
+    "/Users/yzydalshmry/Desktop/BRIGHTAI/render.yaml": "d990dadbefa7945289690699d07847ef1f816fe4fe397a870a73105a78ab41f9",
+    "/Users/yzydalshmry/Desktop/BRIGHTAI/.env.example": "d898797beab98997dc19c9b0650716d11bb6b1e2b95e294f32d3c7e68c7a49f9",
+    "/Users/yzydalshmry/Desktop/BRIGHTAI-R7-AUDIT/EXTERNAL-SOURCES.md": "b0a7bce7ce22a982524ffeb1b1c898fe87253d277e9919fe2733eb45d9fd79f0",
+    "/tmp/BRIGHTAI-R7-ISOLATED/dist/client/docs/openapi.json": "b386ea799bffbb1df95b7fc5fe3185f8b699da93bb58615097c0a6c387964919",
+    "/Users/yzydalshmry/Desktop/BRIGHTAI-R7-AUDIT/BRIGHTAI-R7-REQUIREMENTS.csv": "747fea6ebddcd9edad4e168c6ec6dbcee5a6bfb5fc7f3946cc55a3d9fd604470",
+    "/Users/yzydalshmry/Desktop/BRIGHTAI-R7-AUDIT/BRIGHTAI-R7-SCORECARD.json": "12677bcfdf7dccc28b1e5b08553a292ab23ee10bbd56f9defaf433baa404259c"
+  },
+  "scoring_lock": "Statuses and weights are frozen in BRIGHTAI-R7-REQUIREMENTS.csv and BRIGHTAI-R7-SCORECARD.json. Do not rewrite these using historical conclusions.",
+  "phase_b_started": false,
+  "phase_b_history_files": [
+    "Audit/R51/BRIGHTAI-R51-UNIFIED-DIRECT-LAUNCH-AUDIT.md",
+    "R5.1 original 83 criteria",
+    "34 execution tasks",
+    "R6.1",
+    "R6.2",
+    "R6.3"
+  ]
+}

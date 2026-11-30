@@ -1,0 +1,5 @@
+﻿scope,pages_or_events,environment,loader_or_route_observed,event_received,consent_and_privacy,status,evidence,notes
+Cloudflare Worker route,apex/www routes to brightai-ga4-edge,LIVE,PASS_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,E-003,Route presence is not an event receipt.
+Current page-level loader coverage,67 pages generated in isolated build; no R7 per-page receipt crawl,LOCAL/LIVE,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,E-004;E-003,R6.3 coverage register is historical and not copied as current verification.
+Analytics property / Saudi traffic,No R7 property report retrieved,LIVE,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,BLOCKED,E-012,No test events sent to production.
+GSC Search Console,No current indexing data,LIVE,N/A,N/A,N/A,BLOCKED,E-012,Insufficient plan.
