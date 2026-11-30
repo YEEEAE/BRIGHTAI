@@ -51,8 +51,10 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
     const decision = await evaluatePolicy(tx, identity, tenantId, {
       productSlug: manifest.product, operation: 'agent.tool.' + message.action, resource_type: resourceType,
     });
-    if (!decision || decision.decision !== 'ALLOW' || decision.obligations?.some(item => item !== 'WARN')) {
-      return { allowed: false, reason: decision?.reason ?? 'POLICY_UNAVAILABLE', obligations: decision?.obligations ?? [] };
+    const obligations = Array.isArray(decision?.obligations) ? decision.obligations : [];
+    if (!decision || decision.decision !== 'ALLOW' || !Array.isArray(decision.obligations)
+      || obligations.length !== 0 || decision.warnings?.length || decision.warning_held === true) {
+      return { allowed: false, reason: decision?.reason ?? 'POLICY_UNAVAILABLE', obligations };
     }
     return { allowed: true, reason: 'POLICY_ALLOW', obligations: decision.obligations ?? [] };
   };

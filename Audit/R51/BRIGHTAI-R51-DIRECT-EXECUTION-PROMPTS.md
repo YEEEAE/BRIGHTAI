@@ -8,29 +8,6 @@
 
 ---
 
-## P27 — خصوصية البيانات والامتثال وسياسات الاحتفاظ والحذف
-
-**التبعيات:** P20 P26. **معايير الإغلاق:** SE-04 SE-05 RG-03 LD-03. **الموانع المرتبطة:** F05 F12.
-
-**الملفات المستهدفة:**
-- `src/server/governance/reference-catalog.mjs`
-- `src/server/governance/internal-pack.mjs`
-- `src/server/kernel/policies.mjs`
-- `src/server/secure-chat/service.mjs`
-- `src/server/ledger/service.mjs`
-- `src/pages/privacy.astro`
-- `src/pages/trust.astro`
-- `src/pages/compliance.astro`
-- `src/pages/terms.astro`
-- `migrations/ (عند الحاجة)`
-
-**أوامر العمل:**
-
-نفّذ سجل data inventory وretention/legal hold/export/delete lifecycle حسب سياسة المالك المعتمدة، بما يشمل memory/agent payloads/telemetry/backups. اربط PDPL/SDAIA/ISO 42001/NIST بالضوابط ومراجع الإصدارات دون نسخ نصوص محمية أو ادعاء شهادة. أثبت data residency لكل خدمة ومزود وsubprocessor؛ Ohio بيئة اصطناعية فقط، لا بيانات عميل بلا اعتماد. أضف مسار طلب حذف/تصدير مأذون مع evidence؛ احفظ سلامة Ledger عبر سياسة فصل المحتوى عن metadata لا حذف أدلة محمية اعتباطًا. تحديث trust/legal text من أدلة تشغيل معتمدة.
-
-**معيار التسليم:**
-
-اختبار export/delete/retention/hold مع بيانات اصطناعية، توثيق إقامة/عدم تدريب/معالجة/احتفاظ مع موافقة، لا ادعاء امتثال غير مدعوم؛ مانع تجاري إن تعذر الاعتماد.
 
 ---
 
