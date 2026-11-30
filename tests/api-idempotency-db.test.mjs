@@ -7,11 +7,16 @@ import { installSchema, localDatabaseUrl } from './helpers/database.mjs';
 const url = localDatabaseUrl('API_IDEMPOTENCY_TEST_DATABASE_URL');
 test('workspace creation replay is atomic, payload-bound and isolated by actor', { skip: !url }, async () => {
   const pool = new pg.Pool({ connectionString: url });
+  let app;
   try {
     await installSchema(pool);
-    process.env.DATABASE_URL = url;
+    const runtimeUrl = new URL(url);
+    runtimeUrl.username = 'aigas_app_login';
+    process.env.DATABASE_URL = runtimeUrl.href;
     process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
     process.env.AIGAS_REQUIRE_RLS = 'true';
+    const { database } = await import('../src/server/kernel/db.mjs');
+    app = database();
     const { createWorkspace } = await import('../src/server/kernel/service.mjs');
     const actor = { userId: randomUUID() };
     const other = { userId: randomUUID() };
@@ -52,6 +57,7 @@ test('workspace creation replay is atomic, payload-bound and isolated by actor',
       client.release();
     }
   } finally {
+    if (app) await app.end();
     await pool.end();
   }
 });

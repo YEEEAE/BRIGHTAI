@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
-import { grantProduct,installSchema,localDatabaseUrl } from './helpers/database.mjs';
+import { applyFixtureMigrations,grantProduct,installSchema,localDatabaseUrl } from './helpers/database.mjs';
 import { bootstrapExploration,closeExploration,exportExploration } from '../src/server/kernel/operator-exploration.mjs';
 const url=localDatabaseUrl('EXPLORATION_TEST_DATABASE_URL');
 test('operator bootstrap and bounded exploration across five products', {skip:!url},async()=>{
@@ -42,7 +42,9 @@ test('operator bootstrap and bounded exploration across five products', {skip:!u
 
 
   assert.equal((await pool.query('SELECT count(*)::int n FROM aigas_release_readiness')).rows[0].n,0);
-  const runtime=new URL(url);runtime.username='aigas_runtime';process.env.DATABASE_URL=runtime.href;process.env.AIGAS_REQUIRE_RLS='true';
+  await applyFixtureMigrations(pool, {after:'0040',through:'0047'});
+  const runtime=new URL(url);runtime.username='aigas_app_login';process.env.DATABASE_URL=runtime.href;process.env.AIGAS_REQUIRE_RLS='true';
+  process.env.AIGAS_DB_RUNTIME_ROLE='aigas_runtime';
   const {database,transaction}=await import('../src/server/kernel/db.mjs');app=database();
   const {dashboard}=await import('../src/server/kernel/service.mjs');
   const {requireProductAccess}=await import('../src/server/kernel/access.mjs');

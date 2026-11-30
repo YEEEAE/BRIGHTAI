@@ -51,8 +51,10 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   const token = await new SignJWT({ role: 'authenticated' }).setProtectedHeader({ alg: 'EdDSA', kid: 'fixture' })
     .setSubject(user).setIssuer(issuer).setAudience(issuer).setIssuedAt().setExpirationTime('5m').sign(privateKey);
   const jwk = { ...await exportJWK(publicKey), kid: 'fixture', alg: 'EdDSA' };
+  const runtimeUrl = new URL(connectionString);
+  runtimeUrl.username = 'aigas_app_login';
   Object.assign(process.env, {
-    DATABASE_URL: connectionString, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+    DATABASE_URL: runtimeUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
     NEON_AUTH_BASE_URL: issuer, NEON_AUTH_JWKS_URL: issuer + '/jwks',
     GROQ_MODEL: model.providerModel, AIGAS_SC_GROQ_API_KEY: 'synthetic-provider-key',
     AIGAS_GROQ_BUDGET_FILE: budget, AIGAS_GROQ_DAILY_BUDGET_USD: '1', AIGAS_GROQ_MONTHLY_BUDGET_USD: '1',

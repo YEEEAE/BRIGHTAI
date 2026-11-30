@@ -36,8 +36,9 @@ test('AU02/AU05/AU06/AU07 runtime: identity-scoped memberships, member races and
       [b, ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat'], ['FOUNDATION', 'FOUNDATION', 'ENABLED', 'FOUNDATION', 'FOUNDATION']]);
     await grantProduct(pool, a, 'firewall');
 
-    const runtimeUrl = new URL(url); runtimeUrl.username = 'aigas_runtime';
+    const runtimeUrl = new URL(url); runtimeUrl.username = 'aigas_app_login';
     process.env.DATABASE_URL = runtimeUrl.href;
+    process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
     process.env.AIGAS_REQUIRE_RLS = 'true';
     delete process.env.NEON_AUTH_BASE_URL; delete process.env.NEON_AUTH_URL;
     delete process.env.NEON_AUTH_JWKS_URL; delete process.env.NEON_JWKS_URL;

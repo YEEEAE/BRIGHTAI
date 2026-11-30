@@ -3,7 +3,7 @@ import { localDatabaseUrl, installSchema, grantProduct, runtime } from './helper
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import { randomUUID } from 'node:crypto';
+import { generateKeyPairSync, randomUUID } from 'node:crypto';
 import { createRiskEngineService } from '../src/server/risk-engine/service.mjs';
 import { createHandler } from '../src/server/risk-engine/http.mjs';
 import { createHumanGateService } from '../src/server/human-gate/service.mjs';
@@ -11,8 +11,13 @@ import { createRiskAssist } from '../src/server/risk-engine/assist.mjs';
 const url=localDatabaseUrl('RISK_ENGINE_TEST_DATABASE_URL');
 test('Risk Engine DB: persistence, version history, tenant/role rejection, races and atomic audit',{skip:!url},async()=>{
  const pool=new pg.Pool({connectionString:url,max:5});
+ const savedKey=process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY;
+ const savedKeyId=process.env.AIGAS_LEDGER_SIGNING_KEY_ID;
  try{
   await installSchema(pool);
+  const {privateKey}=generateKeyPairSync('ed25519');
+  process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY=privateKey.export({type:'pkcs8',format:'pem'});
+  process.env.AIGAS_LEDGER_SIGNING_KEY_ID='risk-review-fixture';
     const owner={userId:randomUUID()},admin={userId:randomUUID()},member={userId:randomUUID()},outsider={userId:randomUUID()},tenant=randomUUID(),other=randomUUID();
   for(const user of [owner,admin,member,outsider])await pool.query('INSERT INTO neon_auth."user"(id) VALUES($1)',[user.userId]);
   await pool.query("INSERT INTO aigas_tenants(id,name) VALUES($1,'Synthetic A'),($2,'Synthetic B')",[tenant,other]);
@@ -147,5 +152,11 @@ test('Risk Engine DB: persistence, version history, tenant/role rejection, races
   assert.equal((await send(owner,'update',{...a,asset_version:4},id)).status,503);assert.equal((await send(owner,'history',{},id)).data.asset.version,4);
   assert.equal((await send(owner,'create',a)).status,503);assert.equal((await send(owner)).data.assets.length,1);
   await pool.query('UPDATE neon_auth."user" SET banned=true WHERE id=$1',[owner.userId]);assert.equal((await send(owner)).status,401);
- }finally{await pool.end();}
+ }finally{
+  if (savedKey === undefined) delete process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY;
+  else process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY=savedKey;
+  if (savedKeyId === undefined) delete process.env.AIGAS_LEDGER_SIGNING_KEY_ID;
+  else process.env.AIGAS_LEDGER_SIGNING_KEY_ID=savedKeyId;
+  await pool.end();
+ }
 });

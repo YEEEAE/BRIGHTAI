@@ -42,12 +42,18 @@ test('Kernel DB: real product state, tenant-scoped totals, activity and member r
       await assert.rejects(contender.query("UPDATE aigas_product_grants SET revoked_at=now() WHERE tenant_id=$1",[a]),{code:'55P03'});
       await contender.query('ROLLBACK'); await locked.query('ROLLBACK');
       assert.equal((await pool.query('SELECT role FROM aigas_memberships WHERE tenant_id=$1 AND user_id=$2',[a,owner])).rows[0].role,'OWNER');
-      await locked.query('BEGIN'); await locked.query('SET LOCAL ROLE authenticated');
+      await locked.query('BEGIN');
+      // Provision the managed Auth stand-in inside the rolled-back check.
+      await locked.query(`DO $$ BEGIN
+        IF to_regrole('authenticated') IS NULL THEN CREATE ROLE authenticated NOLOGIN; END IF;
+      END $$`);
+      await locked.query('SET LOCAL ROLE authenticated');
       await assert.rejects(locked.query('SELECT * FROM public.aigas_lock_member($1,$2)',[a,owner]),{code:'42501'});
       await locked.query('ROLLBACK');
     } finally { await locked.query('ROLLBACK'); await contender.query('ROLLBACK'); locked.release(); contender.release(); }
-    const runtimeUrl=new URL(url);runtimeUrl.username='aigas_runtime';
+    const runtimeUrl=new URL(url);runtimeUrl.username='aigas_app_login';
     process.env.DATABASE_URL = runtimeUrl.href;
+    process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
     process.env.AIGAS_REQUIRE_RLS='true';
     delete process.env.NEON_AUTH_BASE_URL; delete process.env.NEON_AUTH_URL;
     delete process.env.NEON_AUTH_JWKS_URL; delete process.env.NEON_JWKS_URL;

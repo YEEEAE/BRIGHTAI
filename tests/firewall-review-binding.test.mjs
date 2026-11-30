@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, generateKeyPairSync, randomBytes, randomUUID } from 'node:crypto';
 import { enforceDecision } from '../src/server/firewall/guard.mjs';
 import { reviewBindingVersion } from '../src/server/firewall/escalation.mjs';
 import { reviewGrantCommitment } from '../src/server/firewall/binding.mjs';
@@ -71,8 +71,14 @@ import { createHandler as firewallHandler } from '../src/server/firewall/http.mj
 const reviewDb=localDatabaseUrl('FIREWALL_REVIEW_TEST_DATABASE_URL');
 test('atomic metadata review is visible, independent, revocable and rolls back with decision',{skip:!reviewDb},async()=>{
  const pool=new pg.Pool({connectionString:reviewDb});
+ const reviewKey=process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY;
+ const signingKey=process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY;
+ const signingKeyId=process.env.AIGAS_LEDGER_SIGNING_KEY_ID;
  try {
   await installSchema(pool);
+  const {privateKey}=generateKeyPairSync('ed25519');
+  process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY=privateKey.export({type:'pkcs8',format:'pem'});
+  process.env.AIGAS_LEDGER_SIGNING_KEY_ID='firewall-review-fixture';
   const tenant=randomUUID(),owner={userId:randomUUID()},reviewer={userId:randomUUID()},ruleId=randomUUID();
   for(const user of [owner,reviewer]) await pool.query('INSERT INTO neon_auth."user"(id) VALUES($1)',[user.userId]);
   await pool.query("INSERT INTO aigas_tenants(id,name) VALUES($1,'Synthetic Firewall')",[tenant]);
@@ -92,13 +98,12 @@ test('atomic metadata review is visible, independent, revocable and rolls back w
   await pool.query("INSERT INTO aigas_policy_versions(tenant_id,policy_id,version,status,effect,checksum,change_reason,created_by,approved_by,published_at) VALUES($1,$2,1,'PUBLISHED','ALLOW',$3,'Synthetic local fixture',$4,$5,now())",[tenant,policyId,checksum,owner.userId,reviewer.userId]);
   await grantProduct(pool,tenant,'ledger');
   const guarded=(requestId,text='Synthetic escalation fixture')=>firewall(post('/app/api/firewall/guarded-executions/',`workspace=${tenant}`,{text,synthetic:true,request_id:requestId}),'enforce');
-  const reviewKey=process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY;
   delete process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY;
   const noKey=await guarded(randomUUID());
   assert.equal(noKey.status,503);
   assert.equal((await noKey.json()).code,'REVIEW_BINDING_NOT_CONFIGURED');
   assert.equal((await pool.query('SELECT count(*)::int AS n FROM aigas_hg_requests')).rows[0].n,0);
-  process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY=reviewKey;
+  process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY=randomBytes(32).toString('hex');
   const submittedId=randomUUID();
   const submissions=await Promise.all([guarded(submittedId),guarded(submittedId.toUpperCase())]);
   assert.deepEqual(submissions.map(response=>response.status).sort(),[202,409]);
@@ -250,5 +255,13 @@ test('atomic metadata review is visible, independent, revocable and rolls back w
   assert.deepEqual(blockedData.policy.obligations,['REQUEST_APPROVAL']);
   assert.equal(blockedData.external_action_executed,false);
   assert.equal((await pool.query('SELECT 1 FROM aigas_hg_requests WHERE subject_ref=$1',[blockedData.decision.id])).rowCount,0);
- } finally {await pool.end();}
+ } finally {
+  if (reviewKey === undefined) delete process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY;
+  else process.env.AIGAS_FIREWALL_REVIEW_BINDING_KEY=reviewKey;
+  if (signingKey === undefined) delete process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY;
+  else process.env.AIGAS_LEDGER_SIGNING_PRIVATE_KEY=signingKey;
+  if (signingKeyId === undefined) delete process.env.AIGAS_LEDGER_SIGNING_KEY_ID;
+  else process.env.AIGAS_LEDGER_SIGNING_KEY_ID=signingKeyId;
+  await pool.end();
+ }
 });

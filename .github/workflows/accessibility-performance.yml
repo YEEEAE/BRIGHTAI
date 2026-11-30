@@ -15,10 +15,25 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - id: runtime
+        name: Read the runtime contract
+        run: |
+          node -p '"node=" + require("./package.json").engines.node' >> "$GITHUB_OUTPUT"
+          node -p '"npm=" + require("./package.json").engines.npm' >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.x
+          node-version: ${{ steps.runtime.outputs.node }}
           cache: npm
+      - name: Provision and verify the pinned runtime
+        env:
+          EXPECTED_NODE: ${{ steps.runtime.outputs.node }}
+          EXPECTED_NPM: ${{ steps.runtime.outputs.npm }}
+        run: |
+          test "$(node --version)" = "v$EXPECTED_NODE"
+          if [ "$(npm --version)" != "$EXPECTED_NPM" ]; then
+            npm install --global "npm@$EXPECTED_NPM"
+          fi
+          test "$(npm --version)" = "$EXPECTED_NPM"
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chrome

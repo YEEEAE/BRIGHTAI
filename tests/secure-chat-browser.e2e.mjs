@@ -25,7 +25,9 @@ try {
   const response = await page.goto(base + '/app/secure-chat/');
   assert.equal(response.status(), 200);
   const headers = await response.allHeaders();
-  assert.match(headers['content-security-policy'], /script-src 'self'; connect-src 'self'/);
+  const directives = headers['content-security-policy'].split(';').map(value => value.trim());
+  assert.deepEqual(directives.filter(value => value.startsWith('script-src ')), ["script-src 'self'"]);
+  assert.deepEqual(directives.filter(value => value.startsWith('connect-src ')), ["connect-src 'self'"]);
   assert.match(headers['cache-control'], /no-store/);
   assert.equal(await page.locator('[data-monitoring-gate], script[src="/measurement.mjs"]').count(), 0);
   assert.equal(await page.evaluate(() => typeof window.gtag), 'undefined');

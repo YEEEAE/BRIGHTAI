@@ -29,9 +29,18 @@ export async function installSchema(db, { through = '9999' } = {}) {
     CREATE TABLE neon_auth.organization (id uuid PRIMARY KEY, name text);
     CREATE TABLE neon_auth.invitation (id uuid PRIMARY KEY, email text, status text, "expiresAt" timestamptz, "organizationId" uuid, "inviterId" uuid, role text);
     CREATE TABLE neon_auth.member (id uuid PRIMARY KEY, "organizationId" uuid, "userId" uuid, role text);`);
+  await applyFixtureMigrations(db, { through });
+}
+
+export async function applyFixtureMigrations(db, { after = '0000', through = '9999' } = {}) {
   const directory = new URL('../../migrations/', import.meta.url);
   // Current 0002/0003 replace legacy upgrades 0011–0013; 0025 supersedes 0019; order 0018 before 0025 is mandatory.
-  for (const file of (await readdir(directory)).filter(f => f.endsWith('.sql') && f.slice(0,4) <= through && !['0011','0012','0013','0019'].includes(f.slice(0,4))).sort()) {
+  const files = (await readdir(directory)).filter(file => {
+    const version = file.slice(0, 4);
+    return file.endsWith('.sql') && version > after && version <= through &&
+      !['0011', '0012', '0013', '0019'].includes(version);
+  });
+  for (const file of files.sort()) {
     await db.query(await readFile(new URL(file, directory), 'utf8'));
   }
 }
