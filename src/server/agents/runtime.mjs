@@ -13,6 +13,7 @@ import { audit } from '../kernel/service.mjs';
 import { recordKernelAuditEvidence } from '../ledger/writer.mjs';
 import { createAgentStore } from './repository.mjs';
 import { createToolExecutor } from './tool-executor.mjs';
+import { createMemoryService, MEMORY_ROLES, MEMORY_SCOPES, MEMORY_SOURCES, MEMORY_LIMITS } from './memory.mjs';
 import {
   LIMITS, RUN_STATUSES, STEP_KINDS, buildHandoff, handoffAllowed, manifestFor,
   agentVersion, policyVersion, shortReference, reference, outboxEvent, isUuid, canTransition,
@@ -44,6 +45,43 @@ const approveSchema = z.strictObject({
 });
 const cancelSchema = z.strictObject({
   reason: z.string().regex(reasonPattern), correlationId: z.uuidv4(), idempotencyKey: z.string().regex(keyPattern),
+});
+const memoryKeyPattern = /^[A-Za-z0-9_.:-]{1,128}$/;
+const memoryTarget = {
+  agentKey: z.string().regex(/^[a-z][a-z0-9-]{1,63}$/),
+  scope: z.enum(MEMORY_SCOPES),
+  memoryKey: z.string().regex(memoryKeyPattern),
+  runId: z.uuid().nullish(),
+  sessionId: z.uuid().nullish(),
+};
+const memoryWriteSchema = z.strictObject({
+  ...memoryTarget,
+  value: z.string().min(1).max(4000),
+  source: z.enum(MEMORY_SOURCES),
+  consent: z.boolean(),
+  ttlMs: z.number().int().min(MEMORY_LIMITS.minTtlMs).max(MEMORY_LIMITS.maxTtlMs).optional(),
+  aclRoles: z.array(z.enum(MEMORY_ROLES)).min(1).max(3).optional(),
+  embedding: z.boolean().optional(),
+  correlationId: z.uuidv4(),
+});
+const memoryReadSchema = z.strictObject({ ...memoryTarget });
+const memorySearchSchema = z.strictObject({
+  agentKey: z.string().regex(/^[a-z][a-z0-9-]{1,63}$/),
+  scope: z.enum(MEMORY_SCOPES).nullish(),
+  runId: z.uuid().nullish(),
+  sessionId: z.uuid().nullish(),
+  query: z.string().max(200).optional(),
+  limit: z.number().int().min(1).max(MEMORY_LIMITS.maxSearchResults).optional(),
+});
+const memoryDeleteSchema = z.strictObject({
+  ...memoryTarget, reason: z.string().min(1).max(200).optional(), correlationId: z.uuidv4(),
+});
+const memoryExpireSchema = z.strictObject({
+  agentKey: z.string().regex(/^[a-z][a-z0-9-]{1,63}$/), correlationId: z.uuidv4(),
+});
+const memoryExportSchema = z.strictObject({
+  agentKey: z.string().regex(/^[a-z][a-z0-9-]{1,63}$/), scope: z.enum(MEMORY_SCOPES).nullish(),
+  runId: z.uuid().nullish(), sessionId: z.uuid().nullish(), correlationId: z.uuidv4(),
 });
 
 const parse = (schema, body) => {
@@ -83,8 +121,10 @@ export function createAgentRuntime({
   dispatch = null,
   now = () => new Date(),
   randomId = () => randomUUID(),
+  memoryEmbedding = null,
 } = {}) {
   const executor = createToolExecutor({ tools, evaluatePolicy, now });
+  const memoryService = createMemoryService({ authorize, now, embedding: memoryEmbedding });
   const controllers = new Map();
   const abort = runId => controllers.get(runId)?.abort();
 
@@ -96,6 +136,18 @@ export function createAgentRuntime({
       correlationId, causationId, payloadRef: reference(tenantId, 'run', runId), idempotencyKey: 'outbox:' + idempotencyKey });
     if (!event) throw new KernelError(400, 'INVALID_OUTBOX_EVENT', 'مرجع حدث غير صالح.');
     await tx.appendOutbox(event);
+    return evidence;
+  };
+
+  // Memory evidence is metadata-only. It never contains the value, digest or
+  // owner. Ledger correlation is carried by run/causation references; memory is
+  // not dispatched through the run outbox (its aggregate is not a run).
+  const memoryEvidence = async (tx, identity, tenantId, input, { action, idempotencyKey, correlationId, runId = null }) => {
+    const evidence = await appendEvidence(tx, identity, tenantId, {
+      action, correlationId, policyVersion: policyVersion(input.agentKey), idempotencyKey,
+      runId, agentVersion: agentVersion(input.agentKey),
+    });
+    if (evidence?.recorded !== true) throw new KernelError(503, 'MANDATORY_EVIDENCE_UNAVAILABLE', 'تعذر تسجيل دليل Ledger؛ لم تكتمل العملية.');
     return evidence;
   };
 
@@ -346,6 +398,74 @@ export function createAgentRuntime({
           await tx.updateOutbox(tenantId, event.event_id, { status, attempts, nextAttemptAt: new Date(now().getTime() + 1000 * attempts) });
         }
         return { dispatched, failed, dead, remaining: failed };
+      });
+    },
+    // P20 — persistent memory API. Short-term context is deliberately absent
+    // here: it lives only in the caller process and is never persisted.
+    async remember(identity, tenantId, body) {
+      const input = parse(memoryWriteSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(async tx => {
+        tx.agentKey = input.agentKey;
+        const written = await memoryService.write(tx, identity, tenantId, input);
+        await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.written',
+          eventType: 'agent.memory.written', aggregateId: written.memory_id,
+          idempotencyKey: 'memory:write:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
+        return written;
+      });
+    },
+    async recall(identity, tenantId, body) {
+      const input = parse(memoryReadSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(tx => memoryService.read(tx, identity, tenantId, input));
+    },
+    async searchMemory(identity, tenantId, body) {
+      const input = parse(memorySearchSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(tx => memoryService.search(tx, identity, tenantId, input));
+    },
+    async exportMemory(identity, tenantId, body) {
+      const input = parse(memoryExportSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(async tx => {
+        const exported = await memoryService.exportAll(tx, identity, tenantId, input);
+        await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.exported',
+          eventType: 'agent.memory.exported', idempotencyKey: 'memory:export:' + input.correlationId, correlationId: input.correlationId });
+        return exported;
+      });
+    },
+    async forget(identity, tenantId, body) {
+      const input = parse(memoryDeleteSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(async tx => {
+        tx.agentKey = input.agentKey;
+        const removed = await memoryService.remove(tx, identity, tenantId, input);
+        await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.deleted',
+          eventType: 'agent.memory.deleted', aggregateId: removed.deletion_id,
+          idempotencyKey: 'memory:delete:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
+        return { ...removed, verified: (await memoryService.verifyDeletion(tx, identity, tenantId, { deletionId: removed.deletion_id })).verified };
+      });
+    },
+    async revokeMemory(identity, tenantId, body) {
+      const input = parse(memoryDeleteSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(async tx => {
+        tx.agentKey = input.agentKey;
+        const revoked = await memoryService.revoke(tx, identity, tenantId, input);
+        await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.revoked',
+          eventType: 'agent.memory.revoked', idempotencyKey: 'memory:revoke:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
+        return revoked;
+      });
+    },
+    async expireMemory(identity, tenantId, body) {
+      const input = parse(memoryExpireSchema, body);
+      if (!isUuid(identity?.userId) || !isUuid(tenantId)) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مؤسسة موثّق.');
+      return store.transact(async tx => {
+        tx.agentKey = input.agentKey;
+        const expired = await memoryService.expire(tx, identity, tenantId, input);
+        await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.expired',
+          eventType: 'agent.memory.expired', idempotencyKey: 'memory:expire:' + input.correlationId, correlationId: input.correlationId });
+        return expired;
       });
     },
   };

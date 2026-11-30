@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { LIMITS, manifestFor, toolFor, reference, isUuid, policyVersion } from './contracts.mjs';
+import { sanitizeToolResult } from './memory.mjs';
 
 const namePattern = /^[a-z][a-z0-9_-]{1,63}$/;
 const valuePattern = /^[a-z][a-z0-9:.-]{0,79}$/;
@@ -95,16 +96,17 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
         return toolResultSchema.parse({ tool: call.tool, status: 'FAILED', outcome: 'UNAVAILABLE', summary: 'نتيجة الأداة غير مطابقة للعقد.',
           result_ref: null, policy_version: policyVersion(agentKey), reason: 'INVALID_TOOL_RESULT' });
       }
-      boundedJson(raw.data ?? null, LIMITS.maxResultBytes);
+      const sanitized = sanitizeToolResult(raw.summary, raw.data);
+      boundedJson(sanitized.data ?? null, LIMITS.maxResultBytes);
       const post = await check(tx, identity, tenantId, manifest, call, call.resource + ':result');
       const status = !post.allowed ? 'DENIED' : raw.outcome === 'DENY' ? 'FAILED' : 'EXECUTED';
       const resultRef = status === 'EXECUTED' && isUuid(toolId) ? reference(tenantId, 'tool', toolId) : null;
       return toolResultSchema.parse({
         tool: call.tool, status, outcome: !post.allowed ? 'DENY' : raw.outcome,
-        // Secure Chat treats tool output as untrusted data. Do not expose or
-        // feed arbitrary handler text back into a conversation or model.
+        // Tool output is untrusted data. Instruction-shaped or hidden-reasoning
+        // text is replaced with a fixed summary and never fed back verbatim.
         summary: agentKey === 'secure-chat-agent' ? (status === 'EXECUTED' ? 'اكتمل فحص الأداة.' : 'لم تُعتمد نتيجة الأداة.')
-          : String(raw.summary ?? '').slice(0, LIMITS.maxSummaryChars) || 'نتيجة أداة محدودة',
+          : sanitized.summary.slice(0, LIMITS.maxSummaryChars) || 'نتيجة أداة محدودة',
         result_ref: resultRef, policy_version: policyVersion(agentKey),
         reason: !post.allowed ? 'POLICY_BLOCKED_AFTER' : raw.outcome === 'ALLOW' ? 'TOOL_EXECUTED' : 'TOOL_DENIED',
       });

@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL ذاكرة الوكلاء (P20): 0054 يضيف ACL على tenant/user/agent/run/session وrole binding وconsent/TTL/versioning وreceipts حذف؛ `agents/memory.mjs` يفصل السياق القصير عن الدائم وينقّح قبل التخزين ويبطل cache عند الحذف/تبديل الدور ويرفض الأسرار/hidden reasoning؛ unit 13/13 وDB PG18.6 1/1 وagent regression 61/61 وbuild PASS؛ staging/production وموفر embeddings حي NOT VERIFIED. `Audit/p20-agent-memory-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB PG18.6 1/1 وconversion E2E PASS وbuild 67 صفحة؛ staging/production وقناة الإنتاج NOT VERIFIED. `Audit/commercial-entitlements-pov-2026-11-30/REPORT.md`.
 - 2026-11-29 PARTIAL P11 أساس التجربة/المصادقة: auth E2E محلي كامل (JWT EdDSA/JWKS، Origin/CSRF، دعوة، trial 48h/expiry) + trial DB (حصص/إلغاء/انتهاء/one-per-identity/operator) PASS على PG18.6 + HTTP E2E مصادق لدورة kernel/operator والحصص والانتهاء وفصل self-service PASS؛ MFA مرفوض صراحة وSSO بلا IdP حي؛ البيئة المستهدفة NOT VERIFIED. `Audit/p11-trial-http-2026-11-30/REPORT.md`, `Audit/p11-trial-commercial-auth-2026-11-29/REPORT.md`.
 - 2026-11-26 PARTIAL Firewall agent: API وحلقة metadata-only مع Kernel/Groq؛ مراجعة HG تربط الحمولة والمنحة وتعيد فحص المنحة؛ مفتاح الربط وتوحيد اسمَي مفتاح Groq محليًا PASS بلا اتصال خارجي؛ سجلا الاعتماد والميزانية غير مهيأة والبيئة المستهدفة NOT VERIFIED؛ تجربة فقط غير مدعومة في الربط؛ `Audit/firewall-agent-foundation-2026-11-26.md`, `Audit/firewall-groq-registry-pending-2026-11-26.md`.
@@ -31,6 +32,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — ذاكرة الوكلاء وعزل السياق (P20)
+- **تم:** 0054 يوسّع `aigas_tenant_memory` بـACL وrole/consent/TTL/version/digest/embedding provenance و`aigas_memory_deletions` غير القابلة للتعديل و`aigas_memory_expire` manager-only؛ خدمة ذاكرة تفصل السياق القصير، تنقّح قبل persistence، تبطل cache عند الكتابة/الحذف/تغيير الدور، وتُعقّم tool results ضد poisoning.
+- **التحقق:** PASS محلي — unit 13/13 (مؤسستان، cache، revocation، expiry، embedding) وDB PG18.6 1/1 (RLS/فصل/receipt/purge) وagent regression 61/61 وbuild 67 صفحة؛ الحزمة الكاملة 558 PASS/3 FAIL قديمة (ga4/secure-chat-db) و16 SKIP.
+- **الحالة:** PARTIAL؛ DB-05/KE-03/SE-05 محليًا فقط، والبيئة المستهدفة وموفر embeddings NOT VERIFIED.
+- **ملفات:** `migrations/0054_aigas_agent_memory_acl.sql`, `src/server/agents/memory.mjs`, `tests/agent-memory-db.test.mjs`.
+- **مفتوح:** تطبيق 0054 على staging/production، ربط embeddings بمزود معتمد فعلي، وواجهة تصدير/حذف معتمدة.
 ## [2026-11-30] — استحقاقات المنتجات والقناة التجارية وPoV
 - **تم:** 0053 لتراخيص مستقلة لكل منتج دون صف/رسم Kernel، ودمجها في access/administration مع منع تجاوز السياسة؛ قناة inquiry لا تعمل إلا TEST_INBOX مع idempotency/rate limit/إيصال؛ أسعار NOT_APPROVED صريحة ورحلة PoV بمخرجات وتنبيه انتهاء وحذف PENDING.
 - **التحقق:** PASS محلي — unit 230/230، DB PG18.6 1/1 مع RLS والعزل، conversion E2E بإيصال loopback، build 67 صفحة.

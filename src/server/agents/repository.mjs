@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { transaction } from '../kernel/db.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { checkIdempotencyKey } from '../api/idempotency.mjs';
+import { reference } from './contracts.mjs';
 
 const asIso = value => value instanceof Date ? value.toISOString() : value;
 const live = row => row && new Date(row.expires_at).getTime() > Date.now() ? row : null;
@@ -122,6 +123,104 @@ function pgStore(db) {
         WHERE tenant_id=$1 AND event_id=$2 RETURNING *`,
         [tenantId, eventId, patch.status, patch.attempts, asIso(patch.nextAttemptAt ?? new Date())]);
     },
+
+    // P20 memory. The adapter stores only the already-sanitized value and its
+    // digest. Tenant, user, agent, scope and role predicates are repeated here
+    // even though RLS also enforces them.
+    async appendMemory(input) {
+      const id = input.id ?? randomUUID();
+      const previous = await one(`SELECT id FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND user_id IS NOT DISTINCT FROM $2::uuid AND agent_key=$3 AND scope=$4 AND memory_key=$5
+          AND superseded_by IS NULL AND deleted_at IS NULL AND revoked_at IS NULL
+        ORDER BY version DESC LIMIT 1 FOR UPDATE`,
+        [input.tenantId, input.userId ?? null, input.agentKey, input.scope, input.memoryKey]);
+      const row = await one(`INSERT INTO public.aigas_tenant_memory
+        (id,tenant_id,user_id,agent_key,scope,memory_key,value_ref,source_ref,version,consent,revoked_at,expires_at,created_at,
+         session_id,run_id,source,value_text,content_digest,actor_role,acl_roles,created_by,embedding_ref,embedding_provider,trust,consent_at)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,NULL,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24) RETURNING *`,
+        [id, input.tenantId, input.userId ?? null, input.agentKey, input.scope, input.memoryKey,
+          reference(input.tenantId, 'memory', id), input.sourceRef ?? null, input.version, input.consent === true,
+          asIso(input.expiresAt), asIso(input.createdAt ?? new Date()), input.sessionId ?? null, input.runId ?? null,
+          input.source, input.valueText, input.contentDigest, input.actorRole ?? null, input.aclRoles ?? ['OWNER','ADMIN','MEMBER'],
+          input.createdBy ?? null, input.embeddingRef ?? null, input.embeddingProvider ?? null,
+          input.trust ?? 'TRUSTED', asIso(input.consentAt ?? new Date())]);
+      return row ? { ...row, previous_id: previous?.id ?? null } : null;
+    },
+    latestMemoryVersion(tenantId, { userId = null, agentKey, scope, memoryKey }) {
+      return one(`SELECT COALESCE(max(version),0)::int AS version FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND user_id IS NOT DISTINCT FROM $2::uuid AND agent_key=$3 AND scope=$4 AND memory_key=$5`,
+        [tenantId, userId, agentKey, scope, memoryKey]).then(row => row?.version ?? 0);
+    },
+    supersedeMemory(tenantId, previousId, nextId) {
+      return db.query(`UPDATE public.aigas_tenant_memory SET superseded_by=$3
+        WHERE tenant_id=$1 AND id=$2 AND superseded_by IS NULL`, [tenantId, previousId, nextId]);
+    },
+    getMemory(tenantId, { userId = null, agentKey, scope, memoryKey, runId = null, sessionId = null }) {
+      return one(`SELECT * FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND agent_key=$2 AND scope=$3 AND memory_key=$4
+          AND ($5::uuid IS NULL OR user_id=$5 OR (scope='TENANT' AND user_id IS NULL))
+          AND ($6::uuid IS NULL OR run_id=$6) AND ($7::uuid IS NULL OR session_id=$7)
+          AND superseded_by IS NULL AND deleted_at IS NULL AND revoked_at IS NULL AND expires_at>now()
+        ORDER BY version DESC LIMIT 1`,
+        [tenantId, agentKey, scope, memoryKey, userId, runId, sessionId]);
+    },
+    listMemory(tenantId, { userId = null, agentKey, scope = null, runId = null, sessionId = null, limit = 50 }) {
+      return db.query(`SELECT * FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND agent_key=$2 AND ($3::text IS NULL OR scope=$3)
+          AND ($4::uuid IS NULL OR user_id=$4 OR (scope='TENANT' AND user_id IS NULL))
+          AND ($5::uuid IS NULL OR run_id=$5) AND ($6::uuid IS NULL OR session_id=$6)
+          AND superseded_by IS NULL AND deleted_at IS NULL AND revoked_at IS NULL AND expires_at>now()
+        ORDER BY created_at DESC LIMIT $7`, [tenantId, agentKey, scope, userId, runId, sessionId, Math.min(Math.max(limit,1),200)])
+        .then(result => result.rows);
+    },
+    searchMemory(tenantId, { userId = null, agentKey, scope = null, runId = null, sessionId = null, text = '', limit = 20 }) {
+      const like = `%${text.replace(/[\\%_]/g, match => '\\' + match)}%`;
+      return db.query(`SELECT * FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND agent_key=$2 AND ($3::text IS NULL OR scope=$3)
+          AND ($4::uuid IS NULL OR user_id=$4 OR (scope='TENANT' AND user_id IS NULL))
+          AND ($5::uuid IS NULL OR run_id=$5) AND ($6::uuid IS NULL OR session_id=$6)
+          AND (memory_key ILIKE $7 OR value_text ILIKE $7)
+          AND superseded_by IS NULL AND deleted_at IS NULL AND revoked_at IS NULL AND expires_at>now()
+        ORDER BY created_at DESC LIMIT $8`, [tenantId, agentKey, scope, userId, runId, sessionId, like, Math.min(Math.max(limit,1),50)])
+        .then(result => result.rows);
+    },
+    listMemoryVersions(tenantId, { userId = null, agentKey, scope, memoryKey, runId = null, sessionId = null }) {
+      return db.query(`SELECT * FROM public.aigas_tenant_memory
+        WHERE tenant_id=$1 AND agent_key=$2 AND scope=$3 AND memory_key=$4
+          AND ($5::uuid IS NULL OR user_id=$5 OR (scope='TENANT' AND user_id IS NULL))
+          AND ($6::uuid IS NULL OR run_id=$6) AND ($7::uuid IS NULL OR session_id=$7)
+        ORDER BY version`, [tenantId, agentKey, scope, memoryKey, userId, runId, sessionId])
+        .then(result => result.rows);
+    },
+    async deleteMemory(tenantId, ids) {
+      if (!Array.isArray(ids) || ids.length === 0) return 0;
+      const result = await db.query('DELETE FROM public.aigas_tenant_memory WHERE tenant_id=$1 AND id = ANY($2::uuid[])', [tenantId, ids]);
+      return result.rowCount ?? 0;
+    },
+    async revokeMemory(tenantId, ids, revokedAt) {
+      if (!Array.isArray(ids) || ids.length === 0) return 0;
+      const result = await db.query(`UPDATE public.aigas_tenant_memory SET revoked_at=$3
+        WHERE tenant_id=$1 AND id = ANY($2::uuid[]) AND revoked_at IS NULL`, [tenantId, ids, asIso(revokedAt)]);
+      return result.rowCount ?? 0;
+    },
+    async expireMemory(tenantId, atIso) {
+      // Expired rows of other users are invisible under row-level security, so
+      // retention uses the reviewed SECURITY DEFINER function (TTL-bounded,
+      // manager-only, tenant-scoped). The argument is validated upstream.
+      void atIso;
+      const row = await one('SELECT public.aigas_memory_expire($1) AS removed', [tenantId]);
+      return row?.removed ?? 0;
+    },
+    appendMemoryDeletion(input) {
+      return one(`INSERT INTO public.aigas_memory_deletions
+        (id,tenant_id,actor_id,agent_key,scope,memory_key,versions_removed,content_digest,receipt,reason,created_at)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
+        [input.id ?? randomUUID(), input.tenantId, input.actorId, input.agentKey, input.scope, input.memoryKey,
+          input.versionsRemoved, input.contentDigest, input.receipt, input.reason ?? null, asIso(input.createdAt ?? new Date())]);
+    },
+    getMemoryDeletion(tenantId, deletionId) {
+      return one('SELECT * FROM public.aigas_memory_deletions WHERE tenant_id=$1 AND id=$2', [tenantId, deletionId]);
+    },
   };
   return tx;
 }
@@ -138,7 +237,7 @@ export function createAgentStore({ transact = transaction } = {}) {
 // the pre-transaction snapshot, so an evidence failure cannot leave a partial
 // run/step/outbox set behind — the same guarantee the SQL transaction provides.
 export function createMemoryStore({ now = () => new Date() } = {}) {
-  const state = { runs: new Map(), steps: new Map(), tools: new Map(), checkpoints: new Map(), outbox: new Map(), memory: new Map() };
+  const state = { runs: new Map(), steps: new Map(), tools: new Map(), checkpoints: new Map(), outbox: new Map(), memory: new Map(), memoryDeletions: new Map() };
   const key = (...parts) => parts.join('|');
   const clone = value => structuredClone(value);
   const stored = (map, k) => live(clone(map.get(k)));
@@ -255,12 +354,113 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
       return put(state.outbox, k, { ...row, status: patch.status, attempts: patch.attempts ?? row.attempts });
     },
     async appendMemory(input) {
-      return put(state.memory, key(input.tenantId, input.agentKey, input.scope, input.memoryKey), { ...input, created_at: now().toISOString() });
+      const id = input.id ?? randomUUID();
+      const logical = row => row && row.tenant_id === input.tenantId
+        && (row.user_id ?? null) === (input.userId ?? null)
+        && row.agent_key === input.agentKey && row.scope === input.scope && row.memory_key === input.memoryKey;
+      const previous = [...state.memory.values()]
+        .filter(row => logical(row) && !row.superseded_by && !row.deleted_at && !row.revoked_at)
+        .sort((a, b) => b.version - a.version)[0] ?? null;
+      const row = { id, tenant_id: input.tenantId, user_id: input.userId ?? null, agent_key: input.agentKey,
+        scope: input.scope, memory_key: input.memoryKey, value_ref: reference(input.tenantId, 'memory', id),
+        source_ref: input.sourceRef ?? null, version: input.version, consent: input.consent === true,
+        revoked_at: null, expires_at: input.expiresAt, created_at: input.createdAt ?? now().toISOString(),
+        session_id: input.sessionId ?? null, run_id: input.runId ?? null, source: input.source,
+        value_text: input.valueText, content_digest: input.contentDigest, actor_role: input.actorRole ?? null,
+        acl_roles: input.aclRoles ?? ['OWNER','ADMIN','MEMBER'], created_by: input.createdBy ?? null,
+        embedding_ref: input.embeddingRef ?? null, embedding_provider: input.embeddingProvider ?? null,
+        trust: input.trust ?? 'TRUSTED', consent_at: input.consentAt ?? null,
+        superseded_by: null, deleted_at: null };
+      state.memory.set(id, clone(row));
+      return { ...clone(row), previous_id: previous?.id ?? null };
     },
-    getMemory(tenantId, agentKey, scope, memoryKey, actorId = null) {
-      const row = stored(state.memory, key(tenantId, agentKey, scope, memoryKey));
-      if (!row || row.revoked === true || (scope === 'USER' && actorId !== null && row.actorId !== actorId)) return null;
-      return row;
+    latestMemoryVersion(tenantId, { userId = null, agentKey, scope, memoryKey }) {
+      const versions = [...state.memory.values()].filter(row => row && row.tenant_id === tenantId
+        && (row.user_id ?? null) === (userId ?? null) && row.agent_key === agentKey
+        && row.scope === scope && row.memory_key === memoryKey).map(row => row.version);
+      return versions.length ? Math.max(...versions) : 0;
+    },
+    supersedeMemory(tenantId, previousId, nextId) {
+      const row = state.memory.get(previousId);
+      if (row && row.tenant_id === tenantId && !row.superseded_by) state.memory.set(previousId, { ...clone(row), superseded_by: nextId });
+      return true;
+    },
+    getMemory(tenantId, { userId = null, agentKey, scope, memoryKey, runId = null, sessionId = null }) {
+      return [...state.memory.values()].filter(row => row && row.tenant_id === tenantId
+        && row.agent_key === agentKey && row.scope === scope && row.memory_key === memoryKey
+        && (userId === null || row.user_id === userId || (scope === 'TENANT' && row.user_id === null))
+        && (runId === null || row.run_id === runId) && (sessionId === null || row.session_id === sessionId)
+        && !row.superseded_by && !row.deleted_at && !row.revoked_at)
+        .filter(row => new Date(row.expires_at).getTime() > now().getTime())
+        .sort((a, b) => b.version - a.version)
+        .map(row => clone(row))[0] ?? null;
+    },
+    listMemory(tenantId, { userId = null, agentKey, scope = null, runId = null, sessionId = null, limit = 50 }) {
+      return [...state.memory.values()].filter(row => row && row.tenant_id === tenantId
+        && row.agent_key === agentKey && (!scope || row.scope === scope)
+        && (runId === null || row.run_id === runId) && (sessionId === null || row.session_id === sessionId)
+        && (userId === null || row.user_id === userId || (row.scope === 'TENANT' && row.user_id === null))
+        && !row.superseded_by && !row.deleted_at && !row.revoked_at
+        && new Date(row.expires_at).getTime() > now().getTime())
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, limit).map(row => clone(row));
+    },
+    searchMemory(tenantId, { userId = null, agentKey, scope = null, runId = null, sessionId = null, text = '', limit = 20 }) {
+      const needle = String(text).toLocaleLowerCase();
+      return [...state.memory.values()].filter(row => row && row.tenant_id === tenantId
+        && row.agent_key === agentKey && (!scope || row.scope === scope)
+        && (runId === null || row.run_id === runId) && (sessionId === null || row.session_id === sessionId)
+        && (userId === null || row.user_id === userId || (row.scope === 'TENANT' && row.user_id === null))
+        && !row.superseded_by && !row.deleted_at && !row.revoked_at
+        && new Date(row.expires_at).getTime() > now().getTime()
+        && (!needle || String(row.memory_key).toLocaleLowerCase().includes(needle) || String(row.value_text).toLocaleLowerCase().includes(needle)))
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, limit).map(row => clone(row));
+    },
+    listMemoryVersions(tenantId, { userId = null, agentKey, scope, memoryKey, runId = null, sessionId = null }) {
+      return [...state.memory.values()].filter(row => row && row.tenant_id === tenantId
+        && row.agent_key === agentKey && row.scope === scope && row.memory_key === memoryKey
+        && (userId === null || row.user_id === userId || (scope === 'TENANT' && row.user_id === null))
+        && (runId === null || row.run_id === runId) && (sessionId === null || row.session_id === sessionId))
+        .sort((a, b) => a.version - b.version).map(row => clone(row));
+    },
+    deleteMemory(tenantId, ids) {
+      let removed = 0;
+      for (const id of ids ?? []) {
+        const row = state.memory.get(id);
+        if (row && row.tenant_id === tenantId) { state.memory.delete(id); removed += 1; }
+      }
+      return removed;
+    },
+    revokeMemory(tenantId, ids, revokedAt) {
+      let revoked = 0;
+      for (const id of ids ?? []) {
+        const row = state.memory.get(id);
+        if (row && row.tenant_id === tenantId && !row.revoked_at) {
+          state.memory.set(id, { ...clone(row), revoked_at: revokedAt });
+          revoked += 1;
+        }
+      }
+      return revoked;
+    },
+    expireMemory(tenantId, atIso) {
+      const at = new Date(atIso).getTime();
+      let removed = 0;
+      for (const [id, row] of [...state.memory.entries()]) {
+        if (row && row.tenant_id === tenantId && new Date(row.expires_at).getTime() <= at) { state.memory.delete(id); removed += 1; }
+      }
+      return removed;
+    },
+    appendMemoryDeletion(input) {
+      const id = input.id ?? randomUUID();
+      const row = { id, tenant_id: input.tenantId, actor_id: input.actorId, agent_key: input.agentKey,
+        scope: input.scope, memory_key: input.memoryKey, versions_removed: input.versionsRemoved,
+        content_digest: input.contentDigest, receipt: input.receipt, reason: input.reason ?? null,
+        created_at: input.createdAt ?? now().toISOString() };
+      state.memoryDeletions.set(id, clone(row));
+      return clone(row);
+    },
+    getMemoryDeletion(tenantId, deletionId) {
+      const row = state.memoryDeletions.get(deletionId);
+      return row && row.tenant_id === tenantId ? clone(row) : null;
     },
   };
   return {

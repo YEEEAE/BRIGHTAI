@@ -133,6 +133,14 @@ export async function setActorScope(db, userId) {
   )).rows[0] ?? {};
   if (row.tenant_id !== '' || row.user_id !== userId) throw new KernelError(503, 'TENANT_SCOPE_UNAVAILABLE', 'تعذر تأكيد نطاق المؤسسة؛ لم تُنفذ العملية.');
 }
+// Current membership role for the transaction scoped actor. Used by memory ACL so
+// a role change is observed from the database and not only from a cached grant.
+// Returns a role name only, never a membership row.
+export async function currentTenantRole(db, tenantId) {
+  if (!isUuid(tenantId)) throw new KernelError(400, 'INVALID_WORKSPACE', 'حدد مؤسسة صالحة.');
+  const row = (await db.query('SELECT public.aigas_actor_role($1) AS role', [tenantId])).rows[0] ?? {};
+  return typeof row.role === 'string' ? row.role : null;
+}
 // When configured, refuse transactions on roles that bypass RLS.
 export async function requireRlsPosture(db = database()) {
   if (env('AIGAS_REQUIRE_RLS') !== 'true') return;

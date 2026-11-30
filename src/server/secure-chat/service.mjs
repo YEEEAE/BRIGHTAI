@@ -150,7 +150,11 @@ export async function listModels(request) {
     retention: { enabled: false, contentStored: false, message: 'تحتفظ هذه الصفحة بالمسودة مؤقتًا. يحفظ تطبيق BRIGHTAI بيانات الطلب الوصفية ويُخضع معالجة المزود لشروط الاعتماد الخاصة به.' },
     // Explicit capability surface for the client and reviewers. All false values
     // are enforced by the absence of routes and by the request-body whitelist.
-    capabilities: { sharing: false, export: false, fileUpload: false, rag: false, savedTranscripts: false, adminContentAccess: false },
+    capabilities: { sharing: false, export: false, fileUpload: false, rag: false, savedTranscripts: false, adminContentAccess: false, memory: false, memoryExport: false },
+    // Secure Chat is ephemeral. Persistent agent memory is a separate, consent-
+    // gated server capability; this surface must never imply it exists.
+    memory: { status: 'NOT_CONFIGURED', store: false, export: false, shortTerm: 'EPHEMERAL_TAB_ONLY',
+      message: 'لا توجد ذاكرة دائمة للمحادثة؛ المسودة مؤقتة في التبويب ولا تُخزن.' },
     contentVisibility: 'PARTICIPANT_ONLY',
     policy: { version: INPUT_POLICY.version, syntheticOnly: true, firewallLicenceRequired: false, message: 'نصوص اصطناعية فقط. حماية خروج أساسية محدودة تعمل دون رخصة Firewall وتحجب الأسرار وتنقح بعض بيانات الاتصال والهوية؛ لا تضمن كشف جميع البيانات الحساسة.' },
     usage: { cost: 'غير متاح', tokens: null, quotaStatus: quota.code ?? 'APPROVED', limits: quota.policy, configuredMessageCharacters: configuredMessageLimit() },

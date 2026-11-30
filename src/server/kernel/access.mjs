@@ -130,6 +130,20 @@ export async function assertTenantMembership(db, identity, tenantId) {
   return member;
 }
 
+// Role-sensitive operations (agent memory) re-read the live membership and
+// refuse when the current role left the allowed set. The role never comes from
+// a request body, and a downgrade is a deny rather than a silent retry.
+export async function requireMemberRole(db, identity, tenantId, roles) {
+  if (!Array.isArray(roles) || roles.length === 0 || roles.some(role => !['OWNER', 'ADMIN', 'MEMBER'].includes(role))) {
+    throw new KernelError(503, 'ROLE_GUARD_UNAVAILABLE', 'تعذر التحقق من الدور المطلوب؛ لم تُنفذ العملية.');
+  }
+  await setActorScope(db, identity.userId);
+  const member = await assertTenantMembership(db, identity, tenantId);
+  if (!roles.includes(member.role)) throw new KernelError(403, 'MEMORY_ROLE_CHANGED', 'تغيّر دورك؛ لا يمكن تنفيذ العملية.');
+  await setTenantScope(db, tenantId, identity.userId);
+  return member;
+}
+
 // Stable, tenant-bound references used by client-supplied identifiers. The
 // table/column pairs are server-owned literals; no identifier from a request is
 // ever interpolated into SQL. A reference already used by another tenant is a
