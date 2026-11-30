@@ -15,7 +15,8 @@ test('injects one GA4 bootstrap into legacy HTML before the closing head', () =>
   const result = injectGa4(legacy);
   assert.equal(result.changed, true);
   assert.equal(result.reason, 'head');
-  assert.equal((result.html.match(/G-9LMB4PGTWJ/g) ?? []).length, 2);
+  assert.equal((result.html.match(/gtag\('config', 'G-9LMB4PGTWJ'/g) ?? []).length, 1);
+  assert.equal((result.html.match(/gtag\/js\?id=G-9LMB4PGTWJ/g) ?? []).length, 1);
   assert.match(result.html, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"><\/script>/);
   assert.ok(result.html.indexOf('googletagmanager.com') < result.html.indexOf('</head>'));
   const secondPass = injectGa4(result.html);
