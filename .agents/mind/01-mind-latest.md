@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 PARTIAL T13 Risk methodology/agent: `draft-likelihood-impact-v1` يبقى `operational:false`، و`calibrated-likelihood-impact-v2` لا يُفعّل إلا بقرار OWNER مكتمل (هوية/دليل/تعليل/عينة≥20/ثقة 0.9–0.99/مراجعة مستقبلية)؛ thresholds وdata class وresidual documentation (تحتفظ بالمعادلة ولا تخفض بعدد الضوابط) وreview due معلنة؛ `acceptanceEvidence` digest حتمي؛ `methodologyRollbackImpact` يبطل review/acceptance مع `METHODOLOGY_REVIEW_REQUIRED` ورفض قبول المنهج القديم؛ Risk Agent ست أدوات تشمل `search_evidence` metadata-only و`json_advisory` بلا سلطة قبول. التحقق: risk 33 PASS/2 SKIP (DB)، API 228/228، agent 75 PASS/2 SKIP، governance 32 PASS/2 SKIP، build 67 exit 0، diff-check 0؛ اعتماد المالك الفعلي BLOCKED لغياب قراره، ومخزن الأدلة المأذونة وDB/staging NOT VERIFIED. `Audit/t13-risk-engine-methodology-2026-12-01/REPORT.md`.
 - 2026-12-01 PARTIAL T12 Firewall hardening: `firewall-v4` يضيف views مشفّرة (percent/HTML/escape/base64/hex)، تطبيع المحارف غير المرئية والمتشابهة، ومطابقة القواعد الحرفية على العرض المطبّع/المفكوك؛ فحص المخرجات يمنع credential/injection المشفّر ويعيد matcher/version/reason دون النص؛ advisory النموذج metadata-only بعد preflight. corpus v1: TP18/FP1/TN7/FN1 بمقامات 19/8/27 (precision 18/19، recall 18/19، FPR 1/8، FNR 1/19). التحقق: firewall 57 PASS/1 SKIP، agent 75 PASS/2 SKIP، API 228/228، build 67 exit 0، diff-check 0؛ R7-06-03/R7-07-03 ما زالا BLOCKED/FAIL لسجل provider فارغ وبلا تفويض؛ staging/live NOT VERIFIED. `Audit/t12-firewall-hardening-2026-12-01/REPORT.md`.
 - 2026-11-30 PARTIAL T11 ذاكرة الوكلاء وhandoff وoutbox: `handoffAllowed` يرفض أي مفتاح محتوى غير مولَّد (context/messages/prompt)؛ `createMemoryStore.transact` متسلسل بلا lost update؛ `countOutbox` و`backpressure` على backlog bounded؛ `orchestrator` يسجل فشل الخطوة الوسطية ويتابع `independent`؛ مخطط كتابة الذاكرة محدود بـ`MEMORY_LIMITS.maxValueChars`. التحقق: T11 10/10 وagent 70/70 و357 PASS/5 SKIP، PG18.6 memory DB 1/1 وoutbox DB 1/1 (unique+RLS+lease+lineage) وmigration-order 8/8، build 67 exit 0، diff-check 0؛ staging/production NOT VERIFIED. `Audit/t11-agent-memory-outbox-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL T10 Registry وPolicy Packs versioned: `persistent-registry` يفرض capabilities≥1 وlinks requirement/control/finding/evidence≥1 بلا تكرار، ويعيد `authorized`/`denial` مع رفض REVOKED/EXPIRED؛ `policies` يضيف rollback إلى نسخة معتمدة سابقة (OWNER، expectedVersion، يرفض mandatory/stale) ويفصل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ Secure Chat ثابت في product enums. التحقق: T10 جديد 3/3، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (71/118/90) وtarget/staging/UI حي NOT VERIFIED.
@@ -46,6 +47,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — T13 منهج Risk Engine وAgent متعدد الأدوات
+- **تم:** بوابة اعتماد methodology versioned (draft غير تشغيلي حتى قرار OWNER بدليل/عينة/ثقة/مراجعة)، تعريف thresholds/data class/residual/review due، دليل قبول بشري digest، rollback invalidation، وأدوات Agent الست مع `search_evidence` metadata-only و`json_advisory` بلا سلطة.
+- **التحقق:** PASS محلي — risk 33 PASS/2 SKIP، API 228/228، agent 75 PASS/2 SKIP، governance 32 PASS/2 SKIP، build 67 exit 0، `git diff --check` 0؛ DB/staging NOT VERIFIED.
+- **الحالة:** PARTIAL — owner-approved methodology BLOCKED لغياب قرار مالك فعلي؛ مخزن الأدلة المأذونة غير موصول؛ المقام `71/118/90` دون تغيير.
+- **ملفات:** `src/server/risk-engine/{core,service,risk-agent,assist,evaluation,review}.mjs`, `tests/risk-methodology.test.mjs`.
+- **مفتوح:** تزويد قرار OWNER الفعلي وربط مخزن أدلة مؤسسي ثم تطبيق DB/staging.
 ## [2026-12-01] — T12 تقوية Firewall وفحص المدخلات/المخرجات
 - **تم:** `firewall-v4` views مشفّرة وتطبيع محارف غير مرئية/متشابهة ومطابقة حرفية على العرض المطبّع/المفكوك؛ فحص مخرجات يمنع credential/injection المشفّر ويعيد matcher/version/reason دون النص؛ advisory النموذج metadata-only بعد preflight.
 - **التحقق:** PASS محلي — firewall 57 PASS/1 SKIP، agent 75 PASS/2 SKIP، API 228/228، build 67 exit 0، diff-check 0؛ corpus v1 TP18/FP1/TN7/FN1 بمقامات 19/8/27 والتكرار متطابق.

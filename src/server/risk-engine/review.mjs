@@ -4,6 +4,7 @@ import { requireProductAccess } from '../kernel/access.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { dependencyEntry } from '../kernel/contracts.mjs';
 import { recordIntegratedReviewCreation } from '../human-gate/integration.mjs';
+import { METHOD } from './core.mjs';
 
 // The assessment service holds Human Gate's tenant lock before the asset lock.
 export async function requestAssessmentReview(db, identity, tenantId, assessment) {
@@ -22,7 +23,7 @@ export async function requestAssessmentReview(db, identity, tenantId, assessment
     };
     throw error;
   }
-  const payload = { asset_id:assessment.asset_id, asset_version:assessment.asset_version, method_version:assessment.method_version };
+  const payload = { asset_id:assessment.asset_id, asset_version:assessment.asset_version, method_version:assessment.method_version, methodology_state:assessment.methodology_state ?? METHOD.state, methodology_operational:assessment.methodology_operational === true };
   const providerRef = providerFor(riskReviewOperation);
   const payloadDigest = binding({
     tenant_id:tenantId, requester_id:identity.userId, operation_type:riskReviewOperation,

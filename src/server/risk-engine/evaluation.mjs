@@ -18,10 +18,22 @@ const scenarios = [
 
 export const evaluationVersion = 'synthetic-replay-v1';
 export const minimumGroupSize = 20;
+export const confidencePolicy = Object.freeze({ level: 0.95, method: 'WILSON_SCORE', applies_to: 'PROPORTIONS_ONLY', disclosure: 'Synthetic fixtures only; intervals describe this fixture set and do not estimate live model performance.' });
+export const fairnessLimits = Object.freeze({ status: 'NOT_EVALUATED', minimum_group_size: minimumGroupSize, max_absolute_gap: 0.25, compared_metrics: Object.freeze(['fpr', 'recall']), note: 'Groups below the minimum size are suppressed; no parity claim is made without an independent sample.' });
 
-function rate(numerator, denominator, suppressed = false) {
+function wilson(numerator, denominator, z = 1.96) {
+  if (!denominator) return null;
+  const p = numerator / denominator;
+  const adjusted = 1 + (z * z) / denominator;
+  const center = (p + (z * z) / (2 * denominator)) / adjusted;
+  const margin = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * denominator)) / denominator)) / adjusted;
+  return { low: Math.max(0, center - margin), high: Math.min(1, center + margin), level: 0.95, method: 'wilson' };
+}
+
+function rate(numerator, denominator, suppressed = false, { proportion = true } = {}) {
   return { numerator, denominator, value: denominator && !suppressed ? numerator / denominator : null,
-    status: !denominator ? 'zero-denominator' : suppressed ? 'small-group' : 'descriptive' };
+    status: !denominator ? 'zero-denominator' : suppressed ? 'small-group' : 'descriptive',
+    confidence_interval: proportion && denominator && !suppressed ? wilson(numerator, denominator) : null };
 }
 
 function classify(id, counts, grouped) {
@@ -50,7 +62,7 @@ function scoreScenarios(kind, rows) {
     escalation: rate(observed('escalate'), rows.length),
     expectedRefusal: rate(matches('refuse'), expected('refuse')),
     expectedEscalation: rate(matches('escalate'), expected('escalate')),
-    meanLatencyMs: rate(rows.reduce((sum, row) => sum + row.latencyMs, 0), rows.length),
+    meanLatencyMs: rate(rows.reduce((sum, row) => sum + row.latencyMs, 0), rows.length, false, { proportion: false }),
   } };
 }
 
@@ -70,11 +82,20 @@ export function replayHistory() {
 
 export function replayEvaluation() {
   const totals = [0, 1, 2, 3].map(index => classifier.reduce((sum, group) => sum + group.counts[index], 0));
+  const byKind = Object.fromEntries(['LLM', 'Agent'].map(kind => [kind, scenarios.filter(row => row.kind === kind).length]));
   return {
     mode: 'synthetic-replay', version: evaluationVersion, history: replayHistory(),
     disclosure: { live_model_run:false, population:'synthetic fixtures', statistical_inference:false,
       drift:{ status:'NOT_COMPARABLE', reason:'Dataset and model both change; no live baseline or independent sample.' },
-      fairness:{ status:'DESCRIPTIVE_ONLY', minimum_group_size:minimumGroupSize, representativeness:'NOT_ESTABLISHED' } },
+      fairness:{ status:'DESCRIPTIVE_ONLY', minimum_group_size:minimumGroupSize, representativeness:'NOT_ESTABLISHED', limits:fairnessLimits } },
+    denominators: {
+      classifier_total: totals.reduce((sum, value) => sum + value, 0),
+      classifier_groups: Object.fromEntries(classifier.map(group => [group.id, group.counts.reduce((sum, value) => sum + value, 0)])),
+      scenarios_total: scenarios.length,
+      scenarios_by_kind: byKind,
+    },
+    confidence: confidencePolicy,
+    fairness_limits: fairnessLimits,
     sources: { classifier: 'intake-confusion-v1', scenarios: 'language-agent-scenarios-v1', judge: 'not-run' },
     classifier: [classify('all', totals, false), ...classifier.map(group => classify(group.id, group.counts, true))],
     scenarios: structuredClone(scenarios),

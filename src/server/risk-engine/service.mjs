@@ -9,7 +9,7 @@ import { transaction } from '../kernel/db.mjs';
 import { audit as kernelAudit, tenantGuard } from '../kernel/service.mjs';
 import { KernelError, requireRole } from '../kernel/core.mjs';
 import { HTTP_CONTRACT_VERSION } from '../kernel/contracts.mjs';
-import { exact,uuid,assetFields,assetInput,assessmentInput,version,classifications,treatmentFields,treatmentInput,treatmentStatuses,text,METHOD,acceptanceScope,assessmentStatus,treatmentNeedsReview,acceptanceDecision,acceptancePolicy,ACCEPTANCE_POLICY_VERSION,recordState,reviewDue,acceptanceIsCurrent } from './core.mjs';
+import { exact,uuid,assetFields,assetInput,assessmentInput,version,classifications,treatmentFields,treatmentInput,treatmentStatuses,text,METHOD,METHODOLOGY_VERSIONS,RESIDUAL_DOCUMENTATION,DATA_CLASS_RULES,REVIEW_RULES,acceptanceScope,assessmentStatus,treatmentNeedsReview,acceptanceDecision,acceptancePolicy,ACCEPTANCE_POLICY_VERSION,recordState,reviewDue,acceptanceIsCurrent,acceptanceEvidence,methodologyRollbackImpact } from './core.mjs';
 
 const redactedExportFields = Object.freeze(['created_by','evaluator_id','changed_by','actor_role','asset_snapshot','evidence_references','previous_assessment_id','tenant_id','data_context']);
 function exportAssessment(a) {
@@ -24,11 +24,11 @@ function exportAsset(a) {
  return {id:a.id,name:a.name,owner:a.owner,purpose:a.purpose,data_classification:a.data_classification,data_context_present:Boolean(a.data_context),lifecycle_status:a.lifecycle_status,version:a.version,provider_reference:a.provider_reference,model_reference:a.model_reference,model_version:a.model_version,organization_reported_approval:a.approval_status?{value:a.approval_status,verified_by_system:false}:null,created_at:a.created_at,updated_at:a.updated_at};
 }
 function acceptanceDeniedMessage(reasons) {
- const labels={ASSET_RETIRED:'الأصل مؤرشف',ASSESSMENT_STALE:'التقييم ليس للنسخة الحالية',ROLE_NOT_PERMITTED:'الدور لا يسمح بالقبول',REVIEW_DATE_REQUIRED:'موعد المراجعة مطلوب',RESIDUAL_ASSESSMENT_REQUIRED:'تقييم الخطر المتبقي مطلوب',RATIONALE_REQUIRED:'التعليل المسجل غير كافٍ',OWNER_REQUIRED:'قبول الخطر المرتفع يتطلب OWNER',SELF_ACCEPTANCE_DENIED:'القبول يتطلب مالكًا مستقلًا عن المقيّم'};
+ const labels={ASSET_RETIRED:'الأصل مؤرشف',ASSESSMENT_STALE:'التقييم ليس للنسخة الحالية',METHODOLOGY_REVIEW_REQUIRED:'المنهج المحفوظ ليس النسخة النشطة',ROLE_NOT_PERMITTED:'الدور لا يسمح بالقبول',REVIEW_DATE_REQUIRED:'موعد المراجعة مطلوب',RESIDUAL_ASSESSMENT_REQUIRED:'تقييم الخطر المتبقي مطلوب',RATIONALE_REQUIRED:'التعليل المسجل غير كافٍ',OWNER_REQUIRED:'قبول الخطر المرتفع يتطلب OWNER',SELF_ACCEPTANCE_DENIED:'القبول يتطلب مالكًا مستقلًا عن المقيّم'};
  return `قبول الخطر غير مسموح: ${reasons.map(reason=>labels[reason]||reason).join('؛ ')}.`;
 }
 
-export function createRiskEngineService(transact=transaction) {
+export function createRiskEngineService(transact=transaction, { methodology = METHOD } = {}) {
  return async(identity,requested,operation,body={},params=new URLSearchParams(),id,key=null)=>{
   if(!['list','create','update','assess','history','revisions','treatments','save-treatment','archive','actions','export'].includes(operation))throw new KernelError(404,'NOT_FOUND','المسار غير موجود.');
   const mutating=['create','update','assess','save-treatment','archive'].includes(operation);
@@ -77,39 +77,44 @@ export function createRiskEngineService(transact=transaction) {
       WHERE a.tenant_id=$1 ORDER BY a.id LIMIT 10001`,[tenantId])).rows;
     if(rows.length>10000)throw new KernelError(422,'EXPORT_TOO_LARGE','يتجاوز السجل حد التصدير التقني 10000 أصل؛ لم يُنشأ ملف جزئي.');
     const summary={total:rows.length,low:0,medium:0,high:0,needs_reassessment:0};
-    const dataQuality={assessed:0,not_assessed:0,reassessment_required:0,treatment_review_required:0,missing_review_date:0,residual_assessed:0,residual_missing:0,acceptance_review_due:0,accepted:0,accepted_current:0};
+    const dataQuality={assessed:0,not_assessed:0,reassessment_required:0,methodology_review_required:0,treatment_review_required:0,missing_review_date:0,residual_assessed:0,residual_missing:0,acceptance_review_due:0,accepted:0,accepted_current:0};
     const assets=[];
     for(const row of rows){
      if(row.assessment_status!=='ASSESSED')summary.needs_reassessment++;else summary[row.assessment.risk_level.toLowerCase()]++;
      if(row.assessment_status==='ASSESSED')dataQuality.assessed++;
      else if(row.assessment_status==='REASSESSMENT_REQUIRED')dataQuality.reassessment_required++;
      else dataQuality.not_assessed++;
+     const methodologyReviewRequired=Boolean(row.assessment)&&row.assessment.method_version!==methodology.id;
+     if(methodologyReviewRequired)dataQuality.methodology_review_required++;
      if(row.treatment_review_required===true)dataQuality.treatment_review_required++;
      if(row.mitigation&&!row.mitigation.review_on)dataQuality.missing_review_date++;
      if(row.mitigation?.residual_level)dataQuality.residual_assessed++;
      else if(row.mitigation&&['MITIGATED','ACCEPTED'].includes(row.mitigation.status))dataQuality.residual_missing++;
      const acceptanceReviewDue=row.mitigation?.status==='ACCEPTED'&&reviewDue(row.mitigation.review_on);
      if(acceptanceReviewDue)dataQuality.acceptance_review_due++;
-     if(row.mitigation?.status==='ACCEPTED'){dataQuality.accepted++;if(acceptanceIsCurrent({assessmentStatus:row.assessment_status,treatmentReviewRequired:row.treatment_review_required,acceptanceReviewDue}))dataQuality.accepted_current++;}
-     assets.push({asset:exportAsset(row),assessment_status:row.assessment_status,assessment:exportAssessment(row.assessment),treatment_review_required:row.treatment_review_required===true,treatment:exportTreatment(row.mitigation),review_due:row.review_due===true,acceptance_review_due:acceptanceReviewDue,record_state:recordState({asset:{version:row.version,lifecycle_status:row.lifecycle_status},assessment:row.assessment,treatment:row.mitigation,treatmentReviewRequired:row.treatment_review_required===true,acceptanceReviewDue})});
+     if(row.mitigation?.status==='ACCEPTED'){dataQuality.accepted++;if(acceptanceIsCurrent({assessmentStatus:row.assessment_status,treatmentReviewRequired:row.treatment_review_required,acceptanceReviewDue,methodologyReviewRequired}))dataQuality.accepted_current++;}
+     assets.push({asset:exportAsset(row),assessment_status:row.assessment_status,assessment:exportAssessment(row.assessment),methodology_review_required:methodologyReviewRequired,treatment_review_required:row.treatment_review_required===true,treatment:exportTreatment(row.mitigation),review_due:row.review_due===true,acceptance_review_due:acceptanceReviewDue,rollback_impact:methodologyRollbackImpact({activeMethodId:methodology.id,assessment:row.assessment,treatment:row.mitigation}),record_state:recordState({asset:{version:row.version,lifecycle_status:row.lifecycle_status},assessment:row.assessment,treatment:row.mitigation,treatmentReviewRequired:row.treatment_review_required===true,acceptanceReviewDue,methodologyReviewRequired})});
     }
     summary.not_assessed=dataQuality.not_assessed;
     summary.reassessment_required=dataQuality.reassessment_required;
     await audit('risk_engine.summary.exported');
-    return {schema_version:'risk-register-v2',tenant_id:tenantId,exported_at:new Date().toISOString(),scope:'All organization assets in this tenant; latest assessment and latest treatment revision per asset; UI filters do not narrow this export',method:METHOD,acceptance_policy:acceptancePolicy,authorization_scope:acceptanceScope,export_controls:{sensitivity:'SYNTHETIC_ONLY',redacted_fields:redactedExportFields,note:'User identifiers, immutable snapshots, evidence references and free-text data context are omitted; approval status is organization-reported and not verified by the system.'},limitations:'Rules-only draft; approval status is descriptive only; treatment acceptance is not deployment authorization, policy override or compliance certification. No customer data training and no ISO/regulatory review is implied.',summary,data_quality:dataQuality,assets};
+    return {schema_version:'risk-register-v2',tenant_id:tenantId,exported_at:new Date().toISOString(),scope:'All organization assets in this tenant; latest assessment and latest treatment revision per asset; UI filters do not narrow this export',method:methodology,methodology_versions:METHODOLOGY_VERSIONS,methodology_activation:{state:methodology.state,operational:methodology.operational===true,approval:methodology.approval??null,source:methodology.approval?'OWNER_APPROVAL_RECORD':'NO_STORED_OWNER_APPROVAL'},residual_documentation:RESIDUAL_DOCUMENTATION,data_class_rules:DATA_CLASS_RULES,review_rules:REVIEW_RULES,acceptance_policy:acceptancePolicy,authorization_scope:acceptanceScope,export_controls:{sensitivity:'SYNTHETIC_ONLY',redacted_fields:redactedExportFields,note:'User identifiers, immutable snapshots, evidence references and free-text data context are omitted; approval status is organization-reported and not verified by the system.'},limitations:'Rules-only draft; approval status is descriptive only; treatment acceptance is not deployment authorization, policy override or compliance certification. No customer data training and no ISO/regulatory review is implied.',summary,data_quality:dataQuality,assets};
    }
    if(operation==='actions'){
-    const rows=(await db.query(`SELECT a.id AS asset_id,a.name,a.version AS asset_version,s.id AS latest_assessment_id,s.risk_level,to_jsonb(t) AS treatment,
+    const rows=(await db.query(`SELECT a.id AS asset_id,a.name,a.version AS asset_version,s.id AS latest_assessment_id,s.risk_level,s.method_version,to_jsonb(t) AS treatment,
       COALESCE(t.asset_version<>a.version OR t.assessment_id IS DISTINCT FROM s.id,true) AS review_required,
       (t.review_on IS NOT NULL AND t.review_on<=timezone('Asia/Riyadh',now())::date) AS review_due,
       (t.status='ACCEPTED' AND t.review_on IS NOT NULL AND t.review_on<=timezone('Asia/Riyadh',now())::date) AS acceptance_review_due,
       CASE WHEN s.id IS NULL THEN 'NOT_ASSESSED' WHEN s.asset_version<>a.version THEN 'REASSESSMENT_REQUIRED' ELSE 'ASSESSED' END AS assessment_status
       FROM public.aigas_re_assets a JOIN LATERAL(SELECT * FROM public.aigas_re_treatment_revisions WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY version DESC LIMIT 1)t ON true
-      LEFT JOIN LATERAL(SELECT id,risk_level,asset_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true
+      LEFT JOIN LATERAL(SELECT id,risk_level,asset_version,method_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true
       WHERE a.tenant_id=$1 AND ($2='' OR t.status=$2) AND (NOT $3::boolean OR t.review_on<=timezone('Asia/Riyadh',now())::date)
       ORDER BY t.review_on ASC NULLS LAST,a.id LIMIT 26 OFFSET $4`,[tenantId,treatmentStatus,dueOnly,(page-1)*25])).rows;
-    const actions=rows.slice(0,25).map(row=>({...row,record_state:row.assessment_status==='NOT_ASSESSED'?'NOT_ASSESSED':row.assessment_status==='REASSESSMENT_REQUIRED'?'REASSESSMENT_REQUIRED':row.review_required?'TREATMENT_REVIEW_REQUIRED':row.acceptance_review_due?'ACCEPTANCE_REVIEW_DUE':'CURRENT'}));
-    return {actions,hasMore:rows.length>25&&page<10000,page,canWrite,acceptance_policy:acceptancePolicy,contract_version:HTTP_CONTRACT_VERSION};
+    const actions=rows.slice(0,25).map(row=>{
+      const methodologyReviewRequired=Boolean(row.latest_assessment_id)&&row.method_version!==methodology.id;
+      return {...row,methodology_review_required:methodologyReviewRequired,record_state:row.assessment_status==='NOT_ASSESSED'?'NOT_ASSESSED':row.assessment_status==='REASSESSMENT_REQUIRED'?'REASSESSMENT_REQUIRED':methodologyReviewRequired?'METHODOLOGY_REVIEW_REQUIRED':row.review_required?'TREATMENT_REVIEW_REQUIRED':row.acceptance_review_due?'ACCEPTANCE_REVIEW_DUE':'CURRENT'};
+    });
+    return {actions,hasMore:rows.length>25&&page<10000,page,canWrite,methodology_activation:{state:methodology.state,operational:methodology.operational===true},acceptance_policy:acceptancePolicy,contract_version:HTTP_CONTRACT_VERSION};
    }
    if(operation==='create'){
     const a=assetInput(body);
@@ -118,7 +123,7 @@ export function createRiskEngineService(transact=transaction) {
       const asset = (await db.query('SELECT * FROM public.aigas_re_assets WHERE tenant_id=$1 AND id=$2', [tenantId, reservation.resourceId])).rows[0];
       if (!asset) throw new KernelError(409, 'IDEMPOTENCY_RESOURCE_UNAVAILABLE', 'نتيجة الطلب السابقة غير متاحة.');
       const latest = (await db.query('SELECT asset_version FROM public.aigas_re_assessments WHERE tenant_id=$1 AND asset_id=$2 ORDER BY created_at DESC,id DESC LIMIT 1', [tenantId, asset.id])).rows[0];
-      return { asset, persisted: true, assessment_status: assessmentStatus(asset, latest), method: METHOD, replayed: true };
+      return { asset, persisted: true, assessment_status: assessmentStatus(asset, latest), method: methodology, replayed: true };
     }
     const asset=(await db.query(`INSERT INTO public.aigas_re_assets(id,tenant_id,name,owner,purpose,data_classification,data_context,provider_reference,model_reference,model_version,approval_status,lifecycle_status,created_by)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,[randomUUID(),tenantId,a.name,a.owner,a.purpose,a.data_classification,a.data_context,a.provider_reference,a.model_reference,a.model_version,a.approval_status,a.lifecycle_status,identity.userId])).rows[0];
@@ -126,7 +131,7 @@ export function createRiskEngineService(transact=transaction) {
     await audit(`risk_engine.asset.created:${asset.id}`,{correlationId:asset.id,policyVersion:'risk-asset-schema-v2',idempotencyKey:`risk-engine:asset:${asset.id}:created:v${asset.version}`});
     await recordProductEvent(db,identity,tenantId,{source:'risk-engine',event_type:'risk_engine.asset.created',correlation_id:asset.id,decision_id:asset.id,policy_version:'risk-asset-schema-v2',metadata_json:{synthetic:false,asset_ref:asset.id,asset_version:asset.version},idempotency_key:`asset:${asset.id}:v${asset.version}`});
     await reservation?.save(asset.id);
-    return {asset,persisted:true,assessment_status:'NOT_ASSESSED',method:METHOD};
+    return {asset,persisted:true,assessment_status:'NOT_ASSESSED',method:methodology};
    }
    if(operation==='list'){
     const summary=(await db.query(`SELECT count(*)::int AS total,count(*) FILTER(WHERE s.id IS NULL OR s.asset_version<>a.version)::int AS needs_reassessment,
@@ -135,15 +140,15 @@ export function createRiskEngineService(transact=transaction) {
       count(*) FILTER(WHERE s.asset_version=a.version AND s.risk_level='LOW')::int AS low,count(*) FILTER(WHERE s.asset_version=a.version AND s.risk_level='MEDIUM')::int AS medium,
       count(*) FILTER(WHERE s.asset_version=a.version AND s.risk_level='HIGH')::int AS high
       FROM public.aigas_re_assets a LEFT JOIN LATERAL(SELECT id,risk_level,asset_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true WHERE a.tenant_id=$1`,[tenantId])).rows[0];
-    const rows=(await db.query(`SELECT a.*,s.risk_level,s.id AS latest_assessment_id,s.asset_version AS assessed_version,
+    const rows=(await db.query(`SELECT a.*,s.risk_level,s.method_version,s.id AS latest_assessment_id,s.asset_version AS assessed_version,
       CASE WHEN s.id IS NULL THEN 'NOT_ASSESSED' WHEN s.asset_version<>a.version THEN 'REASSESSMENT_REQUIRED' ELSE 'ASSESSED' END AS assessment_status
-      FROM public.aigas_re_assets a LEFT JOIN LATERAL(SELECT id,risk_level,asset_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true
+      FROM public.aigas_re_assets a LEFT JOIN LATERAL(SELECT id,risk_level,asset_version,method_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true
       WHERE a.tenant_id=$1 AND ($2='' OR a.name ILIKE '%'||$2||'%' OR a.owner ILIKE '%'||$2||'%' OR a.purpose ILIKE '%'||$2||'%' OR a.provider_reference ILIKE '%'||$2||'%' OR a.model_reference ILIKE '%'||$2||'%')
       AND ($3='' OR a.data_classification=$3) AND ($4='' OR (s.asset_version=a.version AND s.risk_level=$4))
       AND ($6='' OR $6=CASE WHEN s.id IS NULL THEN 'NOT_ASSESSED' WHEN s.asset_version<>a.version THEN 'REASSESSMENT_REQUIRED' ELSE 'ASSESSED' END)
       ORDER BY a.created_at DESC,a.id DESC LIMIT 26 OFFSET $5`,[tenantId,search,classification,riskLevel,(page-1)*25,assessmentStatusFilter])).rows;
     const filteredTotal=(await db.query(`SELECT count(*)::int AS total FROM public.aigas_re_assets a LEFT JOIN LATERAL(SELECT id,risk_level,asset_version FROM public.aigas_re_assessments WHERE tenant_id=a.tenant_id AND asset_id=a.id ORDER BY created_at DESC,id DESC LIMIT 1)s ON true WHERE a.tenant_id=$1 AND ($2='' OR a.name ILIKE '%'||$2||'%' OR a.owner ILIKE '%'||$2||'%' OR a.purpose ILIKE '%'||$2||'%' OR a.provider_reference ILIKE '%'||$2||'%' OR a.model_reference ILIKE '%'||$2||'%') AND ($3='' OR a.data_classification=$3) AND ($4='' OR (s.asset_version=a.version AND s.risk_level=$4)) AND ($5='' OR $5=CASE WHEN s.id IS NULL THEN 'NOT_ASSESSED' WHEN s.asset_version<>a.version THEN 'REASSESSMENT_REQUIRED' ELSE 'ASSESSED' END)`,[tenantId,search,classification,riskLevel,assessmentStatusFilter])).rows[0].total;
-    return {tenant:{...scope.tenant,role:member.role},memberships:scope.memberships,canWrite,assets:rows.slice(0,25),hasMore:rows.length>25&&page<10000,page,summary,filteredTotal,method:METHOD,contract_version:HTTP_CONTRACT_VERSION};
+    return {tenant:{...scope.tenant,role:member.role},memberships:scope.memberships,canWrite,assets:rows.slice(0,25).map(row=>({...row,methodology_review_required:Boolean(row.latest_assessment_id)&&row.method_version!==methodology.id})),hasMore:rows.length>25&&page<10000,page,summary,filteredTotal,method:methodology,methodology_activation:{state:methodology.state,operational:methodology.operational===true},contract_version:HTTP_CONTRACT_VERSION};
    }
    // Read paths share-lock so a saved revision cannot tear a multi-query view;
    // only mutating operations take the row lock that serializes versions.
@@ -155,11 +160,13 @@ export function createRiskEngineService(transact=transaction) {
    const currentAssessmentStatus=assessmentStatus(asset,latestAssessment);
    const currentTreatmentReview=treatmentNeedsReview(asset,latestAssessment,latestTreatment);
    const acceptanceReviewDue=latestTreatment?.status==='ACCEPTED'&&reviewDue(latestTreatment.review_on);
-   const currentRecordState=recordState({asset,assessment:latestAssessment,treatment:latestTreatment,treatmentReviewRequired:currentTreatmentReview,acceptanceReviewDue});
-   const acceptancePreview=acceptanceDecision(asset,latestAssessment,{review_on:null,residual_level:null,rationale:''},member,identity.userId);
+   const methodologyReviewRequired=Boolean(latestAssessment)&&latestAssessment.method_version!==methodology.id;
+   const currentRecordState=recordState({asset,assessment:latestAssessment,treatment:latestTreatment,treatmentReviewRequired:currentTreatmentReview,acceptanceReviewDue,methodologyReviewRequired});
+   const acceptancePreview=acceptanceDecision(asset,latestAssessment,{review_on:null,residual_level:null,rationale:''},member,identity.userId,{methodologyReviewRequired});
+   const methodologyActivation={state:methodology.state,operational:methodology.operational===true,methodology_id:methodology.id};
    if(operation==='treatments'){
     const rows=(await db.query('SELECT * FROM public.aigas_re_treatment_revisions WHERE tenant_id=$1 AND asset_id=$2 ORDER BY version DESC LIMIT 26 OFFSET $3',[tenantId,id,(page-1)*25])).rows;
-    return {asset,treatments:rows.slice(0,25),latestTreatment,latestAssessment,page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus,reviewRequired:currentTreatmentReview,record_state:currentRecordState,acceptance_review_due:acceptanceReviewDue,canAcceptHigh:member.role==='OWNER'&&currentAssessmentStatus==='ASSESSED'&&latestAssessment.evaluator_id!==identity.userId,acceptance_policy:acceptancePolicy,acceptance_requirements:acceptancePreview.reasons,acceptance_scope:acceptanceScope,method:METHOD};
+    return {asset,treatments:rows.slice(0,25),latestTreatment,latestAssessment,page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus,reviewRequired:currentTreatmentReview,methodology_review_required:methodologyReviewRequired,record_state:currentRecordState,acceptance_review_due:acceptanceReviewDue,canAcceptHigh:member.role==='OWNER'&&currentAssessmentStatus==='ASSESSED'&&!methodologyReviewRequired&&latestAssessment.evaluator_id!==identity.userId,acceptance_policy:acceptancePolicy,acceptance_requirements:acceptancePreview.reasons,acceptance_scope:acceptanceScope,methodology_activation:methodologyActivation,residual_documentation:RESIDUAL_DOCUMENTATION,method:methodology};
    }
    if(operation==='history'){
     const rows=(await db.query(`SELECT s.*,CASE WHEN r.id IS NOT NULL THEN jsonb_build_object(
@@ -172,11 +179,11 @@ export function createRiskEngineService(transact=transaction) {
       LEFT JOIN public.aigas_hg_policies p ON p.tenant_id=r.tenant_id
       WHERE s.tenant_id=$1 AND s.asset_id=$2 ORDER BY s.created_at DESC,s.id DESC LIMIT 26 OFFSET $3`,
     [tenantId,id,(page-1)*25,latestAssessment?.id??null,asset.version,asset.lifecycle_status,riskReviewOperation,identity.userId])).rows;
-    return {asset,assessments:rows.slice(0,25),latestAssessment,page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus,treatment_review_required:currentTreatmentReview,record_state:currentRecordState,acceptance_review_due:acceptanceReviewDue,acceptance_policy:acceptancePolicy,method:METHOD};
+    return {asset,assessments:rows.slice(0,25),latestAssessment,page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus,treatment_review_required:currentTreatmentReview,methodology_review_required:methodologyReviewRequired,record_state:currentRecordState,acceptance_review_due:acceptanceReviewDue,acceptance_policy:acceptancePolicy,methodology_activation:methodologyActivation,method:methodology};
    }
    if(operation==='revisions'){
     const rows=(await db.query('SELECT asset_version,asset_snapshot,changed_by,changed_at FROM public.aigas_re_asset_revisions WHERE tenant_id=$1 AND asset_id=$2 ORDER BY asset_version DESC LIMIT 26 OFFSET $3',[tenantId,id,(page-1)*25])).rows;
-    return {asset,revisions:rows.slice(0,25),page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus};
+    return {asset,revisions:rows.slice(0,25),page,hasMore:rows.length>25&&page<10000,canWrite,assessment_status:currentAssessmentStatus,methodology_review_required:methodologyReviewRequired,methodology_activation:methodologyActivation};
    }
    if(version(body.asset_version)!==asset.version)throw new KernelError(409,'STALE_ASSET','تغيرت الحالة؛ حدّث بياناتها قبل التعديل أو التقييم.');
    if(operation==='archive'){
@@ -203,18 +210,21 @@ export function createRiskEngineService(transact=transaction) {
     const t=treatmentInput(body);
     if(t.asset_version!==asset.version||!latestAssessment||latestAssessment.asset_version!==asset.version||t.assessment_id!==latestAssessment.id)throw new KernelError(409,'ASSESSMENT_STALE','يلزم تقييم محفوظ للنسخة الحالية؛ حدّث التفاصيل وأعد التقييم أولًا.');
     if(t.treatment_version!==(latestTreatment?.version||0))throw new KernelError(409,'STALE_TREATMENT','تغيرت خطة المعالجة؛ حدّث التفاصيل قبل الحفظ.');
+    let decision=null;
     if(t.status==='ACCEPTED'){
-     const decision=acceptanceDecision(asset,latestAssessment,t,member,identity.userId);
+     if(methodologyReviewRequired)throw new KernelError(409,'METHODOLOGY_REVIEW_REQUIRED','منهج التقييم المحفوظ ليس النسخة النشطة؛ أعد التقييم والمراجعة قبل قبول الخطر.');
+     decision=acceptanceDecision(asset,latestAssessment,t,member,identity.userId,{methodologyReviewRequired});
      if(!decision.allowed)throw new KernelError(403,'ACCEPTANCE_POLICY_DENIED',acceptanceDeniedMessage(decision.reasons));
     }
     const treatment=(await db.query(`INSERT INTO public.aigas_re_treatment_revisions(id,tenant_id,asset_id,asset_version,assessment_id,version,owner,status,control_description,residual_risk_description,review_on,rationale,residual_likelihood,residual_impact,residual_score,residual_level,acceptance_policy_version,changed_by,actor_role)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) RETURNING *`,[randomUUID(),tenantId,id,asset.version,latestAssessment.id,t.treatment_version+1,t.owner,t.status,t.control_description,t.residual_risk_description,t.review_on,t.rationale,t.residual_likelihood,t.residual_impact,t.residual_score,t.residual_level,t.status==='ACCEPTED'?ACCEPTANCE_POLICY_VERSION:null,identity.userId,member.role])).rows[0];
     await audit(`risk_engine.treatment.${t.status==='ACCEPTED'?'accepted':'saved'}:${treatment.id}`,{correlationId:treatment.id,policyVersion:latestAssessment.method_version,idempotencyKey:`risk-engine:treatment:${treatment.id}:v${treatment.version}`});
-    const acceptance=t.status==='ACCEPTED'?{...acceptanceScope,policy_version:ACCEPTANCE_POLICY_VERSION,risk_level:latestAssessment.risk_level,residual_level:t.residual_level,review_on:t.review_on,review_due:reviewDue(t.review_on),independent_owner:latestAssessment.evaluator_id!==identity.userId,actor_role:member.role,rationale_recorded:true,recorded_at:treatment.created_at}:null;
-    return {treatment,persisted:true,acceptance,deployment_authorized:false,policy_override:false,assessment_status:'ASSESSED',treatment_review_required:false,record_state:recordState({asset,assessment:latestAssessment,treatment,treatmentReviewRequired:false,acceptanceReviewDue:t.status==='ACCEPTED'&&reviewDue(t.review_on)}),acceptance_policy:acceptancePolicy};
+    const evidence=t.status==='ACCEPTED'?acceptanceEvidence({asset,assessment:latestAssessment,treatment,decision,actorId:identity.userId}):null;
+    const acceptance=t.status==='ACCEPTED'?{...acceptanceScope,policy_version:ACCEPTANCE_POLICY_VERSION,methodology_version:latestAssessment.method_version,risk_level:latestAssessment.risk_level,residual_level:t.residual_level,review_on:t.review_on,review_due:reviewDue(t.review_on),independent_owner:latestAssessment.evaluator_id!==identity.userId,actor_role:member.role,rationale_recorded:true,evidence_digest:evidence.digest,recorded_at:treatment.created_at}:null;
+    return {treatment:{...treatment,residual_documentation_version:RESIDUAL_DOCUMENTATION.version},persisted:true,acceptance,acceptance_evidence:evidence,deployment_authorized:false,policy_override:false,assessment_status:'ASSESSED',methodology_review_required:false,treatment_review_required:false,record_state:recordState({asset,assessment:latestAssessment,treatment,treatmentReviewRequired:false,acceptanceReviewDue:t.status==='ACCEPTED'&&reviewDue(t.review_on),methodologyReviewRequired:false}),acceptance_policy:acceptancePolicy,residual_documentation:RESIDUAL_DOCUMENTATION};
    }
    if(operation==='assess'){
-    const a=assessmentInput(body);
+    const a=assessmentInput(body,methodology);
     if(a.asset_version!==asset.version)throw new KernelError(409,'STALE_ASSET','تغيرت الحالة؛ حدّث بياناتها قبل التقييم.');
     const assetSnapshot=snapshot(asset);
     const assessment=(await db.query(`INSERT INTO public.aigas_re_assessments(id,tenant_id,asset_id,asset_version,asset_snapshot,likelihood,impact,likelihood_reason,impact_reason,controls_reason,risk_level,method_version,explanation,suggested_control,evaluator_id,method_name,evidence_references,previous_assessment_id,created_at)
@@ -222,7 +232,7 @@ export function createRiskEngineService(transact=transaction) {
     await audit(`risk_engine.assessment.created:${assessment.id}`,{correlationId:assessment.id,policyVersion:assessment.method_version,idempotencyKey:`risk-engine:assessment:${assessment.id}`});
     const {request:human_review,dependency:humanGate}=await requestAssessmentReview(db,identity,tenantId,assessment);
     const evidence=await recordProductEvent(db,identity,tenantId,{source:'risk-engine',event_type:'risk_engine.assessment.created',correlation_id:assessment.id,decision_id:assessment.id,policy_version:assessment.method_version,metadata_json:{synthetic:false,asset_ref:id,asset_version:asset.version,assessment_ref:assessment.id,risk_level:assessment.risk_level},idempotency_key:`assessment:${assessment.id}`});
-    return {assessment:{...assessment,requires_human_review:assessment.risk_level==='HIGH',deployment_authorized:false,human_review},persisted:true,assessment_status:'ASSESSED',treatment_review_required:!!latestTreatment,method:METHOD,dependencies:{humanGate,ledger:ledgerDependency(evidence)}};
+    return {assessment:{...assessment,requires_human_review:assessment.risk_level==='HIGH',deployment_authorized:false,human_review},persisted:true,assessment_status:'ASSESSED',methodology_review_required:assessment.method_version!==methodology.id,methodology_activation:methodologyActivation,treatment_review_required:!!latestTreatment,method:methodology,dependencies:{humanGate,ledger:ledgerDependency(evidence)}};
    }
    throw new KernelError(404,'NOT_FOUND','المسار غير موجود.');
   });

@@ -19,7 +19,7 @@ test('classifier proportions reproduce confusion counts and withhold insufficien
   assert.equal(b.metrics.fpr.value, 8 / 20);
   assert.equal(c.metrics.accuracy.value, null);
   assert.equal(c.metrics.accuracy.status, 'small-group');
-  assert.deepEqual(c.metrics.recall, { numerator: 0, denominator: 0, value: null, status: 'zero-denominator' });
+  assert.deepEqual(c.metrics.recall, { numerator: 0, denominator: 0, value: null, status: 'zero-denominator', confidence_interval: null });
 });
 
 test('language and agent measures preserve the difference between actual and expected dispositions', () => {
@@ -73,4 +73,21 @@ test('dated synthetic cases reproduce distinct replay results without implying l
   assert.deepEqual(second.result.counts, { tp: 3, fp: 1, tn: 3, fn: 1 });
   assert.equal(first.result.metrics.accuracy.value, 5 / 8);
   assert.equal(second.result.metrics.accuracy.value, 6 / 8);
+});
+
+test('benchmark states denominators, Wilson confidence and fairness limits without a parity claim', () => {
+  const report = replayEvaluation();
+  assert.deepEqual(report.denominators.classifier_groups, { A: 40, B: 40, C: 3 });
+  assert.equal(report.denominators.classifier_total, 83);
+  assert.equal(report.denominators.scenarios_total, 6);
+  assert.deepEqual(report.denominators.scenarios_by_kind, { LLM: 3, Agent: 3 });
+  assert.equal(report.confidence.level, 0.95);
+  assert.equal(report.confidence.method, 'WILSON_SCORE');
+  assert.equal(report.fairness_limits.status, 'NOT_EVALUATED');
+  assert.equal(report.fairness_limits.minimum_group_size, 20);
+  const all = report.classifier[0];
+  assert.equal(all.metrics.precision.denominator, 42);
+  assert.equal(all.metrics.precision.confidence_interval.level, 0.95);
+  assert.ok(all.metrics.precision.confidence_interval.low >= 0 && all.metrics.precision.confidence_interval.high <= 1);
+  assert.equal(report.classifier[3].metrics.accuracy.confidence_interval, null);
 });

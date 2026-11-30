@@ -65,7 +65,8 @@ test('Risk Engine DB: persistence, version history, tenant/role rejection, races
    const assist=createRiskAssist({transact,models:()=>[{providerModel:'local-test-model'}],request:async()=>{calls++;return {choices:[{message:{content:JSON.stringify({scenarios:['حالة اصطناعية'],suggestedControls:['مراجعة بشرية'],reviewQuestions:['ما حدود الاستخدام؟']})}}]};}});
    const input={purpose:'Public summaries',data_classification:'PUBLIC',synthetic:true,asset_id:id,asset_version:1};
    const result=await assist(owner,tenant,input);
-   assert.equal(result.steps[0].source.version,1);assert.equal(result.steps[3].result.draft_score,2);assert.equal(result.acceptance_authority,false);assert.equal(calls,1);
+   const stepResult=tool=>result.steps.find(step=>step.tool===tool).result;
+   assert.equal(result.steps[0].source.version,1);assert.equal(stepResult('assess').draft_score,2);assert.equal(result.acceptance_authority,false);assert.equal(stepResult('search_evidence').content_returned,false);assert.equal(calls,1);
    await assert.rejects(assist(owner,tenant,{...input,asset_version:2}),{code:'STALE_ASSET'});
    await assert.rejects(assist(member,tenant,input),{code:'FORBIDDEN'});
    await assert.rejects(assist(outsider,other,input),{code:'NOT_FOUND'});
