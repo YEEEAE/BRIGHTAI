@@ -37,3 +37,26 @@ export function providerCredentialStatus() {
     publicLeak: Object.keys(process.env).some(name => name.startsWith('PUBLIC_GROQ')),
   });
 }
+
+// Syntax/preflight only: this does not establish network readiness, residency,
+// authorization, schema parity, provider approval or customer isolation.
+export function validateRuntimeConfig(config) {
+  const errors = [];
+  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE']) {
+    if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
+  }
+  if (config.PORT && (!/^\d+$/.test(config.PORT) || Number(config.PORT) < 1 || Number(config.PORT) > 65535)) errors.push('PORT: expected 1–65535');
+  if (Boolean(config.SERVER_CERT_PATH) !== Boolean(config.SERVER_KEY_PATH)) errors.push('SERVER_CERT_PATH and SERVER_KEY_PATH must be supplied together');
+  if (config.AIGAS_APP_ENABLED === 'true') {
+    if (config.AIGAS_REQUIRE_RLS !== 'true') errors.push('AIGAS_REQUIRE_RLS: must be true when portal is enabled');
+    if (!config.DATABASE_URL?.trim()) errors.push('DATABASE_URL: required when portal is enabled');
+    for (const [canonical, alias] of [['NEON_AUTH_BASE_URL', 'NEON_AUTH_URL'], ['NEON_AUTH_JWKS_URL', 'NEON_JWKS_URL']]) {
+      const value = config[canonical] || config[alias];
+      try { if (!value || new URL(value).protocol !== 'https:') throw new Error(); }
+      catch { errors.push(`${canonical}: HTTPS URL required when portal is enabled`); }
+    }
+  }
+  if (Object.keys(config).some(name => name.startsWith('PUBLIC_GROQ'))) errors.push('PUBLIC_GROQ*: forbidden');
+  if (config.GROQ_API_KEY && config.AIGAS_SC_GROQ_API_KEY && config.GROQ_API_KEY !== config.AIGAS_SC_GROQ_API_KEY) errors.push('Provider credentials conflict');
+  return errors;
+}

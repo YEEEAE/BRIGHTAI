@@ -20,7 +20,9 @@
     "test:seo": "npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/editorial-schema.test.mjs",
     "test:healthz": "node --test tests/healthz.test.mjs tests/healthz-integration.test.mjs",
     "smoke:healthz": "node ./scripts/smoke-healthz.mjs",
-    "test:security:smoke": "node tests/security-headers-smoke.mjs"
+    "test:security:smoke": "node tests/security-headers-smoke.mjs",
+    "release:manifest": "node scripts/release-manifest.mjs",
+    "config:check": "node scripts/validate-runtime-config.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

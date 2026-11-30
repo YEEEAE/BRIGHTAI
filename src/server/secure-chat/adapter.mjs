@@ -17,6 +17,7 @@ import { prepareTools, parseToolReply } from '../ai/tool-contract.mjs';
 /** @type {ProviderAdapter} */
 const groqAdapter = Object.freeze({
   requireReady: requireGroqReadiness,
+  configured: model => model.providerModel === process.env.GROQ_MODEL,
   async complete(model, messages, signal) {
     const body = await groqRequest({ model, messages, signal, retryRateLimit: false });
     const choice = body?.choices?.[0];
@@ -30,6 +31,12 @@ const groqAdapter = Object.freeze({
       inputTokens: usage.prompt_tokens, outputTokens: usage.completion_tokens, totalTokens: usage.total_tokens,
     } };
   },
+  async completeWithTools(model, messages, signal, tools, toolPolicy, prepared) {
+    const body = await groqRequest({ model, messages, signal, tools, toolPolicy, retryRateLimit: false });
+    const usage = { inputTokens: body.usage.prompt_tokens, outputTokens: body.usage.completion_tokens, totalTokens: body.usage.total_tokens };
+    if (body.choices[0].finish_reason === 'tool_calls') return { type: 'tool_calls', calls: parseToolReply(body, prepared.byName), usage };
+    return { type: 'text', reply: body.choices[0].message.content, usage };
+  },
 });
 const adapters = new Map([['groq', groqAdapter]]);
 
@@ -37,7 +44,7 @@ export function providerConfiguration(model) {
   if (model === localModel && localEnabled()) return { complete: localCompletion };
   const state = modelApprovalState(model);
   const adapter = adapters.get(model?.provider);
-  if (state !== 'APPROVED' || !adapter || model.providerModel !== process.env.GROQ_MODEL) {
+  if (state !== 'APPROVED' || !adapter || !adapter.configured(model)) {
     throw new KernelError(503, 'NO_APPROVED_MODEL', 'لا يوجد نموذج معتمد ومهيأ لهذا الطلب؛ لم يُرسل المحتوى.', state === 'EXPIRED' ? 'expired' : 'not configured');
   }
   adapter.requireReady(model);
@@ -67,12 +74,9 @@ export async function complete(model, messages, signal) {
 // server code. This returns proposals; execution remains the agent executor's job.
 export async function completeWithTools(model, messages, signal, tools, toolPolicy) {
   signal.throwIfAborted();
-  providerConfiguration(model);
+  const adapter = providerConfiguration(model);
   const prepared = prepareTools(tools);
   if (model === localModel) return localCompletion(model, messages, signal, prepared, toolPolicy);
-  const body = await groqRequest({ model, messages, signal, tools, toolPolicy, retryRateLimit: false });
-  const choice = body.choices[0];
-  const usage = { inputTokens: body.usage.prompt_tokens, outputTokens: body.usage.completion_tokens, totalTokens: body.usage.total_tokens };
-  if (choice.finish_reason === 'tool_calls') return { type: 'tool_calls', calls: parseToolReply(body, prepared.byName), usage };
-  return { type: 'text', reply: choice.message.content, usage };
+  if (!adapter.completeWithTools) throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'الأدوات غير مهيأة لهذا المزود.');
+  return adapter.completeWithTools(model, messages, signal, tools, toolPolicy, prepared);
 }
