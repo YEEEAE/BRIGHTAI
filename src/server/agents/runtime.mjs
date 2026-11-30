@@ -251,8 +251,28 @@ export function createAgentRuntime({
       return store.transact(async tx => {
         await authorize(tx, identity, tenantId, manifest.product, 'agent.run.start');
         tx.agentKey = input.agentKey;
-        if (input.handoff && !handoffAllowed(input.handoff, tenantId, { requiredAgentKey: input.agentKey })) {
-          throw new KernelError(403, 'HANDOFF_REJECTED', 'التسليم غير مطابق للمؤسسة أو النسخة أو مفتاح الإلغاء.');
+        if (input.parentStepId && !input.parentRunId) {
+          throw new KernelError(400, 'PARENT_STEP_WITHOUT_RUN', 'خطوة الأصل تتطلب تشغيل أصل صالحًا.');
+        }
+        // A supplied handoff is lineage input, not decoration. It must belong to
+        // the exact parent declared on this request. This blocks forwarding a
+        // forged, stale or replayed handoff from another run, agent or tenant.
+        if (input.handoff) {
+          if (!input.parentRunId || input.handoff.run_id !== input.parentRunId
+            || input.handoff.correlation_id !== input.correlationId
+            || (input.parentStepId !== null && input.parentStepId !== undefined
+              && input.handoff.parent_step_id !== input.parentStepId)
+            || !handoffAllowed(input.handoff, tenantId, { requiredAgentKey: input.agentKey })) {
+            throw new KernelError(403, 'HANDOFF_REJECTED', 'التسليم غير مطابق للمؤسسة أو الأصل أو الخطة أو النسخة أو مفتاح الإلغاء.');
+          }
+        }
+        // A parent id alone is not lineage. The parent must exist in the same
+        // tenant, so a caller cannot attach a run to another workspace's record.
+        if (input.parentRunId) {
+          const parent = tx.getRunAny ? await tx.getRunAny(tenantId, input.parentRunId) : await tx.getRun(tenantId, input.parentRunId);
+          if (!parent || parent.tenant_id !== tenantId) {
+            throw new KernelError(403, 'PARENT_RUN_REJECTED', 'التشغيل الأصل غير موجود في مؤسستك.');
+          }
         }
         const handoff = buildHandoff({ runId, parentRunId: input.parentRunId ?? null, parentStepId: input.parentStepId ?? null,
           tenantId, agentKey: input.agentKey, correlationId: input.correlationId,

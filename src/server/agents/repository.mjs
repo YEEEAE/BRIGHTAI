@@ -466,7 +466,12 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
       return put(state.outbox, key(event.tenant_id, event.event_id), row);
     },
     listOutbox(tenantId, limit = 20) {
-      return [...state.outbox.entries()].filter(([k]) => k.startsWith(tenantId + '|')).slice(0, limit).map(([, id]) => stored(state.outbox, key(tenantId, id))).filter(Boolean);
+      // Only row keys are events; the `idem` index keys share the tenant prefix
+      // and must not consume the limit or hide later events.
+      return [...state.outbox.entries()]
+        .filter(([k]) => k.startsWith(tenantId + '|') && !k.startsWith(tenantId + '|idem|'))
+        .map(([k]) => stored(state.outbox, k))
+        .filter(Boolean).slice(0, limit);
     },
     updateOutbox(tenantId, eventId, patch) {
       const k = key(tenantId, eventId), row = stored(state.outbox, k);

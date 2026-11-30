@@ -12,7 +12,7 @@ import { scanTyped } from '../../shared/firewall-policy.mjs';
 
 const names = ['inspect_input', 'read_policy', 'classify', 'recommend_redaction', 'explain_decision'];
 
-export const firewallTools = Object.freeze(Object.fromEntries(names.map(name => [
+const implementations = Object.fromEntries(names.map(name => [
   name,
   async ({ tx, tenantId, message, signal }) => {
     signal?.throwIfAborted();
@@ -38,7 +38,14 @@ export const firewallTools = Object.freeze(Object.fromEntries(names.map(name => 
         matcher_version: result.matcher_version ?? null, rule_id: result.rule_id, rule_version: result.rule_version,
         policy: evaluatorReference(rules), warning_held: result.warning_held === true } };
   },
-])));
+]));
+
+// `firewall-evaluate` is the manifest's declared text-evaluation tool. It is the
+// same read-only metadata handler as `inspect_input`, exported separately so the
+// agent registry can bind it to its own capability without changing the legacy
+// tool-name list used by the Firewall agent loop.
+export const firewallEvaluateTool = implementations.inspect_input;
+export const firewallTools = Object.freeze({ ...implementations });
 
 // The model can only select a name. Arguments, policy, tenant and text come
 // from the authenticated server context, never from the model response.
