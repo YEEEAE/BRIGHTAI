@@ -1,5 +1,7 @@
 // Server modules read runtime configuration only; never bake it into the build.
 export const env = name => process.env[name];
+const hasPublicProviderVariable = config => Object.keys(config).some(name =>
+  name.startsWith('PUBLIC_GROQ') || name.startsWith('PUBLIC_AIGAS_SC_GROQ'));
 
 // The portal is closed unless it is explicitly opened.
 // - AIGAS_APP_ENABLED=false always wins, even in local development.
@@ -15,7 +17,7 @@ export const isPortalEnabled = () => {
 
 export function resolveProviderSecret(apiKeyEnv) {
   if (apiKeyEnv !== 'GROQ_API_KEY') throw new Error('INVALID_SECRET_NAME');
-  if (Object.keys(process.env).some(name => name.startsWith('PUBLIC_GROQ'))) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
+  if (hasPublicProviderVariable(process.env)) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
   const canonical = process.env.GROQ_API_KEY;
   const alias = process.env.AIGAS_SC_GROQ_API_KEY;
   if (canonical && alias && canonical !== alias) throw new Error('PROVIDER_SECRET_CONFLICT');
@@ -34,7 +36,7 @@ export function providerCredentialStatus() {
     configured: Boolean(canonical || alias),
     source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
     conflict: Boolean(canonical && alias && canonical !== alias),
-    publicLeak: Object.keys(process.env).some(name => name.startsWith('PUBLIC_GROQ')),
+    publicLeak: hasPublicProviderVariable(process.env),
   });
 }
 
@@ -56,7 +58,7 @@ export function validateRuntimeConfig(config) {
       catch { errors.push(`${canonical}: HTTPS URL required when portal is enabled`); }
     }
   }
-  if (Object.keys(config).some(name => name.startsWith('PUBLIC_GROQ'))) errors.push('PUBLIC_GROQ*: forbidden');
+  if (hasPublicProviderVariable(config)) errors.push('PUBLIC_GROQ* / PUBLIC_AIGAS_SC_GROQ*: forbidden');
   if (config.GROQ_API_KEY && config.AIGAS_SC_GROQ_API_KEY && config.GROQ_API_KEY !== config.AIGAS_SC_GROQ_API_KEY) errors.push('Provider credentials conflict');
   return errors;
 }
