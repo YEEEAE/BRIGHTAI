@@ -1,7 +1,21 @@
+import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { parseToolReply, validateToolMessages } from '../ai/tool-contract.mjs';
 
+// Provider identity and transport are server-owned. OLLAMA_API_KEY is never read:
+// a made-up bearer name is not authentication. Loopback is allowed for local
+// synthetic development only; production requires an explicitly enrolled model
+// on an approved private endpoint. There is no silent Groq fallback.
+const DEFAULT_ENDPOINT = 'http://127.0.0.1:11434/v1';
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+const STRUCTURED_INSTRUCTION = 'Return only one JSON object matching this JSON Schema. No prose, no code fences: ';
+
 let activeRequests = 0;
+const circuit = { failures: 0, openUntil: 0 };
+
+function invalidConfig() {
+  return new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'إعداد Ollama غير صالح.');
+}
 
 function boundedInteger(name, fallback, min, max) {
   const raw = process.env[name] ?? String(fallback);
@@ -12,16 +26,42 @@ function boundedInteger(name, fallback, min, max) {
   return value;
 }
 
+function endpointConfig() {
+  const raw = (process.env.OLLAMA_BASE_URL ?? DEFAULT_ENDPOINT).trim();
+  let url;
+  try { url = new URL(raw); } catch { throw invalidConfig(); }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw invalidConfig();
+  if (url.pathname.replace(/\/+$/, '') !== '/v1') throw invalidConfig();
+  const loopback = LOOPBACK_HOSTS.has(url.hostname);
+  if (process.env.NODE_ENV === 'production') {
+    // Render loopback is the container itself, never the operator's Mac. A live
+    // production provider needs an approved private route over TLS.
+    if (url.protocol !== 'https:' || loopback) throw invalidConfig();
+  } else if (url.protocol === 'http:' && !loopback) {
+    throw invalidConfig();
+  }
+  return { base: `${url.protocol}//${url.host}/v1`, transport: loopback ? 'loopback' : 'private' };
+}
+
+// Production stays closed until an owner enrollment and a private-connectivity
+// approval are both present in configuration. Absence of either fails closed.
+function enrollmentApproved() {
+  if (process.env.NODE_ENV !== 'production') return true;
+  return process.env.AIGAS_SC_OLLAMA_ENROLLMENT === 'approved' &&
+    process.env.AIGAS_SC_OLLAMA_CONNECTIVITY === 'approved-private';
+}
+
 function loadLimits() {
   return {
     timeoutMs: boundedInteger('OLLAMA_TIMEOUT_MS', 90000, 1000, 90000),
     concurrency: boundedInteger('OLLAMA_MAX_CONCURRENCY', 1, 1, 4),
     inputTokens: boundedInteger('OLLAMA_MAX_INPUT_TOKENS', 3584, 512, 3584),
     outputTokens: boundedInteger('OLLAMA_MAX_OUTPUT_TOKENS', 512, 1, 512),
+    circuitFailures: boundedInteger('OLLAMA_CIRCUIT_FAILURES', 5, 1, 50),
+    circuitCooldownMs: boundedInteger('OLLAMA_CIRCUIT_COOLDOWN_MS', 60000, 1000, 600000),
   };
 }
 
-const endpoint = 'http://127.0.0.1:11434/v1';
 export const localModel = Object.freeze({
   id: 'qwen3.5:4b', providerModel: 'qwen3.5:4b', label: 'Qwen 3.5 4B · Ollama',
   provider: 'ollama', region: 'local', timeoutMs: 90000, maxRequestTokens: 4096,
@@ -30,51 +70,65 @@ export const localModel = Object.freeze({
 });
 
 export function localEnabled() {
-  return process.env.NODE_ENV !== 'production' && process.env.AIGAS_SC_PROVIDER === 'ollama' &&
-    process.env.OLLAMA_MODEL === localModel.id && process.env.OLLAMA_BASE_URL === endpoint;
+  if (process.env.AIGAS_SC_PROVIDER !== 'ollama' || process.env.OLLAMA_MODEL !== localModel.id) return false;
+  try { endpointConfig(); } catch { return false; }
+  return enrollmentApproved();
 }
 
 export function requireLocalReadiness(model) {
-  if (!localEnabled() || model !== localModel) throw new KernelError(503, 'NO_APPROVED_MODEL', 'إعداد النموذج المحلي غير متاح.');
-  return loadLimits();
+  if (!localEnabled() || model !== localModel) {
+    throw new KernelError(503, 'NO_APPROVED_MODEL', 'إعداد النموذج المحلي غير متاح.');
+  }
+  const settings = { ...loadLimits(), ...endpointConfig() };
+  if (Date.now() < circuit.openUntil) {
+    throw new KernelError(503, 'PROVIDER_CIRCUIT_OPEN', 'أوقف قاطع الدائرة النموذج المحلي مؤقتًا بعد أعطال متكررة.');
+  }
+  return settings;
 }
 
-export async function localCompletion(model, messages, signal, prepared, policy) {
-  const limits = requireLocalReadiness(model);
+function recordFailure(settings) {
+  circuit.failures += 1;
+  if (circuit.failures >= settings.circuitFailures) {
+    circuit.openUntil = Date.now() + settings.circuitCooldownMs;
+    circuit.failures = 0;
+  }
+}
+
+function recordSuccess() {
+  circuit.failures = 0;
+  circuit.openUntil = 0;
+}
+
+function isProviderFailure(error) {
+  return error instanceof KernelError &&
+    ['PROVIDER_UNAVAILABLE', 'PROVIDER_TIMEOUT', 'INVALID_PROVIDER_REPLY'].includes(error.code);
+}
+
+async function withSlot(model, signal, fn) {
+  const settings = requireLocalReadiness(model);
   signal.throwIfAborted();
-  if (activeRequests >= limits.concurrency) {
+  if (activeRequests >= settings.concurrency) {
     throw new KernelError(429, 'PROVIDER_BUSY', 'بلغ Ollama حد الطلبات المتزامنة.');
   }
   activeRequests++;
   try {
-    return await requestCompletion(model, messages, signal, prepared, policy, limits);
+    const result = await fn(settings);
+    recordSuccess();
+    return result;
+  } catch (error) {
+    if (isProviderFailure(error)) recordFailure(settings);
+    throw error;
   } finally {
     activeRequests--;
   }
 }
 
-async function requestCompletion(model, messages, signal, prepared, policy, limits) {
-  const invalid = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول استجابة Ollama.');
-  if (prepared) {
-    validateToolMessages(messages, prepared.byName);
-    if (await policy.pre(messages) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
-  }
-  const request = {
-    model: model.id,
-    messages,
-    tools: prepared?.wire,
-    stream: false,
-    max_tokens: limits.outputTokens,
-    // Keep the small text-response budget available for visible completion tokens.
-    reasoning_effort: prepared ? undefined : 'none',
-  };
-  const payload = JSON.stringify(request);
-  const inputBytes = Math.min(model.maxInputBytes, limits.inputTokens - model.inputOverheadTokens);
-  if (Buffer.byteLength(payload) > inputBytes) throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
-  const timeout = AbortSignal.timeout(limits.timeoutMs);
-  let body;
+const invalidReply = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول استجابة Ollama.');
+
+async function postChat(settings, payload, signal) {
+  const timeout = AbortSignal.timeout(settings.timeoutMs);
   try {
-    const response = await fetch(endpoint + '/chat/completions', { method: 'POST', redirect: 'error',
+    const response = await fetch(settings.base + '/chat/completions', { method: 'POST', redirect: 'error',
       signal: AbortSignal.any([signal, timeout]), headers: { 'Content-Type': 'application/json' }, body: payload });
     if (!response.ok) {
       await response.body?.cancel();
@@ -84,13 +138,13 @@ async function requestCompletion(model, messages, signal, prepared, policy, limi
     let bytes = 0;
     for await (const chunk of response.body) {
       bytes += chunk.length;
-      if (bytes > 131072) throw invalid();
+      if (bytes > 131072) throw invalidReply();
       chunks.push(chunk);
     }
     try {
-      body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      return JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch {
-      throw invalid();
+      throw invalidReply();
     }
   } catch (error) {
     signal.throwIfAborted();
@@ -98,12 +152,60 @@ async function requestCompletion(model, messages, signal, prepared, policy, limi
     if (error instanceof KernelError) throw error;
     throw new KernelError(502, 'PROVIDER_UNAVAILABLE', 'تعذر الاتصال بالنموذج المحلي.');
   }
-  const choice = body?.choices?.[0], u = body?.usage;
-  if (!Array.isArray(body?.choices) || body.choices.length !== 1 || choice?.message?.role !== 'assistant' || !u ||
-      ![u.prompt_tokens,u.completion_tokens,u.total_tokens].every(n => Number.isSafeInteger(n) && n >= 0) ||
+}
+
+function readUsage(body, model, limits) {
+  const u = body?.usage;
+  if (!u || !['prompt_tokens', 'completion_tokens', 'total_tokens'].every(k => Number.isSafeInteger(u[k]) && u[k] >= 0) ||
       u.total_tokens !== u.prompt_tokens + u.completion_tokens || u.total_tokens > model.maxRequestTokens ||
-      u.prompt_tokens > limits.inputTokens || u.completion_tokens > limits.outputTokens) throw invalid();
-  const usage = { inputTokens: u.prompt_tokens, outputTokens: u.completion_tokens, totalTokens: u.total_tokens };
+      u.prompt_tokens > limits.inputTokens || u.completion_tokens > limits.outputTokens) throw invalidReply();
+  return { inputTokens: u.prompt_tokens, outputTokens: u.completion_tokens, totalTokens: u.total_tokens };
+}
+
+// Receipt names the model that actually served the request. It carries no prompt,
+// reply text or credential material.
+function buildReceipt(model, settings, body, usage, extras, startedAt) {
+  const served = typeof body?.model === 'string' && body.model.trim() ? body.model : null;
+  return Object.freeze({
+    provider: 'ollama', protocol: 'CHAT_COMPLETIONS_V1', requestedModel: model.id, servedModel: served,
+    transport: settings.transport, auth: 'none', latencyMs: Math.max(0, Date.now() - startedAt),
+    inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens,
+    ...extras, receivedAt: new Date().toISOString(),
+  });
+}
+
+function inputLimitBytes(model, limits) {
+  return Math.min(model.maxInputBytes, limits.inputTokens - model.inputOverheadTokens);
+}
+
+export async function localCompletion(model, messages, signal, prepared, policy) {
+  return withSlot(model, signal, settings =>
+    requestCompletion(model, messages, signal, prepared, policy, settings));
+}
+
+async function requestCompletion(model, messages, signal, prepared, policy, settings) {
+  if (prepared) {
+    validateToolMessages(messages, prepared.byName);
+    if (await policy.pre(messages) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
+  }
+  const request = {
+    model: model.id,
+    messages,
+    tools: prepared?.wire,
+    stream: false,
+    max_tokens: settings.outputTokens,
+    // Keep the small text-response budget available for visible completion tokens.
+    reasoning_effort: prepared ? undefined : 'none',
+  };
+  const payload = JSON.stringify(request);
+  if (Buffer.byteLength(payload) > inputLimitBytes(model, settings)) {
+    throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
+  }
+  const startedAt = Date.now();
+  const body = await postChat(settings, payload, signal);
+  const choice = body?.choices?.[0];
+  if (!Array.isArray(body?.choices) || body.choices.length !== 1 || choice?.message?.role !== 'assistant') throw invalidReply();
+  const usage = readUsage(body, model, settings);
   let result;
   if (prepared && choice.finish_reason === 'tool_calls') {
     // Ollama includes the positional index even in a non-streaming response.
@@ -112,14 +214,66 @@ async function requestCompletion(model, messages, signal, prepared, policy, limi
         if (call?.index === position) delete call.index;
       });
     }
-    result = { type: 'tool_calls', calls: parseToolReply(body, prepared.byName), usage };
+    const calls = parseToolReply(body, prepared.byName);
+    result = { type: 'tool_calls', calls, usage,
+      receipt: buildReceipt(model, settings, body, usage, { toolCalls: calls.length, structured: false }, startedAt) };
   } else {
     const reply = choice.message.content;
     if (choice.finish_reason !== 'stop' || choice.message.tool_calls || choice.message.function_call ||
-        typeof reply !== 'string' || !reply.trim() || reply.length > 16000) throw invalid();
-    result = { type: 'text', reply, usage };
+        typeof reply !== 'string' || !reply.trim() || reply.length > 16000) throw invalidReply();
+    result = { type: 'text', reply, usage,
+      receipt: buildReceipt(model, settings, body, usage, { toolCalls: 0, structured: false }, startedAt) };
   }
   if (prepared && await policy.post(result.calls ?? result.reply) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة النتيجة.');
   signal.throwIfAborted();
   return result;
+}
+
+// Structured output is enforced by the adapter, not by the provider: this build
+// of Ollama reports `structured output is unavailable` for both response_format
+// modes. The adapter asks for one JSON object, then strictly validates it.
+export async function localStructured(model, messages, signal, schema, policy) {
+  return withSlot(model, signal, settings =>
+    requestStructured(model, messages, signal, schema, policy, settings));
+}
+
+async function requestStructured(model, messages, signal, schema, policy, settings) {
+  const rejected = () => new KernelError(422, 'INVALID_STRUCTURED_REQUEST', 'عقد المخرجات المنظمة غير صالح.');
+  if (!schema?.safeParse || !Array.isArray(messages) || !messages.length || messages.length > 32) throw rejected();
+  let jsonSchema;
+  try {
+    jsonSchema = z.toJSONSchema(schema, { target: 'draft-7', unrepresentable: 'throw' });
+  } catch { throw rejected(); }
+  delete jsonSchema.$schema;
+  if (jsonSchema?.type !== 'object') throw rejected();
+  const wire = [{ role: 'system', content: STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema) }, ...messages];
+  if (wire.some(m => !m || !['system', 'user', 'assistant'].includes(m.role) || typeof m.content !== 'string')) throw rejected();
+  if (policy) {
+    if (await policy.pre(wire) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
+  }
+  const request = {
+    model: model.id, messages: wire, stream: false, max_tokens: settings.outputTokens, reasoning_effort: 'none',
+    ...(process.env.AIGAS_SC_OLLAMA_STRUCTURED === 'json_schema'
+      ? { response_format: { type: 'json_schema', json_schema: { name: 'response', strict: true, schema: jsonSchema } } }
+      : {}),
+  };
+  const payload = JSON.stringify(request);
+  if (Buffer.byteLength(payload) > inputLimitBytes(model, settings)) {
+    throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
+  }
+  const startedAt = Date.now();
+  const body = await postChat(settings, payload, signal);
+  const choice = body?.choices?.[0], reply = choice?.message?.content;
+  if (body?.choices?.length !== 1 || choice?.message?.role !== 'assistant' || choice.finish_reason !== 'stop' ||
+      choice.message.tool_calls || choice.message.function_call || typeof reply !== 'string' ||
+      !reply.trim() || reply.length > 16000) throw invalidReply();
+  const usage = readUsage(body, model, settings);
+  let parsed;
+  try { parsed = JSON.parse(reply); } catch { throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.'); }
+  const result = schema.safeParse(parsed);
+  if (!result.success) throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.');
+  if (policy && await policy.post(result.data) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة النتيجة.');
+  signal.throwIfAborted();
+  return { type: 'structured', value: result.data, usage,
+    receipt: buildReceipt(model, settings, body, usage, { toolCalls: 0, structured: true }, startedAt) };
 }

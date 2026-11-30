@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL T08 تشغيل الوكلاء المحكوم: كل وكيل من الخمسة يملك أداة منتج خادمية مسجّلة (`ledger-verify`/`human-gate-status`/`risk-assist`/`secure-chat-ready`) في `product-tools.mjs` بمدخلات strictObject fail-closed، و`firewall-evaluate` alias لمعالج القراءة نفسه؛ `runtime.start` يرفض handoff أو run أصل لا يطابق الأصل/المؤسسة/correlation/الخطوة، ويشترط وجود run الأصل داخل المؤسسة؛ إصلاح `listOutbox` في المخزن الذاكري كي لا تحجب مفاتيح idem الأحداث. التحقق: T08 7/7، حزمة agent/API/governance/enrollment 329 PASS + 1 SKIP + 0 FAIL، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (المقام 71/118/90) وstaging/production وربط HTTP NOT VERIFIED.
 - 2026-11-30 PARTIAL T07 بوابة حوكمة خادمية: `src/server/governance/gateway.mjs` — هوية وبصمات grant/policy/model/request، Risk 3×3 حتمي، input/output firewall، human gate بفصل مهام، مزود خلف `AIGAS_GOVERNANCE_GATEWAY=live` وإلا SYNTHETIC_LAB، state machine صريحة مع correlation/idempotency وعدّاد مزود، evidence سلسلة hash وfile store بقفل/fsync؛ unit 14/14 و55/55 وحزمة API 10/10 وbuild PASS؛ لا route جديد (المقام 71/118/90 كما هو) وربط HTTP/مزود حي NOT VERIFIED.
 - 2026-11-30 PASS T05 عقود HTTP/API: register مشتق من السجل 71 مسارًا/118 method/90 عملية و61 wrapper و3 أسطح موثقة خارج المقام (SSO×2، openapi)؛ 228/228 اختبار API وbuild 67 صفحة؛ 401/403/405/429/503 حقيقية و409/422 على الحدود؛ staging/DB بحالة NOT VERIFIED. `Audit/t05-api-contract-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL بوابة مصدر Render: `build-version` يقبل `RENDER_GIT_COMMIT` وحده ويشترط مطابقة `AIGAS_RELEASE_SHA` عند وجوده، ويرفض برمز سبب (`claim_mismatch`/`dirty_tree`/`no_claim`/`git_unavailable`)؛ الحي `/readyz/` يعرض artifact وclaimedCommit = `5387cdf` (بناء 2026-11-26) وconsistent=true، لذا الأرجح أن `AIGAS_RELEASE_SHA` ما زال `5387cdf` فيمنع أي التزام جديد؛ النشر التالي NOT VERIFIED.
@@ -42,6 +43,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — T08 تشغيل الوكلاء المحكوم وأدوات المنتج
+- **تم:** تسجيل أدوات المنتج الأربع المعلنة بمعالجات خادمية fail-closed بدل `TOOL_UNAVAILABLE`، وربط `firewall-evaluate`، وتشديد `runtime.start` على هوية الأصل/التسليم، وإصلاح `listOutbox` الذاكري.
+- **التحقق:** PASS محلي — T08 7/7 (5 مستقل + سلسلة خمسة + replay + deadline/revoke + forged handoff + عقد الأداة)، حزمة agent/API 329 PASS و1 SKIP و0 FAIL، build 67 صفحة exit 0، `git diff --check` exit 0.
+- **الحالة:** PARTIAL — لا route جديد (المقام 71/118/90)؛ resume approval binding مغلق افتراضيًا، والبيئة المستهدفة وربط HTTP NOT VERIFIED.
+- **ملفات:** `src/server/agents/product-tools.mjs`, `src/server/agents/runtime.mjs`, `tests/agent-kernel-t08.test.mjs`.
+- **مفتوح:** ربط approved-action endpoint للتشغيل من HTTP مع رفع المقام صراحةً، وربط approval binding ثم staging.
 ## [2026-11-30] — T07 بوابة الحوكمة الخادمية
 - **تم:** gateway موحّدة تمر بهوية/بصمات → risk → input firewall → human gate → provider → output firewall → evidence، بحالات صريحة ورفض zero-upstream عند BLOCK/WARN/ESCALATE/REJECT، وتقديم معتمد `execute` منفصل عن APPROVE، وتراجع feature flag إلى المختبر مع حفظ الأدلة.
 - **التحقق:** PASS محلي — gateway 14/14 وحزمة firewall/risk/governance 55/55 وAPI contract 10/10 وbuild 67؛ exit 0؛ `git diff --check` نظيف.

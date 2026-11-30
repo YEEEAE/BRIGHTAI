@@ -60,5 +60,41 @@ export function validateRuntimeConfig(config) {
   }
   if (hasPublicProviderVariable(config)) errors.push('PUBLIC_GROQ* / PUBLIC_AIGAS_SC_GROQ*: forbidden');
   if (config.GROQ_API_KEY && config.AIGAS_SC_GROQ_API_KEY && config.GROQ_API_KEY !== config.AIGAS_SC_GROQ_API_KEY) errors.push('Provider credentials conflict');
+  errors.push(...validateOllamaConfig(config));
+  return errors;
+}
+
+const OLLAMA_MODELS = new Set(['qwen3.5:4b']);
+const OLLAMA_LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+
+// Ollama has no credential of its own here. OLLAMA_API_KEY is a fake bearer name,
+// not authentication, so it is rejected instead of being sent upstream.
+function validateOllamaConfig(config) {
+  const errors = [];
+  if ((config.OLLAMA_API_KEY ?? '') !== '') errors.push('OLLAMA_API_KEY: not an authentication mechanism; remove it');
+  if (config.AIGAS_SC_PROVIDER && !['ollama', 'groq'].includes(config.AIGAS_SC_PROVIDER)) errors.push('AIGAS_SC_PROVIDER: expected ollama or groq');
+  if (config.OLLAMA_MODEL && !OLLAMA_MODELS.has(config.OLLAMA_MODEL)) errors.push('OLLAMA_MODEL: expected qwen3.5:4b');
+  if (config.AIGAS_SC_OLLAMA_ENROLLMENT && config.AIGAS_SC_OLLAMA_ENROLLMENT !== 'approved') errors.push('AIGAS_SC_OLLAMA_ENROLLMENT: expected approved');
+  if (config.AIGAS_SC_OLLAMA_CONNECTIVITY && config.AIGAS_SC_OLLAMA_CONNECTIVITY !== 'approved-private') errors.push('AIGAS_SC_OLLAMA_CONNECTIVITY: expected approved-private');
+  if (config.OLLAMA_BASE_URL) {
+    let url;
+    try { url = new URL(config.OLLAMA_BASE_URL); } catch { url = null; }
+    if (!url || !['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash ||
+        url.pathname.replace(/\/+$/, '') !== '/v1') {
+      errors.push('OLLAMA_BASE_URL: expected an http(s) URL ending in /v1 with no credentials');
+    } else {
+      const loopback = OLLAMA_LOOPBACK_HOSTS.has(url.hostname);
+      if (config.NODE_ENV === 'production' && (url.protocol !== 'https:' || loopback)) {
+        errors.push('OLLAMA_BASE_URL: production requires an approved private HTTPS endpoint, not loopback');
+      }
+      if (config.NODE_ENV !== 'production' && url.protocol === 'http:' && !loopback) {
+        errors.push('OLLAMA_BASE_URL: plain HTTP is limited to loopback outside production');
+      }
+    }
+  }
+  if (config.AIGAS_SC_PROVIDER === 'ollama' && config.NODE_ENV === 'production' &&
+      (config.AIGAS_SC_OLLAMA_ENROLLMENT !== 'approved' || config.AIGAS_SC_OLLAMA_CONNECTIVITY !== 'approved-private')) {
+    errors.push('OLLAMA: production requires AIGAS_SC_OLLAMA_ENROLLMENT=approved and AIGAS_SC_OLLAMA_CONNECTIVITY=approved-private');
+  }
   return errors;
 }

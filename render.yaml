@@ -65,6 +65,21 @@ services:
         sync: false
       - key: AIGAS_GROQ_BUDGET_FILE
         sync: false
+      # Optional Ollama. Render loopback is the container itself and cannot reach
+      # the operator's Mac; a live route requires an approved private gateway
+      # (or co-location) and must never expose port 11434 publicly. OLLAMA_API_KEY
+      # is not authentication and is rejected. Leave AIGAS_SC_PROVIDER unset to
+      # keep the provider closed; a production enable needs both approval flags.
+      - key: AIGAS_SC_PROVIDER
+        sync: false
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        sync: false
+      - key: AIGAS_SC_OLLAMA_ENROLLMENT
+        sync: false
+      - key: AIGAS_SC_OLLAMA_CONNECTIVITY
+        sync: false
       # Traceability: RENDER_SERVICE_ID / RENDER_SERVICE_NAME / RENDER_GIT_COMMIT
       # are injected by Render; AIGAS_DEPLOY_ID and AIGAS_IMAGE_DIGEST are
       # optional operator/CI values that /readyz/ reports when present.

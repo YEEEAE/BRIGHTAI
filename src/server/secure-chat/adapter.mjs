@@ -1,4 +1,4 @@
-import { localCompletion, localEnabled, localModel, requireLocalReadiness } from './ollama.mjs';
+import { localCompletion, localEnabled, localModel, localStructured, requireLocalReadiness } from './ollama.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { groqRequest, requireGroqReadiness } from '../ai/groq-gateway.mjs';
 import { modelApprovalState } from './models.mjs';
@@ -43,7 +43,7 @@ const adapters = new Map([['groq', groqAdapter]]);
 export function providerConfiguration(model) {
   if (model === localModel && localEnabled()) {
     requireLocalReadiness(model);
-    return { complete: localCompletion };
+    return { complete: localCompletion, completeStructured: localStructured };
   }
   const state = modelApprovalState(model);
   const adapter = adapters.get(model?.provider);
@@ -60,6 +60,8 @@ export function providerState(model) {
     if (error?.dependencyStatus === 'expired') return 'EXPIRED';
     if (error?.code === 'NO_APPROVED_MODEL') return 'NOT_APPROVED';
     if (['PROVIDER_NOT_CONFIGURED', 'GROQ_CONFIG_INVALID', 'BUDGET_STORE_UNAVAILABLE'].includes(error?.code)) return 'PROVIDER_NOT_CONFIGURED';
+    // An open circuit is temporary, so it reports unavailable and never expands
+    // into a different provider.
     return 'PROVIDER_UNAVAILABLE';
   }
 }
@@ -71,6 +73,18 @@ export function providerReady(model) {
 export async function complete(model, messages, signal) {
   signal.throwIfAborted();
   return providerConfiguration(model).complete(model, messages, signal);
+}
+
+// Structured output is adapter-enforced for the local provider: the reply is
+// parsed as JSON and validated against the server-owned Zod schema. Never routed
+// to Groq when the local provider is unavailable.
+export async function completeStructured(model, messages, signal, schema, policy) {
+  signal.throwIfAborted();
+  const adapter = providerConfiguration(model);
+  if (model !== localModel || !adapter.completeStructured) {
+    throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'المخرجات المنظمة غير مهيأة لهذا المزود.');
+  }
+  return adapter.completeStructured(model, messages, signal, schema, policy);
 }
 
 // Internal only: tools, schemas and policy callbacks must be supplied by trusted

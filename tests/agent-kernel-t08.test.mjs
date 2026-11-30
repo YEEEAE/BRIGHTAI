@@ -177,24 +177,29 @@ test('forged, stale or replayed handoffs are rejected at run creation', async ()
   const good = buildHandoff({ runId: parent.run_id, tenantId: tenant, agentKey: 'ledger-agent', correlationId: childCorrelation });
 
   const child = await h.runtime.start(identity, tenant, startBody('ledger-agent', 'child-good', {
-    parentRunId: parent.run_id, handoff: good,
+    parentRunId: parent.run_id, handoff: good, correlationId: childCorrelation,
   }));
   assert.equal(child.status, 'RUNNING');
 
   // The handoff names the wrong parent: a replay of an earlier hop.
   await assert.rejects(h.runtime.start(identity, tenant, startBody('ledger-agent', 'child-replayed', {
-    parentRunId: otherParent.run_id, handoff: good,
+    parentRunId: otherParent.run_id, handoff: good, correlationId: childCorrelation,
   })), { code: 'HANDOFF_REJECTED' });
 
   // The handoff belongs to another tenant.
   await assert.rejects(h.runtime.start(identity, randomUUID(), startBody('ledger-agent', 'child-tenant', {
-    parentRunId: parent.run_id, handoff: good,
+    parentRunId: parent.run_id, handoff: good, correlationId: childCorrelation,
   })), { code: 'HANDOFF_REJECTED' });
 
   // The handoff was minted for another agent.
   const wrongAgent = buildHandoff({ runId: parent.run_id, tenantId: tenant, agentKey: 'firewall-agent', correlationId: childCorrelation });
   await assert.rejects(h.runtime.start(identity, tenant, startBody('ledger-agent', 'child-agent', {
-    parentRunId: parent.run_id, handoff: wrongAgent,
+    parentRunId: parent.run_id, handoff: wrongAgent, correlationId: childCorrelation,
+  })), { code: 'HANDOFF_REJECTED' });
+
+  // The handoff was minted for another plan: a stale replay from a prior run.
+  await assert.rejects(h.runtime.start(identity, tenant, startBody('ledger-agent', 'child-stale', {
+    parentRunId: parent.run_id, handoff: good, correlationId: correlation(),
   })), { code: 'HANDOFF_REJECTED' });
 
   // A forged parent id that does not exist in this tenant is refused even
@@ -264,4 +269,47 @@ test('a run past its deadline refuses further steps and revoking a product block
   await assert.rejects(h2.runtime.step(identity, tenant, live.run_id, {
     kind: 'TOOL', message: messageFor('ledger-agent'), correlationId: correlation(), idempotencyKey: 'after-revoke',
   }), { status: 403 });
+});
+
+test('product tools deny malformed arguments and fail closed when their dependency is absent', async () => {
+  const h = harness();
+  const run = await h.runtime.start(identity, tenant, startBody('ledger-agent', 'contract-run'));
+  const definition = toolFor('ledger-verify');
+  const malformed = await h.runtime.step(identity, tenant, run.run_id, {
+    kind: 'TOOL', correlationId: correlation(), idempotencyKey: 'malformed',
+    message: { tool: 'ledger-verify', action: definition.actions[0], resource: definition.resources[0],
+      capability: definition.capability, version: Number(definition.version),
+      // Wrong shape plus an injected tenant/SQL field: the server-owned schema
+      // must reject it before the adapter and never let extra fields through.
+      arguments: { eventId: 'not-a-uuid', tenantId: randomUUID(), sql: 'select * from secrets' } },
+  });
+  assert.equal(malformed.tool.status, 'FAILED');
+  assert.equal(malformed.tool.reason, 'TOOL_DENIED');
+  assert.equal(malformed.status, 'FAILED');
+  assert.equal(malformed.tool.result_ref, null);
+  assert.equal(JSON.stringify(h.store.inspect()).includes('not-a-uuid'), false);
+  assert.equal(h.evidence.rows.at(-1).action, 'kernel.agent.step.failed');
+
+  // No adapter is injected, and the memory transaction exposes no `db`: every
+  // default adapter must fail closed instead of returning a fabricated success.
+  const store = createMemoryStore();
+  const evidence = evidenceLog();
+  const runtime = createAgentRuntime({ store, tools: createProductTools(),
+    authorize: async () => ({ role: 'OWNER' }), evaluatePolicy: allow, appendEvidence: evidence.fn,
+    verifyApproval: async () => ({ approved: true, reason: 'APPROVAL_VERIFIED' }) });
+  const failing = await runtime.start(identity, tenant, startBody('risk-engine-agent', 'missing-run'));
+  const risk = toolFor('risk-assist');
+  const step = await runtime.step(identity, tenant, failing.run_id, {
+    kind: 'TOOL', correlationId: correlation(), idempotencyKey: 'missing-dependency',
+    message: { tool: 'risk-assist', action: risk.actions[0], resource: risk.resources[0],
+      capability: risk.capability, version: Number(risk.version),
+      arguments: { assetId: randomUUID(), assetVersion: 3 } },
+  });
+  assert.equal(step.tool.status, 'FAILED');
+  assert.equal(step.tool.outcome, 'UNAVAILABLE');
+  assert.equal(step.tool.reason, 'TOOL_EXECUTION_FAILED');
+  assert.equal(step.status, 'FAILED');
+  assert.equal(step.tool.result_ref, null);
+  assert.deepEqual(evidence.rows.map(row => row.action),
+    ['kernel.agent.run.started', 'kernel.agent.tool.started', 'kernel.agent.step.failed']);
 });
