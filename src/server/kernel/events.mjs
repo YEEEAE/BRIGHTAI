@@ -14,6 +14,39 @@ import { sourceTypes } from '../ledger/core.mjs';
 
 export const EVENT_CONTRACT_VERSION = 'aigas-product-event-v1';
 
+// Versioned agent lifecycle envelope for the internal outbox. This registry is
+// the single place that declares which lifecycle event versions exist and which
+// of them may be redelivered without repeating an external or paid effect.
+export const AGENT_EVENT_CONTRACT_VERSION = 'aigas-agent-event-v1';
+export const agentEventTypes = Object.freeze({
+  'agent.run.started': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_RUN' }),
+  'agent.run.resumed': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_RUN' }),
+  'agent.run.cancelled': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_RUN' }),
+  'agent.step.completed': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_STEP' }),
+  'agent.step.failed': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_STEP' }),
+  'agent.step.paused': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_STEP' }),
+  'agent.policy.denied': Object.freeze({ version: 1, retrySafe: true, aggregate: 'AGENT_STEP' }),
+  'agent.tool.started': Object.freeze({ version: 1, retrySafe: true, aggregate: 'TOOL_INVOCATION' }),
+  'agent.tool.completed': Object.freeze({ version: 1, retrySafe: true, aggregate: 'TOOL_INVOCATION' }),
+  'agent.provider.started': Object.freeze({ version: 1, retrySafe: false, aggregate: 'AGENT_RUN' }),
+  'agent.provider.completed': Object.freeze({ version: 1, retrySafe: false, aggregate: 'AGENT_RUN' }),
+  'agent.provider.failed': Object.freeze({ version: 1, retrySafe: false, aggregate: 'AGENT_RUN' }),
+  'agent.provider.uncertain': Object.freeze({ version: 1, retrySafe: false, aggregate: 'AGENT_RUN' }),
+});
+export function agentEventSpec(eventType) {
+  return Object.hasOwn(agentEventTypes, eventType) ? agentEventTypes[eventType] : null;
+}
+export function validateAgentEvent(event) {
+  const spec = event && agentEventSpec(event.event_type);
+  if (!spec || event.schema_version !== spec.version
+    || !['AGENT_RUN', 'AGENT_STEP', 'TOOL_INVOCATION'].includes(event.aggregate_type)
+    || event.contract_version !== AGENT_EVENT_CONTRACT_VERSION || !isUuid(event.event_id)
+    || !isUuid(event.correlation_id) || (event.causation_id !== null && !isUuid(event.causation_id))) {
+    throw new KernelError(409, 'UNVERSIONED_AGENT_EVENT', 'حدث الوكيل غير مطابق لعقد الإصدار المعتمد؛ لم يُرسل.');
+  }
+  return { ...spec, eventType: event.event_type };
+}
+
 export const eventKinds = Object.freeze({ DECISION: 'DECISION', OBSERVATION: 'OBSERVATION', OUTCOME: 'OUTCOME' });
 
 // `reference` names the metadata field that must carry the same UUID as

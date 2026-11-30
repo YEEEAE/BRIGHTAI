@@ -35,6 +35,13 @@ function pgStore(db) {
     getRun(tenantId, runId) {
       return one('SELECT * FROM public.aigas_agent_runs WHERE tenant_id=$1 AND id=$2 AND expires_at>now()', [tenantId, runId]);
     },
+    getRunAny(tenantId, runId) {
+      return one('SELECT * FROM public.aigas_agent_runs WHERE tenant_id=$1 AND id=$2', [tenantId, runId]);
+    },
+    expireRun(tenantId, runId) {
+      return one(`UPDATE public.aigas_agent_runs SET status='EXPIRED',updated_at=clock_timestamp()
+        WHERE tenant_id=$1 AND id=$2 AND status IN ('QUEUED','RUNNING','PAUSED') RETURNING *`, [tenantId, runId]);
+    },
     countSteps(tenantId, runId) {
       return one('SELECT count(*)::int AS total FROM public.aigas_agent_steps WHERE tenant_id=$1 AND run_id=$2', [tenantId, runId]).then(row => row?.total ?? 0);
     },
@@ -63,6 +70,12 @@ function pgStore(db) {
     updateStep(tenantId, stepId, patch, expectedStatus) {
       return one(`UPDATE public.aigas_agent_steps SET status=$3,output_ref=$4 WHERE tenant_id=$1 AND id=$2 AND status=$5 RETURNING *`,
         [tenantId, stepId, patch.status, patch.outputRef ?? null, expectedStatus]);
+    },
+    findStep(tenantId, runId, idempotencyKey) {
+      return one('SELECT * FROM public.aigas_agent_steps WHERE tenant_id=$1 AND run_id=$2 AND idempotency_key=$3', [tenantId, runId, idempotencyKey]);
+    },
+    findTool(tenantId, runId, idempotencyKey) {
+      return one('SELECT * FROM public.aigas_tool_invocations WHERE tenant_id=$1 AND run_id=$2 AND idempotency_key=$3', [tenantId, runId, idempotencyKey]);
     },
     async appendTool(input) {
       checkIdempotencyKey(input.idempotencyKey);
@@ -122,6 +135,95 @@ function pgStore(db) {
       return one(`UPDATE public.aigas_outbox SET status=$3,attempts=$4,next_attempt_at=$5
         WHERE tenant_id=$1 AND event_id=$2 RETURNING *`,
         [tenantId, eventId, patch.status, patch.attempts, asIso(patch.nextAttemptAt ?? new Date())]);
+    },
+    // Claim is the only path to dispatch. FOR UPDATE SKIP LOCKED plus an expiry
+    // makes two workers unable to own the same event, and a crashed worker is
+    // recovered only after its lease expires. The destination must still dedupe
+    // by event_id: a crash after send and before settle can redeliver.
+    claimOutbox(tenantId, { workerId, limit = 20, leaseMs = 30000, dueNow = false, runId = null } = {}) {
+      return db.query(`WITH candidate AS (
+          SELECT id FROM public.aigas_outbox
+          WHERE tenant_id=$1 AND status IN ('PENDING','FAILED') AND ($5::boolean OR next_attempt_at<=now())
+            AND ($6::uuid IS NULL OR aggregate_id=$6)
+            AND expires_at>now() AND (lease_expires_at IS NULL OR lease_expires_at<=now())
+          ORDER BY created_at,id LIMIT $2 FOR UPDATE SKIP LOCKED
+        )
+        UPDATE public.aigas_outbox o
+        SET lease_owner=$3, lease_expires_at=now()+(($4::text)||' milliseconds')::interval
+        FROM candidate c WHERE o.id=c.id RETURNING o.*`,
+        [tenantId, Math.min(Math.max(limit, 1), 50), workerId, String(leaseMs), dueNow === true, runId]).then(result => result.rows);
+    },
+    settleOutbox(tenantId, eventId, { workerId, status, attempts, nextAttemptAt }) {
+      return one(`UPDATE public.aigas_outbox
+        SET status=$4,attempts=$5,next_attempt_at=$6,
+            lease_owner=NULL,lease_expires_at=NULL,
+            dispatched_at=CASE WHEN $4='DISPATCHED' THEN clock_timestamp() ELSE dispatched_at END
+        WHERE tenant_id=$1 AND event_id=$2 AND lease_owner=$3 RETURNING *`,
+        [tenantId, eventId, workerId, status, attempts, asIso(nextAttemptAt ?? new Date())]).then(row => {
+        if (!row) throw new KernelError(409, 'OUTBOX_LEASE_LOST', 'انتهت ملكية الحدث قبل التسوية؛ لم يُسجل الإرسال.');
+        return row;
+      });
+    },
+    async recoverOutboxLeases(tenantId) {
+      const result = await db.query(`UPDATE public.aigas_outbox
+        SET lease_owner=NULL,lease_expires_at=NULL
+        WHERE tenant_id=$1 AND lease_owner IS NOT NULL AND lease_expires_at<=now()`, [tenantId]);
+      return result.rowCount ?? 0;
+    },
+    async recoverExpiredRuns(tenantId) {
+      const result = await db.query(`UPDATE public.aigas_agent_runs SET status='EXPIRED',updated_at=clock_timestamp()
+        WHERE tenant_id=$1 AND status IN ('QUEUED','RUNNING','PAUSED') AND expires_at<=now()`, [tenantId]);
+      return result.rowCount ?? 0;
+    },
+    listSteps(tenantId, runId) {
+      return db.query('SELECT * FROM public.aigas_agent_steps WHERE tenant_id=$1 AND run_id=$2 ORDER BY step_no', [tenantId, runId])
+        .then(result => result.rows);
+    },
+    countTools(tenantId, runId) {
+      return one('SELECT count(*)::int AS total FROM public.aigas_tool_invocations WHERE tenant_id=$1 AND run_id=$2', [tenantId, runId])
+        .then(row => row?.total ?? 0);
+    },
+    addRunUsage(tenantId, runId, usage) {
+      return one(`UPDATE public.aigas_agent_runs
+        SET usage_input=usage_input+$3,usage_output=usage_output+$4,usage_total=usage_total+$5,
+            provider_calls=provider_calls+1,updated_at=clock_timestamp()
+        WHERE tenant_id=$1 AND id=$2 RETURNING usage_input,usage_output,usage_total,provider_calls`,
+        [tenantId, runId, usage.input ?? 0, usage.output ?? 0, usage.total ?? 0]);
+    },
+    async createProviderAttempt(input) {
+      const existing = await one('SELECT * FROM public.aigas_provider_attempts WHERE tenant_id=$1 AND run_id=$2 AND idempotency_key=$3',
+        [input.tenantId, input.runId, input.idempotencyKey]);
+      if (existing) {
+        if (existing.id !== input.id || existing.provider !== input.provider || existing.model !== input.model) {
+          throw new KernelError(409, 'PROVIDER_ATTEMPT_CONFLICT', 'مفتاح المحاولة مرتبط بمحاولة مزوّد مختلفة.');
+        }
+        return { ...existing, replayed: true };
+      }
+      return one(`INSERT INTO public.aigas_provider_attempts
+        (id,tenant_id,run_id,agent_key,provider,model,status,idempotency_key,started_at,expires_at)
+        VALUES($1,$2,$3,$4,$5,$6,'STARTED',$7,clock_timestamp(),$8) RETURNING *`,
+        [input.id, input.tenantId, input.runId, input.agentKey, input.provider, input.model,
+          input.idempotencyKey, asIso(input.expiresAt)]).then(row => row ? { ...row, replayed: false } : row);
+    },
+    getProviderAttempt(tenantId, runId, attemptId) {
+      return one('SELECT * FROM public.aigas_provider_attempts WHERE tenant_id=$1 AND run_id=$2 AND id=$3', [tenantId, runId, attemptId]);
+    },
+    listProviderAttempts(tenantId, runId) {
+      return db.query('SELECT * FROM public.aigas_provider_attempts WHERE tenant_id=$1 AND run_id=$2 ORDER BY started_at', [tenantId, runId])
+        .then(result => result.rows);
+    },
+    listStaleProviderAttempts(tenantId, limit = 50) {
+      return db.query(`SELECT * FROM public.aigas_provider_attempts
+        WHERE tenant_id=$1 AND status='STARTED' AND expires_at<=now()
+        ORDER BY started_at LIMIT $2`, [tenantId, Math.min(Math.max(limit, 1), 100)]).then(result => result.rows);
+    },
+    updateProviderAttempt(tenantId, attemptId, patch, expectedStatus = null) {
+      return one(`UPDATE public.aigas_provider_attempts
+        SET status=$3,
+            usage_input=COALESCE($4,usage_input),usage_output=COALESCE($5,usage_output),usage_total=COALESCE($6,usage_total),
+            settled_at=CASE WHEN $3 IN ('COMPLETED','FAILED','UNCERTAIN') THEN clock_timestamp() ELSE settled_at END
+        WHERE tenant_id=$1 AND id=$2 AND ($7::text IS NULL OR status=$7) RETURNING *`,
+        [tenantId, attemptId, patch.status, patch.input ?? null, patch.output ?? null, patch.total ?? null, expectedStatus]);
     },
 
     // P20 memory. The adapter stores only the already-sanitized value and its
@@ -237,7 +339,7 @@ export function createAgentStore({ transact = transaction } = {}) {
 // the pre-transaction snapshot, so an evidence failure cannot leave a partial
 // run/step/outbox set behind — the same guarantee the SQL transaction provides.
 export function createMemoryStore({ now = () => new Date() } = {}) {
-  const state = { runs: new Map(), steps: new Map(), tools: new Map(), checkpoints: new Map(), outbox: new Map(), memory: new Map(), memoryDeletions: new Map() };
+  const state = { runs: new Map(), steps: new Map(), tools: new Map(), checkpoints: new Map(), outbox: new Map(), memory: new Map(), memoryDeletions: new Map(), providerAttempts: new Map() };
   const key = (...parts) => parts.join('|');
   const clone = value => structuredClone(value);
   const stored = (map, k) => live(clone(map.get(k)));
@@ -259,11 +361,18 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
         agent_key: input.agentKey, policy_version: input.policyVersion, status: input.status,
         idempotency_key: input.idempotencyKey, request_fingerprint: input.requestFingerprint, expires_at: input.expiresAt,
         correlation_id: input.correlationId ?? null, handoff: input.handoff ?? null, agent_version: input.agentVersion ?? null,
+        usage_input: 0, usage_output: 0, usage_total: 0, provider_calls: 0,
         created_at: now().toISOString(), updated_at: now().toISOString() };
       state.runs.set(k, input.id);
       return put(state.runs, key(input.tenantId, input.id), row);
     },
     async getRun(tenantId, runId) { return stored(state.runs, key(tenantId, runId)); },
+    async getRunAny(tenantId, runId) { return clone(state.runs.get(key(tenantId, runId)) ?? null); },
+    expireRun(tenantId, runId) {
+      const k = key(tenantId, runId), row = stored(state.runs, k);
+      if (!row || !['QUEUED', 'RUNNING', 'PAUSED'].includes(row.status)) return null;
+      return put(state.runs, k, { ...clone(row), status: 'EXPIRED', updated_at: now().toISOString() });
+    },
     countSteps(tenantId, runId) {
       const prefix = key(tenantId, runId) + '|';
       return [...state.steps.values()].filter(row => row && row.run_id === runId && row.tenant_id === tenantId).length;
@@ -295,6 +404,14 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
       const k = key(tenantId, stepId), row = stored(state.steps, k);
       if (!row || row.status !== expectedStatus) return null;
       return put(state.steps, k, { ...row, status: patch.status, output_ref: patch.outputRef ?? row.output_ref });
+    },
+    findStep(tenantId, runId, idempotencyKey) {
+      const id = state.steps.get(key(tenantId, runId, 'idem', idempotencyKey));
+      return id ? stored(state.steps, key(tenantId, id)) : null;
+    },
+    findTool(tenantId, runId, idempotencyKey) {
+      const id = state.tools.get(key(tenantId, runId, 'idem', idempotencyKey));
+      return id ? stored(state.tools, key(tenantId, id)) : null;
     },
     async appendTool(input) {
       checkIdempotencyKey(input.idempotencyKey);
@@ -341,7 +458,10 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
         }
         return previous;
       }
-      const row = { ...event, status: 'PENDING', attempts: 0, created_at: now().toISOString(), expires_at: new Date(now().getTime() + 7 * 86400000).toISOString() };
+      const created_at = now().toISOString();
+      const row = { ...event, status: 'PENDING', attempts: 0, created_at, next_attempt_at: created_at,
+        lease_owner: null, lease_expires_at: null, dispatched_at: null,
+        expires_at: new Date(now().getTime() + 7 * 86400000).toISOString() };
       state.outbox.set(k, event.event_id);
       return put(state.outbox, key(event.tenant_id, event.event_id), row);
     },
@@ -352,6 +472,111 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
       const k = key(tenantId, eventId), row = stored(state.outbox, k);
       if (!row) throw new KernelError(404, 'OUTBOX_NOT_FOUND', 'الحدث غير موجود.');
       return put(state.outbox, k, { ...row, status: patch.status, attempts: patch.attempts ?? row.attempts });
+    },
+    claimOutbox(tenantId, { workerId, limit = 20, leaseMs = 30000, dueNow = false, runId = null } = {}) {
+      const at = now().getTime();
+      const claimed = [];
+      const rows = [...state.outbox.values()].filter(row => row && row.tenant_id === tenantId
+        && ['PENDING', 'FAILED'].includes(row.status)
+        && (runId === null || row.aggregate_id === runId)
+        && (dueNow === true || new Date(row.next_attempt_at ?? row.created_at).getTime() <= at)
+        && new Date(row.expires_at).getTime() > at
+        && (!row.lease_expires_at || new Date(row.lease_expires_at).getTime() <= at))
+        .sort((a, b) => new Date(a.created_at) - new Date(b.created_at) || String(a.event_id).localeCompare(String(b.event_id)))
+        .slice(0, Math.min(Math.max(limit, 1), 50));
+      for (const row of rows) {
+        const next = put(state.outbox, key(tenantId, row.event_id), { ...clone(row), lease_owner: workerId,
+          lease_expires_at: new Date(at + leaseMs).toISOString() });
+        claimed.push(next);
+      }
+      return claimed;
+    },
+    settleOutbox(tenantId, eventId, { workerId, status, attempts, nextAttemptAt }) {
+      const k = key(tenantId, eventId), row = stored(state.outbox, k);
+      if (!row || row.lease_owner !== workerId) throw new KernelError(409, 'OUTBOX_LEASE_LOST', 'انتهت ملكية الحدث قبل التسوية؛ لم يُسجل الإرسال.');
+      return put(state.outbox, k, { ...clone(row), status, attempts,
+        next_attempt_at: new Date(nextAttemptAt ?? now()).toISOString(), lease_owner: null, lease_expires_at: null,
+        dispatched_at: status === 'DISPATCHED' ? now().toISOString() : row.dispatched_at ?? null });
+    },
+    recoverOutboxLeases(tenantId) {
+      const at = now().getTime();
+      let recovered = 0;
+      for (const [k, row] of state.outbox.entries()) {
+        if (row && row.tenant_id === tenantId && row.lease_owner && row.lease_expires_at
+          && new Date(row.lease_expires_at).getTime() <= at) {
+          state.outbox.set(k, { ...clone(row), lease_owner: null, lease_expires_at: null });
+          recovered += 1;
+        }
+      }
+      return recovered;
+    },
+    recoverExpiredRuns(tenantId) {
+      const at = now().getTime();
+      let recovered = 0;
+      for (const [k, row] of state.runs.entries()) {
+        if (row && row.tenant_id === tenantId && ['QUEUED', 'RUNNING', 'PAUSED'].includes(row.status)
+          && new Date(row.expires_at).getTime() <= at) {
+          state.runs.set(k, { ...clone(row), status: 'EXPIRED', updated_at: now().toISOString() });
+          recovered += 1;
+        }
+      }
+      return recovered;
+    },
+    listSteps(tenantId, runId) {
+      return [...state.steps.values()].filter(row => row && row.tenant_id === tenantId && row.run_id === runId)
+        .sort((a, b) => a.step_no - b.step_no).map(row => clone(row));
+    },
+    countTools(tenantId, runId) {
+      return [...state.tools.values()].filter(row => row && row.tenant_id === tenantId && row.run_id === runId).length;
+    },
+    addRunUsage(tenantId, runId, usage) {
+      const k = key(tenantId, runId), row = stored(state.runs, k);
+      if (!row) throw new KernelError(404, 'RUN_NOT_FOUND', 'التشغيل غير موجود.');
+      return put(state.runs, k, { ...clone(row),
+        usage_input: (row.usage_input ?? 0) + (usage.input ?? 0),
+        usage_output: (row.usage_output ?? 0) + (usage.output ?? 0),
+        usage_total: (row.usage_total ?? 0) + (usage.total ?? 0),
+        provider_calls: (row.provider_calls ?? 0) + 1 });
+    },
+    createProviderAttempt(input) {
+      const k = key(input.tenantId, input.runId, 'pidem', input.idempotencyKey);
+      const existingId = state.providerAttempts.get(k);
+      if (existingId) {
+        const existing = stored(state.providerAttempts, key(input.tenantId, existingId));
+        if (existing.id !== input.id || existing.provider !== input.provider || existing.model !== input.model) {
+          throw new KernelError(409, 'PROVIDER_ATTEMPT_CONFLICT', 'مفتاح المحاولة مرتبط بمحاولة مزوّد مختلفة.');
+        }
+        return { ...existing, replayed: true };
+      }
+      const row = { id: input.id, tenant_id: input.tenantId, run_id: input.runId, agent_key: input.agentKey,
+        provider: input.provider, model: input.model, status: 'STARTED', idempotency_key: input.idempotencyKey,
+        usage_input: null, usage_output: null, usage_total: null,
+        started_at: now().toISOString(), settled_at: null, expires_at: input.expiresAt };
+      state.providerAttempts.set(k, row.id);
+      return { ...put(state.providerAttempts, key(input.tenantId, row.id), row), replayed: false };
+    },
+    getProviderAttempt(tenantId, runId, attemptId) {
+      const row = stored(state.providerAttempts, key(tenantId, attemptId));
+      return row && row.run_id === runId ? row : null;
+    },
+    listProviderAttempts(tenantId, runId) {
+      return [...state.providerAttempts.values()].filter(row => row && row.tenant_id === tenantId && row.run_id === runId)
+        .sort((a, b) => new Date(a.started_at) - new Date(b.started_at)).map(row => clone(row));
+    },
+    listStaleProviderAttempts(tenantId, limit = 50) {
+      const at = now().getTime();
+      return [...state.providerAttempts.values()].filter(row => row && row.tenant_id === tenantId
+        && row.status === 'STARTED' && new Date(row.expires_at).getTime() <= at)
+        .sort((a, b) => new Date(a.started_at) - new Date(b.started_at)).slice(0, Math.min(Math.max(limit, 1), 100))
+        .map(row => clone(row));
+    },
+    updateProviderAttempt(tenantId, attemptId, patch, expectedStatus = null) {
+      const k = key(tenantId, attemptId), row = stored(state.providerAttempts, k);
+      if (!row || (expectedStatus && row.status !== expectedStatus)) return null;
+      return put(state.providerAttempts, k, { ...clone(row), status: patch.status,
+        usage_input: patch.input ?? row.usage_input, usage_output: patch.output ?? row.usage_output,
+        usage_total: patch.total ?? row.usage_total,
+        settled_at: ['COMPLETED', 'FAILED', 'UNCERTAIN'].includes(patch.status) ? now().toISOString() : row.settled_at });
     },
     async appendMemory(input) {
       const id = input.id ?? randomUUID();

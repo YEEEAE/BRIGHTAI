@@ -7,6 +7,52 @@ export const RUNTIME_VERSION = 'aigas-agent-v1';
 export const HANDOFF_VERSION = 'aigas-handoff-v1';
 export const POLICY_EVALUATION_VERSION = 'kernel-policy-v1';
 export const OUTBOX_SCHEMA_VERSION = 1;
+export const OUTBOX_CONTRACT_VERSION = 'aigas-agent-event-v1';
+
+// Versioned internal event registry. `retrySafe` marks events whose redelivery
+// cannot repeat an external or paid effect. Provider start/completion events are
+// deliberately not retry-safe: a dispatch retry must never stand in for a second
+// provider call. `version` is persisted as the outbox `schema_version`.
+export const OUTBOX_EVENTS = Object.freeze({
+  'agent.run.started': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.run.resumed': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.run.cancelled': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.step.completed': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.step.failed': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.step.paused': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.policy.denied': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.tool.started': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.tool.completed': Object.freeze({ version: 1, retrySafe: true, effect: 'INTERNAL' }),
+  'agent.provider.started': Object.freeze({ version: 1, retrySafe: false, effect: 'PAID_PROVIDER' }),
+  'agent.provider.completed': Object.freeze({ version: 1, retrySafe: false, effect: 'PAID_PROVIDER' }),
+  'agent.provider.failed': Object.freeze({ version: 1, retrySafe: false, effect: 'PAID_PROVIDER' }),
+  'agent.provider.uncertain': Object.freeze({ version: 1, retrySafe: false, effect: 'PAID_PROVIDER' }),
+});
+export const outboxEventSpec = eventType => OUTBOX_EVENTS[eventType] ?? null;
+export const isOutboxEventType = eventType => Object.hasOwn(OUTBOX_EVENTS, eventType);
+export const eventRetrySafe = eventType => outboxEventSpec(eventType)?.retrySafe === true;
+
+// Internal dispatch bounds. A lease is short enough to recover a crashed worker
+// and long enough to cover one bounded send; expiry never authorizes a second
+// paid call, only another delivery attempt of a retry-safe event.
+export const OUTBOX_LIMITS = Object.freeze({
+  leaseMs: 30 * 1000,
+  batch: 20,
+  maxAttempts: 3,
+  baseBackoffMs: 1000,
+  maxBackoffMs: 60 * 1000,
+});
+
+// Tools are classified by whether a replay can repeat a side effect. All
+// current handlers are read-only/consultative; anything not listed is treated as
+// unsafe so a PENDING row after a crash is reported uncertain, never re-run.
+const SAFE_TOOLS = Object.freeze(new Set([
+  'policy-check', 'evidence-append', 'memory-read', 'firewall-evaluate',
+  'inspect_input', 'read_policy', 'classify', 'recommend_redaction', 'explain_decision',
+  'ledger-verify', 'human-gate-status', 'secure-chat-ready',
+]));
+
+export const PROVIDER_ATTEMPT_STATUSES = Object.freeze(['STARTED','COMPLETED','FAILED','UNCERTAIN']);
 
 export const RUN_STATUSES = Object.freeze(['QUEUED','RUNNING','PAUSED','COMPLETED','FAILED','CANCELLED','EXPIRED']);
 export const STEP_STATUSES = Object.freeze(['PENDING','RUNNING','DONE','FAILED','CANCELLED']);
@@ -147,16 +193,25 @@ export function handoffAllowed(handoff, tenantId, { revoked = false, requiredAge
   if (handoff.handoff_id !== fingerprint([handoff.run_id, handoff.parent_step_id ?? handoff.parent_run_id, handoff.correlation_id])) return false;
   return true;
 }
+export const toolRetrySafe = toolName => SAFE_TOOLS.has(toolName);
+
 export function outboxEvent({ tenantId, aggregateType, aggregateId, eventType, correlationId, causationId = null, payloadRef, idempotencyKey }) {
   const aggregates = ['AGENT_RUN','AGENT_STEP','TOOL_INVOCATION','BUDGET','MEMORY'];
-  if (!isUuid(tenantId) || !aggregates.includes(aggregateType) || !isUuid(aggregateId)
+  const spec = outboxEventSpec(eventType);
+  if (!isUuid(tenantId) || !aggregates.includes(aggregateType) || !isUuid(aggregateId) || !spec
     || typeof eventType !== 'string' || !/^[a-z][a-z0-9.-]{1,63}$/.test(eventType)
     || !isUuid(correlationId) || (causationId !== null && !isUuid(causationId))
     || referenceTenant(payloadRef) !== tenantId || typeof idempotencyKey !== 'string' || !/^[A-Za-z0-9_.:-]{1,128}$/.test(idempotencyKey)) return null;
+  // Deterministic UUID: the same tenant+key always yields the same event id, and
+  // the value is valid for the uuid primary key as well as for memory stores.
+  const digest = fingerprint(['outbox', tenantId, idempotencyKey]);
+  const eventId = `${digest.slice(0, 8)}-${digest.slice(8, 12)}-5${digest.slice(13, 16)}-a${digest.slice(17, 20)}-${digest.slice(20, 32)}`;
   return Object.freeze({
-    event_id: fingerprint(['outbox', tenantId, idempotencyKey]), tenant_id: tenantId,
+    event_id: eventId, tenant_id: tenantId,
     aggregate_type: aggregateType, aggregate_id: aggregateId, event_type: eventType,
-    schema_version: OUTBOX_SCHEMA_VERSION, correlation_id: correlationId, causation_id: causationId,
+    schema_version: spec.version, contract_version: OUTBOX_CONTRACT_VERSION,
+    correlation_id: correlationId, causation_id: causationId,
     payload_ref: payloadRef, idempotency_key: idempotencyKey,
+    retry_safe: spec.retrySafe,
   });
 }

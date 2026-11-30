@@ -57,7 +57,7 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
     return { allowed: true, reason: 'POLICY_ALLOW', obligations: decision.obligations ?? [] };
   };
   return {
-    async execute({ tx, identity, tenantId, agentKey, toolId, message, signal, deadlineMs = timeoutMs }) {
+    async execute({ tx, identity, tenantId, agentKey, toolId, message, signal, deadlineMs = timeoutMs, isActive = null }) {
       const parsed = toolMessageSchema.safeParse(message);
       if (!parsed.success) throw new KernelError(400, 'INVALID_TOOL_MESSAGE', 'رسالة الأداة غير صالحة.');
       const call = parsed.data;
@@ -83,6 +83,16 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
         return toolResultSchema.parse({ tool: call.tool, status: 'FAILED', outcome: 'UNAVAILABLE', summary: 'معالج الأداة غير مهيأ على هذه البيئة.',
           result_ref: null, policy_version: policyVersion(agentKey), reason: 'TOOL_UNAVAILABLE' });
       }
+      // Cancel/revoke is re-read from durable state immediately before the
+      // handler. A stored status is not trusted from the start of the step.
+      if (typeof isActive === 'function') {
+        try { await isActive(); }
+        catch (error) {
+          return toolResultSchema.parse({ tool: call.tool, status: 'CANCELLED', outcome: 'UNAVAILABLE',
+            summary: 'أُلغي التشغيل أو سُحبت الإتاحة قبل تنفيذ الأداة.', result_ref: null,
+            policy_version: policyVersion(agentKey), reason: error?.code === 'RUN_CANCELLED' ? 'RUN_CANCELLED' : 'TOOL_NOT_ACTIVE' });
+        }
+      }
       let raw;
       try {
         raw = await withDeadline(() => handler({ tx, identity, tenantId, agentKey, message: call, signal }), Math.min(deadlineMs, timeoutMs), signal);
@@ -91,6 +101,16 @@ export function createToolExecutor({ tools = Object.create(null), evaluatePolicy
         return toolResultSchema.parse({ tool: call.tool, status: cancelled ? 'CANCELLED' : 'FAILED', outcome: 'UNAVAILABLE',
           summary: cancelled ? 'أُلغي الاستدعاء قبل التنفيذ.' : 'تعذر تنفيذ الأداة؛ لم يُؤكد نتيجة خارجية.',
           result_ref: null, policy_version: policyVersion(agentKey), reason: cancelled ? 'RUN_CANCELLED' : 'TOOL_EXECUTION_FAILED' });
+      }
+      // The run may have been cancelled or revoked while the handler ran. The
+      // result is then discarded rather than persisted as an executed action.
+      if (typeof isActive === 'function') {
+        try { await isActive(); }
+        catch (error) {
+          return toolResultSchema.parse({ tool: call.tool, status: 'CANCELLED', outcome: 'UNAVAILABLE',
+            summary: 'أُلغي التشغيل أثناء تنفيذ الأداة؛ لم تُعتمد النتيجة.', result_ref: null,
+            policy_version: policyVersion(agentKey), reason: error?.code === 'RUN_CANCELLED' ? 'RUN_CANCELLED' : 'TOOL_NOT_ACTIVE' });
+        }
       }
       if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !['ALLOW','DENY'].includes(raw.outcome)) {
         return toolResultSchema.parse({ tool: call.tool, status: 'FAILED', outcome: 'UNAVAILABLE', summary: 'نتيجة الأداة غير مطابقة للعقد.',

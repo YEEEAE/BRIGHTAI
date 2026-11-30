@@ -1,54 +1,11 @@
 #
 ---
 
-## P21 — Outbox وحلقات الوكلاء والتعافي والتكامل بين المنتجات
 
-**التبعيات:** P10 P20. **معايير الإغلاق:** BE-04 KE-02 KE-03 KE-04 LD-04 QA-04. **الموانع المرتبطة:** F10 F12.
-
-**الملفات المستهدفة:**
-- `src/server/agents/orchestrator.mjs (من P03)`
-- `src/server/agents/tool-executor.mjs (من P03)`
-- `src/server/agents/runtime.mjs (من P03)`
-- `src/server/agents/repository.mjs (من P03)`
-- `src/server/kernel/events.mjs`
-- `src/server/ledger/writer.mjs`
-- `src/server/human-gate/integration.mjs`
-- `src/server/firewall/binding.mjs`
-- `migrations/ (عند الحاجة)`
-- `tests/ (اختبارات integration/recovery جديدة)`
-
-**أوامر العمل:**
-
-نفّذ durable outbox/dispatch داخلي بعقد versioned events وcausation/correlation وidempotency. استكمل bounded steps/deadlines/cancel/lease recovery وretry فقط للعمليات الآمنة؛ reconcile provider uncertainty دون مضاعفة استدعاء مدفوع. أضف checkpoint/resume مع recheck للعضوية والسياسة والحصة وapproval fingerprint؛ امنع تنفيذ tool بعد cancel/revoke. نفّذ سيناريوهات مستقلة لكل وكيل وتدفق كامل بين الخمسة عبر Kernel، وحقن فشل من mock للـDB/Ledger/provider/crash بين commit وdispatch.
-
-**معيار التسليم:**
-
-لا event مكرر ولا أثر جانبي مكرر، recovery بعد restart، الأدلة تطابق sequence، توقف آمن عند failure، تشغيل مستقل وتكامل اختياري حقيقي، bounded loop وقياسات تكلفة/زمن ضمن الحدود المعتمدة.
 
 ---
 
-## P22 — اعتماد Groq والتحقق الحي لكل وكيل وحدود FinOps
 
-**التبعيات:** P04 P21. **معايير الإغلاق:** SC-02 SC-04 SC-05 FW-02 FW-03. **الموانع المرتبطة:** F03 F10 F11 F12.
-
-**الملفات المستهدفة:**
-- `src/server/ai/groq-gateway.mjs`
-- `src/server/ai/public-sandbox-limiter.mjs`
-- `src/server/secure-chat/models.mjs`
-- `src/server/firewall/provider.mjs`
-- `src/server/kernel/env.mjs`
-- `.env.example`
-- `render.yaml`
-- `src/server/agents/ (ملفات P03–P10)`
-- `tests/helpers/secure-chat-model.mjs`
-
-**أوامر العمل:**
-
-أكمل enrollment بمرجع موافقة النموذج ومزود البيانات والإقامة والاحتفاظ والـtool capabilities. افحص توفر النموذج المرجعي qwen/qwen3.8-27b في الحساب الحقيقي؛ لا تفترض أنه موجود ولا تستبدله دون موافقة. وحد credential server-side ولا تستخرج قيمته للتقرير. جهّز contract tests لكل وكيل: schema/tool calls/results/cancellation، قياس tokens وreservation/settlement مشتركة بين workers، ضمان no egress عند deny. إذا أثبتت آلية الحساب أن probe/inference مجاني فعليًا نفّذ minimal synthetic invocation لكل وكيل عبر gateway؛ ميزانية المستخدم الحالية 0 USD، لا استدعاء غير مضمون المجانية. عند عدم توفر الأداة أو الاعتماد أو الموافقة اترك live AI محجوبًا وقدم دليل mock واضح.
-
-**معيار التسليم:**
-
-سجل model/provider approval حقيقي، اثبات tool call عبر كل وكيل، model/latency/tokens/cost موثقة، منع ميزانية متجاوزة وتزامن، صفر نداءات عند الحظر؛ لا PASS حي من mock.
 
 ---
 

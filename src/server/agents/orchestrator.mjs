@@ -18,6 +18,11 @@ const planSchema = z.strictObject({
   correlationId: z.uuidv4(),
   idempotencyKey: z.string().regex(keyPattern),
   deadlineMs: z.number().int().min(LIMITS.minDeadlineMs).max(LIMITS.maxDeadlineMs).optional(),
+  // chain: each agent receives the previous tenant-bound handoff and the plan
+  // stops on the first non-completed run. independent: every agent is an
+  // isolated run with no cross-agent context; one failure does not cancel the
+  // others, which is the supported "optional integration" mode.
+  mode: z.enum(['chain','independent']).optional(),
 });
 
 export function createOrchestrator({ runtime, authorize = kernelAuthorize, randomId = () => randomUUID(), now = () => new Date() } = {}) {
@@ -33,6 +38,8 @@ export function createOrchestrator({ runtime, authorize = kernelAuthorize, rando
       if (new Set(input.plan.map(item => item.agentKey)).size !== input.plan.length) {
         throw new KernelError(400, 'DUPLICATE_AGENT', 'لا يمكن تكرار الوكيل في خطة واحدة.');
       }
+      const independent = input.mode === 'independent';
+      const startedAt = now().getTime();
       const executed = [];
       let previous = null;
       for (const [index, item] of input.plan.entries()) {
@@ -43,11 +50,16 @@ export function createOrchestrator({ runtime, authorize = kernelAuthorize, rando
           await runtime.store.transact(tx => authorize(tx, identity, tenantId, manifest.product, 'agent.orchestrate'));
         } catch (error) {
           executed.push({ run_id: null, agent_key: item.agentKey, product: manifest.product,
-            status: 'DENIED', reason: error?.code ?? 'ACCESS_DENIED' });
-          break;
+            status: 'DENIED', reason: error?.code ?? 'ACCESS_DENIED',
+            correlation_id: input.correlationId, handoff: null });
+          if (!independent) break;
+          continue;
         }
-        const correlationId = index === 0 ? input.correlationId : randomId();
-        let handoff = previous?.handoff ?? null;
+        // Correlation identifies the plan, not one hop. Reusing it keeps a
+        // replayed plan byte-identical for start idempotency; the hop lineage
+        // is carried by the tenant-bound handoff and parent run/step ids.
+        const correlationId = input.correlationId;
+        let handoff = independent ? null : previous?.handoff ?? null;
         if (handoff && !handoffAllowed(handoff, tenantId, { requiredAgentKey: item.agentKey })) {
           handoff = buildHandoff({ runId: previous.run_id, parentRunId: previous.parent_run_id ?? null,
             parentStepId: previous.step_id ?? null, tenantId, agentKey: item.agentKey, correlationId,
@@ -56,7 +68,8 @@ export function createOrchestrator({ runtime, authorize = kernelAuthorize, rando
         const run = await runtime.start(identity, tenantId, {
           agentKey: item.agentKey, objective: item.objective, synthetic: true, correlationId,
           idempotencyKey: input.idempotencyKey + ':' + index,
-          parentRunId: previous?.run_id ?? null, parentStepId: previous?.step_id ?? null,
+          parentRunId: independent ? null : previous?.run_id ?? null,
+          parentStepId: independent ? null : previous?.step_id ?? null,
           deadlineMs: input.deadlineMs, handoff,
         });
         let current = run;
@@ -76,11 +89,12 @@ export function createOrchestrator({ runtime, authorize = kernelAuthorize, rando
         }
         executed.push({ run_id: run.run_id, agent_key: item.agentKey, product: manifest.product,
           status: current.status ?? run.status, handoff: current.handoff ?? run.handoff, correlation_id: correlationId });
-        if (current.status !== 'COMPLETED') break;
+        if (!independent && current.status !== 'COMPLETED') break;
         previous = { ...current, parent_run_id: run.parent_run_id ?? null };
       }
-      return Object.freeze({ status: executed.at(-1)?.status === 'COMPLETED' && executed.length === input.plan.length ? 'COMPLETED' : 'PARTIAL',
-        correlation_id: input.correlationId, runs: executed });
+      const completed = executed.length === input.plan.length && executed.every(item => item.status === 'COMPLETED');
+      return Object.freeze({ status: completed ? 'COMPLETED' : 'PARTIAL', mode: independent ? 'independent' : 'chain',
+        correlation_id: input.correlationId, elapsed_ms: Math.max(0, now().getTime() - startedAt), runs: executed });
     },
   };
 }
