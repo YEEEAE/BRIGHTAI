@@ -43,14 +43,27 @@ function git(...args) {
 function sourceIdentity(strict) {
   let commit = null;
   let clean = false;
+  let gitReadable = false;
   try {
     commit = commitFrom(git('rev-parse', 'HEAD'));
-    clean = git('status', '--porcelain', '--untracked-files=all') === '';
+    const status = git('status', '--porcelain', '--untracked-files=all');
+    clean = status === '';
+    gitReadable = true;
+    if (strict && !clean) {
+      const entries = status.split('\n');
+      console.error('release source: dirty entries=%d, node_modules_link=%s',
+        entries.length, entries.includes('?? node_modules'));
+    }
   } catch {
     // Local builds without Git still produce an artifact, with unknown provenance.
   }
   if (strict && (!clean || !matchesDeclaredRelease(commit))) {
-    throw new Error('RELEASE_SOURCE_UNVERIFIED');
+    const diagnostics = {
+      gitReadable, headValid: Boolean(commit), clean,
+      operatorMatches: Boolean(commit && commitFrom(process.env.AIGAS_RELEASE_SHA) === commit),
+      renderMatches: Boolean(commit && commitFrom(process.env.RENDER_GIT_COMMIT) === commit),
+    };
+    throw new Error('RELEASE_SOURCE_UNVERIFIED ' + JSON.stringify(diagnostics));
   }
   return { commit, clean };
 }
