@@ -12,16 +12,19 @@ services:
     autoDeployTrigger: off
     # The committed lockfile is package-lock.json; no pnpm lockfile is present.
     buildCommand: npm ci && npm run build
-    # Operator: attach the domain to this Node web service, not dist/client.
-    # Forward /app/* and /app/api/* unchanged; bypass every CDN cache for /app/*.
-    # Keep the current static origin (srv-d7m5bcjbc2fs73826v20) as the rollback
-    # target until P15; this Blueprint never changes DNS or the static service.
+    # Validate on the isolated service URL first. Production routing requires
+    # T27 and owner approval. The existing static service is a separate origin.
     startCommand: npm start
     # Fail closed: the platform probe is readiness, so traffic is not routed
     # until dependencies are ready. /healthz/ stays the separate liveness probe
     # for a dead process; both spellings are answered without a redirect.
     healthCheckPath: /readyz/
     envVars:
+      - key: AIGAS_REQUIRE_PINNED_RELEASE
+        value: "true"
+      # Set to the full approved Git SHA before triggering the isolated deploy.
+      - key: AIGAS_RELEASE_SHA
+        sync: false
       - key: NODE_VERSION
         value: 22.23.5
       - key: HOST
@@ -32,8 +35,7 @@ services:
       - key: AIGAS_APP_ENABLED
         value: "false"
       # Readiness probes the auth JWKS host (2s timeout, 15s cache). It is the
-      # only readiness check that leaves the service; disable it only if the
-      # deployment cannot reach the auth host at all.
+      # candidate requires this check to verify Auth connectivity.
       - key: AIGAS_HEALTH_AUTH_PROBE
         value: "true"
       # Runtime secret names required for a working service. Values are set in

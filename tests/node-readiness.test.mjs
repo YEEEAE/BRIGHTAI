@@ -22,6 +22,7 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
   pg.Client.prototype.connect = async () => {};
   pg.Client.prototype.query = async () => ({ rows: [{ kernel_schema: true }] });
   pg.Client.prototype.end = async () => {};
+  process.env.AIGAS_APP_ENABLED = 'true';
   const sha = 'a'.repeat(40);
   process.env.AIGAS_VERSION_FILE = join(dir, 'version.json');
   writeFileSync(process.env.AIGAS_VERSION_FILE, JSON.stringify({ commit: sha }));
@@ -38,7 +39,9 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
     process.env.NEON_AUTH_BASE_URL = `https://${name}.example.test`;
     process.env.NEON_AUTH_JWKS_URL = `https://${name}.example.test/jwks`;
     globalThis.fetch = async () => response;
-    assert.equal((await readiness()).state, expected, name);
+    const report = await readiness();
+    assert.equal(report.state, expected, name);
+    assert.equal(report.dependencies.portal, expected === 'ready' ? 'ENABLED' : 'BLOCKED', name);
   }
   process.env.AIGAS_RELEASE_SHA = sha;
   process.env.RENDER_GIT_COMMIT = 'b'.repeat(40);
@@ -46,4 +49,13 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
   const mismatch = await readiness();
   assert.equal(mismatch.state, 'blocked');
   assert.equal(mismatch.release.consistent, false);
+
+  delete process.env.AIGAS_RELEASE_SHA;
+  delete process.env.RENDER_GIT_COMMIT;
+  process.env.AIGAS_REQUIRE_PINNED_RELEASE = 'true';
+  resetBuildIdentity();
+  const unpinned = await readiness();
+  assert.equal(unpinned.release.consistent, null);
+  assert.equal(unpinned.state, 'blocked');
+  assert.equal(unpinned.dependencies.portal, 'BLOCKED');
 });

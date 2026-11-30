@@ -65,7 +65,9 @@ export async function readiness() {
   const identity = buildIdentity();
   const config = authConfig();
   const [database, auth] = await Promise.all([probeDatabase(), authState(config)]);
-  const state = identity.consistent === false ? 'blocked' : stateOf(database.state, auth.state);
+  const requiresIdentity = env('RENDER') === 'true' || env('AIGAS_REQUIRE_PINNED_RELEASE') === 'true';
+  const releaseBlocked = identity.consistent === false || (requiresIdentity && identity.consistent !== true);
+  const state = releaseBlocked ? 'blocked' : stateOf(database.state, auth.state);
   return {
     schema: 1,
     status: state === 'ready' ? 'ready' : 'not_ready',
@@ -75,7 +77,7 @@ export async function readiness() {
       database: database.state,
       auth: auth.state,
       authProbe: auth.probe,
-      portal: isPortalEnabled() ? 'ENABLED' : 'DISABLED',
+      portal: !isPortalEnabled() ? 'DISABLED' : state === 'ready' ? 'ENABLED' : 'BLOCKED',
     },
     release: {
       commit: identity.commit,

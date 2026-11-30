@@ -30,7 +30,8 @@ export default defineConfig({
   },
   // Keep bundled scripts external so runtime CSP can allow only same-origin modules.
   vite: { build: { assetsInlineLimit: 0 } },
-  build: { inlineStylesheets: 'never' },
+  outDir: './dist',
+  build: { inlineStylesheets: 'never', server: './server', client: './client' },
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [sitemap({ filter: page => isPublicIndexPath(new URL(page).pathname) }), seoBuild(), buildVersion()],

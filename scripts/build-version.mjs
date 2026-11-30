@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, relative, sep } from 'node:path';
 
 // Records what this build was produced from, next to the server entry point.
 // The file is read back by /healthz and /readyz, so a running process can prove the commit
@@ -13,53 +15,105 @@ function commitFrom(value) {
   return COMMIT.test(normalized) ? normalized : null;
 }
 
-// Render provides RENDER_GIT_COMMIT for git-triggered builds; CI can pass
-// AIGAS_RELEASE_SHA explicitly. A local build falls back to the checkout, and a
-// missing git binary must not fail the build.
-function resolveCommit() {
-  for (const candidate of [process.env.AIGAS_RELEASE_SHA, process.env.RENDER_GIT_COMMIT]) {
-    const commit = commitFrom(candidate);
-    if (commit) return commit;
-  }
-  try {
-    return commitFrom(execFileSync('git', ['rev-parse', 'HEAD'], {
-      cwd: process.cwd(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
-    }));
-  } catch {
-    return null;
-  }
+const root = new URL('../', import.meta.url);
+const manifestPath = 'server/version.json';
+
+export function requiresPinnedRelease() {
+  return process.env.RENDER === 'true' || process.env.AIGAS_REQUIRE_PINNED_RELEASE === 'true';
 }
 
-// The lockfile is the reproducible part of `npm ci`; pinning its digest ties the
-// artifact to the exact dependency tree that produced it.
-function lockfileDigest() {
+function claims() {
+  return [process.env.AIGAS_RELEASE_SHA, process.env.RENDER_GIT_COMMIT]
+    .filter(value => value !== undefined);
+}
+
+function matchesDeclaredRelease(commit) {
+  const declared = claims();
+  return commit && declared.length > 0
+    && (process.env.RENDER !== 'true' || (process.env.AIGAS_RELEASE_SHA && process.env.RENDER_GIT_COMMIT))
+    && declared.every(value => commitFrom(value) === commit);
+}
+
+function git(...args) {
+  return execFileSync('git', ['-c', 'core.fsmonitor=false', ...args], {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim();
+}
+
+function sourceIdentity(strict) {
+  let commit = null;
+  let clean = false;
   try {
-    const raw = readFileSync(new URL('../package-lock.json', import.meta.url));
-    return `sha256:${createHash('sha256').update(raw).digest('hex')}`;
+    commit = commitFrom(git('rev-parse', 'HEAD'));
+    clean = git('status', '--porcelain', '--untracked-files=all') === '';
   } catch {
-    return null;
+    // Local builds without Git still produce an artifact, with unknown provenance.
+  }
+  if (strict && (!clean || !matchesDeclaredRelease(commit))) {
+    throw new Error('RELEASE_SOURCE_UNVERIFIED');
+  }
+  return { commit, clean };
+}
+
+function digest(bytes) {
+  return `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+}
+
+function lockfileDigest() {
+  return digest(readFileSync(new URL('package-lock.json', root)));
+}
+
+// Hash paths and contents for the entire deployed output. Exclude the manifest
+// itself so its digest can be recomputed at startup.
+function artifactDigest(directory) {
+  const base = fileURLToPath(directory);
+  const hash = createHash('sha256');
+  function walk(folder) {
+    for (const entry of readdirSync(folder, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name))) {
+      const path = join(folder, entry.name);
+      const name = relative(base, path).split(sep).join('/');
+      if (name === manifestPath) continue;
+      if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) hash.update(JSON.stringify([name, digest(readFileSync(path))]) + '\n');
+      else throw new Error('RELEASE_ARTIFACT_UNSUPPORTED_ENTRY');
+    }
+  }
+  walk(base);
+  return `sha256:${hash.digest('hex')}`;
+}
+
+export function verifyReleaseArtifact() {
+  const directory = new URL('dist/', root);
+  const manifest = JSON.parse(readFileSync(new URL(manifestPath, directory), 'utf8'));
+  if (manifest.schema !== 1 || manifest.sourceClean !== true || !commitFrom(manifest.commit)
+    || !matchesDeclaredRelease(manifest.commit) || process.env.AIGAS_VERSION_FILE
+    || manifest.node !== process.version || manifest.packageLock !== lockfileDigest()
+    || manifest.outputDigest !== artifactDigest(directory)) {
+    throw new Error('RELEASE_ARTIFACT_UNVERIFIED');
   }
 }
 
 export default function buildVersion() {
-  let serverDir;
+  let outputDir;
+  let source;
   const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   return {
     name: 'brightai-build-version',
     hooks: {
-      // `astro:build:done` hands the client directory; the server bundle path is
-      // the resolved config value, so version.json lands next to entry.mjs.
-      'astro:config:done': ({ config }) => { serverDir = config.build.server; },
+      'astro:config:done': ({ config }) => { outputDir = config.outDir; },
+      'astro:build:start': () => { source = sourceIdentity(requiresPinnedRelease()); },
       'astro:build:done': ({ logger }) => {
         const info = {
           schema: 1,
           version,
-          commit: resolveCommit(),
+          commit: source.commit,
+          sourceClean: source.clean,
           builtAt: new Date().toISOString(),
           node: process.version,
           packageLock: lockfileDigest(),
+          outputDigest: artifactDigest(outputDir),
         };
-        writeFileSync(new URL('version.json', serverDir), `${JSON.stringify(info, null, 2)}\n`);
+        writeFileSync(new URL(manifestPath, outputDir), `${JSON.stringify(info, null, 2)}\n`);
         logger.info(`version.json: ${info.commit ? info.commit.slice(0, 12) : 'commit unknown'}`);
       },
     },

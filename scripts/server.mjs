@@ -1,3 +1,4 @@
+import { requiresPinnedRelease, verifyReleaseArtifact } from './build-version.mjs';
 import { isApiSurface, normalizePath, resolveRoute } from '../src/server/api/routes.mjs';
 import { apiBoundary } from '../src/server/api/boundary.mjs';
 import { createServer as httpServer } from 'node:http';
@@ -9,6 +10,15 @@ import { publicSite } from '../src/server/seo/indexability.mjs';
 import { liveResponse } from '../src/server/kernel/liveness.mjs';
 import { probeResponse } from '../src/server/kernel/probe-response.mjs';
 import { readyResponse, failureReport } from '../src/server/kernel/health-endpoint.mjs';
+
+if (requiresPinnedRelease()) {
+  try {
+    verifyReleaseArtifact();
+  } catch {
+    console.error('RELEASE_ARTIFACT_UNVERIFIED');
+    process.exit(1);
+  }
+}
 
 // The standalone adapter serves /page/index.html from disk before Astro
 // middleware. Apply only the explicit public redirect table before that handler.

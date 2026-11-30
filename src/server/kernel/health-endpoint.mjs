@@ -50,7 +50,7 @@ export function failureReport(errorCode = 'READINESS_CHECK_FAILED') {
       database: 'UNKNOWN',
       auth: 'UNKNOWN',
       authProbe: 'UNKNOWN',
-      portal: isPortalEnabled() ? 'ENABLED' : 'DISABLED',
+      portal: isPortalEnabled() ? 'BLOCKED' : 'DISABLED',
     },
     release: current
       ? { commit: current.commit, consistent: current.consistent, artifact: current.artifact, deploy: current.deploy }
