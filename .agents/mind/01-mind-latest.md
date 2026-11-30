@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PASS T05 عقود HTTP/API: register مشتق من السجل 71 مسارًا/118 method/90 عملية و61 wrapper و3 أسطح موثقة خارج المقام (SSO×2، openapi)؛ 228/228 اختبار API وbuild 67 صفحة؛ 401/403/405/429/503 حقيقية و409/422 على الحدود؛ staging/DB بحالة NOT VERIFIED. `Audit/t05-api-contract-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL بوابة مصدر Render: `build-version` يقبل `RENDER_GIT_COMMIT` وحده ويشترط مطابقة `AIGAS_RELEASE_SHA` عند وجوده، ويرفض برمز سبب (`claim_mismatch`/`dirty_tree`/`no_claim`/`git_unavailable`)؛ الحي `/readyz/` يعرض artifact وclaimedCommit = `5387cdf` (بناء 2026-11-26) وconsistent=true، لذا الأرجح أن `AIGAS_RELEASE_SHA` ما زال `5387cdf` فيمنع أي التزام جديد؛ النشر التالي NOT VERIFIED.
 - 2026-11-30 PARTIAL Codex Browser Use MCP: إعداد عالمي ومحلي باسم `browser-server`؛ إصدار server 1.0.3 مع browser-use 0.1.40؛ يتطلب OPENAI_API_KEY؛ التشغيل الكامل غير متحقق، والمنافذ 8000/9000 قد تتعارض وserver يستمع على 0.0.0.0.
 - 2026-11-30 VERIFIED LOCAL MCP memory: `@modelcontextprotocol/server-memory@2.1.0` في `opencode.json` للمشروع وأيضًا في `~/.config/opencode/opencode.json` (نفس الاسم، كل الحقول مكرّرة، إعداد المشروع يحل محل العالمي)؛ يتطلب Node≥24 بينما خدمة OpenCode على Node22، لذا يستخدم مسارات fnm مطلقة خاصة بالجهاز؛ الرسم في `~/.local/share/opencode/memory/memory.jsonl`؛ connected وقراءة/كتابة Tool PASS؛ لا نشر.
@@ -40,6 +41,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — T05 إغلاق عقود HTTP/API
+- **تم:** register مشتق من `routes.mjs` (71/118) وربط handler/authorization/schema/service/DB لكل `/app/api`؛ 61 wrapper بلا فقد أو تكرار؛ SSO×2 وopenapi موثقة خارج المقام؛ إضافة `x-aigas-coverage` للمستند المولّد دون تغيير العقد.
+- **التحقق:** PASS محلي — 228/228 (contract 200، catalog 8، coverage 10، status 10)، build 67، `git diff --check`؛ 401/403/405/429/503 من handlers حقيقية، و409/422 على الحدود مع إثبات مصدرهما.
+- **الحالة:** DONE محليًا؛ 409/422 المخزنان وstaging/production NOT VERIFIED؛ لا API version bump.
+- **ملفات:** `src/server/api/coverage.mjs`, `src/server/api/openapi.mjs`, `tests/api-contract-coverage.test.mjs`, `tests/api-contract-status.test.mjs`.
+- **مفتوح:** إثبات 409/422 على قاعدة بحالة اصطناعية عند توفر target.
 ## [2026-11-30] — إصلاح بوابة مصدر بناء Render
 - **تم:** توحيد عقد البناء مع `kernel/version.mjs`: ادعاء المنصة `RENDER_GIT_COMMIT` كافٍ، و`AIGAS_RELEASE_SHA` اختياري ويجب أن يطابق عند وجوده؛ إضافة `safe.directory` للاستعلامات القراءة فقط ورمز سبب دقيق بدل `RELEASE_SOURCE_UNVERIFIED` المبهم.
 - **التحقق:** PASS محلي — build 67 صفحة؛ نسخة نظيفة من `c14199e4` ببيئة Render: بناء و`verifyReleaseArtifact` PASS بادعاء المنصة فقط، وFAIL صريح عند SHA قديم أو شجرة قذرة؛ unit 14/14.

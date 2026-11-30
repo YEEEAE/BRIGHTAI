@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { contractCatalog } from './contract-catalog.mjs';
+import { coverageSummary, OUTSIDE_SCOPE_SURFACES } from './coverage.mjs';
 import { queryShape } from './routes.mjs';
 import { errorSchema, routeIdSchema } from './schemas.mjs';
 
@@ -63,11 +64,21 @@ export function buildOpenApi() {
     paths[template] ??= {};
     paths[template][operation.method.toLowerCase()] = operationFor(operation, schemas, errorRef);
   }
+  const coverage = coverageSummary();
   return {
     openapi: '3.1.0',
     info: { title: 'BRIGHTAI AIGAS API', version: contractCatalog.contractVersion },
     servers: [{ url: '/' }],
     paths,
+    // Registry coverage is published with the document so a consumer can tell a
+    // missing path from a deliberately out-of-scope surface (SSO, prerendered docs).
+    'x-aigas-coverage': {
+      registryPaths: coverage.registry.paths,
+      methodBehaviours: coverage.registry.methods,
+      publishedOperations: coverage.published.operations,
+      headProjections: coverage.registry.headProjections,
+      outsideScope: OUTSIDE_SCOPE_SURFACES.map(({ method, path, reason, verification }) => ({ method, path, reason, verification })),
+    },
     components: { schemas, securitySchemes: {
       workspaceBearer: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
       sessionCookie: { type: 'apiKey', in: 'cookie', name: '__Host-brightai-auth.session_token' },
