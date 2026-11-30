@@ -1,6 +1,8 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL Codex Browser Use MCP: إعداد عالمي ومحلي باسم `browser-server`؛ إصدار server 1.0.3 مع browser-use 0.1.40؛ يتطلب OPENAI_API_KEY؛ التشغيل الكامل غير متحقق، والمنافذ 8000/9000 قد تتعارض وserver يستمع على 0.0.0.0.
+- 2026-11-30 VERIFIED LOCAL MCP memory: `@modelcontextprotocol/server-memory@2.1.0` في `opencode.json` للمشروع وأيضًا في `~/.config/opencode/opencode.json` (نفس الاسم، كل الحقول مكرّرة، إعداد المشروع يحل محل العالمي)؛ يتطلب Node≥24 بينما خدمة OpenCode على Node22، لذا يستخدم مسارات fnm مطلقة خاصة بالجهاز؛ الرسم في `~/.local/share/opencode/memory/memory.jsonl`؛ connected وقراءة/كتابة Tool PASS؛ لا نشر.
 - 2026-11-30 PARTIAL P25: إصلاح فقد تركيز فلتر المعرفة وتجاوز ISO؛ 67 صفحة محليًا على 9 عروض قبل الإصلاح و4 صفحات axe نهائيًا؛ CI/زحف الروابط/WCAG وCWV الميدانية غير متحققة. `Audit/p25-public-ux-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL P108 Developer Workbench: كتالوج مشتق من registry (90 عملية/71 مسارًا) مع auth/schema/limits/errors/version وأمثلة اصطناعية، ونسخ/فلاتر/محاكاة بلا شبكة وdeep links؛ build 67 وcatalog 7/7 وAPI 200/200 وE2E PASS؛ الحي 404 وتنفيذ مصادق حي NOT VERIFIED.
 - 2026-11-30 PARTIAL P12 مطابقة MagicPath: reset كامل، خمس فيكستات حتمية، رفض صريح، Ledger fail-closed، sidebar يمين 236px/#101019، و`/demo/developer-workbench/` من registry؛ UX-02 لا PASS (فروق خط/حركة/بيانات) وUX-04 PARTIAL؛ الأدلة في `Audit/p12-magicpath-parity-2026-11-30/`.
@@ -37,6 +39,18 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — memory MCP في إعداد المشروع
+- **تم:** الخادم نفسه أُضيف تحت `mcp.servers.memory` في `opencode.json` مع كامل الحقول (مسارات Node24 المطلقة، مسار الرسم الثابت، pool)؛ إعداد المشروع يستبدل كائن الخادم العالمي عند تطابق الاسم.
+- **التحقق:** PASS محلي — JSON صالح، `opencode mcp list` connected، `read_graph` يعمل، وgit diff يقتصر على الإضافة.
+- **الحالة:** DONE؛ المسارات المطلقة خاصة بهذا الجهاز وتحتاج تعديلًا عند مشاركة الإعداد مع بيئة أخرى.
+- **ملفات:** `opencode.json`.
+
+## [2026-11-30] — إضافة memory MCP عالميًا
+- **تم:** تسجيل خادم الذاكرة الرسمي تحت `mcp.servers.memory` بمسارات Node24 مطلقة، ومسار رسم ثابت خارج npx cache، وتفعيل pool؛ نسخة احتياطية مؤرخة للإعداد قبل التعديل.
+- **التحقق:** PASS محلي — JSON صالح، `opencode mcp list` يعرض memory connected، واستدعاءات create/open/delete/read_graph تعمل ويُنشأ الملف في المسار المحدد؛ لا تغييرات ملفات المشروع.
+- **الحالة:** DONE؛ التشغيل الفعلي بعد إعادة تشغيل الخدمة والاستخدام المطوّل NOT VERIFIED.
+- **ملفات:** `~/.config/opencode/opencode.json`.
+
 ## [2026-11-30] — Developer Workbench من عقد API الحقيقي (P108)
 - **تم:** كتالوج مشتق من `routes.mjs` (90 عملية/71 مسارًا) مع auth/scope/limits/errors/version وأمثلة اصطناعية؛ Explorer بفلاتر وتبويبات curl/Node/Python ونسخ ومحاكاة محلية دون شبكة وdeep links؛ صفحة `/docs/api-contract/` قابلة للتحقق.
 - **التحقق:** PASS محلي — build 67، catalog 7/7، api-contract 200/200، governance E2E (نسخ/فلاتر/محاكاة، axe 0، لا mutating)، SEO 23/23، GET 200 للمسارين.

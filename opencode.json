@@ -47,6 +47,20 @@
         "headers": {
           "Authorization": "Bearer {file:~/.config/opencode/secrets/windsor-api-key}"
         }
+      },
+      "memory": {
+        "type": "local",
+        "command": [
+          "/Users/yzydalshmry/.local/share/fnm/node-versions/v24.20.0/installation/bin/node",
+          "/Users/yzydalshmry/.local/share/fnm/node-versions/v24.20.0/installation/lib/node_modules/npm/bin/npx-cli.js",
+          "-y",
+          "@modelcontextprotocol/server-memory@2.1.0"
+        ],
+        "cwd": "/Users/yzydalshmry",
+        "environment": {
+          "MEMORY_FILE_PATH": "/Users/yzydalshmry/.local/share/opencode/memory/memory.jsonl"
+        },
+        "pool": true
       }
     }
   },

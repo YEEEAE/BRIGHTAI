@@ -24,3 +24,11 @@ args = [
     "-y",
     "dataforseo-mcp-server@latest",
 ]
+
+[mcp_servers.browser-server]
+command = "/Users/yzydalshmry/.local/bin/browser-use-mcp-server"
+args = ["run", "server", "--port", "8000", "--stdio", "--proxy-port", "9000"]
+
+[mcp_servers.browser-server.env]
+ANONYMIZED_TELEMETRY = "false"
+PATH = "/Users/yzydalshmry/.local/share/uv/tools/browser-use-mcp-server/bin:/usr/bin:/bin:/usr/sbin:/sbin"
