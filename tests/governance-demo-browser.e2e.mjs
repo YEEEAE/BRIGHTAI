@@ -15,6 +15,9 @@ try {
     assert(attempt < 50 && server.exitCode === null, 'Local built server must start');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
+  const openApiResponse = await fetch(origin + '/docs/openapi.json');
+  assert.equal(openApiResponse.status, 200);
+  assert.equal((await openApiResponse.json()).openapi, '3.1.0');
   browser = await chromium.launch({ channel: 'chrome' });
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -217,6 +220,56 @@ try {
   await page.clock.fastForward(30 * 60 * 1000);
   assert(await page.locator('#governance-lab').isHidden());
   assert.match(await page.getByRole('status').innerText(), /انتهت مدة الجلسة/);
+
+  const liveContext = await browser.newContext();
+  const live = await liveContext.newPage();
+  const liveUrl = origin + '/demo/governance/#live-governance';
+  await live.goto(liveUrl);
+  const liveForm = live.locator('#governance-live-form');
+  const liveInput = liveForm.locator('input');
+  const liveStatus = live.locator('#governance-live-status');
+  await liveInput.fill('invalid');
+  await liveForm.locator('button').click();
+  assert.match(await liveStatus.innerText(), /معرّف تشغيل صالح/);
+  const runId = '22222222-2222-4222-8222-222222222222';
+  let reads = 0;
+  await live.route('**/auth/api/get-session/**', route => route.fulfill({ json: {
+    session: { id: 'synthetic-session' }, user: { id: 'synthetic-user' },
+  } }));
+  await live.route('**/auth/api/token/**', route => route.fulfill({ json: { token: 'synthetic-token' } }));
+  await live.route(`**/app/api/agents/runs/${runId}/`, route => {
+    assert.equal(route.request().method(), 'GET');
+    assert.equal(route.request().headers().authorization, 'Bearer synthetic-token');
+    reads++;
+    return reads === 1
+      ? route.fulfill({ json: { run_id: runId, status: 'PAUSED', agent_key: 'firewall-agent', policy_version: 'v1', steps: 2 } })
+      : route.fulfill({ status: 403, json: {} });
+  });
+  await liveInput.fill(runId);
+  await liveForm.locator('button').click();
+  await live.waitForFunction(() => document.querySelector('#governance-live-result')?.textContent?.includes('PAUSED'));
+  assert.equal(reads, 1);
+  await liveForm.locator('button').click();
+  await live.waitForFunction(() => document.querySelector('#governance-live-status')?.textContent?.includes('غير متاح'));
+  assert(await live.locator('#governance-live-result').isHidden());
+  assert.equal(reads, 2);
+  for (const width of [390, 768, 1024, 1440, 1920]) {
+    await live.setViewportSize({ width, height: 900 });
+    assert(await live.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `live overflow at ${width}`);
+  }
+  const liveAccessibility = await new AxeBuilder({ page: live }).analyze();
+  assert.deepEqual(liveAccessibility.violations.map(item => item.id), []);
+  const captureDir = process.env.BRIGHTAI_R62_CAPTURE_DIR;
+  if (captureDir) {
+    await live.setViewportSize({ width: 1440, height: 900 });
+    const comparison = await liveContext.newPage();
+    await comparison.setViewportSize({ width: 1440, height: 900 });
+    await comparison.goto(origin + '/demo/governance/');
+    await comparison.locator('nav a[href="#overview"][aria-current="location"]').waitFor();
+    await comparison.screenshot({ path: `${captureDir}/application-overview-1440.png`, animations: 'disabled' });
+    await comparison.close();
+  }
+  await liveContext.close();
 
   // Fail closed when WebCrypto is missing: export and verification must report
   // BLOCKED and must not create a placeholder hash or a download.

@@ -140,8 +140,10 @@ export function portalUnavailableJson() {
   });
 }
 
-export function portalUnavailablePage(request) {
-  const body = request?.method === 'HEAD' ? null : PAGE;
+const CONFIDENTIAL_PAGE = PAGE.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+
+export function portalUnavailablePage(request, { confidential = false } = {}) {
+  const body = request?.method === 'HEAD' ? null : confidential ? CONFIDENTIAL_PAGE : PAGE;
   return new Response(body, {
     status: 503,
     headers: gateHeaders('text/html; charset=utf-8'),

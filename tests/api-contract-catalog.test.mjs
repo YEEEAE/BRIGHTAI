@@ -106,3 +106,20 @@ test('summaries describe object fields and required markers', () => {
   assert.match(summary, /workspace: string\*/);
   assert.match(summary, /page: integer/);
 });
+
+test('OpenAPI covers the catalog and resolves references within the document', async () => {
+  const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
+  const spec = buildOpenApi();
+  assert.equal(spec.openapi, '3.1.0');
+  assert.equal(Object.keys(spec.paths).length, contractCatalog.counts.paths);
+  assert.equal(Object.values(spec.paths).flatMap(Object.values).length, contractCatalog.counts.operations);
+  const read = spec.paths['/app/api/agents/runs/{runId}/'].get;
+  assert.deepEqual(read.security, [{ workspaceBearer: [] }]);
+  assert(read.parameters.some(param => param.name === 'runId' && param.in === 'path' && param.required));
+
+  const refs = JSON.stringify(spec).matchAll(/"\$ref":"#\/([^"]+)"/g);
+  for (const [, pointer] of refs) {
+    const value = pointer.split('/').reduce((node, part) => node?.[part.replaceAll('~1', '/').replaceAll('~0', '~')], spec);
+    assert(value, `Missing OpenAPI reference ${pointer}`);
+  }
+});

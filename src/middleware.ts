@@ -62,9 +62,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (isPortalPath(path) || isPortalPath(normalizedPath)) {
+    const confidential = /^\/app\/secure-chat(?:\/|$)/.test(normalizedPath);
     let response: Response;
     try {
-      response = isPortalEnabled() ? await next() : portalUnavailablePage(context.request);
+      response = isPortalEnabled() ? await next() : portalUnavailablePage(context.request, { confidential });
       if (response.status >= 500 && isPortalEnabled()) {
         void captureServerFailure(null, { status: response.status, surface: 'server', pathname: normalizedPath, operation: context.request.method });
       }
@@ -72,7 +73,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       void captureServerFailure(null, { status: 500, surface: 'server', pathname: normalizedPath, operation: context.request.method });
       throw error;
     }
-    return harden(response, { portal: true, secureTransport, confidential: isPortalEnabled() && /^\/app\/secure-chat(?:\/|$)/.test(normalizedPath) });
+    return harden(response, { portal: true, secureTransport, confidential });
   }
 
   // Use the original request URL so dev and the Node service preserve the same query.

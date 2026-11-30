@@ -92,6 +92,7 @@ function close(message: string, focus = false) {
   summaryDownload.disabled = true;
   heroExport.disabled = true;
   lab.hidden = true;
+  lab.dispatchEvent(new Event('governance-session-ended'));
   start.hidden = false;
   status.textContent = message;
   if (focus) start.focus();

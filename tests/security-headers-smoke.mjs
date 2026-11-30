@@ -50,10 +50,15 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   // Simulate the HTTPS proxy header. All traffic stays local; GA4 is intercepted.
   const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-proto': 'https' } });
+  const browserOrigin = 'https://brightai.live';
   let gaLoads = 0;
   let gaCollections = 0;
   await context.route(/^https:\/\//, async route => {
     const url = new URL(route.request().url());
+    if (url.origin === browserOrigin) {
+      const response = await route.fetch({ url: origin + url.pathname + url.search, maxRedirects: 0 });
+      return route.fulfill({ response });
+    }
     if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js') {
       gaLoads++;
       return route.fulfill({
@@ -76,13 +81,13 @@ try {
   const resources = new Set();
   page.on('response', response => {
     const url = new URL(response.url());
-    if (url.origin !== origin || !response.ok()) return;
+    if (url.origin !== browserOrigin || !response.ok()) return;
     if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/fonts/')) {
       resources.add(response.request().resourceType());
     }
   });
   const checkPage = async (path, privateSurface = false, status = 200) => {
-    const response = await page.goto(origin + path, { waitUntil: 'load' });
+    const response = await page.goto(browserOrigin + path, { waitUntil: 'load' });
     assert.equal(response.status(), status, path);
     assertHeaders(await response.allHeaders(), privateSurface);
     await page.evaluate(() => document.fonts.ready);

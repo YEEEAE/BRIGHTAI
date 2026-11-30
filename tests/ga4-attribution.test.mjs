@@ -37,11 +37,18 @@ test('portal gate ships the identical init; each active template has one loader'
     assert.doesNotMatch(src, /GoogleAnalytics 2/);
   }
   const appLayout = readFileSync(new URL('../src/layouts/AppLayout.astro', import.meta.url), 'utf8');
-  assert.doesNotMatch(appLayout, /\{!confidential\s*&&\s*<GoogleAnalytics \/>/);
+  assert.match(appLayout, /\{!confidential\s*&&\s*<GoogleAnalytics \/>\}/);
 });
 test('direct visit without campaign invents neither campaign nor referrer', () => {
   const calls = executeSnippet(inline, 'https://brightai.live/docs/#SYNTHETIC_SECRET', '', 2);
   assert.deepEqual(calls.filter(call => call[0] === 'config').map(call => call[2]), [{
     page_location: 'https://brightai.live/docs/', page_referrer: '', page_title: 'Documentation',
   }]);
+});
+
+test('confidential unavailable page excludes analytics and measurement scripts', async () => {
+  const response = portalUnavailablePage(new Request('https://brightai.live/app/secure-chat/'), { confidential: true });
+  assert.equal(response.status, 503);
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  assert.doesNotMatch(await response.text(), /<script\b|googletagmanager|measurement\.mjs/i);
 });

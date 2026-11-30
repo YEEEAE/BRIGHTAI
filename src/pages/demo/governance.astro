@@ -77,6 +77,10 @@ const icons = {
             <span class="ag-nav-copy">Secure Chat<small>المحادثة الآمنة</small></span>
             <span class="ag-nav-mark" aria-hidden="true"></span>
           </a>
+          <a href="#live-governance">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.layers}></span>
+            <span class="ag-nav-copy">Live Governance<small>متابعة التشغيل المؤسسي</small></span>
+          </a>
           <p class="ag-navlabel ag-navlabel-group">الحوكمة والتكامل</p>
           {integration.map(view => (
             <a href={`#${view.key}`}>
@@ -203,6 +207,28 @@ const icons = {
               </section>
             </div>
           </section>
+          <section id="live-governance" class="ag-view" hidden>
+            <div class="ag-panel">
+              <div class="ag-panel-head">
+                <div><h2 tabindex="-1">Live Governance</h2><p>تابع تشغيل وكيل موجود باستخدام معرّف التشغيل وصلاحيات مساحة عملك.</p></div>
+                <a class="ag-textbtn" href="#overview">Synthetic Sandbox</a>
+              </div>
+              <p>تبدأ عمليات المنتجات من مساحة العمل المؤسسية. المختبر العام متاح للمحاكاة الاصطناعية.</p>
+              <ul class="ag-live-links" aria-label="مساحات عمل المنتجات">
+                {['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].map(key => (
+                  <li><a href={`/app/${key}/`}>{[...workspace, ...integration].find(item => item.key === key)?.label ?? 'Secure Chat'}</a></li>
+                ))}
+              </ul>
+              <form id="governance-live-form">
+                <label for="governance-live-id">معرّف تشغيل الوكيل</label>
+                <input id="governance-live-id" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false" />
+                <button class="ag-secondary" type="submit">جلب حالة التشغيل</button>
+              </form>
+              <p id="governance-live-status" role="status"></p>
+              <dl id="governance-live-result" hidden></dl>
+            </div>
+          </section>
+
 
           <section id="kernel" class="ag-view ag-panel" hidden aria-labelledby="kernel-title">
             <div class="ag-panel-head"><div><h2 id="kernel-title" tabindex="-1"><bdi>Kernel</bdi></h2><p>قرار حتمي محلي على دور اصطناعي</p></div><span class="ag-chip">محاكاة فقط</span></div>
@@ -357,6 +383,7 @@ const icons = {
 </dialog>
 <script>
   import '../../scripts/governance-demo';
+  import '../../scripts/governance-live';
   import '../../scripts/enterprise-request-modal';
 </script>
 </body>
@@ -547,6 +574,10 @@ const icons = {
   .ag-primary:hover { background: #c6b4ff; }
   .ag-danger { border-color: color-mix(in srgb, var(--state-error) 45%, var(--lab-line)); color: var(--state-error-text); }
   .ag-textbtn { padding: 0; border: 0; background: transparent; color: var(--lab-accent); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer; }
+  .ag-live-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-inline-start: 20px; }
+  #governance-live-form { display: grid; gap: 8px; max-inline-size: 32rem; }
+  #governance-live-result { overflow-wrap: anywhere; }
+  #governance-live-result dd { margin-inline-start: 0; margin-block-end: 8px; }
   .ag-status, .ag-start, .ag-noscript { max-inline-size: 48rem; margin: 12px auto; }
   .ag-status:empty { display: none; }
   .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - 36px), 48rem); padding: 12px 18px; border: 1px solid var(--lab-line); border-inline-start: 3px solid var(--lab-accent); border-radius: 8px; background: var(--lab-panel); }

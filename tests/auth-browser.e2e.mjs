@@ -50,6 +50,7 @@ const cookieHeader = `${cookie}=fixture-session; Path=/upstream; Domain=127.0.0.
 const sessionHeader = token => `${cookie}=${token}; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
 const extraAccounts = new Map([[ownerEmail, { id: null, password: ownerPassword }], [outsiderEmail, { id: null, password: outsiderPassword }]]);
 const sessions = new Map();
+const lastSignedOutSecond = new Map();
 let created = false, verified = false, allowUnverified = false, expiresAt = 0, otpUses = 0, signupCalls = 0, nativeAccepts = 0;
 const organization = randomUUID();
 const inviter = randomUUID();
@@ -85,6 +86,13 @@ const userFor = (userId, isVerified = verified) => ({ id: userId, email: emailFo
 const user = () => userFor(id);
 const issue = async (res, userId = id) => {
   const token = userId === id ? 'fixture-session' : randomBytes(16).toString('base64url');
+  // JWT iat has second-level precision. The Kernel rejects tokens issued
+  // within the revocation second, so fixture re-login starts after that boundary.
+  const revokedAt = lastSignedOutSecond.get(userId);
+  if (revokedAt !== undefined) {
+    const remaining = (revokedAt + 1) * 1000 - Date.now();
+    if (remaining > 0) await delay(remaining + 1);
+  }
   sessions.set(token, userId);
   jwts.set(userId, await mintJwt(userId));
   if (userId === id) expiresAt = Date.now() + 600000;
@@ -143,6 +151,7 @@ async function provider(req, res) {
       }
       return respond(res, signedIn ? { user: userFor(sessionUserId), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
     case '/branch/auth/sign-out':
+      if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
       if (sessionToken) sessions.delete(sessionToken);
       if (sessionUserId === id) expiresAt = 0;
       return respond(res, { success: true }, signedIn ? 200 : 401);
@@ -327,7 +336,12 @@ try {
   await fillCredentials(email);
   await page.waitForURL(`${base}/auth/accept-invitation/?invitationId=${invitation}`);
   const accept = page.getByRole('button', { name: 'قبول الانضمام بدور عضو' });
-  await accept.waitFor();
+  try {
+    await accept.waitFor();
+  } catch (error) {
+    const status = await page.locator('[data-accept-status]').textContent();
+    throw new Error(`Invitation acceptance control unavailable. Page status: ${status}`, { cause: error });
+  }
   assert.equal(await memberCount(), 0);
   await accept.click();
   await page.locator('[data-accept-status]').filter({ hasText: /اعتمد الخادم عضويتك/ }).waitFor();

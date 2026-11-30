@@ -1,0 +1,107 @@
+{
+  "environment": "local Chrome laboratory",
+  "browser": "158.0.8127.38",
+  "checked_at": "2026-11-30T08:52:33.922Z",
+  "failures": [],
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 2,
+      "lcp_ms": 140,
+      "cls": 0.002,
+      "inp_proxy_ms": 40
+    },
+    {
+      "path": "/products/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 8,
+      "lcp_ms": 204,
+      "cls": 0,
+      "inp_proxy_ms": null
+    },
+    {
+      "path": "/products/firewall/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 1,
+      "lcp_ms": 88,
+      "cls": 0,
+      "inp_proxy_ms": 32
+    },
+    {
+      "path": "/products/risk-engine/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 4,
+      "lcp_ms": 132,
+      "cls": 0,
+      "inp_proxy_ms": 16
+    },
+    {
+      "path": "/products/human-gate/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 2,
+      "lcp_ms": 64,
+      "cls": 0,
+      "inp_proxy_ms": 16
+    },
+    {
+      "path": "/products/ledger/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 5,
+      "lcp_ms": 132,
+      "cls": 0,
+      "inp_proxy_ms": 48
+    },
+    {
+      "path": "/products/secure-chat/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 16,
+      "lcp_ms": 336,
+      "cls": 0,
+      "inp_proxy_ms": 16
+    },
+    {
+      "path": "/docs/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 3,
+      "lcp_ms": 84,
+      "cls": 0,
+      "inp_proxy_ms": null
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 1,
+      "lcp_ms": 56,
+      "cls": 0.04,
+      "inp_proxy_ms": 16
+    },
+    {
+      "path": "/auth/sign-up/",
+      "status": 200,
+      "axe_violations": 0,
+      "ttfb_ms": 7,
+      "lcp_ms": 56,
+      "cls": 0.001,
+      "inp_proxy_ms": null
+    },
+    {
+      "path": "/app/trial/",
+      "status": 503,
+      "axe_violations": 0,
+      "ttfb_ms": 1,
+      "lcp_ms": 64,
+      "cls": 0,
+      "inp_proxy_ms": 16
+    }
+  ]
+}

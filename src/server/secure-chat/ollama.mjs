@@ -1,6 +1,26 @@
 import { KernelError } from '../kernel/core.mjs';
 import { parseToolReply, validateToolMessages } from '../ai/tool-contract.mjs';
 
+let activeRequests = 0;
+
+function boundedInteger(name, fallback, min, max) {
+  const raw = process.env[name] ?? String(fallback);
+  const value = Number(raw);
+  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < min || value > max) {
+    throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'إعداد حدود Ollama غير صالح.');
+  }
+  return value;
+}
+
+function loadLimits() {
+  return {
+    timeoutMs: boundedInteger('OLLAMA_TIMEOUT_MS', 90000, 1000, 90000),
+    concurrency: boundedInteger('OLLAMA_MAX_CONCURRENCY', 1, 1, 4),
+    inputTokens: boundedInteger('OLLAMA_MAX_INPUT_TOKENS', 3584, 512, 3584),
+    outputTokens: boundedInteger('OLLAMA_MAX_OUTPUT_TOKENS', 512, 1, 512),
+  };
+}
+
 const endpoint = 'http://127.0.0.1:11434/v1';
 export const localModel = Object.freeze({
   id: 'qwen3.5:4b', providerModel: 'qwen3.5:4b', label: 'Qwen 3.5 4B · Ollama',
@@ -14,32 +34,67 @@ export function localEnabled() {
     process.env.OLLAMA_MODEL === localModel.id && process.env.OLLAMA_BASE_URL === endpoint;
 }
 
-export async function localCompletion(model, messages, signal, prepared, policy) {
-  const invalid = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول استجابة Ollama.');
+export function requireLocalReadiness(model) {
   if (!localEnabled() || model !== localModel) throw new KernelError(503, 'NO_APPROVED_MODEL', 'إعداد النموذج المحلي غير متاح.');
+  return loadLimits();
+}
+
+export async function localCompletion(model, messages, signal, prepared, policy) {
+  const limits = requireLocalReadiness(model);
+  signal.throwIfAborted();
+  if (activeRequests >= limits.concurrency) {
+    throw new KernelError(429, 'PROVIDER_BUSY', 'بلغ Ollama حد الطلبات المتزامنة.');
+  }
+  activeRequests++;
+  try {
+    return await requestCompletion(model, messages, signal, prepared, policy, limits);
+  } finally {
+    activeRequests--;
+  }
+}
+
+async function requestCompletion(model, messages, signal, prepared, policy, limits) {
+  const invalid = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول استجابة Ollama.');
   if (prepared) {
     validateToolMessages(messages, prepared.byName);
     if (await policy.pre(messages) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
   }
-  const request = { model: model.id, messages, tools: prepared?.wire, stream: false, max_tokens: model.maxOutputTokens };
-  if (Buffer.byteLength(JSON.stringify(request)) > model.maxInputBytes) throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
-  const response = await fetch(endpoint + '/chat/completions', { method: 'POST', redirect: 'error',
-    signal: AbortSignal.any([signal, AbortSignal.timeout(model.timeoutMs)]),
-    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
-  if (!response.ok) { await response.body?.cancel(); throw invalid(); }
-  const chunks = [];
-  let bytes = 0;
-  for await (const chunk of response.body) {
-    bytes += chunk.length;
-    if (bytes > 131072) throw invalid();
-    chunks.push(chunk);
+  const request = { model: model.id, messages, tools: prepared?.wire, stream: false, max_tokens: limits.outputTokens };
+  const payload = JSON.stringify(request);
+  const inputBytes = Math.min(model.maxInputBytes, limits.inputTokens - model.inputOverheadTokens);
+  if (Buffer.byteLength(payload) > inputBytes) throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
+  const timeout = AbortSignal.timeout(limits.timeoutMs);
+  let body;
+  try {
+    const response = await fetch(endpoint + '/chat/completions', { method: 'POST', redirect: 'error',
+      signal: AbortSignal.any([signal, timeout]), headers: { 'Content-Type': 'application/json' }, body: payload });
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new KernelError(502, 'PROVIDER_UNAVAILABLE', 'تعذر تشغيل النموذج المحلي.');
+    }
+    const chunks = [];
+    let bytes = 0;
+    for await (const chunk of response.body) {
+      bytes += chunk.length;
+      if (bytes > 131072) throw invalid();
+      chunks.push(chunk);
+    }
+    try {
+      body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    } catch {
+      throw invalid();
+    }
+  } catch (error) {
+    signal.throwIfAborted();
+    if (timeout.aborted) throw new KernelError(504, 'PROVIDER_TIMEOUT', 'انتهت مهلة النموذج المحلي.');
+    if (error instanceof KernelError) throw error;
+    throw new KernelError(502, 'PROVIDER_UNAVAILABLE', 'تعذر الاتصال بالنموذج المحلي.');
   }
-  const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  const choice = body.choices?.[0], u = body.usage;
-  if (body.choices?.length !== 1 || choice.message?.role !== 'assistant' || !u ||
+  const choice = body?.choices?.[0], u = body?.usage;
+  if (!Array.isArray(body?.choices) || body.choices.length !== 1 || choice?.message?.role !== 'assistant' || !u ||
       ![u.prompt_tokens,u.completion_tokens,u.total_tokens].every(n => Number.isSafeInteger(n) && n >= 0) ||
       u.total_tokens !== u.prompt_tokens + u.completion_tokens || u.total_tokens > model.maxRequestTokens ||
-      u.completion_tokens > model.maxOutputTokens) throw invalid();
+      u.prompt_tokens > limits.inputTokens || u.completion_tokens > limits.outputTokens) throw invalid();
   const usage = { inputTokens: u.prompt_tokens, outputTokens: u.completion_tokens, totalTokens: u.total_tokens };
   let result;
   if (prepared && choice.finish_reason === 'tool_calls') {

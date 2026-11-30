@@ -15,7 +15,7 @@ const execute = (executor, msg) => executor.execute({ tx, identity, tenantId, ag
 
 test('Firewall tools use Kernel checks and return decision metadata without input', async () => {
   let checks = 0;
-  const executor = createToolExecutor({ tools: firewallTools, evaluatePolicy: async () => { checks++; return { decision: 'ALLOW' }; } });
+  const executor = createToolExecutor({ tools: firewallTools, evaluatePolicy: async () => { checks++; return { decision: 'ALLOW', obligations: [] }; } });
   for (const name of Object.keys(firewallTools)) {
     const args = name === 'read_policy' ? {} : { text: 'trusted marker demo@example.test' };
     const result = await execute(executor, message(name, args));
@@ -33,7 +33,7 @@ test('Firewall tools use Kernel checks and return decision metadata without inpu
 test('Firewall tools fail closed for policy denial, malformed input and unavailable rules', async () => {
   const denied = createToolExecutor({ tools: firewallTools, evaluatePolicy: async () => ({ decision: 'BLOCK' }) });
   assert.equal((await execute(denied, message('classify', { text: 'trusted marker' }))).reason, 'POLICY_BLOCKED');
-  const allow = createToolExecutor({ tools: firewallTools, evaluatePolicy: async () => ({ decision: 'ALLOW' }) });
+  const allow = createToolExecutor({ tools: firewallTools, evaluatePolicy: async () => ({ decision: 'ALLOW', obligations: [] }) });
   assert.equal((await execute(allow, message('classify', { text: 'trusted marker', url: 'http://localhost' }))).reason, 'TOOL_EXECUTION_FAILED');
   const missing = await allow.execute({ tx: {}, identity, tenantId, agentKey: 'firewall-agent', toolId: randomUUID(), message: message('read_policy', {}) });
   assert.equal(missing.reason, 'TOOL_EXECUTION_FAILED');
@@ -52,7 +52,7 @@ test('injection fixture reports false positives and negatives with denominators'
 });
 
 test('model tool loop uses Kernel runtime tools and never sends the input to the model', async () => {
-  const executor = createToolExecutor({ tools:firewallTools, evaluatePolicy:async () => ({ decision:'ALLOW' }) });
+  const executor = createToolExecutor({ tools:firewallTools, evaluatePolicy:async () => ({ decision:'ALLOW', obligations: [] }) });
   const runtime = { async start() { return { status:'RUNNING', run_id:randomUUID() }; }, async providerEvidence() { return {recorded:true}; },
     async step(_id, _tenant, _run, input) {
       if (input.kind === 'RESULT') return { status:'COMPLETED' };

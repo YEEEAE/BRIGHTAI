@@ -1,0 +1,13 @@
+id,criterion,source,local,staging,live,evidence
+R6-SEO-01,Current sitemap URLs return 200 and self-canonical,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,PASS_VERIFIED,URL-INDEXING-REGISTER.csv
+R6-SEO-02,Google indexes all eligible sitemap URLs,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,FAIL_VERIFIED,57 indexed of 67 inspected
+R6-SEO-03,Legacy sitemap and Firewall aliases redirect,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,FAIL_VERIFIED,LIVE-SITEMAP-CRAWL.json
+R6-GA-01,One GA4 loader on each current sitemap page,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,PASS_VERIFIED,ANALYTICS-COVERAGE-REGISTER.csv
+R6-GA-02,Saudi property traffic and event reporting,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,PASS_VERIFIED,GA4-SAUDI-BASELINE.json
+R6-GA-03,Secure Chat outage response omits measurement,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,LOCAL-HTTP-CRAWL.json
+R6-GA-04,All approved events and parameters confirmed,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,GA4-EVENT-CATALOG.md
+R6-QA-01,Local security accessibility auth and trial smoke journeys,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,HANDOFF.md
+R6-OPS-01,Public health and ready endpoints present,NOT_VERIFIED,PASS_VERIFIED,NOT_VERIFIED,FAIL_VERIFIED,LIVE-HTTP-SAMPLE.json
+R6-AI-01,Unified gateway and five-agent acceptance with signed Ledger,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,../R61/HANDOFF.md
+R6-UX-01,MagicPath twelve-section acceptance,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,../R62/HANDOFF.md
+R6-OPS-02,Approved production deployment and verified SHA,NOT_VERIFIED,NOT_VERIFIED,NOT_VERIFIED,BLOCKED,HANDOFF.md
