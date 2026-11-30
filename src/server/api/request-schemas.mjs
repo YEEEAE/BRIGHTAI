@@ -85,6 +85,7 @@ const policyOperation = z.discriminatedUnion('operation', [
   z.strictObject({ operation: z.literal('revoke-approver'), userId: id, reason: policyText }),
   z.strictObject({ operation: z.enum(['submit', 'approve', 'withdraw', 'retire']), policyId: id, version, reason: policyText.optional() }),
   z.strictObject({ operation: z.literal('publish'), policyId: id, version, expectedVersion: z.number().int().nonnegative(), reason: policyText.optional() }),
+  z.strictObject({ operation: z.literal('rollback'), policyId: id, version, expectedVersion: z.number().int().nonnegative(), reason: policyText }),
 ]);
 
 

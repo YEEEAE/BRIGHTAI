@@ -22,6 +22,8 @@ export const POLICY_REASON_CODES = Object.freeze({
   block: 'BLOCK',
   mandatoryBlock: 'MANDATORY_BLOCK',
   unavailable: 'POLICY_UNAVAILABLE',
+  staleVersion: 'POLICY_VERSION_STALE',
+  revokedVersion: 'POLICY_VERSION_REVOKED',
   obligationUnavailable: 'POLICY_OBLIGATION_UNAVAILABLE',
   contextIncomplete: 'POLICY_CONTEXT_INCOMPLETE',
   integrityFailed: 'POLICY_INTEGRITY_FAILED',
@@ -74,8 +76,8 @@ async function reviewSchema(db) {
 }
 export async function policyOperation(identity, workspace, body) {
   const op = body.operation;
-  if (!['list','history','department-create','department-member-add','department-member-remove','delegate-approver','revoke-approver','create','revise','submit','approve','withdraw','publish','retire'].includes(op)) throw new KernelError(404,'NOT_FOUND','عملية سياسة غير موجودة.');
-  const topLevelKeys = op==='create' ? ['operation','definition'] : op==='revise' ? ['operation','definition','policyId','expectedVersion'] : op==='department-create' ? ['operation','name','reason'] : op==='department-member-add'||op==='department-member-remove' ? ['operation','departmentId','userId','reason'] : op==='delegate-approver' ? ['operation','userId','expiresAt','reason'] : op==='revoke-approver' ? ['operation','userId','reason'] : op==='list' ? ['operation'] : op==='history' ? ['operation','policyId','versionsPage','approvalsPage'] : op==='publish' ? ['operation','policyId','version','expectedVersion','reason'] : ['operation','policyId','version','reason'];
+  if (!['list','history','department-create','department-member-add','department-member-remove','delegate-approver','revoke-approver','create','revise','submit','approve','withdraw','publish','rollback','retire'].includes(op)) throw new KernelError(404,'NOT_FOUND','عملية سياسة غير موجودة.');
+  const topLevelKeys = op==='create' ? ['operation','definition'] : op==='revise' ? ['operation','definition','policyId','expectedVersion'] : op==='department-create' ? ['operation','name','reason'] : op==='department-member-add'||op==='department-member-remove' ? ['operation','departmentId','userId','reason'] : op==='delegate-approver' ? ['operation','userId','expiresAt','reason'] : op==='revoke-approver' ? ['operation','userId','reason'] : op==='list' ? ['operation'] : op==='history' ? ['operation','policyId','versionsPage','approvalsPage'] : op==='publish'||op==='rollback' ? ['operation','policyId','version','expectedVersion','reason'] : ['operation','policyId','version','reason'];
   if (Object.keys(body).some(key=>!topLevelKeys.includes(key))) throw new KernelError(400,'INVALID_BODY','حقول الطلب غير مسموحة.');
   return transaction(async db => {
     const reviewRead=op==='list'||op==='history';
@@ -226,13 +228,35 @@ export async function policyOperation(identity, workspace, body) {
     if (!uuid.test(body.policyId ?? '') || !Number.isInteger(body.version) || body.version < 1) throw new KernelError(400,'INVALID_POLICY_VERSION','معرف السياسة ورقم النسخة غير صالحين.');
     const { policyId,version }=body;
     const requiredSelect = schema.requiredApprovals ? 'v.required_approvals' : '1::smallint AS required_approvals';
-    const row=(await db.query(`SELECT v.status,v.created_by,v.approved_by,v.effect,v.is_mandatory,${requiredSelect},p.current_version FROM public.aigas_policy_versions v JOIN public.aigas_policies p ON p.tenant_id=v.tenant_id AND p.id=v.policy_id WHERE v.tenant_id=$1 AND v.policy_id=$2 AND v.version=$3 FOR UPDATE OF v,p`,[tenantId,policyId,version])).rows[0];
+    const row=(await db.query(`SELECT v.status,v.created_by,v.approved_by,v.effect,v.is_mandatory,v.effective_from,v.expires_at,v.published_at,${requiredSelect},p.current_version FROM public.aigas_policy_versions v JOIN public.aigas_policies p ON p.tenant_id=v.tenant_id AND p.id=v.policy_id WHERE v.tenant_id=$1 AND v.policy_id=$2 AND v.version=$3 FOR UPDATE OF v,p`,[tenantId,policyId,version])).rows[0];
     if (!row) throw new KernelError(404,'POLICY_NOT_FOUND','السياسة غير موجودة.');
     const versionRef = policyVersionReference(policyId,version);
     // Only approvals recorded after the latest SUBMITTED entry count toward the current
     // review round; a withdrawn-and-resubmitted version starts a fresh round.
     const roundFilter = "AND created_at > COALESCE((SELECT max(s.created_at) FROM public.aigas_policy_approvals s WHERE s.tenant_id=$1 AND s.policy_id=$2 AND s.version=$3 AND s.action='SUBMITTED'), '-infinity'::timestamptz)";
     const carried = async () => db.query(`SELECT DISTINCT actor_user_id FROM public.aigas_policy_approvals WHERE tenant_id=$1 AND policy_id=$2 AND version=$3 AND action='APPROVED' ${roundFilter}`,[tenantId,policyId,version]).then(result => result.rows.map(item => item.actor_user_id));
+    if (op==='rollback') {
+      // Rollback restores an already-approved earlier version. It never rewrites that
+      // version's signed fields; the content and its original approval stay immutable.
+      // A mandatory or HARD_DENY current version cannot be rolled back to a softer one.
+      if (!reason) throw new KernelError(400,'INVALID_REASON','اكتب سبب التراجع.');
+      if (!Number.isInteger(body.expectedVersion) || body.expectedVersion!==row.current_version) throw new KernelError(409,'POLICY_CHANGED','تغيرت النسخة المنشورة؛ حدّث القائمة قبل التراجع.');
+      if (version >= row.current_version) throw new KernelError(409,'POLICY_ROLLBACK_INVALID','التراجع يتطلب نسخة أقدم من المنشورة حاليًا.');
+      if (!['RETIRED','PUBLISHED'].includes(row.status) || !row.approved_by || !row.published_at) throw new KernelError(409,'POLICY_ROLLBACK_INVALID','التراجع يتطلب نسخة سُجل اعتمادها ونُشرت مسبقًا.');
+      if (row.expires_at && new Date(row.expires_at).getTime() <= Date.now()) throw new KernelError(409,'POLICY_VERSION_STALE','لا يمكن التراجع إلى نسخة سياسة منتهية.');
+      const current=(await db.query('SELECT version,status,effect,is_mandatory,created_by,approved_by FROM public.aigas_policy_versions WHERE tenant_id=$1 AND policy_id=$2 AND version=$3 FOR UPDATE',[tenantId,policyId,row.current_version])).rows[0];
+      if (!current || current.status!=='PUBLISHED') throw new KernelError(409,'POLICY_TRANSITION_INVALID','لا توجد نسخة منشورة حالية قابلة للاستبدال.');
+      if (current.created_by===identity.userId || current.approved_by===identity.userId) throw new KernelError(403,'SEPARATION_OF_DUTIES','التراجع يتطلب مالكًا مختلفًا عن منشئ النسخة الحالية أو معتمدها.');
+      if (current.effect==='HARD_DENY'||current.is_mandatory) throw new KernelError(409,'MANDATORY_POLICY_IMMUTABLE','لا يمكن التراجع من سياسة إلزامية؛ انشر نسخة أشد أو استخدم مسار اعتماد مستقلًا.');
+      await db.query("UPDATE public.aigas_policy_versions SET status='RETIRED' WHERE tenant_id=$1 AND policy_id=$2 AND version=$3 AND status='PUBLISHED'",[tenantId,policyId,row.current_version]);
+      const restored=await db.query("UPDATE public.aigas_policy_versions SET status='PUBLISHED' WHERE tenant_id=$1 AND policy_id=$2 AND version=$3 AND status IN ('RETIRED','PUBLISHED') RETURNING version",[tenantId,policyId,version]);
+      if (!restored.rowCount) throw new KernelError(409,'POLICY_TRANSITION_INVALID','تعذر استعادة النسخة المعتمدة؛ حدّث الحالة.');
+      await db.query('UPDATE public.aigas_policies SET current_version=$3 WHERE tenant_id=$1 AND id=$2',[tenantId,policyId,version]);
+      await record(policyId,row.current_version,'RETIRED',reason);
+      await record(policyId,version,'PUBLISHED',reason);
+      await audit(db,identity,tenantId,'kernel.policy.rolled_back',{correlationId,policyVersion:versionRef});
+      return {policyId,version,status:'PUBLISHED',rolledBackFrom:row.current_version};
+    }
     if (op==='submit') {
       if (row.status!=='DRAFT') throw new KernelError(409,'POLICY_TRANSITION_INVALID','الإحالة للمراجعة تتطلب مسودة غير محالة.');
       if (!reason) throw new KernelError(400,'INVALID_REASON','اكتب سبب الإحالة للمراجعة.');
@@ -408,6 +432,25 @@ export async function evaluateKernelPolicy(db, identity, tenantId, context) {
     active.push(row);
   }
   if (active.some(row=>row.checksum!==checksum(signedFields(row.conditions,row.effect,row.obligations,row.is_mandatory)))) return {decision:'BLOCK',action:'DENY',reason:'POLICY_INTEGRITY_FAILED',obligations:[],policies:[]};
-  if (!active.length) return {decision:'BLOCK',action:'DENY',reason:'POLICY_UNAVAILABLE',obligations:[],policies:[]};
+  if (!active.length) {
+    // A published version that exists but is outside its effective window, or whose
+    // current pointer was retired, is stale evidence. Both deny with an explicit
+    // reason instead of being reported as "no policy configured".
+    const scopeMatch = "(p.scope='ENTERPRISE' OR (p.scope='DEPARTMENT' AND p.department_id=$2) OR (p.scope='PRODUCT' AND p.product_slug=$3) OR (p.scope='USER' AND p.user_id=$4))";
+    const stale = (await db.query(`SELECT 1 FROM public.aigas_policies p
+      JOIN public.aigas_policy_versions v ON v.tenant_id=p.tenant_id AND v.policy_id=p.id AND v.version=p.current_version
+      WHERE p.tenant_id=$1 AND ${scopeMatch} AND (p.product_slug IS NULL OR p.product_slug=$3)
+        AND v.status='PUBLISHED'
+        AND (v.effective_from IS NULL OR v.effective_from>$5::timestamptz OR v.expires_at<=$5::timestamptz)
+      LIMIT 1`,[tenantId,departmentId,context.productSlug,identity.userId,evaluated_at])).rowCount>0;
+    if (stale) return {decision:'BLOCK',action:'DENY',reason:POLICY_REASON_CODES.staleVersion,obligations:[],policies:[]};
+    const revoked = (await db.query(`SELECT 1 FROM public.aigas_policies p
+      WHERE p.tenant_id=$1 AND ${scopeMatch} AND (p.product_slug IS NULL OR p.product_slug=$3)
+        AND (p.current_version=0 OR NOT EXISTS (SELECT 1 FROM public.aigas_policy_versions v WHERE v.tenant_id=p.tenant_id AND v.policy_id=p.id AND v.version=p.current_version AND v.status='PUBLISHED'))
+        AND EXISTS (SELECT 1 FROM public.aigas_policy_versions r WHERE r.tenant_id=p.tenant_id AND r.policy_id=p.id AND r.status='RETIRED')
+      LIMIT 1`,[tenantId,departmentId,context.productSlug,identity.userId])).rowCount>0;
+    if (revoked) return {decision:'BLOCK',action:'DENY',reason:POLICY_REASON_CODES.revokedVersion,obligations:[],policies:[]};
+    return {decision:'BLOCK',action:'DENY',reason:POLICY_REASON_CODES.unavailable,obligations:[],policies:[]};
+  }
   return resolveKernelPolicy(active);
 }

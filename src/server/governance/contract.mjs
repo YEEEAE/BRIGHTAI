@@ -3,6 +3,7 @@ import { z } from 'zod';
 const reference = z.string().regex(/^[a-z][a-z0-9.-]{0,63}$/);
 const description = z.string().trim().min(3).max(500);
 const version = z.number().int().positive().max(999999);
+const unique = values => new Set(values).size === values.length;
 export const assetKinds = ['SYSTEM', 'MODEL', 'AGENT', 'USE_CASE', 'VENDOR'];
 export const states = ['Pass', 'Fail', 'Needs Evidence', 'Needs Review', 'N/A'];
 export const products = ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
@@ -17,6 +18,7 @@ export const assetSchema = z.strictObject({
   owner: reference,
   purpose: description,
   dataSource: z.strictObject({ kind: z.literal('SYNTHETIC'), reference }),
+  capabilities: z.array(reference).max(30).refine(unique, 'Duplicate capability').optional(),
   limits: z.array(z.strictObject({ tool: reference, action: reference, mode: z.enum(actionModes) })).max(50),
   review: z.strictObject({ reviewer: reference, dueOn: z.iso.date() }),
 }).superRefine((asset, ctx) => {

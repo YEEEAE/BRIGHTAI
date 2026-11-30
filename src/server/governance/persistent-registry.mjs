@@ -6,6 +6,18 @@ import { KernelError } from '../kernel/core.mjs';
 
 import { registryMutationSchema } from './persistent-contract.mjs';
 
+// Registry approval is an evidence claim, not product access. Consumers still
+// default-deny anything that is not the current, explicitly approved revision:
+// a revoked decision and an expired approval are stale evidence and must never be
+// treated as an allow.
+export function registryAuthorization(entry) {
+  if (!entry || typeof entry !== 'object') return { allowed: false, reason: 'REGISTRY_ENTRY_MISSING' };
+  if (entry.status === 'REVOKED') return { allowed: false, reason: 'REGISTRY_VERSION_REVOKED' };
+  if (entry.status === 'EXPIRED') return { allowed: false, reason: 'REGISTRY_VERSION_STALE' };
+  if (entry.status !== 'APPROVED') return { allowed: false, reason: 'REGISTRY_NOT_APPROVED' };
+  return { allowed: true, reason: 'REGISTRY_APPROVED' };
+}
+
 export async function registryOperation(identity, workspace, input = { operation: 'list' }) {
   const body = input.operation === 'list' ? input : registryMutationSchema.safeParse(input);
   if (input.operation !== 'list' && !body.success) throw new KernelError(400,'INVALID_REGISTRY_ENTRY','بيانات السجل غير صالحة.');
@@ -22,7 +34,10 @@ export async function registryOperation(identity, workspace, input = { operation
         LEFT JOIN public.aigas_registry_decisions r ON (r.tenant_id,r.entry_id,r.version,r.decision)=(e.tenant_id,e.id,e.version,'REVOKED')
         WHERE e.tenant_id=$1 AND e.version=(SELECT max(v.version) FROM public.aigas_registry_entries v WHERE v.tenant_id=e.tenant_id AND v.id=e.id)
         ORDER BY e.created_at DESC,e.id LIMIT 100`,[tenantId])).rows;
-      return { entries: rows };
+      return { entries: rows.map(entry => {
+        const authorization = registryAuthorization(entry);
+        return { ...entry, authorized: authorization.allowed, denial: authorization.reason };
+      }) };
     }
     const id = op.id ?? randomUUID();
     await db.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [`registry:${tenantId}:${id}`]);

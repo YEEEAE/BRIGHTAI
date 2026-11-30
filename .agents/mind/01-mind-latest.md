@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL T10 Registry وPolicy Packs versioned: `persistent-registry` يفرض capabilities≥1 وlinks requirement/control/finding/evidence≥1 بلا تكرار، ويعيد `authorized`/`denial` مع رفض REVOKED/EXPIRED؛ `policies` يضيف rollback إلى نسخة معتمدة سابقة (OWNER، expectedVersion، يرفض mandatory/stale) ويفصل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ Secure Chat ثابت في product enums. التحقق: T10 جديد 3/3، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (71/118/90) وtarget/staging/UI حي NOT VERIFIED.
 - 2026-11-30 PARTIAL T08 تشغيل الوكلاء المحكوم: كل وكيل من الخمسة يملك أداة منتج خادمية مسجّلة (`ledger-verify`/`human-gate-status`/`risk-assist`/`secure-chat-ready`) في `product-tools.mjs` بمدخلات strictObject fail-closed، و`firewall-evaluate` alias لمعالج القراءة نفسه؛ `runtime.start` يرفض handoff أو run أصل لا يطابق الأصل/المؤسسة/correlation/الخطوة، ويشترط وجود run الأصل داخل المؤسسة؛ إصلاح `listOutbox` في المخزن الذاكري كي لا تحجب مفاتيح idem الأحداث. التحقق: T08 7/7، حزمة agent/API/governance/enrollment 329 PASS + 1 SKIP + 0 FAIL، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (المقام 71/118/90) وstaging/production وربط HTTP NOT VERIFIED.
 - 2026-11-30 PARTIAL T07 بوابة حوكمة خادمية: `src/server/governance/gateway.mjs` — هوية وبصمات grant/policy/model/request، Risk 3×3 حتمي، input/output firewall، human gate بفصل مهام، مزود خلف `AIGAS_GOVERNANCE_GATEWAY=live` وإلا SYNTHETIC_LAB، state machine صريحة مع correlation/idempotency وعدّاد مزود، evidence سلسلة hash وfile store بقفل/fsync؛ unit 14/14 و55/55 وحزمة API 10/10 وbuild PASS؛ لا route جديد (المقام 71/118/90 كما هو) وربط HTTP/مزود حي NOT VERIFIED.
 - 2026-11-30 PASS T05 عقود HTTP/API: register مشتق من السجل 71 مسارًا/118 method/90 عملية و61 wrapper و3 أسطح موثقة خارج المقام (SSO×2، openapi)؛ 228/228 اختبار API وbuild 67 صفحة؛ 401/403/405/429/503 حقيقية و409/422 على الحدود؛ staging/DB بحالة NOT VERIFIED. `Audit/t05-api-contract-2026-11-30/REPORT.md`.
@@ -43,6 +44,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — T10 Registry وPolicy Packs versioned
+- **تم:** تشديد عقد السجل (capabilities≥1 وروابط requirement/control/finding/evidence≥1 بلا تكرار)، وإضافة `registryAuthorization` و`authorized/denial` لرفض النسخة REVOKED/EXPIRED؛ إضافة عملية `rollback` للسياسة إلى نسخة معتمدة سابقة بفصل مهام وحماية mandatory، وتفصيل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ إثبات Secure Chat في enum المنتجات.
+- **التحقق:** PASS محلي — T10 3/3 (UI contract + عقد المنتجات + PG18 lifecycle)، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67، `git diff --check` exit 0.
+- **الحالة:** PARTIAL — لا route جديد (71/118/90)؛ سياسات target/staging وواجهة المتصفح الحية وR7-05-03 NOT VERIFIED.
+- **ملفات:** `src/server/governance/persistent-contract.mjs`, `src/server/governance/persistent-registry.mjs`, `src/server/kernel/policies.mjs`, `tests/governance-registry-t10.test.mjs`.
+- **مفتوح:** اعتماد/تفعيل السياسات في target، ربط policy pack بسجل الوصول، واختبار UI مصادق حي.
 ## [2026-11-30] — دمج المهارات المتداخلة في `.opencode/skills`
 - **تم:** دمج 10 مهارات متداخلة في مضيفاتها الطبيعية (continuous-learning→v2، homelab-network-readiness→setup، council-multi-model→council، crosspost→content-engine، research-ops→deep-research، frontend-slides→slides، dev-team→team-builder، autonomous-loops→continuous-agent-loop، strategic-compact→context-budget، unified-memory→knowledge-ops) مع نقل مراجع وسكربتات بدل حذفها.
 - **التحقق:** PASS محليًا — 323 SKILL.md (كانت 333)، frontmatter YAML وname=dir سليمان، لا إحالات لعناوين محذوفة، `opencode.json` و`harness-audit.js` محدثان، `node --check` و`git diff --check` PASS.
