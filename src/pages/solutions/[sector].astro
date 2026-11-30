@@ -17,6 +17,12 @@ const searchDescriptions: Record<string, string> = {
  healthcare: 'حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية: خصوصية بيانات المرضى، حدود الدعم الإداري والقرار السريري، ومسارات المراجعة المهنية قبل الاعتماد.',
  enterprise: 'حوكمة الذكاء الاصطناعي للشركات السعودية: سياسة استخدام الموظفين، تصنيف البيانات، الأدوات المعتمدة ومسار الإبلاغ والمراجعة. ابدأ بحالة استخدام ومالك مسؤول.',
 };
+const sectorGuides: Record<string, [string, string]> = {
+ government: ['ai-governance-saudi', 'دليل الحوكمة السعودي'],
+ finance: ['ai-governance-financial-sector', 'دليل حوكمة القطاع المالي'],
+ healthcare: ['ai-governance-healthcare', 'دليل حوكمة الرعاية الصحية'],
+ enterprise: ['ai-use-policy-employees', 'دليل سياسة استخدام الموظفين'],
+};
 const contexts: Record<string, string[][]> = {
  government: [['الخدمة العامة','غرض محدد ومالك مسؤول'],['أثر على المستفيد','حق أو قرار أو توصية'],['مراجعة مخولة','اعتماد قبل الأثر']],
  finance: [['معلومة مالية','تصنيف البيانات والغرض'],['توصية ذات أثر','فحص الدقة والمخاطر'],['قرار مسؤول','مراجعة من الجهة المخولة']],
@@ -28,6 +34,6 @@ const contexts: Record<string, string[][]> = {
   <div class="sector-story"><div><p class="eyebrow">حوكمة حسب السياق / {title} <span class="content-status status-educational" lang="en" dir="ltr">Educational</span></p><h1>{title}</h1><p class="lead">{intro}</p></div><SectorDiagram kind={slug} contexts={contexts[slug]}/></div>
   <p class="note">هذه أسئلة للتخطيط وليست توصية تشغيلية أو شهادة امتثال. الالتزامات تختلف بحسب الجهة والقطاع وحالة الاستخدام، والإتاحة التشغيلية لمنتجات AIGAS غير متحققة.</p>
   <section class="block review-questions"><h2>قرارات تبدأ<br/>بالسؤال الصحيح.</h2><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></section>
-  <section class="block"><h2>خطوة عملية</h2><p>سجّل الغرض والبيانات والأطراف المتأثرة، ثم اطلب مراجعة الأمن والخصوصية والامتثال والمالك المسؤول قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href="/docs/">أدلة مركز المعرفة</a></div></section>
+  <section class="block"><h2>خطوة عملية</h2><p>سجّل الغرض والبيانات والأطراف المتأثرة، ثم اطلب مراجعة الأمن والخصوصية والامتثال والمالك المسؤول قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href={`/knowledge/${sectorGuides[slug][0]}/`}>{sectorGuides[slug][1]}</a></div></section>
   <SectorContentExtension kind={slug}/>
 </PageShell>
