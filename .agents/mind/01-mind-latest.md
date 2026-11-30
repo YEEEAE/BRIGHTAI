@@ -1,7 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
-- 2026-11-30 PARTIAL P108 Developer Workbench: كتالوج مشتق من registry (90 عملية/71 مسارًا) مع auth/schema/limits/errors/version وأمثلة اصطناعية، ونسخ/فلاتر/محاكاة بلا شبكة وdeep links؛ build 67 وcatalog 7/7 وAPI 200/200 وE2E PASS؛ تنفيذ مصادق حي NOT VERIFIED.
+- 2026-11-30 PARTIAL P108 Developer Workbench: كتالوج مشتق من registry (90 عملية/71 مسارًا) مع auth/schema/limits/errors/version وأمثلة اصطناعية، ونسخ/فلاتر/محاكاة بلا شبكة وdeep links؛ build 67 وcatalog 7/7 وAPI 200/200 وE2E PASS؛ الحي 404 وتنفيذ مصادق حي NOT VERIFIED.
 - 2026-11-30 PARTIAL P12 مطابقة MagicPath: reset كامل، خمس فيكستات حتمية، رفض صريح، Ledger fail-closed، sidebar يمين 236px/#101019، و`/demo/developer-workbench/` من registry؛ UX-02 لا PASS (فروق خط/حركة/بيانات) وUX-04 PARTIAL؛ الأدلة في `Audit/p12-magicpath-parity-2026-11-30/`.
 - 2026-11-30 BLOCKED حيًا P22: سجلا النموذج/المزود فارغان بلا مرجع موافقة مالك؛ probe `qwen/qwen3.8-27b` والاعتماد أعاد 401 → UNVERIFIED؛ لا inference (ميزانية 0)؛ enrollment وأدوات/مالية محليًا فقط.
 - 2026-11-30 PARTIAL P21 outbox/تعافٍ: `0055` lease+provider attempts+usage (غير مطبق على بيئة)؛ dispatcher بlease وrecover يحوّل عدم يقين المزوّد بلا نداء ثانٍ، retry آمن فقط، resume يعيد فحص policy/quota/fingerprint، وإعادة الخطوة/الأداة لا تنفّذ مجددًا؛ unit 39/39 وagent suite 56/56 وbuild PASS؛ sink حقيقي/worker مجدول وstaging NOT VERIFIED. `Audit/p21-outbox-recovery-2026-11-30/REPORT.md`.

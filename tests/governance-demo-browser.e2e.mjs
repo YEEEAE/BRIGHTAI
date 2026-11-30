@@ -34,12 +34,17 @@ try {
   await submit('check');
   assert.match(await page.locator('#firewall-result').innerText(), /مسموح/);
   assert.equal(await page.locator('#metric-events').innerText(), '1');
+  assert.match(await page.locator('#step-firewall-status').innerText(), /ALLOW/);
+  assert(await page.locator('#step-firewall').evaluate(step => step.classList.contains('done')));
+  assert.equal(await page.locator('#overview-events li').count(), 1);
+  assert.equal(await page.locator('#overview-output-title-copy').innerText(), 'ملخص أحدث تشغيل');
   await visit('#risk-engine');
   assert.equal(await page.locator('#metric-events').innerText(), '0');
   await submit('assess');
   assert.match(await page.locator('#risk-result').innerText(), /منخفض/);
   assert.equal(await page.locator('#metric-events').innerText(), '1');
-  assert.equal(await page.locator('#metric-risks').innerText(), '1');
+  assert.equal(await page.locator('#metric-risks').innerText(), '1/9');
+  assert.match(await page.locator('#step-risk-status').innerText(), /1\/9/);
   await visit('#human-gate');
   await submit('review');
   assert.match(await page.locator('#review-result').innerText(), /معتمد/);
@@ -48,6 +53,16 @@ try {
   await submit('record');
   assert.equal(await page.locator('#governance-evidence li').count(), 1);
   assert(await page.locator('#governance-evidence-empty').isHidden());
+  await page.locator('#governance-verify').click();
+  await page.waitForFunction(() => document.getElementById('governance-status')?.textContent?.includes('متسقة وغير موقّعة'));
+
+  // Tamper simulation must be detected on a copy and must not alter the saved
+  // session; the following clean verification still succeeds.
+  await page.locator('#governance-tamper').check();
+  await page.locator('#governance-verify').click();
+  await page.waitForFunction(() => document.getElementById('governance-status')?.textContent?.includes('كُشف العبث'));
+  assert.equal(await page.locator('#governance-tamper').isChecked(), false);
+  assert.equal(await page.locator('#governance-evidence li').count(), 1);
   await page.locator('#governance-verify').click();
   await page.waitForFunction(() => document.getElementById('governance-status')?.textContent?.includes('متسقة وغير موقّعة'));
 
@@ -74,8 +89,10 @@ try {
   await nav('overview').click();
   assert.equal(await page.locator('#metric-assets').innerText(), '2');
   assert.equal(await page.locator('#metric-events').innerText(), '5');
-  assert.equal(await page.locator('#metric-risks').innerText(), '0');
+  assert.equal(await page.locator('#metric-risks').innerText(), '0/9');
   assert.equal(await page.locator('#metric-pending').innerText(), '0');
+  assert.equal(await page.locator('#overview-events li').count(), 4);
+  assert.equal(await page.locator('#overview-output-title-copy').innerText(), 'ملخص أحدث تشغيل');
 
   const other = await context.newPage();
   await other.goto(origin + '/demo/governance/#ledger');
@@ -190,15 +207,38 @@ try {
   await page.locator('#governance-clear').click();
   assert(await page.locator('#governance-lab').isHidden());
   assert.equal(await page.locator('#governance-evidence li').count(), 0);
-  for (const metric of ['#metric-assets', '#metric-events', '#metric-risks', '#metric-pending']) {
-    assert.equal(await page.locator(metric).innerText(), '0', `reset must zero ${metric}`);
+  for (const [metric, expected] of [['#metric-assets', '0'], ['#metric-events', '0'], ['#metric-risks', '0/9'], ['#metric-pending', '0']]) {
+    assert.equal(await page.locator(metric).innerText(), expected, `reset must zero ${metric}`);
   }
   assert(await page.locator('#governance-evidence-empty').isHidden());
+  assert.equal(await page.locator('#overview-events li').count(), 0);
   await page.clock.install();
   await page.locator('#governance-start').click();
   await page.clock.fastForward(30 * 60 * 1000);
   assert(await page.locator('#governance-lab').isHidden());
   assert.match(await page.getByRole('status').innerText(), /انتهت مدة الجلسة/);
+
+  // Fail closed when WebCrypto is missing: export and verification must report
+  // BLOCKED and must not create a placeholder hash or a download.
+  const noCrypto = await browser.newContext();
+  const blocked = await noCrypto.newPage();
+  await blocked.addInitScript(() => {
+    Object.defineProperty(Crypto.prototype, 'subtle', { configurable: true, get: () => undefined });
+  });
+  await blocked.goto(origin + '/demo/governance/#ledger');
+  await blocked.locator('#ledger').waitFor();
+  assert.match(await blocked.locator('#governance-status').innerText(), /WebCrypto غير متاح/);
+  await blocked.locator('form[data-action="record"] button').click();
+  await blocked.locator('#governance-consent').check();
+  let blockedDownload = false;
+  blocked.on('download', () => { blockedDownload = true; });
+  await blocked.locator('#governance-export').click();
+  assert.match(await blocked.locator('#governance-status').innerText(), /BLOCKED/);
+  await blocked.locator('#governance-verify').click();
+  assert.match(await blocked.locator('#governance-status').innerText(), /BLOCKED/);
+  assert.equal(blockedDownload, false);
+  assert.equal(await blocked.locator('#governance-evidence li').count(), 1);
+  await noCrypto.close();
   assert.deepEqual(requests.filter(r => !r.url().startsWith(origin + '/')).map(r => r.url()), []);
   assert.deepEqual(requests.filter(r => !['GET', 'HEAD'].includes(r.method())).map(r => `${r.method()} ${r.url()}`), []);
   console.log('PASS: four direct products, integration, isolation, consent, reset, expiry, no external or mutating network operations, keyboard, five firewall fixtures, workbench route, modal, 320/768/1440 and axe');

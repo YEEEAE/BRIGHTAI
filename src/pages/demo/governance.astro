@@ -2,15 +2,42 @@
 import '../../styles/variables.css';
 import '../../styles/design-system.css';
 import Button from '../../components/design-system/Button.astro';
-import Badge from '../../components/design-system/Badge.astro';
 import RiskEvaluation from '../../components/RiskEvaluation.astro';
 import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../demo/governance.mjs';
 export const prerender = true;
+
+// Shell geometry and iconography are taken from the pinned reference revision
+// 476546341477171201. Labels stay ours; no reference content is copied.
 const views = [
-  ['overview', 'نظرة عامة'], ['kernel', 'Kernel'], ['inventory', 'سجل الأصول والوكلاء'], ['policies', 'مكتبة السياسات'],
-  ['firewall', 'Firewall'], ['risk-engine', 'Risk Engine'], ['human-gate', 'Human Gate'], ['ledger', 'Ledger'],
+  { key: 'overview', label: 'نظرة عامة', sub: 'ملخص الجلسة', icon: 'grid' },
+  { key: 'kernel', label: 'Kernel', sub: 'مركز التحكم', icon: 'layers' },
+  { key: 'firewall', label: 'Firewall', sub: 'جدار الحماية', icon: 'shield' },
+  { key: 'risk-engine', label: 'Risk Engine', sub: 'إدارة المخاطر', icon: 'chart' },
+  { key: 'human-gate', label: 'Human Gate', sub: 'الموافقة البشرية', icon: 'user' },
+  { key: 'ledger', label: 'Ledger', sub: 'سجل الأدلة', icon: 'file' },
+  { key: 'inventory', label: 'سجل الأصول والوكلاء', sub: '', icon: 'grid' },
+  { key: 'policies', label: 'مكتبة السياسات', sub: '', icon: 'check' },
 ];
+const workspace = views.slice(0, 6);
+const integration = views.slice(6);
+const icons = {
+  grid: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>',
+  layers: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 6-10 6L2 9zM2 13l10 6 10-6M2 17l10 6 10-6"/></svg>',
+  shield: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-4"/></svg>',
+  chart: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 4 3 5-7"/></svg>',
+  user: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg>',
+  file: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6zM14 3v6h6M9 13h8M9 17h8"/></svg>',
+  chat: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3 2-6a8 8 0 1 1 16-5z"/></svg>',
+  code: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>',
+  check: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-4"/></svg>',
+  lock: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  reset: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M6 7a8 8 0 0 1 13 1M5 16a8 8 0 0 0 13 1"/></svg>',
+  download: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>',
+  play: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l12 7-12 7z"/></svg>',
+  arrow: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>',
+};
 ---
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -34,171 +61,274 @@ const views = [
         <span class="ag-logo" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 3 35 12v16L20 37 5 28V12z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 28 9-19 9 19-9-5z" fill="currentColor"/></svg></span>
         <span class="ag-brand-copy"><strong>BRIGHT<span> AI</span></strong><small>AIGAS / مُشرقة</small></span>
       </a>
-      <p class="ag-navlabel">مساحة التجربة</p>
       <details class="governance-drawer" id="governance-drawer">
         <summary>أقسام المختبر</summary>
         <nav aria-label="أقسام المختبر">
-          {views.map(([key, label]) => <a href={`#${key}`}><span class="ag-nav-mark" aria-hidden="true"></span><bdi>{label}</bdi></a>)}
-          <a href="/demo/secure-chat/"><span class="ag-nav-mark" aria-hidden="true"></span><bdi>Secure Chat</bdi></a>
-          <a href="/demo/developer-workbench/"><span class="ag-nav-mark" aria-hidden="true"></span><bdi>واجهة المطورين</bdi></a>
-          <a href="/trust/"><span class="ag-nav-mark" aria-hidden="true"></span><bdi>مركز الثقة</bdi></a>
-          <button class="ag-nav-action" id="enterprise-dialog-open" type="button"><span class="ag-nav-mark" aria-hidden="true"></span>طلب مؤسسي</button>
+          <p class="ag-navlabel">مساحة التجربة</p>
+          {workspace.map(view => (
+            <a href={`#${view.key}`}>
+              <span class="ag-nav-icon" aria-hidden="true" set:html={icons[view.icon as keyof typeof icons]}></span>
+              <span class="ag-nav-copy">{view.label}{view.sub && <small>{view.sub}</small>}</span>
+              <span class="ag-nav-mark" aria-hidden="true"></span>
+            </a>
+          ))}
+          <a href="/demo/secure-chat/">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.chat}></span>
+            <span class="ag-nav-copy">Secure Chat<small>المحادثة الآمنة</small></span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
+          </a>
+          <p class="ag-navlabel ag-navlabel-group">الحوكمة والتكامل</p>
+          {integration.map(view => (
+            <a href={`#${view.key}`}>
+              <span class="ag-nav-icon" aria-hidden="true" set:html={icons[view.icon as keyof typeof icons]}></span>
+              <span class="ag-nav-copy">{view.label}{view.sub && <small>{view.sub}</small>}</span>
+              <span class="ag-nav-mark" aria-hidden="true"></span>
+            </a>
+          ))}
+          <a href="/demo/developer-workbench/">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.code}></span>
+            <span class="ag-nav-copy">واجهة المطورين</span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
+          </a>
+          <a href="/trust/">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.lock}></span>
+            <span class="ag-nav-copy">مركز الثقة</span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
+          </a>
+          <button class="ag-nav ag-nav-action" id="enterprise-dialog-open" type="button">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.arrow}></span>
+            <span class="ag-nav-copy">طلب تجربة مؤسسية</span>
+          </button>
         </nav>
       </details>
       <div class="ag-sidebottom">
-        <div class="ag-sandbox"><span class="ag-live" aria-hidden="true"></span><span>جلسة تجريبية معزولة</span><small>بيانات اصطناعية · بلا إرسال خارجي</small></div>
+        <div class="ag-sandbox"><span class="ag-live" aria-hidden="true"></span><span>جلسة تجريبية معزولة</span><small>بيانات اصطناعية · بدون تسجيل</small></div>
         <a class="ag-request" href="/request-access/">طلب تجربة مؤسسية <span aria-hidden="true">←</span></a>
         <a class="ag-contact" href="/contact/">تواصل مع فريق BRIGHTAI</a>
-        <small class="ag-version">AIGAS · Public synthetic lab</small>
+        <small class="ag-version">AIGAS Experience · Prototype 01</small>
       </div>
     </aside>
 
     <div class="ag-main">
       <header class="ag-top">
-        <p class="ag-breadcrumb"><a href="/products/#lab">المنتجات</a><span aria-hidden="true">/</span><b>مختبر الحوكمة</b></p>
-        <div class="ag-top-actions"><span class="ag-sim"><span class="ag-live" aria-hidden="true"></span>محاكاة محلية</span><Badge tone="info">30 دقيقة</Badge></div>
+        <p class="ag-breadcrumb"><a href="/products/#lab">المنتجات</a><span aria-hidden="true">/</span><b id="governance-breadcrumb">مختبر الحوكمة</b></p>
+        <div class="ag-top-actions">
+          <span class="ag-sim"><span class="ag-live" aria-hidden="true"></span>نموذج تفاعلي · محاكاة محلية</span>
+          <button class="ag-icon" id="governance-top-reset" type="button" aria-label="إعادة ضبط الجلسة" title="إعادة ضبط الجلسة" set:html={icons.reset}></button>
+          <span class="ag-avatar" aria-hidden="true">م</span>
+        </div>
       </header>
       <div class="ag-content">
         <header class="ag-hero">
           <div>
             <p class="ag-eyebrow"><span class="ag-eyebrow-dot" aria-hidden="true"></span><bdi dir="ltr">AIGAS PRODUCT EXPERIENCE</bdi><span class="ag-versionpill">V.01</span></p>
             <h1>مختبر الحوكمة</h1>
-            <p>جرّب منتجات الحوكمة على أصول اصطناعية. تبقى الجلسة في ذاكرة الصفحة لمدة 30 دقيقة وتُمسح عند المغادرة أو عند اختيار مسح الجلسة.</p>
+            <p>راقب رحلة الطلب من تقييم المخاطر إلى القرار والأدلة، في جلسة اصطناعية واحدة مترابطة.</p>
           </div>
-          <span class="ag-hero-badge"><Badge tone="info">بيانات اصطناعية · بلا تسجيل</Badge></span>
+          <button id="governance-hero-export" class="ag-secondary" type="button" disabled>
+            <span aria-hidden="true" set:html={icons.download}></span> تصدير الجلسة
+          </button>
         </header>
 
-        <div class="ag-workspace">
-          <div class="ag-context-control">
-            <label for="governance-asset">الأصل المحدد</label>
-            <select id="governance-asset" class="ds-control"></select>
-          </div>
-          <div class="governance-content">
-            <section id="overview" class="ag-panel" aria-labelledby="overview-title">
-              <div class="ag-panel-head"><div><h2 id="overview-title" tabindex="-1">نظرة عامة</h2><p>ملخص مباشر لما حدث في هذه الجلسة</p></div><span class="ag-chip">جلسة 01</span></div>
-              <div class="ag-metrics" aria-label="مؤشرات الجلسة">
-                <article class="ag-metric"><small>الأصول التجريبية</small><strong id="metric-assets" dir="ltr">0</strong><span>داخل هذه الجلسة</span></article>
-                <article class="ag-metric"><small>أحداث الجلسة</small><strong id="metric-events" dir="ltr">0</strong><span>سجل اصطناعي محلي</span></article>
-                <article class="ag-metric"><small>تقييمات المخاطر</small><strong id="metric-risks" dir="ltr">0</strong><span>إعادة العرض لا تغيّر الدرجة</span></article>
-                <article class="ag-metric"><small>إحالات مفتوحة</small><strong id="metric-pending" dir="ltr">0</strong><span>للأصل المحدد</span></article>
-              </div>
-              <p id="governance-summary" class="ag-summary"></p>
-              <p class="ag-caption">ابدأ من جرد الأصول لإضافة أصل اصطناعي، أو افتح أي قسم من القائمة. لا تُرسل هذه التجربة طلبات إلى مزود خارجي.</p>
-            </section>
+        <div class="ag-metrics" aria-label="مؤشرات الجلسة">
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.layers}></span>
+            <small>الأصول التجريبية</small>
+            <strong id="metric-assets" dir="ltr">0</strong>
+            <span>داخل هذه الجلسة</span>
+          </article>
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.file}></span>
+            <small>أحداث الجلسة</small>
+            <strong id="metric-events" dir="ltr">0</strong>
+            <span>سجل اصطناعي محلي</span>
+          </article>
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.chart}></span>
+            <small>مؤشر المخاطر</small>
+            <strong id="metric-risks" dir="ltr">0/9</strong>
+            <span>3×3 · مسودة غير معتمدة</span>
+          </article>
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.user}></span>
+            <small>الموافقات المعلقة</small>
+            <strong id="metric-pending" dir="ltr">0</strong>
+            <span>Human Gate</span>
+          </article>
+        </div>
 
-            <section id="kernel" class="ag-panel" hidden aria-labelledby="kernel-title">
-              <div class="ag-panel-head"><div><h2 id="kernel-title" tabindex="-1"><bdi>Kernel</bdi></h2><p>قرار حتمي محلي على دور اصطناعي</p></div><span class="ag-chip">محاكاة فقط</span></div>
-              <p>هذا المثال لا يقرأ جلسة أو مساحة عمل ولا يغيّر صلاحية فعلية. اختيار الدور يختبر قاعدة العرض فقط.</p>
-              <form id="governance-kernel-form" class="ag-form">
-                <label for="governance-kernel-role">الدور الافتراضي</label>
-                <select id="governance-kernel-role" name="role" class="ds-control">
-                  <option value="قارئ">قارئ</option><option value="مدير">مدير</option>
+        <div class="governance-content">
+          <section id="overview" class="ag-view">
+            <div class="ag-workspace">
+              <section class="ag-panel" aria-labelledby="overview-title">
+                <div class="ag-panel-head"><div><h2 id="overview-title" tabindex="-1">01 / مختبر الحوكمة</h2><p>ملخص مباشر لما حدث في هذه الجلسة</p></div><span class="ag-chip">جلسة 01</span></div>
+                <div class="ag-context-control">
+                  <label for="governance-asset">الأصل المحدد</label>
+                  <select id="governance-asset" class="ds-control"></select>
+                </div>
+                <p id="governance-summary" class="ag-summary"></p>
+                <div class="ag-quicklinks">
+                  <a href="#firewall"><span>افحص طلبًا</span><small>Firewall</small></a>
+                  <a href="#risk-engine"><span>قيّم المخاطر</span><small>Risk Engine</small></a>
+                  <a href="#human-gate"><span>سجّل قرارًا</span><small>Human Gate</small></a>
+                  <a href="#ledger"><span>سجّل دليلًا</span><small>Ledger</small></a>
+                </div>
+                <p class="ag-caption">ابدأ من جرد الأصول لإضافة أصل اصطناعي، أو افتح أي قسم من القائمة. لا تُرسل هذه التجربة طلبات إلى مزود خارجي.</p>
+              </section>
+              <section class="ag-panel" aria-labelledby="overview-pipeline-title">
+                <div class="ag-panel-head"><div><h2 id="overview-pipeline-title">02 / مسار الحوكمة</h2><p>مراحل التنفيذ والقرارات</p></div><span class="ag-chip"><span class="ag-live" aria-hidden="true"></span> جاهز</span></div>
+                <div class="ag-pipeline">
+                  <div class="ag-step" id="step-risk"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chart}></span><div><b>Risk Engine</b><small>تقييم المخاطر</small></div><span class="ag-step-status" id="step-risk-status">—</span></div>
+                  <div class="ag-step" id="step-firewall"><span class="ag-step-icon" aria-hidden="true" set:html={icons.shield}></span><div><b>Firewall</b><small>فحص المدخلات والسياسات</small></div><span class="ag-step-status" id="step-firewall-status">—</span></div>
+                  <div class="ag-step" id="step-gate"><span class="ag-step-icon" aria-hidden="true" set:html={icons.user}></span><div><b>Human Gate</b><small>المراجعة عند التصعيد</small></div><span class="ag-step-status" id="step-gate-status">—</span></div>
+                  <div class="ag-step" id="step-chat"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chat}></span><div><b>Secure Chat</b><small>الإرسال غير متاح في المختبر العام</small></div><span class="ag-step-status" id="step-chat-status">—</span></div>
+                  <div class="ag-step" id="step-ledger"><span class="ag-step-icon" aria-hidden="true" set:html={icons.file}></span><div><b>Ledger</b><small>توثيق الأدلة</small></div><span class="ag-step-status" id="step-ledger-status">—</span></div>
+                </div>
+                <div class="ag-insight"><span aria-hidden="true" set:html={icons.lock}></span> قرارات الحوكمة تسبق الاستدعاء، وتوثّق جميع مراحل الجلسة.</div>
+              </section>
+            </div>
+            <div class="ag-bottom-grid">
+              <section class="ag-panel" aria-labelledby="overview-events-title">
+                <div class="ag-panel-head"><div><h2 id="overview-events-title">03 / القرارات والأدلة</h2><p>أحدث أحداث هذه الجلسة</p></div><a class="ag-textbtn" href="#ledger">عرض السجل ←</a></div>
+                <ol id="overview-events" class="ag-event-list"></ol>
+                <p id="overview-events-empty" class="ag-empty compact"><b>لا أحداث بعد</b><span>ابدأ بفحص أو تقييم أو إضافة أصل.</span></p>
+              </section>
+              <section class="ag-panel" aria-labelledby="overview-output-title">
+                <div class="ag-panel-head"><div><h2 id="overview-output-title">مخرجات التجربة</h2><p>ملخص قابل للمراجعة</p></div></div>
+                <div id="overview-output" class="ag-empty compact">
+                  <span aria-hidden="true" set:html={icons.chart}></span>
+                  <b id="overview-output-title-copy">بانتظار نتائج المسار</b>
+                  <p id="overview-output-copy">ستظهر النتيجة هنا بعد تشغيل أول إجراء.</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section id="kernel" class="ag-view ag-panel" hidden aria-labelledby="kernel-title">
+            <div class="ag-panel-head"><div><h2 id="kernel-title" tabindex="-1"><bdi>Kernel</bdi></h2><p>قرار حتمي محلي على دور اصطناعي</p></div><span class="ag-chip">محاكاة فقط</span></div>
+            <p>هذا المثال لا يقرأ جلسة أو مساحة عمل ولا يغيّر صلاحية فعلية. اختيار الدور يختبر قاعدة العرض فقط.</p>
+            <form id="governance-kernel-form" class="ag-form">
+              <label for="governance-kernel-role">الدور الافتراضي</label>
+              <select id="governance-kernel-role" name="role" class="ds-control"><option value="قارئ">قارئ</option><option value="مدير">مدير</option></select>
+              <Button type="submit">قيّم المثال محليًا</Button>
+            </form>
+            <p id="governance-kernel-result" class="ag-result" role="status" aria-live="polite"></p>
+            <p class="ag-caption">التنفيذ المؤسسي منفصل ويتطلب جلسة مصادقة ومساحة وصلاحية خادمية؛ هذه المحاكاة لا تستدعي `/app/api/*`.</p>
+          </section>
+
+          <section id="inventory" class="ag-view ag-panel" hidden aria-labelledby="inventory-title">
+            <div class="ag-panel-head"><div><h2 id="inventory-title" tabindex="-1">جرد الأصول</h2><p>أصول افتراضية محصورة في جلسة المتصفح الحالية</p></div><span class="ag-chip">Synthetic</span></div>
+            <p id="governance-detail"></p>
+            <ul id="governance-inventory" class="ag-list"></ul>
+            <form data-action="add" class="ag-form">
+              <label for="asset-template">قالب الأصل</label>
+              <select id="asset-template" name="template" class="ds-control">
+                {Object.entries(assetTemplates).map(([id, name]) => <option value={id}>{name}</option>)}
+              </select>
+              <Button type="submit">أضف أصلًا اصطناعيًا</Button>
+            </form>
+          </section>
+
+          <section id="policies" class="ag-view ag-panel" hidden aria-labelledby="policies-title">
+            <div class="ag-panel-head"><div><h2 id="policies-title" tabindex="-1">حزم السياسات</h2><p>قواعد توضيحية مرتبطة بنسخة الأصل</p></div><span class="ag-chip">قوالب عرض</span></div>
+            <ul class="ag-list">{Object.values(policyPacks).map(name => <li>{name}</li>)}</ul>
+            <form data-action="policy" class="ag-form">
+              <label for="policy-pack">حزمة الأصل المحدد</label>
+              <select id="policy-pack" name="pack" class="ds-control">
+                {Object.keys(policyPacks).map(id => <option value={id}>{id === 'privacy' ? 'حماية البيانات' : 'الإشراف البشري'}</option>)}
+              </select>
+              <Button type="submit">طبّق الحزمة على الجلسة</Button>
+            </form>
+            <p class="ag-caption">هذه حزم synthetic وليست سياسات مؤسسية معتمدة أو منشورة.</p>
+          </section>
+
+          <section id="firewall" class="ag-view ag-panel" hidden aria-labelledby="firewall-title">
+            <div class="ag-panel-head"><div><h2 id="firewall-title" tabindex="-1"><bdi>Firewall</bdi></h2><p>فحص حتمي لعينة اصطناعية داخل المتصفح</p></div><span class="ag-chip">محلي</span></div>
+            <form data-action="check" class="ag-form">
+              <label for="firewall-sample">طلب اصطناعي</label>
+              <select id="firewall-sample" name="sample" class="ds-control">
+                {firewallFixtures.map(fixture => <option value={fixture.id}>{fixture.label}</option>)}
+              </select>
+              <Button type="submit">افحص الطلب</Button>
+            </form>
+            <p id="firewall-result" class="ag-result" role="status" aria-live="polite"></p>
+            <ul class="ag-legend" aria-label="قيم الفحص الخمس">
+              <li class="ag-tag tone-allow"><i aria-hidden="true"></i><b>ALLOW</b> مسموح</li>
+              <li class="ag-tag tone-warn"><i aria-hidden="true"></i><b>WARN</b> تحذير</li>
+              <li class="ag-tag tone-redact"><i aria-hidden="true"></i><b>REDACT</b> تنقيح</li>
+              <li class="ag-tag tone-escalate"><i aria-hidden="true"></i><b>ESCALATE</b> تصعيد</li>
+              <li class="ag-tag tone-block"><i aria-hidden="true"></i><b>BLOCK</b> حجب</li>
+            </ul>
+            <p class="ag-caption">خمس عينات ثابتة (ALLOW · WARN · REDACT · ESCALATE · BLOCK) تُقيَّم بقواعد حتمية على النص، لا بشارة ثابتة لكل خيار. BLOCK يقابل DENY في المرجع دون تغيير اسم العقد.</p>
+          </section>
+
+          <section id="risk-engine" class="ag-view ag-panel" hidden aria-labelledby="risk-title">
+            <div class="ag-panel-head"><div><h2 id="risk-title" tabindex="-1"><bdi>Risk Engine</bdi></h2><p>تقييم تجريبي محفوظ ضمن الجلسة</p></div><span class="ag-chip">منهج العرض</span></div>
+            <form data-action="assess" class="ag-form ag-form-grid">
+              <label for="risk-likelihood">الاحتمال
+                <select id="risk-likelihood" name="likelihood" class="ds-control">
+                  <option value="1">1 — غير مرجح</option><option value="2">2 — ممكن</option><option value="3">3 — مرجح</option>
                 </select>
-                <Button type="submit">قيّم المثال محليًا</Button>
-              </form>
-              <p id="governance-kernel-result" class="ag-result" role="status" aria-live="polite"></p>
-              <p class="ag-caption">التنفيذ المؤسسي منفصل ويتطلب جلسة مصادقة ومساحة وصلاحية خادمية؛ هذه المحاكاة لا تستدعي `/app/api/*`.</p>
-            </section>
-
-            <section id="inventory" class="ag-panel" hidden aria-labelledby="inventory-title">
-              <div class="ag-panel-head"><div><h2 id="inventory-title" tabindex="-1">جرد الأصول</h2><p>أصول افتراضية محصورة في جلسة المتصفح الحالية</p></div><span class="ag-chip">Synthetic</span></div>
-              <p id="governance-detail"></p>
-              <ul id="governance-inventory" class="ag-list"></ul>
-              <form data-action="add" class="ag-form">
-                <label for="asset-template">قالب الأصل</label>
-                <select id="asset-template" name="template" class="ds-control">
-                  {Object.entries(assetTemplates).map(([id, name]) => <option value={id}>{name}</option>)}
+              </label>
+              <label for="risk-impact">الأثر
+                <select id="risk-impact" name="impact" class="ds-control">
+                  <option value="1">1 — محدود</option><option value="2">2 — مؤثر</option><option value="3">3 — جسيم</option>
                 </select>
-                <Button type="submit">أضف أصلًا اصطناعيًا</Button>
-              </form>
-            </section>
+              </label>
+              <Button type="submit">قيّم المخاطر</Button>
+            </form>
+            <p id="risk-result" class="ag-result" role="status" aria-live="polite"></p>
+            <div class="ag-scale-note">
+              <p>المصفوفة المطبقة: <bdi dir="ltr">{riskMethod.id}</bdi> · {riskMethod.name} · الحالة {riskMethod.state} · المرجع البصري استخدم {riskMethod.reference}.</p>
+              <p>لا يوجد تحويل صامت بين 5×5 و3×3، والدرجة حتمية = الاحتمال × الأثر، والخطر المتبقي لا يُخفَّض تلقائيًا. اعتماد المقياس من المالك ما زال مطلوبًا قبل أي ادعاء اعتماد.</p>
+            </div>
+            <RiskEvaluation heading="منهج وأدلة إعادة العرض" />
+            <h3>التشغيلات المؤرخة والتقرير</h3>
+            <p>يُعاد حساب مجموعة الأدلة الثابتة عند الطلب. التشغيلات محفوظة للأصل ونسخته داخل هذه الجلسة. إعادة التقييم تعيد تشغيل المجموعة ذاتها للمقارنة، والمخرجات لا تغيّر درجات المخاطر.</p>
+            <form data-action="replay" class="ag-form"><Button type="submit">شغّل إعادة العرض / أعد التقييم</Button></form>
+            <p id="replay-summary" role="status"></p>
+            <ol id="replay-history" class="ag-list"></ol>
+            <h3>نتائج تحتاج متابعة في أحدث تشغيل</h3>
+            <ul id="replay-findings" class="ag-list"></ul>
+          </section>
 
-            <section id="policies" class="ag-panel" hidden aria-labelledby="policies-title">
-              <div class="ag-panel-head"><div><h2 id="policies-title" tabindex="-1">حزم السياسات</h2><p>قواعد توضيحية مرتبطة بنسخة الأصل</p></div><span class="ag-chip">قوالب عرض</span></div>
-              <ul class="ag-list">{Object.values(policyPacks).map(name => <li>{name}</li>)}</ul>
-              <form data-action="policy" class="ag-form">
-                <label for="policy-pack">حزمة الأصل المحدد</label>
-                <select id="policy-pack" name="pack" class="ds-control">
-                  {Object.keys(policyPacks).map(id => <option value={id}>{id === 'privacy' ? 'حماية البيانات' : 'الإشراف البشري'}</option>)}
-                </select>
-                <Button type="submit">طبّق الحزمة على الجلسة</Button>
-              </form>
-              <p class="ag-caption">هذه حزم synthetic وليست سياسات مؤسسية معتمدة أو منشورة.</p>
-            </section>
+          <section id="human-gate" class="ag-view ag-panel" hidden aria-labelledby="human-title">
+            <div class="ag-panel-head"><div><h2 id="human-title" tabindex="-1"><bdi>Human Gate</bdi></h2><p>المراجعة الافتراضية لا تشغّل عملية خارجية</p></div><span class="ag-chip">محاكاة</span></div>
+            <p>اختر إحالة مرتبطة بفحص أو تقييم، أو شغّل مراجعة مستقلة. القرار يبقى داخل هذه الجلسة.</p>
+            <form data-action="review" class="ag-form">
+              <label for="review-source">طلب المراجعة</label>
+              <select id="review-source" name="source" class="ds-control"></select>
+              <label for="review-decision">قرار المراجع الافتراضي</label>
+              <select id="review-decision" name="decision" class="ds-control">
+                <option value="APPROVED">اعتماد</option><option value="REJECTED">رفض</option>
+              </select>
+              <Button type="submit">سجّل القرار</Button>
+            </form>
+            <p id="review-result" class="ag-result" role="status" aria-live="polite"></p>
+            <p class="ag-caption">القرار يُعرض كما سُجّل. لا يُنسخ عيب المرجع الذي يعرض APPROVED بعد الرفض.</p>
+          </section>
 
-            <section id="firewall" class="ag-panel" hidden aria-labelledby="firewall-title">
-              <div class="ag-panel-head"><div><h2 id="firewall-title" tabindex="-1"><bdi>Firewall</bdi></h2><p>فحص حتمي لعينة اصطناعية داخل المتصفح</p></div><span class="ag-chip">محلي</span></div>
-              <form data-action="check" class="ag-form">
-                <label for="firewall-sample">طلب اصطناعي</label>
-                <select id="firewall-sample" name="sample" class="ds-control">
-                  {firewallFixtures.map(fixture => <option value={fixture.id}>{fixture.label}</option>)}
-                </select>
-                <Button type="submit">افحص الطلب</Button>
-              </form>
-              <p id="firewall-result" class="ag-result" role="status" aria-live="polite"></p>
-              <p class="ag-caption">خمس عينات ثابتة (ALLOW · WARN · REDACT · ESCALATE · BLOCK) تُقيَّم بقواعد حتمية على النص، لا بشارة ثابتة لكل خيار. BLOCK يقابل DENY في المرجع دون تغيير اسم العقد.</p>
-            </section>
-
-            <section id="risk-engine" class="ag-panel" hidden aria-labelledby="risk-title">
-              <div class="ag-panel-head"><div><h2 id="risk-title" tabindex="-1"><bdi>Risk Engine</bdi></h2><p>تقييم تجريبي محفوظ ضمن الجلسة</p></div><span class="ag-chip">منهج العرض</span></div>
-              <form data-action="assess" class="ag-form ag-form-grid">
-                <label for="risk-likelihood">الاحتمال
-                  <select id="risk-likelihood" name="likelihood" class="ds-control">
-                    <option value="1">1 — غير مرجح</option><option value="2">2 — ممكن</option><option value="3">3 — مرجح</option>
-                  </select>
-                </label>
-                <label for="risk-impact">الأثر
-                  <select id="risk-impact" name="impact" class="ds-control">
-                    <option value="1">1 — محدود</option><option value="2">2 — مؤثر</option><option value="3">3 — جسيم</option>
-                  </select>
-                </label>
-                <Button type="submit">قيّم المخاطر</Button>
-              </form>
-              <p id="risk-result" class="ag-result" role="status" aria-live="polite"></p>
-              <p class="ag-caption">المصفوفة المطبقة: <bdi dir="ltr">{riskMethod.id}</bdi> · {riskMethod.name} · الحالة {riskMethod.state} · المرجع البصري استخدم {riskMethod.reference}. لا يوجد تحويل صامت بين 5×5 و3×3، والدرجة حتمية = الاحتمال × الأثر، والخطر المتبقي لا يُخفَّض تلقائيًا.</p>
-              <RiskEvaluation heading="منهج وأدلة إعادة العرض" />
-              <h3>التشغيلات المؤرخة والتقرير</h3>
-              <p>يُعاد حساب مجموعة الأدلة الثابتة عند الطلب. التشغيلات محفوظة للأصل ونسخته داخل هذه الجلسة. إعادة التقييم تعيد تشغيل المجموعة ذاتها للمقارنة، والمخرجات لا تغيّر درجات المخاطر.</p>
-              <form data-action="replay" class="ag-form"><Button type="submit">شغّل إعادة العرض / أعد التقييم</Button></form>
-              <p id="replay-summary" role="status"></p>
-              <ol id="replay-history" class="ag-list"></ol>
-              <h3>نتائج تحتاج متابعة في أحدث تشغيل</h3>
-              <ul id="replay-findings" class="ag-list"></ul>
-            </section>
-
-            <section id="human-gate" class="ag-panel" hidden aria-labelledby="human-title">
-              <div class="ag-panel-head"><div><h2 id="human-title" tabindex="-1"><bdi>Human Gate</bdi></h2><p>المراجعة الافتراضية لا تشغّل عملية خارجية</p></div><span class="ag-chip">محاكاة</span></div>
-              <p>اختر إحالة مرتبطة بفحص أو تقييم، أو شغّل مراجعة مستقلة. القرار يبقى داخل هذه الجلسة.</p>
-              <form data-action="review" class="ag-form">
-                <label for="review-source">طلب المراجعة</label>
-                <select id="review-source" name="source" class="ds-control"></select>
-                <label for="review-decision">قرار المراجع الافتراضي</label>
-                <select id="review-decision" name="decision" class="ds-control">
-                  <option value="APPROVED">اعتماد</option><option value="REJECTED">رفض</option>
-                </select>
-                <Button type="submit">سجّل القرار</Button>
-              </form>
-              <p id="review-result" class="ag-result" role="status" aria-live="polite"></p>
-            </section>
-
-            <section id="ledger" class="ag-panel" hidden aria-labelledby="ledger-title">
-              <div class="ag-panel-head"><div><h2 id="ledger-title" tabindex="-1"><bdi>Ledger</bdi></h2><p>أدلة اصطناعية للأصل ونسخته في هذه الجلسة</p></div><span class="ag-chip">غير موقّع</span></div>
-              <p>سلسلة محلية غير موقّعة؛ التحقق يثبت الاتساق فقط ولا يثبت المصدر أو يمنع إعادة كتابة السجل. عند غياب WebCrypto يفشل الإنشاء والتحقق بصورة صريحة (<bdi dir="ltr">BLOCKED</bdi>) ولا تُولَّد بصمة بديلة.</p>
-              <form data-action="record" class="ag-form"><Button type="submit">سجّل دليلًا اصطناعيًا مستقلًا</Button></form>
-              <p id="governance-evidence-empty" class="ag-empty">لا توجد أدلة لهذا الأصل.</p>
-              <ol id="governance-evidence" class="ag-list"></ol>
+          <section id="ledger" class="ag-view ag-panel" hidden aria-labelledby="ledger-title">
+            <div class="ag-panel-head"><div><h2 id="ledger-title" tabindex="-1"><bdi>Ledger</bdi></h2><p>أدلة اصطناعية للأصل ونسخته في هذه الجلسة</p></div><span class="ag-chip">غير موقّع</span></div>
+            <p>سلسلة محلية غير موقّعة؛ التحقق يثبت الاتساق فقط ولا يثبت المصدر أو يمنع إعادة كتابة السجل. عند غياب WebCrypto يفشل الإنشاء والتحقق بصورة صريحة (<bdi dir="ltr">BLOCKED</bdi>) ولا تُولَّد بصمة بديلة.</p>
+            <form data-action="record" class="ag-form"><Button type="submit">سجّل دليلًا اصطناعيًا مستقلًا</Button></form>
+            <p id="governance-evidence-empty" class="ag-empty">لا توجد أدلة لهذا الأصل.</p>
+            <ol id="governance-evidence" class="ag-list"></ol>
+            <div class="ag-verify-row">
+              <label class="ag-check"><input id="governance-tamper" type="checkbox" /> محاكاة العبث بالسجل الأول</label>
               <button id="governance-verify" class="ag-secondary" type="button">تحقق من نسخة تُنشأ الآن</button>
-            </section>
+            </div>
+            <p class="ag-caption">محاكاة العبث تختبر كشف التغيير على نسخة محلية قبل التحقق؛ لا تُعدّل السجل المحفوظ ولا تُرسل أي بيانات.</p>
+          </section>
 
-            <footer class="ag-footer">
-              <div class="ag-export-controls">
-                <label class="ag-consent"><input id="governance-consent" type="checkbox" /> أوافق على حفظ نسخة من بيانات المحاكاة على جهازي</label>
-                <button id="governance-export" class="ag-secondary" type="button" disabled>نزّل الجلسة بصيغة JSON</button>
-                <button id="governance-summary-export" class="ag-secondary" type="button" disabled>نزّل ملخص المحاكاة للمراجعة</button>
-              </div>
-              <button id="governance-clear" class="ag-danger" type="button">امسح الجلسة</button>
-            </footer>
-          </div>
+          <footer class="ag-footer">
+            <div class="ag-export-controls">
+              <label class="ag-consent"><input id="governance-consent" type="checkbox" /> أوافق على حفظ نسخة من بيانات المحاكاة على جهازي</label>
+              <button id="governance-export" class="ag-secondary" type="button" disabled>نزّل الجلسة بصيغة JSON</button>
+              <button id="governance-summary-export" class="ag-secondary" type="button" disabled>نزّل ملخص المحاكاة للمراجعة</button>
+            </div>
+            <button id="governance-clear" class="ag-danger" type="button">امسح الجلسة</button>
+          </footer>
         </div>
       </div>
     </div>
@@ -233,25 +363,21 @@ const views = [
 </html>
 
 <style>
+  /* Lab shell geometry read from the pinned reference CSS bundle:
+     sidebar 236px/#13131d, topbar 66px/#15151f, panel #191923/#30303e,
+     metric gradient #1d1d2a→#181821, accent #b49afc. Text colours use the
+     project tokens (contrast measured >= 4.5:1) instead of reference hexes. */
   .governance-page {
-    /* Values read from the pinned reference CSS bundle: #101019 page,
-       #12121b panel, #20202c line, #b49afc accent. Contrast keeps the
-       existing ds-theme text tokens (#f4f1f8 on #101019). */
-    --ag-bg: #101019;
-    --ag-panel: #12121b;
-    --ag-line: #20202c;
-    --ag-accent: #b49afc;
     margin: 0;
     min-inline-size: 20rem;
-    background: var(--ag-bg);
-    color: var(--color-workspace-text);
-    font: var(--font-weight-regular) var(--type-body-sm) / var(--leading-ar-body) var(--font-arabic);
-    font-family: 'Plex Arabic', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+    background: var(--lab-canvas);
+    color: var(--lab-text);
+    font: 400 13px / 1.65 var(--font-arabic);
   }
-  .ag-app { min-block-size: 100vh; background: var(--ag-bg); }
+  .ag-app { min-block-size: 100vh; background: var(--lab-canvas); }
   #governance-lab, #governance-lab *, #governance-lab *::before, #governance-lab *::after { box-sizing: border-box; }
-  /* RTL grid lines start on the right: column 1 is the right edge, matching the
-     reference sidebar at x=1204/236 on a 1440 viewport. Column 2 had put it left. */
+  /* RTL grid lines start on the right: column 1 is the right edge, matching
+     the reference sidebar at x=1204/236 on a 1440 viewport. */
   #governance-lab { display: grid; grid-template-columns: 14.75rem minmax(0, 1fr); min-block-size: 100vh; }
   .ag-sidebar {
     grid-column: 1;
@@ -263,143 +389,223 @@ const views = [
     block-size: 100vh;
     position: sticky;
     inset-block-start: 0;
-    padding: var(--spacing-24) var(--spacing-18) var(--spacing-18);
-    background: var(--ag-panel);
-    border-inline-end: 1px solid var(--ag-line);
+    overflow-y: auto;
+    padding: 22px 15px 16px;
+    background: var(--lab-sidebar);
+    border-inline-end: 1px solid var(--lab-line);
   }
-  .ag-brand { display: flex; align-items: center; gap: var(--spacing-12); padding-block-end: var(--spacing-30); color: var(--color-workspace-text); text-decoration: none; }
-  .ag-logo { display: grid; place-items: center; inline-size: 2.625rem; block-size: 2.625rem; flex: 0 0 auto; color: var(--icon-accent-strong); background: color-mix(in srgb, var(--color-action) 18%, var(--ag-panel)); border: 1px solid var(--ag-line); border-radius: var(--radius-control); }
-  .ag-logo svg { inline-size: 1.875rem; }
+  .ag-brand { display: flex; align-items: center; gap: 11px; padding: 3px 6px 28px; color: var(--lab-text); text-decoration: none; direction: ltr; text-align: left; }
+  .ag-logo { display: grid; place-items: center; inline-size: 42px; block-size: 42px; flex: 0 0 auto; color: var(--lab-accent); background: #252038; border: 1px solid #473864; border-radius: 12px; }
+  .ag-logo svg { inline-size: 30px; }
   .ag-brand-copy { min-inline-size: 0; direction: ltr; text-align: start; }
-  .ag-brand-copy strong { display: block; font-size: 1.125rem; font-weight: var(--font-weight-bold); letter-spacing: .06em; line-height: 1.2; }
-  .ag-brand-copy strong span { color: var(--icon-accent-strong); }
-  .ag-brand-copy small { color: var(--color-text-subtle); font-size: var(--type-caption); }
-  .ag-navlabel { margin: var(--spacing-12) var(--spacing-12) var(--spacing-6); color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .ag-brand-copy strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: 2px; line-height: 1.1; }
+  .ag-brand-copy strong span { color: var(--lab-accent); }
+  .ag-brand-copy small { display: block; color: var(--lab-muted); font-size: 10px; letter-spacing: 1px; }
+  .ag-navlabel { margin: 15px 10px 7px; padding: 0; color: var(--lab-muted); font-size: 11px; }
+  .ag-navlabel-group { margin-block-start: 18px; }
   .governance-drawer { min-inline-size: 0; }
   .governance-drawer > summary { display: none; }
-  .governance-drawer nav { display: grid; gap: var(--spacing-6); margin-block: var(--spacing-6); }
-  .governance-drawer nav a {
+  .governance-drawer nav { display: grid; gap: 4px; margin-block: 6px; }
+  .governance-drawer nav a,
+  .governance-drawer nav .ag-nav-action {
     display: flex;
     align-items: center;
-    gap: var(--spacing-12);
+    gap: 10px;
+    inline-size: 100%;
     min-block-size: 2.75rem;
-    padding: var(--spacing-6) var(--spacing-12);
+    padding: 9px 10px;
     border: 1px solid transparent;
-    border-radius: var(--radius-control);
-    color: var(--color-text-muted);
+    border-radius: 8px;
+    background: transparent;
+    color: #b3b3c6;
+    font: inherit;
+    text-align: start;
     text-decoration: none;
   }
-  .governance-drawer nav .ag-nav-action { display: flex; align-items: center; gap: var(--spacing-12); min-block-size: 2.75rem; padding: var(--spacing-6) var(--spacing-12); border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--color-text-muted); font: inherit; text-align: start; cursor: pointer; }
-  .governance-drawer nav .ag-nav-action:hover { background: var(--surface-raised-hover); color: var(--color-workspace-text); }
-  .governance-drawer nav a:hover { background: var(--surface-raised-hover); color: var(--color-workspace-text); }
-  .governance-drawer nav a[aria-current="location"] { background: color-mix(in srgb, var(--color-action) 15%, var(--ag-panel)); border-color: color-mix(in srgb, var(--color-action) 52%, var(--ag-line)); color: var(--color-workspace-text); }
-  .ag-nav-mark { inline-size: .45rem; block-size: .45rem; flex: 0 0 auto; border: 1px solid currentColor; border-radius: 50%; }
-  .governance-drawer nav a[aria-current="location"] .ag-nav-mark { background: var(--icon-accent-strong); border-color: var(--icon-accent-strong); }
-  .ag-sidebottom { margin-block-start: auto; padding-block-start: var(--spacing-24); }
-  .ag-sandbox { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: var(--spacing-6); padding: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); color: var(--color-text-copy); font-size: var(--type-caption); }
-  .ag-sandbox small { grid-column: 2; color: var(--color-text-subtle); }
-  .ag-live { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: var(--state-success-text); }
-  .ag-request, .ag-contact { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-6); min-block-size: 2.75rem; margin-block-start: var(--spacing-12); color: var(--color-workspace-text); text-decoration: none; }
-  .ag-request { padding-inline: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); background: var(--surface-raised-hover); }
-  .ag-request:hover, .ag-contact:hover { border-color: var(--icon-accent); color: var(--icon-accent-strong); }
-  .ag-contact { justify-content: center; color: var(--color-text-muted); font-size: var(--type-caption); }
-  .ag-version { display: block; margin-block-start: var(--spacing-12); color: var(--color-text-subtle); font-size: var(--type-caption); text-align: center; }
+  .governance-drawer nav .ag-nav-action { cursor: pointer; }
+  .ag-nav-icon { display: inline-grid; place-items: center; flex: 0 0 auto; color: #8f8fa9; }
+  .ag-nav-copy { min-inline-size: 0; line-height: 1.35; }
+  .ag-nav-copy small { display: block; margin-block-start: 3px; color: var(--lab-muted); font-size: 10px; }
+  .ag-nav-mark { margin-inline-start: auto; inline-size: 6px; block-size: 6px; flex: 0 0 auto; border-radius: 50%; background: transparent; }
+  .governance-drawer nav a:hover, .governance-drawer nav .ag-nav-action:hover { background: #21212c; color: var(--lab-text); }
+  .governance-drawer nav a:hover .ag-nav-icon, .governance-drawer nav .ag-nav-action:hover .ag-nav-icon { color: var(--lab-accent); }
+  .governance-drawer nav a[aria-current="location"] { background: #27213b; border-color: #49366b; color: #e3d9ff; }
+  .governance-drawer nav a[aria-current="location"] .ag-nav-icon { color: #bca3ff; }
+  .governance-drawer nav a[aria-current="location"] .ag-nav-mark { background: #b99cff; }
+  .ag-sidebottom { margin-block-start: auto; padding-block-start: 22px; }
+  .ag-sandbox { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 6px; padding: 11px 10px; border: 1px solid var(--lab-line); border-radius: 8px; color: #cccbd9; font-size: 11px; }
+  .ag-sandbox small { grid-column: 2; display: block; color: var(--lab-muted); font-size: 10px; }
+  .ag-live { display: inline-block; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #59d8c1; box-shadow: 0 0 10px rgb(89 216 193 / .29); }
+  .ag-request { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-block-size: 2.75rem; margin-block-start: 10px; padding-inline: 10px; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); text-decoration: none; }
+  .ag-request:hover { border-color: #49366b; color: #e3d9ff; }
+  .ag-contact { display: flex; align-items: center; justify-content: center; min-block-size: 2.75rem; color: var(--lab-muted); font-size: 11px; text-decoration: none; }
+  .ag-contact:hover { color: var(--lab-accent); }
+  .ag-version { display: block; margin-block-start: 12px; color: var(--lab-muted); font-size: 10px; text-align: center; }
   .ag-main { grid-column: 2; grid-row: 1; min-inline-size: 0; }
-  .ag-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); min-block-size: 4.125rem; padding-inline: clamp(var(--spacing-18), 3vw, var(--spacing-36)); border-block-end: 1px solid var(--ag-line); background: var(--ag-panel); }
-  .ag-breadcrumb { display: flex; align-items: center; gap: var(--spacing-12); margin: 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .ag-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; block-size: 66px; padding-inline: 28px; border-block-end: 1px solid var(--lab-line); background: var(--lab-topbar); }
+  .ag-breadcrumb { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--lab-muted); font-size: 12px; }
   .ag-breadcrumb a { color: inherit; }
-  .ag-breadcrumb b { color: var(--color-workspace-text); font-weight: var(--font-weight-semibold); }
-  .ag-top-actions { display: flex; align-items: center; gap: var(--spacing-12); }
-  .ag-top-actions .ds-badge { font-size: var(--type-caption); }
-  .ag-sim { display: inline-flex; align-items: center; gap: var(--spacing-6); color: var(--state-success-text); font-size: var(--type-caption); white-space: nowrap; }
-  .ag-content { box-sizing: border-box; inline-size: min(100%, 100rem); margin-inline: auto; padding: clamp(var(--spacing-18), 3vw, var(--spacing-36)); }
-  .ag-hero { display: flex; align-items: end; justify-content: space-between; gap: var(--spacing-18); margin-block-end: var(--spacing-24); }
-  .ag-eyebrow { display: flex; align-items: center; gap: var(--spacing-6); margin: 0; color: var(--icon-accent-strong); font-size: var(--type-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-latin-label); }
-  .ag-eyebrow-dot { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: currentColor; }
-  .ag-versionpill { padding-inline: var(--spacing-6); border: 1px solid var(--ag-line); border-radius: var(--radius-field); font-size: .625rem; }
-  .ag-hero h1 { margin: var(--spacing-6) 0; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; line-height: var(--leading-ar-h1); }
-  .ag-hero p:last-child { max-inline-size: 66ch; margin: 0; color: var(--color-text-muted); font-size: var(--type-caption); }
-  .ag-workspace { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--spacing-12); }
-  .ag-context-control { display: grid; grid-template-columns: auto minmax(12rem, 24rem); align-items: center; justify-content: start; gap: var(--spacing-12); padding: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); background: var(--ag-panel); }
-  .ag-context-control label, .ag-form label { color: var(--color-text-muted); font-size: var(--type-caption); }
-  .governance-content { display: grid; gap: var(--spacing-12); min-inline-size: 0; }
-  .ag-panel { min-inline-size: 0; padding: clamp(var(--spacing-18), 2vw, var(--spacing-24)); border: 1px solid var(--ag-line); border-radius: var(--radius-card); background: linear-gradient(145deg, color-mix(in srgb, var(--ag-panel) 96%, var(--color-action)), var(--ag-panel)); overflow-wrap: anywhere; }
-  .ag-panel-head { display: flex; align-items: start; justify-content: space-between; gap: var(--spacing-12); margin-block-end: var(--spacing-18); }
-  .ag-panel h2 { margin: 0; font-size: 1rem; font-weight: var(--font-weight-semibold); line-height: var(--leading-ar-h2); }
-  .ag-panel h3 { margin-block: var(--spacing-24) var(--spacing-12); font-size: var(--type-label); }
-  .ag-panel-head p { margin: var(--spacing-6) 0 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
-  .ag-chip { display: inline-flex; align-items: center; min-block-size: 1.625rem; padding-inline: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-field); color: var(--color-text-muted); font-size: var(--type-caption); white-space: nowrap; }
-  .ag-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--spacing-12); }
-  .ag-metric { display: grid; align-content: start; gap: var(--spacing-6); min-inline-size: 0; min-block-size: 6.5rem; padding: var(--spacing-18); border: 1px solid var(--ag-line); border-radius: var(--radius-control); background: color-mix(in srgb, var(--ag-panel) 82%, var(--color-action)); }
-  .ag-metric small, .ag-metric span { color: var(--color-text-subtle); font-size: var(--type-caption); }
-  .ag-metric strong { color: var(--color-workspace-text); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
-  .ag-summary { margin-block: var(--spacing-18) var(--spacing-6); color: var(--color-text-copy); }
-  .ag-caption { margin-block: var(--spacing-12) 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
-  .ag-form { display: grid; gap: var(--spacing-12); max-inline-size: 48rem; margin-block-start: var(--spacing-18); }
+  .ag-breadcrumb span { color: #6f6f83; }
+  .ag-breadcrumb b { color: #e1e1ee; font-weight: 600; font-size: 12px; }
+  .ag-top-actions { display: flex; align-items: center; gap: 12px; }
+  .ag-sim { display: inline-flex; align-items: center; gap: 6px; color: #cccbd9; font-size: 11px; white-space: nowrap; }
+  .ag-icon, .ag-avatar { display: grid; place-items: center; inline-size: 34px; block-size: 34px; padding: 0; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); }
+  .ag-icon { cursor: pointer; }
+  .ag-icon:hover { border-color: var(--lab-accent); color: var(--lab-accent-strong); }
+  .ag-avatar { background: #31264a; border-color: #493968; color: #cdb9ff; font-size: 13px; }
+  .ag-content { box-sizing: border-box; inline-size: min(100%, 100rem); margin-inline: auto; padding: 27px 28px 0; }
+  .ag-hero { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-block-end: 23px; }
+  .ag-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--lab-accent-strong); font-size: 10px; font-weight: 700; letter-spacing: 1.7px; }
+  .ag-eyebrow-dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; }
+  .ag-versionpill { padding: 1px 5px; border: 1px solid #493966; border-radius: 4px; font-size: 9px; letter-spacing: .7px; }
+  /* Arabic headings keep letter-spacing 0; the reference's -0.6px tracking was
+     not copied because it breaks Arabic glyph joining. */
+  .ag-hero h1 { margin: 7px 0 3px; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; letter-spacing: 0; line-height: 1.45; }
+  .ag-hero p:last-child { max-inline-size: 66ch; margin: 0; color: var(--lab-muted); font-size: 13px; }
+  .ag-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; margin-block-end: 17px; }
+  .ag-metric { position: relative; display: block; min-inline-size: 0; min-block-size: 110px; padding: 15px 17px; border: 1px solid var(--lab-line); border-radius: 11px; background: linear-gradient(135deg, #1d1d2a, #181821); }
+  .ag-metric small { display: block; color: var(--lab-muted); font-size: 11px; }
+  .ag-metric strong { display: block; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; line-height: 1.4; text-align: right; }
+  .ag-metric > span:last-child { font-size: 10px; color: var(--lab-muted); }
+  .ag-metric-icon { position: absolute; inset-inline-end: 13px; inset-block-start: 14px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 1px solid #3f3356; border-radius: 8px; background: #2b243b; color: var(--lab-accent); }
+  .governance-content { display: grid; gap: 15px; min-inline-size: 0; }
+  .ag-view { min-inline-size: 0; }
+  .ag-workspace { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 15px; align-items: start; }
+  .ag-bottom-grid { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 15px; margin-block-start: 15px; }
+  .ag-panel { min-inline-size: 0; padding: 17px; border: 1px solid var(--lab-line); border-radius: 12px; background: var(--lab-panel); overflow-wrap: anywhere; }
+  .ag-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; margin-block-end: 17px; }
+  .ag-panel h2 { margin: 0; color: #f1eff9; font-size: 15px; font-weight: 750; line-height: 1.45; }
+  .ag-panel h3 { margin-block: 16px 8px; color: #ddd9ee; font-size: var(--type-label); }
+  .ag-panel-head p { margin: 3px 0 0; color: var(--lab-muted); font-size: 11px; }
+  .ag-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid #3a3a4b; border-radius: 5px; background: #232331; color: #b9b9ce; font-size: 10px; white-space: nowrap; }
+  .ag-chip .ag-live { inline-size: 6px; block-size: 6px; box-shadow: none; }
+  .ag-context-control { display: grid; gap: 6px; margin-block-end: 12px; }
+  .ag-context-control label, .ag-form label { color: #bcbcd0; font-size: 11px; font-weight: 600; }
+  .ag-summary { margin-block: 0 12px; color: var(--lab-muted); }
+  .ag-quicklinks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-block-end: 12px; }
+  .ag-quicklinks a { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid #343446; border-radius: 8px; background: #20202c; color: #d6d6e4; text-decoration: none; }
+  .ag-quicklinks a:hover { border-color: #8062c4; color: #e2d5ff; }
+  .ag-quicklinks small { color: var(--lab-muted); font-size: 10px; }
+  .ag-quicklinks span { font-size: 12px; }
+  .ag-caption { margin-block: 9px 0; color: var(--lab-muted); font-size: 10px; }
+  .ag-pipeline { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .ag-pipeline::before { content: ""; position: absolute; inset-inline-start: 20px; inset-block: 23px; border-inline-start: 1px dashed #444459; }
+  .ag-step { position: relative; display: flex; align-items: center; gap: 12px; min-block-size: 60px; padding: 10px; border: 1px solid #333344; border-radius: 9px; background: #20202b; }
+  .ag-step-icon { display: grid; place-items: center; flex: 0 0 auto; inline-size: 36px; block-size: 36px; border: 1px solid #414157; border-radius: 8px; background: #292938; color: #a7a1c5; z-index: 1; }
+  .ag-step b { display: block; color: #e6e2f1; font-size: 13px; font-weight: 700; direction: ltr; text-align: right; }
+  .ag-step small { display: block; margin-block-start: 2px; color: var(--lab-muted); font-size: 10px; }
+  .ag-step-status { margin-inline-start: auto; color: var(--lab-muted); font-size: 12px; white-space: nowrap; }
+  .ag-step.done .ag-step-icon { border-color: #30685d; background: #193a35; color: #5eead4; }
+  .ag-step.done .ag-step-status { color: #5eead4; }
+  .ag-step.blocked .ag-step-icon { border-color: #5c3a44; background: #2c1d24; color: var(--state-error-text); }
+  .ag-step.blocked .ag-step-status { color: var(--state-error-text); }
+  .ag-insight { display: flex; align-items: center; gap: 9px; margin-block-start: 12px; padding: 11px 12px; border: 1px solid #343b51; border-radius: 8px; background: #1e2332; color: #aab2c8; font-size: 11px; }
+  .ag-event-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .ag-event-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-block-end: 1px solid #2d2d3b; }
+  .ag-event-list li:last-child { border-block-end: 0; }
+  .ag-eventdot { inline-size: 7px; block-size: 7px; flex: 0 0 7px; border-radius: 50%; background: #a78bfa; }
+  .ag-event-list b { font-size: 12px; font-weight: 600; }
+  .ag-event-list small { display: block; color: var(--lab-muted); font-size: 10px; overflow-wrap: anywhere; }
+  .ag-event-list .ag-chip { margin-inline-start: auto; }
+  .ag-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 33px 15px; color: var(--lab-muted); text-align: center; }
+  .ag-empty b { color: #d4d1e4; font-size: 13px; }
+  .ag-empty p { margin: 0; font-size: 11px; }
+  .ag-empty.compact { min-block-size: 130px; padding: 10px; }
+  .ag-empty svg { inline-size: 28px; block-size: 28px; color: #9382c2; }
+  #overview-events-empty[hidden], #governance-evidence-empty[hidden] { display: none !important; }
+  .ag-form { display: grid; gap: 12px; max-inline-size: 48rem; margin-block-start: 16px; }
   .ag-form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: end; }
   .ag-form-grid button { grid-column: 1 / -1; justify-self: start; }
-  .ag-form label .ds-control { margin-block-start: var(--spacing-6); }
-  .ag-form :is(input, textarea) { box-sizing: border-box; inline-size: min(100%, 44rem); min-block-size: 2.75rem; padding: var(--spacing-6) var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); background: var(--ag-panel); color: var(--color-workspace-text); font: inherit; }
+  .ag-form :is(input, textarea) { box-sizing: border-box; inline-size: min(100%, 44rem); min-block-size: 2.75rem; padding: 6px 12px; border: 1px solid var(--lab-line); border-radius: 8px; background: #12121b; color: #e1e1ef; font: inherit; }
   .ag-form textarea { resize: vertical; }
-  .ag-list { display: grid; gap: var(--spacing-6); padding-inline-start: 1.5rem; color: var(--color-text-copy); }
+  .ag-list { display: grid; gap: 6px; padding-inline-start: 1.5rem; color: var(--color-text-copy); }
   .ag-result:empty { display: none; }
-  .ag-result { margin-block: var(--spacing-18) 0; padding: var(--spacing-12); border-inline-start: 3px solid var(--icon-accent); border-radius: var(--radius-field); background: var(--surface-raised); color: var(--color-text-copy); }
-  .ag-empty { color: var(--color-text-subtle); }
-  /* Explicit guard: the empty ledger copy must never survive alongside events,
-     even if a future rule tries to re-display paragraphs. */
-  #governance-evidence-empty[hidden] { display: none !important; }
-  .ag-footer { display: flex; align-items: end; justify-content: space-between; gap: var(--spacing-18); padding-block-start: var(--spacing-18); border-block-start: 1px solid var(--ag-line); }
-  .ag-export-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-12); }
-  .ag-consent { display: flex; align-items: center; gap: var(--spacing-6); color: var(--color-text-muted); font-size: var(--type-caption); }
-  .ag-consent input { inline-size: 1.125rem; block-size: 1.125rem; accent-color: var(--color-action); }
-  .ag-secondary, .ag-danger { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: var(--spacing-6) var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); background: var(--ag-panel); color: var(--color-workspace-text); font: inherit; cursor: pointer; }
-  .ag-secondary:hover:not(:disabled) { border-color: var(--icon-accent); background: var(--surface-raised-hover); }
-  .ag-secondary:disabled { color: var(--state-disabled-text); cursor: not-allowed; }
-  .ag-danger { border-color: color-mix(in srgb, var(--state-error) 45%, var(--ag-line)); color: var(--state-error-text); }
-  .ag-status, .ag-start, .ag-noscript { max-inline-size: 48rem; margin: var(--spacing-12) auto; }
+  .ag-result { margin-block: 16px 0; padding: 12px; border-inline-start: 3px solid var(--lab-accent); border-radius: 6px; background: #20202c; color: #d6d6e4; }
+  .ag-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .ag-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid #3a3a4b; border-radius: 5px; font-size: 10px; white-space: nowrap; color: #c7c7d8; }
+  .ag-tag i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
+  .ag-tag b { font-size: 9px; font-weight: 700; direction: ltr; }
+  .tone-allow { border-color: #2f6b5f; color: #7fe3cf; }
+  .tone-warn { border-color: #6b5a2f; color: #ffd188; }
+  .tone-redact { border-color: #3a4f6b; color: #9bcaff; }
+  .tone-escalate { border-color: #6b3f2f; color: #ffb38f; }
+  .tone-block { border-color: #6b2f3a; color: #ff9ba0; }
+  .ag-scale-note { margin-block-start: 12px; padding: 11px 12px; border: 1px solid #343b51; border-radius: 8px; background: #1e2332; color: #aab2c8; font-size: 11px; }
+  .ag-scale-note p { margin: 0 0 6px; }
+  .ag-scale-note p:last-child { margin: 0; }
+  .ag-verify-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: 12px; }
+  .ag-check { display: flex; align-items: center; gap: 6px; color: #bcbcd0; font-size: 11px; }
+  .ag-check input { inline-size: 1.0625rem; block-size: 1.0625rem; accent-color: var(--lab-accent); }
+  .ag-footer { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-block: 13px 0; border-block-start: 1px solid #2a2a38; color: var(--lab-muted); font-size: 10px; }
+  .ag-export-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .ag-consent { display: flex; align-items: center; gap: 6px; color: #bcbcd0; font-size: 10px; }
+  .ag-consent input { inline-size: 1.125rem; block-size: 1.125rem; accent-color: var(--lab-accent); }
+  .ag-secondary, .ag-danger, .ag-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 2.75rem; padding: 10px 13px; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: #d7d7e6; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .ag-secondary:hover:not(:disabled) { border-color: var(--lab-accent); background: #292938; }
+  .ag-secondary:disabled { color: var(--state-disabled-text); cursor: not-allowed; opacity: .55; }
+  .ag-primary { border-color: #c3afff; background: var(--lab-accent); color: #171020; box-shadow: 0 3px 14px rgb(167 139 250 / .09); }
+  .ag-primary:hover { background: #c6b4ff; }
+  .ag-danger { border-color: color-mix(in srgb, var(--state-error) 45%, var(--lab-line)); color: var(--state-error-text); }
+  .ag-textbtn { padding: 0; border: 0; background: transparent; color: var(--lab-accent); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer; }
+  .ag-status, .ag-start, .ag-noscript { max-inline-size: 48rem; margin: 12px auto; }
   .ag-status:empty { display: none; }
-  .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - var(--spacing-36)), 48rem); padding: var(--spacing-12) var(--spacing-18); border: 1px solid var(--ag-line); border-inline-start: 3px solid var(--icon-accent); border-radius: var(--radius-control); background: var(--ag-panel); }
-  .ag-status { color: var(--color-text-copy); }
+  .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - 36px), 48rem); padding: 12px 18px; border: 1px solid var(--lab-line); border-inline-start: 3px solid var(--lab-accent); border-radius: 8px; background: var(--lab-panel); }
+  .ag-status { color: #d6d6e4; }
   .ag-start { display: block; }
   .ag-app :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-  .ag-enterprise-dialog { box-sizing: border-box; inline-size: min(42rem, calc(100vw - 2rem)); max-block-size: min(88vh, 52rem); padding: clamp(var(--spacing-18), 4vw, var(--spacing-30)); border: 1px solid var(--ag-line); border-radius: var(--radius-card); background: var(--ag-panel); color: var(--color-workspace-text); font: inherit; }
+  .ag-enterprise-dialog { box-sizing: border-box; inline-size: min(42rem, calc(100vw - 2rem)); max-block-size: min(88vh, 52rem); padding: clamp(18px, 4vw, 30px); border: 1px solid #4a3e65; border-radius: 15px; background: #1c1c29; color: var(--lab-text); font: inherit; }
   .ag-enterprise-dialog::backdrop { background: rgb(8 12 20 / .72); }
-  .ag-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: var(--spacing-12); }
-  .ag-dialog-head h2 { margin: var(--spacing-6) 0; font-size: var(--type-h2); }
-  .ag-dialog-fallback { display: grid; gap: var(--spacing-12); }
+  .ag-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+  .ag-dialog-head h2 { margin: 6px 0; font-size: 23px; }
+  .ag-dialog-fallback { display: grid; gap: 12px; }
   .ag-dialog-fallback[hidden], #enterprise-inquiry[hidden], #inquiry-fallback[hidden] { display: none !important; }
   .ag-enterprise-dialog :is(a,button,input,textarea):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .governance-drawer nav a, .governance-drawer nav .ag-nav-action, .ag-secondary, .ag-icon, .ag-quicklinks a, .ag-textbtn { transition: background-color var(--motion-hover), border-color var(--motion-hover), color var(--motion-hover); }
+  }
   @media (max-width: 62.5rem) {
     #governance-lab { grid-template-columns: 13rem minmax(0,1fr); }
-    .ag-sidebar { padding-inline: var(--spacing-12); }
-    .ag-content { padding: var(--spacing-18); }
+    .ag-sidebar { padding-inline: 12px; }
+    .ag-content { padding-inline: 18px; }
+    .ag-workspace, .ag-bottom-grid { grid-template-columns: minmax(0,1fr); }
     .ag-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
   @media (max-width: 48rem) {
     #governance-lab { display: flex; flex-direction: column; }
-    .ag-sidebar { position: static; min-block-size: 0; block-size: auto; padding: var(--spacing-12); border-inline-end: 0; border-block-end: 1px solid var(--ag-line); }
-    .ag-brand { padding-block-end: var(--spacing-6); }
+    .ag-sidebar { position: static; min-block-size: 0; block-size: auto; padding: 8px 12px; border-inline-end: 0; border-block-end: 1px solid var(--lab-line); }
+    .ag-brand { padding: 0 8px 6px; }
     .ag-navlabel { display: none; }
-    /* Keep the announced enterprise CTA reachable at narrow widths; only the
-       sandbox/version chrome is dropped from the stacked sidebar. */
-    .ag-sidebottom { padding-block-start: var(--spacing-12); }
-    .ag-sandbox, .ag-version { display: none; }
-    .governance-drawer > summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; padding-inline: var(--spacing-12); border: 1px solid var(--ag-line); border-radius: var(--radius-control); color: var(--color-text-copy); list-style: none; cursor: pointer; }
+    /* The reference turns the sidebar into a 78px horizontal rail. We keep the
+       disclosure drawer because 11 icon rows in a 390px rail need horizontal
+       scrolling and hide the integration group; the drawer keeps every item
+       reachable with one tap and one keyboard stop. Documented deviation. */
+    .ag-sidebottom { padding-block-start: 10px; }
+    .ag-sandbox, .ag-version, .ag-contact { display: none; }
+    .governance-drawer > summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; padding-inline: 10px; border: 1px solid var(--lab-line); border-radius: 8px; color: #d7d7e6; list-style: none; cursor: pointer; }
     .governance-drawer > summary::-webkit-details-marker { display: none; }
     .governance-drawer nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .governance-drawer nav a, .governance-drawer nav .ag-nav-action { min-inline-size: 0; padding-inline: var(--spacing-6); font-size: var(--type-caption); }
-    .ag-top { min-block-size: 3.25rem; padding-inline: var(--spacing-12); }
-    .ag-top-actions { gap: var(--spacing-6); }
-    .ag-sim { font-size: .625rem; }
-    .ag-content { padding: var(--spacing-12); }
-    .ag-hero { align-items: start; flex-direction: column; gap: var(--spacing-6); }
-    .ag-hero-badge { display: none; }
-    .ag-context-control { grid-template-columns: 1fr; gap: var(--spacing-6); }
+    .ag-navlabel-group { display: block; grid-column: 1 / -1; margin-block-start: 6px; }
+    .governance-drawer nav a, .governance-drawer nav .ag-nav-action { min-inline-size: 0; padding-inline: 6px; font-size: 11px; }
+    .ag-nav-copy small { display: none; }
+    .ag-top { block-size: 52px; padding-inline: 12px; }
+    .ag-top-actions { gap: 6px; }
+    .ag-sim { font-size: 10px; }
+    .ag-icon, .ag-avatar { inline-size: 2rem; block-size: 2rem; }
+    .ag-content { padding: 15px 10px 0; }
+    .ag-hero { align-items: start; flex-direction: column; gap: 6px; }
+    .ag-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ag-panel { padding: 13px; }
     .ag-form-grid { grid-template-columns: 1fr; }
     .ag-form-grid button { grid-column: auto; }
-    .ag-footer { align-items: stretch; flex-direction: column; }
+    .ag-footer { align-items: stretch; flex-direction: column; gap: 8px; }
     .ag-export-controls { align-items: stretch; flex-direction: column; }
     .ag-export-controls button, .ag-footer > button { inline-size: 100%; }
+  }
+  @media (max-width: 22rem) {
+    /* 320px keeps the breadcrumb, simulation state and reset; the avatar is
+       decorative and drops so the topbar never scrolls horizontally. */
+    .ag-avatar { display: none; }
+    .ag-top-actions { gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ag-app *, .ag-app *::before, .ag-app *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

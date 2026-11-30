@@ -1,3 +1,9 @@
+/* Local Arabic family shared by every ds-theme surface (including the lab).
+   Same files kernel.css declares; kept here so pages that only import the
+   design system do not fall back to a system Arabic face. */
+@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
 /* Opt-in component theme. Existing brand primitives live in variables.css. */
 .ds-theme {
   color-scheme: dark;
@@ -23,7 +29,25 @@
   --ds-card-padding: var(--spacing-24);
   --ds-field-padding: var(--spacing-6) var(--spacing-12);
   --ds-tone: var(--ds-copy);
-}
+  /* Governance lab chrome, read from the pinned MagicPath revision
+     476546341477171201. Text inside the lab still uses ds/theme text tokens. */
+  --lab-canvas: #101019;
+  --lab-sidebar: #13131d;
+  --lab-topbar: #15151f;
+  --lab-panel: #191923;
+  --lab-panel-raised: #1d1d2a;
+  --lab-line: #30303e;
+  --lab-accent: #b49afc;
+  --lab-accent-strong: #c4b5fd;
+  --lab-text: #ececf6;
+  --lab-muted: var(--color-text-subtle);
+  --lab-nav-active: #27213b;
+  --lab-nav-active-border: #49366b;
+  --lab-sidebar-width: 236px;
+  --lab-topbar-height: 66px;
+  --lab-metric-min-height: 110px;
+  --lab-panel-radius: 12px;
+ }
 
 .ds-theme :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: var(--ds-focus-width) solid var(--ds-focus-color);

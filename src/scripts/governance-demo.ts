@@ -11,7 +11,16 @@ const reviewSelect = get<HTMLSelectElement>('review-source');
 const consent = get<HTMLInputElement>('governance-consent');
 const download = get<HTMLButtonElement>('governance-export');
 const summaryDownload = get<HTMLButtonElement>('governance-summary-export');
-const panels = [...lab.querySelectorAll('section')];
+const heroExport = get<HTMLButtonElement>('governance-hero-export');
+const topReset = get<HTMLButtonElement>('governance-top-reset');
+const breadcrumb = get('governance-breadcrumb');
+const tamper = get<HTMLInputElement>('governance-tamper');
+const overviewEvents = get('overview-events');
+const overviewEventsEmpty = get('overview-events-empty');
+const overviewOutput = get('overview-output');
+const overviewOutputTitle = get('overview-output-title-copy');
+const overviewOutputCopy = get('overview-output-copy');
+const panels = [...lab.querySelectorAll('section.ag-view')];
 const drawer = get<HTMLDetailsElement>('governance-drawer');
 const mobile = matchMedia('(max-width: 48rem)');
 const links = [...lab.querySelectorAll('nav a')];
@@ -24,6 +33,7 @@ const labels: Record<string, string> = {
   REJECTED: 'مرفوض افتراضيًا', RECORDED: 'مسجّل',
   privacy: 'حماية البيانات', supervision: 'الإشراف البشري',
 };
+const RISK_MAX = 9;
 let session: ReturnType<typeof createGovernanceSession>;
 let timer: number;
 let selected = 1;
@@ -39,6 +49,8 @@ function navigate(focus = false) {
     if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  const view = labels[current.id] ?? current.querySelector('h2')?.textContent.replace(/^\d+\s*\/\s*/, '').trim();
+  if (breadcrumb && view) breadcrumb.textContent = view;
   if (focus && mobile.matches) drawer.open = false;
   if (focus) current.querySelector('h2')?.focus();
 }
@@ -54,19 +66,31 @@ function close(message: string, focus = false) {
   }
   // Metrics are text nodes, not children: clearing the list above never resets
   // them. Zero every derived counter before the next session can render.
-  for (const id of ['metric-assets', 'metric-events', 'metric-risks', 'metric-pending']) {
-    get(id).textContent = '0';
+  get('metric-assets').textContent = '0';
+  get('metric-events').textContent = '0';
+  get('metric-risks').textContent = `0/${RISK_MAX}`;
+  get('metric-pending').textContent = '0';
+  for (const id of ['step-risk', 'step-firewall', 'step-gate', 'step-chat', 'step-ledger']) {
+    const step = get(id);
+    step.classList.remove('done', 'blocked');
+    get(`${id}-status`).textContent = '—';
   }
+  overviewEvents.replaceChildren();
+  overviewEventsEmpty.hidden = false;
+  overviewOutputTitle.textContent = 'بانتظار نتائج المسار';
+  overviewOutputCopy.textContent = 'ستظهر النتيجة هنا بعد تشغيل أول إجراء.';
   // Hide the ledger copy (and its empty state) before a new session; render()
   // reveals the empty state only when the new session really has no events.
   const empty = get('governance-evidence-empty');
   empty.hidden = true;
   empty.setAttribute('aria-hidden', 'true');
   for (const form of lab.querySelectorAll('form')) form.reset();
+  tamper.checked = false;
   drawer.open = false;
   consent.checked = false;
   download.disabled = true;
   summaryDownload.disabled = true;
+  heroExport.disabled = true;
   lab.hidden = true;
   start.hidden = false;
   status.textContent = message;
@@ -90,6 +114,63 @@ function list(id: string, entries: string[]) {
   }));
 }
 
+function setStep(id: string, value: string | null, state: 'done' | 'blocked' | '' = '') {
+  const step = get(`step-${id}`);
+  step.classList.toggle('done', state === 'done');
+  step.classList.toggle('blocked', state === 'blocked');
+  get(`step-${id}-status`).textContent = value ?? '—';
+}
+
+function renderOverview(state: ReturnType<ReturnType<typeof createGovernanceSession>['read']>, pendingCount: number) {
+  const events = state.events;
+  const last = (type: string) => events.findLast(item => item.type === type);
+  const risk = last('risk.assessed');
+  const check = last('firewall.checked');
+  const review = last('review.decided');
+  const ledgerCount = events.filter(item => item.type === 'ledger.sample').length;
+  // The pipeline is derived from the same session events as every other panel;
+  // it never keeps a badge after reset or after a new asset version.
+  setStep('risk', risk ? `${risk.score}/${RISK_MAX} · ${labels[risk.result!]}` : null, risk ? 'done' : '');
+  setStep('firewall', check ? `${check.result} · ${labels[check.result!]}` : null, check ? 'done' : '');
+  setStep('gate', pendingCount ? `${pendingCount} معلّقة` : review ? `${review.result} · ${labels[review.result!]}` : null, review ? 'done' : '');
+  setStep('chat', 'غير مُرسل', 'blocked');
+  setStep('ledger', ledgerCount ? `${ledgerCount} أدلة` : null, ledgerCount ? 'done' : '');
+
+  const recent = events.slice(-4).toReversed();
+  overviewEvents.replaceChildren(...recent.map(item => {
+    const row = document.createElement('li');
+    const dot = document.createElement('span');
+    dot.className = 'ag-eventdot';
+    dot.setAttribute('aria-hidden', 'true');
+    const copy = document.createElement('div');
+    const title = document.createElement('b');
+    title.textContent = labels[item.type] ?? item.type;
+    const meta = document.createElement('small');
+    meta.textContent = `#${item.id} · الأصل ${item.assetId} · النسخة ${item.version}`;
+    copy.append(title, meta);
+    const chip = document.createElement('span');
+    chip.className = 'ag-chip';
+    chip.textContent = item.result ? labels[item.result] ?? item.result : 'مسجّل';
+    row.append(dot, copy, chip);
+    return row;
+  }));
+  overviewEventsEmpty.hidden = recent.length > 0;
+
+  if (!events.length) {
+    overviewOutputTitle.textContent = 'بانتظار نتائج المسار';
+    overviewOutputCopy.textContent = 'ستظهر النتيجة هنا بعد تشغيل أول إجراء.';
+  } else {
+    const parts = [
+      check ? `الفحص ${check.result} (${labels[check.result!]})` : null,
+      risk ? `المخاطر ${risk.score}/${RISK_MAX} (${labels[risk.result!]})` : null,
+      review ? `القرار ${review.result} (${labels[review.result!]})` : null,
+      ledgerCount ? `${ledgerCount} أدلة محلية` : null,
+    ].filter(Boolean);
+    overviewOutputTitle.textContent = 'ملخص أحدث تشغيل';
+    overviewOutputCopy.textContent = parts.length ? parts.join(' · ') : 'الأحداث محفوظة؛ لا نتيجة قابلة للتلخيص بعد.';
+  }
+}
+
 function render() {
   const state = read();
   if (!state) return;
@@ -111,7 +192,7 @@ function render() {
   get('governance-summary').textContent = `الأصول ${state.assets.length} · أحداث الجلسة ${state.events.length} · الإحالات المفتوحة للأصل المحدد ${pending.length}`;
   get('metric-assets').textContent = String(state.assets.length);
   get('metric-events').textContent = String(state.events.length);
-  get('metric-risks').textContent = String(state.events.filter(item => item.type === 'risk.assessed').length);
+  get('metric-risks').textContent = `${last('risk.assessed')?.score ?? 0}/${RISK_MAX}`;
   get('metric-pending').textContent = String(pending.length);
   get('governance-detail').textContent = `${name(asset.template)} · النسخة ${asset.version} · ${labels[asset.pack]}. ${assetPurposes[asset.template as keyof typeof assetPurposes]}`;
   list('governance-inventory', state.assets.map(item => `#${item.id} · ${name(item.template)} · النسخة ${item.version}`));
@@ -134,7 +215,7 @@ function render() {
   const checkDecision = current.find(item => item.id === checkReview?.eventId)?.result;
   get('firewall-result').textContent = check ? `آخر فحص #${check.id} · ${check.result} · ${labels[check.result!]}${checkDecision ? ' · القرار ' + checkDecision + ' · ' + labels[checkDecision] : ''}` : 'لا يوجد فحص لهذه النسخة.';
   get('risk-result').textContent = risk
-    ? `آخر تقييم #${risk.id} · ${risk.likelihood} × ${risk.impact} = ${risk.score} · ${risk.result} · ${labels[risk.result!]} · ${risk.method ?? 'draft-likelihood-impact-v1'} (3×3)`
+    ? `آخر تقييم #${risk.id} · ${risk.likelihood} × ${risk.impact} = ${risk.score}/${RISK_MAX} · ${risk.result} · ${labels[risk.result!]} · ${risk.method ?? 'draft-likelihood-impact-v1'} (3×3 مسودة غير معتمدة)`
     : 'لا يوجد تقييم لهذه النسخة.';
   get('review-result').textContent = review ? `آخر قرار #${review.id} · ${review.result} · ${labels[review.result!]}` : 'لا يوجد قرار لهذه النسخة.';
   const empty = get('governance-evidence-empty');
@@ -145,6 +226,7 @@ function render() {
     const reference = item.sourceId ? ` · مرجع #${item.sourceId}` : '';
     return `#${item.id} · ${labels[item.type]} · النسخة ${item.version}${result}${reference}`;
   }));
+  renderOverview(state, pending.length);
 }
 
 function begin() {
@@ -213,9 +295,24 @@ start.addEventListener('click', () => {
   navigate(true);
 });
 get('governance-clear').addEventListener('click', () => close('مُسحت الجلسة من هذه الصفحة.', true));
+topReset.addEventListener('click', () => {
+  begin();
+  status.textContent = 'أُعيد ضبط الجلسة وبدأت جلسة جديدة.';
+  navigate();
+});
 consent.addEventListener('change', () => {
   download.disabled = !consent.checked;
   summaryDownload.disabled = !consent.checked;
+  heroExport.disabled = !consent.checked;
+});
+heroExport.addEventListener('click', () => {
+  if (!read()) return;
+  if (!consent.checked) {
+    status.textContent = 'وافق على حفظ نسخة على جهازك أولًا لتفعيل التصدير.';
+    consent.focus();
+    return;
+  }
+  download.click();
 });
 summaryDownload.addEventListener('click', () => {
   if (!read() || !consent.checked) return;
@@ -239,6 +336,21 @@ get('governance-verify').addEventListener('click', async () => {
   if (!cryptoAvailable()) { status.textContent = CRYPTO_BLOCKED; return; }
   try {
     const bundle = await exportEvidence(state, correlation);
+    if (!read()) return;
+    if (tamper.checked) {
+      // Local tamper simulation: mutate the copy under verification, never the
+      // saved session. Verification must fail closed and report the mismatch.
+      const altered = structuredClone(bundle);
+      if (altered.state.events.length) altered.state.events[0].result = 'TAMPERED';
+      else altered.manifest.eventCount += 1;
+      const intact = await verifyEvidence(bundle);
+      const detected = await verifyEvidence(altered);
+      status.textContent = intact && !detected
+        ? 'FAILED · كُشف العبث في النسخة المعدّلة؛ السلسلة الأصلية متسقة، ولم يُعتمد أي بديل.'
+        : 'FAILED · تعذّر كشف العبث؛ لا تُقبل السلسلة ولا تُعرض كصحيحة.';
+      tamper.checked = false;
+      return;
+    }
     const valid = await verifyEvidence(bundle);
     if (read()) status.textContent = valid ? 'النسخة المُنشأة الآن متسقة وغير موقّعة؛ لا تثبت السجل السابق أو هوية المصدر.' : 'FAILED · النسخة المُنشأة الآن غير متسقة؛ لم يُعتمد أي بديل.';
   } catch { status.textContent = CRYPTO_BLOCKED; }
