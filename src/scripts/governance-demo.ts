@@ -19,6 +19,7 @@ const labels: Record<string, string> = {
   'asset.added': 'إضافة أصل', 'policy.changed': 'تغيير الحزمة', 'firewall.checked': 'فحص الطلب',
   'risk.assessed': 'تقييم المخاطر', 'evaluation.replayed': 'إعادة عرض التقييم', 'review.decided': 'قرار المراجعة', 'ledger.sample': 'دليل اصطناعي',
   ALLOW: 'مسموح في المحاكاة', BLOCK: 'محجوب في المحاكاة', REVIEW_REQUIRED: 'يتطلب مراجعة',
+  WARN: 'تحذير محلي', REDACT: 'تنقيح محلي', ESCALATE: 'تصعيد للمراجعة',
   LOW: 'منخفض', MEDIUM: 'متوسط', HIGH: 'مرتفع', APPROVED: 'معتمد افتراضيًا',
   REJECTED: 'مرفوض افتراضيًا', RECORDED: 'مسجّل',
   privacy: 'حماية البيانات', supervision: 'الإشراف البشري',
@@ -27,6 +28,8 @@ let session: ReturnType<typeof createGovernanceSession>;
 let timer: number;
 let selected = 1;
 let correlation = '';
+const cryptoAvailable = () => Boolean(globalThis.crypto?.subtle);
+const CRYPTO_BLOCKED = 'BLOCKED · تعذّر إتمام العملية: WebCrypto غير متاح في هذا المتصفح؛ لا تُنشأ بصمة بديلة ولا تُقبل سلسلة غير محققة.';
 
 function navigate(focus = false) {
   if (lab.hidden) return;
@@ -43,10 +46,22 @@ function navigate(focus = false) {
 function close(message: string, focus = false) {
   session.close();
   clearTimeout(timer);
+  correlation = '';
+  selected = 1;
   for (const id of ['governance-summary', 'governance-detail', 'governance-inventory', 'governance-evidence',
     'firewall-result', 'risk-result', 'replay-summary', 'replay-history', 'replay-findings', 'review-result', 'governance-asset', 'review-source', 'governance-kernel-result']) {
     get(id).replaceChildren();
   }
+  // Metrics are text nodes, not children: clearing the list above never resets
+  // them. Zero every derived counter before the next session can render.
+  for (const id of ['metric-assets', 'metric-events', 'metric-risks', 'metric-pending']) {
+    get(id).textContent = '0';
+  }
+  // Hide the ledger copy (and its empty state) before a new session; render()
+  // reveals the empty state only when the new session really has no events.
+  const empty = get('governance-evidence-empty');
+  empty.hidden = true;
+  empty.setAttribute('aria-hidden', 'true');
   for (const form of lab.querySelectorAll('form')) form.reset();
   drawer.open = false;
   consent.checked = false;
@@ -117,10 +132,14 @@ function render() {
     `${finding.action} · المالك ${finding.owner} · المهلة ${date.format(new Date(finding.dueAt))} · الدليل ${finding.evidence.join('، ')}`));
   const checkReview = state.reviews.find(item => item.sourceId === check?.id);
   const checkDecision = current.find(item => item.id === checkReview?.eventId)?.result;
-  get('firewall-result').textContent = check ? `آخر فحص #${check.id} · ${labels[check.result!]}${checkDecision ? ' · ' + labels[checkDecision] : ''}` : 'لا يوجد فحص لهذه النسخة.';
-  get('risk-result').textContent = risk ? `آخر تقييم #${risk.id} · ${risk.likelihood} × ${risk.impact} = ${risk.score} · ${labels[risk.result!]}` : 'لا يوجد تقييم لهذه النسخة.';
-  get('review-result').textContent = review ? `آخر قرار #${review.id} · ${labels[review.result!]}` : 'لا يوجد قرار لهذه النسخة.';
-  get('governance-evidence-empty').hidden = events.length > 0;
+  get('firewall-result').textContent = check ? `آخر فحص #${check.id} · ${check.result} · ${labels[check.result!]}${checkDecision ? ' · القرار ' + checkDecision + ' · ' + labels[checkDecision] : ''}` : 'لا يوجد فحص لهذه النسخة.';
+  get('risk-result').textContent = risk
+    ? `آخر تقييم #${risk.id} · ${risk.likelihood} × ${risk.impact} = ${risk.score} · ${risk.result} · ${labels[risk.result!]} · ${risk.method ?? 'draft-likelihood-impact-v1'} (3×3)`
+    : 'لا يوجد تقييم لهذه النسخة.';
+  get('review-result').textContent = review ? `آخر قرار #${review.id} · ${review.result} · ${labels[review.result!]}` : 'لا يوجد قرار لهذه النسخة.';
+  const empty = get('governance-evidence-empty');
+  empty.hidden = events.length > 0;
+  empty.setAttribute('aria-hidden', String(events.length > 0));
   list('governance-evidence', events.map(item => {
     const result = item.result ? ` · ${labels[item.result]}` : '';
     const reference = item.sourceId ? ` · مرجع #${item.sourceId}` : '';
@@ -130,7 +149,7 @@ function render() {
 
 function begin() {
   selected = 1;
-  correlation = globalThis.crypto?.randomUUID?.() ?? '';
+  correlation = cryptoAvailable() ? globalThis.crypto.randomUUID?.() ?? '' : '';
   session = createGovernanceSession();
   lab.hidden = false;
   drawer.open = !mobile.matches;
@@ -138,6 +157,7 @@ function begin() {
   timer = window.setTimeout(() => close('انتهت مدة الجلسة ومُسحت البيانات.'), SESSION_DURATION);
   render();
   navigate();
+  if (!cryptoAvailable()) status.textContent = 'البصمات والتحقق معطّلان: WebCrypto غير متاح؛ التنزيل والتحقق سيفشلان بصورة صريحة.';
 }
 
 for (const form of lab.querySelectorAll('form')) {
@@ -185,7 +205,13 @@ assetSelect.addEventListener('change', () => { selected = Number(assetSelect.val
 window.addEventListener('hashchange', () => { if (read()) navigate(true); });
 window.addEventListener('pagehide', () => close('مُسحت الجلسة عند مغادرة الصفحة.'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) read(); });
-start.addEventListener('click', () => { begin(); status.textContent = 'بدأت جلسة جديدة.'; navigate(true); });
+start.addEventListener('click', () => {
+  begin();
+  status.textContent = cryptoAvailable()
+    ? 'بدأت جلسة جديدة.'
+    : 'بدأت جلسة جديدة. البصمات والتحقق معطّلان: WebCrypto غير متاح.';
+  navigate(true);
+});
 get('governance-clear').addEventListener('click', () => close('مُسحت الجلسة من هذه الصفحة.', true));
 consent.addEventListener('change', () => {
   download.disabled = !consent.checked;
@@ -199,21 +225,23 @@ summaryDownload.addEventListener('click', () => {
 download.addEventListener('click', async () => {
   const state = read();
   if (!state || !consent.checked) return;
+  if (!cryptoAvailable()) { status.textContent = CRYPTO_BLOCKED; return; }
   try {
     const bundle = await exportEvidence(state, correlation);
     if (!read()) return;
     saveLocally(JSON.stringify(bundle, null, 2), 'application/json', 'brightai-governance-demo.json');
     status.textContent = 'نُزّلت سلسلة محلية غير موقّعة؛ لا تثبت هوية المصدر.';
-  } catch { status.textContent = 'تعذّر إنشاء السلسلة؛ يلزم WebCrypto.'; }
+  } catch { status.textContent = CRYPTO_BLOCKED; }
 });
 get('governance-verify').addEventListener('click', async () => {
   const state = read();
   if (!state) return;
+  if (!cryptoAvailable()) { status.textContent = CRYPTO_BLOCKED; return; }
   try {
     const bundle = await exportEvidence(state, correlation);
     const valid = await verifyEvidence(bundle);
-    if (read()) status.textContent = valid ? 'النسخة المُنشأة الآن متسقة وغير موقّعة؛ لا تثبت السجل السابق أو هوية المصدر.' : 'فشل التحقق من السلسلة المحلية.';
-  } catch { status.textContent = 'تعذّر التحقق؛ يلزم WebCrypto.'; }
+    if (read()) status.textContent = valid ? 'النسخة المُنشأة الآن متسقة وغير موقّعة؛ لا تثبت السجل السابق أو هوية المصدر.' : 'FAILED · النسخة المُنشأة الآن غير متسقة؛ لم يُعتمد أي بديل.';
+  } catch { status.textContent = CRYPTO_BLOCKED; }
 });
 
 function saveLocally(content: string, type: string, filename: string) {

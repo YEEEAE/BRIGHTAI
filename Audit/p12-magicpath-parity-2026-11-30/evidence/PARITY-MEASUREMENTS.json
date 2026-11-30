@@ -1,0 +1,393 @@
+{
+  "reference": {
+    "390": {
+      "title": "AIGAS — Interactive Governance Playground",
+      "docWidth": 390,
+      "scrollWidth": 390,
+      "bodyBg": "oklch(1 0 0)",
+      "h1": {
+        "px": "24px",
+        "weight": "800",
+        "text": "مركز التحكم بالحوكمة"
+      },
+      "sidebar": {
+        "x": 0,
+        "width": 390,
+        "height": 78
+      },
+      "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "focus": "BODY"
+    },
+    "1440": {
+      "title": "AIGAS — Interactive Governance Playground",
+      "docWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyBg": "oklch(1 0 0)",
+      "h1": {
+        "px": "30px",
+        "weight": "800",
+        "text": "مركز التحكم بالحوكمة"
+      },
+      "sidebar": {
+        "x": 1204,
+        "width": 236,
+        "height": 952
+      },
+      "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "focus": "BODY"
+    }
+  },
+  "candidate": {
+    "390": {
+      "docWidth": 390,
+      "scrollWidth": 390,
+      "bodyBg": "rgb(16, 16, 25)",
+      "h1": {
+        "px": "24px",
+        "weight": "800",
+        "text": "مختبر الحوكمة"
+      },
+      "sidebar": {
+        "x": 0,
+        "width": 390,
+        "height": 250
+      },
+      "font": "\"Plex Arabic\", \"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", Tahoma, Arial, sans-serif",
+      "focus": "BODY"
+    },
+    "1440": {
+      "docWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyBg": "rgb(16, 16, 25)",
+      "h1": {
+        "px": "30px",
+        "weight": "800",
+        "text": "مختبر الحوكمة"
+      },
+      "sidebar": {
+        "x": 1204,
+        "width": 236,
+        "height": 952
+      },
+      "font": "\"Plex Arabic\", \"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", Tahoma, Arial, sans-serif",
+      "focus": "BODY"
+    }
+  },
+  "screenshots": [
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "01-overview",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/01-overview-1440.png",
+      "sha256": "c73991438597b8559ab18d8787fc9d6a6ccb8a57ab2a31addfd7368cfc6b2a64"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "02-kernel",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/02-kernel-1440.png",
+      "sha256": "ac28dd9be8c4347a61f94e250f557fbc6100e6e6f76e61a107302dcc2019eafc"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "03-firewall",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/03-firewall-1440.png",
+      "sha256": "2135678b3f5f6739c151e7c21485ab610d95f2fb75c36c5813eb279fa7718241"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "04-risk-engine",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/04-risk-engine-1440.png",
+      "sha256": "41cf93ced4023de1818fd43d3c8abd8660fe5b972462630bcfbb1780f1cdbf13"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "05-human-gate",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/05-human-gate-1440.png",
+      "sha256": "535ef876cb9442900988a76687b7fbbc0054ab8117a94f6f28fa8957bff39913"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "06-ledger",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/06-ledger-1440.png",
+      "sha256": "f6d8037735a7e8b0f227309573fc60ecacc54eedef5965a7abb40dcbcbb71028"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "07-secure-chat",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/07-secure-chat-1440.png",
+      "sha256": "5a561df2e0320bddda5ba9809b253fde31e3e4f265470066253a6aee5b6ce1b9"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "08-registry",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/08-registry-1440.png",
+      "sha256": "6a6ef3c573c16dbe55247f652b7193203f52081e5e61fdab44e54789510c4e39"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "09-policy-packs",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/09-policy-packs-1440.png",
+      "sha256": "9664ac52ca19e34a4e1d2804a54022acf66fcc07493fad972cbb47eb41b68e0d"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "10-developer-workbench",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/10-developer-workbench-1440.png",
+      "sha256": "de1d5526797880c04ad1520b4b6df84033001f429539733e61eec77a02c16fad"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "11-trust-center",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/11-trust-center-1440.png",
+      "sha256": "b418f2262eb46efaeb7326bb9685b9e1b87778c0fba7ee6801c51da139055dc3"
+    },
+    {
+      "side": "reference",
+      "viewport": "1440",
+      "section": "12-modal",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/12-modal-1440.png",
+      "sha256": "eadbc55c6e7db3da782f2a5215764eb5bd9fe59d4fd3c57cdddd1ad5afbcd7e4"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "01-overview",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/01-overview-390.png",
+      "sha256": "ea67c3d08aa9790b7f3906a06c0a10eecdd1b8bacc7c666572ce3b17f14d635b"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "02-kernel",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/02-kernel-390.png",
+      "sha256": "78a01ba09446982d14685ae7e893fd88213bdf337c8fa6105b18e395fc02959a"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "03-firewall",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/03-firewall-390.png",
+      "sha256": "518e3898af4e6c3cdd5e37781c60c0cc13a41ff3c874d1ca0dff3f3af8324a5a"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "04-risk-engine",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/04-risk-engine-390.png",
+      "sha256": "d80fe2c3bfb658f174522123b093eb2b0514104b1b9f8b9bb7b2a0bc77426668"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "05-human-gate",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/05-human-gate-390.png",
+      "sha256": "46efacd75936ad056e95fd59cb4cb31f9d638ef26c44b8eb4354e81d0f6dd156"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "06-ledger",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/06-ledger-390.png",
+      "sha256": "3933f48b13eb385592f170ffe90de408a9dab642bed938ad03ddf9764488abea"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "08-registry",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/08-registry-390.png",
+      "sha256": "261f845340e791721d78947b71b264dbdc03229423d842bc552e91ae32a66aba"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "09-policy-packs",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/09-policy-packs-390.png",
+      "sha256": "b0cb112055f4910e4513db4608fd5cf1a26b88d17eb072d03cb32acb610ceffb"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "10-developer-workbench",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/10-developer-workbench-390.png",
+      "sha256": "8015c855b832b4061d64663237f8b2fc05303db5390c7edcb33ae69d94184c01"
+    },
+    {
+      "side": "reference",
+      "viewport": "390",
+      "section": "11-trust-center",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/reference/11-trust-center-390.png",
+      "sha256": "9ef85c22caed7859409d0972c271e33a65086fc83eb85b33ed98ea42a31e590b"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "01-overview",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/01-overview-1440.png",
+      "sha256": "73b255431f3dc0446bfafac0a779de9eb8525fcfac323017e03b5f1e0191f1c7"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "02-kernel",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/02-kernel-1440.png",
+      "sha256": "0a9139b1b22ec8143a3096f36452c28e75ee4b1e052f9aa610babbc89d76c03f"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "03-firewall",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/03-firewall-1440.png",
+      "sha256": "30b99f51d26faa471270dc0bec2c35e19c8dfd45fe49eb9a7bc7d1a5dff80738"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "04-risk-engine",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/04-risk-engine-1440.png",
+      "sha256": "8143257be48895d5c2885ce1f5f0b2bc416c4fc5b166a9a42cd3aa0f92bd7ebd"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "05-human-gate",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/05-human-gate-1440.png",
+      "sha256": "d7bff18f41ec51a6ce32e34f05cae89a6187670da2d13b57b4c6cd2b3e8ce09f"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "06-ledger",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/06-ledger-1440.png",
+      "sha256": "86e526243223038cc80fdb2aa002841f096b08600a51e6c407a929f772599160"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "07-secure-chat",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/07-secure-chat-1440.png",
+      "sha256": "a80f9bbcb1f7a4aa633f60ef88bd1cb4f998adcb7b0eeb9ef8481ce68c732849"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "08-registry",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/08-registry-1440.png",
+      "sha256": "126fbfe3f238d13ebe8e193827939e1c873e18e664c4b6bc4120b43b66f411b9"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "09-policy-packs",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/09-policy-packs-1440.png",
+      "sha256": "7e89bcf3cb3ccbe9b9ce3bbadd97aa2d0dc04d97da8901fc62b6d046bd01a3d3"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "10-developer-workbench",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/10-developer-workbench-1440.png",
+      "sha256": "e8ee78366714da1518792d780ec51045c5fe26b2c19ac7d1636115522ffc8018"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "11-trust-center",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/11-trust-center-1440.png",
+      "sha256": "8a23407f9cb45d0363cc69270d0111c72553fb4b6d51e0165b73003aa8fd3330"
+    },
+    {
+      "side": "candidate",
+      "viewport": "1440",
+      "section": "12-modal",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/12-modal-1440.png",
+      "sha256": "7832aeea93247eda687ecd3babbf7b1fb334fbdfb79c00810f8aef7fac63da57"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "01-overview",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/01-overview-390.png",
+      "sha256": "68d7d57c592e32d897e78edf514911fa02057ecd73a987adf5da4d2fbf3a1756"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "02-kernel",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/02-kernel-390.png",
+      "sha256": "e118426aa48c7924ebd1d5170c8a1a5e947166ea6a52ef1210b0a8e9d7d0df8c"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "03-firewall",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/03-firewall-390.png",
+      "sha256": "d8cd0f55235e35bb4111ca530941af4281a3cabc55dbe3938cb4397acc6c40cc"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "04-risk-engine",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/04-risk-engine-390.png",
+      "sha256": "85b3d37b404bcce1a825b1fc4ba68bba310b974cec4385e6148066bae5c48535"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "05-human-gate",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/05-human-gate-390.png",
+      "sha256": "661b351e0068d00459a312c1ced83aca15cdb0b42a2cbe345f867a3ea7217391"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "06-ledger",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/06-ledger-390.png",
+      "sha256": "ae0f73b2775e8ed50853e1c6c5df6718bb1a1a4e084c00a359a082831d413c9c"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "07-secure-chat",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/07-secure-chat-390.png",
+      "sha256": "11efb56aca8e23603f2a02f158e7147ff69857c7d581b7ca6624a1be27f83690"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "08-registry",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/08-registry-390.png",
+      "sha256": "19cb8a644da8513c2225a91b5ffaf59b7f8da6d53347936339426c7d4097fdf1"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "09-policy-packs",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/09-policy-packs-390.png",
+      "sha256": "f837b8c1f66b39e7964d21f28d54b01201bbe2752b7bc6b326081eb31859060d"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "10-developer-workbench",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/10-developer-workbench-390.png",
+      "sha256": "beb3024adadbdb563058144c02272a42527669e172959d48f13bae61b9c6a80a"
+    },
+    {
+      "side": "candidate",
+      "viewport": "390",
+      "section": "11-trust-center",
+      "path": "Audit/p12-magicpath-parity-2026-11-30/evidence/candidate/11-trust-center-390.png",
+      "sha256": "bb999302a2903ab164e09261acd165cc30cede8a2609237de9d6aaa8611a6e8d"
+    }
+  ]
+}

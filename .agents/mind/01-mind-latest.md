@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL P12 مطابقة MagicPath: reset كامل، خمس فيكستات حتمية، رفض صريح، Ledger fail-closed، sidebar يمين 236px/#101019، و`/demo/developer-workbench/` من registry؛ UX-02 لا PASS (فروق خط/حركة/بيانات) وUX-04 PARTIAL؛ الأدلة في `Audit/p12-magicpath-parity-2026-11-30/`.
 - 2026-11-30 BLOCKED حيًا P22: سجلا النموذج/المزود فارغان بلا مرجع موافقة مالك؛ probe `qwen/qwen3.8-27b` والاعتماد أعاد 401 → UNVERIFIED؛ لا inference (ميزانية 0)؛ enrollment وأدوات/مالية محليًا فقط.
 - 2026-11-30 PARTIAL P21 outbox/تعافٍ: `0055` lease+provider attempts+usage (غير مطبق على بيئة)؛ dispatcher بlease وrecover يحوّل عدم يقين المزوّد بلا نداء ثانٍ، retry آمن فقط، resume يعيد فحص policy/quota/fingerprint، وإعادة الخطوة/الأداة لا تنفّذ مجددًا؛ unit 39/39 وagent suite 56/56 وbuild PASS؛ sink حقيقي/worker مجدول وstaging NOT VERIFIED. `Audit/p21-outbox-recovery-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL ذاكرة الوكلاء (P20): 0054 يضيف ACL على tenant/user/agent/run/session وrole binding وconsent/TTL/versioning وreceipts حذف؛ `agents/memory.mjs` يفصل السياق القصير عن الدائم وينقّح قبل التخزين ويبطل cache عند الحذف/تبديل الدور ويرفض الأسرار/hidden reasoning؛ unit 13/13 وDB PG18.6 1/1 وagent regression 61/61 وbuild PASS؛ staging/production وموفر embeddings حي NOT VERIFIED. `Audit/p20-agent-memory-2026-11-30/REPORT.md`.
@@ -34,6 +35,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — P12 أساس مطابقة MagicPath ومختبر الحوكمة
+- **تم:** reset يصفّر metrics/correlation/derived ويخفي سجل/فراغ Ledger؛ خمس فيكستات حتمية بلا شارة ثابتة؛ APPROVED/REJECTED صريحان؛ fail-closed بلا WebCrypto؛ sidebar يمين 236px وخلفية #101019؛ route مطوّر من سجل API بلا endpoint وهمي.
+- **التحقق:** PASS محلي — build 67 صفحة، unit 51/51، governance E2E (320/390/768/1440، axe 0، modal/Escape، تصفير، رفض)، api-contract 200/200، 45 لقطة وقياسات x1204/236، وhomepage before/after متطابقة بايتًا.
+- **الحالة:** PARTIAL — UX-01/03/05/06/07 PASS_VERIFIED محليًا، UX-02 لا PASS، UX-04 PARTIAL؛ staging/MagicPath MCP/quota وsecure-chat 503 NOT VERIFIED.
+- **ملفات:** `src/pages/demo/governance.astro`, `src/scripts/governance-demo.ts`, `src/pages/demo/developer-workbench.astro`.
+- **مفتوح:** P23–P25 للحركة/الخط/البيانات وtool-timeout، وتطبيق البيئة. `Audit/p12-magicpath-parity-2026-11-30/REPORT.md`.
+
 ## [2026-11-30] — P22 enrollment وعقود الأدوات والمالية
 - **تم:** enrollment يشترط approval/provider/residency/retention/toolCapabilities؛ توحيد `GROQ_API_KEY` وسطح حالة بلا قيمة؛ probe مجاني وعقود لكل وكيل.
 - **التحقق:** PASS محلي — 95/95 (14 جديدة) وbuild 67 صفحة؛ الحي 401 → UNVERIFIED؛ لا inference (ميزانية 0).

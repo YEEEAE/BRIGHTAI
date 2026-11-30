@@ -1,12 +1,16 @@
 // Local demo evidence only: consistency, not origin or authenticity.
 export const FORMAT = 'brightai-governance-demo-chain-v1';
+export function hasWebCrypto() {
+  return Boolean(globalThis.crypto?.subtle);
+}
 function canonical(value) {
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
 }
 async function digest(value) {
-  if (!globalThis.crypto?.subtle) throw Error('WebCrypto unavailable');
+  // Fail closed: never substitute a placeholder or a non-cryptographic hash.
+  if (!hasWebCrypto()) throw Error('WebCrypto unavailable');
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -24,7 +28,7 @@ export async function exportEvidence(state, correlation) {
     assurance: 'UNSIGNED_LOCAL_CONSISTENCY_ONLY', stateHash: await digest(canonical(state)) }, state, entries };
 }
 export async function verifyEvidence(bundle) {
-  if (!globalThis.crypto?.subtle) throw Error('WebCrypto unavailable');
+  if (!hasWebCrypto()) throw Error('WebCrypto unavailable');
   if (bundle?.format !== FORMAT || !bundle.manifest || !Array.isArray(bundle.entries) ||
       bundle.manifest.assurance !== 'UNSIGNED_LOCAL_CONSISTENCY_ONLY' ||
       typeof bundle.manifest.correlation !== 'string' || !bundle.manifest.correlation ||

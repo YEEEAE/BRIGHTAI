@@ -1,0 +1,135 @@
+---
+import '../../styles/variables.css';
+import '../../styles/design-system.css';
+import Badge from '../../components/design-system/Badge.astro';
+import { routes } from '../../server/api/routes.mjs';
+export const prerender = true;
+
+// Curated from the central route registry only. No example here may name a path
+// that does not exist in src/server/api/routes.mjs, and nothing is executable
+// from this public page: every call needs an authenticated workspace session.
+const curated = [
+  ['/app/api/firewall/evaluate', 'POST', 'فحص طلب نصي مقابل قواعد Firewall المعتمدة؛ يعيد القرار والسبب.'],
+  ['/app/api/firewall/rules', 'GET', 'قراءة قواعد Firewall مع الصفحات والفلاتر.'],
+  ['/app/api/risk-engine/assets', 'GET', 'جرد أصول المخاطر للمساحة الحالية.'],
+  ['/app/api/risk-engine/assets/[assetId]/assessments', 'POST', 'تقييم مخاطر حتمي مرتبط بنسخة الأصل.'],
+  ['/app/api/human-gate/requests', 'GET', 'طلبات الموافقة البشرية وحالاتها.'],
+  ['/app/api/human-gate/requests/[requestId]/decide', 'POST', 'قرار مراجع مخوّل على طلب محدد.'],
+  ['/app/api/ledger/events', 'GET', 'أحداث السجل للمساحة الحالية.'],
+  ['/app/api/ledger/events/[eventId]/verify', 'POST', 'تحقق من سلامة حدث سجل مسجّل.'],
+  ['/app/api/kernel', 'GET', 'حالة Kernel والهوية النشطة.'],
+  ['/app/api/kernel/registry', 'POST', 'تسجيل أصل أو وكيل داخل مساحة موثقة.'],
+  ['/app/api/agents/runs', 'POST', 'بدء تشغيل وكيل ضمن سياسة وحصة.'],
+  ['/app/api/secure-chat/models', 'GET', 'نماذج Secure Chat المعتمدة لهذه المؤسسة.'],
+];
+const known = new Map(routes.map(route => [route.path, route.methods]));
+const rows = curated.map(([path, method, purpose]) => {
+  const methods = known.get(path);
+  if (!methods?.includes(method)) throw Error(`Developer Workbench references a path that is not in the API registry: ${method} ${path}`);
+  return { path, method, purpose };
+});
+const example = {
+  method: 'POST',
+  path: '/app/api/firewall/evaluate',
+  query: '?workspace_id=WS_DEMO_0001',
+  body: `{
+  "text": "راجع سجل الموظف DEMO-0000 دون كشف بيانات.",
+  "synthetic": true
+}`,
+};
+const exampleMethods = known.get(example.path);
+if (!exampleMethods?.includes(example.method)) throw Error('Example endpoint is not registered.');
+const registryCount = routes.length;
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="أمثلة عقود API المسجّلة في المشروع لمختبر الحوكمة؛ غير قابلة للتشغيل من الصفحة العامة." />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+  <link rel="canonical" href={new URL('/demo/developer-workbench/', Astro.site ?? Astro.url)} />
+  <title>Developer Workbench | BRIGHTAI</title>
+</head>
+<body class="ds-theme dw-page">
+<main class="dw-app">
+  <header class="dw-top">
+    <p class="dw-breadcrumb"><a href="/demo/governance/">مختبر الحوكمة</a><span aria-hidden="true">/</span><b>Developer Workbench</b></p>
+    <a class="dw-back" href="/demo/governance/">العودة إلى المختبر <span aria-hidden="true">←</span></a>
+  </header>
+  <section class="dw-hero">
+    <p class="dw-eyebrow"><span class="dw-dot" aria-hidden="true"></span><bdi dir="ltr">AIGAS API CONTRACTS</bdi></p>
+    <h1>Developer Workbench</h1>
+    <p class="dw-lead">أمثلة عقود التكامل المقترحة، غير متصلة بواجهة حقيقية. كل مسار أدناه مسجّل في سجل API المركزي للمشروع (<bdi dir="ltr">src/server/api/routes.mjs</bdi> — <bdi dir="ltr">{registryCount}</bdi> مسارًا). لا يوجد endpoint تجريبي من إنشاء هذه الصفحة.</p>
+    <div class="dw-flags">
+      <Badge tone="info">قراءة فقط</Badge>
+      <Badge tone="warning">غير قابل للتشغيل من المختبر العام</Badge>
+      <Badge tone="neutral">يتطلب جلسة موثّقة وصلاحية مساحة</Badge>
+    </div>
+  </section>
+
+  <section class="dw-panel" aria-labelledby="dw-example-title">
+    <div class="dw-panel-head"><div><h2 id="dw-example-title">مثال عقد — غير قابل للتشغيل</h2><p>المثال يوضح الشكل فقط. لن تُرسل أي طلب من هذه الصفحة.</p></div><span class="dw-chip"><bdi dir="ltr">{example.method}</bdi></span></div>
+    <pre class="dw-code" dir="ltr" tabindex="0"><code>{example.method} {example.path}{example.query}
+Content-Type: application/json
+Authorization: Bearer &lt;workspace-session&gt;
+
+{example.body}</code></pre>
+    <p class="dw-caption">الحقول المسموحة لهذا العقد: <bdi dir="ltr">text</bdi> و<bdi dir="ltr">synthetic</bdi> فقط عند غياب مخطط حزمة. <bdi dir="ltr">workspace_id</bdi> شرط نطاق لا يُختبر هنا. لتنفيذ فعلي استخدم مساحة العمل بعد تسجيل الدخول.</p>
+  </section>
+
+  <section class="dw-panel" aria-labelledby="dw-registry-title">
+    <div class="dw-panel-head"><div><h2 id="dw-registry-title">عقود مسجّلة</h2><p>مقتطف من السجل المركزي؛ الأسماء والحالات مطابقة للعقد الخادمي.</p></div><span class="dw-chip"><bdi dir="ltr">12</bdi></span></div>
+    <div class="dw-table-wrap" tabindex="0" role="region" aria-label="جدول عقود API المسجلة">
+      <table class="dw-table">
+        <caption>مسارات API حقيقية مسجّلة؛ لا تشمل أي مسار وهمي</caption>
+        <thead><tr><th scope="col">الطريقة</th><th scope="col">المسار</th><th scope="col">الغرض</th></tr></thead>
+        <tbody>
+          {rows.map(row => <tr><th scope="row"><bdi dir="ltr">{row.method}</bdi></th><td><bdi dir="ltr">{row.path}</bdi></td><td>{row.purpose}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="dw-caption">أي محاولة تنفيذ تحتاج جلسة مؤسسية معتمدة؛ المختبر العام لا يخزّن اعتمادًا ولا يرسل بيانات. المراجع: <a href="/docs/design-system/">نظام التصميم</a> و<a href="/trust/">مركز الثقة</a>.</p>
+  </section>
+
+  <footer class="dw-footer"><span>BRIGHTAI · AIGAS</span><a href="/demo/governance/">مختبر الحوكمة</a><a href="/contact/">تواصل</a></footer>
+</main>
+</body>
+</html>
+
+<style>
+  .dw-page { margin: 0; background: #101019; color: var(--color-workspace-text); font: var(--font-weight-regular) var(--type-body-sm) / var(--leading-ar-body) var(--font-arabic); }
+  .dw-app { box-sizing: border-box; inline-size: min(100%, 72rem); margin-inline: auto; padding: clamp(var(--spacing-18), 3vw, var(--spacing-36)); }
+  .dw-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); padding-block-end: var(--spacing-18); border-block-end: 1px solid #20202c; }
+  .dw-breadcrumb { display: flex; gap: var(--spacing-12); margin: 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .dw-breadcrumb a, .dw-back { color: inherit; }
+  .dw-back { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-workspace-text); text-decoration: none; }
+  .dw-hero { padding-block: clamp(var(--spacing-30), 5vw, 4rem) var(--spacing-24); }
+  .dw-eyebrow { display: flex; align-items: center; gap: var(--spacing-6); margin: 0; color: #b49afc; font-size: var(--type-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-latin-label); }
+  .dw-dot { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: currentColor; }
+  .dw-hero h1 { margin: var(--spacing-6) 0; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; line-height: var(--leading-ar-h1); }
+  .dw-lead { max-inline-size: 68ch; margin: 0; color: var(--color-text-copy); }
+  .dw-flags { display: flex; flex-wrap: wrap; gap: var(--spacing-6); margin-block-start: var(--spacing-18); }
+  .dw-panel { padding: clamp(var(--spacing-18), 2vw, var(--spacing-24)); border: 1px solid #20202c; border-radius: var(--radius-card); background: #12121b; margin-block-end: var(--spacing-18); }
+  .dw-panel-head { display: flex; align-items: start; justify-content: space-between; gap: var(--spacing-12); margin-block-end: var(--spacing-18); }
+  .dw-panel h2 { margin: 0; font-size: 1rem; font-weight: var(--font-weight-semibold); }
+  .dw-panel-head p { margin: var(--spacing-6) 0 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .dw-chip { display: inline-flex; align-items: center; min-block-size: 1.625rem; padding-inline: var(--spacing-12); border: 1px solid #20202c; border-radius: var(--radius-field); color: var(--color-text-muted); font-size: var(--type-caption); white-space: nowrap; }
+  .dw-code { margin: 0; padding: var(--spacing-18); border: 1px solid #20202c; border-radius: var(--radius-control); background: #0b0b12; color: #ececf6; font-size: .8125rem; line-height: 1.8; overflow-x: auto; }
+  .dw-caption { margin-block: var(--spacing-12) 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .dw-caption a { color: var(--color-link, #b49afc); }
+  .dw-table-wrap { overflow-x: auto; }
+  .dw-table { inline-size: 100%; border-collapse: collapse; text-align: start; }
+  .dw-table caption { text-align: start; color: var(--color-text-subtle); font-size: var(--type-caption); padding-block-end: var(--spacing-6); }
+  .dw-table th, .dw-table td { padding: var(--spacing-12); border-block-end: 1px solid #20202c; vertical-align: top; text-align: start; }
+  .dw-table thead th { color: var(--color-text-subtle); font-size: var(--type-caption); font-weight: var(--font-weight-semibold); }
+  .dw-table tbody th { color: #b49afc; font-size: var(--type-caption); white-space: nowrap; }
+  .dw-table td { color: var(--color-text-copy); font-size: var(--type-caption); }
+  .dw-footer { display: flex; flex-wrap: wrap; gap: var(--spacing-18); padding-block-start: var(--spacing-18); border-block-start: 1px solid #20202c; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .dw-footer a { color: inherit; }
+  .dw-page :is(a, button, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .dw-page * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  @media (max-width: 48rem) { .dw-top { align-items: flex-start; flex-direction: column; } .dw-panel-head { flex-direction: column; } }
+</style>

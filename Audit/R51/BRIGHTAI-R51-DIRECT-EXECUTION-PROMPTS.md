@@ -10,27 +10,7 @@
 ---
 
 
-## P23 — Developer Workbench وعقود SDK/API الفعلية
 
-**التبعيات:** P03 P10 P12. **معايير الإغلاق:** UX-07 BE-01 BE-08. **الموانع المرتبطة:** F15 F16.
-
-**الملفات المستهدفة:**
-- `src/pages/demo/developer-workbench.astro (جديد إذا غاب)`
-- `src/pages/demo/governance.astro`
-- `src/server/api/routes.mjs`
-- `src/server/api/request-schemas.mjs`
-- `src/server/api/response-schemas.mjs`
-- `src/pages/app/api/agents/ (من P03)`
-- `src/pages/docs.astro`
-- `src/scripts/governance-demo.ts`
-
-**أوامر العمل:**
-
-أصلح مسار 404 بصفحة Workbench وفق MagicPath، أنشئ قائمة endpoints من registry الحقيقي مع auth/method/schema/errors/limits/version وأمثلة بيانات اصطناعية. افصل copy example وlocal try من التنفيذ الحقيقي؛ لا تخلق POST /api/governance/evaluate وهميًا. إذا نُفّذ endpoint موثق فمرره عبر boundary/authorization/quota وإلا صرّح أن المثال غير قابل للتنفيذ. أضف spec آلية التوليد أو docs عقد قابلة للتحقق وdeep links. لا تكشف bearer token أو payload حساس.
-
-**معيار التسليم:**
-
-GET 200 فعلي، كل مثال مربوط بعقد فعلي أو مميز كمحاكاة، أزرار النسخ والتنقل تعمل، API contract يطابق 108 العمليات الأصلية وما أضيف، no unauthorized writes.
 
 ---
 

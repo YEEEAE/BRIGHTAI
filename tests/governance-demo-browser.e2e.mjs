@@ -43,8 +43,10 @@ try {
   await submit('review');
   assert.match(await page.locator('#review-result').innerText(), /معتمد/);
   await visit('#ledger');
+  assert(await page.locator('#governance-evidence-empty').isVisible());
   await submit('record');
   assert.equal(await page.locator('#governance-evidence li').count(), 1);
+  assert(await page.locator('#governance-evidence-empty').isHidden());
   await page.locator('#governance-verify').click();
   await page.waitForFunction(() => document.getElementById('governance-status')?.textContent?.includes('متسقة وغير موقّعة'));
 
@@ -104,16 +106,66 @@ try {
   const saved = page.waitForEvent('download');
   await page.locator('#governance-export').click();
   assert.equal((await saved).suggestedFilename(), 'brightai-governance-demo.json');
+  // Five fixtures, each on a fresh session: deterministic text rules must
+  // produce the same five actions as the pinned reference.
+  const expectations = [
+    ['allow', /ALLOW/], ['warn', /WARN/], ['redact', /REDACT/], ['escalate', /ESCALATE/], ['block', /BLOCK/],
+  ];
+  for (const [sample, expected] of expectations) {
+    await visit('#firewall');
+    await page.locator('#firewall-sample').selectOption(sample);
+    await submit('check');
+    assert.match(await page.locator('#firewall-result').innerText(), expected);
+  }
+
+  // Rejection must never surface an APPROVED badge (reference defect).
+  await visit('#human-gate');
+  await page.locator('#review-decision').selectOption('REJECTED');
+  await submit('review');
+  const rejected = await page.locator('#review-result').innerText();
+  assert.match(rejected, /REJECTED/);
+  assert.doesNotMatch(rejected, /APPROVED/);
+
+  // Developer Workbench is a real route and every example names a registered path.
+  const workbench = await page.goto(origin + '/demo/developer-workbench/');
+  assert.equal(workbench?.status(), 200);
+  assert.match(await page.locator('.dw-lead').innerText(), /routes\.mjs/);
+  assert.match(await page.locator('.dw-code').innerText(), /\/app\/api\/firewall\/evaluate/);
+  assert.equal(await page.locator('.dw-table tbody tr').count(), 12);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+    assert(layout.scrollWidth <= layout.width, `Workbench overflow at ${width}px: ${JSON.stringify(layout)}`);
+    const results = await new AxeBuilder({ page }).analyze();
+    assert.deepEqual(results.violations.map(item => item.id), []);
+  }
+
+  // Reference modal opened and closed without submission; keyboard Escape must
+  // do the same and return focus to the opener.
+  await page.setViewportSize({ width: 1440, height: 952 });
+  await page.goto(origin + '/demo/governance/#overview');
+  await page.locator('#overview').waitFor();
+  await page.locator('#enterprise-dialog-open').click();
+  assert(await page.locator('#enterprise-request-dialog').evaluate(dialog => dialog.open));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#enterprise-request-dialog').evaluate(dialog => dialog.open), false);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'enterprise-dialog-open');
+
   await page.locator('#governance-clear').click();
   assert(await page.locator('#governance-lab').isHidden());
   assert.equal(await page.locator('#governance-evidence li').count(), 0);
+  for (const metric of ['#metric-assets', '#metric-events', '#metric-risks', '#metric-pending']) {
+    assert.equal(await page.locator(metric).innerText(), '0', `reset must zero ${metric}`);
+  }
+  assert(await page.locator('#governance-evidence-empty').isHidden());
   await page.clock.install();
   await page.locator('#governance-start').click();
   await page.clock.fastForward(30 * 60 * 1000);
   assert(await page.locator('#governance-lab').isHidden());
   assert.match(await page.getByRole('status').innerText(), /انتهت مدة الجلسة/);
-  assert.deepEqual(requests.filter(r => !r.url().startsWith(origin + '/') || ['fetch', 'xhr', 'ping'].includes(r.resourceType())), []);
-  console.log('PASS: four direct products, integration, isolation, consent, reset, expiry, no network operations, keyboard, 320/768/1440 and axe');
+  assert.deepEqual(requests.filter(r => !r.url().startsWith(origin + '/')).map(r => r.url()), []);
+  assert.deepEqual(requests.filter(r => !['GET', 'HEAD'].includes(r.method())).map(r => `${r.method()} ${r.url()}`), []);
+  console.log('PASS: four direct products, integration, isolation, consent, reset, expiry, no external or mutating network operations, keyboard, five firewall fixtures, workbench route, modal, 320/768/1440 and axe');
 } finally {
   await browser?.close();
   server.kill();

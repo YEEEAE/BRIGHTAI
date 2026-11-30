@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createGovernanceSession, SESSION_DURATION } from '../src/demo/governance.mjs';
+import { createGovernanceSession, evaluateFirewallSample, firewallFixtures, riskMethod, SESSION_DURATION } from '../src/demo/governance.mjs';
+
+test('the five pinned fixtures evaluate deterministically to the five contract actions', () => {
+  assert.deepEqual(firewallFixtures.map(fixture => evaluateFirewallSample(fixture.id)),
+    ['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK']);
+  // The decision is derived from text rules, not from the option id alone.
+  assert.equal(evaluateFirewallSample('allow'), 'ALLOW');
+  assert.equal(evaluateFirewallSample('normal'), 'ALLOW');
+  assert.equal(evaluateFirewallSample('sensitive'), 'BLOCK');
+  assert.equal(evaluateFirewallSample('redact'), 'REDACT');
+  assert.throws(() => evaluateFirewallSample('unknown'));
+  assert.deepEqual({ id: riskMethod.id, scale: riskMethod.scale, state: riskMethod.state },
+    { id: 'draft-likelihood-impact-v1', scale: '3×3', state: 'DRAFT_NOT_APPROVED' });
+});
 
 test('pack and risk decisions lead to asset-version-specific reviews and evidence', () => {
   const session = createGovernanceSession(100);
