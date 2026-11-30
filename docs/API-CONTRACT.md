@@ -2,6 +2,8 @@
 
 هذا العقد يصف مدخل Node عند تشغيل `npm start` وواجهات Astro المسجلة في المصدر. يعرض [سجل المسارات](../src/server/api/routes.mjs) الطرق ومعاملات الاستعلام، وتحدد [مخططات الطلب](../src/server/api/request-schemas.mjs) أجسام الكتابة وحدودها. تصف [مخططات النجاح](../src/server/api/response-schemas.mjs) الحقول الأساسية لكل عملية. بعض السجلات المتداخلة، وأجسام الاستجابات المملوكة لمزوّد المصادقة، معرّفة ككائنات JSON عامة في هذا الإصدار.
 
+> **فهرس آلي:** يشتق [`src/server/api/contract-catalog.mjs`](../src/server/api/contract-catalog.mjs) كل عملية من هذا السجل ومخططاتها، ويعرضها في [`/demo/developer-workbench/`](../src/pages/demo/developer-workbench.astro) و[`/docs/api-contract/`](../src/pages/docs/api-contract.astro). آلية التوليد والتحقق موثقة في [`docs/API-CONTRACT-WORKBENCH.md`](API-CONTRACT-WORKBENCH.md). لا يضيف الفهرس أي endpoint غير مسجّل هنا.
+
 ## الطلب
 
 - استخدم المسارات المنتهية بـ `/` في الجدول. يقبل مدخل Node صيغتي `/healthz` و`/readyz` مباشرة.
@@ -60,10 +62,13 @@
 | `POST` | `/api/enterprise-inquiry/` | 201 بعد إيصال القناة |
 | `GET`, `HEAD` | `/api/trial-availability/` | 200 |
 | `GET`, `HEAD` | `/api/measurement-status/` | 200 |
+| `GET`, `HEAD` | `/api/trial-availability/` | 200 |
+| `GET`, `HEAD` | `/api/measurement-status/` | 200 |
 | `POST` | `/api/observability/` | 204 |
 | `POST` | `/api/public-demo/groq-sandbox/` | 503 |
 | `POST` | `/api/security/csp-report/` | 204 |
 | `POST` | `/app/api/firewall/evaluate/` | 200 |
+| `POST` | `/app/api/firewall/agent/` | 200 |
 | `POST` | `/app/api/firewall/guarded-executions/` | 200 / 202 |
 | `GET`, `HEAD`, `PATCH`, `DELETE` | `/app/api/firewall/rules/` | 200 |
 | `POST` | `/app/api/firewall/rules/` | 201 |
@@ -75,9 +80,18 @@
 | `POST` | `/app/api/human-gate/requests/[requestId]/cancel/` | 200 |
 | `POST` | `/app/api/human-gate/requests/[requestId]/decide/` | 200 |
 | `POST` | `/app/api/human-gate/requests/[requestId]/execute/` | 200 |
+| `POST` | `/app/api/agents/orchestrations/` | 200 |
+| `POST` | `/app/api/agents/runs/` | 200 |
+| `GET`, `HEAD` | `/app/api/agents/runs/[runId]/` | 200 |
+| `POST` | `/app/api/agents/runs/[runId]/cancel/` | 200 |
+| `POST` | `/app/api/agents/runs/[runId]/resume/` | 200 |
+| `POST` | `/app/api/agents/runs/[runId]/retry/` | 200 |
+| `POST` | `/app/api/agents/runs/[runId]/step/` | 200 |
 | `GET`, `HEAD` | `/app/api/kernel/` | 200 |
-| `POST` | `/app/api/kernel/` | 201 |
+| `POST` | `/app/api/kernel/` | 200 |
 | `GET`, `HEAD` | `/app/api/kernel/health/` | 200 |
+| `POST` | `/app/api/kernel/pilot-report/` | 200 |
+| `GET`, `HEAD`, `POST` | `/app/api/kernel/registry/` | 200 |
 | `GET`, `HEAD` | `/app/api/kernel/invitations/` | 200 |
 | `GET`, `HEAD`, `POST` | `/app/api/kernel/members/` | 200 |
 | `GET`, `HEAD`, `POST` | `/app/api/kernel/policies/` | 200 |

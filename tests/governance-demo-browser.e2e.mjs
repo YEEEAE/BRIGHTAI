@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { contractCatalog } from '../src/server/api/contract-catalog.mjs';
 
 const origin = 'http://127.0.0.1:4329';
 const server = spawn(process.execPath, ['scripts/server.mjs'], {
@@ -126,12 +127,47 @@ try {
   assert.match(rejected, /REJECTED/);
   assert.doesNotMatch(rejected, /APPROVED/);
 
-  // Developer Workbench is a real route and every example names a registered path.
+  // Developer Workbench is a real route generated from the registry. Copy,
+  // tabs, filters and the local simulation must work without a network request.
+  await page.addInitScript(() => {
+    window.__copied = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async text => { window.__copied.push(text); } },
+    });
+  });
   const workbench = await page.goto(origin + '/demo/developer-workbench/');
   assert.equal(workbench?.status(), 200);
   assert.match(await page.locator('.dw-lead').innerText(), /routes\.mjs/);
-  assert.match(await page.locator('.dw-code').innerText(), /\/app\/api\/firewall\/evaluate/);
-  assert.equal(await page.locator('.dw-table tbody tr').count(), 12);
+  assert.equal(await page.locator('.dw-op').count(), contractCatalog.counts.operations);
+  const firewallCard = page.locator('#op-post-app-api-firewall-evaluate');
+  await firewallCard.scrollIntoViewIfNeeded();
+  assert.match(await firewallCard.locator('.dw-op-path').innerText(), /\/app\/api\/firewall\/evaluate/);
+  await firewallCard.locator('[data-copy]').click();
+  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /curl -X POST/);
+  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /Bearer <workspace-session>/);
+  await firewallCard.locator('[role="tab"][data-tab="node"]').click();
+  assert(await firewallCard.locator('[data-panel="node"]').isVisible());
+  assert(await firewallCard.locator('[data-panel="curl"]').isHidden());
+  await firewallCard.locator('[data-copy]').click();
+  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /await fetch\(/);
+  await firewallCard.locator('[data-simulate]').click();
+  assert(await firewallCard.locator('.dw-sim').isVisible());
+  assert.match(await firewallCard.locator('.dw-sim').innerText(), /محاكاة اصطناعية/);
+
+  await page.locator('#dw-search').fill('secure-chat');
+  const visiblePaths = await page.locator('.dw-op:visible .dw-op-path').allInnerTexts();
+  assert(visiblePaths.length > 0);
+  assert(visiblePaths.every(path => path.includes('/app/api/secure-chat/')), 'search must narrow the list');
+  await page.locator('#dw-reset').click();
+  assert.equal(await page.locator('.dw-op:visible').count(), contractCatalog.counts.operations);
+
+  const contract = await page.goto(origin + '/docs/api-contract/');
+  assert.equal(contract?.status(), 200);
+  assert.equal(await page.locator('.ac-table tbody tr').count(), contractCatalog.counts.operations);
+  assert.equal(await page.locator('a[href^="/demo/developer-workbench/#"]').count(), contractCatalog.counts.operations);
+
+  await page.goto(origin + '/demo/developer-workbench/');
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));

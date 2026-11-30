@@ -1,0 +1,128 @@
+---
+import '../../styles/variables.css';
+import '../../styles/design-system.css';
+import Badge from '../../components/design-system/Badge.astro';
+import { contractCatalog } from '../../server/api/contract-catalog.mjs';
+export const prerender = true;
+
+const { operations, counts, families, contractVersion, errorContract } = contractCatalog;
+const grouped = families
+  .map(family => ({ ...family, operations: operations.filter(operation => operation.family === family.id) }))
+  .filter(family => family.operations.length);
+const sourceFiles = [
+  'src/server/api/routes.mjs',
+  'src/server/api/request-schemas.mjs',
+  'src/server/api/response-schemas.mjs',
+  'src/server/api/boundary.mjs',
+  'src/server/api/contract-catalog.mjs',
+];
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="عقد API قابل للتحقق مولّد من سجل المسارات ومخططات الطلب والاستجابة، مع عمق لكل عملية." />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'" />
+  <link rel="canonical" href={new URL('/docs/api-contract/', Astro.site ?? Astro.url)} />
+  <title>عقد API القابل للتحقق | BRIGHTAI</title>
+</head>
+<body class="ds-theme ac-page">
+<main class="ac-app">
+  <header class="ac-top">
+    <p class="ac-breadcrumb"><a href="/docs/">مركز المعرفة</a><span aria-hidden="true">/</span><b>عقد API</b></p>
+    <a class="ac-back" href="/demo/developer-workbench/">افتح Developer Workbench <span aria-hidden="true">←</span></a>
+  </header>
+
+  <section class="ac-hero" aria-labelledby="ac-title">
+    <p class="ac-eyebrow"><bdi dir="ltr">AIGAS / CONTRACT EVIDENCE</bdi></p>
+    <h1 id="ac-title">عقد API القابل للتحقق</h1>
+    <p class="ac-lead">هذه الصفحة ملخص قابل للتحقق لعقد API الحالي. تُشتق العملية والطريقة من سجل المسارات، ويُشتق مخطط الطلب والاستجابة من مخططات Zod نفسها التي يستخدمها الخادم. كل صف يرتبط بعمق في <a href="/demo/developer-workbench/">Developer Workbench</a>.</p>
+    <div class="ac-flags">
+      <Badge tone="info">{counts.operations} عملية</Badge>
+      <Badge tone="info">{counts.paths} مسارًا</Badge>
+      <Badge tone="neutral">v{contractVersion}</Badge>
+      <Badge tone="warning">لا يُنفَّذ أي مثال من الصفحة</Badge>
+    </div>
+  </section>
+
+  <section class="ac-panel" aria-labelledby="ac-source-title">
+    <h2 id="ac-source-title">آلية التوليد والتحقق</h2>
+    <ol class="ac-rules">
+      <li>عملية واحدة لكل زوج طريقة/مسار في <bdi dir="ltr">routes.mjs</bdi>؛ لا تُضاف مسارات وهمية ولا endpoint حوكمة مخترع.</li>
+      <li>مخطط الطلب من <bdi dir="ltr">request-schemas.mjs</bdi> ومخطط الاستجابة من <bdi dir="ltr">response-schemas.mjs</bdi> عبر <bdi dir="ltr">z.toJSONSchema()</bdi>.</li>
+      <li>التفويض والنطاق والحدود والعائلات معلنة في <bdi dir="ltr">contract-catalog.mjs</bdi>؛ لا تُقبل هوية أو دور أو مساحة من جسم العميل.</li>
+      <li>الأمثلة تُولَّد من المخطط بقيم اصطناعية ثابتة، وتُتحقق محليًا ضد مخطط الطلب. لا تُدرج رموز جلسة أو بيانات حساسة.</li>
+      <li>التحقق الآلي: <bdi dir="ltr">node --test tests/api-contract-catalog.test.mjs tests/api-contract.test.mjs</bdi>.</li>
+    </ol>
+    <p class="ac-caption">ملفات المصدر: {sourceFiles.map((file, index) => <span>{index ? ' · ' : ''}<bdi dir="ltr">{file}</bdi></span>)}</p>
+    <p class="ac-caption">عقد الأخطاء الموحد: <bdi dir="ltr">{errorContract}</bdi> · الإصدار: <bdi dir="ltr">{contractVersion}</bdi>. العدد 108 في سجل الإطلاق السابق كان صفوف طريقة/مسار تاريخية؛ السجل الحالي <bdi dir="ltr">{counts.operations}</bdi> عملية هي المصدر، ويشمل الإضافات اللاحقة.</p>
+  </section>
+
+  {grouped.map(family => (
+    <section class="ac-panel" id={`family-${family.id}`} aria-labelledby={`ac-${family.id}`}>
+      <div class="ac-panel-head"><h2 id={`ac-${family.id}`}>{family.label}</h2><span class="ac-chip">{family.operations.length} عملية</span></div>
+      <div class="ac-table-wrap" tabindex="0" role="region" aria-label={`عقود ${family.label}`}>
+        <table class="ac-table">
+          <caption>كل صف مسجّل في المصدر؛ الرابط يفتح العمق في Workbench.</caption>
+          <thead><tr><th scope="col">الطريقة</th><th scope="col">المسار</th><th scope="col">التفويض</th><th scope="col">النجاح</th><th scope="col">الأخطاء</th><th scope="col">العمق</th></tr></thead>
+          <tbody>
+            {family.operations.map(operation => (
+              <tr>
+                <th scope="row"><bdi dir="ltr">{operation.method}</bdi></th>
+                <td><bdi dir="ltr">{operation.path}</bdi></td>
+                <td>{operation.auth.label}</td>
+                <td><bdi dir="ltr">{operation.success}</bdi></td>
+                <td><span class="ac-codes">{operation.errors.map(code => <span dir="ltr">{code}</span>)}</span></td>
+                <td><a href={`/demo/developer-workbench/#${operation.anchor}`} aria-label={`افتح عقد ${operation.method} ${operation.path}`}>فتح</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <footer class="ac-footer"><span>BRIGHTAI · AIGAS</span><a href="/demo/developer-workbench/">Developer Workbench</a><a href="/docs/">مركز المعرفة</a><a href="/trust/">مركز الثقة</a></footer>
+</main>
+</body>
+</html>
+
+<style>
+  .ac-page { margin: 0; background: #101019; color: var(--color-workspace-text); font: var(--font-weight-regular) var(--type-body-sm) / var(--leading-ar-body) var(--font-arabic); }
+  .ac-page *, .ac-page *::before, .ac-page *::after { box-sizing: border-box; }
+  .ac-app { inline-size: min(100%, 90rem); margin-inline: auto; padding: clamp(var(--spacing-18), 3vw, var(--spacing-36)); }
+  .ac-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); padding-block-end: var(--spacing-18); border-block-end: 1px solid #20202c; }
+  .ac-breadcrumb { display: flex; gap: var(--spacing-12); margin: 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .ac-breadcrumb a, .ac-back { color: inherit; }
+  .ac-back { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: none; }
+  .ac-hero { padding-block: clamp(var(--spacing-30), 5vw, 4rem) var(--spacing-18); }
+  .ac-eyebrow { margin: 0; color: #b49afc; font-size: var(--type-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-latin-label); }
+  .ac-hero h1 { margin: var(--spacing-6) 0; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; line-height: var(--leading-ar-h1); }
+  .ac-lead { max-inline-size: 82ch; margin: 0; color: var(--color-text-copy); }
+  .ac-lead a, .ac-caption bdi { color: #b49afc; }
+  .ac-flags { display: flex; flex-wrap: wrap; gap: var(--spacing-6); margin-block-start: var(--spacing-18); }
+  .ac-panel { margin-block-end: var(--spacing-18); padding: clamp(var(--spacing-18), 2vw, var(--spacing-24)); border: 1px solid #20202c; border-radius: var(--radius-card); background: #12121b; }
+  .ac-panel h2 { margin: 0 0 var(--spacing-12); font-size: 1rem; }
+  .ac-panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-12); margin-block-end: var(--spacing-12); }
+  .ac-panel-head h2 { margin: 0; }
+  .ac-rules { display: grid; gap: var(--spacing-6); margin: 0; padding-inline-start: 1.25rem; color: var(--color-text-copy); font-size: var(--type-caption); }
+  .ac-caption { margin-block: var(--spacing-12) 0; color: var(--color-text-subtle); font-size: var(--type-caption); overflow-wrap: anywhere; }
+  .ac-chip { display: inline-flex; align-items: center; min-block-size: 1.625rem; padding-inline: var(--spacing-12); border: 1px solid #20202c; border-radius: var(--radius-field); color: var(--color-text-muted); font-size: var(--type-caption); white-space: nowrap; }
+  .ac-table-wrap { overflow-x: auto; }
+  .ac-table { inline-size: 100%; border-collapse: collapse; text-align: start; }
+  .ac-table caption { text-align: start; color: var(--color-text-subtle); font-size: var(--type-caption); padding-block-end: var(--spacing-6); }
+  .ac-table th, .ac-table td { padding: var(--spacing-12); border-block-end: 1px solid #20202c; vertical-align: top; text-align: start; font-size: var(--type-caption); }
+  .ac-table thead th { color: var(--color-text-subtle); font-weight: var(--font-weight-semibold); }
+  .ac-table tbody th { color: #b49afc; white-space: nowrap; }
+  .ac-table td { color: var(--color-text-copy); overflow-wrap: anywhere; }
+  .ac-table a { color: #b49afc; }
+  .ac-codes { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-6); }
+  .ac-codes span { padding-inline: var(--spacing-6); border: 1px solid #20202c; border-radius: var(--radius-field); font-variant-numeric: tabular-nums; }
+  .ac-footer { display: flex; flex-wrap: wrap; gap: var(--spacing-18); padding-block-start: var(--spacing-18); border-block-start: 1px solid #20202c; color: var(--color-text-subtle); font-size: var(--type-caption); }
+  .ac-footer a { color: inherit; }
+  .ac-page :is(a, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  @media (max-width: 48rem) { .ac-top { align-items: flex-start; flex-direction: column; } }
+</style>

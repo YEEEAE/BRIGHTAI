@@ -203,12 +203,17 @@ const methodSchemas = {
   'DELETE /app/api/secure-chat/messages': z.strictObject({ requestId: id }),
 };
 
+export function requestSchemaFor(path, method) {
+  if (path.startsWith('/auth/api/')) return authBodySchemas[path.slice('/auth/api/'.length)];
+  return methodSchemas[`${method} ${path}`];
+}
+
 export function bodySchemaFor(request) {
   const path = new URL(request.url).pathname;
   let decoded;
   try { decoded = decodeURI(path).replace(/\/{2,}/g, '/'); } catch { return undefined; }
   const route = resolveRoute(decoded)?.route;
-  return route && methodSchemas[`${request.method} ${route.path}`];
+  return route && requestSchemaFor(route.path, request.method);
 }
 
 export const observabilityBodySchema = z.discriminatedUnion('kind', [

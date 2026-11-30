@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL P108 Developer Workbench: كتالوج مشتق من registry (90 عملية/71 مسارًا) مع auth/schema/limits/errors/version وأمثلة اصطناعية، ونسخ/فلاتر/محاكاة بلا شبكة وdeep links؛ build 67 وcatalog 7/7 وAPI 200/200 وE2E PASS؛ تنفيذ مصادق حي NOT VERIFIED.
 - 2026-11-30 PARTIAL P12 مطابقة MagicPath: reset كامل، خمس فيكستات حتمية، رفض صريح، Ledger fail-closed، sidebar يمين 236px/#101019، و`/demo/developer-workbench/` من registry؛ UX-02 لا PASS (فروق خط/حركة/بيانات) وUX-04 PARTIAL؛ الأدلة في `Audit/p12-magicpath-parity-2026-11-30/`.
 - 2026-11-30 BLOCKED حيًا P22: سجلا النموذج/المزود فارغان بلا مرجع موافقة مالك؛ probe `qwen/qwen3.8-27b` والاعتماد أعاد 401 → UNVERIFIED؛ لا inference (ميزانية 0)؛ enrollment وأدوات/مالية محليًا فقط.
 - 2026-11-30 PARTIAL P21 outbox/تعافٍ: `0055` lease+provider attempts+usage (غير مطبق على بيئة)؛ dispatcher بlease وrecover يحوّل عدم يقين المزوّد بلا نداء ثانٍ، retry آمن فقط، resume يعيد فحص policy/quota/fingerprint، وإعادة الخطوة/الأداة لا تنفّذ مجددًا؛ unit 39/39 وagent suite 56/56 وbuild PASS؛ sink حقيقي/worker مجدول وstaging NOT VERIFIED. `Audit/p21-outbox-recovery-2026-11-30/REPORT.md`.
@@ -35,6 +36,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — Developer Workbench من عقد API الحقيقي (P108)
+- **تم:** كتالوج مشتق من `routes.mjs` (90 عملية/71 مسارًا) مع auth/scope/limits/errors/version وأمثلة اصطناعية؛ Explorer بفلاتر وتبويبات curl/Node/Python ونسخ ومحاكاة محلية دون شبكة وdeep links؛ صفحة `/docs/api-contract/` قابلة للتحقق.
+- **التحقق:** PASS محلي — build 67، catalog 7/7، api-contract 200/200، governance E2E (نسخ/فلاتر/محاكاة، axe 0، لا mutating)، SEO 23/23، GET 200 للمسارين.
+- **الحالة:** PARTIAL؛ الأمثلة محاكاة ولا تنفيذ مصادق حي؛ staging/production NOT VERIFIED.
+- **ملفات:** `src/server/api/contract-catalog.mjs`, `src/pages/demo/developer-workbench.astro`, `tests/api-contract-catalog.test.mjs`.
+- **مفتوح:** تنفيذ مصادق موثق لكل عملية وربط quota/حصة فعلية عند الحاجة. `Audit/p108-developer-workbench-2026-11-30/REPORT.md`.
+
 ## [2026-11-30] — P12 أساس مطابقة MagicPath ومختبر الحوكمة
 - **تم:** reset يصفّر metrics/correlation/derived ويخفي سجل/فراغ Ledger؛ خمس فيكستات حتمية بلا شارة ثابتة؛ APPROVED/REJECTED صريحان؛ fail-closed بلا WebCrypto؛ sidebar يمين 236px وخلفية #101019؛ route مطوّر من سجل API بلا endpoint وهمي.
 - **التحقق:** PASS محلي — build 67 صفحة، unit 51/51، governance E2E (320/390/768/1440، axe 0، modal/Escape، تصفير، رفض)، api-contract 200/200، 45 لقطة وقياسات x1204/236، وhomepage before/after متطابقة بايتًا.
