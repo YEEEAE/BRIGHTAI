@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL بوابة مصدر Render: `build-version` يقبل `RENDER_GIT_COMMIT` وحده ويشترط مطابقة `AIGAS_RELEASE_SHA` عند وجوده، ويرفض برمز سبب (`claim_mismatch`/`dirty_tree`/`no_claim`/`git_unavailable`)؛ الحي `/readyz/` يعرض artifact وclaimedCommit = `5387cdf` (بناء 2026-11-26) وconsistent=true، لذا الأرجح أن `AIGAS_RELEASE_SHA` ما زال `5387cdf` فيمنع أي التزام جديد؛ النشر التالي NOT VERIFIED.
 - 2026-11-30 PARTIAL Codex Browser Use MCP: إعداد عالمي ومحلي باسم `browser-server`؛ إصدار server 1.0.3 مع browser-use 0.1.40؛ يتطلب OPENAI_API_KEY؛ التشغيل الكامل غير متحقق، والمنافذ 8000/9000 قد تتعارض وserver يستمع على 0.0.0.0.
 - 2026-11-30 VERIFIED LOCAL MCP memory: `@modelcontextprotocol/server-memory@2.1.0` في `opencode.json` للمشروع وأيضًا في `~/.config/opencode/opencode.json` (نفس الاسم، كل الحقول مكرّرة، إعداد المشروع يحل محل العالمي)؛ يتطلب Node≥24 بينما خدمة OpenCode على Node22، لذا يستخدم مسارات fnm مطلقة خاصة بالجهاز؛ الرسم في `~/.local/share/opencode/memory/memory.jsonl`؛ connected وقراءة/كتابة Tool PASS؛ لا نشر.
 - 2026-11-30 PARTIAL P25: إصلاح فقد تركيز فلتر المعرفة وتجاوز ISO؛ 67 صفحة محليًا على 9 عروض قبل الإصلاح و4 صفحات axe نهائيًا؛ CI/زحف الروابط/WCAG وCWV الميدانية غير متحققة. `Audit/p25-public-ux-2026-11-30/REPORT.md`.
@@ -39,6 +40,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — إصلاح بوابة مصدر بناء Render
+- **تم:** توحيد عقد البناء مع `kernel/version.mjs`: ادعاء المنصة `RENDER_GIT_COMMIT` كافٍ، و`AIGAS_RELEASE_SHA` اختياري ويجب أن يطابق عند وجوده؛ إضافة `safe.directory` للاستعلامات القراءة فقط ورمز سبب دقيق بدل `RELEASE_SOURCE_UNVERIFIED` المبهم.
+- **التحقق:** PASS محلي — build 67 صفحة؛ نسخة نظيفة من `c14199e4` ببيئة Render: بناء و`verifyReleaseArtifact` PASS بادعاء المنصة فقط، وFAIL صريح عند SHA قديم أو شجرة قذرة؛ unit 14/14.
+- **الحالة:** PARTIAL؛ فشل `1186bde` و`c14199e4` متسق مع `AIGAS_RELEASE_SHA` قديم = `5387cdf` (آخر بناء ناجح بالكود القديم كان يتطلب مطابقته)؛ التأكيد النهائي يحتاج قيمة اللوحة أو رمز السبب من النشر التالي.
+- **ملفات:** `scripts/build-version.mjs`, `tests/build-version.test.mjs`.
+- **مفتوح:** مسح/تحديث `AIGAS_RELEASE_SHA` في Render ثم إعادة نشر والتحقق من `/readyz/` بـ`consistent=true`.
+
 ## [2026-11-30] — memory MCP في إعداد المشروع
 - **تم:** الخادم نفسه أُضيف تحت `mcp.servers.memory` في `opencode.json` مع كامل الحقول (مسارات Node24 المطلقة، مسار الرسم الثابت، pool)؛ إعداد المشروع يستبدل كائن الخادم العالمي عند تطابق الاسم.
 - **التحقق:** PASS محلي — JSON صالح، `opencode mcp list` connected، `read_graph` يعمل، وgit diff يقتصر على الإضافة.

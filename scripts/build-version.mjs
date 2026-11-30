@@ -39,23 +39,37 @@ function matchesDeclaredRelease(commit) {
 }
 
 function git(...args) {
-  return execFileSync('git', ['-c', 'core.fsmonitor=false', ...args], {
+  // The checkout is platform-owned but may be owned by a different user than the
+  // build process. These are read-only queries, so trust the working tree instead
+  // of failing the whole build on Git's ownership guard.
+  return execFileSync('git', ['-c', 'core.fsmonitor=false', '-c', 'safe.directory=*', ...args], {
     cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
   }).trim();
 }
 
+// Returns { commit, clean } plus, in strict mode, refuses an artifact whose
+// provenance cannot be tied to one commit. The reason code names the failed
+// check so a deploy log is actionable; it carries only SHAs and paths, never
+// configuration values.
 export function sourceIdentity(strict) {
   let commit = null;
   let clean = false;
+  let reason = null;
   try {
     commit = commitFrom(git('rev-parse', 'HEAD'));
-    clean = git('status', '--porcelain', '--untracked-files=all') === '';
+    const status = git('status', '--porcelain', '--untracked-files=all');
+    clean = status === '';
+    if (!commit) reason = 'commit_unparsed';
+    else if (!clean) reason = `dirty_tree(${status.split('\n').slice(0, 5).join(',')})`;
+    else if (claims().length === 0) reason = 'no_claim';
+    else if (!matchesDeclaredRelease(commit)) {
+      reason = `claim_mismatch(head=${commit},claims=${claims().map(value => commitFrom(value) ?? 'invalid').join(',')})`;
+    }
   } catch {
     // Local builds without Git still produce an artifact, with unknown provenance.
+    reason ??= 'git_unavailable';
   }
-  if (strict && (!clean || !matchesDeclaredRelease(commit))) {
-    throw new Error('RELEASE_SOURCE_UNVERIFIED');
-  }
+  if (strict && reason) throw new Error(`RELEASE_SOURCE_UNVERIFIED:${reason}`);
   return { commit, clean };
 }
 

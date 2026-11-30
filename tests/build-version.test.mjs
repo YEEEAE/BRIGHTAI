@@ -54,15 +54,18 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   verifyReleaseArtifact();
 
   process.env.AIGAS_RELEASE_SHA = 'b'.repeat(40);
-  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'conflicting operator claim must fail');
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:claim_mismatch\(head=[a-f0-9]{40},claims=b{40},[a-f0-9]{40}\)/, 'conflicting operator claim must fail with both SHAs named');
   assert.throws(() => verifyReleaseArtifact(), /RELEASE_ARTIFACT_UNVERIFIED/, 'conflicting claim must fail startup');
 
   delete process.env.AIGAS_RELEASE_SHA;
   delete process.env.RENDER_GIT_COMMIT;
   process.env.AIGAS_REQUIRE_PINNED_RELEASE = 'true';
-  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'no claim must fail');
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:no_claim/, 'no claim must fail');
 
   process.env.RENDER_GIT_COMMIT = commit;
   writeFileSync(join(dir, 'untracked.txt'), 'dirty\n');
-  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'dirty tree must fail');
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:dirty_tree\(/, 'dirty tree must fail');
+
+  rmSync(join(dir, '.git'), { recursive: true, force: true });
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:git_unavailable/, 'unreadable Git state must fail');
 });
