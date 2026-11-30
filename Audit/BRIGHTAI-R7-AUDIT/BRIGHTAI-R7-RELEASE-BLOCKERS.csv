@@ -1,7 +1,0 @@
-﻿blocker_id,priority,release_scope,condition,status,evidence,closure_gate,must_remain_closed_until
-RB-01,P0,Public Live AI Demo; Enterprise Production,Node backend deploy SHA differs from audited source SHA.,FAIL_VERIFIED,E-002,"Owner-approved release, artifact identity, live SHA + readiness after deploy.",Verified
-RB-02,P0,Public Live AI Demo,No approved provider/model in inspected source registry; no live inference evidence.,FAIL_VERIFIED,E-007;E-014,"Provider/model approval, residency/retention/budget, per-agent controlled acceptance.",Verified
-RB-03,P0,Enterprise Trial; Enterprise Production,Trial availability false and target AIGAS database mapping unresolved.,FAIL_VERIFIED / BLOCKED,E-008;E-010,"Mapped target, auth, quota, expiry, cancellation, RLS and evidence tests.",Verified
-RB-04,P0,Commercial Launch,"Price, license and SLA not approved; trial not active.",FAIL_VERIFIED,E-010,Accountable approval and operating support channel.,Verified
-RB-05,P1,Enterprise Production,Comprehensive security/privacy and compliance evidence absent.,NOT_VERIFIED,E-013,"Security acceptance and applicable control-owner evidence, not technical source presence alone.",Verified
-RB-06,P1,Local Development release confidence,Full test matrix and declared Node 22.23.5 runtime not executed in R7.,BLOCKED,E-004;E-006,Pinned-runtime full agreed CI and integration validation.,Verified

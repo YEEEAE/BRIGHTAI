@@ -1,9 +1,0 @@
-﻿metric,observed,environment,status,basis,limitation
-Generated public pages,67,LOCAL,PASS_VERIFIED,Isolated build,Does not prove all live URLs or interactive state.
-Current sitemap-0 URLs observed,61,LIVE,PASS_VERIFIED,Firecrawl read-only XML retrieval,Observed sitemap only; not all discovered URLs and not Google indexing.
-robots.txt reachable,200; sitemap-index reference present,LIVE,PASS_VERIFIED,Firecrawl retrieval,Crawl directive is not indexing proof.
-Full current URL HTTP/canonical graph,Not fully crawled,LIVE,NOT_VERIFIED,R7 scope notes,Do not infer 61 or 67 all return 200.
-Google indexing and organic metrics,Not available,LIVE,BLOCKED,Ahrefs GSC history returned Insufficient plan,No ranking/traffic/indexing conclusions.
-Backlink/domain rating,Ahrefs DR 0.0,LIVE,PASS_VERIFIED,Ahrefs free DR response,"DR is a logarithmic backlink score, not Google position, traffic, indexing, or competitive analysis."
-Legacy aliases/redirect graph,Not comprehensively re-tested in R7,LIVE,NOT_VERIFIED,R6.3 historical register only,Historical 404 rows not promoted to present-time status.
-GEO/AEO topical authority and competitors,No comparative data collected,LIVE,NOT_VERIFIED,No current competitive dataset,No competitor ranking or share-of-voice claim.
