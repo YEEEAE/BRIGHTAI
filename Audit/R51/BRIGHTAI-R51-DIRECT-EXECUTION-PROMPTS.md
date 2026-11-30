@@ -6,30 +6,6 @@
 
 ---
 
-## P26 — أمن التطبيق والوكلاء واختبارات الحدود الحرجة
-
-**التبعيات:** P17 P20 P21 P22. **معايير الإغلاق:** SE-01 SE-03 SE-05 HG-04 FW-03 BE-08. **الموانع المرتبطة:** F10 F12 F16.
-
-**الملفات المستهدفة:**
-- `src/middleware.ts`
-- `src/server/api/boundary.mjs`
-- `src/server/kernel/auth.mjs`
-- `src/server/kernel/access.mjs`
-- `src/server/agents/tool-executor.mjs (من P03)`
-- `src/server/firewall/guard.mjs`
-- `src/server/secure-chat/policy.mjs`
-- `src/pages/api/security/csp-report.ts`
-- `SECURITY-SECURE-CHAT.md`
-- `tests/secure-chat-security.e2e.mjs`
-
-**أوامر العمل:**
-
-نفّذ threat model لكل trust boundary مع إصلاح مباشر لأي إخفاق: input/output schema، origin/CSRF، XSS/SQLi/SSRF، prompt/tool injection وdata egress، tenant-ID tampering، malicious tool result، replay، overprivileged agent، rate limiting وpayload bounds. أضف allowlist صريحة للخروج والأدوات، منع secrets/PII في responses/logs، fail-closed عند غياب evidence أو policy. اختبر mock targets مصرح بها فقط دون استهداف خدمات طرف ثالث. راجع كل API method وerror/no-store وrole negative cases ولا تخفّض الضوابط لأجل نجاح الاختبار.
-
-**معيار التسليم:**
-
-100% critical controls المنطبقة، دليل request/response منقح على رفض الهجمات وحجب أي provider call، لا تسرب ولا bypass ولا approval من الوكيل؛ zero P0 مؤثر.
-
 ---
 
 ## P27 — خصوصية البيانات والامتثال وسياسات الاحتفاظ والحذف

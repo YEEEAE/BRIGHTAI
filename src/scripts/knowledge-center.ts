@@ -1,4 +1,5 @@
 import { topics, products } from '../data/knowledge';
+// @ts-expect-error -- knowledge-search.mjs is intentionally JavaScript-only and has no declaration file.
 import { matches } from './knowledge-search.mjs';
 
 type Entry = {
@@ -103,7 +104,7 @@ if (root) {
     if (state.topic) chips.push([topicName(state.topic), () => state.topic = '']);
     if (state.type) chips.push([state.type, () => state.type = '']);
     state.products.forEach(id => chips.push([productName(id), () => state.products = state.products.filter(p => p !== id)]));
-    chips.forEach(([label, remove]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${label} ×`; b.setAttribute('aria-label', `إزالة فلتر ${label}`); b.onclick = () => { remove(); update(); }; active.append(b); });
+    chips.forEach(([label, remove]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${label} ×`; b.setAttribute('aria-label', `إزالة فلتر ${label}`); b.onclick = () => { remove(); update(); query.focus(); }; active.append(b); });
     if (write) { const url = urlForState(); if (url.href !== location.href) history.replaceState(null, '', url); }
     // Build the return path from known filter state, never from the full current
     // query, so repeated filtering cannot nest an older `from` value.
