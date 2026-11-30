@@ -14,6 +14,31 @@ import { prepareTools, parseToolReply } from '../ai/tool-contract.mjs';
  * The caller owns tenant authorization, policy, redaction, cancellation and disclosure.
  */
 
+const invalidReply = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج.');
+
+// Adapter boundary validation. The gateway already checks these numbers for the
+// live provider; re-checking here keeps every adapter result on one shape and
+// prevents a malformed upstream body from reaching quota settlement.
+function readUsage(raw, model) {
+  if (!raw || !['prompt_tokens', 'completion_tokens', 'total_tokens'].every(key => Number.isSafeInteger(raw[key]) && raw[key] >= 0) ||
+      raw.total_tokens !== raw.prompt_tokens + raw.completion_tokens ||
+      raw.prompt_tokens > model.maxRequestTokens - model.maxOutputTokens ||
+      raw.completion_tokens > model.maxOutputTokens) {
+    throw new KernelError(502, 'INVALID_PROVIDER_USAGE', 'تعذر قبول استهلاك المزود المعلن.');
+  }
+  return Object.freeze({ inputTokens: raw.prompt_tokens, outputTokens: raw.completion_tokens, totalTokens: raw.total_tokens });
+}
+
+function servedModel(model, body) {
+  return typeof body?.model === 'string' && body.model === model.providerModel ? body.model : null;
+}
+
+function providerReceipt(model, body) {
+  return Object.freeze({
+    provider: model.provider, protocol: 'CHAT_COMPLETIONS_V1', requestedModel: model.id, servedModel: servedModel(model, body),
+  });
+}
+
 /** @type {ProviderAdapter} */
 const groqAdapter = Object.freeze({
   requireReady: requireGroqReadiness,
@@ -24,21 +49,31 @@ const groqAdapter = Object.freeze({
     if (body?.choices?.length !== 1 || choice?.finish_reason !== 'stop' || choice.message?.role !== 'assistant' ||
         choice.message.tool_calls || choice.message.function_call || typeof choice.message.content !== 'string' ||
         !choice.message.content.trim() || Array.from(choice.message.content).length > 16000) {
-      throw new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج.');
+      throw invalidReply();
     }
-    const usage = body.usage; // The gateway validates numbers and bounds before returning.
-    return { reply: choice.message.content, usage: {
-      inputTokens: usage.prompt_tokens, outputTokens: usage.completion_tokens, totalTokens: usage.total_tokens,
-    } };
+    return { type: 'text', reply: choice.message.content, usage: readUsage(body.usage, model), receipt: providerReceipt(model, body) };
   },
   async completeWithTools(model, messages, signal, tools, toolPolicy, prepared) {
     const body = await groqRequest({ model, messages, signal, tools, toolPolicy, retryRateLimit: false });
-    const usage = { inputTokens: body.usage.prompt_tokens, outputTokens: body.usage.completion_tokens, totalTokens: body.usage.total_tokens };
-    if (body.choices[0].finish_reason === 'tool_calls') return { type: 'tool_calls', calls: parseToolReply(body, prepared.byName), usage };
-    return { type: 'text', reply: body.choices[0].message.content, usage };
+    const choice = body?.choices?.[0];
+    if (body?.choices?.length !== 1 || choice?.message?.role !== 'assistant') throw invalidReply();
+    const usage = readUsage(body.usage, model);
+    const receipt = providerReceipt(model, body);
+    if (choice.finish_reason === 'tool_calls') return { type: 'tool_calls', calls: parseToolReply(body, prepared.byName), usage, receipt };
+    const reply = choice.message.content;
+    if (choice.finish_reason !== 'stop' || choice.message.tool_calls || choice.message.function_call ||
+        typeof reply !== 'string' || !reply.trim() || Array.from(reply).length > 16000) throw invalidReply();
+    return { type: 'text', reply, usage, receipt };
   },
 });
 const adapters = new Map([['groq', groqAdapter]]);
+
+// Data mode is a property of the enrolled model, never of the request body.
+// The local loopback adapter is synthetic-only; any other provider is treated as
+// a live approved model and must carry owner enrollment to become eligible.
+export function providerMode(model) {
+  return model === localModel ? 'SYNTHETIC_LOCAL' : 'LIVE_APPROVED';
+}
 
 export function providerConfiguration(model) {
   if (model === localModel && localEnabled()) {

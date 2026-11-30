@@ -115,8 +115,8 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   const list = async () => (await GET(request('models', 'GET'))).json();
   assert.equal((await list()).available, true);
   const success = await send();
-  assert.equal(success.status, 200);
   const data = await success.json();
+  assert.equal(success.status, 200, JSON.stringify(data));
   assert.match(data.reply, /CHATOUTPUTCANARY.*\[بيانات منقحة\]/);
   assert.match(data.submittedText, /CHATINPUTCANARY.*\[بيانات منقحة\]/);
   assert.deepEqual(Object.keys(providerCalls[0].messages[0]).sort(), ['content', 'role']);
@@ -124,7 +124,9 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   assert.doesNotMatch(JSON.stringify(providerCalls[0]), /dev@example\.invalid|CHATOUTPUTCANARY/);
   for (const [fields, code, status] of [
     [{ systemPrompt: 'SYNTHETIC free-form field' }, 'INVALID_BODY', 400],
-    [{ history: [{ role: 'system', content: 'SYNTHETIC role fixture' }, { role: 'assistant', content: input }] }, 'INVALID_HISTORY', 400],
+    // The API body schema allows only user/assistant history, so an injected
+    // system role is rejected at the boundary before the service sees it.
+    [{ history: [{ role: 'system', content: 'SYNTHETIC role fixture' }, { role: 'assistant', content: input }] }, 'INVALID_BODY', 400],
     [{ message: 'SYNTHETIC password: synthetic-secret-value' }, 'SENSITIVE_CONTENT_BLOCKED', 422],
     [{ message: 'SYNTHETIC ' + 'ع'.repeat(1800) }, 'CONTEXT_LIMIT', 413],
     [{ requestId: data.requestId }, 'REQUEST_ALREADY_SEEN', 409],

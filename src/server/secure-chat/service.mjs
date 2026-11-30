@@ -10,7 +10,7 @@ import { env } from '../kernel/env.mjs';
 import { captureProductEvent, captureServerFailure } from '../observability/index.mjs';
 import { modelApprovalState, tenantModels, listApprovedModels } from './models.mjs';
 import { secureChatAgent } from '../agents/instance.mjs';
-import { providerConfiguration, providerState } from './adapter.mjs';
+import { providerConfiguration, providerMode, providerState } from './adapter.mjs';
 import { INPUT_POLICY, protectText, usagePolicy, usagePolicyStatus } from './policy.mjs';
 import { reserve, settleUnknown, cancel, cancellationRequested, requireChatStorage } from './requests.mjs';
 import { uuid } from '../kernel/http.mjs';
@@ -43,6 +43,47 @@ async function protectModelReply(identity, tenantId, model, reply) {
     const { ready, rules } = await chatPolicyContext(db, identity, tenantId, model);
     if (!ready) throw new KernelError(403, 'CHAT_POLICY_DENIED', 'حجبت سياسة المؤسسة إتاحة رد النموذج.');
     return protectReply(reply, rules);
+  });
+}
+// Completion envelope check. It runs after the guarded agent returns and before
+// any reply is disclosed or metered as a success. A wrong type, empty reply,
+// inconsistent or out-of-bounds usage, or a receipt that names a different
+// model/provider closes the request as an invalid provider reply.
+export function validateCompletion(model, result) {
+  const invalid = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج أو استهلاكه؛ لم يُعرض الرد.');
+  if (!result || typeof result !== 'object' || Array.isArray(result)) throw invalid();
+  if (result.type !== undefined && result.type !== 'text') throw invalid();
+  if (typeof result.reply !== 'string' || !result.reply.trim() || Array.from(result.reply).length > 16000) throw invalid();
+  const usage = result.usage;
+  if (!usage || !['inputTokens', 'outputTokens', 'totalTokens'].every(key => Number.isSafeInteger(usage[key]) && usage[key] >= 0) ||
+      usage.totalTokens !== usage.inputTokens + usage.outputTokens ||
+      usage.totalTokens > model.maxRequestTokens ||
+      usage.inputTokens > model.maxRequestTokens - model.maxOutputTokens ||
+      usage.outputTokens > model.maxOutputTokens) throw invalid();
+  const receipt = result.receipt;
+  if (receipt !== undefined) {
+    if (!receipt || typeof receipt !== 'object' || receipt.requestedModel !== model.id || receipt.provider !== model.provider ||
+        (receipt.totalTokens !== undefined && receipt.totalTokens !== usage.totalTokens) ||
+        (receipt.servedModel !== undefined && receipt.servedModel !== null && receipt.servedModel !== model.providerModel)) throw invalid();
+  }
+  return Object.freeze({ inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens });
+}
+
+// Content-free completion evidence for the caller and reviewers. The reply text,
+// submitted prompt and credential material are never part of it.
+export function completionEvidence(model, requestId, result, usage) {
+  return Object.freeze({
+    mode: providerMode(model),
+    provider: model.provider,
+    requestedModel: model.id,
+    servedModel: typeof result?.receipt?.servedModel === 'string' ? result.receipt.servedModel : null,
+    protocol: typeof result?.receipt?.protocol === 'string' ? result.receipt.protocol : 'CHAT_COMPLETIONS_V1',
+    inputTokens: usage.inputTokens,
+    outputTokens: usage.outputTokens,
+    totalTokens: usage.totalTokens,
+    correlationId: String(requestId),
+    outputValidated: true,
+    streamed: false,
   });
 }
 export function configuredMessageLimit(raw = env('AIGAS_SC_MAX_MESSAGE_CHARS')) {
@@ -111,7 +152,11 @@ export async function listModels(request) {
   }
   // Eligibility is not evidence of an authorized model completion.
   const sendable = policyReady.length > 0;
-  const models = policyReady.map(model => ({ id: model.id, label: model.label, region: model.region, ready: true, state: 'ELIGIBLE' }));
+  // Mode is derived from the enrolled provider, never from client input. Today
+  // the local loopback model is synthetic-only; a live provider requires its own
+  // owner approval before it can appear here at all.
+  const syntheticOnly = policyReady.every(model => providerMode(model) === 'SYNTHETIC_LOCAL');
+  const models = policyReady.map(model => ({ id: model.id, label: model.label, region: model.region, ready: true, state: 'ELIGIBLE', mode: providerMode(model) }));
   const available = sendable;
   const allExpired = states.length > 0 && states.every(item => item.state === 'EXPIRED');
   const providerUnavailable = ready.length === 0 && states.some(item => item.state === 'PROVIDER_UNAVAILABLE');
@@ -145,18 +190,28 @@ export async function listModels(request) {
               : 'لا يوجد نموذج معتمد ومهيأ لهذه المؤسسة؛ لم يُرسل أي محتوى إلى مزود AI.';
   return {
     liveSend: { status: 'NOT_VERIFIED', completionVerified: false },
+    mode: available ? (syntheticOnly ? 'SYNTHETIC_LOCAL' : 'LIVE_APPROVED') : null,
+    streaming: { enabled: false, reason: 'NO_RESPONSE_BEFORE_OUTPUT_CHECK' },
     models, available, dependencyStatus, availabilityCode, tenant: { id: tenant.tenant_id, name: tenant.name },
     conversationMode: 'EPHEMERAL_TAB_ONLY',
     retention: { enabled: false, contentStored: false, message: 'تحتفظ هذه الصفحة بالمسودة مؤقتًا. يحفظ تطبيق BRIGHTAI بيانات الطلب الوصفية ويُخضع معالجة المزود لشروط الاعتماد الخاصة به.' },
     // Explicit capability surface for the client and reviewers. All false values
     // are enforced by the absence of routes and by the request-body whitelist.
-    capabilities: { sharing: false, export: false, fileUpload: false, rag: false, savedTranscripts: false, adminContentAccess: false, memory: false, memoryExport: false },
+    capabilities: { sharing: false, export: false, fileUpload: false, rag: false, savedTranscripts: false, adminContentAccess: false, memory: false, memoryExport: false, streaming: false },
     // Secure Chat is ephemeral. Persistent agent memory is a separate, consent-
     // gated server capability; this surface must never imply it exists.
     memory: { status: 'NOT_CONFIGURED', store: false, export: false, shortTerm: 'EPHEMERAL_TAB_ONLY',
       message: 'لا توجد ذاكرة دائمة للمحادثة؛ المسودة مؤقتة في التبويب ولا تُخزن.' },
     contentVisibility: 'PARTICIPANT_ONLY',
-    policy: { version: INPUT_POLICY.version, syntheticOnly: true, firewallLicenceRequired: false, message: 'نصوص اصطناعية فقط. حماية خروج أساسية محدودة تعمل دون رخصة Firewall وتحجب الأسرار وتنقح بعض بيانات الاتصال والهوية؛ لا تضمن كشف جميع البيانات الحساسة.' },
+    policy: {
+      version: INPUT_POLICY.version,
+      syntheticOnly,
+      liveApproved: !syntheticOnly,
+      firewallLicenceRequired: false,
+      message: syntheticOnly
+        ? 'نصوص اصطناعية فقط. حماية خروج أساسية محدودة تعمل دون رخصة Firewall وتحجب الأسرار وتنقح بعض بيانات الاتصال والهوية؛ لا تضمن كشف جميع البيانات الحساسة.'
+        : 'وضع مباشر معتمد مع نص اصطناعي مؤكّد فقط. الحماية الأساسية تعمل قبل الخروج وبعد الرد؛ إرسال بيانات عملاء حقيقية ممنوع.',
+    },
     usage: { cost: 'غير متاح', tokens: null, quotaStatus: quota.code ?? 'APPROVED', limits: quota.policy, configuredMessageCharacters: configuredMessageLimit() },
     message: available ? 'النماذج المعتمدة والمهيأة متاحة للنصوص الاصطناعية فقط؛ كل إرسال يخضع لفحص الخادم.' : unavailableMessage,
     contract_version: HTTP_CONTRACT_VERSION,
@@ -272,7 +327,8 @@ export async function sendMessage(request, body) {
         });
       },
     });
-    usage=result.usage;
+    // The provider envelope is checked before the reply is gated or metered.
+    usage=validateCompletion(model,result);
     controller.signal.throwIfAborted();
     let output;
     try { output = await protectModelReply(identity, tenant.tenant_id, model, result.reply); }
@@ -286,11 +342,19 @@ export async function sendMessage(request, body) {
       throw new KernelError(403, 'CHAT_POLICY_DENIED', 'تعذر تأكيد صلاحية إتاحة رد النموذج.');
     }
     // No streaming: the entire reply is checked before any content is disclosed.
+    const completion = completionEvidence(model, requestId, result, usage);
     const state = await settleUnknown(identity,tenant.tenant_id,requestId,'SUCCEEDED',usage);
     settled=true;
     if (state === 'CANCELLED' || controller.signal.aborted) throw new KernelError(409,'REQUEST_CANCELLED','أُوقفت إتاحة الرد؛ قد يكون المزود استهلك الطلب بالفعل.');
     const receipt = contextReceipt(contextScope, nextContext(validatedInput.slice(0, -1), outbound.at(-1).content, output.text));
-    return { requestId, contextReceipt: receipt, ...(result.agentRun ? { agentRun: result.agentRun } : {}), reply:output.text, submittedText:outbound.at(-1).content, modelId:model.id, usage, redacted:output.redacted || outbound.some((item,index) => item.content !== validatedInput[index].content), saved:false, contentStored:false, message:'وصل رد مفحوص أوليًا. يحتفظ التطبيق ببيانات الطلب الوصفية.' };
+    return {
+      requestId, contextReceipt: receipt, completion, streaming: { streamed: false },
+      ...(result.agentRun ? { agentRun: result.agentRun } : {}),
+      ...(result.executionReceipt ? { execution: result.executionReceipt } : {}),
+      reply:output.text, submittedText:outbound.at(-1).content, modelId:model.id, usage,
+      redacted:output.redacted || outbound.some((item,index) => item.content !== validatedInput[index].content),
+      saved:false, contentStored:false, message:'وصل رد مفحوص أوليًا. يحتفظ التطبيق ببيانات الطلب الوصفية.',
+    };
   } catch (error) {
     if (!settled) {
       // Unknown usage remains conservatively reserved. Never claim zero cost

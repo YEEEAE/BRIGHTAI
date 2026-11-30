@@ -193,8 +193,10 @@ async function load(requested?: string) {
 }
 
 function applyModelAvailability(data: {
-  models: Array<{ id: string; label?: string; region?: string; ready: boolean; state?: string }>;
+  models: Array<{ id: string; label?: string; region?: string; ready: boolean; state?: string; mode?: string }>;
   available: boolean;
+  mode?: string | null;
+  streaming?: { enabled?: boolean; reason?: string };
   availabilityCode?: string | null;
   dependencyStatus?: string;
   message: string;
@@ -355,6 +357,21 @@ composer.addEventListener('submit', event => {
       if (submittedEpoch !== epoch) return;
       if (typeof data.reply !== 'string' || typeof data.submittedText !== 'string') throw new Error('تعذر تأكيد رد مكتمل من المزود.');
       if (data.saved === true || data.contentStored === true) throw new Error('تعذر تأكيد عدم حفظ متن المحادثة في التطبيق؛ لم يُعرض الرد.');
+      // The server returns content-free completion evidence only after its output
+      // gate passed. Displaying a reply without that evidence is refused here too.
+      const completion = data.completion as {
+        mode?: string; provider?: string; requestedModel?: string; servedModel?: string | null;
+        inputTokens?: number; outputTokens?: number; totalTokens?: number;
+        correlationId?: string; outputValidated?: boolean; streamed?: boolean;
+      } | undefined;
+      const execution = data.execution as {
+        runId?: string | null; tool?: string | null; toolReference?: string | null; mode?: string; contract?: string;
+      } | undefined;
+      if (!completion || completion.outputValidated !== true || completion.streamed !== false ||
+          completion.correlationId !== requestId || typeof completion.totalTokens !== 'number' ||
+          (data.usage && data.usage.totalTokens !== completion.totalTokens)) {
+        throw new Error('تعذر تأكيد أن الرد مرّ بفحص المخرجات وربط الارتباط؛ لم يُعرض الرد.');
+      }
       const userMessage = document.createElement('li');
       userMessage.dataset.role = 'user';
       userMessage.textContent = data.submittedText;
@@ -367,16 +384,18 @@ composer.addEventListener('submit', event => {
       else history.push({ role:'user', content:data.submittedText }, { role:'assistant', content:data.reply });
       // Bounded ephemeral context; only complete turns, no silent partial reply.
       while (history.length > 12 || (history.length > 2 && history.reduce((sum,item) => sum + Array.from(item.content).length,0) > 18000)) history.splice(0,2);
-      usageLabel.textContent = data.usage ? `آخر طلب — إدخال: ${data.usage.inputTokens}، إخراج: ${data.usage.outputTokens}، الإجمالي: ${data.usage.totalTokens} رمز. التكلفة: غير متاح.` : 'الرموز الفعلية: غير متاح. التكلفة: غير متاح.';
+      usageLabel.textContent = `آخر طلب — النموذج: ${completion.requestedModel || data.modelId}، إدخال: ${completion.inputTokens}، إخراج: ${completion.outputTokens}، الإجمالي: ${completion.totalTokens} رمز. الوضع: ${completion.mode || 'SYNTHETIC_LOCAL'}، الارتباط: ${completion.correlationId}. التكلفة: غير متاح.`;
       root.querySelector<HTMLElement>('[data-empty]')!.hidden = true;
       message.value = '';
       updateCount();
       status.textContent = data.redacted ? 'وصل رد من النموذج بعد تنقيح المدخلات أو المخرجات وفق سياسة الحماية. السياق المؤقت يقتصر على أحدث الأدوار ضمن الحد التقني.' : 'وصل رد من النموذج. يُرسل أحدث سياق مؤقت ضمن الحد التقني؛ لا يُحفظ المتن في التطبيق.';
-      if (data.agentRun?.status === 'COMPLETED') {
+      if (execution?.contract === 'VALIDATED' || data.agentRun?.status === 'COMPLETED') {
         const trace = document.createElement('small');
-        trace.textContent = data.agentRun.tool
-          ? `اكتمل التشغيل ${data.agentRun.id} · ${data.agentRun.tool} · ${data.agentRun.reference}`
-          : `اكتمل التشغيل ${data.agentRun.id}`;
+        trace.textContent = execution?.tool
+          ? `إيصال تنفيذ ${execution.runId || ''} · ${execution.tool} · ${execution.toolReference || ''} · تحقق المخرجات`
+          : data.agentRun?.tool
+            ? `اكتمل التشغيل ${data.agentRun.id} · ${data.agentRun.tool} · ${data.agentRun.reference}`
+            : `اكتمل التشغيل ${data.agentRun?.id || ''} · تحقق المخرجات`;
         item.append(document.createElement('br'), trace);
       }
       setComposerState('READY');

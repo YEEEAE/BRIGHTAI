@@ -19,7 +19,16 @@ try {
     if (url.pathname === '/auth/api/token/') return route.fulfill({ json: { token: 'synthetic-browser-token' } });
     if (url.pathname === '/app/api/kernel/') return route.fulfill({ json: { tenant, memberships: [tenant], products: [{ slug: 'secure-chat', enabled: true }] } });
     if (url.pathname === '/app/api/secure-chat/models/') return route.fulfill({ json: { available: true, models: [{ id: 'fixture', ready: true }], message: 'Synthetic available' } });
-    if (url.pathname === '/app/api/secure-chat/messages/') return route.fulfill({ json: { reply: 'BROWSEROUTCANARY <b>literal</b>', submittedText: 'BROWSERINCANARY', usage: null } });
+    if (url.pathname === '/app/api/secure-chat/messages/') {
+      const payload = JSON.parse(route.request().postData() || '{}');
+      return route.fulfill({ json: {
+        reply: 'BROWSEROUTCANARY <b>literal</b>', submittedText: 'BROWSERINCANARY',
+        modelId: payload.modelId || 'fixture', usage: { inputTokens: 8, outputTokens: 2, totalTokens: 10 },
+        completion: { mode: 'SYNTHETIC_LOCAL', provider: 'ollama', requestedModel: payload.modelId || 'fixture',
+          servedModel: null, inputTokens: 8, outputTokens: 2, totalTokens: 10,
+          correlationId: payload.requestId, outputValidated: true, streamed: false },
+      } });
+    }
     return route.continue();
   });
   const response = await page.goto(base + '/app/secure-chat/');

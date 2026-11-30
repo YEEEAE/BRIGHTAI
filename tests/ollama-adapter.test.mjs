@@ -49,9 +49,12 @@ test('local Ollama fails closed and releases its concurrency slot', async t => {
     choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: 'ok', reasoning: 'private' } }],
     usage: { prompt_tokens: 8, completion_tokens: 2, total_tokens: 10 },
   }));
-  assert.deepEqual(await complete(localModel, messages, signal), {
-    type: 'text', reply: 'ok', usage: { inputTokens: 8, outputTokens: 2, totalTokens: 10 },
-  });
+  const completed = await complete(localModel, messages, signal);
+  assert.equal(completed.type, 'text');
+  assert.equal(completed.reply, 'ok');
+  assert.deepEqual(completed.usage, { inputTokens: 8, outputTokens: 2, totalTokens: 10 });
+  assert.equal(completed.receipt.provider, 'ollama');
+  assert.equal(completed.receipt.requestedModel, localModel.id);
 
   process.env.OLLAMA_MAX_OUTPUT_TOKENS = 'invalid';
   assert.equal(providerState(localModel), 'PROVIDER_NOT_CONFIGURED');

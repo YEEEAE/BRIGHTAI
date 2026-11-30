@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
-import { complete, completeWithTools } from '../secure-chat/adapter.mjs';
+import { complete, completeWithTools, providerMode } from '../secure-chat/adapter.mjs';
 import { enrolledTools } from '../secure-chat/models.mjs';
 import { manifestFor, referenceTenant, toolFor } from './contracts.mjs';
 
@@ -22,11 +22,25 @@ export const secureChatTools = Object.freeze({
 export function createSecureChatAgent({ runtime, request = completeWithTools, textRequest = complete }) {
   return async function run({ identity, tenantId, requestId, model, messages, signal, recheck, gateOutput, onProviderAttempt = () => {} }) {
     signal.throwIfAborted();
+    // The agent can attest only the provider/contract envelope it accepted. The
+    // Firewall output gate runs later in the service, which issues the separate
+    // outputValidated completion evidence.
+    const executionReceipt = fields => Object.freeze({
+      agent: agentKey, correlationId: String(requestId), mode: providerMode(model), contract: 'VALIDATED', ...fields,
+    });
     // A reviewed tool capability must be enrolled explicitly. Standalone text
     // remains on its existing policy and quota path.
     if (!enrolledTools(model).includes(toolName)) {
       onProviderAttempt();
-      return textRequest(model, messages, signal);
+      const result = await textRequest(model, messages, signal);
+      signal.throwIfAborted();
+      // Text-only runs accept exactly one envelope shape. A missing or malformed
+      // reply never becomes an execution receipt.
+      if (!result || typeof result !== 'object' || Array.isArray(result) || typeof result.reply !== 'string' ||
+          !result.reply.trim() || (result.type !== undefined && result.type !== 'text')) {
+        throw new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج.');
+      }
+      return { ...result, executionReceipt: executionReceipt({ runId: null, tool: null, toolReference: null }) };
     }
 
     const definition = toolFor(toolName);
@@ -63,6 +77,9 @@ export function createSecureChatAgent({ runtime, request = completeWithTools, te
           (Array.isArray(value) && value.length === 1 && value[0].name === toolName)),
       });
       signal.throwIfAborted();
+      if (!result || typeof result !== 'object' || Array.isArray(result) || !['text', 'tool_calls'].includes(result.type)) {
+        throw new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج.');
+      }
       if (!await recheck()) throw new KernelError(403, 'CHAT_POLICY_DENIED', 'تغيرت صلاحية التشغيل.');
       if (result.type === 'text') {
         await gateOutput(result.reply);
@@ -70,7 +87,9 @@ export function createSecureChatAgent({ runtime, request = completeWithTools, te
         const final = await step('RESULT', 'result');
         paused = final.status === 'PAUSED';
         if (final.status !== 'COMPLETED') throw new KernelError(409, 'CHAT_RUN_INCOMPLETE', 'لم يكتمل التشغيل.');
-        return { reply: result.reply, usage: result.usage, agentRun: { id: run.run_id, status: final.status } };
+        return { type: 'text', reply: result.reply, usage: result.usage,
+          executionReceipt: executionReceipt({ runId: run.run_id, tool: null, toolReference: null }),
+          agentRun: { id: run.run_id, status: final.status } };
       }
       const call = result.calls?.[0];
       if (result.type !== 'tool_calls' || result.calls.length !== 1 || call?.name !== toolName ||
@@ -92,7 +111,9 @@ export function createSecureChatAgent({ runtime, request = completeWithTools, te
       const final = await step('RESULT', 'result');
       paused = final.status === 'PAUSED';
       if (final.status !== 'COMPLETED') throw new KernelError(409, 'CHAT_RUN_INCOMPLETE', 'لم يكتمل التشغيل.');
-      return { reply: 'اكتمل فحص سياسة Kernel.', usage: result.usage,
+      return { type: 'text', reply: 'اكتمل فحص سياسة Kernel.', usage: result.usage,
+        executionReceipt: executionReceipt({ runId: run.run_id, tool: toolName, toolStatus: checked.tool.status,
+          toolReference: checked.tool.result_ref }),
         agentRun: { id: run.run_id, status: final.status, tool: toolName, reference: checked.tool.result_ref } };
     } catch (error) {
       if (paused) {
