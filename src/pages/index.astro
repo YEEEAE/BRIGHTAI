@@ -3,6 +3,7 @@ import '../styles/theme.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { publicLaunchDescription } from '../server/product-readiness.mjs';
 import Constellation from '../components/Constellation.astro';
 export const prerender = true;
 const pillarPaths = ['safety', 'transparency', 'privacy'];
@@ -19,7 +20,7 @@ const sectors = [
   { slug: 'enterprise', title: 'الشركات', label: 'ENTERPRISE', description: 'مساحة لفريقك يبتكر فيها بثقة.' },
 ];
 ---
-<BaseLayout title="BRIGHTAI | منتجات وأدلة حوكمة وأمان الذكاء الاصطناعي" description="أدلة عربية لحوكمة الذكاء الاصطناعي في السعودية: سياسة الموظفين، تقييم المخاطر وحماية البيانات. تعرّف على تصور منتجات AIGAS وحدود إتاحتها التشغيلية.">
+<BaseLayout title="BRIGHTAI | منتجات وأدلة حوكمة وأمان الذكاء الاصطناعي" description={`أدلة عربية لحوكمة الذكاء الاصطناعي في السعودية. ${publicLaunchDescription()}`}>
   <Header />
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -28,8 +29,8 @@ const sectors = [
 
         <h1 id="hero-title">ذكاء اصطناعي<br />تثق به<span class="ellipsis">...</span><br /><span class="hero-last">وتحاسبه</span></h1>
         <p class="eyebrow hero-tagline">AIGAS / حوكمة وأمان الذكاء الاصطناعي</p>
-        <p class="hero-description">AIGAS تصور لحوكمة وأمان الذكاء الاصطناعي، يضم Kernel كمكوّن مشترك وخمسة منتجات مستقلة وظيفياً وتجاريًا وفق الـBlueprint. الإتاحة التشغيلية للمنتجات غير متحققة حالياً.</p>
-        <div class="actions"><a class="button" href="/products/">استكشف المنتجات <span aria-hidden="true">↖</span></a><a class="ghost" href="https://brightai.live/demo/governance/">جرب المنتجات بمختبر الحوكمة الشامل <span aria-hidden="true">←</span></a></div>
+        <p class="hero-description">{publicLaunchDescription()}</p>
+        <div class="actions"><a class="button" href="/products/">استكشف المنتجات <span aria-hidden="true">↖</span></a><a class="ghost" href="/demo/governance/">جرّب مختبر الحوكمة <span aria-hidden="true">←</span></a></div>
       </div>
       <div class="hero-art"><Constellation /></div>
 

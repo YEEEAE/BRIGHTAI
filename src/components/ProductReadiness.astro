@@ -1,0 +1,17 @@
+---
+import { productReadiness, readinessFaq, scopeInquiry } from '../server/product-readiness.mjs';
+
+const { slug, faq = false } = Astro.props;
+const rows = productReadiness(slug);
+const question = readinessFaq(rows);
+const inquiry = scopeInquiry(slug);
+---
+<div data-product-readiness={slug}>
+  <ul aria-label="حالة الإتاحة">
+    {rows.map(row => <li data-launch-stage={row.stage} data-verified={String(row.current)}>
+      <strong>{row.label}</strong> — {row.text}
+    </li>)}
+  </ul>
+  {faq && <details><summary>{question.question}</summary><p>{question.answer}</p></details>}
+  <a class="ghost" href={inquiry.href}>{inquiry.label}</a>
+</div>

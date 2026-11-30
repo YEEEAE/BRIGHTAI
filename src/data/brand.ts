@@ -2,7 +2,7 @@
 export const brand = {
   logo: '/images/brightai-logo.png',
   displayLogo: '/images/brightai-logo.webp',
-  alt: 'BRIGHTAI — AI Governance and Safety (AIGAS)',
+  alt: 'BRIGHTAI',
   width: 1536,
   height: 1024,
   displayWidth: 768,
