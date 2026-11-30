@@ -2,6 +2,7 @@ import { requireExploration, selfServiceAccessState } from './exploration.mjs';
 import { KernelError, requireRole, products, isUuid } from './core.mjs';
 import { setActorScope, setTenantScope, requireRlsPosture } from './db.mjs';
 import { trialProductAccess } from './trial.mjs';
+import { entitlementAccess, productEntitlements } from './entitlements.mjs';
 
 // Administrative access is not a commercial licence. The grant table currently
 // stores only ADMIN_NON_BILLED decisions; commercial sources are separate and
@@ -64,7 +65,9 @@ export function productGrantState(grant) {
 // product guard. Sources stay separate: an administrative grant is never a trial,
 // a licence, or a renewal, and an expired source is reported as expired instead of
 // being folded into another source. Absence of any active source is never access.
-export function resolveProductAccess({ storedStatus, grant, trial }) {
+// The licence source is an independent per-product entitlement; Kernel is not a
+// product and never appears as a licence row.
+export function resolveProductAccess({ storedStatus, grant, trial, entitlement = null }) {
   const administrativeActive = grant?.grantState === 'ACTIVE' && grant.approvalReferencePresent !== false;
   const administrative = {
     kind: ADMINISTRATIVE_GRANT_KIND,
@@ -82,35 +85,35 @@ export function resolveProductAccess({ storedStatus, grant, trial }) {
     grantsProduct: trial?.grantsProduct === true,
     reason: trial?.reason ?? null,
   };
-  const license = {
-    kind: 'LICENSE',
-    state: 'NOT_CONFIGURED',
-    grantsProduct: false,
-    reason: 'NO_APPROVED_LICENSE_ISSUER',
-  };
+  const license = entitlementAccess(entitlement);
   const expired = {
     administrative: administrative.state === 'EXPIRED',
     trial: trialAccess.state === 'EXPIRED',
-    license: false,
+    license: license.state === 'EXPIRED',
   };
   const storedState = !storedStatus || storedStatus === 'FOUNDATION' ? 'NOT_CONFIGURED' : storedStatus;
   const productEnabled = storedState === 'ENABLED';
-  const grantsProduct = administrative.grantsProduct || trialAccess.grantsProduct;
+  const grantsProduct = administrative.grantsProduct || trialAccess.grantsProduct || license.grantsProduct;
   const state = storedState !== 'ENABLED'
     ? storedState
     : grantsProduct ? 'ENABLED'
-      : administrative.state === 'REVOKED' ? 'REVOKED'
-        : expired.administrative || expired.trial ? 'EXPIRED'
+      : administrative.state === 'REVOKED' || license.state === 'REVOKED' ? 'REVOKED'
+        : expired.administrative || expired.trial || expired.license ? 'EXPIRED'
           : 'DISABLED';
   const source = administrative.grantsProduct ? ADMINISTRATIVE_GRANT_KIND
     : trialAccess.grantsProduct ? COMMERCIAL_ACCESS_KINDS.TRIAL
-      : null;
+      : license.grantsProduct ? (license.entitlementKind ?? 'LICENSE')
+        : null;
   const reason = grantsProduct ? 'GRANTS_PRODUCT'
     : administrative.state === 'REVOKED' ? 'ADMIN_GRANT_REVOKED'
-      : expired.administrative ? 'ADMIN_GRANT_EXPIRED'
-        : expired.trial ? 'TRIAL_WINDOW_ENDED'
-          : administrative.state === 'PENDING' || trialAccess.state === 'PENDING' || trialAccess.state === 'APPROVED' ? 'ACCESS_NOT_ACTIVE'
-            : 'NO_ACTIVE_ACCESS_SOURCE';
+      : license.state === 'REVOKED' ? 'LICENSE_REVOKED'
+        : expired.administrative ? 'ADMIN_GRANT_EXPIRED'
+          : expired.trial ? 'TRIAL_WINDOW_ENDED'
+            : expired.license ? 'LICENSE_EXPIRED'
+              : license.state === 'SUSPENDED' ? 'LICENSE_SUSPENDED'
+                : license.state === 'PENDING' ? 'LICENSE_NOT_STARTED'
+                  : administrative.state === 'PENDING' || trialAccess.state === 'PENDING' || trialAccess.state === 'APPROVED' ? 'ACCESS_NOT_ACTIVE'
+                    : 'NO_ACTIVE_ACCESS_SOURCE';
   return {
     state, storedState, productEnabled, grantsProduct, source, reason, expired,
     administrative, trial: trialAccess, license,
@@ -179,6 +182,7 @@ export async function requireProductAccess(db, identity, tenantId, slug, operati
   let access;
   let trial;
   let grant = null;
+  let entitlement = null;
   try {
     const setup = (await db.query("SELECT to_regclass('public.aigas_product_access') IS NOT NULL AND to_regclass('public.aigas_product_grants') IS NOT NULL AS ready")).rows[0];
     if (!setup?.ready) throw new KernelError(503, 'KERNEL_ADMIN_SETUP_REQUIRED', `إتاحة ${product.name} غير مهيأة لهذه المؤسسة؛ راجع إعدادات Kernel المعتمدة.`, 'not configured');
@@ -186,6 +190,7 @@ export async function requireProductAccess(db, identity, tenantId, slug, operati
     if (access) {
       grant = (await productGrants(db, tenantId, slug))[0] ?? null;
       trial = await trialProductAccess(db, tenantId, slug);
+      entitlement = (await productEntitlements(db, tenantId, slug))[0] ?? null;
     }
   } catch (error) {
     if (error instanceof KernelError) throw error;
@@ -197,16 +202,16 @@ export async function requireProductAccess(db, identity, tenantId, slug, operati
   if (!access) throw new KernelError(403, 'PRODUCT_NOT_ENABLED', `لم تُعتمد إتاحة ${product.name} لهذه المؤسسة.`, 'not configured');
   // The dashboard read model and this guard share one decision, so a product the
   // UI reports as available is exactly the product the server permits.
-  const decision = resolveProductAccess({ storedStatus: access.status, grant, trial });
+  const decision = resolveProductAccess({ storedStatus: access.status, grant, trial, entitlement });
   if (decision.grantsProduct && decision.productEnabled) return member;
   if (await requireExploration(db, tenantId, slug, operation)) return member;
-  if (decision.reason === 'ADMIN_GRANT_EXPIRED' || decision.reason === 'TRIAL_WINDOW_ENDED' || access.status === 'EXPIRED') {
+  if (decision.reason === 'ADMIN_GRANT_EXPIRED' || decision.reason === 'TRIAL_WINDOW_ENDED' || decision.reason === 'LICENSE_EXPIRED' || access.status === 'EXPIRED') {
     throw new KernelError(403, 'PRODUCT_NOT_ENABLED', `انتهت صلاحية إتاحة ${product.name}؛ راجع مالك المؤسسة.`, 'expired');
   }
-  if (decision.reason === 'ADMIN_GRANT_REVOKED') {
+  if (decision.reason === 'ADMIN_GRANT_REVOKED' || decision.reason === 'LICENSE_REVOKED' || decision.reason === 'LICENSE_SUSPENDED') {
     throw new KernelError(403, 'PRODUCT_NOT_ENABLED', `إتاحة ${product.name} غير متاحة لهذه المؤسسة؛ راجع مالكها.`, 'access denied');
   }
-  if (decision.reason === 'ACCESS_NOT_ACTIVE') {
+  if (decision.reason === 'ACCESS_NOT_ACTIVE' || decision.reason === 'LICENSE_NOT_STARTED') {
     throw new KernelError(403, 'PRODUCT_NOT_ENABLED', 'لا يوجد قرار إتاحة ساري بعد؛ طلب التجربة أو الموافقة لا يفعّل المنتج.', 'access denied');
   }
   const status = decision.administrative.state === 'NOT_CONFIGURED' && decision.trial.state === 'NOT_CONFIGURED' ? 'not configured' : 'access denied';

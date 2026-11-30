@@ -3,22 +3,77 @@ import ContentExtension from '../components/ContentExtension.astro';
 import ReleaseLegend from '../components/ReleaseLegend.astro';
 import ScopeComposer from '../components/ScopeComposer.astro';
 import PageShell from '../components/PageShell.astro';
+import { COMMERCIAL_OFFER, commercialOfferFor, offerIsApproved } from '../data/commercial-offer.mjs';
+import { productNavigation } from '../shared/product-navigation.mjs';
 export const prerender = true;
+const approved = offerIsApproved();
+const offers = productNavigation.map(product => ({ ...product, offer: commercialOfferFor(product.slug) }));
+const terms = COMMERCIAL_OFFER.terms;
 ---
-<PageShell title="الأسعار وطلب عرض سعر | BRIGHTAI" description="لا يوجد سعر نهائي معتمد لمنتجات BRIGHTAI. جهّز استفساراً لطلب معلومات أو عرض سعر دون التزام." crumbs={[{ name: 'الأسعار' }]}>
-  <p class="eyebrow">الأسعار والتجربة</p><h1>ما الذي تحتاجه للحصول على عرض سعر؟</h1>
-  <p class="lead">تختلف تكلفة الحل المقترح باختلاف المنتجات المختارة ونطاق الاستخدام والمتطلبات التشغيلية. لا ننشر أرقاماً قبل اعتماد نموذج التسعير وشروط الخدمة.</p>
+<PageShell title="الأسعار وطلب عرض سعر | BRIGHTAI" description="لا يوجد سعر أو SLA معتمد للعرض التجاري لمنتجات BRIGHTAI. راجع حالة كل منتج واطلب مراجعة النطاق." crumbs={[{ name: 'الأسعار' }]}>
+  <p class="eyebrow">الأسعار والتجربة</p>
+  <h1>ما الذي تحتاجه للحصول على عرض سعر؟</h1>
+  <p class="lead">تختلف تكلفة الحل المقترح باختلاف المنتجات المختارة ونطاق الاستخدام والمتطلبات التشغيلية. لا نعرض رقمًا أو <bdi dir="ltr">SLA</bdi> قبل قرار مالك معتمد.</p>
+
+  <section class="block" aria-labelledby="offer-state">
+    <h2 id="offer-state">{approved ? 'العرض التجاري المعتمد' : 'حالة العرض التجاري: غير معتمد'}</h2>
+    {approved ? (
+      <p>تعرض هذه الصفحة الأسعار والشروط من سجل قرارات المالك المعتمد فقط. أي بند غير معتمد لا يظهر كالتزام.</p>
+    ) : (
+      <div class="offer-state" role="status">
+        <p><strong>لا يوجد عرض تجاري معتمد.</strong> لم يصدر قرار مالك بسعر أو نموذج ترخيص أو <bdi dir="ltr">SLA</bdi> أو شروط خدمة قابلة للنشر. لا تعرض هذه الصفحة أرقامًا ولا تعِد بموعد أو مستوى خدمة.</p>
+        <p>الاستفسار لا ينشئ التزامًا ولا يحجز موعدًا ولا يفعّل منتجًا أو تجربة. أي سعر أو ترخيص أو <bdi dir="ltr">SLA</bdi> يلزمه قرار مالك مكتوب ثم عرض مكتوب.</p>
+      </div>
+    )}
+    <div class="extension-scroll">
+      <table>
+        <caption>حالة العرض لكل منتج مستقل</caption>
+        <thead><tr><th>المنتج</th><th>حالة العرض</th><th>نموذج الترخيص</th><th>السعر</th></tr></thead>
+        <tbody>
+          {offers.map(({ slug, name, offer }) => (
+            <tr>
+              <td><a href={`/products/${slug}/`}>{name}</a></td>
+              <td>{offer.allowed ? 'معتمد' : 'غير معتمد'}</td>
+              <td>{offer.allowed ? offer.model : 'اشتراك سنوي أو دائم — غير معتمد للعرض'}</td>
+              <td>{offer.allowed ? `${offer.price} ${offer.currency} / ${offer.billingPeriod}` : 'لا يُعرض رقم قبل قرار المالك'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">المنتجات الخمسة مستقلة. <bdi dir="ltr">AIGAS Kernel</bdi> أساس مشترك مشمول، وليس منتجًا مرخّصًا منفصلًا ولا يحمل رسمًا مستقلًا. شراء منتج لا يفرض شراء منتج آخر.</p>
+  </section>
+
   <div class="actions"><a class="button" href="/contact/#contact">جهّز طلب عرض سعر</a><a class="ghost" href="#pricing-access">قارن مراحل الوصول</a></div>
-  <section class="block quote-grid"><div><p class="eyebrow">نطاق واضح قبل أي رقم</p><h2>ما الذي يشكّل<br/>عرض السعر؟</h2><ol class="list"><li>المنتج أو المنتجات المستقلة التي تحتاجها.</li><li>نطاق الاستخدام ووحدة القياس والحصص.</li><li>بيئة النشر والتكامل والدعم ومعالجة البيانات.</li></ol><p class="note">المنتجات الخمسة مستقلة، و<bdi dir="ltr">Kernel</bdi> مشمول بلا رسم ترخيص منفصل. المستهدف: <bdi dir="ltr">SaaS</bdi> باشتراك و<bdi dir="ltr">On-Premise</bdi> بترخيص، و<bdi dir="ltr">Air-Gapped</bdi> بمتطلبات تشغيل معزول؛ ليست إعلان جاهزية. لا توجد أسعار أو حصص أو <bdi dir="ltr">SLA</bdi> نهائية معتمدة.</p></div><aside class="quote-scope" aria-label="تجهيز استفسار السعر"><h2>جهّز استفسارك</h2><ul><li>القطاع والغرض من الاستخدام</li><li>المنتجات التي تود معرفة تفاصيلها</li><li>متطلبات البيئة والمراجعة</li></ul><p>اكتب وصفاً عاماً دون بيانات حساسة. تجهّز مسودة محلية ثم تنسخها إلى البريد أو واتساب؛ الموقع لا يحفظ طلبًا ولا يرسله أو يؤكد استلامه.</p></aside></section>
+
+  <section class="block quote-grid">
+    <div>
+      <p class="eyebrow">نطاق واضح قبل أي رقم</p>
+      <h2>ما الذي يشكّل<br/>عرض السعر؟</h2>
+      <ol class="list"><li>المنتج أو المنتجات المستقلة التي تحتاجها.</li><li>نطاق الاستخدام ووحدة القياس والحصص.</li><li>بيئة النشر والتكامل والدعم ومعالجة البيانات.</li></ol>
+      <p class="note">المستهدف: <bdi dir="ltr">SaaS</bdi> باشتراك و<bdi dir="ltr">On-Premise</bdi> بترخيص، و<bdi dir="ltr">Air-Gapped</bdi> بمتطلبات تشغيل معزول؛ ليست إعلان جاهزية. لا توجد أسعار أو حصص أو <bdi dir="ltr">SLA</bdi> نهائية معتمدة.</p>
+    </div>
+    <aside class="quote-scope" aria-label="حالة الشروط وتجهيز الاستفسار">
+      <h2>الشروط و<bdi dir="ltr">SLA</bdi></h2>
+      <p>حالة الشروط: <strong>{terms.state === 'APPROVED' ? 'معتمدة' : 'غير معتمدة'}</strong>. لا تُعرض <bdi dir="ltr">SLA</bdi> أو مدة دعم أو سياسة احتفاظ كالتزام قبل اعتمادها.</p>
+      <ul><li>القطاع والغرض من الاستخدام</li><li>المنتجات التي تود معرفة تفاصيلها</li><li>متطلبات البيئة والمراجعة</li></ul>
+      <p>اكتب وصفًا عامًا دون بيانات حساسة. تجهّز مسودة محلية ثم ترسلها إلى القناة المعتمدة؛ لا تُخترع أسعار ولا يُنشأ تحصيل تلقائي.</p>
+    </aside>
+  </section>
+
   <div id="pricing-access" tabindex="-1"><ReleaseLegend /></div>
-
   <ScopeComposer />
-    <ContentExtension>
-
-<section><h2>التجربة والـPilot والعقد: ما الفرق؟</h2><div class="extension-columns"><div><h3>تجربة 48 ساعة</h3><p>متطلب لتجربة قصيرة ضمن أهلية وحصة ونطاق معتمد. البيانات اصطناعية؛ الواقعية ممنوعة بلا موافقة مكتوبة وبيئة معتمدة. منع التدريب ببيانات العملاء (<bdi dir="ltr">No-Training</bdi>) لا يمكن تجاوزه بموافقة تشغيلية.</p></div><div><h3>Pilot مؤسسي</h3><p>تشغيل محدود متفق عليه مع أهداف ومراجعة ونتائج موثقة. مدته ونطاقه يحددهما الاتفاق، ولا يفترض أنه التجربة نفسها.</p></div><div><h3>عقد وترخيص</h3><p>يحدد المنتج والوظائف والنشر والمسؤوليات والسعر والدعم ومعالجة البيانات. مجرد الاستفسار لا ينشئ التزاماً تجارياً.</p></div></div></section>
-<section><h2>افصل رسوم المنتج عن كلفة المورد</h2><p>اطلب عرضاً يوضح رسوم BRIGHT AI، والتكامل والتنفيذ والدعم، وتكاليف النماذج أو API الخارجية عند وجودها. يجب بيان الحصص والزيادة وسقف الإنفاق وشروط الموافقة قبل التعاقد؛ لا نفترض قيماً أو نسباً معتمدة.</p><p><a href="/contact/">استفسر عن أهلية التجربة المخططة</a> دون إرسال بيانات فعلية أو أسرار.</p></section>
-    </ContentExtension>
-<section><h2>مسارات الوصول</h2><p><a href="/request-access/">راجع إتاحة التجربة المحدودة والنسخة المغلقة والتشغيل المؤسسي</a>.</p></section>
+  <ContentExtension>
+    <section><h2>التجربة والـPilot والعقد: ما الفرق؟</h2><div class="extension-columns"><div><h3>تجربة 48 ساعة</h3><p>متطلب لتجربة قصيرة ضمن أهلية وحصة ونطاق معتمد. البيانات اصطناعية؛ الواقعية ممنوعة بلا موافقة مكتوبة وبيئة معتمدة. منع التدريب ببيانات العملاء (<bdi dir="ltr">No-Training</bdi>) لا يمكن تجاوزه بموافقة تشغيلية.</p></div><div><h3>Pilot مؤسسي</h3><p>تشغيل محدود متفق عليه مع أهداف ومراجعة ونتائج موثقة. مدته ونطاقه يحددهما الاتفاق، ولا يفترض أنه التجربة نفسها.</p></div><div><h3>عقد وترخيص</h3><p>يحدد المنتج والوظائف والنشر والمسؤوليات والسعر والدعم ومعالجة البيانات. مجرد الاستفسار لا ينشئ التزامًا تجاريًا.</p></div></div></section>
+    <section><h2>افصل رسوم المنتج عن كلفة المورد</h2><p>اطلب عرضًا يوضح رسوم BRIGHT AI، والتكامل والتنفيذ والدعم، وتكاليف النماذج أو API الخارجية عند وجودها. يجب بيان الحصص والزيادة وسقف الإنفاق وشروط الموافقة قبل التعاقد؛ لا نفترض قيمًا أو نسبًا معتمدة.</p><p><a href="/contact/">استفسر عن أهلية التجربة المخططة</a> دون إرسال بيانات فعلية أو أسرار.</p></section>
+  </ContentExtension>
+  <section><h2>مسارات الوصول</h2><p><a href="/request-access/">راجع إتاحة التجربة المحدودة والنسخة المغلقة والتشغيل المؤسسي</a>.</p></section>
 </PageShell>
 
-<style>#pricing-access { scroll-margin-block-start: 6rem; }</style>
+<style>
+  #pricing-access { scroll-margin-block-start: 6rem; }
+  .offer-state { border-inline-start: 3px solid currentColor; padding: .75rem 1rem; background: var(--surface-sunken); }
+  .extension-scroll { overflow-x: auto; }
+  table { inline-size: 100%; border-collapse: collapse; }
+  th, td { text-align: start; padding: .5rem .6rem; border-block-end: 1px solid var(--border); }
+</style>

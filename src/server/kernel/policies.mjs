@@ -350,6 +350,27 @@ export function resolveKernelPolicy(active) {
   return { ...base, decision:'ALLOW', action:'ALLOW', reason:POLICY_REASON_CODES.allowed, obligations, warnings, deciding:bound(enterpriseAllow, POLICY_REASON_CODES.allowed) };
 }
 
+// KE-04: an active product entitlement is not a policy bypass. A licence only
+// answers "is this product licensed"; Kernel policy still decides whether the
+// operation is allowed. A BLOCK at any scope wins over an ACTIVE entitlement, and
+// no entitlement can force the purchase or use of another product.
+export function entitlementPolicyGate(entitlement, policyDecision) {
+  if (policyDecision?.decision === 'BLOCK' || policyDecision?.action === 'DENY') {
+    return {
+      allowed: false,
+      reason: policyDecision.reason ?? POLICY_REASON_CODES.unavailable,
+      entitlement: entitlement?.state ?? 'NOT_CONFIGURED',
+      policy: policyDecision,
+    };
+  }
+  return {
+    allowed: entitlement?.grantsProduct === true,
+    reason: entitlement?.grantsProduct === true ? 'LICENSE_ACTIVE' : entitlement?.reason ?? 'NO_APPROVED_LICENSE_ISSUER',
+    entitlement: entitlement?.state ?? 'NOT_CONFIGURED',
+    policy: policyDecision ?? null,
+  };
+}
+
 // Server-side authorizer. It returns the effective decision plus the exact policy
 // evidence (policyId, version, scope, action and reason) that produced it. A policy at
 // any level that denies wins, and a mandatory deny can never be softened by a lower

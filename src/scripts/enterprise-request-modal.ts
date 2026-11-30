@@ -13,12 +13,12 @@ if (openButton && dialog && closeButton && draft && fallback && retryButton && f
 
   async function checkAvailability() {
     retryButton.disabled = true;
-    feedback.textContent = 'جارٍ التحقق من توافر الاستقبال…';
+    feedback.textContent = 'جارٍ التحقق من قناة الاستقبال المعتمدة…';
     const available = await enableEnterpriseInquiry(draft);
     inquiryEnabled = available || inquiryEnabled;
     fallback.hidden = inquiryEnabled;
     feedback.textContent = inquiryEnabled
-      ? 'الاستقبال متاح. اكتب بريدك ورسالتك ثم أرسل.'
+      ? 'قناة الاختبار المعتمدة متاحة. اكتب بريدك ورسالتك ثم أرسل؛ ستحصل على رقم إيصال.'
       : 'الاستقبال غير متاح الآن. استخدم قناة التواصل البديلة أو أعد التحقق.';
     retryButton.disabled = false;
   }

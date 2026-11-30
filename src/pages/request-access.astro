@@ -1,11 +1,35 @@
 ---
 import PageShell from '../components/PageShell.astro';
+import { productJourney } from '../shared/access-journey.mjs';
+import { productNavigation } from '../shared/product-navigation.mjs';
 export const prerender = true;
+const journeys = productNavigation.map(product => ({ ...product, stages: productJourney(product.slug, { track: 'production' }) }));
 ---
 <PageShell title="طلب تجربة مؤسسية | BRIGHTAI" description="استفسر عن تجربة مؤسسية أو تقييم جاهزية الذكاء الاصطناعي." crumbs={[{ name: 'طلب تجربة مؤسسية' }]} robots="noindex, follow">
   <h1>طلب تجربة مؤسسية</h1>
-  <p class="lead">صف الهدف الذي تريد اختباره، وراسل الفريق عبر البريد أو واتساب لمراجعة النطاق. يمكنك الاستفسار بدون حساب.</p>
+  <p class="lead">صف الهدف الذي تريد اختباره، وراسل الفريق عبر القناة المعتمدة لمراجعة النطاق. يمكنك الاستفسار بدون حساب، ولا نطلب بيانات لا يحتاجها الرد.</p>
   <p><a class="button" id="enterprise-contact" href="/contact/?access=production#contact">جهّز طلب التواصل</a></p>
+
+  <section class="block" aria-labelledby="journey-title">
+    <h2 id="journey-title">رحلة كل منتج: عرض ← تجربة ← نتيجة ← طلب وصول</h2>
+    <p>كل منتج مستقل. التجربة ببيانات اصطناعية افتراضيًا، والنتيجة مسودة توضيحية وليست قياس أثر أو امتثالًا، وطلب الوصول لا ينشئ سعرًا أو ترخيصًا تلقائيًا.</p>
+    <div class="extension-scroll">
+      <table>
+        <caption>مسارات المنتجات الخمسة</caption>
+        <thead><tr><th>المنتج</th><th>عرض</th><th>تجربة</th><th>نتيجة</th><th>طلب وصول</th></tr></thead>
+        <tbody>
+          {journeys.map(({ slug, name, stages }) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {stages.map(stage => <td><a href={stage.href}>{stage.label}</a></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">القناة المعتمدة حاليًا هي صندوق اختبار مصرّح به. لا يُعلن الموقع نجاح الإرسال إلا بعد إيصال حقيقي من القناة.</p>
+  </section>
+
   <section class="block">
     <h2>تقييم جاهزية الذكاء الاصطناعي</h2>
     <p>نراجع حالة استخدام واحدة مع فريقك، ونحدد متطلبات البيانات والحوكمة والتشغيل. التسليم المقترح تقرير مكتوب بالفجوات ذات الأولوية وخطوات المعالجة، مع جلسة لمراجعة النتائج. يحدد مالك العرض السعر وموعد التسليم في عرض مكتوب بعد مراجعة النطاق.</p>
@@ -18,6 +42,11 @@ export const prerender = true;
     <p id="trial-option" hidden><a id="trial-account" href="/auth/sign-up/?trial=48h">تابع إلى تجربة 48 ساعة</a></p>
   </section>
 </PageShell>
+<style>
+  .extension-scroll { overflow-x: auto; }
+  table { inline-size: 100%; border-collapse: collapse; }
+  th, td { text-align: start; padding: .5rem .6rem; border-block-end: 1px solid var(--border); }
+</style>
 <script>
   import { accessTrack, trialAccountPath } from '../shared/access-journey.mjs';
   import { productForSlug } from '../shared/product-navigation.mjs';

@@ -5,7 +5,8 @@ import ProductExperience from '../../components/ProductExperience.astro';
 import ProductIcon from '../../components/ProductIcon.astro';
 import LabShell from '../../components/LabShell.astro';
 import { knowledgeHubs, productGuides, guidePath, hubPath } from '../../data/knowledge-hubs';
-import { accessPath } from '../../shared/access-journey.mjs';
+import { accessPath, productJourney } from '../../shared/access-journey.mjs';
+import { commercialOfferFor } from '../../data/commercial-offer.mjs';
 export const prerender = true;
 export const products = [
   { slug: 'firewall', name: 'AIGAS Firewall', purpose: 'تصور منتج لفحص مدخلات ومخرجات الذكاء الاصطناعي بحثاً عن معلومات أو تعليمات قد تتطلب معالجة وفق سياسة المنشأة.', questions: ['ما فئات المعلومات التي تحتاج إلى ضوابط؟', 'كيف تُراجع نتيجة الفحص وحدودها؟', 'ما الإجراء عند اكتشاف مادة حساسة؟'] },
@@ -27,6 +28,8 @@ const searchTopics: Record<string, string> = {
 const description = `${searchTopics[slug]} للمنشآت السعودية: ${purpose}`;
 const [guideSlug, guideTitle] = productGuides[slug as keyof typeof productGuides];
 const hub = knowledgeHubs.find(item => item.products.some(([id]) => id === slug));
+const journey = productJourney(slug, { track: 'production' });
+const offer = commercialOfferFor(slug);
 
 ---
 <PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
@@ -40,6 +43,10 @@ const hub = knowledgeHubs.find(item => item.products.some(([id]) => id === slug)
   <section class="block"><h2>مكان المنتج في التصور</h2><p><bdi dir="ltr">AIGAS Kernel</bdi> مكوّن مشترك يوفر الحد الأدنى اللازم للمنتجات، ولا يُباع كمنتج مرخص مستقل. أما المنتجات الخمسة فتُصمم كوحدات مستقلة وظيفياً وتجارياً وفق الـBlueprint.</p></section>
   <section class="block" data-product-next>
     <h2>الدليل وخيارات الوصول المؤسسي</h2>
+    <ol class="journey">
+      {journey.map(stage => <li><a href={stage.href}>{stage.label}</a><span>{stage.detail}</span></li>)}
+    </ol>
+    <p class="note">هذا المنتج مستقل. لا يفرض شراء منتج آخر، و<bdi dir="ltr">AIGAS Kernel</bdi> مشمول بلا رسم ترخيص منفصل. حالة العرض التجاري: {offer.allowed ? 'معتمد' : 'غير معتمد — لا يُعرض سعر أو SLA قبل قرار المالك'}.</p>
     <ul>
       <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
       {hub && <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>}

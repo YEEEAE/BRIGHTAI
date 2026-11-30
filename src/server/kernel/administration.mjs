@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { lockGovernance, transaction } from './db.mjs';
+import { lockGovernance, transaction, setActorScope } from './db.mjs';
 import { productGrants, resolveProductAccess } from './access.mjs';
 import { trialProductAccess } from './trial.mjs';
+import { productEntitlement, ENTITLEMENT_KINDS } from './entitlements.mjs';
 import { tenantGuard, memberships, audit, enforceWorkspaceSso } from './service.mjs';
-import { KernelError, requireRole, products } from './core.mjs';
+import { KernelError, requireRole, products, isUuid } from './core.mjs';
 import { exact, uuid } from './http.mjs';
 const auditContext = () => ({ correlationId: randomUUID() });
 export async function adminScope(db, identity, requested, roles = ['OWNER','ADMIN']) {
@@ -24,16 +25,63 @@ export async function updateProduct(identity, requested, body) {
       const stored = (await db.query('SELECT status FROM public.aigas_product_access WHERE tenant_id=$1 AND product_slug=$2 FOR SHARE', [tenant.tenant_id, body.slug])).rows[0]?.status ?? null;
       const grant = (await productGrants(db, tenant.tenant_id, body.slug))[0];
       const trial = await trialProductAccess(db, tenant.tenant_id, body.slug);
+      const entitlement = await productEntitlement(db, tenant.tenant_id, body.slug);
       // One shared decision with the dashboard and the product guard. The toggle is
       // not a commercial licence; it needs one explicit active source and never
-      // creates a subscription, a trial, or a paid licence.
-      decision = resolveProductAccess({ storedStatus: stored, grant, trial });
-      if (!decision.grantsProduct) throw new KernelError(403, 'APPROVAL_REQUIRED', 'يلزم قرار إتاحة إداري ساري أو استحقاق تجربة 48 ساعة مفعّل؛ طلب التجربة أو الموافقة وحدها لا يفعّل المنتج ولا ينشئ اشتراكًا أو ترخيصًا.');
+      // creates a subscription, a trial, a perpetual licence or a paid charge.
+      decision = resolveProductAccess({ storedStatus: stored, grant, trial, entitlement });
+      if (!decision.grantsProduct) throw new KernelError(403, 'APPROVAL_REQUIRED', 'يلزم قرار إتاحة إداري ساري أو استحقاق تجربة 48 ساعة أو ترخيص منتج معتمد مفعّل؛ طلب التجربة أو الموافقة وحدها لا يفعّل المنتج ولا ينشئ اشتراكًا أو ترخيصًا.');
     }
     const result = await db.query('UPDATE public.aigas_product_access SET status=$3,version=version+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND product_slug=$2 AND version=$4 RETURNING status,version', [tenant.tenant_id, body.slug, body.status, body.version]);
     if (!result.rowCount) throw new KernelError(409, 'STALE_PRODUCT', 'تغيرت حالة المنتج؛ حدّث اللوحة قبل إعادة المحاولة.');
     await audit(db, identity, tenant.tenant_id, `kernel.product.${body.slug}.${body.status.toLowerCase()}`, auditContext());
-    return { persisted: true, ...result.rows[0], accessSource: decision.source, administrativeState: decision.administrative.state, trialState: decision.trial.state };
+    return { persisted: true, ...result.rows[0], accessSource: decision.source, administrativeState: decision.administrative.state, trialState: decision.trial.state, licenseState: decision.license.state };
+  });
+}
+
+// Operator-only licence lifecycle. It is not exposed as a tenant self-service
+// action: the reviewed database function requires an active named operator from
+// the same roster used by the trial channel. It never creates a charge, invoice
+// or renewal, and it touches exactly one product row.
+export async function setProductEntitlement(identity, body) {
+  const allowed = ['operation','tenantId','productSlug','kind','ownerDecisionRef','contractRef','startsAt','endsAt','reason'];
+  if (!body || typeof body !== 'object' || Object.keys(body).some(key => !allowed.includes(key))) {
+    throw new KernelError(400, 'INVALID_BODY', 'حقول الطلب غير مسموحة.');
+  }
+  const operations = ['ACTIVATE','SUSPEND','RESUME','EXPIRE','REVOKE'];
+  if (!operations.includes(body.operation)) throw new KernelError(400, 'INVALID_OPERATION', 'عملية الترخيص غير مدعومة.');
+  if (!isUuid(body.tenantId)) throw new KernelError(400, 'INVALID_WORKSPACE', 'حدد مؤسسة صالحة.');
+  if (!products.some(product => product.slug === body.productSlug)) throw new KernelError(400, 'INVALID_PRODUCT', 'المنتج غير معروف.');
+  if (!ENTITLEMENT_KINDS.includes(body.kind)) throw new KernelError(400, 'INVALID_LICENSE_KIND', 'نوع الترخيص غير معتمد.');
+  const ownerRef = typeof body.ownerDecisionRef === 'string' ? body.ownerDecisionRef.trim() : '';
+  if (ownerRef.length < 2 || ownerRef.length > 120) throw new KernelError(400, 'OWNER_DECISION_REQUIRED', 'مرجع قرار المالك مطلوب لتفعيل أو تعليق أو إنهاء الترخيص.');
+  const contractRef = body.contractRef == null ? null : String(body.contractRef).trim();
+  if (contractRef !== null && (contractRef.length < 2 || contractRef.length > 120)) throw new KernelError(400, 'INVALID_CONTRACT_REFERENCE', 'مرجع العقد غير صالح.');
+  const reason = body.reason == null ? null : String(body.reason).trim();
+  if (reason !== null && (reason.length < 3 || reason.length > 500)) throw new KernelError(400, 'INVALID_REASON', 'سبب الإجراء غير صالح.');
+  const parse = value => {
+    if (value == null) return null;
+    const at = new Date(value);
+    if (!Number.isFinite(at.getTime())) throw new KernelError(400, 'INVALID_LICENSE_WINDOW', 'تاريخ نافذة الترخيص غير صالح.');
+    return at.toISOString();
+  };
+  const starts = body.operation === 'ACTIVATE' ? parse(body.startsAt) : null;
+  const ends = body.operation === 'ACTIVATE' ? parse(body.endsAt) : null;
+  return transaction(async db => {
+    await setActorScope(db, identity.userId);
+    try {
+      const row = (await db.query(`SELECT state,version,starts_at,ends_at
+        FROM public.aigas_set_product_entitlement($1,$2,$3,$4,$5,$6,$7::timestamptz,$8::timestamptz,$9)`,
+        [body.tenantId, body.productSlug, body.operation, body.kind, ownerRef, contractRef, starts, ends, reason])).rows[0];
+      return { persisted: true, tenantId: body.tenantId, productSlug: body.productSlug, ...row };
+    } catch (error) {
+      if (error?.code === '42501' && error?.constraint === 'OPERATOR_REQUIRED') throw new KernelError(403, 'OPERATOR_REQUIRED', 'هذه القناة للمشغلين المعتمدين فقط.');
+      if (error?.code === '42501') throw new KernelError(403, 'OPERATOR_REQUIRED', 'هذه القناة للمشغلين المعتمدين فقط.');
+      if (error?.code === 'P0001') throw new KernelError(409, 'LICENSE_TRANSITION_NOT_ALLOWED', 'لا يمكن تنفيذ هذا الانتقال في الحالة الحالية للترخيص.');
+      if (error?.code === '22023') throw new KernelError(400, 'INVALID_LICENSE', 'بيانات الترخيص غير صالحة.');
+      if (error?.code === '42P01' || error?.code === '42883') throw new KernelError(503, 'LICENSE_SCHEMA_UNAVAILABLE', 'ترحيل تراخيص المنتجات غير مطبق على هذه البيئة.');
+      throw error;
+    }
   });
 }
 export async function manageMember(identity, requested, body) {

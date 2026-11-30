@@ -1,39 +1,6 @@
 #
 ---
 
----
-
-
----
-
----
-
-
----
-
-## P20 — ذاكرة الوكلاء وعزل السياق ودورة حياة البيانات
-
-**التبعيات:** P02 P03 P05. **معايير الإغلاق:** DB-05 KE-03 SE-05. **الموانع المرتبطة:** F12.
-
-**الملفات المستهدفة:**
-- `src/server/agents/repository.mjs (جديد إذا لم يوجد)`
-- `src/server/agents/runtime.mjs (من P03)`
-- `src/server/kernel/db.mjs`
-- `src/server/kernel/access.mjs`
-- `src/server/secure-chat/service.mjs`
-- `migrations/ (ترحيل additive جديد)`
-- `tests/ (اختبارات agent-memory جديدة)`
-
-**أوامر العمل:**
-
-نفّذ memory store وACL على tenant/user/agent/run/session؛ فصل short-term context عن persistent memory، versioning ومصدر البيانات وTTL وconsent وrevocation. امنع retrieval عبر tenant آخر أو بعد تبديل الدور، وامنع تخزين أسرار/hidden reasoning. نفّذ redaction قبل persistence وexport/delete hooks وإبطال cache بعد حذف/تغيير صلاحية. اربط embeddings فقط إن كانت ضمن مزود معتمد وميزانية؛ لا تضف خدمة خارجية مدفوعة تلقائيًا. نفّذ tool result sanitization ضد memory poisoning.
-
-**معيار التسليم:**
-
-اختبارات عزل read/write/search/export/delete/expiry/revocation مع مؤسستين، لا تسرب بالـcache أو logs، حذف قابل للتحقق، لا ذاكرة وهمية بالواجهة.
-
----
-
 ## P21 — Outbox وحلقات الوكلاء والتعافي والتكامل بين المنتجات
 
 **التبعيات:** P10 P20. **معايير الإغلاق:** BE-04 KE-02 KE-03 KE-04 LD-04 QA-04. **الموانع المرتبطة:** F10 F12.

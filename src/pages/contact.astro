@@ -4,7 +4,7 @@ export const prerender = true;
 ---
 <PageShell title="تواصل مع BRIGHTAI | ناقش احتياجك أو عرض السعر" description="جهّز استفسارك عن المنتجات أو عرض السعر، واختر طريقة التواصل مع فريق BRIGHTAI." crumbs={[{ name: 'تواصل معنا' }]}>
   <h1>ما القرار الذي تحتاج مساعدة فيه؟</h1>
-  <p class="lead">يمكنك الآن الاستفسار عن منتج، أو مناقشة نطاق دعم، أو طلب عرض سعر للمراجعة. أي سعر أو موعد أو تشغيل مؤسسي يحتاج اتفاقًا مكتوبًا؛ الاستفسار لا يحجز موعدًا ولا يفعّل تجربة.</p>
+  <p class="lead">يمكنك الآن الاستفسار عن منتج، أو مناقشة نطاق دعم، أو طلب عرض سعر للمراجعة. أي سعر أو موعد أو تشغيل مؤسسي يحتاج اتفاقًا مكتوبًا؛ الاستفسار لا يحجز موعدًا ولا يفعّل تجربة. لا نؤكد الاستلام إلا بإيصال من القناة المعتمدة.</p>
   <div class="actions"><a class="button" href="#contact-draft">جهّز مسودة</a><a class="ghost" href="#contact-channels">اختر قناة التواصل</a></div>
   <section id="contact" class="card contact-form ph-no-capture" aria-labelledby="draft-title" data-ph-no-capture data-ph-mask>
     <span class="draft-anchor" id="workshop"></span>
@@ -20,10 +20,11 @@ export const prerender = true;
       <h3>أرسل الاستفسار إلى فريق BRIGHTAI</h3>
       <label for="inquiry-email">البريد الإلكتروني للرد</label>
       <input id="inquiry-email" type="email" dir="ltr" autocomplete="email" maxlength="254" required />
-      <p class="note">يرسل زر الإرسال بريدك والمسودة إلى فريق BRIGHTAI لمراجعة طلبك. <a href="/privacy/">الخصوصية</a></p>
+      <p class="note">نرسل بريدك والمسودة فقط إلى قناة الاستقبال المعتمدة (صندوق اختبار مصرّح به حاليًا) لمراجعة طلبك. لا نطلب اسمًا أو هاتفًا أو شركة، ولا تُرسل بيانات إضافية. <a href="/privacy/">الخصوصية</a></p>
       <button id="inquiry-submit" class="button" type="submit">أرسل الاستفسار</button>
     </form>
     <p id="inquiry-feedback" class="contact-feedback" role="status" aria-atomic="true"></p>
+    <p class="note" id="inquiry-channel">لا يظهر تأكيد الاستلام إلا بعد إيصال حقيقي من القناة المعتمدة. إذا لم تتوفر القناة، استخدم البريد أو واتساب أدناه.</p>
     <a id="return-to-access" href="/request-access/" hidden>العودة إلى خيارات الوصول</a>
     <noscript><p>يمكنك الكتابة هنا وتحديد النص ونسخه يدويًا، ثم لصقه في البريد أو واتساب. لا تحتاج JavaScript.</p></noscript>
   </section>

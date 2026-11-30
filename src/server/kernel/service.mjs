@@ -9,6 +9,7 @@ import { database, transaction, setActorScope, setTenantScope, connectionPrivile
 import { env } from './env.mjs';
 import { authConfig } from './auth.mjs';
 import { productGrants, resolveProductAccess } from './access.mjs';
+import { productEntitlements } from './entitlements.mjs';
 import { trialLifecycle, trialAccessFor, buildPovReport } from './trial.mjs';
 import { KernelError, products, productStates, selectMembership, workspaceName, roleLabel, auditActionLabel, requireRole, isUuid } from './core.mjs';
 import { HTTP_CONTRACT_VERSION } from './contracts.mjs';
@@ -62,6 +63,7 @@ export async function dashboard(identity, requested) {
     const adminReady = (await db.query("SELECT to_regclass('public.aigas_product_grants') IS NOT NULL AS ready")).rows[0].ready;
     const access = (await db.query(adminReady ? 'SELECT product_slug,status,version FROM public.aigas_product_access WHERE tenant_id=$1' : 'SELECT product_slug,status FROM public.aigas_product_access WHERE tenant_id=$1', [tenantId])).rows;
     const grants = adminReady ? await productGrants(db, tenantId) : [];
+    const entitlements = await productEntitlements(db, tenantId);
     // Trial, administrative grants, subscription, perpetual, and on-premise are
     // separate sources. Missing schema is reported as NOT_CONFIGURED, not as a
     // trial and never as an active entitlement.
@@ -77,10 +79,11 @@ export async function dashboard(identity, requested) {
       const tables = relations[p.slug];
       const ready = tables.length ? (await db.query("SELECT bool_and(to_regclass('public.' || name) IS NOT NULL) AS ready FROM unnest($1::text[]) AS name", [tables])).rows[0].ready : false;
       const trialAccess = trialAccessFor(trial, p.slug);
+      const entitlement = entitlements.find(item => item.product_slug === p.slug) ?? null;
       // The dashboard and the product guard share one access decision, so the
       // state shown here is the state the server would enforce.
       const decision = selfServiceState === null
-        ? resolveProductAccess({ storedStatus: p.storedState, grant, trial: trialAccess })
+        ? resolveProductAccess({ storedStatus: p.storedState, grant, trial: trialAccess, entitlement })
         : resolveProductAccess({ storedStatus: selfServiceState === 'EXPLORATION_EXPIRED' ? 'EXPIRED' : 'DISABLED' });
       const explorationGrant = exploration.find(g => g.product_slug === p.slug);
       const explorationActive = explorationGrant?.active === true && explorationGrant.used < explorationGrant.limit_units;
@@ -98,7 +101,7 @@ export async function dashboard(identity, requested) {
         // Access sources stay separate. A missing issuer is NOT_CONFIGURED and is
         // never converted into a price, an SLA, or an active trial.
         accessSources: { administrative: decision.administrative, trial: decision.trial, license: decision.license },
-        subscription: 'NOT_CONFIGURED', license: 'NOT_CONFIGURED', trial: trialAccess.state,
+        subscription: 'NOT_CONFIGURED', license: decision.license.state, trial: trialAccess.state,
         trialDetails: { status: trialAccess.state, lifecycleState: trial?.state ?? 'NOT_CONFIGURED', productIncluded: trialIncluded,
           decided_at: trialIncluded ? trial?.decidedAt ?? null : null, decision_source: trialIncluded ? trial?.decisionSource ?? null : null,
           activated_at: trialIncluded ? trial?.activatedAt ?? null : null, expires_at: trialIncluded ? trial?.expiresAt ?? null : null,

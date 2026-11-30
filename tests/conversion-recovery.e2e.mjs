@@ -39,7 +39,7 @@ try {
       }
       assert.equal(body, await readFile(record, 'utf8'));
       response.writeHead(200, { 'Content-Type': 'application/json' });
-      response.end(JSON.stringify({ status: 'received', submissionId: data.submissionId }));
+      response.end(JSON.stringify({ status: 'received', submissionId: data.submissionId, receiptId: 'RECEIPT-' + data.submissionId, receivedAt: new Date().toISOString() }));
     } catch {
       response.writeHead(500).end();
     }
@@ -57,6 +57,8 @@ try {
       AIGAS_APP_ENABLED: 'false', NODE_EXTRA_CA_CERTS: cert,
       BRIGHTAI_INQUIRY_RELAY_URL: 'https://127.0.0.1:' + inbox.address().port + '/inbox',
       BRIGHTAI_INQUIRY_RELAY_TOKEN: token,
+      BRIGHTAI_INQUIRY_CHANNEL_KIND: 'TEST_INBOX',
+      BRIGHTAI_INQUIRY_CHANNEL_APPROVAL: 'DISPOSABLE_LOOPBACK_TEST_INBOX',
     },
     stdio: ['ignore', 'pipe', 'inherit'],
   });

@@ -1,5 +1,8 @@
 const endpoint = '/api/enterprise-inquiry/';
 
+// Only the fields the approved test inbox needs are sent: a client-generated
+// submission id (idempotency), a reply address and the message. No name, phone,
+// company, IP or free-form metadata is added by the browser.
 export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promise<boolean> {
   const form = document.querySelector<HTMLFormElement>('#enterprise-inquiry');
   const email = document.querySelector<HTMLInputElement>('#inquiry-email');
@@ -13,6 +16,8 @@ export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promi
   } catch {
     return false;
   }
+  // A retry must not attach a second submit listener to the same form.
+  if (form.dataset.inquiryBound === 'true') return true;
 
   let attempt: { submissionId: string; email: string; message: string } | undefined;
   const announce = (state: string, message: string) => {
@@ -35,7 +40,7 @@ export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promi
     submit.disabled = true;
     email.readOnly = true;
     draft.readOnly = true;
-    announce('loading', 'جارٍ إرسال الاستفسار…');
+    announce('loading', 'جارٍ إرسال الاستفسار إلى القناة المعتمدة…');
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -44,8 +49,17 @@ export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promi
         redirect: 'error',
         signal: AbortSignal.timeout(10_000),
       });
+      if (response.status === 429) {
+        const retryAfter = Number(response.headers.get('Retry-After'));
+        attempt = undefined;
+        announce('error', Number.isFinite(retryAfter) && retryAfter > 0
+          ? `تم إرسال عدد كبير من المحاولات. أعد المحاولة بعد ${Math.ceil(retryAfter / 60)} دقيقة.`
+          : 'تم إرسال عدد كبير من المحاولات. أعد المحاولة لاحقًا.');
+        submit.textContent = 'أعد المحاولة';
+        return;
+      }
       const receipt = await response.json();
-      if (response.status !== 201 || receipt.status !== 'received' || receipt.submissionId !== attempt.submissionId) {
+      if (response.status !== 201 || receipt.status !== 'received' || receipt.submissionId !== attempt.submissionId || typeof receipt.receiptId !== 'string') {
         if (response.status === 409) {
           attempt = undefined;
           announce('error', 'تعذر مطابقة محاولة الإرسال. راجع المسودة ثم أعد المحاولة.');
@@ -58,7 +72,7 @@ export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promi
       form.reset();
       draft.value = '';
       submit.textContent = 'أرسل الاستفسار';
-      announce('success', 'وصل استفسارك إلى فريق BRIGHTAI للمراجعة. سيستخدم الفريق بريدك للرد.');
+      announce('success', `وصل استفسارك إلى القناة المعتمدة. رقم الإيصال: ${receipt.receiptId}. سيستخدم الفريق بريدك للرد.`);
     } catch {
       announce('error', 'تعذر تأكيد وصول الاستفسار. أعد المحاولة أو استخدم البريد أو واتساب.');
       submit.textContent = 'أعد المحاولة';
@@ -68,6 +82,7 @@ export async function enableEnterpriseInquiry(draft: HTMLTextAreaElement): Promi
       draft.readOnly = false;
     }
   });
+  form.dataset.inquiryBound = 'true';
   form.hidden = false;
   return true;
 }
