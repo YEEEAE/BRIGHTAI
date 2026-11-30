@@ -70,7 +70,7 @@ const memoryTarget = {
 };
 const memoryWriteSchema = z.strictObject({
   ...memoryTarget,
-  value: z.string().min(1).max(4000),
+  value: z.string().min(1).max(MEMORY_LIMITS.maxValueChars),
   source: z.enum(MEMORY_SOURCES),
   consent: z.boolean(),
   ttlMs: z.number().int().min(MEMORY_LIMITS.minTtlMs).max(MEMORY_LIMITS.maxTtlMs).optional(),
@@ -618,7 +618,8 @@ export function createAgentRuntime({
         return run;
       });
       const result = await outbox.dispatch(tenantId, { limit: OUTBOX_LIMITS.batch, dueNow: true, runId });
-      return { dispatched: result.dispatched, failed: result.failed, dead: result.dead, remaining: result.remaining };
+      return { dispatched: result.dispatched, failed: result.failed, dead: result.dead,
+        remaining: result.remaining, backpressure: result.backpressure };
     },
     // P20 — persistent memory API. Short-term context is deliberately absent
     // here: it lives only in the caller process and is never persisted.
@@ -629,7 +630,6 @@ export function createAgentRuntime({
         tx.agentKey = input.agentKey;
         const written = await memoryService.write(tx, identity, tenantId, input);
         await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.written',
-          eventType: 'agent.memory.written', aggregateId: written.memory_id,
           idempotencyKey: 'memory:write:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
         return written;
       });
@@ -650,7 +650,7 @@ export function createAgentRuntime({
       return store.transact(async tx => {
         const exported = await memoryService.exportAll(tx, identity, tenantId, input);
         await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.exported',
-          eventType: 'agent.memory.exported', idempotencyKey: 'memory:export:' + input.correlationId, correlationId: input.correlationId });
+          idempotencyKey: 'memory:export:' + input.correlationId, correlationId: input.correlationId });
         return exported;
       });
     },
@@ -661,7 +661,6 @@ export function createAgentRuntime({
         tx.agentKey = input.agentKey;
         const removed = await memoryService.remove(tx, identity, tenantId, input);
         await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.deleted',
-          eventType: 'agent.memory.deleted', aggregateId: removed.deletion_id,
           idempotencyKey: 'memory:delete:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
         return { ...removed, verified: (await memoryService.verifyDeletion(tx, identity, tenantId, { deletionId: removed.deletion_id })).verified };
       });
@@ -673,7 +672,7 @@ export function createAgentRuntime({
         tx.agentKey = input.agentKey;
         const revoked = await memoryService.revoke(tx, identity, tenantId, input);
         await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.revoked',
-          eventType: 'agent.memory.revoked', idempotencyKey: 'memory:revoke:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
+          idempotencyKey: 'memory:revoke:' + input.correlationId, correlationId: input.correlationId, runId: input.runId ?? null });
         return revoked;
       });
     },
@@ -684,7 +683,7 @@ export function createAgentRuntime({
         tx.agentKey = input.agentKey;
         const expired = await memoryService.expire(tx, identity, tenantId, input);
         await memoryEvidence(tx, identity, tenantId, input, { action: 'kernel.agent.memory.expired',
-          eventType: 'agent.memory.expired', idempotencyKey: 'memory:expire:' + input.correlationId, correlationId: input.correlationId });
+          idempotencyKey: 'memory:expire:' + input.correlationId, correlationId: input.correlationId });
         return expired;
       });
     },

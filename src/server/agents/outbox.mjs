@@ -35,10 +35,10 @@ export function createOutboxDispatcher({
     workerId,
     // Dispatch one bounded batch. Returns counts and the events that remain
     // blocked because their contract forbids a retry (provider/paid effects).
-    async dispatch(tenantId, { limit = OUTBOX_LIMITS.batch, dueNow = false, runId = null } = {}) {
+    async dispatch(tenantId, { limit = OUTBOX_LIMITS.batch, dueNow = false, runId = null, maxBacklog = OUTBOX_LIMITS.maxBacklog } = {}) {
       if (!isUuid(tenantId)) throw new KernelError(400, 'INVALID_WORKSPACE', 'حدد مؤسسة صالحة.');
       const claimed = await store.transact(tx => tx.claimOutbox(tenantId, { workerId, limit, leaseMs, dueNow, runId }));
-      const result = { claimed: claimed.length, dispatched: 0, failed: 0, dead: 0, uncertain: 0, remaining: 0 };
+      const result = { claimed: claimed.length, dispatched: 0, failed: 0, dead: 0, uncertain: 0, remaining: 0, backpressure: false };
       for (const event of claimed) {
         const spec = outboxEventSpec(event.event_type);
         const attempts = (event.attempts ?? 0) + 1;
@@ -90,7 +90,12 @@ export function createOutboxDispatcher({
         else if (status === 'DEAD') result.dead += 1;
         else result.failed += 1;
       }
-      result.remaining = result.failed;
+      // Backlog is read after settling this bounded batch. A worker that is
+      // keeping up reports backpressure=false; one that is not returns true so
+      // producers stop adding work rather than growing an undrainable queue.
+      const backlog = await store.transact(tx => tx.countOutbox(tenantId, ['PENDING', 'FAILED'], runId));
+      result.remaining = backlog;
+      result.backpressure = backlog >= Math.max(1, Number(maxBacklog) || OUTBOX_LIMITS.maxBacklog);
       return Object.freeze(result);
     },
 

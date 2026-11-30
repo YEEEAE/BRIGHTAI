@@ -41,6 +41,11 @@ export const OUTBOX_LIMITS = Object.freeze({
   maxAttempts: 3,
   baseBackoffMs: 1000,
   maxBackoffMs: 60 * 1000,
+  // Consumer-side backpressure: a tenant whose undelivered backlog exceeds this
+  // bound is reported as backpressured. The dispatcher still drains, because a
+  // backlog has to shrink; producers must stop enqueueing new work instead of
+  // growing a queue the worker cannot follow.
+  maxBacklog: 500,
 });
 
 // Tools are classified by whether a replay can repeat a side effect. All
@@ -180,9 +185,19 @@ export function buildHandoff({ runId, parentRunId = null, parentStepId = null, t
     approval_ref: approvalRef, created_at: createdAt ?? new Date().toISOString(),
   });
 }
+// A handoff is a fixed lineage record, never a container. Any key that
+// buildHandoff does not produce (for example `context`, `messages` or a prompt
+// smuggled by a caller) is rejected so a handoff can never carry cross-agent
+// content into the next hop.
+const HANDOFF_KEYS = Object.freeze(new Set([
+  'handoff_version','handoff_id','run_id','parent_run_id','parent_step_id','tenant_id','agent_key',
+  'agent_version','policy_version','correlation_id','previous_correlation_id','approval_ref','created_at',
+]));
+
 export function handoffAllowed(handoff, tenantId, { revoked = false, requiredAgentKey = null } = {}) {
   const keys = ['handoff_version','handoff_id','run_id','tenant_id','agent_key','agent_version','policy_version','correlation_id'];
   if (!handoff || typeof handoff !== 'object' || Array.isArray(handoff)) return false;
+  if (Object.keys(handoff).some(key => !HANDOFF_KEYS.has(key))) return false;
   if (keys.some(key => typeof handoff[key] !== 'string' || !handoff[key])) return false;
   if (revoked === true || handoff.revoked === true) return false;
   if (handoff.tenant_id !== tenantId || !isUuid(tenantId)) return false;

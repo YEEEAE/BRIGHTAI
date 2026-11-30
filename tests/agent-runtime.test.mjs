@@ -273,8 +273,8 @@ test('outbox retry is bounded and reports undispatched events as failures', asyn
   const retryHarness = harness({ dispatch: async () => { attempts += 1; if (attempts === 1) throw new Error('dispatcher down'); } });
   const secondRun = await retryHarness.runtime.start(identity, tenant, startBody({ idempotencyKey: 'retry-dispatch' }));
   const b = () => ({ correlationId: correlation(), idempotencyKey: 'retry-d-' + randomUUID() });
-  assert.deepEqual(await retryHarness.runtime.retry(identity, tenant, secondRun.run_id, b()), { dispatched: 0, failed: 1, dead: 0, remaining: 1 });
-  assert.deepEqual(await retryHarness.runtime.retry(identity, tenant, secondRun.run_id, b()), { dispatched: 1, failed: 0, dead: 0, remaining: 0 });
+  assert.deepEqual(await retryHarness.runtime.retry(identity, tenant, secondRun.run_id, b()), { dispatched: 0, failed: 1, dead: 0, remaining: 1, backpressure: false });
+  assert.deepEqual(await retryHarness.runtime.retry(identity, tenant, secondRun.run_id, b()), { dispatched: 1, failed: 0, dead: 0, remaining: 0, backpressure: false });
 });
 
 test('revoked entitlement fails every later operation', async () => {

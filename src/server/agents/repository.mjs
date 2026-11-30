@@ -26,10 +26,12 @@ function pgStore(db) {
         return live(existing);
       }
       const row = await one(`INSERT INTO public.aigas_agent_runs
-        (id,tenant_id,actor_id,parent_run_id,agent_key,policy_version,status,idempotency_key,request_fingerprint,expires_at)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+        (id,tenant_id,actor_id,parent_run_id,agent_key,policy_version,status,idempotency_key,request_fingerprint,expires_at,correlation_id,agent_version,handoff)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,
         [input.id, input.tenantId, input.actorId, input.parentRunId, input.agentKey, input.policyVersion,
-          input.status, input.idempotencyKey, input.requestFingerprint, asIso(input.expiresAt)]);
+          input.status, input.idempotencyKey, input.requestFingerprint, asIso(input.expiresAt),
+          input.correlationId ?? null, input.agentVersion ?? null,
+          input.handoff ? JSON.stringify(input.handoff) : null]);
       return row;
     },
     getRun(tenantId, runId) {
@@ -130,6 +132,12 @@ function pgStore(db) {
     },
     listOutbox(tenantId, limit = 20) {
       return db.query('SELECT * FROM public.aigas_outbox WHERE tenant_id=$1 AND expires_at>now() ORDER BY created_at,id LIMIT $2', [tenantId, Math.min(Math.max(limit, 1), 50)]).then(result => result.rows);
+    },
+    // Undelivered backlog for backpressure. Bounded and tenant scoped; it never
+    // reads payloads and cannot leak another tenant's queue depth.
+    countOutbox(tenantId, statuses = ['PENDING', 'FAILED'], runId = null) {
+      return db.query('SELECT count(*)::int AS total FROM public.aigas_outbox WHERE tenant_id=$1 AND status = ANY($2::text[]) AND ($3::uuid IS NULL OR aggregate_id=$3) AND expires_at>now()', [tenantId, statuses, runId])
+        .then(result => result.rows[0]?.total ?? 0);
     },
     updateOutbox(tenantId, eventId, patch) {
       return one(`UPDATE public.aigas_outbox SET status=$3,attempts=$4,next_attempt_at=$5
@@ -473,6 +481,14 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
         .map(([k]) => stored(state.outbox, k))
         .filter(Boolean).slice(0, limit);
     },
+    countOutbox(tenantId, statuses = ['PENDING', 'FAILED'], runId = null) {
+      const wanted = new Set(statuses);
+      const at = now().getTime();
+      return [...state.outbox.values()].filter(row => row && typeof row === 'object'
+        && row.tenant_id === tenantId && wanted.has(row.status)
+        && (runId === null || row.aggregate_id === runId)
+        && new Date(row.expires_at).getTime() > at).length;
+    },
     updateOutbox(tenantId, eventId, patch) {
       const k = key(tenantId, eventId), row = stored(state.outbox, k);
       if (!row) throw new KernelError(404, 'OUTBOX_NOT_FOUND', 'الحدث غير موجود.');
@@ -693,14 +709,25 @@ export function createMemoryStore({ now = () => new Date() } = {}) {
       return row && row.tenant_id === tenantId ? clone(row) : null;
     },
   };
+  // Transactions are serialized on a promise tail. A snapshot/restore adapter
+  // shared by concurrent callers would otherwise let one rollback erase another
+  // transaction's committed rows; a queue gives the same isolation guarantee the
+  // SQL transaction provides, so a concurrency test exercises one run/event and
+  // never a lost update.
+  let tail = Promise.resolve();
+  const restore = snapshot => {
+    for (const [name, map] of Object.entries(state)) { map.clear(); for (const [k, v] of snapshot[name]) map.set(k, v); }
+  };
   return {
-    async transact(work) {
-      const snapshot = structuredClone(state);
-      try { return await work(tx); }
-      catch (error) {
-        for (const [name, map] of Object.entries(state)) { map.clear(); for (const [k, v] of snapshot[name]) map.set(k, v); }
-        throw error;
-      }
+    transact(work) {
+      const run = async () => {
+        const snapshot = structuredClone(state);
+        try { return await work(tx); }
+        catch (error) { restore(snapshot); throw error; }
+      };
+      const result = tail.then(run, run);
+      tail = result.then(() => undefined, () => undefined);
+      return result;
     },
     inspect: () => clone(state),
   };

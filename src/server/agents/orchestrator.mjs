@@ -59,38 +59,51 @@ export function createOrchestrator({ runtime, authorize = kernelAuthorize, rando
         // replayed plan byte-identical for start idempotency; the hop lineage
         // is carried by the tenant-bound handoff and parent run/step ids.
         const correlationId = input.correlationId;
-        let handoff = independent ? null : previous?.handoff ?? null;
-        if (handoff && !handoffAllowed(handoff, tenantId, { requiredAgentKey: item.agentKey })) {
-          handoff = buildHandoff({ runId: previous.run_id, parentRunId: previous.parent_run_id ?? null,
-            parentStepId: previous.step_id ?? null, tenantId, agentKey: item.agentKey, correlationId,
-            previousCorrelationId: previous.correlation_id ?? null, createdAt: now().toISOString() });
-        }
-        const run = await runtime.start(identity, tenantId, {
-          agentKey: item.agentKey, objective: item.objective, synthetic: true, correlationId,
-          idempotencyKey: input.idempotencyKey + ':' + index,
-          parentRunId: independent ? null : previous?.run_id ?? null,
-          parentStepId: independent ? null : previous?.step_id ?? null,
-          deadlineMs: input.deadlineMs, handoff,
-        });
-        let current = run;
-        for (const [toolIndex, message] of (item.messages ?? []).entries()) {
-          const result = await runtime.step(identity, tenantId, run.run_id, {
-            kind: 'TOOL', message, correlationId, idempotencyKey: input.idempotencyKey + ':' + index + ':tool:' + toolIndex,
+        let run = null;
+        try {
+          let handoff = independent ? null : previous?.handoff ?? null;
+          if (handoff && !handoffAllowed(handoff, tenantId, { requiredAgentKey: item.agentKey })) {
+            handoff = buildHandoff({ runId: previous.run_id, parentRunId: previous.parent_run_id ?? null,
+              parentStepId: previous.step_id ?? null, tenantId, agentKey: item.agentKey, correlationId,
+              previousCorrelationId: previous.correlation_id ?? null, createdAt: now().toISOString() });
+          }
+          run = await runtime.start(identity, tenantId, {
+            agentKey: item.agentKey, objective: item.objective, synthetic: true, correlationId,
+            idempotencyKey: input.idempotencyKey + ':' + index,
+            parentRunId: independent ? null : previous?.run_id ?? null,
+            parentStepId: independent ? null : previous?.step_id ?? null,
+            deadlineMs: input.deadlineMs, handoff,
           });
-          current = { ...run, ...result };
-          if (result.status !== 'RUNNING') break;
+          let current = run;
+          for (const [toolIndex, message] of (item.messages ?? []).entries()) {
+            const result = await runtime.step(identity, tenantId, run.run_id, {
+              kind: 'TOOL', message, correlationId, idempotencyKey: input.idempotencyKey + ':' + index + ':tool:' + toolIndex,
+            });
+            current = { ...run, ...result };
+            if (result.status !== 'RUNNING') break;
+          }
+          if (current.status === 'RUNNING') {
+            const result = await runtime.step(identity, tenantId, run.run_id, {
+              kind: 'RESULT', note: 'orchestration step complete', correlationId,
+              idempotencyKey: input.idempotencyKey + ':' + index + ':result',
+            });
+            current = { ...run, ...result };
+          }
+          executed.push({ run_id: run.run_id, agent_key: item.agentKey, product: manifest.product,
+            status: current.status ?? run.status, reason: current.reason ?? current.tool?.reason,
+            handoff: current.handoff ?? run.handoff, correlation_id: correlationId });
+          if (!independent && current.status !== 'COMPLETED') break;
+          previous = { ...current, parent_run_id: run.parent_run_id ?? null };
+        } catch (error) {
+          // A failed intermediate step is reported, not thrown: the plan keeps
+          // the completed hops and their durable evidence. In chain mode the
+          // plan stops; in independent mode the remaining agents still run.
+          executed.push({ run_id: run?.run_id ?? null, agent_key: item.agentKey, product: manifest.product,
+            status: 'FAILED', reason: typeof error?.code === 'string' ? error.code : 'ORCHESTRATION_STEP_FAILED',
+            correlation_id: correlationId, handoff: run?.handoff ?? null });
+          if (!independent) break;
+          previous = null;
         }
-        if (current.status === 'RUNNING') {
-          const result = await runtime.step(identity, tenantId, run.run_id, {
-            kind: 'RESULT', note: 'orchestration step complete', correlationId,
-            idempotencyKey: input.idempotencyKey + ':' + index + ':result',
-          });
-          current = { ...run, ...result };
-        }
-        executed.push({ run_id: run.run_id, agent_key: item.agentKey, product: manifest.product,
-          status: current.status ?? run.status, handoff: current.handoff ?? run.handoff, correlation_id: correlationId });
-        if (!independent && current.status !== 'COMPLETED') break;
-        previous = { ...current, parent_run_id: run.parent_run_id ?? null };
       }
       const completed = executed.length === input.plan.length && executed.every(item => item.status === 'COMPLETED');
       return Object.freeze({ status: completed ? 'COMPLETED' : 'PARTIAL', mode: independent ? 'independent' : 'chain',

@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL T11 ذاكرة الوكلاء وhandoff وoutbox: `handoffAllowed` يرفض أي مفتاح محتوى غير مولَّد (context/messages/prompt)؛ `createMemoryStore.transact` متسلسل بلا lost update؛ `countOutbox` و`backpressure` على backlog bounded؛ `orchestrator` يسجل فشل الخطوة الوسطية ويتابع `independent`؛ مخطط كتابة الذاكرة محدود بـ`MEMORY_LIMITS.maxValueChars`. التحقق: T11 10/10 وagent 70/70 و357 PASS/5 SKIP، PG18.6 memory DB 1/1 وoutbox DB 1/1 (unique+RLS+lease+lineage) وmigration-order 8/8، build 67 exit 0، diff-check 0؛ staging/production NOT VERIFIED. `Audit/t11-agent-memory-outbox-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL T10 Registry وPolicy Packs versioned: `persistent-registry` يفرض capabilities≥1 وlinks requirement/control/finding/evidence≥1 بلا تكرار، ويعيد `authorized`/`denial` مع رفض REVOKED/EXPIRED؛ `policies` يضيف rollback إلى نسخة معتمدة سابقة (OWNER، expectedVersion، يرفض mandatory/stale) ويفصل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ Secure Chat ثابت في product enums. التحقق: T10 جديد 3/3، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (71/118/90) وtarget/staging/UI حي NOT VERIFIED.
 - 2026-11-30 PARTIAL T08 تشغيل الوكلاء المحكوم: كل وكيل من الخمسة يملك أداة منتج خادمية مسجّلة (`ledger-verify`/`human-gate-status`/`risk-assist`/`secure-chat-ready`) في `product-tools.mjs` بمدخلات strictObject fail-closed، و`firewall-evaluate` alias لمعالج القراءة نفسه؛ `runtime.start` يرفض handoff أو run أصل لا يطابق الأصل/المؤسسة/correlation/الخطوة، ويشترط وجود run الأصل داخل المؤسسة؛ إصلاح `listOutbox` في المخزن الذاكري كي لا تحجب مفاتيح idem الأحداث. التحقق: T08 7/7، حزمة agent/API/governance/enrollment 329 PASS + 1 SKIP + 0 FAIL، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (المقام 71/118/90) وstaging/production وربط HTTP NOT VERIFIED.
 - 2026-11-30 PARTIAL T07 بوابة حوكمة خادمية: `src/server/governance/gateway.mjs` — هوية وبصمات grant/policy/model/request، Risk 3×3 حتمي، input/output firewall، human gate بفصل مهام، مزود خلف `AIGAS_GOVERNANCE_GATEWAY=live` وإلا SYNTHETIC_LAB، state machine صريحة مع correlation/idempotency وعدّاد مزود، evidence سلسلة hash وfile store بقفل/fsync؛ unit 14/14 و55/55 وحزمة API 10/10 وbuild PASS؛ لا route جديد (المقام 71/118/90 كما هو) وربط HTTP/مزود حي NOT VERIFIED.
@@ -44,6 +45,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — T11 ذاكرة الوكلاء وhandoff وoutbox والتعافي
+- **تم:** رفض أي مفتاح محتوى في handoff؛ تسلسل معاملات المخزن الذاكري؛ backlog/backpressure مع `countOutbox`؛ catch لفشل الخطوة الوسطية مع `reason` واستمرار independent؛ حد محتوى الذاكرة على `maxValueChars`؛ 0056 يخزّن correlation/agent_version/handoff على run row.
+- **التحقق:** PASS محلي — T11 10/10، agent 70/70، حزمة 357 PASS/5 SKIP/0 FAIL، PG18.6 memory DB 1/1 وoutbox DB 1/1 وmigration-order 8/8، build 67 exit 0، `git diff --check` 0. فشل توازي ملفَي DB (`tuple concurrently updated`) عولج بـ`--test-concurrency=1` وكان سبب بيئيًا.
+- **الحالة:** PARTIAL؛ لا route جديد؛ `0056` إضافي غير مطبق على target؛ staging/production/runtime worker الحقيقي NOT VERIFIED. المقام 83 وملفات Audit التاريخية بلا تغيير.
+- **ملفات:** `src/server/agents/{contracts,orchestrator,outbox,repository,runtime}.mjs`, `migrations/0056_aigas_agent_run_handoff_lineage.sql`, `tests/agent-t11-memory-handoff-outbox.test.mjs`.
+- **مفتوح:** تطبيق/تشغيل على staging، worker مجدول حقيقي، وتفعيل backpressure لدى المنتِج.
 ## [2026-11-30] — T10 Registry وPolicy Packs versioned
 - **تم:** تشديد عقد السجل (capabilities≥1 وروابط requirement/control/finding/evidence≥1 بلا تكرار)، وإضافة `registryAuthorization` و`authorized/denial` لرفض النسخة REVOKED/EXPIRED؛ إضافة عملية `rollback` للسياسة إلى نسخة معتمدة سابقة بفصل مهام وحماية mandatory، وتفصيل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ إثبات Secure Chat في enum المنتجات.
 - **التحقق:** PASS محلي — T10 3/3 (UI contract + عقد المنتجات + PG18 lifecycle)، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67، `git diff --check` exit 0.
