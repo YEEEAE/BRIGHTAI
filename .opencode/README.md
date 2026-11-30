@@ -205,10 +205,10 @@ The default OpenCode config loads 11 curated ECC skills via the `instructions` a
 - coding-standards
 - backend-patterns
 - frontend-patterns
-- frontend-slides
+- slides
 - security-review
 - tdd-workflow
-- strategic-compact
+- context-budget
 - eval-harness
 - verification-loop
 - api-design

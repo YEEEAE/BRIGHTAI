@@ -240,5 +240,5 @@ Use `brand-voice` plus `content-engine` to generate platform-native content, the
 
 - `brand-voice` — Build a reusable voice profile from real X and site/source material
 - `content-engine` — Generate platform-native content for X
-- `crosspost` — Distribute content across X, LinkedIn, and other platforms
+- `content-engine` — distribute content across X, LinkedIn, Threads, and other platforms
 - `connections-optimizer` — Reorganize the X graph before drafting network-driven outreach

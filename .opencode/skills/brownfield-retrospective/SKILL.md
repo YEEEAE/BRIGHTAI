@@ -137,7 +137,7 @@ planner (scope the row)
 ```
 
 - Update `gap-register.md` statuses as rows close; the register is the durable state, not the conversation.
-- On session boundaries, hand off through the project's memory mechanism (`unified-memory`, context carriers) so the next session resumes from the register alone.
+- On session boundaries, hand off through the project's memory mechanism (`knowledge-ops`, context carriers) so the next session resumes from the register alone.
 
 ### Phase 6 — Closure and Re-Audit
 

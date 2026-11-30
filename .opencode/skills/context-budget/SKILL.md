@@ -1,6 +1,6 @@
 ---
 name: context-budget
-description: Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested. Use for context-budget requests about remaining capacity or installed context overhead.
+description: Routes live context checks to the native Codex or Claude Code meter, and gives the compaction decision guide and hook settings for long sessions. Absorbs the former strategic-compact skill. Performs a bounded static component audit only when explicitly requested. Use for context-budget, remaining-capacity, token-overhead, "should I compact", or session-compaction requests.
 metadata:
   origin: ECC
 ---
@@ -12,9 +12,10 @@ estimated installation audit behind an explicit opt-in.
 
 ## Default: Live Context
 
-Treat an invocation with no audit request as a live-context request. This
-includes requests for the current window, remaining capacity, headroom, token
-usage, or a context breakdown.
+Treat an invocation with no audit request and no compaction question as a
+live-context request. This includes requests for the current window, remaining
+capacity, headroom, token usage, or a context breakdown. When the user instead asks
+whether or when to compact, skip to Compaction Strategy.
 
 For this default path:
 
@@ -131,3 +132,115 @@ values, missing or non-string types, and blank lines are unclassified. Neither c
 These counts do not establish active context, remaining room, token usage, billing, or what a
 reconnect loads. For current harness-reported context and usage, use the version-appropriate
 [`/context` and `/usage` commands (`/cost` is an alias)](https://code.claude.com/docs/en/commands).
+
+## Compaction Strategy (absorbed from `strategic-compact`)
+
+When the user asks whether or when to compact — or a session is approaching its limit —
+use this section instead of the terse live-context reply.
+
+### Why compact at boundaries
+
+Auto-compaction triggers at arbitrary points: often mid-task, unaware of logical task
+boundaries, and capable of interrupting a multi-step operation. Compact at phase edges
+instead: after exploration and before execution, after a milestone, and before a major
+context shift.
+
+### Decision guide
+
+| Phase transition | Compact? | Why |
+| --- | --- | --- |
+| Research → Planning | Yes | Research context is bulky; the plan is the distilled output |
+| Planning → Implementation | Yes | The plan is written down; free context for code |
+| Implementation → Testing | Maybe | Keep it if tests reference recent code; compact when switching focus |
+| Debugging → Next feature | Yes | Debug traces pollute unrelated work |
+| Mid-implementation | No | Losing variable names, file paths, and partial state is costly |
+| After a failed approach | Yes | Clear the dead-end reasoning before retrying |
+
+### What survives
+
+| Persists | Lost |
+| --- | --- |
+| Always-loaded instruction files | Intermediate reasoning and analysis |
+| Files on disk | File contents read earlier |
+| Memory files and the project mind | Multi-step conversation context |
+| Git state (commits, branches) | Tool call history and counts |
+| The task list — **only if the todo tools exist** | Nuanced preferences stated verbally |
+
+> **Do not rely on the task list surviving.** Recent Claude Code versions removed the
+> todo/task tools by default on newer models; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` restores
+> them per machine and does not travel with a skill. Write the plan to a file before
+> compacting — a file survives every version and every model.
+
+### Best practices
+
+1. Compact after planning, once the plan is **written to a file**.
+2. Compact after debugging, before unrelated work.
+3. Do not compact mid-implementation.
+4. The hook tells you *when*; you decide *if*.
+5. Write state to files or memory before compacting.
+6. Use `/compact` with a summary: `/compact Focus on implementing auth middleware next`.
+
+### Hook setup
+
+The `suggest-compact.js` hook runs on PreToolUse (Edit/Write) and combines two signals:
+
+1. **Context size (primary)** — sums `input_tokens + cache_read_input_tokens +
+   cache_creation_input_tokens` from the latest usage record and suggests `/compact` at a
+   window-scaled threshold (160k on a 200k window, 250k on a 1M window), re-reminding
+   after each additional 60k. A valid native compaction budget can lower the threshold to
+   80% of that budget.
+2. **Tool-call count (secondary)** — suggests at a configurable threshold (default 50
+   calls), then every 25 calls.
+
+Tool count alone is a weak proxy: a few large reads can fill a window in very few calls,
+while many tiny calls can cross 50 with an empty window. The context-size signal fires
+when it matters.
+
+**Plugin install:** no setup. The plugin's `hooks/hooks.json` already registers the hook
+(`pre:edit-write:suggest-compact`, active in `standard` and `strict`). Do not duplicate it
+in `settings.json` — `~/.claude/scripts/` does not exist on plugin installs.
+
+**Manual install:** add to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [{ "type": "command", "command": "node ~/.claude/scripts/hooks/suggest-compact.js" }]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [{ "type": "command", "command": "node ~/.claude/scripts/hooks/suggest-compact.js" }]
+      }
+    ]
+  }
+}
+```
+
+### Configuration
+
+- `COMPACT_THRESHOLD` — tool calls before the first suggestion (default 50)
+- `COMPACT_CONTEXT_THRESHOLD` — context tokens before the size suggestion; `0` disables it
+- `COMPACT_CONTEXT_INTERVAL` — additional tokens before the suggestion repeats (default 60000)
+- `COMPACT_STATE_TTL_DAYS` — days before stale per-session state is swept (default 14)
+- `ECC_CONTEXT_WINDOW_TOKENS` — explicit window size, overriding auto-detection
+- `CLAUDE_CODE_AUTO_COMPACT_WINDOW` — the native auto-compact trigger, used only as a last-resort fallback
+
+Window precedence: `ECC_CONTEXT_WINDOW_TOKENS`, a `[1m]` marker, a known large-window model
+family, observed tokens above 200k, the native auto-compact fallback, then the inferred
+200k default. The native compact trigger is not proof of model capacity.
+
+### Token-optimization patterns
+
+- **Trigger-table lazy loading** — load skills on demand instead of at session start.
+- **Context composition awareness** — always-loaded instruction files, loaded skills
+  (1–5K tokens each), conversation history, and tool results are the main consumers.
+- **Duplicate instruction detection** — the same rules in global and project files, or
+  multiple skills covering one domain, waste baseline context.
+
+## Related
+
+- `continuous-learning-v2` — captures patterns before a session ends
+- `cost-tracking` — token spend rather than context capacity

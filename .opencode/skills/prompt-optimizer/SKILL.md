@@ -383,5 +383,5 @@ Recommended: Opus 5 for blueprint planning, Sonnet 5 for phase execution.
 | `skill-stocktake` | Audit which components are installed (use instead of hardcoded catalog) |
 | `search-first` | Research phase in optimized prompts |
 | `blueprint` | EPIC-scope optimized prompts (invoke as skill, not command) |
-| `strategic-compact` | Long session context management |
+| `context-budget` | Long session context and compaction management |
 | `cost-aware-llm-pipeline` | Token optimization recommendations |

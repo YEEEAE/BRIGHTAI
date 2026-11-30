@@ -1,9 +1,7 @@
----
-name: unified-memory
-description: Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. Use when an agent must save work state, transfer context, resume another agent's task, or search shared project knowledge.
-metadata:
-  origin: ECC
----
+# ECC Memory Vault Reference
+
+> Absorbed from the former `unified-memory` skill. This is the full execution contract;
+> `knowledge-ops` holds the routing rules.
 
 # Unified Memory
 

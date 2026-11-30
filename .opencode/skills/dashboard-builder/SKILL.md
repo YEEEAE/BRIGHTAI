@@ -104,6 +104,6 @@ Every panel should answer a real question. If it does not, remove it.
 
 ## Related Skills
 
-- `research-ops`
+- `deep-research` for current external evidence behind a dashboard metric
 - `backend-patterns`
 - `terminal-ops`

@@ -43,6 +43,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — دمج المهارات المتداخلة في `.opencode/skills`
+- **تم:** دمج 10 مهارات متداخلة في مضيفاتها الطبيعية (continuous-learning→v2، homelab-network-readiness→setup، council-multi-model→council، crosspost→content-engine، research-ops→deep-research، frontend-slides→slides، dev-team→team-builder، autonomous-loops→continuous-agent-loop، strategic-compact→context-budget، unified-memory→knowledge-ops) مع نقل مراجع وسكربتات بدل حذفها.
+- **التحقق:** PASS محليًا — 323 SKILL.md (كانت 333)، frontmatter YAML وname=dir سليمان، لا إحالات لعناوين محذوفة، `opencode.json` و`harness-audit.js` محدثان، `node --check` و`git diff --check` PASS.
+- **الحالة:** DONE محليًا؛ لم يُعدّل `ecc-install-state.json` ولا commit/push، و`ecc` update قد يستعيد المحذوف أو يستبدل المدمج — NOT VERIFIED.
+- **ملفات:** `.opencode/skills/`, `.opencode/opencode.json`, `.opencode/scripts/harness-audit.js`.
+- **مفتوح:** إعادة الدمج عند ترقية ECC أو رفعه كمقترح upstream.
+
 ## [2026-11-30] — T08 تشغيل الوكلاء المحكوم وأدوات المنتج
 - **تم:** تسجيل أدوات المنتج الأربع المعلنة بمعالجات خادمية fail-closed بدل `TOOL_UNAVAILABLE`، وربط `firewall-evaluate`، وتشديد `runtime.start` على هوية الأصل/التسليم، وإصلاح `listOutbox` الذاكري.
 - **التحقق:** PASS محلي — T08 7/7 (5 مستقل + سلسلة خمسة + replay + deadline/revoke + forged handoff + عقد الأداة)، حزمة agent/API 329 PASS و1 SKIP و0 FAIL، build 67 صفحة exit 0، `git diff --check` exit 0.

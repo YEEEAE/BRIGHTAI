@@ -73,7 +73,7 @@ Produce platform-native posts. Do not duplicate copy across platforms.
 - **LinkedIn**: 3 posts — problem angle, proof/insight angle, direct invitation angle
 - **X**: 5–6 standalone posts + one thread (8–10 tweets)
 
-Delegate final platform adaptation to `content-engine` and `crosspost` when needed.
+Delegate final platform adaptation and cross-platform distribution to `content-engine` when needed.
 
 ### Step 6: Short-Form Video Scripts
 
@@ -161,5 +161,5 @@ Delete and rewrite any of these:
 Use `skills/marketing-campaign` for the full campaign planning and orchestration workflow.
 Delegate voice capture to `brand-voice`.
 Delegate platform-native content production to `content-engine`.
-Delegate multi-platform distribution to `crosspost`.
+Delegate multi-platform distribution to `content-engine`.
 Use `market-research` for deep audience or competitive intelligence.

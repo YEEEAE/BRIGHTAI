@@ -356,7 +356,7 @@ original inventory → geometric falsifier → independent object/viewpoint chec
 
 ## Related Skills
 
-- [research-ops](../research-ops/SKILL.md): route broader research requests.
+- [deep-research](../deep-research/SKILL.md): route broader research requests and choose the right research lane.
 - [deep-research](../deep-research/SKILL.md): discover and synthesize background sources.
 - [exa-search](../exa-search/SKILL.md): optional discovery when configured.
 - [security-review](../security-review/SKILL.md): application security review, separate from passive OSINT.

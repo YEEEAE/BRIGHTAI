@@ -109,6 +109,6 @@ Delete and rewrite any:
 
 - `brand-voice` — source-derived voice capture (run before content production)
 - `content-engine` — platform-native content production
-- `crosspost` — multi-platform distribution
+- `content-engine` — platform-native drafts and multi-platform distribution
 - `market-research` — audience and competitive intelligence
 - `seo` — on-page optimisation for landing page copy

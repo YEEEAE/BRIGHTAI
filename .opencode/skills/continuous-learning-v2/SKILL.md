@@ -1,6 +1,6 @@
 ---
 name: continuous-learning-v2
-description: Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.
+description: Instinct-based learning system that observes sessions via hooks and evolves atomic instincts into skills, commands, or agents. v2.1 adds project-scoped instincts. Absorbs the deprecated v1 continuous-learning Stop-hook extractor. Use when capturing lessons from a session, managing instincts, migrating from v1, or promoting instincts into skills, commands, or agents.
 metadata:
   version: 2.1.0
   origin: ECC
@@ -364,6 +364,60 @@ v2.1 is fully compatible with v2.0 and v1:
 - Existing `~/.claude/skills/learned/` skills from v1 still work
 - Stop hook still runs (but now also feeds into v2)
 - Gradual migration: run both in parallel
+
+### Legacy v1 configuration (absorbed from the deprecated `continuous-learning` skill)
+
+v1 was a Stop-hook-only extractor: it evaluated the session at the end, detected a
+pattern, and saved a full skill to `~/.claude/skills/learned/`. It is superseded by
+this skill and is no longer shipped separately. Keep the notes below only to read or
+retire an existing v1 install.
+
+```json
+{
+  "min_session_length": 10,
+  "extraction_threshold": "medium",
+  "auto_approve": false,
+  "learned_skills_path": "~/.claude/skills/learned/",
+  "patterns_to_detect": [
+    "error_resolution",
+    "user_corrections",
+    "workarounds",
+    "debugging_techniques",
+    "project_specific"
+  ],
+  "ignore_patterns": ["simple_typos", "one_time_fixes", "external_api_issues"]
+}
+```
+
+v1 Stop hook (manual install path; prefer the plugin's v2 observation hooks):
+
+```json
+{
+  "hooks": {
+    "Stop": [{
+      "matcher": "*",
+      "hooks": [{
+        "type": "command",
+        "command": "~/.claude/skills/continuous-learning/evaluate-session.sh"
+      }]
+    }]
+  }
+}
+```
+
+That shell entry only counts messages and logs to stderr; it never delivers a nudge
+and does not read `stop_nudge_opt_in`. Delivery required the JavaScript evaluator
+(`scripts/hooks/evaluate-session.js`) with a synchronous Stop registration, a
+SessionStart lease, a first-Stop check, a once-per-session delivery marker, and
+`stop_nudge_opt_in: true` in `config.json`. Do not rebuild that machinery: v2
+observes every tool call through PreToolUse/PostToolUse instead, so no session-end
+blocking turn is needed.
+
+Why retire v1: skills fire probabilistically (~50–80%), so Stop-only observation
+missed sessions; v2 hooks fire deterministically, store project-scoped instincts,
+and score confidence instead of saving full skills directly. To migrate, remove the
+v1 Stop block from `settings.json`, keep any `~/.claude/skills/learned/` content you
+still want, and let v2 observe from then on.
 
 ## Privacy
 

@@ -90,7 +90,7 @@ Delete and rewrite any of these:
 Use this skill before or inside:
 
 - `content-engine`
-- `crosspost`
+- `content-engine` — adapts the profile across platforms and distributes it
 - `lead-intelligence`
 - article or launch writing
 - cold or warm outbound across X, LinkedIn, and email

@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline citations and confidence levels. Use when the user asks to research a topic in depth, run a deep dive or investigation, or do competitive analysis, technology evaluation, market sizing, or due diligence on a company.
+description: Produce cited research reports from multiple web sources using firecrawl and exa MCP tools, and route lighter research asks to the right lane. Absorbs the former research-ops wrapper. Use when the user asks to research a topic in depth, run a deep dive or investigation, compare options, enrich people or companies, or do competitive analysis, technology evaluation, market sizing, or due diligence.
 metadata:
   origin: ECC
 ---
@@ -12,6 +12,55 @@ metadata:
 > promising coverage or quoting live source counts.
 
 Produce thorough, cited research reports from multiple web sources using firecrawl and exa MCP tools.
+
+## Start Here: Choose the Lane
+
+This skill is the entry point for any research ask, including the lighter ones the
+former `research-ops` wrapper handled. Classify the ask before searching; a heavy
+multi-source pass is wasted on a quick factual question, and a quick search is
+negligent when the user needs a decision memo.
+
+| Ask | Lane | What it produces |
+| --- | --- | --- |
+| "What's the latest…", "look this up" | Quick discovery | Short answer with dates and source links |
+| "Compare X and Y", "should we…" | Comparison / decision memo | Ranked option table plus a recommendation |
+| "Who should I talk to", "enrich this company" | Enrichment | `lead-intelligence` instead of generic research |
+| "Research this properly" | Deep dive | The full cited report below |
+| The same question keeps returning | Monitoring | Say so explicitly and propose a workflow or monitor instead of repeating the search |
+
+Route to the specialized skills when they own the job: `exa-search` for fast
+current-web discovery, `market-research` when the outcome must be a ranked
+recommendation or market view, `lead-intelligence` for people/company targeting, and
+`knowledge-ops` when the result should be stored as durable project context.
+
+### Evidence boundaries
+
+- Do not answer current questions from stale memory when fresh search is cheap.
+- Start from what the user already gave you. Normalize supplied material into
+  already-evidenced facts, needs-verification, and open questions; do not restart the
+  analysis from zero.
+- Separate sourced fact, user-provided evidence, inference, and recommendation.
+- Do not spin up a heavyweight pass when local code or docs already answer it.
+
+For a light lane, report in this shape:
+
+```text
+QUESTION TYPE
+- factual / comparison / enrichment / monitoring
+
+EVIDENCE
+- sourced facts
+- user-provided context
+
+INFERENCE
+- what follows from the evidence
+
+RECOMMENDATION
+- answer or next move
+- whether this should become a monitor
+```
+
+Freshness-sensitive answers always include concrete dates.
 
 ## When to Activate
 

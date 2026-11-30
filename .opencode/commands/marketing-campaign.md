@@ -115,7 +115,7 @@ This command invokes:
 - `marketing-agent` — campaign planning and copy production
 - `brand-voice` — voice capture when tone needs locking across multiple outputs
 - `content-engine` — platform-native social content production
-- `crosspost` — multi-platform distribution
+- `content-engine` — platform-native drafts and multi-platform distribution
 - `market-research` — deep audience or competitive intelligence
 
 ## Related Commands
