@@ -3,12 +3,12 @@ import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
 export const prerender = true;
-const description = 'ابدأ حوكمة استخدام واحد بمالك ونطاق ومتطلبات وضوابط واختبار وقرار مراجعة، مع التمييز بين النظام والإرشاد والمعيار.';
+const description = 'دليل تنفيذ حوكمة الذكاء الاصطناعي في السعودية للجهات والشركات. ست خطوات لحصر الاستخدامات وتقييم المخاطر وتوثيق الموافقات والأدلة.';
 const article = articleStructuredData('حوكمة الذكاء الاصطناعي في السعودية', description, Astro.url.pathname);
 const faqs = [{"question": "هل شراء منصة يثبت تطبيق الحوكمة؟", "answer": "لا؛ تحتاج نطاقًا ومسؤوليات ومراجعات واختبارات وأدلة وقرارًا من المخول. المثال هنا تعليمي، ولا يثبت تشغيل منتج أو امتثال منشأة."}, {"question": "هل الخطوات الست متطلب رسمي؟", "answer": "لا؛ هي طريقة عمل تعليمية مقترحة. راجع جدول المصادر لتمييز النظام الملزم ووثيقة النطاق الحكومي والإطار الطوعي والمعيار."}];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) };
 ---
-<PageShell title="حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI" description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'حوكمة الذكاء الاصطناعي في السعودية' }]} ogType="article" structuredData={article}>
+<PageShell title="حوكمة الذكاء الاصطناعي في السعودية | دليل التنفيذ" description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'حوكمة الذكاء الاصطناعي في السعودية' }]} ogType="article" structuredData={article}>
   <div class="reading-layout"><aside class="reading-nav" aria-label="في هذا الدليل"><h2>في هذا الدليل</h2><a href="#enterprise-experiment">حوكمة التجارب</a><a href="#part-1">صفة المرجع ونطاقه</a><a href="#part-2">خطوات العمل</a><a href="#decision">بوابات القرار</a><a href="#example">مثال اصطناعي</a><a href="#limits">الحدود والخطوة التالية</a><a href="/docs/">← كل الأدلة</a></aside><article>
     <p class="eyebrow">دليل عملي · الاطلاع على المصادر موضح في بيانات التحرير</p><h1>حوكمة الذكاء الاصطناعي في السعودية</h1>
     <p class="lead">ابدأ باستخدام واحد: سمِّ مالكه، وحدد غرضه وبياناته والقرار الذي يؤثر فيه، ثم اجمع المراجعات اللازمة قبل إدخال بيانات فعلية. مخرجك الأول بطاقة استخدام وقرار اختبار محدود، لا شراء منصة ولا موافقة عامة على AI.</p>
@@ -38,6 +38,17 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <section class="block" id="sectors"><h2>كيف تبدأ حوكمة التجربة حسب القطاع؟</h2>
       <p>للجهات الحكومية، وثّق مصدر بيانات الخدمة وصلاحية الوصول ومن يراجع المخرجات قبل مشاركتها. راجع <a href="/solutions/government/">سيناريوهات حوكمة الذكاء الاصطناعي للجهات الحكومية</a>.</p>
       <p>للبنوك والمؤسسات المالية، حدّد هل المخرج يساند الموظف أو يدخل في قرار يمس العميل، وحدّد من يملك القرار وأين تحفظ أدلته. راجع <a href="/solutions/finance/">سيناريوهات حوكمة الذكاء الاصطناعي في القطاع المالي</a>.</p>
+      <p>للمنشآت الصحية، ابدأ بتجربة على بيانات اصطناعية، وحدّد ما إذا كان المخرج إداريًا أو يؤثر في قرار سريري، ومن يراجع أثر الخطأ قبل التوسع. راجع <a href="/knowledge/ai-governance-healthcare/">دليل حوكمة الذكاء الاصطناعي في الرعاية الصحية</a>.</p>
+    </section>
+    <section class="block" id="implementation-kit">
+      <h2>قوالب تنفيذ الحوكمة لحالة استخدام واحدة</h2>
+      <p>استخدم معرّف حالة الاستخدام نفسه في القوالب الثلاثة لتربط السياسة بالخطر والقرار عند المراجعة.</p>
+      <ol class="list">
+        <li><a href="/resources/ai-use-policy/">قالب سياسة استخدام الذكاء الاصطناعي</a> لتحديد المستخدمين والبيانات والمهام المسموح بها.</li>
+        <li><a href="/resources/ai-risk-register/">قالب سجل مخاطر الذكاء الاصطناعي</a> لتوثيق الضرر المحتمل والضابط ودليل اختباره.</li>
+        <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة</a> لتحديد المعتمد وربط قراره بالدليل وموعد المراجعة.</li>
+      </ol>
+      <p>بعد تعبئة القوالب، استكمل المراجعة حسب نوع القرار في <a href="/docs/topics/ai-governance/">مسار حوكمة الذكاء الاصطناعي والرقابة البشرية</a>.</p>
     </section>
     <GuideSources sources={["law", "commencement", "government", "nist", "iso"]} />
     <section class="block" id="faq"><h2>أسئلة شائعة</h2>{faqs.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}</section>

@@ -7,7 +7,7 @@ const { redirects } = JSON.parse(readFileSync(new URL('../redirects.json', impor
 const query = '?audit=1&topic=%D8%B9%D8%B1%D8%B6';
 
 test('every public alias returns the same 301 destination and preserves the query for GET and HEAD', () => {
-  assert.equal(redirects.length, 159);
+  assert.equal(redirects.length, 162);
   for (const { source, destination } of redirects) {
     for (const method of ['GET', 'HEAD']) {
       assert.deepEqual(publicRedirectForRequest(method, source, query), {
@@ -15,6 +15,19 @@ test('every public alias returns the same 301 destination and preserves the quer
         location: destination + query,
       }, `${method} ${source}`);
     }
+  }
+});
+
+test('legacy Saudi search landing pages with trailing slashes resolve to their current equivalents', () => {
+  for (const [source, destination] of [
+    ['/docs/ai-governance-saudi-arabia/', '/knowledge/ai-governance-saudi/'],
+    ['/hub/ai-governance/', '/docs/topics/ai-governance/'],
+    ['/docs/pdpl-ai-complete-guide/', '/knowledge/pdpl-and-ai/'],
+  ]) {
+    assert.deepEqual(publicRedirectForRequest('GET', source, query), {
+      status: 301,
+      location: destination + query,
+    });
   }
 });
 

@@ -1,6 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/docs/ai-governance-saudi-arabia",
+      "destination": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "source": "/hub/ai-governance",
+      "destination": "/docs/topics/ai-governance/"
+    },
+    {
+      "source": "/docs/pdpl-ai-complete-guide",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
       "source": "/docs/topics/ai-governance/index.html",
       "destination": "/docs/topics/ai-governance/"
     },

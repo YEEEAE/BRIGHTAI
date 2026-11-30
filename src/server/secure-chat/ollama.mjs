@@ -59,7 +59,15 @@ async function requestCompletion(model, messages, signal, prepared, policy, limi
     validateToolMessages(messages, prepared.byName);
     if (await policy.pre(messages) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
   }
-  const request = { model: model.id, messages, tools: prepared?.wire, stream: false, max_tokens: limits.outputTokens };
+  const request = {
+    model: model.id,
+    messages,
+    tools: prepared?.wire,
+    stream: false,
+    max_tokens: limits.outputTokens,
+    // Keep the small text-response budget available for visible completion tokens.
+    reasoning_effort: prepared ? undefined : 'none',
+  };
   const payload = JSON.stringify(request);
   const inputBytes = Math.min(model.maxInputBytes, limits.inputTokens - model.inputOverheadTokens);
   if (Buffer.byteLength(payload) > inputBytes) throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');

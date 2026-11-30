@@ -40,6 +40,7 @@ test('local Ollama fails closed and releases its concurrency slot', async t => {
   const [url, options] = upstream.mock.calls[0].arguments;
   assert.equal(url, settings.OLLAMA_BASE_URL + '/chat/completions');
   assert.equal(JSON.parse(options.body).max_tokens, 16);
+  assert.equal(JSON.parse(options.body).reasoning_effort, 'none');
   assert.equal(options.redirect, 'error');
   resolveResponse(Response.json(null));
   await assert.rejects(first, { code: 'INVALID_PROVIDER_REPLY' });
