@@ -1,7 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
-- 2026-11-29 PARTIAL P11 أساس التجربة/المصادقة: auth E2E محلي كامل (JWT EdDSA/JWKS، Origin/CSRF، دعوة، trial 48h/expiry) + trial DB (حصص/إلغاء/انتهاء/one-per-identity/operator) PASS على PG18.6؛ MFA مرفوض صراحة وSSO بلا IdP حي؛ البيئة المستهدفة NOT VERIFIED. `Audit/p11-trial-commercial-auth-2026-11-29/REPORT.md`.
+- 2026-11-29 PARTIAL P11 أساس التجربة/المصادقة: auth E2E محلي كامل (JWT EdDSA/JWKS، Origin/CSRF، دعوة، trial 48h/expiry) + trial DB (حصص/إلغاء/انتهاء/one-per-identity/operator) PASS على PG18.6 + HTTP E2E مصادق لدورة kernel/operator والحصص والانتهاء وفصل self-service PASS؛ MFA مرفوض صراحة وSSO بلا IdP حي؛ البيئة المستهدفة NOT VERIFIED. `Audit/p11-trial-http-2026-11-30/REPORT.md`, `Audit/p11-trial-commercial-auth-2026-11-29/REPORT.md`.
 - 2026-11-26 PARTIAL Firewall agent: API وحلقة metadata-only مع Kernel/Groq؛ مراجعة HG تربط الحمولة والمنحة وتعيد فحص المنحة؛ مفتاح الربط وتوحيد اسمَي مفتاح Groq محليًا PASS بلا اتصال خارجي؛ سجلا الاعتماد والميزانية غير مهيأة والبيئة المستهدفة NOT VERIFIED؛ تجربة فقط غير مدعومة في الربط؛ `Audit/firewall-agent-foundation-2026-11-26.md`, `Audit/firewall-groq-registry-pending-2026-11-26.md`.
 - 2026-11-26 P03 أساس Agent Runtime محلي: `src/server/agents/` + 7 نقاط `/app/api/agents/`،ب lifecycle محدود/handoff/allowlist/policy recheck/HG pause/outbox ذري؛ unit 15/15 وAPI contract 194/194 وbuild PASS؛ Postgres/RLS وStaging/Production وPASS_VERIFIED NOT VERIFIED. `Audit/p03-agent-runtime-2026-11-26/REPORT.md`.
 - 2026-11-26 P02 أساس Neon/RLS: 0047 أضيفت (7 جداول وكيل + RLS/FORCE + ACL + expiry + start/read(uuid))؛ DELTA_ORDER صار يشمل 0046/0047 بعد تحقق 31 جدولًا في prod؛ إصلاح owner-name في 0047 لا في 0018 (checksum مثبت)؛ دور aigas_app_login بـSET TRUE/INHERIT FALSE بلا منح مباشر؛ منع owner DSN في kernel/db.mjs. PG18 rehearsal: fresh 43/43 وdelta 44/44 و14/14 negative PASS؛ الفرع المعزول 54 جدولًا/112 سياسة/43 إيصالًا وتحقق وكيل PASS برجوع كامل؛ Staging 43 وProduction 31 لم تُلمس؛ خطتا delta جاهزتان؛ P15 بوابة الإنتاج. `Audit/r51-p02-2026-11-26/REPORT.md`.
@@ -30,6 +30,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — HTTP E2E لدورة التجربة
+- **تم:** اختبار HTTP مصادق لدورة المؤسسة (طلب/اعتماد/تفعيل/حصة/انتهاء/إلغاء/رفض/إغلاق) وفصل self-service 100 وحدة؛ إصلاح trial-db ليستخدم `aigas_app_login` بدل `aigas_runtime` NOLOGIN.
+- **التحقق:** PASS محلي — trial-http E2E وtrial-db 1/1 وunit 3/3 وAPI 200/200؛ البيئة المستهدفة وIdP الحي NOT VERIFIED.
+- **الحالة:** PARTIAL؛ PJ-02/PJ-03/PJ-06/BE-07 محليًا PASS.
+- **ملفات:** `tests/trial-http.e2e.mjs`, `tests/trial-db.test.mjs`, `Audit/p11-trial-http-2026-11-30/REPORT.md`.
+- **مفتوح:** staging/production وIdP/بريد حي، وربط قياس الحصة بمسارات المنتج إن اعتُمد.
+
 ## [2026-11-29] — أساس P11 للتجربة والرحلة التجارية والمصادقة
 - **تم:** ربط auth E2E بدور `aigas_app_login` المحدود بدل DSN المالك؛ إبقاء CTA التجربة ظاهرًا في مختبر الحوكمة عند 320px.
 - **التحقق:** PASS محلي — build وAPI 200/200 وunit 11/11 وPG18 لـtrial/invitation/identity وChrome auth E2E و90 رحلة CTA؛ البيئة المستهدفة وIdP/MFA/قناة الاستقبال الحقيقية NOT VERIFIED.

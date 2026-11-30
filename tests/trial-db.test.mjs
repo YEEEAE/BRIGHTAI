@@ -11,9 +11,12 @@ const RELEASE = 'a'.repeat(40);
 
 test('P06-A runtime: request, review, operator channel, closed activation, quotas and expiry', { skip: !url }, async () => {
   const owner = new pg.Pool({ connectionString: url, max: 6 });
+  // 0047 provisions aigas_app_login (LOGIN, NOBYBYPASSRLS) and keeps
+  // aigas_runtime NOLOGIN. Login as the restricted app login and enter the
+  // runtime role the same way the server does; never authenticate as the owner.
   const runtimeUrl = new URL(url);
-  runtimeUrl.username = 'aigas_runtime';
-  const runtime = new pg.Pool({ connectionString: runtimeUrl.href, max: 6 });
+  runtimeUrl.username = 'aigas_app_login';
+  const runtime = new pg.Pool({ connectionString: runtimeUrl.href, max: 6, options: '-c role=aigas_runtime' });
   try {
     await installSchema(owner);
     const ids = {
@@ -35,6 +38,7 @@ test('P06-A runtime: request, review, operator channel, closed activation, quota
       [ids.operator, ids.selfOperator]);
 
     process.env.DATABASE_URL = runtimeUrl.href;
+    process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
     process.env.AIGAS_REQUIRE_RLS = 'true';
     process.env.AIGAS_ENVIRONMENT = 'local';
     process.env.AIGAS_RELEASE_SHA = RELEASE;
