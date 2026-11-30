@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 
@@ -57,6 +57,20 @@ export function sourceIdentity(strict) {
   let reason = null;
   try {
     commit = commitFrom(git('rev-parse', 'HEAD'));
+    if (process.env.RENDER === 'true') {
+      // Render can mark these tracked, non-executable scripts executable.
+      // Restore only their execute bits; status below still checks all bytes.
+      for (const name of [
+        '.opencode/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh',
+        'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep-cb.sh',
+        'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep.sh',
+      ]) {
+        if (!git('ls-tree', 'HEAD', '--', name).startsWith('100644 blob ')) continue;
+        const path = new URL(name, root);
+        const stat = lstatSync(path);
+        if (stat.isFile() && (stat.mode & 0o111)) chmodSync(path, stat.mode & 0o7666);
+      }
+    }
     const status = git('status', '--porcelain', '--untracked-files=all');
     clean = status === '';
     if (!commit) reason = 'commit_unparsed';

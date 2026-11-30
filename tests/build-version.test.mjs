@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -27,6 +27,9 @@ function fixture(t) {
     '-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', '-c', 'commit.gpgsign=false', ...args,
   ], { cwd: dir, encoding: 'utf8' }).trim();
   git('init', '-q', '-b', 'main');
+  const shellDir = join(dir, 'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence');
+  mkdirSync(shellDir, { recursive: true });
+  writeFileSync(join(shellDir, 'live-sweep.sh'), '#!/bin/sh\n', {mode: 0o644});
   git('add', '.');
   git('commit', '-q', '-m', 'fixture');
   const moduleUrl = pathToFileURL(join(dir, 'scripts/build-version.mjs')).href;
@@ -46,6 +49,14 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   process.env.RENDER = 'true';
   process.env.RENDER_GIT_COMMIT = commit;
   assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'platform claim alone must build');
+
+  const script = join(dir, 'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep.sh');
+  chmodSync(script, 0o755);
+  assert.equal(sourceIdentity(true).clean, true);
+  writeFileSync(script, 'changed bytes\n');
+  chmodSync(script, 0o755);
+  assert.throws(() => sourceIdentity(true), /dirty_tree/);
+  git('restore', '--', script);
 
   const { hooks } = buildVersion();
   hooks['astro:config:done']({ config: { outDir } });
