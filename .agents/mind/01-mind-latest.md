@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 PARTIAL T12 Firewall hardening: `firewall-v4` يضيف views مشفّرة (percent/HTML/escape/base64/hex)، تطبيع المحارف غير المرئية والمتشابهة، ومطابقة القواعد الحرفية على العرض المطبّع/المفكوك؛ فحص المخرجات يمنع credential/injection المشفّر ويعيد matcher/version/reason دون النص؛ advisory النموذج metadata-only بعد preflight. corpus v1: TP18/FP1/TN7/FN1 بمقامات 19/8/27 (precision 18/19، recall 18/19، FPR 1/8، FNR 1/19). التحقق: firewall 57 PASS/1 SKIP، agent 75 PASS/2 SKIP، API 228/228، build 67 exit 0، diff-check 0؛ R7-06-03/R7-07-03 ما زالا BLOCKED/FAIL لسجل provider فارغ وبلا تفويض؛ staging/live NOT VERIFIED. `Audit/t12-firewall-hardening-2026-12-01/REPORT.md`.
 - 2026-11-30 PARTIAL T11 ذاكرة الوكلاء وhandoff وoutbox: `handoffAllowed` يرفض أي مفتاح محتوى غير مولَّد (context/messages/prompt)؛ `createMemoryStore.transact` متسلسل بلا lost update؛ `countOutbox` و`backpressure` على backlog bounded؛ `orchestrator` يسجل فشل الخطوة الوسطية ويتابع `independent`؛ مخطط كتابة الذاكرة محدود بـ`MEMORY_LIMITS.maxValueChars`. التحقق: T11 10/10 وagent 70/70 و357 PASS/5 SKIP، PG18.6 memory DB 1/1 وoutbox DB 1/1 (unique+RLS+lease+lineage) وmigration-order 8/8، build 67 exit 0، diff-check 0؛ staging/production NOT VERIFIED. `Audit/t11-agent-memory-outbox-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL T10 Registry وPolicy Packs versioned: `persistent-registry` يفرض capabilities≥1 وlinks requirement/control/finding/evidence≥1 بلا تكرار، ويعيد `authorized`/`denial` مع رفض REVOKED/EXPIRED؛ `policies` يضيف rollback إلى نسخة معتمدة سابقة (OWNER، expectedVersion، يرفض mandatory/stale) ويفصل رفض `POLICY_VERSION_STALE`/`POLICY_VERSION_REVOKED`؛ Secure Chat ثابت في product enums. التحقق: T10 جديد 3/3، registry DB 1/1، policy lifecycle DB 1/1، API contract 228/228، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (71/118/90) وtarget/staging/UI حي NOT VERIFIED.
 - 2026-11-30 PARTIAL T08 تشغيل الوكلاء المحكوم: كل وكيل من الخمسة يملك أداة منتج خادمية مسجّلة (`ledger-verify`/`human-gate-status`/`risk-assist`/`secure-chat-ready`) في `product-tools.mjs` بمدخلات strictObject fail-closed، و`firewall-evaluate` alias لمعالج القراءة نفسه؛ `runtime.start` يرفض handoff أو run أصل لا يطابق الأصل/المؤسسة/correlation/الخطوة، ويشترط وجود run الأصل داخل المؤسسة؛ إصلاح `listOutbox` في المخزن الذاكري كي لا تحجب مفاتيح idem الأحداث. التحقق: T08 7/7، حزمة agent/API/governance/enrollment 329 PASS + 1 SKIP + 0 FAIL، build 67 صفحة exit 0، diff-check نظيف؛ لا route جديد (المقام 71/118/90) وstaging/production وربط HTTP NOT VERIFIED.
@@ -45,6 +46,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — T12 تقوية Firewall وفحص المدخلات/المخرجات
+- **تم:** `firewall-v4` views مشفّرة وتطبيع محارف غير مرئية/متشابهة ومطابقة حرفية على العرض المطبّع/المفكوك؛ فحص مخرجات يمنع credential/injection المشفّر ويعيد matcher/version/reason دون النص؛ advisory النموذج metadata-only بعد preflight.
+- **التحقق:** PASS محلي — firewall 57 PASS/1 SKIP، agent 75 PASS/2 SKIP، API 228/228، build 67 exit 0، diff-check 0؛ corpus v1 TP18/FP1/TN7/FN1 بمقامات 19/8/27 والتكرار متطابق.
+- **الحالة:** PARTIAL — R7-06-01/R7-06-02/R6-09/R6-11 محليًا؛ R7-06-03/R7-07-03 BLOCKED/FAIL لسجل provider فارغ وبلا تفويض مالك؛ staging/live NOT VERIFIED. المقام 83 دون تغيير.
+- **ملفات:** `src/shared/firewall-policy.mjs`, `src/server/firewall/guard.mjs`, `src/server/firewall/metrics.mjs`, `tests/firewall-corpus.test.mjs`.
+- **مفتوح:** اعتماد مزود مسجل، تطبيق/تشغيل staging، وتخزين قرار المخرجات في سجل إن طُلب.
 ## [2026-11-30] — T11 ذاكرة الوكلاء وhandoff وoutbox والتعافي
 - **تم:** رفض أي مفتاح محتوى في handoff؛ تسلسل معاملات المخزن الذاكري؛ backlog/backpressure مع `countOutbox`؛ catch لفشل الخطوة الوسطية مع `reason` واستمرار independent؛ حد محتوى الذاكرة على `maxValueChars`؛ 0056 يخزّن correlation/agent_version/handoff على run row.
 - **التحقق:** PASS محلي — T11 10/10، agent 70/70، حزمة 357 PASS/5 SKIP/0 FAIL، PG18.6 memory DB 1/1 وoutbox DB 1/1 وmigration-order 8/8، build 67 exit 0، `git diff --check` 0. فشل توازي ملفَي DB (`tuple concurrently updated`) عولج بـ`--test-concurrency=1` وكان سبب بيئيًا.

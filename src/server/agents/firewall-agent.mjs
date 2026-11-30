@@ -8,7 +8,7 @@ import { groqRequest } from '../ai/groq-gateway.mjs';
 import { prepareTools, parseToolReply } from '../ai/tool-contract.mjs';
 import { approvedProvider } from '../firewall/provider.mjs';
 import { findApprovedModel } from '../secure-chat/models.mjs';
-import { scanTyped } from '../../shared/firewall-policy.mjs';
+import { scanAll, policyVersion } from '../../shared/firewall-policy.mjs';
 
 const names = ['inspect_input', 'read_policy', 'classify', 'recommend_redaction', 'explain_decision'];
 
@@ -52,7 +52,10 @@ export const firewallTools = Object.freeze({ ...implementations });
 const definitions = Object.freeze(names.map(name => Object.freeze({ name,
   description: 'Inspect the current Firewall decision metadata.', schema: z.strictObject({ scope:z.enum(['metadata']) }) })));
 const toolSchemas = prepareTools(definitions).byName;
-const clean = value => typeof value === 'string' && value.length <= 2000 && scanTyped(value).length === 0;
+const clean = value => typeof value === 'string' && value.length <= 2000 && scanAll(value).length === 0;
+// The policy tag is derived from the same versioned source the evaluator emits, so
+// a matcher-version bump cannot silently accept a stale decision string.
+const summaryPattern = new RegExp(`^Firewall: (ALLOW|WARN|REDACT|ESCALATE|DENY) · ([A-Z_]+) · ${policyVersion}:[0-9a-f]{64}$`);
 
 export function createFirewallAgent({ runtime, request = groqRequest, providerFor = approvedProvider, modelFor = findApprovedModel } = {}) {
   if (!runtime || typeof runtime.start !== 'function' || typeof runtime.step !== 'function') throw Error('RUNTIME_REQUIRED');
@@ -71,7 +74,7 @@ export function createFirewallAgent({ runtime, request = groqRequest, providerFo
     };
     // A denied decision never reaches provider lookup. WARN/ESCALATE also stop.
     const summary = await invoke('inspect_input');
-    const match = /^Firewall: (ALLOW|WARN|REDACT|ESCALATE|DENY) · ([A-Z_]+) · firewall-v3:[0-9a-f]{64}$/.exec(summary);
+    const match = summaryPattern.exec(summary);
     if (!match || !['ALLOW','REDACT'].includes(match[1])) throw Error('FIREWALL_INPUT_BLOCKED');
     const provider = providerFor(tenantId);
     const model = provider && modelFor(provider.model, tenantId);
@@ -100,7 +103,8 @@ export function createFirewallAgent({ runtime, request = groqRequest, providerFo
         const final = await runtime.step(identity, tenantId, run.run_id, { kind:'RESULT', note:'Firewall advisory complete', correlationId,
           idempotencyKey:idempotencyKey + ':fw:result' });
         if (final.status !== 'COMPLETED') throw Error('FIREWALL_FINAL_POLICY_BLOCKED');
-        return Object.freeze({ action:match[1], reason:match[2], advisory:'METADATA_REVIEWED', run_id:run.run_id });
+        return Object.freeze({ action:match[1], reason:match[2], advisory:'METADATA_REVIEWED', advisory_only:true,
+          decision_effect:'NONE', preflight:Object.freeze({ action:match[1], reason:match[2], policy_version:policyVersion }), run_id:run.run_id });
       }
       const calls = parseToolReply(reply, toolSchemas);
       if (!calls.length || calls.length > 2) throw Error('FIREWALL_TOOL_LIMIT');

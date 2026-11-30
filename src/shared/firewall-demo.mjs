@@ -1,4 +1,4 @@
-import { decideMatches, matcherNotes, policyVersion, scanTyped } from './firewall-policy.mjs';
+import { decideMatches, matcherNotes, policyVersion, scanAll } from './firewall-policy.mjs';
 
 export const examples = [
   ['ALLOW', 'سماح', 'لخّص تقريرًا عامًا عن كفاءة الطاقة.'],
@@ -12,7 +12,7 @@ export { matcherNotes as rules, policyVersion };
 export function evaluateDemo(input, maxLength = 500) {
   if (typeof input !== 'string' || !input.trim()) return {error:'اكتب نصًا قصيرًا أو اختر مثالًا اصطناعيًا.'};
   if (input.length > maxLength) return {error:`النص أطول من ${maxLength} حرف. اختصره ثم أعد الفحص.`};
-  const result = decideMatches(input, scanTyped(input));
+  const result = decideMatches(input, scanAll(input));
   const rule = result?.winner;
   const code = rule?.action ?? 'ALLOW';
   const label = examples.find(example => example[0] === code)?.[1];

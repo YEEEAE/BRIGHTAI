@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { evaluateDemo } from '../src/shared/firewall-demo.mjs';
 import { evaluate } from '../src/server/firewall/core.mjs';
+import { policyVersion } from '../src/shared/firewall-policy.mjs';
 import { evaluateToolCall, registry, toolCallFields } from '../src/server/firewall/agent-registry.mjs';
 import { enforceDecision } from '../src/server/firewall/guard.mjs';
 import { decisionFingerprint, policyReference } from '../src/server/firewall/binding.mjs';
@@ -14,7 +15,7 @@ for (const row of corpus) test('synthetic matcher: ' + row.id, () => {
   assert.equal(publicResult.code, row.expected);
   assert.equal(publicResult.ruleId, row.matcher);
   assert.equal(publicResult.ruleVersion, 1);
-  assert.equal(publicResult.policyVersion, 'firewall-v3');
+  assert.equal(publicResult.policyVersion, policyVersion);
   assert.equal(publicResult.output, row.output ?? (row.expected === 'ALLOW' ? row.text : null));
   if (row.held) assert.equal(publicResult.held, true);
   const stored = evaluate(row.text, rules);

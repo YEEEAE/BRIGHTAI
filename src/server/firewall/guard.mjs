@@ -1,4 +1,4 @@
-import { scanTyped } from '../../shared/firewall-policy.mjs';
+import { scanAll } from '../../shared/firewall-policy.mjs';
 import { evaluateToolCall } from './agent-registry.mjs';
 import { evaluate } from './core.mjs';
 import { protectText } from '../secure-chat/policy.mjs';
@@ -151,14 +151,15 @@ export async function enforceDecision({ decision, tenantId, actorUserId, request
     const output = await Promise.race([provider.generate(call), deadline]);
     if (typeof output !== 'string' || output.length > 16000) throw new Error('INVALID_PROVIDER_RESPONSE');
     const filtered = evaluateOutput(output, outputRules);
-    if (!filtered.allowed) return {...base,httpStatus:422,code:'OUTPUT_BLOCKED',external_action_executed:!localSandbox,execution_status:'OUTPUT_BLOCKED'};
+    if (!filtered.allowed) return {...base,httpStatus:422,code:'OUTPUT_BLOCKED',external_action_executed:!localSandbox,execution_status:'OUTPUT_BLOCKED',
+      output_evidence: filtered.evidence ?? null, output_length: output.length};
     // A local sandbox never leaves the process, so it must never be reported as an
     // external execution or as EXECUTED.
     if (localSandbox) return { ...base, external_action_executed: false, execution_status: 'LOCAL_SANDBOX_COMPLETED',
-      provider_kind: 'LOCAL_SANDBOX', response_text: filtered.text, httpStatus: 200 };
+      provider_kind: 'LOCAL_SANDBOX', response_text: filtered.text, httpStatus: 200, output_evidence: filtered.evidence ?? null };
     return { ...base, external_action_executed: true,
       execution_status: decision.action === 'REDACT' ? 'REDACTED_AND_EXECUTED' : 'EXECUTED',
-      response_text: filtered.text, httpStatus: 200 };
+      response_text: filtered.text, httpStatus: 200, output_evidence: filtered.evidence ?? null };
   } catch {
     // For an external adapter a timeout cannot prove that the provider did not
     // receive the request. A local sandbox has no egress, so the truthful state is
@@ -170,14 +171,31 @@ export async function enforceDecision({ decision, tenantId, actorUserId, request
   } finally { clearTimeout(timer); }
 }
 
+function outputEvidence(result) {
+  return Object.freeze({
+    action: result.action, reason: result.reason,
+    rule_id: result.rule_id ?? null, rule_version: result.rule_version ?? null,
+    matcher_id: result.matcher_id ?? null, matcher_version: result.matcher_version ?? null,
+  });
+}
+
 export function evaluateOutput(output, rules) {
   try {
     // Evaluate the complete output; never truncate around a possible match.
-    if(typeof output!=='string'||output.length>4000||!Array.isArray(rules)) return {allowed:false};
-    if (scanTyped(output).some(rule => rule.id === 'credential')) return { allowed: false };
+    if(typeof output!=='string'||output.length>4000||!Array.isArray(rules)) return Object.freeze({allowed:false,reason:'OUTPUT_INVALID',
+      evidence:Object.freeze({action:'DENY',reason:'OUTPUT_INVALID',rule_id:null,rule_version:null,matcher_id:null,matcher_version:null})});
+    // Credentials never cross the release boundary, even when a tenant ALLOW or
+    // REDACT rule would otherwise win. Encoded credentials are screened too.
     const normalized=output.normalize('NFKC');
+    const baseline=scanAll(normalized).find(rule => rule.id === 'credential' || rule.id === 'encoded-credential');
+    if (baseline) return Object.freeze({allowed:false,reason:'OUTPUT_CREDENTIAL',
+      evidence:Object.freeze({action:'DENY',reason:'OUTPUT_CREDENTIAL',rule_id:null,rule_version:null,
+        matcher_id:baseline.id,matcher_version:baseline.version})});
     const result=evaluate(normalized,rules,{enforce:true,requireTenantMatch:true});
-    if(result.warning_held || !['ALLOW','REDACT'].includes(result.action)) return {allowed:false};
-    return {allowed:true,...protectText(result.output)};
-  } catch { return {allowed:false}; }
+    if(result.warning_held || !['ALLOW','REDACT'].includes(result.action)) return Object.freeze({allowed:false,
+      reason: result.reason === 'NO_ACTIVE_POLICY' ? 'OUTPUT_POLICY_UNAVAILABLE' : 'OUTPUT_POLICY_BLOCK',
+      evidence: outputEvidence(result)});
+    return Object.freeze({allowed:true,...protectText(result.output),evidence:outputEvidence(result)});
+  } catch { return Object.freeze({allowed:false,reason:'OUTPUT_SCREENING_FAILED',
+    evidence:Object.freeze({action:'DENY',reason:'OUTPUT_SCREENING_FAILED',rule_id:null,rule_version:null,matcher_id:null,matcher_version:null})}); }
 }

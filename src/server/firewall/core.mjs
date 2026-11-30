@@ -1,4 +1,4 @@
-import { actionRank, decideMatches, scanTyped } from '../../shared/firewall-policy.mjs';
+import { actionRank, decideMatches, decodeViews, normalizeText, scanAll } from '../../shared/firewall-policy.mjs';
 import { KernelError } from '../kernel/core.mjs';
 
 // Starter templates are server-owned literals. A tenant may also add its own literal rules.
@@ -73,20 +73,30 @@ export function evaluate(text, rules, { enforce = false, requireTenantMatch = fa
   if (!active.length) return result('DENY', 'NO_ACTIVE_POLICY');
   if (active.some(rule => !structurallyValid(rule))) return result('DENY', 'INVALID_POLICY');
 
+  // Literal tenant rules match the same normalized view as typed matchers, plus
+  // decoded views (percent/HTML/escape/base64/hex). Spans always map back to the
+  // original text so redaction never releases the raw representation.
+  const views = [normalizeText(text), ...decodeViews(text)];
   const literals = orderedRules(active).flatMap(rule => {
-    const matcher = new RegExp(escapeLiteral(rule.pattern), 'gi');
+    const pattern = normalizeText(rule.pattern).value;
+    if (!pattern) return [];
     const spans = [];
-    let match;
-    while ((match = matcher.exec(text))) {
-      spans.push([match.index, match.index + match[0].length]);
-      matcher.lastIndex = match.index + 1;
+    for (const view of views) {
+      const matcher = new RegExp(escapeLiteral(pattern), 'gi');
+      let match;
+      while ((match = matcher.exec(view.value))) {
+        const start = view.starts[match.index];
+        const end = view.ends[match.index + match[0].length - 1];
+        if (Number.isInteger(start) && Number.isInteger(end) && end > start) spans.push([start, end]);
+        matcher.lastIndex = match.index + 1;
+      }
     }
     return spans.length ? [{ ...rule, tenantRule: true, spans }] : [];
   });
   if (requireTenantMatch && !literals.some(rule => ['ALLOW', 'REDACT'].includes(rule.action))) {
     return result('DENY', 'NO_MATCH_ENFORCED');
   }
-  const decision = decideMatches(text, [...scanTyped(text), ...literals]);
+  const decision = decideMatches(text, [...scanAll(text), ...literals]);
   if (decision) {
     const { winner, output, warnings } = decision;
     return result(winner.action, `RULE_${winner.action}`, winner, output, warnings);

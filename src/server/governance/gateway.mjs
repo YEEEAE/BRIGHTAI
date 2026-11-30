@@ -11,7 +11,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { closeSync, fsyncSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
-import { scanTyped } from '../../shared/firewall-policy.mjs';
+import { scanAll } from '../../shared/firewall-policy.mjs';
 import { evaluate as evaluateFirewall, inputText } from '../firewall/core.mjs';
 import { evaluate as evaluateRisk } from '../risk-engine/core.mjs';
 import { KernelError } from '../kernel/core.mjs';
@@ -275,7 +275,7 @@ function appendEvidence(state, record, type, meta = null) {
 
 function filterOutput(text, rules) {
   if (typeof text !== 'string' || !text.trim() || text.length > 16000) return { allowed: false, action: 'DENY', reason: 'INVALID_OUTPUT' };
-  if (scanTyped(text).some(rule => rule.id === 'credential')) return { allowed: false, action: 'DENY', reason: 'CREDENTIAL_DETECTED' };
+  if (scanAll(text).some(rule => rule.id === 'credential' || rule.id === 'encoded-credential')) return { allowed: false, action: 'DENY', reason: 'CREDENTIAL_DETECTED' };
   const normalized = text.normalize('NFKC');
   let result;
   try {

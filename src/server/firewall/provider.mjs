@@ -57,8 +57,11 @@ export function providerState(tenantId) {
 
 // Metadata-only advisory. The caller retains its immutable deterministic verdict.
 // No request text, policy patterns or model-selected actions cross this boundary.
-export async function explainInjectionRisk({tenantId, decision, model}, {request=groqRequest}={}) {
-  const verdict=Object.freeze({action:decision.action,reason:decision.reason});
+// `decision` MUST be the preflight verdict computed before this call; the reply is
+// explanatory text only and is never merged into a decision object.
+export async function explainInjectionRisk({tenantId, decision, preflight = decision, model}, {request=groqRequest}={}) {
+  const source = preflight ?? decision;
+  const verdict=Object.freeze({action:source?.action,reason:source?.reason});
   if(!['ALLOW','WARN','REDACT','ESCALATE','DENY'].includes(verdict.action) || !/^[A-Z_]{1,60}$/.test(verdict.reason??'')) throw Error('INVALID_ADVISORY_CONTEXT');
   if(!model?.tenantIds?.includes(tenantId)) throw Error('ADVISORY_NOT_APPROVED');
   const reply=await request({model,internalAdvisory:true,messages:[
@@ -66,5 +69,6 @@ export async function explainInjectionRisk({tenantId, decision, model}, {request
     {role:'user',content:JSON.stringify(verdict)},
   ]});
   // Explanation text is untrusted and must never be merged into a decision object.
-  return Object.freeze({advisory_only:true,deterministic:verdict,explanation:String(reply?.choices?.[0]?.message?.content??'').slice(0,2000)});
+  return Object.freeze({advisory_only:true,decision_effect:'NONE',deterministic:verdict,
+    explanation:String(reply?.choices?.[0]?.message?.content??'').slice(0,2000)});
 }
