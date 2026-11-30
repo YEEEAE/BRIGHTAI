@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+// Reproduces a Render build: a clean clone at the commit the platform checked
+// out, with RENDER_GIT_COMMIT injected and no manually duplicated
+// AIGAS_RELEASE_SHA. The gate must accept that platform claim and still refuse
+// a mismatch, a missing claim, or a dirty tree. src/server/kernel/version.mjs
+// uses the same contract at runtime, so build and startup cannot disagree.
+const SCRIPT = fileURLToPath(new URL('../scripts/build-version.mjs', import.meta.url));
+const SAVED_ENV = { ...process.env };
+const ENV_KEYS = ['RENDER', 'RENDER_GIT_COMMIT', 'AIGAS_RELEASE_SHA', 'AIGAS_REQUIRE_PINNED_RELEASE', 'AIGAS_VERSION_FILE'];
+
+function fixture(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'aigas-build-version-'));
+  mkdirSync(join(dir, 'scripts'));
+  mkdirSync(join(dir, 'dist/server'), { recursive: true });
+  copyFileSync(SCRIPT, join(dir, 'scripts/build-version.mjs'));
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ version: '0.0.0-test' }));
+  writeFileSync(join(dir, 'package-lock.json'), '{"lockfileVersion":3}\n');
+  writeFileSync(join(dir, '.gitignore'), 'dist/\nnode_modules/\n');
+  const git = (...args) => execFileSync('git', [
+    '-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', '-c', 'commit.gpgsign=false', ...args,
+  ], { cwd: dir, encoding: 'utf8' }).trim();
+  git('init', '-q', '-b', 'main');
+  git('add', '.');
+  git('commit', '-q', '-m', 'fixture');
+  const moduleUrl = pathToFileURL(join(dir, 'scripts/build-version.mjs')).href;
+  return { dir, moduleUrl, git, outDir: new URL('../dist/', moduleUrl) };
+}
+
+test('build gate accepts the platform commit and rejects conflicting claims', async t => {
+  for (const key of ENV_KEYS) delete process.env[key];
+  const { dir, moduleUrl, git, outDir } = fixture(t);
+  t.after(() => {
+    process.env = { ...SAVED_ENV };
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const { sourceIdentity, verifyReleaseArtifact, default: buildVersion } = await import(moduleUrl);
+  const commit = git('rev-parse', 'HEAD');
+
+  process.env.RENDER = 'true';
+  process.env.RENDER_GIT_COMMIT = commit;
+  assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'platform claim alone must build');
+
+  const { hooks } = buildVersion();
+  hooks['astro:config:done']({ config: { outDir } });
+  hooks['astro:build:start']();
+  hooks['astro:build:done']({ logger: { info() {} } });
+  verifyReleaseArtifact();
+
+  process.env.AIGAS_RELEASE_SHA = 'b'.repeat(40);
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'conflicting operator claim must fail');
+  assert.throws(() => verifyReleaseArtifact(), /RELEASE_ARTIFACT_UNVERIFIED/, 'conflicting claim must fail startup');
+
+  delete process.env.AIGAS_RELEASE_SHA;
+  delete process.env.RENDER_GIT_COMMIT;
+  process.env.AIGAS_REQUIRE_PINNED_RELEASE = 'true';
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'no claim must fail');
+
+  process.env.RENDER_GIT_COMMIT = commit;
+  writeFileSync(join(dir, 'untracked.txt'), 'dirty\n');
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED/, 'dirty tree must fail');
+});

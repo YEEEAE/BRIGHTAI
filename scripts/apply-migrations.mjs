@@ -103,12 +103,18 @@ if (mode === 'fresh') {
 }
 
 let resumeSteps;
+const ledgerExists = (await one("SELECT to_regclass('ops.aigas_migration_ledger') AS ledger"))[0].ledger;
+const existingLedger = ledgerExists ? await one(`SELECT filename, sha256, status FROM ${LEDGER}`) : [];
 if (mode === 'resume') {
   if (!flag('--confirm-existing-ledger')) refuse('resume requires --confirm-existing-ledger');
-  if (!(await one("SELECT to_regclass('ops.aigas_migration_ledger') AS ledger"))[0].ledger) refuse('resume requires an existing ledger');
+  if (!ledgerExists) refuse('resume requires an existing ledger');
   try {
-    resumeSteps = resumeOrder(files, await one(`SELECT filename, sha256, status FROM ${LEDGER}`));
+    resumeSteps = resumeOrder(files, existingLedger);
   } catch (error) { refuse(error.message); }
+} else if (existingLedger.length) {
+  // Fresh and legacy delta are initial plans, not recovery mechanisms. Never
+  // modify a target with prior receipts without validating its complete history.
+  refuse('existing migration receipts require a separately verified resume plan');
 }
 
 const [identity] = await one('SELECT current_database() AS db, current_user AS usr, version() AS version');

@@ -22,7 +22,9 @@ services:
     envVars:
       - key: AIGAS_REQUIRE_PINNED_RELEASE
         value: "true"
-      # Set to the full approved Git SHA before triggering the isolated deploy.
+      # Optional operator claim. RENDER_GIT_COMMIT is the platform claim, so a
+      # missing value does not block the build. When set it must equal the
+      # deployed commit; a mismatch fails the build and /readyz/ reports it.
       - key: AIGAS_RELEASE_SHA
         sync: false
       - key: NODE_VERSION

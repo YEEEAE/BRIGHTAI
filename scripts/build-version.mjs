@@ -27,10 +27,14 @@ function claims() {
     .filter(value => value !== undefined);
 }
 
+// Same contract as src/server/kernel/version.mjs: a platform commit
+// (RENDER_GIT_COMMIT) is itself a valid claim, and AIGAS_RELEASE_SHA is an
+// optional operator claim that must agree when present. Requiring both on
+// Render made every deploy depend on manually duplicating a value the platform
+// already attested, so a missing dashboard variable blocked the build.
 function matchesDeclaredRelease(commit) {
   const declared = claims();
-  return commit && declared.length > 0
-    && (process.env.RENDER !== 'true' || (process.env.AIGAS_RELEASE_SHA && process.env.RENDER_GIT_COMMIT))
+  return Boolean(commit) && declared.length > 0
     && declared.every(value => commitFrom(value) === commit);
 }
 
@@ -40,7 +44,7 @@ function git(...args) {
   }).trim();
 }
 
-function sourceIdentity(strict) {
+export function sourceIdentity(strict) {
   let commit = null;
   let clean = false;
   try {
