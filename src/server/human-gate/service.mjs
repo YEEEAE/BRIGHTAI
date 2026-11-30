@@ -99,7 +99,7 @@ export function createHumanGateService(transact=transaction) {
       auditId,correlationId,policyVersion:request?.policy_version||policy?.version||'human-gate-policy-v3',action:kernelEventAction,causationId:decisionId,
      });
     }
-    if (['APPROVED','REJECTED'].includes(event) && evidence?.recorded !== true) throw new KernelError(503,'MANDATORY_EVIDENCE_UNAVAILABLE','تعذر تسجيل دليل القرار البشري؛ لم يُحفظ القرار.');
+    if (['APPROVED','REJECTED','EXECUTED'].includes(event) && evidence?.recorded !== true) throw new KernelError(503,'MANDATORY_EVIDENCE_UNAVAILABLE','تعذر تسجيل الدليل الإلزامي؛ لم تكتمل العملية.');
     await assertAccessFresh(db,tenantId);
     return evidence;
    };

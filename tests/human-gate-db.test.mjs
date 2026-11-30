@@ -86,6 +86,13 @@ test('Human Gate: durable decisions, independent reviewer, isolation, concurrenc
   return result.data.request.id;
  };
  const approve=async requestId=>assert.equal((await send(reviewer,'decide',{decision:'APPROVE',reason:'Independent synthetic approval'},requestId)).status,200);
+ const evidenceBlocked=await rename('Must roll back without execution evidence');
+ await approve(evidenceBlocked);
+ await pool.query("UPDATE aigas_product_access SET status='FOUNDATION' WHERE tenant_id=$1 AND product_slug='ledger'",[tenant]);
+ assert.equal((await send(owner,'execute',{},evidenceBlocked)).status,503);
+ const blockedState=(await pool.query(`SELECT t.name,r.status,g.status AS grant_status FROM aigas_hg_requests r JOIN aigas_tenants t ON t.id=r.tenant_id JOIN aigas_hg_grants g ON g.request_id=r.id WHERE r.id=$1`,[evidenceBlocked])).rows[0];
+ assert.deepEqual(blockedState,{name:'Synthetic A',status:'APPROVED',grant_status:'ACTIVE'});
+ await pool.query("UPDATE aigas_product_access SET status='ENABLED' WHERE tenant_id=$1 AND product_slug='ledger'",[tenant]);
  const renameId=await rename('Synthetic renamed');
  await approve(renameId);
  const executions=await Promise.all([send(owner,'execute',{},renameId),send(owner,'execute',{},renameId)]);
