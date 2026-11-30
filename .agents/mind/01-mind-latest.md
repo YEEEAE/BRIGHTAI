@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-11-30 PARTIAL T07 بوابة حوكمة خادمية: `src/server/governance/gateway.mjs` — هوية وبصمات grant/policy/model/request، Risk 3×3 حتمي، input/output firewall، human gate بفصل مهام، مزود خلف `AIGAS_GOVERNANCE_GATEWAY=live` وإلا SYNTHETIC_LAB، state machine صريحة مع correlation/idempotency وعدّاد مزود، evidence سلسلة hash وfile store بقفل/fsync؛ unit 14/14 و55/55 وحزمة API 10/10 وbuild PASS؛ لا route جديد (المقام 71/118/90 كما هو) وربط HTTP/مزود حي NOT VERIFIED.
 - 2026-11-30 PASS T05 عقود HTTP/API: register مشتق من السجل 71 مسارًا/118 method/90 عملية و61 wrapper و3 أسطح موثقة خارج المقام (SSO×2، openapi)؛ 228/228 اختبار API وbuild 67 صفحة؛ 401/403/405/429/503 حقيقية و409/422 على الحدود؛ staging/DB بحالة NOT VERIFIED. `Audit/t05-api-contract-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL بوابة مصدر Render: `build-version` يقبل `RENDER_GIT_COMMIT` وحده ويشترط مطابقة `AIGAS_RELEASE_SHA` عند وجوده، ويرفض برمز سبب (`claim_mismatch`/`dirty_tree`/`no_claim`/`git_unavailable`)؛ الحي `/readyz/` يعرض artifact وclaimedCommit = `5387cdf` (بناء 2026-11-26) وconsistent=true، لذا الأرجح أن `AIGAS_RELEASE_SHA` ما زال `5387cdf` فيمنع أي التزام جديد؛ النشر التالي NOT VERIFIED.
 - 2026-11-30 PARTIAL Codex Browser Use MCP: إعداد عالمي ومحلي باسم `browser-server`؛ إصدار server 1.0.3 مع browser-use 0.1.40؛ يتطلب OPENAI_API_KEY؛ التشغيل الكامل غير متحقق، والمنافذ 8000/9000 قد تتعارض وserver يستمع على 0.0.0.0.
@@ -41,6 +42,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-11-30] — T07 بوابة الحوكمة الخادمية
+- **تم:** gateway موحّدة تمر بهوية/بصمات → risk → input firewall → human gate → provider → output firewall → evidence، بحالات صريحة ورفض zero-upstream عند BLOCK/WARN/ESCALATE/REJECT، وتقديم معتمد `execute` منفصل عن APPROVE، وتراجع feature flag إلى المختبر مع حفظ الأدلة.
+- **التحقق:** PASS محلي — gateway 14/14 وحزمة firewall/risk/governance 55/55 وAPI contract 10/10 وbuild 67؛ exit 0؛ `git diff --check` نظيف.
+- **الحالة:** PARTIAL — لا route جديد احترامًا للمقام المثبت 71/118/90؛ ربط HTTP/مزود حي وstaging NOT VERIFIED.
+- **ملفات:** `src/server/governance/gateway.mjs`, `tests/governance-gateway.test.mjs`.
+- **مفتوح:** تسجيل endpoint معتمد لاحقًا يتطلب رفع المقام وتحديث catalog/schemas صراحةً.
 ## [2026-11-30] — T05 إغلاق عقود HTTP/API
 - **تم:** register مشتق من `routes.mjs` (71/118) وربط handler/authorization/schema/service/DB لكل `/app/api`؛ 61 wrapper بلا فقد أو تكرار؛ SSO×2 وopenapi موثقة خارج المقام؛ إضافة `x-aigas-coverage` للمستند المولّد دون تغيير العقد.
 - **التحقق:** PASS محلي — 228/228 (contract 200، catalog 8، coverage 10، status 10)، build 67، `git diff --check`؛ 401/403/405/429/503 من handlers حقيقية، و409/422 على الحدود مع إثبات مصدرهما.
