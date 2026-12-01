@@ -2,7 +2,7 @@
 
 > **الحالة:** مرجع محلي. يفرّق هذا المستند بين ما هو **موجود في كود المصدر** (`SOURCE_PRESENT`)، وما هو **متطلب تشغيلي مستهدف** (`TARGET_REQUIREMENT`) لم يُبنَ بعد، وما يبقى **غير متحقق** (`NOT_VERIFIED`). لا يُعد هذا المستند شهادة امتثال ولا نتيجة اختبار أمني.
 > **تاريخ:** 2026-11-03، محدّث 2026-11-08 | **النطاق:** Astro 6 + `@astrojs/node` (standalone) + Neon Auth + `pg` + Secure Chat/AIGAS Kernel داخل هذا المستودع.
-> **العلاقة بوثائق أخرى:** عزل المؤسسات وRLS في `docs/DATA-ACCESS-AND-RLS.md`؛ تشغيل البوابة في `docs/APP-PORTAL-RUNTIME-HANDOFF.md`؛ حماية فرع قاعدة البيانات في `docs/NEON-BRANCH-PROTECTION-RUNBOOK.md`؛ سياسة التجربة في `docs/ENTERPRISE-TRIAL-POLICY.md`.
+> **العلاقة بوثائق أخرى:** عزل المؤسسات وRLS في `docs/DATA-ACCESS-AND-RLS.md`؛ تشغيل البوابة في `docs/APP-PORTAL-RUNTIME-HANDOFF.md`؛ حماية فرع قاعدة البيانات في `docs/NEON-BRANCH-PROTECTION-RUNBOOK.md`؛ سياسة التجربة في `docs/ENTERPRISE-TRIAL-POLICY.md`؛ سجل المعالجة والإقامة والاحتفاظ وDSR في `docs/DATA-PROCESSING-ENVELOPE.md` مع توقيع مختص منفصل في `docs/DATA-ENVELOPE-SIGNOFF.md` (حالة `PENDING`).
 
 ---
 

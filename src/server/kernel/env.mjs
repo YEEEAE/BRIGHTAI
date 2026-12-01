@@ -40,11 +40,47 @@ export function providerCredentialStatus() {
   });
 }
 
+const ENVELOPE_DOCUMENT = 'docs/DATA-PROCESSING-ENVELOPE.md';
+const ENVELOPE_SIGNOFF_DOCUMENT = 'docs/DATA-ENVELOPE-SIGNOFF.md';
+
+// Residency and no-training are claims about a document, never about a flag, a
+// region string or a configured endpoint. This preflight rejects a claim that
+// has no canonical reference or that contradicts the observed region. It is not
+// a substitute for the signed envelope and never turns NOT_APPROVED into approved.
+function validatePrivacyClaims(config) {
+  const errors = [];
+  if (config.AIGAS_DATA_REGION && !/^[a-z0-9-]{2,32}$/i.test(config.AIGAS_DATA_REGION)) {
+    errors.push('AIGAS_DATA_REGION: expected a short region identifier');
+  }
+  if (config.AIGAS_DATA_ENVELOPE_REF && config.AIGAS_DATA_ENVELOPE_REF !== ENVELOPE_DOCUMENT) {
+    errors.push(`AIGAS_DATA_ENVELOPE_REF: expected ${ENVELOPE_DOCUMENT}`);
+  }
+  if (config.AIGAS_RESIDENCY_CLAIM === 'true') {
+    if (!/^sa-/.test(config.AIGAS_DATA_REGION ?? '')) {
+      errors.push('AIGAS_DATA_REGION: a KSA region is required when AIGAS_RESIDENCY_CLAIM is true');
+    }
+    if (config.AIGAS_DATA_ENVELOPE_REF !== ENVELOPE_DOCUMENT) {
+      errors.push('AIGAS_DATA_ENVELOPE_REF: required when AIGAS_RESIDENCY_CLAIM is true');
+    }
+    if (config.AIGAS_DATA_ENVELOPE_SIGNOFF !== ENVELOPE_SIGNOFF_DOCUMENT) {
+      errors.push('AIGAS_DATA_ENVELOPE_SIGNOFF: required when AIGAS_RESIDENCY_CLAIM is true');
+    }
+    if (config.AIGAS_DATA_ENVELOPE_STATE && config.AIGAS_DATA_ENVELOPE_STATE !== 'APPROVED') {
+      errors.push('AIGAS_DATA_ENVELOPE_STATE: residency claim needs an APPROVED envelope');
+    }
+  }
+  if (config.AIGAS_NO_TRAINING_CLAIM === 'true' && !config.AIGAS_NO_TRAINING_EVIDENCE_REF?.trim()) {
+    errors.push('AIGAS_NO_TRAINING_EVIDENCE_REF: required when AIGAS_NO_TRAINING_CLAIM is true');
+  }
+  return errors;
+}
+
 // Syntax/preflight only: this does not establish network readiness, residency,
 // authorization, schema parity, provider approval or customer isolation.
 export function validateRuntimeConfig(config) {
   const errors = [];
-  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE']) {
+  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
+    'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
     if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
   }
   if (config.PORT && (!/^\d+$/.test(config.PORT) || Number(config.PORT) < 1 || Number(config.PORT) > 65535)) errors.push('PORT: expected 1–65535');
@@ -61,6 +97,7 @@ export function validateRuntimeConfig(config) {
   if (hasPublicProviderVariable(config)) errors.push('PUBLIC_GROQ* / PUBLIC_AIGAS_SC_GROQ*: forbidden');
   if (config.GROQ_API_KEY && config.AIGAS_SC_GROQ_API_KEY && config.GROQ_API_KEY !== config.AIGAS_SC_GROQ_API_KEY) errors.push('Provider credentials conflict');
   errors.push(...validateOllamaConfig(config));
+  errors.push(...validatePrivacyClaims(config));
   return errors;
 }
 

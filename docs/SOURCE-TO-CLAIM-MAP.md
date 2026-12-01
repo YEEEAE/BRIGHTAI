@@ -47,3 +47,14 @@
 2. أي رابط داخلي جديد يجب أن يشير إلى صفحة موجودة فعليًا في `src/pages/`.
 3. لا يُحوَّل `LOCAL_IMPLEMENTATION` إلى `PUBLISHED_SERVICE` إلا بدليل نشر وتشغيل مستقل.
 4. تُراجع هذه الخريطة مع تغيير الروابط أو نصوص الإتاحة في صفحات المنتجات/Trust/Compliance.
+5. **الإقامة ومنع التدريب والاحتفاظ (T20):** لا يُعرض ادعاء إلا عند وجود مرجع معتمد في `docs/DATA-PROCESSING-ENVELOPE.md` وتوقيع مختص منفصل في `docs/DATA-ENVELOPE-SIGNOFF.md`. الصفحات تقرأ `publicEnvelopeClaims()`؛ الحالة الافتراضية «غير مثبت» و`NOT_APPROVED`. Ohio المرصودة ليست إقامة سعودية، ولا يقود وسم صفحة إلى ادعاء نقل معتمد.
+
+## 5. سجل المعالجة (T20)
+
+| الرابط/المرجع | الادعاء | النوع | ملاحظة |
+|---|---|---|---|
+| `/privacy/` و`/trust/` | جدول حالة المعالجة والإقامة والاحتفاظ | `LOCAL_IMPLEMENTATION` | مشتق من السجل؛ كل الفئات `NOT_APPROVED` الآن |
+| `/compliance/` | ربط فئة البيانات بالسجل وبوابة DSR | `APPROVED_REQUIREMENT` | تنظيم مراجعة، ليس حكمًا قانونيًا |
+| `/terms/` | بند معالجة البيانات في أي اتفاق | `APPROVED_REQUIREMENT` | لا ينشئ التزامًا بمعالجة غير معتمدة |
+| `docs/DATA-PROCESSING-ENVELOPE.md` | مصفوفة التدفق والاحتفاظ والحذف | `LOCAL_IMPLEMENTATION` | وثيقة مرجعية غير موقّعة |
+| `docs/DATA-ENVELOPE-SIGNOFF.md` | توقيع مختص منفصل | `LOCAL_IMPLEMENTATION` | `PENDING` — غير موقّع |

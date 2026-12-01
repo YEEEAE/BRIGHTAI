@@ -1,6 +1,7 @@
 ---
 import { organization, identityLimit } from '../data/organization';
 import ContentExtension from '../components/ContentExtension.astro';
+import ProcessingEnvelopeStatus from '../components/ProcessingEnvelopeStatus.astro';
 import { localModelClaim } from '../server/product-readiness.mjs';
 import ProductReadiness from '../components/ProductReadiness.astro';
 import { productNavigation } from '../shared/product-navigation.mjs';
@@ -13,6 +14,7 @@ export const prerender = true;
   <div class="actions"><a class="button" href="#trust-evidence">راجع حالة الأدلة</a><a class="ghost" href="/contact/#contact">اطلب مستندات النطاق</a></div>
   <section class="block" aria-label="هوية الناشر"><h2>{organization.name}</h2><p>{organization.description}</p><a href={organization.url}>{organization.url}</a><p class="note">{identityLimit}</p></section>
   <section class="block" id="trust-evidence" tabindex="-1" aria-labelledby="trust-evidence-title"><h2 id="trust-evidence-title">حالة المعلومات الحالية</h2><table><thead><tr><th scope="col">الموضوع</th><th scope="col">الحالة</th></tr></thead><tbody><tr><td>أسماء المنتجات والتوجه المستهدف</td><td>موصوفة في الـBlueprint؛ التشغيل غير متحقق</td></tr><tr><td>الموردون ومناطق المعالجة</td><td>غير متحقق من دليل تشغيلي معتمد</td></tr><tr><td>الاحتفاظ والحذف</td><td>مدد وآليات غير معتمدة للنشر</td></tr><tr><td>الشهادات والتدقيقات الأمنية</td><td>لا نعلن شهادة أو تدقيقاً مثبتاً</td></tr><tr><td>المواءمة التنظيمية</td><td>تحتاج تحديد النطاق والجهة المختصة؛ لا يوجد ادعاء امتثال</td></tr></tbody></table></section>
+  <ProcessingEnvelopeStatus />
   <section class="block"><h2>التحرير والمراجعون</h2><p>نفصل تاريخ النشر عن التحديث التحريري والاطلاع على المصادر والمراجعة التخصصية. لا نغيّر التواريخ مع البناء أو تصحيح القالب. يظهر اسم مراجع حقيقي فقط مع نطاق وتاريخ ودليل اعتماد للنسخة المعروضة؛ المراجعة غير المعتمدة معلّمة صراحة في كل دليل. ملفات المؤلفين القديمة ليست إثبات هوية أو مؤهلات.</p></section>
   <section class="block"><h2>قبل مشاركة البيانات</h2><p>لا ترسل بيانات حقيقية أو سرية عبر الموقع أو إلى خدمة غير موثقة. اطلب مستندات تعاقدية وأمنية معتمدة وتحقق من الموردين والمعالجة والاحتفاظ قبل أي استخدام مؤسسي.</p><a href="/contact/">أرسل استفساراً عاماً</a></section>
 
