@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-01T20:27:02.851Z",
+  "head": "b51977de6e05b19781cccbf363236713d1d324ab",
+  "files": [
+    {
+      "file": "apply-test.log",
+      "bytes": 2033,
+      "sha256": "5703c696f93487c05304bfd0a48743f48e4f243dd86789855741457949a8166a"
+    },
+    {
+      "file": "catalog-prod.json",
+      "bytes": 14003,
+      "sha256": "140e1b4dd5bf3860ca4b4ef8dc689838220c75e2bd6beb8b436c571a32cce405"
+    },
+    {
+      "file": "catalog-test-after.json",
+      "bytes": 58418,
+      "sha256": "9160059223da19e77566ec6eef1bc80b174192f2e82775107e18ab67e77c52c0"
+    },
+    {
+      "file": "catalog-test.json",
+      "bytes": 41249,
+      "sha256": "e92b7dde1285c735f450f34432655cef4b4babb3619489dcde621607be94a736"
+    },
+    {
+      "file": "db-tests-local.log",
+      "bytes": 5479,
+      "sha256": "3c6140da8d655c693e51d7f0c96293e373957b3afc8710aea929dc65f47e4bd9"
+    },
+    {
+      "file": "dbprobe.mjs",
+      "bytes": 1627,
+      "sha256": "43bcb7793ea63def46847dd8aea189b1b9fc7b642f525b6afa19b88cdfd370af"
+    },
+    {
+      "file": "ledger-test-snapshot.json",
+      "bytes": 6280,
+      "sha256": "11a4b2746559e33fbdca40c13ae5b3d383dffbd41bb959169b6b40403532147e"
+    },
+    {
+      "file": "parity-prod.csv",
+      "bytes": 66594,
+      "sha256": "5aa95143dc0a2a913930f3658f1d6f16bd9eb93cd89963181600d9ac296eb327"
+    },
+    {
+      "file": "parity-prod.json",
+      "bytes": 14415,
+      "sha256": "7d0d19283b05c353aae9361ec9bd9d97623078be512ec8ab94013bba605ee2e1"
+    },
+    {
+      "file": "parity-test-after.csv",
+      "bytes": 175,
+      "sha256": "bf502169371c28b424e745b4f469f9544fd88b10cc334d15180b736dde863578"
+    },
+    {
+      "file": "parity-test-after.json",
+      "bytes": 1433,
+      "sha256": "dced607c9addfff92f1bc5d85889bda2bc4f2ff848eb1de33ee537ca71660114"
+    },
+    {
+      "file": "parity-test-before.csv",
+      "bytes": 23819,
+      "sha256": "5623ae5282f698c345566e49d630ad0745c1bae01532f5256a74f6e274da8c37"
+    },
+    {
+      "file": "parity-test-before.json",
+      "bytes": 5656,
+      "sha256": "8179aca6b745be210796e9a807f6cd71620783fcdc69330ecd74d458bec8c08e"
+    },
+    {
+      "file": "pgdump-test.mjs",
+      "bytes": 1402,
+      "sha256": "6d9fc59933396ba74beef88782cf2a85cd76a4e3ba5507f5bf3f73bf6f9accc0"
+    },
+    {
+      "file": "rehearsal-local.json",
+      "bytes": 370863,
+      "sha256": "3e953212395dd9eb830870929c9b9a79541e0dc0e727216ec2fb92ea9c119c37"
+    },
+    {
+      "file": "rehearsal-stderr.txt",
+      "bytes": 7,
+      "sha256": "418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b"
+    },
+    {
+      "file": "rehearsal-stdout.json",
+      "bytes": 8098,
+      "sha256": "897016f9936e5b7f2213604eb691422afafd034f464702ac3585ae7ec9cc4297"
+    },
+    {
+      "file": "restore-point-test-pre-0037.dump",
+      "bytes": 310895,
+      "sha256": "8ca74fdb964bd0069ea2688e181ea9779993a5493a81c6ab96d268eebbd26b50"
+    },
+    {
+      "file": "restore-point-test-pre-0037.dump.manifest.json",
+      "bytes": 384,
+      "sha256": "14b020ffe4368798f71be1add3fd48645b8662ab80df029b4d1112a5b3ccaa22"
+    }
+  ]
+}

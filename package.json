@@ -23,7 +23,11 @@
     "verify:origin": "node ./scripts/verify-origin-contract.mjs",
     "test:security:smoke": "node tests/security-headers-smoke.mjs",
     "release:manifest": "node scripts/release-manifest.mjs",
-    "config:check": "node scripts/validate-runtime-config.mjs"
+    "config:check": "node scripts/validate-runtime-config.mjs",
+    "db:migration:rehearsal": "node ./scripts/db-migration-rehearsal.mjs",
+    "db:parity": "node ./scripts/db-parity-diff.mjs",
+    "db:catalog": "node ./scripts/capture-catalog.mjs",
+    "db:fixtures": "node ./scripts/db-local-fixtures.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

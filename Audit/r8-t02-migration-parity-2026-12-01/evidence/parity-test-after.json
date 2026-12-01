@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-01T20:01:56.321Z",
+  "expectedSource": {
+    "file": "Audit/r8-t02-migration-parity-2026-12-01/evidence/rehearsal-local.json",
+    "description": "local rehearsal, fresh install from migrations/ 0001..0029"
+  },
+  "actualSource": {
+    "file": "Audit/r8-t02-migration-parity-2026-12-01/evidence/catalog-test-after.json",
+    "description": "test-branch post-0037..0057",
+    "capturedAt": "2026-12-01T19:57:01.985Z"
+  },
+  "counts": {
+    "expected": {
+      "tables": 62,
+      "rlsEnabled": 62,
+      "forceRls": 15,
+      "policies": 125,
+      "functions": 49,
+      "clientTableGrants": 0,
+      "runtimeRole": "PRESENT"
+    },
+    "actual": {
+      "tables": 62,
+      "rlsEnabled": 62,
+      "forceRls": 15,
+      "policies": 125,
+      "functions": 49,
+      "clientTableGrants": 0,
+      "runtimeRole": "PRESENT"
+    }
+  },
+  "missingInTarget": {
+    "tables": [],
+    "policies": [],
+    "functions": [],
+    "indexes": []
+  },
+  "unexpectedInTarget": {
+    "tables": [],
+    "policies": [],
+    "functions": [],
+    "ledgerTriggersMissingFromExpected": []
+  },
+  "receipts": {
+    "expected": 53,
+    "appliedMatching": 53,
+    "absent": [],
+    "notApplied": [],
+    "shaMismatch": [],
+    "unexpected": []
+  },
+  "receiptVerdict": "RECEIPTS_COMPLETE",
+  "verdict": "PARITY",
+  "csv": {
+    "file": "Audit/r8-t02-migration-parity-2026-12-01/evidence/parity-test-after.csv",
+    "rows": 1
+  }
+}

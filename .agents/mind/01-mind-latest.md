@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 DONE/T-02 تكافؤ DB: فرع الاختبار `ep-holy-shape` من 43→62 جدولًا و93→125 سياسة و15 FORCE RLS بعد تطبيق 0037→0057 (21 ترحيلًا) فوق نقطة استعادة موثقة؛ `PARITY` وصفر فرق و**53/53 إيصالًا APPLIED ببصمة مطابقة**؛ الإنتاج **31 جدولًا (لا 40)** وسياستان و0 إيصال و124 منحة جدول لـ`authenticated/anonymous` — **لم يُلمس** وينتظر موافقة مالك/نسخة استعادة. اختبارات `tests/*-db.test.mjs` 18/18 على PG18.6 محلي. `Audit/r8-t02-migration-parity-2026-12-01/REPORT.md`.
 - 2026-12-01 BLOCKED T-01 ربط النطاق: `verify:origin` على `brightai-r51-audit.onrender.com` = `BIND_BLOCKED COMMIT_MISMATCH` — الخدمة `ready` لكن SHA `a9f19598c3e99087525bb84f3ce463decf250ede` غير موجود في المستودع ولا يساوي main `ad8890ed…` (main تقدّم من `60acfe1d` عبر التزام harness)، وآخر أثر بناء `2026-11-30T14:15Z`؛ `brightai.live` ما زال المنشأ الساكن (`SURFACE_404` لكل الأسطح)؛ Render MCP `unauthorized` ولا أداة نطاقات. محليًا: `healthz` 200 بعقد كامل، `app/` 503 لا 404، و`readyz` فشل يعيد مظروف API بدل المخطط الثابت (انحراف مسار فشل، موثّق في `docs/HEALTHZ-READINESS.md:36`). `Audit/t01-origin-bind-2026-12-01/REPORT.md`.
 - 2026-12-01 J3 هوية النشر: `release_sha_mismatch(built,claimed)` صار قاتلًا في **كل** بناء عند وجود `AIGAS_RELEASE_SHA` (لا على Render فقط) وفي إقلاع `verifyReleaseArtifact`، ويُطبع رمزه بدل ثابت مبهم؛ `release:manifest` يحمل `commit` كاملًا و`sourceClean` ويرفض (`RELEASE_MANIFEST_UNVERIFIED`) بلا Git أو بادعاء مخالف؛ `smoke:healthz` يرفض SHA مختصرًا (exit 2). الحي يعيد `a9f19598…` على الأسطح الأربعة والبوابة ترفض `a91d4d0…` (4 FAIL) وتقبل `a9f19598`؛ لا نشر ولا رجوع (بلا تفويض). `Audit/j3-identity-bind-2026-12-01/REPORT.md`.
 - 2026-12-01 CLOSED/SOURCE R8-T08 دورة Kernel: `invitationState` نُقلت إلى `src/server/kernel/invitations.mjs` (ورقة بلا استيرادات) و`service.mjs` يستوردها ثابتًا بدل `await import('./administration.mjs')`، و`administration` يعيد تصديرها؛ `tests/kernel-import-graph.test.mjs` يثبت غياب أي دورة في `src/server` (ثابت + `import()` حرفي). التحقق على `c92437b5` + شجرة العمل: 236/236 (identity/workspace-sso/api-contract/import-graph) وbuild 67؛ الدعوات على قاعدة اختبار وstaging NOT VERIFIED. `Audit/t08-kernel-cycle-2026-12-01/REPORT.md`.
@@ -56,6 +57,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — R8 T-02 تكافؤ الترحيلات على بيئة الاختبار
+- **تم:** تطبيق 0037→0057 (21) على فرع الاختبار بعد dump موثق `sha256 8ca74fdb…`؛ توسيع `db-parity-diff` بـ`--csv` ورصد الإيصالات ونسبة الكائن لملف الترحيل؛ سكربت `db-local-fixtures` لعنقود PG18.6 محلي.
+- **التحقق:** PASS — PARITY (62 جدولًا/125 سياسة/15 FORCE/49 دالة)، 53/53 إيصالًا ببصمة مطابقة و0 sha-mismatch، 18/18 اختبار `*-db`، والاستعراض المعزول 53/53 APPLIED + 16/16 سلبي.
+- **الحالة:** DONE للاختبار؛ PARTIAL للإنتاج (31 جدولًا/2 سياسة/0 إيصال/124 منحة عميل) — لا كتابة بلا موافقة مالك ونسخة استعادة.
+- **ملفات:** `scripts/db-parity-diff.mjs`, `scripts/db-local-fixtures.mjs`, `Audit/r8-t02-migration-parity-2026-12-01/REPORT.md`.
+- **مفتوح:** خطة delta للإنتاج بنافذة موافقة؛ استعادة فعلية من الـdump لم تُختبر.
 ## [2026-12-01] — J3 ربط هوية النشر ورفض الادعاء المخالف
 - **تم:** `releaseClaimReason` صريحة (`release_sha_mismatch/invalid/missing_value/unbound`) وقاتلة في كل بناء عند وجود `AIGAS_RELEASE_SHA` وليست حكرًا على علم pinned؛ `verifyReleaseArtifact` يسمّي الرمز وتُطبعه `server.mjs` بدل ثابت مبهم؛ `release:manifest` يضيف `commit` كاملًا و`sourceClean` ويرفض `RELEASE_MANIFEST_UNVERIFIED` عند تعذّر Git أو تعارض الادعاء.
 - **التحقق:** PASS مصدريًا — 20 PASS/1 SKIP للوحدات والتكامل (ومنها 4/4 مع قاعدة جاهزة)، API 228/228، build 67، manifest 527 ملفًا لبصمة `3a5a61c2…`؛ Red/Green: الوحدة القديمة `BUILD_ACCEPTED` والجديدة `BUILD_REFUSED`؛ smoke محلي PASS 8/8 مع SHA مطابق و4 FAIL مع ادعاء خاطئ؛ رفض الإقلاع `exit 1` بلا مستمع.
