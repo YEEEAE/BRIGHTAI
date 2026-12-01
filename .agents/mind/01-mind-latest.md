@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-02 OWNER: `AIGAS_APP_ENABLED=true` في `render.yaml` لفتح `/app/trial/` و`/auth/sign-up/` بعقدهما؛ الرجوع `false` + إعادة نشر. حيًا ينتظر نشر SHA مصرح وربط `brightai.live` بخدمة Node.
 - 2026-12-02 DONE مصدريًا ضابط المزوّد: `requireProviderProcessing` يُفرض داخل Groq (`groq-gateway`) ونقل Ollama (`localCompletion`/`localStructured`) قبل بناء الحمولة والحجز، والافتراضي 403 `PROCESSING_ENVELOPE_NOT_APPROVED`؛ اختبار دفاعي 5/5 و57/57 مركز و87/87 وbuild 67؛ المزوّد يبقى مغلقًا وstaging/live NOT VERIFIED. `docs/DATA-PROCESSING-ENVELOPE.md`.
 - 2026-12-02 DONE مصدريًا T21 نقطة دخول واحدة: `gateway.authorize()` نقي fail-closed (403 `GATEWAY_POLICY_MISSING`)، و`agent-entry` يرفض 403 بعقد `aigas-governance-decision-v1` ويصدر إيصال EVENT موقّعًا فقط عند القبول، و`createGovernedRuntime` غلّف start/step/resume/retry/providerEvidence/providerAttempt وinstance هو المصدر الوحيد للمسارات؛ التحقق 27/27 + 88/88 + 43/43 وbuild 67؛ الحي معطّل (لا live/policy/key/store) وHTTP/staging NOT VERIFIED. `docs/GOVERNANCE-ENTRY.md`.
 - 2026-12-01 DONE/T-02 تكافؤ DB: فرع الاختبار `ep-holy-shape` من 43→62 جدولًا و93→125 سياسة و15 FORCE RLS بعد تطبيق 0037→0057 (21 ترحيلًا) فوق نقطة استعادة موثقة؛ `PARITY` وصفر فرق و**53/53 إيصالًا APPLIED ببصمة مطابقة**؛ الإنتاج **31 جدولًا (لا 40)** وسياستان و0 إيصال و124 منحة جدول لـ`authenticated/anonymous` — **لم يُلمس** وينتظر موافقة مالك/نسخة استعادة. اختبارات `tests/*-db.test.mjs` 18/18 على PG18.6 محلي. `Audit/r8-t02-migration-parity-2026-12-01/REPORT.md`.
@@ -59,6 +60,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — T-06 فتح بوابة التجربة بعد تفويض المالك
+- **تم:** `AIGAS_APP_ENABLED=true` في `render.yaml` بعد تفويض المالك ليعيد `/app/trial/` 200 بدل 503؛ توسيع `tests/trial-http.e2e.mjs` بعقد الصفحتين العامتين (200/no-store/noindex/علامة العقد).
+- **التحقق:** PASS محلي — trial HTTP E2E كامل على PG18.6؛ SSR إنتاجي: `/app/trial/` و`/auth/sign-up/` 200؛ 12/12 هدف `/app|/auth` عبر HTTP بلا كسر؛ unit 6/6.
+- **الحالة:** PARTIAL — حيًا BLOCKED: `brightai.live` ما زال المنشأ الساكن (404 لكل الأسطح بما فيها `/healthz/`)؛ يلزم نشر من SHA مصرح وربط النطاق بخدمة Node، والوكيل لا ينشر.
+- **ملفات:** `render.yaml`, `tests/trial-http.e2e.mjs`.
+- **مفتوح:** T-01 ربط الدومين، إعادة نشر main مع `AIGAS_RELEASE_SHA` مطابق، ثم إثبات 200 حي.
 ## [2026-12-02] — فرض ضابط المعالجة عند كل نداء مزوّد
 - **تم:** إضافة `requireProviderProcessing` وربطه كأول سطر في Groq gateway و`localCompletion`/`localStructured` قبل بناء الطلب أو الحجز؛ الحقن مقصور على اختبارات النقل ببيانات اصطناعية.
 - **التحقق:** PASS محلي — gate 5/5، حزمة النقل/الخصوصية/الأمن 87/87، build 67 exit 0، diff-check 0؛ لا شبكة ولا بيانات حقيقية.

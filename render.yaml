@@ -41,9 +41,12 @@ services:
         value: 0.0.0.0
       - key: PORT
         value: 10000
-      # Enable only after the owner authorizes exposing the portal on this Node service.
+      # Owner-authorized 2026-12-02: expose the portal on this Node service so
+      # /app/trial/ and /auth/sign-up/ answer their own contracts instead of the
+      # static origin's 404. Rollback: set this back to "false" and redeploy;
+      # /app/* returns the closed-gate 503 and /auth/* the unavailable state.
       - key: AIGAS_APP_ENABLED
-        value: "false"
+        value: "true"
       # Readiness probes the auth JWKS host (2s timeout, 15s cache). It is the
       # candidate requires this check to verify Auth connectivity.
       - key: AIGAS_HEALTH_AUTH_PROBE

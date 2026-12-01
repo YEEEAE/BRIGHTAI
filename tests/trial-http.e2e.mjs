@@ -171,6 +171,30 @@ try {
     await delay(50);
   }
 
+  // The two public invitation targets answer their own contract. A static
+  // origin answers 404 for both; an SSR origin with the portal closed answers
+  // 503 for /app/trial/. Both are regressions this test must catch.
+  const trialPage = await fetch(`${base}/app/trial/`);
+  assert.equal(trialPage.status, 200, 'Trial gate must render when the portal is enabled');
+  assert.match(trialPage.headers.get('content-type') ?? '', /^text\/html/);
+  assert.equal(trialPage.headers.get('cache-control'), 'private, no-store, max-age=0');
+  assert.match(trialPage.headers.get('x-robots-tag') ?? '', /noindex/);
+  const trialHtml = await trialPage.text();
+  assert.ok(trialHtml.includes('data-trial-home'), 'Trial page contract marker');
+  assert.ok(trialHtml.includes('تجربة BRIGHTAI لمدة 48 ساعة'), 'Trial page heading');
+  const trialProductPage = await fetch(`${base}/app/trial/?product=firewall`);
+  assert.equal(trialProductPage.status, 200);
+  assert.ok((await trialProductPage.text()).includes('data-trial-product="firewall"'));
+
+  const signUp = await fetch(`${base}/auth/sign-up/?trial=48h`);
+  assert.equal(signUp.status, 200, 'Sign-up page must render');
+  assert.equal(signUp.headers.get('cache-control'), 'private, no-store, max-age=0');
+  assert.match(signUp.headers.get('x-robots-tag') ?? '', /noindex/);
+  const signUpHtml = await signUp.text();
+  assert.ok(signUpHtml.includes('data-auth-form'), 'Sign-up form contract');
+  assert.ok(!signUpHtml.includes('التسجيل غير متاح الآن'), 'Auth configuration must be read, not missing');
+  assert.ok(signUpHtml.includes('data-workspace-path="/app/trial/"'), 'Trial destination preserved');
+
   // A missing bearer token is refused before any tenant read.
   assert.equal((await fetch(`${base}/app/api/kernel/trials/`)).status, 401);
 
