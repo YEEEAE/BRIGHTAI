@@ -50,10 +50,11 @@ a{color:var(--accent)}
 </style></head><body><main>
 
 <h1>تدقيق BRIGHTAI R8 — تقرير موحد</h1>
-<p class="lede">تدقيق عدائي بقراءة فقط على المستودع <code>a91d4d0</code> والنطاق <code>brightai.live</code> وقاعدتي PostgreSQL. هذه النسخة تعالج كل أقسام التكليف الـ38 بدليل مباشر، وتضيف النسب بمقاماتها، وتوسّع مهام الإغلاق إلى 20 مهمة.</p>
+<p class="lede">تدقيق عدائي بقراءة فقط على المستودع <code>a91d4d0</code> والنطاق <code>brightai.live</code> وقاعدتي PostgreSQL. النسب الرئيسية في هذه النسخة تقيس <strong>إنجاز المنتج</strong>: قدرات تعمل ومُثبتة بدليل، بمقام صريح لكل مجال. إلى جانبها مقياس مستقل لعمق الدليل.</p>
 
 <div class="kpis">
   <div class="kpi"><b>38/38</b><span>أقسام لها دليل مباشر</span></div>
+  <div class="kpi"><b><bdi dir="ltr">38.9%</bdi></b><span>إنجاز المنتج: 20/49 قدرة</span></div>
   <div class="kpi"><b><bdi dir="ltr">55.1%</bdi></b><span>تغطية الفحوص: 70/127 فحصًا</span></div>
   <div class="kpi"><b>2</b><span>أقسام مكتملة الدليل</span></div>
   <div class="kpi"><b>5</b><span>موانع P0 مفتوحة</span></div>
@@ -69,14 +70,195 @@ a{color:var(--accent)}
 <li><strong>20 قسمًا كانت «بلا دليل» صارت موثّقة:</strong> من 01 و02 و03 و05 إلى 07 و18 و20 و22 و24 و26–38. لم يبقَ قسم واحد بلا فحص مباشر أو مصدر مسمّى.</li>
 <li><strong>عطب P0 مغلق ومتحقق:</strong> تقييم المخاطر العالي كان يرفض إنشاء طلب مراجعة بشرية بسبب حقول زائدة في حزمة الربط. الإصلاح في <code>src/server/risk-engine/review.mjs</code>، والدليل تشغيل كامل لاختبار قاعدة البيانات: 29/29.</li>
 <li><strong>سبب فشل CI مثبت:</strong> تشغيلات GitHub Actions تفشل في 4 ثوانٍ لأن حساب GitHub مقفل بسبب مشكلة فواتير، لا لأن الاختبارات تفشل.</li>
-<li><strong>النسب صارت صريحة:</strong> لكل قسم مقام فحوص محدد، وأدناه طريقة الحساب وحدود الاستدلال.</li>
+<li><strong>النسب صارت صريحة:</strong> نسبة إنجاز المنتج 38.9% مرجّحة على 11 مجالًا و49 قدرة، مع مقام كل مجال ووزنه. وتغطية الفحوص 55.1% مقياس منفصل لعمق الدليل.</li>
 </ul>
 
-<h2>2. تغطية أقسام التكليف الـ38</h2>
-<p>«تغطية الفحوص» = الفحوص المتوافقة ÷ فحوص القسم المحددة أدناه. وهي مقياس <em>عمق الدليل</em>، لا نسبة إنجاز المنتج.</p>
+<h2>2. نسبة إنجاز المنتج (38.9%)</h2>
+<p>الرقم الرئيسي في هذا التقرير: <strong><bdi dir="ltr">38.9%</bdi></strong> مرجّحة على 11 مجالًا، بإجمالي 20 من 49 قدرة منجزة. غير المرجّحة (نفس القدرات بلا أوزان) <bdi dir="ltr">40.8%</bdi>.</p>
+<p class="meta">قاعدة الاحتساب: كل بند قدرة واحدة قابلة للفحص. يُحتسب منجزًا فقط إذا أثبتت هذه الجلسة عمله بدليل مباشر. ما لم يُتحقّق يُحتسب غير منجز، ولو كان موجودًا في الشيفرة. الأوزان تقديرية ومعلنة في العمود الثاني، ومجموعها 100%.</p>
 <div style="overflow-x:auto">
 <table>
-<thead><tr><th>#</th><th>القسم</th><th>الحالة</th><th>تغطية الفحوص</th><th>الفحوص</th></tr></thead>
+<thead><tr><th>#</th><th>المجال</th><th>الوزن</th><th>الإنجاز</th><th>القدرات</th><th>المساهمة</th></tr></thead>
+<tbody>
+<tr>
+  <td class="num">A</td>
+  <td><strong>الموقع التسويقي العام</strong></td>
+  <td class="num">10%</td>
+  <td class="num strong"><bdi dir="ltr">40%</bdi></td>
+  <td class="num">2/5</td>
+  <td class="num">4</td>
+</tr>
+<tr>
+  <td class="num">B</td>
+  <td><strong>مسارات التطبيق والبوابة</strong></td>
+  <td class="num">13%</td>
+  <td class="num strong"><bdi dir="ltr">20%</bdi></td>
+  <td class="num">1/5</td>
+  <td class="num">2.6</td>
+</tr>
+<tr>
+  <td class="num">C</td>
+  <td><strong>واجهات API</strong></td>
+  <td class="num">13%</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">2/4</td>
+  <td class="num">6.5</td>
+</tr>
+<tr>
+  <td class="num">D</td>
+  <td><strong>الوكلاء الخمسة</strong></td>
+  <td class="num">9%</td>
+  <td class="num strong"><bdi dir="ltr">25%</bdi></td>
+  <td class="num">1/4</td>
+  <td class="num">2.25</td>
+</tr>
+<tr>
+  <td class="num">E</td>
+  <td><strong>قاعدة البيانات والترحيلات</strong></td>
+  <td class="num">11%</td>
+  <td class="num strong"><bdi dir="ltr">20%</bdi></td>
+  <td class="num">1/5</td>
+  <td class="num">2.2</td>
+</tr>
+<tr>
+  <td class="num">F</td>
+  <td><strong>الحوكمة والمخاطر والمراجعة</strong></td>
+  <td class="num">10%</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">2/4</td>
+  <td class="num">5</td>
+</tr>
+<tr>
+  <td class="num">G</td>
+  <td><strong>الاختبارات والجودة</strong></td>
+  <td class="num">8%</td>
+  <td class="num strong"><bdi dir="ltr">80%</bdi></td>
+  <td class="num">4/5</td>
+  <td class="num">6.4</td>
+</tr>
+<tr>
+  <td class="num">H</td>
+  <td><strong>الوصولية والواجهة</strong></td>
+  <td class="num">5%</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+  <td class="num">3.34</td>
+</tr>
+<tr>
+  <td class="num">I</td>
+  <td><strong>القياس والتحليلات</strong></td>
+  <td class="num">5%</td>
+  <td class="num strong"><bdi dir="ltr">60%</bdi></td>
+  <td class="num">3/5</td>
+  <td class="num">3</td>
+</tr>
+<tr>
+  <td class="num">J</td>
+  <td><strong>النشر والتشغيل</strong></td>
+  <td class="num">8%</td>
+  <td class="num strong"><bdi dir="ltr">20%</bdi></td>
+  <td class="num">1/5</td>
+  <td class="num">1.6</td>
+</tr>
+<tr>
+  <td class="num">K</td>
+  <td><strong>الأمن</strong></td>
+  <td class="num">8%</td>
+  <td class="num strong"><bdi dir="ltr">25%</bdi></td>
+  <td class="num">1/4</td>
+  <td class="num">2</td>
+</tr></tbody>
+</table>
+</div>
+<p class="lede">المجموع: مجموع (الوزن × نسبة المجال) ÷ 100 = <bdi dir="ltr">38.9%</bdi>. أعلى المجالات: الاختبارات والجودة <bdi dir="ltr">80%</bdi> ثم القياس <bdi dir="ltr">60%</bdi>. أدناها ثلاثة: مسارات التطبيق والبوابة، وقاعدة البيانات، والنشر والتشغيل، ولكل منها <bdi dir="ltr">20%</bdi>.</p>
+<div class="callout"><strong>لماذا لا تصل النسبة إلى 100% رغم أن معظم الشيفرة مكتوبة و777 اختبارًا ناجحًا؟</strong> لأن الإنجاز هنا يُقاس بقدرة تعمل ومُثبتة، لا بوجود ملف. المسارات العامة السبعة والتسجيل والحالة و<code>/healthz</code> تعيد <code>404</code>، وهوية النسخة المنشورة لا تطابق الرأس المفحوص، وقاعدة الإنتاج بلا ترحيلات مثبتة ولا عزل. هذه المجالات الثلاثة وحدها تزن 32% من الوزن.</div>
+
+<h2>3. القدرات بندًا بندًا</h2>
+<p>كل بند مع دليله. البند غير المنجز ليس بالضرورة غائبًا عن الشيفرة؛ إنه غير مثبت العمل في هذه الجلسة.</p>
+
+<div class="sec">
+  <h3><span class="badge">A</span> الموقع التسويقي العام <span class="num en">10% وزنًا · <bdi dir="ltr">40%</bdi> · 2/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>الصفحات تُبنى وتُخدم بالرمز 200</td><td class="okc">منجزة</td><td class="ev">84 صفحة فريدة في dist/client تُخدم 200 (88 ملفًا فيه 4 نسخ مكررة)</td></tr><tr><td>بيانات SEO مكتملة للصفحات المفهرسة</td><td class="okc">منجزة</td><td class="ev">67 صفحة مفهرسة، 0 بلا canonical (built-page-metrics.json)</td></tr><tr><td>كل روابط الدعوة إلى الإجراء تعمل</td><td class="noc">غير منجزة</td><td class="ev">9 أهداف مكسورة: /status/ (84 رابطًا)، /app/trial/ (5)، /auth/sign-up/، و5 مسارات /app</td></tr><tr><td>نموذج التواصل يصل إلى خادم</td><td class="noc">غير منجزة</td><td class="ev">/contact/ يحمل method=post بلا action على أصل ساكن؛ الطلب يعيد 200 بصفحة HTML</td></tr><tr><td>ترويسات أمنية كاملة على الأصل العام</td><td class="noc">غير منجزة</td><td class="ev">1/6: nosniff فقط؛ غياب CSP وHSTS وReferrer-Policy وX-Frame-Options وPermissions-Policy</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">B</span> مسارات التطبيق والبوابة <span class="num en">13% وزنًا · <bdi dir="ltr">20%</bdi> · 1/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>/app/trial/ ومسارات /app/* تُخدم</td><td class="noc">غير منجزة</td><td class="ev">404 على النطاق لكل المسارات السبعة</td></tr><tr><td>التسجيل /auth/sign-up/</td><td class="noc">غير منجزة</td><td class="ev">404 على النطاق</td></tr><tr><td>صفحة الحالة /status/</td><td class="noc">غير منجزة</td><td class="ev">404 على النطاق، و84 رابطًا داخليًا يشير إليها</td></tr><tr><td>/healthz و/readyz</td><td class="noc">غير منجزة</td><td class="ev">0/2؛ كلاهما 404 على النطاق</td></tr><tr><td>صفحات /app تُبنى في المصدر</td><td class="okc">منجزة</td><td class="ev">3 صفحات Astro و59 ملف API تحت src/pages/app</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">C</span> واجهات API <span class="num en">13% وزنًا · <bdi dir="ltr">50%</bdi> · 2/4</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>عقد OpenAPI منشور</td><td class="okc">منجزة</td><td class="ev">90 عملية على 71 مسارًا في dist/client/docs/openapi.json</td></tr><tr><td>اختبارات عقود محلية</td><td class="okc">منجزة</td><td class="ev">118 صفًا بحالة SUITE_PASS في API-CONTRACT-VERIFICATION.csv</td></tr><tr><td>عملية GET متاحة على النطاق</td><td class="noc">غير منجزة</td><td class="ev">0/32؛ كلها 404 بصفحة HTML</td></tr><tr><td>عملية كتابة متحقق منها</td><td class="noc">غير منجزة</td><td class="ev">0/51 POST/PATCH/DELETE</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">D</span> الوكلاء الخمسة <span class="num en">9% وزنًا · <bdi dir="ltr">25%</bdi> · 1/4</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>عقود الوكلاء الخمسة محليًا</td><td class="okc">منجزة</td><td class="ev">5/5 نجحت، وتشمل رفض التنفيذ عند منع الصلاحية والإلغاء</td></tr><tr><td>تشغيل فعلي بنموذج من داخل المنتج</td><td class="noc">غير منجزة</td><td class="ev">أُثبت محوّل Ollama فقط (24 رمز إدخال/7 إخراج) لا التشغيل عبر المنتج</td></tr><tr><td>رحلة مؤسسة مصادقة</td><td class="noc">غير منجزة</td><td class="ev">لا جلسة مساحة عمل على النطاق</td></tr><tr><td>سجل تدقيق موقّع على بيانات حقيقية</td><td class="noc">غير منجزة</td><td class="ev">التسلسل المثبت اصطناعي وغير موقّع</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">E</span> قاعدة البيانات والترحيلات <span class="num en">11% وزنًا · <bdi dir="ltr">20%</bdi> · 1/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>سكيما المصدر كاملة وتُبنى من الصفر</td><td class="okc">منجزة</td><td class="ev">57 ترحيلًا؛ فيكستشر نظيف 66 جدولًا و125 سياسة</td></tr><tr><td>تكافؤ كتالوج الإنتاج</td><td class="noc">غير منجزة</td><td class="ev">40 جدولًا في الإنتاج مقابل 53 في الاختبار</td></tr><tr><td>سياسات RLS على الإنتاج</td><td class="noc">غير منجزة</td><td class="ev">سياستان مقابل 93 في الاختبار، وبلا FORCE RLS</td></tr><tr><td>دور التشغيل aigas_runtime على الإنتاج</td><td class="noc">غير منجزة</td><td class="ev">غير موجود</td></tr><tr><td>سجل إيصالات ترحيل على الإنتاج</td><td class="noc">غير منجزة</td><td class="ev">لا جدول إيصالات؛ الاختبار 32/57 ولا يطابق الكائنات</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">F</span> الحوكمة والمخاطر والمراجعة <span class="num en">10% وزنًا · <bdi dir="ltr">50%</bdi> · 2/4</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>اختبارات الحوكمة والمخاطر</td><td class="okc">منجزة</td><td class="ev">38 اختبارًا ناجحًا شملت بوابة الحوكمة وLedger والمخاطر</td></tr><tr><td>عقد المراجعة البشرية مُصلح ومتحقق</td><td class="okc">منجزة</td><td class="ev">review.mjs + تشغيل قاعدة كامل 29/29</td></tr><tr><td>سلسلة تقييم ← مراجعة ← تنفيذ عبر الواجهة</td><td class="noc">غير منجزة</td><td class="ev">البوابة /app غير متاحة على النطاق</td></tr><tr><td>عزل المؤسسات مثبت</td><td class="noc">غير منجزة</td><td class="ev">يحتاج جلسة مؤسستين على بيانات حقيقية</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">G</span> الاختبارات والجودة <span class="num en">8% وزنًا · <bdi dir="ltr">80%</bdi> · 4/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>حزمة الوحدة</td><td class="okc">منجزة</td><td class="ev">777/800 ناجحة؛ فشل واحد سببه غياب رابط قاعدة</td></tr><tr><td>اختبارات قاعدة البيانات</td><td class="okc">منجزة</td><td class="ev">29/29 على PostgreSQL 18.6 محلي</td></tr><tr><td>الصحة والجاهزية</td><td class="okc">منجزة</td><td class="ev">15/16، واحدة متخطاة</td></tr><tr><td>الاعتماديات</td><td class="okc">منجزة</td><td class="ev">npm audit: 0 ثغرة من 417 حزمة</td></tr><tr><td>CI أخضر</td><td class="noc">غير منجزة</td><td class="ev">كل التشغيلات تفشل في 4 ثوانٍ بسبب قفل فواتير GitHub</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">H</span> الوصولية والواجهة <span class="num en">5% وزنًا · <bdi dir="ltr">66.7%</bdi> · 2/3</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>فحص axe آلي</td><td class="okc">منجزة</td><td class="ev">11 صفحة، 14 فحصًا، 0 مخالفة</td></tr><tr><td>RTL والجوال والطباعة</td><td class="okc">منجزة</td><td class="ev">تحقق بصري وتخطيطي على الأحجام الثلاثة</td></tr><tr><td>اختبار قارئ شاشة حقيقي</td><td class="noc">غير منجزة</td><td class="ev">بلا جلسة مع مستخدم مساعد</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">I</span> القياس والتحليلات <span class="num en">5% وزنًا · <bdi dir="ltr">60%</bdi> · 3/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>وسم GA4 في الصفحات</td><td class="okc">منجزة</td><td class="ev">G-9LMB4PGTWJ في 67/67 صفحة مفهرسة (81/84 إجمالًا)</td></tr><tr><td>استقبال /g/collect</td><td class="okc">منجزة</td><td class="ev">204 من متصفح حقيقي</td></tr><tr><td>/api/measurement-status</td><td class="noc">غير منجزة</td><td class="ev">404 على النطاق</td></tr><tr><td>أحداث تحويل موثقة</td><td class="noc">غير منجزة</td><td class="ev">form_start=7 في ANALYTICS-COVERAGE.csv لا يثبت تحويلًا مكتملًا</td></tr><tr><td>خريطة أحداث معلنة</td><td class="okc">منجزة</td><td class="ev">ANALYTICS-COVERAGE.csv</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">J</span> النشر والتشغيل <span class="num en">8% وزنًا · <bdi dir="ltr">20%</bdi> · 1/5</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>بناء محلي ناجح</td><td class="okc">منجزة</td><td class="ev">نسخة مؤقتة من a91d4d0</td></tr><tr><td>بناء Render للرأس المفحوص</td><td class="noc">غير منجزة</td><td class="ev">فشل بناء a91d4d0</td></tr><tr><td>هوية النسخة الحية = الرأس</td><td class="noc">غير منجزة</td><td class="ev">الحي f0a40c1، وخدمة الويب a9f1959</td></tr><tr><td>ربط النطاق بخدمة ديناميكية</td><td class="noc">غير منجزة</td><td class="ev">النطاق يخدم مخرجًا ساكنًا</td></tr><tr><td>رحلة تجربة 48 ساعة</td><td class="noc">غير منجزة</td><td class="ev">لم تُنفذ</td></tr></tbody>
+  </table>
+</div>
+<div class="sec">
+  <h3><span class="badge">K</span> الأمن <span class="num en">8% وزنًا · <bdi dir="ltr">25%</bdi> · 1/4</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>فحص الأسرار نظيف</td><td class="noc">غير منجزة</td><td class="ev">موضع واحد يطابق نمط مفتاح داخل فيكستشر اختبار (F-13)</td></tr><tr><td>ترويسات CSP/HSTS/Referrer/XFO/Permissions على العام</td><td class="noc">غير منجزة</td><td class="ev">0/5 على الأصل العام</td></tr><tr><td>ترويسات الخدمة الديناميكية</td><td class="okc">منجزة</td><td class="ev">5/5 محليًا</td></tr><tr><td>مراجعة أمنية مستقلة</td><td class="noc">غير منجزة</td><td class="ev">غير متاحة</td></tr></tbody>
+  </table>
+</div>
+
+<h2>4. تغطية أقسام التكليف الـ38</h2>
+<p>«عمق الدليل» = الفحوص المتوافقة ÷ فحوص القسم المحددة أدناه. وهو مقياس مستقل عن إنجاز المنتج: يقول كم عرفنا عن القسم، لا كم أنجزنا من المنتج.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>القسم</th><th>الحالة</th><th>عمق الدليل</th><th>الفحوص</th></tr></thead>
 <tbody>
 <tr class="part">
   <td class="num">01</td>
@@ -348,7 +530,7 @@ a{color:var(--accent)}
 </div>
 <p class="lede">المجموع: 70 من 127 فحصًا (55.1%). التوزيع: 2 مكتمل الدليل، 36 جزئي، 0 بلا دليل.</p>
 
-<h2>3. تفصيل الأقسام وأدلتها</h2>
+<h2>5. تفصيل الأقسام وأدلتها</h2>
 
 <section class="sec" id="s01">
   <h3><span class="badge">01</span> الهوية والتكليف التنفيذي <span class="en">IDENTITY &amp; EXECUTIVE MANDATE</span></h3>
@@ -523,7 +705,7 @@ a{color:var(--accent)}
   <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">75%</bdi></strong> <bdi dir="ltr">(3/4)</bdi></p>
   <table class="checks">
     <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
-    <tbody><tr><td>اتجاه ولغة الصفحات</td><td class="okc">متوافق</td><td class="ev">84 صفحة، lang=ar-SA وdir=rtl</td></tr><tr><td>إتاحة آلية على الصفحات المفصلية</td><td class="okc">متوافق</td><td class="ev">14 فحص axe على 11 صفحة: 0 إخفاق و0 عقدة مخالفة</td></tr><tr><td>نظام تصميم ومرجع مكوّنات</td><td class="okc">متوافق</td><td class="ev">48 مكوّنًا؛ tokens.json و19 ملف CSS</td></tr><tr><td>مطابقة بصرية موثقة مع MagicPath</td><td class="noc">غير متوافق</td><td class="ev">اختلافات موثقة بلا تحكيم بصري — F-09</td></tr></tbody>
+    <tbody><tr><td>اتجاه ولغة الصفحات</td><td class="okc">متوافق</td><td class="ev">84 صفحة فريدة (88 ملفًا فيه 4 نسخ مكررة)، lang=ar-SA وdir=rtl</td></tr><tr><td>إتاحة آلية على الصفحات المفصلية</td><td class="okc">متوافق</td><td class="ev">14 فحص axe على 11 صفحة: 0 إخفاق و0 عقدة مخالفة</td></tr><tr><td>نظام تصميم ومرجع مكوّنات</td><td class="okc">متوافق</td><td class="ev">48 مكوّنًا؛ tokens.json و19 ملف CSS</td></tr><tr><td>مطابقة بصرية موثقة مع MagicPath</td><td class="noc">غير متوافق</td><td class="ev">اختلافات موثقة بلا تحكيم بصري — F-09</td></tr></tbody>
   </table>
 </section>
 <section class="sec" id="s23">
@@ -531,7 +713,7 @@ a{color:var(--accent)}
   <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
   <table class="checks">
     <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
-    <tbody><tr><td>زحف كل الصفحات المبنية</td><td class="okc">متوافق</td><td class="ev">84 صفحة HTML مبنية</td></tr><tr><td>كل الروابط الداخلية تُحل</td><td class="noc">غير متوافق</td><td class="ev">9 أهداف مكسورة من 85 رابطًا فريدًا</td></tr><tr><td>مسارات تعتمد JavaScript أو SSR</td><td class="noc">غير متوافق</td><td class="ev">كل مسارات التطبيق 404 على الحافة</td></tr></tbody>
+    <tbody><tr><td>زحف كل الصفحات المبنية</td><td class="okc">متوافق</td><td class="ev">84 صفحة فريدة (88 ملفًا فيه 4 نسخ مكررة)</td></tr><tr><td>كل الروابط الداخلية تُحل</td><td class="noc">غير متوافق</td><td class="ev">9 أهداف مكسورة من 185 هدفًا فريدًا</td></tr><tr><td>مسارات تعتمد JavaScript أو SSR</td><td class="noc">غير متوافق</td><td class="ev">كل مسارات التطبيق 404 على الحافة</td></tr></tbody>
   </table>
 </section>
 <section class="sec" id="s24">
@@ -655,7 +837,7 @@ a{color:var(--accent)}
   </table>
 </section>
 
-<h2>4. سجل النتائج (19)</h2>
+<h2>6. سجل النتائج (19)</h2>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>#</th><th>الأولوية</th><th>المجال</th><th>النتيجة</th><th>الحالة</th><th>الدليل</th></tr></thead>
@@ -682,7 +864,7 @@ a{color:var(--accent)}
 </table>
 </div>
 
-<h2>5. مهام الإغلاق الموسّعة (20)</h2>
+<h2>7. مهام الإغلاق الموسّعة (20)</h2>
 <p>الموجة 0 تمنع أي إطلاق. الموجة 1 تُصلح عيوبًا مؤكدة على السطح العام. الموجة 2 تُثبت الرحلة المؤسسية والقياس. الموجة 3 تعيد التقييم المستقل.</p>
 <div style="overflow-x:auto">
 <table>
@@ -791,16 +973,19 @@ a{color:var(--accent)}
 </table>
 </div>
 
-<h2>6. طريقة حساب النسب وحدودها</h2>
-<formula>section_coverage = passing_checkpoints / defined_checkpoints × 100</formula>
-<formula>overall = 70 / 127 = 55.1%</formula>
+<h2>8. طريقة الحساب وحدودها</h2>
+<formula>item_done = evidence_of_working_capability (unverified => not done)</formula>
+<formula>area_percent = done_items / area_items × 100</formula>
+<formula>product_progress = Σ(weight_i × area_percent_i) / 100 = 38.9%</formula>
+<formula>evidence_depth = 70 / 127 = 55.1%</formula>
 <ul>
-<li><strong>لا درجة جاهزية للمشروع:</strong> المقام الكامل 672 معيارًا مرشحًا، والمطابقة المباشرة 18 (2.7%). أي رقم إجمالي الآن سيكون نسبة عينة متنكرة بزي مشروع.</li>
-<li><strong>درجة العينة المحفوظة:</strong> 55.56% إنجاز موثق و88.89% تغطية أدلة على 18 فحصًا مباشرًا فقط.</li>
+<li><strong>ثلاث نسب لا نسبة واحدة:</strong> إنجاز المنتج <bdi dir="ltr">38.9%</bdi> (20/49 قدرة، أوزان معلنة)، عمق الدليل <bdi dir="ltr">55.1%</bdi> (70/127)، ومطابقة المعايير <bdi dir="ltr">2.7%</bdi> (18 من 672 معيارًا مرشحًا). كل واحدة تجيب سؤالًا مختلفًا.</li>
+<li><strong>النسبة حد أدنى لا حد أعلى:</strong> ما لم يُختبر يُحتسب صفرًا، ومنه بوابة <code>/app</code> المحجوبة بقرار المالك ورحلة التجربة وسجلات Render. لو انفتح أحدها فقد ترتفع النسبة أو تثبت عطبًا.</li>
+<li><strong>الأوزان تقديرية:</strong> تعكس أثر المجال على قابلية استخدام المنتج وبيعه، ومجموعها 100%. تغييرها يغيّر الإجمالي، ولذلك نُشرت مع النتيجة.</li>
 <li><strong>النسب لا تُقارن بين أقسام</strong> بأوزان مختلفة: كل قسم بمقامه المعلن.</li>
 </ul>
 
-<h2>7. الأدلة التشغيلية لهذه الجلسة</h2>
+<h2>9. الأدلة التشغيلية لهذه الجلسة</h2>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>الدليل</th><th>النتيجة</th><th>الملف</th></tr></thead>
@@ -810,14 +995,14 @@ a{color:var(--accent)}
 <tr><td>الصحة والجاهزية</td><td>16 حالة: 15 ناجحة، واحدة متخطاة</td><td class="ev">node --test tests/healthz*.mjs</td></tr>
 <tr><td>الإتاحة</td><td>14 فحص axe على 11 صفحة: 0 إخفاق، 0 عقدة مخالفة</td><td class="ev">accessibility-smoke.json</td></tr>
 <tr><td>الاعتماديات</td><td>npm audit: 0 ثغرة من 417 حزمة</td><td class="ev">npm audit --json</td></tr>
-<tr><td>الصفحات المبنية</td><td>84 صفحة، 67 مفهرسة، 19 noindex مقصودة، 9 أهداف روابط مكسورة</td><td class="ev">built-page-metrics.json · link-integrity.txt</td></tr>
+<tr><td>الصفحات المبنية</td><td>84 صفحة فريدة (88 ملفًا فيه 4 نسخ مكررة)، 67 مفهرسة، 17 noindex مقصودة، 9 أهداف روابط مكسورة من 185 هدفًا فريدًا</td><td class="ev">built-page-metrics.json · /tmp/r8-counts.mjs</td></tr>
 <tr><td>الأسرار</td><td>موضع واحد يطابق نمط مفتاح داخل فيكستشر اختبار</td><td class="ev">git grep على الملفات المتتبعة</td></tr>
 <tr><td>CI</td><td>آخر 5 تشغيلات فاشلة في 4–5 ثوانٍ؛ إشعار GitHub: الحساب مقفل لفواتير</td><td class="ev">gh run view 46689769849</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2>8. ما لم يُفحص وما يحتاجك</h2>
+<h2>10. ما لم يُفحص وما يحتاجك</h2>
 <ul>
 <li><strong>سجلات Render ومفتاح API:</strong> لتثبيت سبب فشل بناء <code>a91d4d0</code> وربط النطاق. هذا يحوّل F-19 من محجوب إلى مثبت.</li>
 <li><strong>تفعيل بوابة /app:</strong> قرار مالك؛ بلا تفعيلها تبقى التجربة المؤسسية غير قابلة للاختبار على النطاق.</li>
@@ -826,7 +1011,7 @@ a{color:var(--accent)}
 <li><strong>جلسة مؤسسة حقيقية:</strong> لاختبار العزل والموافقة البشرية والإيصال الموقّع على بيانات غير اصطناعية.</li>
 </ul>
 
-<h2>9. ما كُتب ولم يُغيّر</h2>
+<h2>11. ما كُتب ولم يُغيّر</h2>
 <p>لم أعدّل مصدر المنتج في هذه الجلسة إلا إصلاح العقد المثبت في <code>review.mjs</code> مع اختباراته، وهو مُودَع في التزام مستقل. هذا التقرير وسجلاته محفوظة في المستودع داخل <code>Audit/</code> و<code>Audit/r8-t20-closure-2026-12-01/</code>. قاعدة PostgreSQL كانت عنقودًا مؤقتًا في <code>/tmp</code> ثم أُوقف. لم تُكتب قاعدة إنتاج أو اختبار، ولم يُنشر شيء.</p>
 
 <footer>توليد: 2026-12-01T18:20:00Z · الالتزام المفحوص: <code>a91d4d02</code> · النسب محسوبة آليًا من <code>sections.json</code> · التقرير مستقل بلا موارد خارجية.</footer>

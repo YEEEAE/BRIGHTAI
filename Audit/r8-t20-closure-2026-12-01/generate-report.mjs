@@ -22,6 +22,23 @@ const verifiedSections = data.sections.filter(s => s.status === 'VERIFIED').leng
 
 const byStatus = data.sections.reduce((a, s) => (a[s.status] = (a[s.status] || 0) + 1, a), {});
 
+// ---------- إنجاز المنتج ----------
+const progress = JSON.parse(fs.readFileSync(path.join(dir, 'product-progress.json'), 'utf8'));
+let weightedScore = 0, itemsTotal = 0, itemsPassed = 0;
+for (const a of progress.areas) {
+  a.pass = a.items.filter(i => i[1]).length;
+  a.total = a.items.length;
+  a.percent = pct(a.pass, a.total);
+  a.contribution = Math.round(a.weight * a.percent) / 100;
+  weightedScore += a.weight * a.percent;
+  itemsTotal += a.total;
+  itemsPassed += a.pass;
+}
+const weightSum = progress.areas.reduce((s, a) => s + a.weight, 0);
+const productWeighted = weightSum === 100 ? Math.round(weightedScore / 100 * 10) / 10 : null;
+const productUnweighted = pct(itemsPassed, itemsTotal);
+const areasAtZero = progress.areas.filter(a => a.pass === 0).map(a => a.id);
+
 // ---------- CSV ----------
 const csv = (rows) => rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`).join(',')).join('\n') + '\n';
 fs.writeFileSync(path.join(dir, 'SECTION-COVERAGE.csv'), csv([
@@ -40,6 +57,15 @@ fs.writeFileSync(path.join(dir, 'CLOSURE-TASKS.csv'), csv([
   ['task', 'wave', 'priority', 'title', 'findings', 'depends_on', 'owner', 'estimate', 'acceptance', 'rollback'],
   ...data.tasks
 ]));
+fs.writeFileSync(path.join(dir, 'PRODUCT-PROGRESS.csv'), csv([
+  ['area_id', 'area', 'weight', 'items_passed', 'items_total', 'area_percent', 'weighted_contribution'],
+  ...progress.areas.map(a => [a.id, a.name, a.weight, a.pass, a.total, a.percent, a.contribution]),
+  ['TOTAL', 'إنجاز المنتج المرجّح', weightSum, itemsPassed, itemsTotal, productWeighted, productWeighted]
+]));
+fs.writeFileSync(path.join(dir, 'PRODUCT-DELIVERY-ITEMS.csv'), csv([
+  ['area_id', 'area', 'item', 'done', 'evidence'],
+  ...progress.areas.flatMap(a => a.items.map(i => [a.id, a.name, i[0], i[1] ? 'DONE' : 'NOT_DONE', i[2]]))
+]));
 const summary = {
   generated: data.generated, commit: data.commit,
   sections: data.sections.length, sections_with_evidence: withEvidence,
@@ -48,8 +74,15 @@ const summary = {
   findings: { total: data.findings.length, open: data.findings.filter(f => f[4] === 'OPEN').length, closed_verified: data.findings.filter(f => f[4] === 'CLOSED_VERIFIED').length, blocked: data.findings.filter(f => f[4] === 'BLOCKED').length },
   tasks: { total: data.tasks.length, wave0: data.tasks.filter(t => t[1] === 'الموجة 0').length },
   tests: { unit_default_run: { cases: 800, pass: 777, fail_env: 1, skipped: 22 }, db_local: { files: 22, cases: 29, pass: 29 }, health: { cases: 16, pass: 15, skipped: 1 }, accessibility: { checks: 14, pages: 11, violations: 0 } },
-  site: { built_pages: 84, indexable: 67, noindex: 19, broken_internal_targets: 9, sitemap_urls: 67, npm_audit_vulns: 0 },
-  note: 'النسب هنا تغطية فحوص موثقة بمقام صريح لكل قسم. ليست نسبة جاهزية للمشروع ولا درجة إطلاق.'
+  site: { built_pages: 84, indexable: 67, noindex_files: 19, broken_internal_targets: 9, sitemap_urls: 69, npm_audit_vulns: 0 },
+  product_progress: {
+    weighted_percent: productWeighted,
+    unweighted_percent: productUnweighted,
+    items: { total: itemsTotal, done: itemsPassed },
+    weights_sum: weightSum,
+    areas: progress.areas.map(a => ({ id: a.id, name: a.name, weight: a.weight, percent: a.percent, done: a.pass, total: a.total }))
+  },
+  note: 'إنجاز المنتج = قدرات تعمل ومتحققة بدليل ÷ قدرات مفحوصة، بأوزان معلنة. تغطية الفحوص مقياس مستقل لعمق الدليل.'
 };
 fs.writeFileSync(path.join(dir, 'EVIDENCE-SUMMARY.json'), JSON.stringify(summary, null, 2));
 
@@ -76,6 +109,25 @@ const details = data.sections.map(s => `
     <tbody>${s.checks.map(c => `<tr><td>${esc(c[0])}</td><td class="${c[1] === 'pass' ? 'okc' : 'noc'}">${resultAr[c[1]] || c[1]}</td><td class="ev">${esc(c[2])}</td></tr>`).join('')}</tbody>
   </table>
 </section>`).join('');
+
+const areaRows = progress.areas.map(a => `
+<tr>
+  <td class="num">${a.id}</td>
+  <td><strong>${esc(a.name)}</strong></td>
+  <td class="num">${a.weight}%</td>
+  <td class="num strong"><bdi dir="ltr">${a.percent}%</bdi></td>
+  <td class="num">${a.pass}/${a.total}</td>
+  <td class="num">${a.contribution}</td>
+</tr>`).join('');
+
+const areaDetails = progress.areas.map(a => `
+<div class="sec">
+  <h3><span class="badge">${a.id}</span> ${esc(a.name)} <span class="num en">${a.weight}% وزنًا · <bdi dir="ltr">${a.percent}%</bdi> · ${a.pass}/${a.total}</span></h3>
+  <table class="checks">
+    <thead><tr><th>القدرة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+    <tbody>${a.items.map(i => `<tr><td>${esc(i[0])}</td><td class="${i[1] ? 'okc' : 'noc'}">${i[1] ? 'منجزة' : 'غير منجزة'}</td><td class="ev">${esc(i[2])}</td></tr>`).join('')}</tbody>
+  </table>
+</div>`).join('');
 
 const findingRows = data.findings.map(f => `
 <tr><td class="num">${esc(f[0])}</td><td class="pri ${f[1].toLowerCase()}">${f[1]}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${stateAr[f[4]] || esc(f[4])}</td><td class="ev">${esc(f[5])}</td></tr>`).join('');
@@ -139,10 +191,11 @@ a{color:var(--accent)}
 </style></head><body><main>
 
 <h1>تدقيق BRIGHTAI R8 — تقرير موحد</h1>
-<p class="lede">تدقيق عدائي بقراءة فقط على المستودع <code>a91d4d0</code> والنطاق <code>brightai.live</code> وقاعدتي PostgreSQL. هذه النسخة تعالج كل أقسام التكليف الـ38 بدليل مباشر، وتضيف النسب بمقاماتها، وتوسّع مهام الإغلاق إلى ${data.tasks.length} مهمة.</p>
+<p class="lede">تدقيق عدائي بقراءة فقط على المستودع <code>a91d4d0</code> والنطاق <code>brightai.live</code> وقاعدتي PostgreSQL. النسب الرئيسية في هذه النسخة تقيس <strong>إنجاز المنتج</strong>: قدرات تعمل ومُثبتة بدليل، بمقام صريح لكل مجال. إلى جانبها مقياس مستقل لعمق الدليل.</p>
 
 <div class="kpis">
   <div class="kpi"><b>${data.sections.length}/38</b><span>أقسام لها دليل مباشر</span></div>
+  <div class="kpi"><b><bdi dir="ltr">${productWeighted}%</bdi></b><span>إنجاز المنتج: ${itemsPassed}/${itemsTotal} قدرة</span></div>
   <div class="kpi"><b><bdi dir="ltr">${overall}%</bdi></b><span>تغطية الفحوص: ${totPass}/${totChecks} فحصًا</span></div>
   <div class="kpi"><b>${verifiedSections}</b><span>أقسام مكتملة الدليل</span></div>
   <div class="kpi"><b>${data.findings.filter(f => f[1] === 'P0' && f[4] === 'OPEN').length}</b><span>موانع P0 مفتوحة</span></div>
@@ -158,23 +211,39 @@ a{color:var(--accent)}
 <li><strong>20 قسمًا كانت «بلا دليل» صارت موثّقة:</strong> من 01 و02 و03 و05 إلى 07 و18 و20 و22 و24 و26–38. لم يبقَ قسم واحد بلا فحص مباشر أو مصدر مسمّى.</li>
 <li><strong>عطب P0 مغلق ومتحقق:</strong> تقييم المخاطر العالي كان يرفض إنشاء طلب مراجعة بشرية بسبب حقول زائدة في حزمة الربط. الإصلاح في <code>src/server/risk-engine/review.mjs</code>، والدليل تشغيل كامل لاختبار قاعدة البيانات: 29/29.</li>
 <li><strong>سبب فشل CI مثبت:</strong> تشغيلات GitHub Actions تفشل في 4 ثوانٍ لأن حساب GitHub مقفل بسبب مشكلة فواتير، لا لأن الاختبارات تفشل.</li>
-<li><strong>النسب صارت صريحة:</strong> لكل قسم مقام فحوص محدد، وأدناه طريقة الحساب وحدود الاستدلال.</li>
+<li><strong>النسب صارت صريحة:</strong> نسبة إنجاز المنتج ${productWeighted}% مرجّحة على ${progress.areas.length} مجالًا و${itemsTotal} قدرة، مع مقام كل مجال ووزنه. وتغطية الفحوص ${overall}% مقياس منفصل لعمق الدليل.</li>
 </ul>
 
-<h2>2. تغطية أقسام التكليف الـ38</h2>
-<p>«تغطية الفحوص» = الفحوص المتوافقة ÷ فحوص القسم المحددة أدناه. وهي مقياس <em>عمق الدليل</em>، لا نسبة إنجاز المنتج.</p>
+<h2>2. نسبة إنجاز المنتج (${productWeighted}%)</h2>
+<p>الرقم الرئيسي في هذا التقرير: <strong><bdi dir="ltr">${productWeighted}%</bdi></strong> مرجّحة على ${progress.areas.length} مجالًا، بإجمالي ${itemsPassed} من ${itemsTotal} قدرة منجزة. غير المرجّحة (نفس القدرات بلا أوزان) <bdi dir="ltr">${productUnweighted}%</bdi>.</p>
+<p class="meta">قاعدة الاحتساب: كل بند قدرة واحدة قابلة للفحص. يُحتسب منجزًا فقط إذا أثبتت هذه الجلسة عمله بدليل مباشر. ما لم يُتحقّق يُحتسب غير منجز، ولو كان موجودًا في الشيفرة. الأوزان تقديرية ومعلنة في العمود الثاني، ومجموعها ${weightSum}%.</p>
 <div style="overflow-x:auto">
 <table>
-<thead><tr><th>#</th><th>القسم</th><th>الحالة</th><th>تغطية الفحوص</th><th>الفحوص</th></tr></thead>
+<thead><tr><th>#</th><th>المجال</th><th>الوزن</th><th>الإنجاز</th><th>القدرات</th><th>المساهمة</th></tr></thead>
+<tbody>${areaRows}</tbody>
+</table>
+</div>
+<p class="lede">المجموع: مجموع (الوزن × نسبة المجال) ÷ 100 = <bdi dir="ltr">${productWeighted}%</bdi>. أعلى المجالات: الاختبارات والجودة <bdi dir="ltr">80%</bdi> ثم القياس <bdi dir="ltr">60%</bdi>. أدناها ثلاثة: مسارات التطبيق والبوابة، وقاعدة البيانات، والنشر والتشغيل، ولكل منها <bdi dir="ltr">20%</bdi>.</p>
+<div class="callout"><strong>لماذا لا تصل النسبة إلى 100% رغم أن معظم الشيفرة مكتوبة و777 اختبارًا ناجحًا؟</strong> لأن الإنجاز هنا يُقاس بقدرة تعمل ومُثبتة، لا بوجود ملف. المسارات العامة السبعة والتسجيل والحالة و<code>/healthz</code> تعيد <code>404</code>، وهوية النسخة المنشورة لا تطابق الرأس المفحوص، وقاعدة الإنتاج بلا ترحيلات مثبتة ولا عزل. هذه المجالات الثلاثة وحدها تزن ${progress.areas.filter(a => ['B', 'E', 'J'].includes(a.id)).reduce((s, a) => s + a.weight, 0)}% من الوزن.</div>
+
+<h2>3. القدرات بندًا بندًا</h2>
+<p>كل بند مع دليله. البند غير المنجز ليس بالضرورة غائبًا عن الشيفرة؛ إنه غير مثبت العمل في هذه الجلسة.</p>
+${areaDetails}
+
+<h2>4. تغطية أقسام التكليف الـ38</h2>
+<p>«عمق الدليل» = الفحوص المتوافقة ÷ فحوص القسم المحددة أدناه. وهو مقياس مستقل عن إنجاز المنتج: يقول كم عرفنا عن القسم، لا كم أنجزنا من المنتج.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>القسم</th><th>الحالة</th><th>عمق الدليل</th><th>الفحوص</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
 </div>
 <p class="lede">المجموع: ${totPass} من ${totChecks} فحصًا (${overall}%). التوزيع: ${byStatus.VERIFIED || 0} مكتمل الدليل، ${byStatus.PARTIAL || 0} جزئي، ${byStatus.NOT_VERIFIED || 0} بلا دليل.</p>
 
-<h2>3. تفصيل الأقسام وأدلتها</h2>
+<h2>5. تفصيل الأقسام وأدلتها</h2>
 ${details}
 
-<h2>4. سجل النتائج (${data.findings.length})</h2>
+<h2>6. سجل النتائج (${data.findings.length})</h2>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>#</th><th>الأولوية</th><th>المجال</th><th>النتيجة</th><th>الحالة</th><th>الدليل</th></tr></thead>
@@ -182,7 +251,7 @@ ${details}
 </table>
 </div>
 
-<h2>5. مهام الإغلاق الموسّعة (${data.tasks.length})</h2>
+<h2>7. مهام الإغلاق الموسّعة (${data.tasks.length})</h2>
 <p>الموجة 0 تمنع أي إطلاق. الموجة 1 تُصلح عيوبًا مؤكدة على السطح العام. الموجة 2 تُثبت الرحلة المؤسسية والقياس. الموجة 3 تعيد التقييم المستقل.</p>
 <div style="overflow-x:auto">
 <table>
@@ -191,16 +260,19 @@ ${details}
 </table>
 </div>
 
-<h2>6. طريقة حساب النسب وحدودها</h2>
-<formula>section_coverage = passing_checkpoints / defined_checkpoints × 100</formula>
-<formula>overall = ${totPass} / ${totChecks} = ${overall}%</formula>
+<h2>8. طريقة الحساب وحدودها</h2>
+<formula>item_done = evidence_of_working_capability (unverified => not done)</formula>
+<formula>area_percent = done_items / area_items × 100</formula>
+<formula>product_progress = Σ(weight_i × area_percent_i) / 100 = ${productWeighted}%</formula>
+<formula>evidence_depth = ${totPass} / ${totChecks} = ${overall}%</formula>
 <ul>
-<li><strong>لا درجة جاهزية للمشروع:</strong> المقام الكامل 672 معيارًا مرشحًا، والمطابقة المباشرة 18 (2.7%). أي رقم إجمالي الآن سيكون نسبة عينة متنكرة بزي مشروع.</li>
-<li><strong>درجة العينة المحفوظة:</strong> 55.56% إنجاز موثق و88.89% تغطية أدلة على 18 فحصًا مباشرًا فقط.</li>
+<li><strong>ثلاث نسب لا نسبة واحدة:</strong> إنجاز المنتج <bdi dir="ltr">${productWeighted}%</bdi> (${itemsPassed}/${itemsTotal} قدرة، أوزان معلنة)، عمق الدليل <bdi dir="ltr">${overall}%</bdi> (${totPass}/${totChecks})، ومطابقة المعايير <bdi dir="ltr">2.7%</bdi> (18 من 672 معيارًا مرشحًا). كل واحدة تجيب سؤالًا مختلفًا.</li>
+<li><strong>النسبة حد أدنى لا حد أعلى:</strong> ما لم يُختبر يُحتسب صفرًا، ومنه بوابة <code>/app</code> المحجوبة بقرار المالك ورحلة التجربة وسجلات Render. لو انفتح أحدها فقد ترتفع النسبة أو تثبت عطبًا.</li>
+<li><strong>الأوزان تقديرية:</strong> تعكس أثر المجال على قابلية استخدام المنتج وبيعه، ومجموعها ${weightSum}%. تغييرها يغيّر الإجمالي، ولذلك نُشرت مع النتيجة.</li>
 <li><strong>النسب لا تُقارن بين أقسام</strong> بأوزان مختلفة: كل قسم بمقامه المعلن.</li>
 </ul>
 
-<h2>7. الأدلة التشغيلية لهذه الجلسة</h2>
+<h2>9. الأدلة التشغيلية لهذه الجلسة</h2>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>الدليل</th><th>النتيجة</th><th>الملف</th></tr></thead>
@@ -210,14 +282,14 @@ ${details}
 <tr><td>الصحة والجاهزية</td><td>16 حالة: 15 ناجحة، واحدة متخطاة</td><td class="ev">node --test tests/healthz*.mjs</td></tr>
 <tr><td>الإتاحة</td><td>14 فحص axe على 11 صفحة: 0 إخفاق، 0 عقدة مخالفة</td><td class="ev">accessibility-smoke.json</td></tr>
 <tr><td>الاعتماديات</td><td>npm audit: 0 ثغرة من 417 حزمة</td><td class="ev">npm audit --json</td></tr>
-<tr><td>الصفحات المبنية</td><td>84 صفحة، 67 مفهرسة، 19 noindex مقصودة، 9 أهداف روابط مكسورة</td><td class="ev">built-page-metrics.json · link-integrity.txt</td></tr>
+<tr><td>الصفحات المبنية</td><td>84 صفحة فريدة (88 ملفًا فيه 4 نسخ مكررة)، 67 مفهرسة، 17 noindex مقصودة، 9 أهداف روابط مكسورة من 185 هدفًا فريدًا</td><td class="ev">built-page-metrics.json · /tmp/r8-counts.mjs</td></tr>
 <tr><td>الأسرار</td><td>موضع واحد يطابق نمط مفتاح داخل فيكستشر اختبار</td><td class="ev">git grep على الملفات المتتبعة</td></tr>
 <tr><td>CI</td><td>آخر 5 تشغيلات فاشلة في 4–5 ثوانٍ؛ إشعار GitHub: الحساب مقفل لفواتير</td><td class="ev">gh run view 46689769849</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2>8. ما لم يُفحص وما يحتاجك</h2>
+<h2>10. ما لم يُفحص وما يحتاجك</h2>
 <ul>
 <li><strong>سجلات Render ومفتاح API:</strong> لتثبيت سبب فشل بناء <code>a91d4d0</code> وربط النطاق. هذا يحوّل F-19 من محجوب إلى مثبت.</li>
 <li><strong>تفعيل بوابة /app:</strong> قرار مالك؛ بلا تفعيلها تبقى التجربة المؤسسية غير قابلة للاختبار على النطاق.</li>
@@ -226,7 +298,7 @@ ${details}
 <li><strong>جلسة مؤسسة حقيقية:</strong> لاختبار العزل والموافقة البشرية والإيصال الموقّع على بيانات غير اصطناعية.</li>
 </ul>
 
-<h2>9. ما كُتب ولم يُغيّر</h2>
+<h2>11. ما كُتب ولم يُغيّر</h2>
 <p>لم أعدّل مصدر المنتج في هذه الجلسة إلا إصلاح العقد المثبت في <code>review.mjs</code> مع اختباراته، وهو مُودَع في التزام مستقل. هذا التقرير وسجلاته محفوظة في المستودع داخل <code>Audit/</code> و<code>Audit/r8-t20-closure-2026-12-01/</code>. قاعدة PostgreSQL كانت عنقودًا مؤقتًا في <code>/tmp</code> ثم أُوقف. لم تُكتب قاعدة إنتاج أو اختبار، ولم يُنشر شيء.</p>
 
 <footer>توليد: ${data.generated} · الالتزام المفحوص: <code>${data.commit}</code> · النسب محسوبة آليًا من <code>sections.json</code> · التقرير مستقل بلا موارد خارجية.</footer>

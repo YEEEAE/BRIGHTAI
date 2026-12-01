@@ -49,10 +49,109 @@
   "site": {
     "built_pages": 84,
     "indexable": 67,
-    "noindex": 19,
+    "noindex_files": 19,
     "broken_internal_targets": 9,
-    "sitemap_urls": 67,
+    "sitemap_urls": 69,
     "npm_audit_vulns": 0
   },
-  "note": "النسب هنا تغطية فحوص موثقة بمقام صريح لكل قسم. ليست نسبة جاهزية للمشروع ولا درجة إطلاق."
+  "product_progress": {
+    "weighted_percent": 38.9,
+    "unweighted_percent": 40.8,
+    "items": {
+      "total": 49,
+      "done": 20
+    },
+    "weights_sum": 100,
+    "areas": [
+      {
+        "id": "A",
+        "name": "الموقع التسويقي العام",
+        "weight": 10,
+        "percent": 40,
+        "done": 2,
+        "total": 5
+      },
+      {
+        "id": "B",
+        "name": "مسارات التطبيق والبوابة",
+        "weight": 13,
+        "percent": 20,
+        "done": 1,
+        "total": 5
+      },
+      {
+        "id": "C",
+        "name": "واجهات API",
+        "weight": 13,
+        "percent": 50,
+        "done": 2,
+        "total": 4
+      },
+      {
+        "id": "D",
+        "name": "الوكلاء الخمسة",
+        "weight": 9,
+        "percent": 25,
+        "done": 1,
+        "total": 4
+      },
+      {
+        "id": "E",
+        "name": "قاعدة البيانات والترحيلات",
+        "weight": 11,
+        "percent": 20,
+        "done": 1,
+        "total": 5
+      },
+      {
+        "id": "F",
+        "name": "الحوكمة والمخاطر والمراجعة",
+        "weight": 10,
+        "percent": 50,
+        "done": 2,
+        "total": 4
+      },
+      {
+        "id": "G",
+        "name": "الاختبارات والجودة",
+        "weight": 8,
+        "percent": 80,
+        "done": 4,
+        "total": 5
+      },
+      {
+        "id": "H",
+        "name": "الوصولية والواجهة",
+        "weight": 5,
+        "percent": 66.7,
+        "done": 2,
+        "total": 3
+      },
+      {
+        "id": "I",
+        "name": "القياس والتحليلات",
+        "weight": 5,
+        "percent": 60,
+        "done": 3,
+        "total": 5
+      },
+      {
+        "id": "J",
+        "name": "النشر والتشغيل",
+        "weight": 8,
+        "percent": 20,
+        "done": 1,
+        "total": 5
+      },
+      {
+        "id": "K",
+        "name": "الأمن",
+        "weight": 8,
+        "percent": 25,
+        "done": 1,
+        "total": 4
+      }
+    ]
+  },
+  "note": "إنجاز المنتج = قدرات تعمل ومتحققة بدليل ÷ قدرات مفحوصة، بأوزان معلنة. تغطية الفحوص مقياس مستقل لعمق الدليل."
 }

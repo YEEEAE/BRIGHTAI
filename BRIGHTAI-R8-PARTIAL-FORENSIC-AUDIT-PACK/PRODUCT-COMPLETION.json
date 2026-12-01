@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-01",
+  "commit": "a91d4d0",
+  "metric": "product_completion",
+  "weighted_percent": 38.9,
+  "unweighted_percent": 40.8,
+  "items": {
+    "done": 20,
+    "total": 49
+  },
+  "weights_sum": 100,
+  "rule": "تُحتسب القدرة منجزة فقط إذا أثبتت الجلسة عملها بدليل. غير المتحقق = غير منجز. الأوزان تقديرية ومعلنة.",
+  "areas": [
+    {
+      "id": "A",
+      "name": "الموقع التسويقي العام",
+      "weight": 10,
+      "done": 2,
+      "total": 5,
+      "percent": 40.0
+    },
+    {
+      "id": "B",
+      "name": "مسارات التطبيق والبوابة",
+      "weight": 13,
+      "done": 1,
+      "total": 5,
+      "percent": 20.0
+    },
+    {
+      "id": "C",
+      "name": "واجهات API",
+      "weight": 13,
+      "done": 2,
+      "total": 4,
+      "percent": 50.0
+    },
+    {
+      "id": "D",
+      "name": "الوكلاء الخمسة",
+      "weight": 9,
+      "done": 1,
+      "total": 4,
+      "percent": 25.0
+    },
+    {
+      "id": "E",
+      "name": "قاعدة البيانات والترحيلات",
+      "weight": 11,
+      "done": 1,
+      "total": 5,
+      "percent": 20.0
+    },
+    {
+      "id": "F",
+      "name": "الحوكمة والمخاطر والمراجعة",
+      "weight": 10,
+      "done": 2,
+      "total": 4,
+      "percent": 50.0
+    },
+    {
+      "id": "G",
+      "name": "الاختبارات والجودة",
+      "weight": 8,
+      "done": 4,
+      "total": 5,
+      "percent": 80.0
+    },
+    {
+      "id": "H",
+      "name": "الوصولية والواجهة",
+      "weight": 5,
+      "done": 2,
+      "total": 3,
+      "percent": 66.7
+    },
+    {
+      "id": "I",
+      "name": "القياس والتحليلات",
+      "weight": 5,
+      "done": 3,
+      "total": 5,
+      "percent": 60.0
+    },
+    {
+      "id": "J",
+      "name": "النشر والتشغيل",
+      "weight": 8,
+      "done": 1,
+      "total": 5,
+      "percent": 20.0
+    },
+    {
+      "id": "K",
+      "name": "الأمن",
+      "weight": 8,
+      "done": 1,
+      "total": 4,
+      "percent": 25.0
+    }
+  ],
+  "frozen_sample_scorecard": "BRIGHTAI-R8-SCORECARD.json يبقى كما هو: عينة تشخيصية من 18 فحصًا. لا يُعدّل سجل مجمّد.",
+  "limits": [
+    "لا يشمل ما هو محجوب بقرار المالك: بوابة /app ورحلة التجربة 48 ساعة.",
+    "لا يشمل سجلات Render ولا Search Console.",
+    "أي قدرة لم تُختبر في الجلسة تُحتسب صفرًا، فالنسبة حد أدنى."
+  ]
+}
