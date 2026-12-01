@@ -81,7 +81,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
     </section>
     </>
   ) : (
-    <div class="card auth-unavailable"><p>{signUpAvailability.message}</p><a href={requestPath}>خيارات طلب الوصول</a> · <a href="/contact/">تواصل معنا</a> · <a href="/status/">حالة النظام</a></div>
+    <div class="card auth-unavailable"><p>{signUpAvailability.message}</p><div class="auth-unavailable-links"><a href={requestPath}>خيارات طلب الوصول</a><a href="/contact/">تواصل معنا</a><a href="/status/">حالة النظام</a></div></div>
   )}
 </PageShell>
 
@@ -112,6 +112,10 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   .auth-status { min-height: 1.8em; margin-block-start: 16px; color: var(--color-silver-mist); font-size: 14px; line-height: 1.8; }
   .auth-status:not(:empty) { padding: 10px 12px; border: 1px solid #241f2d; border-inline-start: 2px solid #3a3346; border-radius: 8px; background: #0b0910; color: #d8d3e4; }
   .auth-unavailable { max-width: 640px; margin-block-start: 36px; border-inline-start: 3px solid var(--color-saffron-spark); background: #141007; color: #e7dcc6; }
+  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
   @media (max-width: 390px) { .auth-card { margin-block-start: 24px; } .auth-card h2 { margin-block-end: 18px; } .auth-field input { padding: 10px 12px; } .auth-status:not(:empty) { padding: 9px 10px; } }
   [hidden] { display: none !important; }
 </style>

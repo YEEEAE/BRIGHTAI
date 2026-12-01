@@ -241,6 +241,29 @@ try {
     await page.close();
   }
 
+  // The desktop sweep does not cover touch geometry on the registration page.
+  const mobile = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const signUp = await mobile.newPage();
+  await signUp.goto(`${origin}/auth/sign-up/`, { waitUntil: 'networkidle' });
+  const mobileAxe = await new AxeBuilder({ page: signUp }).withRules('target-size').analyze();
+  if (mobileAxe.violations.length) failures.push('/auth/sign-up/ mobile: target-size');
+  const unavailableLinks = signUp.locator('.auth-unavailable-links a');
+  if (await signUp.locator('.auth-unavailable').count()) {
+    const boxes = await unavailableLinks.evaluateAll(links => links.map(link => {
+      const { x, y, width, height } = link.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    if (boxes.length !== 3 || boxes.some(box => box.width < 44 || box.height < 44)) failures.push('/auth/sign-up/ mobile: unavailable links are smaller than 44px');
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const horizontal = Math.max(b.x - (a.x + a.width), a.x - (b.x + b.width), 0);
+      const vertical = Math.max(b.y - (a.y + a.height), a.y - (b.y + b.height), 0);
+      if (Math.hypot(horizontal, vertical) < 8) failures.push('/auth/sign-up/ mobile: unavailable links are too close');
+    }
+  }
+  results.push({ path: '/auth/sign-up/ (mobile target-size)', violations: mobileAxe.violations.map(item => item.id), unavailableLinks: await unavailableLinks.count() });
+  await mobile.close();
+
   // Exercise an actual dialog separately: the design-system reference has a keyboard-accessible modal example.
   const dialogPage = await context.newPage();
   const dialogResponse = await dialogPage.goto(`${origin}/docs/design-system/`, { waitUntil: 'networkidle' });
