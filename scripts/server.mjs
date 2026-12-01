@@ -1,4 +1,5 @@
 import { requiresPinnedRelease, verifyReleaseArtifact } from './build-version.mjs';
+import { enforceCanonicalOrigin } from '../src/server/deployment/origin.mjs';
 import { isApiSurface, normalizePath, resolveRoute } from '../src/server/api/routes.mjs';
 import { apiBoundary } from '../src/server/api/boundary.mjs';
 import { createServer as httpServer } from 'node:http';
@@ -10,6 +11,13 @@ import { publicSite } from '../src/server/seo/indexability.mjs';
 import { liveResponse } from '../src/server/kernel/liveness.mjs';
 import { probeResponse } from '../src/server/kernel/probe-response.mjs';
 import { readyResponse, failureReport } from '../src/server/kernel/health-endpoint.mjs';
+
+// One Node origin: a second Node service must not answer traffic for the same
+// domain. Inert off-platform (no RENDER_SERVICE_NAME) and opt-in on-platform
+// through AIGAS_REQUIRE_CANONICAL_ORIGIN, which render.yaml sets for the
+// canonical service. It runs before the artifact check so a mis-bound process
+// fails with an origin reason instead of a generic release failure.
+const originIdentity = enforceCanonicalOrigin();
 
 if (requiresPinnedRelease()) {
   try {
@@ -168,5 +176,5 @@ const port = Number(process.env.PORT ?? options.port ?? 8080);
 // "no open ports" while the process looks healthy in its own logs.
 // HOST=127.0.0.1 opts back in to loopback for local-only use.
 const host = process.env.HOST || '0.0.0.0';
-server.listen(port, host, () => console.log(`BRIGHTAI listening on ${host}:${server.address().port}`));
+server.listen(port, host, () => console.log(`BRIGHTAI listening on ${host}:${server.address().port} origin=${originIdentity.canonical ?? 'unknown'}`));
 server.on('error', error => { console.error(error); process.exitCode = 1; });

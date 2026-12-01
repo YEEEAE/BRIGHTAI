@@ -80,7 +80,7 @@ function validatePrivacyClaims(config) {
 export function validateRuntimeConfig(config) {
   const errors = [];
   for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
-    'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
+    'AIGAS_REQUIRE_CANONICAL_ORIGIN', 'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
     if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
   }
   if (config.PORT && (!/^\d+$/.test(config.PORT) || Number(config.PORT) < 1 || Number(config.PORT) > 65535)) errors.push('PORT: expected 1–65535');

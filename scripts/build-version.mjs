@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
+import { SERVICE_NAME, canonicalNodeService, evaluateOriginService } from '../src/shared/origin-contract.mjs';
 
 // Records what this build was produced from, next to the server entry point.
 // The file is read back by /healthz and /readyz, so a running process can prove the commit
@@ -78,6 +79,16 @@ export function sourceIdentity(strict) {
     else if (claims().length === 0) reason = 'no_claim';
     else if (!matchesDeclaredRelease(commit)) {
       reason = `claim_mismatch(head=${commit},claims=${claims().map(value => commitFrom(value) ?? 'invalid').join(',')})`;
+    } else {
+      // One Node origin: an artifact built for a service the blueprint does not
+      // name would make a second origin deployable. Absent platform service
+      // metadata (local, CI, isolated fixture) is not a mismatch.
+      const origin = evaluateOriginService({
+        blueprintText: blueprintText(),
+        observedService: process.env.RENDER_SERVICE_NAME,
+        required: true,
+      });
+      if (origin.mismatch) reason = `origin_service_mismatch(observed=${origin.observed},canonical=${origin.canonical})`;
     }
   } catch {
     // Local builds without Git still produce an artifact, with unknown provenance.
@@ -89,6 +100,27 @@ export function sourceIdentity(strict) {
 
 function digest(bytes) {
   return `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+}
+
+// The blueprint is the single declaration of which service is the Node origin.
+// A missing or unreadable file is treated as "no declaration" so a local build
+// or an isolated fixture is not failed for lacking deployment metadata.
+function blueprintText() {
+  try {
+    return readFileSync(new URL('../render.yaml', root), 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+function originSnapshot() {
+  const observed = SERVICE_NAME.test(process.env.RENDER_SERVICE_NAME ?? '') ? process.env.RENDER_SERVICE_NAME : null;
+  try {
+    const service = canonicalNodeService(blueprintText());
+    return { service, observedService: observed, matches: observed ? observed === service : null };
+  } catch {
+    return { service: null, observedService: observed, matches: null };
+  }
 }
 
 function lockfileDigest() {
@@ -144,6 +176,10 @@ export default function buildVersion() {
           node: process.version,
           packageLock: lockfileDigest(),
           outputDigest: artifactDigest(outputDir),
+          // Which service this artifact was built for, per render.yaml. The
+          // runtime service is reported separately by /readyz service.name, so a
+          // deploy to a second Node origin is visible rather than assumed.
+          origin: originSnapshot(),
         };
         writeFileSync(new URL(manifestPath, outputDir), `${JSON.stringify(info, null, 2)}\n`);
         logger.info(`version.json: ${info.commit ? info.commit.slice(0, 12) : 'commit unknown'}`);

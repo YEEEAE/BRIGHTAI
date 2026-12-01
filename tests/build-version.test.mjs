@@ -12,14 +12,25 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // a mismatch, a missing claim, or a dirty tree. src/server/kernel/version.mjs
 // uses the same contract at runtime, so build and startup cannot disagree.
 const SCRIPT = fileURLToPath(new URL('../scripts/build-version.mjs', import.meta.url));
+const SHARED = fileURLToPath(new URL('../src/shared/origin-contract.mjs', import.meta.url));
 const SAVED_ENV = { ...process.env };
-const ENV_KEYS = ['RENDER', 'RENDER_GIT_COMMIT', 'AIGAS_RELEASE_SHA', 'AIGAS_REQUIRE_PINNED_RELEASE', 'AIGAS_VERSION_FILE'];
+const ENV_KEYS = ['RENDER', 'RENDER_GIT_COMMIT', 'AIGAS_RELEASE_SHA', 'AIGAS_REQUIRE_PINNED_RELEASE', 'AIGAS_VERSION_FILE', 'RENDER_SERVICE_NAME'];
 
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'aigas-build-version-'));
   mkdirSync(join(dir, 'scripts'));
+  mkdirSync(join(dir, 'src/shared'), { recursive: true });
   mkdirSync(join(dir, 'dist/server'), { recursive: true });
   copyFileSync(SCRIPT, join(dir, 'scripts/build-version.mjs'));
+  copyFileSync(SHARED, join(dir, 'src/shared/origin-contract.mjs'));
+  writeFileSync(join(dir, 'render.yaml'), [
+    'services:',
+    '  - type: web',
+    '    runtime: node',
+    '    name: brightai-r51-audit',
+    '    healthCheckPath: /readyz/',
+    '',
+  ].join('\n'));
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ version: '0.0.0-test' }));
   writeFileSync(join(dir, 'package-lock.json'), '{"lockfileVersion":3}\n');
   writeFileSync(join(dir, '.gitignore'), 'dist/\nnode_modules/\n');
@@ -49,6 +60,14 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   process.env.RENDER = 'true';
   process.env.RENDER_GIT_COMMIT = commit;
   assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'platform claim alone must build');
+
+  // One Node origin: an artifact for a service the blueprint does not name must
+  // not build, and the canonical service must.
+  process.env.RENDER_SERVICE_NAME = 'brightai-4x39';
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:origin_service_mismatch\(observed=brightai-4x39,canonical=brightai-r51-audit\)/);
+  process.env.RENDER_SERVICE_NAME = 'brightai-r51-audit';
+  assert.deepEqual(sourceIdentity(true), { commit, clean: true });
+  delete process.env.RENDER_SERVICE_NAME;
 
   const script = join(dir, 'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep.sh');
   chmodSync(script, 0o755);

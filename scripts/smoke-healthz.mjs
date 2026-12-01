@@ -25,6 +25,16 @@ if (commitArg.trim() && !expectCommit) {
   process.exit(2);
 }
 
+// Optional origin identity: proves the responding Node service is the canonical
+// one named in render.yaml, not a second Node origin answering the same domain.
+const serviceArg = args.find(argument => argument.startsWith('--expect-service='))?.slice('--expect-service='.length)
+  ?? process.env.SMOKE_EXPECT_SERVICE ?? '';
+const expectService = serviceArg.trim() || null;
+if (expectService && !/^[a-z0-9][a-z0-9-]{0,62}$/i.test(expectService)) {
+  console.error('smoke: --expect-service must be a Render service name');
+  process.exit(2);
+}
+
 if (!baseArg) {
   console.error('usage: node scripts/smoke-healthz.mjs <base-url> [--require-ready] [--expect-commit=<40-char-sha>]');
   process.exit(2);
@@ -133,6 +143,7 @@ for (const path of ['/healthz', '/healthz/', '/readyz', '/readyz/']) {
           verifyBody(body, label);
           if (response.status !== (body.status === 'ready' ? 200 : 503)) fail(`${label}: status does not match body`);
           if (body.release?.consistent === false) fail(`${label}: artifact/platform commit mismatch`);
+          if (expectService && body.service?.name !== expectService) fail(`${label}: unexpected origin service (expected ${expectService})`);
         }
       }
       if (failures.length === before) pass(`${label}: ${response.status}`);

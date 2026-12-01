@@ -22,6 +22,14 @@ services:
     envVars:
       - key: AIGAS_REQUIRE_PINNED_RELEASE
         value: "true"
+      # One Node origin. The service named above is the only Node origin allowed
+      # to serve this domain; a process whose RENDER_SERVICE_NAME differs exits
+      # with ORIGIN_SERVICE_MISMATCH at startup. DNS must be pointed here and
+      # nowhere else — see docs/ORIGIN-CONTRACT.md and the pre-DNS preflight
+      # (`npm run verify:origin`). The static-site origin is a separate host and
+      # answers 404 for /healthz, /readyz and /app/.
+      - key: AIGAS_REQUIRE_CANONICAL_ORIGIN
+        value: "true"
       # Optional operator claim. RENDER_GIT_COMMIT is the platform claim, so a
       # missing value does not block the build. When set it must equal the
       # deployed commit; a mismatch fails the build and /readyz/ reports it.
