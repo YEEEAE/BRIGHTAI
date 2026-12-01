@@ -1,5 +1,7 @@
 import { createAgentStore } from '../agents/repository.mjs';
 import { createAgentRuntime } from '../agents/runtime.mjs';
+import { createGovernedRuntime } from '../agents/execution.mjs';
+import { agentEntry } from '../governance/instance.mjs';
 import { matcherNotes } from '../../shared/firewall-policy.mjs';
 import { registry, registryVersion } from '../firewall/agent-registry.mjs';
 import { reviewGrantCommitment } from '../firewall/binding.mjs';
@@ -423,14 +425,14 @@ export function createHumanGateService(transact=transaction) {
    }
    if(request.operation_type==='SECURE_CHAT_RESUME'){
     const { checkpoint, version, correlation }=request.payload;
-    const runtime=createAgentRuntime({
+    const runtime=createGovernedRuntime({ entry:agentEntry, runtime:createAgentRuntime({
      store:createAgentStore({transact:work=>work(db)}),
      verifyApproval:async(_tx,_identity,_tenant,current)=>({
       approved:current.approvalRef===id && current.fingerprint===checkpoint && current.version===version &&
        current.run.agent_key==='secure-chat-agent' && current.run.id===request.subject_ref &&
        current.run.actor_id===request.requester_id && current.run.correlation_id===correlation
      })
-    });
+    }) });
     const resumed=await runtime.resume(identity,tenantId,request.subject_ref,{
      approvalRef:id,correlationId:correlation,idempotencyKey:'hg:'+id
     });

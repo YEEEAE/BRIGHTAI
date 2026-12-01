@@ -3,9 +3,11 @@
 // dispatcher until one is configured (an undispatched event never reports success).
 
 import { createAgentRuntime } from './runtime.mjs';
+import { createGovernedRuntime } from './execution.mjs';
 import { createOrchestrator } from './orchestrator.mjs';
 import { createProductTools } from './product-tools.mjs';
 import { firewallTools, firewallEvaluateTool, createFirewallAgent } from './firewall-agent.mjs';
+import { agentEntry } from '../governance/instance.mjs';
 
 import { createSecureChatAgent, secureChatTools } from './secure-chat-agent.mjs';
 
@@ -16,7 +18,7 @@ import { createSecureChatAgent, secureChatTools } from './secure-chat-agent.mjs'
 export const agentTools = Object.freeze({ ...createProductTools(), ...firewallTools,
   'firewall-evaluate': firewallEvaluateTool, ...secureChatTools });
 
-export const runtime = createAgentRuntime({ tools: agentTools });
+export const runtime = createGovernedRuntime({ runtime: createAgentRuntime({ tools: agentTools }), entry: agentEntry });
 export const orchestrator = createOrchestrator({ runtime });
 export const firewallAgent = createFirewallAgent({ runtime });
 

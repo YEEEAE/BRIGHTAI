@@ -20,6 +20,11 @@ export const GATEWAY_VERSION = 'aigas-governance-gateway-v1';
 export const STORE_FORMAT = 'aigas-governance-gateway-store-v1';
 export const RECORD_FORMAT = 'aigas-governance-gateway-request-v1';
 export const FEATURE_FLAG = 'AIGAS_GOVERNANCE_GATEWAY';
+// The single decision contract every agent execution entry returns. An operator
+// or a client reads the same field names whether the gate allowed, escalated or
+// blocked the request.
+export const DECISION_CONTRACT = 'aigas-governance-decision-v1';
+export const AUTHORIZATION_FORMAT = 'aigas-governance-authorization-v1';
 const GENESIS_HEAD = '0'.repeat(64);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const IDEMPOTENCY_KEY = /^[A-Za-z0-9_.:-]{1,128}$/;
@@ -303,6 +308,64 @@ function publicRecord(record, extra = {}) {
     risk: record.risk, input: record.input, output: record.output, review: record.review,
     failure: record.failure, pins: record.pins, evidenceHead: record.evidenceHead,
     createdAt: record.createdAt, updatedAt: record.updatedAt, ...extra,
+  });
+}
+
+// Pure preflight. `authorize` never writes a record, an evidence row or a
+// receipt and never reaches a provider. It is the one function an agent
+// execution calls before any side effect, so a missing or invalid policy fails
+// closed here with 403 instead of surfacing later.
+//
+// `text` is optional: a lifecycle transition (step/resume) may not carry new
+// content to evaluate, but identity, policy, grant and model are still checked.
+// `risk` defaults to the lowest matrix cell for lifecycle transitions; a
+// content-bearing request passes its own human-entered axes.
+export function authorizeGatewayRequest(input = {}, { mode = null, now = () => new Date().toISOString() } = {}) {
+  if (!isRecord(input)) throw invalid('طلب التفويض غير صالح.');
+  const resolvedMode = mode ?? resolveMode();
+  const nowIso = atIso(now());
+  const nowMs = Date.parse(nowIso);
+  const requestId = uuid(input.requestId ?? randomUUID(), 'requestId');
+  const tenantId = uuid(input.tenantId, 'tenantId');
+  const actorUserId = uuid(input.actorUserId, 'actorUserId');
+  const correlationId = input.correlationId ? uuid(input.correlationId, 'correlationId') : requestId;
+  // Missing policy is an authorization failure, not a malformed body: the
+  // request is refused before anything is written or sent.
+  if (!isRecord(input.policy)) {
+    throw new KernelError(403, 'GATEWAY_POLICY_MISSING', 'لا توجد سياسة حوكمة منشورة لهذا التنفيذ؛ رُفض الطلب قبل أي أثر.');
+  }
+  const policy = normalizePolicy(input.policy);
+  const likelihood = input.risk?.likelihood ?? 1;
+  const impact = input.risk?.impact ?? 1;
+  if (!Number.isInteger(likelihood) || !Number.isInteger(impact)) throw invalid('قيم المخاطر يجب أن تكون أعدادًا صحيحة من 1 إلى 3.');
+  const risk = evaluateRisk(likelihood, impact);
+  const grant = normalizeGrant(input.grant, resolvedMode, nowMs);
+  const model = normalizeModel(input.model, resolvedMode, nowMs);
+  const text = input.text === undefined || input.text === null ? null : inputText(input.text);
+  const firewall = text === null
+    ? Object.freeze({ action: 'ALLOW', reason: 'NO_TEXT_EVALUATED' })
+    : evaluateFirewall(text, policy.rules, { enforce: resolvedMode === 'LIVE' });
+  const outcome = risk.risk_level === 'HIGH'
+    ? (policy.risk.high === 'BLOCK' ? 'BLOCK' : 'ESCALATE')
+    : ['DENY', 'ESCALATE', 'WARN', 'REDACT'].includes(firewall.action) ? firewall.action === 'DENY' ? 'BLOCK' : firewall.action
+      : 'ALLOW';
+  const execution = ['ALLOW', 'REDACT'].includes(outcome) ? 'ALLOW'
+    : outcome === 'ESCALATE' ? 'APPROVAL_REQUIRED' : 'BLOCKED';
+  const pins = computePins({ tenantId, actorUserId, requestId, text: text ?? '', risk: { likelihood, impact }, policy, grant, model });
+  return Object.freeze({
+    format: AUTHORIZATION_FORMAT, contract: DECISION_CONTRACT,
+    allowed: execution === 'ALLOW', execution, outcome,
+    code: execution === 'ALLOW' ? 'GOVERNANCE_ALLOWED'
+      : execution === 'APPROVAL_REQUIRED' ? 'GOVERNANCE_APPROVAL_REQUIRED' : 'GOVERNANCE_DENIED',
+    reason: firewall.reason ?? null,
+    mode: resolvedMode, synthetic: resolvedMode !== 'LIVE',
+    requestId, correlationId, tenantId, actorUserId,
+    policyVersion: policy.version,
+    risk: Object.freeze({ likelihood, impact, score: risk.score, level: risk.risk_level,
+      method: risk.method_version, requiresHumanReview: risk.requires_human_review }),
+    input: Object.freeze({ action: firewall.action, reason: firewall.reason ?? null }),
+    pins,
+    text: text === null ? null : firewall.action === 'REDACT' ? firewall.output : text,
   });
 }
 
@@ -657,5 +720,6 @@ export function createGovernanceGateway({
 
   return Object.freeze({ submit, decide, execute, approve: (requestId, input) => decide(requestId, { ...input, decision: 'APPROVE' }),
     reject: (requestId, input) => decide(requestId, { ...input, decision: 'REJECT' }),
+    authorize: (input = {}) => authorizeGatewayRequest(input, { mode: resolvedMode, now: timestamp }),
     cancel, retry, status, verify, stats: () => Object.freeze({ providerCalls: calls, mode: resolvedMode }) });
 }

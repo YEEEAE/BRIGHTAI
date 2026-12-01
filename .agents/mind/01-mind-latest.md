@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-02 DONE مصدريًا T21 نقطة دخول واحدة: `gateway.authorize()` نقي fail-closed (403 `GATEWAY_POLICY_MISSING`)، و`agent-entry` يرفض 403 بعقد `aigas-governance-decision-v1` ويصدر إيصال EVENT موقّعًا فقط عند القبول، و`createGovernedRuntime` غلّف start/step/resume/retry/providerEvidence/providerAttempt وinstance هو المصدر الوحيد للمسارات؛ التحقق 27/27 + 88/88 + 43/43 وbuild 67؛ الحي معطّل (لا live/policy/key/store) وHTTP/staging NOT VERIFIED. `docs/GOVERNANCE-ENTRY.md`.
 - 2026-12-01 DONE/T-02 تكافؤ DB: فرع الاختبار `ep-holy-shape` من 43→62 جدولًا و93→125 سياسة و15 FORCE RLS بعد تطبيق 0037→0057 (21 ترحيلًا) فوق نقطة استعادة موثقة؛ `PARITY` وصفر فرق و**53/53 إيصالًا APPLIED ببصمة مطابقة**؛ الإنتاج **31 جدولًا (لا 40)** وسياستان و0 إيصال و124 منحة جدول لـ`authenticated/anonymous` — **لم يُلمس** وينتظر موافقة مالك/نسخة استعادة. اختبارات `tests/*-db.test.mjs` 18/18 على PG18.6 محلي. `Audit/r8-t02-migration-parity-2026-12-01/REPORT.md`.
 - 2026-12-01 BLOCKED T-01 ربط النطاق: `verify:origin` على `brightai-r51-audit.onrender.com` = `BIND_BLOCKED COMMIT_MISMATCH` — الخدمة `ready` لكن SHA `a9f19598c3e99087525bb84f3ce463decf250ede` غير موجود في المستودع ولا يساوي main `ad8890ed…` (main تقدّم من `60acfe1d` عبر التزام harness)، وآخر أثر بناء `2026-11-30T14:15Z`؛ `brightai.live` ما زال المنشأ الساكن (`SURFACE_404` لكل الأسطح)؛ Render MCP `unauthorized` ولا أداة نطاقات. محليًا: `healthz` 200 بعقد كامل، `app/` 503 لا 404، و`readyz` فشل يعيد مظروف API بدل المخطط الثابت (انحراف مسار فشل، موثّق في `docs/HEALTHZ-READINESS.md:36`). `Audit/t01-origin-bind-2026-12-01/REPORT.md`.
 - 2026-12-01 J3 هوية النشر: `release_sha_mismatch(built,claimed)` صار قاتلًا في **كل** بناء عند وجود `AIGAS_RELEASE_SHA` (لا على Render فقط) وفي إقلاع `verifyReleaseArtifact`، ويُطبع رمزه بدل ثابت مبهم؛ `release:manifest` يحمل `commit` كاملًا و`sourceClean` ويرفض (`RELEASE_MANIFEST_UNVERIFIED`) بلا Git أو بادعاء مخالف؛ `smoke:healthz` يرفض SHA مختصرًا (exit 2). الحي يعيد `a9f19598…` على الأسطح الأربعة والبوابة ترفض `a91d4d0…` (4 FAIL) وتقبل `a9f19598`؛ لا نشر ولا رجوع (بلا تفويض). `Audit/j3-identity-bind-2026-12-01/REPORT.md`.
@@ -57,6 +58,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — T21 نقطة دخول حوكمة واحدة لكل تنفيذ وكيل
+- **تم:** `gateway.authorize()` نقي لا يكتب ولا يستدعي مزودًا ويرفض 403 عند غياب السياسة؛ `agent-entry.mjs` نقطة الدخول الواحدة ترفض بعقد `aigas-governance-decision-v1` وتصدر إيصالًا EVENT موقّعًا/مسلسلًا، وترفض 503 إن تعذر التوقيع؛ `createGovernedRuntime` غلّف start/step/resume/retry/providerEvidence/providerAttempt، و`agents/instance` و`human-gate` يمرران عبره فقط.
+- **التحقق:** PASS محلي — 27/27 (gateway+agent-contract-matrix+governance-entry)، 88/88 حزمة agent/secure-chat/human-gate، 43/43 secure-chat/risk/firewall/governance packs، build 67 exit 0، `git diff --check` 0.
+- **الحالة:** DONE مصدريًا؛ PARTIAL حيًا — التنفيذ الحي معطّل بعلم `AIGAS_GOVERNANCE_GATEWAY` (يلزم live + سياسة + keyring + مخزن دائم)، وHTTP المصادق وstaging NOT VERIFIED.
+- **ملفات:** `src/server/governance/{gateway,agent-entry,instance}.mjs`, `src/server/agents/{execution,instance}.mjs`, `tests/governance-entry.test.mjs`.
+- **مفتوح:** إثبات 403 على HTTP مصادق؛ ربط `createFileStore` ودوام الإيصالات عند التفعيل الحي.
 ## [2026-12-01] — R8 T-02 تكافؤ الترحيلات على بيئة الاختبار
 - **تم:** تطبيق 0037→0057 (21) على فرع الاختبار بعد dump موثق `sha256 8ca74fdb…`؛ توسيع `db-parity-diff` بـ`--csv` ورصد الإيصالات ونسبة الكائن لملف الترحيل؛ سكربت `db-local-fixtures` لعنقود PG18.6 محلي.
 - **التحقق:** PASS — PARITY (62 جدولًا/125 سياسة/15 FORCE/49 دالة)، 53/53 إيصالًا ببصمة مطابقة و0 sha-mismatch، 18/18 اختبار `*-db`، والاستعراض المعزول 53/53 APPLIED + 16/16 سلبي.
