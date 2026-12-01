@@ -18,6 +18,13 @@ test('ambiguous indexing directives fail', () => {
   }
   assert.throws(() => verifyBuiltHtmlMetadata(page().replace('</head>', '<meta name="robots" content="noindex"></head>'), 'page'), /Exactly one robots/);
 });
+test('Googlebot-specific exclusion cannot silently override an indexable page', () => {
+  for (const directive of ['noindex, follow', 'none']) {
+    const html = page().replace('</head>', `<meta name="googlebot" content="${directive}"></head>`);
+    assert.throws(() => verifyBuiltHtmlMetadata(html, 'public'), /Googlebot excluded/);
+  }
+  assert.equal(verifyBuiltHtmlMetadata(page('noindex').replace('</head>', '<meta name="googlebot" content="noindex"></head>'), 'private').indexable, false);
+});
 test('missing metadata fails even on noindex pages', () => {
   assert.throws(() => verifyBuiltHtmlMetadata(page('noindex', ''), 'demo'), /Missing title/);
   assert.throws(() => verifyBuiltHtmlMetadata(page().replace('</head>', '<title>Duplicate</title></head>'), 'page'), /multiple title tags/);

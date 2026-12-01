@@ -17,6 +17,12 @@ export function verifyBuiltHtmlMetadata(html, label) {
   assert.equal(robots.length, 1, `Exactly one robots directive required: ${label}`);
   const tokens = (attribute(robots[0], 'content') ?? '').toLowerCase().split(/[\s,]+/);
   assert(tokens.includes('index') !== tokens.includes('noindex'), `Explicit index or noindex required: ${label}`);
+  if (tokens.includes('index')) {
+    for (const tag of metas.filter(tag => /^googlebot(?:-news)?$/i.test(attribute(tag, 'name') ?? ''))) {
+      const directives = (attribute(tag, 'content') ?? '').toLowerCase().split(/[\s,]+/);
+      assert(!directives.includes('noindex') && !directives.includes('none'), `Googlebot excluded from indexable page: ${label}`);
+    }
+  }
   const titles = [...head.matchAll(/<title\b[^>]*>(.*?)<\/title>/gis)];
   assert(titles.length === 1 && plain(titles[0][1]), `Missing title or multiple title tags: ${label}`);
   const descriptions = metas.filter(tag => attribute(tag, 'name')?.toLowerCase() === 'description');
