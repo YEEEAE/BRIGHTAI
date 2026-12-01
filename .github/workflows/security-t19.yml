@@ -44,8 +44,8 @@ jobs:
       - name: Install from lockfile only
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Lockfile policy
-        run: node scripts/sbom.mjs --check
+      - name: Lockfile policy (sanitized report)
+        run: node scripts/ci-reports.mjs run --name security-lockfile -- node scripts/sbom.mjs --check
 
       - name: SBOM artifact
         run: |
@@ -55,20 +55,35 @@ jobs:
       - name: Negative tests (session, JWT, auth bypass)
         env:
           NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
-        run: node --test tests/security-t19-auth.test.mjs
+        run: node scripts/ci-reports.mjs run --name security-auth -- node --test tests/security-t19-auth.test.mjs
 
       - name: Negative tests (CSRF, IDOR, SQL binding, XSS, caching)
         env:
           NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
-        run: node --test tests/security-t19-boundary.test.mjs
+        run: node scripts/ci-reports.mjs run --name security-boundary -- node --test tests/security-t19-boundary.test.mjs
 
       - name: Negative tests (egress, tool injection, output, quota)
         env:
           NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
-        run: node --test tests/security-t19-egress.test.mjs
+        run: node scripts/ci-reports.mjs run --name security-egress -- node --test tests/security-t19-egress.test.mjs
 
       - name: Supply chain tests
-        run: node --test tests/supply-chain-t19.test.mjs
+        run: node scripts/ci-reports.mjs run --name security-supply-chain -- node --test tests/supply-chain-t19.test.mjs
 
       - name: No secret-shaped strings in the change
-        run: node --test tests/security-t19-secrets.test.mjs
+        run: node scripts/ci-reports.mjs run --name security-secrets -- node --test tests/security-t19-secrets.test.mjs
+
+      - name: Publish sanitized test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-t19-ci-reports
+          path: ci-reports/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Release gate — reports present, passing, and on this commit
+        if: always()
+        run: >-
+          node scripts/ci-reports.mjs gate --require
+          security-lockfile,security-auth,security-boundary,security-egress,security-supply-chain,security-secrets

@@ -107,7 +107,7 @@ function digest(bytes) {
 // or an isolated fixture is not failed for lacking deployment metadata.
 function blueprintText() {
   try {
-    return readFileSync(new URL('../render.yaml', root), 'utf8');
+    return readFileSync(new URL('render.yaml', root), 'utf8');
   } catch {
     return null;
   }

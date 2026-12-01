@@ -37,4 +37,16 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chrome
-      - run: npm run test:accessibility:smoke
+      - name: Accessibility and performance smoke (sanitized report)
+        run: node scripts/ci-reports.mjs run --name accessibility-performance -- npm run test:accessibility:smoke
+      - name: Publish sanitized test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-performance-ci-reports
+          path: ci-reports/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Release gate — reports present, passing, and on this commit
+        if: always()
+        run: node scripts/ci-reports.mjs gate --require accessibility-performance

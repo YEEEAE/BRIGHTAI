@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createConnection } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
@@ -17,13 +18,24 @@ let browser;
 const results = [];
 const failures = [];
 
+function portInUse(originUrl) {
+  const target = new URL(originUrl);
+  return new Promise(resolve => {
+    const socket = createConnection({ host: target.hostname, port: Number(target.port) || 80 });
+    socket.setTimeout(500);
+    socket.once('connect', () => { socket.destroy(); resolve(true); });
+    socket.once('timeout', () => { socket.destroy(); resolve(false); });
+    socket.once('error', () => resolve(false));
+  });
+}
+
 async function waitForServer() {
   for (let attempt = 0; attempt < 80; attempt++) {
     try {
       const response = await fetch(origin);
       if (response.ok) return;
     } catch {}
-    if (preview?.exitCode !== null && preview?.exitCode !== undefined) {
+    if (preview?.exitCode) {
       throw new Error(`Astro preview exited with code ${preview.exitCode}`);
     }
     await delay(250);
@@ -46,8 +58,13 @@ function headingIssues(items) {
 
 try {
   if (!process.env.BASE_URL) {
+    if (await portInUse(origin)) {
+      throw new Error(`${origin} is already served by another process; refusing to test a foreign build`);
+    }
+    // Own process group: the CLI may hand the server to a child, and a plain
+    // SIGTERM to the parent would leave that child holding the port.
     preview = spawn('./node_modules/.bin/astro', ['preview', '--host', '127.0.0.1', '--port', '4321', '--strictPort'], {
-      stdio: 'ignore', env: { ...process.env },
+      stdio: 'ignore', env: { ...process.env }, detached: true,
     });
   }
   await waitForServer();
@@ -265,8 +282,8 @@ try {
   assert.deepEqual(failures, [], 'Accessibility/performance smoke failures');
 } finally {
   await browser?.close();
-  if (preview && preview.exitCode === null) {
-    preview.kill('SIGTERM');
-    await new Promise(resolve => preview.once('exit', resolve));
+  if (preview) {
+    try { process.kill(-preview.pid, 'SIGTERM'); } catch { preview.kill('SIGTERM'); }
+    await delay(500);
   }
 }

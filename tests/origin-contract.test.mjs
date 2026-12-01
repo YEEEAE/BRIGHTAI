@@ -81,7 +81,7 @@ test('render.yaml declares exactly one Node origin', () => {
     host: 'brightai-r51-audit.onrender.com',
     origin: 'https://brightai-r51-audit.onrender.com',
   });
-  assert.match(BLUEPRINT, /AIGAS_REQUIRE_CANONICAL_ORIGIN:\s*\n\s+value: "true"/u);
+  assert.match(BLUEPRINT, /AIGAS_REQUIRE_CANONICAL_ORIGIN\s*\n\s+value: "true"/u);
 });
 
 test('an ambiguous blueprint fails closed instead of guessing the origin', () => {

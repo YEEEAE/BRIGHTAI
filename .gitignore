@@ -32,6 +32,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# T07 — sanitized CI reports are uploaded as artifacts, never committed
+ci-reports/
+
 # OS files
 .DS_Store
 Thumbs.db
