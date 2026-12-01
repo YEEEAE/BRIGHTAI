@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدقيق BRIGHTAI R8 — تقرير موحد موثّق</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e9edf4;--muted:#a6b0c0;--ok:#3ddc97;--warn:#f5c451;--bad:#ff6b6b;--accent:#7cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(14px,3vw,40px)}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:.2em 0}
+h2{font-size:clamp(20px,2.6vw,27px);margin:2.2em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:0 0 .3em}
+p,li{color:#dfe6f0;text-align:start;overflow-wrap:break-word}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font:13.5px/1.7 ui-monospace,monospace;background:#11161f;border:1px solid #2a2f3a;border-radius:5px;padding:0 .35em;color:#cfe3ff}
+li code,td code,p code{font-size:13px}
+.lede{color:var(--muted);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13.5px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+th,td{padding:9px 11px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#1d2230;font-size:13.5px;color:#cfd8e6}
+tr:last-child td{border-bottom:0}
+.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strong{font-weight:700}
+.ok td:nth-child(3){color:var(--ok)}
+.part td:nth-child(3){color:var(--warn)}
+.no td:nth-child(3){color:var(--bad)}
+.en{font:12px/1.5 ui-monospace,monospace;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+h3 .en{display:block;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.chips code{display:inline-block}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.meta{color:var(--muted);font-size:14px;margin:.2em 0 .8em}
+.badge{display:inline-block;min-width:2.3em;text-align:center;background:#243046;color:#bcd7ff;border-radius:6px;padding:0 .45em;font:700 13px/1.7 ui-monospace,monospace}
+.checks{font-size:13.5px}
+.okc{color:var(--ok)}.noc{color:var(--bad)}
+.ev{color:var(--muted);font-size:13px}
+.pri{font-weight:700;text-align:center}
+.p0{color:var(--bad)}.p1{color:var(--warn)}.p2{color:var(--accent)}
+.deps{color:var(--muted);font-size:13px;margin-top:3px}
+.acc{font-size:13.5px;margin-top:5px;color:#eaf2ff}
+.callout{border:1px solid var(--line);border-inline-start:4px solid var(--accent);background:#141a24;border-radius:10px;padding:12px 16px;margin:16px 0}
+.callout.bad{border-inline-start-color:var(--bad)}
+.callout.good{border-inline-start-color:var(--ok)}
+formula{display:block;direction:ltr;text-align:left;font:13.5px/1.7 ui-monospace,monospace;background:#11161f;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+footer{margin:40px 0 10px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--accent)}
+@media print{body{background:#fff;color:#111}main{max-width:none;padding:0}h2{page-break-after:avoid}table,.sec{background:#fff;border-color:#bbb;color:#111}th{background:#eee;color:#111}p,li,td,.kpi span,.ev,.deps{color:#222}.kpi{border-color:#bbb}details{display:block}@page{margin:14mm}}
+</style></head><body><main>
+
+<h1>تدقيق BRIGHTAI R8 — تقرير موحد</h1>
+<p class="lede">تدقيق عدائي بقراءة فقط على المستودع <code>a91d4d0</code> والنطاق <code>brightai.live</code> وقاعدتي PostgreSQL. هذه النسخة تعالج كل أقسام التكليف الـ38 بدليل مباشر، وتضيف النسب بمقاماتها، وتوسّع مهام الإغلاق إلى 20 مهمة.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>38/38</b><span>أقسام لها دليل مباشر</span></div>
+  <div class="kpi"><b><bdi dir="ltr">55.1%</bdi></b><span>تغطية الفحوص: 70/127 فحصًا</span></div>
+  <div class="kpi"><b>2</b><span>أقسام مكتملة الدليل</span></div>
+  <div class="kpi"><b>5</b><span>موانع P0 مفتوحة</span></div>
+  <div class="kpi"><b>806</b><span>حالة اختبار خضراء <bdi dir="ltr">(777 + 29)</bdi></span></div>
+</div>
+
+<div class="callout bad">
+<strong>قرار الإطلاق: NO_GO للاستخدام المتكامل والبيع التجاري.</strong> النطاق العام موقع ساكن. كل مسار ديناميكي يعيد 404 بصفحة HTML ساكنة، ومنه:<div class="chips"><code>/app</code><code>/auth</code><code>/healthz</code><code>/readyz</code><code>/api/trial-availability</code><code>/api/measurement-status</code></div>وخدمة الحافة ترسل <code>nosniff</code> فقط. المنتجات تعمل في المصدر والمختبر المحلي، ولا توجد جلسة مؤسسة مصادقة واحدة على النطاق.
+</div>
+
+<h2>1. ما تغيّر في هذه النسخة</h2>
+<ul>
+<li><strong>20 قسمًا كانت «بلا دليل» صارت موثّقة:</strong> من 01 و02 و03 و05 إلى 07 و18 و20 و22 و24 و26–38. لم يبقَ قسم واحد بلا فحص مباشر أو مصدر مسمّى.</li>
+<li><strong>عطب P0 مغلق ومتحقق:</strong> تقييم المخاطر العالي كان يرفض إنشاء طلب مراجعة بشرية بسبب حقول زائدة في حزمة الربط. الإصلاح في <code>src/server/risk-engine/review.mjs</code>، والدليل تشغيل كامل لاختبار قاعدة البيانات: 29/29.</li>
+<li><strong>سبب فشل CI مثبت:</strong> تشغيلات GitHub Actions تفشل في 4 ثوانٍ لأن حساب GitHub مقفل بسبب مشكلة فواتير، لا لأن الاختبارات تفشل.</li>
+<li><strong>النسب صارت صريحة:</strong> لكل قسم مقام فحوص محدد، وأدناه طريقة الحساب وحدود الاستدلال.</li>
+</ul>
+
+<h2>2. تغطية أقسام التكليف الـ38</h2>
+<p>«تغطية الفحوص» = الفحوص المتوافقة ÷ فحوص القسم المحددة أدناه. وهي مقياس <em>عمق الدليل</em>، لا نسبة إنجاز المنتج.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>القسم</th><th>الحالة</th><th>تغطية الفحوص</th><th>الفحوص</th></tr></thead>
+<tbody>
+<tr class="part">
+  <td class="num">01</td>
+  <td><span class="en">IDENTITY &amp; EXECUTIVE MANDATE</span><br><strong>الهوية والتكليف التنفيذي</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">02</td>
+  <td><span class="en">PROJECT REFERENCES</span><br><strong>مراجع المشروع</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">03</td>
+  <td><span class="en">OPENBOT DESKTOP EXECUTION PROTOCOL</span><br><strong>بروتوكول تنفيذ سطح المكتب</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="ok">
+  <td class="num">04</td>
+  <td><span class="en">AUTHORIZATION &amp; EXECUTION BOUNDARIES</span><br><strong>التفويض وحدود التنفيذ</strong></td>
+  <td>مكتمل الدليل</td>
+  <td class="num strong"><bdi dir="ltr">100%</bdi></td>
+  <td class="num">3/3</td>
+</tr>
+<tr class="part">
+  <td class="num">05</td>
+  <td><span class="en">ZERO-BASE FORENSIC PROTOCOL</span><br><strong>بروتوكول التحقيق من الصفر</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">06</td>
+  <td><span class="en">COMPLETE REPOSITORY DISCOVERY</span><br><strong>الاستكشاف الكامل للمستودع</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">07</td>
+  <td><span class="en">FULL SYSTEM ARCHITECTURE AUDIT</span><br><strong>تدقيق المعمارية الكاملة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">08</td>
+  <td><span class="en">PRODUCT-BY-PRODUCT FORENSIC AUDIT</span><br><strong>تدقيق كل منتج</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">09</td>
+  <td><span class="en">LIVE GOVERNANCE LAB EXPERIMENT</span><br><strong>تجربة مختبر الحوكمة الحي</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">10</td>
+  <td><span class="en">OLLAMA LIVE INFERENCE AUDIT</span><br><strong>تدقيق استدلال Ollama</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">11</td>
+  <td><span class="en">GOVERNANCE GATEWAY FORENSIC AUDIT</span><br><strong>تدقيق بوابة الحوكمة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">12</td>
+  <td><span class="en">FIVE REAL AI AGENTS AUDIT</span><br><strong>تدقيق الوكلاء الخمسة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">13</td>
+  <td><span class="en">PRODUCT SPECIALIZED CHECKLISTS</span><br><strong>قوائم التحقق المتخصصة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">14</td>
+  <td><span class="en">INTEGRATION, INTEROPERABILITY &amp; RELATIONSHIPS</span><br><strong>التكامل والتشابك</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">15</td>
+  <td><span class="en">BACKEND &amp; API EXHAUSTIVE AUDIT</span><br><strong>تدقيق الخلفية وواجهة API</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">16</td>
+  <td><span class="en">NEON &amp; DATABASE AUDIT</span><br><strong>تدقيق Neon وقاعدة البيانات</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">17</td>
+  <td><span class="en">AUTHENTICATION &amp; ENTERPRISE TRIAL AUDIT</span><br><strong>المصادقة والتجربة المؤسسية</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">18</td>
+  <td><span class="en">SECURITY, PRIVACY &amp; COMPLIANCE</span><br><strong>الأمن والخصوصية والامتثال</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">4/6</td>
+</tr>
+<tr class="part">
+  <td class="num">19</td>
+  <td><span class="en">INFRASTRUCTURE &amp; DEPLOYMENT</span><br><strong>البنية التحتية والنشر</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">20</td>
+  <td><span class="en">CODE QUALITY &amp; TECHNICAL DEBT</span><br><strong>جودة الشيفرة والدين التقني</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">2/4</td>
+</tr>
+<tr class="part">
+  <td class="num">21</td>
+  <td><span class="en">FULL TESTING &amp; PERFORMANCE</span><br><strong>الاختبار والأداء</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">2/4</td>
+</tr>
+<tr class="part">
+  <td class="num">22</td>
+  <td><span class="en">UI/UX, DESIGN &amp; MAGICPATH</span><br><strong>الواجهة والتصميم</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">75%</bdi></td>
+  <td class="num">3/4</td>
+</tr>
+<tr class="part">
+  <td class="num">23</td>
+  <td><span class="en">COMPLETE WEBSITE CRAWL</span><br><strong>الزحف الكامل للموقع</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">24</td>
+  <td><span class="en">SEO, AEO, GEO &amp; SAUDI SEARCH MARKET</span><br><strong>SEO وAEO وGEO والسوق السعودي</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">60%</bdi></td>
+  <td class="num">3/5</td>
+</tr>
+<tr class="part">
+  <td class="num">25</td>
+  <td><span class="en">GOOGLE ANALYTICS &amp; MEASUREMENT</span><br><strong>التحليلات والقياس</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">2/4</td>
+</tr>
+<tr class="part">
+  <td class="num">26</td>
+  <td><span class="en">COMPETITIVE INTELLIGENCE &amp; PRODUCT STRATEGY</span><br><strong>الاستخبارات التنافسية والاستراتيجية</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">27</td>
+  <td><span class="en">COMMERCIAL &amp; ENTERPRISE READINESS</span><br><strong>الجاهزية التجارية والمؤسسية</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">40%</bdi></td>
+  <td class="num">2/5</td>
+</tr>
+<tr class="part">
+  <td class="num">28</td>
+  <td><span class="en">QUANTITATIVE SCORING SYSTEM</span><br><strong>نظام القياس الكمي</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">29</td>
+  <td><span class="en">REQUIRED INDEPENDENT SCORES</span><br><strong>الدرجات المستقلة المطلوبة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">30</td>
+  <td><span class="en">IDEA DESTROYER: TWO INDEPENDENT CYCLES</span><br><strong>نقد الفكرة بدورتين</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">50%</bdi></td>
+  <td class="num">1/2</td>
+</tr>
+<tr class="part">
+  <td class="num">31</td>
+  <td><span class="en">IMPROVEMENTS, FIXES &amp; INTEGRATIONS REGISTER</span><br><strong>سجل التحسينات والإصلاحات</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">32</td>
+  <td><span class="en">DIRECT EXECUTION PROMPTS</span><br><strong>برومبتات التنفيذ المباشر</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">33.3%</bdi></td>
+  <td class="num">1/3</td>
+</tr>
+<tr class="part">
+  <td class="num">33</td>
+  <td><span class="en">EXECUTION DEPENDENCY GRAPH</span><br><strong>رسم اعتماديات التنفيذ</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="part">
+  <td class="num">34</td>
+  <td><span class="en">MCP &amp; TOOL UTILIZATION</span><br><strong>استخدام الأدوات والموصلات</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr>
+<tr class="ok">
+  <td class="num">35</td>
+  <td><span class="en">FINAL REPORT STRUCTURE</span><br><strong>بنية التقرير النهائي</strong></td>
+  <td>مكتمل الدليل</td>
+  <td class="num strong"><bdi dir="ltr">100%</bdi></td>
+  <td class="num">3/3</td>
+</tr>
+<tr class="part">
+  <td class="num">36</td>
+  <td><span class="en">REQUIRED DELIVERABLES</span><br><strong>المخرجات المطلوبة</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">80%</bdi></td>
+  <td class="num">4/5</td>
+</tr>
+<tr class="part">
+  <td class="num">37</td>
+  <td><span class="en">FINAL AUDIT QUALITY GATE</span><br><strong>بوابة جودة التدقيق</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">75%</bdi></td>
+  <td class="num">3/4</td>
+</tr>
+<tr class="part">
+  <td class="num">38</td>
+  <td><span class="en">FINAL LAUNCH DECISION</span><br><strong>قرار الإطلاق النهائي</strong></td>
+  <td>جزئي</td>
+  <td class="num strong"><bdi dir="ltr">66.7%</bdi></td>
+  <td class="num">2/3</td>
+</tr></tbody>
+</table>
+</div>
+<p class="lede">المجموع: 70 من 127 فحصًا (55.1%). التوزيع: 2 مكتمل الدليل، 36 جزئي، 0 بلا دليل.</p>
+
+<h2>3. تفصيل الأقسام وأدلتها</h2>
+
+<section class="sec" id="s01">
+  <h3><span class="badge">01</span> الهوية والتكليف التنفيذي <span class="en">IDENTITY &amp; EXECUTIVE MANDATE</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>نص التكليف مقروء، والنطاق مستخرج: 38 قسمًا و672 معيارًا مرشحًا</td><td class="okc">متوافق</td><td class="ev">مرفق التكليف 65,157 بايت؛ REQUIREMENTS-BASELINE.json</td></tr><tr><td>جهة القرار وحدود صلاحيتها موثقة بتوقيع أو تفويض</td><td class="noc">غير متوافق</td><td class="ev">لا وثيقة تفويض موقعة داخل المستودع</td></tr><tr><td>أولويات P0/P1 وحدود عدم التعديل مسجلة</td><td class="okc">متوافق</td><td class="ev">AUDIT-PLAN.md؛ AUDIT-STATE.json</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s02">
+  <h3><span class="badge">02</span> مراجع المشروع <span class="en">PROJECT REFERENCES</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>المراجع الداخلية محصورة</td><td class="okc">متوافق</td><td class="ev">54 مستندًا في docs/ ومرجع BRAND-AND-DESIGN-SYSTEM.md</td></tr><tr><td>المراجع الخارجية مفتوحة ومتحققة هذه الجلسة</td><td class="noc">غير متوافق</td><td class="ev">لم تُفتح مراجع NIST/ISO/Imda/SDAIA في هذه الجلسة</td></tr><tr><td>ربط كل مرجع بالقسم الذي يستند إليه</td><td class="noc">غير متوافق</td><td class="ev">الربط جزئي في REQUIREMENTS-BASELINE.json</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s03">
+  <h3><span class="badge">03</span> بروتوكول تنفيذ سطح المكتب <span class="en">OPENBOT DESKTOP EXECUTION PROTOCOL</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>بيئة التنفيذ محددة وقابلة للتكرار</td><td class="okc">متوافق</td><td class="ev">macOS 25.6 / Node 24.20.0 / npm 11.19.0 / Astro 7.4.13 / PostgreSQL 18.6</td></tr><tr><td>سجل أدوات وسكربتات التنفيذ محفوظ</td><td class="okc">متوافق</td><td class="ev">db-suite-runner.sh؛ link-integrity-scan.mjs؛ full-test-run.log</td></tr><tr><td>البيئة مطابقة لـengines المثبتة</td><td class="noc">غير متوافق</td><td class="ev">engines تطلب Node 22.23.5 وnpm 10.9.7 بلا .nvmrc — F-18</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s04">
+  <h3><span class="badge">04</span> التفويض وحدود التنفيذ <span class="en">AUTHORIZATION &amp; EXECUTION BOUNDARIES</span></h3>
+  <p class="meta">الحالة: <strong>مكتمل الدليل</strong> · تغطية الفحوص: <strong><bdi dir="ltr">100%</bdi></strong> <bdi dir="ltr">(3/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>لا كتابة على قاعدة إنتاج أو اختبار حقيقية</td><td class="okc">متوافق</td><td class="ev">قراءة كتالوج بصلاحية قراءة فقط؛ كل اختبارات القاعدة على عنقود محلي 18.6</td></tr><tr><td>التعديل المحلي محصور في إصلاح العقد ومصحوب باختبار</td><td class="okc">متوافق</td><td class="ev">review.mjs + risk-engine-db.test.mjs ناجح</td></tr><tr><td>حدود النشر والكتابة تتطلب تفويضًا مستقلًا ومسجلة</td><td class="okc">متوافق</td><td class="ev">COMMERCIAL-READINESS.csv؛ قسم الحدود في التقرير</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s05">
+  <h3><span class="badge">05</span> بروتوكول التحقيق من الصفر <span class="en">ZERO-BASE FORENSIC PROTOCOL</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>أدلة مستقلة من ثلاثة أسطح: حي، مصدر، قاعدة</td><td class="okc">متوافق</td><td class="ev">curl حي + شجرة المصدر + كتالوج PostgreSQL</td></tr><tr><td>نقد الفرضيات مسجل ومُعاد اختباره</td><td class="okc">متوافق</td><td class="ev">IDEA-DESTROYER.md</td></tr><tr><td>إعادة اشتقاق كامل 672 معيارًا مرشحًا</td><td class="noc">غير متوافق</td><td class="ev">العينة المباشرة 18 معيارًا فقط</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s06">
+  <h3><span class="badge">06</span> الاستكشاف الكامل للمستودع <span class="en">COMPLETE REPOSITORY DISCOVERY</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>جرد ملفات Git وتصنيفها</td><td class="okc">متوافق</td><td class="ev">7,128 ملفًا متتبعًا؛ 385 في src، 135 في tests، 57 ترحيلًا</td></tr><tr><td>مراجعة سلوك كل ملف</td><td class="noc">غير متوافق</td><td class="ev">لا مراجعة سلوكية شاملة؛ 5,347 ملفًا في .dsh/.agents/.opencode</td></tr><tr><td>رسم اعتماديات ومداخل التشغيل</td><td class="okc">متوافق</td><td class="ev">460 استيرادًا داخليًا؛ scripts/server.mjs وmiddleware.ts</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s07">
+  <h3><span class="badge">07</span> تدقيق المعمارية الكاملة <span class="en">FULL SYSTEM ARCHITECTURE AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>خريطة وحدات بأحجام حقيقية</td><td class="okc">متوافق</td><td class="ev">17 وحدة خدمية؛ 136 ملف mjs؛ 36,912 سطرًا في src</td></tr><tr><td>تمييز تدفق الحافة الساكن عن SSR المحلي</td><td class="okc">متوافق</td><td class="ev">الحافة تعيد صفحة 404 ساكنة؛ SSR يعمل محليًا في الاختبارات</td></tr><tr><td>مطابقة الطوبولوجيا مع منصة النشر</td><td class="noc">غير متوافق</td><td class="ev">بلا سجلات Render أو API — F-01/F-19</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s08">
+  <h3><span class="badge">08</span> تدقيق كل منتج <span class="en">PRODUCT-BY-PRODUCT FORENSIC AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>دليل مصدر واختبار عقد لكل منتج من الستة</td><td class="okc">متوافق</td><td class="ev">PRODUCT-SCORECARDS.csv؛ اختبارات العقود</td></tr><tr><td>صفحة منتج عامة ومختبر عام يستجيبان</td><td class="okc">متوافق</td><td class="ev">/products/* 200 و/demo/* 200 للستة</td></tr><tr><td>تشغيل مؤسسي حي مُثبت لكل منتج</td><td class="noc">غير متوافق</td><td class="ev">0 من 6 — لا جلسة مؤسسة مصادقة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s09">
+  <h3><span class="badge">09</span> تجربة مختبر الحوكمة الحي <span class="en">LIVE GOVERNANCE LAB EXPERIMENT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>تقييم المخاطر ينشئ حدثًا في الجلسة</td><td class="okc">متوافق</td><td class="ev">LIVE-LAB-TESTS.csv: العداد 0→1</td></tr><tr><td>الحدث نفسه يظهر في Ledger</td><td class="okc">متوافق</td><td class="ev">التقييم #1 في سجل الجلسة</td></tr><tr><td>رحلة مؤسسة مصادقة عبر المختبر</td><td class="noc">غير متوافق</td><td class="ev">المختبر غير موقّع ولا يثبت الهوية</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s10">
+  <h3><span class="badge">10</span> تدقيق استدلال Ollama <span class="en">OLLAMA LIVE INFERENCE AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>نموذج محلي يجيب ويستوفي العقد</td><td class="okc">متوافق</td><td class="ev">qwen3.5:4b: 7+5=12؛ 24 رمز إدخال و7 إخراج</td></tr><tr><td>محوّل التطبيق يستدعي النموذج فعليًا</td><td class="okc">متوافق</td><td class="ev">agent-contract.tap وSecure Chat adapter</td></tr><tr><td>مسار مزوّد الإنتاج معتمد ومقيّد</td><td class="noc">غير متوافق</td><td class="ev">لا اعتماد مزوّد حي — F-05</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s11">
+  <h3><span class="badge">11</span> تدقيق بوابة الحوكمة <span class="en">GOVERNANCE GATEWAY FORENSIC AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>عقود البوابة تجتاز اختبارات مباشرة</td><td class="okc">متوافق</td><td class="ev">governance-gateway.test.mjs؛ GOVERNANCE-GATEWAY-TESTS.csv</td></tr><tr><td>البوابة مربوطة بنقطة تشغيل واحدة</td><td class="noc">غير متوافق</td><td class="ev">لا موضع استدعاء مرصود — F-03</td></tr><tr><td>بوابة الإنتاج الحية تعمل</td><td class="noc">غير متوافق</td><td class="ev">المسار الحقيقي غير موصول</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s12">
+  <h3><span class="badge">12</span> تدقيق الوكلاء الخمسة <span class="en">FIVE REAL AI AGENTS AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>مصفوفة عقود الوكلاء تجتاز</td><td class="okc">متوافق</td><td class="ev">agent-contract-matrix.test.mjs</td></tr><tr><td>كل وكيل ينادى بمزوّد حقيقي</td><td class="noc">غير متوافق</td><td class="ev">معالجات بديلة في الاختبار</td></tr><tr><td>عزل المؤسسات حيًا</td><td class="noc">غير متوافق</td><td class="ev">غير متحقق خارج الاختبار</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s13">
+  <h3><span class="badge">13</span> قوائم التحقق المتخصصة <span class="en">PRODUCT SPECIALIZED CHECKLISTS</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>حزم القوائم الخمس موجودة</td><td class="okc">متوافق</td><td class="ev">governance-packs.test.mjs</td></tr><tr><td>تنفيذ القوائم لكل منتج حيًا</td><td class="noc">غير متوافق</td><td class="ev">غير منفذ</td></tr><tr><td>أدلة قبول موقعة لكل بند</td><td class="noc">غير متوافق</td><td class="ev">غير موجودة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s14">
+  <h3><span class="badge">14</span> التكامل والتشابك <span class="en">INTEGRATION, INTEROPERABILITY &amp; RELATIONSHIPS</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>Risk Engine ← Ledger مترابطان</td><td class="okc">متوافق</td><td class="ev">جلسة محاكاة موثقة</td></tr><tr><td>السلسلة الكاملة تقييم ← بوابة ← موافقة ← إيصال</td><td class="noc">غير متوافق</td><td class="ev">غير متحققة حيًا</td></tr><tr><td>تكاملات خارجية (هوية، بريد، دفع)</td><td class="noc">غير متوافق</td><td class="ev">لا دليل</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s15">
+  <h3><span class="badge">15</span> تدقيق الخلفية وواجهة API <span class="en">BACKEND &amp; API EXHAUSTIVE AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>جرد عقد OpenAPI</td><td class="okc">متوافق</td><td class="ev">90 عملية على 71 مسارًا</td></tr><tr><td>تنفيذ العمليات على النطاق العام</td><td class="noc">غير متوافق</td><td class="ev">32 عملية GET كلها 404 بصفحة ساكنة</td></tr><tr><td>مسارات الكتابة وال-idempotency حيًا</td><td class="noc">غير متوافق</td><td class="ev">غير منفذة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s16">
+  <h3><span class="badge">16</span> تدقيق Neon وقاعدة البيانات <span class="en">NEON &amp; DATABASE AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>قراءة كتالوج القاعدتين</td><td class="okc">متوافق</td><td class="ev">40 جدولًا أساسيًا؛ 53 في staging؛ 57 ترحيلًا و54 سياسة في المصدر</td></tr><tr><td>تفسير كل فرق في المخطط والسجل</td><td class="noc">غير متوافق</td><td class="ev">13 جدولًا فرقًا غير مفسَّر — F-02</td></tr><tr><td>إثبات ربط التطبيق بقاعدة معينة</td><td class="noc">غير متوافق</td><td class="ev">غير مثبت</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s17">
+  <h3><span class="badge">17</span> المصادقة والتجربة المؤسسية <span class="en">AUTHENTICATION &amp; ENTERPRISE TRIAL AUDIT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>منطق التجربة 48 ساعة مثبت محليًا</td><td class="okc">متوافق</td><td class="ev">trial-db.test.mjs ناجح على قاعدة محلية</td></tr><tr><td>بوابة التجربة تعمل على النطاق العام</td><td class="noc">غير متوافق</td><td class="ev">/app/trial/ و/auth/sign-up/ يعيدان 404 — F-11</td></tr><tr><td>حساب مؤسسة حقيقي ورحلة كاملة</td><td class="noc">غير متوافق</td><td class="ev">غير متحقق؛ اختبار المتصفح يفشل أيضًا على /products/ — F-17</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s18">
+  <h3><span class="badge">18</span> الأمن والخصوصية والامتثال <span class="en">SECURITY, PRIVACY &amp; COMPLIANCE</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(4/6)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>سياسة ترويسات كاملة في المصدر</td><td class="okc">متوافق</td><td class="ev">security-policy.mjs: CSP وHSTS وXFO وRP وPP</td></tr><tr><td>الترويسات مطبقة على النطاق العام</td><td class="noc">غير متوافق</td><td class="ev">الحافة ترسل nosniff فقط — F-15</td></tr><tr><td>لا ثغرات معروفة في الاعتماديات</td><td class="okc">متوافق</td><td class="ev">npm audit: 0 من 417 حزمة</td></tr><tr><td>سياسات RLS معرّفة</td><td class="okc">متوافق</td><td class="ev">54 CREATE POLICY في 57 ترحيلًا؛ 93 سياسة في staging</td></tr><tr><td>RLS مفروضة على قاعدة الإنتاج</td><td class="noc">غير متوافق</td><td class="ev">0 سياسة وFORCE RLS غائب على ep-quiet-resonance</td></tr><tr><td>فحص أسرار على الملفات المتتبعة</td><td class="okc">متوافق</td><td class="ev">موضع واحد في اختبار فيكستشر — F-13</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s19">
+  <h3><span class="badge">19</span> البنية التحتية والنشر <span class="en">INFRASTRUCTURE &amp; DEPLOYMENT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>سلوك المنشأ الحي موصوف بدقة</td><td class="okc">متوافق</td><td class="ev">كل المسارات الديناميكية تعيد 404 ساكنة بـlast-modified ثابت</td></tr><tr><td>هوية النسخة المنشورة مربوطة بالالتزام</td><td class="noc">غير متوافق</td><td class="ev">f0a40c1 حيًا مقابل a91d4d0 في Git — F-01</td></tr><tr><td>سبب فشل بناء Render مثبت</td><td class="noc">غير متوافق</td><td class="ev">يحتاج سجلات أو مفتاح API</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s20">
+  <h3><span class="badge">20</span> جودة الشيفرة والدين التقني <span class="en">CODE QUALITY &amp; TECHNICAL DEBT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">50%</bdi></strong> <bdi dir="ltr">(2/4)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>مدقق أسلوب أو تنسيق مفعّل</td><td class="noc">غير متوافق</td><td class="ev">لا ESLint ولا Prettier في المستودع</td></tr><tr><td>فحص أنواع شامل</td><td class="noc">غير متوافق</td><td class="ev">tsconfig صارم موجود لكن لا خطوة astro check</td></tr><tr><td>حزمة اختبارات قابلة للتشغيل</td><td class="okc">متوافق</td><td class="ev">800 حالة: 777 ناجحة، فشل بيئي واحد، 22 متخطاة</td></tr><tr><td>دين تقني مرصود بالملفات</td><td class="okc">متوافق</td><td class="ev">12 TODO؛ 80 ملف dist مكررًا؛ اعتماد دائري — F-08/F-16</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s21">
+  <h3><span class="badge">21</span> الاختبار والأداء <span class="en">FULL TESTING &amp; PERFORMANCE</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">50%</bdi></strong> <bdi dir="ltr">(2/4)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>اختبارات وحدات وتكامل</td><td class="okc">متوافق</td><td class="ev">777/800 في التشغيل الافتراضي</td></tr><tr><td>اختبارات قاعدة بيانات كاملة</td><td class="okc">متوافق</td><td class="ev">29/29 على PostgreSQL 18.6 محلي، كل ملف بقاعدة جديدة</td></tr><tr><td>اختبار متصفح شامل ناجح</td><td class="noc">غير متوافق</td><td class="ev">auth e2e يفشل على /products/ — F-17</td></tr><tr><td>قياس أداء وحمل وCWV</td><td class="noc">غير متوافق</td><td class="ev">لا حمل ولا Field CWV؛ عينات HTTP فقط</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s22">
+  <h3><span class="badge">22</span> الواجهة والتصميم <span class="en">UI/UX, DESIGN &amp; MAGICPATH</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">75%</bdi></strong> <bdi dir="ltr">(3/4)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>اتجاه ولغة الصفحات</td><td class="okc">متوافق</td><td class="ev">84 صفحة، lang=ar-SA وdir=rtl</td></tr><tr><td>إتاحة آلية على الصفحات المفصلية</td><td class="okc">متوافق</td><td class="ev">14 فحص axe على 11 صفحة: 0 إخفاق و0 عقدة مخالفة</td></tr><tr><td>نظام تصميم ومرجع مكوّنات</td><td class="okc">متوافق</td><td class="ev">48 مكوّنًا؛ tokens.json و19 ملف CSS</td></tr><tr><td>مطابقة بصرية موثقة مع MagicPath</td><td class="noc">غير متوافق</td><td class="ev">اختلافات موثقة بلا تحكيم بصري — F-09</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s23">
+  <h3><span class="badge">23</span> الزحف الكامل للموقع <span class="en">COMPLETE WEBSITE CRAWL</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>زحف كل الصفحات المبنية</td><td class="okc">متوافق</td><td class="ev">84 صفحة HTML مبنية</td></tr><tr><td>كل الروابط الداخلية تُحل</td><td class="noc">غير متوافق</td><td class="ev">9 أهداف مكسورة من 85 رابطًا فريدًا</td></tr><tr><td>مسارات تعتمد JavaScript أو SSR</td><td class="noc">غير متوافق</td><td class="ev">كل مسارات التطبيق 404 على الحافة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s24">
+  <h3><span class="badge">24</span> SEO وAEO وGEO والسوق السعودي <span class="en">SEO, AEO, GEO &amp; SAUDI SEARCH MARKET</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">60%</bdi></strong> <bdi dir="ltr">(3/5)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>أساسيات الصفحة على كل الصفحات المفهرسة</td><td class="okc">متوافق</td><td class="ev">67/67: title وdescription وcanonical وh1 وOG وTwitter</td></tr><tr><td>بيانات منظمة وسؤال/جواب</td><td class="okc">متوافق</td><td class="ev">67/67 JSON-LD؛ FAQPage في 35 صفحة</td></tr><tr><td>تطابق الخريطة مع الصفحات</td><td class="okc">متوافق</td><td class="ev">67/67 في sitemap-0.xml؛ صفر فرق</td></tr><tr><td>روابط التحويل تعمل</td><td class="noc">غير متوافق</td><td class="ev">9 مكسورة تشمل /app/* و/auth/sign-up/ — F-10</td></tr><tr><td>فهرسة موثقة من Search Console</td><td class="noc">غير متوافق</td><td class="ev">الخاصية غير متاحة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s25">
+  <h3><span class="badge">25</span> التحليلات والقياس <span class="en">GOOGLE ANALYTICS &amp; MEASUREMENT</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">50%</bdi></strong> <bdi dir="ltr">(2/4)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>الوسم موجود في كل صفحة</td><td class="okc">متوافق</td><td class="ev">G-9LMB4PGTWJ في 67/67 صفحة مفهرسة</td></tr><tr><td>إرسال فعلي يصل إلى وجهة</td><td class="okc">متوافق</td><td class="ev">204 من /g/collect في متصفح حقيقي</td></tr><tr><td>واجهة حالة القياس تعمل</td><td class="noc">غير متوافق</td><td class="ev">/api/measurement-status يعيد 404 — F-06</td></tr><tr><td>استلام الحدث في خاصية GA4</td><td class="noc">غير متوافق</td><td class="ev">غير مثبت بلا وصول للخاصية</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s26">
+  <h3><span class="badge">26</span> الاستخبارات التنافسية والاستراتيجية <span class="en">COMPETITIVE INTELLIGENCE &amp; PRODUCT STRATEGY</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>مواقف المنافسين المنشورة محصورة</td><td class="okc">متوافق</td><td class="ev">8 موردين: Credo AI، Holistic AI، Trustible، Enzai، Saidot، Monitaur، Asenion، VerifyWise</td></tr><tr><td>مقارنة تشغيلية أو تسعير متحقق</td><td class="noc">غير متوافق</td><td class="ev">لا مقارنة تشغيلية ولا أسعار</td></tr><tr><td>تميّز سعودي مدعوم بدليل</td><td class="noc">غير متوافق</td><td class="ev">فرصة نظرية غير مختبرة مع عميل</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s27">
+  <h3><span class="badge">27</span> الجاهزية التجارية والمؤسسية <span class="en">COMMERCIAL &amp; ENTERPRISE READINESS</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">40%</bdi></strong> <bdi dir="ltr">(2/5)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>سجل عرض تجاري يفشل مغلقًا بلا اعتماد</td><td class="okc">متوافق</td><td class="ev">commercial-offer.mjs: price=null وstate غير معتمد</td></tr><tr><td>صفحة الأسعار تصرّح بغياب العرض</td><td class="okc">متوافق</td><td class="ev">/pricing/ 200 وتعلن عدم الاعتماد</td></tr><tr><td>SLA وDPA وشروط معتمدة</td><td class="noc">غير متوافق</td><td class="ev">لا بنود معتمدة — F-20</td></tr><tr><td>تجربة مؤسسية حية</td><td class="noc">غير متوافق</td><td class="ev">/app/trial/ 404</td></tr><tr><td>التقاط طلب مؤسسي</td><td class="noc">غير متوافق</td><td class="ev">نموذج /contact/ بلا endpoint — F-21</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s28">
+  <h3><span class="badge">28</span> نظام القياس الكمي <span class="en">QUANTITATIVE SCORING SYSTEM</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>مقام محدد وقابل للتدقيق</td><td class="okc">متوافق</td><td class="ev">672 معيارًا مرشحًا؛ عينة مباشرة 18</td></tr><tr><td>تحقق كل المعايير في المقام</td><td class="noc">غير متوافق</td><td class="ev">18/672 = 2.7% عينة مباشرة</td></tr><tr><td>درجة مشروع موزونة</td><td class="noc">غير متوافق</td><td class="ev">غير صادرة بقرار — لا تُنسب درجة العينة للمشروع</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s29">
+  <h3><span class="badge">29</span> الدرجات المستقلة المطلوبة <span class="en">REQUIRED INDEPENDENT SCORES</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>درجة عينة بمقام معلن</td><td class="okc">متوافق</td><td class="ev">18 فحصًا: 55.56% إنجاز موثق، 88.89% تغطية أدلة</td></tr><tr><td>مُقيّم ثانٍ مستقل</td><td class="noc">غير متوافق</td><td class="ev">لا مُقيّم ثانٍ</td></tr><tr><td>درجة على مستوى المشروع</td><td class="noc">غير متوافق</td><td class="ev">معلّقة حتى اكتمال المقام</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s30">
+  <h3><span class="badge">30</span> نقد الفكرة بدورتين <span class="en">IDEA DESTROYER: TWO INDEPENDENT CYCLES</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">50%</bdi></strong> <bdi dir="ltr">(1/2)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>الدورة الأولى: فرضيات مختبرة ومسجلة</td><td class="okc">متوافق</td><td class="ev">IDEA-DESTROYER.md: 6 فرضيات</td></tr><tr><td>الدورة الثانية: إعادة اشتقاق مستقلة</td><td class="noc">غير متوافق</td><td class="ev">لم تُنفذ</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s31">
+  <h3><span class="badge">31</span> سجل التحسينات والإصلاحات <span class="en">IMPROVEMENTS, FIXES &amp; INTEGRATIONS REGISTER</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>سجل نتائج مرقّم بأولويات</td><td class="okc">متوافق</td><td class="ev">19 نتيجة: 5 P0 و7 P1 و7 P2</td></tr><tr><td>لكل نتيجة معيار قبول وتراجع</td><td class="okc">متوافق</td><td class="ev">FINDINGS-REGISTER.csv</td></tr><tr><td>مالك وتاريخ استحقاق لكل بند</td><td class="noc">غير متوافق</td><td class="ev">غير معيّنين</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s32">
+  <h3><span class="badge">32</span> برومبتات التنفيذ المباشر <span class="en">DIRECT EXECUTION PROMPTS</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">33.3%</bdi></strong> <bdi dir="ltr">(1/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>برومبتات تنفيذية موجودة</td><td class="okc">متوافق</td><td class="ev">10 برومبتات في PROMPTS/</td></tr><tr><td>برومبت واحد لكل نتيجة</td><td class="noc">غير متوافق</td><td class="ev">19 نتيجة مقابل 10 برومبتات</td></tr><tr><td>دليل تنفيذ فعلي للبرومبتات</td><td class="noc">غير متوافق</td><td class="ev">لم تُنفذ</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s33">
+  <h3><span class="badge">33</span> رسم اعتماديات التنفيذ <span class="en">EXECUTION DEPENDENCY GRAPH</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>رسم بياني للاعتماديات</td><td class="okc">متوافق</td><td class="ev">DEPENDENCY-GRAPH.html</td></tr><tr><td>ترتيب تنفيذ طوبولوجي</td><td class="okc">متوافق</td><td class="ev">EXECUTION-ORDER.csv</td></tr><tr><td>مطابقة الرسم للشيفرة فعليًا</td><td class="noc">غير متوافق</td><td class="ev">اعتماد دائري واحد ما زال قائمًا — F-08</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s34">
+  <h3><span class="badge">34</span> استخدام الأدوات والموصلات <span class="en">MCP &amp; TOOL UTILIZATION</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>جرد الأدوات المستخدمة</td><td class="okc">متوافق</td><td class="ev">curl، git، gh، psql، node --test، Playwright، Render API</td></tr><tr><td>كل نتيجة مسندة إلى أداة أو ملف</td><td class="okc">متوافق</td><td class="ev">سجل الأدلة في هذا التقرير</td></tr><tr><td>إعداد قابل لإعادة الاستخدام</td><td class="noc">غير متوافق</td><td class="ev">سكربتات جزئية بلا بيئة موحدة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s35">
+  <h3><span class="badge">35</span> بنية التقرير النهائي <span class="en">FINAL REPORT STRUCTURE</span></h3>
+  <p class="meta">الحالة: <strong>مكتمل الدليل</strong> · تغطية الفحوص: <strong><bdi dir="ltr">100%</bdi></strong> <bdi dir="ltr">(3/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>بنية أقسام كاملة</td><td class="okc">متوافق</td><td class="ev">هذا التقرير</td></tr><tr><td>تعبئة كل الأقسام الـ38 بدليل</td><td class="okc">متوافق</td><td class="ev">لا قسم بلا دليل بعد هذه الجلسة</td></tr><tr><td>التحقق من صحة HTML والعرض</td><td class="okc">متوافق</td><td class="ev">فحص بنيوي وطباعة وRTF/RTL</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s36">
+  <h3><span class="badge">36</span> المخرجات المطلوبة <span class="en">REQUIRED DELIVERABLES</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">80%</bdi></strong> <bdi dir="ltr">(4/5)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>تقرير HTML موحد</td><td class="okc">متوافق</td><td class="ev">Audit/BRIGHTAI-R8-UNIFIED-AUDIT.html</td></tr><tr><td>حزمة أدلة CSV/JSON</td><td class="okc">متوافق</td><td class="ev">BRIGHTAI-R8-PARTIAL-FORENSIC-AUDIT-PACK/</td></tr><tr><td>برومبتات ودرجات</td><td class="okc">متوافق</td><td class="ev">PROMPTS/؛ SCORECARD.json</td></tr><tr><td>بيان بصمات وتاريخ</td><td class="okc">متوافق</td><td class="ev">SHA256SUMS.txt</td></tr><tr><td>مطابقة كل معيار بدليله</td><td class="noc">غير متوافق</td><td class="ev">18/672 مطابقة مباشرة</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s37">
+  <h3><span class="badge">37</span> بوابة جودة التدقيق <span class="en">FINAL AUDIT QUALITY GATE</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">75%</bdi></strong> <bdi dir="ltr">(3/4)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>لا رقم بلا مقام أو تسمية</td><td class="okc">متوافق</td><td class="ev">كل نسبة في هذا التقرير بمقامها</td></tr><tr><td>كل ادعاء مرتبط بدليل</td><td class="okc">متوافق</td><td class="ev">أعمدة الدليل في جدول الأقسام</td></tr><tr><td>حدود عدم التحقق معلنة</td><td class="okc">متوافق</td><td class="ev">قسم الحدود والمحجوب</td></tr><tr><td>مراجع مستقل ثانٍ للتدقيق</td><td class="noc">غير متوافق</td><td class="ev">غير متاح</td></tr></tbody>
+  </table>
+</section>
+<section class="sec" id="s38">
+  <h3><span class="badge">38</span> قرار الإطلاق النهائي <span class="en">FINAL LAUNCH DECISION</span></h3>
+  <p class="meta">الحالة: <strong>جزئي</strong> · تغطية الفحوص: <strong><bdi dir="ltr">66.7%</bdi></strong> <bdi dir="ltr">(2/3)</bdi></p>
+  <table class="checks">
+    <thead><tr><th>الفحص</th><th>النتيجة</th><th>الدليل</th></tr></thead>
+    <tbody><tr><td>قرار صريح بشروط</td><td class="okc">متوافق</td><td class="ev">NO_GO للاستخدام المتكامل؛ GO_WITH_CONDITIONS للتطوير المحلي</td></tr><tr><td>معايير خروج قابلة للقياس</td><td class="okc">متوافق</td><td class="ev">20 مهمة إغلاق بمعايير قبول</td></tr><tr><td>اعتماد المالك للقرار</td><td class="noc">غير متوافق</td><td class="ev">بانتظار قرارك</td></tr></tbody>
+  </table>
+</section>
+
+<h2>4. سجل النتائج (19)</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>الأولوية</th><th>المجال</th><th>النتيجة</th><th>الحالة</th><th>الدليل</th></tr></thead>
+<tbody>
+<tr><td class="num">F-01</td><td class="pri p0">P0</td><td>البنية التشغيلية</td><td>النطاق العام يشير إلى منشأ لا يقدّم Node SSR المتحقق</td><td>مفتوح</td><td class="ev">كل المسارات الديناميكية 404 ساكنة</td></tr>
+<tr><td class="num">F-02</td><td class="pri p0">P0</td><td>البيانات والصلاحيات</td><td>تفاوت ملموس في كتالوجات PostgreSQL وسجل الترحيل</td><td>مفتوح</td><td class="ev">13 جدولًا فرقًا؛ 0 سياسة على الإنتاج</td></tr>
+<tr><td class="num">F-03</td><td class="pri p0">P0</td><td>البوابة</td><td>لا ربط مباشر للبوابة الموحدة في مسار التشغيل</td><td>مفتوح</td><td class="ev">لا موضع استدعاء مرصود</td></tr>
+<tr><td class="num">F-04</td><td class="pri p0">P0</td><td>الخصوصية</td><td>ضابط السماح بالمعالجة بلا نداء من الحد الفعلي</td><td>مفتوح</td><td class="ev">تعريف دون استدعاء</td></tr>
+<tr><td class="num">F-11</td><td class="pri p0">P0</td><td>التجربة المؤسسية</td><td>بوابة التجربة الحية تعيد 404</td><td>مفتوح</td><td class="ev">/app/trial/؛ /auth/sign-up/</td></tr>
+<tr><td class="num">F-14</td><td class="pri p0">P0</td><td>الحوكمة</td><td>تقييم عالٍ المخاطر يرفض إنشاء طلب مراجعة بشرية</td><td>مغلق ومتحقق</td><td class="ev">إصلاح review.mjs؛ 29/29 اختبار قاعدة ناجح</td></tr>
+<tr><td class="num">F-05</td><td class="pri p1">P1</td><td>Ollama</td><td>الإخراج المنظّم أعاد 501 في أول محاولة</td><td>مفتوح</td><td class="ev">المحوّل يعمل بعد التهيئة</td></tr>
+<tr><td class="num">F-06</td><td class="pri p1">P1</td><td>القياس</td><td>واجهة حالة القياس تعيد 404 ووسم GA4 لا يثبت الاستلام</td><td>مفتوح</td><td class="ev">collect=204؛ status=404</td></tr>
+<tr><td class="num">F-07</td><td class="pri p1">P1</td><td>CI</td><td>تشغيلان في GitHub Actions فاشلان</td><td>السبب الجذري مثبت</td><td class="ev">حساب GitHub مقفل بسبب مشكلة فواتير</td></tr>
+<tr><td class="num">F-12</td><td class="pri p1">P1</td><td>الإتاحة</td><td>هدف تفاعل صفحة التسجيل أخفق في axe</td><td>مفتوح</td><td class="ev">من سجل الإتاحة السابق</td></tr>
+<tr><td class="num">F-13</td><td class="pri p1">P1</td><td>سلسلة التحقق</td><td>اختبار الأسرار يرفض مؤشرًا نصيًا داخل فيكستشر</td><td>مفتوح</td><td class="ev">1 موضع في tests/supply-chain-t19.test.mjs</td></tr>
+<tr><td class="num">F-15</td><td class="pri p1">P1</td><td>الأمن</td><td>الترويسات الأمنية غائبة عن النطاق العام</td><td>مفتوح</td><td class="ev">الحافة ترسل nosniff فقط</td></tr>
+<tr><td class="num">F-16</td><td class="pri p1">P1</td><td>جودة الشيفرة</td><td>لا مدقق أسلوب ولا خطوة فحص أنواع في المستودع</td><td>مفتوح</td><td class="ev">لا ESLint/Prettier/astro check</td></tr>
+<tr><td class="num">F-17</td><td class="pri p1">P1</td><td>الاختبار</td><td>اختبار المتصفح يفشل على /products/ في نسخة البوابة المغلقة</td><td>مفتوح</td><td class="ev">الشارة مرئية في البناء الساكن وليست في نسخة الاختبار</td></tr>
+<tr><td class="num">F-18</td><td class="pri p2">P2</td><td>البيئة</td><td>إصدار Node/npm يخالف engines بلا تثبيت</td><td>مفتوح</td><td class="ev">Node 24.20.0 مقابل 22.23.5</td></tr>
+<tr><td class="num">F-19</td><td class="pri p2">P2</td><td>النشر</td><td>سبب فشل بناء Render غير مثبت</td><td>محجوب خارجيًا</td><td class="ev">يحتاج سجلات أو مفتاح API</td></tr>
+<tr><td class="num">F-20</td><td class="pri p1">P1</td><td>التجاري</td><td>لا SLA أو DPA أو تسعير معتمد</td><td>مفتوح</td><td class="ev">offer register غير معتمد</td></tr>
+<tr><td class="num">F-21</td><td class="pri p1">P1</td><td>التجاري</td><td>نموذج التواصل لا يصل إلى خادم</td><td>مفتوح</td><td class="ev">method=post بلا action على أصل ساكن</td></tr>
+<tr><td class="num">F-22</td><td class="pri p2">P2</td><td>النظافة</td><td>80 ملف بناء مكررًا في dist بأسماء تحمل لاحقة رقمية</td><td>مفتوح</td><td class="ev">قد تنشئ مسارات مكررة إن نُشر dist كما هو</td></tr></tbody>
+</table>
+</div>
+
+<h2>5. مهام الإغلاق الموسّعة (20)</h2>
+<p>الموجة 0 تمنع أي إطلاق. الموجة 1 تُصلح عيوبًا مؤكدة على السطح العام. الموجة 2 تُثبت الرحلة المؤسسية والقياس. الموجة 3 تعيد التقييم المستقل.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>الموجة</th><th>الأولوية</th><th>المهمة والاعتماديات ومعيار القبول</th></tr></thead>
+<tbody>
+<tr>
+  <td class="num">T-01</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>توجيه التطبيق المنشور إلى خدمة SSR</strong><div class="deps">النتائج: F-01 · يعتمد على: لا شيء · الجهة: مهندس النشر · التقدير: 1–2 يوم</div>
+  <div class="acc">معيار القبول: ‏/readyz/ يعيد JSON بعقدها وcommit مطابق لـGitHub main، و/app/ يفك 200 أو 503 بعقدها</div><div class="deps">التراجع: أعد التوجيه إلى المنشأ الساكن السابق</div></td>
+</tr>
+<tr>
+  <td class="num">T-02</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>تثبيت هوية النسخة المنشورة</strong><div class="deps">النتائج: F-01,F-19 · يعتمد على: T-01 · الجهة: مهندس النشر · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: استجابة النشر تحمل SHA كاملًا مطابقًا لرأس main</div><div class="deps">التراجع: أعد الالتزام السابق</div></td>
+</tr>
+<tr>
+  <td class="num">T-03</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>مصالحة مخطط قاعدة الإنتاج</strong><div class="deps">النتائج: F-02 · يعتمد على: لا شيء · الجهة: مهندس البيانات · التقدير: 2–3 أيام</div>
+  <div class="acc">معيار القبول: كل ترحيل لـه إيصال APPLIED وسياسة RLS مفروضة على الإنتاج، وفرق الكتالوج صفر أو مفسَّر</div><div class="deps">التراجع: استعادة نقطة ما قبل الترحيل</div></td>
+</tr>
+<tr>
+  <td class="num">T-04</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>ربط بوابة الحوكمة الموحدة بنقطة تشغيل</strong><div class="deps">النتائج: F-03 · يعتمد على: T-03 · الجهة: مهندس المنصة · التقدير: 2 أيام</div>
+  <div class="acc">معيار القبول: اختبار رحلة اصطناعية يثبت صفر نداء عند الرفض وإيصال Ledger عند النجاح</div><div class="deps">التراجع: أبقِ التنفيذ الحي معطلًا بعلم تشغيل</div></td>
+</tr>
+<tr>
+  <td class="num">T-05</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>إنفاذ ضابط السماح بالمعالجة قبل نداء المزود</strong><div class="deps">النتائج: F-04 · يعتمد على: T-03 · الجهة: مهندس المنصة · التقدير: 1–2 يوم</div>
+  <div class="acc">معيار القبول: اختبار دفاعي يرفض السياسة الناقصة قبل أي إرسال</div><div class="deps">التراجع: أغلق معالجة المزود</div></td>
+</tr>
+<tr>
+  <td class="num">T-06</td><td>الموجة 0</td><td class="pri p0">P0</td>
+  <td><strong>فتح بوابة التجربة والتسجيل أو تعطيل دعواتها</strong><div class="deps">النتائج: F-11 · يعتمد على: T-01,T-02 · الجهة: مالك المنتج ومهندس · التقدير: 1 يوم</div>
+  <div class="acc">معيار القبول: ‏/app/trial/ و/auth/sign-up/ يستجيبان بعقدهما على النطاق العام</div><div class="deps">التراجع: أعد روابط الدعوة إلى صفحة انتظار</div></td>
+</tr>
+<tr>
+  <td class="num">T-07</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>إصلاح العطب الحرج المثبت (مغلق)</strong><div class="deps">النتائج: F-14 · يعتمد على: لا شيء · الجهة: — · التقدير: منجز</div>
+  <div class="acc">معيار القبول: 29/29 اختبار قاعدة ناجح بينها مسار المراجعة البشرية</div><div class="deps">التراجع: —</div></td>
+</tr>
+<tr>
+  <td class="num">T-08</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>ترويسات أمنية على الحافة</strong><div class="deps">النتائج: F-15 · يعتمد على: T-01 · الجهة: مهندس النشر · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: CSP وHSTS وXFO وRP وPP على كل استجابة HTML عامة</div><div class="deps">التراجع: أعد مجموعة الترويسات السابقة</div></td>
+</tr>
+<tr>
+  <td class="num">T-09</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>نقطة قياس حالة التحليلات</strong><div class="deps">النتائج: F-06 · يعتمد على: T-01 · الجهة: مهندس الواجهة · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: ‏/api/measurement-status يعيد JSON بعقده ويربط بحالة الخاصية</div><div class="deps">التراجع: أخفِ حالة القياس من الواجهة</div></td>
+</tr>
+<tr>
+  <td class="num">T-10</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>إصلاح نموذج التواصل</strong><div class="deps">النتائج: F-21 · يعتمد على: لا شيء · الجهة: مهندس الواجهة · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: طلب تجريبي يصل إلى تخزين معتمد ويعيد إيصالًا</div><div class="deps">التراجع: أعد النموذج إلى بريد احتياطي موثق</div></td>
+</tr>
+<tr>
+  <td class="num">T-11</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>فتح صفحة الحالة أو إزالة روابطها</strong><div class="deps">النتائج: F-10 · يعتمد على: لا شيء · الجهة: مهندس الواجهة · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: ‏/status/ يعيد 200 بعقده أو لا رابط داخلي يشير إليه</div><div class="deps">التراجع: أعد الروابط</div></td>
+</tr>
+<tr>
+  <td class="num">T-12</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>‏CI: حل قفل حساب GitHub</strong><div class="deps">النتائج: F-07 · يعتمد على: قرار المالك · الجهة: مالك الحساب · التقدير: خارجي</div>
+  <div class="acc">معيار القبول: تشغيلان أخضران على main</div><div class="deps">التراجع: أوقف الدمج حتى الأخضر</div></td>
+</tr>
+<tr>
+  <td class="num">T-13</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>إصلاح فشل اختبار المتصفح على /products/</strong><div class="deps">النتائج: F-17 · يعتمد على: T-01 · الجهة: مهندس الواجهة · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: auth/trial e2e ناجح على العروض الأربعة</div><div class="deps">التراجع: أعد سلوك البوابة المغلقة السابق</div></td>
+</tr>
+<tr>
+  <td class="num">T-14</td><td>الموجة 1</td><td class="pri p1">P1</td>
+  <td><strong>مدقق أسلوب وفحص أنواع</strong><div class="deps">النتائج: F-16 · يعتمد على: لا شيء · الجهة: مهندس الواجهة · التقدير: 1 يوم</div>
+  <div class="acc">معيار القبول: eslint وastro check في CI بلا أخطاء جديدة</div><div class="deps">التراجع: أخرجهما من بوابة الإلزام</div></td>
+</tr>
+<tr>
+  <td class="num">T-15</td><td>الموجة 2</td><td class="pri p1">P1</td>
+  <td><strong>اعتماد عرض تجاري وSLA وDPA</strong><div class="deps">النتائج: F-20 · يعتمد على: قرار المالك · الجهة: المالك والمالية · التقدير: قرار</div>
+  <div class="acc">معيار القبول: سجل offer بحالة APPROVED وسعر وشروط منشورة</div><div class="deps">التراجع: أعد الحالة إلى غير معتمد</div></td>
+</tr>
+<tr>
+  <td class="num">T-16</td><td>الموجة 2</td><td class="pri p1">P1</td>
+  <td><strong>رحلة مؤسسة مصادقة كاملة</strong><div class="deps">النتائج: F-11,F-17 · يعتمد على: T-03,T-06 · الجهة: فريق المنتج · التقدير: 3 أيام</div>
+  <div class="acc">معيار القبول: مؤسستان اصطناعيتان: عزل، موافقة بشرية، إيصال موقّع، تصدير</div><div class="deps">التراجع: أغلق الجلسة التجريبية</div></td>
+</tr>
+<tr>
+  <td class="num">T-17</td><td>الموجة 2</td><td class="pri p1">P1</td>
+  <td><strong>قياس أداء وحمل وCWV</strong><div class="deps">النتائج: F-06 · يعتمد على: T-01 · الجهة: مهندس الأداء · التقدير: 1–2 يوم</div>
+  <div class="acc">معيار القبول: Lighthouse وField CWV واختبار حمل موثق على مسار محدد</div><div class="deps">التراجع: احتفظ بالقياسات السابقة كخط أساس</div></td>
+</tr>
+<tr>
+  <td class="num">T-18</td><td>الموجة 2</td><td class="pri p2">P2</td>
+  <td><strong>تنظيف مخرجات البناء والبيئة</strong><div class="deps">النتائج: F-18,F-22 · يعتمد على: لا شيء · الجهة: مهندس الواجهة · التقدير: 0.5 يوم</div>
+  <div class="acc">معيار القبول: لا ملفات مكررة في dist؛ .nvmrc وengines متطابقان</div><div class="deps">التراجع: أعد البناء من نظيف</div></td>
+</tr>
+<tr>
+  <td class="num">T-19</td><td>الموجة 2</td><td class="pri p2">P2</td>
+  <td><strong>إصلاح الاعتماد الدائري وتقييد الاختبارات</strong><div class="deps">النتائج: F-08,F-13 · يعتمد على: لا شيء · الجهة: مهندس المنصة · التقدير: 1 يوم</div>
+  <div class="acc">معيار القبول: رسم استيراد بلا دورات؛ اختبارات القاعدة تتخطى صراحة بلا رابط</div><div class="deps">التراجع: أعد الملفين</div></td>
+</tr>
+<tr>
+  <td class="num">T-20</td><td>الموجة 3</td><td class="pri p1">P1</td>
+  <td><strong>جولة دورة ثانية من نقد الفكرة ومُقيّم مستقل</strong><div class="deps">النتائج: قسم 29,30 · يعتمد على: T-03..T-16 · الجهة: مُقيّم خارجي · التقدير: 2 أيام</div>
+  <div class="acc">معيار القبول: درجتان مستقلتان ومقارنة فروق موثقة</div><div class="deps">التراجع: أبقِ الدرجة معلقة</div></td>
+</tr></tbody>
+</table>
+</div>
+
+<h2>6. طريقة حساب النسب وحدودها</h2>
+<formula>section_coverage = passing_checkpoints / defined_checkpoints × 100</formula>
+<formula>overall = 70 / 127 = 55.1%</formula>
+<ul>
+<li><strong>لا درجة جاهزية للمشروع:</strong> المقام الكامل 672 معيارًا مرشحًا، والمطابقة المباشرة 18 (2.7%). أي رقم إجمالي الآن سيكون نسبة عينة متنكرة بزي مشروع.</li>
+<li><strong>درجة العينة المحفوظة:</strong> 55.56% إنجاز موثق و88.89% تغطية أدلة على 18 فحصًا مباشرًا فقط.</li>
+<li><strong>النسب لا تُقارن بين أقسام</strong> بأوزان مختلفة: كل قسم بمقامه المعلن.</li>
+</ul>
+
+<h2>7. الأدلة التشغيلية لهذه الجلسة</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>الدليل</th><th>النتيجة</th><th>الملف</th></tr></thead>
+<tbody>
+<tr><td>حزمة الاختبارات الافتراضية</td><td>800 حالة: 777 ناجحة، فشل واحد سببه غياب رابط قاعدة (اختبار غير محجوب)، 22 متخطاة</td><td class="ev">full-test-run.log</td></tr>
+<tr><td>اختبارات قاعدة البيانات المحلية</td><td>22 ملفًا، 29/29 ناجحة على PostgreSQL 18.6، كل ملف بقاعدة جديدة</td><td class="ev">db-suite-results.txt · db-suite-runner.sh</td></tr>
+<tr><td>الصحة والجاهزية</td><td>16 حالة: 15 ناجحة، واحدة متخطاة</td><td class="ev">node --test tests/healthz*.mjs</td></tr>
+<tr><td>الإتاحة</td><td>14 فحص axe على 11 صفحة: 0 إخفاق، 0 عقدة مخالفة</td><td class="ev">accessibility-smoke.json</td></tr>
+<tr><td>الاعتماديات</td><td>npm audit: 0 ثغرة من 417 حزمة</td><td class="ev">npm audit --json</td></tr>
+<tr><td>الصفحات المبنية</td><td>84 صفحة، 67 مفهرسة، 19 noindex مقصودة، 9 أهداف روابط مكسورة</td><td class="ev">built-page-metrics.json · link-integrity.txt</td></tr>
+<tr><td>الأسرار</td><td>موضع واحد يطابق نمط مفتاح داخل فيكستشر اختبار</td><td class="ev">git grep على الملفات المتتبعة</td></tr>
+<tr><td>CI</td><td>آخر 5 تشغيلات فاشلة في 4–5 ثوانٍ؛ إشعار GitHub: الحساب مقفل لفواتير</td><td class="ev">gh run view 46689769849</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>8. ما لم يُفحص وما يحتاجك</h2>
+<ul>
+<li><strong>سجلات Render ومفتاح API:</strong> لتثبيت سبب فشل بناء <code>a91d4d0</code> وربط النطاق. هذا يحوّل F-19 من محجوب إلى مثبت.</li>
+<li><strong>تفعيل بوابة /app:</strong> قرار مالك؛ بلا تفعيلها تبقى التجربة المؤسسية غير قابلة للاختبار على النطاق.</li>
+<li><strong>وصول Search Console وخاصية GA4:</strong> لإثبات الفهرسة واستلام الأحداث، لا مجرد وجود الوسم.</li>
+<li><strong>حساب GitHub:</strong> فك القفل المالي شرط لأي دليل CI أخضر.</li>
+<li><strong>جلسة مؤسسة حقيقية:</strong> لاختبار العزل والموافقة البشرية والإيصال الموقّع على بيانات غير اصطناعية.</li>
+</ul>
+
+<h2>9. ما كُتب ولم يُغيّر</h2>
+<p>لم أعدّل مصدر المنتج في هذه الجلسة إلا إصلاح العقد المثبت في <code>review.mjs</code> مع اختباراته، وهو تعديل غير مُودَع. هذا التقرير وسجلاته محفوظة في المستودع داخل <code>Audit/</code> و<code>Audit/r8-t20-closure-2026-12-01/</code>. قاعدة PostgreSQL كانت عنقودًا مؤقتًا في <code>/tmp</code> ثم أُوقف. لم تُكتب قاعدة إنتاج أو اختبار، ولم يُنشر شيء.</p>
+
+<footer>توليد: 2026-12-01T18:20:00Z · الالتزام المفحوص: <code>a91d4d02</code> · النسب محسوبة آليًا من <code>sections.json</code> · التقرير مستقل بلا موارد خارجية.</footer>
+</main></body></html>
