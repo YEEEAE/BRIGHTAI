@@ -6,6 +6,7 @@ import { resolveProviderSecret } from '../kernel/env.mjs';
 import { APPROVED_MODELS, GROQ_CHAT_ENDPOINT } from '../secure-chat/models.mjs';
 import { prepareTools, validateToolMessages, parseToolReply } from './tool-contract.mjs';
 import { assertEgress } from '../security/egress.mjs';
+import { requireProviderProcessing } from '../governance/provider-gate.mjs';
 
 const failureMessages = {
   REQUEST_LIMIT_REACHED: 'تجاوز النص حد الإدخال للنموذج. اختصر النص قبل المحاولة.',
@@ -135,8 +136,11 @@ export function requireGroqReadiness(model, now = Date.now()) {
   requireCapacity(state, now, daily, monthly, concurrency, maxCost(model));
 }
 
-export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep } = {}) {
+export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep, processingGuard } = {}) {
   return async function request({ model, messages, signal, models = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy }) {
+    // Processing consent is checked before model validation, budget reservation
+    // or payload construction. A missing/denied envelope stops the call here.
+    requireProviderProcessing({ guard: processingGuard });
     // Object identity prevents an unreviewed clone from supplying prices/bounds.
     if (!registry.includes(model) || !model.approval?.reference || model.approval.noTraining !== true ||
         !Number.isFinite(Date.parse(model.approval.expiresAt)) || Date.parse(model.approval.expiresAt) <= now() || process.env.GROQ_MODEL !== model.providerModel ||

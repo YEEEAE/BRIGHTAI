@@ -62,6 +62,53 @@
 5. **إعداد التشغيل:** `validateRuntimeConfig` يرفض `AIGAS_RESIDENCY_CLAIM=true` بلا منطقة `sa-*` وبلا مرجعي السجل والتوقيع، ويرفض `AIGAS_NO_TRAINING_CLAIM=true` بلا `AIGAS_NO_TRAINING_EVIDENCE_REF`.
 6. **حضانة المفاتيح:** فئة حمولة المزوّد تتطلب `BYOK` أو `KMS` أو `HSM` مع مرجع دليل؛ مفتاح في متغير بيئة عادي لا يستوفي الشرط.
 
+### 4.1 الضابط عند نقطة بناء الحمولة
+
+`assertProcessingAllowed` لم يبقَ تعريفًا فقط: كل نداء مزوّد يمر عبر `requireProviderProcessing()` في `src/server/governance/provider-gate.mjs` **قبل** بناء جسم الطلب وقبل أي `fetch`:
+
+| النقطة | الملف | الموضع الدقيق |
+|---|---|---|
+| Groq (`chat/completions` و`models`) | `src/server/ai/groq-gateway.mjs` | أول سطر داخل دالة الطلب، قبل فحص النموذج وحجز الميزانية و`JSON.stringify`. |
+| Ollama (`localCompletion`) | `src/server/secure-chat/ollama.mjs` | أول سطر قبل `withSlot` والتحقق من الجاهزية وبناء `request`. |
+| Ollama (`localStructured`) | `src/server/secure-chat/ollama.mjs` | أول سطر قبل التحقق من المخطط وبناء `request`. |
+
+السلوك الافتراضي: رفض `403 PROCESSING_ENVELOPE_NOT_APPROVED` برسالة صريحة «لم يُبنَ الطلب ولم يُرسل». لا توجد نقطة `fetch` تصل إلى الشبكة دون هذا الفحص؛ اختبار `tests/provider-processing-gate.test.mjs` يثبت أن `fetch` لا يُستدعى عند غياب الموافقة حتى لو كان النموذج أو المخطط غير صالحين. الحقن الوحيد للضابط موجود في اختبارات النقل ببيانات اصطناعية (`tests/helpers/synthetic-processing.mjs`) ولا تستورده أي شيفرة إنتاج.
+
+### 4.2 مصدر كل حقل يُرسل إلى المزود
+
+#### Groq — `POST https://api.groq.com/openai/v1/chat/completions`
+
+| حقل الحمولة | المصدر | مالك القيمة | ملاحظة |
+|---|---|---|---|
+| `model` | `model.providerModel` من `APPROVED_MODELS` في الخادم | الخادم/السجل | لا يأتي من جسم الطلب؛ كائن غير مطابق يُرفض. |
+| `messages` | رسالة المستخدم + سجل المحادثة بعد `validateMessages` و`protectText`/`protectContext` | العميل ثم نصف‑الخادم | المحتوى منقّح ومفحوص قبل الخروج ويُعاد فحصه فورًا قبل الإرسال. |
+| `max_tokens` | `model.maxOutputTokens` | الخادم/السجل | يمثل `maxOutputTokens` في قائمة الحقول المسموحة. |
+| `reasoning_effort` | ثابت `'none'` | الخادم | لا يُشتق من الإدخال. |
+| `temperature` | ثابت `0.7` | الخادم | — |
+| `top_p` | ثابت `0.80` | الخادم | — |
+| `stream` | ثابت `false` | الخادم | لا بث قبل فحص المخرجات. |
+| `n` | ثابت `1` | الخادم | — |
+| `tools` | `prepareTools(tools)` من أدوات مسجّلة (`enrolledTools`) | الخادم | أسماء ووصف ومخططات JSON صارمة؛ لا نص مستخدم. |
+| `reasoning_format` | ثابت `'hidden'` عند الاستشارة الداخلية فقط | الخادم | لا يُرسل في المسار العادي. |
+| ترويسة `Authorization` | `resolveProviderSecret('GROQ_API_KEY')` | الخادم/البيئة | ليست جزءًا من الحمولة ولا تُسجل. |
+
+`correlationId` ليس حقلًا على السلك؛ يظهر في أدلة الإكمال `completionEvidence` فقط.
+
+#### Ollama — `POST {endpoint}/chat/completions`
+
+| حقل الحمولة | المصدر | مالك القيمة | ملاحظة |
+|---|---|---|---|
+| `model` | `localModel.id` (`qwen3.5:4b`) | الخادم | محلي/loopback فقط في التطوير الاصطناعي. |
+| `messages` | بعد `validateMessages` وسياسة `policy.pre` | العميل ثم نصف‑الخادم | في `localStructured` تُضاف رسالة نظام مملوكة للخادم (تعليمات + JSON Schema). |
+| `tools` | `prepareTools(tools)` من الأدوات المسجّلة | الخادم | لا نص مستخدم. |
+| `stream` | ثابت `false` | الخادم | — |
+| `max_tokens` | `settings.outputTokens` من متغيرات Ollama المحدودة | الخادم/البيئة | يمثل `maxOutputTokens`. |
+| `reasoning_effort` | ثابت `'none'` للنص، و`undefined` لطلب الأدوات | الخادم | — |
+| `response_format` | مخطط JSON مملوك للخادم عند تفعيل `AIGAS_SC_OLLAMA_STRUCTURED=json_schema` | الخادم/البيئة | لا يُشتق من الإدخال. |
+
+لا يرسل أي من المزوّدين `tenantId` أو `userId` أو `sessionId` أو `requestId` أو محتوى الذاكرة الدائمة. قائمة `allowedFields` لفئة `PROVIDER_PROMPT_PAYLOAD` تغطي الحقول الحاملة للمحتوى (`messages`, `model`, `maxOutputTokens`, `correlationId`)؛ الحقول الثابتة والأدوات مملوكة للخادم وموثقة هنا بدل تمرير كائن مزوّد كامل.
+
+
 ---
 
 ## 5. دورة طلبات أصحاب البيانات (DSR)

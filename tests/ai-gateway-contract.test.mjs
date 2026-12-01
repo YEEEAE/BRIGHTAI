@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { createGroqGateway, requireGroqReadiness } from '../src/server/ai/groq-gateway.mjs';
 import { GROQ_CHAT_ENDPOINT } from '../src/server/secure-chat/models.mjs';
 import { providerCredentialStatus, resolveProviderSecret } from '../src/server/kernel/env.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
 
 const model = Object.freeze({
   id: 'synthetic-gateway', label: 'Synthetic gateway', providerModel: 'synthetic-model',
@@ -54,7 +55,7 @@ function fixture(t, fetchImpl) {
     Object.assign(process.env, prior);
     rmSync(dir, { recursive: true, force: true });
   });
-  const gateway = createGroqGateway({ registry: [model], fetchImpl });
+  const gateway = createGroqGateway({ registry: [model], fetchImpl, processingGuard: allowSyntheticProcessing });
   return { gateway, path };
 }
 
@@ -81,7 +82,7 @@ test('tool call is schema-parsed, tokens are measured and cost is settled in a s
   // A second gateway over the same ledger sees the settled actual spend:
   // 0.00021 spent + 0.00021 reserve > 0.0003 cap, while an empty ledger would pass.
   let secondCalls = 0;
-  const second = createGroqGateway({ registry: [model], fetchImpl: async () => { secondCalls++; return toolCallReply(); } });
+  const second = createGroqGateway({ registry: [model], fetchImpl: async () => { secondCalls++; return toolCallReply(); }, processingGuard: allowSyntheticProcessing });
   await assert.rejects(second({ model, messages: [{ role: 'user', content: 'synthetic' }], tools, toolPolicy: policy }),
     { code: 'BUDGET_CAP_REACHED' });
   assert.equal(secondCalls, 0);
@@ -128,7 +129,7 @@ test('disabled, conflicting, expired and aborted requests never reach the provid
   await assert.rejects(gateway({ model: { ...model, approval: { ...model.approval, expiresAt: '2000-01-01T00:00:00Z' } }, messages: [] }),
     { code: 'NO_APPROVED_MODEL' });
   const expired = Object.freeze({ ...model, approval: { ...model.approval, expiresAt: '2000-01-01T00:00:00Z' } });
-  const expiredGateway = createGroqGateway({ registry: [expired], fetchImpl: async () => { calls++; return toolCallReply(); } });
+  const expiredGateway = createGroqGateway({ registry: [expired], fetchImpl: async () => { calls++; return toolCallReply(); }, processingGuard: allowSyntheticProcessing });
   await assert.rejects(expiredGateway({ model: expired, messages: [] }), { code: 'NO_APPROVED_MODEL' });
 
   const controller = new AbortController();

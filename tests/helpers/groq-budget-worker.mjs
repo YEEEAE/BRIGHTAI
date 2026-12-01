@@ -1,5 +1,6 @@
 import { once } from 'node:events';
 import { createGroqGateway } from '../../src/server/ai/groq-gateway.mjs';
+import { allowSyntheticProcessing } from './synthetic-processing.mjs';
 
 const [instant, mode] = process.argv.slice(2);
 const model = {
@@ -18,6 +19,7 @@ let calls = 0;
 const gateway = createGroqGateway({
   registry: [model],
   now: () => Date.parse(instant),
+  processingGuard: allowSyntheticProcessing,
   fetchImpl: async () => {
     calls++;
     if (mode === 'hold') {

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { z } from 'zod';
 import { createGroqGateway } from '../src/server/ai/groq-gateway.mjs';
 import { parseToolReply, prepareTools } from '../src/server/ai/tool-contract.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
 
 const model = Object.freeze({ approval:{reference:'SYNTHETIC',noTraining:true,expiresAt:'2099-01-01'}, providerModel:'synthetic-model', apiKeyEnv:'GROQ_API_KEY', endpoint:'https://api.groq.com/openai/v1/chat/completions', inputOverheadTokens:0, maxRequestTokens:32000, maxOutputTokens:100, inputUsdPerMillion:1, outputUsdPerMillion:1 });
 const tools = [{ name:'lookup', description:'Synthetic lookup', schema:z.strictObject({ query:z.string().max(30) }) }, { name:'count', description:'Synthetic count', schema:z.strictObject({ value:z.number().int() }) }];
@@ -17,7 +18,7 @@ function fixture(t, fetchImpl, extra={}) {
   delete process.env.AIGAS_SC_GROQ_API_KEY;
   writeFileSync(process.env.AIGAS_GROQ_BUDGET_FILE,JSON.stringify({days:{},months:{},active:0,failures:0,openUntil:0}));
   t.after(()=>{for(const k of Object.keys(process.env)) if(!(k in prior)) delete process.env[k]; Object.assign(process.env,prior); rmSync(dir,{recursive:true,force:true});});
-  return createGroqGateway({registry:[model],fetchImpl,...extra});
+  return createGroqGateway({registry:[model],fetchImpl,processingGuard:allowSyntheticProcessing,...extra});
 }
 const policy = { pre:async()=>true, post:async()=>true };
 const messages = [{role:'user',content:'synthetic request'}];
@@ -50,7 +51,7 @@ test('expired approval is rejected without provider calls',async t=>{
 test('tool request handles rate limiting and timeout without disclosure',async t=>{
  let calls=0;const gateway=fixture(t,async()=>{calls++;return new Response('',{status:429,headers:{'retry-after':'1'}})}, {wait:async()=>{}});
  await assert.rejects(gateway({model,messages,tools,toolPolicy:policy}),{code:'GROQ_RATE_LIMIT'});assert.equal(calls,2);
- const timeout=createGroqGateway({registry:[model],fetchImpl:async(_url,{signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('secret'))))});
+ const timeout=createGroqGateway({registry:[model],fetchImpl:async(_url,{signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('secret')))),processingGuard:allowSyntheticProcessing});
  const keep=setTimeout(()=>{},1000);
  try { await assert.rejects(timeout({model,messages,tools,toolPolicy:policy}),{code:'PROVIDER_TIMEOUT'}); } finally {clearTimeout(keep);}
 });

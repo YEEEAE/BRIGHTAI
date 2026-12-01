@@ -6,6 +6,7 @@ import { mkdtempSync, writeFileSync, readFileSync, renameSync, rmSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createGroqGateway } from '../src/server/ai/groq-gateway.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
 import { resolveProviderSecret, providerCredentialStatus, validateRuntimeConfig } from '../src/server/kernel/env.mjs';
 const model = Object.freeze({ approval:{reference:'synthetic-only',noTraining:true,expiresAt:'2099-01-01'}, providerModel:'qwen/qwen3.8-27b', apiKeyEnv:'GROQ_API_KEY', endpoint:'https://api.groq.com/openai/v1/chat/completions', inputOverheadTokens:0, maxRequestTokens:100, maxOutputTokens:20, inputUsdPerMillion:0.80, outputUsdPerMillion:4 });
 const ok = () => Response.json({ choices:[{finish_reason:'stop',message:{role:'assistant',content:'ok'}}], usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12} });
@@ -16,7 +17,7 @@ function fixture(t, fetchImpl, extra={}) {
   delete process.env.GROQ_API_KEY;
   writeFileSync(process.env.AIGAS_GROQ_BUDGET_FILE, JSON.stringify(emptyLedger()));
   t.after(()=>{ for(const k of Object.keys(process.env)) if(!(k in prior)) delete process.env[k]; Object.assign(process.env,prior); rmSync(dir,{recursive:true,force:true}); });
-  return createGroqGateway({registry:[model],fetchImpl,...extra});
+  return createGroqGateway({registry:[model],fetchImpl,processingGuard:allowSyntheticProcessing,...extra});
 }
 test('incident switch stops requests before provider contact or budget reservation', async t => {
   let calls = 0;
@@ -57,7 +58,7 @@ test('200 governed body and actual cost persisted across gateway instances',asyn
   const state=JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE));
   assert.equal(state.active,0); assert.ok(Math.abs(Object.values(state.days)[0]-0.000016)<1e-12);
   process.env.AIGAS_GROQ_DAILY_BUDGET_USD='0.00015';
-  await assert.rejects(createGroqGateway({registry:[model],fetchImpl:async()=>ok()})({model,messages:[]}),{code:'BUDGET_CAP_REACHED'});
+  await assert.rejects(createGroqGateway({registry:[model],fetchImpl:async()=>ok(),processingGuard:allowSyntheticProcessing})({model,messages:[]}),{code:'BUDGET_CAP_REACHED'});
 });
 test('429 retry-after respected with at most two total attempts',async t=>{
   let calls=0;const delays=[];

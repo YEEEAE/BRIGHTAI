@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { parseToolReply, validateToolMessages } from '../ai/tool-contract.mjs';
 import { assertEgress } from '../security/egress.mjs';
+import { requireProviderProcessing } from '../governance/provider-gate.mjs';
 
 // Provider identity and transport are server-owned. OLLAMA_API_KEY is never read:
 // a made-up bearer name is not authentication. Loopback is allowed for local
@@ -186,7 +187,8 @@ function inputLimitBytes(model, limits) {
   return Math.min(model.maxInputBytes, limits.inputTokens - model.inputOverheadTokens);
 }
 
-export async function localCompletion(model, messages, signal, prepared, policy) {
+export async function localCompletion(model, messages, signal, prepared, policy, processingGuard) {
+  requireProviderProcessing({ guard: processingGuard });
   return withSlot(model, signal, settings =>
     requestCompletion(model, messages, signal, prepared, policy, settings));
 }
@@ -240,7 +242,8 @@ async function requestCompletion(model, messages, signal, prepared, policy, sett
 // Structured output is enforced by the adapter, not by the provider: this build
 // of Ollama reports `structured output is unavailable` for both response_format
 // modes. The adapter asks for one JSON object, then strictly validates it.
-export async function localStructured(model, messages, signal, schema, policy) {
+export async function localStructured(model, messages, signal, schema, policy, processingGuard) {
+  requireProviderProcessing({ guard: processingGuard });
   return withSlot(model, signal, settings =>
     requestStructured(model, messages, signal, schema, policy, settings));
 }

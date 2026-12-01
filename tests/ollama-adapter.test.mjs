@@ -1,8 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { z } from 'zod';
-import { complete, completeWithTools, providerState } from '../src/server/secure-chat/adapter.mjs';
+import { complete as completeProvider, completeWithTools as completeWithToolsProvider, providerState } from '../src/server/secure-chat/adapter.mjs';
 import { localModel } from '../src/server/secure-chat/ollama.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
+
+// Transport tests exercise payload framing, so they inject a synthetic
+// processing decision. Production callers never do; the real envelope gate is
+// closed and is asserted separately in provider-processing-gate.test.mjs.
+const complete = (model, messages, signal) => completeProvider(model, messages, signal, allowSyntheticProcessing);
+const completeWithTools = (model, messages, signal, tools, policy) =>
+  completeWithToolsProvider(model, messages, signal, tools, policy, allowSyntheticProcessing);
 
 const messages = [{ role: 'user', content: 'Synthetic check' }];
 const signal = new AbortController().signal;

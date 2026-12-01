@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { complete } from '../src/server/secure-chat/adapter.mjs';
 import { localModel } from '../src/server/secure-chat/ollama.mjs';
 import { completionEvidence, validateCompletion } from '../src/server/secure-chat/service.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
 
 test('real local synthetic completion carries model, tokens and correlation', async t => {
   if (process.env.AIGAS_T16_LIVE_SYNTHETIC !== '1') return t.skip('set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model');
@@ -20,7 +21,7 @@ test('real local synthetic completion carries model, tokens and correlation', as
       OLLAMA_MAX_OUTPUT_TOKENS: '64', OLLAMA_TIMEOUT_MS: '60000',
     });
     const signal = AbortSignal.timeout(60000);
-    const result = await complete(localModel, [{ role: 'user', content: 'Reply with the single word SYNTHETIC-OK.' }], signal);
+    const result = await complete(localModel, [{ role: 'user', content: 'Reply with the single word SYNTHETIC-OK.' }], signal, allowSyntheticProcessing);
     const usage = validateCompletion(localModel, result);
     const requestId = randomUUID();
     const evidence = completionEvidence(localModel, requestId, result, usage);

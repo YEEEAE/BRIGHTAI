@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { z } from 'zod';
-import { complete, completeWithTools, completeStructured, providerState } from '../src/server/secure-chat/adapter.mjs';
+import { complete as completeProvider, completeWithTools as completeWithToolsProvider, completeStructured as completeStructuredProvider, providerState } from '../src/server/secure-chat/adapter.mjs';
 import { localModel } from '../src/server/secure-chat/ollama.mjs';
+import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
+
+// These tests verify provider framing and failure handling with synthetic data.
+// They inject a synthetic processing decision; the production gate stays closed
+// and is covered by provider-processing-gate.test.mjs.
+const complete = (model, messages, signal) => completeProvider(model, messages, signal, allowSyntheticProcessing);
+const completeWithTools = (model, messages, signal, tools, policy) =>
+  completeWithToolsProvider(model, messages, signal, tools, policy, allowSyntheticProcessing);
+const completeStructured = (model, messages, signal, schema, policy) =>
+  completeStructuredProvider(model, messages, signal, schema, policy, allowSyntheticProcessing);
 
 const messages = [{ role: 'user', content: 'Synthetic provider contract check' }];
 const signal = new AbortController().signal;

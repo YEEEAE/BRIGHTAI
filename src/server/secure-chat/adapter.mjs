@@ -105,30 +105,31 @@ export function providerReady(model) {
   return providerState(model) === 'READY';
 }
 
-export async function complete(model, messages, signal) {
+export async function complete(model, messages, signal, processingGuard) {
   signal.throwIfAborted();
+  if (model === localModel) return localCompletion(model, messages, signal, undefined, undefined, processingGuard);
   return providerConfiguration(model).complete(model, messages, signal);
 }
 
 // Structured output is adapter-enforced for the local provider: the reply is
 // parsed as JSON and validated against the server-owned Zod schema. Never routed
 // to Groq when the local provider is unavailable.
-export async function completeStructured(model, messages, signal, schema, policy) {
+export async function completeStructured(model, messages, signal, schema, policy, processingGuard) {
   signal.throwIfAborted();
   const adapter = providerConfiguration(model);
   if (model !== localModel || !adapter.completeStructured) {
     throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'المخرجات المنظمة غير مهيأة لهذا المزود.');
   }
-  return adapter.completeStructured(model, messages, signal, schema, policy);
+  return adapter.completeStructured(model, messages, signal, schema, policy, processingGuard);
 }
 
 // Internal only: tools, schemas and policy callbacks must be supplied by trusted
 // server code. This returns proposals; execution remains the agent executor's job.
-export async function completeWithTools(model, messages, signal, tools, toolPolicy) {
+export async function completeWithTools(model, messages, signal, tools, toolPolicy, processingGuard) {
   signal.throwIfAborted();
   const adapter = providerConfiguration(model);
   const prepared = prepareTools(tools);
-  if (model === localModel) return localCompletion(model, messages, signal, prepared, toolPolicy);
+  if (model === localModel) return localCompletion(model, messages, signal, prepared, toolPolicy, processingGuard);
   if (!adapter.completeWithTools) throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'الأدوات غير مهيأة لهذا المزود.');
   return adapter.completeWithTools(model, messages, signal, tools, toolPolicy, prepared);
 }
