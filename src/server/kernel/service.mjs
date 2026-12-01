@@ -13,6 +13,7 @@ import { productEntitlements } from './entitlements.mjs';
 import { trialLifecycle, trialAccessFor, buildPovReport } from './trial.mjs';
 import { KernelError, products, productStates, selectMembership, workspaceName, roleLabel, auditActionLabel, requireRole, isUuid } from './core.mjs';
 import { HTTP_CONTRACT_VERSION } from './contracts.mjs';
+import { invitationState } from './invitations.mjs';
 export async function assertActiveAccount(db, userId) {
   const user = await db.query('SELECT id FROM neon_auth."user" WHERE id = $1 AND banned IS NOT TRUE', [userId]);
   if (!user.rowCount) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم حساب مستخدم موثّق.');
@@ -122,7 +123,6 @@ export async function tenantMembers(identity, requested, page = 1) {
     scope.tenant = await lockMember(db, identity, scope.tenant);
     const canManage = ['OWNER','ADMIN'].includes(scope.tenant.role);
     const rows = (await db.query(`SELECT m.user_id,m.role,m.created_at,u.name,u.email,u.banned FROM public.aigas_memberships m LEFT JOIN neon_auth."user" u ON u.id=m.user_id WHERE m.tenant_id=$1 ORDER BY CASE m.role WHEN 'OWNER' THEN 0 WHEN 'ADMIN' THEN 1 ELSE 2 END,m.created_at,m.user_id LIMIT 101 OFFSET $2`, [scope.tenant.tenant_id, (page - 1) * 100])).rows;
-    const { invitationState } = await import('./administration.mjs');
     return { ...scope, canManage, page, hasMore: page < 999 && rows.length > 100, members: rows.slice(0, 100).map(row => ({ userId: canManage ? row.user_id : null, isSelf: row.user_id === identity.userId, name: row.name || 'عضو', role: row.role, roleLabel: roleLabel(row.role), created_at: row.created_at, status: row.banned ? 'BANNED' : 'ACTIVE', email: canManage ? row.email ?? null : null })), departments: await departmentRoster(db, identity, scope.tenant, canManage), invitation: await invitationState(db, identity, scope.tenant) };
   });
 }

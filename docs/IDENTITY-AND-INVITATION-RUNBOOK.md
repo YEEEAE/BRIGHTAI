@@ -1,7 +1,7 @@
 # Identity, First-Owner Bootstrap and Invitation Runbook
 
 > Status: **LOCAL RUNBOOK — NOT EXECUTED**
-> Applies to: `src/server/kernel/auth.mjs`, `administration.mjs`, `service.mjs`, `src/scripts/workspace-context.ts`,
+> Applies to: `src/server/kernel/auth.mjs`, `administration.mjs`, `invitations.mjs`, `service.mjs`, `src/scripts/workspace-context.ts`,
 > `src/pages/auth/*`, `src/pages/app/kernel/`, and `migrations/0006` / `0019` / `0025`.
 > This document does not claim a working deployment, a real user, a sent invitation, or verified tenant isolation.
 >

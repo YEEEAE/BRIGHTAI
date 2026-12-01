@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 CLOSED/SOURCE R8-T08 دورة Kernel: `invitationState` نُقلت إلى `src/server/kernel/invitations.mjs` (ورقة بلا استيرادات) و`service.mjs` يستوردها ثابتًا بدل `await import('./administration.mjs')`، و`administration` يعيد تصديرها؛ `tests/kernel-import-graph.test.mjs` يثبت غياب أي دورة في `src/server` (ثابت + `import()` حرفي). التحقق على `c92437b5` + شجرة العمل: 236/236 (identity/workspace-sso/api-contract/import-graph) وbuild 67؛ الدعوات على قاعدة اختبار وstaging NOT VERIFIED. `Audit/t08-kernel-cycle-2026-12-01/REPORT.md`.
 - 2026-12-01 BLOCKED T07 CI: الوظيفتان `accessibility-performance.yml` و`security-t19.yml` لا تبدأان على أي SHA — تشخيص GitHub «account is locked due to a billing issue» مع 0 خطوات وبلا سجلات (آخر 50 تشغيلًا failure)؛ القفل إداري خارجي ولا تفويض دفع/تشغيل للوكيل. أُصلح السبب المستقل EV-038 (سر حرفي في `security-t19-egress`)، وأُضيف `scripts/ci-reports.mjs` (تقارير منقحة + بوابة `gate --require` fail-closed) إلى الوظيفتين مع رفع `ci-reports/` كأثر؛ محليًا على `74f0d303`: 41/41 أمني، عقد CI 3/3، إتاحة 11 مسارًا `failures: []`. سبب الالتباس المحلي: daemon `astro preview` قديم يخدم بناءً سابقًا؛ الاختبار الآن يوقفه ويرفض خادمًا غريبًا.
 - 2026-12-01 PARTIAL T20 خصوصية/إقامة: `governance/data-envelope.mjs` سجل 10 فئات (مزوّد/منطقة/معالجون فرعيون/احتفاظ/حذف/تقليل/عدم تدريب/حضانة) مع بوابة `assertProcessingAllowed` fail-closed (403) و`minimizeRecord` allowlist و`retentionState` (لا يخمّن مدة) وDSR export/delete بإيصال digest وحجز قانوني و`verifyReceipt`؛ كل الفئات `NOT_APPROVED` (Ohio مرصودة مقابل افتراض السعودية). `env.mjs` يرفض `AIGAS_RESIDENCY_CLAIM` بلا منطقة `sa-*` ومرجعي السجل/التوقيع، و`AIGAS_NO_TRAINING_CLAIM` بلا دليل. الصفحات الأربع تقرأ `publicEnvelopeClaims()` فلا ادعاء إقامة/عدم تدريب بلا مستند؛ سجل التوقيع منفصل `PENDING`. التحقق: T20 12/12، حزمة 34/34، focused 248/248، build 67 exit 0، diff-check 0؛ لا route جديد (71/118/90). المفتوح: قرار مالك + توقيع مختص + قرار نقل/احتفاظ/حضانة ثم اختبار على بيئة معتمدة. `docs/DATA-PROCESSING-ENVELOPE.md`.
 - 2026-12-01 PARTIAL T19 إغلاق أمني: egress allowlist واحدة في `src/server/security/egress.mjs` تُفرض قبل كل نداء مزوّد (Groq/Ollama) وترفض credentials/fragment/IP-literal/metadata مع `redirect:'error'`؛ `encodedPathRejection` يرفض 400 لأي مسار يُفكّ إلى فاصل أو `..` (المقيس: هذه المسارات 404 قبل المعالج)؛ رسالة خطأ «مملوكة» تُسقط عند stack/مسار داخلي وتُنقّح سرًّا؛ ردود API الناجحة `no-store` افتراضيًا مع إبقاء توجيه المسار الصريح؛ SBOM CycloneDX 417 مكوّنًا + `--check` لسياسة القفل. التحقق: 50/50 (T19+T09) exit 0، الحزمة 748/771 (1 فشل DB بيئي)، build 67 exit 0، diff-check 0. المفتوح: ruleset GitHub BLOCKED (إدارة)، advisories NOT RUN (بلا شبكة)، staging/live NOT VERIFIED. `Audit/t19-security-closure-2026-12-01/REPORT.md`.
@@ -53,6 +54,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — R8-T08 إغلاق دورة استيراد Kernel
+- **تم:** `invitationState` إلى `src/server/kernel/invitations.mjs` بلا استيرادات؛ `service` يستوردها ثابتًا بدل `import()` عكسي؛ `administration` يعيد تصديرها؛ اختبار رسم `src/server` يمنع أي دورة.
+- **التحقق:** PASS — build 67 و236/236 (identity 6/workspace-sso 1/api-contract 228/import-graph 1)، وخط أساس 235/235 قبل التعديل، واختبار عودة RED ثم استرجاع بـSHA-256 مطابق؛ DB SKIP 3 (قاعدة غير مهيأة).
+- **الحالة:** DONE — F-08 CLOSED مصدريًا؛ قاعدة/staging NOT VERIFIED.
+- **ملفات:** `src/server/kernel/invitations.mjs`, `tests/kernel-import-graph.test.mjs`, `Audit/t08-kernel-cycle-2026-12-01/REPORT.md`.
+
 ## [2026-12-01] — T07 تشغيلات CI: قفل فوترة وإصلاح فحص الأسرار
 - **تم:** إثبات أن فشل الوظيفتين ليس من الـworkflow: `steps=[]` وتشخيص GitHub قفل فوترة على `033a68a9`/`f0a40c1c`/`74f0d303`.
 - **تم:** إصلاح فحص الأسرار (علامة مفتاح حرفية في egress test تُبنى الآن وقت التشغيل) وإضافة `ci-reports.mjs` + بوابة `gate` fail-closed ورفع `ci-reports/` كأثر في الوظيفتين، مع اختبار عقد CI.
