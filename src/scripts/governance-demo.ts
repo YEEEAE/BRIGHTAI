@@ -243,7 +243,10 @@ function begin() {
   if (!cryptoAvailable()) status.textContent = 'البصمات والتحقق معطّلان: WebCrypto غير متاح؛ التنزيل والتحقق سيفشلان بصورة صريحة.';
 }
 
-for (const form of lab.querySelectorAll('form')) {
+// Only session-scoped demo forms carry data-action. The live run console and the
+// kernel example own their handlers; a shared submit listener must not treat
+// them as session actions (that produced a misleading "outside the lab" error).
+for (const form of lab.querySelectorAll('form[data-action]')) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!read()) return;

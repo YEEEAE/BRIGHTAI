@@ -219,13 +219,15 @@ const icons = {
                   <li><a href={`/app/${key}/`}>{[...workspace, ...integration].find(item => item.key === key)?.label ?? 'Secure Chat'}</a></li>
                 ))}
               </ul>
-              <form id="governance-live-form">
+              <form id="governance-live-form" aria-describedby="governance-live-help">
                 <label for="governance-live-id">معرّف تشغيل الوكيل</label>
-                <input id="governance-live-id" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false" />
+                <input id="governance-live-id" type="text" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="governance-live-help" />
                 <button class="ag-secondary" type="submit">جلب حالة التشغيل</button>
               </form>
-              <p id="governance-live-status" role="status"></p>
-              <dl id="governance-live-result" hidden></dl>
+              <p id="governance-live-help" class="ag-caption">قراءة فقط عبر جلسة مساحة العمل؛ لا إعادة تشغيل ولا تنفيذ خطوة. الحقول التي لا يعيدها الخادم تظهر <bdi dir="ltr">SKIPPED</bdi> ولا تُستكمل تقديرًا، و<bdi dir="ltr">SKIPPED</bdi> لا يعني <bdi dir="ltr">COMPLETED</bdi>.</p>
+              <p id="governance-live-status" class="ag-live-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <div id="governance-live-result" class="ag-live-result" aria-live="polite" aria-atomic="true" hidden></div>
+
             </div>
           </section>
 
@@ -576,8 +578,27 @@ const icons = {
   .ag-textbtn { padding: 0; border: 0; background: transparent; color: var(--lab-accent); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer; }
   .ag-live-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-inline-start: 20px; }
   #governance-live-form { display: grid; gap: 8px; max-inline-size: 32rem; }
-  #governance-live-result { overflow-wrap: anywhere; }
-  #governance-live-result dd { margin-inline-start: 0; margin-block-end: 8px; }
+  .ag-live-status { margin-block: 10px 0; color: #d6d6e4; font-size: 12px; }
+  .ag-live-status:empty { display: none; }
+  .ag-live-status[data-tone="bad"] { color: var(--state-error-text); }
+  /* The console body is created at runtime, so it has no Astro scope attribute.
+     Keep these rules global for the dynamically built blocks only. */
+  :global(.ag-live-result) { display: grid; gap: 12px; margin-block-start: 12px; overflow-wrap: anywhere; }
+  :global(.ag-live-result[hidden]) { display: none !important; }
+  :global(.ag-live-summary) { margin: 0; padding: 10px 12px; border: 1px solid #3f3356; border-radius: 8px; background: #231f31; color: #e3d9ff; font-size: 12px; }
+  :global(.ag-live-block) { padding: 12px; border: 1px solid var(--lab-line); border-radius: 8px; background: #1b1b26; }
+  :global(.ag-live-block h3) { margin: 0 0 9px; color: #ddd9ee; font-size: 12px; font-weight: 700; }
+  :global(.ag-live-block dl) { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: 5px 12px; margin: 0; }
+  :global(.ag-live-block dt) { color: #bcbcd0; font-size: 11px; }
+  :global(.ag-live-block dd) { margin: 0; color: #e1e1ef; font-size: 11px; overflow-wrap: anywhere; }
+  :global(.ag-live-block dd[data-tone="done"]) { color: #7fe3cf; }
+  :global(.ag-live-block dd[data-tone="bad"]) { color: var(--state-error-text); }
+  :global(.ag-live-block dd[data-tone="pending"]) { color: #ffd188; }
+  :global(.ag-live-block dd[data-tone="active"]) { color: #9bcaff; }
+  :global(.ag-live-block dd[data-tone="muted"]) { color: #c7c7d8; }
+  :global(.ag-live-block .ag-caption) { margin-block-start: 9px; }
+  :global(.ag-live-empty) { margin: 0; color: #c7c7d8; font-size: 11px; }
+  :global(.ag-live-block a) { color: var(--lab-accent); }
   .ag-status, .ag-start, .ag-noscript { max-inline-size: 48rem; margin: 12px auto; }
   .ag-status:empty { display: none; }
   .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - 36px), 48rem); padding: 12px 18px; border: 1px solid var(--lab-line); border-inline-start: 3px solid var(--lab-accent); border-radius: 8px; background: var(--lab-panel); }
@@ -631,6 +652,8 @@ const icons = {
     .ag-footer { align-items: stretch; flex-direction: column; gap: 8px; }
     .ag-export-controls { align-items: stretch; flex-direction: column; }
     .ag-export-controls button, .ag-footer > button { inline-size: 100%; }
+    :global(.ag-live-block dl) { grid-template-columns: 1fr; gap: 2px; }
+    :global(.ag-live-block dt:not(:first-of-type)) { margin-block-start: 8px; }
   }
   @media (max-width: 22rem) {
     /* 320px keeps the breadcrumb, simulation state and reset; the avatar is

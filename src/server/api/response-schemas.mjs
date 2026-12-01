@@ -79,7 +79,27 @@ export const responseSchemas = {
     run_id: id, tenant_id: id, status: z.string(), agent_key: z.string(),
     agent_version: z.string(), policy_version: z.string(), correlation_id: id.nullable(),
     handoff: record.nullable(), expires_at: z.iso.datetime().nullable(), created_at: z.iso.datetime().nullable(),
-    steps: z.number().int().nonnegative(), outbox: z.array(z.object({ event_id: z.string(), event_type: z.string(), status: z.string(), attempts: z.number().int().nonnegative() })),
+    steps: z.number().int().nonnegative(),
+    tools: z.number().int().nonnegative().optional(),
+    elapsed_ms: z.number().int().nonnegative().nullable().optional(),
+    usage: z.object({
+      input: z.number().int().nonnegative(), output: z.number().int().nonnegative(),
+      total: z.number().int().nonnegative(), provider_calls: z.number().int().nonnegative(),
+    }).optional(),
+    steps_detail: z.array(z.object({
+      step_no: version, kind: z.string(), status: z.string(), summary: z.string(),
+      policy_version: z.string(), created_at: z.iso.datetime().nullable(),
+    })).optional(),
+    provider_attempts: z.array(z.object({
+      provider: z.string(), model: z.string(), status: z.string(),
+      usage: z.object({
+        input: z.number().int().nonnegative(), output: z.number().int().nonnegative(),
+        total: z.number().int().nonnegative(),
+      }),
+      started_at: z.iso.datetime().nullable(), settled_at: z.iso.datetime().nullable(),
+      latency_ms: z.number().int().nonnegative().nullable(),
+    })).optional(),
+    outbox: z.array(z.object({ event_id: z.string(), event_type: z.string(), status: z.string(), attempts: z.number().int().nonnegative() })),
   }),
   'POST /app/api/agents/runs/[runId]/step': z.object({
     status: z.string(), step_id: id, step_no: version, reason: z.string().optional(),

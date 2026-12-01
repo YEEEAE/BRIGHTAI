@@ -112,6 +112,19 @@ const publicRun = (run, { replayed = false } = {}) => Object.freeze({
   replayed,
 });
 
+// Timestamps arrive as Date (postgres driver) or ISO strings (memory store).
+// Both are normalised so a client never has to guess the serialisation.
+const isoOrNull = value => {
+  if (value === null || value === undefined) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : null;
+};
+const measured = (start, settled) => {
+  const from = isoOrNull(start), to = isoOrNull(settled);
+  if (!from || !to) return null;
+  return Math.max(0, Date.parse(to) - Date.parse(from));
+};
+
 export const kernelAuthorize = (tx, identity, tenantId, product, operation) => requireProductAccess(tx.db, identity, tenantId, product, operation);
 export const kernelPolicy = (tx, identity, tenantId, context) => evaluateKernelPolicy(tx.db, identity, tenantId, context);
 export async function kernelEvidence(tx, identity, tenantId, { action, correlationId, policyVersion, idempotencyKey, runId, causationId, agentVersion: version, providerUsage }) {
@@ -594,10 +607,24 @@ export function createAgentRuntime({
         const steps = await tx.countSteps(tenantId, runId);
         const tools = tx.countTools ? await tx.countTools(tenantId, runId) : 0;
         const outbox = (await tx.listOutbox(tenantId)).filter(event => event.aggregate_id === runId);
+        // Operational telemetry for the live console: step state (decision and
+        // approval phases) and settled provider attempts (provider/model/usage
+        // and measured duration). Only already-audited columns are exposed; no
+        // prompt, output, hidden reasoning or raw provider payload is included.
+        const stepRows = tx.listSteps ? await tx.listSteps(tenantId, runId) : [];
+        const attempts = tx.listProviderAttempts ? await tx.listProviderAttempts(tenantId, runId) : [];
         const created = Date.parse(run.created_at ?? '');
         return { ...publicRun(run), steps, tools,
           elapsed_ms: Number.isFinite(created) ? Math.max(0, now().getTime() - created) : null,
           usage: { input: run.usage_input ?? 0, output: run.usage_output ?? 0, total: run.usage_total ?? 0, provider_calls: run.provider_calls ?? 0 },
+          steps_detail: stepRows.map(step => ({ step_no: step.step_no, kind: step.kind, status: step.status,
+            summary: step.summary, policy_version: step.policy_version, created_at: isoOrNull(step.created_at) })),
+          provider_attempts: attempts.map(attempt => ({
+            provider: attempt.provider, model: attempt.model, status: attempt.status,
+            usage: { input: attempt.usage_input ?? 0, output: attempt.usage_output ?? 0, total: attempt.usage_total ?? 0 },
+            started_at: isoOrNull(attempt.started_at), settled_at: isoOrNull(attempt.settled_at),
+            latency_ms: measured(attempt.started_at, attempt.settled_at),
+          })),
           outbox: outbox.map(event => ({ event_id: event.event_id, event_type: event.event_type,
             status: event.status, attempts: event.attempts })) };
       });

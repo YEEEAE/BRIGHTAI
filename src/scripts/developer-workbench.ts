@@ -31,20 +31,30 @@ if (root) {
     const status = group.querySelector('.dw-copy-status');
 
     const select = tab => {
-      for (const item of tabs) item.setAttribute('aria-selected', String(item === tab));
+      for (const item of tabs) {
+        const active = item === tab;
+        item.setAttribute('aria-selected', String(active));
+        // Roving tabindex: one stop per tablist, arrows move within it.
+        item.tabIndex = active ? 0 : -1;
+      }
       for (const panel of panels) panel.hidden = panel.dataset.panel !== tab.dataset.tab;
       if (copy && tab.dataset.target) copy.dataset.copy = tab.dataset.target;
     };
 
+    const rtl = tabs.length ? getComputedStyle(tabs[0]).direction === 'rtl' : true;
     for (const tab of tabs) {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', event => {
-        const index = tabs.indexOf(tab);
-        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
+        const index = tabs.indexOf(tab);
+        const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+        const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
         const next = event.key === 'Home' ? tabs[0]
           : event.key === 'End' ? tabs.at(-1)
-            : tabs[(index + (event.key === 'ArrowLeft' ? 1 : -1) + tabs.length) % tabs.length];
+            : event.key === forward || event.key === 'ArrowDown' ? tabs[(index + 1) % tabs.length]
+              : event.key === backward || event.key === 'ArrowUp' ? tabs[(index - 1 + tabs.length) % tabs.length]
+                : tab;
         next.focus();
         select(next);
       });

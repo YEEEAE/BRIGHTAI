@@ -100,7 +100,7 @@ const simulationFor = operation => operation.runtime === 'disabled'
               <span class="dw-chip">{family.operations.length} عملية</span>
             </header>
             {family.operations.map(operation => (
-              <article class="dw-op" id={operation.anchor} data-family={operation.family} data-method={operation.method} data-search={`${operation.method} ${operation.path} ${operation.familyLabel} ${operation.auth.label} ${operation.scope}`.toLowerCase()}>
+              <article class="dw-op" id={operation.anchor} aria-label={`${operation.method} ${operation.path}`} data-family={operation.family} data-method={operation.method} data-search={`${operation.method} ${operation.path} ${operation.familyLabel} ${operation.auth.label} ${operation.scope}`.toLowerCase()}>
                 <header class="dw-op-head">
                   <span class={`dw-method dw-method-${operation.method.toLowerCase()}`} dir="ltr">{operation.method}</span>
                   <a class="dw-op-path" href={`#${operation.anchor}`}><bdi dir="ltr">{operation.path}</bdi></a>
@@ -138,22 +138,22 @@ const simulationFor = operation => operation.runtime === 'disabled'
                 </div>
 
                 <div class="dw-examples">
-                  <div class="dw-tabs" role="tablist" aria-label={`أمثلة ${operation.method} ${operation.path}`}>
-                    <button type="button" role="tab" aria-selected="true" data-tab="curl" data-target={`ex-${operation.id}-curl`}>curl</button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="node" data-target={`ex-${operation.id}-node`}>Node</button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="python" data-target={`ex-${operation.id}-python`}>Python</button>
+                  <div class="dw-tabs" role="tablist" aria-orientation="horizontal" aria-label={`أمثلة ${operation.method} ${operation.path}`}>
+                    {[['curl', 'curl'], ['node', 'Node'], ['python', 'Python']].map(([key, label], index) => (
+                      <button type="button" role="tab" id={`tab-${operation.id}-${key}`} aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`ex-${operation.id}-${key}`} tabindex={index === 0 ? '0' : '-1'} data-tab={key} data-target={`ex-${operation.id}-${key}`}>{label}</button>
+                    ))}
                   </div>
-                  <pre class="dw-code" id={`ex-${operation.id}-curl`} data-panel="curl" tabindex="0"><code>{operation.examples.curl}</code></pre>
-                  <pre class="dw-code" id={`ex-${operation.id}-node`} data-panel="node" tabindex="0" hidden><code>{operation.examples.node}</code></pre>
-                  <pre class="dw-code" id={`ex-${operation.id}-python`} data-panel="python" tabindex="0" hidden><code>{operation.examples.python}</code></pre>
+                  <pre class="dw-code" id={`ex-${operation.id}-curl`} data-panel="curl" role="tabpanel" aria-labelledby={`tab-${operation.id}-curl`} tabindex="0"><code>{operation.examples.curl}</code></pre>
+                  <pre class="dw-code" id={`ex-${operation.id}-node`} data-panel="node" role="tabpanel" aria-labelledby={`tab-${operation.id}-node`} tabindex="0" hidden><code>{operation.examples.node}</code></pre>
+                  <pre class="dw-code" id={`ex-${operation.id}-python`} data-panel="python" role="tabpanel" aria-labelledby={`tab-${operation.id}-python`} tabindex="0" hidden><code>{operation.examples.python}</code></pre>
                   <div class="dw-example-actions">
-                    <button type="button" class="dw-secondary" data-copy={`ex-${operation.id}-curl`}>نسخ المثال</button>
-                    <button type="button" class="dw-secondary" data-simulate aria-expanded="false" aria-controls={`sim-${operation.id}`}>محاكاة محلية</button>
+                    <button type="button" class="dw-secondary" data-copy={`ex-${operation.id}-curl`} aria-label={`نسخ مثال ${operation.method} ${operation.path}`}>نسخ المثال</button>
+                    <button type="button" class="dw-secondary" data-simulate aria-expanded="false" aria-controls={`sim-${operation.id}`} aria-label={`محاكاة ${operation.method} ${operation.path}`}>محاكاة محلية</button>
                     <span class="dw-copy-status" role="status" aria-live="polite"></span>
                   </div>
                   <div class="dw-sim" id={`sim-${operation.id}`} hidden>
                     <p class="dw-sim-note">محاكاة اصطناعية من مخطط الاستجابة. لا يُرسل طلب، ولا يوجد اعتماد، ولا تُثبت هذه الحالة تشغيلًا حيًا. أي تنفيذ حقيقي يمر عبر apiBoundary والتفويض والحصة المخزّنة.</p>
-                    <pre class="dw-code" dir="ltr" tabindex="0"><code>{simulationFor(operation)}</code></pre>
+                    <pre class="dw-code" dir="ltr" tabindex="0" aria-label={`استجابة اصطناعية لـ${operation.method} ${operation.path}`}><code>{simulationFor(operation)}</code></pre>
                   </div>
                 </div>
               </article>
