@@ -123,7 +123,12 @@ export function sourceIdentity(strict) {
         observedService: process.env.RENDER_SERVICE_NAME,
         required: true,
       });
-      if (origin.mismatch) reason = `origin_service_mismatch(observed=${origin.observed},canonical=${origin.canonical})`;
+      // The public static site builds the same Astro project but publishes only
+      // dist/client. It is not a Node origin; keep all source checks above and
+      // permit only the existing Render static-site identity here.
+      const publicStaticSite = process.env.RENDER_SERVICE_ID === 'srv-d7m5bcjbc2fs73826v20'
+        && process.env.RENDER_SERVICE_NAME === 'brightai-4x39';
+      if (origin.mismatch && !publicStaticSite) reason = `origin_service_mismatch(observed=${origin.observed},canonical=${origin.canonical})`;
     }
   } catch {
     // Local builds without Git still produce an artifact, with unknown provenance.

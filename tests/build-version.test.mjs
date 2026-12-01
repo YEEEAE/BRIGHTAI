@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const SCRIPT = fileURLToPath(new URL('../scripts/build-version.mjs', import.meta.url));
 const SHARED = fileURLToPath(new URL('../src/shared/origin-contract.mjs', import.meta.url));
 const SAVED_ENV = { ...process.env };
-const ENV_KEYS = ['RENDER', 'RENDER_GIT_COMMIT', 'AIGAS_RELEASE_SHA', 'AIGAS_REQUIRE_PINNED_RELEASE', 'AIGAS_VERSION_FILE', 'RENDER_SERVICE_NAME'];
+const ENV_KEYS = ['RENDER', 'RENDER_GIT_COMMIT', 'AIGAS_RELEASE_SHA', 'AIGAS_REQUIRE_PINNED_RELEASE', 'AIGAS_VERSION_FILE', 'RENDER_SERVICE_NAME', 'RENDER_SERVICE_ID'];
 
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'aigas-build-version-'));
@@ -68,6 +68,11 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   // not build, and the canonical service must.
   process.env.RENDER_SERVICE_NAME = 'brightai-4x39';
   assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:origin_service_mismatch\(observed=brightai-4x39,canonical=brightai-r51-audit\)/);
+  process.env.RENDER_SERVICE_ID = 'srv-d7m5bcjbc2fs73826v20';
+  assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'the existing public static site must build');
+  process.env.RENDER_SERVICE_NAME = 'another-node-service';
+  assert.throws(() => sourceIdentity(true), /origin_service_mismatch/, 'the static-site ID alone must not exempt another service');
+  delete process.env.RENDER_SERVICE_ID;
   process.env.RENDER_SERVICE_NAME = 'brightai-r51-audit';
   assert.deepEqual(sourceIdentity(true), { commit, clean: true });
   delete process.env.RENDER_SERVICE_NAME;
