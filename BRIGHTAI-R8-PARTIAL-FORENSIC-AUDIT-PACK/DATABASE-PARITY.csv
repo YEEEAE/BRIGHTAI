@@ -1,0 +1,5 @@
+environment,version,tables,policies,force_rls,runtime_role,receipt_count,head,evidence
+LOCAL_FIXTURE,18.6 (Homebrew),66,125,15,True,fixture no receipts,source 0057,EV-024
+local_production_label,180007,31,2,0,False,no receipt table,,EV-029
+local_staging_label,180007,43,93,2,True,32,0036_aigas_runtime_workspace_bootstrap.sql,EV-029
+staging_file_label,180007,43,93,2,True,32,0036_aigas_runtime_workspace_bootstrap.sql,EV-029

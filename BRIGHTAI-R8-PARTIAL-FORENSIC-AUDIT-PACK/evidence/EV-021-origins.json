@@ -1,0 +1,164 @@
+[
+  {
+    "host": "brightai.live",
+    "path": "/",
+    "headers": [
+      "HTTP/2 200 ",
+      "content-type: text/html; charset=utf-8",
+      "cf-cache-status: DYNAMIC",
+      "server: cloudflare"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "brightai.live",
+    "path": "/healthz/",
+    "headers": [
+      "HTTP/2 404 ",
+      "content-type: text/html; charset=utf-8",
+      "cf-cache-status: DYNAMIC",
+      "server: cloudflare"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "brightai.live",
+    "path": "/readyz/",
+    "headers": [
+      "HTTP/2 404 ",
+      "content-type: text/html; charset=utf-8",
+      "cf-cache-status: DYNAMIC",
+      "server: cloudflare"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "brightai.live",
+    "path": "/app/",
+    "headers": [
+      "HTTP/2 404 ",
+      "content-type: text/html; charset=utf-8",
+      "cf-cache-status: DYNAMIC",
+      "server: cloudflare"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "brightai-r51-audit.onrender.com",
+    "path": "/",
+    "headers": [],
+    "transport": 28
+  },
+  {
+    "host": "brightai-r51-audit.onrender.com",
+    "path": "/healthz/",
+    "headers": [],
+    "transport": 28
+  },
+  {
+    "host": "brightai-r51-audit.onrender.com",
+    "path": "/readyz/",
+    "headers": [],
+    "transport": 28
+  },
+  {
+    "host": "brightai-r51-audit.onrender.com",
+    "path": "/app/",
+    "headers": [
+      "HTTP/2 503 ",
+      "content-type: text/html; charset=utf-8",
+      "cf-cache-status: DYNAMIC",
+      "server: cloudflare",
+      "x-robots-tag: noindex, nofollow"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_1",
+    "path": "/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_1",
+    "path": "/healthz/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_1",
+    "path": "/readyz/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_1",
+    "path": "/app/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_2",
+    "path": "/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_2",
+    "path": "/healthz/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_2",
+    "path": "/readyz/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  },
+  {
+    "host": "recorded_protected_candidate_2",
+    "path": "/app/",
+    "headers": [
+      "HTTP/2 302 ",
+      "content-type: text/plain",
+      "server: Vercel",
+      "x-robots-tag: noindex"
+    ],
+    "transport": 0
+  }
+]

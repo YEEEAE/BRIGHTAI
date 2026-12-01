@@ -1,0 +1,41 @@
+[
+  {
+    "page": "/",
+    "rows": [
+      {
+        "keys": [
+          "bright ai"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 54.5
+      },
+      {
+        "keys": [
+          "brightai"
+        ],
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 25.666666666666668
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "page": "/products/firewall/",
+    "rows": [],
+    "truncated": false
+  },
+  {
+    "page": "/products/risk-engine/",
+    "rows": [],
+    "truncated": false
+  },
+  {
+    "page": "/resources/",
+    "rows": [],
+    "truncated": false
+  }
+]

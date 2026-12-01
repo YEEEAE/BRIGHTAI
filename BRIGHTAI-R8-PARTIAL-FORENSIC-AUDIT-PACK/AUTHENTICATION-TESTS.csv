@@ -1,0 +1,2 @@
+name,file,status,scope,tests,pass,fail,skipped
+Auth browser retry,evidence/EV-018-auth-browser.log,PASS,إعادة منفردة بعد تعارض دور PostgreSQL,,,,

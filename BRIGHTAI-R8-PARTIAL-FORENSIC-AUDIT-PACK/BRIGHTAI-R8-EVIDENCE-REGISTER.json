@@ -1,0 +1,373 @@
+[
+  {
+    "id": "EV-001",
+    "path": "evidence/EV-001-source.json",
+    "sha256": "d9de759facc05a7578f49a6050961142ede4aadcfdae846f87728dfa227b7bd0",
+    "bytes": 1025,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-002",
+    "path": "evidence/EV-002-skills.txt",
+    "sha256": "503fdd858ab44640782382e9e6c46eaff38e7b2c7bb1aa5c7d6be4c1b8cc5110",
+    "bytes": 16530,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-003",
+    "path": "evidence/EV-003-requirement-candidate.sha256",
+    "sha256": "f22ab739b94ee6318a6662cae0bc166151ec53debe5248713fb5f3b9d8efa4e9",
+    "bytes": 93,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-004",
+    "path": "evidence/EV-004-live-http.json",
+    "sha256": "9d19285db3de46019abec59efda8c0eecf8d530fdccdbd09de3540d1f818a90f",
+    "bytes": 10682,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-005",
+    "path": "evidence/EV-005-crawl-summary.json",
+    "sha256": "b0532e42c20bd75540ff2ef8c76fbd92df407c5e6916a24aa7b63f1e12579ae5",
+    "bytes": 358,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-006",
+    "path": "evidence/EV-006-live-recheck.txt",
+    "sha256": "4061ec1f562e4effc2c301a2febf7b274394452afa2ead095fd73441fad38e7b",
+    "bytes": 608,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-007",
+    "path": "evidence/EV-007-ci.json",
+    "sha256": "c09e70f85b3440433b515961191457617fbb2f990e9828b4c5e2cd88f4b33cfb",
+    "bytes": 820,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-008",
+    "path": "evidence/EV-008-github-deployment-statuses.json",
+    "sha256": "be0d623627d4c63876f30112a82e8c75bb48e3ece57f8b7d6f01db5b2c0567e2",
+    "bytes": 2795,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-008",
+    "path": "evidence/EV-008-github-deployments.json",
+    "sha256": "1da8e94ac1a7522d308901d318f01f557b92af60e43aa60767a2a1d180066843",
+    "bytes": 1582,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-009",
+    "path": "evidence/EV-009-deps.log",
+    "sha256": "dd121def641442dce5922cf8b85b37c14c3640e8112ea9a197384acd2fbfcc2c",
+    "bytes": 1385,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-010",
+    "path": "evidence/EV-010-build.log",
+    "sha256": "e0fb43f1ce7068edd08374c2772ce2aa852046f1961baece9a59e507e871a039",
+    "bytes": 6610,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-011",
+    "path": "evidence/EV-011-focused-tests.log",
+    "sha256": "6b55465de5ad9a9c444d1f53be0787782cc39634f9fe7438f6dd5c1669bb39c9",
+    "bytes": 69128,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-012",
+    "path": "evidence/EV-012-ollama-adapter.log",
+    "sha256": "3cdb41b0ad3a752052bc9d61009b497ab963777e707bd89815fa4f6183e8f974",
+    "bytes": 1412,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-013",
+    "path": "evidence/EV-013-ollama-model.txt",
+    "sha256": "97c3ec4af6716f3fcf5baba4a30828ff1b653908b854962fa6fb4fb839f1713b",
+    "bytes": 550,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-013",
+    "path": "evidence/EV-013-ollama-models.json",
+    "sha256": "d350b4de368265dd5e1c7171c5ffebfabf02219c9ce6b4abb5cbdb900d668f50",
+    "bytes": 27,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-014",
+    "path": "evidence/EV-014-governance-browser.log",
+    "sha256": "15d643bf8f16790444de23900204d99ea7f30023e8fefc8a2175ab6b821cf06d",
+    "bytes": 199,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-015",
+    "path": "evidence/EV-015-structural-summary.json",
+    "sha256": "0dff1bf56eba31886f0f2310fffdfda62dd922e35e8598140dbc8f9c671fcd92",
+    "bytes": 65569,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-016",
+    "path": "evidence/EV-016-db-tests.log",
+    "sha256": "13eabac52e338b1720a32ff13a450a17381bd9a2f2e72eea82216656089faa28",
+    "bytes": 977,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-017",
+    "path": "evidence/EV-017-trial.log",
+    "sha256": "617c8e60e39e81aa1b325fb33cee547d2df55ebc6ecad13bfcc9b1dd504d32c6",
+    "bytes": 207,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-018",
+    "path": "evidence/EV-018-auth-browser.log",
+    "sha256": "573de6dd7d34ac4a81d448e513124f4895d3f20806ac5ed933b097dddc662de7",
+    "bytes": 617,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-018",
+    "path": "evidence/EV-018-auth-first-attempt.log",
+    "sha256": "06fd152902ba6a3d977ae047d55e3dd0de75be221d4de7ea57ce85340f9320d7",
+    "bytes": 1604,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-019",
+    "path": "evidence/EV-019-search-console.json",
+    "sha256": "e0016749028ac62dcf411395507eab39a8cf60aade0189ebe3bcaeb7ce285510",
+    "bytes": 27898,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-020",
+    "path": "evidence/EV-020-ollama-direct.json",
+    "sha256": "2471d9ebd8037e1bbf8b762e8f0175060120dd5c3227f83d0b59b42dab1db996",
+    "bytes": 823,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-021",
+    "path": "evidence/EV-021-origins.json",
+    "sha256": "9b72bf13cda86f874ed7164fde99ed1c873bc7c29bf155890195f18692cd4562",
+    "bytes": 3406,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-022",
+    "path": "evidence/EV-022-ollama-adapter-recheck.log",
+    "sha256": "26db7662825643b8e7c69deaea88829c1e2246321a0bcf2c70d2e6949c0debc5",
+    "bytes": 589,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-023",
+    "path": "evidence/EV-023-seo-health-migrations.log",
+    "sha256": "9ea7438631d919e27a8229540c57b844d55ed833435233d6a9e3ca1908ecc68f",
+    "bytes": 7563,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-024",
+    "path": "evidence/EV-024-db-catalog.json",
+    "sha256": "a166ab7d80396ca9457eb08f1166077fde75938b890c0400ae659f03ec788661",
+    "bytes": 402,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-025",
+    "path": "evidence/EV-025-visual-overview.json",
+    "sha256": "001394da9d32f96e40da8cfed84bf5523cf1926f72ce6a16caf427ff8e268990",
+    "bytes": 3702,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-026",
+    "path": "evidence/EV-026-config-metadata.json",
+    "sha256": "e18aabab985ad2f7cb1accba3cc5fa140041cc130932d720312ad5bbc16c949e",
+    "bytes": 688,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-027",
+    "path": "evidence/EV-027-render-public.json",
+    "sha256": "b3edf36c21a3204e48affb9674cc096ae289bff7a55481de98cb30d4d44cff2a",
+    "bytes": 661,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-028",
+    "path": "evidence/EV-028-ga4-events.json",
+    "sha256": "7695924427fec58baead14d89b66e7723765bd94733c2cc7bde22da34f277f9e",
+    "bytes": 871,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-029",
+    "path": "evidence/EV-029-remote-catalog.json",
+    "sha256": "f96f4989b6e1e8344bd18e6575eaecd8feb428ae0d4b832a02742b9fa08c9a45",
+    "bytes": 29105,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-030",
+    "path": "evidence/EV-030-dynamic-routes.json",
+    "sha256": "15c72cdc4c9a2c8c7f7a655705cb85bd8b31ab076d7efe07e44b9972b14507ee",
+    "bytes": 1027,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-031",
+    "path": "evidence/EV-031-ollama-structured.json",
+    "sha256": "1cb25c6090b0262070438b72bebc61af0e3f706e47a1416f4a9e3869144a8566",
+    "bytes": 240,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-032",
+    "path": "evidence/EV-032-gsc-sitemap-inspections.json",
+    "sha256": "12cbd79a4f18405291c33b955a1c052d41e901ce2074063d591dc8df5ddbfaf8",
+    "bytes": 18237,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-033",
+    "path": "evidence/EV-033-broad-local-scope.json",
+    "sha256": "f6884590332dfc4cb1ab353ffcf24afcb3894178e4bb2159e11b02dffca54d39",
+    "bytes": 427,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-033",
+    "path": "evidence/EV-033-broad-local.log",
+    "sha256": "0b1cbc3360fe09c262f3dfdd9d7b68beb9d88df493efb164a5093f9a9af0694a",
+    "bytes": 157478,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-034",
+    "path": "evidence/EV-034-accessibility.log",
+    "sha256": "dc687ebc3a9916dc0e9f87fe1ee210127de06459ae9ed9512abb9d1217c81b3e",
+    "bytes": 118567,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-035",
+    "path": "evidence/EV-035-dependency-audit.json",
+    "sha256": "2a97aaa63e7aa11d365481dce5bf1a7cec219da8989c179e15f969856bca4a5f",
+    "bytes": 364,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-036",
+    "path": "evidence/EV-036-cloudflare.json",
+    "sha256": "434d3dacf3473e79b4b456405c5d9458e84a59ed024388284d550bf36737d874",
+    "bytes": 877,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-037",
+    "path": "evidence/EV-037-configured-origin.json",
+    "sha256": "ace5873c86e997b1bcc8e04eefa0d64d7aac03d3ec851d78b2d18076e20dc282",
+    "bytes": 1493,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-038",
+    "path": "evidence/EV-038-secret-scan.log",
+    "sha256": "899ce69dfb2f70365a0416de4088fa2d28160db71ff9a48fa03317ee26f011b7",
+    "bytes": 1637,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-039",
+    "path": "evidence/EV-039-groq-fixtures.log",
+    "sha256": "10aec5ecfcef3a07f745b1999506362248151ccec405b29217022e1f7a0338b4",
+    "bytes": 4044,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-040",
+    "path": "evidence/EV-040-browser-notes.json",
+    "sha256": "0967989e255504f55cbf02682f2d599122832f38fc0489101d17b1adc4f0ce82",
+    "bytes": 2555,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-041",
+    "path": "evidence/EV-041-source-links.txt",
+    "sha256": "14eb1abe020b370b659535dff53fca3ebb8334fc344a2ef90bf00bd3eb9412e1",
+    "bytes": 772,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-042",
+    "path": "evidence/EV-042-connectors.json",
+    "sha256": "ae217d03aada8311162a07cc69255ebcd04d3c05dd9b29048cf4e8f3bed39009",
+    "bytes": 1053,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-043",
+    "path": "evidence/EV-043-partial-scorecard.sha256",
+    "sha256": "3199d986ae70b1782a18cd291da76c18474f02d0bb8dca96621cf6585a340593",
+    "bytes": 93,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-044",
+    "path": "evidence/EV-044-build-provenance.log",
+    "sha256": "85bf6a30a4ff9acba040c4719551768f305dc3c76acceb84bf030b117a39b25f",
+    "bytes": 6607,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-044",
+    "path": "evidence/EV-044-health-recheck.log",
+    "sha256": "dedbf32d7d502d2d30ce51dffb3511894f87e2c3ba73302d046d4c7a1aae36b6",
+    "bytes": 868,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-045",
+    "path": "evidence/EV-045-ledger-restore.log",
+    "sha256": "32a88bc3c6f1066937c2d4353eb4e5ddf661cd11a73c006622b17cc2171a3780",
+    "bytes": 361,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-046",
+    "path": "evidence/EV-046-search-page-queries.json",
+    "sha256": "4f7349c83109df75e1acfca598c6bb0c6e8fb3fb7adacde3b30b6800ca1229a3",
+    "bytes": 645,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-047",
+    "path": "evidence/EV-047-report-browser-check.log",
+    "sha256": "10a0ef29e259014bb86a3aee03f7c0203b8ec7a2927ecfd274d584e07f9ad7dc",
+    "bytes": 91,
+    "stage": "INDEPENDENT_PARTIAL"
+  },
+  {
+    "id": "EV-048",
+    "path": "evidence/EV-048-final-source-and-live.json",
+    "sha256": "c703abbe3276f1f5ce2ff7476f638e8da66ea6c25e6b9da4d514674b65066bfc",
+    "bytes": 1856,
+    "stage": "INDEPENDENT_PARTIAL"
+  }
+]

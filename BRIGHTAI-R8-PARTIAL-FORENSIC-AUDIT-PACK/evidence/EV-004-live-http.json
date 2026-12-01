@@ -1,0 +1,372 @@
+{
+  "/": {
+    "status": 200,
+    "final_url": "https://brightai.live/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 690,
+    "error": null
+  },
+  "/products/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 518,
+    "error": null
+  },
+  "/products/firewall/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/firewall/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 570,
+    "error": null
+  },
+  "/products/risk-engine/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/risk-engine/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 553,
+    "error": null
+  },
+  "/products/human-gate/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/human-gate/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 541,
+    "error": null
+  },
+  "/products/ledger/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/ledger/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 623,
+    "error": null
+  },
+  "/products/secure-chat/": {
+    "status": 200,
+    "final_url": "https://brightai.live/products/secure-chat/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 870,
+    "error": null
+  },
+  "/kernel/": {
+    "status": 200,
+    "final_url": "https://brightai.live/kernel/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 776,
+    "error": null
+  },
+  "/demo/governance/": {
+    "status": 200,
+    "final_url": "https://brightai.live/demo/governance/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 514,
+    "error": null
+  },
+  "/demo/developer-workbench/": {
+    "status": 200,
+    "final_url": "https://brightai.live/demo/developer-workbench/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 1687,
+    "error": null
+  },
+  "/pricing/": {
+    "status": 200,
+    "final_url": "https://brightai.live/pricing/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 667,
+    "error": null
+  },
+  "/request-access/": {
+    "status": 200,
+    "final_url": "https://brightai.live/request-access/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 615,
+    "error": null
+  },
+  "/trust/": {
+    "status": 200,
+    "final_url": "https://brightai.live/trust/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 825,
+    "error": null
+  },
+  "/compliance/": {
+    "status": 200,
+    "final_url": "https://brightai.live/compliance/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 850,
+    "error": null
+  },
+  "/contact/": {
+    "status": 200,
+    "final_url": "https://brightai.live/contact/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 655,
+    "error": null
+  },
+  "/docs/": {
+    "status": 200,
+    "final_url": "https://brightai.live/docs/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 1004,
+    "error": null
+  },
+  "/knowledge/": {
+    "status": 404,
+    "final_url": "https://brightai.live/knowledge/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 515,
+    "error": null
+  },
+  "/resources/": {
+    "status": 200,
+    "final_url": "https://brightai.live/resources/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 559,
+    "error": null
+  },
+  "/status/": {
+    "status": 404,
+    "final_url": "https://brightai.live/status/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 611,
+    "error": null
+  },
+  "/healthz/": {
+    "status": 404,
+    "final_url": "https://brightai.live/healthz/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 497,
+    "error": null,
+    "json": null
+  },
+  "/readyz/": {
+    "status": 404,
+    "final_url": "https://brightai.live/readyz/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 530,
+    "error": null,
+    "json": null
+  },
+  "/app/": {
+    "status": 404,
+    "final_url": "https://brightai.live/app/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 523,
+    "error": null
+  },
+  "/app/trial/": {
+    "status": 404,
+    "final_url": "https://brightai.live/app/trial/",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 835,
+    "error": null
+  },
+  "/docs/openapi.json": {
+    "status": 200,
+    "final_url": "https://brightai.live/docs/openapi.json",
+    "headers": {
+      "content-type": "application/json",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 1195,
+    "error": null,
+    "json": {
+      "openapi": "3.1.0",
+      "paths": 71
+    }
+  },
+  "/sitemap.xml": {
+    "status": 404,
+    "final_url": "https://brightai.live/sitemap.xml",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 612,
+    "error": null
+  },
+  "/sitemap-index.xml": {
+    "status": 200,
+    "final_url": "https://brightai.live/sitemap-index.xml",
+    "headers": {
+      "content-type": "application/xml",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 605,
+    "error": null
+  },
+  "/sitemap-0.xml": {
+    "status": 200,
+    "final_url": "https://brightai.live/sitemap-0.xml",
+    "headers": {
+      "content-type": "application/xml",
+      "cf-cache-status": "DYNAMIC",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 628,
+    "error": null
+  },
+  "/robots.txt": {
+    "status": 200,
+    "final_url": "https://brightai.live/robots.txt",
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cf-cache-status": "MISS",
+      "cache-control": "public, max-age=14400, s-maxage=300",
+      "server": "cloudflare",
+      "x-content-type-options": "nosniff"
+    },
+    "ms_total": 500,
+    "error": null
+  }
+}

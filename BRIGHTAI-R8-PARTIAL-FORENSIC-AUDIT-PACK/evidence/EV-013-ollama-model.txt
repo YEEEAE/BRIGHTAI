@@ -1,0 +1,17 @@
+  Model
+    architecture        qwen3_5            
+    parameters          4.5B               
+    context length      262144             
+    embedding length    2560               
+    quantization        nvfp4              
+    requires            0.19.0             
+    renderer            qwen3.5            
+    parser              qwen3.5            
+    template source     renderer_parser    
+
+  Capabilities
+    completion     
+    vision         
+    thinking       
+        levels     false, true    
+        default    true           

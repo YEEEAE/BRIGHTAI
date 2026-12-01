@@ -1,0 +1,80 @@
+[
+  {
+    "tool": "Local terminal/Git/PostgreSQL",
+    "status": "Used",
+    "evidence": "EV-001|EV-009|EV-024|EV-029",
+    "limit": "لم تُطبّق ترحيلات أو كتابة عن بعد"
+  },
+  {
+    "tool": "GitHub MCP and gh",
+    "status": "Used",
+    "evidence": "EV-007|EV-008|EV-042",
+    "limit": "حالة التشغيل من API، تفاصيل أسباب CI بلا خطوات"
+  },
+  {
+    "tool": "Render MCP",
+    "status": "Dashboard blocked, public read verified",
+    "evidence": "EV-027|EV-037|EV-042",
+    "limit": "يتطلب اختيار مساحة العمل للوحة"
+  },
+  {
+    "tool": "Neon MCP",
+    "status": "Connected, different scope",
+    "evidence": "EV-026|EV-029|EV-042",
+    "limit": "الموصل يعرض مشروعًا مختلفًا عن ملفات التهيئة"
+  },
+  {
+    "tool": "Cloudflare MCP",
+    "status": "Used",
+    "evidence": "EV-036",
+    "limit": "DNS وWorker وTLS في وضع قراءة"
+  },
+  {
+    "tool": "OpenBot Browser and Chrome Playwright",
+    "status": "Used",
+    "evidence": "EV-014|EV-025|EV-034|EV-040",
+    "limit": "تفاعل عام اصطناعي واختبار تصوري"
+  },
+  {
+    "tool": "MagicPath MCP",
+    "status": "Used",
+    "evidence": "EV-025|EV-042",
+    "limit": "هوية المشروع والمكوّن، اعتماد المرجع لم يثبت"
+  },
+  {
+    "tool": "Ollama local",
+    "status": "Used",
+    "evidence": "EV-012|EV-020|EV-022|EV-031",
+    "limit": "Loopback ببيانات اصطناعية"
+  },
+  {
+    "tool": "HYPD Search Console",
+    "status": "Used",
+    "evidence": "EV-019|EV-032",
+    "limit": "خصائص ونطاق Sitemap محدد"
+  },
+  {
+    "tool": "Windsor GA4",
+    "status": "Used",
+    "evidence": "EV-028",
+    "limit": "استقبال أحداث مجمعة فقط"
+  },
+  {
+    "tool": "Babel AST",
+    "status": "Used",
+    "evidence": "EV-015|EV-041",
+    "limit": "فهرس بنيوي، 13 parse جزئي"
+  },
+  {
+    "tool": "Graphify",
+    "status": "Unavailable",
+    "evidence": "",
+    "limit": "لا رسم ولا أداة ضمن البيئة الحالية"
+  },
+  {
+    "tool": "Official web sources",
+    "status": "Used",
+    "evidence": "",
+    "limit": "مقارنة عروض منشورة ومراجع الأطر التنظيمية"
+  }
+]

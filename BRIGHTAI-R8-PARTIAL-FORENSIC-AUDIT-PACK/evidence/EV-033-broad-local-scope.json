@@ -1,0 +1,10 @@
+{
+  "discoveredFiles": 109,
+  "selectedFiles": 106,
+  "excluded": {
+    "security-t19-boundary.test.mjs": "فحص استغلال نشط خارج مسار التدقيق الدفاعي",
+    "security-t19-egress.test.mjs": "فحص استغلال نشط خارج مسار التدقيق الدفاعي",
+    "secure-chat-t16-live-synthetic.test.mjs": "فحص حي مستقل موثق في EV-012 وEV-022"
+  },
+  "exitCode": 1
+}

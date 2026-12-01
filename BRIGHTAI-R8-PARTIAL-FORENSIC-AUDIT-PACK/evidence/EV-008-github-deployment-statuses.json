@@ -1,0 +1,86 @@
+[
+  {
+    "sha": "033a68a940ea7624da6d570bfdc1a1bd2d04ede1",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-1s7fze6dw-zezo1job-hotmailcoms-projects.vercel.app",
+        "environment_host": "brightai-1s7fze6dw-zezo1job-hotmailcoms-projects.vercel.app",
+        "created_at": "2026-12-01T03:25:44Z"
+      }
+    ]
+  },
+  {
+    "sha": "033a68a940ea7624da6d570bfdc1a1bd2d04ede1",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-1qu3cgaqa-yazeedaiai0-hotmailcoms-projects.vercel.app",
+        "environment_host": "brightai-1qu3cgaqa-yazeedaiai0-hotmailcoms-projects.vercel.app",
+        "created_at": "2026-12-01T03:25:38Z"
+      }
+    ]
+  },
+  {
+    "sha": "0f5d885588ec63e8e1ade9879df349eab6911aa3",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-6tf4f8xoc-zezo1job-hotmailcoms-projects.vercel.app",
+        "environment_host": "brightai-6tf4f8xoc-zezo1job-hotmailcoms-projects.vercel.app",
+        "created_at": "2026-12-01T01:29:23Z"
+      }
+    ]
+  },
+  {
+    "sha": "8d3f4593bc5a625517bb5665adcf7ab36ecbb515",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-i2o103f52-aalnmsk-icloudcoms-projects.vercel.app",
+        "environment_host": "brightai-i2o103f52-aalnmsk-icloudcoms-projects.vercel.app",
+        "created_at": "2026-11-30T23:55:46Z"
+      }
+    ]
+  },
+  {
+    "sha": "917239707ab2f5ae7c3fc71d535f82855ee85dde",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-hk2s91261-aalnmsk-icloudcoms-projects.vercel.app",
+        "environment_host": "brightai-hk2s91261-aalnmsk-icloudcoms-projects.vercel.app",
+        "created_at": "2026-11-30T23:23:26Z"
+      }
+    ]
+  },
+  {
+    "sha": "917239707ab2f5ae7c3fc71d535f82855ee85dde",
+    "environment": "Production \u2013 brightai",
+    "creator": "vercel[bot]",
+    "states": [
+      {
+        "state": "success",
+        "creator": "vercel[bot]",
+        "target_host": "brightai-eoh90o3ok-yazeed1job-hotmailcoms-projects.vercel.app",
+        "environment_host": "brightai-eoh90o3ok-yazeed1job-hotmailcoms-projects.vercel.app",
+        "created_at": "2026-11-30T23:23:22Z"
+      }
+    ]
+  }
+]

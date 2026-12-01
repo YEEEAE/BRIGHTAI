@@ -1,0 +1,21 @@
+{
+  "localFixture": true,
+  "relations": 66,
+  "tables": 66,
+  "forceRLS": 15,
+  "sourceMigrations": 57,
+  "freshOrder": 53,
+  "catalog": {
+    "policies": 125,
+    "indexes": 147,
+    "constraints": 1086,
+    "trigger_events": 49,
+    "server_version": "18.6 (Homebrew)"
+  },
+  "role": {
+    "rolname": "aigas_runtime",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+  }
+}

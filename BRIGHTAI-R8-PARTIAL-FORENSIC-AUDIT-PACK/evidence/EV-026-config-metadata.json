@@ -1,0 +1,33 @@
+[
+  {
+    "filename": ".env",
+    "config": {
+      "DATABASE_URL": {
+        "configured": true,
+        "endpoint_matches_mcp": false
+      },
+      "DATABASE_URL_UNPOOLED": {
+        "configured": true,
+        "endpoint_matches_mcp": false
+      },
+      "AIGAS_STAGING_DATABASE_URL_UNPOOLED": {
+        "configured": true,
+        "endpoint_matches_mcp": false
+      },
+      "provider": {
+        "mode": "ollama",
+        "expected_model": true,
+        "base_expected_loopback": true
+      }
+    }
+  },
+  {
+    "filename": ".env.staging.local",
+    "config": {
+      "DATABASE_URL_UNPOOLED": {
+        "configured": true,
+        "endpoint_matches_mcp": false
+      }
+    }
+  }
+]

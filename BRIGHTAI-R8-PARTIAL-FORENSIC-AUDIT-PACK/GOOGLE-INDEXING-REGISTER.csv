@@ -1,0 +1,68 @@
+url,verdict,coverageState,googleCanonical,lastCrawlTime,pageFetchState
+https://brightai.live/,PASS,Submitted and indexed,https://brightai.live/,2026-11-26T01:46:16Z,SUCCESSFUL
+https://brightai.live/about/,PASS,Submitted and indexed,https://brightai.live/about/,2026-09-28T19:47:52Z,SUCCESSFUL
+https://brightai.live/authors/,PASS,Submitted and indexed,https://brightai.live/authors/,2026-11-26T08:08:24Z,SUCCESSFUL
+https://brightai.live/authors/brightai-team/,PASS,Submitted and indexed,https://brightai.live/authors/brightai-team/,2026-11-24T19:59:12Z,SUCCESSFUL
+https://brightai.live/authors/yazeed-alshareef/,PASS,Submitted and indexed,https://brightai.live/authors/yazeed-alshareef/,2026-11-27T09:39:37Z,SUCCESSFUL
+https://brightai.live/compliance/,PASS,Submitted and indexed,https://brightai.live/compliance/,2026-11-25T14:41:34Z,SUCCESSFUL
+https://brightai.live/contact/,PASS,Submitted and indexed,https://brightai.live/contact/,2026-11-25T05:15:48Z,SUCCESSFUL
+https://brightai.live/docs/,PASS,Submitted and indexed,https://brightai.live/docs/,2026-11-25T20:48:19Z,SUCCESSFUL
+https://brightai.live/docs/topics/ai-data-security/,NEUTRAL,Discovered - currently not indexed,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/docs/topics/ai-governance/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/docs/topics/ai-risk/,PASS,Submitted and indexed,https://brightai.live/docs/topics/ai-risk/,2026-11-28T16:19:59Z,SUCCESSFUL
+https://brightai.live/kernel/,NEUTRAL,Excluded by ‘noindex’ tag,https://brightai.live/kernel/,2026-11-13T15:45:21Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-audit-trail/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-audit-trail/,2026-11-24T20:26:01Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-bias-fairness/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-bias-fairness/,2026-11-28T18:18:27Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-contract-clauses/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-contract-clauses/,2026-11-27T11:54:58Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-cybersecurity-nca/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-cybersecurity-nca/,2026-11-29T16:09:35Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-data-residency-saudi/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-data-residency-saudi/,2026-11-29T18:52:05Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-employee-training/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-employee-training/,2026-11-28T05:04:36Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-governance-committee-raci/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-governance-committee-raci/,2026-11-28T01:44:49Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-governance-financial-sector/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-governance-financial-sector/,2026-11-25T17:23:22Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-governance-healthcare/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-governance-healthcare/,2026-11-27T13:40:14Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-governance-saudi/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/ai-hallucinations-controls/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-hallucinations-controls/,2026-11-28T05:18:32Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-impact-assessment/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-impact-assessment/,2026-11-25T17:24:13Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-inventory-register/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-inventory-register/,2026-11-30T07:37:46Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-risk-assessment/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-risk-assessment/,2026-11-25T00:23:52Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-use-policy-employees/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-use-policy-employees/,2026-11-24T19:07:58Z,SUCCESSFUL
+https://brightai.live/knowledge/ai-vendor-assessment/,PASS,Submitted and indexed,https://brightai.live/knowledge/ai-vendor-assessment/,2026-11-29T21:22:05Z,SUCCESSFUL
+https://brightai.live/knowledge/choose-ai-governance-platform/,PASS,Submitted and indexed,https://brightai.live/knowledge/choose-ai-governance-platform/,2026-11-27T05:07:14Z,SUCCESSFUL
+https://brightai.live/knowledge/data-breach-72-hours-ai/,PASS,Submitted and indexed,https://brightai.live/knowledge/data-breach-72-hours-ai/,2026-11-29T17:18:20Z,SUCCESSFUL
+https://brightai.live/knowledge/data-classification-for-ai/,PASS,Submitted and indexed,https://brightai.live/knowledge/data-classification-for-ai/,2026-11-29T13:39:36Z,SUCCESSFUL
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,PASS,Submitted and indexed,https://brightai.live/knowledge/data-governance-vs-ai-governance/,2026-11-29T17:55:50Z,SUCCESSFUL
+https://brightai.live/knowledge/deepfake-policy-organizations/,PASS,Submitted and indexed,https://brightai.live/knowledge/deepfake-policy-organizations/,2026-11-29T18:33:20Z,SUCCESSFUL
+https://brightai.live/knowledge/iso-42001-saudi/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/pdpl-and-ai/,PASS,Submitted and indexed,https://brightai.live/knowledge/pdpl-and-ai/,2026-11-25T21:35:48Z,SUCCESSFUL
+https://brightai.live/knowledge/prompt-injection/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/protect-company-data-chatgpt/,PASS,Submitted and indexed,https://brightai.live/knowledge/protect-company-data-chatgpt/,2026-11-24T19:56:54Z,SUCCESSFUL
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,NEUTRAL,URL is unknown to Google,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/saudi-ai-regulators-map/,PASS,Submitted and indexed,https://brightai.live/knowledge/saudi-ai-regulators-map/,2026-11-27T15:00:57Z,SUCCESSFUL
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,PASS,Submitted and indexed,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,2026-11-25T11:05:48Z,SUCCESSFUL
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,NEUTRAL,Discovered - currently not indexed,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,NEUTRAL,Discovered - currently not indexed,,,PAGE_FETCH_STATE_UNSPECIFIED
+https://brightai.live/knowledge/shadow-ai-detection/,PASS,Submitted and indexed,https://brightai.live/knowledge/shadow-ai-detection/,2026-11-24T16:42:38Z,SUCCESSFUL
+https://brightai.live/pillars/privacy/,PASS,Submitted and indexed,https://brightai.live/pillars/privacy/,2026-11-24T18:13:44Z,SUCCESSFUL
+https://brightai.live/pillars/safety/,PASS,Submitted and indexed,https://brightai.live/pillars/safety/,2026-11-25T18:14:47Z,SUCCESSFUL
+https://brightai.live/pillars/transparency/,PASS,Submitted and indexed,https://brightai.live/pillars/transparency/,2026-11-24T21:22:53Z,SUCCESSFUL
+https://brightai.live/pricing/,PASS,Submitted and indexed,https://brightai.live/pricing/,2026-11-27T01:13:11Z,SUCCESSFUL
+https://brightai.live/privacy/,PASS,Submitted and indexed,https://brightai.live/privacy/,2026-11-16T14:49:34Z,SUCCESSFUL
+https://brightai.live/products/,PASS,Submitted and indexed,https://brightai.live/products/,2026-11-24T19:11:25Z,SUCCESSFUL
+https://brightai.live/products/firewall/,PASS,Submitted and indexed,https://brightai.live/products/firewall/,2026-11-27T14:09:24Z,SUCCESSFUL
+https://brightai.live/products/human-gate/,PASS,Submitted and indexed,https://brightai.live/products/human-gate/,2026-11-28T00:33:53Z,SUCCESSFUL
+https://brightai.live/products/ledger/,PASS,Submitted and indexed,https://brightai.live/products/ledger/,2026-11-28T13:19:05Z,SUCCESSFUL
+https://brightai.live/products/risk-engine/,PASS,Submitted and indexed,https://brightai.live/products/risk-engine/,2026-11-27T12:56:27Z,SUCCESSFUL
+https://brightai.live/products/secure-chat/,PASS,Submitted and indexed,https://brightai.live/products/secure-chat/,2026-11-25T09:24:06Z,SUCCESSFUL
+https://brightai.live/resources/,PASS,Submitted and indexed,https://brightai.live/resources/,2026-11-29T05:00:48Z,SUCCESSFUL
+https://brightai.live/resources/ai-risk-register/,PASS,Submitted and indexed,https://brightai.live/resources/ai-risk-register/,2026-11-25T20:55:20Z,SUCCESSFUL
+https://brightai.live/resources/ai-use-policy/,PASS,Submitted and indexed,https://brightai.live/resources/ai-use-policy/,2026-11-24T18:45:47Z,SUCCESSFUL
+https://brightai.live/resources/responsibility-evidence-matrix/,PASS,Submitted and indexed,https://brightai.live/resources/responsibility-evidence-matrix/,2026-11-24T19:55:48Z,SUCCESSFUL
+https://brightai.live/services/,PASS,Submitted and indexed,https://brightai.live/services/,2026-11-26T05:41:15Z,SUCCESSFUL
+https://brightai.live/solutions/,PASS,Submitted and indexed,https://brightai.live/solutions/,2026-11-26T11:48:25Z,SUCCESSFUL
+https://brightai.live/solutions/enterprise/,PASS,Submitted and indexed,https://brightai.live/solutions/enterprise/,2026-11-30T04:10:16Z,SUCCESSFUL
+https://brightai.live/solutions/finance/,PASS,Submitted and indexed,https://brightai.live/solutions/finance/,2026-11-24T21:10:07Z,SUCCESSFUL
+https://brightai.live/solutions/government/,PASS,Submitted and indexed,https://brightai.live/solutions/government/,2026-11-28T12:54:52Z,SUCCESSFUL
+https://brightai.live/solutions/healthcare/,PASS,Submitted and indexed,https://brightai.live/solutions/healthcare/,2026-11-29T14:54:36Z,SUCCESSFUL
+https://brightai.live/terms/,PASS,Submitted and indexed,https://brightai.live/terms/,2026-11-25T21:07:00Z,SUCCESSFUL
+https://brightai.live/trust/,PASS,Submitted and indexed,https://brightai.live/trust/,2026-11-17T14:14:34Z,SUCCESSFUL

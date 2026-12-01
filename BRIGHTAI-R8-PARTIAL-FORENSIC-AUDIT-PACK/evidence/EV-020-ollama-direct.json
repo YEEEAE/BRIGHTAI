@@ -1,0 +1,38 @@
+[
+  {
+    "case": "arabic",
+    "model_requested": "qwen3.5:4b",
+    "route": "loopback-native/api/chat",
+    "think": false,
+    "http": 200,
+    "model_returned": "qwen3.5:4b",
+    "input_tokens": 23,
+    "output_tokens": 2,
+    "eval_ms": 171,
+    "tool_count": 0,
+    "verified": true,
+    "elapsed_ms": 21961
+  },
+  {
+    "case": "structured",
+    "model_requested": "qwen3.5:4b",
+    "route": "loopback-native/api/chat",
+    "think": false,
+    "error_class": "HTTPError",
+    "elapsed_ms": 88
+  },
+  {
+    "case": "tool",
+    "model_requested": "qwen3.5:4b",
+    "route": "loopback-native/api/chat",
+    "think": false,
+    "http": 200,
+    "model_returned": "qwen3.5:4b",
+    "input_tokens": 287,
+    "output_tokens": 26,
+    "eval_ms": 1460,
+    "tool_count": 1,
+    "verified": true,
+    "elapsed_ms": 2768
+  }
+]

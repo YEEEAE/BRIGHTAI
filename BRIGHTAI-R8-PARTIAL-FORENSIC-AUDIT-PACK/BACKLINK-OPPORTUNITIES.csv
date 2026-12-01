@@ -1,0 +1,4 @@
+candidate,official_reference,proposed_asset,basis,status
+OWASP Riyadh,https://github.com/OWASP/www-chapter-riyadh/blob/master/index.md,أدلة حوكمة تنفيذ الوكلاء وقياس رفض المسار على أمثلة اصطناعية,الصفحة تثبت اهتمام الفصل بأمن التطبيقات وسلسلة التوريد. تحقق من نافذة استقبال المساهمات لاحقًا.,PROSPECT_ONLY_NO_PLACEMENT_CONFIRMED
+OWASP Community Meetings,https://community.owasp.org/meetings/,عرض تعليمي بعد توفر حزمة اختبارات آمنة وقابلة للتكرار,تُنشر لقاءات تعليمية للفصول. قبول العرض أو الرابط غير مثبت.,PROSPECT_ONLY_NO_PLACEMENT_CONFIRMED
+OWASP AppSec Days MEA,https://appsecmea.org/,دراسة حالة تقنية عن فصل المحاكاة وإثبات الإيصال,مسار فعاليات إقليمي رسمي في الرياض. تحقق من نافذة الدعوة إلى الأوراق قبل أي تواصل.,PROSPECT_ONLY_NO_PLACEMENT_CONFIRMED

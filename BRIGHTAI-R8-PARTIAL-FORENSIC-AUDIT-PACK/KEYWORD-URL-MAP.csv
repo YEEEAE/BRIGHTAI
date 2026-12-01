@@ -1,0 +1,8 @@
+url,query,clicks,impressions,status,evidence
+/,bright ai,0,4,OBSERVED_GSC,EV-046
+/,brightai,0,3,OBSERVED_GSC,EV-046
+/,حوكمة الذكاء الاصطناعي في السعودية,,,PROPOSED_INTENT_NOT_VOLUME_VERIFIED,EV-005|EV-019|EV-046
+/products/firewall/,جدار حماية الذكاء الاصطناعي,,,PROPOSED_INTENT_NOT_VOLUME_VERIFIED,EV-005|EV-019|EV-046
+/products/risk-engine/,إدارة مخاطر الذكاء الاصطناعي,,,PROPOSED_INTENT_NOT_VOLUME_VERIFIED,EV-005|EV-019|EV-046
+/trust/,سيادة البيانات ومعالجة البيانات,,,PROPOSED_INTENT_NOT_VOLUME_VERIFIED,EV-005|EV-019|EV-046
+/resources/,PDPL وISO 42001 للذكاء الاصطناعي,,,PROPOSED_INTENT_NOT_VOLUME_VERIFIED,EV-005|EV-019|EV-046

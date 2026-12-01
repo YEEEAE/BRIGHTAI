@@ -1,0 +1,6 @@
+بحث مرجعي في src باستخدام rg مع فهرس Babel
+src/server/governance/gateway.mjs:309 — تعريف createGovernanceGateway. لا موضع استدعاء مباشر مرصود داخل src.
+src/server/governance/data-envelope.mjs:171 — تعريف assertProcessingAllowed. لا موضع استدعاء مباشر مرصود داخل src.
+src/server/kernel/service.mjs:125 — import() إلى administration.mjs.
+src/server/kernel/administration.mjs:6 — استيراد ثابت من service.mjs.
+الحدود: البحث البنيوي لا يستبعد اتصالًا عبر قيمة ديناميكية، أو تنفيذًا منشورًا خارج هذا المصدر. ضوابط المنتجات المستقلة تُراجع حسب عقودها.

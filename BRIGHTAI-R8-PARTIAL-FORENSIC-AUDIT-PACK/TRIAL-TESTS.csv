@@ -1,0 +1,2 @@
+name,file,status,scope,tests,pass,fail,skipped
+Trial HTTP,evidence/EV-017-trial.log,PASS,زمن اصطناعي، منطق حصص وانتهاء,,,,

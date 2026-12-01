@@ -1,0 +1,32 @@
+[
+  {
+    "conclusion": "failure",
+    "head_sha": "033a68a940ea7624da6d570bfdc1a1bd2d04ede1",
+    "html_url": "https://github.com/YEEEAE/BRIGHTAI/actions/runs/46568397713",
+    "name": "Accessibility and performance smoke",
+    "status": "completed",
+    "jobs": [
+      {
+        "conclusion": "failure",
+        "name": "accessibility-performance",
+        "status": "completed",
+        "steps": []
+      }
+    ]
+  },
+  {
+    "conclusion": "failure",
+    "head_sha": "033a68a940ea7624da6d570bfdc1a1bd2d04ede1",
+    "html_url": "https://github.com/YEEEAE/BRIGHTAI/actions/runs/46568397828",
+    "name": "security-t19",
+    "status": "completed",
+    "jobs": [
+      {
+        "conclusion": "failure",
+        "name": "negative-and-supply-chain",
+        "status": "completed",
+        "steps": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+name,file,status,scope,tests,pass,fail,skipped
+build,evidence/EV-010-build.log,PASS,Astro SSR عبر Node 22.23.5,,,,
+Node focused,evidence/EV-011-focused-tests.log,PASS,العقود وحراس المنتجات وعينات الوكلاء,344,344,0,0
+Node broad,evidence/EV-033-broad-local.log,FAIL,الحزمة المحددة خارج المشروع دون كافة تبعيات التشغيل,757,732,4,21
+PostgreSQL ledger + secure chat,evidence/EV-016-db-tests.log,PASS,كتالوج اختبار محلي مخصص,2,2,0,0
+Ledger restore,evidence/EV-045-ledger-restore.log,PASS,نسخة PostgreSQL محلية واستعادة وتحقق خارج الخط,1,1,0,0
+Health HTTP retry,evidence/EV-044-health-recheck.log,PASS,4 اختبارات مع سياق Git وPostgreSQL اصطناعي,4,4,0,0
+Governance browser,evidence/EV-014-governance-browser.log,PASS,مختبر محلي مع Chrome,,,,
+Trial HTTP,evidence/EV-017-trial.log,PASS,زمن اصطناعي، منطق حصص وانتهاء,,,,
+Auth browser retry,evidence/EV-018-auth-browser.log,PASS,إعادة منفردة بعد تعارض دور PostgreSQL,,,,
+Ollama adapter initial,evidence/EV-012-ollama-adapter.log,FAIL,انتهاء مهلة 60 ثانية,1,0,1,0
+Ollama adapter retry,evidence/EV-022-ollama-adapter-recheck.log,PASS,إعادة بعد تشغيل النموذج,1,1,0,0
+SEO + health + migrations,evidence/EV-023-seo-health-migrations.log,FAIL,صفر دليل SHA من نسخة غير متصلة بـGit؛ لا يعمم على المنتج,29,27,1,1
+Accessibility smoke,evidence/EV-034-accessibility.log,FAIL,target-size في التسجيل على Chrome/axe,,,,
+Tracked secrets scan,evidence/EV-038-secret-scan.log,FAIL,مؤشر واحد داخل اختبار دون تحديد صلاحية الاعتماد,3,2,1,0
+Groq isolated fixtures recheck,evidence/EV-039-groq-fixtures.log,PASS,ترميم الفيكستشر وتشغيل isolated fetch، دون نداء خارجي,19,19,0,0
