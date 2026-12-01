@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { errorSchema, firewallErrorEvidence, idempotencyKeySchema, queryMatches } from './schemas.mjs';
 import { queryShape, resolveRoute } from './routes.mjs';
+import { protectText } from '../secure-chat/policy.mjs';
 
 const keyedCreates = new Set(['/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel', '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist']);
 
@@ -17,6 +18,21 @@ const statusErrors = {
   429: ['RATE_LIMITED', 'تجاوز الطلب الحد المسموح.'],
   503: ['SERVICE_UNAVAILABLE', 'الخدمة غير متاحة مؤقتًا.'],
 };
+
+const STACK_SHAPE = /(?:^|\n)\s*at\s+\S|[A-Za-z]*Error:\s*\S/;
+// A public message is user-facing text, never a server locator. Two or more path
+// segments, or a `file:line` suffix, are refused rather than redacted: there is
+// no safe partial form of an internal path.
+const INTERNAL_LOCATOR = /(?:^|[\s(:])\/(?:[\w.-]+\/)+[\w.-]*|\b[\w.-]+\.(?:mjs|js|ts|tsx|sql|json|ya?ml):\d+/i;
+
+// An application-owned error body may still be produced from an untrusted cause.
+// Before it becomes public it loses stack frames, multi-line detail and any
+// baseline-protected secret; when nothing safe remains the contract text is used.
+function publicMessage(value) {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 500) return undefined;
+  if (/[\r\n]/.test(value) || STACK_SHAPE.test(value) || INTERNAL_LOCATOR.test(value)) return undefined;
+  try { return protectText(value).text; } catch { return undefined; }
+}
 
 export function apiError(status, requestId, input = {}) {
   const [code, message] = statusErrors[status] ?? ['REQUEST_FAILED', 'تعذر إكمال الطلب.'];
@@ -57,7 +73,7 @@ export async function apiBoundary(request, path, next) {
         const own = body?.contract?.error === 'aigas-error-v1';
         const evidence = own && resolved.route.path === '/app/api/firewall/guarded-executions'
           ? firewallErrorEvidence.safeParse(body) : null;
-        mapped = { firewallEvidence: evidence?.success ? evidence.data : undefined, code: body?.code ?? body?.errorType ?? (typeof body?.error === 'string' ? body.error : undefined), message: own ? body.message : undefined, dependencyStatus: body?.dependencyStatus };
+        mapped = { firewallEvidence: evidence?.success ? evidence.data : undefined, code: body?.code ?? body?.errorType ?? (typeof body?.error === 'string' ? body.error : undefined), message: own ? publicMessage(body.message) : undefined, dependencyStatus: body?.dependencyStatus };
       }
     }
   } catch {
@@ -68,6 +84,13 @@ export async function apiBoundary(request, path, next) {
   headers.set('X-Request-ID', requestId);
   for (const name of [...headers.keys()]) {
     if (name.startsWith('access-control-allow-')) headers.delete(name);
+  }
+  // A shared cache must never store an API payload that depends on a bearer
+  // token or a workspace selector. Routes that deliberately publish a cacheable
+  // document set their own directive and keep it.
+  if (!headers.has('Cache-Control')) {
+    headers.set('Cache-Control', 'no-store');
+    headers.set('CDN-Cache-Control', 'no-store');
   }
   if (response.status < 400) return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
 

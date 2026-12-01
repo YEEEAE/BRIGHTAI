@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { parseToolReply, validateToolMessages } from '../ai/tool-contract.mjs';
+import { assertEgress } from '../security/egress.mjs';
 
 // Provider identity and transport are server-owned. OLLAMA_API_KEY is never read:
 // a made-up bearer name is not authentication. Loopback is allowed for local
@@ -40,6 +41,10 @@ function endpointConfig() {
   } else if (url.protocol === 'http:' && !loopback) {
     throw invalidConfig();
   }
+  // The single egress allowlist is authoritative: a deployment that publishes
+  // AIGAS_EGRESS_ALLOW also bounds this private endpoint, and no request, tool or
+  // model value can extend it. A refusal is a provider-configuration error here.
+  try { assertEgress(url, 'ollama.chat', { allowLoopback: loopback }); } catch { throw invalidConfig(); }
   return { base: `${url.protocol}//${url.host}/v1`, transport: loopback ? 'loopback' : 'private' };
 }
 
@@ -128,7 +133,10 @@ const invalidReply = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تع�
 async function postChat(settings, payload, signal) {
   const timeout = AbortSignal.timeout(settings.timeoutMs);
   try {
-    const response = await fetch(settings.base + '/chat/completions', { method: 'POST', redirect: 'error',
+    // The allowlist decision runs on the final URL, after configuration, so a
+    // mutated setting cannot reach an unapproved host. Redirects stay errors.
+    const endpoint = assertEgress(settings.base + '/chat/completions', 'ollama.chat', { allowLoopback: settings.transport === 'loopback' });
+    const response = await fetch(endpoint.href, { method: 'POST', redirect: 'error',
       signal: AbortSignal.any([signal, timeout]), headers: { 'Content-Type': 'application/json' }, body: payload });
     if (!response.ok) {
       await response.body?.cancel();

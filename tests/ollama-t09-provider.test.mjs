@@ -116,6 +116,11 @@ test('provider unavailable fails closed and never falls back to Groq', async t =
 
 test('provider timeout is explicit, not a fallback', async t => {
   useEnv(t, { OLLAMA_TIMEOUT_MS: '1000' });
+  // AbortSignal.timeout is unref'd, so without a referenced timer the runner can
+  // observe an empty loop before the 1s timeout fires and cancel the test. The
+  // timer keeps the assertion observable; it does not change what is asserted.
+  const keepAlive = setTimeout(() => {}, 4000);
+  t.after(() => clearTimeout(keepAlive));
   t.mock.method(globalThis, 'fetch', (_url, options) => new Promise((_resolve, reject) => {
     options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
   }));
@@ -124,7 +129,11 @@ test('provider timeout is explicit, not a fallback', async t => {
 
 test('circuit breaker opens after repeated failures and closes after success', async t => {
   useEnv(t, { OLLAMA_CIRCUIT_FAILURES: '2', OLLAMA_CIRCUIT_COOLDOWN_MS: '1000' });
-  const upstream = t.mock.method(globalThis, 'fetch', () => { throw new Error('ECONNREFUSED'); });
+  const upstream = t.mock.method(globalThis, 'fetch', () => served('OK'));
+  // The breaker is process state shared by every test in this file. Start from a
+  // known-closed breaker so an earlier provider failure cannot pre-open it.
+  await complete(localModel, messages, signal);
+  upstream.mock.mockImplementation(() => { throw new Error('ECONNREFUSED'); });
   await assert.rejects(complete(localModel, messages, signal), { code: 'PROVIDER_UNAVAILABLE' });
   await assert.rejects(complete(localModel, messages, signal), { code: 'PROVIDER_UNAVAILABLE' });
   const calls = upstream.mock.callCount();
@@ -153,16 +162,18 @@ test('production stays closed without enrollment and private connectivity', asyn
   assert.equal(providerState(localModel), 'NOT_APPROVED');
 
   // Loopback is never a valid production endpoint, even with approvals.
-  useEnv(t, { AIGAS_SC_OLLAMA_ENROLLMENT: 'approved', AIGAS_SC_OLLAMA_CONNECTIVITY: 'approved-private' });
+  // NODE_ENV is restated because this file's helper re-applies its defaults on
+  // every call; without it the remaining blocks would silently run as `test`.
+  useEnv(t, { NODE_ENV: 'production', AIGAS_SC_OLLAMA_ENROLLMENT: 'approved', AIGAS_SC_OLLAMA_CONNECTIVITY: 'approved-private' });
   await assert.rejects(complete(localModel, messages, signal), { code: 'NO_APPROVED_MODEL' });
 
-  useEnv(t, { OLLAMA_BASE_URL: 'https://ollama.internal.example/v1' });
+  useEnv(t, { NODE_ENV: 'production', OLLAMA_BASE_URL: 'https://ollama.internal.example/v1' });
   const upstream = t.mock.method(globalThis, 'fetch', () => served('OK'));
   const result = await complete(localModel, messages, signal);
   assert.equal(result.receipt.transport, 'private');
   assert.equal(upstream.mock.calls[0].arguments[0], 'https://ollama.internal.example/v1/chat/completions');
 
-  useEnv(t, { AIGAS_SC_OLLAMA_CONNECTIVITY: undefined });
+  useEnv(t, { NODE_ENV: 'production', AIGAS_SC_OLLAMA_CONNECTIVITY: undefined });
   await assert.rejects(complete(localModel, messages, signal), { code: 'NO_APPROVED_MODEL' });
 });
 

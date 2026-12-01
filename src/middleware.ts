@@ -1,6 +1,6 @@
 import { apiBoundary } from './server/api/boundary.mjs';
 import { hasTrustedApiOrigin } from './server/api/origin.mjs';
-import { isApiSurface, normalizePath } from './server/api/routes.mjs';
+import { encodedPathRejection, isApiSurface, normalizePath } from './server/api/routes.mjs';
 import { applySecurityPolicy } from './server/observability/security-policy.mjs';
 import { defineMiddleware } from 'astro:middleware';
 import { publicRedirectForRequest } from './server/seo/redirects.mjs';
@@ -41,6 +41,22 @@ export const onRequest = defineMiddleware(async (context, next) => {
     ? undefined
     : context.request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
   const secureTransport = forwardedProto === 'https' || context.url.protocol === 'https:';
+
+  // An escape that decodes into a path separator or a parent segment is refused
+  // before any surface decision, so it can never skip the API boundary or the
+  // private-cache gate by looking like a different path to a later matcher.
+  const rejection = encodedPathRejection(path);
+  if (rejection) {
+    const apiShaped = /^\/(?:app|auth|api)(?:%2f|%5c|$)/i.test(path);
+    const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow',
+      'Content-Type': apiShaped ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8' };
+    const body = apiShaped
+      ? JSON.stringify({ code: 'INVALID_PATH', message: 'مسار الطلب غير صالح.', requestId: crypto.randomUUID() })
+      : 'Invalid request path.';
+    return harden(new Response(body, { status: 400, headers }), {
+      portal: isPortalPath(normalizedPath) || normalizedPath.startsWith('/auth/'), secureTransport,
+    });
+  }
 
   if (isApiSurface(normalizedPath)) {
     const portal = isPortalPath(normalizedPath) || normalizedPath.startsWith('/auth/');

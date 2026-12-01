@@ -140,3 +140,25 @@ export function normalizePath(pathname) {
   return `/${segments.join('/')}${trailing ? '/' : ''}`;
 }
 
+// `decodeURI` deliberately leaves reserved escapes such as `%2F` and `%5C` in
+// place, so `/app%2Fapi%2F…` does not look like an API surface here even though a
+// downstream matcher may treat the escape as a separator. Any escape that decodes
+// into a separator or a parent segment is refused outright rather than guessed at:
+// no route in this application needs an encoded `/`, `\`, NUL or `..`.
+export function encodedPathRejection(pathname) {
+  let current = pathname;
+  for (let round = 0; round < 3; round += 1) {
+    let next;
+    try { next = decodeURIComponent(current); } catch { return null; }
+    if (next === current) return null;
+    if (next.includes('\0') || next.includes('\\')) return 'ENCODED_SEPARATOR';
+    const before = current.split('/');
+    const after = next.split('/');
+    if (after.length !== before.length) return 'ENCODED_SEPARATOR';
+    if (after.some((segment, index) => segment === '..' && before[index] !== '..')) return 'ENCODED_TRAVERSAL';
+    current = next;
+  }
+  // Still changing after three rounds: an over-encoded path is never a real route.
+  return 'ENCODED_PATH';
+}
+

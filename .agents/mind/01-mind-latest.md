@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 PARTIAL T19 إغلاق أمني: egress allowlist واحدة في `src/server/security/egress.mjs` تُفرض قبل كل نداء مزوّد (Groq/Ollama) وترفض credentials/fragment/IP-literal/metadata مع `redirect:'error'`؛ `encodedPathRejection` يرفض 400 لأي مسار يُفكّ إلى فاصل أو `..` (المقيس: هذه المسارات 404 قبل المعالج)؛ رسالة خطأ «مملوكة» تُسقط عند stack/مسار داخلي وتُنقّح سرًّا؛ ردود API الناجحة `no-store` افتراضيًا مع إبقاء توجيه المسار الصريح؛ SBOM CycloneDX 417 مكوّنًا + `--check` لسياسة القفل. التحقق: 50/50 (T19+T09) exit 0، الحزمة 748/771 (1 فشل DB بيئي)، build 67 exit 0، diff-check 0. المفتوح: ruleset GitHub BLOCKED (إدارة)، advisories NOT RUN (بلا شبكة)، staging/live NOT VERIFIED. `Audit/t19-security-closure-2026-12-01/REPORT.md`.
 - 2026-12-01 PARTIAL T17 مختبر الحوكمة/Live وواجهات المنتجات: كونسول يقرأ `GET /app/api/agents/runs/[runId]` عبر جلسة مساحة العمل ويعرض agent/model/latency/tokens/decision/approval/outbox من الخادم، و`SKIPPED` صريح لا يُحوَّل إلى COMPLETED؛ إصلاح مستمع النماذج العام؛ ARIA tabs/roving tabindex لـWorkbench؛ تركيز ناتج المحاكاة. التحقق: T17 E2E PASS (12 حالة×5 عروض، 62 لقطة، axe=0)، governance E2E PASS، API 228/228، agent 75/75، build 67 exit 0، diff-check 0. لا route جديد (71/118/90). target/staging حي NOT VERIFIED، وطلب `googletagmanager.com/td` من localhost على صفحات المنتج عيب قائم غير معالَج.
 - 2026-12-01 PARTIAL T16 Secure Chat عقد إكمال: `validateCompletion`/`completionEvidence` يمنعان أي رد قبل فحص المخرجات ويضيفان mode/model/tokens/correlation بلا محتوى؛ `providerMode` يفصل SYNTHETIC_LOCAL عن LIVE_APPROVED؛ الوكيل يصدر executionReceipt؛ لا streaming. التحقق: Secure Chat 75/75 (1 SKIP حي)، API 223/223، build 67، Chrome PASS، إكمال loopback حقيقي qwen3.5:4b (24/7/31، correlation مثبت)؛ target/staging/provider حي NOT VERIFIED.
 - 2026-12-01 PARTIAL T15 Ledger موقّع/قابل للتحقق: keyring `EVENT`/`ANCHOR` بحالات ACTIVE/RETIRED/REVOKED ونوافذ صلاحية؛ توقيع حدث لكل إلحاق وتصدير موقع؛ `0057` يضيف `aigas_ld_anchors` append-only و`scripts/ledger-anchor.mjs` dry-run/`--apply`؛ الفاحص المستقل يقبل keyring ويتحقق من التثبيتات؛ الوكيل لا يوقّع. التحقق: ledger 28 PASS، PG18.6 ثلاثة اختبارات DB 1/1 (ledger/anchor/restore)، migration-order 8/8، API 200/200، build 67 exit 0، diff-check 0؛ لا routes جديدة؛ custody/مرساة خارجية/staging NOT VERIFIED.
@@ -50,6 +51,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — T19 إغلاق أمن التطبيق والوكلاء وسلسلة التوريد
+- **تم:** allowlist خروج واحدة تُفرض قبل نداء المزوّد؛ رفض مسارات مُرمّزة تُفكّ إلى فاصل/`..`؛ تنقية رسالة الخطأ المملوكة وبثّ no-store لردود API؛ SBOM حتمي + سياسة قفل + فحص أسرار ثابت؛ threat model و12 ضابطًا مع اختبارات سلبية.
+- **التحقق:** PASS محلي — T19+T09 50/50 exit 0، الحزمة 748/771 (الفشل الوحيد `secure-chat-db` لغياب قاعدة محلية)، build 67 exit 0، diff-check 0، SBOM 417 مكوّنًا `sha256:a2ff22e1…`؛ فحص السيرفر المبني: `%2F`/`%5C`/double-encoded → 404 بلا معالج، والمسارات الشرعية تعبر البوابة.
+- **الحالة:** PARTIAL — لا route/عملية جديدة (المقام 71/118/90)؛ GitHub ruleset وadvisories (شبكة) وstaging/live BLOCKED/NOT VERIFIED.
+- **ملفات:** `src/server/security/egress.mjs`, `src/server/api/{routes,boundary}.mjs`, `scripts/sbom.mjs`.
+- **مفتوح:** تفعيل required check إداريًا، تشغيل `npm audit` في CI، وإعادة القياس على target.
 ## [2026-12-01] — T17 كونسول تشغيل حي وواجهات المختبر
 - **تم:** `runtime.get` يعيد `steps_detail` و`provider_attempts` (model/usage/latency) بحقول مُدقّقة؛ `governance-live` يعرض الهوية/الاستهلاك/القرار/الموافقة/أدلة outbox مع SKIPPED صريح وحالات 400/403/404/429/5xx/عقد مكسور؛ إصلاح التقاط النماذج؛ ARIA tabs لـWorkbench؛ تركيز ناتج المنتج.
 - **التحقق:** PASS محلي — `governance-t17.e2e.mjs` (12×5، live fields/SKIPPED/errors، axe 0)، `governance-demo-browser.e2e.mjs`، API 228/228، agent 75/75، build 67 exit 0، `git diff --check` 0.

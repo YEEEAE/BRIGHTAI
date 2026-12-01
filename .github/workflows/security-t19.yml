@@ -1,0 +1,74 @@
+# T19 — security gates for the application, the agents and the supply chain.
+#
+# This workflow is committed as code; it does not enable itself. Requiring it on
+# `main` (branch protection / ruleset, "do not allow bypassing") is an
+# administrative action on the GitHub repository that the implementing agent is
+# not authorized to perform. Until an administrator enables it, treat the gate as
+# NOT ENFORCED and record that in the evidence.
+#
+# Guarantees:
+#   - only the pinned Node/npm from package.json engines is used;
+#   - tests run with the no-egress preload, so a test that reaches the network fails;
+#   - the SBOM is generated from the committed lockfile and its digest is printed;
+#   - the lockfile policy (https registry, sha512 integrity, no credentials) must pass.
+name: security-t19
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-t19-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  negative-and-supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Node 22.23.5
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+
+      - name: Install from lockfile only
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Lockfile policy
+        run: node scripts/sbom.mjs --check
+
+      - name: SBOM artifact
+        run: |
+          node scripts/sbom.mjs --out "Audit/t19-supply-chain/sbom.cdx.json"
+          node -e "const {createHash}=require('node:crypto');const {readFileSync}=require('node:fs');console.log('sbom.sha256='+createHash('sha256').update(readFileSync('Audit/t19-supply-chain/sbom.cdx.json')).digest('hex'))"
+
+      - name: Negative tests (session, JWT, auth bypass)
+        env:
+          NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
+        run: node --test tests/security-t19-auth.test.mjs
+
+      - name: Negative tests (CSRF, IDOR, SQL binding, XSS, caching)
+        env:
+          NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
+        run: node --test tests/security-t19-boundary.test.mjs
+
+      - name: Negative tests (egress, tool injection, output, quota)
+        env:
+          NODE_OPTIONS: --import=./tests/helpers/no-egress.mjs
+        run: node --test tests/security-t19-egress.test.mjs
+
+      - name: Supply chain tests
+        run: node --test tests/supply-chain-t19.test.mjs
+
+      - name: No secret-shaped strings in the change
+        run: node --test tests/security-t19-secrets.test.mjs

@@ -5,6 +5,7 @@ import { KernelError } from '../kernel/core.mjs';
 import { resolveProviderSecret } from '../kernel/env.mjs';
 import { APPROVED_MODELS, GROQ_CHAT_ENDPOINT } from '../secure-chat/models.mjs';
 import { prepareTools, validateToolMessages, parseToolReply } from './tool-contract.mjs';
+import { assertEgress } from '../security/egress.mjs';
 
 const failureMessages = {
   REQUEST_LIMIT_REACHED: 'تجاوز النص حد الإدخال للنموذج. اختصر النص قبل المحاولة.',
@@ -179,7 +180,11 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
         if (Date.parse(model.approval.expiresAt) <= now()) throw failure('NO_APPROVED_MODEL');
         let response;
         try {
-          response = await fetchImpl(`https://api.groq.com/openai/v1/${models ? 'models' : 'chat/completions'}`, {
+          // The only approved Groq destination. Asserting here means any future
+          // edit to this literal is refused by the shared allowlist, and an
+          // injected fetch implementation cannot be pointed elsewhere by config.
+          const endpoint = assertEgress(`https://api.groq.com/openai/v1/${models ? 'models' : 'chat/completions'}`, 'groq.chat');
+          response = await fetchImpl(endpoint.href, {
             method: models ? 'GET' : 'POST', redirect: 'error', signal: combined,
             headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
             ...(models ? {} : { body: JSON.stringify({ model: model.providerModel, messages, max_tokens: model.maxOutputTokens,
