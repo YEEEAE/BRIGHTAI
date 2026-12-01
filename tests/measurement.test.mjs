@@ -22,17 +22,45 @@ test('a repeated logical event is sent once, separate actions remain countable, 
  enabled=false;const killed=randomUUID();assert.equal(send('lab_started',valid,killed),false);assert.equal(calls.length,2);
  enabled=true;assert.equal(calls.length,2);
 });
-function harness(initial={enabled:true},status=200,pathname='/') {
+function harness(initial={enabled:true},status=200,pathname='/',control={state:null,status:404}) {
  const listeners=new Map(),docListeners=new Map(),scripts=[],calls=[],timers=[];
  let state=initial,code=status;
  const window={location:new URL(pathname,'https://brightai.live'),dataLayer:[['config','G-9LMB4PGTWJ']],addEventListener:(k,fn)=>listeners.set(k,fn),gtag:(...v)=>calls.push(v)};
  const document={baseURI:window.location.href,hidden:false,addEventListener:(k,fn,options)=>docListeners.set(options?.capture ? `${k}:capture` : k,fn),createElement:()=>({}),head:{append:s=>scripts.push(s)}};
  const urls=[];
- const context=vm.createContext({window,document,URL,crypto:{randomUUID},createPublicMeasurement,AbortSignal,fetch:async url=>{urls.push(url);return {ok:code===200,status:code,json:async()=>state};},setInterval:fn=>timers.push(fn)});
+ const context=vm.createContext({window,document,URL,crypto:{randomUUID},createPublicMeasurement,AbortSignal,fetch:async url=>{
+   urls.push(url);
+   const answer=String(url).includes('measurement-control')?control:{state,status:code};
+   return {ok:answer.status===200,status:answer.status,json:async()=>answer.state};
+ },setInterval:fn=>timers.push(fn)});
  vm.runInContext('(function(){'+runtime+'})()',context);
  const settle=async()=>{await new Promise(resolve=>setImmediate(resolve));};
  return {window,listeners,docListeners,scripts,calls,timers,urls,settle,run:()=>vm.runInContext('(function(){'+runtime+'})()',context),state:(v,c=200)=>{state=v;code=c;}};
 }
+const sendLab = h => {
+ const event={detail:{name:'lab_started',properties:valid,eventId:randomUUID()}};
+ h.listeners.get('brightai:measurement')(event);
+ return event.detail.accepted;
+};
+test('a 404 status API never turns an unmarked static control file into a state claim',async()=>{
+ const h=harness({},404,'/',{state:{enabled:true},status:200});await h.settle();
+ assert.ok(h.urls.includes('/measurement-control.json'));
+ assert.equal(h.window.__brightaiMeasurementStatus,undefined);
+ assert.equal(sendLab(h),false);
+});
+test('the marked static contract opts a static deployment in, and disagreement stays a pause',async()=>{
+ const on=harness({},404,'/',{state:{contract:'measurement-control-v1',enabled:true},status:200});await on.settle();
+ assert.equal(on.window.__brightaiMeasurementStatus?.status,'enabled');
+ assert.equal(sendLab(on),true);
+ const off=harness({},404,'/',{state:{contract:'measurement-control-v1',enabled:'true'},status:200});await off.settle();
+ assert.equal(off.window.__brightaiMeasurementStatus?.status,'paused');
+ assert.equal(sendLab(off),false);
+});
+test('a status document that contradicts itself is dropped instead of shown',async()=>{
+ const h=harness({status:'paused',enabled:true,property:'G-9LMB4PGTWJ',checkedAt:new Date().toISOString()});await h.settle();
+ assert.equal(h.window.__brightaiMeasurementStatus,undefined);
+ assert.equal(sendLab(h),false);
+});
 test('interaction controls cannot disable or reload the GA4 page-view transport',async()=>{
  const h=harness();await h.settle();h.run();await h.settle();
  assert.equal(h.timers.length,1);

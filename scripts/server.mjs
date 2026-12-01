@@ -11,6 +11,7 @@ import { publicSite } from '../src/server/seo/indexability.mjs';
 import { liveResponse } from '../src/server/kernel/liveness.mjs';
 import { probeResponse } from '../src/server/kernel/probe-response.mjs';
 import { readyResponse, failureReport } from '../src/server/kernel/health-endpoint.mjs';
+import { measurementStatusResponse } from '../src/server/observability/measurement-status.mjs';
 
 // One Node origin: a second Node service must not answer traffic for the same
 // domain. Inert off-platform (no RENDER_SERVICE_NAME) and opt-in on-platform
@@ -126,6 +127,20 @@ const listener = (request, response) => {
     return;
   }
   const apiPath = normalizePath(url.pathname);
+  // The status contract is an API document, not a page: answer the bare and the
+  // trailing-slash spelling from the same handler so `curl` receives JSON rather
+  // than the adapter's canonical 301. It stays inside apiBoundary so the request
+  // id, cache policy and error envelope are identical to every other API answer.
+  if (/^\/api\/measurement-status\/?$/.test(apiPath)) {
+    apiBoundary({ url: url.href, method: request.method }, apiPath, async () => measurementStatusResponse())
+      .then(async result => {
+        const body = await result.text();
+        response.writeHead(result.status, Object.fromEntries(result.headers));
+        response.end(body);
+      })
+      .catch(() => response.destroy());
+    return;
+  }
   if (isApiSurface(apiPath) && !resolveRoute(apiPath)) {
     apiBoundary({ url: url.href, method: request.method }, apiPath, () => {
       throw new Error('Unregistered API route');

@@ -52,7 +52,14 @@ export const responseSchemas = {
     idempotent: z.boolean().optional(),
   }),
   'GET /api/trial-availability': z.strictObject({ available: z.boolean() }),
-  'GET /api/measurement-status': z.strictObject({ enabled: z.boolean() }),
+  'GET /api/measurement-status': z.strictObject({
+    status: z.enum(['enabled', 'paused']),
+    enabled: z.boolean(),
+    property: z.literal('G-9LMB4PGTWJ'),
+    checkedAt: instant,
+  }).refine(value => value.enabled === (value.status === 'enabled'), {
+    message: 'status and enabled must agree',
+  }),
   'POST /api/observability': z.undefined(),
   'POST /api/security/csp-report': z.undefined(),
   'POST /api/public-demo/groq-sandbox': z.never(),

@@ -104,7 +104,7 @@ test('HEAD projects GET with no body and the same status and request id', async 
 });
 
 test('a path and its canonical trailing slash behave identically', async () => {
-  for (const [bare, slash] of [['/app/api/kernel/health', '/app/api/kernel/health/'], ['/healthz', '/healthz/']]) {
+  for (const [bare, slash] of [['/app/api/kernel/health', '/app/api/kernel/health/'], ['/healthz', '/healthz/'], ['/api/measurement-status', '/api/measurement-status/']]) {
     const [a, b] = await Promise.all([fetch(base + bare), fetch(base + slash)]);
     assert.equal(a.status, b.status, `${bare} vs ${slash}`);
     assert.equal(a.headers.get('content-type'), b.headers.get('content-type'), `${bare} vs ${slash} media type`);

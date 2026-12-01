@@ -19,7 +19,7 @@
 | `/healthz` و`/healthz/` | 200 JSON، `status=ok` و`version` و`commit` مطابق لـSHA. |
 | `/readyz` و`/readyz/` | `schema=1` وحقول الحالة والاعتماديات الثابتة دون أسرار. 200 مطلوب لاعتماد القص. |
 | `/request-access/` و`/status/` | 200 HTML و`Cache-Control: no-store`. |
-| `/api/measurement-status/` | GET 200 JSON بحقل `enabled` منطقي و`no-store`. افحص HEAD أيضًا. |
+| `/api/measurement-status/` | GET 200 JSON بالعقد `status`/`enabled`/`property`/`checkedAt` و`no-store`، وبلا شرطة مائلة 200 لا 301. افحص HEAD أيضًا. |
 | `/app/` | 503 صفحة عدم الإتاحة و`no-store`. |
 | `/404/` ومسار عشوائي جديد | 404 فعلي من الطلب الأول. |
 | `/docs/topics/ai-governance/index.html` | 301 و`Location: /docs/topics/ai-governance/`. اختبر ملفات التحويل الأخرى من `redirects.json` دون اتباع التحويل ثم تحقق من الوجهات. |

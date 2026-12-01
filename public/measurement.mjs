@@ -15,20 +15,43 @@ if (!window.__brightaiMeasurementInstalled) {
     const accepted = track(name, properties, eventId);
     if (e.detail) e.detail.accepted = accepted;
   });
+  // The status document is the only source the page shows. When it cannot be
+  // read the state is removed instead of being replaced by a guess.
+  const publish = state => state ? window.__brightaiMeasurementStatus = state : delete window.__brightaiMeasurementStatus;
+  async function readStatus() {
+    const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4000)};
+    const response = await fetch('/api/measurement-status/', options);
+    // Static hosting has no runtime env, so its control file is an explicit
+    // opt-in contract. A bare {"enabled":true} answer beside a 404 status API
+    // is not evidence of the server state and must never be shown as one.
+    if (response.status === 404) {
+      const control = await fetch('/measurement-control.json', options);
+      if (!control.ok) return null;
+      const documentState = await control.json().catch(() => null);
+      if (documentState?.contract !== 'measurement-control-v1') return null;
+      const on = documentState.enabled === true;
+      return {status: on ? 'enabled' : 'paused', enabled: on, property: null, checkedAt: null};
+    }
+    if (!response.ok) return null;
+    const state = await response.json().catch(() => null);
+    if (!state || typeof state.enabled !== 'boolean') return null;
+    // A document that names a state must agree with its boolean; a contradictory
+    // answer is refused instead of enabling interaction events on a guess.
+    if (state.status !== undefined && (state.status === 'enabled') !== state.enabled) return null;
+    return state;
+  }
   async function check() {
     if (checking || stopped) return;
     checking = true;
     try {
-      let response = await fetch('/api/measurement-status/', {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4000)});
-      // Static hosting has no runtime env. Its explicit public control remains on.
-      if (response.status === 404) response = await fetch('/measurement-control.json', {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4000)});
-      if (!response.ok) throw Error('STATUS_UNAVAILABLE');
-      const state = await response.json();
-      if (state?.enabled === false) { stop(); return; }
-      if (state?.enabled !== true) throw Error('STATUS_INVALID');
+      const state = await readStatus();
+      publish(state);
+      if (!state) { ready = false; return; }
+      if (state.enabled === false) { stop(); return; }
       ready = true;
     } catch {
-      // Pause interaction events until their control recovers.
+      // Pause interaction events and hide the state until the control recovers.
+      publish(null);
       ready = false;
     } finally { checking = false; }
   }

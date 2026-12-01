@@ -58,9 +58,16 @@
 
 
 - 2026-11-26 PARTIAL Analytics/SEO: GA4 مقصور على brightai.live/www بلا وسم مكرر وتجزئة CSP محدَّثة بلا توسيع؛ README يبدأ بـCurrent Architecture وأرشيف تاريخي واضح؛ build PASS و67 صفحة واختبارات 65/66 (فشل قديم في ga4-attribution:30)؛ Windsor/GSC/OpenSEO/Firecrawl/Linear غير متاحة هنا، وstream مخصص وموافقة أحداث MagicPath والنشر NOT VERIFIED؛ `Audit/analytics-seo-2026-11-26/REPORT.md`.
+- 2026-12-02 T-09 مصدرًا: عقد الحالة `{status, enabled, property, checkedAt}` من `src/server/observability/measurement-status.mjs`، ويرد 200 على `/api/measurement-status` وبها (داخل `apiBoundary`، لا 301)؛ القارئ يحذف الحالة ويبقي أحداث التفاعل متوقفة عند غياب العقد، ولا يقبل الملف الثابت إلا بعقد `measurement-control-v1`. الحي 404 لكل المسارات الديناميكية (منشأ ساكن، T-01) واختبار الحي FAIL 404 متوقع؛ `Audit/t09-measurement-status-2026-12-02/REPORT.md`.
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — T-09 عقد نقطة حالة القياس (مصدرًا)
+- **تم:** عقد `{status, enabled, property, checkedAt}` في وحدة واحدة؛ المسار بشرطة وبلا شرطة يرد 200 من `apiBoundary` بدل 301؛ القارئ لا يعرض حالة من ملف ثابت بلا عقد `measurement-control-v1` ويحذف الحالة عند غيابها.
+- **التحقق:** PASS محلي — build 0، focused 40 PASS/1 SKIP، API 210/210، curl محلي 200 بالعقد، و`git diff --check` 0؛ الحي FAIL 404 متوقع.
+- **الحالة:** PARTIAL — 200 على النطاق BLOCKED بـT-01 (منشأ ساكن + لا تفويض نشر)؛ لا commit/push.
+- **ملفات:** `src/server/observability/measurement-status.mjs`, `scripts/server.mjs`, `tests/measurement-status-contract.test.mjs`, `Audit/t09-measurement-status-2026-12-02/REPORT.md`.
+- **مفتوح:** نشر مصرح وربط `brightai.live` بخدمة Node، ثم `MEASUREMENT_STATUS_LIVE_URL=https://brightai.live/api/measurement-status npm run test:measurement`.
 ## [2026-12-02] — T-08 الستة على الحافة (مصدرًا)
 - **تم:** `hardenEdgeResponse` في Worker GA4 يضع CSP/HSTS/Referrer-Policy/XFO/Permissions-Policy/nosniff على كل HTML (404/5xx/HEAD/206)؛ السياسة مكرّرة حرفيًا عن Node ويحرسها اختبار تكافؤ؛ `test:security:smoke` يقبل origin ويسجّل الرؤوس ونتيجة تقرير CSP.
 - **التحقق:** PASS محلي — 76/76، smoke 84 مستندًا وصفر مخالفة (خطوط/صور/أنماط/سكربتات)، وبناء `brightai.live` الحي تحت CSP الحافة صفر مخالفة؛ الحي FAIL متوقع: `nosniff` فقط و`/api/security/csp-report/` ‏200.

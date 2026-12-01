@@ -56,12 +56,12 @@
 
 تسري حالات التحقق والصلاحية والأعطال المشتركة أعلاه على الجدول. عمود النتيجة يبيّن حالة النجاح، أو الحالة الوحيدة لمسار مغلق. يبين [اختبار العقود](../tests/api-contract.test.mjs) استجابة كل زوج طريقة ومسار في السياق المحلي المحدد، ويضبط [مخطط النجاح](../src/server/api/response-schemas.mjs) شكل المخرجات.
 
+`GET /api/measurement-status` يعيد `{ status, enabled, property, checkedAt }` فقط: الحالة (`enabled`/`paused`)، ومعرّف خاصية GA4 العام، ووقت الخادم UTC بصيغة ISO. المسار بلا شرطة مائلة يرد العقد نفسه بـ200 ولا يحوّل، ويُفحص العقد في [اختبار الحالة](../tests/measurement-status-contract.test.mjs).
+
 | الطريقة | المسار | النتيجة |
 |---|---|---|
 | `GET`, `HEAD` | `/api/enterprise-inquiry/` | 200 |
 | `POST` | `/api/enterprise-inquiry/` | 201 بعد إيصال القناة |
-| `GET`, `HEAD` | `/api/trial-availability/` | 200 |
-| `GET`, `HEAD` | `/api/measurement-status/` | 200 |
 | `GET`, `HEAD` | `/api/trial-availability/` | 200 |
 | `GET`, `HEAD` | `/api/measurement-status/` | 200 |
 | `POST` | `/api/observability/` | 204 |
