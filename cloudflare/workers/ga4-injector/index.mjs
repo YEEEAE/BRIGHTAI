@@ -116,6 +116,8 @@ function withoutConditionalValidators(request) {
 
 export async function handleRequest(request, originFetch = fetch) {
   let response = await originFetch(request);
+  // Never inject the production measurement tag into preview or test hosts.
+  if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
   // Secure Chat has no analytics scripts, including on encoded path aliases.
   const pathname = new URL(request.url).pathname;
   try {

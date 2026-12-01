@@ -117,3 +117,10 @@ test('preserves confidential Secure Chat HTML even on encoded aliases', async ()
     assert.equal(await handleRequest(new Request('https://brightai.live' + path), async () => original), original);
   }
 });
+
+test('does not inject the production tag on non-production hosts', async () => {
+  for (const host of ['localhost', 'staging.brightai.live', 'brightai.live.example']) {
+    const original = new Response('<html><head></head></html>', { headers: { 'content-type': 'text/html' } });
+    assert.equal(await handleRequest(new Request(`https://${host}/demo/governance/`), async () => original), original);
+  }
+});

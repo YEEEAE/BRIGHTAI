@@ -64,13 +64,26 @@ const steps = plan.map(key => {
 });
 
 if (dryRun) {
+  const ledgerPath = value('--ledger-json');
+  if (ledgerPath && mode !== 'resume') refuse('--ledger-json is only valid for resume dry runs');
+  let drySteps = steps;
+  if (ledgerPath) {
+    try {
+      const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
+      if (!Array.isArray(ledger)) throw new Error('ledger must be an array');
+      drySteps = resumeOrder(files, ledger);
+    } catch (error) { refuse(`invalid offline ledger: ${error.message}`); }
+  }
   console.log(JSON.stringify({
-    mode, dryRun: true, requiresLedgerRead: mode === 'resume', target: 'DATABASE_URL_UNPOOLED (not read in dry run)',
-    stepCount: steps.length,
-    steps: steps.map(s => ({ file: s.name, sha256: s.sha256, baseline: false })),
+    mode, dryRun: true, requiresLedgerRead: mode === 'resume' && !ledgerPath, target: 'DATABASE_URL_UNPOOLED (not read in dry run)',
+    ...(ledgerPath ? { ledgerSource: 'offline snapshot; target identity and freshness unverified' } : {}),
+    stepCount: drySteps.length,
+    steps: drySteps.map(s => ({ file: s.name, sha256: s.sha256, baseline: false })),
   }, null, 2));
   process.exit(0);
 }
+
+if (value('--ledger-json')) refuse('--ledger-json is only valid with --dry-run');
 
 const dsn = process.env.DATABASE_URL_UNPOOLED;
 if (!dsn) refuse('DATABASE_URL_UNPOOLED is not set in the environment');

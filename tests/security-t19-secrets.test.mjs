@@ -76,3 +76,11 @@ test('the scan itself cannot echo a matched value', () => {
   assert.equal(hit.id, 'github-token');
   assert.equal(JSON.stringify(findings).includes('ghp_'), false);
 });
+
+test('the private-key rule still detects synthetic PEM markers', () => {
+  const rule = RULES.find(candidate => candidate.id === 'private-key');
+  for (const algorithm of ['', 'RSA ', 'EC ', 'OPENSSH ']) {
+    const marker = ['-----BEGIN ', algorithm, 'PRIVATE KEY-----'].join('');
+    assert.equal(rule.pattern.test(marker), true, `private-key marker must be detected: ${algorithm || 'generic'}`);
+  }
+});

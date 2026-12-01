@@ -3,6 +3,9 @@ import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { DELTA_ORDER, UPGRADE_ONLY, freshOrder, resumeOrder, migrationBody } from '../scripts/migration-order.mjs';
 const dir = new URL('../migrations/', import.meta.url);
 const files = await Promise.all((await readdir(dir)).filter(f => f.endsWith('.sql')).sort().map(async name => {
@@ -24,6 +27,19 @@ test('resume refuses changed hashes, holes, unknown and empty ledgers', () => {
   const next = files.find(f=>f.key==='0030');
   const after = files.find(f=>f.key==='0031');
   for (const rows of [[],prefix.slice(1),[...prefix,{filename:'unknown',sha256:'x',status:'APPLIED'}],prefix.map((r,i)=>i? r:{...r,sha256:'changed'}),[...prefix,{filename:next.name,sha256:next.sha256,status:'FAILED'},{filename:after.name,sha256:after.sha256,status:'APPLIED'}]]) assert.throws(()=>resumeOrder(files,rows));
+});
+test('offline resume dry run plans only the verified receipt tail and refuses tampering', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'aigas-migration-plan-'));
+  const path = join(temp, 'receipts.json');
+  const args = ['scripts/apply-migrations.mjs', '--mode', 'resume', '--dry-run', '--ledger-json', path];
+  try {
+    await writeFile(path, JSON.stringify(prefix));
+    const result = JSON.parse(execFileSync(process.execPath, args, { encoding: 'utf8' }));
+    assert.equal(result.requiresLedgerRead, false);
+    assert.deepEqual(result.steps.map(step => step.file), resumeOrder(files, prefix).map(file => file.name));
+    await writeFile(path, JSON.stringify([{ ...prefix[0], sha256: 'tampered' }]));
+    assert.throws(() => execFileSync(process.execPath, args, { stdio: 'pipe' }));
+  } finally { await rm(temp, { recursive: true, force: true }); }
 });
 test('resume retries a staged FAILED receipt with its verified hash instead of skipping it', () => {
   const next = files.find(f=>f.key==='0030');
