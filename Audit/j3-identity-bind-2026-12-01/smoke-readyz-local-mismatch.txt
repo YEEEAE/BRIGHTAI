@@ -1,0 +1,17 @@
+$ GET /readyz/  (artifact commit ad8890ed8c47d68825f88c17805b252d285228c9, claimed cccccccccccccccccccccccccccccccccccccccc)
+{"code":"SERVICE_UNAVAILABLE","message":"الخدمة غير متاحة مؤقتًا.","dependencyStatus":"temporarily unavailable","requestId":"bcf6ab1b-fce0-4118-a5d3-fb48d5b52848"}
+http=503
+
+$ npm run smoke:healthz -- http://127.0.0.1:4410 --require-ready --expect-commit=ad8890ed8c47d68825f88c17805b252d285228c9
+healthz smoke: http://127.0.0.1:4410
+PASS  GET /healthz: 200
+PASS  HEAD /healthz: 200
+PASS  GET /healthz/: 200
+PASS  HEAD /healthz/: 200
+FAIL  GET /readyz: unexpected HTTP 503
+FAIL  HEAD /readyz: unexpected HTTP 503
+FAIL  GET /readyz/: unexpected HTTP 503
+FAIL  HEAD /readyz/: unexpected HTTP 503
+
+probe smoke: 4 FAILED
+exit=1

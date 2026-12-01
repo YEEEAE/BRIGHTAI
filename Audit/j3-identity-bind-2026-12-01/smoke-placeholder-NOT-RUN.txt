@@ -1,0 +1,2 @@
+smoke: --expect-commit must be a 40-character git SHA
+exit=2

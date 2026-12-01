@@ -22,8 +22,16 @@ const originIdentity = enforceCanonicalOrigin();
 if (requiresPinnedRelease()) {
   try {
     verifyReleaseArtifact();
-  } catch {
-    console.error('RELEASE_ARTIFACT_UNVERIFIED');
+  } catch (error) {
+    // The verifier's reason code carries only SHAs and check names, and it is
+    // what makes a failed start diagnosable: a bare constant leaves the operator
+    // unable to tell a wrong release claim from a stale artifact. Anything that
+    // is not that shape is dropped rather than echoed into logs.
+    const message = typeof error?.message === 'string' ? error.message : '';
+    const reason = /^RELEASE_ARTIFACT_UNVERIFIED:[a-z0-9_(),=.-]{1,200}$/i.test(message)
+      ? `:${message.slice('RELEASE_ARTIFACT_UNVERIFIED:'.length)}`
+      : '';
+    console.error(`RELEASE_ARTIFACT_UNVERIFIED${reason}`);
     process.exit(1);
   }
 }

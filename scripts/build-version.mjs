@@ -39,6 +39,32 @@ function matchesDeclaredRelease(commit) {
     && declared.every(value => commitFrom(value) === commit);
 }
 
+// An operator claim is not a hint: setting AIGAS_RELEASE_SHA says "this artifact
+// is that release". When it names a different commit than the one that was
+// checked out, the build cannot be shipped as that release, so the disagreement
+// is refused at build time instead of being discovered when the process refuses
+// to become ready. It applies off-platform too: a stale exported value must fail
+// the build, not silently produce an artifact with unresolvable provenance.
+// The value never reaches the reason code verbatim; only 40-hex claims and
+// short identifier-shaped strings do, so a pasted secret cannot land in a log.
+const CLAIM_VALUE = /^[a-z0-9._-]{1,64}$/;
+
+function claimValue(value) {
+  return CLAIM_VALUE.test(value) ? value : 'invalid';
+}
+
+export function releaseClaimReason(commit) {
+  const raw = process.env.AIGAS_RELEASE_SHA;
+  if (raw === undefined) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (!normalized) return 'release_sha_missing_value';
+  const claimed = commitFrom(normalized);
+  if (!claimed) return `release_sha_invalid(claimed=${claimValue(normalized)})`;
+  if (!commit) return `release_sha_unbound(claimed=${claimed})`;
+  if (claimed !== commit) return `release_sha_mismatch(built=${commit},claimed=${claimed})`;
+  return null;
+}
+
 function git(...args) {
   // The checkout is platform-owned but may be owned by a different user than the
   // build process. These are read-only queries, so trust the working tree instead
@@ -48,16 +74,23 @@ function git(...args) {
   }).trim();
 }
 
-// Returns { commit, clean } plus, in strict mode, refuses an artifact whose
-// provenance cannot be tied to one commit. The reason code names the failed
-// check so a deploy log is actionable; it carries only SHAs and paths, never
-// configuration values.
+// Returns { commit, clean } plus refuses an artifact whose provenance cannot be
+// tied to one commit: always when AIGAS_RELEASE_SHA names a different release,
+// and otherwise in strict mode. The reason code names the failed check so a
+// deploy log is actionable; it carries only SHAs and paths, never configuration
+// values.
 export function sourceIdentity(strict) {
   let commit = null;
   let clean = false;
   let reason = null;
+  let claimedRelease = null;
+  // Read before Git runs: a named release is binding even when the checkout
+  // cannot be inspected, because then the claim is the only identity available
+  // and it cannot be confirmed.
+  const namedRelease = process.env.AIGAS_RELEASE_SHA !== undefined;
   try {
     commit = commitFrom(git('rev-parse', 'HEAD'));
+    claimedRelease = releaseClaimReason(commit);
     if (process.env.RENDER === 'true') {
       // Render can mark these tracked, non-executable scripts executable.
       // Restore only their execute bits; status below still checks all bytes.
@@ -75,6 +108,7 @@ export function sourceIdentity(strict) {
     const status = git('status', '--porcelain', '--untracked-files=all');
     clean = status === '';
     if (!commit) reason = 'commit_unparsed';
+    else if (claimedRelease) reason = claimedRelease;
     else if (!clean) reason = `dirty_tree(${status.split('\n').slice(0, 5).join(',')})`;
     else if (claims().length === 0) reason = 'no_claim';
     else if (!matchesDeclaredRelease(commit)) {
@@ -94,7 +128,9 @@ export function sourceIdentity(strict) {
     // Local builds without Git still produce an artifact, with unknown provenance.
     reason ??= 'git_unavailable';
   }
-  if (strict && reason) throw new Error(`RELEASE_SOURCE_UNVERIFIED:${reason}`);
+  // A named release that disagrees with the built commit is fatal on every
+  // build, not only under the pinned-release gate.
+  if ((strict || namedRelease) && reason) throw new Error(`RELEASE_SOURCE_UNVERIFIED:${reason}`);
   return { commit, clean };
 }
 
@@ -149,6 +185,10 @@ function artifactDigest(directory) {
 export function verifyReleaseArtifact() {
   const directory = new URL('dist/', root);
   const manifest = JSON.parse(readFileSync(new URL(manifestPath, directory), 'utf8'));
+  // Name the operator claim disagreement before the generic verdict so a deploy
+  // log says which SHA was claimed instead of only that something was unverified.
+  const claim = commitFrom(manifest.commit) ? releaseClaimReason(commitFrom(manifest.commit)) : null;
+  if (claim) throw new Error(`RELEASE_ARTIFACT_UNVERIFIED:${claim}`);
   if (manifest.schema !== 1 || manifest.sourceClean !== true || !commitFrom(manifest.commit)
     || !matchesDeclaredRelease(manifest.commit) || process.env.AIGAS_VERSION_FILE
     || manifest.node !== process.version || manifest.packageLock !== lockfileDigest()

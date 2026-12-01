@@ -84,8 +84,8 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   verifyReleaseArtifact();
 
   process.env.AIGAS_RELEASE_SHA = 'b'.repeat(40);
-  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:claim_mismatch\(head=[a-f0-9]{40},claims=b{40},[a-f0-9]{40}\)/, 'conflicting operator claim must fail with both SHAs named');
-  assert.throws(() => verifyReleaseArtifact(), /RELEASE_ARTIFACT_UNVERIFIED/, 'conflicting claim must fail startup');
+  assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch\(built=[a-f0-9]{40},claimed=b{40}\)/, 'conflicting operator claim must fail with both SHAs named');
+  assert.throws(() => verifyReleaseArtifact(), /RELEASE_ARTIFACT_UNVERIFIED:release_sha_mismatch\(built=[a-f0-9]{40},claimed=b{40}\)/, 'conflicting claim must fail startup and name the claimed SHA');
 
   delete process.env.AIGAS_RELEASE_SHA;
   delete process.env.RENDER_GIT_COMMIT;
@@ -98,4 +98,55 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
 
   rmSync(join(dir, '.git'), { recursive: true, force: true });
   assert.throws(() => sourceIdentity(true), /RELEASE_SOURCE_UNVERIFIED:git_unavailable/, 'unreadable Git state must fail');
+});
+
+// The pinned-release flag is not what makes a named release binding. A stale
+// AIGAS_RELEASE_SHA left in a shell or a CI job must fail the ordinary build,
+// because an artifact cannot be shipped as a release it was not built from.
+test('a wrong AIGAS_RELEASE_SHA fails the build without a pinned-release flag', async t => {
+  for (const key of ENV_KEYS) delete process.env[key];
+  const { dir, moduleUrl, git, outDir } = fixture(t);
+  t.after(() => {
+    process.env = { ...SAVED_ENV };
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const { sourceIdentity, verifyReleaseArtifact, default: buildVersion } = await import(moduleUrl);
+  const commit = git('rev-parse', 'HEAD');
+
+  assert.equal(sourceIdentity(false).commit, commit, 'no claim stays an explicitly anonymous build');
+
+  process.env.RENDER_GIT_COMMIT = commit;
+  process.env.AIGAS_RELEASE_SHA = 'c'.repeat(40);
+  assert.throws(
+    () => sourceIdentity(false),
+    /RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch\(built=[a-f0-9]{40},claimed=c{40}\)/,
+    'the named release must match the built commit even when the platform claim agrees',
+  );
+
+  const { hooks } = buildVersion();
+  hooks['astro:config:done']({ config: { outDir } });
+  assert.throws(
+    () => hooks['astro:build:start'](),
+    /RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch/,
+    'the build must be refused before the artifact is written',
+  );
+
+  process.env.AIGAS_RELEASE_SHA = commit.slice(0, 12);
+  assert.throws(
+    () => sourceIdentity(false),
+    /RELEASE_SOURCE_UNVERIFIED:release_sha_invalid\(claimed=[a-f0-9]{12}\)/,
+    'an abbreviated claim is not an identity',
+  );
+
+  process.env.AIGAS_RELEASE_SHA = commit;
+  hooks['astro:build:start']();
+  hooks['astro:build:done']({ logger: { info() {} } });
+  verifyReleaseArtifact();
+
+  process.env.AIGAS_RELEASE_SHA = 'd'.repeat(40);
+  assert.throws(
+    () => verifyReleaseArtifact(),
+    /RELEASE_ARTIFACT_UNVERIFIED:release_sha_mismatch\(built=[a-f0-9]{40},claimed=d{40}\)/,
+    'a process started under another claim must refuse the artifact instead of serving it',
+  );
 });
