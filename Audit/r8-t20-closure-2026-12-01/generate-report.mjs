@@ -7,6 +7,7 @@ const data = JSON.parse(fs.readFileSync(path.join(dir, 'sections.json'), 'utf8')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pct = (n, d) => (d === 0 ? null : Math.round((n / d) * 1000) / 10);
+const formatted = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 
 let totPass = 0, totChecks = 0;
 for (const s of data.sections) {
@@ -39,6 +40,31 @@ const productWeighted = weightSum === 100 ? Math.round(weightedScore / 100 * 10)
 const productUnweighted = pct(itemsPassed, itemsTotal);
 const areasAtZero = progress.areas.filter(a => a.pass === 0).map(a => a.id);
 
+// ---------- برومبتات التنفيذ وإسقاط النسبة ----------
+const prompts = JSON.parse(fs.readFileSync(path.join(dir, 'execution-prompts.json'), 'utf8'));
+const keyOf = (a, i) => a.id + (i + 1);
+const startSet = new Set();
+progress.areas.forEach(a => a.items.forEach((it, i) => { if (it[1]) startSet.add(keyOf(a, i)); }));
+const scoreWith = (set) => {
+  let s = 0;
+  for (const a of progress.areas) {
+    const n = a.items.filter((it, i) => set.has(keyOf(a, i))).length;
+    s += a.weight * (n / a.items.length * 100);
+  }
+  return Math.round(s / 100 * 10) / 10;
+};
+const waveStages = [];
+const projSet = new Set(startSet);
+for (let w = 0; w <= 3; w++) {
+  const ps = prompts.prompts.filter(p => p.kind === 'task' && p.wave === w);
+  for (const p of ps) (p.items || []).forEach(k => projSet.add(k));
+  waveStages.push({ w, count: ps.length, percent: scoreWith(projSet), items: [...projSet].length });
+}
+for (const p of prompts.prompts.filter(p => p.kind === 'area')) (p.items || []).forEach(k => projSet.add(k));
+const finalProjected = scoreWith(projSet);
+const taskPrompts = prompts.prompts.filter(p => p.kind === 'task');
+const areaPrompts = prompts.prompts.filter(p => p.kind === 'area');
+
 // ---------- CSV ----------
 const csv = (rows) => rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`).join(',')).join('\n') + '\n';
 fs.writeFileSync(path.join(dir, 'SECTION-COVERAGE.csv'), csv([
@@ -66,6 +92,35 @@ fs.writeFileSync(path.join(dir, 'PRODUCT-DELIVERY-ITEMS.csv'), csv([
   ['area_id', 'area', 'item', 'done', 'evidence'],
   ...progress.areas.flatMap(a => a.items.map(i => [a.id, a.name, i[0], i[1] ? 'DONE' : 'NOT_DONE', i[2]]))
 ]));
+fs.writeFileSync(path.join(dir, 'EXECUTION-PROMPTS.csv'), csv([
+  ['id', 'kind', 'wave', 'priority', 'title', 'owner', 'estimate', 'depends_on', 'result', 'capabilities_closed', 'metric_delta'],
+  ...prompts.prompts.map(p => [p.id, p.kind, p.wave, p.priority || '', p.title, p.owner, p.estimate, p.deps || '', p.result || '', (p.items || []).join(' ') || '—', p.mdelta || ''])
+]));
+{
+  const mdLines = [];
+  mdLines.push('# BRIGHTAI R8 — برومبتات تنفيذ الإغلاق ورفع نسبة إنجاز المنتج', '');
+  mdLines.push(`الالتزام المفحوص: \`${data.commit}\` · التوليد: ${data.generated} · إنجاز المنتج الحالي: **${productWeighted}%** · الهدف: **${finalProjected}%**`);
+  mdLines.push('');
+  mdLines.push('كل برومبت مستقل: نفّذه كما هو، ولا تدمج اثنين في جلسة واحدة إلا إذا نص البرومبت على ذلك.');
+  mdLines.push('');
+  mdLines.push('| المرحلة | البرومبتات | إنجاز المنتج | القدرات |');
+  mdLines.push('|---|---:|---:|---:|');
+  mdLines.push(`| البداية | — | ${productWeighted}% | ${itemsPassed}/49 |`);
+  for (const s of waveStages) mdLines.push(`| الموجة ${s.w} | ${s.count} | ${s.percent}% | ${s.items}/49 |`);
+  mdLines.push(`| برومبتات المجالات | ${areaPrompts.length} | ${finalProjected}% | 49/49 |`);
+  mdLines.push('');
+  for (const p of prompts.prompts) {
+    mdLines.push(`## ${p.id} — ${p.title}`);
+    mdLines.push('');
+    mdLines.push(`> ${p.kind === 'task' ? 'مهمة' : 'مجال'} · الموجة ${p.wave} · ${p.priority || ''} · ${p.owner} · ${p.estimate} · يعتمد على: ${p.deps || '—'} · الأثر: ${p.mdelta || '—'}`);
+    mdLines.push('');
+    mdLines.push(p.prompt);
+    mdLines.push('');
+    mdLines.push('---');
+    mdLines.push('');
+  }
+  fs.writeFileSync(path.join(dir, 'BRIGHTAI-R8-EXECUTION-PROMPTS.md'), mdLines.join('\n'));
+}
 const summary = {
   generated: data.generated, commit: data.commit,
   sections: data.sections.length, sections_with_evidence: withEvidence,
@@ -110,8 +165,7 @@ const details = data.sections.map(s => `
   </table>
 </section>`).join('');
 
-const areaRows = progress.areas.map(a => `
-<tr>
+const areaRows = progress.areas.map(a => `<tr>
   <td class="num">${a.id}</td>
   <td><strong>${esc(a.name)}</strong></td>
   <td class="num">${a.weight}%</td>
@@ -128,6 +182,16 @@ const areaDetails = progress.areas.map(a => `
     <tbody>${a.items.map(i => `<tr><td>${esc(i[0])}</td><td class="${i[1] ? 'okc' : 'noc'}">${i[1] ? 'منجزة' : 'غير منجزة'}</td><td class="ev">${esc(i[2])}</td></tr>`).join('')}</tbody>
   </table>
 </div>`).join('');
+
+const promptCards = (list) => list.map(p => `
+<details>
+<summary><span class="badge">${esc(p.id)}</span> ${esc(p.title)}<span class="en">${p.kind === 'task' ? 'مهمة' : 'مجال'} · ${p.priority || ''} · ${esc(p.owner)} · ${esc(p.estimate)}</span></summary>
+<p class="meta">الموجة ${p.wave} · النتيجة: ${esc(p.result || '—')} · يعتمد على: ${esc(p.deps || '—')} · الأثر: ${esc(p.mdelta || '—')}</p>
+<div class="prompt">${formatted(p.prompt)}</div>
+</details>`).join('');
+
+const waveRowHtml = waveStages.map(s => `
+<tr><td class="num">${s.w}</td><td>${s.w === 0 ? 'الموجة 0 — تفتح المنتج' : s.w === 1 ? 'الموجة 1 — تُصلح السطح العام' : s.w === 2 ? 'الموجة 2 — تُثبت الرحلة' : 'الموجة 3 — تقييم مستقل (لا يغيّر قدرة)'}</td><td class="num">${s.count}</td><td class="num strong"><bdi dir="ltr">${s.percent}%</bdi></td><td class="num">${s.items}/49</td></tr>`).join('');
 
 const findingRows = data.findings.map(f => `
 <tr><td class="num">${esc(f[0])}</td><td class="pri ${f[1].toLowerCase()}">${f[1]}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${stateAr[f[4]] || esc(f[4])}</td><td class="ev">${esc(f[5])}</td></tr>`).join('');
@@ -185,9 +249,15 @@ h3 .en{display:block;margin-top:2px}
 .callout.bad{border-inline-start-color:var(--bad)}
 .callout.good{border-inline-start-color:var(--ok)}
 formula{display:block;direction:ltr;text-align:left;font:13.5px/1.7 ui-monospace,monospace;background:#11161f;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+summary .en{font-size:12.5px;color:var(--muted);margin-inline-start:auto}
+.prompt{white-space:pre-wrap;background:#11161f;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0 2px;font-size:14px;line-height:1.8}
+.prompt code{white-space:nowrap}
+h4{font-size:15px;margin:18px 0 6px;color:#bcd7ff}
 footer{margin:40px 0 10px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
 a{color:var(--accent)}
-@media print{body{background:#fff;color:#111}main{max-width:none;padding:0}h2{page-break-after:avoid}table,.sec{background:#fff;border-color:#bbb;color:#111}th{background:#eee;color:#111}p,li,td,.kpi span,.ev,.deps{color:#222}.kpi{border-color:#bbb}details{display:block}@page{margin:14mm}}
+@media print{body{background:#fff;color:#111}main{max-width:none;padding:0}h2{page-break-after:avoid}table,.sec{background:#fff;border-color:#bbb;color:#111}th{background:#eee;color:#111}p,li,td,.kpi span,.ev,.deps{color:#222}.kpi{border-color:#bbb}details{display:block;border-color:#bbb}.prompt{background:#fff;border-color:#bbb;color:#111}summary{color:#111}@page{margin:14mm}}
 </style></head><body><main>
 
 <h1>تدقيق BRIGHTAI R8 — تقرير موحد</h1>
@@ -260,7 +330,30 @@ ${details}
 </table>
 </div>
 
-<h2>8. طريقة الحساب وحدودها</h2>
+<h2>8. برومبتات التنفيذ (${prompts.prompts.length})</h2>
+<p>كل برومبت مستقل قابل للصق في وكيل تنفيذ، ويعلن مسبقًا أي قدرات يغلقها وأثرها في النسبة. الترتيب إلزامي داخل الموجة: الموجة 0 لا تُقبل إلا كاملة، وغيرها لا يبدأ قبلها. ملفات نصية: <code>BRIGHTAI-R8-EXECUTION-PROMPTS.md</code> و<code>EXECUTION-PROMPTS.csv</code>.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>الموجة</th><th>الوصف</th><th>البرومبتات</th><th>إنجاز المنتج بعدها</th><th>القدرات</th></tr></thead>
+<tbody>${waveRowHtml}</tbody>
+</table>
+</div>
+<div class="callout"><strong>السقف النظري ${finalProjected}% مشروط بخمسة أمور خارج الشيفرة:</strong>
+<ul style="margin:.4em 0 .2em">
+<li>فك قفل فواتير حساب GitHub (وإلا لا دليل CI أخضر).</li>
+<li>مفتاح API أو تصدير سجلات Render (وإلا يبقى سبب فشل البناء غير مثبت).</li>
+<li>قرارك بفتح بوابة <code>/app</code> أو تعطيل دعواتها.</li>
+<li>وصول Search Console وخاصية GA4.</li>
+<li>مراجع أمني مستقل، ومستخدم قارئ شاشة للقدرة <code>H3</code>؛ لا ينفذهما وكيل.</li>
+</ul>
+<p class="meta">كل ما عدا ذلك قابل للتنفيذ داخل المستودع بالبرومبتات أدناه.</p></div>
+<h3>برومبتات المهام (${taskPrompts.length})</h3>
+${[0, 1, 2, 3].map(w => `<h4>الموجة ${w} — ${w === 0 ? 'فتح المنتج' : w === 1 ? 'إصلاح السطح العام' : w === 2 ? 'إثبات الرحلة' : 'تقييم مستقل'}</h4>${promptCards(taskPrompts.filter(p => p.wave === w))}`).join('')}
+<h3>برومبتات المجالات (${areaPrompts.length})</h3>
+<p>واحد لكل مجال من مجالات إنجاز المنتج، يرفعه من نسبته الحالية إلى <bdi dir="ltr">100%</bdi>. لا تنفّذه قبل أن تُغلق مهامه المُشار إليها.</p>
+${promptCards(areaPrompts)}
+
+<h2>9. طريقة الحساب وحدودها</h2>
 <formula>item_done = evidence_of_working_capability (unverified => not done)</formula>
 <formula>area_percent = done_items / area_items × 100</formula>
 <formula>product_progress = Σ(weight_i × area_percent_i) / 100 = ${productWeighted}%</formula>
@@ -272,7 +365,7 @@ ${details}
 <li><strong>النسب لا تُقارن بين أقسام</strong> بأوزان مختلفة: كل قسم بمقامه المعلن.</li>
 </ul>
 
-<h2>9. الأدلة التشغيلية لهذه الجلسة</h2>
+<h2>10. الأدلة التشغيلية لهذه الجلسة</h2>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>الدليل</th><th>النتيجة</th><th>الملف</th></tr></thead>
@@ -289,7 +382,7 @@ ${details}
 </table>
 </div>
 
-<h2>10. ما لم يُفحص وما يحتاجك</h2>
+<h2>11. ما لم يُفحص وما يحتاجك</h2>
 <ul>
 <li><strong>سجلات Render ومفتاح API:</strong> لتثبيت سبب فشل بناء <code>a91d4d0</code> وربط النطاق. هذا يحوّل F-19 من محجوب إلى مثبت.</li>
 <li><strong>تفعيل بوابة /app:</strong> قرار مالك؛ بلا تفعيلها تبقى التجربة المؤسسية غير قابلة للاختبار على النطاق.</li>
@@ -298,7 +391,7 @@ ${details}
 <li><strong>جلسة مؤسسة حقيقية:</strong> لاختبار العزل والموافقة البشرية والإيصال الموقّع على بيانات غير اصطناعية.</li>
 </ul>
 
-<h2>11. ما كُتب ولم يُغيّر</h2>
+<h2>12. ما كُتب ولم يُغيّر</h2>
 <p>لم أعدّل مصدر المنتج في هذه الجلسة إلا إصلاح العقد المثبت في <code>review.mjs</code> مع اختباراته، وهو مُودَع في التزام مستقل. هذا التقرير وسجلاته محفوظة في المستودع داخل <code>Audit/</code> و<code>Audit/r8-t20-closure-2026-12-01/</code>. قاعدة PostgreSQL كانت عنقودًا مؤقتًا في <code>/tmp</code> ثم أُوقف. لم تُكتب قاعدة إنتاج أو اختبار، ولم يُنشر شيء.</p>
 
 <footer>توليد: ${data.generated} · الالتزام المفحوص: <code>${data.commit}</code> · النسب محسوبة آليًا من <code>sections.json</code> · التقرير مستقل بلا موارد خارجية.</footer>
