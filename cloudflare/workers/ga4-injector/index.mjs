@@ -79,6 +79,73 @@ export const GA4_INLINE_SOURCE = String.raw`
 const GA4_CONFIG_RE = /gtag\s*\(\s*['"]config['"]\s*,\s*['"]G-9LMB4PGTWJ['"]/;
 const HTML_CONTENT_TYPE_RE = /^text\/html(?:\s*;|$)/i;
 
+// The edge is the public origin, so it must emit the same six headers the Node
+// service emits. Values are duplicated here to keep this Worker deployable as a
+// single file; `tests/security-headers-edge.test.mjs` fails on any drift.
+export const CSP_REPORT_PATH = '/api/security/csp-report/';
+const GA_SCRIPT = 'https://www.googletagmanager.com';
+const GA_COLLECTION = [
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://*.googletagmanager.com',
+];
+const GA_INIT = "'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE='";
+const EDGE_GA_INIT = "'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4='";
+const JS_CLASS = "'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='";
+const UNAVAILABLE_STYLE = "'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='";
+const PORTAL_PATH_RE = /^\/(?:app|auth)(?:\/|$)/;
+
+export function applyEdgeSecurityPolicy(headers, portal, { confidential = false, secureTransport = true } = {}) {
+  const script = confidential ? "'self'" : `'self' ${GA_SCRIPT} ${GA_INIT} ${EDGE_GA_INIT} ${JS_CLASS}`;
+  const connect = confidential ? "'self'" : `'self' ${GA_COLLECTION.join(' ')}`;
+  const images = confidential ? "'self'" : `'self' ${GA_SCRIPT} https://*.google-analytics.com`;
+  headers.set('Content-Security-Policy', [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    `script-src ${script}`,
+    "script-src-attr 'none'",
+    portal ? `style-src 'self' ${UNAVAILABLE_STYLE}` : "style-src 'self'",
+    // CSS custom properties on existing components still use style attributes.
+    confidential ? "style-src-attr 'none'" : "style-src-attr 'unsafe-inline'",
+    `img-src ${images}`,
+    "font-src 'self'",
+    `connect-src ${connect}`,
+    "frame-src 'none'",
+    `frame-ancestors ${portal ? "'none'" : "'self'"}`,
+    `report-uri ${CSP_REPORT_PATH}`,
+  ].join('; '));
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', portal ? 'DENY' : 'SAMEORIGIN');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  headers.set('Referrer-Policy', portal ? 'no-referrer' : 'strict-origin-when-cross-origin');
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('X-Permitted-Cross-Domain-Policies', 'none');
+  if (secureTransport) headers.set('Strict-Transport-Security', 'max-age=15552000');
+  return headers;
+}
+
+function isConfidentialPath(pathname) {
+  try {
+    return /^\/+app\/+secure-chat(?:\/|$)/.test(decodeURI(pathname));
+  } catch {
+    // An undecodable path cannot be proven public, so keep the strict policy.
+    return true;
+  }
+}
+
+// Every HTML response — including 404 and 5xx error documents — leaves the edge
+// with the full header set. Assets and API payloads are passed through untouched.
+// Headers are mutated in place so the origin body and its encoding stay intact.
+export function hardenEdgeResponse(response, pathname) {
+  if (!HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '')) return response;
+  const confidential = isConfidentialPath(pathname);
+  applyEdgeSecurityPolicy(response.headers, confidential || PORTAL_PATH_RE.test(pathname), { confidential });
+  return response;
+}
+
 export function injectGa4(html) {
   const hasConfig = GA4_CONFIG_RE.test(html);
   const hasLoader = html.includes(GA4_TAG_SRC);
@@ -114,7 +181,7 @@ function withoutConditionalValidators(request) {
   return new Request(request, { headers });
 }
 
-export async function handleRequest(request, originFetch = fetch) {
+async function handleOrigin(request, originFetch) {
   let response = await originFetch(request);
   // Never inject the production measurement tag into preview or test hosts.
   if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
@@ -143,6 +210,13 @@ export async function handleRequest(request, originFetch = fetch) {
     statusText: response.statusText,
     headers,
   });
+}
+
+export async function handleRequest(request, originFetch = fetch) {
+  const response = await handleOrigin(request, originFetch);
+  // Routes only cover the public zone; preview and test hosts stay untouched.
+  if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
+  return hardenEdgeResponse(response, new URL(request.url).pathname);
 }
 
 export default {

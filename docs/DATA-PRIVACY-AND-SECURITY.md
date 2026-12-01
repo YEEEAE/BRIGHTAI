@@ -49,7 +49,7 @@
 - استجابة البوابة المغلقة (`503`) تحمل نفس منع الكاش والفهرسة (`src/server/kernel/unavailable.mjs`).
 - كل استجابات API الخاصة تضيف `private, no-store` و`noindex` عبر `contractHeaders`.
 
-### 2.4 ترويسات الاستجابة — `SOURCE_PRESENT` بعد هذه المهمة
+### 2.4 ترويسات الاستجابة — `SOURCE_PRESENT`
 
 | الترويسة | القيمة |
 |---|---|
@@ -62,7 +62,11 @@
 | `Cross-Origin-Resource-Policy` و`Cross-Origin-Opener-Policy` | `same-origin` |
 | `X-Permitted-Cross-Domain-Policies` | `none` |
 
-**سياسة السكربتات والاتصالات مفروضة في نسخة Node المحلية.** تعتمد على ملفات Astro من الأصل نفسه وبصمات SHA-256 للسكربتات الثابتة. يعمل وسيط Neon Auth عبر `/auth/api/`. راجع [مصفوفة CSP والتحقق](../Audit/security-headers-2026-11-25/REPORT.md).
+الترويسات نفسها تُطبَّق في طبقتين: `src/middleware.ts` لخدمة Node، و`cloudflare/workers/ga4-injector/index.mjs` لكل استجابة HTML على النطاق العام (بما فيها 404 و5xx). الحافة تعيد استخدام نفس القيم حرفيًا، و`tests/security-headers-edge.test.mjs` يفشل عند أي انحراف بين الطبقتين. الأصول غير HTML تُمرَّر دون تغيير.
+
+**سياسة السكربتات والاتصالات مفروضة في نسخة Node المحلية وفي الحافة.** تعتمد على ملفات Astro من الأصل نفسه وبصمات SHA-256 للسكربتات الثابتة. يعمل وسيط Neon Auth عبر `/auth/api/`. راجع [مصفوفة CSP والتحقق](../Audit/security-headers-2026-11-25/REPORT.md) و[أدلة الحافة](../Audit/t08-edge-headers-2026-12-02/REPORT.md).
+
+**الحالة الحية (2026-12-02):** `brightai.live` ما زال يخدم بناءً ساكنًا ويرسل `nosniff` فقط؛ القيم أعلاه تصبح سارية بعد نشر إصدار الـWorker المصرح به (وربط Node لتقرير CSP).
 
 ### 2.5 بوابة `/app` لا تُتجاوز بمسار مُرمّز — `SOURCE_PRESENT` بعد هذه المهمة
 

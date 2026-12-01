@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-02 SOURCE الحافة: Worker `brightai-ga4-edge` يضع الستة (CSP/HSTS/RP/XFO/PP/nosniff) على كل استجابة HTML بما فيها 404/5xx، بسياسة مطابقة لـNode يفرضها اختبار تكافؤ؛ المنشور ما زال يرسل `nosniff` فقط وينتظر نشرًا مصرحًا، وتقرير CSP حيًا يحتاج ربط Node (T-01).
 - 2026-12-02 OWNER: `AIGAS_APP_ENABLED=true` في `render.yaml` لفتح `/app/trial/` و`/auth/sign-up/` بعقدهما؛ الرجوع `false` + إعادة نشر. حيًا ينتظر نشر SHA مصرح وربط `brightai.live` بخدمة Node.
 - 2026-12-02 DONE مصدريًا ضابط المزوّد: `requireProviderProcessing` يُفرض داخل Groq (`groq-gateway`) ونقل Ollama (`localCompletion`/`localStructured`) قبل بناء الحمولة والحجز، والافتراضي 403 `PROCESSING_ENVELOPE_NOT_APPROVED`؛ اختبار دفاعي 5/5 و57/57 مركز و87/87 وbuild 67؛ المزوّد يبقى مغلقًا وstaging/live NOT VERIFIED. `docs/DATA-PROCESSING-ENVELOPE.md`.
 - 2026-12-02 DONE مصدريًا T21 نقطة دخول واحدة: `gateway.authorize()` نقي fail-closed (403 `GATEWAY_POLICY_MISSING`)، و`agent-entry` يرفض 403 بعقد `aigas-governance-decision-v1` ويصدر إيصال EVENT موقّعًا فقط عند القبول، و`createGovernedRuntime` غلّف start/step/resume/retry/providerEvidence/providerAttempt وinstance هو المصدر الوحيد للمسارات؛ التحقق 27/27 + 88/88 + 43/43 وbuild 67؛ الحي معطّل (لا live/policy/key/store) وHTTP/staging NOT VERIFIED. `docs/GOVERNANCE-ENTRY.md`.
@@ -60,6 +61,12 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — T-08 الستة على الحافة (مصدرًا)
+- **تم:** `hardenEdgeResponse` في Worker GA4 يضع CSP/HSTS/Referrer-Policy/XFO/Permissions-Policy/nosniff على كل HTML (404/5xx/HEAD/206)؛ السياسة مكرّرة حرفيًا عن Node ويحرسها اختبار تكافؤ؛ `test:security:smoke` يقبل origin ويسجّل الرؤوس ونتيجة تقرير CSP.
+- **التحقق:** PASS محلي — 76/76، smoke 84 مستندًا وصفر مخالفة (خطوط/صور/أنماط/سكربتات)، وبناء `brightai.live` الحي تحت CSP الحافة صفر مخالفة؛ الحي FAIL متوقع: `nosniff` فقط و`/api/security/csp-report/` ‏200.
+- **الحالة:** PARTIAL — النشر وتقرير CSP الحي BLOCKED (بلا تفويض نشر؛ T-01).
+- **ملفات:** `cloudflare/workers/ga4-injector/index.mjs`, `tests/security-headers-edge.test.mjs`, `tests/security-headers-smoke.mjs`, `Audit/t08-edge-headers-2026-12-02/REPORT.md`.
+- **مفتوح:** نشر الـWorker المصرح ثم smoke حي، وربط Node لقبول البلاغات.
 ## [2026-12-02] — T-06 فتح بوابة التجربة بعد تفويض المالك
 - **تم:** `AIGAS_APP_ENABLED=true` في `render.yaml` بعد تفويض المالك ليعيد `/app/trial/` 200 بدل 503؛ توسيع `tests/trial-http.e2e.mjs` بعقد الصفحتين العامتين (200/no-store/noindex/علامة العقد).
 - **التحقق:** PASS محلي — trial HTTP E2E كامل على PG18.6؛ SSR إنتاجي: `/app/trial/` و`/auth/sign-up/` 200؛ 12/12 هدف `/app|/auth` عبر HTTP بلا كسر؛ unit 6/6.

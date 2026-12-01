@@ -52,13 +52,51 @@ test('adds only the missing half if an origin has a config or loader but not bot
 test('leaves non-HTML, non-GET and non-2xx origin responses untouched', async () => {
   const cases = [
     [new Request('https://brightai.live/app.js'), new Response('js', { headers: { 'content-type': 'text/javascript' } })],
-    [new Request('https://brightai.live/page/', { method: 'HEAD' }), new Response(null, { headers: { 'content-type': 'text/html' } })],
-    [new Request('https://brightai.live/page/', { headers: { accept: 'text/html', range: 'bytes=0-20' } }), new Response('<html><head></head></html>', { status: 206, headers: { 'content-type': 'text/html', 'content-range': 'bytes 0-20/100' } })],
-    [new Request('https://brightai.live/missing/'), new Response('<html><head></head></html>', { status: 404, headers: { 'content-type': 'text/html' } })],
+    [new Request('https://brightai.live/app/api/state/'), new Response('{}', { headers: { 'content-type': 'application/json' } })],
   ];
   for (const [request, originResponse] of cases) {
     const response = await handleRequest(request, async () => originResponse);
     assert.equal(response, originResponse);
+  }
+});
+
+test('hardens error documents and HEAD/partial HTML without touching the body', async () => {
+  const cases = [
+    [new Request('https://brightai.live/missing/'), new Response('<html><head></head></html>', { status: 404, headers: { 'content-type': 'text/html' } })],
+    [new Request('https://brightai.live/boom/'), new Response('<html><body>error</body></html>', { status: 500, headers: { 'content-type': 'text/html' } })],
+    [new Request('https://brightai.live/page/', { method: 'HEAD' }), new Response(null, { headers: { 'content-type': 'text/html' } })],
+    [new Request('https://brightai.live/page/', { headers: { accept: 'text/html', range: 'bytes=0-20' } }), new Response('<html><head></head></html>', { status: 206, headers: { 'content-type': 'text/html', 'content-range': 'bytes 0-20/100' } })],
+  ];
+  for (const [request, originResponse] of cases) {
+    const response = await handleRequest(request, async () => originResponse);
+    assert.equal(response.status, originResponse.status, request.url);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(response.headers.get('content-security-policy') ?? '', /default-src 'self'/);
+    assert.equal(response.headers.get('strict-transport-security'), 'max-age=15552000');
+    if (originResponse.body === null || request.method === 'HEAD') {
+      assert.equal(response.body, null);
+    } else {
+      assert.match(await response.text(), /^<html>/);
+    }
+  }
+});
+
+test('applies the private portal policy to /app and strict confidentiality to Secure Chat', async () => {
+  for (const path of ['/app/', '/app/firewall/', '/auth/sign-up/']) {
+    const response = await handleRequest(new Request('https://brightai.live' + path), async () =>
+      new Response('<html><head></head></html>', { headers: { 'content-type': 'text/html' } }));
+    assert.equal(response.headers.get('x-frame-options'), 'DENY', path);
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer', path);
+    assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/, path);
+    assert.match(response.headers.get('content-security-policy'), /report-uri \/api\/security\/csp-report\//, path);
+  }
+  for (const path of ['/app/secure-chat/', '/%61pp/%73ecure-chat/']) {
+    const response = await handleRequest(new Request('https://brightai.live' + path), async () =>
+      new Response('<html><head></head></html>', { headers: { 'content-type': 'text/html' } }));
+    const csp = response.headers.get('content-security-policy');
+    assert.match(csp, /script-src 'self'/);
+    assert.doesNotMatch(csp, /googletagmanager|unsafe-inline/);
+    assert.equal(response.headers.get('strict-transport-security'), 'max-age=15552000');
   }
 });
 
@@ -109,12 +147,15 @@ test('does not invent analytics when an HTML response lacks an html/head inserti
   assert.equal(result.reason, 'no-html-document');
 });
 
-test('preserves confidential Secure Chat HTML even on encoded aliases', async () => {
+test('preserves confidential Secure Chat HTML body even on encoded aliases', async () => {
   for (const path of ['/app/secure-chat/', '/%61pp/%73ecure-chat/']) {
     const original = new Response('<html><head></head></html>', {
       headers: { 'content-type': 'text/html' },
     });
-    assert.equal(await handleRequest(new Request('https://brightai.live' + path), async () => original), original);
+    const response = await handleRequest(new Request('https://brightai.live' + path), async () => original);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), '<html><head></head></html>');
+    assert.doesNotMatch(response.headers.get('content-security-policy'), /googletagmanager/);
   }
 });
 
