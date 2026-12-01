@@ -1,0 +1,22 @@
+
+> brightai-monorepo@2.0.0 verify:origin
+> node ./scripts/verify-origin-contract.mjs https://brightai-r51-audit.onrender.com --expect-commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 --dns-target=brightai-r51-audit.onrender.com
+
+origin contract: https://brightai-r51-audit.onrender.com
+canonical Node origin: https://brightai-r51-audit.onrender.com (render.yaml)
+PASS  expected_commit: expect-commit must be a 40-character git SHA
+PASS  canonical_service: render.yaml must name exactly one Node web service
+PASS  origin.host: origin host brightai-r51-audit.onrender.com must equal brightai-r51-audit.onrender.com
+FAIL  healthz.get: GET /healthz/ 200 JSON with status=ok and commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 [COMMIT_MISMATCH]
+PASS  healthz.head: HEAD /healthz/ 200 JSON without redirect
+FAIL  readyz.get: GET /readyz/ 200 with schema=1, state=ready and commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 [COMMIT_MISMATCH]
+PASS  readyz.head: HEAD /readyz/ 200 JSON without redirect
+PASS  readyz.release_consistent: readiness must report release.consistent=true
+PASS  readyz.service_identity: readiness service.name must equal brightai-r51-audit
+PASS  app.get: GET /app/ must not answer 404 (expected any)
+PASS  app.head: HEAD /app/ must not answer 404 (expected any)
+PASS  dns.targets: at least one planned CNAME target is required before binding
+PASS  dns.target[0]: target 0 must be CNAME brightai-r51-audit.onrender.com, observed brightai-r51-audit.onrender.com
+
+ORIGIN_CONTRACT: BIND_BLOCKED COMMIT_MISMATCH
+exit=1

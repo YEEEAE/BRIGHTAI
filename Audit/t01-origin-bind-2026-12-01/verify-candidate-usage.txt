@@ -1,0 +1,6 @@
+
+> brightai-monorepo@2.0.0 verify:origin
+> node ./scripts/verify-origin-contract.mjs --url https://brightai-r51-audit.onrender.com
+
+verify-origin-contract: at least one --dns-target is required; a bind without the intended CNAME target is not verifiable
+exit=2

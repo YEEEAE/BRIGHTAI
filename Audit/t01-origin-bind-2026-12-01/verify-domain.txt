@@ -1,0 +1,22 @@
+
+> brightai-monorepo@2.0.0 verify:origin
+> node ./scripts/verify-origin-contract.mjs https://brightai.live --expect-commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 --dns-target=brightai-r51-audit.onrender.com
+
+origin contract: https://brightai.live
+canonical Node origin: https://brightai-r51-audit.onrender.com (render.yaml)
+PASS  expected_commit: expect-commit must be a 40-character git SHA
+PASS  canonical_service: render.yaml must name exactly one Node web service
+FAIL  origin.host: origin host brightai.live must equal brightai-r51-audit.onrender.com [ORIGIN_HOST_NOT_CANONICAL]
+FAIL  healthz.get: GET /healthz/ 200 JSON with status=ok and commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 [SURFACE_404]
+FAIL  healthz.head: HEAD /healthz/ 200 JSON without redirect [SURFACE_404]
+FAIL  readyz.get: GET /readyz/ 200 with schema=1, state=ready and commit=60acfe1d1f116b55a1cc6c60d1fcca81a7731104 [SURFACE_404]
+FAIL  readyz.head: HEAD /readyz/ 200 JSON without redirect [SURFACE_404]
+FAIL  readyz.release_consistent: readiness must report release.consistent=true [RELEASE_INCONSISTENT]
+FAIL  readyz.service_identity: readiness service.name must equal brightai-r51-audit [ORIGIN_SERVICE_MISMATCH]
+FAIL  app.get: GET /app/ must not answer 404 (expected any) [APP_SURFACE_404]
+FAIL  app.head: HEAD /app/ must not answer 404 (expected any) [APP_SURFACE_404]
+PASS  dns.targets: at least one planned CNAME target is required before binding
+PASS  dns.target[0]: target 0 must be CNAME brightai-r51-audit.onrender.com, observed brightai-r51-audit.onrender.com
+
+ORIGIN_CONTRACT: BIND_BLOCKED ORIGIN_HOST_NOT_CANONICAL,SURFACE_404,RELEASE_INCONSISTENT,ORIGIN_SERVICE_MISMATCH,APP_SURFACE_404
+exit=1

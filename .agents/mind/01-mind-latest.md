@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-01 BLOCKED T-01 ربط النطاق: `verify:origin` على `brightai-r51-audit.onrender.com` = `BIND_BLOCKED COMMIT_MISMATCH` — الخدمة `ready` لكن SHA `a9f19598…` غير موجود في المستودع ولا يساوي main `60acfe1d…`، وآخر أثر بناء `2026-11-30T14:15Z`؛ `brightai.live` ما زال المنشأ الساكن (`SURFACE_404` لكل الأسطح)؛ Render MCP `unauthorized` ولا أداة نطاقات. محليًا: `healthz` 200 بعقد كامل، `app/` 503 لا 404، و`readyz` فشل يعيد مظروف API بدل المخطط الثابت (انحراف مسار فشل). لا تغيير ولا رجوع مطلوب. `Audit/t01-origin-bind-2026-12-01/REPORT.md`.
 - 2026-12-01 CLOSED/SOURCE R8-T08 دورة Kernel: `invitationState` نُقلت إلى `src/server/kernel/invitations.mjs` (ورقة بلا استيرادات) و`service.mjs` يستوردها ثابتًا بدل `await import('./administration.mjs')`، و`administration` يعيد تصديرها؛ `tests/kernel-import-graph.test.mjs` يثبت غياب أي دورة في `src/server` (ثابت + `import()` حرفي). التحقق على `c92437b5` + شجرة العمل: 236/236 (identity/workspace-sso/api-contract/import-graph) وbuild 67؛ الدعوات على قاعدة اختبار وstaging NOT VERIFIED. `Audit/t08-kernel-cycle-2026-12-01/REPORT.md`.
 - 2026-12-01 BLOCKED T07 CI: الوظيفتان `accessibility-performance.yml` و`security-t19.yml` لا تبدأان على أي SHA — تشخيص GitHub «account is locked due to a billing issue» مع 0 خطوات وبلا سجلات (آخر 50 تشغيلًا failure)؛ القفل إداري خارجي ولا تفويض دفع/تشغيل للوكيل. أُصلح السبب المستقل EV-038 (سر حرفي في `security-t19-egress`)، وأُضيف `scripts/ci-reports.mjs` (تقارير منقحة + بوابة `gate --require` fail-closed) إلى الوظيفتين مع رفع `ci-reports/` كأثر؛ محليًا على `74f0d303`: 41/41 أمني، عقد CI 3/3، إتاحة 11 مسارًا `failures: []`. سبب الالتباس المحلي: daemon `astro preview` قديم يخدم بناءً سابقًا؛ الاختبار الآن يوقفه ويرفض خادمًا غريبًا.
 - 2026-12-01 PARTIAL T20 خصوصية/إقامة: `governance/data-envelope.mjs` سجل 10 فئات (مزوّد/منطقة/معالجون فرعيون/احتفاظ/حذف/تقليل/عدم تدريب/حضانة) مع بوابة `assertProcessingAllowed` fail-closed (403) و`minimizeRecord` allowlist و`retentionState` (لا يخمّن مدة) وDSR export/delete بإيصال digest وحجز قانوني و`verifyReceipt`؛ كل الفئات `NOT_APPROVED` (Ohio مرصودة مقابل افتراض السعودية). `env.mjs` يرفض `AIGAS_RESIDENCY_CLAIM` بلا منطقة `sa-*` ومرجعي السجل/التوقيع، و`AIGAS_NO_TRAINING_CLAIM` بلا دليل. الصفحات الأربع تقرأ `publicEnvelopeClaims()` فلا ادعاء إقامة/عدم تدريب بلا مستند؛ سجل التوقيع منفصل `PENDING`. التحقق: T20 12/12، حزمة 34/34، focused 248/248، build 67 exit 0، diff-check 0؛ لا route جديد (71/118/90). المفتوح: قرار مالك + توقيع مختص + قرار نقل/احتفاظ/حضانة ثم اختبار على بيئة معتمدة. `docs/DATA-PROCESSING-ENVELOPE.md`.
@@ -54,6 +55,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-01] — T-01 تحقق عقد المنشأ قبل ربط النطاق
+- **تم:** قياس المرشح والنطاق بـ`verify:origin` (بصيغته الصحيحة: موضعي + `--expect-commit` + `--dns-target`)، وبناء/تشغيل محلي على 4321، وأرشفة كل الاستجابات في `Audit/t01-origin-bind-2026-12-01/`.
+- **التحقق:** FAIL/BLOCKED على الربط — `COMMIT_MISMATCH` (المرشح `a9f19598…`، main `60acfe1d…`)، والنطاق `SURFACE_404`؛ محليًا healthz/app مطابقان للعقد وreadyz 503 بمظروف API لا بالمخطط الثابت.
+- **الحالة:** BLOCKED — لم يُربط النطاق ولم تُنشأ خدمة ثالثة ولم يُعدّل كود أو DB؛ لا رجوع مطلوب (لا تغيير عند 2026-12-01T19:11Z).
+- **ملفات:** `Audit/t01-origin-bind-2026-12-01/REPORT.md`, `scripts/verify-origin-contract.mjs`.
+- **مفتوح:** إعادة نشر الخدمة من main؛ تفويض Render؛ انحراف مسار فشل `/readyz/`.
+
 ## [2026-12-01] — R8-T08 إغلاق دورة استيراد Kernel
 - **تم:** `invitationState` إلى `src/server/kernel/invitations.mjs` بلا استيرادات؛ `service` يستوردها ثابتًا بدل `import()` عكسي؛ `administration` يعيد تصديرها؛ اختبار رسم `src/server` يمنع أي دورة.
 - **التحقق:** PASS — build 67 و236/236 (identity 6/workspace-sso 1/api-contract 228/import-graph 1)، وخط أساس 235/235 قبل التعديل، واختبار عودة RED ثم استرجاع بـSHA-256 مطابق؛ DB SKIP 3 (قاعدة غير مهيأة).
