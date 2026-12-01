@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createConnection } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import AxeBuilder from '@axe-core/playwright';
@@ -27,6 +27,16 @@ function portInUse(originUrl) {
     socket.once('timeout', () => { socket.destroy(); resolve(false); });
     socket.once('error', () => resolve(false));
   });
+}
+
+// `astro preview` runs as a managed daemon, so a leftover server can answer for
+// an older build. Stop it and wait for the port before serving this build.
+async function stopPreview() {
+  try { execFileSync('./node_modules/.bin/astro', ['preview', 'stop'], { stdio: 'ignore' }); } catch {}
+  for (let attempt = 0; attempt < 20; attempt++) {
+    if (!(await portInUse(origin))) return;
+    await delay(100);
+  }
 }
 
 async function waitForServer() {
@@ -58,13 +68,12 @@ function headingIssues(items) {
 
 try {
   if (!process.env.BASE_URL) {
+    await stopPreview();
     if (await portInUse(origin)) {
-      throw new Error(`${origin} is already served by another process; refusing to test a foreign build`);
+      throw new Error(`${origin} is still served after stopping the managed preview; refusing to test a foreign build`);
     }
-    // Own process group: the CLI may hand the server to a child, and a plain
-    // SIGTERM to the parent would leave that child holding the port.
     preview = spawn('./node_modules/.bin/astro', ['preview', '--host', '127.0.0.1', '--port', '4321', '--strictPort'], {
-      stdio: 'ignore', env: { ...process.env }, detached: true,
+      stdio: 'ignore', env: { ...process.env },
     });
   }
   await waitForServer();
@@ -282,8 +291,5 @@ try {
   assert.deepEqual(failures, [], 'Accessibility/performance smoke failures');
 } finally {
   await browser?.close();
-  if (preview) {
-    try { process.kill(-preview.pid, 'SIGTERM'); } catch { preview.kill('SIGTERM'); }
-    await delay(500);
-  }
+  if (preview && !process.env.BASE_URL) await stopPreview();
 }
