@@ -4,7 +4,6 @@ import { requireProductAccess } from '../kernel/access.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { dependencyEntry } from '../kernel/contracts.mjs';
 import { recordIntegratedReviewCreation } from '../human-gate/integration.mjs';
-import { METHOD } from './core.mjs';
 
 // The assessment service holds Human Gate's tenant lock before the asset lock.
 export async function requestAssessmentReview(db, identity, tenantId, assessment) {
@@ -23,7 +22,10 @@ export async function requestAssessmentReview(db, identity, tenantId, assessment
     };
     throw error;
   }
-  const payload = { asset_id:assessment.asset_id, asset_version:assessment.asset_version, method_version:assessment.method_version, methodology_state:assessment.methodology_state ?? METHOD.state, methodology_operational:assessment.methodology_operational === true };
+  // Binding owns this contract: RISK_ASSESSMENT_REVIEW digests asset_id, asset_version and
+  // method_version only (human-gate/core.mjs). Method state is already frozen on the immutable
+  // assessment row, so adding it here would break the request-binding digest.
+  const payload = { asset_id:assessment.asset_id, asset_version:assessment.asset_version, method_version:assessment.method_version };
   const providerRef = providerFor(riskReviewOperation);
   const payloadDigest = binding({
     tenant_id:tenantId, requester_id:identity.userId, operation_type:riskReviewOperation,
