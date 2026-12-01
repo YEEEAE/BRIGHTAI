@@ -41,6 +41,9 @@ function fixture(t) {
   const shellDir = join(dir, 'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence');
   mkdirSync(shellDir, { recursive: true });
   writeFileSync(join(shellDir, 'live-sweep.sh'), '#!/bin/sh\n', {mode: 0o644});
+  const runnerDir = join(dir, 'Audit/r8-t20-closure-2026-12-01');
+  mkdirSync(runnerDir, { recursive: true });
+  writeFileSync(join(runnerDir, 'db-suite-runner.sh'), '#!/bin/sh\n', {mode: 0o644});
   git('add', '.');
   git('commit', '-q', '-m', 'fixture');
   const moduleUrl = pathToFileURL(join(dir, 'scripts/build-version.mjs')).href;
@@ -76,6 +79,14 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   chmodSync(script, 0o755);
   assert.throws(() => sourceIdentity(true), /dirty_tree/);
   git('restore', '--', script);
+
+  const runner = join(dir, 'Audit/r8-t20-closure-2026-12-01/db-suite-runner.sh');
+  chmodSync(runner, 0o755);
+  assert.equal(sourceIdentity(true).clean, true, 'Render execute-bit drift must be corrected');
+  writeFileSync(runner, 'changed bytes\n');
+  chmodSync(runner, 0o755);
+  assert.throws(() => sourceIdentity(true), /dirty_tree/, 'content changes must still be rejected');
+  git('restore', '--', runner);
 
   const { hooks } = buildVersion();
   hooks['astro:config:done']({ config: { outDir } });

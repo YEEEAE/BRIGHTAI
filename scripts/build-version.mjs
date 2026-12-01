@@ -98,6 +98,7 @@ export function sourceIdentity(strict) {
         '.opencode/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh',
         'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep-cb.sh',
         'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep.sh',
+        'Audit/r8-t20-closure-2026-12-01/db-suite-runner.sh',
       ]) {
         if (!git('ls-tree', 'HEAD', '--', name).startsWith('100644 blob ')) continue;
         const path = new URL(name, root);
