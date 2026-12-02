@@ -99,9 +99,9 @@ fs.writeFileSync(path.join(dir, 'EXECUTION-PROMPTS.csv'), csv([
 {
   const mdLines = [];
   mdLines.push('# BRIGHTAI R8 — برومبتات تنفيذ الإغلاق ورفع نسبة إنجاز المنتج', '');
-  mdLines.push(`الالتزام المفحوص: \`${data.commit}\` · التوليد: ${data.generated} · إنجاز المنتج الحالي: **${productWeighted}%** · الهدف: **${finalProjected}%**`);
+  mdLines.push(`الالتزام المفحوص: \`${data.commit}\` · التوليد: ${data.generated} · إنجاز المنتج وقت التدقيق: **${productWeighted}%** · الهدف: **${finalProjected}%**`);
   mdLines.push('');
-  mdLines.push('كل برومبت مستقل: نفّذه كما هو، ولا تدمج اثنين في جلسة واحدة إلا إذا نص البرومبت على ذلك.');
+  mdLines.push('انسخ كتلة نص واحدة كاملة إلى محادثة جديدة. تحتوي الكتلة على سياق المشروع وشروط الاعتماد والتسليم. النسب أدناه خط أساس R8 وأهداف مشروطة.');
   mdLines.push('');
   mdLines.push('| المرحلة | البرومبتات | إنجاز المنتج | القدرات |');
   mdLines.push('|---|---:|---:|---:|');
@@ -114,7 +114,7 @@ fs.writeFileSync(path.join(dir, 'EXECUTION-PROMPTS.csv'), csv([
     mdLines.push('');
     mdLines.push(`> ${p.kind === 'task' ? 'مهمة' : 'مجال'} · الموجة ${p.wave} · ${p.priority || ''} · ${p.owner} · ${p.estimate} · يعتمد على: ${p.deps || '—'} · الأثر: ${p.mdelta || '—'}`);
     mdLines.push('');
-    mdLines.push(p.prompt);
+    mdLines.push('```text', p.prompt, '```');
     mdLines.push('');
     mdLines.push('---');
     mdLines.push('');
@@ -331,7 +331,7 @@ ${details}
 </div>
 
 <h2>8. برومبتات التنفيذ (${prompts.prompts.length})</h2>
-<p>كل برومبت مستقل قابل للصق في وكيل تنفيذ، ويعلن مسبقًا أي قدرات يغلقها وأثرها في النسبة. الترتيب إلزامي داخل الموجة: الموجة 0 لا تُقبل إلا كاملة، وغيرها لا يبدأ قبلها. ملفات نصية: <code>BRIGHTAI-R8-EXECUTION-PROMPTS.md</code> و<code>EXECUTION-PROMPTS.csv</code>.</p>
+<p>كل برومبت مستقل قابل للصق في وكيل تنفيذ، ويعلن مسبقًا أي قدرات يغلقها وأثرها في النسبة. انسخ نص بطاقة واحدة كاملًا إلى محادثة جديدة. توجد شروط الاعتماد وأدلة التحقق داخل كل بطاقة. ملفات نصية: <code>BRIGHTAI-R8-EXECUTION-PROMPTS.md</code> و<code>EXECUTION-PROMPTS.csv</code>.</p>
 <div style="overflow-x:auto">
 <table>
 <thead><tr><th>الموجة</th><th>الوصف</th><th>البرومبتات</th><th>إنجاز المنتج بعدها</th><th>القدرات</th></tr></thead>
@@ -350,7 +350,7 @@ ${details}
 <h3>برومبتات المهام (${taskPrompts.length})</h3>
 ${[0, 1, 2, 3].map(w => `<h4>الموجة ${w} — ${w === 0 ? 'فتح المنتج' : w === 1 ? 'إصلاح السطح العام' : w === 2 ? 'إثبات الرحلة' : 'تقييم مستقل'}</h4>${promptCards(taskPrompts.filter(p => p.wave === w))}`).join('')}
 <h3>برومبتات المجالات (${areaPrompts.length})</h3>
-<p>واحد لكل مجال من مجالات إنجاز المنتج، يرفعه من نسبته الحالية إلى <bdi dir="ltr">100%</bdi>. لا تنفّذه قبل أن تُغلق مهامه المُشار إليها.</p>
+<p>واحد لكل مجال من مجالات إنجاز المنتج، يرفعه من نسبته الحالية إلى <bdi dir="ltr">100%</bdi>. تحقّق من شروط الاعتماد المضمّنة وأكمل العمل المستقل المتاح.</p>
 ${promptCards(areaPrompts)}
 
 <h2>9. طريقة الحساب وحدودها</h2>

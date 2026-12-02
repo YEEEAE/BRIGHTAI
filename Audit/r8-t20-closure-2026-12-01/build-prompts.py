@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """يبني execution-prompts.json: برومبتات تنفيذية لمهام الإغلاق ولمجالات المنتج."""
 import json
+import re
+from pathlib import Path
 
 P = []
 
@@ -102,7 +104,7 @@ add(id="T-05", kind="task", wave=0, priority="P0", result="F-04", owner="مهن�
     title="إنفاذ ضابط السماح بالمعالجة قبل أي نداء مزود",
     estimate="1–2 يوم", deps="T-03", items=[],
     files=["src/server/governance/data-envelope.mjs", "src/server/secure-chat/"],
-    prompt="""السياق: assertProcessingAllowed معرّف ومختبَر، لكن لا استدعاء مرصود قبل إرسال الحمولة إلى المزود؛ أي أن الضابط موجود ولا يُنفَّذ.
+    prompt=r"""السياق: assertProcessingAllowed معرّف ومختبَر، لكن لا استدعاء مرصود قبل إرسال الحمولة إلى المزود؛ أي أن الضابط موجود ولا يُنفَّذ.
 
 المطلوب: كل نداء مزود يمر بالضابط، وبدونه يُرفض الطلب قبل بناء الحمولة.
 
@@ -644,6 +646,91 @@ add(id="A-11", kind="area", area="K", wave=3, priority="P1", owner="أمن مس�
 
 الأثر: يغلق K4 ويكمل المجال.""", mdelta="K 25→100")
 
+directory = Path(__file__).resolve().parent
+progress = json.loads((directory / "product-progress.json").read_text())
+areas = {area["id"]: area for area in progress["areas"]}
+tasks = {entry["id"]: entry for entry in P if entry["kind"] == "task"}
+acceptance = {
+    id_: next(line.removeprefix("شرط القبول: ") for line in task["prompt"].splitlines()
+              if line.startswith("شرط القبول: "))
+    for id_, task in tasks.items()
+}
+
+for entry in P:
+    dependencies = entry["deps"].split(", ")
+    if entry["deps"] == "T-03..T-16":
+        dependencies = [f"T-{number:02d}" for number in range(3, 17)]
+    dependencies = list(dict.fromkeys(
+        [id_ for id_ in dependencies if id_ in tasks] +
+        [id_ for id_ in re.findall(r"T-\d{2}", entry["prompt"])
+         if id_ in tasks and id_ != entry["id"]]
+    ))
+
+    lines = [
+        f"نفّذ {entry['id']} — {entry['title']} في مستودع BRIGHTAI/AIGAS.",
+        "",
+        "تبدأ هذه المهمة في محادثة جديدة. المشروع منصة حوكمة للذكاء الاصطناعي مبنية بـAstro/Node، "
+        "ونطاقها العام https://brightai.live. مساحة العمل في /app/ وواجهاتها في /app/api/.",
+        "جذر المشروع على جهاز المالك هو /Users/yzydalshmry/Desktop/BRIGHTAI. "
+        "إذا اختلف مسار البيئة فاستخدم نسخة BRIGHTAI المفتوحة وتحقق من جذر Git.",
+        "مرجع البداية هو تدقيق R8 بتاريخ 2026-12-01 عند a91d4d0. سجل وقتها 38.9% إنجازًا مرجّحًا "
+        "(20 من 49 قدرة دون ترجيح). الوقائع والأعداد أدناه تاريخية. ابدأ بقراءة AGENTS.md "
+        "و.agents/mind/01-mind-latest.md كاملًا، ثم افحص HEAD وشجرة العمل وأدلة البيئة المعنية. "
+        "اعتمد الحالة المثبتة اليوم وتحقق من أوامر package.json والمسارات قبل استخدامها.",
+        "مصادر R8 في المستودع: Audit/BRIGHTAI-R8-UNIFIED-AUDIT.html و"
+        "Audit/r8-t20-closure-2026-12-01/PRODUCT-DELIVERY-ITEMS.csv. "
+        "تابع من التنفيذ الموجود واحفظ تغييرات المالك.",
+        "",
+    ]
+    if entry.get("files"):
+        lines += ["ملفات البداية: " + "، ".join(entry["files"]), ""]
+    if dependencies:
+        lines.append("تحقق من شروط الاعتماد التالية من الكود والأدلة الحالية قبل الخطوات المتوقفة عليها:")
+        for id_ in dependencies:
+            lines.append(f"- {id_} — {tasks[id_]['title']}. الدليل المطلوب: {acceptance[id_]}")
+        lines += [
+            "معرّفات الاعتماد مراجع للتتبّع. إذا لم تجد دليل شرط، أكمل العمل المستقل المتاح ضمن هذا البرومبت "
+            "وسجّل الشرط الناقص وأثره. أي إحالة إلى T-xx في الخطوات تعني التحقق من الشرط المبيّن هنا.",
+            "",
+        ]
+    elif entry["deps"] == "قرار المالك":
+        lines += ["الاعتماد الخارجي هو قرار المالك المذكور أدناه. إذا لم يتوفر، أكمل التحضير المحلي وسجّل ما ينتظر القرار.", ""]
+    else:
+        lines += ["لا تتطلب المهمة مخرجات من برومبت سابق.", ""]
+
+    codes = entry["items"]
+    if entry["kind"] == "area":
+        area = areas[chr(ord("A") + int(entry["id"][2:]) - 1)]
+        codes = [f"{area['id']}{number}" for number in range(1, len(area["items"]) + 1)]
+    if codes:
+        lines.append("قدرات إنجاز المنتج التي ستراجعها ومعناها:")
+        for code in codes:
+            area_id, number = code[0], int(code[1:])
+            label, done, _ = areas[area_id]["items"][number - 1]
+            lines.append(f"- {code} — {label} (في خط الأساس: {'مثبتة' if done else 'مفتوحة'}).")
+        lines.append("")
+
+    body = entry["prompt"].replace("--expect-commit=a91d4d0", "--expect-commit=<SHA-المعتمد-للإصدار>")
+    # Expand dependencies embedded in the task text as well as the metadata.
+    body = re.sub(r"(?<![\w-])T-\d{2}(?![\w-])", lambda match: (
+        f"{match[0]} ({tasks[match[0]]['title']})" if match[0] in tasks else match[0]
+    ), body)
+    lines += [
+        "حدود التفويض: نفّذ محليًا أو على بيئة اختبار معزولة ومصرّح بها وببيانات اصطناعية. "
+        "يتطلب النشر وتعديل النطاق وفتح البوابات والكتابة السحابية وتعديل CI أو .env "
+        "وGit commit/push واختبارات الحمل الحية والإرسال الخارجي والعمليات المدفوعة تفويضًا صريحًا "
+        "للعملية نفسها. طبّق هذا الشرط أيضًا على خطوات الرجوع. استخدم الأدلة المنقّحة واحمِ الأسرار.",
+        "",
+        body,
+        "",
+        "التسليم في هذه المحادثة: اذكر ما تحقق على HEAD والبيئة المحددين، والملفات المعدلة، "
+        "وأوامر التحقق ونتائجها، والدليل لكل شرط قبول، وما بقي مفتوحًا وسببه. "
+        "للقدرات المقاسة، أعطِ البسط والمقام والنسبة قبل/بعد بالقدر الذي تثبته أدلة قابلة للمقارنة، "
+        "واحفظ الأوزان ومقام R8 ولا تضاعف احتساب القدرة المشتركة بين برومبتين. "
+        "سجّل هدف 100% كهدف إلى أن تثبت جميع القدرات في بيئات قبولها.",
+    ]
+    entry["prompt"] = "\n".join(lines)
+
 data = {
     "generated": "2026-12-01",
     "commit": "a91d4d0",
@@ -653,5 +740,5 @@ data = {
               "A-01","A-02","A-03","A-04","A-05","A-06","A-07","A-08","A-09","A-10","A-11"],
     "prompts": P
 }
-json.dump(data, open('/Users/yzydalshmry/Desktop/BRIGHTAI/Audit/r8-t20-closure-2026-12-01/execution-prompts.json','w'), ensure_ascii=False, indent=1)
+json.dump(data, (directory / "execution-prompts.json").open("w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("prompts", len(P), "tasks", sum(1 for p in P if p['kind']=='task'), "areas", sum(1 for p in P if p['kind']=='area'))
