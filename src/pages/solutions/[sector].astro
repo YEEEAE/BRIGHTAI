@@ -33,6 +33,12 @@ const sectorGuides: Record<string, [string, string]> = {
  healthcare: ['ai-governance-healthcare', 'دليل حوكمة الرعاية الصحية'],
  enterprise: ['ai-use-policy-employees', 'دليل سياسة استخدام الموظفين'],
 };
+const firstSteps: Record<string, string> = {
+ government: 'ابدأ حوكمة الذكاء الاصطناعي في الجهة الحكومية بخدمة واحدة. سجّل القرار الذي قد يتأثر، والبيانات المسموح بها، ومن يعتمد الاستخدام. إذا مسّ القرار حق مستفيد، حدّد الدليل الذي سيحتاجه المراجع وطريقة التصعيد قبل التوسع.',
+ finance: 'عند تقييم حوكمة الذكاء الاصطناعي في المصارف، اختر معاملة تتطلب موافقة أو مراجعة. سجّل البيانات والسياسة ودور كل طرف، وحدّد ما يثبت أن المراجع فحص التوصية قبل أن تؤثر في حساب العميل.',
+ healthcare: 'ابدأ حوكمة الذكاء الاصطناعي للرعاية الصحية بتحديد أثر الاستخدام على المريض. افصل مهمة إدارية، مثل ترتيب المواعيد، عن توصية قد تؤثر في قرار سريري. سجّل فئة البيانات ومن يراجع المخرجات ومتى يحتاج الاستخدام إلى تقييم أثر.',
+ enterprise: 'ابدأ حوكمة استخدام الذكاء الاصطناعي في الشركات بمهمة يكررها الموظفون، مثل تلخيص مستندات العمل. حدّد الأداة والبيانات المسموح بإدخالها ومن يراجع الملخص، ثم اختبر ما إذا كان الضابط يحقق الغرض قبل توسيع الاستخدام.',
+};
 const contexts: Record<string, string[][]> = {
  government: [['الخدمة العامة','غرض محدد ومالك مسؤول'],['أثر على المستفيد','حق أو قرار أو توصية'],['مراجعة مخولة','اعتماد قبل الأثر']],
  finance: [['معلومة مالية','تصنيف البيانات والغرض'],['توصية ذات أثر','فحص الدقة والمخاطر'],['قرار مسؤول','مراجعة من الجهة المخولة']],
@@ -44,7 +50,7 @@ const contexts: Record<string, string[][]> = {
   <div class="sector-story"><div><p class="eyebrow">حوكمة حسب السياق / {title} <span class="content-status status-educational" lang="en" dir="ltr">Educational</span></p><h1>{headings[slug] ?? title}</h1><p class="lead">{intro}</p></div><SectorDiagram kind={slug} contexts={contexts[slug]}/></div>
   <p class="note">هذه أسئلة للتخطيط وليست توصية تشغيلية أو شهادة امتثال. الالتزامات تختلف بحسب الجهة والقطاع وحالة الاستخدام، والإتاحة التشغيلية لمنتجات AIGAS غير متحققة.</p>
   <section class="block review-questions"><h2>قرارات تبدأ<br/>بالسؤال الصحيح.</h2><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></section>
-  <section class="block"><h2>خطوة عملية</h2><p>سجّل الغرض والبيانات والأطراف المتأثرة، ثم اطلب مراجعة الأمن والخصوصية والامتثال والمالك المسؤول قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href={`/knowledge/${sectorGuides[slug][0]}/`}>{sectorGuides[slug][1]}</a></div></section>
+  <section class="block"><h2>خطوة عملية</h2><p>{firstSteps[slug]}</p><p>راجع النطاق مع مالك الاستخدام والجهات المختصة بالأمن والخصوصية والامتثال قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href={`/knowledge/${sectorGuides[slug][0]}/`}>{sectorGuides[slug][1]}</a></div></section>
   <FaqAnswers path={pagePath} />
   <SectorContentExtension kind={slug}/>
 </PageShell>

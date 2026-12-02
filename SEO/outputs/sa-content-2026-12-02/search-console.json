@@ -1,0 +1,713 @@
+{
+  "query": {
+    "start_date": "2026-11-02",
+    "end_date": "2026-11-29",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [
+      "page"
+    ],
+    "row_limit": 100,
+    "start_row": 0,
+    "filters": [
+      {
+        "dimension": "device",
+        "operator": "equals",
+        "expression": "MOBILE"
+      },
+      {
+        "dimension": "country",
+        "operator": "equals",
+        "expression": "sau"
+      }
+    ],
+    "estimated_data_finalized_through": "2026-11-29"
+  },
+  "pages": [
+    {
+      "keys": [
+        "https://brightai.live/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://brightai.live/docs/ai-governance-saudi-arabia/"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "keys": [
+        "https://brightai.live/en/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "https://brightai.live/hub/ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 24.833333333333332
+    },
+    {
+      "keys": [
+        "https://brightai.live/kernel/compliance/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/ai-governance-healthcare/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/ai-risk-assessment/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 28.5
+    },
+    {
+      "keys": [
+        "https://brightai.live/pdpl-statement/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 74
+    },
+    {
+      "keys": [
+        "https://brightai.live/products/ledger/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/ai-audit-trail/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/ai-risk-classification/"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 60.666666666666664
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/banking-ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 18.75
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/banking-ai-governance/riyadh/"
+      ],
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 19.678571428571427
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/government-ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 55,
+      "ctr": 0,
+      "position": 19.09090909090909
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/government/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/healthcare-ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 16.347826086956523
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/healthcare-ai-governance/mecca/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/manufacturing-ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 21.1
+    }
+  ],
+  "pairs": [
+    {
+      "page": "https://brightai.live/solutions/government-ai-governance/",
+      "query": "استشارات حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 27.875
+    },
+    {
+      "page": "https://brightai.live/solutions/government-ai-governance/",
+      "query": "الأمن السيبراني بالذكاء الاصطناعي للحكومات",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 21.8
+    },
+    {
+      "page": "https://brightai.live/solutions/government-ai-governance/",
+      "query": "الذكاء التجاري للحكومات",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 25.333333333333332
+    },
+    {
+      "page": "https://brightai.live/solutions/government-ai-governance/",
+      "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 20.90909090909091
+    },
+    {
+      "page": "https://brightai.live/solutions/government-ai-governance/",
+      "query": "حوكمة الذكاء الاصطناعي للحكومات",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 14.714285714285714
+    },
+    {
+      "page": "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+      "query": "حوكمة البيانات في المصارف",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 28.333333333333332
+    },
+    {
+      "page": "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+      "query": "حوكمة الذكاء الاصطناعي في المصارف",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 18.64
+    },
+    {
+      "page": "https://brightai.live/solutions/healthcare-ai-governance/",
+      "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 15.863636363636363
+    },
+    {
+      "page": "https://brightai.live/solutions/healthcare-ai-governance/",
+      "query": "مزايا حكم البيانات في الرعاية الصحية",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "page": "https://brightai.live/solutions/manufacturing-ai-governance/",
+      "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "page": "https://brightai.live/solutions/manufacturing-ai-governance/",
+      "query": "حوكمة الذكاء الاصطناعي للحكومات",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 21.125
+    },
+    {
+      "page": "https://brightai.live/hub/ai-governance/",
+      "query": "استشارات حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 24.2
+    },
+    {
+      "page": "https://brightai.live/hub/ai-governance/",
+      "query": "الذكاء الاصطناعي في إدارة الهوية والوصول",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "page": "https://brightai.live/solutions/banking-ai-governance/",
+      "query": "حوكمة البيانات في المصارف",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 26.5
+    },
+    {
+      "page": "https://brightai.live/solutions/banking-ai-governance/",
+      "query": "حوكمة الذكاء الاصطناعي في المصارف",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+      "query": "استشارات حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "page": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+      "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "page": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+      "query": "نموذج نضج حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "page": "https://brightai.live/solutions/ai-risk-classification/",
+      "query": "تقييم المخاطر بالذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 60.666666666666664
+    },
+    {
+      "page": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "query": "حوكمة الذكاء الاصطناعي للحكومات",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "page": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "query": "نموذج نضج حوكمة الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "page": "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+      "query": "حوكمة البيانات في المصارف",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 28.5
+    },
+    {
+      "page": "https://brightai.live/pdpl-statement/",
+      "query": "pdpl arabic",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 74
+    },
+    {
+      "page": "https://brightai.live/solutions/ai-audit-trail/",
+      "query": "تحليل سجلات الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "page": "https://brightai.live/solutions/ai-audit-trail/",
+      "query": "سجل ai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://brightai.live/solutions/government/",
+      "query": "حوكمة الذكاء الاصطناعي للحكومات",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+      "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "page": "https://brightai.live/",
+      "query": "brightai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "page": "https://brightai.live/en/",
+      "query": "brightai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://brightai.live/kernel/compliance/",
+      "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "query": "مزايا حكم البيانات في الرعاية الصحية",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "page": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "query": "تقييم المخاطر بالذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "page": "https://brightai.live/products/ledger/",
+      "query": "سجل الذكاء الاصطناعي",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+      "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    }
+  ],
+  "keywordTool": [
+    {
+      "string": "حوكمة الذكاء الاصطناعي",
+      "volume": 110,
+      "trend": 27,
+      "cpc": 2.48,
+      "cmp": 0.33,
+      "top_of_page_bid_low": 0.84,
+      "top_of_page_bid_high": 8.64,
+      "top_of_page_bid": "$0.84 - $8.64",
+      "metrics_status": "included"
+    },
+    {
+      "string": "جمعية حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "مبادئ حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "معنى حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "اطار حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "حوكمة الذكاء الاصطناعي سدايا",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "كتاب حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "الحوار العالمي حول حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "شهادة حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "منصة حوكمة الذكاء الاصطناعي",
+      "metrics_status": "requires Pro"
+    }
+  ],
+  "keywordComProject": 3856406,
+  "liveUrlChecks": [
+    {
+      "input": "https://brightai.live/",
+      "status": 200,
+      "final": "https://brightai.live/",
+      "canonical": "https://brightai.live/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+      "status": 404,
+      "final": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/en/",
+      "status": 404,
+      "final": "https://brightai.live/en/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/hub/ai-governance/",
+      "status": 404,
+      "final": "https://brightai.live/hub/ai-governance/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/kernel/compliance/",
+      "status": 404,
+      "final": "https://brightai.live/kernel/compliance/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "status": 200,
+      "final": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "canonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "status": 200,
+      "final": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "canonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+      "status": 200,
+      "final": "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+      "canonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/pdpl-statement/",
+      "status": 404,
+      "final": "https://brightai.live/pdpl-statement/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/products/ledger/",
+      "status": 200,
+      "final": "https://brightai.live/products/ledger/",
+      "canonical": "https://brightai.live/products/ledger/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/ai-audit-trail/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/ai-audit-trail/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/ai-risk-classification/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/ai-risk-classification/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/banking-ai-governance/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/banking-ai-governance/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/government-ai-governance/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/government-ai-governance/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/government/",
+      "status": 200,
+      "final": "https://brightai.live/solutions/government/",
+      "canonical": "https://brightai.live/solutions/government/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "status": 200,
+      "final": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "canonical": "https://brightai.live/solutions/government/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/healthcare-ai-governance/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/healthcare-ai-governance/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+      "canonical": null,
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+      "status": 200,
+      "final": "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+      "canonical": "https://brightai.live/solutions/healthcare/",
+      "redirects": []
+    },
+    {
+      "input": "https://brightai.live/solutions/manufacturing-ai-governance/",
+      "status": 404,
+      "final": "https://brightai.live/solutions/manufacturing-ai-governance/",
+      "canonical": null,
+      "redirects": []
+    }
+  ],
+  "editorialCandidateByLegacyPath": {
+    "/solutions/government-ai-governance/": "/solutions/government/",
+    "/solutions/banking-ai-governance/": "/solutions/finance/",
+    "/solutions/banking-ai-governance/riyadh/": "/solutions/finance/",
+    "/solutions/healthcare-ai-governance/": "/solutions/healthcare/",
+    "/solutions/healthcare-ai-governance/mecca/": "/solutions/healthcare/",
+    "/solutions/manufacturing-ai-governance/": "/solutions/enterprise/",
+    "/docs/ai-governance-saudi-arabia/": "/knowledge/ai-governance-saudi/",
+    "/hub/ai-governance/": "/docs/topics/ai-governance/",
+    "/kernel/compliance/": "/compliance/",
+    "/pdpl-statement/": "/knowledge/pdpl-and-ai/",
+    "/solutions/ai-audit-trail/": "/knowledge/ai-audit-trail/",
+    "/solutions/ai-risk-classification/": "/knowledge/ai-risk-assessment/"
+  },
+  "note": "الروابط المقترحة تحريريًا لا تنقل بيانات GSC إلى الصفحة الحالية. يعتمد الإسناد على 200 وcanonical حي مدرج ضمن الجرد."
+}

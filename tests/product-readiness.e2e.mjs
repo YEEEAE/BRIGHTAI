@@ -39,14 +39,17 @@ try {
         schema: [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(node => JSON.parse(node.textContent)['@graph']),
       }));
       assert.doesNotMatch(JSON.stringify(material), /\b86\s*B\b|مدرب سعودي|تدريب سعودي|99\.9\s*%/iu, path);
-      const needsFaq = /^\/products\/[^/]+\/$/.test(path) || ['/pricing/', '/kernel/'].includes(path);
+      const needsFaq = /^\/products\/[^/]+\/$/.test(path) || ['/products/', '/pricing/', '/kernel/'].includes(path);
       assert.equal(material.schema.filter(entity => entity['@type'] === 'FAQPage').length, Number(needsFaq), path);
       for (const entity of material.schema) {
         assert.doesNotMatch(JSON.stringify(entity), /"@type":"(?:Offer|AggregateOffer)"|"price":|"priceCurrency":/);
         if (entity['@type'] === 'FAQPage') {
           for (const faq of entity.mainEntity) {
             const details = page.locator('details').filter({ has: page.locator('summary').getByText(faq.name, { exact: true }) });
-            assert.equal(await details.locator('p').textContent(), faq.acceptedAnswer.text);
+            const section = page.locator('.faq-answer').filter({ has: page.getByRole('heading', { name: faq.name, exact: true }) });
+            const answer = details.locator('p').or(section.locator('p').first());
+            assert.equal(await answer.count(), 1, faq.name);
+            assert.equal(await answer.textContent(), faq.acceptedAnswer.text);
           }
         }
       }
@@ -72,7 +75,14 @@ try {
       if (path.startsWith('/demo/') && !['/demo/governance/', '/demo/developer-workbench/'].includes(path)) {
         assert.equal(await page.getByRole('link', { name: 'حالة النظام', exact: true }).getAttribute('href'), '/status/');
       }
-      if (path === '/pricing/') assert.match(material.text, /العرض التجاري غير معتمد للنشر/);
+      const suitePrice = /تبدأ الأسعار من ٥٠٠ ريال سعودي شهريًا/;
+      if (path === '/pricing/') {
+        assert.match(material.text, suitePrice);
+        assert.ok(material.metadata.some(value => suitePrice.test(value)));
+        assert.doesNotMatch(await page.getByRole('table').textContent(), /٥٠٠|500/);
+      } else {
+        assert.doesNotMatch(material.text, suitePrice);
+      }
       if (screenshots && paths.indexOf(path) < paths.indexOf('/demo/governance/')) {
         await page.screenshot({ path: join(screenshots, `${label}-${path.split('/').filter(Boolean).join('-') || 'home'}.png`), fullPage: true });
       }

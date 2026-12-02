@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-02 سعر بداية AIGAS المتكاملة ٥٠٠ ريال سعودي شهريًا معتمد للعرض في المصدر؛ السعر النهائي بعرض مكتوب، وأسعار المنتجات الفردية وشروطها مستقلة. `SEO/outputs/sa-content-2026-12-02/`.
 - 2026-12-02 SOURCE الحافة: Worker `brightai-ga4-edge` يضع الستة (CSP/HSTS/RP/XFO/PP/nosniff) على كل استجابة HTML بما فيها 404/5xx، بسياسة مطابقة لـNode يفرضها اختبار تكافؤ؛ المنشور ما زال يرسل `nosniff` فقط وينتظر نشرًا مصرحًا، وتقرير CSP حيًا يحتاج ربط Node (T-01).
 - 2026-12-02 OWNER: `AIGAS_APP_ENABLED=true` في `render.yaml` لفتح `/app/trial/` و`/auth/sign-up/` بعقدهما؛ الرجوع `false` + إعادة نشر. حيًا ينتظر نشر SHA مصرح وربط `brightai.live` بخدمة Node.
 - 2026-12-02 DONE مصدريًا ضابط المزوّد: `requireProviderProcessing` يُفرض داخل Groq (`groq-gateway`) ونقل Ollama (`localCompletion`/`localStructured`) قبل بناء الحمولة والحجز، والافتراضي 403 `PROCESSING_ENVELOPE_NOT_APPROVED`؛ اختبار دفاعي 5/5 و57/57 مركز و87/87 وbuild 67؛ المزوّد يبقى مغلقًا وstaging/live NOT VERIFIED. `docs/DATA-PROCESSING-ENVELOPE.md`.
@@ -62,6 +63,10 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — جرد متن ٦٧ صفحة وتسعير AIGAS
+- **تم:** جرد المتن و١٧٠ حالة تفاعل و٦٧ خطة كلمات؛ سعر بداية للمنظومة ٥٠٠ ريال سعودي شهريًا في السجل وصفحة الأسعار.
+- **التحقق:** SEO ‏22/22، عرض تجاري 2/2، Chrome ‏25 مسارًا × مقاسين PASS؛ SERP سعودي جوال 15/15، GSC ‏35 زوجًا، 7 صفحات قياس مخبري؛ CrUX غير متاح.
+- **الحالة:** DONE محليًا؛ نتيجة BRIGHTAI العضوية و١٣ رابط GSC تعيد 404 حيًا، ولا نشر ضمن الجولة. `SEO/outputs/sa-content-2026-12-02/README.md`.
 ## [2026-12-02] — SEO/GEO جولة محلية على 67 صفحة
 - **تم:** ربط 57 كلمة/59 استعلامًا/73 PAA بقرار موثق؛ تحسين H1/العناوين للمنتجات والقطاعات والرئيسية؛ FAQ+FAQPage لـ10 صفحات؛ 30 AnswerUnit جديدة وروابط أدلة مرتبطة.
 - **التحقق:** PASS محلي — build 67، `test:seo` 22/22، a11y 0 failures، graph 0 يتيم/0 مكسور/عمق 3، والحي 67/67 200.

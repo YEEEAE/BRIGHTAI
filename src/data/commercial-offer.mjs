@@ -1,9 +1,7 @@
 // Owner decision register for the commercial display of AIGAS products.
 //
-// This module is the only place a public page may read a price, a licence model,
-// an SLA or contract terms from. It is deliberately empty of approved numbers:
-// until the owner records an explicit decision, every product is NOT_APPROVED
-// and the pages must say so instead of inventing a price or a service level.
+// The suite's starting price is approved separately from individual prices,
+// licence models and service terms.
 //
 // Kernel is the shared foundation. It is never a product row here, never a
 // separately licensed line and never a billable item. The five products are
@@ -31,10 +29,16 @@ const notApproved = slug => Object.freeze({
 export const OWNER_DECISIONS = Object.freeze([]);
 
 export const COMMERCIAL_OFFER = Object.freeze({
-  version: '2026-11-30',
+  version: '2026-12-02',
   state: 'NOT_APPROVED',
   approvedBy: null,
   approvedAt: null,
+  suiteStartingPrice: Object.freeze({
+    amount: 500,
+    currency: 'SAR',
+    billingPeriod: 'MONTHLY',
+    ownerDecisionRef: '2026-12-02 owner instruction; SEO/BUSINESS-BRIEF—BRIGHT-AI.txt',
+  }),
   products: Object.freeze(Object.fromEntries(PRODUCT_SLUGS.map(slug => [slug, notApproved(slug)]))),
   kernel: Object.freeze({
     separatelyLicensed: false,

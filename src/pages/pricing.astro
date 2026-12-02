@@ -4,31 +4,24 @@ import ContentExtension from '../components/ContentExtension.astro';
 import ReleaseLegend from '../components/ReleaseLegend.astro';
 import ScopeComposer from '../components/ScopeComposer.astro';
 import PageShell from '../components/PageShell.astro';
-import { COMMERCIAL_OFFER, commercialOfferFor, offerIsApproved } from '../data/commercial-offer.mjs';
+import { COMMERCIAL_OFFER, commercialOfferFor } from '../data/commercial-offer.mjs';
 import { productNavigation } from '../shared/product-navigation.mjs';
 export const prerender = true;
-const approved = offerIsApproved();
 const offers = productNavigation.map(product => ({ ...product, offer: commercialOfferFor(product.slug) }));
 const terms = COMMERCIAL_OFFER.terms;
-const faq = publicFaq('هل توجد أسعار وشروط خدمة معتمدة؟', approved
-  ? 'تُعرض قرارات الأسعار المعتمدة لكل منتج في الجدول، وتظهر حالة الشروط في هذه الصفحة.'
-  : 'العرض التجاري غير معتمد للنشر. يلزم قرار مكتوب من المالك للسعر والترخيص وSLA.');
+const startingAmount = new Intl.NumberFormat('ar-SA-u-nu-arab').format(COMMERCIAL_OFFER.suiteStartingPrice.amount);
+const startingPrice = `تبدأ الأسعار من ${startingAmount} ريال سعودي شهريًا`;
+const pricingSummary = `${startingPrice} لمنظومة AIGAS المتكاملة. يعتمد عرض السعر النهائي على نطاق الاستخدام ومتطلبات التشغيل.`;
+const faq = publicFaq('كم تبدأ أسعار منظومة AIGAS المتكاملة؟', `${pricingSummary} يوضح الجدول حالة أسعار المنتجات الفردية، وتظهر حالة شروط الخدمة في هذه الصفحة.`);
 ---
-<PageShell structuredData={faq.schema} title="أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI" description="لا يوجد سعر أو SLA معتمد للعرض التجاري لمنتجات BRIGHTAI. راجع حالة كل منتج واطلب مراجعة النطاق." crumbs={[{ name: 'الأسعار' }]}>
+<PageShell structuredData={faq.schema} title="أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI" description={pricingSummary} crumbs={[{ name: 'الأسعار' }]}>
   <p class="eyebrow">الأسعار والتجربة</p>
   <h1>أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر</h1>
-  <p class="lead">تختلف تكلفة الحل المقترح باختلاف المنتجات المختارة ونطاق الاستخدام والمتطلبات التشغيلية. لا نعرض رقمًا أو <bdi dir="ltr">SLA</bdi> قبل قرار مالك معتمد.</p>
+  <p class="lead">{pricingSummary}</p>
 
   <section class="block" aria-labelledby="offer-state">
-    <h2 id="offer-state">{approved ? 'العرض التجاري المعتمد' : 'حالة العرض التجاري: غير معتمد'}</h2>
-    {approved ? (
-      <p>تعرض هذه الصفحة الأسعار والشروط من سجل قرارات المالك المعتمد فقط. أي بند غير معتمد لا يظهر كالتزام.</p>
-    ) : (
-      <div class="offer-state" role="status">
-        <p><strong>لا يوجد عرض تجاري معتمد.</strong> لم يصدر قرار مالك بسعر أو نموذج ترخيص أو <bdi dir="ltr">SLA</bdi> أو شروط خدمة قابلة للنشر. لا تعرض هذه الصفحة أرقامًا ولا تعِد بموعد أو مستوى خدمة.</p>
-        <p>الاستفسار لا ينشئ التزامًا ولا يحجز موعدًا ولا يفعّل منتجًا أو تجربة. أي سعر أو ترخيص أو <bdi dir="ltr">SLA</bdi> يلزمه قرار مالك مكتوب ثم عرض مكتوب.</p>
-      </div>
-    )}
+    <h2 id="offer-state">أسعار المنتجات الفردية والتراخيص</h2>
+    <p class="offer-state">يوضح الجدول حالة السعر والترخيص لكل منتج مستقل. بعد مراجعة النطاق، تُحدَّد تفاصيل السعر النهائي والترخيص وشروط الخدمة في عرض مكتوب.</p>
     <div class="extension-scroll">
       <table>
         <caption>حالة العرض لكل منتج مستقل</caption>
@@ -55,7 +48,7 @@ const faq = publicFaq('هل توجد أسعار وشروط خدمة معتمدة
       <p class="eyebrow">نطاق واضح قبل أي رقم</p>
       <h2>ما الذي يشكّل<br/>عرض السعر؟</h2>
       <ol class="list"><li>المنتج أو المنتجات المستقلة التي تحتاجها.</li><li>نطاق الاستخدام ووحدة القياس والحصص.</li><li>بيئة النشر والتكامل والدعم ومعالجة البيانات.</li></ol>
-      <p class="note">المستهدف: <bdi dir="ltr">SaaS</bdi> باشتراك و<bdi dir="ltr">On-Premise</bdi> بترخيص، و<bdi dir="ltr">Air-Gapped</bdi> بمتطلبات تشغيل معزول؛ ليست إعلان جاهزية. لا توجد أسعار أو حصص أو <bdi dir="ltr">SLA</bdi> نهائية معتمدة.</p>
+      <p class="note">خيارات النشر المستهدفة تشمل <bdi dir="ltr">SaaS</bdi> باشتراك و<bdi dir="ltr">On-Premise</bdi> بترخيص، و<bdi dir="ltr">Air-Gapped</bdi> بمتطلبات تشغيل معزول. يعتمد السعر النهائي والحصص وشروط الخدمة على العرض المكتوب.</p>
     </div>
     <aside class="quote-scope" aria-label="حالة الشروط وتجهيز الاستفسار">
       <h2>الشروط و<bdi dir="ltr">SLA</bdi></h2>
@@ -77,7 +70,7 @@ const faq = publicFaq('هل توجد أسعار وشروط خدمة معتمدة
 
 <style>
   #pricing-access { scroll-margin-block-start: 6rem; }
-  .offer-state { border-inline-start: 3px solid currentColor; padding: .75rem 1rem; background: var(--surface-sunken); }
+  .offer-state { padding: .75rem 1rem; background: var(--surface-sunken); }
   .extension-scroll { overflow-x: auto; }
   table { inline-size: 100%; border-collapse: collapse; }
   th, td { text-align: start; padding: .5rem .6rem; border-block-end: 1px solid var(--border); }

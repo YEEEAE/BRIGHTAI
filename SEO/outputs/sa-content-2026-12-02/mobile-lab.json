@@ -1,0 +1,280 @@
+{
+  "timestamp": "2026-12-02T13:22:16.859Z",
+  "environment": {
+    "width": 393,
+    "height": 852,
+    "deviceScaleFactor": 3,
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downBytesPerSecond": 200000,
+    "cache": "disabled",
+    "browser": "159.0.8154.6"
+  },
+  "lab": [
+    {
+      "url": "https://brightai.live/",
+      "runs": [
+        {
+          "lcp": 768,
+          "cls": 0.005198838613523196,
+          "interaction": "تمرير الصفحة",
+          "interactionMs": null
+        },
+        {
+          "lcp": 1620,
+          "cls": 0.005198838613523196,
+          "interaction": "تمرير الصفحة",
+          "interactionMs": null
+        },
+        {
+          "lcp": 1292,
+          "cls": 0.003964738370079092,
+          "interaction": "تمرير الصفحة",
+          "interactionMs": null
+        }
+      ],
+      "medianLcpMs": 1292,
+      "medianCls": 0.005198838613523196,
+      "medianInteractionMs": null
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "runs": [
+        {
+          "lcp": 1724,
+          "cls": 0.0015752047647725183,
+          "interaction": "☷\nداخل الصفحة\n01 / 09",
+          "interactionMs": 104
+        },
+        {
+          "lcp": 1636,
+          "cls": 0.02793946865961345,
+          "interaction": "☷\nداخل الصفحة\n01 / 09",
+          "interactionMs": 32
+        },
+        {
+          "lcp": 1192,
+          "cls": 0.02793946865961345,
+          "interaction": "☷\nداخل الصفحة\n01 / 09",
+          "interactionMs": 24
+        }
+      ],
+      "medianLcpMs": 1636,
+      "medianCls": 0.02793946865961345,
+      "medianInteractionMs": 32
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "runs": [
+        {
+          "lcp": 1300,
+          "cls": 0.00040732990993502696,
+          "interaction": "اختر مختبرًا",
+          "interactionMs": 456
+        },
+        {
+          "lcp": 1188,
+          "cls": 0.06444219419245366,
+          "interaction": "اختر مختبرًا",
+          "interactionMs": 32
+        },
+        {
+          "lcp": 996,
+          "cls": 0.06444219419245366,
+          "interaction": "اختر مختبرًا",
+          "interactionMs": 32
+        }
+      ],
+      "medianLcpMs": 1188,
+      "medianCls": 0.06444219419245366,
+      "medianInteractionMs": 32
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "runs": [
+        {
+          "lcp": 1392,
+          "cls": 0.0034170248591532467,
+          "interaction": "التنقل بين المختبرات\n⌄",
+          "interactionMs": 448
+        },
+        {
+          "lcp": 1216,
+          "cls": 0.0034170248591532467,
+          "interaction": "التنقل بين المختبرات\n⌄",
+          "interactionMs": 24
+        },
+        {
+          "lcp": 1112,
+          "cls": 0.0034170248591532467,
+          "interaction": "التنقل بين المختبرات\n⌄",
+          "interactionMs": 16
+        }
+      ],
+      "medianLcpMs": 1216,
+      "medianCls": 0.0034170248591532467,
+      "medianInteractionMs": 24
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "runs": [
+        {
+          "lcp": 2028,
+          "cls": 0.0015752047647725183,
+          "interaction": "☷\nداخل الصفحة\n01 / 05",
+          "interactionMs": 16
+        },
+        {
+          "lcp": 912,
+          "cls": 0.003974303798862054,
+          "interaction": "☷\nداخل الصفحة\n01 / 05",
+          "interactionMs": 16
+        },
+        {
+          "lcp": 884,
+          "cls": 0.003974303798862054,
+          "interaction": "☷\nداخل الصفحة\n01 / 05",
+          "interactionMs": 24
+        }
+      ],
+      "medianLcpMs": 912,
+      "medianCls": 0.003974303798862054,
+      "medianInteractionMs": 16
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "runs": [
+        {
+          "lcp": 1028,
+          "cls": 0.004571751678994473,
+          "interaction": "☷\nداخل الصفحة\n01 / 06",
+          "interactionMs": 32
+        },
+        {
+          "lcp": 996,
+          "cls": 0.004571751678994473,
+          "interaction": "☷\nداخل الصفحة\n01 / 06",
+          "interactionMs": 432
+        },
+        {
+          "lcp": 1468,
+          "cls": 0.004599069222529345,
+          "interaction": "☷\nداخل الصفحة\n01 / 06",
+          "interactionMs": 456
+        }
+      ],
+      "medianLcpMs": 1028,
+      "medianCls": 0.004571751678994473,
+      "medianInteractionMs": 432
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "runs": [
+        {
+          "lcp": 2648,
+          "cls": 0.003978108938426699,
+          "interaction": "فهرس الأقسام",
+          "interactionMs": 136
+        },
+        {
+          "lcp": 2248,
+          "cls": 0.003978108938426699,
+          "interaction": "فهرس الأقسام",
+          "interactionMs": 112
+        },
+        {
+          "lcp": 2480,
+          "cls": 0.003978108938426699,
+          "interaction": "فهرس الأقسام",
+          "interactionMs": 160
+        }
+      ],
+      "medianLcpMs": 2480,
+      "medianCls": 0.003978108938426699,
+      "medianInteractionMs": 136
+    }
+  ],
+  "field": [
+    {
+      "url": "https://brightai.live/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live/r1q9h9q8rwllx1mln98qn2?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-pricing/7j0bwucndhd8kzy1d1o0oo?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-products/85u593udb5f7aeoa3sdcol?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-products-firewall/fg58w2xgad0bjauuppsm2f?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-solutions/spn9zwlljja911dnokvte3?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-solutions-government/tlna1xbmvqi1xu4lj22n61?form_factor=mobile",
+      "status": "NO_DATA"
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "report": "https://pagespeed.web.dev/analysis/https-brightai-live-knowledge-ai-governance-saudi/5y0voiw112azg5i9fczr3t?form_factor=mobile",
+      "status": "NO_DATA"
+    }
+  ],
+  "fieldOrigin": {
+    "url": "https://brightai.live",
+    "status": "NO_ORIGIN_DATA_SHOWN",
+    "basis": "PageSpeed Insights showed no real-user data on the homepage and did not show an origin fallback. The public API attempt returned HTTP 429."
+  },
+  "homeMenuFollowUp": {
+    "timestamp": "2026-12-02T13:32:05.737Z",
+    "environment": {
+      "width": 393,
+      "height": 852,
+      "deviceScaleFactor": 3,
+      "cpuSlowdown": 4,
+      "latencyMs": 150,
+      "downBytesPerSecond": 200000,
+      "cache": "disabled",
+      "browser": "159.0.8154.6"
+    },
+    "lab": [
+      {
+        "url": "https://brightai.live/",
+        "runs": [
+          {
+            "lcp": 3636,
+            "cls": 0.003964738370079092,
+            "interaction": "القائمة",
+            "interactionMs": 88
+          },
+          {
+            "lcp": 3944,
+            "cls": 0.005202176339939833,
+            "interaction": "القائمة",
+            "interactionMs": 24
+          },
+          {
+            "lcp": 888,
+            "cls": 0.005202176339939833,
+            "interaction": "القائمة",
+            "interactionMs": 104
+          }
+        ],
+        "medianLcpMs": 3636,
+        "medianCls": 0.005202176339939833,
+        "medianInteractionMs": 88
+      }
+    ]
+  }
+}

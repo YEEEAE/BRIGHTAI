@@ -10,7 +10,7 @@
 | `/products/` | `[product].astro`، `products/index.astro` | «منتج مستقل ضمن المنظومة» | `APPROVED_REQUIREMENT` | تصور · غير متحقق تشغيليًا |
 | `/products/firewall/` … `/products/secure-chat/` | `products/index.astro` | خمسة منتجات مستقلة، Kernel غير مفوتر | `APPROVED_REQUIREMENT` | مخطط · غير متحقق |
 | `/contact/` | جميع صفحات المنتجات | «اطلب معلومات أو عرض سعر» | `NO_SERVICE_CLAIM` | مسودة محلية اختيارية وروابط ثابتة للبريد وواتساب. فتح القناة لا يثبت إرسال الطلب أو استلامه. |
-| `/pricing/` | `products/index.astro` | فروق التجربة/العقد، لا أسعار | `LOCAL_IMPLEMENTATION` | لا سعر معتمد؛ التجربة غير مفعّلة |
+| `/pricing/` | `src/data/commercial-offer.mjs`، `SEO/BUSINESS-BRIEF—BRIGHT-AI.txt` | تبدأ أسعار منظومة AIGAS المتكاملة من ٥٠٠ ريال سعودي شهريًا | `LOCAL_IMPLEMENTATION` | سعر بداية للمنظومة؛ العرض النهائي حسب النطاق؛ الأسعار الفردية وSLA تتطلب اعتمادًا مستقلًا |
 | `/docs/` | `products/index.astro` | مركز معرفة منشور | `LOCAL_IMPLEMENTATION` | محتوى توعوي، ليس دليل تشغيل |
 | `/trust/` | `ProductContentExtension.astro` (Ledger) | حدود الأدلة المعلنة | `LOCAL_IMPLEMENTATION` | لا شهادات أو أدلة تشغيل |
 | `/pillars/transparency/` | `ProductContentExtension.astro` (Ledger) | إطار شفافية/مساءلة | `APPROVED_REQUIREMENT` | إطار مبدئي |

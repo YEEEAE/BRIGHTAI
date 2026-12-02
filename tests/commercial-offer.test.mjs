@@ -5,7 +5,10 @@ import {
   commercialOfferFor, offerIsApproved, priceForDisplay, validateCommercialOffer,
 } from '../src/data/commercial-offer.mjs';
 
-test('no price or SLA is displayed without an owner decision', () => {
+test('the suite starts at SAR 500 per month and individual prices and SLA remain gated', () => {
+  const { amount, currency, billingPeriod, ownerDecisionRef } = COMMERCIAL_OFFER.suiteStartingPrice;
+  assert.deepEqual({ amount, currency, billingPeriod }, { amount: 500, currency: 'SAR', billingPeriod: 'MONTHLY' });
+  assert.match(ownerDecisionRef, /BUSINESS-BRIEF/);
   assert.equal(COMMERCIAL_OFFER.state, 'NOT_APPROVED');
   assert.equal(offerIsApproved(), false);
   for (const slug of PRODUCT_SLUGS) {
