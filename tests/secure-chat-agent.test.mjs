@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createSecureChatAgent } from '../src/server/agents/secure-chat-agent.mjs';
 
+test('standalone text cannot call the provider when governance refuses', async () => {
+  let calls = 0;
+  const agent = createSecureChatAgent({
+    runtime: { authorizeStandaloneProvider: async () => { throw Object.assign(new Error('denied'), { status: 403 }); } },
+    textRequest: async () => { calls++; return { reply: 'synthetic' }; },
+  });
+  await assert.rejects(agent({ identity: { userId: randomUUID() }, tenantId: randomUUID(),
+    requestId: randomUUID(), model: {}, messages: [], signal: new AbortController().signal }), { status: 403 });
+  assert.equal(calls, 0);
+});
+
 test('Secure Chat releases a registered tool receipt only for the current tenant', async () => {
   const tenantId = randomUUID();
   for (const owner of [tenantId, randomUUID()]) {

@@ -31,6 +31,11 @@ export function createSecureChatAgent({ runtime, request = completeWithTools, te
     // A reviewed tool capability must be enrolled explicitly. Standalone text
     // remains on its existing policy and quota path.
     if (!enrolledTools(model).includes(toolName)) {
+      if (typeof runtime?.authorizeStandaloneProvider !== 'function') {
+        throw new KernelError(503, 'GOVERNANCE_ENTRY_REQUIRED', 'بوابة الحوكمة غير متاحة.');
+      }
+      await runtime.authorizeStandaloneProvider(identity, tenantId, { correlationId: requestId });
+      signal.throwIfAborted();
       onProviderAttempt();
       const result = await textRequest(model, messages, signal);
       signal.throwIfAborted();

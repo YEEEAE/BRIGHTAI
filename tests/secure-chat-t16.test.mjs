@@ -57,7 +57,7 @@ test('completion evidence names mode, model, tokens and correlation without cont
 test('text-only agent attests the contract envelope and keeps its correlation', async () => {
   const requestId = randomUUID();
   const agent = createSecureChatAgent({
-    runtime: { start: async () => { throw new Error('runtime must not start for text-only'); } },
+    runtime: { authorizeStandaloneProvider: async () => {}, start: async () => { throw new Error('runtime must not start for text-only'); } },
     textRequest: async () => ({ type: 'text', reply: 'synthetic reply', usage }),
   });
   const result = await agent({
@@ -73,7 +73,7 @@ test('text-only agent attests the contract envelope and keeps its correlation', 
 
 test('text-only agent refuses a malformed provider envelope and a tool-shaped reply', async () => {
   for (const reply of [null, {}, { reply: '' }, { type: 'tool_calls', reply: 'synthetic' }]) {
-    const agent = createSecureChatAgent({ textRequest: async () => reply });
+    const agent = createSecureChatAgent({ runtime: { authorizeStandaloneProvider: async () => {} }, textRequest: async () => reply });
     await assert.rejects(agent({
       tenantId: randomUUID(), requestId: randomUUID(), model: { approval: {} },
       signal: new AbortController().signal, recheck: async () => true, gateOutput: async () => {},
@@ -85,6 +85,7 @@ test('an aborted request never yields a completion receipt', async () => {
   const controller = new AbortController();
   let attempts = 0;
   const agent = createSecureChatAgent({
+    runtime: { authorizeStandaloneProvider: async () => {} },
     textRequest: async (_model, _messages, signal) => new Promise((_, reject) => {
       attempts++;
       signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })), { once: true });
@@ -94,6 +95,7 @@ test('an aborted request never yields a completion receipt', async () => {
     tenantId: randomUUID(), requestId: randomUUID(), model: { approval: {} },
     signal: controller.signal, recheck: async () => true, gateOutput: async () => {},
   });
+  await Promise.resolve();
   controller.abort();
   await assert.rejects(running, error => error.name === 'AbortError');
   assert.equal(attempts, 1);

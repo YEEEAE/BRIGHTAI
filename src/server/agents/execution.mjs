@@ -9,6 +9,7 @@ import { KernelError } from '../kernel/core.mjs';
 
 export const GOVERNED_METHODS = Object.freeze([
   'start', 'step', 'resume', 'retry', 'beginProviderAttempt', 'providerEvidence', 'settleProviderAttempt',
+  'authorizeStandaloneProvider',
 ]);
 export const PASSTHROUGH_METHODS = Object.freeze([
   'get', 'cancel', 'recover', 'dispatchOutbox',
@@ -31,6 +32,9 @@ export function createGovernedRuntime({ runtime, entry } = {}) {
     });
 
   const guarded = {
+    async authorizeStandaloneProvider(identity, tenantId, body) {
+      return gate({ identity, tenantId, body, agentKey: 'secure-chat-agent', operation: 'agent.provider.standalone' });
+    },
     async start(identity, tenantId, body) {
       await gate({ identity, tenantId, body, agentKey: body?.agentKey ?? null,
         operation: 'agent.run.start', text: body?.objective ?? null });
