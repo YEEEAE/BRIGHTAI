@@ -15,7 +15,9 @@ if (openButton && dialog && closeButton && draft && fallback && retryButton && f
     retryButton.disabled = true;
     feedback.textContent = 'جارٍ التحقق من قناة الاستقبال المعتمدة…';
     const available = await enableEnterpriseInquiry(draft);
-    inquiryEnabled = available || inquiryEnabled;
+    // Never keep the form revealed after the channel closed: a stale "available"
+    // flag would invite a submit that cannot produce a receipt.
+    inquiryEnabled = available;
     fallback.hidden = inquiryEnabled;
     feedback.textContent = inquiryEnabled
       ? 'قناة الاختبار المعتمدة متاحة. اكتب بريدك ورسالتك ثم أرسل؛ ستحصل على رقم إيصال.'

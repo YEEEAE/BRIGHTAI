@@ -368,11 +368,15 @@ const icons = {
     <button id="enterprise-dialog-close" class="ag-secondary" type="button" aria-label="إغلاق نافذة الطلب">إغلاق</button>
   </div>
   <p id="enterprise-dialog-description">فتح النموذج يفحص توافر الاستقبال من خادم الموقع فقط. لا تُرسل بياناتك إلا بعد ضغط زر الإرسال.</p>
-  <form id="enterprise-inquiry" class="ag-form ph-no-capture" method="post" hidden data-ph-no-capture data-ph-mask>
+  <form id="enterprise-inquiry" class="ag-form ph-no-capture" hidden data-endpoint={import.meta.env.PUBLIC_INQUIRY_ENDPOINT || undefined} data-ph-no-capture data-ph-mask>
     <label for="inquiry-email">بريد الرد</label>
     <input id="inquiry-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required class="ds-control" />
     <label for="inquiry-message">رسالتك</label>
     <textarea id="inquiry-message" name="message" rows="5" maxlength="2000" required class="ds-control" aria-describedby="inquiry-message-help"></textarea>
+    <div class="inquiry-honeypot" aria-hidden="true">
+      <label for="inquiry-website">موقع الويب (اتركه فارغًا)</label>
+      <input id="inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200" />
+    </div>
     <p id="inquiry-message-help" class="ag-caption">لا تكتب بيانات شخصية حساسة أو أسرارًا أو مفاتيح وصول. سيستخدم الفريق بريدك للرد على استفسارك.</p>
     <button id="inquiry-submit" class="ag-secondary" type="submit">أرسل الاستفسار</button>
   </form>
@@ -380,6 +384,7 @@ const icons = {
   <div class="ag-dialog-fallback" id="inquiry-fallback" hidden>
     <p>الاستقبال الإلكتروني غير متاح الآن. تقدر تجهز المسودة وتختار قناة التواصل البديلة.</p>
     <a href="/contact/#contact">الانتقال إلى صفحة التواصل</a>
+    <p>أو راسلنا مباشرة على <a href="mailto:yzeed1job@gmail.com">yzeed1job@gmail.com</a>.</p>
     <button id="inquiry-availability-retry" class="ag-secondary" type="button">تحقق مرة أخرى</button>
   </div>
 </dialog>
@@ -610,6 +615,7 @@ const icons = {
   .ag-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
   .ag-dialog-head h2 { margin: 6px 0; font-size: 23px; }
   .ag-dialog-fallback { display: grid; gap: 12px; }
+  .inquiry-honeypot { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ag-dialog-fallback[hidden], #enterprise-inquiry[hidden], #inquiry-fallback[hidden] { display: none !important; }
   .ag-enterprise-dialog :is(a,button,input,textarea):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {

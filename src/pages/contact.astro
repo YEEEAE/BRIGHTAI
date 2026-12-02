@@ -17,17 +17,25 @@ export const prerender = true;
     <p id="draft-limit" class="note">الحد الأقصى 2000 حرف. لا تكتب بيانات عملاء أو أسرارًا أو مفاتيح وصول.</p>
     <button id="copy-draft" class="button" type="button" hidden>انسخ المسودة</button>
     <p id="contact-status" class="contact-feedback" role="status" aria-atomic="true"></p>
-    <form id="enterprise-inquiry" method="post" hidden>
+    <!-- No method/action in the prerendered HTML: a native POST back to this
+         static page answers 200 HTML and loses the inquiry. The client binds an
+         absolute endpoint only after it proves the channel is open. -->
+    <form id="enterprise-inquiry" hidden data-endpoint={import.meta.env.PUBLIC_INQUIRY_ENDPOINT || undefined}>
       <h3>أرسل الاستفسار إلى فريق BRIGHTAI</h3>
       <label for="inquiry-email">البريد الإلكتروني للرد</label>
-      <input id="inquiry-email" type="email" dir="ltr" autocomplete="email" maxlength="254" required />
+      <input id="inquiry-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required />
+      <div class="inquiry-honeypot" aria-hidden="true">
+        <label for="inquiry-website">موقع الويب (اتركه فارغًا)</label>
+        <input id="inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200" />
+      </div>
       <p class="note">نرسل بريدك والمسودة فقط إلى قناة الاستقبال المعتمدة (صندوق اختبار مصرّح به حاليًا) لمراجعة طلبك. لا نطلب اسمًا أو هاتفًا أو شركة، ولا تُرسل بيانات إضافية. <a href="/privacy/">الخصوصية</a></p>
       <button id="inquiry-submit" class="button" type="submit">أرسل الاستفسار</button>
     </form>
     <p id="inquiry-feedback" class="contact-feedback" role="status" aria-atomic="true"></p>
     <p class="note" id="inquiry-channel">لا يظهر تأكيد الاستلام إلا بعد إيصال حقيقي من القناة المعتمدة. إذا لم تتوفر القناة، استخدم البريد أو واتساب أدناه.</p>
+    <p id="inquiry-fallback" class="note">تعذر الإرسال الرقمي أو لم تتوفر القناة؟ راسلنا مباشرة على <a href="mailto:yzeed1job@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D8%A4%D8%B3%D8%B3%D9%8A">yzeed1job@gmail.com</a>؛ هذه القناة لا تحفظ طلبًا في الموقع ولا تُصدر إيصالًا.</p>
     <a id="return-to-access" href="/request-access/" hidden>العودة إلى خيارات الوصول</a>
-    <noscript><p>يمكنك الكتابة هنا وتحديد النص ونسخه يدويًا، ثم لصقه في البريد أو واتساب. لا تحتاج JavaScript.</p></noscript>
+    <noscript><p>الإرسال الرقمي يحتاج JavaScript. يمكنك الكتابة هنا ونسخ النص يدويًا، ثم إرساله إلى <a href="mailto:yzeed1job@gmail.com">yzeed1job@gmail.com</a> أو واتساب. لا نحفظ طلبًا ولا نُصدر إيصالًا من هذه الصفحة دون JavaScript.</p></noscript>
   </section>
   <section id="contact-channels" tabindex="-1" class="card contact-options" aria-labelledby="channel-title">
     <h2 id="channel-title">2. افتح القناة والصق الرسالة</h2>
@@ -55,6 +63,7 @@ export const prerender = true;
   [data-state="loading"] { color: #bddbff; }
   :is([data-state="empty"], [data-state="denied"], [data-state="offline"]) { color: #f6d29a; }
   [data-state="error"] { color: #ffbdbd; }
+  .inquiry-honeypot { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .draft-anchor { position: absolute; inset-block-start: 0; scroll-margin-block-start: 6rem; }
   .contact-form .button, .contact-options .button, #return-to-result { min-block-size: 48px; }
   #enterprise-inquiry[hidden], #copy-draft[hidden], #return-to-result[hidden], #return-to-access[hidden] { display: none !important; }
@@ -91,7 +100,7 @@ export const prerender = true;
     if (query.has('access') && location.hash === '#contact') {
       const track = accessTrack(query.get('access'));
       const product = productForSlug(query.get('product'));
-      if (!draft.value) draft.value = `أرغب في ${accessTracks[track].request}${product ? ` لمنتج ${product.name}` : ''}.
+      if (!draft.value) draft.value = `أرغب في ${accessTracks[track as keyof typeof accessTracks].request}${product ? ` لمنتج ${product.name}` : ''}.
 هدف الاستخدام: `;
       const back = document.querySelector<HTMLAnchorElement>('#return-to-access')!;
       back.href = accessPath(product?.slug, track);

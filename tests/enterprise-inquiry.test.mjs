@@ -122,6 +122,30 @@ test('unneeded fields and untrusted origins are refused before any relay', async
   });
 });
 
+test('a filled honeypot is refused before it reaches the relay', async () => {
+  let calls = 0;
+  await withTestInbox((req, res, body) => { calls += 1; received(body, res); }, async () => {
+    const response = await submitInquiry(request(payload({ website: 'https://spam.example' })));
+    assert.equal(response.status, 400);
+    assert.equal(calls, 0);
+    assert.equal((await response.json()).receiptId, undefined);
+  });
+});
+
+test('storage failure returns 503, never a receipt or stored success', async () => {
+  await withTestInbox((req, res) => {
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end('{"status":"error"}');
+  }, async () => {
+    const response = await submitInquiry(request(payload()));
+    assert.equal(response.status, 503);
+    const body = await response.json();
+    assert.equal(body.status, undefined);
+    assert.equal(body.receiptId, undefined);
+    assert.equal(body.error, undefined);
+  });
+});
+
 test('the channel rate-limits bursts and surfaces relay limits', async () => {
   await withTestInbox((req, res, body) => received(body, res), async () => {
     for (let index = 0; index < 5; index += 1) {

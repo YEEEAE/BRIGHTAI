@@ -119,6 +119,15 @@ export async function submitInquiry(request) {
     return json({}, error.status ?? 400);
   }
 
+  // Honeypot: a hidden field a human cannot see. A filled value is a bot, and
+  // the request is refused before it reaches the approved relay, so spam never
+  // gains a receipt or consumes the human quota. The field is not forwarded.
+  if (typeof inquiry.website === 'string' && inquiry.website.trim().length > 0) {
+    return json({ error: 'INVALID_INQUIRY' }, 400);
+  }
+  const { website: _honeypot, ...storedInquiry } = inquiry;
+  inquiry = storedInquiry;
+
   const now = Date.now();
   prune(receipts, now, RECEIPT_TTL_MS);
   const prior = receipts.get(inquiry.submissionId);

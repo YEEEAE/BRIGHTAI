@@ -16,8 +16,13 @@ const product = z.enum(['firewall', 'ledger', 'human-gate', 'risk-engine', 'secu
 const reason = text(10, 1000);
 const empty = z.strictObject({});
 const email = z.email().max(254);
+// `website` is a honeypot, not an inquiry field: a human never sees it, and the
+// handler drops it before anything reaches the relay. Keeping it in the schema
+// means a filled value is a deliberate rejection, not an "unknown field" 400
+// that also rejects legitimate clients.
 export const enterpriseInquirySchema = z.strictObject({
   submissionId: z.uuidv4(), email, message: z.string().trim().min(1).max(2000),
+  website: z.string().max(200).optional(),
 });
 const password = z.string().min(1).max(256);
 const otp = z.string().regex(/^\d{4,10}$/);
