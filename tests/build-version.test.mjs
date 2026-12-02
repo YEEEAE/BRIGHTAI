@@ -44,6 +44,11 @@ function fixture(t) {
   const runnerDir = join(dir, 'Audit/r8-t20-closure-2026-12-01');
   mkdirSync(runnerDir, { recursive: true });
   writeFileSync(join(runnerDir, 'db-suite-runner.sh'), '#!/bin/sh\n', {mode: 0o644});
+  // Mirrors a script the repository moved to a new directory: any hand-written
+  // list of restore paths goes stale on a rename and fails every deploy.
+  const skillDir = join(dir, '.opencode/skills.disabled/continuous-learning-v2/scripts/lib');
+  mkdirSync(skillDir, { recursive: true });
+  writeFileSync(join(skillDir, 'homunculus-dir.sh'), '#!/bin/sh\n', {mode: 0o644});
   git('add', '.');
   git('commit', '-q', '-m', 'fixture');
   const moduleUrl = pathToFileURL(join(dir, 'scripts/build-version.mjs')).href;
@@ -92,6 +97,14 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   chmodSync(runner, 0o755);
   assert.throws(() => sourceIdentity(true), /dirty_tree/, 'content changes must still be rejected');
   git('restore', '--', runner);
+
+  const moved = join(dir, '.opencode/skills.disabled/continuous-learning-v2/scripts/lib/homunculus-dir.sh');
+  chmodSync(moved, 0o755);
+  assert.equal(sourceIdentity(true).clean, true, 'execute-bit drift must not depend on a hand-maintained path list');
+  writeFileSync(moved, 'changed bytes\n');
+  chmodSync(moved, 0o755);
+  assert.throws(() => sourceIdentity(true), /dirty_tree/, 'a moved script must still be byte-checked');
+  git('restore', '--', moved);
 
   const { hooks } = buildVersion();
   hooks['astro:config:done']({ config: { outDir } });

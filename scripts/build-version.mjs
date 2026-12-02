@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { chmodSync, existsSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 import { SERVICE_NAME, canonicalNodeService, evaluateOriginService } from '../src/shared/origin-contract.mjs';
@@ -91,23 +91,19 @@ export function sourceIdentity(strict) {
   try {
     commit = commitFrom(git('rev-parse', 'HEAD'));
     claimedRelease = releaseClaimReason(commit);
-    if (process.env.RENDER === 'true') {
-      // Render can mark these tracked, non-executable scripts executable.
-      // Restore only their execute bits; status below still checks all bytes.
-      for (const name of [
-        '.opencode/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh',
-        'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep-cb.sh',
-        'Audit/outhers/ga4-coverage-verify-2026-11-17/evidence/live-sweep.sh',
-        'Audit/r8-t20-closure-2026-12-01/db-suite-runner.sh',
-      ]) {
-        if (!git('ls-tree', 'HEAD', '--', name).startsWith('100644 blob ')) continue;
-        const path = new URL(name, root);
-        if (!existsSync(path)) continue;
-        const stat = lstatSync(path);
-        if (stat.isFile() && (stat.mode & 0o111)) chmodSync(path, stat.mode & 0o7666);
-      }
-    }
-    const status = git('status', '--porcelain', '--untracked-files=all');
+    // Render's checkout can mark tracked, non-executable scripts executable in
+    // its own working tree. The execute bit belongs to the host that unpacked
+    // the files, not to the source the artifact is built from, so it is not
+    // evidence that the tree diverged from the commit. It is ignored only for
+    // this platform query: committed modes already live in HEAD, and content,
+    // additions, deletions and renames are still compared byte for byte. The
+    // check previously kept a hand-maintained list of paths to chmod back, so
+    // moving a script (skills -> skills.disabled) silently left the tree dirty
+    // and failed every deploy.
+    const status = git(
+      ...(process.env.RENDER === 'true' ? ['-c', 'core.fileMode=false'] : []),
+      'status', '--porcelain', '--untracked-files=all',
+    );
     clean = status === '';
     if (!commit) reason = 'commit_unparsed';
     else if (claimedRelease) reason = claimedRelease;
