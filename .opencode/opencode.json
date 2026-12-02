@@ -2,23 +2,11 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "build",
   "instructions": [
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/instructions/INSTRUCTIONS.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/tdd-workflow/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/security-review/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/coding-standards/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/frontend-patterns/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/slides/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/backend-patterns/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/e2e-testing/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/verification-loop/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/api-design/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/context-budget/SKILL.md",
-    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills/eval-harness/SKILL.md"
+    "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/instructions/INSTRUCTIONS.md"
   ],
   "skills": {
     "paths": [
-      "/Users/yzydalshmry/Desktop/BRIGHTAI/.opencode/skills",
-      "../.agents/skills/awesome-design-md",
+      "../.agents/skills",
       "../.agents/skills/design-md",
       "../.agents/skills/frontend-design",
       "../.agents/skills/google-indexing-seo-guardian",

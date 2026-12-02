@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { chmodSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 import { SERVICE_NAME, canonicalNodeService, evaluateOriginService } from '../src/shared/origin-contract.mjs';
@@ -102,6 +102,7 @@ export function sourceIdentity(strict) {
       ]) {
         if (!git('ls-tree', 'HEAD', '--', name).startsWith('100644 blob ')) continue;
         const path = new URL(name, root);
+        if (!existsSync(path)) continue;
         const stat = lstatSync(path);
         if (stat.isFile() && (stat.mode & 0o111)) chmodSync(path, stat.mode & 0o7666);
       }
