@@ -1,6 +1,7 @@
 ---
 import { articleStructuredData } from '../../data/structured-data';
 import GuideSources from '../../components/GuideSources.astro';
+import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 export const prerender = true;
 const description = 'دليل عملي يشرح متى ينطبق نظام حماية البيانات الشخصية على إدخال البيانات في أدوات الذكاء الاصطناعي، وموقعك من المتحكم والمعالج، والأسئلة الست قبل أي إدخال.';
@@ -113,6 +114,7 @@ const checkpoints = [
         <p class="pd-pass-foot">رسم توضيحي — ليست بيانات تشغيل حقيقية</p>
       </aside>
     </header>
+    <AnswerUnits slug="pdpl-and-ai" />
 
     <p class="pd-alert" role="note">هذا شرح تعليمي للنصوص المحددة في المراجع، وليس إذنًا بمعالجة واقعة. التواريخ موضحة في بيانات التحرير أعلاه؛ تحديد المسوغ والنقل والأثر يحتاج المختص المخول.</p>
 

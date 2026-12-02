@@ -1,5 +1,6 @@
 ---
 import ContentExtension from '../../components/ContentExtension.astro';
+import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import { articleStructuredData } from '../../data/structured-data';
 export const prerender = true;
@@ -10,6 +11,7 @@ const article = articleStructuredData('Prompt Injection: افصل التعليم
   <div class="reading-layout"><aside class="reading-nav" aria-label="في هذا الدليل"><h2>في هذا الدليل</h2><a href="#part-1">تدفق مبسط للمراجعة</a><a href="#part-2">طبقات دفاع تساعد على تقليل الخطر</a><a href="/docs/">← كل الأدلة</a></aside><article>
     <p class="eyebrow">شرح تقني · 31 أكتوبر 2026</p><h1>Prompt Injection: افصل التعليمات الموثوقة عن المحتوى</h1>
     <p class="lead">Prompt Injection محاولة لتمرير نص داخل مستند أو صفحة أو رسالة كي يدفع النموذج إلى تجاهل غرضه أو كشف معلومات أو تنفيذ فعل غير مقصود. لا يكفي وصف النص بأنه «غير موثوق»؛ يجب تصميم النظام بحيث لا تمنح قراءة المحتوى وحدها صلاحية.</p>
+        <AnswerUnits slug="prompt-injection" />
     <section class="block" id="part-1"><h2>تدفق مبسط للمراجعة</h2>
       <div class="flow" role="group" aria-label="تدفق توضيحي للتعامل مع مدخلات الذكاء الاصطناعي"><div><strong>١. مدخل غير موثوق</strong><span>طلب، مستند، صفحة أو نتيجة استرجاع</span></div><b aria-hidden="true">←</b><div><strong>٢. فصل السياق</strong><span>تحديد المصدر والحدود وعدم اعتباره سياسة</span></div><b aria-hidden="true">←</b><div><strong>٣. فحص الإجراء</strong><span>تحقق من الصلاحية والمدخلات قبل أي أداة</span></div><b aria-hidden="true">←</b><div><strong>٤. مراجعة أو رفض</strong><span>تصعيد الأفعال الحساسة ومراقبة النتيجة</span></div></div>
     </section>

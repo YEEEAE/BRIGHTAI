@@ -1,0 +1,22 @@
+---
+import { faqsFor } from '../data/paa-faqs';
+interface Props { path: string; title?: string }
+const { path, title = 'أسئلة شائعة عن هذا الموضوع' } = Astro.props;
+const items = faqsFor(path);
+const headingId = `faq-${path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'answers'}`;
+---
+{items.length > 0 && <section class="block faq-answers" aria-labelledby={headingId}>
+  <h2 id={headingId}>{title}</h2>
+  {items.map((item, index) => <section class="faq-answer" aria-labelledby={`${headingId}-${index + 1}`}>
+    <h3 id={`${headingId}-${index + 1}`}>{item.question}</h3>
+    <p>{item.answer}</p>
+    <p class="faq-source"><strong>المرجع:</strong> <a href={item.source} target="_blank" rel="noopener noreferrer">{item.sourceLabel}</a>. الصياغة التطبيقية من BRIGHTAI وليست اقتباسًا حرفيًا.</p>
+  </section>)}
+</section>}
+<style>
+  .faq-answers { border-block-start: 1px solid var(--line-soft); }
+  .faq-answer { margin-block: 0 1.75rem; padding-block-end: 1.25rem; border-block-end: 1px solid var(--line-soft); }
+  .faq-answer:last-child { border-block-end: 0; }
+  .faq-answer p { max-inline-size: 72ch; line-height: 1.95; }
+  .faq-source { color: var(--color-text-muted); font-size: .92rem; }
+</style>

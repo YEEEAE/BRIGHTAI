@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-02T00:12:18.692Z",
+  "mode": "local source + built HTML + live crawl; no deployment",
+  "build": {
+    "status": "PASS",
+    "pagesIndexable": 67,
+    "pagesBuiltTotal": 84
+  },
+  "seo": {
+    "status": "PASS",
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "command": "npm run test:seo"
+  },
+  "accessibility": {
+    "status": "PASS",
+    "failures": 0,
+    "command": "npm run test:accessibility:smoke"
+  },
+  "liveCrawl": {
+    "status": "PASS",
+    "source": "https://brightai.live/sitemap-index.xml",
+    "sitemapUrls": 67,
+    "crawled": 67,
+    "non200": 0,
+    "canonicalMismatch": 0,
+    "h1Issues": 0
+  },
+  "inventoryChecks": {
+    "duplicateTitles": 0,
+    "duplicateDescriptions": 0,
+    "missingH1": 0,
+    "noSchema": 0,
+    "privateRoutesInSitemap": 0,
+    "sitemapMismatch": 0,
+    "brokenInternalLinks": 0,
+    "orphans": 0,
+    "maxClickDepth": 3
+  },
+  "structuredData": {
+    "faqPages": 10,
+    "organizationAreaServed": "المملكة العربية السعودية",
+    "articleGuidePages": "20 dynamic + legacy static guides",
+    "hubCollectionPages": 3
+  },
+  "serp": {
+    "status": "VERIFIED_DESKTOP_SA",
+    "keywords": 15,
+    "mobile": "NOT RUN",
+    "aiOverviewPresent": 15,
+    "source": "OpenSEO get_serp_results, locationCode 2682, top 5 organic, 2026-12-02"
+  },
+  "limitations": [
+    "SERP verification is desktop-only for 15/15 candidates (OpenSEO, SA locationCode 2682, top 5 organic, 2026-12-02); mobile SERP was not collected and SERP features may vary by device.",
+    "GSC data is query-level only; page attribution was not present in the source files.",
+    "Core Web Vitals field data was not measured in this run.",
+    "Live site still serves the previous build; this change set is local and awaits authorized deploy.",
+    "No AI-answer citation/share-of-voice measurement was performed."
+  ]
+}

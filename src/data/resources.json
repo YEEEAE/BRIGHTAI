@@ -162,7 +162,7 @@
   },
   {
     "slug": "responsibility-evidence-matrix",
-    "title": "مصفوفة المسؤوليات والأدلة",
+    "title": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
     "summary": "حدّد من ينفذ ومن يعتمد، وما الدليل الذي يجعل الإغلاق قابلًا للمراجعة.",
     "guide": "ai-governance-committee-raci",
     "steps": [

@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-02T00:12:18.691Z",
+  "market": "SA",
+  "language": "ar-SA",
+  "evidenceSources": [
+    "BRIGHT-AI-All-Evidence-Only.csv",
+    "BRIGHT-AI-Observed-Relevant-Queries-Only-2026-12-02.csv",
+    "BRIGHT-AI-PAA-Content-Map-2026-12-02.csv"
+  ],
+  "clusters": [
+    {
+      "id": "ai-governance",
+      "name": "حوكمة الذكاء الاصطناعي",
+      "hub": "/docs/topics/ai-governance/",
+      "pillar": "/pillars/transparency/",
+      "guides": [
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/ai-governance-committee-raci/",
+        "/knowledge/ai-use-policy-employees/",
+        "/knowledge/data-governance-vs-ai-governance/"
+      ],
+      "commercial": [
+        "/products/",
+        "/products/human-gate/",
+        "/products/ledger/"
+      ],
+      "sectors": [
+        "/solutions/government/",
+        "/solutions/finance/",
+        "/solutions/healthcare/",
+        "/solutions/enterprise/"
+      ],
+      "evidence": {
+        "keywords": 19,
+        "observedQueries": 16,
+        "paaRecords": 24,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "ai-security",
+      "name": "أمان الذكاء الاصطناعي",
+      "hub": "/docs/topics/ai-data-security/",
+      "pillar": "/pillars/safety/",
+      "guides": [
+        "/knowledge/prompt-injection/",
+        "/knowledge/protect-company-data-chatgpt/",
+        "/knowledge/data-classification-for-ai/",
+        "/knowledge/shadow-ai-detection/"
+      ],
+      "commercial": [
+        "/products/firewall/",
+        "/products/secure-chat/"
+      ],
+      "sectors": [
+        "/solutions/enterprise/"
+      ],
+      "evidence": {
+        "keywords": 9,
+        "observedQueries": 12,
+        "paaRecords": 15,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "ai-risk",
+      "name": "مخاطر الذكاء الاصطناعي",
+      "hub": "/docs/topics/ai-risk/",
+      "pillar": "/pillars/safety/",
+      "guides": [
+        "/knowledge/ai-risk-assessment/",
+        "/knowledge/ai-impact-assessment/",
+        "/knowledge/ai-vendor-assessment/",
+        "/knowledge/ai-bias-fairness/"
+      ],
+      "commercial": [
+        "/products/risk-engine/"
+      ],
+      "resources": [
+        "/resources/ai-risk-register/"
+      ],
+      "sectors": [
+        "/solutions/finance/",
+        "/solutions/healthcare/"
+      ],
+      "evidence": {
+        "keywords": 12,
+        "observedQueries": 10,
+        "paaRecords": 14,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "human-oversight",
+      "name": "الرقابة البشرية",
+      "hub": "/docs/topics/ai-governance/",
+      "pillar": "/pillars/transparency/",
+      "guides": [
+        "/knowledge/ai-governance-committee-raci/",
+        "/knowledge/ai-use-policy-employees/",
+        "/knowledge/ai-employee-training/"
+      ],
+      "commercial": [
+        "/products/human-gate/"
+      ],
+      "evidence": {
+        "keywords": 5,
+        "observedQueries": 10,
+        "paaRecords": 11,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "ai-auditing",
+      "name": "تدقيق وأدلة الذكاء الاصطناعي",
+      "hub": "/docs/topics/ai-governance/",
+      "pillar": "/pillars/transparency/",
+      "guides": [
+        "/knowledge/ai-audit-trail/",
+        "/knowledge/data-breach-72-hours-ai/",
+        "/knowledge/ai-contract-clauses/"
+      ],
+      "commercial": [
+        "/products/ledger/"
+      ],
+      "evidence": {
+        "keywords": 5,
+        "observedQueries": 4,
+        "paaRecords": 9,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "ai-privacy",
+      "name": "خصوصية الذكاء الاصطناعي",
+      "hub": "/docs/topics/ai-data-security/",
+      "pillar": "/pillars/privacy/",
+      "guides": [
+        "/knowledge/pdpl-and-ai/",
+        "/knowledge/ai-data-residency-saudi/",
+        "/knowledge/protect-company-data-chatgpt/",
+        "/knowledge/data-classification-for-ai/"
+      ],
+      "commercial": [
+        "/products/secure-chat/",
+        "/products/firewall/"
+      ],
+      "sectors": [
+        "/solutions/healthcare/",
+        "/solutions/finance/"
+      ],
+      "evidence": {
+        "keywords": 7,
+        "observedQueries": 13,
+        "paaRecords": 17,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "id": "saudi-regulatory",
+      "name": "المتطلبات السعودية",
+      "hub": "/compliance/",
+      "pillar": "/pillars/transparency/",
+      "guides": [
+        "/knowledge/saudi-ai-law-binding-vs-guidance/",
+        "/knowledge/sdaia-ai-adoption-framework/",
+        "/knowledge/saudi-ai-ethics-principles/",
+        "/knowledge/sdaia-generative-ai-guidelines/",
+        "/knowledge/iso-42001-saudi/",
+        "/knowledge/ai-cybersecurity-nca/",
+        "/knowledge/saudi-ai-regulators-map/"
+      ],
+      "commercial": [
+        "/products/",
+        "/solutions/government/",
+        "/solutions/finance/",
+        "/solutions/healthcare/"
+      ],
+      "evidence": {
+        "keywords": 12,
+        "observedQueries": 16,
+        "paaRecords": 18,
+        "status": "PARTIAL"
+      }
+    }
+  ],
+  "gaps": [
+    "لا يوجد دليل مخصص بعد لـ«نموذج نضج حوكمة الذكاء الاصطناعي»؛ يغطيه قسم داخل دليل الحوكمة.",
+    "«حوكمة الذكاء الاصطناعي الوكالي» و«human on the loop» يحتاجان شرحًا أدق أو صفحة دليل مستقلة إذا تكرر الطلب.",
+    "لا توجد صفحة مقارنة موثقة مع ChatGPT Enterprise؛ لا يُستهدف اسم المنافس قبل إثبات دقة المقارنة."
+  ],
+  "claimBoundaries": [
+    "المنتجات مخططة والإتاحة التشغيلية غير متحققة",
+    "لا شهادات أو عملاء أو أسعار معتمدة",
+    "المصادر الرسمية تُراجع قبل أي تحديث"
+  ]
+}

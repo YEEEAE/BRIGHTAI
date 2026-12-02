@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-02T00:12:18.692Z",
+  "status": "READY_FOR_OWNER_REVIEW",
+  "deployed": false,
+  "localChecks": [
+    {
+      "id": "build",
+      "status": "PASS",
+      "evidence": "npm run build; 67 indexable pages"
+    },
+    {
+      "id": "seo-tests",
+      "status": "PASS",
+      "evidence": "npm run test:seo; 22/22"
+    },
+    {
+      "id": "accessibility-smoke",
+      "status": "PASS",
+      "evidence": "npm run test:accessibility:smoke; failures: []"
+    },
+    {
+      "id": "inventory-uniqueness",
+      "status": "PASS",
+      "evidence": "0 duplicate titles/descriptions; 0 missing H1"
+    },
+    {
+      "id": "internal-links",
+      "status": "PASS",
+      "evidence": "0 orphans; 0 broken links; max depth 3"
+    },
+    {
+      "id": "private-route-leakage",
+      "status": "PASS",
+      "evidence": "0 private routes in sitemap"
+    },
+    {
+      "id": "live-crawl",
+      "status": "PASS",
+      "evidence": "67/67 live URLs return 200; canonical and H1 clean"
+    }
+  ],
+  "ownerDecisions": [
+    {
+      "id": "deploy",
+      "status": "BLOCKED",
+      "reason": "No deployment authorization; local changes only"
+    },
+    {
+      "id": "price-claim",
+      "status": "REQUIRES_OWNER_APPROVAL",
+      "reason": "Business brief says starting price 500 SAR/month, while commercial offer code and /pricing/ state no approved price/SLA. Not published."
+    },
+    {
+      "id": "product-availability",
+      "status": "REQUIRES_OWNER_APPROVAL",
+      "reason": "Business brief says ready for trial; operational availability remains unverified in evidence register."
+    },
+    {
+      "id": "serp-verification",
+      "status": "PARTIAL",
+      "reason": "15/15 desktop Saudi SERP verified via OpenSEO; mobile SERP not run"
+    }
+  ],
+  "notVerified": [
+    "production deploy",
+    "GSC page-level performance",
+    "field Core Web Vitals",
+    "AI answer citations",
+    "mobile SERP and full top-10 feature composition"
+  ]
+}

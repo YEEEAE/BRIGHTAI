@@ -1,6 +1,8 @@
 ---
 import SectorDiagram from '../../components/SectorDiagram.astro';
 import SectorContentExtension from '../../components/SectorContentExtension.astro';
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
 import PageShell from '../../components/PageShell.astro';
 export const prerender = true;
 export const sectors = [
@@ -11,6 +13,14 @@ export const sectors = [
 ];
 export function getStaticPaths() { return sectors.map(({ slug, ...props }) => ({ params: { sector: slug }, props: {...props, slug} })); }
 const { title, label, intro, questions, slug } = Astro.props;
+const headings: Record<string, string> = {
+  government: 'حوكمة الذكاء الاصطناعي في الجهات الحكومية',
+  finance: 'حوكمة الذكاء الاصطناعي في القطاع المالي والمصارف',
+  healthcare: 'حوكمة الذكاء الاصطناعي في الرعاية الصحية',
+  enterprise: 'حوكمة الذكاء الاصطناعي في المنشآت والشركات',
+};
+const pagePath = `/solutions/${slug}/`;
+const pageFaq = faqSchema(pagePath, faqsFor(pagePath));
 const searchDescriptions: Record<string, string> = {
  government: 'دليل تخطيط حوكمة الذكاء الاصطناعي للجهات الحكومية السعودية: تحديد الخدمة والبيانات، مسؤولية القرار، الموافقات والتصعيد. أسئلة عملية دون ادعاء اعتماد تنظيمي.',
  finance: 'حوكمة الذكاء الاصطناعي في القطاع المالي السعودي: بيانات العملاء، مخاطر التوصيات، المراجعة البشرية ومسؤولية القرار. نقاط تخطيط تحتاج مراجعة الجهة المختصة.',
@@ -30,10 +40,11 @@ const contexts: Record<string, string[][]> = {
  enterprise: [['استخدام الموظف','أداة وحساب معتمدان'],['بيانات المنشأة','تصنيف وقناة مصرح بها'],['مسؤولية واضحة','مالك ومسار إبلاغ ومراجعة']],
 };
 ---
-<PageShell title={`حوكمة الذكاء الاصطناعي في ${title} بالسعودية | BRIGHTAI`} description={searchDescriptions[slug]} crumbs={[{ name: 'القطاعات', href: '/solutions/' }, { name: title }]}>
-  <div class="sector-story"><div><p class="eyebrow">حوكمة حسب السياق / {title} <span class="content-status status-educational" lang="en" dir="ltr">Educational</span></p><h1>{title}</h1><p class="lead">{intro}</p></div><SectorDiagram kind={slug} contexts={contexts[slug]}/></div>
+<PageShell title={`حلول حوكمة الذكاء الاصطناعي في ${title} | BRIGHTAI`} description={searchDescriptions[slug]} crumbs={[{ name: 'القطاعات', href: '/solutions/' }, { name: title }]} structuredData={pageFaq}>
+  <div class="sector-story"><div><p class="eyebrow">حوكمة حسب السياق / {title} <span class="content-status status-educational" lang="en" dir="ltr">Educational</span></p><h1>{headings[slug] ?? title}</h1><p class="lead">{intro}</p></div><SectorDiagram kind={slug} contexts={contexts[slug]}/></div>
   <p class="note">هذه أسئلة للتخطيط وليست توصية تشغيلية أو شهادة امتثال. الالتزامات تختلف بحسب الجهة والقطاع وحالة الاستخدام، والإتاحة التشغيلية لمنتجات AIGAS غير متحققة.</p>
   <section class="block review-questions"><h2>قرارات تبدأ<br/>بالسؤال الصحيح.</h2><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></section>
   <section class="block"><h2>خطوة عملية</h2><p>سجّل الغرض والبيانات والأطراف المتأثرة، ثم اطلب مراجعة الأمن والخصوصية والامتثال والمالك المسؤول قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href={`/knowledge/${sectorGuides[slug][0]}/`}>{sectorGuides[slug][1]}</a></div></section>
+  <FaqAnswers path={pagePath} />
   <SectorContentExtension kind={slug}/>
 </PageShell>

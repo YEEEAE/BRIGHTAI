@@ -1,4 +1,5 @@
 ---
+import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
@@ -12,6 +13,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <div class="reading-layout"><aside class="reading-nav" aria-label="في هذا الدليل"><h2>في هذا الدليل</h2><a href="#enterprise-experiment">حوكمة التجارب</a><a href="#part-1">صفة المرجع ونطاقه</a><a href="#part-2">خطوات العمل</a><a href="#decision">بوابات القرار</a><a href="#example">مثال اصطناعي</a><a href="#limits">الحدود والخطوة التالية</a><a href="/docs/">← كل الأدلة</a></aside><article>
     <p class="eyebrow">دليل عملي · الاطلاع على المصادر موضح في بيانات التحرير</p><h1>حوكمة الذكاء الاصطناعي في السعودية</h1>
     <p class="lead">ابدأ باستخدام واحد: سمِّ مالكه، وحدد غرضه وبياناته والقرار الذي يؤثر فيه، ثم اجمع المراجعات اللازمة قبل إدخال بيانات فعلية. مخرجك الأول بطاقة استخدام وقرار اختبار محدود، لا شراء منصة ولا موافقة عامة على AI.</p>
+        <AnswerUnits slug="ai-governance-saudi" />
     <section class="block" id="enterprise-experiment"><h2>ما المقصود بحوكمة الذكاء الاصطناعي في تجارب المؤسسات؟</h2>
       <p>حوكمة الذكاء الاصطناعي في تجارب المؤسسات هي تحديد المسؤول عن تجربة استخدام AI، وغرضها وبياناتها وحدود صلاحياتها، وكيف تُقاس مخاطرها ومن يقرر استمرارها أو إيقافها. تبدأ التجربة بنطاق موثق واختبارات وقرار من المخول؛ نجاح العرض التقني وحده لا يثبت سلامة الاستخدام أو امتثال المؤسسة.</p>
       <p><strong>الشروط والحدود:</strong> هذا تعريف عملي تعليمي مستند إلى وظائف إطار NIST الطوعي، وليس تعريفًا نظاميًا سعوديًا. تُراجع المتطلبات القانونية والقطاعية بحسب الحالة؛ ولا يثبت هذا الشرح أن BRIGHTAI يشغّل هذه الضوابط في بيئة عميل.</p>

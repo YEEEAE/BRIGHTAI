@@ -9,5 +9,7 @@ export const organization = {
   description: 'هوية متخصصة في حوكمة وأمان الذكاء الاصطناعي، ومنظومة AIGAS للمنتجات الموجهة للجهات الحكومية والقطاع الخاص السعودي.',
   url: 'https://brightai.live/',
   logo: new URL(brand.logo, 'https://brightai.live').href,
+  areaServed: { '@type': 'Country', name: 'المملكة العربية السعودية' },
+  knowsLanguage: ['ar-SA', 'en'],
 };
 export const identityLimit = 'الاسم المتداول وفق مرجع المالك؛ الصيغة القانونية ورقم السجل والعنوان والشهادات والروابط الخارجية للكيان غير مثبتة هنا.';
