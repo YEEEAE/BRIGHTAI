@@ -1,2 +1,0 @@
-direction,category,object,source_migration,source_sha256_12,target_receipt,explanation
-summary,summary,verdict,,,,"PARITY; receipts 53/53 matching, absent 0, sha-mismatch 0."

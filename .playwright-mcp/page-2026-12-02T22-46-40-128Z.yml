@@ -1,0 +1,649 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Home" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: How to
+          - link "Start" [ref=e22] [cursor=pointer]:
+            - /url: /how-to/start
+          - link "Build" [ref=e26] [cursor=pointer]:
+            - /url: /how-to/build
+          - link "Sell" [ref=e30] [cursor=pointer]:
+            - /url: /how-to/sell
+          - link "Scale" [ref=e34] [cursor=pointer]:
+            - /url: /how-to/scale
+        - link "Resources" [ref=e37] [cursor=pointer]:
+          - /url: /resources
+        - link "Pricing" [ref=e40] [cursor=pointer]:
+          - /url: /pricing
+        - link "Run a company" [ref=e41] [cursor=pointer]:
+          - /url: https://app.cofounder.co/os
+  - generic [ref=e53]:
+    - heading "Cofounder lets you run an entire company with AI" [level=1] [ref=e55]
+    - paragraph [ref=e56]: Start with an AI roadmap, then hand off engineering, sales, marketing, design, finance, and ops to agents.
+    - generic [ref=e57]:
+      - link "Run a company" [ref=e58] [cursor=pointer]:
+        - /url: https://app.cofounder.co/os
+      - button "Copy Setup Prompt" [ref=e62] [cursor=pointer]
+  - generic "social proof" [ref=e68]:
+    - generic [ref=e69]:
+      - link "View Cofounder case studies" [ref=e70] [cursor=pointer]:
+        - /url: /resources
+        - img "ActiveGraph" [ref=e72]
+      - link "View Cofounder case studies" [ref=e73] [cursor=pointer]:
+        - /url: /resources
+        - img "Veery" [ref=e75]
+      - link "View Cofounder case studies" [ref=e76] [cursor=pointer]:
+        - /url: /resources
+        - generic [ref=e77]: LearnPath
+      - link "View Cofounder case studies" [ref=e79] [cursor=pointer]:
+        - /url: /resources
+        - generic [ref=e80]: Valence OS
+      - generic: Case Studies
+    - paragraph [ref=e82]: over 10,650 companies are running on Cofounder
+  - generic [ref=e84]:
+    - heading "Cofounder is an agent orchestration platform designed to help you run an entire business" [level=2] [ref=e86]: Cofounder is an agent orchestration platformdesigned to help you run an entire business
+    - generic [ref=e87]:
+      - generic [ref=e88]: General-intelligence-company/superoptimizers
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e95]:
+            - generic [ref=e96]:
+              - generic [ref=e97]: SG
+              - generic [ref=e99]: General Intelligence...
+            - generic [ref=e102]:
+              - generic [ref=e103]: Z
+              - generic [ref=e104]: 60%
+          - img [ref=e112]:
+            - img "Cofounder" [ref=e145]
+            - generic [ref=e147]: Strategy
+            - generic [ref=e152]: Finance
+            - generic [ref=e157]: Marketing
+            - generic [ref=e162]: Support
+            - generic [ref=e167]: Website
+            - generic [ref=e172]: Operations
+            - generic [ref=e177]: Design
+            - generic [ref=e182]: Sales
+        - generic [ref=e188]:
+          - generic [ref=e189]:
+            - generic [ref=e190]: Home
+            - generic [ref=e191]: Company
+            - generic [ref=e192]: Cofounder
+            - generic [ref=e193]: Work
+            - generic [ref=e194]: Context
+          - generic [ref=e195]: Ask cofounder to spin up new tasks agents...
+    - generic [ref=e204]:
+      - paragraph [ref=e205]: Agentic departments — Cofounder is designed like a real company, with departments, managers, and shared context.
+      - paragraph [ref=e206]: Human in the loop — Agents work alongside you, requiring approval when potentially dangerous actions are taken.
+      - paragraph [ref=e207]: Fully extensible — Easily connect MCP, custom APIs, custom skills, or an entire custom codebase to cofounder.
+    - generic [ref=e208]:
+      - generic [ref=e209]:
+        - heading "Put your agents to work." [level=3] [ref=e210]
+        - paragraph [ref=e211]: Bring your company context and start with one concrete task.
+      - link "Start in Cofounder" [ref=e212] [cursor=pointer]:
+        - /url: https://app.cofounder.co/os
+  - generic [ref=e218]:
+    - generic [ref=e219]:
+      - paragraph [ref=e220]: What Cofounder does
+      - heading "Keep building the product. Put Cofounder to work on the company." [level=2] [ref=e221]
+      - paragraph [ref=e222]: Start with the outcome you need. Cofounder brings the right company context and capabilities together, then keeps you in control of what goes live.
+    - generic [ref=e223]:
+      - article [ref=e224]:
+        - generic [ref=e225]:
+          - paragraph [ref=e226]: 1.0 — Launch
+          - heading "Cofounder launches a company with you" [level=3] [ref=e227]:
+            - generic [ref=e228]: Cofounder launches a company
+            - text: with you
+          - paragraph [ref=e229]: Give Cofounder the product you built. It turns that context into the positioning, brand, website, and launch materials you need to go to market. Everything Cofounder creates stays aligned to the same company story.
+          - generic [ref=e230]:
+            - button "1.1 Business positioning" [ref=e231]:
+              - generic [ref=e232]: "1.1"
+              - generic [ref=e233]: Business positioning
+            - button "1.2 Brand identity" [ref=e237]:
+              - generic [ref=e238]: "1.2"
+              - generic [ref=e239]: Brand identity
+            - button "1.3 Marketing website" [ref=e243]:
+              - generic [ref=e244]: "1.3"
+              - generic [ref=e245]: Marketing website
+            - button "1.4 Launch content" [ref=e249]:
+              - generic [ref=e250]: "1.4"
+              - generic [ref=e251]: Launch content
+        - generic [ref=e258]:
+          - generic [ref=e263]:
+            - generic [ref=e265]:
+              - generic [ref=e266]: Idea stage
+              - generic [ref=e267]: 1/1
+            - generic [ref=e269]:
+              - generic [ref=e270]: Initial stage
+              - generic [ref=e271]: 0/3
+            - generic [ref=e273]:
+              - generic [ref=e274]: Identity stage
+              - generic [ref=e275]: 0/4
+          - generic [ref=e280]:
+            - generic [ref=e281]: Initial Idea
+            - generic [ref=e282]: User task
+          - generic [ref=e290]:
+            - generic [ref=e291]: Pick a Company Name
+            - generic [ref=e292]: User task
+          - generic [ref=e300]:
+            - generic [ref=e301]: Connect Product Context
+            - generic [ref=e302]: Agent task
+          - generic [ref=e310]:
+            - generic [ref=e311]: Incorporate LLC
+            - generic [ref=e312]: Agent requires approval
+          - generic [ref=e316]:
+            - generic [ref=e321]:
+              - generic [ref=e322]: Setup Social Presence
+              - generic [ref=e323]: Agent task
+            - generic [ref=e331]:
+              - generic [ref=e332]: Buy Domain
+              - generic [ref=e333]: User task
+            - generic [ref=e341]:
+              - generic [ref=e342]: Logo & Brand Spec
+              - generic [ref=e343]: Agent task
+          - generic [ref=e351]:
+            - generic [ref=e352]: Open Bank Account
+            - generic [ref=e353]: Agent requires approval
+      - article [ref=e357]:
+        - generic [ref=e358]:
+          - paragraph [ref=e359]: 2.0 — Grow
+          - heading "Cofounder finds the right customers and gives them a reason to care" [level=3] [ref=e360]:
+            - generic [ref=e361]: Cofounder finds the right customers
+            - text: and gives them a reason to care
+          - paragraph [ref=e362]: Cofounder researches the market, finds promising prospects, and runs coordinated growth work with your company context built in. Research, outreach, and marketing stay coordinated in Cofounder.
+          - generic [ref=e363]:
+            - button "2.1 Customer research" [ref=e364]:
+              - generic [ref=e365]: "2.1"
+              - generic [ref=e366]: Customer research
+            - button "2.2 Prospect discovery" [ref=e370]:
+              - generic [ref=e371]: "2.2"
+              - generic [ref=e372]: Prospect discovery
+            - button "2.3 Email outreach" [ref=e376]:
+              - generic [ref=e377]: "2.3"
+              - generic [ref=e378]: Email outreach
+            - button "2.4 Marketing and Newsletters" [ref=e382]:
+              - generic [ref=e383]: "2.4"
+              - generic [ref=e384]: Marketing and Newsletters
+        - generic [ref=e390]:
+          - generic [ref=e392]:
+            - generic [ref=e393]: Email Preview
+            - generic [ref=e400]:
+              - generic [ref=e401]:
+                - generic [ref=e402]:
+                  - generic [ref=e403]: To
+                  - generic [ref=e404]:
+                    - generic [ref=e405]: Sarah Chen
+                    - generic [ref=e406]: sarah@acme.com
+                - generic [ref=e408]:
+                  - generic [ref=e409]: From
+                  - generic [ref=e410]:
+                    - generic [ref=e411]: Tanner Holloway
+                    - generic [ref=e412]: tanner.holloway@ridgepoint.io
+                - generic [ref=e414]:
+                  - generic [ref=e415]: Subject
+                  - generic [ref=e416]: Thought you could use Cofounder for Acme
+              - generic [ref=e418]:
+                - paragraph [ref=e419]: Hey Sarah,
+                - paragraph [ref=e420]: I’ve been following how quickly your team at Acme has been shipping, going from a single product to a full suite in under a year is seriously impressive.
+                - paragraph [ref=e421]: At Ridgepoint, we’re building SignalLayer, a platform that helps teams unify and act on real-time customer and product data across their stack. Instead of jumping between tools, SignalLayer surfaces what actually matters and automates workflows based on live signals — whether that’s user behavior, support activity, or product usage.
+          - generic [ref=e423]:
+            - generic [ref=e424]: Email Campaign Report
+            - generic [ref=e428]:
+              - generic [ref=e429]:
+                - generic [ref=e431]:
+                  - text: Open Rate
+                  - generic [ref=e432]:
+                    - generic [ref=e433]:
+                      - generic [ref=e434]: "4"
+                      - text: "%"
+                    - generic [ref=e435]: 12%
+                - generic [ref=e440]:
+                  - generic [ref=e443]:
+                    - generic [ref=e444]: Opened
+                    - generic [ref=e445]: "3"
+                  - generic [ref=e448]:
+                    - generic [ref=e449]: Unopened
+                    - generic [ref=e450]: "6"
+              - generic [ref=e451]:
+                - generic [ref=e452]:
+                  - generic [ref=e453]: Audience
+                  - generic [ref=e454]: "-"
+                - generic [ref=e455]:
+                  - generic [ref=e456]: Sent
+                  - generic [ref=e457]: "0"
+                - generic [ref=e458]:
+                  - generic [ref=e459]: Delivered
+                  - generic [ref=e460]: "0"
+                - generic [ref=e461]:
+                  - generic [ref=e462]: Bounced
+                  - generic [ref=e463]:
+                    - generic [ref=e464]: 0%
+                    - generic [ref=e466]: "0"
+                - generic [ref=e467]:
+                  - generic [ref=e468]: Replied
+                  - generic [ref=e469]:
+                    - generic [ref=e470]: 0%
+                    - generic [ref=e472]: "0"
+              - button "View details" [ref=e473]
+      - article [ref=e474]:
+        - generic [ref=e475]:
+          - paragraph [ref=e476]: 3.0 — Operate
+          - heading "Cofounder keeps the business moving after launch" [level=3] [ref=e477]:
+            - generic [ref=e478]: Cofounder keeps the business moving
+            - text: after launch
+          - paragraph [ref=e479]: Bring formation, analytics, support, and recurring company work into Cofounder without giving up control. The same Cofounder context keeps every part of the business moving together.
+          - generic [ref=e480]:
+            - button "3.1 LLC incorporation" [ref=e481]:
+              - generic [ref=e482]: "3.1"
+              - generic [ref=e483]: LLC incorporation
+            - button "3.2 Product analytics" [ref=e487]:
+              - generic [ref=e488]: "3.2"
+              - generic [ref=e489]: Product analytics
+            - button "3.3 Customer support" [ref=e493]:
+              - generic [ref=e494]: "3.3"
+              - generic [ref=e495]: Customer support
+            - button "3.4 Recurring workflows" [ref=e499]:
+              - generic [ref=e500]: "3.4"
+              - generic [ref=e501]: Recurring workflows
+        - generic [ref=e507]:
+          - generic [ref=e509]:
+            - generic [ref=e510]:
+              - generic [ref=e512]:
+                - generic [ref=e513]: Sign ups
+                - generic [ref=e515]: "211"
+                - generic [ref=e584]: +34%
+              - generic [ref=e599]:
+                - generic [ref=e600]: Daily active users
+                - generic [ref=e602]: "9.262"
+                - generic [ref=e671]: +8%
+              - generic [ref=e686]:
+                - generic [ref=e687]: Monthly active users
+                - generic [ref=e689]: "44.264"
+                - generic [ref=e758]: +37%
+            - generic [ref=e773]:
+              - generic [ref=e774]: Time Series
+              - generic [ref=e775]:
+                - generic [ref=e776]:
+                  - generic [ref=e777]:
+                    - generic [ref=e778]: 400k
+                    - generic [ref=e779]: 300k
+                    - generic [ref=e780]: 200k
+                    - generic [ref=e781]: 100k
+                  - generic [ref=e788]:
+                    - generic [ref=e789]: 0 ns
+                    - generic [ref=e792]: 0.50 s
+                    - generic [ref=e795]: 1.00 s
+                    - generic [ref=e798]: 1.50 s
+                    - generic [ref=e801]: 2.00 s
+                    - generic [ref=e804]: 2.50 s
+                    - generic [ref=e807]: 3.00 s
+                    - generic [ref=e810]: 3.50 s
+                    - generic [ref=e813]: 4.00 s
+                - generic [ref=e816]:
+                  - generic [ref=e817]: Week 1
+                  - generic [ref=e820]: Week 2
+                  - generic [ref=e823]: Week 3
+          - generic [ref=e826]:
+            - generic [ref=e827]: Live users
+            - generic [ref=e832]:
+              - generic [ref=e833]: 2,843
+              - generic [ref=e834]: people signed up this week
+  - generic [ref=e836]:
+    - heading "Learn how to start a company" [level=2] [ref=e837]
+    - paragraph [ref=e838]: Read the guide, then let Cofounder turn each step into a roadmap, tasks, and agents.
+    - link "Put the guide to work" [ref=e839] [cursor=pointer]:
+      - /url: https://app.cofounder.co/os
+  - generic [ref=e842]:
+    - generic [ref=e844]:
+      - generic [ref=e845]:
+        - link "Chapter 1 How To Start Chapter I by Cofounder 2026 Read this chapter (I)" [ref=e846] [cursor=pointer]:
+          - /url: /how-to/start
+          - generic [ref=e851]:
+            - heading "Chapter 1 How To Start" [level=3] [ref=e853]
+            - generic [ref=e856]: Chapter I
+            - generic [ref=e857]:
+              - generic [ref=e858]: by Cofounder
+              - generic [ref=e859]: "2026"
+          - generic [ref=e860]: Read this chapter (I)
+        - link "Chapter 2 How To Build Chapter II by Cofounder 2026 Read this chapter (II)" [ref=e866] [cursor=pointer]:
+          - /url: /how-to/build
+          - generic [ref=e871]:
+            - heading "Chapter 2 How To Build" [level=3] [ref=e873]
+            - generic [ref=e876]: Chapter II
+            - generic [ref=e877]:
+              - generic [ref=e878]: by Cofounder
+              - generic [ref=e879]: "2026"
+          - generic [ref=e880]: Read this chapter (II)
+      - generic [ref=e886]:
+        - link "Chapter 3 How To Sell Chapter III by Cofounder 2026 Read this chapter (III)" [ref=e887] [cursor=pointer]:
+          - /url: /how-to/sell
+          - generic [ref=e892]:
+            - heading "Chapter 3 How To Sell" [level=3] [ref=e894]
+            - generic [ref=e897]: Chapter III
+            - generic [ref=e898]:
+              - generic [ref=e899]: by Cofounder
+              - generic [ref=e900]: "2026"
+          - generic [ref=e901]: Read this chapter (III)
+        - link "Chapter 4 How To Scale Chapter IV by Cofounder 2026 Read this chapter (IV)" [ref=e907] [cursor=pointer]:
+          - /url: /how-to/scale
+          - generic [ref=e912]:
+            - heading "Chapter 4 How To Scale" [level=3] [ref=e914]
+            - generic [ref=e917]: Chapter IV
+            - generic [ref=e918]:
+              - generic [ref=e919]: by Cofounder
+              - generic [ref=e920]: "2026"
+          - generic [ref=e921]: Read this chapter (IV)
+    - generic:
+      - link "Download full guide":
+        - /url: /guides/cofounder-founder-guide.pdf
+  - region "All the tools and systems your company needs" [ref=e929]:
+    - generic [ref=e930]:
+      - generic [ref=e931]:
+        - heading "All the tools and systems your company needs" [level=2] [ref=e932]
+        - paragraph [ref=e933]: Give agents the context, tools, and approvals they need to keep company work moving.
+      - generic [ref=e935]:
+        - button "You stay in control, nothing ships without your approval" [pressed] [ref=e936]
+        - button "Run multiple tasks in the background at the same time." [ref=e939]
+        - button "Customize agents with apps, skills, and schedules" [ref=e942]
+      - generic [ref=e950]:
+        - generic [ref=e982]:
+          - navigation [ref=e983]:
+            - button "Enrich contacts" [ref=e984]
+            - button "Research contacts" [ref=e985]
+            - button "Send Outreach Emails" [ref=e986]
+            - button "Campaigns" [ref=e987]
+          - generic [ref=e988]:
+            - generic [ref=e989]:
+              - generic [ref=e990]: Email Preview
+              - generic [ref=e999]:
+                - button "Previous" [ref=e1000]
+                - button "Next" [ref=e1003]
+            - generic [ref=e1007]:
+              - generic [ref=e1008]: To
+              - generic [ref=e1009]:
+                - generic [ref=e1010]: Sarah Chen
+                - generic [ref=e1011]: sarah@acme.com
+            - generic [ref=e1013]:
+              - generic [ref=e1014]: From
+              - generic [ref=e1015]:
+                - generic [ref=e1016]: Tanner Holloway
+                - generic [ref=e1017]: tanner.holloway@ridgepoint.io
+            - generic [ref=e1019]:
+              - generic [ref=e1020]: Subject
+              - generic [ref=e1021]: Thought you could use SignalLayer for Acme
+            - generic [ref=e1024]:
+              - paragraph [ref=e1025]: Hey Sarah,
+              - paragraph [ref=e1026]: I’ve been following how quickly your team at Acme has been shipping, going from a single product to a full suite in under a year is seriously impressive.
+              - paragraph [ref=e1027]: At Ridgepoint, we’re building SignalLayer, a platform that helps teams unify and act on real-time customer and product data across their stack. Instead of jumping between tools, SignalLayer surfaces what actually matters and automates workflows based on live signals — whether that’s user behavior,
+        - generic [ref=e1058]:
+          - generic [ref=e1080]: Sales outreach campaign
+          - generic [ref=e1081]:
+            - button "Previous campaign" [ref=e1083]
+            - generic [ref=e1087]: 1/3
+            - button "Next campaign" [ref=e1088]
+  - generic [ref=e1093]:
+    - heading "Build across industries" [level=3] [ref=e1094]
+    - paragraph [ref=e1095]: From software products to service platforms and marketplaces Cofounder helps you turn ideas into working companies.
+    - generic [ref=e1098]:
+      - generic [ref=e1099]:
+        - generic [ref=e1100]: Q
+        - generic [ref=e1102]: W
+        - generic [ref=e1104]: E
+        - generic [ref=e1106]: A
+        - generic [ref=e1108]: I
+        - generic [ref=e1110]: S
+        - generic [ref=e1112]: D
+        - generic [ref=e1114]: R
+        - generic [ref=e1116]: P
+        - generic [ref=e1118]: L
+        - generic [ref=e1120]: A
+        - generic [ref=e1122]: T
+        - generic [ref=e1124]: F
+        - generic [ref=e1126]: O
+        - generic [ref=e1128]: R
+        - generic [ref=e1130]: M
+        - generic [ref=e1132]: T
+        - generic [ref=e1134]: I
+        - generic [ref=e1136]: A
+      - generic [ref=e1138]:
+        - generic [ref=e1139]: R
+        - generic [ref=e1141]: A
+        - generic [ref=e1143]: I
+        - generic [ref=e1145]: V
+        - generic [ref=e1147]: O
+        - generic [ref=e1149]: I
+        - generic [ref=e1151]: C
+        - generic [ref=e1153]: E
+        - generic [ref=e1155]: A
+        - generic [ref=e1157]: G
+        - generic [ref=e1159]: E
+        - generic [ref=e1161]: "N"
+        - generic [ref=e1163]: T
+        - generic [ref=e1165]: B
+        - generic [ref=e1167]: V
+        - generic [ref=e1169]: C
+        - generic [ref=e1171]: X
+        - generic [ref=e1173]: Z
+        - generic [ref=e1175]: Q
+      - generic [ref=e1177]:
+        - generic [ref=e1178]: "Y"
+        - generic [ref=e1180]: O
+        - generic [ref=e1182]: U
+        - generic [ref=e1184]: T
+        - generic [ref=e1186]: U
+        - generic [ref=e1188]: B
+        - generic [ref=e1190]: E
+        - generic [ref=e1192]: C
+        - generic [ref=e1194]: H
+        - generic [ref=e1196]: A
+        - generic [ref=e1198]: "N"
+        - generic [ref=e1200]: "N"
+        - generic [ref=e1202]: E
+        - generic [ref=e1204]: L
+        - generic [ref=e1206]: O
+        - generic [ref=e1208]: P
+        - generic [ref=e1210]: L
+        - generic [ref=e1212]: K
+        - generic [ref=e1214]: J
+      - generic [ref=e1216]:
+        - generic [ref=e1217]: W
+        - generic [ref=e1219]: E
+        - generic [ref=e1221]: R
+        - generic [ref=e1223]: T
+        - generic [ref=e1225]: V
+        - generic [ref=e1227]: I
+        - generic [ref=e1229]: B
+        - generic [ref=e1231]: E
+        - generic [ref=e1233]: C
+        - generic [ref=e1235]: O
+        - generic [ref=e1237]: D
+        - generic [ref=e1239]: I
+        - generic [ref=e1241]: "N"
+        - generic [ref=e1243]: G
+        - generic [ref=e1245]: I
+        - generic [ref=e1247]: D
+        - generic [ref=e1249]: E
+        - generic [ref=e1251]: T
+        - generic [ref=e1253]: "Y"
+      - generic [ref=e1255]:
+        - generic [ref=e1256]: A
+        - generic [ref=e1258]: I
+        - generic [ref=e1260]: "N"
+        - generic [ref=e1262]: E
+        - generic [ref=e1264]: W
+        - generic [ref=e1266]: S
+        - generic [ref=e1268]: L
+        - generic [ref=e1270]: E
+        - generic [ref=e1272]: T
+        - generic [ref=e1274]: T
+        - generic [ref=e1276]: E
+        - generic [ref=e1278]: R
+        - generic [ref=e1280]: F
+        - generic [ref=e1282]: I
+        - generic [ref=e1284]: R
+        - generic [ref=e1286]: M
+        - generic [ref=e1288]: B
+        - generic [ref=e1290]: "N"
+        - generic [ref=e1292]: M
+      - generic [ref=e1294]:
+        - generic [ref=e1295]: G
+        - generic [ref=e1297]: R
+        - generic [ref=e1299]: E
+        - generic [ref=e1301]: C
+        - generic [ref=e1303]: R
+        - generic [ref=e1305]: U
+        - generic [ref=e1307]: I
+        - generic [ref=e1309]: T
+        - generic [ref=e1311]: I
+        - generic [ref=e1313]: "N"
+        - generic [ref=e1315]: G
+        - generic [ref=e1317]: F
+        - generic [ref=e1319]: I
+        - generic [ref=e1321]: R
+        - generic [ref=e1323]: M
+        - generic [ref=e1325]: B
+        - generic [ref=e1327]: "N"
+        - generic [ref=e1329]: M
+        - generic [ref=e1331]: K
+      - generic [ref=e1333]:
+        - generic [ref=e1334]: H
+        - generic [ref=e1336]: C
+        - generic [ref=e1338]: O
+        - generic [ref=e1340]: "N"
+        - generic [ref=e1342]: T
+        - generic [ref=e1344]: E
+        - generic [ref=e1346]: "N"
+        - generic [ref=e1348]: T
+        - generic [ref=e1350]: W
+        - generic [ref=e1352]: R
+        - generic [ref=e1354]: I
+        - generic [ref=e1356]: T
+        - generic [ref=e1358]: E
+        - generic [ref=e1360]: R
+        - generic [ref=e1362]: P
+        - generic [ref=e1364]: O
+        - generic [ref=e1366]: I
+        - generic [ref=e1368]: U
+        - generic [ref=e1370]: "Y"
+      - generic [ref=e1372]:
+        - generic [ref=e1373]: J
+        - generic [ref=e1375]: C
+        - generic [ref=e1377]: O
+        - generic [ref=e1379]: "N"
+        - generic [ref=e1381]: S
+        - generic [ref=e1383]: U
+        - generic [ref=e1385]: L
+        - generic [ref=e1387]: T
+        - generic [ref=e1389]: I
+        - generic [ref=e1391]: "N"
+        - generic [ref=e1393]: G
+        - generic [ref=e1395]: B
+        - generic [ref=e1397]: V
+        - generic [ref=e1399]: C
+        - generic [ref=e1401]: X
+        - generic [ref=e1403]: Z
+        - generic [ref=e1405]: Z
+        - generic [ref=e1407]: L
+        - generic [ref=e1409]: Q
+      - generic [ref=e1411]:
+        - generic [ref=e1412]: K
+        - generic [ref=e1414]: S
+        - generic [ref=e1416]: U
+        - generic [ref=e1418]: P
+        - generic [ref=e1420]: P
+        - generic [ref=e1422]: O
+        - generic [ref=e1424]: R
+        - generic [ref=e1426]: T
+        - generic [ref=e1428]: A
+        - generic [ref=e1430]: G
+        - generic [ref=e1432]: E
+        - generic [ref=e1434]: "N"
+        - generic [ref=e1436]: T
+        - generic [ref=e1438]: M
+        - generic [ref=e1440]: "N"
+        - generic [ref=e1442]: B
+        - generic [ref=e1444]: V
+        - generic [ref=e1446]: C
+        - generic [ref=e1448]: X
+      - generic [ref=e1450]:
+        - generic [ref=e1451]: L
+        - generic [ref=e1453]: R
+        - generic [ref=e1455]: U
+        - generic [ref=e1457]: "Y"
+        - generic [ref=e1459]: A
+        - generic [ref=e1461]: D
+        - generic [ref=e1463]: G
+        - generic [ref=e1465]: R
+        - generic [ref=e1467]: O
+        - generic [ref=e1469]: W
+        - generic [ref=e1471]: T
+        - generic [ref=e1473]: H
+        - generic [ref=e1475]: A
+        - generic [ref=e1477]: G
+        - generic [ref=e1479]: E
+        - generic [ref=e1481]: "N"
+        - generic [ref=e1483]: C
+        - generic [ref=e1485]: "Y"
+        - generic [ref=e1487]: Z
+  - contentinfo [ref=e1489]:
+    - generic [ref=e1494]:
+      - generic [ref=e1495]:
+        - heading "Run an entire company with AI agents" [level=2] [ref=e1496]
+        - navigation [ref=e1497]:
+          - generic [ref=e1498]:
+            - generic [ref=e1499]: How to
+            - link "How to start" [ref=e1501] [cursor=pointer]:
+              - /url: /how-to/start
+            - link "How to build" [ref=e1503] [cursor=pointer]:
+              - /url: /how-to/build
+            - link "How to sell" [ref=e1505] [cursor=pointer]:
+              - /url: /how-to/sell
+            - link "How to scale" [ref=e1507] [cursor=pointer]:
+              - /url: /how-to/scale
+          - generic [ref=e1508]:
+            - generic [ref=e1509]:
+              - link "Homepage" [ref=e1511] [cursor=pointer]:
+                - /url: /
+              - link "Resources" [ref=e1513] [cursor=pointer]:
+                - /url: /resources
+              - link "Research" [ref=e1515] [cursor=pointer]:
+                - /url: /research
+              - link "Pricing" [ref=e1517] [cursor=pointer]:
+                - /url: /pricing
+              - link "Careers" [ref=e1519] [cursor=pointer]:
+                - /url: https://generalintelligencecompany.com/careers
+            - generic [ref=e1520]:
+              - link "Privacy Policy" [ref=e1522] [cursor=pointer]:
+                - /url: /privacy-policy
+              - link "Terms of Service" [ref=e1524] [cursor=pointer]:
+                - /url: https://cofounder.co/terms
+              - link "Docs" [ref=e1526] [cursor=pointer]:
+                - /url: https://docs.cofounder.co/cli
+              - link "Support" [ref=e1528] [cursor=pointer]:
+                - /url: /support
+        - generic [ref=e1529]:
+          - link "X" [ref=e1530] [cursor=pointer]:
+            - /url: https://x.com/intelligenceco
+          - link "LinkedIn" [ref=e1535] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/the-general-intelligence-company-of-new-york/
+        - generic [ref=e1541]:
+          - paragraph [ref=e1542]:
+            - text: Automate with
+            - generic [ref=e1543]: SOC 2
+            - text: compliant security
+          - paragraph [ref=e1548]: Copyright © 2026 The General Intelligence Company Of New York
+          - paragraph [ref=e1549]:
+            - text: Design by
+            - link "Altalogy" [ref=e1550] [cursor=pointer]:
+              - /url: https://www.altalogy.com/?rel=gic-cofounder
+      - generic [ref=e1553]:
+        - img "Cofounder product preview" [ref=e1554]
+        - generic [ref=e1555]:
+          - paragraph [ref=e1556]: Cofounder gives your AI agent the tools to run your company.
+          - link "Run a company" [ref=e1557] [cursor=pointer]:
+            - /url: https://app.cofounder.co/os
+    - generic [ref=e1561]:
+      - generic [ref=e1562]: Made with
+      - generic [ref=e1566]: by The General Intelligence Company Of New York
