@@ -24,11 +24,12 @@ const collection = {
   <header><h1>{hub.title}</h1><p class="lead">{hub.summary}</p></header>
   <section class="block">
     <h2>أدلة عملية للبدء</h2>
+    <p>{hub.guideIntro}</p>
     <ul>{hub.guides.map(([slug, name]) => <li><a href={guidePath(slug)}>{name}</a></li>)}</ul>
   </section>
   <section class="block">
     <h2>مختبرات تعليمية مرتبطة</h2>
-    <p>جرّب السيناريوهات ببيانات اصطناعية.</p>
+    <p>{hub.labCheck}</p>
     <ul>{hub.products.map(([slug, name]) => <li><a href={`/products/${slug}/`}>مختبر <bdi lang="en">{name}</bdi></a></li>)}</ul>
   </section>
   <section class="block">

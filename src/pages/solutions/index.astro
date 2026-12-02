@@ -23,6 +23,7 @@ const layers = [
 
   <section class="block" aria-labelledby="tracks-title">
     <h2 id="tracks-title">أربعة سياقات. ومسؤوليات مختلفة.</h2>
+      <p>تختلف حلول حوكمة الذكاء الاصطناعي حسب القطاع والقرار. راجع اعتماد الخدمة في الجهة الحكومية، وموافقة المعاملة في القطاع المالي، ومعالجة بيانات المرضى في الصحة، وضوابط استخدام الموظفين في الشركات.</p>
     <p>اختر السياق الأقرب لعملك؛ تجد في كل صفحة الأسئلة نفسها مطبقة على بيانات ذلك القطاع ومسار مراجعته.</p>
     <div class="grid">
       {tracks.map(track => <article class="card"><span class="latin tag" dir="ltr">{track.label}</span><h3>{track.title}</h3><p>{track.summary}</p><a class="ghost" href={`/solutions/${track.slug}/`}>أسئلة {track.title} <span aria-hidden="true">←</span></a></article>)}
@@ -40,6 +41,7 @@ const layers = [
 
   <section class="block" aria-labelledby="path-title">
     <h2 id="path-title">ثلاث خطوات قبل اختيار أي أداة.</h2>
+      <p>قبل اختيار حل حوكمة الذكاء الاصطناعي، استخدم حالة واحدة لاختبار الضابط ومَن يراجعه. تختلف الأدلة المطلوبة بين دعم خدمة حكومية، وتسوية معاملة، ومعالجة بيانات صحية.</p>
     <ol class="list">
       <li>اكتب الغرض وحالة الاستخدام ومالكها المسؤول.</li>
       <li>صنّف البيانات والأطراف المتأثرة والقناة المعتمدة.</li>

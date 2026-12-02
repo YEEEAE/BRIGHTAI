@@ -13,14 +13,14 @@ import { accessPath } from '../../shared/access-journey.mjs';
 import { commercialOfferFor } from '../../data/commercial-offer.mjs';
 export const prerender = true;
 export const products = [
-  { slug: 'firewall', name: 'AIGAS Firewall', purpose: 'تصور منتج لفحص مدخلات ومخرجات الذكاء الاصطناعي بحثاً عن معلومات أو تعليمات قد تتطلب معالجة وفق سياسة المنشأة.', questions: ['ما فئات المعلومات التي تحتاج إلى ضوابط؟', 'كيف تُراجع نتيجة الفحص وحدودها؟', 'ما الإجراء عند اكتشاف مادة حساسة؟'] },
-  { slug: 'risk-engine', name: 'AIGAS Risk Engine', purpose: 'تصور لتقييم مخاطر حالة الاستخدام وربطها بضوابط ومراجعات يحددها مالك المنشأة.', questions: ['من يحدد منهج التقييم ومعاييره؟', 'كيف تُوثق أسباب القرار؟', 'متى يُعاد التقييم؟'] },
-  { slug: 'human-gate', name: 'AIGAS Human Gate', purpose: 'تصور لمسار مراجعة بشرية قبل اعتماد مخرجات محددة وفق سياسة الجهة، مع تحديد صاحب الصلاحية ومسار التصعيد.', questions: ['أي قرارات تتطلب مراجعة؟', 'من المخول بالاعتماد أو الرفض؟', 'كيف تسجل المراجعة والاعتراض؟'] },
-  { slug: 'ledger', name: 'AIGAS Ledger', purpose: 'تصور لحفظ أدلة تشغيلية مرتبطة بالاستخدام والقرارات وفق ضوابط وصول واحتفاظ تعتمدها الجهة.', questions: ['ما الحد الأدنى اللازم من الأدلة؟', 'من يستطيع الاطلاع عليها؟', 'ما أساس ومدة الاحتفاظ المعتمدة؟'] },
-  { slug: 'secure-chat', name: 'AIGAS Secure Chat', purpose: 'تصور لواجهة محادثة مؤسسية يمكن أن تخضع لسياسات اختيار الأدوات والمراجعة بعد إثبات البنية والتكاملات.', questions: ['ما الخدمات والنماذج التي ستُعتمد؟', 'ما إعدادات الحساب والعقد؟', 'كيف يتحقق الموظف من الإجابة؟'] },
+  { slug: 'firewall', name: 'AIGAS Firewall', purpose: 'تصور منتج لفحص مدخلات ومخرجات الذكاء الاصطناعي بحثاً عن معلومات أو تعليمات قد تتطلب معالجة وفق سياسة المنشأة.', evaluation: "لتقييم جدار حماية الذكاء الاصطناعي، اختر طلبًا اصطناعيًا في مختبر Firewall وقارن القرار بالسياسة التي أدت إليه. اسأل أي فئات البيانات الحساسة تحتاج إلى حجب وأي نتائج تحتاج مراجعة قبل إرسال الطلب.", labFocus: "في تجربة Firewall، راقب كيف يوضح القرار التعامل مع البيانات الحساسة وسبب الإحالة للمراجعة. اختبر ذلك على طلب اصطناعي قبل صياغة متطلبات النشر.", questions: ['ما فئات المعلومات التي تحتاج إلى ضوابط؟', 'كيف تُراجع نتيجة الفحص وحدودها؟', 'ما الإجراء عند اكتشاف مادة حساسة؟'] },
+  { slug: 'risk-engine', name: 'AIGAS Risk Engine', purpose: 'تصور لتقييم مخاطر حالة الاستخدام وربطها بضوابط ومراجعات يحددها مالك المنشأة.', evaluation: "قيّم أداة تقييم مخاطر الذكاء الاصطناعي على حالة واضحة. اختر أصلًا في المثال الاصطناعي، وغيّر الاحتمال أو الأثر ولاحظ كيف يتغير التصنيف، ثم اختر ضابطًا يستطيع فريقك التحقق منه.", labFocus: "عند تقييم أداة إدارة مخاطر الذكاء الاصطناعي، قارن ما تحتاج إلى تسجيله عن الخطر الأولي والضوابط والخطر المتبقي. راجع كيف يفسر المثال التصنيف المعروض.", questions: ['من يحدد منهج التقييم ومعاييره؟', 'كيف تُوثق أسباب القرار؟', 'متى يُعاد التقييم؟'] },
+  { slug: 'human-gate', name: 'AIGAS Human Gate', purpose: 'تصور لمسار مراجعة بشرية قبل اعتماد مخرجات محددة وفق سياسة الجهة، مع تحديد صاحب الصلاحية ومسار التصعيد.', evaluation: "توضح بوابة الموافقة البشرية للذكاء الاصطناعي كيف يراجع صاحب الصلاحية الإجراء المحدد وسياقه. في المثال الاصطناعي، افحص ما يراه المراجع وكيف يرتبط قرار الموافقة أو الرفض بطلب التنفيذ.", labFocus: "حدد إجراءً يحتاج إلى موافقة بشرية في العينة. راجع المعلومات التي يراها المعتمد قبل القرار وكيف تظهر حدود صلاحياته في المثال.", questions: ['أي قرارات تتطلب مراجعة؟', 'من المخول بالاعتماد أو الرفض؟', 'كيف تسجل المراجعة والاعتراض؟'] },
+  { slug: 'ledger', name: 'AIGAS Ledger', purpose: 'تصور لحفظ أدلة تشغيلية مرتبطة بالاستخدام والقرارات وفق ضوابط وصول واحتفاظ تعتمدها الجهة.', evaluation: "لتقييم سجل تدقيق قرارات الذكاء الاصطناعي، افتح حدثًا في تسلسل المثال الاصطناعي لـAIGAS Ledger. افحص معرّف القرار وحالته والدليل المرتبط به، وحدّد ما يحتاجه المراجع لتتبّع الأثر.", labFocus: "قبل تقييم AIGAS Ledger، حدّد دليل التدقيق الذي تبحث عنه، مثل وقت الموافقة أو نسخة السياسة. يوضح التسلسل الاصطناعي أين يقرأ المراجع هذه المعلومات.", questions: ['ما الحد الأدنى اللازم من الأدلة؟', 'من يستطيع الاطلاع عليها؟', 'ما أساس ومدة الاحتفاظ المعتمدة؟'] },
+  { slug: 'secure-chat', name: 'AIGAS Secure Chat', purpose: 'تصور لواجهة محادثة مؤسسية يمكن أن تخضع لسياسات اختيار الأدوات والمراجعة بعد إثبات البنية والتكاملات.', evaluation: "لتقييم محادثة آمنة مع الذكاء الاصطناعي للمنشآت، جرّب سيناريو Secure Chat ببيانات اصطناعية. راجع ما يحتويه الطلب وما يظهر من ضوابط قبل الإرسال الاختياري، ثم سجّل متطلبات منشأتك للاستخدام الفعلي.", labFocus: "ابدأ بتحديد نموذج مؤسسي يرغب فريقك في تقييمه، وما البيانات المسموح بمشاركتها معه. استخدم مثال Secure Chat لفهم كيف تظهر ضوابط المحادثة قبل الإرسال.", questions: ['ما الخدمات والنماذج التي ستُعتمد؟', 'ما إعدادات الحساب والعقد؟', 'كيف يتحقق الموظف من الإجابة؟'] },
 ];
 export function getStaticPaths() { return products.map(({ slug, ...props }) => ({ params: { product: slug }, props: { ...props, slug } })); }
-const { name, purpose, questions, slug } = Astro.props;
+const { name, purpose, evaluation, labFocus, questions, slug } = Astro.props;
 const roles: Record<string,string> = { firewall: 'من الطلب إلى القرار', 'risk-engine': 'المخاطر في سياقها', 'human-gate': 'مراجعة لها صاحب صلاحية', ledger: 'لكل قرار أثر', 'secure-chat': 'محادثة ضمن حدود واضحة' };
 const searchTopics: Record<string, string> = {
   firewall: 'جدار حماية الذكاء الاصطناعي',
@@ -49,12 +49,12 @@ const faqPage = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer:
 ---
 <PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} structuredData={faqPage} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
   <LabShell kind={slug} heading={headings[slug]}><ProductExperience kind={slug}/></LabShell>
-  <div class="product-intro" id="product-details">
-    <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p></div>
+  <section class="product-intro" id="product-details">
+    <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p><p>{labFocus}</p></div>
     <aside class="product-meta"><span class="product-mark"><ProductIcon kind={slug}/></span><div><p>منتج مستقل ضمن المنظومة</p><a class="ghost" href="/products/">كل المنتجات ←</a></div></aside>
-  </div>
+  </section>
   <p class="note">استخدم بيانات اصطناعية في المختبر. راجع <a href="/trust/">حالة الأدلة التشغيلية</a> قبل مشاركة بيانات فعلية أو اعتماد المنتج.</p>
-  <section class="block review-questions"><div><p class="eyebrow">قبل أي استخدام فعلي</p><h2>ثلاثة أسئلة<br/>تستحق المراجعة.</h2></div><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></section>
+  <section class="block review-questions"><div><p class="eyebrow">قبل أي استخدام فعلي</p><h2>ثلاثة أسئلة<br/>تستحق المراجعة.</h2></div><div><p>{evaluation}</p><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></div></section>
   <section class="block"><h2>مكان المنتج في التصور</h2><p><bdi dir="ltr">AIGAS Kernel</bdi> مكوّن مشترك يوفر الحد الأدنى اللازم للمنتجات، ولا يُباع كمنتج مرخص مستقل. أما المنتجات الخمسة فتُصمم كوحدات مستقلة وظيفياً وتجارياً وفق الـBlueprint.</p></section>
   <section class="block" data-product-next>
     <h2>الدليل وخيارات الوصول المؤسسي</h2>

@@ -54,6 +54,7 @@ const collectionSchema = {
       <header class="kc-heading"><div><p class="kc-kicker">ابحث. افهم. طبّق.</p><h1>أدلة حوكمة الذكاء الاصطناعي<br/><em>في السعودية.</em></h1><p>أدلة عربية لقرارات أوضح في حوكمة وأمان الذكاء الاصطناعي.</p></div><div class="kc-total"><b>{articles.length}</b><span>دليلًا من محتوى الموقع<br/>للفهم والتطبيق</span></div></header>
       <nav aria-label="مسارات المعرفة" class="kc-notice">
         <h2>مسارات المعرفة</h2>
+          <p>ابدأ من أدلة الذكاء الاصطناعي التي تناسب مهمة فريقك: الحوكمة لتوزيع المسؤوليات، و<a href="/docs/topics/ai-risk/">إدارة المخاطر</a> لتقييم الاستخدام، وأمن البيانات لتحديد المعلومات التي يمكن مشاركتها مع الأدوات.</p>
         <ul>{knowledgeHubs.map(hub => <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>)}</ul>
       </nav>
       <section aria-label="البحث وتصفية الأدلة" class="kc-controls" role="search">
@@ -91,7 +92,8 @@ const collectionSchema = {
     </div>
     <script type="application/json" id="kc-data" set:html={JSON.stringify(articles).replace(/</g, '\\u003c')}/>
   </div>
-<aside class="kc-notice"><h2>أصول عربية قابلة للتحرير</h2><p>سياسة استخدام AI وسجل مخاطر ومصفوفة مسؤوليات وأدلة، مع أمثلة اصطناعية وترخيص واضح.</p><a href="/resources/">افتح مكتبة الأصول — دون بريد أو حساب</a></aside>
+<aside class="kc-notice"><h2>أصول عربية قابلة للتحرير</h2>
+  <p>بعد قراءة أدلة حوكمة الذكاء الاصطناعي، اختر قالبًا يُنتج أثرًا لفريقك: سياسة استخدام لتوضيح الضوابط أو <a href="/resources/ai-risk-register/">سجل مخاطر</a> لتوثيق قرار بشأن حالة واحدة.</p><p>سياسة استخدام AI وسجل مخاطر ومصفوفة مسؤوليات وأدلة، مع أمثلة اصطناعية وترخيص واضح.</p><a href="/resources/">افتح مكتبة الأصول — دون بريد أو حساب</a></aside>
 <aside class="kc-notice"><h2>عقد API للمطورين</h2><p>فهرس مولّد من سجل المسارات ومخططات الطلب والاستجابة، مع أمثلة اصطناعية موسومة كغير قابلة للتنفيذ من الصفحة العامة.</p><a href="/docs/api-contract/">افتح عقد API القابل للتحقق</a></aside>
 </PageShell>
 <script>import '../scripts/knowledge-center';</script>
