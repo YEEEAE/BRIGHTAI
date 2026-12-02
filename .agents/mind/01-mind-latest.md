@@ -1,6 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-02 SOURCE روابط داخلية: 0 هدف مكسور من 269 هدفًا على 84 صفحة، و0 `#fragment` مكسور؛ المسارات الخادمية (`/status/`، `/app/*`، `/auth/sign-up/`) تُحل من `dist/server/entry.mjs` لا كملفات HTML، والضمان `npm run test:links` المطلوب في CI؛ الحي 200 ينتظر T-01. `Audit/a3-internal-links-2026-12-02/REPORT.md`.
 - 2026-12-02 سعر بداية AIGAS المتكاملة ٥٠٠ ريال سعودي شهريًا معتمد للعرض في المصدر؛ السعر النهائي بعرض مكتوب، وأسعار المنتجات الفردية وشروطها مستقلة. `SEO/outputs/sa-content-2026-12-02/`.
 - 2026-12-02 SOURCE الحافة: Worker `brightai-ga4-edge` يضع الستة (CSP/HSTS/RP/XFO/PP/nosniff) على كل استجابة HTML بما فيها 404/5xx، بسياسة مطابقة لـNode يفرضها اختبار تكافؤ؛ المنشور ما زال يرسل `nosniff` فقط وينتظر نشرًا مصرحًا، وتقرير CSP حيًا يحتاج ربط Node (T-01).
 - 2026-12-02 OWNER: `AIGAS_APP_ENABLED=true` في `render.yaml` لفتح `/app/trial/` و`/auth/sign-up/` بعقدهما؛ الرجوع `false` + إعادة نشر. حيًا ينتظر نشر SHA مصرح وربط `brightai.live` بخدمة Node.
@@ -63,6 +64,11 @@
 
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-02] — A3 صفر هدف رابط مكسور
+- **تم:** `scripts/internal-link-graph.mjs` يمشي `dist/client` ويحل كل `<a href>` محلي إلى ملف ثابت أو مسار خادم من `dist/server/entry.mjs`، و`test:links` يفشل عند أي هدف أو `#fragment` مفقود.
+- **التحقق:** PASS — 8/8، 84 صفحة، 269 هدفًا، 121 مسار خادم، 0 مكسور؛ RED بحقن `/a3-missing-target/` ثم GREEN؛ `ci-reports gate --require internal-links` PASS.
+- **الحالة:** DONE مصدريًا؛ الحي NOT VERIFIED (T-01) وCI NOT ENFORCED (قفل فوترة T-07).
+- **ملفات:** `scripts/internal-link-graph.mjs`, `tests/internal-link-graph.test.mjs`, `.github/workflows/accessibility-performance.yml`.
 ## [2026-12-02] — دمج كلمات البحث السعودية في المتن
 - **تم:** دمج كلمات البحث في قسمين من متن كل رابط من الـ٦٧، وثلاثة أقسام لثماني صفحات أولوية؛ النص والمصادر في `SEO/outputs/sa-content-2026-12-02/body-integration.ar.md`.
 - **التحقق:** SEO 22/22، العرض التجاري 2/2، Chrome جوال 67/67 وسطح المكتب 67/67؛ sitemap 67.

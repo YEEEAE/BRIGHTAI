@@ -36,6 +36,8 @@ jobs:
           test "$(npm --version)" = "$EXPECTED_NPM"
       - run: npm ci
       - run: npm run build
+      - name: Internal link graph (no broken targets)
+        run: node scripts/ci-reports.mjs run --name internal-links -- node --test tests/internal-link-graph.test.mjs
       - run: npx playwright install --with-deps chrome
       - name: Accessibility and performance smoke (sanitized report)
         run: node scripts/ci-reports.mjs run --name accessibility-performance -- npm run test:accessibility:smoke
@@ -49,4 +51,4 @@ jobs:
           if-no-files-found: error
       - name: Release gate — reports present, passing, and on this commit
         if: always()
-        run: node scripts/ci-reports.mjs gate --require accessibility-performance
+        run: node scripts/ci-reports.mjs gate --require accessibility-performance,internal-links
