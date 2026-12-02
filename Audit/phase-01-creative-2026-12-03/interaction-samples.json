@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Business positioning",
+    "visible": true,
+    "text": "1.1\n\nBusiness positioning\n\nTurn what your product does into a sharp story for the people most likely to buy it.\n\nCompany context\n1/1\nLaunch stage\n1/4\nNext stage\n0/3\nCompany context\nCofounder memory\nBusiness positioning\nSelected capability\nBrand identity\nUpcoming capability\nMarketing website\nUpcoming capability\nLaunch content\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder studies your product, market"
+  },
+  {
+    "label": "Brand identity",
+    "visible": true,
+    "text": "1.2\n\nBrand identity\n\nCreate a brand that feels intentional before you have a full creative team.\n\nEarlier stage\n1/1\nLaunch stage\n2/4\nNext stage\n0/2\nBusiness positioning\nPrerequisite\nBrand identity\nSelected capability\nMarketing website\nUpcoming capability\nLaunch content\nUpcoming capability\n\nHOW IT WORKS\n\nStart with the company you are building and the people it needs to reach. Cofounder develops a "
+  },
+  {
+    "label": "Marketing website",
+    "visible": true,
+    "text": "1.3\n\nMarketing website\n\nTurn your positioning and brand into a polished site that is ready to convert.\n\nEarlier stage\n2/2\nLaunch stage\n3/4\nNext stage\n0/1\nBusiness positioning\nPrerequisite\nBrand identity\nPrerequisite\nMarketing website\nSelected capability\nLaunch content\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder plans the story, writes the copy, and assembles the pages around the actions you want "
+  },
+  {
+    "label": "Launch content",
+    "visible": true,
+    "text": "1.4\n\nLaunch content\n\nBuild a coordinated launch across the channels your first customers already use.\n\nEarlier stage\n3/3\nLaunch stage\n4/4\nReview stage\n0/1\nBusiness positioning\nPrerequisite\nBrand identity\nPrerequisite\nMarketing website\nPrerequisite\nLaunch content\nSelected capability\nReview work\nApproval task\n\nHOW IT WORKS\n\nOne launch brief becomes a coordinated set of channel-ready materials. Cofou"
+  },
+  {
+    "label": "Customer research",
+    "visible": true,
+    "text": "2.1\n\nCustomer research\n\nLearn how your market talks, what it buys, and where your strongest wedge is.\n\nCompany context\n1/1\nGrow stage\n1/4\nNext stage\n0/3\nCompany context\nCofounder memory\nCustomer research\nSelected capability\nProspect discovery\nUpcoming capability\nEmail outreach\nUpcoming capability\nMarketing and Newsletters\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder turns scattered market evidence"
+  },
+  {
+    "label": "Prospect discovery",
+    "visible": true,
+    "text": "2.2\n\nProspect discovery\n\nBuild focused lists around real buying signals instead of broad databases.\n\nEarlier stage\n1/1\nGrow stage\n2/4\nNext stage\n0/2\nCustomer research\nPrerequisite\nProspect discovery\nSelected capability\nEmail outreach\nUpcoming capability\nMarketing and Newsletters\nUpcoming capability\n\nHOW IT WORKS\n\nDefine the kind of company that benefits most, then let Cofounder research accounts a"
+  },
+  {
+    "label": "Email outreach",
+    "visible": true,
+    "text": "2.3\n\nEmail outreach\n\nCreate thoughtful outbound sequences and review every message before it sends.\n\nEarlier stage\n2/2\nGrow stage\n3/4\nNext stage\n0/1\nCustomer research\nPrerequisite\nProspect discovery\nPrerequisite\nEmail outreach\nSelected capability\nMarketing and Newsletters\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder combines your positioning with account research to draft outreach that sounds cons"
+  },
+  {
+    "label": "Marketing and Newsletters",
+    "visible": true,
+    "text": "2.4\n\nMarketing and Newsletters\n\nTurn company knowledge into focused marketing campaigns and newsletters people want to read.\n\nEarlier stage\n3/3\nGrow stage\n4/4\nReview stage\n0/1\nCustomer research\nPrerequisite\nProspect discovery\nPrerequisite\nEmail outreach\nPrerequisite\nMarketing and Newsletters\nSelected capability\nReview work\nApproval task\n\nHOW IT WORKS\n\nCofounder finds the ideas worth returning to, "
+  },
+  {
+    "label": "LLC incorporation",
+    "visible": true,
+    "text": "3.1\n\nLLC incorporation\n\nIncorporate your LLC without leaving Cofounder.\n\nCompany context\n1/1\nOperate stage\n1/4\nNext stage\n0/3\nCompany context\nCofounder memory\nLLC incorporation\nSelected capability\nProduct analytics\nUpcoming capability\nCustomer support\nUpcoming capability\nRecurring workflows\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder brings incorporation into your company workspace and handles th"
+  },
+  {
+    "label": "Product analytics",
+    "visible": true,
+    "text": "3.2\n\nProduct analytics\n\nSee how people use the product and what deserves your attention next.\n\nEarlier stage\n1/1\nOperate stage\n2/4\nNext stage\n0/2\nLLC incorporation\nPrerequisite\nProduct analytics\nSelected capability\nCustomer support\nUpcoming capability\nRecurring workflows\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder defines the events that matter, brings the signals into one operating view, and exp"
+  },
+  {
+    "label": "Customer support",
+    "visible": true,
+    "text": "3.3\n\nCustomer support\n\nTurn support conversations into faster answers and better product decisions.\n\nEarlier stage\n2/2\nOperate stage\n3/4\nNext stage\n0/1\nLLC incorporation\nPrerequisite\nProduct analytics\nPrerequisite\nCustomer support\nSelected capability\nRecurring workflows\nUpcoming capability\n\nHOW IT WORKS\n\nCofounder handles repeatable questions with the right company and product context, while routi"
+  },
+  {
+    "label": "Recurring workflows",
+    "visible": true,
+    "text": "3.4\n\nRecurring workflows\n\nKeep routine company work moving on a schedule, with approvals where they matter.\n\nEarlier stage\n3/3\nOperate stage\n4/4\nReview stage\n0/1\nLLC incorporation\nPrerequisite\nProduct analytics\nPrerequisite\nCustomer support\nPrerequisite\nRecurring workflows\nSelected capability\nReview work\nApproval task\n\nHOW IT WORKS\n\nGive recurring work an owner, cadence, and review point. Cofounde"
+  }
+]

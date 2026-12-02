@@ -1,0 +1,189 @@
+[
+  {
+    "i": 0,
+    "before": {
+      "value": "5",
+      "label": "Email inboxes\n$10.00\nAdditional inboxes\n5",
+      "min": "0",
+      "max": "20"
+    },
+    "max": {
+      "value": "20",
+      "label": "Email inboxes\n$40.00\nAdditional inboxes\n20"
+    },
+    "min": {
+      "value": "0",
+      "label": "Email inboxes\n$0.00\nAdditional inboxes\n0"
+    }
+  },
+  {
+    "i": 1,
+    "before": {
+      "value": "0",
+      "label": "Phone numbers\n$0.00\nPhone numbers\n0",
+      "min": "0",
+      "max": "10"
+    },
+    "max": {
+      "value": "10",
+      "label": "Phone numbers\n$30.00\nPhone numbers\n10"
+    },
+    "min": {
+      "value": "0",
+      "label": "Phone numbers\n$0.00\nPhone numbers\n0"
+    }
+  },
+  {
+    "i": 2,
+    "before": {
+      "value": "1",
+      "label": "Databases\n$15.55\nBasic databases running all month\n1",
+      "min": "0",
+      "max": "10"
+    },
+    "max": {
+      "value": "10",
+      "label": "Databases\n$155.52\nBasic databases running all month\n10"
+    },
+    "min": {
+      "value": "0",
+      "label": "Databases\n$0.00\nBasic databases running all month\n0"
+    }
+  },
+  {
+    "i": 3,
+    "before": {
+      "value": "5",
+      "label": "Other hosting\n$4.00\nHosting and data budget\n$4.00",
+      "min": "0",
+      "max": "500"
+    },
+    "max": {
+      "value": "500",
+      "label": "Other hosting\n$500.00\nHosting and data budget\n$500.00"
+    },
+    "min": {
+      "value": "0",
+      "label": "Other hosting\n$0.00\nHosting and data budget\n$0.00"
+    }
+  },
+  {
+    "i": 4,
+    "before": {
+      "value": "0",
+      "label": "Ads\n$0.00\nAd spend\n$0.00",
+      "min": "0",
+      "max": "5000"
+    },
+    "max": {
+      "value": "5000",
+      "label": "Ads\n$5,500.00\nAd spend\n$5,000.00"
+    },
+    "min": {
+      "value": "0",
+      "label": "Ads\n$0.00\nAd spend\n$0.00"
+    }
+  },
+  {
+    "i": 5,
+    "before": {
+      "value": "0",
+      "label": "Images\n$0.00\nQuality\nLow\nMedium\nHigh\nImages\n0",
+      "min": "0",
+      "max": "200"
+    },
+    "max": {
+      "value": "200",
+      "label": "Images\n$2.00\nQuality\nLow\nMedium\nHigh\nImages\n200"
+    },
+    "min": {
+      "value": "0",
+      "label": "Images\n$0.00\nQuality\nLow\nMedium\nHigh\nImages\n0"
+    }
+  },
+  {
+    "i": 6,
+    "before": {
+      "value": "0",
+      "label": "Videos\n$0.00\nClip\n5s\n8s muted\n8s audio\nVideos\n0",
+      "min": "0",
+      "max": "50"
+    },
+    "max": {
+      "value": "50",
+      "label": "Videos\n$45.50\nClip\n5s\n8s muted\n8s audio\nVideos\n50"
+    },
+    "min": {
+      "value": "0",
+      "label": "Videos\n$0.00\nClip\n5s\n8s muted\n8s audio\nVideos\n0"
+    }
+  },
+  {
+    "i": 7,
+    "before": {
+      "value": "0",
+      "label": "Web searches\n$0.00\nType\nQuick\nDetailed\nSearches\n0",
+      "min": "0",
+      "max": "5000"
+    },
+    "max": {
+      "value": "5000",
+      "label": "Web searches\n$6.00\nType\nQuick\nDetailed\nSearches\n5,000"
+    },
+    "min": {
+      "value": "0",
+      "label": "Web searches\n$0.00\nType\nQuick\nDetailed\nSearches\n0"
+    }
+  },
+  {
+    "i": 8,
+    "before": {
+      "value": "0",
+      "label": "Research\n$0.00\nDepth\nQuick\nStandard\nThorough\nTasks\n0",
+      "min": "0",
+      "max": "300"
+    },
+    "max": {
+      "value": "300",
+      "label": "Research\n$3.60\nDepth\nQuick\nStandard\nThorough\nTasks\n300"
+    },
+    "min": {
+      "value": "0",
+      "label": "Research\n$0.00\nDepth\nQuick\nStandard\nThorough\nTasks\n0"
+    }
+  },
+  {
+    "i": 9,
+    "before": {
+      "value": "0",
+      "label": "Prospects\n$0.00\nDepth\nQuick\nStandard\nThorough\nSearches\n0\nContact lookups\n0",
+      "min": "0",
+      "max": "50"
+    },
+    "max": {
+      "value": "50",
+      "label": "Prospects\n$0.60\nDepth\nQuick\nStandard\nThorough\nSearches\n50\nContact lookups\n0"
+    },
+    "min": {
+      "value": "0",
+      "label": "Prospects\n$0.00\nDepth\nQuick\nStandard\nThorough\nSearches\n0\nContact lookups\n0"
+    }
+  },
+  {
+    "i": 10,
+    "before": {
+      "value": "0",
+      "label": "Prospects\n$0.00\nDepth\nQuick\nStandard\nThorough\nSearches\n0\nContact lookups\n0",
+      "min": "0",
+      "max": "10000"
+    },
+    "max": {
+      "value": "10000",
+      "label": "Prospects\n$120.00\nDepth\nQuick\nStandard\nThorough\nSearches\n0\nContact lookups\n10,000"
+    },
+    "min": {
+      "value": "0",
+      "label": "Prospects\n$0.00\nDepth\nQuick\nStandard\nThorough\nSearches\n0\nContact lookups\n0"
+    }
+  }
+]

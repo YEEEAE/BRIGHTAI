@@ -1,0 +1,52 @@
+[
+  {
+    "checked": false,
+    "status": [
+      {
+        "text": "النسخة المُنشأة الآن متسقة وغير موقّعة؛ لا تثبت السجل السابق أو هوية المصدر.",
+        "html": "<p id=\"governance-status\" class=\"ag-status\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">النسخة المُنشأة الآن متسقة وغير موقّعة؛ لا تثبت السجل السابق أو هوية المصدر.</p>"
+      },
+      {
+        "text": "لا يوجد فحص لهذه النسخة.",
+        "html": "<p id=\"firewall-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد فحص لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا يوجد تقييم لهذه النسخة.",
+        "html": "<p id=\"risk-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد تقييم لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا توجد تشغيلات محفوظة لهذه النسخة.",
+        "html": "<p id=\"replay-summary\" role=\"status\" data-astro-cid-kyfrnohd=\"\">لا توجد تشغيلات محفوظة لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا يوجد قرار لهذه النسخة.",
+        "html": "<p id=\"review-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد قرار لهذه النسخة.</p>"
+      }
+    ]
+  },
+  {
+    "checked": true,
+    "status": [
+      {
+        "text": "FAILED · كُشف العبث في النسخة المعدّلة؛ السلسلة الأصلية متسقة، ولم يُعتمد أي بديل.",
+        "html": "<p id=\"governance-status\" class=\"ag-status\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">FAILED · كُشف العبث في النسخة المعدّلة؛ السلسلة الأصلية متسقة، ولم يُعتمد أي بديل.</p>"
+      },
+      {
+        "text": "لا يوجد فحص لهذه النسخة.",
+        "html": "<p id=\"firewall-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد فحص لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا يوجد تقييم لهذه النسخة.",
+        "html": "<p id=\"risk-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد تقييم لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا توجد تشغيلات محفوظة لهذه النسخة.",
+        "html": "<p id=\"replay-summary\" role=\"status\" data-astro-cid-kyfrnohd=\"\">لا توجد تشغيلات محفوظة لهذه النسخة.</p>"
+      },
+      {
+        "text": "لا يوجد قرار لهذه النسخة.",
+        "html": "<p id=\"review-result\" class=\"ag-result\" role=\"status\" aria-live=\"polite\" data-astro-cid-kyfrnohd=\"\">لا يوجد قرار لهذه النسخة.</p>"
+      }
+    ]
+  }
+]
