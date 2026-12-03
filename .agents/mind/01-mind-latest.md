@@ -66,6 +66,14 @@
 
 ## Ledger (الأحدث أولًا)
 
+
+## [2026-12-03] — Phase 03 مرشحات بيكسل متعددة الطبقات
+- **تم:** 7 مشاهد desktop + 5 تراكيب mobile مستقلة؛ 12 مصدر Aseprite بسبع طبقات لكل مشهد، و84 layer PNG و12 slice JSON.
+- **التحقق:** أبعاد/طبقات/alpha/metadata PASS؛ الفن الهندسي NOT ACCEPTED؛ silhouette preview غير صالح؛ motion/occlusion وbrowser/Rive NOT RUN، وGSAP غير ظاهر ضمن MCP الحالي.
+- **الحالة:** PARTIAL — محلي فقط؛ لا دمج أو commit أو push أو deploy.
+- **ملفات:** `Audit/phase-03-production-2026-12-03/REPORT.md`, `Audit/phase-03-production-2026-12-03/ASSET-MANIFEST.json`.
+- **مفتوح:** اعتماد فني، اختبار حركة/occlusion، عرض متصفح، Rive/GSAP، ومراجعة حقوق الاستخدام.
+
 ## [2026-12-03] — الاتجاه الإبداعي Phase 02
 - **تم:** ثلاث دراسات عربية؛ الأطلس موصى به بانتظار موافقة المالك قبل الإنتاج.
 - **التحقق:** Chrome PASS لـ18 تكوينًا و108 تفعيلًا بلوحة المفاتيح.

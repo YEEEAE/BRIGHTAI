@@ -1,0 +1,38 @@
+{
+  "schema": "aseprite_mcp.slice_metadata.v1",
+  "source": {
+    "sprite": "phase03-governance-master-pixel-v1.aseprite",
+    "width": 192,
+    "height": 128
+  },
+  "slices": [
+    {
+      "name": "desktop-safe",
+      "type": "custom",
+      "id": "governance-master-desktop-safe",
+      "bounds": {
+        "width": 168,
+        "height": 104,
+        "x": 12,
+        "y": 8
+      },
+      "pivot": {
+        "x": 84,
+        "y": 69
+      },
+      "nine_slice": null,
+      "color": "#00000000",
+      "data": {
+        "type": "custom",
+        "id": "governance-master-desktop-safe",
+        "cropSafe": true,
+        "maxOffsetPx": {
+          "x": 3,
+          "y": 2
+        },
+        "motionAnchor": "governance-hub"
+      },
+      "raw_data": "{\"type\": \"custom\", \"id\": \"governance-master-desktop-safe\", \"cropSafe\": true, \"maxOffsetPx\": {\"x\": 3, \"y\": 2}, \"motionAnchor\": \"governance-hub\"}"
+    }
+  ]
+}

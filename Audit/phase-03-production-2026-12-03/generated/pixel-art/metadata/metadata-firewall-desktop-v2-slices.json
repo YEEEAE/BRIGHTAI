@@ -1,0 +1,80 @@
+{
+  "schema": "aseprite_mcp.slice_metadata.v1",
+  "source": {
+    "sprite": "phase03-firewall-pixel-v1.aseprite",
+    "width": 192,
+    "height": 128
+  },
+  "slices": [
+    {
+      "name": "desktop-safe",
+      "type": "crop-safe",
+      "id": null,
+      "bounds": {
+        "height": 103,
+        "width": 168,
+        "y": 8,
+        "x": 12
+      },
+      "pivot": {
+        "y": 64,
+        "x": 96
+      },
+      "nine_slice": null,
+      "color": "#f2bd83ff",
+      "data": {
+        "type": "crop-safe",
+        "profile": "desktop",
+        "movement_limits": {
+          "L10 Distant mesas": {
+            "max_x": 2,
+            "max_y": 0
+          },
+          "L20 Wadi strata": {
+            "max_x": 4,
+            "max_y": 0
+          },
+          "L30 Firewall span": {
+            "max_x": 0,
+            "max_y": 0
+          },
+          "L40 Foreground path": {
+            "max_x": 8,
+            "max_y": 0
+          },
+          "L60 Signal lights": {
+            "max_x": 1,
+            "max_y": 1
+          }
+        }
+      },
+      "raw_data": "{\"type\": \"crop-safe\", \"profile\": \"desktop\", \"movement_limits\": {\"L10 Distant mesas\": {\"max_x\": 2, \"max_y\": 0}, \"L20 Wadi strata\": {\"max_x\": 4, \"max_y\": 0}, \"L30 Firewall span\": {\"max_x\": 0, \"max_y\": 0}, \"L40 Foreground path\": {\"max_x\": 8, \"max_y\": 0}, \"L60 Signal lights\": {\"max_x\": 1, \"max_y\": 1}}}"
+    },
+    {
+      "name": "firewall-span-anchor",
+      "type": "movable-architecture",
+      "id": null,
+      "bounds": {
+        "height": 58,
+        "width": 148,
+        "y": 43,
+        "x": 22
+      },
+      "pivot": {
+        "y": 72,
+        "x": 96
+      },
+      "nine_slice": null,
+      "color": "#cb7866ff",
+      "data": {
+        "type": "movable-architecture",
+        "occlusion": "opaque-complete; underlying mesa and wadi continue behind span",
+        "movement_limits": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "raw_data": "{\"type\": \"movable-architecture\", \"occlusion\": \"opaque-complete; underlying mesa and wadi continue behind span\", \"movement_limits\": {\"x\": 0, \"y\": 0}}"
+    }
+  ]
+}

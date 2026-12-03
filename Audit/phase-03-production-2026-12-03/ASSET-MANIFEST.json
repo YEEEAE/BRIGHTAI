@@ -1,0 +1,760 @@
+{
+  "schema": "brightai.phase03.asset-manifest.v1",
+  "phase": "03",
+  "status": "PARTIAL_NOT_PRODUCTION_ACCEPTED",
+  "direction": "Saudi-inspired governed digital universe; sandstone wadi; warm limestone; aubergine shadows; restrained amber",
+  "pixel_art_acceptance": "PARTIAL_CANDIDATE: 12 original layered pixel compositions exist (7 desktop + 5 independently recomposed mobile); geometry remains simplified, silhouette preview invalid, and final art acceptance is pending.",
+  "assets": [
+    {
+      "id": "P03-FW-ENV-01",
+      "product": "AI Firewall",
+      "scene": "Standalone inspection span",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-firewall.aseprite",
+      "export": "generated/ai-firewall.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-HG-ENV-01",
+      "product": "Human Gate",
+      "scene": "Standalone open majlis oversight center",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-human-gate.aseprite",
+      "export": "generated/human-gate.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-RE-ENV-01",
+      "product": "Risk Engine",
+      "scene": "Standalone stepped observatory",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-risk-engine.aseprite",
+      "export": "generated/risk-engine.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-LD-ENV-01",
+      "product": "Ledger",
+      "scene": "Standalone terraced archive",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-ledger.aseprite",
+      "export": "generated/ledger.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-SC-ENV-01",
+      "product": "Secure Chat",
+      "scene": "Standalone protected communications station",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-secure-chat.aseprite",
+      "export": "generated/secure-chat.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-GOV-MASTER-01",
+      "product": "Kernel / Governance",
+      "scene": "Master wadi governance environment",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-governance-master.aseprite",
+      "export": "generated/governance-master.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-KERNEL-CUT-01",
+      "product": "Kernel",
+      "scene": "Below-grade architectural cutaway",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/phase03-kernel-cutaway.aseprite",
+      "export": "generated/kernel-cutaway.png",
+      "dimensions": {
+        "width": 2816,
+        "height": 1584
+      },
+      "format": "PNG + Aseprite",
+      "apparent_pixel_scale": "Not pixel art; not established",
+      "layers": [
+        "Background (single imported flattened raster layer)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "opaque",
+      "mobile_variant": null,
+      "origin": "AI-generated original scene; no external artwork imported",
+      "license_status": "Generated asset; commercial/use rights review required before shipping",
+      "intended_usage": "Concept review only; do not ship as final pixel art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite import success; direct image review: target style not met"
+    },
+    {
+      "id": "P03-SPRITE-RELAY-01",
+      "product": "Shared infrastructure",
+      "scene": "Signal relay status indicator",
+      "approved_direction": "Sandstone/aubergine/amber pixel palette",
+      "source": "source/phase03-signal-relay.aseprite",
+      "export": "generated/phase03-signal-relay-sheet.png; generated/phase03-signal-relay-final.gif; generated/phase03-signal-relay-sheet.json",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "format": "Aseprite + PNG sheet + GIF + JSON",
+      "apparent_pixel_scale": "Native 1× pixels; export sheet at 4× nearest pixel scale",
+      "layers": [
+        "Layer 1 (authored pixel art)"
+      ],
+      "frames": {
+        "count": 4,
+        "duration_ms": [
+          420,
+          140,
+          420,
+          140
+        ],
+        "total_ms": 1120,
+        "tags": [
+          {
+            "name": "signal",
+            "from": 1,
+            "to": 4,
+            "loop": "forward forever"
+          }
+        ]
+      },
+      "transparency": "transparent canvas",
+      "mobile_variant": "not applicable; reusable sprite",
+      "origin": "Original hand-authored Aseprite pixel map",
+      "license_status": "Original project asset; rights review still required for commercial distribution",
+      "intended_usage": "Small status animation / production candidate",
+      "integration_status": "not integrated",
+      "verification": "validate_loop PASS; no seam/adjacent duplicates; stable bounds/centroid/contact; no warnings"
+    },
+    {
+      "id": "P03-PROOF-01",
+      "product": "Shared infrastructure",
+      "scene": "Small inspection gate capability proof",
+      "approved_direction": "Palette/sample only",
+      "source": "source/phase03-proof-capability.aseprite",
+      "export": "generated/phase03-proof-capability.png",
+      "dimensions": {
+        "width": 32,
+        "height": 24
+      },
+      "format": "Aseprite + PNG at 8× nearest scale",
+      "apparent_pixel_scale": "Native 1× pixel art",
+      "layers": [
+        "Layer 1 (authored pixel art)"
+      ],
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "transparent canvas",
+      "mobile_variant": "not applicable",
+      "origin": "Original hand-authored pixel map",
+      "license_status": "Original project asset",
+      "intended_usage": "Capability proof, not scene art",
+      "integration_status": "not integrated",
+      "verification": "Aseprite round-trip PASS; image inspected at 256×192"
+    },
+    {
+      "id": "P03-FW-PIXEL-DESKTOP-02",
+      "product": "AI Firewall",
+      "scene": "Desktop inspection span",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-firewall-desktop-v2.aseprite",
+      "export": "generated/pixel-art/phase03-firewall-desktop-v2.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Distant mesas",
+        "L20 Wadi strata",
+        "L30 Firewall span",
+        "L40 Foreground path",
+        "L50 Inspection infrastructure",
+        "L60 Signal lights"
+      ],
+      "layer_exports": "generated/pixel-art/layers/firewall-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-firewall-desktop-v2-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": "P03-FW-PIXEL-MOBILE-02",
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-HG-PIXEL-DESKTOP-01",
+      "product": "Human Gate",
+      "scene": "Open majlis oversight center",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-human-gate-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-human-gate-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Distant mesas",
+        "L20 Wadi strata",
+        "L30 Open majlis pavilion",
+        "L40 Court foreground",
+        "L50 Court infrastructure",
+        "L60 Approval signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/human-gate-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-human-gate-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": "P03-HG-PIXEL-MOBILE-01",
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-RE-PIXEL-DESKTOP-01",
+      "product": "Risk Engine",
+      "scene": "Stepped risk observatory",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-risk-engine-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-risk-engine-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Distant mesas",
+        "L20 Wadi terraces",
+        "L30 Risk observatory",
+        "L40 Foreground ridge",
+        "L50 Calibration infrastructure",
+        "L60 Lens signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/risk-engine-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-risk-engine-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": "P03-RE-PIXEL-MOBILE-01",
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-LD-PIXEL-DESKTOP-01",
+      "product": "Ledger",
+      "scene": "Terraced archive",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-ledger-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-ledger-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Distant mesas",
+        "L20 Archive terraces",
+        "L30 Ledger archive",
+        "L40 Foreground shelves",
+        "L50 Archive conduits",
+        "L60 Receipt glints"
+      ],
+      "layer_exports": "generated/pixel-art/layers/ledger-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-ledger-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": "P03-LD-PIXEL-MOBILE-01",
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-SC-PIXEL-DESKTOP-01",
+      "product": "Secure Chat",
+      "scene": "Protected paired communication stations",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-secure-chat-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-secure-chat-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Distant mesas",
+        "L20 Wadi floor",
+        "L30 Paired stations",
+        "L40 Foreground path",
+        "L50 Encrypted infrastructure",
+        "L60 Secure signal"
+      ],
+      "layer_exports": "generated/pixel-art/layers/secure-chat-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-secure-chat-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": "P03-SC-PIXEL-MOBILE-01",
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-GOV-PIXEL-DESKTOP-01",
+      "product": "Governance Master",
+      "scene": "Master wadi governance environment",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-governance-master-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-governance-master-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Wadi mesas",
+        "L20 Civic valley",
+        "L30 Governance constellation",
+        "L40 Foreground wadi",
+        "L50 Governance paths",
+        "L60 Product signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/governance-master-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-governance-master-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-KERNEL-PIXEL-DESKTOP-01",
+      "product": "Kernel",
+      "scene": "Below-grade architectural cutaway",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-kernel-cutaway-desktop-v1.aseprite",
+      "export": "generated/pixel-art/phase03-kernel-cutaway-desktop-v1.png",
+      "dimensions": {
+        "width": 768,
+        "height": 512,
+        "native_width": 192,
+        "native_height": 128
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Surface mesas",
+        "L20 Soil strata",
+        "L30 Kernel chamber",
+        "L40 Cutaway foreground",
+        "L50 Subsurface infrastructure",
+        "L60 Core conduits"
+      ],
+      "layer_exports": "generated/pixel-art/layers/kernel-cutaway-desktop/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-kernel-cutaway-desktop-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-FW-PIXEL-MOBILE-02",
+      "product": "AI Firewall",
+      "scene": "Independent vertical inspection gate",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-firewall-mobile-v2.aseprite",
+      "export": "generated/pixel-art/phase03-firewall-mobile-v2.png",
+      "dimensions": {
+        "width": 512,
+        "height": 768,
+        "native_width": 128,
+        "native_height": 192
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Canyon silhouettes",
+        "L20 Wadi floor",
+        "L30 Vertical gate",
+        "L40 Foreground path",
+        "L50 Inspection infrastructure",
+        "L60 Signal lights"
+      ],
+      "layer_exports": "generated/pixel-art/layers/firewall-mobile/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-firewall-mobile-v2-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-HG-PIXEL-MOBILE-01",
+      "product": "Human Gate",
+      "scene": "Independent vertical open majlis court",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-human-gate-mobile-v1.aseprite",
+      "export": "generated/pixel-art/phase03-human-gate-mobile-v1.png",
+      "dimensions": {
+        "width": 512,
+        "height": 768,
+        "native_width": 128,
+        "native_height": 192
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Canyon walls",
+        "L20 Court basin",
+        "L30 Open majlis pavilion",
+        "L40 Foreground court",
+        "L50 Court infrastructure",
+        "L60 Approval signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/human-gate-mobile/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-human-gate-mobile-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-RE-PIXEL-MOBILE-01",
+      "product": "Risk Engine",
+      "scene": "Independent vertical observatory ridge",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-risk-engine-mobile-v1.aseprite",
+      "export": "generated/pixel-art/phase03-risk-engine-mobile-v1.png",
+      "dimensions": {
+        "width": 512,
+        "height": 768,
+        "native_width": 128,
+        "native_height": 192
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Canyon walls",
+        "L20 Observatory ridge",
+        "L30 Risk observatory",
+        "L40 Foreground ridge",
+        "L50 Calibration conduits",
+        "L60 Lens signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/risk-engine-mobile/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-risk-engine-mobile-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-LD-PIXEL-MOBILE-01",
+      "product": "Ledger",
+      "scene": "Independent vertical ledger archive",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-ledger-mobile-v1.aseprite",
+      "export": "generated/pixel-art/phase03-ledger-mobile-v1.png",
+      "dimensions": {
+        "width": 512,
+        "height": 768,
+        "native_width": 128,
+        "native_height": 192
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Canyon walls",
+        "L20 Archive terraces",
+        "L30 Ledger archive",
+        "L40 Foreground shelves",
+        "L50 Archive conduits",
+        "L60 Receipt glints"
+      ],
+      "layer_exports": "generated/pixel-art/layers/ledger-mobile/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-ledger-mobile-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    },
+    {
+      "id": "P03-SC-PIXEL-MOBILE-01",
+      "product": "Secure Chat",
+      "scene": "Independent vertical paired stations",
+      "approved_direction": "Saudi-inspired governed digital universe (Phase 02 approved direction)",
+      "source": "source/pixel-art/phase03-secure-chat-mobile-v1.aseprite",
+      "export": "generated/pixel-art/phase03-secure-chat-mobile-v1.png",
+      "dimensions": {
+        "width": 512,
+        "height": 768,
+        "native_width": 128,
+        "native_height": 192
+      },
+      "format": "Aseprite + 4x nearest-neighbour PNG + 7 layer PNGs + slice JSON",
+      "apparent_pixel_scale": "Native grid 192x128 desktop or 128x192 mobile; exported at 4x",
+      "layers": [
+        "L00 Sky Base",
+        "L10 Canyon walls",
+        "L20 Chat basin",
+        "L30 Paired stations",
+        "L40 Foreground path",
+        "L50 Encrypted infrastructure",
+        "L60 Secure signals"
+      ],
+      "layer_exports": "generated/pixel-art/layers/secure-chat-mobile/",
+      "slice_metadata": "generated/pixel-art/metadata/metadata-secure-chat-mobile-v1-slices.json",
+      "frames": {
+        "count": 1,
+        "duration_ms": 100,
+        "tags": []
+      },
+      "transparency": "Composite PNG verified opaque; L00 base layer opaque; the other six layer PNGs contain transparent pixels",
+      "mobile_variant": null,
+      "origin": "Original pixel composition created in Aseprite using Aseprite MCP drawing tools; no external artwork imported",
+      "license_status": "No external art imported; authorship/tool use does not establish legal ownership or commercial-use clearance; policy review remains required before shipping",
+      "intended_usage": "Local art-direction and motion candidate; do not ship as final artwork before visual acceptance and runtime verification",
+      "integration_status": "not integrated",
+      "verification": "Dimensions, seven layer PNGs, alpha, and slice JSON verified; visual review finds simplified geometric style; not production accepted"
+    }
+  ],
+  "handoff_gaps": [
+    "final art direction acceptance and 1x silhouette/readability review",
+    "runtime layer motion, occlusion-gap and overscan verification",
+    "browser/device rendering and performance evidence",
+    "Rive integration and GSAP choreography validation (GSAP Master absent from current MCP server list)",
+    "runtime reduced-motion/accessibility verification",
+    "commercial ownership/use review before shipping"
+  ],
+  "external_materials": []
+}
