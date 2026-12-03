@@ -1,0 +1,27 @@
+{
+  "layers": [
+    "horizon",
+    "grounds",
+    "utilities",
+    "risk",
+    "chat",
+    "human",
+    "ledger",
+    "firewall",
+    "Axonometric section (alternate view)",
+    "bedrock",
+    "services",
+    "surface",
+    "Wadi path stone and drainage",
+    "Five architectural equipment signatures",
+    "Underground relays and copper junction"
+  ],
+  "nativeSize": [
+    768,
+    512
+  ],
+  "changedPixels": 1276,
+  "relayFrames": 4,
+  "detailLayerBytes": 2797,
+  "kernelPlateBytes": 588867
+}
