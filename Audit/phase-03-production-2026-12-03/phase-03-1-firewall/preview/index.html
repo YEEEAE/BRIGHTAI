@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Firewall · معاينة الاتجاه والحركة</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="BRIGHT AI — البداية"><span class="mark">B</span><span>BRIGHT <b>AI</b></span></a>
+      <div class="phase-label">مراجعة فنية مستقلة <span>PHASE 03.1</span></div>
+    </header>
+
+    <section id="top" class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>AI FIREWALL · ART DIRECTION</p>
+      <h1 id="page-title">بوابة التفتيش،<br><em>من الوادي.</em></h1>
+      <p class="intro-copy">ثلاثة تكوينات للمقارنة، ثم معاينة حركة محلية محدودة. الهدف هنا استعادة عمارة الوادي وثراء مواده؛ النتيجة الحالية ما زالت تحتاج تحويلًا فنيًا حقيقيًا إلى pixel art قبل قبولها.</p>
+      <div class="status-row"><span class="status-pill"><i></i>مراجعة فنية — غير معتمد</span><span class="status-note">مستقل عن التطبيق · لا نشر ولا دمج</span></div>
+    </section>
+
+    <section class="concept-section" aria-labelledby="concept-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / COMPOSITION STUDY</p><h2 id="concept-title">اختَر التكوين</h2></div>
+        <p>قارن نقطة التركيز، وضوح البوابة، والامتداد البيئي. خيار B مرشح تكويني فقط — وليس قبولًا لأسلوب الرسم.</p>
+      </div>
+      <div class="concept-grid" role="group" aria-label="اختيار أحد التكوينات الثلاثة">
+        <button class="concept-card" type="button" data-concept="approved" aria-pressed="false">
+          <span class="thumb"><img src="./assets/approved-firewall-study.webp" alt="الدراسة المعتمدة سابقًا: بوابة التفتيش ضمن الوادي" loading="lazy"><span class="concept-index">01</span></span>
+          <span class="concept-meta"><b>بوابة في النسيج</b><small>دراسة Phase 02.1 · مرجع قائم</small></span>
+        </button>
+        <button class="concept-card" type="button" data-concept="civic" aria-pressed="false">
+          <span class="thumb"><img src="./assets/civic-span.webp" alt="تكوين وادٍ مدني واسع يحيط بممر التفتيش" loading="lazy"><span class="concept-index">02</span></span>
+          <span class="concept-meta"><b>الممر الحضري</b><small>وادي واسع · قراءة بانورامية</small></span>
+        </button>
+        <button class="concept-card is-selected" type="button" data-concept="canyon" aria-pressed="true">
+          <span class="thumb"><img src="./assets/canyon-threshold.webp" alt="بوابة حجرية عند عتبة وادٍ صخري ضيق" loading="lazy"><span class="concept-index">03</span></span>
+          <span class="concept-meta"><b>عتبة الوادي</b><small>بوابة محورية · مرشح التكوين</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="preview-title">
+      <div class="section-heading preview-heading">
+        <div><p class="eyebrow">02 / LOCAL MOTION PROOF</p><h2 id="preview-title">اختبار الإشارة</h2></div>
+        <p>المشهد لوحة مسطحة واحدة؛ الإشارة والتفاعل منفصلان في DOM. لا توجد هنا طبقات بيئية مستقلة أو حركة فعلية للبوابة.</p>
+      </div>
+      <div class="stage-shell">
+        <div class="stage-topline"><span>AI FIREWALL <b>·</b> COMPOSITION B</span><span class="stage-live"><i></i> معاينة محلية</span></div>
+        <div class="stage" data-stage>
+          <img class="scene-image" data-scene src="./assets/canyon-threshold.webp" alt="مشهد تصوري لبوابة تفتيش حجرية في وادٍ سعودي الإلهام" fetchpriority="high">
+          <div class="image-wash" aria-hidden="true"></div>
+          <svg class="scan-overlay" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true">
+            <path class="scan-track" d="M70 495 C170 470 193 420 280 397 S400 360 472 330"></path>
+            <path class="scan-beam" data-scan d="M70 495 C170 470 193 420 280 397 S400 360 472 330"></path>
+            <circle class="scan-node" data-scan-node cx="472" cy="330" r="9"></circle>
+          </svg>
+          <div class="gate-marker" aria-hidden="true"><span class="marker-ring"></span><span class="marker-core"></span></div>
+          <div class="scan-caption" data-scan-caption>مسار الإشارة · اختبار تجريبي</div>
+          <div class="scene-note">ART CONCEPT · NOT PIXEL-ACCEPTED</div>
+        </div>
+        <div class="stage-controls">
+          <div class="signal-state" aria-live="polite"><span class="signal-lamp" data-lamp></span><span><b data-state>جاهز للفحص</b><small data-substate>بانتظار إشارة الاختبار</small></span></div>
+          <button class="scan-button" type="button" data-scan-button><span class="button-icon" aria-hidden="true">↗</span><span>شغّل محاكاة الإشارة</span></button>
+          <button class="motion-toggle" type="button" data-parallax aria-pressed="false">Parallax: <b>off</b></button>
+        </div>
+      </div>
+      <div class="motion-caption"><span>GSAP 3.13.0 محلي</span><span>حركة محدودة · reduced-motion مدعوم</span><span>لا اختبار occlusion أو تحريك بوابة</span></div>
+    </section>
+
+    <section class="gate-section" aria-labelledby="gate-title">
+      <div class="gate-heading"><p class="eyebrow">03 / ACCEPTANCE GAPS</p><h2 id="gate-title">هذه معاينة صادقة،<br><em>وليست بوابة قبول.</em></h2></div>
+      <div class="gap-list">
+        <article><span>01</span><div><b>اللغة الفنية</b><p>الصورتان غنيتان بالتفاصيل، لكنهما ناعمتان وشبه ثلاثيتي الأبعاد؛ pixel clusters المطلوبة غير متحققة.</p></div><strong>مفتوح</strong></article>
+        <article><span>02</span><div><b>الطبقات وإعادة البناء</b><p>المشهد مسطح. لا توجد لوحة خلفية نظيفة، أو بوابة معزولة، أو إعادة بناء لما تخفيه البوابة.</p></div><strong>مفتوح</strong></article>
+        <article><span>03</span><div><b>تكوين الجوال</b><p>لم يُنشأ تكوين فني مستقل للجوال؛ تغيير العرض هنا معاينة استجابة للصورة نفسها، وليس تصميم mobile مستقلًا.</p></div><strong>مفتوح</strong></article>
+        <article><span>04</span><div><b>الحركة والتغطية</b><p>GSAP يحرك إشارة فوق المشهد كاملًا فقط. لم يثبت تحريك الطبقات أو فتح البوابة أو سلامة التراكب والـoverscan.</p></div><strong>مفتوح</strong></article>
+      </div>
+    </section>
+    <footer><span>BRIGHT AI <b>·</b> FIREWALL REVIEW</span><span>محلي فقط · الأصول السابقة محفوظة</span></footer>
+  </main>
+</body>
+</html>
