@@ -1,5 +1,0 @@
-metric,observed,denominator,scope,evidence
-sitemap HTTP 200,67,67,public XML,EV-005
-sitemap self-canonical,67,67,public XML,SITEMAP-COVERAGE.csv
-sitemap URLs indexed,57,67,Google URL Inspection,EV-032
-discovered public URLs fetched,123,123,seed+sitemaps+static+links,EV-005

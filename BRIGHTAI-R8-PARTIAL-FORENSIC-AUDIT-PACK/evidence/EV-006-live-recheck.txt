@@ -1,9 +1,0 @@
-200 text/html; charset=utf-8 0.348732 https://brightai.live/
-404 text/html; charset=utf-8 0.502829 https://brightai.live/healthz
-404 text/html; charset=utf-8 0.582939 https://brightai.live/healthz/
-404 text/html; charset=utf-8 0.725744 https://brightai.live/readyz
-404 text/html; charset=utf-8 0.485706 https://brightai.live/readyz/
-404 text/html; charset=utf-8 0.490043 https://brightai.live/app/
-404 text/html; charset=utf-8 0.480435 https://brightai.live/app/trial/
-404 text/html; charset=utf-8 0.542983 https://brightai.live/status/
-404 text/html; charset=utf-8 0.525475 https://brightai.live/knowledge/

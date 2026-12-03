@@ -1,4 +1,0 @@
-path,imports_from,decision,evidence,limit
-src/pages/demo/workshop-preview/[view] 2.astro,,NO_REMOVAL_RECOMMENDED,EV-015|EV-041,تحقق من الاستخدام الديناميكي ومسار Astro والطلب المعتمد قبل نسبة عدم الاستخدام. الوحدة قد تكون مهمة رغم غياب ربط وظيفة محددة.
-src/server/governance/data-envelope.mjs,src/components/ProcessingEnvelopeStatus.astro|tests/privacy-envelope.test.mjs,NO_REMOVAL_RECOMMENDED,EV-015|EV-041,تحقق من الاستخدام الديناميكي ومسار Astro والطلب المعتمد قبل نسبة عدم الاستخدام. الوحدة قد تكون مهمة رغم غياب ربط وظيفة محددة.
-src/server/governance/gateway.mjs,tests/governance-gateway.test.mjs,NO_REMOVAL_RECOMMENDED,EV-015|EV-041,تحقق من الاستخدام الديناميكي ومسار Astro والطلب المعتمد قبل نسبة عدم الاستخدام. الوحدة قد تكون مهمة رغم غياب ربط وظيفة محددة.

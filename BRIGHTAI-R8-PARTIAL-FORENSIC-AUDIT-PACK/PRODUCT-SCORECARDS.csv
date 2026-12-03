@@ -1,7 +1,0 @@
-product,observed,source,public_maturity,local_evidence,staging,live_operational,product_percentage
-Firewall,مواءمة السياسة وقرار الطلب,src/server/firewall/,SYNTHETIC_DEMO,EV-011|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED
-Risk Engine,محاكاة 3×3 للاستخدام العام ومنهج تقييم مرجعي,src/server/risk-engine/,SYNTHETIC_DEMO,EV-011|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED
-Human Gate,محاكاة قرار مستقل. اختبار عقد الموافقة محليًا,src/server/human-gate/,SYNTHETIC_DEMO,EV-011|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED
-Ledger,تسجيل اصطناعي في المختبر وفحص سلسلة وتوقيع محلي,src/server/ledger/,SYNTHETIC_DEMO,EV-011|EV-016|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED
-Secure Chat,محاكاة متصفح ومحوّل Ollama محلي بإيصال,src/server/secure-chat/,SYNTHETIC_DEMO,EV-016|EV-022|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED
-Kernel,ضوابط هوية وسياسة وتهيئة التجربة,src/server/kernel/,SYNTHETIC_DEMO,EV-011|EV-017|EV-040,NOT_VERIFIED,NOT_VERIFIED,NOT_ISSUED

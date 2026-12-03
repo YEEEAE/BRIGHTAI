@@ -1,2 +1,0 @@
-name,file,status,scope,tests,pass,fail,skipped
-Accessibility smoke,evidence/EV-034-accessibility.log,FAIL,target-size في التسجيل على Chrome/axe,,,,
