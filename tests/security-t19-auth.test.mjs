@@ -6,8 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPair, exportJWK, SignJWT } from 'jose';
-import { randomUUID } from 'node:crypto';
-import { verifyIdentity, revokeSubjectTokens, authConfig, authAudience } from '../src/server/kernel/auth.mjs';
+import { verifyIdentity, beginSubjectRevocation, authConfig, authAudience } from '../src/server/kernel/auth.mjs';
 import { hasTrustedApiOrigin, trustedApiOrigin } from '../src/server/api/origin.mjs';
 import { encodedPathRejection, normalizePath, isApiSurface } from '../src/server/api/routes.mjs';
 import { request, useEnv, USER_A } from './helpers/security-env.mjs';
@@ -89,11 +88,9 @@ test('a token signed by a foreign key is refused', async () => {
   await assert.doesNotReject(verifyIdentity(await tokenOf(claim()), publicJwk, ISSUER, AUDIENCE));
 });
 
-test('sign-out revocation accepts only a real subject id', () => {
-  assert.equal(revokeSubjectTokens('not-a-uuid'), false);
-  assert.equal(revokeSubjectTokens(''), false);
-  assert.equal(revokeSubjectTokens(USER_A), true);
-  assert.equal(revokeSubjectTokens(randomUUID()), true);
+test('sign-out revocation rejects malformed subjects before using the database', async () => {
+  assert.equal(await beginSubjectRevocation('not-a-uuid'), null);
+  assert.equal(await beginSubjectRevocation(''), null);
 });
 
 test('auth configuration refuses non-https, credential-bearing and cross-origin pairs', t => {

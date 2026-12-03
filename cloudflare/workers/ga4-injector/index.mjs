@@ -93,7 +93,7 @@ const GA_INIT = "'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE='";
 const EDGE_GA_INIT = "'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4='";
 const JS_CLASS = "'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='";
 const UNAVAILABLE_STYLE = "'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='";
-const PORTAL_PATH_RE = /^\/(?:app|auth)(?:\/|$)/;
+const PORTAL_PATH_RE = /^\/+(?:app|auth)(?:\/|$|%2f|%5c)/i;
 
 export function applyEdgeSecurityPolicy(headers, portal, { confidential = false, secureTransport = true } = {}) {
   const script = confidential ? "'self'" : `'self' ${GA_SCRIPT} ${GA_INIT} ${EDGE_GA_INIT} ${JS_CLASS}`;
@@ -136,14 +136,31 @@ function isConfidentialPath(pathname) {
   }
 }
 
-// Every HTML response — including 404 and 5xx error documents — leaves the edge
-// with the full header set. Assets and API payloads are passed through untouched.
-// Headers are mutated in place so the origin body and its encoding stay intact.
+function isPrivatePath(pathname) {
+  try { return PORTAL_PATH_RE.test(decodeURI(pathname)); }
+  catch { return true; }
+}
+
+// Every HTML response leaves the edge with the full header set. Private
+// responses also need cache protection on non-HTML redirects and API payloads.
 export function hardenEdgeResponse(response, pathname) {
-  if (!HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '')) return response;
-  const confidential = isConfidentialPath(pathname);
-  applyEdgeSecurityPolicy(response.headers, confidential || PORTAL_PATH_RE.test(pathname), { confidential });
-  return response;
+  const privateSurface = isPrivatePath(pathname);
+  const html = HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '');
+  if (!html && !privateSurface) return response;
+  // Fetch and redirect responses can carry immutable headers.
+  const secured = new Response(response.body, response);
+  if (privateSurface) {
+    secured.headers.set('Cache-Control', 'private, no-store, max-age=0');
+    secured.headers.set('CDN-Cache-Control', 'no-store');
+    secured.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    secured.headers.set('Referrer-Policy', 'no-referrer');
+    secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  if (html) {
+    const confidential = isConfidentialPath(pathname);
+    applyEdgeSecurityPolicy(secured.headers, confidential || privateSurface, { confidential });
+  }
+  return secured;
 }
 
 export function injectGa4(html) {
@@ -185,13 +202,10 @@ async function handleOrigin(request, originFetch) {
   let response = await originFetch(request);
   // Never inject the production measurement tag into preview or test hosts.
   if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
-  // Secure Chat has no analytics scripts, including on encoded path aliases.
+  // Account and workspace documents can contain personal data. Do not inject
+  // analytics on these surfaces, including encoded path aliases.
   const pathname = new URL(request.url).pathname;
-  try {
-    if (/^\/+app\/+secure-chat(?:\/|$)/.test(decodeURI(pathname))) return response;
-  } catch {
-    return response;
-  }
+  if (isPrivatePath(pathname)) return response;
   const acceptsHtml = (request.headers.get('accept') ?? '').toLowerCase().includes('text/html');
   if (response.status === 304 && request.method === 'GET' && acceptsHtml) {
     response = await originFetch(withoutConditionalValidators(request));

@@ -1,0 +1,2664 @@
+diff --git a/cloudflare/workers/ga4-injector/index.mjs b/cloudflare/workers/ga4-injector/index.mjs
+index bec3c707..6901d3c3 100644
+--- a/cloudflare/workers/ga4-injector/index.mjs
++++ b/cloudflare/workers/ga4-injector/index.mjs
+@@ -93,7 +93,7 @@ const GA_INIT = "'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE='";
+ const EDGE_GA_INIT = "'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4='";
+ const JS_CLASS = "'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='";
+ const UNAVAILABLE_STYLE = "'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='";
+-const PORTAL_PATH_RE = /^\/(?:app|auth)(?:\/|$)/;
++const PORTAL_PATH_RE = /^\/+(?:app|auth)(?:\/|$|%2f|%5c)/i;
+ 
+ export function applyEdgeSecurityPolicy(headers, portal, { confidential = false, secureTransport = true } = {}) {
+   const script = confidential ? "'self'" : `'self' ${GA_SCRIPT} ${GA_INIT} ${EDGE_GA_INIT} ${JS_CLASS}`;
+@@ -136,14 +136,31 @@ function isConfidentialPath(pathname) {
+   }
+ }
+ 
+-// Every HTML response — including 404 and 5xx error documents — leaves the edge
+-// with the full header set. Assets and API payloads are passed through untouched.
+-// Headers are mutated in place so the origin body and its encoding stay intact.
++function isPrivatePath(pathname) {
++  try { return PORTAL_PATH_RE.test(decodeURI(pathname)); }
++  catch { return true; }
++}
++
++// Every HTML response leaves the edge with the full header set. Private
++// responses also need cache protection on non-HTML redirects and API payloads.
+ export function hardenEdgeResponse(response, pathname) {
+-  if (!HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '')) return response;
+-  const confidential = isConfidentialPath(pathname);
+-  applyEdgeSecurityPolicy(response.headers, confidential || PORTAL_PATH_RE.test(pathname), { confidential });
+-  return response;
++  const privateSurface = isPrivatePath(pathname);
++  const html = HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '');
++  if (!html && !privateSurface) return response;
++  // Fetch and redirect responses can carry immutable headers.
++  const secured = new Response(response.body, response);
++  if (privateSurface) {
++    secured.headers.set('Cache-Control', 'private, no-store, max-age=0');
++    secured.headers.set('CDN-Cache-Control', 'no-store');
++    secured.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
++    secured.headers.set('Referrer-Policy', 'no-referrer');
++    secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
++  }
++  if (html) {
++    const confidential = isConfidentialPath(pathname);
++    applyEdgeSecurityPolicy(secured.headers, confidential || privateSurface, { confidential });
++  }
++  return secured;
+ }
+ 
+ export function injectGa4(html) {
+@@ -185,13 +202,10 @@ async function handleOrigin(request, originFetch) {
+   let response = await originFetch(request);
+   // Never inject the production measurement tag into preview or test hosts.
+   if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
+-  // Secure Chat has no analytics scripts, including on encoded path aliases.
++  // Account and workspace documents can contain personal data. Do not inject
++  // analytics on these surfaces, including encoded path aliases.
+   const pathname = new URL(request.url).pathname;
+-  try {
+-    if (/^\/+app\/+secure-chat(?:\/|$)/.test(decodeURI(pathname))) return response;
+-  } catch {
+-    return response;
+-  }
++  if (isPrivatePath(pathname)) return response;
+   const acceptsHtml = (request.headers.get('accept') ?? '').toLowerCase().includes('text/html');
+   if (response.status === 304 && request.method === 'GET' && acceptsHtml) {
+     response = await originFetch(withoutConditionalValidators(request));
+diff --git a/scripts/migration-order.mjs b/scripts/migration-order.mjs
+index a4f029c7..7eb7ef27 100644
+--- a/scripts/migration-order.mjs
++++ b/scripts/migration-order.mjs
+@@ -22,7 +22,7 @@ export const DELTA_BASELINE = [
+ export const DELTA_ORDER = [
+   '0013', '0014', '0016', '0017', '0018', '0020', '0021', '0022', '0023',
+   '0025', '0026', '0027', '0028', '0029', '0024', '0030', '0031', '0032', '0033', '0034', '0035', '0036', '0037', '0038', '0039', '0040', '0041', '0042', '0043', '0044', '0045',
+-  '0046', '0047', '0048', '0049', '0050', '0051', '0052', '0053', '0054', '0055', '0056', '0057',
++  '0046', '0047', '0048', '0049', '0050', '0051', '0052', '0053', '0054', '0055', '0056', '0057', '0058',
+ ];
+ 
+ export function freshOrder(files) {
+diff --git a/src/components/GoogleAnalytics.astro b/src/components/GoogleAnalytics.astro
+index 50cadd51..0af80f46 100644
+--- a/src/components/GoogleAnalytics.astro
++++ b/src/components/GoogleAnalytics.astro
+@@ -3,7 +3,8 @@
+ // tag entirely, so their sessions never enter marketing reports. No second tag
+ // is added: a dedicated dev stream needs an owner-approved measurement ID.
+ const analyticsHosts = new Set(['brightai.live', 'www.brightai.live']);
+-const analyticsEnabled = analyticsHosts.has(Astro.url.hostname.toLowerCase());
++const privateSurface = /^\/(?:app|auth)(?:\/|$)/.test(Astro.url.pathname);
++const analyticsEnabled = analyticsHosts.has(Astro.url.hostname.toLowerCase()) && !privateSurface;
+ ---
+ <!-- Site-wide GA4: page metadata only; never attach form or demo content. -->
+     {analyticsEnabled && <>
+diff --git a/src/layouts/AppLayout.astro b/src/layouts/AppLayout.astro
+index 7af51b58..5a5294ec 100644
+--- a/src/layouts/AppLayout.astro
++++ b/src/layouts/AppLayout.astro
+@@ -9,6 +9,7 @@ import { authConfig } from '../server/kernel/auth.mjs';
+ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+ import BrandLogo from '../components/BrandLogo.astro';
+ import WorkspaceNavigation from '../components/WorkspaceNavigation.astro';
++import WorkspaceAccount from '../components/WorkspaceAccount.astro';
+ import MonitoringGate from '../components/MonitoringGate.astro';
+ import { captureProductEvent } from '../server/observability/index.mjs';
+ import { productSlug, sectionFor } from '../server/observability/redact.mjs';
+@@ -51,7 +52,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+       <aside class="app-nav"><BrandLogo /><span class="overline">AIGAS / WORKSPACE</span>{trialPage
+         ? <nav aria-label="مساحة التجربة"><a href={trialPath(trialProduct?.slug)} aria-current="page">التجربة المحدودة</a></nav>
+         : <WorkspaceNavigation mode="app" current={currentProduct?.slug ?? 'kernel'}/>}<a class="site-link" href="/products/">المختبرات العامة <span aria-hidden="true">↗</span></a></aside>
+-      <div class="app-body"><header class="app-top"><span><span>مساحة العمل</span><span class="app-breadcrumb-separator" aria-hidden="true">/</span><bdi class="app-page-title" dir="auto">{title}</bdi><Badge id={trialPage ? "trial-access-status" : undefined} tone={accountsConfigured ? "info" : "warning"} data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge></span><bdi dir="ltr">BRIGHTAI / AIGAS</bdi></header><main id="main" tabindex="-1">
++      <div class="app-body"><header class="app-top"><span><span>مساحة العمل</span><span class="app-breadcrumb-separator" aria-hidden="true">/</span><bdi class="app-page-title" dir="auto">{title}</bdi><Badge id={trialPage ? "trial-access-status" : undefined} tone={accountsConfigured ? "info" : "warning"} data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge></span>{accountsConfigured && <WorkspaceAccount />}</header><main id="main" tabindex="-1">
+         <AccessSteps current={currentProduct ? "product" : "workspace"} slug={(selectedProduct ?? trialProduct)?.slug} track={trialPage ? "trial" : "beta"} />
+         {!trialPage && <div class="journey-nav">
+           <Breadcrumb aria-label="مسار المنتج" items={productTrail} />
+diff --git a/src/pages/auth/sign-in.astro b/src/pages/auth/sign-in.astro
+index c8abd092..aa1a4044 100644
+--- a/src/pages/auth/sign-in.astro
++++ b/src/pages/auth/sign-in.astro
+@@ -1,15 +1,6 @@
+ ---
+-import { authDestination } from '../../shared/auth-navigation.mjs';
++import { authPageQuery } from '../../shared/auth-navigation.mjs';
+ 
+ export const prerender = false;
+-const destination = authDestination(Astro.url.searchParams);
+-const query = new URLSearchParams({ mode: 'sign-in' });
+-if (destination.path.startsWith('/app/trial/')) {
+-  query.set('trial', '48h');
+-  if (destination.product) query.set('product', destination.product.slug);
+-} else if (destination.auto) {
+-  query.set('returnTo', destination.product?.workspacePath ?? destination.path);
+-}
+-if (Astro.url.searchParams.get('access') === 'production') query.set('access', 'production');
+-return Astro.redirect(`/auth/sign-up/?${query}`, 302);
++return Astro.redirect(`/auth/sign-up/?${authPageQuery(Astro.url.searchParams)}`, 302);
+ ---
+diff --git a/src/pages/auth/sign-up.astro b/src/pages/auth/sign-up.astro
+index 62bea823..d8812da3 100644
+--- a/src/pages/auth/sign-up.astro
++++ b/src/pages/auth/sign-up.astro
+@@ -1,13 +1,12 @@
+ ---
+-import AccessBadge from '../../components/AccessBadge.astro';
+-import AccessSteps from '../../components/AccessSteps.astro';
+ import { accessPath } from '../../shared/access-journey.mjs';
+-import { authDestination } from '../../shared/auth-navigation.mjs';
+-import PageShell from '../../components/PageShell.astro';
+-import MonitoringGate from '../../components/MonitoringGate.astro';
++import { authDestination, authPageQuery } from '../../shared/auth-navigation.mjs';
++import BrandLogo from '../../components/BrandLogo.astro';
+ import { isPortalEnabled } from '../../server/kernel/env.mjs';
+ import { authConfig } from '../../server/kernel/auth.mjs';
++import { googleAuthEnabled } from '../../server/kernel/google-auth.mjs';
+ import { getSignUpAvailability } from '../../shared/sign-up-availability.mjs';
++import '../../styles/variables.css';
+ 
+ export const prerender = false;
+ const authUrl = authConfig()?.base ?? '';
+@@ -18,25 +17,49 @@ const trial = destination.path.startsWith('/app/trial/');
+ const track = trial ? 'trial' : Astro.url.searchParams.get('access') === 'production' ? 'production' : 'beta';
+ const requestPath = accessPath(destination.product?.slug, track);
+ const signingIn = Astro.url.searchParams.get('mode') === 'sign-in';
++const googleMessages = {
++  cancelled: 'أُلغيت المتابعة باستخدام Google. يمكنك المحاولة مرة ثانية.',
++  invalid: 'انتهت صلاحية محاولة الدخول باستخدام Google أو لم يكتمل التحقق. ابدأ محاولة جديدة.',
++  unavailable: 'خدمة Google غير متاحة مؤقتًا. يمكنك استخدام البريد الإلكتروني.',
++};
++const googleOutcome = Astro.url.searchParams.get('google');
++const googleNotice = googleOutcome && Object.hasOwn(googleMessages, googleOutcome)
++  ? googleMessages[googleOutcome as keyof typeof googleMessages] : '';
++const labPath = '/demo/governance/';
+ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+ ---
+ 
+-<PageShell
+-  title={signingIn ? "تسجيل الدخول | BRIGHTAI" : "إنشاء حساب | BRIGHTAI"}
+-  description="أنشئ حساب BRIGHTAI باستخدام بريدك الإلكتروني وكلمة المرور."
+-  crumbs={[{ name: signingIn ? "تسجيل الدخول" : "إنشاء حساب" }]}
+-  robots="noindex, nofollow"
+->
+-  <MonitoringGate />
+-  <AccessSteps current="account" slug={destination.product?.slug} track={track} />
+-  <AccessBadge status={signUpAvailability.available ? "account" : "unavailable"} />
+-  <h1>{signingIn ? "تسجيل الدخول" : "إنشاء حساب"}</h1>
++<!doctype html>
++<html lang="ar-SA" dir="rtl">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <meta name="robots" content="noindex, nofollow" />
++  <link rel="icon" href="/favicon.png" />
++  <title>{signingIn ? "تسجيل الدخول | BRIGHTAI" : "إنشاء حساب | BRIGHTAI"}</title>
++</head>
++<body>
++<a class="skip-link" href="#main">انتقل للمحتوى</a>
++<header class="auth-header"><BrandLogo /><a class="lab-link" href={labPath}>العودة إلى مختبر الحوكمة <span aria-hidden="true">↗</span></a></header>
++<main id="main" class="auth-layout">
++  <div class="auth-screen">
++  {destination.product && <p class="product-context">المنتج المختار <bdi dir="ltr">{destination.product.name}</bdi></p>}
++  <h1 id="account-title">{trial ? 'ادخل إلى تجربتك' : signingIn ? 'تسجيل الدخول' : 'إنشاء حساب'}</h1>
++  {trial && <p class="lead">سجّل الدخول، ثم فعّل تجربة القراءة لمدة 48 ساعة ببيانات اصطناعية.</p>}
+   {signUpAvailability.available ? (
+     <>
+-    <p class="lead">استخدم بريدك الإلكتروني وكلمة المرور.</p>
+-    <p class="auth-status" id="auth-status" data-auth-status role="status">جارٍ التحقق من جلسة الدخول…</p>
+-    <section aria-describedby="auth-status" class="card auth-card" data-workspace-path={destination.path} data-auto-return={destination.auto} data-mode={signingIn ? "sign-in" : "sign-up"} aria-labelledby="auth-heading">
++    <p class="auth-status" id="auth-status" data-auth-status data-initial-notice={googleNotice} role="status">{googleNotice || 'جارٍ التحقق من جلسة الدخول…'}</p>
++    <section aria-describedby="auth-status" class="card auth-card" data-workspace-path={destination.path} data-auto-return={destination.auto} data-mode={signingIn ? "sign-in" : "sign-up"} aria-labelledby="account-title">
+       <div data-auth-form-view hidden>
++        {googleAuthEnabled() && (
++          <>
++            <button type="button" class="google-button" data-google={authPageQuery(Astro.url.searchParams).toString()}>
++              <img src="/images/google-g.png" width="18" height="18" alt="" />
++              <span>المتابعة باستخدام <bdi dir="ltr">Google</bdi></span>
++            </button>
++            <div class="auth-divider"><span>أو استخدم البريد الإلكتروني</span></div>
++          </>
++        )}
+         <h2 id="auth-heading">إنشاء حساب</h2>
+         <form data-auth-form method="post" novalidate>
+           <div class="auth-field" data-name-field>
+@@ -68,6 +91,8 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+         <button class="button" type="button" data-sign-out>تسجيل الخروج</button>
+       </div>
+ 
++      <details data-otp-panel hidden>
++      <summary>توثيق البريد أو الدخول برمز</summary>
+       <form data-verify-form method="post" hidden>
+         <h2>توثيق البريد أو الدخول برمز</h2><p>أدخل بريدك لطلب رمز توثيق أو لتسجيل الدخول برمز من ستة أرقام.</p>
+         <label for="otp-purpose">غرض الرمز</label><select id="otp-purpose"><option value="email-verification">توثيق البريد</option><option value="sign-in">تسجيل الدخول برمز</option></select>
+@@ -76,29 +101,88 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+         <label for="verify-otp">رمز الرسالة</label><input id="verify-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required dir="ltr" />
+         <button type="submit">التحقق من الرمز</button>
+       </form>
++      </details>
+       <button class="auth-link" type="button" data-auth-retry hidden>إعادة التحقق من الجلسة</button>
+       <noscript>فعّل JavaScript لاستخدام خدمة الحسابات.</noscript>
+     </section>
+     </>
+   ) : (
+-    <div class="card auth-unavailable"><p>{signUpAvailability.message}</p><div class="auth-unavailable-links"><a href={requestPath}>خيارات طلب الوصول</a><a href="/contact/">تواصل معنا</a><a href="/status/">حالة النظام</a></div></div>
++    <div class="card auth-unavailable" data-access-status="unavailable"><p>{signUpAvailability.message}</p><div class="auth-unavailable-links"><a href={requestPath}>خيارات طلب الوصول</a><a href="/contact/">تواصل معنا</a><a href="/status/">حالة النظام</a></div></div>
+   )}
+-</PageShell>
++  <footer class="auth-legal"><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a></footer>
++  </div>
++  <aside class="auth-context" aria-label="عن مساحة BRIGHTAI">
++    <div class="context-lines" aria-hidden="true"></div>
++    <div class="context-copy">
++      <p lang="en" dir="ltr">BRIGHTAI / AIGAS</p>
++      <h2>{trial ? 'من المختبر العام إلى مساحة تجربتك' : 'بوابة مساحة العمل'}</h2>
++      <p>{trial ? 'استكشف أدوات الحوكمة الخمس في مساحة مخصصة لحسابك.' : 'ادخل بحسابك للوصول إلى مساحات العمل والمنتجات المتاحة لك.'}</p>
++    </div>
++  </aside>
++</main>
++</body>
++</html>
+ 
+ <script>
+   import '../../scripts/auth-page';
+ </script>
+ 
+ <style>
+-  .auth-card { max-width: 640px; margin-block-start: 36px; }
+-  .auth-card h2 { font-size: clamp(28px, 4vw, 42px); margin-block-end: 24px; }
+-  .auth-card form { display: grid; gap: 18px; }
++  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
++  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
++  :global(html) { color-scheme: dark; background: #0c0d0b; }
++  body { margin: 0; background: #0c0d0b; color: #f2f0e5; font: 400 16px/1.7 "IBM Plex Sans Arabic", system-ui, sans-serif; }
++  *, *::before, *::after { box-sizing: border-box; }
++  p, h1, h2 { margin: 0; }
++  a { color: inherit; }
++  button, input, select { font: inherit; }
++  .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: 1rem; z-index: 2; padding: .5rem 1rem; background: #171915; transform: translateY(-200%); }
++  .skip-link:focus { transform: none; }
++  .auth-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-block-end: 1px solid #31332a; padding-inline: clamp(16px, 5vw, 88px); }
++  .auth-header :global(.brand-logo img) { inline-size: 106px; block-size: 68px; }
++  .lab-link { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; text-decoration-line: none; font-size: .875rem; }
++  .lab-link:hover, .auth-legal a:hover { color: #ffd27a; }
++  .auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); min-block-size: calc(100svh - 69px); }
++  .auth-screen { inline-size: min(100%, 32rem); padding: clamp(32px, 5vw, 80px) clamp(18px, 4vw, 44px) 40px; margin-inline: auto; }
++  h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
++  .lead { margin-block-start: 12px; color: #c7c9b8; }
++  .product-context { color: #f4c86c; margin-block-end: 12px; }
++  .auth-context { grid-column: 2; grid-row: 1; position: relative; isolation: isolate; display: grid; align-content: end; min-inline-size: 0; overflow: hidden; padding: clamp(32px, 6vw, 105px); background: radial-gradient(ellipse at 22% 17%, #3c3a1b 0%, #232718 35%, #131710 73%); border-inline-start: 1px solid #31332a; }
++  .context-lines { position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse at 28% 24%, transparent 0 30px, #d8b76949 32px, transparent 34px 51px); mask-image: linear-gradient(180deg, #000, transparent 72%); }
++  .context-copy { max-inline-size: 28rem; }
++  .context-copy [lang="en"] { inline-size: fit-content; font: 600 .8rem/1.5 ui-monospace, monospace; letter-spacing: .15em; color: #f4c86c; margin-block-end: 20px; }
++  .context-copy h2 { font-size: clamp(2rem, 4vw, 4.2rem); line-height: 1.14; margin-block-end: 20px; }
++  .context-copy p { color: #d7dbce; }
++  .auth-card { margin-block-start: 18px; }
++  .auth-card h2 { font-size: 1.25rem; margin-block-end: 14px; }
++  .auth-card form { display: grid; gap: 14px; }
++  .google-button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; padding-inline: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
++  .google-button:disabled { cursor: wait; }
++  .google-button img { flex: none; object-fit: contain; }
++  .auth-divider { display: flex; align-items: center; gap: 12px; margin-block: 19px; color: #c7c9b8; font-size: .8125rem; }
++  .auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-block-start: 1px solid #383c30; }
++  .button, [data-verify-form] button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid transparent; border-radius: 6px; background: #f3c876; color: #191306; text-decoration: none; cursor: pointer; font-weight: 600; }
++  [data-otp-panel] { border-block-start: 1px solid #383c30; margin-block-start: 16px; }
++  [data-otp-panel] summary { min-height: 44px; padding-block: 9px; cursor: pointer; color: #e9d6a7; }
++  [data-verify-form] input, [data-verify-form] select { min-inline-size: 0; min-block-size: 44px; border: 1px solid #424638; background: #141711; padding: 6px 10px; color: inherit; border-radius: 6px; }
++  .auth-legal, .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block-start: 20px; color: #c9c9b8; font-size: .875rem; }
++  .auth-legal a, .auth-unavailable-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
++  :is(a,button,summary,input,select):focus-visible { outline: 2px solid #ffd27a; outline-offset: 4px; }
++  [data-auth-session] p { overflow-wrap: anywhere; margin-block: 12px; }
++  [data-auth-session] .button { margin-block: 3px; }
++  @media (max-width: 760px) {
++    .auth-layout { display: block; }
++    .auth-context { display: none; }
++  }
++  @media (prefers-reduced-motion: reduce) {
++    .auth-card .button, .auth-field input { transition: none !important; transform: none !important; }
++  }
+   .auth-field { display: grid; gap: 8px; color: var(--color-silver-mist); font-size: 15px; }
+   .auth-field label { color: #c1c5b4; font-size: 14px; line-height: 1.7; letter-spacing: 0; }
+-  .auth-field input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #2b2e22; border-radius: 10px; background: #090b06; color: #f1f4e8; font: inherit; font-size: 16px; line-height: 1.6; transition: border-color 140ms ease, background-color 140ms ease; }
++  .auth-field input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #626a58; border-radius: 10px; background: #090b06; color: #f1f4e8; font: inherit; font-size: 16px; line-height: 1.6; transition: border-color 140ms ease, background-color 140ms ease; }
+   .password-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+-  .password-control button { min-height: 44px; padding-inline: 10px; border: 1px solid #2b2e22; border-radius: 8px; background: #111018; color: #e7dcc6; font: inherit; cursor: pointer; }
+-  .auth-field input:hover { border-color: #3b3f2f; }
++  .password-control button { min-height: 44px; padding-inline: 10px; border: 1px solid #626a58; border-radius: 8px; background: #111018; color: #e7dcc6; font: inherit; cursor: pointer; }
++  .auth-field input:hover { border-color: #859174; }
+   .auth-field input:focus { border-color: var(--color-saffron-spark); background: #0c0d07; }
+   .auth-field input:focus-visible, .auth-link:focus-visible, .password-control button:focus-visible { outline: 2px solid var(--color-saffron-spark); outline-offset: 3px; }
+   .auth-field input[aria-invalid="true"], .auth-field input:user-invalid { border-color: #c25a5a; }
+@@ -112,10 +196,6 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+   .auth-status { min-height: 1.8em; margin-block-start: 16px; color: var(--color-silver-mist); font-size: 14px; line-height: 1.8; }
+   .auth-status:not(:empty) { padding: 10px 12px; border: 1px solid #202318; border-inline-start: 2px solid #343829; border-radius: 8px; background: #090b06; color: #d2d8c0; }
+   .auth-unavailable { max-width: 640px; margin-block-start: 36px; border-inline-start: 3px solid var(--color-saffron-spark); background: #141007; color: #e7dcc6; }
+-  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
+-  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+-  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
+-  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+   @media (max-width: 390px) { .auth-card { margin-block-start: 24px; } .auth-card h2 { margin-block-end: 18px; } .auth-field input { padding: 10px 12px; } .auth-status:not(:empty) { padding: 9px 10px; } }
+   [hidden] { display: none !important; }
+ </style>
+diff --git a/src/scripts/auth-page.ts b/src/scripts/auth-page.ts
+index 9c1c3d75..a4178e62 100644
+--- a/src/scripts/auth-page.ts
++++ b/src/scripts/auth-page.ts
+@@ -10,6 +10,8 @@ function mount(card: HTMLElement) {
+   const formView = card.querySelector<HTMLElement>('[data-auth-form-view]')!;
+   const sessionView = card.querySelector<HTMLElement>('[data-auth-session]')!;
+   const verify = card.querySelector<HTMLFormElement>('[data-verify-form]')!;
++  const otpPanel = card.querySelector<HTMLDetailsElement>('[data-otp-panel]')!;
++  const google = card.querySelector<HTMLButtonElement>('[data-google]');
+   const name = form.querySelector<HTMLInputElement>('#auth-name')!;
+   const email = form.querySelector<HTMLInputElement>('#auth-email')!;
+   const password = form.querySelector<HTMLInputElement>('#auth-password')!;
+@@ -65,6 +67,7 @@ function mount(card: HTMLElement) {
+     otpEmail.readOnly = false;
+     formView.hidden = false;
+     verify.hidden = false;
++    otpPanel.hidden = false;
+     setStatus(message);
+   }
+ 
+@@ -82,6 +85,8 @@ function mount(card: HTMLElement) {
+       const httpStatus = authError?.error?.status ?? authError?.status ?? 0;
+       if (code === 'AUTH_SETUP_REQUIRED' || code === 'AUTH_PORTAL_CLOSED') {
+         setStatus(code === 'AUTH_PORTAL_CLOSED' ? 'بوابة مساحة العمل مغلقة حاليًا.' : 'خدمة الحسابات غير مهيأة في هذا التشغيل.');
++      } else if (error instanceof TypeError || (error instanceof DOMException && ['TimeoutError', 'AbortError'].includes(error.name))) {
++        setStatus('تعذر الاتصال. تحقق من الشبكة وحاول مرة ثانية.');
+       } else {
+         setStatus(denied && httpStatus >= 400 && httpStatus < 500 ? denied : unavailable);
+       }
+@@ -117,6 +122,8 @@ function mount(card: HTMLElement) {
+     otpEmail.value = user.email;
+     otpEmail.readOnly = !verified;
+     verify.hidden = verified;
++    otpPanel.hidden = verified;
++    if (!verified) otpPanel.open = true;
+     proceed.hidden = !verified;
+     setStatus(verified ? 'جلسة الدخول نشطة.' : 'وثّق بريدك بالرمز للمتابعة.');
+     clearTimeout(nextCheck);
+@@ -133,6 +140,21 @@ function mount(card: HTMLElement) {
+   }
+ 
+   setMode(signingUp);
++  google?.addEventListener('click', () => {
++    void run('جارٍ الانتقال إلى Google…', async () => {
++      const response = await fetch('/auth/google/start/', {
++        method: 'POST', credentials: 'same-origin', redirect: 'error',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({ destination: google.dataset.google }),
++        signal: AbortSignal.timeout(15000),
++      });
++      if (!response.ok) throw Object.assign(new Error('Google sign-in unavailable'), { status: response.status });
++      const { url } = await response.json();
++      if (typeof url !== 'string') throw new Error('Google sign-in unavailable');
++      navigating = true;
++      location.assign(url);
++    }, 'تعذر بدء الدخول باستخدام Google. جرّب مرة ثانية أو استخدم البريد.');
++  });
+   switchButton.addEventListener('click', () => {
+     setMode(!signingUp);
+     setStatus('');
+@@ -240,5 +262,7 @@ function mount(card: HTMLElement) {
+     if (activeSession && document.visibilityState === 'visible') checkSession();
+   });
+   window.addEventListener('pageshow', event => { if (event.persisted) checkSession(); });
+-  void run('جارٍ التحقق من جلسة الدخول…', () => refresh(true, signingUp ? 'أكمل الحقول لإنشاء حساب.' : 'سجّل الدخول بكلمة المرور أو برمز البريد.'));
++  const notice = status.dataset.initialNotice ?? '';
++  void run(notice || 'جارٍ التحقق من جلسة الدخول…', () => refresh(!notice,
++    notice || (signingUp ? 'أكمل الحقول لإنشاء حساب.' : 'سجّل الدخول بكلمة المرور أو برمز البريد.')));
+ }
+diff --git a/src/scripts/kernel.ts b/src/scripts/kernel.ts
+index 64e4b8eb..7de2717c 100644
+--- a/src/scripts/kernel.ts
++++ b/src/scripts/kernel.ts
+@@ -848,7 +848,9 @@ if (authConfigured) {
+       if ((result.data as unknown as { twoFactorRedirect?: unknown } | null)?.twoFactorRedirect) {
+         throw new Error('يتطلب هذا الحساب خطوة تحقق ثانية (MFA/SSO) غير مهيأة في هذه البوابة. لم تُفتح أي مساحة؛ تواصل مع مشغّل المنصة.');
+       }
+-      await load(); login.reset(); loginPassword.type = 'password'; loginPasswordToggle.textContent = 'إظهار كلمة المرور'; loginPasswordToggle.setAttribute('aria-pressed','false'); setLoginError(loginEmail, loginEmailError); setLoginError(loginPassword, loginPasswordError);
++      await load();
++      document.dispatchEvent(new Event('workspace-session-established'));
++      login.reset(); loginPassword.type = 'password'; loginPasswordToggle.textContent = 'إظهار كلمة المرور'; loginPasswordToggle.setAttribute('aria-pressed','false'); setLoginError(loginEmail, loginEmailError); setLoginError(loginPassword, loginPasswordError);
+     }); });
+   }
+   create.addEventListener('submit', event => { event.preventDefault(); const name = String(new FormData(create).get('name')); void run(async () => { const data = await api('POST', name); create.reset(); await load(data.tenantId); }); });
+diff --git a/src/scripts/trial-home.ts b/src/scripts/trial-home.ts
+index a636927e..c0e84aab 100644
+--- a/src/scripts/trial-home.ts
++++ b/src/scripts/trial-home.ts
+@@ -40,11 +40,11 @@ let tenant = new URL(location.href).searchParams.get('workspace') || '';
+ let timer: ReturnType<typeof setInterval>;
+ let busy = false;
+ let sessionVersion = 0;
+-const report = (message: string, unavailable = false) => {
++const report = (message: string, unavailable = false, verified = false) => {
+   status.textContent = message;
+-  badge.dataset.accessStatus = unavailable ? 'unavailable' : 'account';
+-  badge.dataset.tone = unavailable ? 'warning' : 'info';
+-  badge.textContent = unavailable ? 'غير متاح حاليًا' : 'يتطلب حسابًا';
++  badge.dataset.accessStatus = unavailable ? 'unavailable' : verified ? 'verified' : 'account';
++  badge.dataset.tone = unavailable ? 'warning' : verified ? 'success' : 'info';
++  badge.textContent = unavailable ? 'غير متاح حاليًا' : verified ? 'حساب موثّق' : 'يتطلب حسابًا';
+ };
+ 
+ async function api<T>(body?: object): Promise<T> {
+@@ -125,7 +125,7 @@ async function load(version: number) {
+     NOT_CONFIGURED: 'خدمة التجربة غير مهيأة حاليًا. المختبرات العامة متاحة.',
+     ACTIVE: `التجربة نشطة. المنتجات المتاحة للقراءة: ${readable} من ${data.products.length}.`,
+     EXPIRED: 'انتهت مدة التجربة. المختبرات العامة متاحة.',
+-  }[data.status], data.status === 'NOT_CONFIGURED');
++  }[data.status], data.status === 'NOT_CONFIGURED', true);
+   empty.hidden = !(data.status === 'ACTIVE' && readable === 0);
+   const selected = data.products.find(product => product.slug === root.dataset.trialProduct);
+   const products = selected ? [selected, ...data.products.filter(product => product !== selected)] : data.products;
+diff --git a/src/scripts/workspace-context.ts b/src/scripts/workspace-context.ts
+index 7cd2f6d1..e13a7a93 100644
+--- a/src/scripts/workspace-context.ts
++++ b/src/scripts/workspace-context.ts
+@@ -4,15 +4,18 @@ import { BetterAuthVanillaAdapter } from '@neon/neon-js/auth/vanilla/adapters';
+ export type WorkspaceAuth = VanillaBetterAuthClient & { getJWTToken: () => Promise<string | null> };
+ let sessionEpoch = 0;
+ let restored = false;
++let workspaceAuth: WorkspaceAuth | undefined;
++let sessionCheck: ReturnType<WorkspaceAuth['getSession']> | undefined;
+ // Set only after the server has confirmed that this identity is a member of the
+ // tenant. A URL parameter is a selector, never proof of membership; navigation
+ // must not carry it until the backend has answered for it.
+ let verifiedWorkspace = '';
+ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+-document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; });
++document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; sessionCheck = undefined; });
+ const sessionChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aigas-session') : null;
+ sessionChannel?.addEventListener('message', event => { if (event.data === 'SIGN_OUT') document.dispatchEvent(new Event('workspace-session-ended')); });
+ export function createWorkspaceAuth(): WorkspaceAuth {
++  if (workspaceAuth) return workspaceAuth;
+   const client = createAuthClient(new URL('/auth/api', location.origin).href, {
+     adapter: BetterAuthVanillaAdapter({
+       fetchOptions: {
+@@ -25,7 +28,7 @@ export function createWorkspaceAuth(): WorkspaceAuth {
+       },
+     }),
+   }) as unknown as WorkspaceAuth;
+-  return new Proxy(client, {
++  workspaceAuth = new Proxy(client, {
+     get(target, key, receiver) {
+       if (key === 'signOut') return async () => {
+         const result = await target.signOut({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
+@@ -47,6 +50,7 @@ export function createWorkspaceAuth(): WorkspaceAuth {
+       return Reflect.get(target, key, receiver);
+     }
+   });
++  return workspaceAuth;
+ }
+ export const selectedWorkspace = () => new URL(location.href).searchParams.get('workspace') || '';
+ // Applies a tenant id that the server has already authorized for this session.
+@@ -66,11 +70,19 @@ export function setWorkspace(id: string) {
+ export async function getWorkspaceSession(auth: WorkspaceAuth, force = false) {
+   // X-Force-Fetch bypasses the session cache when restoring or refreshing a session.
+   force ||= !restored;
+-  const result = await auth.getSession(force ? { fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } } : undefined);
+-  restored = !result.error && !!result.data?.session;
+-  return result;
++  if (sessionCheck) return sessionCheck;
++  const epoch = sessionEpoch;
++  const check = auth.getSession(force ? { fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } } : undefined);
++  sessionCheck = check;
++  try {
++    const result = await check;
++    if (epoch === sessionEpoch) restored = !result.error && !!result.data?.session;
++    return result;
++  } finally {
++    if (sessionCheck === check) sessionCheck = undefined;
++  }
+ }
+-export async function appFetch(auth: WorkspaceAuth, input: string, init: RequestInit = {}) {
++export async function appFetch(auth: WorkspaceAuth, input: string, init: RequestInit = {}, { useSelectedWorkspace = true } = {}) {
+   const url = new URL(input, location.origin);
+   if (url.origin !== location.origin || !url.pathname.startsWith('/app/api/')) {
+     throw new Error('وجهة طلب مساحة العمل غير صالحة.');
+@@ -98,7 +110,7 @@ export async function appFetch(auth: WorkspaceAuth, input: string, init: Request
+   // endpoint re-authorizes it. It is never copied into navigation links until the
+   // backend has confirmed the tenant; `verifiedWorkspace` wins once available.
+   const requestedWorkspace = verifiedWorkspace || selectedWorkspace();
+-  if (!url.pathname.startsWith('/app/api/operator/') && !url.searchParams.has('workspace') && requestedWorkspace) {
++  if (useSelectedWorkspace && !url.pathname.startsWith('/app/api/operator/') && !url.searchParams.has('workspace') && requestedWorkspace) {
+     url.searchParams.set('workspace', requestedWorkspace);
+   }
+   const headers = new Headers(init.headers); headers.set('Authorization', `Bearer ${token}`);
+diff --git a/src/server/api/coverage.mjs b/src/server/api/coverage.mjs
+index bef672d6..cd60de37 100644
+--- a/src/server/api/coverage.mjs
++++ b/src/server/api/coverage.mjs
+@@ -6,13 +6,31 @@
+ // operation). This module derives the register instead of hand-listing it, so a
+ // route added to the registry cannot silently drop out of the coverage evidence.
+ //
+-// Three surfaces answer HTTP but deliberately sit outside the /api boundary and
++// Browser authentication and build artifacts deliberately sit outside the /api boundary and
+ // therefore outside the 118 denominator. They are listed with a reason and an
+ // owner so the exclusion is auditable rather than implicit.
+ import { contractCatalog } from './contract-catalog.mjs';
+ import { routes } from './routes.mjs';
+ 
+ export const OUTSIDE_SCOPE_SURFACES = Object.freeze([
++  Object.freeze({
++    method: 'POST',
++    path: '/auth/google/start',
++    handler: 'src/pages/auth/google/start.ts',
++    boundary: 'astro-route',
++    reason: 'Browser OAuth bootstrap uses a same-origin request and host-only challenge cookies; it is outside the public API catalog.',
++    verification: 'oauth-bootstrap',
++    evidence: 'tests/google-auth.test.mjs',
++  }),
++  Object.freeze({
++    method: 'GET',
++    path: '/auth/google/callback',
++    handler: 'src/pages/auth/google/callback.ts',
++    boundary: 'astro-route',
++    reason: 'Browser OAuth callback exchanges a Neon session verifier and returns a private, validated navigation redirect.',
++    verification: 'oauth-session-exchange',
++    evidence: 'tests/google-auth.test.mjs',
++  }),
+   Object.freeze({
+     method: 'GET',
+     path: '/auth/sso/start',
+diff --git a/src/server/kernel/auth-proxy.mjs b/src/server/kernel/auth-proxy.mjs
+index eb93d5c9..f7bb22e2 100644
+--- a/src/server/kernel/auth-proxy.mjs
++++ b/src/server/kernel/auth-proxy.mjs
+@@ -3,14 +3,17 @@ import { errorBody } from './contracts.mjs';
+ import { readJsonObject, validateBody } from '../api/json.mjs';
+ import { authBodySchemas } from '../api/request-schemas.mjs';
+ import { trustedApiOrigin } from '../api/origin.mjs';
+-import { authConfig, revokeSubjectTokens } from './auth.mjs';
++import { authConfig, beginSubjectRevocation, finishSubjectRevocation } from './auth.mjs';
+ import { isPortalEnabled } from './env.mjs';
+ import { isUuid } from './core.mjs';
++import { authEvents } from './auth-events.mjs';
+ 
+ const upstreamPrefix = '__Secure-neon-auth.';
+ const browserPrefix = '__Host-brightai-auth.';
+ const allowedCookie = /^(?:session_token(?:\.\d+)?|session_data(?:\.\d+)?|dont_remember)$/;
+ const sessionEstablishing = new Set(['sign-in/email', 'sign-in/email-otp', 'sign-up/email']);
++export const googleFlowCookie = '__Host-brightai-google-flow';
++export const googleChallengeCookie = '__Host-brightai-google-challenge';
+ const setupErrors = new Set(['INVALID_ORIGIN', 'INVALID_DOMAIN', 'EMAIL_PASSWORD_DISABLED', 'EMAIL_PASSWORD_SIGN_UP_DISABLED']);
+ const privateHeaders = { 'Cache-Control': 'private, no-store, max-age=0' };
+ const json = (body, status = 200) => Response.json(body, { status, headers: privateHeaders });
+@@ -23,7 +26,7 @@ const errors = {
+ };
+ const failure = (code, status) => json(errorBody({ status, code, message: errors[code] ?? 'تعذر إكمال طلب المصادقة.', dependencyStatus: code === 'AUTH_SETUP_REQUIRED' ? 'not configured' : null }), status);
+ 
+-function browserCookie(raw) {
++export function browserCookie(raw) {
+   const [pair, ...attributes] = raw.split(';');
+   if (!pair.startsWith(upstreamPrefix) || !allowedCookie.test(pair.split('=')[0].slice(upstreamPrefix.length))) return null;
+   const lifetime = attributes.map(value => value.trim()).filter(value => /^(?:max-age|expires)=/i.test(value));
+@@ -48,16 +51,39 @@ function forwardedCookies(request, dropSession) {
+   return [...values].map(([name, list]) => upstreamPrefix + name.slice(browserPrefix.length) + '=' + list[0]);
+ }
+ 
+-async function activeSessionUser(request, config, headers, fetchUpstream) {
+-  if (!(request.headers.get('cookie') ?? '').includes(browserPrefix + 'session_token')) return null;
++async function activeSessionUser(config, headers, fetchUpstream) {
++  if (!headers.has('Cookie')) return null;
+   const url = new URL(`${config.base.replace(/\/+$/, '')}/get-session`);
+   url.searchParams.set('disableCookieCache', 'true');
+-  try {
+-    const response = await fetchUpstream(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(5000) });
+-    if (!response.ok) return null;
+-    const data = await response.json();
+-    return isUuid(data?.user?.id) ? data.user.id : null;
+-  } catch { return null; }
++  const response = await fetchUpstream(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(5000) });
++  if (response.status === 401) return null;
++  if (!response.ok) throw new Error('session check failed');
++  const data = await response.json();
++  if (data === null || (data?.session === null && data?.user === null)) return null;
++  if (!data?.session || !isUuid(data?.user?.id)) throw new Error('invalid session response');
++  return data.user.id;
++}
++
++export function clearSsoCookies(response) {
++  for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
++    response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
++  }
++}
++
++export function clearGoogleFlow(response) {
++  for (const name of [googleFlowCookie, googleChallengeCookie]) {
++    response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
++  }
++}
++
++export function clearUnreplacedSessionCookies(request, response, replacementCookies) {
++  const replaced = new Set(replacementCookies.map(cookie => cookie.split('=', 1)[0]));
++  for (const pair of forwardedCookies(request, false)) {
++    const name = pair.split('=', 1)[0];
++    if (!replaced.has(browserPrefix + name.slice(upstreamPrefix.length))) {
++      response.headers.append('Set-Cookie', browserCookie(name + '=; Max-Age=0'));
++    }
++  }
+ }
+ 
+ export async function proxyAuth(request, path, fetchUpstream = fetch) {
+@@ -104,35 +130,50 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
+     upstreamUrl.searchParams.set('organizationId', url.searchParams.get('organizationId'));
+   }
+ 
+-  // Record the subject before the upstream session is destroyed, so bearer
+-  // tokens already held by the browser stop working at the Kernel boundary.
+-  const signedOutUser = path === 'sign-out' ? await activeSessionUser(request, config, headers, fetchUpstream) : null;
+-  if (signedOutUser) revokeSubjectTokens(signedOutUser);
+-
++  const signOutEvent = path === 'sign-out' ? authEvents() : null;
++  const credentialsEvent = sessionEstablishing.has(path) ? authEvents() : null;
++  signOutEvent?.('sign_out.requested');
++  credentialsEvent?.('auth.initiated');
+   try {
++    const signedOutUser = signOutEvent ? await activeSessionUser(config, headers, fetchUpstream) : null;
++    const revocation = signedOutUser ? await beginSubjectRevocation(signedOutUser) : null;
+     const upstream = await fetchUpstream(upstreamUrl, {
+       method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000),
+     });
+-    if (upstream.status >= 500 || (upstream.status >= 300 && upstream.status < 400)) return failure('AUTH_UNAVAILABLE', 503);
+-    if (path === 'get-session' && upstream.status === 401) return json(null);
+-    if (path === 'sign-out' && (upstream.ok || [401, 404].includes(upstream.status))) {
++    if (signOutEvent) {
++      if (!upstream.ok && upstream.status !== 401) throw new Error('sign-out rejected');
++      // Check the original cookie at the provider with its cache disabled.
++      if (await activeSessionUser(config, headers, fetchUpstream)) throw new Error('session still active');
++      if (revocation) await finishSubjectRevocation(signedOutUser, revocation);
+       const response = json({ success: true });
+-      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
+-        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+-      }
++      clearSsoCookies(response);
++      clearGoogleFlow(response);
+       for (const name of new Set(['__Secure-neon-auth.session_token', ...cookies.map(cookie => cookie.split('=')[0])])) {
+         response.headers.append('Set-Cookie', browserCookie(`${name}=; Max-Age=0`));
+       }
++      signOutEvent('session.revoked');
++      signOutEvent('sign_out.completed');
+       return response;
+     }
++    if (upstream.status >= 500 || (upstream.status >= 300 && upstream.status < 400)) {
++      credentialsEvent?.('auth.failed');
++      return failure('AUTH_UNAVAILABLE', 503);
++    }
++    if (path === 'get-session' && upstream.status === 401) return json(null);
+     const data = await upstream.json();
+-    if (setupErrors.has(data?.code)) return failure('AUTH_SETUP_REQUIRED', 503);
++    if (setupErrors.has(data?.code)) {
++      credentialsEvent?.('auth.failed');
++      return failure('AUTH_SETUP_REQUIRED', 503);
++    }
+     if (path === 'email-otp/send-verification-otp' || path === 'sign-up/email') {
+       // The public response never confirms account creation or whether a code was sent.
+       return json({ success: true });
+     }
+     if (!upstream.ok) {
+-      if (path === 'sign-in/email' || path === 'sign-in/email-otp') return failure('SIGN_IN_REJECTED', 401);
++      if (path === 'sign-in/email' || path === 'sign-in/email-otp') {
++        credentialsEvent?.('auth.failed');
++        return failure('SIGN_IN_REJECTED', 401);
++      }
+       if (path === 'email-otp/verify-email') return failure('VERIFICATION_REJECTED', 400);
+       return failure(upstream.status === 401 ? 'UNAUTHORIZED' : 'AUTH_REQUEST_REJECTED', upstream.status);
+     }
+@@ -148,17 +189,24 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
+     const response = json(data);
+     // An SSO proof belongs to the previous sign-in. It must never follow a new
+     // credential into a different session or tenant.
+-    if (sessionEstablishing.has(path) || path === 'sign-up/email') {
+-      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
+-        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+-      }
++    if (sessionEstablishing.has(path)) {
++      clearSsoCookies(response);
++      clearGoogleFlow(response);
+     }
+     for (const raw of upstream.headers.getSetCookie()) {
+       const cookie = browserCookie(raw);
+-      if (cookie) response.headers.append('Set-Cookie', cookie);
++      if (cookie) {
++        if (credentialsEvent && cookie.startsWith(browserPrefix + 'session_token=') && !cookie.startsWith(browserPrefix + 'session_token=;')) {
++          credentialsEvent('session.established');
++          credentialsEvent('auth.succeeded');
++        }
++        response.headers.append('Set-Cookie', cookie);
++      }
+     }
+     return response;
+   } catch {
++    signOutEvent?.('sign_out.failed');
++    credentialsEvent?.('auth.failed');
+     return failure('AUTH_UNAVAILABLE', 503);
+   }
+ }
+diff --git a/src/server/kernel/auth.mjs b/src/server/kernel/auth.mjs
+index 5b4df1a9..a71bc225 100644
+--- a/src/server/kernel/auth.mjs
++++ b/src/server/kernel/auth.mjs
+@@ -2,6 +2,9 @@ import { ssoProof } from './sso.mjs';
+ import { env } from './env.mjs';
+ import { createRemoteJWKSet, jwtVerify } from 'jose';
+ import { KernelError, isUuid } from './core.mjs';
++import { setActorScope, transaction } from './db.mjs';
++import { randomUUID } from 'node:crypto';
++import { authEvents } from './auth-events.mjs';
+ 
+ // Neon Auth's JWT plugin signs with the origin of its configured base URL as
+ // both issuer and audience (a deployment may pin a different audience, but it
+@@ -9,12 +12,6 @@ import { KernelError, isUuid } from './core.mjs';
+ // reconfigured provider never silently reuses a stale key set.
+ const keySets = new Map();
+ const MAX_TOKEN_AGE_SECONDS = 15 * 60;
+-// Sign-out invalidates the provider session. Because the JWT payload is the
+-// session user (it has no session id), every token issued for that user at or
+-// before sign-out is denied locally until its own expiry. The window is bounded
+-// by the provider's 15-minute token lifetime.
+-const revocations = new Map();
+-const REVOCATION_LIMIT = 5000;
+ 
+ export function authConfig() {
+   const base = env('NEON_AUTH_BASE_URL') || env('NEON_AUTH_URL');
+@@ -48,26 +45,59 @@ function keySetFor(jwks) {
+   return keys;
+ }
+ 
+-function assertNotRevoked(identity) {
+-  const entry = revocations.get(identity.userId);
+-  const now = Math.floor(Date.now() / 1000);
+-  if (!entry) return;
+-  if (entry.until <= now) { revocations.delete(identity.userId); return; }
+-  if (Number.isFinite(identity.issuedAt) && identity.issuedAt <= entry.before) {
++async function assertNotRevoked(identity) {
++  let revoked;
++  try {
++    revoked = await transaction(async db => {
++      await setActorScope(db, identity.userId);
++      const { rowCount } = await db.query(
++        'SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1 AND greatest(revoked_through, pending_through) >= $2',
++        [identity.userId, Math.floor(identity.issuedAt)],
++      );
++      return rowCount > 0;
++    });
++  } catch {
++    throw new KernelError(503, 'AUTH_UNAVAILABLE', 'تعذر التحقق من حالة جلسة الدخول.');
++  }
++  if (revoked) {
+     throw new KernelError(401, 'UNAUTHORIZED', 'انتهت جلسة الدخول. سجّل الدخول مرة ثانية.');
+   }
+ }
+ 
+-export function revokeSubjectTokens(userId, at = Math.floor(Date.now() / 1000)) {
+-  if (!isUuid(userId)) return false;
+-  const previous = revocations.get(userId);
+-  const before = previous ? Math.max(previous.before, Math.floor(at)) : Math.floor(at);
+-  revocations.set(userId, { before, until: before + MAX_TOKEN_AGE_SECONDS + 60 });
+-  if (revocations.size > REVOCATION_LIMIT) {
+-    for (const [user, entry] of revocations) if (entry.until <= Math.floor(Date.now() / 1000)) revocations.delete(user);
+-    if (revocations.size > REVOCATION_LIMIT) revocations.clear();
+-  }
+-  return true;
++export async function beginSubjectRevocation(userId) {
++  if (!isUuid(userId)) return null;
++  const attempt = randomUUID();
++  // Neon JWTs identify the user and do not carry a session id. Store the
++  // cutoff by provider UUID so every app instance blocks previously issued JWTs.
++  // Cover the 10-second provider call and 5-second confirmation even if the
++  // application exits before it can settle the final cutoff.
++  await transaction(async db => {
++    await setActorScope(db, userId);
++    await db.query(`WITH cutoff AS (SELECT floor(extract(epoch FROM clock_timestamp()))::bigint AS second)
++      INSERT INTO public.aigas_auth_revocations (user_id, revoked_through, pending_through, pending_attempt)
++      SELECT $1, second, second+20, $2 FROM cutoff
++      ON CONFLICT (user_id) DO UPDATE SET
++        revoked_through = greatest(aigas_auth_revocations.revoked_through, aigas_auth_revocations.pending_through, excluded.revoked_through),
++        pending_through = greatest(aigas_auth_revocations.pending_through, excluded.pending_through),
++        pending_attempt = excluded.pending_attempt`, [userId, attempt]);
++  });
++  return attempt;
++}
++
++export async function finishSubjectRevocation(userId, attempt) {
++  await transaction(async db => {
++    await setActorScope(db, userId);
++    const result = await db.query(`UPDATE public.aigas_auth_revocations SET
++      revoked_through = greatest(revoked_through, floor(extract(epoch FROM clock_timestamp()))::bigint),
++      pending_through = NULL,
++      pending_attempt = NULL
++      WHERE user_id=$1 AND pending_attempt=$2`, [userId, attempt]);
++    // Another still-pending request owns the subject cutoff if it superseded ours.
++    if (!result.rowCount) {
++      const visible = await db.query('SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1', [userId]);
++      if (!visible.rowCount) throw new Error('missing subject cutoff');
++    }
++  });
+ }
+ 
+ export async function authenticate(request) {
+@@ -79,11 +109,12 @@ export async function authenticate(request) {
+   if (!audience) throw new KernelError(503, 'AUTH_SETUP_REQUIRED', 'يلزم إعداد جمهور الدخول عبر Neon Auth.', 'not configured');
+   try {
+     const identity = await verifyIdentity(header.slice(7), keySetFor(config.jwks), config.issuer, audience);
+-    assertNotRevoked(identity);
++    await assertNotRevoked(identity);
+     const sso = await ssoProof(request);
+     return sso ? { ...identity, sso } : identity;
+   } catch (error) {
+     if (error instanceof KernelError) throw error;
++    if (error.code === 'ERR_JWT_EXPIRED') authEvents()('session.expired');
+     if (error.code === 'ERR_JWKS_TIMEOUT' || error instanceof TypeError) throw new KernelError(503, 'AUTH_UNAVAILABLE', 'تعذر التحقق من الدخول. حاول لاحقًا.');
+     throw new KernelError(401, 'UNAUTHORIZED', 'انتهت جلسة الدخول أو تعذر التحقق منها.');
+   }
+diff --git a/src/server/kernel/db.mjs b/src/server/kernel/db.mjs
+index 631ebf1d..0719a151 100644
+--- a/src/server/kernel/db.mjs
++++ b/src/server/kernel/db.mjs
+@@ -45,7 +45,7 @@ async function activateRuntimeRole(client) {
+ // while the database is down a platform health checker would otherwise open a
+ // new pooled connection on every attempt and starve real requests.
+ // Returns a state only; never a role name, host or driver message.
+-export async function probeDatabase(timeoutMs = 2000) {
++export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations = false } = {}) {
+   if (!env('DATABASE_URL')) return { state: 'UNCONFIGURED' };
+   let client;
+   try {
+@@ -63,6 +63,13 @@ export async function probeDatabase(timeoutMs = 2000) {
+     await client.query('BEGIN');
+     await activateRuntimeRole(client);
+     const row = (await client.query("SELECT to_regclass('public.aigas_tenants') IS NOT NULL AS kernel_schema")).rows[0] ?? {};
++    if (row.kernel_schema === true && requireAuthRevocations) {
++      const { rows: [revocation] } = await client.query(`SELECT relrowsecurity AND relforcerowsecurity AS enforced,
++        has_table_privilege(oid, 'SELECT') AND has_table_privilege(oid, 'INSERT') AND has_table_privilege(oid, 'UPDATE') AS writable
++        FROM pg_class WHERE oid = to_regclass('public.aigas_auth_revocations')`);
++      if (!revocation) return { state: 'SCHEMA_MISSING' };
++      if (!revocation.enforced || !revocation.writable) return { state: 'PRIVILEGE_DENIED' };
++    }
+     await client.query('COMMIT');
+     return { state: row.kernel_schema === true ? 'READY' : 'SCHEMA_MISSING' };
+   } catch (error) {
+diff --git a/src/server/kernel/env.mjs b/src/server/kernel/env.mjs
+index 7affd2c7..96147e75 100644
+--- a/src/server/kernel/env.mjs
++++ b/src/server/kernel/env.mjs
+@@ -79,7 +79,7 @@ function validatePrivacyClaims(config) {
+ // authorization, schema parity, provider approval or customer isolation.
+ export function validateRuntimeConfig(config) {
+   const errors = [];
+-  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
++  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_GOOGLE_OAUTH_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
+     'AIGAS_REQUIRE_CANONICAL_ORIGIN', 'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
+     if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
+   }
+diff --git a/src/server/kernel/readiness.mjs b/src/server/kernel/readiness.mjs
+index 94b83714..b7eb9f72 100644
+--- a/src/server/kernel/readiness.mjs
++++ b/src/server/kernel/readiness.mjs
+@@ -64,7 +64,7 @@ function stateOf(database, auth) {
+ export async function readiness() {
+   const identity = buildIdentity();
+   const config = authConfig();
+-  const [database, auth] = await Promise.all([probeDatabase(), authState(config)]);
++  const [database, auth] = await Promise.all([probeDatabase(2000, { requireAuthRevocations: isPortalEnabled() }), authState(config)]);
+   const requiresIdentity = env('RENDER') === 'true' || env('AIGAS_REQUIRE_PINNED_RELEASE') === 'true';
+   const releaseBlocked = identity.consistent === false || (requiresIdentity && identity.consistent !== true);
+   const state = releaseBlocked ? 'blocked' : stateOf(database.state, auth.state);
+diff --git a/src/server/kernel/self-service-trial.mjs b/src/server/kernel/self-service-trial.mjs
+index fd565d49..89740bc2 100644
+--- a/src/server/kernel/self-service-trial.mjs
++++ b/src/server/kernel/self-service-trial.mjs
+@@ -2,6 +2,7 @@ import { transaction, setActorScope, setTenantScope } from './db.mjs';
+ import { explorationGrants, EXPLORATION_CAPABILITIES } from './exploration.mjs';
+ import { productNavigation } from '../../shared/product-navigation.mjs';
+ import { isUuid, KernelError } from './core.mjs';
++import { authEvents } from './auth-events.mjs';
+ 
+ const dependenciesUnavailable = () => new KernelError(503, 'TRIAL_DEPENDENCIES_UNAVAILABLE',
+   'خدمة التجربة غير مهيأة حاليًا. يمكنك زيارة المختبرات العامة.', 'not configured');
+@@ -112,5 +113,6 @@ export async function openTrialProduct(identity, tenantId, slug) {
+   if (!home.products.some(item => item.slug === slug && item.status === 'READ_ONLY')) {
+     throw new KernelError(403, 'TRIAL_UNAVAILABLE', 'هذا المنتج غير متاح في التجربة. يمكنك زيارة المختبر العام.');
+   }
++  authEvents()('trial.product_accessed');
+   return { href: `${product.workspacePath}?workspace=${encodeURIComponent(home.tenantId)}` };
+ }
+diff --git a/src/shared/auth-navigation.mjs b/src/shared/auth-navigation.mjs
+index 7593f8ec..545b0af3 100644
+--- a/src/shared/auth-navigation.mjs
++++ b/src/shared/auth-navigation.mjs
+@@ -22,3 +22,16 @@ export function authDestination(params) {
+     ? { path: productEntryPath(product.slug), auto: true, product }
+     : { path: '/app/kernel/', auto: false, product: null };
+ }
++
++export function authPageQuery(params) {
++  const destination = authDestination(params);
++  const query = new URLSearchParams({ mode: 'sign-in' });
++  if (destination.path.startsWith('/app/trial/')) {
++    query.set('trial', '48h');
++    if (destination.product) query.set('product', destination.product.slug);
++  } else if (destination.auto) {
++    query.set('returnTo', destination.product?.workspacePath ?? destination.path);
++  }
++  if (params.get('access') === 'production') query.set('access', 'production');
++  return query;
++}
+diff --git a/tests/api-contract-coverage.test.mjs b/tests/api-contract-coverage.test.mjs
+index 98fdfd3f..b98e1040 100644
+--- a/tests/api-contract-coverage.test.mjs
++++ b/tests/api-contract-coverage.test.mjs
+@@ -197,9 +197,9 @@ test('every /app/api handler reaches an authorization-aware service and the DB l
+   }
+ });
+ 
+-test('SSO and the prerendered OpenAPI document are covered outside the 118 denominator', async () => {
++test('browser authentication and the prerendered OpenAPI document are covered outside the 118 denominator', async () => {
+   assert.deepEqual(OUTSIDE_SCOPE_SURFACES.map(item => item.path).sort(),
+-    ['/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
++    ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
+   for (const surface of OUTSIDE_SCOPE_SURFACES) {
+     assert.equal(await exists(surface.handler), true, `${surface.handler} must exist`);
+     const source = await readFile(file(surface.handler), 'utf8');
+@@ -213,7 +213,7 @@ test('SSO and the prerendered OpenAPI document are covered outside the 118 denom
+   assert.match(openapi, /export const prerender = true/);
+ });
+ 
+-test('all 61 TS wrappers are claimed once by the register or the outside-scope list', async () => {
++test('all 63 TS wrappers are claimed once by the register or the outside-scope list', async () => {
+   const claimed = new Set();
+   for (const entry of buildMethodRegister()) {
+     for (const candidate of entry.handlerCandidates) if (await exists(candidate)) claimed.add(candidate);
+@@ -229,7 +229,7 @@ test('all 61 TS wrappers are claimed once by the register or the outside-scope l
+     if (!/^(?:app\/api|api|auth|docs)\//.test(path) && !/^(?:healthz|readyz)\.ts$/.test(path)) continue;
+     wrappers.push(`src/pages/${path}`);
+   }
+-  assert.equal(wrappers.length, 61, `expected 61 TS wrappers, found ${wrappers.length}`);
++  assert.equal(wrappers.length, 63, `expected 63 TS wrappers, found ${wrappers.length}`);
+   assert.deepEqual(wrappers.sort(), [...claimed].sort(), 'every wrapper must be claimed exactly once');
+ });
+ 
+@@ -266,6 +266,6 @@ test('the published OpenAPI document carries the registry coverage block', async
+   assert.equal(coverage.publishedOperations, 90);
+   assert.equal(coverage.headProjections, 28);
+   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
+-    ['/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
++    ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
+   assert.ok(coverage.outsideScope.every(item => item.reason && item.verification));
+ });
+diff --git a/tests/auth-browser.e2e.mjs b/tests/auth-browser.e2e.mjs
+index 2bd1447e..f73264b9 100644
+--- a/tests/auth-browser.e2e.mjs
++++ b/tests/auth-browser.e2e.mjs
+@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
+ import { randomBytes, randomUUID } from 'node:crypto';
+ import { execFileSync, spawn } from 'node:child_process';
+ import { once } from 'node:events';
+-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+-import { createServer } from 'node:https';
++import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
++import { createServer, get as httpsGet } from 'node:https';
+ import { createServer as createTcpServer } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+@@ -14,6 +14,7 @@ import pg from 'pg';
+ import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
+ 
+ const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
++const { default: AxeBuilder } = await import('@axe-core/playwright');
+ const dbUrl = localDatabaseUrl('KERNEL_AUTH_E2E_DATABASE_URL');
+ assert.ok(dbUrl, 'Set KERNEL_AUTH_E2E_DATABASE_URL to a fresh, disposable PostgreSQL 18 database on localhost.');
+ const db = new pg.Pool({ connectionString: dbUrl });
+@@ -55,8 +56,11 @@ let created = false, verified = false, allowUnverified = false, expiresAt = 0, o
+ const organization = randomUUID();
+ const inviter = randomUUID();
+ const outsider = randomUUID();
++const googleId = randomUUID();
++const googleEmail = 'google-journey@example.test';
+ const foreignWorkspace = randomUUID();
+ const jwts = new Map();
++const googleFlows = new Map();
+ extraAccounts.get(ownerEmail).id = inviter;
+ extraAccounts.get(outsiderEmail).id = outsider;
+ let reloads = 0, upstreamOrigin, jwt, malformedSession = false;
+@@ -81,7 +85,7 @@ const respond = (res, data, status = 200, headers = {}) => {
+   res.writeHead(status, { 'Content-Type': 'application/json', ...headers });
+   res.end(JSON.stringify(data));
+ };
+-const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail]]);
++const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail], [googleId, googleEmail]]);
+ const userFor = (userId, isVerified = verified) => ({ id: userId, email: emailForId.get(userId) ?? email, emailVerified: isVerified, name: 'Synthetic User' });
+ const user = () => userFor(id);
+ const issue = async (res, userId = id) => {
+@@ -105,7 +109,7 @@ async function provider(req, res) {
+   if (url.pathname === '/branch/auth/.well-known/jwks.json') return respond(res, jwks);
+   assert.equal(req.headers.origin, upstreamOrigin);
+   assert.equal(req.headers['x-neon-auth-middleware'], 'true');
+-  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.session_token=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
++  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.(session_token|session_challenge)=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
+   let raw = '';
+   for await (const chunk of req) raw += chunk;
+   const body = raw ? JSON.parse(raw) : {};
+@@ -114,6 +118,19 @@ async function provider(req, res) {
+   const signedIn = Boolean(sessionUserId) && (sessionUserId !== id || expiresAt > Date.now());
+ 
+   switch (url.pathname) {
++    case '/branch/auth/sign-in/social': {
++      assert.equal(body.provider, 'google');
++      assert.equal(req.headers.cookie, undefined);
++      assert.equal(new URL(body.callbackURL).origin, upstreamOrigin);
++      const state = randomUUID();
++      googleFlows.set(state, { callback: body.callbackURL });
++      const query = new URLSearchParams({
++        state, response_type: 'code', redirect_uri: jwtIssuer() + '/branch/auth/callback/google',
++        code_challenge_method: 'S256', code_challenge: 'F'.repeat(43),
++      });
++      return respond(res, { url: `https://accounts.google.com/o/oauth2/v2/auth?${query}`, redirect: true }, 200,
++        { 'Set-Cookie': `__Secure-neon-auth.session_challenge=${state}; Max-Age=600; Secure; HttpOnly` });
++    }
+     case '/branch/auth/sign-up/email':
+       signupCalls++;
+       if (created) return respond(res, { code: 'USER_ALREADY_EXISTS', message: 'Email exists' }, 422);
+@@ -143,14 +160,30 @@ async function provider(req, res) {
+       if (body.email !== email || body.otp !== '654321') return respond(res, { code: 'INVALID_OTP' }, 400);
+       return issue(res);
+     case '/branch/auth/get-session':
++      if (url.searchParams.has('neon_auth_session_verifier')) {
++        const state = req.headers.cookie?.split('=')[1];
++        const flow = googleFlows.get(state);
++        if (!flow || flow.verifier !== url.searchParams.get('neon_auth_session_verifier')) return respond(res, null, 401);
++        googleFlows.delete(state);
++        await db.query(`INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified")
++          VALUES($1,'Synthetic Google User',$2,false,true) ON CONFLICT (id) DO NOTHING`, [googleId, googleEmail]);
++        const token = randomBytes(20).toString('base64url');
++        sessions.set(token, googleId);
++        jwts.set(googleId, await mintJwt(googleId));
++        return respond(res, {
++          user: userFor(googleId, true),
++          session: { id: randomUUID(), userId: googleId, expiresAt: new Date(Date.now() + 600000) },
++        }, 200, { 'Set-Cookie': sessionHeader(token) });
++      }
+       assert.equal(url.searchParams.get('disableCookieCache'), 'true');
+       reloads++;
+       if (malformedSession) {
+         res.writeHead(200, { 'Content-Type': 'text/html' });
+         return res.end('<html>fixture outage</html>');
+       }
+-      return respond(res, signedIn ? { user: userFor(sessionUserId), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
++      return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
+     case '/branch/auth/sign-out':
++      if (sessionUserId === googleId) await delay(400);
+       if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
+       if (sessionToken) sessions.delete(sessionToken);
+       if (sessionUserId === id) expiresAt = 0;
+@@ -169,17 +202,19 @@ async function provider(req, res) {
+   }
+ }
+ 
+-async function startApp({ enabled, configured, cert }) {
++async function startApp({ enabled, configured, cert, key }) {
+   const probe = createTcpServer().listen(0, '127.0.0.1');
+   await once(probe, 'listening');
+   const { port } = probe.address();
+   await new Promise(resolve => probe.close(resolve));
+-  const origin = `http://127.0.0.1:${port}`;
++  const origin = `${key ? 'https' : 'http'}://127.0.0.1:${port}`;
+   const endpoint = `https://127.0.0.1:${upstream.address().port}/branch/auth`;
++  const ca = key ? await readFile(cert) : null;
+   const proc = spawn(process.execPath, ['scripts/server.mjs'], {
+     env: {
+       PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
+       AIGAS_APP_ENABLED: String(enabled), NODE_EXTRA_CA_CERTS: cert,
++      ...(key ? { SERVER_CERT_PATH: cert, SERVER_KEY_PATH: key, AIGAS_GOOGLE_OAUTH_ENABLED: 'true' } : {}),
+       DATABASE_URL: appUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+       NEON_AUTH_BASE_URL: configured ? endpoint : '', NEON_AUTH_JWKS_URL: configured ? `${endpoint}/jwks` : '',
+     },
+@@ -188,7 +223,13 @@ async function startApp({ enabled, configured, cert }) {
+   appProcesses.push(proc);
+   for (let attempt = 0; attempt < 100; attempt++) {
+     if (proc.exitCode !== null) throw new Error('BRIGHTAI server exited');
+-    if (await fetch(`${origin}/auth/sign-up/`).catch(() => null)) return origin;
++    if (key) {
++      const ready = await new Promise(resolve => {
++        httpsGet(origin + '/auth/sign-up/', { ca }, response => { response.resume(); resolve(true); })
++          .on('error', () => resolve(false));
++      });
++      if (ready) return origin;
++    } else if (await fetch(`${origin}/auth/sign-up/`).catch(() => null)) return origin;
+     await delay(50);
+   }
+   throw new Error('BRIGHTAI server did not start');
+@@ -259,6 +300,7 @@ try {
+   await fillCredentials('unknown@example.test');
+   assert.equal(await waitStatus(/تعذر تسجيل الدخول/), credentialMessage);
+ 
++  await page.locator('[data-otp-panel] summary').click();
+   await page.locator('#verify-email').fill('unknown@example.test');
+   await page.locator('[data-send-otp]').click();
+   const otpMessage = await waitStatus(/إذا أمكن إرسال رمز/);
+@@ -313,6 +355,7 @@ try {
+   await page.locator('[data-refresh]').click();
+   await waitStatus(/انتهت جلسة الدخول/);
+ 
++  if (!await page.locator('[data-otp-panel]').evaluate(el => el.open)) await page.locator('[data-otp-panel] summary').click();
+   await page.locator('#verify-email').fill(email);
+   await page.locator('#otp-purpose').selectOption('sign-in');
+   await page.locator('[data-send-otp]').click();
+@@ -559,7 +602,7 @@ try {
+       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: ${path}`);
+       if (path.startsWith('/products/')) {
+         assert.ok(await page.locator('[data-release-stage="demo"]').first().isVisible(), path);
+-        assert.ok(await page.getByRole('link', { name: 'طلب تجربة مؤسسية', exact: true }).first().isVisible(), path);
++        assert.ok(await page.getByRole('link', { name: 'استفسر عن نطاق التقييم', exact: true }).first().isVisible(), path);
+       } else if (path.startsWith('/request-access/')) {
+         assert.ok(await page.getByRole('link', { name: 'جهّز طلب التواصل' }).isVisible(), path);
+       } else if (path === '/status/') {
+@@ -589,6 +632,127 @@ try {
+   await page.goto(`${missing}/auth/accept-invitation/`);
+   assert.match(await page.locator('.accept-unavailable').textContent(), /خدمة الحسابات غير مهيأة/);
+   assert.equal((await (await fetch(`${missing}/auth/api/get-session/`)).json()).code, 'AUTH_SETUP_REQUIRED');
++  const newInstance = await startApp({ enabled: true, configured: true, cert, key });
++  upstreamOrigin = newInstance;
++  const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
++  const googlePage = await googleContext.newPage();
++  const images = process.env.AUTH_EVIDENCE_DIR;
++  if (images) await mkdir(images, { recursive: true });
++  const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
++  const audit = async name => {
++    const result = await new AxeBuilder({ page: googlePage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
++    assert.deepEqual(result.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]), [], name);
++    console.log('PASS axe', name);
++  };
++  let cancelGoogle = true;
++  await googleContext.route('https://accounts.google.com/o/oauth2/v2/auth?**', async route => {
++    const state = new URL(route.request().url()).searchParams.get('state');
++    const flow = googleFlows.get(state);
++    assert.ok(flow);
++    const callback = new URL(flow.callback);
++    if (cancelGoogle) callback.searchParams.set('error', 'access_denied');
++    else {
++      flow.verifier = randomUUID();
++      callback.searchParams.set('neon_auth_session_verifier', flow.verifier);
++    }
++    await route.fulfill({ status: 302, headers: { location: callback.href } });
++  });
++  const entry = newInstance + '/auth/sign-up/?trial=48h&product=ledger';
++  const googleButton = googlePage.getByRole('button', { name: 'المتابعة باستخدام Google' });
++  await googlePage.goto(entry);
++  await googleButton.waitFor();
++  await audit('Google entry');
++  await screenshot('sign-in-390');
++  for (const width of [360, 768, 1024, 1440, 1920]) {
++    await googlePage.setViewportSize({ width, height: 900 });
++    assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `sign-in at ${width}px`);
++    if (width === 1440) await screenshot('sign-in-1440');
++  }
++  await googlePage.setViewportSize({ width: 390, height: 844 });
++  const startRoute = newInstance + '/auth/google/start/';
++  await googlePage.route(startRoute, route => route.abort('internetdisconnected'));
++  await googleButton.click();
++  await googlePage.getByRole('status').filter({ hasText: /تحقق من الشبكة/ }).waitFor();
++  await screenshot('google-network-error');
++  await googlePage.unroute(startRoute);
++  await googleButton.click();
++  await googlePage.getByRole('status').filter({ hasText: /أُلغيت المتابعة/ }).waitFor();
++  await screenshot('google-cancelled');
++  cancelGoogle = false;
++  const exchanged = googlePage.waitForResponse(response => new URL(response.url()).pathname === '/auth/google/callback/');
++  await googleButton.click();
++  const returned = await exchanged;
++  assert.equal(returned.status(), 303);
++  assert.match(await returned.headerValue('cache-control'), /no-store/);
++  assert.equal(await returned.headerValue('referrer-policy'), 'no-referrer');
++  assert.equal(await returned.headerValue('location'), '/app/trial/?product=ledger');
++  await googlePage.waitForURL(/\/app\/trial\/\?product=ledger/);
++  await googlePage.locator('[data-trial-start]').waitFor();
++  assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId])).rows[0].n, 0);
++  await screenshot('trial-before-activation');
++  const googleToken = jwts.get(googleId);
++  const googleTrial = (data, workspaceId = '') => googleContext.request.post(
++    newInstance + '/app/api/trial/' + (workspaceId ? `?workspace=${workspaceId}` : ''),
++    { data, headers: { Authorization: `Bearer ${googleToken}`, Origin: newInstance } },
++  );
++  const [, firstActivation, secondActivation] = await Promise.all([
++    googlePage.locator('[data-trial-start]').click(),
++    googleTrial({ operation: 'start' }),
++    googleTrial({ operation: 'start' }),
++  ]);
++  assert.ok(firstActivation.ok() && secondActivation.ok());
++  const { tenantId: googleWorkspace } = await firstActivation.json();
++  assert.equal((await secondActivation.json()).tenantId, googleWorkspace);
++  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
++  const trialWindow = async () => (await db.query(
++    'SELECT started_at, expires_at FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId],
++  )).rows[0];
++  const activatedWindow = await trialWindow();
++  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
++    const opened = await googleTrial({ operation: 'open', product: slug }, googleWorkspace);
++    assert.ok(opened.ok(), slug);
++    assert.equal((await opened.json()).href, `/app/${slug}/?workspace=${googleWorkspace}`);
++  }
++  await screenshot('trial-active');
++  const menu = googlePage.locator('[data-workspace-account]');
++  await menu.locator('summary').focus();
++  await googlePage.keyboard.press('Enter');
++  await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
++  assert.equal(await menu.locator('[data-account-email]').textContent(), googleEmail);
++  await audit('Account menu');
++  await screenshot('account-menu');
++  await googlePage.keyboard.press('Escape');
++  assert.equal(await menu.evaluate(el => el.open), false);
++  await menu.locator('summary').click();
++  await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
++  await menu.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor();
++  if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
++  await googlePage.waitForURL(newInstance + '/demo/governance/');
++  assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
++  await screenshot('signed-out');
++  // A second already-running app instance must independently refuse the stale JWT.
++  assert.equal((await fetch(base + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
++  const coldInstance = await startApp({ enabled: true, configured: true, cert });
++  assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
++  await googlePage.goBack();
++  assert.equal(await menu.isVisible(), false);
++  await delay(1100);
++  await googlePage.goto(entry);
++  await googleButton.click();
++  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
++  assert.deepEqual(await trialWindow(), activatedWindow);
++  const flags = (await db.query(`SELECT
++    (SELECT count(*) FROM neon_auth."user" WHERE id=$1)::int AS users,
++    count(*)::int AS trials, bool_and(expires_at-started_at=interval '48 hours') AS duration
++    FROM public.aigas_self_service_trials WHERE user_id=$1`, [googleId])).rows[0];
++  assert.deepEqual(flags, { users: 1, trials: 1, duration: true });
++  await googlePage.emulateMedia({ reducedMotion: 'reduce' });
++  await menu.locator('summary').click();
++  await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
++  await googlePage.waitForURL(newInstance + '/demo/governance/');
++  assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
++  await googleContext.close();
++  console.log('PASS synthetic Google exchange, product return, one 48h trial, account Escape, sign-out and replica revocation');
+   process.stdout.write('PASS: registration and authentication, invitation, product selection, trial loading and retry, activation and expiry, closed portal, public inquiry, accessibility tree and responsive layouts\n');
+ } finally {
+   firstSignup.resolve();
+diff --git a/tests/ga4-edge-worker.test.mjs b/tests/ga4-edge-worker.test.mjs
+index b858ad4a..f21b1e3b 100644
+--- a/tests/ga4-edge-worker.test.mjs
++++ b/tests/ga4-edge-worker.test.mjs
+@@ -49,15 +49,14 @@ test('adds only the missing half if an origin has a config or loader but not bot
+   assert.equal((loaderResult.html.match(/gtag\('config', 'G-9LMB4PGTWJ'/g) ?? []).length, 1);
+ });
+ 
+-test('leaves non-HTML, non-GET and non-2xx origin responses untouched', async () => {
+-  const cases = [
+-    [new Request('https://brightai.live/app.js'), new Response('js', { headers: { 'content-type': 'text/javascript' } })],
+-    [new Request('https://brightai.live/app/api/state/'), new Response('{}', { headers: { 'content-type': 'application/json' } })],
+-  ];
+-  for (const [request, originResponse] of cases) {
+-    const response = await handleRequest(request, async () => originResponse);
+-    assert.equal(response, originResponse);
+-  }
++test('leaves public assets intact and gives private JSON cache protection', async () => {
++  const asset = new Response('js', { headers: { 'content-type': 'text/javascript' } });
++  assert.equal(await handleRequest(new Request('https://brightai.live/app.js'), () => asset), asset);
++  const json = new Response('{}', { headers: { 'content-type': 'application/json' } });
++  const response = await handleRequest(new Request('https://brightai.live/app/api/state/'), () => json);
++  assert.equal(response.headers.get('content-type'), 'application/json');
++  assert.match(response.headers.get('cache-control'), /no-store/);
++  assert.equal(await response.text(), '{}');
+ });
+ 
+ test('hardens error documents and HEAD/partial HTML without touching the body', async () => {
+@@ -89,6 +88,8 @@ test('applies the private portal policy to /app and strict confidentiality to Se
+     assert.equal(response.headers.get('referrer-policy'), 'no-referrer', path);
+     assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/, path);
+     assert.match(response.headers.get('content-security-policy'), /report-uri \/api\/security\/csp-report\//, path);
++    assert.match(response.headers.get('cache-control'), /no-store/, path);
++    assert.equal(await response.text(), '<html><head></head></html>', path);
+   }
+   for (const path of ['/app/secure-chat/', '/%61pp/%73ecure-chat/']) {
+     const response = await handleRequest(new Request('https://brightai.live' + path), async () =>
+@@ -100,6 +101,17 @@ test('applies the private portal policy to /app and strict confidentiality to Se
+   }
+ });
+ 
++test('makes the OAuth redirect private even when origin headers are immutable', async () => {
++  const upstream = Response.redirect('https://brightai.live/app/trial/?product=ledger', 303);
++  const callback = new Request('https://brightai.live/%61uth/google/callback/');
++  const response = await handleRequest(callback, () => upstream);
++  assert.equal(response.status, 303);
++  assert.equal(response.headers.get('location'), 'https://brightai.live/app/trial/?product=ledger');
++  assert.equal(response.headers.get('cloudflare-cdn-cache-control'), 'no-store');
++  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
++  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
++});
++
+ test('rewrites successful HTML responses and removes stale body validators', async () => {
+   const request = new Request('https://brightai.live/blog/legacy/', { headers: { accept: 'text/html' } });
+   const response = await handleRequest(request, async () => new Response('<html><head></head><body>Legacy</body></html>', {
+diff --git a/tests/migration-order.test.mjs b/tests/migration-order.test.mjs
+index 95d42d65..590920e0 100644
+--- a/tests/migration-order.test.mjs
++++ b/tests/migration-order.test.mjs
+@@ -17,10 +17,10 @@ test('delta includes treatment lock after all its dependencies', () => {
+   for (const key of ['0026','0028','0030']) assert(DELTA_ORDER.indexOf('0031') > DELTA_ORDER.indexOf(key));
+   assert.deepEqual(UPGRADE_ONLY, ['0011','0012','0013','0019']);
+ });
+-test('25 matching receipts resume with 0030–0057 only; complete ledger is a no-op', () => {
++test('25 matching receipts resume with 0030–0058 only; complete ledger is a no-op', () => {
+   assert.equal(prefix.length,25);
+   const pending=resumeOrder(files,prefix);
+-  assert.deepEqual(pending.map(f=>f.key),['0030','0031','0032','0033','0034','0035','0036','0037','0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057']);
++  assert.deepEqual(pending.map(f=>f.key),['0030','0031','0032','0033','0034','0035','0036','0037','0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057','0058']);
+   assert.deepEqual(resumeOrder(files,[...prefix,...pending.map(f=>({filename:f.name,sha256:f.sha256,status:'APPLIED'}))]),[]);
+ });
+ test('resume refuses changed hashes, holes, unknown and empty ledgers', () => {
+@@ -44,7 +44,7 @@ test('offline resume dry run plans only the verified receipt tail and refuses ta
+ test('resume retries a staged FAILED receipt with its verified hash instead of skipping it', () => {
+   const next = files.find(f=>f.key==='0030');
+   const failed = {filename:next.name,sha256:next.sha256,status:'FAILED'};
+-  assert.deepEqual(resumeOrder(files,[...prefix,failed]).map(f=>f.key),['0030','0031','0032','0033','0034','0035','0036','0037','0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057']);
++  assert.deepEqual(resumeOrder(files,[...prefix,failed]).map(f=>f.key),['0030','0031','0032','0033','0034','0035','0036','0037','0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057','0058']);
+   assert.throws(()=>resumeOrder(files,[...prefix,{...failed,sha256:'changed'}]));
+ });
+ test('all planned SQL files support an atomic schema and receipt transaction', () => {
+@@ -55,7 +55,7 @@ test('all planned SQL files support an atomic schema and receipt transaction', (
+ 
+ test('delta closure includes 0046/0047 and never replays upgrade-only files on fresh', () => {
+   assert(DELTA_ORDER.includes('0046') && DELTA_ORDER.includes('0047'));
+-  assert.deepEqual(DELTA_ORDER.slice(-8), ['0050','0051','0052','0053','0054','0055','0056','0057']);
++  assert.deepEqual(DELTA_ORDER.slice(-9), ['0050','0051','0052','0053','0054','0055','0056','0057','0058']);
+   assert(!freshOrder(files).some(key => UPGRADE_ONLY.includes(key)));
+   assert(freshOrder(files).includes('0046') && freshOrder(files).includes('0047'));
+ });
+@@ -69,5 +69,5 @@ test('target delta runner never replays baseline CREATE migrations', () => {
+ test('fresh and delta include the identical complete closure suffix', () => {
+   const suffix = freshOrder(files).filter(key => key >= '0030');
+   assert.deepEqual(DELTA_ORDER.filter(key => key >= '0030'), suffix);
+-  assert.deepEqual(suffix.slice(-20), ['0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057']);
++  assert.deepEqual(suffix.slice(-21), ['0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057','0058']);
+ });
+diff --git a/tests/security-t19-auth.test.mjs b/tests/security-t19-auth.test.mjs
+index 09330163..9452d35a 100644
+--- a/tests/security-t19-auth.test.mjs
++++ b/tests/security-t19-auth.test.mjs
+@@ -6,8 +6,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { generateKeyPair, exportJWK, SignJWT } from 'jose';
+-import { randomUUID } from 'node:crypto';
+-import { verifyIdentity, revokeSubjectTokens, authConfig, authAudience } from '../src/server/kernel/auth.mjs';
++import { verifyIdentity, beginSubjectRevocation, authConfig, authAudience } from '../src/server/kernel/auth.mjs';
+ import { hasTrustedApiOrigin, trustedApiOrigin } from '../src/server/api/origin.mjs';
+ import { encodedPathRejection, normalizePath, isApiSurface } from '../src/server/api/routes.mjs';
+ import { request, useEnv, USER_A } from './helpers/security-env.mjs';
+@@ -89,11 +88,9 @@ test('a token signed by a foreign key is refused', async () => {
+   await assert.doesNotReject(verifyIdentity(await tokenOf(claim()), publicJwk, ISSUER, AUDIENCE));
+ });
+ 
+-test('sign-out revocation accepts only a real subject id', () => {
+-  assert.equal(revokeSubjectTokens('not-a-uuid'), false);
+-  assert.equal(revokeSubjectTokens(''), false);
+-  assert.equal(revokeSubjectTokens(USER_A), true);
+-  assert.equal(revokeSubjectTokens(randomUUID()), true);
++test('sign-out revocation rejects malformed subjects before using the database', async () => {
++  assert.equal(await beginSubjectRevocation('not-a-uuid'), null);
++  assert.equal(await beginSubjectRevocation(''), null);
+ });
+ 
+ test('auth configuration refuses non-https, credential-bearing and cross-origin pairs', t => {
+diff --git a/migrations/0058_aigas_auth_revocations.sql b/migrations/0058_aigas_auth_revocations.sql
+new file mode 100644
+index 00000000..07aae1c4
+--- /dev/null
++++ b/migrations/0058_aigas_auth_revocations.sql
+@@ -0,0 +1,30 @@
++BEGIN;
++
++CREATE TABLE public.aigas_auth_revocations (
++  user_id uuid PRIMARY KEY REFERENCES neon_auth."user"(id) ON DELETE CASCADE,
++  revoked_through bigint NOT NULL CHECK (revoked_through >= 0),
++  pending_through bigint CHECK (pending_through >= revoked_through),
++  pending_attempt uuid,
++  CHECK ((pending_through IS NULL) = (pending_attempt IS NULL))
++);
++
++ALTER TABLE public.aigas_auth_revocations ENABLE ROW LEVEL SECURITY;
++ALTER TABLE public.aigas_auth_revocations FORCE ROW LEVEL SECURITY;
++REVOKE ALL ON public.aigas_auth_revocations FROM PUBLIC;
++DO $$
++BEGIN
++  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
++    REVOKE ALL ON public.aigas_auth_revocations FROM authenticated;
++  END IF;
++  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anonymous') THEN
++    REVOKE ALL ON public.aigas_auth_revocations FROM anonymous;
++  END IF;
++END;
++$$;
++GRANT SELECT, INSERT, UPDATE ON public.aigas_auth_revocations TO aigas_runtime;
++CREATE POLICY aigas_auth_revocation_actor ON public.aigas_auth_revocations
++  FOR ALL TO aigas_runtime
++  USING (user_id = nullif(current_setting('aigas.user_id', true), '')::uuid)
++  WITH CHECK (user_id = nullif(current_setting('aigas.user_id', true), '')::uuid);
++
++COMMIT;
+diff --git a/public/images/google-g.png b/public/images/google-g.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd6d16acd67bbfda71f8252edc769921c5a521a1
+GIT binary patch
+literal 33661
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/components/WorkspaceAccount.astro b/src/components/WorkspaceAccount.astro
+new file mode 100644
+index 00000000..9d05e8e3
+--- /dev/null
++++ b/src/components/WorkspaceAccount.astro
+@@ -0,0 +1,41 @@
++<details class="workspace-account" data-workspace-account hidden>
++  <summary><span class="account-initials" data-account-initials aria-hidden="true"></span><span>حسابي</span></summary>
++  <div class="account-panel" data-account-panel>
++    <p class="account-name"><bdi data-account-name></bdi></p>
++    <bdi class="account-email" data-account-email></bdi>
++    <dl>
++      <div><dt>الحساب</dt><dd data-account-status></dd></div>
++      <div><dt>تجربة 48 ساعة</dt><dd data-account-trial>جارٍ التحقق…</dd></div>
++    </dl>
++    <p class="account-feedback" role="status" data-account-feedback></p>
++    <div class="account-actions">
++      <a href="/app/kernel/">مساحة العمل</a>
++      <button type="button" data-account-sign-out>تسجيل الخروج</button>
++    </div>
++  </div>
++</details>
++
++<script>
++  import '../scripts/workspace-account';
++</script>
++
++<style>
++  .workspace-account { position: relative; flex-shrink: 0; color: #f1f2e9; font-size: .875rem; }
++  summary { display: flex; align-items: center; gap: .5rem; min-block-size: 44px; width: max-content; padding-inline: .625rem; border: 1px solid #484c39; border-radius: 6px; cursor: pointer; list-style: none; background: #171a13; }
++  summary::-webkit-details-marker { display: none; }
++  summary::after { content: ""; inline-size: .45rem; block-size: .45rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-inline-start: .25rem; }
++  details[open] summary::after { transform: rotate(225deg); }
++  .account-initials { display: grid; place-content: center; inline-size: 27px; block-size: 27px; border-radius: 50%; color: #201707; background: #f3c876; font-weight: 600; }
++  .account-panel { position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid #484c39; border-radius: 10px; background: #181b14; box-shadow: 0 12px 30px #000a; overflow-wrap: anywhere; }
++  .account-name { font-size: 1rem; font-weight: 600; margin: 0; }
++  .account-email { color: #c6cbbb; }
++  dl { margin-block: 12px; padding-block-start: 8px; border-block-start: 1px solid #484c39; }
++  dl div { display: flex; justify-content: space-between; gap: .5rem; padding-block: 4px; }
++  dt { color: #c6cbbb; flex-shrink: 0; }
++  dd { margin: 0; text-align: end; }
++  .account-feedback { margin: .25rem 0; }
++  .account-feedback:empty { display: none; }
++  .account-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
++  .account-actions a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
++  .account-actions button { padding: 6px 10px; color: #ffdcac; background: #282219; border-color: #62533c; }
++</style>
+diff --git a/src/pages/auth/google/callback.ts b/src/pages/auth/google/callback.ts
+new file mode 100644
+index 00000000..e3d22fc5
+--- /dev/null
++++ b/src/pages/auth/google/callback.ts
+@@ -0,0 +1,6 @@
++import type { APIRoute } from 'astro';
++// @ts-expect-error google-auth.mjs is a JavaScript module without a declaration file.
++import { finishGoogleAuth } from '../../../server/kernel/google-auth.mjs';
++
++export const prerender = false;
++export const GET: APIRoute = ({ request }) => finishGoogleAuth(request);
+diff --git a/src/pages/auth/google/start.ts b/src/pages/auth/google/start.ts
+new file mode 100644
+index 00000000..ee7ceee9
+--- /dev/null
++++ b/src/pages/auth/google/start.ts
+@@ -0,0 +1,5 @@
++import type { APIRoute } from 'astro';
++import { startGoogleAuth } from '../../../server/kernel/google-auth.mjs';
++
++export const prerender = false;
++export const POST: APIRoute = ({ request }) => startGoogleAuth(request);
+diff --git a/src/scripts/workspace-account.ts b/src/scripts/workspace-account.ts
+new file mode 100644
+index 00000000..d6f29a44
+--- /dev/null
++++ b/src/scripts/workspace-account.ts
+@@ -0,0 +1,120 @@
++import { appFetch, createWorkspaceAuth, getWorkspaceSession } from './workspace-context';
++
++const account = document.querySelector<HTMLDetailsElement>('[data-workspace-account]');
++if (account) mountAccount(account);
++
++function mountAccount(root: HTMLDetailsElement) {
++  const auth = createWorkspaceAuth();
++  const summary = root.querySelector('summary')!;
++  const name = root.querySelector<HTMLElement>('[data-account-name]')!;
++  const email = root.querySelector<HTMLElement>('[data-account-email]')!;
++  const initials = root.querySelector<HTMLElement>('[data-account-initials]')!;
++  const accountStatus = root.querySelector<HTMLElement>('[data-account-status]')!;
++  const trialStatus = root.querySelector<HTMLElement>('[data-account-trial]')!;
++  const feedback = root.querySelector<HTMLElement>('[data-account-feedback]')!;
++  const panel = root.querySelector<HTMLElement>('[data-account-panel]')!;
++  const logout = root.querySelector<HTMLButtonElement>('[data-account-sign-out]')!;
++  const labels = { NOT_STARTED: 'لم تبدأ', NOT_CONFIGURED: 'غير متاحة', ACTIVE: 'نشطة', EXPIRED: 'منتهية' };
++  let generation = 0;
++  let signingOut = false;
++  let trialTimer = 0;
++
++  function clear() {
++    generation++;
++    clearInterval(trialTimer);
++    root.hidden = true;
++    root.open = false;
++    for (const field of [name, email, initials, accountStatus, feedback]) field.textContent = '';
++  }
++
++  async function loadAccount() {
++    if (signingOut) return;
++    const version = ++generation;
++    try {
++      const { data, error } = await getWorkspaceSession(auth, true);
++      if (version !== generation) return;
++      if (error || !data?.user || !data.session) { clear(); return; }
++      const user = data.user;
++      name.textContent = user.name?.trim() || 'حساب BRIGHTAI';
++      email.textContent = user.email;
++      initials.textContent = Array.from(user.name?.trim() || 'BR').slice(0, 2).join('').toUpperCase();
++      accountStatus.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
++      root.hidden = false;
++    } catch {
++      if (version === generation) clear();
++    }
++  }
++
++  root.addEventListener('toggle', async () => {
++    clearInterval(trialTimer);
++    if (!root.open || signingOut) return;
++    const version = generation;
++    trialStatus.textContent = 'جارٍ التحقق…';
++    try {
++      // An account's own trial is independent of the currently selected workspace.
++      const response = await appFetch(auth, '/app/api/trial/', {}, { useSelectedWorkspace: false });
++      if (version !== generation || !root.open) return;
++      if (!response.ok) throw new Error('trial unavailable');
++      const data = await response.json();
++      if (version !== generation || !root.open) return;
++      const state = data.status as keyof typeof labels;
++      trialStatus.textContent = labels[state] ?? 'غير متاحة';
++      if (state === 'ACTIVE' && Number.isFinite(data.remainingSeconds)) {
++        const started = performance.now();
++        const duration = Math.max(0, data.remainingSeconds);
++        const tick = () => {
++          const seconds = Math.max(0, duration - Math.floor((performance.now() - started) / 1000));
++          trialStatus.textContent = seconds ? `متبقي ${Math.floor(seconds / 3600)} س و${Math.floor(seconds % 3600 / 60)} د` : labels.EXPIRED;
++          if (!seconds) clearInterval(trialTimer);
++        };
++        trialTimer = window.setInterval(tick, 1000);
++        tick();
++      }
++    } catch {
++      if (version === generation && root.open) trialStatus.textContent = 'تعذر التحقق';
++    }
++  });
++  root.addEventListener('keydown', event => {
++    if (event.key === 'Escape' && root.open && !signingOut) {
++      root.open = false;
++      summary.focus();
++    }
++  });
++  document.addEventListener('click', event => {
++    if (!signingOut && event.target instanceof Node && !root.contains(event.target)) root.open = false;
++  });
++  logout.addEventListener('click', async () => {
++    if (signingOut) return;
++    signingOut = true;
++    logout.disabled = true;
++    feedback.textContent = 'جارٍ إنهاء الجلسة…';
++    try {
++      const { error } = await auth.signOut();
++      if (error) throw error;
++    } catch {
++      signingOut = false;
++      logout.disabled = false;
++      feedback.textContent = 'تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.';
++      logout.focus();
++      return;
++    }
++    for (const field of [name, email, initials, accountStatus, trialStatus]) field.textContent = '';
++    const main = document.querySelector('main');
++    main?.setAttribute('hidden', '');
++    feedback.textContent = 'تم تسجيل الخروج.';
++    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
++      const exit = panel.animate(
++        [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
++        { duration: 180, easing: 'ease-in', fill: 'forwards' },
++      );
++      await exit.finished.catch(() => {});
++    }
++    location.replace('/demo/governance/');
++  });
++
++  document.addEventListener('workspace-session-ended', () => { if (!signingOut) clear(); });
++  document.addEventListener('workspace-session-established', () => void loadAccount());
++  window.addEventListener('pageshow', event => { if (event.persisted) void loadAccount(); });
++  window.addEventListener('pagehide', clear);
++  void loadAccount();
++}
+diff --git a/src/server/kernel/auth-events.mjs b/src/server/kernel/auth-events.mjs
+new file mode 100644
+index 00000000..e84f8598
+--- /dev/null
++++ b/src/server/kernel/auth-events.mjs
+@@ -0,0 +1,7 @@
++import { randomUUID } from 'node:crypto';
++
++// Fixed event names only. No request URL, user profile, credentials or provider output.
++export function authEvents() {
++  const correlationId = randomUUID();
++  return event => console.info(JSON.stringify({ component: 'auth', event, correlationId }));
++}
+diff --git a/src/server/kernel/google-auth.mjs b/src/server/kernel/google-auth.mjs
+new file mode 100644
+index 00000000..51da7bc3
+--- /dev/null
++++ b/src/server/kernel/google-auth.mjs
+@@ -0,0 +1,167 @@
++import { randomUUID } from 'node:crypto';
++import { authPageQuery, authDestination } from '../../shared/auth-navigation.mjs';
++import { trustedApiOrigin } from '../api/origin.mjs';
++import { readJsonObject } from '../api/json.mjs';
++import { errorBody } from './contracts.mjs';
++import { authConfig } from './auth.mjs';
++import { browserCookie, clearSsoCookies, clearGoogleFlow, clearUnreplacedSessionCookies,
++  googleFlowCookie as flowCookie, googleChallengeCookie as challengeCookie } from './auth-proxy.mjs';
++import { isUuid } from './core.mjs';
++import { env, isPortalEnabled } from './env.mjs';
++import { authEvents } from './auth-events.mjs';
++
++const callbackPath = '/auth/google/callback/';
++const challengeNames = new Set(['__Secure-neon-auth.session_challenge', '__Secure-neon-auth.session_challange']);
++const verifierParam = 'neon_auth_session_verifier';
++const privateHeaders = { 'Cache-Control': 'private, no-store, max-age=0', 'Referrer-Policy': 'no-referrer' };
++const safeValue = /^[\x21-\x7e]{1,2048}$/;
++const safeCookieValue = /^[\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]{1,2048}$/;
++
++export const googleAuthEnabled = () => env('AIGAS_GOOGLE_OAUTH_ENABLED') === 'true' && isPortalEnabled() && Boolean(authConfig());
++
++function flowConfig(request) {
++  const origin = trustedApiOrigin(request);
++  return origin?.startsWith('https://') && googleAuthEnabled() ? { origin, ...authConfig() } : null;
++}
++
++const flowAttributes = '; Path=/; Secure; HttpOnly; SameSite=Lax';
++function cookieValues(request, name) {
++  return (request.headers.get('cookie') ?? '').split(';').map(part => part.trim())
++    .filter(part => part.startsWith(name + '=')).map(part => part.slice(name.length + 1));
++}
++function requestHeaders(origin) {
++  return new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json' });
++}
++function requestOptions(headers) {
++  return { headers, redirect: 'manual', signal: AbortSignal.timeout(10000) };
++}
++function reject(code, status) {
++  return Response.json(errorBody({ status, code, message: 'تعذر بدء تسجيل الدخول باستخدام Google.' }), { status, headers: privateHeaders });
++}
++function inspectChallenge(response) {
++  const candidates = response.headers.getSetCookie().map(cookie => cookie.split(';', 1)[0])
++    .filter(pair => challengeNames.has(pair.split('=', 1)[0]));
++  if (candidates.length !== 1) return null;
++  const pair = candidates[0];
++  return safeCookieValue.test(pair.slice(pair.indexOf('=') + 1)) ? pair : null;
++}
++function googleAuthorizationUrl(value, base) {
++  try {
++    const url = new URL(value);
++    const query = url.searchParams;
++    const single = key => query.getAll(key).length === 1 ? query.get(key) : null;
++    return url.origin === 'https://accounts.google.com' && url.pathname === '/o/oauth2/v2/auth'
++      && !url.username && !url.password && !url.hash
++      && single('redirect_uri') === `${base.replace(/\/+$/, '')}/callback/google`
++      && single('response_type') === 'code' && single('code_challenge_method') === 'S256'
++      && /^[A-Za-z0-9_-]{43}$/.test(single('code_challenge') ?? '')
++      && safeValue.test(single('state') ?? '') ? url.href : null;
++  } catch { return null; }
++}
++
++export async function startGoogleAuth(request, fetchUpstream = fetch) {
++  const config = flowConfig(request);
++  if (!config) return reject('AUTH_SETUP_REQUIRED', 503);
++  if (request.method !== 'POST' || request.headers.get('origin') !== config.origin
++      || ['same-site', 'cross-site'].includes(request.headers.get('sec-fetch-site'))) {
++    authEvents()('oauth.origin_denied');
++    return reject('ORIGIN_REJECTED', 403);
++  }
++  let query;
++  try {
++    const body = await readJsonObject(request, 1024);
++    if (Object.keys(body).length !== 1 || typeof body.destination !== 'string' || body.destination.length > 512) {
++      return reject('INVALID_BODY', 400);
++    }
++    query = authPageQuery(new URLSearchParams(body.destination)).toString();
++  } catch (error) { return reject(error.code ?? 'INVALID_BODY', error.status ?? 400); }
++  const record = authEvents();
++  record('google.initiated');
++  try {
++    const id = randomUUID();
++    const callbackURL = new URL(callbackPath, config.origin);
++    callbackURL.searchParams.set('flow', id);
++    const headers = requestHeaders(config.origin);
++    headers.set('Content-Type', 'application/json');
++    // Neon owns authorization-code exchange, OAuth state and PKCE. The SDK's
++    // server contract uses the challenge cookie and a one-time session verifier.
++    const upstream = await fetchUpstream(`${config.base.replace(/\/+$/, '')}/sign-in/social`, {
++      ...requestOptions(headers), method: 'POST',
++      body: JSON.stringify({ provider: 'google', callbackURL: callbackURL.href, errorCallbackURL: callbackURL.href }),
++    });
++    const redirect = upstream.status === 302 || upstream.status === 303;
++    const target = redirect ? upstream.headers.get('Location') : upstream.ok ? (await upstream.json())?.url : null;
++    const url = googleAuthorizationUrl(target, config.base);
++    const challenge = inspectChallenge(upstream);
++    if (!url || !challenge) throw new Error('invalid provider response');
++    const response = Response.json({ url }, { headers: privateHeaders });
++    response.headers.append('Set-Cookie', `${flowCookie}=${encodeURIComponent(id + ':' + query)}${flowAttributes}; Max-Age=600`);
++    response.headers.append('Set-Cookie', `${challengeCookie}=${encodeURIComponent(challenge)}${flowAttributes}; Max-Age=600`);
++    return response;
++  } catch {
++    record('google.failed');
++    return reject('AUTH_UNAVAILABLE', 503);
++  }
++}
++
++function matchedFlow(request, params) {
++  const flow = cookieValues(request, flowCookie);
++  const challenge = cookieValues(request, challengeCookie);
++  const id = params.get('flow');
++  if (!isUuid(id) || params.getAll('flow').length !== 1 || flow.length !== 1 || challenge.length !== 1) return null;
++  try {
++    const saved = decodeURIComponent(flow[0]);
++    if (!saved.startsWith(id + ':') || saved.length > 600) return null;
++    const pair = decodeURIComponent(challenge[0]);
++    const separator = pair.indexOf('=');
++    if (!challengeNames.has(pair.slice(0, separator)) || !safeCookieValue.test(pair.slice(separator + 1))) return null;
++    return { pair, query: authPageQuery(new URLSearchParams(saved.slice(id.length + 1))) };
++  } catch { return null; }
++}
++
++function redirectTo(path) {
++  return new Response(null, { status: 303, headers: { ...privateHeaders, Location: path } });
++}
++
++export async function finishGoogleAuth(request, fetchUpstream = fetch) {
++  const config = flowConfig(request);
++  const params = new URL(request.url).searchParams;
++  const record = authEvents();
++  const flow = matchedFlow(request, params);
++  function end(error, event = 'google.failed') {
++    record(event);
++    const query = flow?.query ?? new URLSearchParams({ mode: 'sign-in' });
++    query.set('google', error);
++    const response = redirectTo(`/auth/sign-up/?${query}`);
++    if (flow) clearGoogleFlow(response);
++    return response;
++  }
++  if (!config) return end('unavailable');
++  if (request.method !== 'GET' || !flow) return end('invalid', 'oauth.flow_denied');
++  if (params.get('error') === 'access_denied') return end('cancelled', 'google.cancelled');
++  const verifier = params.get(verifierParam);
++  if (params.has('error') || params.getAll(verifierParam).length !== 1 || !safeValue.test(verifier ?? '')) return end('invalid');
++  try {
++    const url = new URL(`${config.base.replace(/\/+$/, '')}/get-session`);
++    url.searchParams.set(verifierParam, verifier);
++    url.searchParams.set('disableCookieCache', 'true');
++    const headers = requestHeaders(config.origin);
++    // Exchange only the challenge. An existing app session cannot satisfy this callback.
++    headers.set('Cookie', flow.pair);
++    const upstream = await fetchUpstream(url, requestOptions(headers));
++    if (!upstream.ok) return end(upstream.status >= 500 ? 'unavailable' : 'invalid');
++    const data = await upstream.json();
++    if (!isUuid(data?.user?.id) || !data.session || data.user.emailVerified !== true || data.session.userId !== data.user.id) return end('invalid');
++    const cookies = upstream.headers.getSetCookie().map(browserCookie).filter(Boolean);
++    const tokens = cookies.filter(cookie => cookie.startsWith('__Host-brightai-auth.session_token='));
++    if (tokens.length !== 1 || /^__Host-brightai-auth\.session_token=;|; max-age=0(?:;|$)/i.test(tokens[0])) return end('invalid');
++    const response = redirectTo(authDestination(flow.query).path);
++    clearUnreplacedSessionCookies(request, response, cookies);
++    clearGoogleFlow(response);
++    clearSsoCookies(response);
++    for (const cookie of cookies) response.headers.append('Set-Cookie', cookie);
++    record('session.established');
++    record('google.succeeded');
++    return response;
++  } catch { return end('unavailable'); }
++}
+diff --git a/tests/auth-revocation-db.test.mjs b/tests/auth-revocation-db.test.mjs
+new file mode 100644
+index 00000000..bd38c15a
+--- /dev/null
++++ b/tests/auth-revocation-db.test.mjs
+@@ -0,0 +1,53 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { randomUUID } from 'node:crypto';
++import pg from 'pg';
++import { beginSubjectRevocation, finishSubjectRevocation } from '../src/server/kernel/auth.mjs';
++import { installSchema, localDatabaseUrl } from './helpers/database.mjs';
++import { useEnv } from './helpers/security-env.mjs';
++
++const url = localDatabaseUrl('AUTH_REVOCATION_TEST_DATABASE_URL');
++
++test('durable cutoffs are actor-scoped and an older sign-out cannot clear a newer pending cutoff', { skip: !url }, async t => {
++  const admin = new pg.Pool({ connectionString: url });
++  const app = new URL(url);
++  app.username = 'aigas_app_login';
++  app.password = '';
++  useEnv(t, { DATABASE_URL: app.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime', AIGAS_REQUIRE_RLS: 'true' });
++  const users = [randomUUID(), randomUUID()];
++  try {
++    await installSchema(admin);
++    await admin.query('INSERT INTO neon_auth."user"(id) SELECT unnest($1::uuid[])', [users]);
++    const [first, second] = await Promise.all(users.map(beginSubjectRevocation));
++    assert.ok(first && second);
++    const newer = await beginSubjectRevocation(users[0]);
++    await finishSubjectRevocation(users[0], first);
++    const snapshot = async id => (await admin.query(`SELECT pending_attempt, revoked_through,
++      pending_through FROM public.aigas_auth_revocations WHERE user_id=$1`, [id])).rows[0];
++    assert.equal((await snapshot(users[0])).pending_attempt, newer);
++    await finishSubjectRevocation(users[0], newer);
++    const ended = await snapshot(users[0]);
++    assert.equal(ended.pending_attempt, null);
++    assert.equal(ended.pending_through, null);
++    assert.ok(Number(ended.revoked_through) >= Math.floor(Date.now() / 1000) - 5);
++    assert.equal((await snapshot(users[1])).pending_attempt, second);
++
++    const limited = new pg.Client({ connectionString: app.href });
++    await limited.connect();
++    try {
++      await limited.query('BEGIN');
++      await limited.query('SET LOCAL ROLE aigas_runtime');
++      await limited.query("SELECT set_config('aigas.user_id',$1,true)", [users[0]]);
++      assert.deepEqual((await limited.query('SELECT user_id FROM public.aigas_auth_revocations')).rows, [{ user_id: users[0] }]);
++      assert.equal((await limited.query('UPDATE public.aigas_auth_revocations SET pending_attempt=NULL WHERE user_id=$1', [users[1]])).rowCount, 0);
++      await limited.query('ROLLBACK');
++    } finally { await limited.end(); }
++
++    await admin.query('DELETE FROM neon_auth."user" WHERE id=$1', [users[1]]);
++    assert.equal(await snapshot(users[1]), undefined);
++  } finally {
++    await admin.end();
++    const { database } = await import('../src/server/kernel/db.mjs');
++    await database().end();
++  }
++});
+diff --git a/tests/google-auth.test.mjs b/tests/google-auth.test.mjs
+new file mode 100644
+index 00000000..913d3599
+--- /dev/null
++++ b/tests/google-auth.test.mjs
+@@ -0,0 +1,116 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { finishGoogleAuth, startGoogleAuth } from '../src/server/kernel/google-auth.mjs';
++import { useEnv } from './helpers/security-env.mjs';
++
++const origin = 'https://brightai.live';
++const provider = 'https://neon.synthetic.test/neondb/auth';
++const authorize = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
++  state: 'synthetic', response_type: 'code', redirect_uri: provider + '/callback/google',
++  code_challenge_method: 'S256', code_challenge: 'F'.repeat(43),
++});
++const challenge = '__Secure-neon-auth.session_challenge=fixture-challenge';
++const upstreamSession = '__Secure-neon-auth.session_token=fixture-session; Domain=neon.synthetic.test; HttpOnly; Secure';
++const userId = '93907bea-3e75-4cd6-a164-064634c51856';
++const opts = { 'Content-Type': 'application/json', Origin: origin, 'Sec-Fetch-Site': 'same-origin' };
++const post = (destination, headers = opts) => new Request(`${origin}/auth/google/start/`, {
++  method: 'POST', headers, body: JSON.stringify({ destination }),
++});
++const settings = t => useEnv(t, {
++  AIGAS_APP_ENABLED: 'true', AIGAS_GOOGLE_OAUTH_ENABLED: 'true',
++  NEON_AUTH_BASE_URL: provider, NEON_AUTH_JWKS_URL: provider + '/jwks',
++});
++const activeSession = () => ({ user: { id: userId, emailVerified: true }, session: { userId } });
++
++async function flowFor(destination, result = { url: authorize }) {
++  let callback;
++  const started = await startGoogleAuth(post(destination, { ...opts, Cookie: '__Host-brightai-auth.session_token=old' }),
++    async (url, init) => {
++      assert.equal(url, provider + '/sign-in/social');
++      assert.equal(init.headers.get('cookie'), null);
++      assert.equal(init.redirect, 'manual');
++      const body = JSON.parse(init.body);
++      assert.equal(body.provider, 'google');
++      assert.equal(body.errorCallbackURL, body.callbackURL);
++      callback = new URL(body.callbackURL);
++      assert.equal(callback.origin + callback.pathname, origin + '/auth/google/callback/');
++      return Response.json(result, { headers: { 'Set-Cookie': challenge } });
++    });
++  assert.equal(started.status, 200);
++  assert.deepEqual(await started.json(), { url: authorize });
++  const cookies = started.headers.getSetCookie();
++  assert.ok(cookies.every(cookie => cookie.includes('Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600')));
++  const cookie = cookies.map(raw => raw.split(';', 1)[0]).join('; ');
++  return { callback, cookie };
++}
++
++test('Google uses Neon challenge exchange, rotates the app session and returns to each selected trial product', async t => {
++  settings(t);
++  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
++    const { callback, cookie } = await flowFor(`trial=48h&product=${slug}`);
++    callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
++    const returned = await finishGoogleAuth(new Request(callback, {
++      headers: { Cookie: cookie + '; __Host-brightai-auth.session_data=old', 'Sec-Fetch-Site': 'cross-site' },
++    }), async (url, init) => {
++      assert.equal(url.href, provider + '/get-session?neon_auth_session_verifier=synthetic-verifier&disableCookieCache=true');
++      assert.equal(init.headers.get('cookie'), challenge);
++      return Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } });
++    });
++    assert.equal(returned.status, 303);
++    assert.equal(returned.headers.get('Location'), `/app/trial/?product=${slug}`);
++    assert.match(returned.headers.get('cache-control'), /no-store/);
++    const cookies = returned.headers.getSetCookie();
++    assert.ok(cookies.includes('__Host-brightai-auth.session_token=fixture-session; Path=/; Secure; HttpOnly; SameSite=Lax'));
++    assert.ok(cookies.some(value => value.startsWith('__Host-brightai-auth.session_data=; Max-Age=0')));
++    assert.ok(cookies.every(value => !value.includes('Domain=')));
++  }
++});
++
++test('Google rejects cross-site initiation and provider failures', async t => {
++  settings(t);
++  const unreachable = () => assert.fail('request must not reach upstream');
++  assert.equal((await startGoogleAuth(post('', { ...opts, 'Sec-Fetch-Site': 'same-site' }), unreachable)).status, 403);
++  assert.equal((await startGoogleAuth(post('', { ...opts, Origin: 'https://other.invalid' }), unreachable)).status, 403);
++  for (const providerResponse of [
++    () => Response.json({ url: authorize }),
++    () => Response.json({ url: authorize.replace('S256', 'plain') }, { headers: { 'Set-Cookie': challenge } }),
++    () => Response.json({ url: authorize.replace('neon.synthetic.test', 'other.invalid') }, { headers: { 'Set-Cookie': challenge } }),
++    () => new Response(null, { status: 302, headers: { Location: 'https://other.invalid/', 'Set-Cookie': challenge } }),
++    () => new Response(null, { status: 503 }),
++  ]) {
++    const response = await startGoogleAuth(post(''), providerResponse);
++    assert.equal(response.status, 503);
++    assert.deepEqual(response.headers.getSetCookie(), []);
++  }
++});
++
++test('Google callback distinguishes cancellation, missing flow and consumed verifier', async t => {
++  settings(t);
++  const { callback, cookie } = await flowFor('trial=48h&product=ledger');
++  const cancelled = new URL(callback);
++  cancelled.searchParams.set('error', 'access_denied');
++  const stop = await finishGoogleAuth(new Request(cancelled, { headers: { Cookie: cookie } }), () => assert.fail('cancel'));
++  assert.match(stop.headers.get('Location'), /product=ledger&google=cancelled$/);
++  assert.ok(stop.headers.getSetCookie().every(value => /Max-Age=0/.test(value)));
++  callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
++  const absent = await finishGoogleAuth(new Request(callback), () => assert.fail('no challenge'));
++  assert.match(absent.headers.get('Location'), /google=invalid$/);
++  assert.deepEqual(absent.headers.getSetCookie(), []);
++  const consumed = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }), () => new Response(null, { status: 401 }));
++  assert.match(consumed.headers.get('Location'), /product=ledger&google=invalid$/);
++  assert.ok(consumed.headers.getSetCookie().every(value => !value.includes('session_token')));
++});
++
++test('Google callback requires verified matching identity and a newly issued cookie', async t => {
++  settings(t);
++  const { callback, cookie } = await flowFor('returnTo=https%3A%2F%2Fother.invalid');
++  callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
++  const request = new Request(callback, { headers: { Cookie: cookie } });
++  for (const response of [
++    Response.json(activeSession()),
++    Response.json({ ...activeSession(), user: { id: userId, emailVerified: false } }, { headers: { 'Set-Cookie': upstreamSession } }),
++    Response.json({ ...activeSession(), session: { userId: 'other' } }, { headers: { 'Set-Cookie': upstreamSession } }),
++  ]) assert.match((await finishGoogleAuth(request, () => response)).headers.get('Location'), /google=invalid$/);
++  const valid = await finishGoogleAuth(request, () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
++  assert.equal(valid.headers.get('Location'), '/app/kernel/');
++});

@@ -49,15 +49,14 @@ test('adds only the missing half if an origin has a config or loader but not bot
   assert.equal((loaderResult.html.match(/gtag\('config', 'G-9LMB4PGTWJ'/g) ?? []).length, 1);
 });
 
-test('leaves non-HTML, non-GET and non-2xx origin responses untouched', async () => {
-  const cases = [
-    [new Request('https://brightai.live/app.js'), new Response('js', { headers: { 'content-type': 'text/javascript' } })],
-    [new Request('https://brightai.live/app/api/state/'), new Response('{}', { headers: { 'content-type': 'application/json' } })],
-  ];
-  for (const [request, originResponse] of cases) {
-    const response = await handleRequest(request, async () => originResponse);
-    assert.equal(response, originResponse);
-  }
+test('leaves public assets intact and gives private JSON cache protection', async () => {
+  const asset = new Response('js', { headers: { 'content-type': 'text/javascript' } });
+  assert.equal(await handleRequest(new Request('https://brightai.live/app.js'), () => asset), asset);
+  const json = new Response('{}', { headers: { 'content-type': 'application/json' } });
+  const response = await handleRequest(new Request('https://brightai.live/app/api/state/'), () => json);
+  assert.equal(response.headers.get('content-type'), 'application/json');
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  assert.equal(await response.text(), '{}');
 });
 
 test('hardens error documents and HEAD/partial HTML without touching the body', async () => {
@@ -89,6 +88,8 @@ test('applies the private portal policy to /app and strict confidentiality to Se
     assert.equal(response.headers.get('referrer-policy'), 'no-referrer', path);
     assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/, path);
     assert.match(response.headers.get('content-security-policy'), /report-uri \/api\/security\/csp-report\//, path);
+    assert.match(response.headers.get('cache-control'), /no-store/, path);
+    assert.equal(await response.text(), '<html><head></head></html>', path);
   }
   for (const path of ['/app/secure-chat/', '/%61pp/%73ecure-chat/']) {
     const response = await handleRequest(new Request('https://brightai.live' + path), async () =>
@@ -98,6 +99,17 @@ test('applies the private portal policy to /app and strict confidentiality to Se
     assert.doesNotMatch(csp, /googletagmanager|unsafe-inline/);
     assert.equal(response.headers.get('strict-transport-security'), 'max-age=15552000');
   }
+});
+
+test('makes the OAuth redirect private even when origin headers are immutable', async () => {
+  const upstream = Response.redirect('https://brightai.live/app/trial/?product=ledger', 303);
+  const callback = new Request('https://brightai.live/%61uth/google/callback/');
+  const response = await handleRequest(callback, () => upstream);
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('location'), 'https://brightai.live/app/trial/?product=ledger');
+  assert.equal(response.headers.get('cloudflare-cdn-cache-control'), 'no-store');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
 });
 
 test('rewrites successful HTML responses and removes stale body validators', async () => {

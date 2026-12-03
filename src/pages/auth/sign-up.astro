@@ -1,13 +1,12 @@
 ---
-import AccessBadge from '../../components/AccessBadge.astro';
-import AccessSteps from '../../components/AccessSteps.astro';
 import { accessPath } from '../../shared/access-journey.mjs';
-import { authDestination } from '../../shared/auth-navigation.mjs';
-import PageShell from '../../components/PageShell.astro';
-import MonitoringGate from '../../components/MonitoringGate.astro';
+import { authDestination, authPageQuery } from '../../shared/auth-navigation.mjs';
+import BrandLogo from '../../components/BrandLogo.astro';
 import { isPortalEnabled } from '../../server/kernel/env.mjs';
 import { authConfig } from '../../server/kernel/auth.mjs';
+import { googleAuthEnabled } from '../../server/kernel/google-auth.mjs';
 import { getSignUpAvailability } from '../../shared/sign-up-availability.mjs';
+import '../../styles/variables.css';
 
 export const prerender = false;
 const authUrl = authConfig()?.base ?? '';
@@ -18,25 +17,49 @@ const trial = destination.path.startsWith('/app/trial/');
 const track = trial ? 'trial' : Astro.url.searchParams.get('access') === 'production' ? 'production' : 'beta';
 const requestPath = accessPath(destination.product?.slug, track);
 const signingIn = Astro.url.searchParams.get('mode') === 'sign-in';
+const googleMessages = {
+  cancelled: 'أُلغيت المتابعة باستخدام Google. يمكنك المحاولة مرة ثانية.',
+  invalid: 'انتهت صلاحية محاولة الدخول باستخدام Google أو لم يكتمل التحقق. ابدأ محاولة جديدة.',
+  unavailable: 'خدمة Google غير متاحة مؤقتًا. يمكنك استخدام البريد الإلكتروني.',
+};
+const googleOutcome = Astro.url.searchParams.get('google');
+const googleNotice = googleOutcome && Object.hasOwn(googleMessages, googleOutcome)
+  ? googleMessages[googleOutcome as keyof typeof googleMessages] : '';
+const labPath = '/demo/governance/';
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 ---
 
-<PageShell
-  title={signingIn ? "تسجيل الدخول | BRIGHTAI" : "إنشاء حساب | BRIGHTAI"}
-  description="أنشئ حساب BRIGHTAI باستخدام بريدك الإلكتروني وكلمة المرور."
-  crumbs={[{ name: signingIn ? "تسجيل الدخول" : "إنشاء حساب" }]}
-  robots="noindex, nofollow"
->
-  <MonitoringGate />
-  <AccessSteps current="account" slug={destination.product?.slug} track={track} />
-  <AccessBadge status={signUpAvailability.available ? "account" : "unavailable"} />
-  <h1>{signingIn ? "تسجيل الدخول" : "إنشاء حساب"}</h1>
+<!doctype html>
+<html lang="ar-SA" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.png" />
+  <title>{signingIn ? "تسجيل الدخول | BRIGHTAI" : "إنشاء حساب | BRIGHTAI"}</title>
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل للمحتوى</a>
+<header class="auth-header"><BrandLogo /><a class="lab-link" href={labPath}>العودة إلى مختبر الحوكمة <span aria-hidden="true">↗</span></a></header>
+<main id="main" class="auth-layout">
+  <div class="auth-screen">
+  {destination.product && <p class="product-context">المنتج المختار <bdi dir="ltr">{destination.product.name}</bdi></p>}
+  <h1 id="account-title">{trial ? 'ادخل إلى تجربتك' : signingIn ? 'تسجيل الدخول' : 'إنشاء حساب'}</h1>
+  {trial && <p class="lead">سجّل الدخول، ثم فعّل تجربة القراءة لمدة 48 ساعة ببيانات اصطناعية.</p>}
   {signUpAvailability.available ? (
     <>
-    <p class="lead">استخدم بريدك الإلكتروني وكلمة المرور.</p>
-    <p class="auth-status" id="auth-status" data-auth-status role="status">جارٍ التحقق من جلسة الدخول…</p>
-    <section aria-describedby="auth-status" class="card auth-card" data-workspace-path={destination.path} data-auto-return={destination.auto} data-mode={signingIn ? "sign-in" : "sign-up"} aria-labelledby="auth-heading">
+    <p class="auth-status" id="auth-status" data-auth-status data-initial-notice={googleNotice} role="status">{googleNotice || 'جارٍ التحقق من جلسة الدخول…'}</p>
+    <section aria-describedby="auth-status" class="card auth-card" data-workspace-path={destination.path} data-auto-return={destination.auto} data-mode={signingIn ? "sign-in" : "sign-up"} aria-labelledby="account-title">
       <div data-auth-form-view hidden>
+        {googleAuthEnabled() && (
+          <>
+            <button type="button" class="google-button" data-google={authPageQuery(Astro.url.searchParams).toString()}>
+              <img src="/images/google-g.png" width="18" height="18" alt="" />
+              <span>المتابعة باستخدام <bdi dir="ltr">Google</bdi></span>
+            </button>
+            <div class="auth-divider"><span>أو استخدم البريد الإلكتروني</span></div>
+          </>
+        )}
         <h2 id="auth-heading">إنشاء حساب</h2>
         <form data-auth-form method="post" novalidate>
           <div class="auth-field" data-name-field>
@@ -68,6 +91,8 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
         <button class="button" type="button" data-sign-out>تسجيل الخروج</button>
       </div>
 
+      <details data-otp-panel hidden>
+      <summary>توثيق البريد أو الدخول برمز</summary>
       <form data-verify-form method="post" hidden>
         <h2>توثيق البريد أو الدخول برمز</h2><p>أدخل بريدك لطلب رمز توثيق أو لتسجيل الدخول برمز من ستة أرقام.</p>
         <label for="otp-purpose">غرض الرمز</label><select id="otp-purpose"><option value="email-verification">توثيق البريد</option><option value="sign-in">تسجيل الدخول برمز</option></select>
@@ -76,29 +101,88 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
         <label for="verify-otp">رمز الرسالة</label><input id="verify-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required dir="ltr" />
         <button type="submit">التحقق من الرمز</button>
       </form>
+      </details>
       <button class="auth-link" type="button" data-auth-retry hidden>إعادة التحقق من الجلسة</button>
       <noscript>فعّل JavaScript لاستخدام خدمة الحسابات.</noscript>
     </section>
     </>
   ) : (
-    <div class="card auth-unavailable"><p>{signUpAvailability.message}</p><div class="auth-unavailable-links"><a href={requestPath}>خيارات طلب الوصول</a><a href="/contact/">تواصل معنا</a><a href="/status/">حالة النظام</a></div></div>
+    <div class="card auth-unavailable" data-access-status="unavailable"><p>{signUpAvailability.message}</p><div class="auth-unavailable-links"><a href={requestPath}>خيارات طلب الوصول</a><a href="/contact/">تواصل معنا</a><a href="/status/">حالة النظام</a></div></div>
   )}
-</PageShell>
+  <footer class="auth-legal"><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a></footer>
+  </div>
+  <aside class="auth-context" aria-label="عن مساحة BRIGHTAI">
+    <div class="context-lines" aria-hidden="true"></div>
+    <div class="context-copy">
+      <p lang="en" dir="ltr">BRIGHTAI / AIGAS</p>
+      <h2>{trial ? 'من المختبر العام إلى مساحة تجربتك' : 'بوابة مساحة العمل'}</h2>
+      <p>{trial ? 'استكشف أدوات الحوكمة الخمس في مساحة مخصصة لحسابك.' : 'ادخل بحسابك للوصول إلى مساحات العمل والمنتجات المتاحة لك.'}</p>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
 
 <script>
   import '../../scripts/auth-page';
 </script>
 
 <style>
-  .auth-card { max-width: 640px; margin-block-start: 36px; }
-  .auth-card h2 { font-size: clamp(28px, 4vw, 42px); margin-block-end: 24px; }
-  .auth-card form { display: grid; gap: 18px; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  :global(html) { color-scheme: dark; background: #0c0d0b; }
+  body { margin: 0; background: #0c0d0b; color: #f2f0e5; font: 400 16px/1.7 "IBM Plex Sans Arabic", system-ui, sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; }
+  p, h1, h2 { margin: 0; }
+  a { color: inherit; }
+  button, input, select { font: inherit; }
+  .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: 1rem; z-index: 2; padding: .5rem 1rem; background: #171915; transform: translateY(-200%); }
+  .skip-link:focus { transform: none; }
+  .auth-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-block-end: 1px solid #31332a; padding-inline: clamp(16px, 5vw, 88px); }
+  .auth-header :global(.brand-logo img) { inline-size: 106px; block-size: 68px; }
+  .lab-link { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; text-decoration-line: none; font-size: .875rem; }
+  .lab-link:hover, .auth-legal a:hover { color: #ffd27a; }
+  .auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); min-block-size: calc(100svh - 69px); }
+  .auth-screen { inline-size: min(100%, 32rem); padding: clamp(32px, 5vw, 80px) clamp(18px, 4vw, 44px) 40px; margin-inline: auto; }
+  h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+  .lead { margin-block-start: 12px; color: #c7c9b8; }
+  .product-context { color: #f4c86c; margin-block-end: 12px; }
+  .auth-context { grid-column: 2; grid-row: 1; position: relative; isolation: isolate; display: grid; align-content: end; min-inline-size: 0; overflow: hidden; padding: clamp(32px, 6vw, 105px); background: radial-gradient(ellipse at 22% 17%, #3c3a1b 0%, #232718 35%, #131710 73%); border-inline-start: 1px solid #31332a; }
+  .context-lines { position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse at 28% 24%, transparent 0 30px, #d8b76949 32px, transparent 34px 51px); mask-image: linear-gradient(180deg, #000, transparent 72%); }
+  .context-copy { max-inline-size: 28rem; }
+  .context-copy [lang="en"] { inline-size: fit-content; font: 600 .8rem/1.5 ui-monospace, monospace; letter-spacing: .15em; color: #f4c86c; margin-block-end: 20px; }
+  .context-copy h2 { font-size: clamp(2rem, 4vw, 4.2rem); line-height: 1.14; margin-block-end: 20px; }
+  .context-copy p { color: #d7dbce; }
+  .auth-card { margin-block-start: 18px; }
+  .auth-card h2 { font-size: 1.25rem; margin-block-end: 14px; }
+  .auth-card form { display: grid; gap: 14px; }
+  .google-button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; padding-inline: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .google-button:disabled { cursor: wait; }
+  .google-button img { flex: none; object-fit: contain; }
+  .auth-divider { display: flex; align-items: center; gap: 12px; margin-block: 19px; color: #c7c9b8; font-size: .8125rem; }
+  .auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-block-start: 1px solid #383c30; }
+  .button, [data-verify-form] button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid transparent; border-radius: 6px; background: #f3c876; color: #191306; text-decoration: none; cursor: pointer; font-weight: 600; }
+  [data-otp-panel] { border-block-start: 1px solid #383c30; margin-block-start: 16px; }
+  [data-otp-panel] summary { min-height: 44px; padding-block: 9px; cursor: pointer; color: #e9d6a7; }
+  [data-verify-form] input, [data-verify-form] select { min-inline-size: 0; min-block-size: 44px; border: 1px solid #424638; background: #141711; padding: 6px 10px; color: inherit; border-radius: 6px; }
+  .auth-legal, .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block-start: 20px; color: #c9c9b8; font-size: .875rem; }
+  .auth-legal a, .auth-unavailable-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  :is(a,button,summary,input,select):focus-visible { outline: 2px solid #ffd27a; outline-offset: 4px; }
+  [data-auth-session] p { overflow-wrap: anywhere; margin-block: 12px; }
+  [data-auth-session] .button { margin-block: 3px; }
+  @media (max-width: 760px) {
+    .auth-layout { display: block; }
+    .auth-context { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auth-card .button, .auth-field input { transition: none !important; transform: none !important; }
+  }
   .auth-field { display: grid; gap: 8px; color: var(--color-silver-mist); font-size: 15px; }
   .auth-field label { color: #c1c5b4; font-size: 14px; line-height: 1.7; letter-spacing: 0; }
-  .auth-field input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #2b2e22; border-radius: 10px; background: #090b06; color: #f1f4e8; font: inherit; font-size: 16px; line-height: 1.6; transition: border-color 140ms ease, background-color 140ms ease; }
+  .auth-field input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #626a58; border-radius: 10px; background: #090b06; color: #f1f4e8; font: inherit; font-size: 16px; line-height: 1.6; transition: border-color 140ms ease, background-color 140ms ease; }
   .password-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-  .password-control button { min-height: 44px; padding-inline: 10px; border: 1px solid #2b2e22; border-radius: 8px; background: #111018; color: #e7dcc6; font: inherit; cursor: pointer; }
-  .auth-field input:hover { border-color: #3b3f2f; }
+  .password-control button { min-height: 44px; padding-inline: 10px; border: 1px solid #626a58; border-radius: 8px; background: #111018; color: #e7dcc6; font: inherit; cursor: pointer; }
+  .auth-field input:hover { border-color: #859174; }
   .auth-field input:focus { border-color: var(--color-saffron-spark); background: #0c0d07; }
   .auth-field input:focus-visible, .auth-link:focus-visible, .password-control button:focus-visible { outline: 2px solid var(--color-saffron-spark); outline-offset: 3px; }
   .auth-field input[aria-invalid="true"], .auth-field input:user-invalid { border-color: #c25a5a; }
@@ -112,10 +196,6 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   .auth-status { min-height: 1.8em; margin-block-start: 16px; color: var(--color-silver-mist); font-size: 14px; line-height: 1.8; }
   .auth-status:not(:empty) { padding: 10px 12px; border: 1px solid #202318; border-inline-start: 2px solid #343829; border-radius: 8px; background: #090b06; color: #d2d8c0; }
   .auth-unavailable { max-width: 640px; margin-block-start: 36px; border-inline-start: 3px solid var(--color-saffron-spark); background: #141007; color: #e7dcc6; }
-  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
-  .auth-unavailable-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .auth-unavailable-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
   @media (max-width: 390px) { .auth-card { margin-block-start: 24px; } .auth-card h2 { margin-block-end: 18px; } .auth-field input { padding: 10px 12px; } .auth-status:not(:empty) { padding: 9px 10px; } }
   [hidden] { display: none !important; }
 </style>

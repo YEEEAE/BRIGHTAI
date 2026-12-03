@@ -45,7 +45,7 @@ async function activateRuntimeRole(client) {
 // while the database is down a platform health checker would otherwise open a
 // new pooled connection on every attempt and starve real requests.
 // Returns a state only; never a role name, host or driver message.
-export async function probeDatabase(timeoutMs = 2000) {
+export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations = false } = {}) {
   if (!env('DATABASE_URL')) return { state: 'UNCONFIGURED' };
   let client;
   try {
@@ -63,6 +63,13 @@ export async function probeDatabase(timeoutMs = 2000) {
     await client.query('BEGIN');
     await activateRuntimeRole(client);
     const row = (await client.query("SELECT to_regclass('public.aigas_tenants') IS NOT NULL AS kernel_schema")).rows[0] ?? {};
+    if (row.kernel_schema === true && requireAuthRevocations) {
+      const { rows: [revocation] } = await client.query(`SELECT relrowsecurity AND relforcerowsecurity AS enforced,
+        has_table_privilege(oid, 'SELECT') AND has_table_privilege(oid, 'INSERT') AND has_table_privilege(oid, 'UPDATE') AS writable
+        FROM pg_class WHERE oid = to_regclass('public.aigas_auth_revocations')`);
+      if (!revocation) return { state: 'SCHEMA_MISSING' };
+      if (!revocation.enforced || !revocation.writable) return { state: 'PRIVILEGE_DENIED' };
+    }
     await client.query('COMMIT');
     return { state: row.kernel_schema === true ? 'READY' : 'SCHEMA_MISSING' };
   } catch (error) {

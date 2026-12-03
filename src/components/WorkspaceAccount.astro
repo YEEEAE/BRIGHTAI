@@ -1,0 +1,41 @@
+<details class="workspace-account" data-workspace-account hidden>
+  <summary><span class="account-initials" data-account-initials aria-hidden="true"></span><span>حسابي</span></summary>
+  <div class="account-panel" data-account-panel>
+    <p class="account-name"><bdi data-account-name></bdi></p>
+    <bdi class="account-email" data-account-email></bdi>
+    <dl>
+      <div><dt>الحساب</dt><dd data-account-status></dd></div>
+      <div><dt>تجربة 48 ساعة</dt><dd data-account-trial>جارٍ التحقق…</dd></div>
+    </dl>
+    <p class="account-feedback" role="status" data-account-feedback></p>
+    <div class="account-actions">
+      <a href="/app/kernel/">مساحة العمل</a>
+      <button type="button" data-account-sign-out>تسجيل الخروج</button>
+    </div>
+  </div>
+</details>
+
+<script>
+  import '../scripts/workspace-account';
+</script>
+
+<style>
+  .workspace-account { position: relative; flex-shrink: 0; color: #f1f2e9; font-size: .875rem; }
+  summary { display: flex; align-items: center; gap: .5rem; min-block-size: 44px; width: max-content; padding-inline: .625rem; border: 1px solid #484c39; border-radius: 6px; cursor: pointer; list-style: none; background: #171a13; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; inline-size: .45rem; block-size: .45rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-inline-start: .25rem; }
+  details[open] summary::after { transform: rotate(225deg); }
+  .account-initials { display: grid; place-content: center; inline-size: 27px; block-size: 27px; border-radius: 50%; color: #201707; background: #f3c876; font-weight: 600; }
+  .account-panel { position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid #484c39; border-radius: 10px; background: #181b14; box-shadow: 0 12px 30px #000a; overflow-wrap: anywhere; }
+  .account-name { font-size: 1rem; font-weight: 600; margin: 0; }
+  .account-email { color: #c6cbbb; }
+  dl { margin-block: 12px; padding-block-start: 8px; border-block-start: 1px solid #484c39; }
+  dl div { display: flex; justify-content: space-between; gap: .5rem; padding-block: 4px; }
+  dt { color: #c6cbbb; flex-shrink: 0; }
+  dd { margin: 0; text-align: end; }
+  .account-feedback { margin: .25rem 0; }
+  .account-feedback:empty { display: none; }
+  .account-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+  .account-actions a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+  .account-actions button { padding: 6px 10px; color: #ffdcac; background: #282219; border-color: #62533c; }
+</style>

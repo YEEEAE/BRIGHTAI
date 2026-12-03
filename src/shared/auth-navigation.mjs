@@ -22,3 +22,16 @@ export function authDestination(params) {
     ? { path: productEntryPath(product.slug), auto: true, product }
     : { path: '/app/kernel/', auto: false, product: null };
 }
+
+export function authPageQuery(params) {
+  const destination = authDestination(params);
+  const query = new URLSearchParams({ mode: 'sign-in' });
+  if (destination.path.startsWith('/app/trial/')) {
+    query.set('trial', '48h');
+    if (destination.product) query.set('product', destination.product.slug);
+  } else if (destination.auto) {
+    query.set('returnTo', destination.product?.workspacePath ?? destination.path);
+  }
+  if (params.get('access') === 'production') query.set('access', 'production');
+  return query;
+}

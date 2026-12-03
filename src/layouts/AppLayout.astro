@@ -9,6 +9,7 @@ import { authConfig } from '../server/kernel/auth.mjs';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import WorkspaceNavigation from '../components/WorkspaceNavigation.astro';
+import WorkspaceAccount from '../components/WorkspaceAccount.astro';
 import MonitoringGate from '../components/MonitoringGate.astro';
 import { captureProductEvent } from '../server/observability/index.mjs';
 import { productSlug, sectionFor } from '../server/observability/redact.mjs';
@@ -51,7 +52,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
       <aside class="app-nav"><BrandLogo /><span class="overline">AIGAS / WORKSPACE</span>{trialPage
         ? <nav aria-label="مساحة التجربة"><a href={trialPath(trialProduct?.slug)} aria-current="page">التجربة المحدودة</a></nav>
         : <WorkspaceNavigation mode="app" current={currentProduct?.slug ?? 'kernel'}/>}<a class="site-link" href="/products/">المختبرات العامة <span aria-hidden="true">↗</span></a></aside>
-      <div class="app-body"><header class="app-top"><span><span>مساحة العمل</span><span class="app-breadcrumb-separator" aria-hidden="true">/</span><bdi class="app-page-title" dir="auto">{title}</bdi><Badge id={trialPage ? "trial-access-status" : undefined} tone={accountsConfigured ? "info" : "warning"} data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge></span><bdi dir="ltr">BRIGHTAI / AIGAS</bdi></header><main id="main" tabindex="-1">
+      <div class="app-body"><header class="app-top"><span><span>مساحة العمل</span><span class="app-breadcrumb-separator" aria-hidden="true">/</span><bdi class="app-page-title" dir="auto">{title}</bdi><Badge id={trialPage ? "trial-access-status" : undefined} tone={accountsConfigured ? "info" : "warning"} data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge></span>{accountsConfigured && <WorkspaceAccount />}</header><main id="main" tabindex="-1">
         <AccessSteps current={currentProduct ? "product" : "workspace"} slug={(selectedProduct ?? trialProduct)?.slug} track={trialPage ? "trial" : "beta"} />
         {!trialPage && <div class="journey-nav">
           <Breadcrumb aria-label="مسار المنتج" items={productTrail} />

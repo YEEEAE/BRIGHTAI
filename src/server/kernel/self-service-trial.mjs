@@ -2,6 +2,7 @@ import { transaction, setActorScope, setTenantScope } from './db.mjs';
 import { explorationGrants, EXPLORATION_CAPABILITIES } from './exploration.mjs';
 import { productNavigation } from '../../shared/product-navigation.mjs';
 import { isUuid, KernelError } from './core.mjs';
+import { authEvents } from './auth-events.mjs';
 
 const dependenciesUnavailable = () => new KernelError(503, 'TRIAL_DEPENDENCIES_UNAVAILABLE',
   'خدمة التجربة غير مهيأة حاليًا. يمكنك زيارة المختبرات العامة.', 'not configured');
@@ -112,5 +113,6 @@ export async function openTrialProduct(identity, tenantId, slug) {
   if (!home.products.some(item => item.slug === slug && item.status === 'READ_ONLY')) {
     throw new KernelError(403, 'TRIAL_UNAVAILABLE', 'هذا المنتج غير متاح في التجربة. يمكنك زيارة المختبر العام.');
   }
+  authEvents()('trial.product_accessed');
   return { href: `${product.workspacePath}?workspace=${encodeURIComponent(home.tenantId)}` };
 }

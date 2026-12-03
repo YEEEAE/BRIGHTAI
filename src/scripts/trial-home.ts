@@ -40,11 +40,11 @@ let tenant = new URL(location.href).searchParams.get('workspace') || '';
 let timer: ReturnType<typeof setInterval>;
 let busy = false;
 let sessionVersion = 0;
-const report = (message: string, unavailable = false) => {
+const report = (message: string, unavailable = false, verified = false) => {
   status.textContent = message;
-  badge.dataset.accessStatus = unavailable ? 'unavailable' : 'account';
-  badge.dataset.tone = unavailable ? 'warning' : 'info';
-  badge.textContent = unavailable ? 'غير متاح حاليًا' : 'يتطلب حسابًا';
+  badge.dataset.accessStatus = unavailable ? 'unavailable' : verified ? 'verified' : 'account';
+  badge.dataset.tone = unavailable ? 'warning' : verified ? 'success' : 'info';
+  badge.textContent = unavailable ? 'غير متاح حاليًا' : verified ? 'حساب موثّق' : 'يتطلب حسابًا';
 };
 
 async function api<T>(body?: object): Promise<T> {
@@ -125,7 +125,7 @@ async function load(version: number) {
     NOT_CONFIGURED: 'خدمة التجربة غير مهيأة حاليًا. المختبرات العامة متاحة.',
     ACTIVE: `التجربة نشطة. المنتجات المتاحة للقراءة: ${readable} من ${data.products.length}.`,
     EXPIRED: 'انتهت مدة التجربة. المختبرات العامة متاحة.',
-  }[data.status], data.status === 'NOT_CONFIGURED');
+  }[data.status], data.status === 'NOT_CONFIGURED', true);
   empty.hidden = !(data.status === 'ACTIVE' && readable === 0);
   const selected = data.products.find(product => product.slug === root.dataset.trialProduct);
   const products = selected ? [selected, ...data.products.filter(product => product !== selected)] : data.products;

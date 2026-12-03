@@ -3,14 +3,17 @@ import { errorBody } from './contracts.mjs';
 import { readJsonObject, validateBody } from '../api/json.mjs';
 import { authBodySchemas } from '../api/request-schemas.mjs';
 import { trustedApiOrigin } from '../api/origin.mjs';
-import { authConfig, revokeSubjectTokens } from './auth.mjs';
+import { authConfig, beginSubjectRevocation, finishSubjectRevocation } from './auth.mjs';
 import { isPortalEnabled } from './env.mjs';
 import { isUuid } from './core.mjs';
+import { authEvents } from './auth-events.mjs';
 
 const upstreamPrefix = '__Secure-neon-auth.';
 const browserPrefix = '__Host-brightai-auth.';
 const allowedCookie = /^(?:session_token(?:\.\d+)?|session_data(?:\.\d+)?|dont_remember)$/;
 const sessionEstablishing = new Set(['sign-in/email', 'sign-in/email-otp', 'sign-up/email']);
+export const googleFlowCookie = '__Host-brightai-google-flow';
+export const googleChallengeCookie = '__Host-brightai-google-challenge';
 const setupErrors = new Set(['INVALID_ORIGIN', 'INVALID_DOMAIN', 'EMAIL_PASSWORD_DISABLED', 'EMAIL_PASSWORD_SIGN_UP_DISABLED']);
 const privateHeaders = { 'Cache-Control': 'private, no-store, max-age=0' };
 const json = (body, status = 200) => Response.json(body, { status, headers: privateHeaders });
@@ -23,7 +26,7 @@ const errors = {
 };
 const failure = (code, status) => json(errorBody({ status, code, message: errors[code] ?? 'تعذر إكمال طلب المصادقة.', dependencyStatus: code === 'AUTH_SETUP_REQUIRED' ? 'not configured' : null }), status);
 
-function browserCookie(raw) {
+export function browserCookie(raw) {
   const [pair, ...attributes] = raw.split(';');
   if (!pair.startsWith(upstreamPrefix) || !allowedCookie.test(pair.split('=')[0].slice(upstreamPrefix.length))) return null;
   const lifetime = attributes.map(value => value.trim()).filter(value => /^(?:max-age|expires)=/i.test(value));
@@ -48,16 +51,39 @@ function forwardedCookies(request, dropSession) {
   return [...values].map(([name, list]) => upstreamPrefix + name.slice(browserPrefix.length) + '=' + list[0]);
 }
 
-async function activeSessionUser(request, config, headers, fetchUpstream) {
-  if (!(request.headers.get('cookie') ?? '').includes(browserPrefix + 'session_token')) return null;
+async function activeSessionUser(config, headers, fetchUpstream) {
+  if (!headers.has('Cookie')) return null;
   const url = new URL(`${config.base.replace(/\/+$/, '')}/get-session`);
   url.searchParams.set('disableCookieCache', 'true');
-  try {
-    const response = await fetchUpstream(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(5000) });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return isUuid(data?.user?.id) ? data.user.id : null;
-  } catch { return null; }
+  const response = await fetchUpstream(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(5000) });
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error('session check failed');
+  const data = await response.json();
+  if (data === null || (data?.session === null && data?.user === null)) return null;
+  if (!data?.session || !isUuid(data?.user?.id)) throw new Error('invalid session response');
+  return data.user.id;
+}
+
+export function clearSsoCookies(response) {
+  for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
+    response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+  }
+}
+
+export function clearGoogleFlow(response) {
+  for (const name of [googleFlowCookie, googleChallengeCookie]) {
+    response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+  }
+}
+
+export function clearUnreplacedSessionCookies(request, response, replacementCookies) {
+  const replaced = new Set(replacementCookies.map(cookie => cookie.split('=', 1)[0]));
+  for (const pair of forwardedCookies(request, false)) {
+    const name = pair.split('=', 1)[0];
+    if (!replaced.has(browserPrefix + name.slice(upstreamPrefix.length))) {
+      response.headers.append('Set-Cookie', browserCookie(name + '=; Max-Age=0'));
+    }
+  }
 }
 
 export async function proxyAuth(request, path, fetchUpstream = fetch) {
@@ -104,35 +130,50 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     upstreamUrl.searchParams.set('organizationId', url.searchParams.get('organizationId'));
   }
 
-  // Record the subject before the upstream session is destroyed, so bearer
-  // tokens already held by the browser stop working at the Kernel boundary.
-  const signedOutUser = path === 'sign-out' ? await activeSessionUser(request, config, headers, fetchUpstream) : null;
-  if (signedOutUser) revokeSubjectTokens(signedOutUser);
-
+  const signOutEvent = path === 'sign-out' ? authEvents() : null;
+  const credentialsEvent = sessionEstablishing.has(path) ? authEvents() : null;
+  signOutEvent?.('sign_out.requested');
+  credentialsEvent?.('auth.initiated');
   try {
+    const signedOutUser = signOutEvent ? await activeSessionUser(config, headers, fetchUpstream) : null;
+    const revocation = signedOutUser ? await beginSubjectRevocation(signedOutUser) : null;
     const upstream = await fetchUpstream(upstreamUrl, {
       method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000),
     });
-    if (upstream.status >= 500 || (upstream.status >= 300 && upstream.status < 400)) return failure('AUTH_UNAVAILABLE', 503);
-    if (path === 'get-session' && upstream.status === 401) return json(null);
-    if (path === 'sign-out' && (upstream.ok || [401, 404].includes(upstream.status))) {
+    if (signOutEvent) {
+      if (!upstream.ok && upstream.status !== 401) throw new Error('sign-out rejected');
+      // Check the original cookie at the provider with its cache disabled.
+      if (await activeSessionUser(config, headers, fetchUpstream)) throw new Error('session still active');
+      if (revocation) await finishSubjectRevocation(signedOutUser, revocation);
       const response = json({ success: true });
-      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
-        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
-      }
+      clearSsoCookies(response);
+      clearGoogleFlow(response);
       for (const name of new Set(['__Secure-neon-auth.session_token', ...cookies.map(cookie => cookie.split('=')[0])])) {
         response.headers.append('Set-Cookie', browserCookie(`${name}=; Max-Age=0`));
       }
+      signOutEvent('session.revoked');
+      signOutEvent('sign_out.completed');
       return response;
     }
+    if (upstream.status >= 500 || (upstream.status >= 300 && upstream.status < 400)) {
+      credentialsEvent?.('auth.failed');
+      return failure('AUTH_UNAVAILABLE', 503);
+    }
+    if (path === 'get-session' && upstream.status === 401) return json(null);
     const data = await upstream.json();
-    if (setupErrors.has(data?.code)) return failure('AUTH_SETUP_REQUIRED', 503);
+    if (setupErrors.has(data?.code)) {
+      credentialsEvent?.('auth.failed');
+      return failure('AUTH_SETUP_REQUIRED', 503);
+    }
     if (path === 'email-otp/send-verification-otp' || path === 'sign-up/email') {
       // The public response never confirms account creation or whether a code was sent.
       return json({ success: true });
     }
     if (!upstream.ok) {
-      if (path === 'sign-in/email' || path === 'sign-in/email-otp') return failure('SIGN_IN_REJECTED', 401);
+      if (path === 'sign-in/email' || path === 'sign-in/email-otp') {
+        credentialsEvent?.('auth.failed');
+        return failure('SIGN_IN_REJECTED', 401);
+      }
       if (path === 'email-otp/verify-email') return failure('VERIFICATION_REJECTED', 400);
       return failure(upstream.status === 401 ? 'UNAUTHORIZED' : 'AUTH_REQUEST_REJECTED', upstream.status);
     }
@@ -148,17 +189,24 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     const response = json(data);
     // An SSO proof belongs to the previous sign-in. It must never follow a new
     // credential into a different session or tenant.
-    if (sessionEstablishing.has(path) || path === 'sign-up/email') {
-      for (const name of ['__Host-brightai-oidc-proof', '__Host-brightai-oidc-flow']) {
-        response.headers.append('Set-Cookie', name + '=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
-      }
+    if (sessionEstablishing.has(path)) {
+      clearSsoCookies(response);
+      clearGoogleFlow(response);
     }
     for (const raw of upstream.headers.getSetCookie()) {
       const cookie = browserCookie(raw);
-      if (cookie) response.headers.append('Set-Cookie', cookie);
+      if (cookie) {
+        if (credentialsEvent && cookie.startsWith(browserPrefix + 'session_token=') && !cookie.startsWith(browserPrefix + 'session_token=;')) {
+          credentialsEvent('session.established');
+          credentialsEvent('auth.succeeded');
+        }
+        response.headers.append('Set-Cookie', cookie);
+      }
     }
     return response;
   } catch {
+    signOutEvent?.('sign_out.failed');
+    credentialsEvent?.('auth.failed');
     return failure('AUTH_UNAVAILABLE', 503);
   }
 }

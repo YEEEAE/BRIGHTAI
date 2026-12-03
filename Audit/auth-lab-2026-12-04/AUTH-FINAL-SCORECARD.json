@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "status": "PARTIAL",
+  "releaseDecision": "NO-GO",
+  "verifiedAggregateScore": null,
+  "domains": [
+    {
+      "domain": "Google OAuth Integration",
+      "weight": 20,
+      "status": "PARTIAL",
+      "evidence": "اختبارات الخادم وChrome الاصطناعي، وحساب واقعي معلق"
+    },
+    {
+      "domain": "Authentication & Session Security",
+      "weight": 20,
+      "status": "PARTIAL",
+      "evidence": "قطع دائم واختبار نسخة مستقلة وإقلاع بارد، وجهة الإطلاق معلقة"
+    },
+    {
+      "domain": "Database & Identity Integrity",
+      "weight": 15,
+      "status": "PARTIAL",
+      "evidence": "مخطط Neon قراءة فقط وPostgreSQL محلي، وسياسة الربط وRLS المستهدفة معلقتان"
+    },
+    {
+      "domain": "Trial & Lab Integration",
+      "weight": 15,
+      "status": "PARTIAL",
+      "evidence": "تفعيل متزامن ونافذة ثابتة وفتح خمسة مسارات محليًا، وStaging معلق"
+    },
+    {
+      "domain": "UI/UX Design Quality",
+      "weight": 10,
+      "status": "PARTIAL",
+      "evidence": "واجهة عربية مختبرة في Chrome، مرجعَا الخروج محجوبان"
+    },
+    {
+      "domain": "Sign-out & Functional Motion",
+      "weight": 5,
+      "status": "PARTIAL",
+      "evidence": "خروج مؤكد وتقليل الحركة محليًا، المرجع والمزوّد الحي معلقان"
+    },
+    {
+      "domain": "Accessibility & Performance",
+      "weight": 5,
+      "status": "PARTIAL",
+      "evidence": "axe وأبعاد Chrome، قارئ الشاشة وSafari وFirefox والأجهزة الفعلية معلقة"
+    },
+    {
+      "domain": "Testing & Regression Coverage",
+      "weight": 10,
+      "status": "PARTIAL",
+      "evidence": "286 اختبارًا مجمعًا وفحوص E2E وsmoke محلية، اختبارات المزوّد الحي معلقة"
+    }
+  ],
+  "releaseBlockers": [
+    "غياب رحلة مصادقة حقيقية على Staging معتمد",
+    "إنتاج BRIGHTAI يعيد 404 لمسارات SSR ذات الصلة",
+    "0058 يحتاج اعتمادًا وتحققًا قبل النشر",
+    "فحص سياسة الربط وإبطال جلسات Neon الفعلية مطلوب"
+  ]
+}

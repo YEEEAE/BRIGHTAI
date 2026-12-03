@@ -1,0 +1,35 @@
+M	cloudflare/workers/ga4-injector/index.mjs
+M	scripts/migration-order.mjs
+M	src/components/GoogleAnalytics.astro
+M	src/layouts/AppLayout.astro
+M	src/pages/auth/sign-in.astro
+M	src/pages/auth/sign-up.astro
+M	src/scripts/auth-page.ts
+M	src/scripts/kernel.ts
+M	src/scripts/trial-home.ts
+M	src/scripts/workspace-context.ts
+M	src/server/api/coverage.mjs
+M	src/server/kernel/auth-proxy.mjs
+M	src/server/kernel/auth.mjs
+M	src/server/kernel/db.mjs
+M	src/server/kernel/env.mjs
+M	src/server/kernel/readiness.mjs
+M	src/server/kernel/self-service-trial.mjs
+M	src/shared/auth-navigation.mjs
+M	tests/api-contract-coverage.test.mjs
+M	tests/auth-browser.e2e.mjs
+M	tests/ga4-edge-worker.test.mjs
+M	tests/migration-order.test.mjs
+M	tests/security-t19-auth.test.mjs
+A	migrations/0058_aigas_auth_revocations.sql
+A	public/images/google-g.png
+A	src/components/WorkspaceAccount.astro
+A	src/pages/auth/google/callback.ts
+A	src/pages/auth/google/start.ts
+A	src/scripts/workspace-account.ts
+A	src/server/kernel/auth-events.mjs
+A	src/server/kernel/google-auth.mjs
+A	tests/auth-revocation-db.test.mjs
+A	tests/google-auth.test.mjs
+
+Generated evidence is stored alongside this inventory.

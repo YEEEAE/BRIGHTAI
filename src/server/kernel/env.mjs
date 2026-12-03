@@ -79,7 +79,7 @@ function validatePrivacyClaims(config) {
 // authorization, schema parity, provider approval or customer isolation.
 export function validateRuntimeConfig(config) {
   const errors = [];
-  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
+  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_GOOGLE_OAUTH_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
     'AIGAS_REQUIRE_CANONICAL_ORIGIN', 'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
     if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
   }

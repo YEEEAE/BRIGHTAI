@@ -4,15 +4,18 @@ import { BetterAuthVanillaAdapter } from '@neon/neon-js/auth/vanilla/adapters';
 export type WorkspaceAuth = VanillaBetterAuthClient & { getJWTToken: () => Promise<string | null> };
 let sessionEpoch = 0;
 let restored = false;
+let workspaceAuth: WorkspaceAuth | undefined;
+let sessionCheck: ReturnType<WorkspaceAuth['getSession']> | undefined;
 // Set only after the server has confirmed that this identity is a member of the
 // tenant. A URL parameter is a selector, never proof of membership; navigation
 // must not carry it until the backend has answered for it.
 let verifiedWorkspace = '';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; });
+document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; sessionCheck = undefined; });
 const sessionChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aigas-session') : null;
 sessionChannel?.addEventListener('message', event => { if (event.data === 'SIGN_OUT') document.dispatchEvent(new Event('workspace-session-ended')); });
 export function createWorkspaceAuth(): WorkspaceAuth {
+  if (workspaceAuth) return workspaceAuth;
   const client = createAuthClient(new URL('/auth/api', location.origin).href, {
     adapter: BetterAuthVanillaAdapter({
       fetchOptions: {
@@ -25,7 +28,7 @@ export function createWorkspaceAuth(): WorkspaceAuth {
       },
     }),
   }) as unknown as WorkspaceAuth;
-  return new Proxy(client, {
+  workspaceAuth = new Proxy(client, {
     get(target, key, receiver) {
       if (key === 'signOut') return async () => {
         const result = await target.signOut({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
@@ -47,6 +50,7 @@ export function createWorkspaceAuth(): WorkspaceAuth {
       return Reflect.get(target, key, receiver);
     }
   });
+  return workspaceAuth;
 }
 export const selectedWorkspace = () => new URL(location.href).searchParams.get('workspace') || '';
 // Applies a tenant id that the server has already authorized for this session.
@@ -66,11 +70,19 @@ export function setWorkspace(id: string) {
 export async function getWorkspaceSession(auth: WorkspaceAuth, force = false) {
   // X-Force-Fetch bypasses the session cache when restoring or refreshing a session.
   force ||= !restored;
-  const result = await auth.getSession(force ? { fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } } : undefined);
-  restored = !result.error && !!result.data?.session;
-  return result;
+  if (sessionCheck) return sessionCheck;
+  const epoch = sessionEpoch;
+  const check = auth.getSession(force ? { fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } } : undefined);
+  sessionCheck = check;
+  try {
+    const result = await check;
+    if (epoch === sessionEpoch) restored = !result.error && !!result.data?.session;
+    return result;
+  } finally {
+    if (sessionCheck === check) sessionCheck = undefined;
+  }
 }
-export async function appFetch(auth: WorkspaceAuth, input: string, init: RequestInit = {}) {
+export async function appFetch(auth: WorkspaceAuth, input: string, init: RequestInit = {}, { useSelectedWorkspace = true } = {}) {
   const url = new URL(input, location.origin);
   if (url.origin !== location.origin || !url.pathname.startsWith('/app/api/')) {
     throw new Error('وجهة طلب مساحة العمل غير صالحة.');
@@ -98,7 +110,7 @@ export async function appFetch(auth: WorkspaceAuth, input: string, init: Request
   // endpoint re-authorizes it. It is never copied into navigation links until the
   // backend has confirmed the tenant; `verifiedWorkspace` wins once available.
   const requestedWorkspace = verifiedWorkspace || selectedWorkspace();
-  if (!url.pathname.startsWith('/app/api/operator/') && !url.searchParams.has('workspace') && requestedWorkspace) {
+  if (useSelectedWorkspace && !url.pathname.startsWith('/app/api/operator/') && !url.searchParams.has('workspace') && requestedWorkspace) {
     url.searchParams.set('workspace', requestedWorkspace);
   }
   const headers = new Headers(init.headers); headers.set('Authorization', `Bearer ${token}`);

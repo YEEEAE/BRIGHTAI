@@ -10,6 +10,8 @@ function mount(card: HTMLElement) {
   const formView = card.querySelector<HTMLElement>('[data-auth-form-view]')!;
   const sessionView = card.querySelector<HTMLElement>('[data-auth-session]')!;
   const verify = card.querySelector<HTMLFormElement>('[data-verify-form]')!;
+  const otpPanel = card.querySelector<HTMLDetailsElement>('[data-otp-panel]')!;
+  const google = card.querySelector<HTMLButtonElement>('[data-google]');
   const name = form.querySelector<HTMLInputElement>('#auth-name')!;
   const email = form.querySelector<HTMLInputElement>('#auth-email')!;
   const password = form.querySelector<HTMLInputElement>('#auth-password')!;
@@ -65,6 +67,7 @@ function mount(card: HTMLElement) {
     otpEmail.readOnly = false;
     formView.hidden = false;
     verify.hidden = false;
+    otpPanel.hidden = false;
     setStatus(message);
   }
 
@@ -82,6 +85,8 @@ function mount(card: HTMLElement) {
       const httpStatus = authError?.error?.status ?? authError?.status ?? 0;
       if (code === 'AUTH_SETUP_REQUIRED' || code === 'AUTH_PORTAL_CLOSED') {
         setStatus(code === 'AUTH_PORTAL_CLOSED' ? 'بوابة مساحة العمل مغلقة حاليًا.' : 'خدمة الحسابات غير مهيأة في هذا التشغيل.');
+      } else if (error instanceof TypeError || (error instanceof DOMException && ['TimeoutError', 'AbortError'].includes(error.name))) {
+        setStatus('تعذر الاتصال. تحقق من الشبكة وحاول مرة ثانية.');
       } else {
         setStatus(denied && httpStatus >= 400 && httpStatus < 500 ? denied : unavailable);
       }
@@ -117,6 +122,8 @@ function mount(card: HTMLElement) {
     otpEmail.value = user.email;
     otpEmail.readOnly = !verified;
     verify.hidden = verified;
+    otpPanel.hidden = verified;
+    if (!verified) otpPanel.open = true;
     proceed.hidden = !verified;
     setStatus(verified ? 'جلسة الدخول نشطة.' : 'وثّق بريدك بالرمز للمتابعة.');
     clearTimeout(nextCheck);
@@ -133,6 +140,21 @@ function mount(card: HTMLElement) {
   }
 
   setMode(signingUp);
+  google?.addEventListener('click', () => {
+    void run('جارٍ الانتقال إلى Google…', async () => {
+      const response = await fetch('/auth/google/start/', {
+        method: 'POST', credentials: 'same-origin', redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ destination: google.dataset.google }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw Object.assign(new Error('Google sign-in unavailable'), { status: response.status });
+      const { url } = await response.json();
+      if (typeof url !== 'string') throw new Error('Google sign-in unavailable');
+      navigating = true;
+      location.assign(url);
+    }, 'تعذر بدء الدخول باستخدام Google. جرّب مرة ثانية أو استخدم البريد.');
+  });
   switchButton.addEventListener('click', () => {
     setMode(!signingUp);
     setStatus('');
@@ -240,5 +262,7 @@ function mount(card: HTMLElement) {
     if (activeSession && document.visibilityState === 'visible') checkSession();
   });
   window.addEventListener('pageshow', event => { if (event.persisted) checkSession(); });
-  void run('جارٍ التحقق من جلسة الدخول…', () => refresh(true, signingUp ? 'أكمل الحقول لإنشاء حساب.' : 'سجّل الدخول بكلمة المرور أو برمز البريد.'));
+  const notice = status.dataset.initialNotice ?? '';
+  void run(notice || 'جارٍ التحقق من جلسة الدخول…', () => refresh(!notice,
+    notice || (signingUp ? 'أكمل الحقول لإنشاء حساب.' : 'سجّل الدخول بكلمة المرور أو برمز البريد.')));
 }

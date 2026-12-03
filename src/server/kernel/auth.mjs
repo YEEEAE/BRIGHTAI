@@ -2,6 +2,9 @@ import { ssoProof } from './sso.mjs';
 import { env } from './env.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { KernelError, isUuid } from './core.mjs';
+import { setActorScope, transaction } from './db.mjs';
+import { randomUUID } from 'node:crypto';
+import { authEvents } from './auth-events.mjs';
 
 // Neon Auth's JWT plugin signs with the origin of its configured base URL as
 // both issuer and audience (a deployment may pin a different audience, but it
@@ -9,12 +12,6 @@ import { KernelError, isUuid } from './core.mjs';
 // reconfigured provider never silently reuses a stale key set.
 const keySets = new Map();
 const MAX_TOKEN_AGE_SECONDS = 15 * 60;
-// Sign-out invalidates the provider session. Because the JWT payload is the
-// session user (it has no session id), every token issued for that user at or
-// before sign-out is denied locally until its own expiry. The window is bounded
-// by the provider's 15-minute token lifetime.
-const revocations = new Map();
-const REVOCATION_LIMIT = 5000;
 
 export function authConfig() {
   const base = env('NEON_AUTH_BASE_URL') || env('NEON_AUTH_URL');
@@ -48,26 +45,59 @@ function keySetFor(jwks) {
   return keys;
 }
 
-function assertNotRevoked(identity) {
-  const entry = revocations.get(identity.userId);
-  const now = Math.floor(Date.now() / 1000);
-  if (!entry) return;
-  if (entry.until <= now) { revocations.delete(identity.userId); return; }
-  if (Number.isFinite(identity.issuedAt) && identity.issuedAt <= entry.before) {
+async function assertNotRevoked(identity) {
+  let revoked;
+  try {
+    revoked = await transaction(async db => {
+      await setActorScope(db, identity.userId);
+      const { rowCount } = await db.query(
+        'SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1 AND greatest(revoked_through, pending_through) >= $2',
+        [identity.userId, Math.floor(identity.issuedAt)],
+      );
+      return rowCount > 0;
+    });
+  } catch {
+    throw new KernelError(503, 'AUTH_UNAVAILABLE', 'تعذر التحقق من حالة جلسة الدخول.');
+  }
+  if (revoked) {
     throw new KernelError(401, 'UNAUTHORIZED', 'انتهت جلسة الدخول. سجّل الدخول مرة ثانية.');
   }
 }
 
-export function revokeSubjectTokens(userId, at = Math.floor(Date.now() / 1000)) {
-  if (!isUuid(userId)) return false;
-  const previous = revocations.get(userId);
-  const before = previous ? Math.max(previous.before, Math.floor(at)) : Math.floor(at);
-  revocations.set(userId, { before, until: before + MAX_TOKEN_AGE_SECONDS + 60 });
-  if (revocations.size > REVOCATION_LIMIT) {
-    for (const [user, entry] of revocations) if (entry.until <= Math.floor(Date.now() / 1000)) revocations.delete(user);
-    if (revocations.size > REVOCATION_LIMIT) revocations.clear();
-  }
-  return true;
+export async function beginSubjectRevocation(userId) {
+  if (!isUuid(userId)) return null;
+  const attempt = randomUUID();
+  // Neon JWTs identify the user and do not carry a session id. Store the
+  // cutoff by provider UUID so every app instance blocks previously issued JWTs.
+  // Cover the 10-second provider call and 5-second confirmation even if the
+  // application exits before it can settle the final cutoff.
+  await transaction(async db => {
+    await setActorScope(db, userId);
+    await db.query(`WITH cutoff AS (SELECT floor(extract(epoch FROM clock_timestamp()))::bigint AS second)
+      INSERT INTO public.aigas_auth_revocations (user_id, revoked_through, pending_through, pending_attempt)
+      SELECT $1, second, second+20, $2 FROM cutoff
+      ON CONFLICT (user_id) DO UPDATE SET
+        revoked_through = greatest(aigas_auth_revocations.revoked_through, aigas_auth_revocations.pending_through, excluded.revoked_through),
+        pending_through = greatest(aigas_auth_revocations.pending_through, excluded.pending_through),
+        pending_attempt = excluded.pending_attempt`, [userId, attempt]);
+  });
+  return attempt;
+}
+
+export async function finishSubjectRevocation(userId, attempt) {
+  await transaction(async db => {
+    await setActorScope(db, userId);
+    const result = await db.query(`UPDATE public.aigas_auth_revocations SET
+      revoked_through = greatest(revoked_through, floor(extract(epoch FROM clock_timestamp()))::bigint),
+      pending_through = NULL,
+      pending_attempt = NULL
+      WHERE user_id=$1 AND pending_attempt=$2`, [userId, attempt]);
+    // Another still-pending request owns the subject cutoff if it superseded ours.
+    if (!result.rowCount) {
+      const visible = await db.query('SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1', [userId]);
+      if (!visible.rowCount) throw new Error('missing subject cutoff');
+    }
+  });
 }
 
 export async function authenticate(request) {
@@ -79,11 +109,12 @@ export async function authenticate(request) {
   if (!audience) throw new KernelError(503, 'AUTH_SETUP_REQUIRED', 'يلزم إعداد جمهور الدخول عبر Neon Auth.', 'not configured');
   try {
     const identity = await verifyIdentity(header.slice(7), keySetFor(config.jwks), config.issuer, audience);
-    assertNotRevoked(identity);
+    await assertNotRevoked(identity);
     const sso = await ssoProof(request);
     return sso ? { ...identity, sso } : identity;
   } catch (error) {
     if (error instanceof KernelError) throw error;
+    if (error.code === 'ERR_JWT_EXPIRED') authEvents()('session.expired');
     if (error.code === 'ERR_JWKS_TIMEOUT' || error instanceof TypeError) throw new KernelError(503, 'AUTH_UNAVAILABLE', 'تعذر التحقق من الدخول. حاول لاحقًا.');
     throw new KernelError(401, 'UNAUTHORIZED', 'انتهت جلسة الدخول أو تعذر التحقق منها.');
   }

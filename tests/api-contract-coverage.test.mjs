@@ -197,9 +197,9 @@ test('every /app/api handler reaches an authorization-aware service and the DB l
   }
 });
 
-test('SSO and the prerendered OpenAPI document are covered outside the 118 denominator', async () => {
+test('browser authentication and the prerendered OpenAPI document are covered outside the 118 denominator', async () => {
   assert.deepEqual(OUTSIDE_SCOPE_SURFACES.map(item => item.path).sort(),
-    ['/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
+    ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
   for (const surface of OUTSIDE_SCOPE_SURFACES) {
     assert.equal(await exists(surface.handler), true, `${surface.handler} must exist`);
     const source = await readFile(file(surface.handler), 'utf8');
@@ -213,7 +213,7 @@ test('SSO and the prerendered OpenAPI document are covered outside the 118 denom
   assert.match(openapi, /export const prerender = true/);
 });
 
-test('all 61 TS wrappers are claimed once by the register or the outside-scope list', async () => {
+test('all 63 TS wrappers are claimed once by the register or the outside-scope list', async () => {
   const claimed = new Set();
   for (const entry of buildMethodRegister()) {
     for (const candidate of entry.handlerCandidates) if (await exists(candidate)) claimed.add(candidate);
@@ -229,7 +229,7 @@ test('all 61 TS wrappers are claimed once by the register or the outside-scope l
     if (!/^(?:app\/api|api|auth|docs)\//.test(path) && !/^(?:healthz|readyz)\.ts$/.test(path)) continue;
     wrappers.push(`src/pages/${path}`);
   }
-  assert.equal(wrappers.length, 61, `expected 61 TS wrappers, found ${wrappers.length}`);
+  assert.equal(wrappers.length, 63, `expected 63 TS wrappers, found ${wrappers.length}`);
   assert.deepEqual(wrappers.sort(), [...claimed].sort(), 'every wrapper must be claimed exactly once');
 });
 
@@ -266,6 +266,6 @@ test('the published OpenAPI document carries the registry coverage block', async
   assert.equal(coverage.publishedOperations, 90);
   assert.equal(coverage.headProjections, 28);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
-    ['/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
+    ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
   assert.ok(coverage.outsideScope.every(item => item.reason && item.verification));
 });

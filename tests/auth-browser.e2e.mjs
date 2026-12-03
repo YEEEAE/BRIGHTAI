@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { createServer } from 'node:https';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer, get as httpsGet } from 'node:https';
 import { createServer as createTcpServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -14,6 +14,7 @@ import pg from 'pg';
 import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
 
 const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
+const { default: AxeBuilder } = await import('@axe-core/playwright');
 const dbUrl = localDatabaseUrl('KERNEL_AUTH_E2E_DATABASE_URL');
 assert.ok(dbUrl, 'Set KERNEL_AUTH_E2E_DATABASE_URL to a fresh, disposable PostgreSQL 18 database on localhost.');
 const db = new pg.Pool({ connectionString: dbUrl });
@@ -55,8 +56,11 @@ let created = false, verified = false, allowUnverified = false, expiresAt = 0, o
 const organization = randomUUID();
 const inviter = randomUUID();
 const outsider = randomUUID();
+const googleId = randomUUID();
+const googleEmail = 'google-journey@example.test';
 const foreignWorkspace = randomUUID();
 const jwts = new Map();
+const googleFlows = new Map();
 extraAccounts.get(ownerEmail).id = inviter;
 extraAccounts.get(outsiderEmail).id = outsider;
 let reloads = 0, upstreamOrigin, jwt, malformedSession = false;
@@ -81,7 +85,7 @@ const respond = (res, data, status = 200, headers = {}) => {
   res.writeHead(status, { 'Content-Type': 'application/json', ...headers });
   res.end(JSON.stringify(data));
 };
-const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail]]);
+const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail], [googleId, googleEmail]]);
 const userFor = (userId, isVerified = verified) => ({ id: userId, email: emailForId.get(userId) ?? email, emailVerified: isVerified, name: 'Synthetic User' });
 const user = () => userFor(id);
 const issue = async (res, userId = id) => {
@@ -105,7 +109,7 @@ async function provider(req, res) {
   if (url.pathname === '/branch/auth/.well-known/jwks.json') return respond(res, jwks);
   assert.equal(req.headers.origin, upstreamOrigin);
   assert.equal(req.headers['x-neon-auth-middleware'], 'true');
-  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.session_token=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
+  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.(session_token|session_challenge)=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = raw ? JSON.parse(raw) : {};
@@ -114,6 +118,19 @@ async function provider(req, res) {
   const signedIn = Boolean(sessionUserId) && (sessionUserId !== id || expiresAt > Date.now());
 
   switch (url.pathname) {
+    case '/branch/auth/sign-in/social': {
+      assert.equal(body.provider, 'google');
+      assert.equal(req.headers.cookie, undefined);
+      assert.equal(new URL(body.callbackURL).origin, upstreamOrigin);
+      const state = randomUUID();
+      googleFlows.set(state, { callback: body.callbackURL });
+      const query = new URLSearchParams({
+        state, response_type: 'code', redirect_uri: jwtIssuer() + '/branch/auth/callback/google',
+        code_challenge_method: 'S256', code_challenge: 'F'.repeat(43),
+      });
+      return respond(res, { url: `https://accounts.google.com/o/oauth2/v2/auth?${query}`, redirect: true }, 200,
+        { 'Set-Cookie': `__Secure-neon-auth.session_challenge=${state}; Max-Age=600; Secure; HttpOnly` });
+    }
     case '/branch/auth/sign-up/email':
       signupCalls++;
       if (created) return respond(res, { code: 'USER_ALREADY_EXISTS', message: 'Email exists' }, 422);
@@ -143,14 +160,30 @@ async function provider(req, res) {
       if (body.email !== email || body.otp !== '654321') return respond(res, { code: 'INVALID_OTP' }, 400);
       return issue(res);
     case '/branch/auth/get-session':
+      if (url.searchParams.has('neon_auth_session_verifier')) {
+        const state = req.headers.cookie?.split('=')[1];
+        const flow = googleFlows.get(state);
+        if (!flow || flow.verifier !== url.searchParams.get('neon_auth_session_verifier')) return respond(res, null, 401);
+        googleFlows.delete(state);
+        await db.query(`INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified")
+          VALUES($1,'Synthetic Google User',$2,false,true) ON CONFLICT (id) DO NOTHING`, [googleId, googleEmail]);
+        const token = randomBytes(20).toString('base64url');
+        sessions.set(token, googleId);
+        jwts.set(googleId, await mintJwt(googleId));
+        return respond(res, {
+          user: userFor(googleId, true),
+          session: { id: randomUUID(), userId: googleId, expiresAt: new Date(Date.now() + 600000) },
+        }, 200, { 'Set-Cookie': sessionHeader(token) });
+      }
       assert.equal(url.searchParams.get('disableCookieCache'), 'true');
       reloads++;
       if (malformedSession) {
         res.writeHead(200, { 'Content-Type': 'text/html' });
         return res.end('<html>fixture outage</html>');
       }
-      return respond(res, signedIn ? { user: userFor(sessionUserId), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
+      return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
     case '/branch/auth/sign-out':
+      if (sessionUserId === googleId) await delay(400);
       if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
       if (sessionToken) sessions.delete(sessionToken);
       if (sessionUserId === id) expiresAt = 0;
@@ -169,17 +202,19 @@ async function provider(req, res) {
   }
 }
 
-async function startApp({ enabled, configured, cert }) {
+async function startApp({ enabled, configured, cert, key }) {
   const probe = createTcpServer().listen(0, '127.0.0.1');
   await once(probe, 'listening');
   const { port } = probe.address();
   await new Promise(resolve => probe.close(resolve));
-  const origin = `http://127.0.0.1:${port}`;
+  const origin = `${key ? 'https' : 'http'}://127.0.0.1:${port}`;
   const endpoint = `https://127.0.0.1:${upstream.address().port}/branch/auth`;
+  const ca = key ? await readFile(cert) : null;
   const proc = spawn(process.execPath, ['scripts/server.mjs'], {
     env: {
       PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
       AIGAS_APP_ENABLED: String(enabled), NODE_EXTRA_CA_CERTS: cert,
+      ...(key ? { SERVER_CERT_PATH: cert, SERVER_KEY_PATH: key, AIGAS_GOOGLE_OAUTH_ENABLED: 'true' } : {}),
       DATABASE_URL: appUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
       NEON_AUTH_BASE_URL: configured ? endpoint : '', NEON_AUTH_JWKS_URL: configured ? `${endpoint}/jwks` : '',
     },
@@ -188,7 +223,13 @@ async function startApp({ enabled, configured, cert }) {
   appProcesses.push(proc);
   for (let attempt = 0; attempt < 100; attempt++) {
     if (proc.exitCode !== null) throw new Error('BRIGHTAI server exited');
-    if (await fetch(`${origin}/auth/sign-up/`).catch(() => null)) return origin;
+    if (key) {
+      const ready = await new Promise(resolve => {
+        httpsGet(origin + '/auth/sign-up/', { ca }, response => { response.resume(); resolve(true); })
+          .on('error', () => resolve(false));
+      });
+      if (ready) return origin;
+    } else if (await fetch(`${origin}/auth/sign-up/`).catch(() => null)) return origin;
     await delay(50);
   }
   throw new Error('BRIGHTAI server did not start');
@@ -259,6 +300,7 @@ try {
   await fillCredentials('unknown@example.test');
   assert.equal(await waitStatus(/تعذر تسجيل الدخول/), credentialMessage);
 
+  await page.locator('[data-otp-panel] summary').click();
   await page.locator('#verify-email').fill('unknown@example.test');
   await page.locator('[data-send-otp]').click();
   const otpMessage = await waitStatus(/إذا أمكن إرسال رمز/);
@@ -313,6 +355,7 @@ try {
   await page.locator('[data-refresh]').click();
   await waitStatus(/انتهت جلسة الدخول/);
 
+  if (!await page.locator('[data-otp-panel]').evaluate(el => el.open)) await page.locator('[data-otp-panel] summary').click();
   await page.locator('#verify-email').fill(email);
   await page.locator('#otp-purpose').selectOption('sign-in');
   await page.locator('[data-send-otp]').click();
@@ -559,7 +602,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: ${path}`);
       if (path.startsWith('/products/')) {
         assert.ok(await page.locator('[data-release-stage="demo"]').first().isVisible(), path);
-        assert.ok(await page.getByRole('link', { name: 'طلب تجربة مؤسسية', exact: true }).first().isVisible(), path);
+        assert.ok(await page.getByRole('link', { name: 'استفسر عن نطاق التقييم', exact: true }).first().isVisible(), path);
       } else if (path.startsWith('/request-access/')) {
         assert.ok(await page.getByRole('link', { name: 'جهّز طلب التواصل' }).isVisible(), path);
       } else if (path === '/status/') {
@@ -589,6 +632,127 @@ try {
   await page.goto(`${missing}/auth/accept-invitation/`);
   assert.match(await page.locator('.accept-unavailable').textContent(), /خدمة الحسابات غير مهيأة/);
   assert.equal((await (await fetch(`${missing}/auth/api/get-session/`)).json()).code, 'AUTH_SETUP_REQUIRED');
+  const newInstance = await startApp({ enabled: true, configured: true, cert, key });
+  upstreamOrigin = newInstance;
+  const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+  const googlePage = await googleContext.newPage();
+  const images = process.env.AUTH_EVIDENCE_DIR;
+  if (images) await mkdir(images, { recursive: true });
+  const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
+  const audit = async name => {
+    const result = await new AxeBuilder({ page: googlePage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    assert.deepEqual(result.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]), [], name);
+    console.log('PASS axe', name);
+  };
+  let cancelGoogle = true;
+  await googleContext.route('https://accounts.google.com/o/oauth2/v2/auth?**', async route => {
+    const state = new URL(route.request().url()).searchParams.get('state');
+    const flow = googleFlows.get(state);
+    assert.ok(flow);
+    const callback = new URL(flow.callback);
+    if (cancelGoogle) callback.searchParams.set('error', 'access_denied');
+    else {
+      flow.verifier = randomUUID();
+      callback.searchParams.set('neon_auth_session_verifier', flow.verifier);
+    }
+    await route.fulfill({ status: 302, headers: { location: callback.href } });
+  });
+  const entry = newInstance + '/auth/sign-up/?trial=48h&product=ledger';
+  const googleButton = googlePage.getByRole('button', { name: 'المتابعة باستخدام Google' });
+  await googlePage.goto(entry);
+  await googleButton.waitFor();
+  await audit('Google entry');
+  await screenshot('sign-in-390');
+  for (const width of [360, 768, 1024, 1440, 1920]) {
+    await googlePage.setViewportSize({ width, height: 900 });
+    assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `sign-in at ${width}px`);
+    if (width === 1440) await screenshot('sign-in-1440');
+  }
+  await googlePage.setViewportSize({ width: 390, height: 844 });
+  const startRoute = newInstance + '/auth/google/start/';
+  await googlePage.route(startRoute, route => route.abort('internetdisconnected'));
+  await googleButton.click();
+  await googlePage.getByRole('status').filter({ hasText: /تحقق من الشبكة/ }).waitFor();
+  await screenshot('google-network-error');
+  await googlePage.unroute(startRoute);
+  await googleButton.click();
+  await googlePage.getByRole('status').filter({ hasText: /أُلغيت المتابعة/ }).waitFor();
+  await screenshot('google-cancelled');
+  cancelGoogle = false;
+  const exchanged = googlePage.waitForResponse(response => new URL(response.url()).pathname === '/auth/google/callback/');
+  await googleButton.click();
+  const returned = await exchanged;
+  assert.equal(returned.status(), 303);
+  assert.match(await returned.headerValue('cache-control'), /no-store/);
+  assert.equal(await returned.headerValue('referrer-policy'), 'no-referrer');
+  assert.equal(await returned.headerValue('location'), '/app/trial/?product=ledger');
+  await googlePage.waitForURL(/\/app\/trial\/\?product=ledger/);
+  await googlePage.locator('[data-trial-start]').waitFor();
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId])).rows[0].n, 0);
+  await screenshot('trial-before-activation');
+  const googleToken = jwts.get(googleId);
+  const googleTrial = (data, workspaceId = '') => googleContext.request.post(
+    newInstance + '/app/api/trial/' + (workspaceId ? `?workspace=${workspaceId}` : ''),
+    { data, headers: { Authorization: `Bearer ${googleToken}`, Origin: newInstance } },
+  );
+  const [, firstActivation, secondActivation] = await Promise.all([
+    googlePage.locator('[data-trial-start]').click(),
+    googleTrial({ operation: 'start' }),
+    googleTrial({ operation: 'start' }),
+  ]);
+  assert.ok(firstActivation.ok() && secondActivation.ok());
+  const { tenantId: googleWorkspace } = await firstActivation.json();
+  assert.equal((await secondActivation.json()).tenantId, googleWorkspace);
+  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
+  const trialWindow = async () => (await db.query(
+    'SELECT started_at, expires_at FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId],
+  )).rows[0];
+  const activatedWindow = await trialWindow();
+  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
+    const opened = await googleTrial({ operation: 'open', product: slug }, googleWorkspace);
+    assert.ok(opened.ok(), slug);
+    assert.equal((await opened.json()).href, `/app/${slug}/?workspace=${googleWorkspace}`);
+  }
+  await screenshot('trial-active');
+  const menu = googlePage.locator('[data-workspace-account]');
+  await menu.locator('summary').focus();
+  await googlePage.keyboard.press('Enter');
+  await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
+  assert.equal(await menu.locator('[data-account-email]').textContent(), googleEmail);
+  await audit('Account menu');
+  await screenshot('account-menu');
+  await googlePage.keyboard.press('Escape');
+  assert.equal(await menu.evaluate(el => el.open), false);
+  await menu.locator('summary').click();
+  await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
+  await menu.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor();
+  if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
+  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
+  await screenshot('signed-out');
+  // A second already-running app instance must independently refuse the stale JWT.
+  assert.equal((await fetch(base + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
+  const coldInstance = await startApp({ enabled: true, configured: true, cert });
+  assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
+  await googlePage.goBack();
+  assert.equal(await menu.isVisible(), false);
+  await delay(1100);
+  await googlePage.goto(entry);
+  await googleButton.click();
+  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
+  assert.deepEqual(await trialWindow(), activatedWindow);
+  const flags = (await db.query(`SELECT
+    (SELECT count(*) FROM neon_auth."user" WHERE id=$1)::int AS users,
+    count(*)::int AS trials, bool_and(expires_at-started_at=interval '48 hours') AS duration
+    FROM public.aigas_self_service_trials WHERE user_id=$1`, [googleId])).rows[0];
+  assert.deepEqual(flags, { users: 1, trials: 1, duration: true });
+  await googlePage.emulateMedia({ reducedMotion: 'reduce' });
+  await menu.locator('summary').click();
+  await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
+  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
+  await googleContext.close();
+  console.log('PASS synthetic Google exchange, product return, one 48h trial, account Escape, sign-out and replica revocation');
   process.stdout.write('PASS: registration and authentication, invitation, product selection, trial loading and retry, activation and expiry, closed portal, public inquiry, accessibility tree and responsive layouts\n');
 } finally {
   firstSignup.resolve();

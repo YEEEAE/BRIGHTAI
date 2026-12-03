@@ -6,13 +6,31 @@
 // operation). This module derives the register instead of hand-listing it, so a
 // route added to the registry cannot silently drop out of the coverage evidence.
 //
-// Three surfaces answer HTTP but deliberately sit outside the /api boundary and
+// Browser authentication and build artifacts deliberately sit outside the /api boundary and
 // therefore outside the 118 denominator. They are listed with a reason and an
 // owner so the exclusion is auditable rather than implicit.
 import { contractCatalog } from './contract-catalog.mjs';
 import { routes } from './routes.mjs';
 
 export const OUTSIDE_SCOPE_SURFACES = Object.freeze([
+  Object.freeze({
+    method: 'POST',
+    path: '/auth/google/start',
+    handler: 'src/pages/auth/google/start.ts',
+    boundary: 'astro-route',
+    reason: 'Browser OAuth bootstrap uses a same-origin request and host-only challenge cookies; it is outside the public API catalog.',
+    verification: 'oauth-bootstrap',
+    evidence: 'tests/google-auth.test.mjs',
+  }),
+  Object.freeze({
+    method: 'GET',
+    path: '/auth/google/callback',
+    handler: 'src/pages/auth/google/callback.ts',
+    boundary: 'astro-route',
+    reason: 'Browser OAuth callback exchanges a Neon session verifier and returns a private, validated navigation redirect.',
+    verification: 'oauth-session-exchange',
+    evidence: 'tests/google-auth.test.mjs',
+  }),
   Object.freeze({
     method: 'GET',
     path: '/auth/sso/start',
