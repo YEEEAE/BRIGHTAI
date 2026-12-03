@@ -1,75 +1,57 @@
 <section class="cinematic-hero" aria-labelledby="hero-title">
   <div class="cinematic-hero__background" aria-hidden="true">
-    <video class="cinematic-hero__video" data-hero-video data-src="/media/brightai-hero.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="cinematic-hero__video" data-hero-video data-src="/media/brightai-hero.mp4" muted playsinline preload="none" tabindex="-1"></video>
   </div>
   <div class="cinematic-hero__shade" aria-hidden="true"></div>
   <div class="cinematic-hero__content">
     <p class="cinematic-hero__label">AIGAS / حوكمة وأمان الذكاء الاصطناعي</p>
     <h1 id="hero-title">ذكاء اصطناعي<br />تثق به<span class="cinematic-hero__ellipsis">...</span><br /><span class="cinematic-hero__accent">وتحاسبه</span></h1>
-    <div class="cinematic-hero__actions">
-      <a class="cinematic-hero__primary" href="/products/">استكشف المنتجات <span aria-hidden="true">←</span></a>
-      <a class="cinematic-hero__secondary" href="/demo/governance/">جرّب مختبر الحوكمة <span aria-hidden="true">↖</span></a>
-    </div>
   </div>
-  <div class="cinematic-hero__themes" dir="ltr" aria-hidden="true"><span>BRIGHT AI</span><span>GOVERNANCE</span><span>SECURITY</span><span>SAFETY</span></div>
-  <button class="cinematic-hero__motion" type="button" data-hero-motion hidden>إيقاف الحركة</button>
 </section>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const button = document.querySelector<HTMLButtonElement>('[data-hero-motion]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (video && button) {
-    const showPaused = () => { button.textContent = 'تشغيل الحركة'; };
-    const start = async () => {
-      if (!video.src && video.dataset.src) video.src = video.dataset.src;
-      try {
-        await video.play();
-        button.textContent = 'إيقاف الحركة';
-        button.hidden = false;
-      } catch {
-        showPaused();
-        button.hidden = false;
-      }
+
+  if (video) {
+    // With no playback controls, keep decorative autoplay under five seconds.
+    let playbackTimer: number | undefined;
+    const pause = () => {
+      window.clearTimeout(playbackTimer);
+      video.pause();
     };
-    video.addEventListener('error', () => { video.hidden = true; button.hidden = true; });
-    button.addEventListener('click', () => {
-      if (video.paused) void start();
-      else { video.pause(); showPaused(); }
+    video.addEventListener('playing', () => {
+      if (motion.matches) pause();
+      else playbackTimer ??= window.setTimeout(pause, 4500);
     });
+    video.addEventListener('error', () => { video.hidden = true; });
     motion.addEventListener('change', () => {
-      if (motion.matches) { video.pause(); showPaused(); button.hidden = false; }
+      if (motion.matches) pause();
     });
-    if (motion.matches) { showPaused(); button.hidden = false; }
-    else void start();
+    addEventListener('pagehide', pause);
+    if (!motion.matches && video.dataset.src) {
+      video.src = video.dataset.src;
+      void video.play().catch(() => { video.hidden = true; });
+    }
   }
 </script>
 
 <style>
-  .cinematic-hero { position: relative; isolation: isolate; min-height: max(650px, 100svh); overflow: hidden; display: flex; align-items: center; background: #050505; color: #fff; }
+  .cinematic-hero { position: relative; isolation: isolate; min-height: max(650px, 100svh); overflow: clip; display: flex; align-items: center; background: #050505; color: #fff; }
   .cinematic-hero__background, .cinematic-hero__shade { position: absolute; inset: 0; pointer-events: none; }
-  .cinematic-hero__background { z-index: -2; background: #050505 url('/media/brightai-hero-poster.jpg') center / cover no-repeat; }
-  .cinematic-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .cinematic-hero__background { z-index: -2; overflow: clip; background: #050505 url('/media/brightai-hero-poster.jpg') center / cover no-repeat; }
+  .cinematic-hero__video { position: absolute; inset: 0; display: block; width: 100%; max-width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .cinematic-hero__shade { z-index: -1; background: linear-gradient(0deg,#050505,transparent 24%),linear-gradient(270deg,#050505e8,transparent 85%); }
   .cinematic-hero__content { width: min(650px, 86%); margin-inline: 7% auto; padding-block: 150px 160px; text-align: start; }
   .cinematic-hero__label { color: #d8d5dc; font-size: 14px; font-weight: 600; }
   .cinematic-hero h1 { font-size: clamp(48px,5.2vw,80px); line-height: 1.24; font-weight: 400; letter-spacing: 0; margin: 18px 0 32px; }
   .cinematic-hero__ellipsis { color: #aaa; }
   .cinematic-hero__accent { color: #d7ef8a; }
-  .cinematic-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-  .cinematic-hero__primary, .cinematic-hero__secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; font-size: 14px; font-weight: 600; }
-  .cinematic-hero__primary { padding: 10px 28px; border-radius: 99px; color: #050505; background: #fff; }
-  .cinematic-hero__primary:hover { background: #d7ef8a; color: #050505; }
-  .cinematic-hero__secondary { color: #fff; border-bottom: 1px solid #ffffff80; }
-  .cinematic-hero__secondary:hover { color: #d7ef8a; }
-  .cinematic-hero__themes { position: absolute; inset-inline: 20%; bottom: 5%; display: flex; justify-content: space-between; gap: 20px; color: #aaa; font: 12px/1.4 sans-serif; letter-spacing: 1px; }
-  .cinematic-hero__motion { position: absolute; bottom: 10px; inset-inline-end: 20px; min-height: 44px; padding: 8px 12px; border: 0; color: #eee; background: #050505b3; cursor: pointer; font: inherit; font-size: 12px; }
-  .cinematic-hero :is(a,button):focus-visible { outline: 3px solid #d7ef8a; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .cinematic-hero__video { display: none; } }
   @media(max-width:767px) {
     .cinematic-hero__content { width: 86%; margin-inline: 7%; padding-block: 170px 180px; }
     .cinematic-hero h1 { font-size: clamp(43px,9.8vw,64px); line-height: 1.3; margin-bottom: 28px; }
     .cinematic-hero__label { font-size: 12px; }
-    .cinematic-hero__themes { inset-inline: 7%; bottom: 9%; flex-wrap: wrap; font-size: 9px; }
     .cinematic-hero__shade { background: linear-gradient(0deg,#050505,transparent 24%),linear-gradient(270deg,#050505e8,#05050520); }
   }
 </style>

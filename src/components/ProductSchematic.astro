@@ -41,22 +41,22 @@ const { kind } = Astro.props;
   {kind !== 'risk-engine' && kind !== 'ledger' && kind !== 'secure-chat' && <span class="schematic-core"><ProductIcon kind={kind} size={40}/></span>}
 </div>
 <style>
-  .product-schematic { position: relative; inline-size: 100%; aspect-ratio: 18 / 11; color: var(--product-accent, #c7adff); }
+  .product-schematic { position: relative; inline-size: 100%; aspect-ratio: 18 / 11; color: var(--product-accent, #9ec928); }
   .schematic-drawing { inline-size: 100%; block-size: 100%; overflow: visible; }
   .schematic-grid { stroke: currentColor; opacity: .055; stroke-width: .6; }
   .schematic-line { stroke: currentColor; opacity: .3; stroke-width: 1; }
   .schematic-accent { stroke: currentColor; stroke-width: 1.5; }
   .schematic-point, .schematic-packets { fill: currentColor; }
-  .schematic-node { fill: var(--color-deep-void, #08070a); stroke: currentColor; stroke-opacity: .5; }
+  .schematic-node { fill: var(--color-deep-void, #070805); stroke: currentColor; stroke-opacity: .5; }
   .schematic-core { position: absolute; inset: 0; display: grid; place-items: center; }
   .schematic-core :global(.product-icon) { color: inherit; inline-size: 52px; block-size: 52px; }
   .matrix-tile { fill: currentColor; fill-opacity: .04; stroke: currentColor; stroke-opacity: .2; }
   .matrix-accent { fill-opacity: .18; stroke-opacity: .6; }
-  .schematic-sheet { fill: #100d16; stroke: currentColor; stroke-width: 1; }
+  .schematic-sheet { fill: #0e0f09; stroke: currentColor; stroke-width: 1; }
   .sheet-back { opacity: .4; }
   .sheet-front { opacity: .85; }
-  .chat-outline { stroke: currentColor; stroke-opacity: .4; fill: #0e0c12; }
-  .chat-reply { stroke: currentColor; stroke-opacity: .6; fill: #17111f; }
+  .chat-outline { stroke: currentColor; stroke-opacity: .4; fill: #0c0d09; }
+  .chat-reply { stroke: currentColor; stroke-opacity: .6; fill: #12150b; }
   @media (prefers-reduced-motion: no-preference) {
     .sheet-front, .sheet-back, .chat-reply, .matrix-tile, .schematic-core { transition: transform var(--motion-state) var(--ease-out); transform-box: fill-box; transform-origin: center; }
     :global(.product-card:focus-within) .sheet-front { transform: translate(-4px, 4px); }

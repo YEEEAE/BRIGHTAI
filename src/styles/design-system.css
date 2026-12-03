@@ -37,12 +37,12 @@
   --lab-panel: #191923;
   --lab-panel-raised: #1d1d2a;
   --lab-line: #30303e;
-  --lab-accent: #b49afc;
-  --lab-accent-strong: #c4b5fd;
+  --lab-accent: #90b724;
+  --lab-accent-strong: #a2ce29;
   --lab-text: #ececf6;
   --lab-muted: var(--color-text-subtle);
-  --lab-nav-active: #27213b;
-  --lab-nav-active-border: #49366b;
+  --lab-nav-active: #222716;
+  --lab-nav-active-border: #3b4422;
   --lab-sidebar-width: 236px;
   --lab-topbar-height: 66px;
   --lab-metric-min-height: 110px;

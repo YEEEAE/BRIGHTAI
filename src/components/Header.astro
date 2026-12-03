@@ -54,8 +54,8 @@ const links = [
      available on desktop until viewport initialization opens the navigation. */
   .primary-navigation:not([open]) summary { display: flex; align-items: center; min-block-size: 44px; }
   .primary-navigation :is(summary, a):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 3px; }
-  .lab-link { display: inline-flex; align-items: center; gap: 10px; min-block-size: 46px; padding: 0 15px; border: 1px solid #79699d; border-radius: 4px; background: linear-gradient(110deg, #21182d, #15121c); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: border-color 180ms ease, background 180ms ease; }
-  .lab-link:hover { border-color: #d1b7ff; background: #30213f; color: #fff; }
+  .lab-link { display: inline-flex; align-items: center; gap: 10px; min-block-size: 46px; padding: 0 15px; border: 1px solid #6b764d; border-radius: 4px; background: linear-gradient(110deg, #1a1e10, #12140d); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: border-color 180ms ease, background 180ms ease; }
+  .lab-link:hover { border-color: #a6d32a; background: #242a16; color: #fff; }
   .lab-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
   .lab-link__pulse { inline-size: 8px; block-size: 8px; flex: none; border-radius: 50%; background: #c5ff8b; box-shadow: 0 0 0 4px #c5ff8b20, 0 0 12px #c5ff8b80; }
   .lab-link__arrow { color: #c5ff8b; font-size: 18px; transition: transform 180ms ease; }
@@ -64,7 +64,7 @@ const links = [
   @media (max-width: 900px) {
     .topbar { flex-wrap: wrap; padding-block: 12px; gap: 12px; }
     .primary-navigation { order: 3; flex: 1 0 100%; inline-size: 100%; }
-    .primary-navigation summary { display: flex; align-items: center; min-block-size: 44px; inline-size: fit-content; padding-inline: 14px; border: 1px solid #40354c; border-radius: 4px; color: #fff; cursor: pointer; }
+    .primary-navigation summary { display: flex; align-items: center; min-block-size: 44px; inline-size: fit-content; padding-inline: 14px; border: 1px solid #373c2a; border-radius: 4px; color: #fff; cursor: pointer; }
     .primary-navigation nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 4px 12px; padding-block-start: 8px; }
     .primary-navigation:not([open]) nav { display: none; }
     .primary-navigation nav a { padding-inline: 8px; }

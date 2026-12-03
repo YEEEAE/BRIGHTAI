@@ -1,0 +1,196 @@
+---
+import RiskDemo from "./RiskDemo.astro";
+import TextReveal from "./TextReveal.astro";
+
+const chapters = [
+  { id: 'discover', number: '01', title: 'ابدأ بالسياق', text: 'عرّف حالة الاستخدام وحدد البيانات والأطراف والمسؤول عن القرار.', product: 'Kernel', link: '/kernel/' },
+  { id: 'protect', number: '02', title: 'افحص قبل العبور', text: 'استكشف كيف يمكن للسياسات فحص الطلبات والمخرجات قبل انتقالها.', product: 'Firewall', link: '/products/firewall/' },
+  { id: 'review', number: '03', title: 'اترك مساحة للحكم البشري', text: 'راجع المخاطر وحدد الحالات التي تتطلب قرارًا من شخص مخوّل.', product: 'Risk Engine / Human Gate', link: '/products/human-gate/' },
+  { id: 'evidence', number: '04', title: 'احتفظ بأثر القرار', text: 'اربط القرار بسياقه والأدلة اللازمة لمراجعته لاحقًا.', product: 'Ledger', link: '/products/ledger/' },
+];
+---
+<section class="story" aria-labelledby="story-title" id="journey">
+  <div class="story__intro wrap"><p class="eyebrow">رحلة واحدة / قرارات أوضح</p><h2 id="story-title">من أول طلب،<br /><span>إلى أثر يمكن مراجعته.</span></h2><p>اكتشف تصور AIGAS لرحلة الحوكمة، ثم جرّب السيناريو التفاعلي ببيانات توضيحية.</p><a href="/demo/governance/" class="story__cta">افتح مختبر الحوكمة <span aria-hidden="true">↖</span></a></div>
+  <nav class="story__nav wrap" aria-label="فصول رحلة الحوكمة">
+    {chapters.map(chapter => <a href={`#journey-${chapter.id}`}>{chapter.title}</a>)}
+    <a href="#journey-lab">جرّب التقييم</a>
+  </nav>
+  <div class="story__layout wrap">
+    <div class="story__stage" aria-hidden="true"><div class="story__orbit story__orbit--outer"></div><div class="story__orbit story__orbit--inner"></div><div class="story__signal"></div><div class="story__core"><small>AIGAS</small><strong>الحوكمة<br />في السياق</strong><span>✳</span></div><div class="story__stage-label">مسار توضيحي / <b data-story-number>01</b></div></div>
+    <div class="story__chapters">{chapters.map(chapter => <article class="story__chapter" id={`journey-${chapter.id}`} data-story-chapter data-number={chapter.number}><span class="story__number">{chapter.number} / {chapter.product}</span><TextReveal as="h3" className="story__heading" text={chapter.title} /><p>{chapter.text}</p><a href={chapter.link}>اكتشف {chapter.product} <span aria-hidden="true">←</span></a></article>)}</div>
+  </div>
+  <div class="story__explore wrap"><div><p class="eyebrow">استكشف بحسب أولويتك</p><TextReveal as="h2" className="story__heading" text="ما السؤال الذي تبدأ منه؟" /><p>اختر السؤال لترى المسار المقترح لك.</p></div><div class="story__questions"><details><summary>كيف أحمي البيانات في الطلب؟</summary><p>ابدأ بفهم المدخلات والضوابط الممكنة، ثم جرّب السيناريو التوضيحي.</p><a href="/products/firewall/">تعرّف على Firewall ←</a></details><details><summary>متى أحتاج مراجعة بشرية؟</summary><p>ابدأ بتحديد أثر القرار والمسؤول عن مراجعته.</p><a href="/products/human-gate/">تعرّف على Human Gate ←</a></details><details><summary>كيف أوثّق القرار وأراجعه؟</summary><p>استكشف العلاقة بين القرار وسياقه والأدلة المرتبطة به.</p><a href="/products/ledger/">تعرّف على Ledger ←</a></details></div></div>
+  <div class="story__lab wrap" id="journey-lab">
+    <details>
+      <summary>جرّب تقييم المخاطر داخل الصفحة</summary>
+      <RiskDemo />
+      <form class="story__challenge" data-story-challenge hidden>
+        <fieldset>
+          <legend>تحدٍ قصير: مساعد داخلي يقترح ردًا سيصل إلى عميل. من يراجع القرار؟</legend>
+          <label><input type="radio" name="reviewer" value="model" required /> المساعد نفسه</label>
+          <label><input type="radio" name="reviewer" value="person" /> مراجع بشري مخوّل</label>
+        </fieldset>
+        <button class="button" type="submit">تحقق من الاختيار</button>
+        <p role="status"></p>
+      </form>
+    </details>
+  </div>
+  <p class="story__note wrap">الرحلة توضيحية ولا تمثل بيانات تشغيل حية أو تأكيدًا لإتاحة الخدمات.</p>
+</section>
+<script>
+  const story = document.querySelector<HTMLElement>('.story');
+  const stage = story?.querySelector<HTMLElement>('.story__stage');
+  const number = story?.querySelector<HTMLElement>('[data-story-number]');
+  const chapters = [...(story?.querySelectorAll<HTMLElement>('[data-story-chapter]') ?? [])];
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const links = [...(story?.querySelectorAll<HTMLAnchorElement>('.story__nav a') ?? [])];
+  const challenge = story?.querySelector<HTMLFormElement>('[data-story-challenge]');
+  if (challenge) challenge.hidden = false;
+  challenge?.addEventListener('submit', event => {
+    event.preventDefault();
+    const reviewer = new FormData(challenge).get('reviewer');
+    challenge.querySelector('[role="status"]')!.textContent = reviewer === 'person'
+      ? 'أكملت التحدي. يستطيع المراجع المخوّل فحص الرد قبل إرساله وتوثيق قراره.'
+      : 'حاول مرة أخرى. المساعد يقترح الرد، لكن المراجعة تتطلب شخصًا مخوّلًا في هذا المثال.';
+  });
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const controller = new AbortController();
+  const { signal } = controller;
+  let frame = 0;
+  let current: HTMLElement | undefined;
+
+  stage?.addEventListener('pointermove', (event) => {
+    if (!finePointer.matches || preference.matches) return;
+    const bounds = stage.getBoundingClientRect();
+    stage.style.setProperty('--cursor-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
+    stage.style.setProperty('--cursor-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`);
+  }, { signal });
+  stage?.addEventListener('pointerleave', () => {
+    stage.style.removeProperty('--cursor-x');
+    stage.style.removeProperty('--cursor-y');
+  }, { signal });
+  function update() {
+    frame = 0;
+    if (!stage || !chapters.length) return;
+    const layout = stage.parentElement!.getBoundingClientRect();
+    const readingLine = innerHeight * .45;
+    const active = chapters.findLast(chapter => chapter.getBoundingClientRect().top <= readingLine) ?? chapters[0];
+    if (active !== current) {
+      current = active;
+      if (number) number.textContent = active.dataset.number ?? '01';
+      stage.dataset.chapter = active.dataset.number;
+      chapters.forEach(chapter => chapter.classList.toggle('is-current', chapter === active));
+      links.forEach(link => {
+        if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    const progress = Math.max(0, Math.min(1, (readingLine - layout.top) / Math.max(1, layout.height - readingLine)));
+    stage.style.setProperty('--progress', preference.matches ? '0' : String(progress));
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  addEventListener('scroll', schedule, { passive: true, signal });
+  addEventListener('resize', schedule, { signal });
+  preference.addEventListener('change', schedule, { signal });
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('story-entered');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .25 });
+    chapters.forEach(chapter => observer.observe(chapter));
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
+  schedule();
+  addEventListener('pagehide', (event) => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!event.persisted) controller.abort();
+  });
+</script>
+<style>
+.story{background:#0b0d09;border-block:1px solid #30372a;overflow:clip}.story__intro{padding-block:clamp(90px,12vw,180px) 70px}.story :is(h2,:global(h2.story__heading)){font-size:clamp(38px,5.2vw,76px);line-height:1.3}.story h2 span,.story__number,.story__cta{color:#d7ef8a}.story__intro>p:not(.eyebrow),.story__explore p{max-width:42rem;color:#c6cbc0;line-height:1.9;margin-block:24px}.story__cta,.story__chapter a,.story__questions a{display:inline-flex;gap:1rem;border-bottom:1px solid currentColor;padding-block:8px}.story__layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}.story__stage{position:sticky;top:15vh;height:70vh;min-height:420px;display:grid;place-items:center;overflow:hidden;border:1px solid #3b4532;background:radial-gradient(circle,#202a17,#0d100b 65%)}.story__orbit{position:absolute;border:1px solid #d7ef8a55;border-radius:50%;aspect-ratio:1;transform:rotate(calc(var(--progress,0) * 160deg))}.story__orbit--outer{width:78%}.story__orbit--outer:after{content:'';position:absolute;top:14%;left:14%;width:12px;aspect-ratio:1;background:#d7ef8a;box-shadow:0 0 25px #d7ef8a;border-radius:50%}.story__orbit--inner{width:58%;border-style:dashed;transform:rotate(calc(var(--progress,0) * -230deg))}.story__core{width:38%;aspect-ratio:1;display:grid;place-content:center;text-align:center;gap:12px;border:1px solid #d7ef8a80;background:#11170d;transform:translateY(calc(var(--progress,0) * -16px))}.story__core small,.story__stage-label,.story__number{font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em}.story__core strong{font-size:clamp(16px,1.7vw,24px);line-height:1.5}.story__core span{color:#d7ef8a}.story__stage-label{position:absolute;bottom:24px;inset-inline:24px;color:#c6cbc0}.story__chapters{padding-bottom:15vh}.story__chapter{min-height:60vh;display:flex;flex-direction:column;align-items:start;justify-content:center;border-top:1px solid #343a2f;transition:border-color .3s}.story__chapter.is-current{border-color:#d7ef8a}.story__chapter :global(h3.story__heading){font-size:clamp(30px,3vw,45px);margin-block:18px}.story__chapter p{max-width:34rem;color:#c6cbc0;line-height:1.9}.story__chapter a{margin-top:24px;color:#d7ef8a}.story__explore{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:100px}.story__questions details{border-top:1px solid #394133;padding:22px 0}.story__questions summary{cursor:pointer;font-size:19px;font-weight:600}.story__questions a{color:#d7ef8a}.story__note{padding-bottom:64px;color:#bdbdbd;font-size:14px}.story a:focus-visible,.story summary:focus-visible{outline:3px solid #d7ef8a;outline-offset:5px}@media(max-width:767px){.story__layout,.story__explore{grid-template-columns:1fr}.story__stage{position:relative;top:auto;height:360px;min-height:0}.story__chapter{min-height:0;padding-block:55px}.story__chapters{padding-bottom:0}.story__explore{padding-block:60px}.story__core{width:44%}}@media(prefers-reduced-motion:reduce){.story__orbit,.story__core{transform:none}.story__chapter{transition:none}}
+
+  .story__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    border-block: 1px solid var(--border-strong);
+    margin-block-end: 36px;
+  }
+  .story__nav a {
+    display: inline-grid;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-copy);
+  }
+  .story__nav a[aria-current] {
+    color: var(--icon-accent);
+    text-decoration: underline;
+    text-underline-offset: .5em;
+  }
+  .story__chapter, .story__lab { scroll-margin-block-start: 24px; }
+  .story__lab { padding-block-end: 48px; }
+  .story__lab > details {
+    border-block: 1px solid var(--border-strong);
+    background: var(--surface-raised);
+  }
+  .story__lab > details > summary {
+    min-height: 48px;
+    padding: 14px 20px;
+    cursor: pointer;
+    color: var(--icon-accent);
+  }
+  .story__challenge {
+    padding: clamp(16px, 3vw, 32px);
+    border-block-start: 1px solid var(--border-strong);
+  }
+  .story__challenge fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+  .story__challenge legend { font-weight: 600; margin-block-end: 8px; }
+  .story__challenge label { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+  .story__challenge input { accent-color: var(--icon-accent); }
+  .story__stage {
+    background: radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 50%), #26331b, #0d100b 62%);
+  }
+  .story__signal {
+    position: absolute;
+    inset: 10%;
+    border: 1px solid #d7ef8a29;
+    transform: translateY(calc(var(--progress, 0) * 22px)) scale(.93);
+    pointer-events: none;
+  }
+  .story__stage[data-chapter="02"] .story__signal { border-style: dashed; }
+  .story__stage[data-chapter="03"] .story__signal { border-width: 4px; }
+  .story__stage[data-chapter="04"] .story__signal { border-color: var(--icon-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .story__signal { transition: border-color var(--motion-state), border-width var(--motion-state); }
+    .story__stage[data-chapter] .story__signal::after {
+      animation: story-sprite .9s steps(4, jump-none) 3 both;
+    }
+    .story__chapter.story-entered > :not(:global(.story__heading)) { animation: story-rise 440ms var(--ease-out) both; }
+    .story__chapter.story-entered > :nth-child(2) { animation-delay: 45ms; }
+    .story__chapter.story-entered > :nth-child(3) { animation-delay: 90ms; }
+    .story__chapter.story-entered > :nth-child(4) { animation-delay: 135ms; }
+    .story__chapter:focus-within > * { animation: none; }
+  }
+  @keyframes story-rise {
+    from { opacity: .8; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .story__signal::after {
+    content: '';
+    position: absolute;
+    inset-block-start: -12px;
+    inset-inline-start: calc(20% + var(--progress, 0) * 60%);
+    width: 24px;
+    height: 24px;
+    background: url('/media/governance-signal.png') 0 0 / 96px 24px no-repeat;
+    image-rendering: pixelated;
+  }
+  @keyframes story-sprite {
+    from { background-position-x: 0; }
+    to { background-position-x: -72px; }
+  }
+</style>

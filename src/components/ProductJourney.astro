@@ -20,11 +20,11 @@ const product = productForSlug(slug);
   .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
   .actions a { display:inline-flex; align-items:center; justify-content:center; gap:20px; min-block-size:48px; overflow-wrap:anywhere; font-size:14px; text-decoration:none; }
   .journey-entry { padding:6px 18px; border-radius:var(--radius-control); background:var(--color-action); color:var(--color-action-contrast); font-weight:600; }
-  .journey-arrow { display:grid; place-items:center; inline-size:34px; block-size:34px; flex-shrink:0; border-radius:50%; background:#120b1910; font-size:19px; }
+  .journey-arrow { display:grid; place-items:center; inline-size:34px; block-size:34px; flex-shrink:0; border-radius:50%; background:#0d0f0710; font-size:19px; }
   .journey-entry:is(:hover,:focus-visible) { background:var(--color-action-hover-strong); color:var(--color-action-contrast) !important; }
-  .journey-contact { color:var(--ui-ink,#f4f1f8); }
-  .journey-contact>span { color:var(--ui-violet,#c7adff); }
-  .product-journey:not(.compact)>p:last-child { margin-block:24px 0; font-size:14px; color:var(--ui-muted,#b9b3c4); }
+  .journey-contact { color:var(--ui-ink,#f1f4e8); }
+  .journey-contact>span { color:var(--ui-violet,#9ec928); }
+  .product-journey:not(.compact)>p:last-child { margin-block:24px 0; font-size:14px; color:var(--ui-muted,#b3b8a4); }
   a:focus-visible { outline:3px solid var(--ui-focus,#f5b544); outline-offset:4px; }
   @media (prefers-reduced-motion:no-preference) {
     .actions a, .journey-arrow { transition:transform var(--motion-hover) var(--ease-out); }

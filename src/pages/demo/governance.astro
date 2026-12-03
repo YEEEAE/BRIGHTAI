@@ -399,7 +399,7 @@ const icons = {
 <style>
   /* Lab shell geometry read from the pinned reference CSS bundle:
      sidebar 236px/#13131d, topbar 66px/#15151f, panel #191923/#30303e,
-     metric gradient #1d1d2a→#181821, accent #b49afc. Text colours use the
+     metric gradient #1d1d2a→#181821, accent #90b724. Text colours use the
      project tokens (contrast measured >= 4.5:1) instead of reference hexes. */
   .governance-page {
     margin: 0;
@@ -429,7 +429,7 @@ const icons = {
     border-inline-end: 1px solid var(--lab-line);
   }
   .ag-brand { display: flex; align-items: center; gap: 11px; padding: 3px 6px 28px; color: var(--lab-text); text-decoration: none; direction: ltr; text-align: left; }
-  .ag-logo { display: grid; place-items: center; inline-size: 42px; block-size: 42px; flex: 0 0 auto; color: var(--lab-accent); background: #252038; border: 1px solid #473864; border-radius: 12px; }
+  .ag-logo { display: grid; place-items: center; inline-size: 42px; block-size: 42px; flex: 0 0 auto; color: var(--lab-accent); background: #212515; border: 1px solid #3b4326; border-radius: 12px; }
   .ag-logo svg { inline-size: 30px; }
   .ag-brand-copy { min-inline-size: 0; direction: ltr; text-align: start; }
   .ag-brand-copy strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: 2px; line-height: 1.1; }
@@ -463,15 +463,15 @@ const icons = {
   .ag-nav-mark { margin-inline-start: auto; inline-size: 6px; block-size: 6px; flex: 0 0 auto; border-radius: 50%; background: transparent; }
   .governance-drawer nav a:hover, .governance-drawer nav .ag-nav-action:hover { background: #21212c; color: var(--lab-text); }
   .governance-drawer nav a:hover .ag-nav-icon, .governance-drawer nav .ag-nav-action:hover .ag-nav-icon { color: var(--lab-accent); }
-  .governance-drawer nav a[aria-current="location"] { background: #27213b; border-color: #49366b; color: #e3d9ff; }
-  .governance-drawer nav a[aria-current="location"] .ag-nav-icon { color: #bca3ff; }
-  .governance-drawer nav a[aria-current="location"] .ag-nav-mark { background: #b99cff; }
+  .governance-drawer nav a[aria-current="location"] { background: #222716; border-color: #3b4422; color: #d0e88c; }
+  .governance-drawer nav a[aria-current="location"] .ag-nav-icon { color: #96bf26; }
+  .governance-drawer nav a[aria-current="location"] .ag-nav-mark { background: #92ba25; }
   .ag-sidebottom { margin-block-start: auto; padding-block-start: 22px; }
   .ag-sandbox { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 6px; padding: 11px 10px; border: 1px solid var(--lab-line); border-radius: 8px; color: #cccbd9; font-size: 11px; }
   .ag-sandbox small { grid-column: 2; display: block; color: var(--lab-muted); font-size: 10px; }
   .ag-live { display: inline-block; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #59d8c1; box-shadow: 0 0 10px rgb(89 216 193 / .29); }
   .ag-request { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-block-size: 2.75rem; margin-block-start: 10px; padding-inline: 10px; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); text-decoration: none; }
-  .ag-request:hover { border-color: #49366b; color: #e3d9ff; }
+  .ag-request:hover { border-color: #3b4422; color: #d0e88c; }
   .ag-contact { display: flex; align-items: center; justify-content: center; min-block-size: 2.75rem; color: var(--lab-muted); font-size: 11px; text-decoration: none; }
   .ag-contact:hover { color: var(--lab-accent); }
   .ag-version { display: block; margin-block-start: 12px; color: var(--lab-muted); font-size: 10px; text-align: center; }
@@ -486,12 +486,12 @@ const icons = {
   .ag-icon, .ag-avatar { display: grid; place-items: center; inline-size: 34px; block-size: 34px; padding: 0; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); }
   .ag-icon { cursor: pointer; }
   .ag-icon:hover { border-color: var(--lab-accent); color: var(--lab-accent-strong); }
-  .ag-avatar { background: #31264a; border-color: #493968; color: #cdb9ff; font-size: 13px; }
+  .ag-avatar { background: #292f18; border-color: #3c4526; color: #a6d32a; font-size: 13px; }
   .ag-content { box-sizing: border-box; inline-size: min(100%, 100rem); margin-inline: auto; padding: 27px 28px 0; }
   .ag-hero { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-block-end: 23px; }
   .ag-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--lab-accent-strong); font-size: 10px; font-weight: 700; letter-spacing: 1.7px; }
   .ag-eyebrow-dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; }
-  .ag-versionpill { padding: 1px 5px; border: 1px solid #493966; border-radius: 4px; font-size: 9px; letter-spacing: .7px; }
+  .ag-versionpill { padding: 1px 5px; border: 1px solid #3c4426; border-radius: 4px; font-size: 9px; letter-spacing: .7px; }
   /* Arabic headings keep letter-spacing 0; the reference's -0.6px tracking was
      not copied because it breaks Arabic glyph joining. */
   .ag-hero h1 { margin: 7px 0 3px; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; letter-spacing: 0; line-height: 1.45; }
@@ -501,15 +501,15 @@ const icons = {
   .ag-metric small { display: block; color: var(--lab-muted); font-size: 11px; }
   .ag-metric strong { display: block; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; line-height: 1.4; text-align: right; }
   .ag-metric > span:last-child { font-size: 10px; color: var(--lab-muted); }
-  .ag-metric-icon { position: absolute; inset-inline-end: 13px; inset-block-start: 14px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 1px solid #3f3356; border-radius: 8px; background: #2b243b; color: var(--lab-accent); }
+  .ag-metric-icon { position: absolute; inset-inline-end: 13px; inset-block-start: 14px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 1px solid #353c23; border-radius: 8px; background: #252a19; color: var(--lab-accent); }
   .governance-content { display: grid; gap: 15px; min-inline-size: 0; }
   .ag-view { min-inline-size: 0; }
   .ag-workspace { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 15px; align-items: start; }
   .ag-bottom-grid { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 15px; margin-block-start: 15px; }
   .ag-panel { min-inline-size: 0; padding: 17px; border: 1px solid var(--lab-line); border-radius: 12px; background: var(--lab-panel); overflow-wrap: anywhere; }
   .ag-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; margin-block-end: 17px; }
-  .ag-panel h2 { margin: 0; color: #f1eff9; font-size: 15px; font-weight: 750; line-height: 1.45; }
-  .ag-panel h3 { margin-block: 16px 8px; color: #ddd9ee; font-size: var(--type-label); }
+  .ag-panel h2 { margin: 0; color: #edf3de; font-size: 15px; font-weight: 750; line-height: 1.45; }
+  .ag-panel h3 { margin-block: 16px 8px; color: #d6e0ba; font-size: var(--type-label); }
   .ag-panel-head p { margin: 3px 0 0; color: var(--lab-muted); font-size: 11px; }
   .ag-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid #3a3a4b; border-radius: 5px; background: #232331; color: #b9b9ce; font-size: 10px; white-space: nowrap; }
   .ag-chip .ag-live { inline-size: 6px; block-size: 6px; box-shadow: none; }
@@ -518,15 +518,15 @@ const icons = {
   .ag-summary { margin-block: 0 12px; color: var(--lab-muted); }
   .ag-quicklinks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-block-end: 12px; }
   .ag-quicklinks a { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid #343446; border-radius: 8px; background: #20202c; color: #d6d6e4; text-decoration: none; }
-  .ag-quicklinks a:hover { border-color: #8062c4; color: #e2d5ff; }
+  .ag-quicklinks a:hover { border-color: #677b2e; color: #cbe681; }
   .ag-quicklinks small { color: var(--lab-muted); font-size: 10px; }
   .ag-quicklinks span { font-size: 12px; }
   .ag-caption { margin-block: 9px 0; color: var(--lab-muted); font-size: 10px; }
   .ag-pipeline { position: relative; display: flex; flex-direction: column; gap: 12px; }
   .ag-pipeline::before { content: ""; position: absolute; inset-inline-start: 20px; inset-block: 23px; border-inline-start: 1px dashed #444459; }
   .ag-step { position: relative; display: flex; align-items: center; gap: 12px; min-block-size: 60px; padding: 10px; border: 1px solid #333344; border-radius: 9px; background: #20202b; }
-  .ag-step-icon { display: grid; place-items: center; flex: 0 0 auto; inline-size: 36px; block-size: 36px; border: 1px solid #414157; border-radius: 8px; background: #292938; color: #a7a1c5; z-index: 1; }
-  .ag-step b { display: block; color: #e6e2f1; font-size: 13px; font-weight: 700; direction: ltr; text-align: right; }
+  .ag-step-icon { display: grid; place-items: center; flex: 0 0 auto; inline-size: 36px; block-size: 36px; border: 1px solid #414157; border-radius: 8px; background: #292938; color: #9dab77; z-index: 1; }
+  .ag-step b { display: block; color: #e0e7ce; font-size: 13px; font-weight: 700; direction: ltr; text-align: right; }
   .ag-step small { display: block; margin-block-start: 2px; color: var(--lab-muted); font-size: 10px; }
   .ag-step-status { margin-inline-start: auto; color: var(--lab-muted); font-size: 12px; white-space: nowrap; }
   .ag-step.done .ag-step-icon { border-color: #30685d; background: #193a35; color: #5eead4; }
@@ -537,15 +537,15 @@ const icons = {
   .ag-event-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
   .ag-event-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-block-end: 1px solid #2d2d3b; }
   .ag-event-list li:last-child { border-block-end: 0; }
-  .ag-eventdot { inline-size: 7px; block-size: 7px; flex: 0 0 7px; border-radius: 50%; background: #a78bfa; }
+  .ag-eventdot { inline-size: 7px; block-size: 7px; flex: 0 0 7px; border-radius: 50%; background: #85a921; }
   .ag-event-list b { font-size: 12px; font-weight: 600; }
   .ag-event-list small { display: block; color: var(--lab-muted); font-size: 10px; overflow-wrap: anywhere; }
   .ag-event-list .ag-chip { margin-inline-start: auto; }
   .ag-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 33px 15px; color: var(--lab-muted); text-align: center; }
-  .ag-empty b { color: #d4d1e4; font-size: 13px; }
+  .ag-empty b { color: #cfd7ba; font-size: 13px; }
   .ag-empty p { margin: 0; font-size: 11px; }
   .ag-empty.compact { min-block-size: 130px; padding: 10px; }
-  .ag-empty svg { inline-size: 28px; block-size: 28px; color: #9382c2; }
+  .ag-empty svg { inline-size: 28px; block-size: 28px; color: #7f9448; }
   #overview-events-empty[hidden], #governance-evidence-empty[hidden] { display: none !important; }
   .ag-form { display: grid; gap: 12px; max-inline-size: 48rem; margin-block-start: 16px; }
   .ag-form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: end; }
@@ -577,8 +577,8 @@ const icons = {
   .ag-secondary, .ag-danger, .ag-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 2.75rem; padding: 10px 13px; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: #d7d7e6; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .ag-secondary:hover:not(:disabled) { border-color: var(--lab-accent); background: #292938; }
   .ag-secondary:disabled { color: var(--state-disabled-text); cursor: not-allowed; opacity: .55; }
-  .ag-primary { border-color: #c3afff; background: var(--lab-accent); color: #171020; box-shadow: 0 3px 14px rgb(167 139 250 / .09); }
-  .ag-primary:hover { background: #c6b4ff; }
+  .ag-primary { border-color: #9eca28; background: var(--lab-accent); color: #12140a; box-shadow: 0 3px 14px rgb(167 139 250 / .09); }
+  .ag-primary:hover { background: #a2ce29; }
   .ag-danger { border-color: color-mix(in srgb, var(--state-error) 45%, var(--lab-line)); color: var(--state-error-text); }
   .ag-textbtn { padding: 0; border: 0; background: transparent; color: var(--lab-accent); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer; }
   .ag-live-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-inline-start: 20px; }
@@ -590,9 +590,9 @@ const icons = {
      Keep these rules global for the dynamically built blocks only. */
   :global(.ag-live-result) { display: grid; gap: 12px; margin-block-start: 12px; overflow-wrap: anywhere; }
   :global(.ag-live-result[hidden]) { display: none !important; }
-  :global(.ag-live-summary) { margin: 0; padding: 10px 12px; border: 1px solid #3f3356; border-radius: 8px; background: #231f31; color: #e3d9ff; font-size: 12px; }
+  :global(.ag-live-summary) { margin: 0; padding: 10px 12px; border: 1px solid #353c23; border-radius: 8px; background: #202316; color: #d0e88c; font-size: 12px; }
   :global(.ag-live-block) { padding: 12px; border: 1px solid var(--lab-line); border-radius: 8px; background: #1b1b26; }
-  :global(.ag-live-block h3) { margin: 0 0 9px; color: #ddd9ee; font-size: 12px; font-weight: 700; }
+  :global(.ag-live-block h3) { margin: 0 0 9px; color: #d6e0ba; font-size: 12px; font-weight: 700; }
   :global(.ag-live-block dl) { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: 5px 12px; margin: 0; }
   :global(.ag-live-block dt) { color: #bcbcd0; font-size: 11px; }
   :global(.ag-live-block dd) { margin: 0; color: #e1e1ef; font-size: 11px; overflow-wrap: anywhere; }
@@ -610,7 +610,7 @@ const icons = {
   .ag-status { color: #d6d6e4; }
   .ag-start { display: block; }
   .ag-app :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-  .ag-enterprise-dialog { box-sizing: border-box; inline-size: min(42rem, calc(100vw - 2rem)); max-block-size: min(88vh, 52rem); padding: clamp(18px, 4vw, 30px); border: 1px solid #4a3e65; border-radius: 15px; background: #1c1c29; color: var(--lab-text); font: inherit; }
+  .ag-enterprise-dialog { box-sizing: border-box; inline-size: min(42rem, calc(100vw - 2rem)); max-block-size: min(88vh, 52rem); padding: clamp(18px, 4vw, 30px); border: 1px solid #40472c; border-radius: 15px; background: #1c1c29; color: var(--lab-text); font: inherit; }
   .ag-enterprise-dialog::backdrop { background: rgb(8 12 20 / .72); }
   .ag-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
   .ag-dialog-head h2 { margin: 6px 0; font-size: 23px; }

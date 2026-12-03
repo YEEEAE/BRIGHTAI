@@ -17,7 +17,7 @@
 .kc {
   --kc-line:var(--border-subtle);
   --kc-muted:var(--color-text-muted);
-  --kc-subtle:#b9b3c4;
+  --kc-subtle:#b3b8a4;
   display:grid;
   grid-template-columns:242px minmax(0,1fr);
   gap:32px;

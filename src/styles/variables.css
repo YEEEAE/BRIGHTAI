@@ -5,20 +5,20 @@
 :root {
   color-scheme: dark;
 
-  /* — Brand primitives (approved palette, do not replace) — */
-  --color-void: #000000;
+  /* Hero-derived brand palette; semantic alert colors remain distinct. */
+  --color-void: #050505;
   --color-bone-white: #ffffff;
   --color-ash-gray: #9a9a9a;
   --color-silver-mist: #bdbdbd;
-  --color-electric-iris: #8052ff;
-  --color-saffron-spark: #ffb829;
-  --color-deep-verdant: #15846e;
+  --color-electric-iris: #d7ef8a;
+  --color-saffron-spark: #d7ef8a;
+  --color-deep-verdant: #52702d;
 
   /* — Semantic: surfaces, text, lines — */
   --surface-canvas: var(--color-void);
-  --surface-raised: #0c0b12;
-  --surface-raised-hover: #17121f;
-  --surface-sunken: #08070b;
+  --surface-raised: #10120d;
+  --surface-raised-hover: #1b1f15;
+  --surface-sunken: #0a0b09;
   --surface-panel: var(--surface-raised);
   --surface-panel-hover: var(--surface-raised-hover);
 
@@ -27,35 +27,33 @@
   --color-text-subtle: var(--color-ash-gray);
   /* Long-form copy sits one step above muted silver so 16–18px Arabic
      paragraphs keep a measured, non-grey reading colour. */
-  --color-text-copy: #c6c1cf;
+  --color-text-copy: #c9cbc3;
   --text-secondary: var(--color-text-muted);
   --color-workspace-text: #f4f1f8;
-  --surface-workspace-panel: #0e0b14;
-  --border-workspace: #302a39;
+  --surface-workspace-panel: #10120d;
+  --border-workspace: #30352a;
 
-  --border-subtle: #292630;
-  --border-strong: #3a3442;
+  --border-subtle: #292d25;
+  --border-strong: #3b4234;
   --line-soft: var(--border-subtle);
 
   /* — Semantic: actions and focus — */
-  --color-action: var(--color-electric-iris);
-  --color-action-hover: #9166ff;
-  /* Hover fills that carry white 14px labels must stay >= 4.5:1.
-     #9166ff reaches only 3.78:1, so interactive hover uses this darker iris. */
-  --color-action-hover-strong: #6f43e6;
+  --color-action: #405a22;
+  --color-action-hover: #4c682a;
+  --color-action-hover-strong: #4c682a;
   --color-action-contrast: var(--color-bone-white);
   --color-focus: var(--color-saffron-spark);
-  --color-selection: #5834ad;
-  --icon-accent: #a88bff;
-  --icon-accent-strong: #b79af5;
+  --color-selection: #405a22;
+  --icon-accent: #d7ef8a;
+  --icon-accent-strong: #e4f5b1;
 
   /* — Semantic: states. Always paired with a written label or a shape,
        never communicated by colour alone. Values are checked against the
        void canvas (>= 4.5:1 for the *-text variants). — */
   --state-success: var(--color-deep-verdant);
   --state-success-text: #4ec9aa;
-  --state-warning: var(--color-saffron-spark);
-  --state-warning-text: var(--color-saffron-spark);
+  --state-warning: #ffb829;
+  --state-warning-text: #ffb829;
   --state-error: #ff6b72;
   --state-error-text: #ff9ba0;
   --state-info: #9bcaff;
@@ -164,7 +162,7 @@
 .interior-page,
 .kernel {
   --interior-surface: var(--surface-workspace-panel);
-  --interior-surface-hover: #17121f;
+  --interior-surface-hover: #1b1f15;
   --interior-border: var(--border-workspace);
   --interior-text: var(--color-workspace-text);
   --interior-copy: var(--color-text-copy);

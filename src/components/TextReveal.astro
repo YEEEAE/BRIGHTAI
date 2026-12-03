@@ -1,0 +1,83 @@
+---
+interface Props {
+  text: string;
+  by?: 'word' | 'char';
+  stagger?: number;
+  delay?: number;
+  duration?: number;
+  as?: 'p' | 'h1' | 'h2' | 'h3' | 'span';
+  once?: boolean;
+  className?: string;
+}
+
+const { text, by = 'word', stagger = 40, delay = 0, duration = 700,
+  as: Tag = 'p', once = true, className } = Astro.props;
+
+// Joined scripts need whole words so glyph shaping survives the animation.
+const letters = by === 'char' && !/[\p{Script=Arabic}\p{Script=Syriac}]/u.test(text)
+  && typeof Intl.Segmenter === 'function';
+const segmenter = letters ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+const whitespace = /^\s+$/u;
+let index = 0;
+const parts = text.split(/(\s+)/u).filter(Boolean).map(word => {
+  if (whitespace.test(word)) return { space: word, pieces: [] };
+  const characters = segmenter ? Array.from(segmenter.segment(word), item => item.segment) : [word];
+  return { pieces: characters.map(value => ({ value, index: index++ })) };
+});
+---
+
+<Tag class:list={['ui-trv', className]} data-text-reveal data-once={String(once)}
+  style={`--ui-trv-stagger:${stagger}ms;--ui-trv-delay:${delay}ms;--ui-trv-duration:${duration}ms`}>
+  <span class="ui-trv__sr">{text}</span>
+  <span aria-hidden="true">{parts.map(({ space, pieces }) => space ?? (
+    <span class:list={[segmenter && 'ui-trv__word']}>{pieces.map(piece => (
+      <span class="ui-trv__piece" style={`--ui-trv-index:${piece.index}`}>{piece.value}</span>
+    ))}</span>
+  ))}</span>
+</Tag>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-shown', isIntersecting);
+        if (isIntersecting && target.getAttribute('data-once') === 'true') {
+          observer.unobserve(target);
+        }
+      }
+    });
+    document.querySelectorAll('[data-text-reveal]').forEach(element => observer.observe(element));
+    addEventListener('pagehide', event => {
+      if (!event.persisted) observer.disconnect();
+    });
+  }
+</script>
+
+<style>
+  .ui-trv__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ui-trv__word, .ui-trv__piece {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-trv[data-shown] .ui-trv__piece {
+      animation: ui-trv-in var(--ui-trv-duration) cubic-bezier(.2,.7,.2,1) backwards;
+      animation-delay: calc(var(--ui-trv-delay) + var(--ui-trv-index) * var(--ui-trv-stagger));
+    }
+  }
+
+  @keyframes ui-trv-in {
+    from { opacity: 0; filter: blur(6px); transform: translateY(.35em); }
+    to { opacity: 1; filter: none; transform: none; }
+  }
+</style>

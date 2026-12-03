@@ -182,7 +182,7 @@ const simulationFor = operation => operation.runtime === 'disabled'
   .dw-breadcrumb a, .dw-back { color: inherit; }
   .dw-back { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-workspace-text); text-decoration: none; }
   .dw-hero { padding-block: clamp(var(--spacing-30), 5vw, 4rem) var(--spacing-18); }
-  .dw-eyebrow { display: flex; align-items: center; gap: var(--spacing-6); margin: 0; color: #b49afc; font-size: var(--type-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-latin-label); }
+  .dw-eyebrow { display: flex; align-items: center; gap: var(--spacing-6); margin: 0; color: #90b724; font-size: var(--type-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-latin-label); }
   .dw-dot { inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: currentColor; }
   .dw-hero h1 { margin: var(--spacing-6) 0; font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 800; line-height: var(--leading-ar-h1); }
   .dw-lead { max-inline-size: 78ch; margin: 0; color: var(--color-text-copy); }
@@ -217,15 +217,15 @@ const simulationFor = operation => operation.runtime === 'disabled'
   .dw-chip { display: inline-flex; align-items: center; min-block-size: 1.625rem; padding-inline: var(--spacing-12); border: 1px solid #20202c; border-radius: var(--radius-field); color: var(--color-text-muted); font-size: var(--type-caption); white-space: nowrap; }
   .dw-op { padding: clamp(var(--spacing-18), 2vw, var(--spacing-24)); border: 1px solid #20202c; border-radius: var(--radius-card); background: #12121b; margin-block-end: var(--spacing-12); scroll-margin-block-start: var(--spacing-12); }
   .dw-op[hidden], .dw-family[hidden] { display: none !important; }
-  .dw-op.dw-target { border-color: #b49afc; box-shadow: 0 0 0 3px rgb(180 154 252 / .22); }
+  .dw-op.dw-target { border-color: #90b724; box-shadow: 0 0 0 3px rgb(180 154 252 / .22); }
   .dw-op-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-12); }
   .dw-method { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 4.25rem; min-block-size: 1.75rem; padding-inline: var(--spacing-6); border: 1px solid currentColor; border-radius: var(--radius-field); font-size: .6875rem; font-weight: var(--font-weight-semibold); letter-spacing: .04em; }
   .dw-method-get { color: #6ee7b7; background: rgb(110 231 183 / .08); }
-  .dw-method-post { color: #b49afc; background: rgb(180 154 252 / .1); }
+  .dw-method-post { color: #90b724; background: rgb(180 154 252 / .1); }
   .dw-method-patch { color: #fbbf24; background: rgb(251 191 36 / .08); }
   .dw-method-delete { color: #fca5a5; background: rgb(252 165 165 / .08); }
   .dw-op-path { flex: 1 1 16rem; min-inline-size: 0; color: #ececf6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8125rem; overflow-wrap: anywhere; text-decoration: none; }
-  .dw-op-path:hover { color: #b49afc; }
+  .dw-op-path:hover { color: #90b724; }
   .dw-op-flags { display: flex; flex-wrap: wrap; gap: var(--spacing-6); }
   .dw-tag { display: inline-flex; align-items: center; min-block-size: 1.5rem; padding-inline: var(--spacing-6); border: 1px solid #20202c; border-radius: var(--radius-field); color: var(--color-text-muted); font-size: .6875rem; white-space: nowrap; }
   .dw-tag-warn { color: #fbbf24; border-color: rgb(251 191 36 / .4); }
@@ -242,18 +242,18 @@ const simulationFor = operation => operation.runtime === 'disabled'
   .dw-examples { margin-block-start: var(--spacing-12); }
   .dw-tabs { display: flex; gap: var(--spacing-6); margin-block-end: var(--spacing-6); }
   .dw-tabs button { min-block-size: 2.25rem; padding-inline: var(--spacing-12); border: 1px solid #20202c; border-radius: var(--radius-field); background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--type-caption); cursor: pointer; }
-  .dw-tabs button[aria-selected="true"] { border-color: #b49afc; color: #ececf6; background: rgb(180 154 252 / .12); }
+  .dw-tabs button[aria-selected="true"] { border-color: #90b724; color: #ececf6; background: rgb(180 154 252 / .12); }
   .dw-code { margin: 0; padding: var(--spacing-18); border: 1px solid #20202c; border-radius: var(--radius-control); background: #0b0b12; color: #ececf6; font-size: .75rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
   .dw-example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-12); margin-block-start: var(--spacing-12); }
   .dw-secondary { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: var(--spacing-6) var(--spacing-12); border: 1px solid #20202c; border-radius: var(--radius-control); background: #12121b; color: var(--color-workspace-text); font: inherit; cursor: pointer; }
-  .dw-secondary:hover { border-color: #b49afc; background: var(--surface-raised-hover); }
+  .dw-secondary:hover { border-color: #90b724; background: var(--surface-raised-hover); }
   .dw-copy-status { color: #6ee7b7; font-size: var(--type-caption); }
   .dw-sim { margin-block-start: var(--spacing-12); }
   .dw-sim[hidden] { display: none !important; }
   .dw-sim-note { margin: 0 0 var(--spacing-6); padding: var(--spacing-12); border-inline-start: 3px solid #fbbf24; border-radius: var(--radius-field); background: rgb(251 191 36 / .08); color: var(--color-text-copy); font-size: var(--type-caption); }
   .dw-empty { padding: var(--spacing-24); border: 1px dashed #20202c; border-radius: var(--radius-card); color: var(--color-text-subtle); text-align: center; }
   .dw-caption { margin-block: var(--spacing-12) 0; color: var(--color-text-subtle); font-size: var(--type-caption); }
-  .dw-caption a { color: #b49afc; }
+  .dw-caption a { color: #90b724; }
   .dw-footer { display: flex; flex-wrap: wrap; gap: var(--spacing-18); padding-block-start: var(--spacing-18); border-block-start: 1px solid #20202c; color: var(--color-text-subtle); font-size: var(--type-caption); }
   .dw-footer a { color: inherit; }
   .dw-page :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }

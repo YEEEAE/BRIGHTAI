@@ -25,9 +25,9 @@ const nodes: Record<string, Array<[number,number]>> = {
 </figure>
 <style>
  .sector-diagram svg { display: block; inline-size: 100%; block-size: auto; margin-block: 16px 28px; }
- .sector-line { color: #8052ff; stroke-dasharray: 1; }
+ .sector-line { color: #647f19; stroke-dasharray: 1; }
  .sector-diagram .sector-line { opacity: .42; transition: opacity var(--ui-state,220ms),stroke-width var(--ui-state,220ms); }
- .sector-diagram .sector-node circle { fill: #120d19; stroke: #705986; stroke-width: 1.5; transition: fill var(--ui-state,220ms),stroke var(--ui-state,220ms),r var(--ui-state,220ms); }
+ .sector-diagram .sector-node circle { fill: #0e1008; stroke: #5d6644; stroke-width: 1.5; transition: fill var(--ui-state,220ms),stroke var(--ui-state,220ms),r var(--ui-state,220ms); }
  .sector-diagram .sector-node text { fill: #bdbdbd; font: 11px ui-monospace,monospace; direction: ltr; unicode-bidi: isolate; }
  .sector-diagram:has(.sector-stages li:nth-child(1) details[open]) svg [data-stage="1"],
  .sector-diagram:has(.sector-stages li:nth-child(2) details[open]) svg [data-stage="2"],
@@ -39,26 +39,26 @@ const nodes: Record<string, Array<[number,number]>> = {
  .sector-diagram:has(.sector-stages li:nth-child(2) details[open]) svg .sector-node[data-stage="2"] text,
  .sector-diagram:has(.sector-stages li:nth-child(3) details[open]) svg .sector-node[data-stage="3"] text { fill: var(--ui-amber); }
  .sector-stages { margin: 0; padding: 0; list-style: none; }
- .sector-stages li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 16px; border-block-start: 1px solid var(--ui-line,#302a39); }
+ .sector-stages li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 16px; border-block-start: 1px solid var(--ui-line,#2b2e22); }
  .sector-stages li>span { font: 12px ui-monospace,monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; color: #bdbdbd; padding-top: 24px; }
  .sector-stages details { border: 0; padding-block: 10px; border-radius: 8px; }
  .sector-stages summary { font-size: 18px; min-height: 48px; padding-block: 12px; color: #fff; letter-spacing: 0; transition: color var(--ui-fast,140ms); }
- .sector-stages summary::marker { color: #8052ff; }
+ .sector-stages summary::marker { color: #647f19; }
  .sector-stages details[open] summary { color: #ffb829; }
  .sector-stages details[open] summary::marker { color: #ffb829; }
  .sector-stages p { font-size: 14px; line-height: 1.9; font-weight: 400; letter-spacing: 0; color: #bdbdbd; margin-block: 4px 16px; }
  @media(hover:hover) { .sector-stages summary:hover { color: #ffb829; } }
  .diagram-finance .sector-stages li:nth-child(2) { margin-inline-start: 20px; }.diagram-finance .sector-stages li:nth-child(3) { margin-inline-start: 40px; }
- .diagram-enterprise .sector-stages li { border-inline-start: 1px solid #614674; padding-inline-start: 18px; }
+ .diagram-enterprise .sector-stages li { border-inline-start: 1px solid #4c5533; padding-inline-start: 18px; }
  .sector-diagram .context-label { inline-size: fit-content; max-inline-size: 100%; padding: 7px 11px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-sm); background: var(--surface-panel); color: var(--ui-copy); line-height: 1.7; }
- .sector-diagram svg { overflow: visible; padding: 8px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-sm); background: linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),#09070d; }
+ .sector-diagram svg { overflow: visible; padding: 8px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-sm); background: linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),#070805; }
  .sector-diagram svg > rect { stroke: var(--ui-line); }
  .sector-stages li { grid-template-columns: 40px minmax(0,1fr); gap: 14px; border-block-start-color: var(--ui-line); }
- .sector-stages li > span { display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; margin-block-start: 18px; border: 1px solid #705986; border-radius: 50%; background: #120d19; color: var(--ui-amber); font-size: 12px; }
+ .sector-stages li > span { display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; margin-block-start: 18px; border: 1px solid #5d6644; border-radius: 50%; background: #0e1008; color: var(--ui-amber); font-size: 12px; }
  .sector-stages li:has(details[open]) > span { border-color: var(--ui-amber); background: #221a0b; }
  .sector-stages details[open] summary { text-decoration: underline; text-decoration-color: #ffb82955; text-underline-offset: 6px; }
  .sector-stages p { max-inline-size: 54ch; }
- .sector-diagram:focus-within svg { border-color: #705986; }
+ .sector-diagram:focus-within svg { border-color: #5d6644; }
  @keyframes sector-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
  @media(prefers-reduced-motion:reduce) { .sector-diagram .sector-line,.sector-diagram .sector-node circle { animation: none !important; transition: none; } }
 </style>
