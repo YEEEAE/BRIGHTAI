@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { publicLaunchDescription } from '../server/product-readiness.mjs';
-import Constellation from '../components/Constellation.astro';
+import CinematicHero from '../components/CinematicHero.astro';
 export const prerender = true;
 const pillarPaths = ['safety', 'transparency', 'privacy'];
 const pillars = [
@@ -23,18 +23,7 @@ const sectors = [
 <BaseLayout title="BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية" description={`حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية: أدلة عملية لتقييم المخاطر والضوابط وحماية البيانات. ${publicLaunchDescription()}`}>
   <Header />
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-
-
-        <h1 id="hero-title">ذكاء اصطناعي<br />تثق به<span class="ellipsis">...</span><br /><span class="hero-last">وتحاسبه</span></h1>
-        <p class="eyebrow hero-tagline">AIGAS / حوكمة وأمان الذكاء الاصطناعي</p>
-        <p class="hero-description">{publicLaunchDescription()}</p>
-        <div class="actions"><a class="button" href="/products/">استكشف المنتجات <span aria-hidden="true">↖</span></a><a class="ghost" href="/demo/governance/">جرّب مختبر الحوكمة <span aria-hidden="true">←</span></a></div>
-      </div>
-      <div class="hero-art"><Constellation /></div>
-
-    </section>
+    <CinematicHero />
     <section class="governance-statement wrap" aria-label="حوكمة وحماية البيانات">
       <p data-reveal-02="lines" data-scroll="scrub"><span data-reveal-line>حوكمة تراعي طبيعة عملك.</span><span class="statement-accent" data-reveal-line>وحماية تبدأ من بياناتك.</span></p>
     </section>
@@ -115,16 +104,7 @@ const sectors = [
 </script>
 <style>
   main { overflow: clip; }
-  .hero { position: relative; min-height: min(1050px, calc(100svh - 108px)); display: flex; align-items: center; padding-block: 110px 120px; }
-  .hero-copy { position: relative; z-index: 2; width: 580px; max-width: 50%; }
-  .hero h1 { font-size: clamp(72px, 7vw, 100px); line-height: 1.16; letter-spacing: -.04em; }
-  .ellipsis { color: #fff; }
-  .hero .hero-tagline { display: block; margin-block: 30px 12px; font-size: 14px; font-weight: 600; }
-  .hero-description { max-width: 440px; color: #d0ced2; font-size: 18px; line-height: 1.65; margin-bottom: 24px; }
-  .hero .actions { gap: 18px; }
-  .hero .button { font-size: 14px; padding: 9px 20px; min-height: 44px; }
-  .hero .ghost { font-size: 14px; }
-  .hero-art { position: absolute; z-index: 0; width: 83vw; height: 108%; inset-inline-end: -17vw; inset-block-start: -2%; mask-image: linear-gradient(to right, #000 63%, transparent 89%); }
+  :global(.topbar) { position: absolute; z-index: 5; inset-block-start: 0; inset-inline: 0; }
   .governance-statement { padding-block: 72px 96px; text-align: center; box-shadow: inset 0 1px #ffffff14, inset 0 -1px #ffffff14; }
   .governance-statement p { font-size: clamp(24px, 3.6vw, 48px); line-height: 1.65; font-weight: 400; }
   .governance-statement span { display: block; }
@@ -171,15 +151,8 @@ const sectors = [
   .closing h2 { font-size: clamp(36px, 4.6vw, 66px); }
   .closing > p:not(.eyebrow) { color: #bdbdbd; margin-block: 30px; }
   @media (min-width: 1024px) { .wrap { width: min(1200px, calc(100% - 160px)); } }
-  @media (max-width: 1100px) and (min-width: 768px) { .hero-copy { max-width: 53%; } .hero h1 { font-size: 76px; } .hero-art { width: 85vw; inset-inline-end: -25vw; } .hero { padding-block: 70px 90px; min-height: 850px; } .problem, .pillar, .workflow { gap: 60px; } }
+  @media (max-width: 1100px) and (min-width: 768px) { .problem, .pillar, .workflow { gap: 60px; } }
   @media (max-width: 767px) {
-    .hero { display: flex; flex-direction: column; align-items: stretch; padding-block: 36px 0; min-height: auto; }
-    .hero-copy { width: 100%; max-width: none; }
-    .hero h1 { font-size: clamp(54px, 12.5vw, 86px); line-height: 1.17; letter-spacing: -.025em; }
-    .hero-description { font-size: 17px; line-height: 1.8; max-width: 470px; }
-    .hero .hero-tagline { margin-top: 24px; font-size: 13px; }
-    .hero-art { position: relative; width: calc(100% + 80px); height: 460px; inset: auto; margin-inline: -40px; margin-top: -10px; mask-image: linear-gradient(#000 85%, transparent); }
-    .hero .actions { gap: 12px; }
     .governance-statement { padding-block: 36px 60px; }
     .section { padding-block: 72px; }
     .section h2 { font-size: 40px; line-height: 1.4; }
@@ -275,18 +248,7 @@ const sectors = [
 </style>
 
 <style>
-  /* Preserve the approved hero against the newer shared design system. */
-  .hero { font-weight: 200; }
-  .hero h1 { animation: none; text-wrap: wrap; }
-  .hero .button { border-radius: var(--radius-buttons); transition: transform .2s, filter .2s; }
-  /* Keep the approved violet hue while preserving small-label contrast. */
-  .hero .button:is(:hover,:focus-visible) { background: var(--color-action-hover-strong); filter: none; }
-  .hero :is(.button,.ghost) span { transition: none; }
-  .hero :is(.button,.ghost):is(:hover,:focus-visible) span { transform: none; }
-</style>
-
-<style>
-  /* Section polish only: the approved hero and constellation remain untouched. */
+  /* Section polish below the hero. */
   /* The closing CTA is outside the hero; darken its fill on hover so the white
      label stays above 4.5:1 instead of inheriting the global brightened hover. */
   .closing .button:not(:disabled):hover { background: var(--color-action-hover-strong); filter: none; }
