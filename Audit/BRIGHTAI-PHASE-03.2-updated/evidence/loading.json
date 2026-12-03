@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "rttMs": 100,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 95000,
+    "cache": "disabled"
+  },
+  "passes": [
+    {
+      "width": 390,
+      "decodeReadyMs": 1877.9000000059605,
+      "art": [
+        {
+          "name": "/art/master-mobile-640.webp",
+          "duration": 1723.7999999970198,
+          "transferSize": 212830,
+          "decodedBodySize": 212530
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "decodeReadyMs": 4209,
+      "art": [
+        {
+          "name": "/art/master.webp",
+          "duration": 4019.6000000089407,
+          "transferSize": 670794,
+          "decodedBodySize": 670494
+        }
+      ]
+    }
+  ]
+}

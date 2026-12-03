@@ -1,0 +1,14 @@
+{
+  "gsap": {
+    "version": "3.13.0",
+    "registryTarball": "https://registry.npmjs.org/gsap/-/gsap-3.13.0.tgz",
+    "license": "https://gsap.com/standard-license",
+    "installed": [
+      {
+        "file": "vendor/MotionPathPlugin.min.js",
+        "packagePath": "dist/MotionPathPlugin.min.js",
+        "sha256": "f984711c76037a734baf4dcaca214b381848bd6965ecd7d71491c57d7407b44f"
+      }
+    ]
+  }
+}
