@@ -1,7 +1,7 @@
 # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
-- 2026-12-03 MCP عالميًا في `~/.config/opencode/opencode.json`: `gsap-master` (npx `bruzethegreat-gsap-master-mcp-server@2.2.0`، 6 أدوات، حزمة غير مدققة)، `aseprite` (v0.11.0 في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` ما زال بلا محرر (`aseprite_found:false`) حتى تثبيت Aseprite أو ضبط `ASEPRITE_PATH`.
+- 2026-12-03 MCP عالميًا في `~/.config/opencode/opencode.json`: `gsap-master` (npx `bruzethegreat-gsap-master-mcp-server@2.2.0`، 6 أدوات، حزمة غير مدققة)، `aseprite` (v0.11.0 في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` تحقّق في Phase 02 (MCP health/create/export PASS، Aseprite `1.3.18.6-dev`).
 - 2026-12-02 SOURCE روابط داخلية: 0 هدف مكسور من 269 هدفًا على 84 صفحة، و0 `#fragment` مكسور؛ المسارات الخادمية (`/status/`، `/app/*`، `/auth/sign-up/`) تُحل من `dist/server/entry.mjs` لا كملفات HTML، والضمان `npm run test:links` المطلوب في CI؛ الحي 200 ينتظر T-01. `Audit/a3-internal-links-2026-12-02/REPORT.md`.
 - 2026-12-02 سعر بداية AIGAS المتكاملة ٥٠٠ ريال سعودي شهريًا معتمد للعرض في المصدر؛ السعر النهائي بعرض مكتوب، وأسعار المنتجات الفردية وشروطها مستقلة. `SEO/outputs/sa-content-2026-12-02/`.
 - 2026-12-02 SOURCE الحافة: Worker `brightai-ga4-edge` يضع الستة (CSP/HSTS/RP/XFO/PP/nosniff) على كل استجابة HTML بما فيها 404/5xx، بسياسة مطابقة لـNode يفرضها اختبار تكافؤ؛ المنشور ما زال يرسل `nosniff` فقط وينتظر نشرًا مصرحًا، وتقرير CSP حيًا يحتاج ربط Node (T-01).
@@ -65,6 +65,13 @@
 
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-03] — الاتجاه الإبداعي Phase 02
+- **تم:** ثلاث دراسات عربية؛ الأطلس موصى به بانتظار موافقة المالك قبل الإنتاج.
+- **التحقق:** Chrome PASS لـ18 تكوينًا و108 تفعيلًا بلوحة المفاتيح.
+- **الحالة:** تسليم الدراسة للمراجعة دون دمج بالموقع.
+- **ملفات:** `Audit/phase-02-creative-2026-12-03/REPORT.md`، `Audit/phase-02-creative-2026-12-03/PHASE-03.md`.
+
 ## [2026-12-02] — A3 صفر هدف رابط مكسور
 - **تم:** `scripts/internal-link-graph.mjs` يمشي `dist/client` ويحل كل `<a href>` محلي إلى ملف ثابت أو مسار خادم من `dist/server/entry.mjs`، و`test:links` يفشل عند أي هدف أو `#fragment` مفقود.
 - **التحقق:** PASS — 8/8، 84 صفحة، 269 هدفًا، 121 مسار خادم، 0 مكسور؛ RED بحقن `/a3-missing-target/` ثم GREEN؛ `ci-reports gate --require internal-links` PASS.
