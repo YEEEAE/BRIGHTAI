@@ -114,3 +114,33 @@ test('Google callback requires verified matching identity and a newly issued coo
   const valid = await finishGoogleAuth(request, () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
   assert.equal(valid.headers.get('Location'), '/app/kernel/');
 });
+
+test('Google accepts the branch social-init endpoint and both Neon challenge cookie names', async t => {
+  settings(t);
+  const init = `${provider}/sign-in/social/init?token=one-time-fixture`;
+  const legacy = '__Secure-neon-auth.session_challange=legacy-fixture';
+  const headers = new Headers();
+  headers.append('Set-Cookie', challenge);
+  headers.append('Set-Cookie', legacy);
+  let callback;
+  const started = await startGoogleAuth(post('returnTo=%2Fdemo%2Fgovernance%2F'), async (_url, request) => {
+    callback = new URL(JSON.parse(request.body).callbackURL);
+    return Response.json({ url: init }, { headers });
+  });
+  assert.equal(started.status, 200);
+  assert.equal((await started.json()).url, init);
+  callback.searchParams.set('neon_auth_session_verifier', 'fixture');
+  const cookie = started.headers.getSetCookie().map(raw => raw.split(';', 1)[0]).join('; ');
+  const finished = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }), async (_url, request) => {
+    assert.equal(request.headers.get('cookie'), `${challenge}; ${legacy}`);
+    return Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } });
+  });
+  assert.equal(finished.headers.get('location'), '/demo/governance/');
+  for (const url of [init + '&token=second', init.replace('/init?', '/other?'), init.replace('/neondb/', '/otherdb/'), init.replace('neon.synthetic.test', 'other.invalid')]) {
+    const rejected = await startGoogleAuth(post(''), () => Response.json({ url }, { headers }));
+    assert.equal(rejected.status, 503, url);
+  }
+  headers.append('Set-Cookie', challenge);
+  const duplicate = await startGoogleAuth(post(''), () => Response.json({ url: init }, { headers }));
+  assert.equal(duplicate.status, 503);
+});

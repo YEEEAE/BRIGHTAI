@@ -38,13 +38,35 @@ function requestOptions(headers) {
 function reject(code, status) {
   return Response.json(errorBody({ status, code, message: 'تعذر بدء تسجيل الدخول باستخدام Google.' }), { status, headers: privateHeaders });
 }
+function challengeCookies(pairs) {
+  if (!pairs.length || pairs.length > challengeNames.size) return null;
+  const seen = new Set();
+  for (const pair of pairs) {
+    const separator = pair.indexOf('=');
+    const name = pair.slice(0, separator);
+    if (!challengeNames.has(name) || seen.has(name) || !safeCookieValue.test(pair.slice(separator + 1))) return null;
+    seen.add(name);
+  }
+  const header = pairs.join('; ');
+  return encodeURIComponent(header).length <= 3500 ? header : null;
+}
 function inspectChallenge(response) {
   const candidates = response.headers.getSetCookie().map(cookie => cookie.split(';', 1)[0])
     .filter(pair => challengeNames.has(pair.split('=', 1)[0]));
-  if (candidates.length !== 1) return null;
-  const pair = candidates[0];
-  return safeCookieValue.test(pair.slice(pair.indexOf('=') + 1)) ? pair : null;
+  return challengeCookies(candidates);
 }
+
+function neonSocialInitUrl(value, base) {
+  try {
+    const expected = new URL(`${base.replace(/\/+$/, '')}/sign-in/social/init`);
+    const url = new URL(value);
+    const params = [...url.searchParams];
+    if (url.origin !== expected.origin || url.pathname !== expected.pathname || url.username || url.password || url.hash) return null;
+    if (params.length !== 1 || params[0][0] !== 'token' || !safeValue.test(params[0][1])) return null;
+    return url.href;
+  } catch { return null; }
+}
+
 function googleAuthorizationUrl(value, base) {
   try {
     const url = new URL(value);
@@ -91,7 +113,9 @@ export async function startGoogleAuth(request, fetchUpstream = fetch) {
     });
     const redirect = upstream.status === 302 || upstream.status === 303;
     const target = redirect ? upstream.headers.get('Location') : upstream.ok ? (await upstream.json())?.url : null;
-    const url = googleAuthorizationUrl(target, config.base);
+    // Managed Neon may first redirect through its own social-init endpoint to
+    // establish OAuth state on the provider host before sending the browser to Google.
+    const url = neonSocialInitUrl(target, config.base) ?? googleAuthorizationUrl(target, config.base);
     const challenge = inspectChallenge(upstream);
     if (!url || !challenge) throw new Error('invalid provider response');
     const response = Response.json({ url }, { headers: privateHeaders });
@@ -112,10 +136,9 @@ function matchedFlow(request, params) {
   try {
     const saved = decodeURIComponent(flow[0]);
     if (!saved.startsWith(id + ':') || saved.length > 600) return null;
-    const pair = decodeURIComponent(challenge[0]);
-    const separator = pair.indexOf('=');
-    if (!challengeNames.has(pair.slice(0, separator)) || !safeCookieValue.test(pair.slice(separator + 1))) return null;
-    return { pair, query: authPageQuery(new URLSearchParams(saved.slice(id.length + 1))) };
+    const cookies = challengeCookies(decodeURIComponent(challenge[0]).split('; '));
+    if (!cookies) return null;
+    return { cookies, query: authPageQuery(new URLSearchParams(saved.slice(id.length + 1))) };
   } catch { return null; }
 }
 
@@ -147,7 +170,7 @@ export async function finishGoogleAuth(request, fetchUpstream = fetch) {
     url.searchParams.set('disableCookieCache', 'true');
     const headers = requestHeaders(config.origin);
     // Exchange only the challenge. An existing app session cannot satisfy this callback.
-    headers.set('Cookie', flow.pair);
+    headers.set('Cookie', flow.cookies);
     const upstream = await fetchUpstream(url, requestOptions(headers));
     if (!upstream.ok) return end(upstream.status >= 500 ? 'unavailable' : 'invalid');
     const data = await upstream.json();
