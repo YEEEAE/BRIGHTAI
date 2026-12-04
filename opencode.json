@@ -48,6 +48,10 @@
           "Authorization": "Bearer {file:~/.config/opencode/secrets/windsor-api-key}"
         }
       },
+      "uberdesigner": {
+        "type": "remote",
+        "url": "https://uberdesigner.ai/api/mcp"
+      },
       "memory": {
         "type": "local",
         "command": [
