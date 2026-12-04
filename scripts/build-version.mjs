@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
-import { SERVICE_NAME, canonicalNodeService, evaluateOriginService } from '../src/shared/origin-contract.mjs';
+import { SERVICE_NAME, canonicalNodeService, evaluateOriginService, isolatedStagingOrigin } from '../src/shared/origin-contract.mjs';
 
 // Records what this build was produced from, next to the server entry point.
 // The file is read back by /healthz and /readyz, so a running process can prove the commit
@@ -125,7 +125,8 @@ export function sourceIdentity(strict) {
       // permit only the existing Render static-site identity here.
       const publicStaticSite = process.env.RENDER_SERVICE_ID === 'srv-d7m5bcjbc2fs73826v20'
         && process.env.RENDER_SERVICE_NAME === 'brightai-4x39';
-      if (origin.mismatch && !publicStaticSite) reason = `origin_service_mismatch(observed=${origin.observed},canonical=${origin.canonical})`;
+      const isolatedStaging = isolatedStagingOrigin(process.env);
+      if (origin.mismatch && !publicStaticSite && !isolatedStaging) reason = `origin_service_mismatch(observed=${origin.observed},canonical=${origin.canonical})`;
     }
   } catch {
     // Local builds without Git still produce an artifact, with unknown provenance.
@@ -156,7 +157,9 @@ function originSnapshot() {
   const observed = SERVICE_NAME.test(process.env.RENDER_SERVICE_NAME ?? '') ? process.env.RENDER_SERVICE_NAME : null;
   try {
     const service = canonicalNodeService(blueprintText());
-    return { service, observedService: observed, matches: observed ? observed === service : null };
+    const staging = isolatedStagingOrigin(process.env);
+    return { service, observedService: observed, matches: observed ? observed === service : null,
+      ...(staging ? { isolatedStagingHost: staging.host } : {}) };
   } catch {
     return { service: null, observedService: observed, matches: null };
   }

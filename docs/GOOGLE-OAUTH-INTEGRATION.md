@@ -15,3 +15,5 @@
 - [Render Staging](https://dashboard.render.com/web/srv-dc95jn8m7kps73fek4ng) خدمة منفصلة. عناوين Auth وJWKS ومصدر التطبيق تشير إلى Staging. اعتماد التشغيل محدود الصلاحية ومحفوظ في Render Secret Files بعد موافقة المالك. نجح الاتصال بهذا الدور مباشرة واختبار `SET ROLE aigas_runtime`. تظل الجاهزية على رابط Render معلّقة على رفع فرع الاختبار ونشر الإصدار المرفوع.
 - أعاد `startGoogleAuth` حالة 200 باستخدام Neon Staging الفعلي. ثم أعادت نقطة تهيئة Neon حالة 302 إلى `accounts.google.com` مع `S256` و`state` وcallback التطوير المُدار. إتمام الدخول ورؤية رابط الحساب الفعلي ينتظر نشر النسخة وقيام المستخدم باختيار حساب الاختبار في Google.
 - فحص Neon الإنتاج بالقراءة فقط أكد غياب `aigas_self_service_trials` و`aigas_auth_revocations` ودور `aigas_runtime`، وصفر روابط Google. الترحيلات وتغييرات الإعداد أعلاه تخص Staging.
+
+يقبل بناء Render خدمة Staging بالمعرّف والاسم المحددين في عقد المنشأ. يرفض تشغيل Staging طلبات أي مضيف غير `brightai-auth-staging.onrender.com`. ما زالت مطابقة الالتزام ونظافة المصدر وسلامة أثر البناء مطلوبة. يحذف أمر بناء Staging نسخة السر التي يضعها Render داخل مجلد البناء، ويقرأ التشغيل السر من `/etc/secrets/`.

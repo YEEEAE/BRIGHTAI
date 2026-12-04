@@ -1,4 +1,5 @@
 import { requiresPinnedRelease, verifyReleaseArtifact } from './build-version.mjs';
+import { isolatedStagingOrigin } from '../src/shared/origin-contract.mjs';
 import { enforceCanonicalOrigin } from '../src/server/deployment/origin.mjs';
 import { isApiSurface, normalizePath, resolveRoute } from '../src/server/api/routes.mjs';
 import { apiBoundary } from '../src/server/api/boundary.mjs';
@@ -18,7 +19,8 @@ import { measurementStatusResponse } from '../src/server/observability/measureme
 // through AIGAS_REQUIRE_CANONICAL_ORIGIN, which render.yaml sets for the
 // canonical service. It runs before the artifact check so a mis-bound process
 // fails with an origin reason instead of a generic release failure.
-const originIdentity = enforceCanonicalOrigin();
+const stagingOrigin = isolatedStagingOrigin(process.env);
+const originIdentity = stagingOrigin ? { canonical: null } : enforceCanonicalOrigin();
 
 if (requiresPinnedRelease()) {
   try {
@@ -88,6 +90,11 @@ const hasUnsafeRequestPath = target => (target.split('?')[0] ?? '').includes('\\
 const listener = (request, response) => {
   if (!hostHeaderIsWellFormed(request.headers.host) || hasUnsafeRequestPath(request.url ?? '/')) {
     badRequest(response);
+    return;
+  }
+  if (stagingOrigin && requestHostname(request.headers.host) !== stagingOrigin.host) {
+    response.writeHead(421, { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+    response.end();
     return;
   }
   let url;
@@ -199,5 +206,5 @@ const port = Number(process.env.PORT ?? options.port ?? 8080);
 // "no open ports" while the process looks healthy in its own logs.
 // HOST=127.0.0.1 opts back in to loopback for local-only use.
 const host = process.env.HOST || '0.0.0.0';
-server.listen(port, host, () => console.log(`BRIGHTAI listening on ${host}:${server.address().port} origin=${originIdentity.canonical ?? 'unknown'}`));
+server.listen(port, host, () => console.log(`BRIGHTAI listening on ${host}:${server.address().port} origin=${stagingOrigin?.host ?? originIdentity.canonical ?? 'unknown'}`));
 server.on('error', error => { console.error(error); process.exitCode = 1; });

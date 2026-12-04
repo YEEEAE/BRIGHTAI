@@ -16,6 +16,20 @@ export const COMMIT = /^[a-f0-9]{40}$/;
 export const SERVICE_NAME = /^[a-z0-9][a-z0-9-]{0,62}$/i;
 export const HEALTH_SCHEMA = 1;
 
+// This independent Render service is authorized for testing on its own host.
+// It does not participate in the public DNS origin contract.
+const STAGING = Object.freeze({
+  id: 'srv-dc95jn8m7kps73fek4ng',
+  service: 'brightai-auth-staging',
+  host: 'brightai-auth-staging.onrender.com',
+});
+
+export function isolatedStagingOrigin(environment) {
+  return environment.RENDER === 'true' && environment.RENDER_SERVICE_ID === STAGING.id
+    && environment.RENDER_SERVICE_NAME === STAGING.service ? STAGING : null;
+}
+
+
 // Both spellings are answered directly by the Node entry point. A redirect here
 // would bypass the dependency check the endpoint exists to perform.
 export const PROBE_PATHS = Object.freeze({

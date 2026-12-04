@@ -77,6 +77,15 @@ test('build gate accepts the platform commit and rejects conflicting claims', as
   assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'the existing public static site must build');
   process.env.RENDER_SERVICE_NAME = 'another-node-service';
   assert.throws(() => sourceIdentity(true), /origin_service_mismatch/, 'the static-site ID alone must not exempt another service');
+  process.env.RENDER_SERVICE_NAME = 'brightai-auth-staging';
+  assert.throws(() => sourceIdentity(true), /origin_service_mismatch/, 'a staging name alone must fail');
+  process.env.RENDER_SERVICE_ID = 'srv-dc95jn8m7kps73fek4ng';
+  assert.deepEqual(sourceIdentity(true), { commit, clean: true }, 'the isolated staging service may build');
+  process.env.RENDER_GIT_COMMIT = 'c'.repeat(40);
+  assert.throws(() => sourceIdentity(true), /claim_mismatch/, 'staging must still match the checked-out commit');
+  process.env.RENDER_GIT_COMMIT = commit;
+  process.env.RENDER_SERVICE_NAME = 'another-node-service';
+  assert.throws(() => sourceIdentity(true), /origin_service_mismatch/, 'a staging ID alone must fail');
   delete process.env.RENDER_SERVICE_ID;
   process.env.RENDER_SERVICE_NAME = 'brightai-r51-audit';
   assert.deepEqual(sourceIdentity(true), { commit, clean: true });
