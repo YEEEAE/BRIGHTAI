@@ -14,6 +14,8 @@ function mountAccount(root: HTMLDetailsElement) {
   const feedback = root.querySelector<HTMLElement>('[data-account-feedback]')!;
   const panel = root.querySelector<HTMLElement>('[data-account-panel]')!;
   const logout = root.querySelector<HTMLButtonElement>('[data-account-sign-out]')!;
+  const signIn = root.querySelector<HTMLAnchorElement>('[data-account-sign-in]')!;
+  const publicLab = root.dataset.publicLab === 'true';
   const labels = { NOT_STARTED: 'لم تبدأ', NOT_CONFIGURED: 'غير متاحة', ACTIVE: 'نشطة', EXPIRED: 'منتهية' };
   let generation = 0;
   let signingOut = false;
@@ -22,9 +24,13 @@ function mountAccount(root: HTMLDetailsElement) {
   function clear() {
     generation++;
     clearInterval(trialTimer);
-    root.hidden = true;
+    root.hidden = !publicLab;
     root.open = false;
     for (const field of [name, email, initials, accountStatus, feedback]) field.textContent = '';
+    initials.textContent = 'م';
+    trialStatus.textContent = 'عرض مدة التجربة';
+    logout.hidden = true;
+    signIn.hidden = false;
   }
 
   async function loadAccount() {
@@ -33,13 +39,26 @@ function mountAccount(root: HTMLDetailsElement) {
     try {
       const { data, error } = await getWorkspaceSession(auth, true);
       if (version !== generation) return;
-      if (error || !data?.user || !data.session) { clear(); return; }
+      if (error || !data?.user || !data.session) {
+        if (!publicLab) clear();
+        else {
+          logout.hidden = true;
+          signIn.hidden = false;
+          trialStatus.textContent = 'عرض مدة التجربة';
+        }
+        return false;
+      }
       const user = data.user;
-      name.textContent = user.name?.trim() || 'حساب BRIGHTAI';
-      email.textContent = user.email;
-      initials.textContent = Array.from(user.name?.trim() || 'BR').slice(0, 2).join('').toUpperCase();
-      accountStatus.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
+      if (!publicLab) {
+        name.textContent = user.name?.trim() || 'حساب BRIGHTAI';
+        email.textContent = user.email;
+        initials.textContent = Array.from(user.name?.trim() || 'BR').slice(0, 2).join('').toUpperCase();
+        accountStatus.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
+      }
+      logout.hidden = false;
+      signIn.hidden = true;
       root.hidden = false;
+      return true;
     } catch {
       if (version === generation) clear();
     }
@@ -48,6 +67,8 @@ function mountAccount(root: HTMLDetailsElement) {
   root.addEventListener('toggle', async () => {
     clearInterval(trialTimer);
     if (!root.open || signingOut) return;
+    if (publicLab && !await loadAccount()) return;
+    if (!root.open) return;
     const version = generation;
     trialStatus.textContent = 'جارٍ التحقق…';
     try {
@@ -64,7 +85,9 @@ function mountAccount(root: HTMLDetailsElement) {
         const duration = Math.max(0, data.remainingSeconds);
         const tick = () => {
           const seconds = Math.max(0, duration - Math.floor((performance.now() - started) / 1000));
-          trialStatus.textContent = seconds ? `متبقي ${Math.floor(seconds / 3600)} س و${Math.floor(seconds % 3600 / 60)} د` : labels.EXPIRED;
+          const clock = [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]
+            .map(value => String(value).padStart(2, '0')).join(':');
+          trialStatus.textContent = seconds ? `متبقي ${clock}` : labels.EXPIRED;
           if (!seconds) clearInterval(trialTimer);
         };
         trialTimer = window.setInterval(tick, 1000);
@@ -73,6 +96,12 @@ function mountAccount(root: HTMLDetailsElement) {
     } catch {
       if (version === generation && root.open) trialStatus.textContent = 'تعذر التحقق';
     }
+  });
+  root.querySelector('[data-account-trial-link]')?.addEventListener('click', event => {
+    if (!publicLab || !event.isTrusted || typeof crypto.randomUUID !== 'function') return;
+    window.dispatchEvent(new CustomEvent('brightai:measurement', {
+      detail: { name: 'trial_page_opened', properties: {}, eventId: crypto.randomUUID() },
+    }));
   });
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape' && root.open && !signingOut) {
@@ -116,5 +145,5 @@ function mountAccount(root: HTMLDetailsElement) {
   document.addEventListener('workspace-session-established', () => void loadAccount());
   window.addEventListener('pageshow', event => { if (event.persisted) void loadAccount(); });
   window.addEventListener('pagehide', clear);
-  void loadAccount();
+  if (!publicLab) void loadAccount();
 }

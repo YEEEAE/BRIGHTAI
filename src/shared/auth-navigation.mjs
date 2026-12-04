@@ -16,7 +16,7 @@ export function authDestination(params) {
     const product = productForSlug(params.get('product'));
     return { path: trialPath(product?.slug), auto: true, product };
   }
-  if (returnTo === '/app/kernel/') return { path: returnTo, auto: true, product: null };
+  if (returnTo === '/app/kernel/' || returnTo === '/app/profile/') return { path: returnTo, auto: true, product: null };
   const product = productForReturnTo(returnTo);
   return product
     ? { path: productEntryPath(product.slug), auto: true, product }

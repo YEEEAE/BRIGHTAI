@@ -1,0 +1,56 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import Card from '../../../components/design-system/Card.astro';
+export const prerender = false;
+---
+<AppLayout title="الملف الشخصي" confidential>
+  <Card>
+    <h1>الملف الشخصي</h1>
+    <p data-profile-status role="status">جارٍ التحقق من حسابك…</p>
+    <dl data-profile-details hidden>
+      <dt>الاسم</dt><dd><bdi data-profile-name></bdi></dd>
+      <dt>البريد الإلكتروني</dt><dd><bdi data-profile-email></bdi></dd>
+    </dl>
+    <a data-profile-login href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden>تسجيل الدخول</a>
+    <nav aria-label="تنقل الملف الشخصي"><a href="/app/trial/">تجربة 48 ساعة</a></nav>
+  </Card>
+</AppLayout>
+<script>
+  import { createWorkspaceAuth, getWorkspaceSession } from '../../../scripts/workspace-context';
+  const status = document.querySelector<HTMLElement>('[data-profile-status]')!;
+  const details = document.querySelector<HTMLElement>('[data-profile-details]')!;
+  const name = details.querySelector('[data-profile-name]')!;
+  const email = details.querySelector('[data-profile-email]')!;
+  const login = document.querySelector<HTMLElement>('[data-profile-login]')!;
+  let generation = 0;
+  function clear() {
+    generation++;
+    details.hidden = true;
+    name.textContent = email.textContent = '';
+  }
+  async function load() {
+    clear();
+    const version = generation;
+    const result = await getWorkspaceSession(createWorkspaceAuth(), true).catch(() => null);
+    if (version !== generation) return;
+    const user = result?.data?.session && result.data.user;
+    if (!user) {
+      status.textContent = !result || result.error ? 'تعذر التحقق من الحساب حاليًا.' : 'سجّل الدخول لعرض ملفك الشخصي.';
+      login.hidden = false;
+      return;
+    }
+    name.textContent = user.name;
+    email.textContent = user.email;
+    details.hidden = false;
+    login.hidden = true;
+    status.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
+  }
+  document.addEventListener('workspace-session-ended', () => {
+    clear();
+    status.textContent = 'انتهت الجلسة.';
+    login.hidden = false;
+  });
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pageshow', event => { if (event.persisted) void load(); });
+  void load();
+</script>

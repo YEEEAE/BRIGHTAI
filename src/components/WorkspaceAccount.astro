@@ -1,16 +1,21 @@
-<details class="workspace-account" data-workspace-account hidden>
-  <summary><span class="account-initials" data-account-initials aria-hidden="true"></span><span>حسابي</span></summary>
+---
+const { publicLab = false } = Astro.props;
+---
+<details class="workspace-account" data-workspace-account data-public-lab={publicLab} hidden={!publicLab}>
+  <summary aria-label="قائمة الحساب"><span class="account-initials" data-account-initials aria-hidden="true">م</span><span class:list={{ 'account-label': publicLab }}>حسابي</span></summary>
   <div class="account-panel" data-account-panel>
     <p class="account-name"><bdi data-account-name></bdi></p>
     <bdi class="account-email" data-account-email></bdi>
-    <dl>
-      <div><dt>الحساب</dt><dd data-account-status></dd></div>
-      <div><dt>تجربة 48 ساعة</dt><dd data-account-trial>جارٍ التحقق…</dd></div>
-    </dl>
+    <p data-account-status></p>
     <p class="account-feedback" role="status" data-account-feedback></p>
     <div class="account-actions">
-      <a href="/app/kernel/">مساحة العمل</a>
-      <button type="button" data-account-sign-out>تسجيل الخروج</button>
+      <a href="/app/profile/">الملف الشخصي</a>
+      <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
+      <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
+      <button type="button" data-account-sign-out hidden>تسجيل الخروج</button>
+      <a class="account-trial" data-account-trial-link href="/app/trial/">
+        <span>تجربة 48 ساعة</span><bdi data-account-trial>عرض مدة التجربة</bdi>
+      </a>
     </div>
   </div>
 </details>
@@ -29,13 +34,14 @@
   .account-panel { position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid #484c39; border-radius: 10px; background: #181b14; box-shadow: 0 12px 30px #000a; overflow-wrap: anywhere; }
   .account-name { font-size: 1rem; font-weight: 600; margin: 0; }
   .account-email { color: #c6cbbb; }
-  dl { margin-block: 12px; padding-block-start: 8px; border-block-start: 1px solid #484c39; }
-  dl div { display: flex; justify-content: space-between; gap: .5rem; padding-block: 4px; }
-  dt { color: #c6cbbb; flex-shrink: 0; }
-  dd { margin: 0; text-align: end; }
+  .account-label { display: none; }
+  [data-public-lab="true"] summary { background: #292f18; color: #d8ecac; border-color: #55633b; }
+  [data-public-lab="true"] .account-panel { background: #1d1d28; border-color: #454557; }
+  [hidden] { display: none !important; }
   .account-feedback { margin: .25rem 0; }
   .account-feedback:empty { display: none; }
-  .account-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
-  .account-actions a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+  .account-actions { display: grid; gap: .25rem; }
+  .account-actions a { display: flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+  .account-trial { justify-content: space-between; gap: .5rem; border-block-start: 1px solid #62665d; font-variant-numeric: tabular-nums; }
   .account-actions button { padding: 6px 10px; color: #ffdcac; background: #282219; border-color: #62533c; }
 </style>

@@ -3,6 +3,8 @@ import '../../styles/variables.css';
 import '../../styles/design-system.css';
 import Button from '../../components/design-system/Button.astro';
 import RiskEvaluation from '../../components/RiskEvaluation.astro';
+import WorkspaceAccount from '../../components/WorkspaceAccount.astro';
+import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../demo/governance.mjs';
 export const prerender = true;
 
@@ -49,6 +51,7 @@ const icons = {
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
   <link rel="canonical" href={new URL('/demo/governance/', Astro.site ?? Astro.url)} />
   <title>مختبر الحوكمة | BRIGHTAI</title>
+  <GoogleAnalytics />
 </head>
 <body class="ds-theme governance-page">
 <noscript><p class="ag-noscript">فعّل JavaScript لتشغيل المختبر.</p></noscript>
@@ -119,7 +122,7 @@ const icons = {
         <div class="ag-top-actions">
           <span class="ag-sim"><span class="ag-live" aria-hidden="true"></span>نموذج تفاعلي · محاكاة محلية</span>
           <button class="ag-icon" id="governance-top-reset" type="button" aria-label="إعادة ضبط الجلسة" title="إعادة ضبط الجلسة" set:html={icons.reset}></button>
-          <span class="ag-avatar" aria-hidden="true">م</span>
+          <WorkspaceAccount publicLab />
         </div>
       </header>
       <div class="ag-content">
@@ -469,7 +472,7 @@ const icons = {
   .ag-sidebottom { margin-block-start: auto; padding-block-start: 22px; }
   .ag-sandbox { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 6px; padding: 11px 10px; border: 1px solid var(--lab-line); border-radius: 8px; color: #cccbd9; font-size: 11px; }
   .ag-sandbox small { grid-column: 2; display: block; color: var(--lab-muted); font-size: 10px; }
-  .ag-live { display: inline-block; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #59d8c1; box-shadow: 0 0 10px rgb(89 216 193 / .29); }
+  .ag-live { display: inline-block; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #59d8c1; }
   .ag-request { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-block-size: 2.75rem; margin-block-start: 10px; padding-inline: 10px; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); text-decoration: none; }
   .ag-request:hover { border-color: #3b4422; color: #d0e88c; }
   .ag-contact { display: flex; align-items: center; justify-content: center; min-block-size: 2.75rem; color: var(--lab-muted); font-size: 11px; text-decoration: none; }
@@ -483,10 +486,9 @@ const icons = {
   .ag-breadcrumb b { color: #e1e1ee; font-weight: 600; font-size: 12px; }
   .ag-top-actions { display: flex; align-items: center; gap: 12px; }
   .ag-sim { display: inline-flex; align-items: center; gap: 6px; color: #cccbd9; font-size: 11px; white-space: nowrap; }
-  .ag-icon, .ag-avatar { display: grid; place-items: center; inline-size: 34px; block-size: 34px; padding: 0; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); }
+  .ag-icon { display: grid; place-items: center; inline-size: 34px; block-size: 34px; padding: 0; border: 1px solid var(--lab-line); border-radius: 8px; background: #20202c; color: var(--lab-text); }
   .ag-icon { cursor: pointer; }
   .ag-icon:hover { border-color: var(--lab-accent); color: var(--lab-accent-strong); }
-  .ag-avatar { background: #292f18; border-color: #3c4526; color: #a6d32a; font-size: 13px; }
   .ag-content { box-sizing: border-box; inline-size: min(100%, 100rem); margin-inline: auto; padding: 27px 28px 0; }
   .ag-hero { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-block-end: 23px; }
   .ag-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--lab-accent-strong); font-size: 10px; font-weight: 700; letter-spacing: 1.7px; }
@@ -554,7 +556,7 @@ const icons = {
   .ag-form textarea { resize: vertical; }
   .ag-list { display: grid; gap: 6px; padding-inline-start: 1.5rem; color: var(--color-text-copy); }
   .ag-result:empty { display: none; }
-  .ag-result { margin-block: 16px 0; padding: 12px; border-inline-start: 3px solid var(--lab-accent); border-radius: 6px; background: #20202c; color: #d6d6e4; }
+  .ag-result { margin-block: 16px 0; padding: 12px; border: 1px solid var(--lab-line); border-radius: 6px; background: #20202c; color: #d6d6e4; }
   .ag-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
   .ag-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid #3a3a4b; border-radius: 5px; font-size: 10px; white-space: nowrap; color: #c7c7d8; }
   .ag-tag i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
@@ -606,7 +608,7 @@ const icons = {
   :global(.ag-live-block a) { color: var(--lab-accent); }
   .ag-status, .ag-start, .ag-noscript { max-inline-size: 48rem; margin: 12px auto; }
   .ag-status:empty { display: none; }
-  .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - 36px), 48rem); padding: 12px 18px; border: 1px solid var(--lab-line); border-inline-start: 3px solid var(--lab-accent); border-radius: 8px; background: var(--lab-panel); }
+  .ag-status:not(:empty) { box-sizing: border-box; inline-size: min(calc(100vw - 36px), 48rem); padding: 12px 18px; border: 1px solid var(--lab-line); border-radius: 8px; background: var(--lab-panel); }
   .ag-status { color: #d6d6e4; }
   .ag-start { display: block; }
   .ag-app :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -648,7 +650,7 @@ const icons = {
     .ag-top { block-size: 52px; padding-inline: 12px; }
     .ag-top-actions { gap: 6px; }
     .ag-sim { font-size: 10px; }
-    .ag-icon, .ag-avatar { inline-size: 2rem; block-size: 2rem; }
+    .ag-icon { inline-size: 2rem; block-size: 2rem; }
     .ag-content { padding: 15px 10px 0; }
     .ag-hero { align-items: start; flex-direction: column; gap: 6px; }
     .ag-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -662,9 +664,6 @@ const icons = {
     :global(.ag-live-block dt:not(:first-of-type)) { margin-block-start: 8px; }
   }
   @media (max-width: 22rem) {
-    /* 320px keeps the breadcrumb, simulation state and reset; the avatar is
-       decorative and drops so the topbar never scrolls horizontally. */
-    .ag-avatar { display: none; }
     .ag-top-actions { gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
