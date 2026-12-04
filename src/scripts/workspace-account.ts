@@ -143,6 +143,7 @@ function mountAccount(root: HTMLDetailsElement) {
 
   document.addEventListener('workspace-session-ended', () => { if (!signingOut) clear(); });
   document.addEventListener('workspace-session-established', () => void loadAccount());
+  document.addEventListener('workspace-account-refresh', () => void loadAccount());
   window.addEventListener('pageshow', event => { if (event.persisted) void loadAccount(); });
   window.addEventListener('pagehide', clear);
   if (!publicLab) void loadAccount();

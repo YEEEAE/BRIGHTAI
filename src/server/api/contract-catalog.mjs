@@ -96,6 +96,9 @@ function authFor(path, method) {
     }
     return { type: 'session', label: 'جلسة', detail: 'كوكي جلسة __Host-؛ قد تتطلب عضوية مؤسسة أو دورًا.' };
   }
+  if (path.startsWith('/app/api/account/')) {
+    return { type: 'session', label: 'حساب', detail: 'Bearer JWT للهوية فقط؛ لا يتطلب اختيار مؤسسة.' };
+  }
   if (path.startsWith('/app/api/operator/')) {
     return { type: 'operator', label: 'مشغّل', detail: 'صلاحية مشغّل منفصلة عن عضو المؤسسة.' };
   }
@@ -283,7 +286,7 @@ function examplesFor(operation) {
   const body = operation.requestExample && Object.keys(operation.requestExample).length
     ? JSON.stringify(operation.requestExample, null, 2)
     : null;
-  const authHeader = operation.auth.type === 'workspace' || operation.auth.type === 'operator'
+  const authHeader = operation.path.startsWith('/app/api/account/') || operation.auth.type === 'workspace' || operation.auth.type === 'operator'
     ? 'Authorization: Bearer <workspace-session>'
     : operation.auth.type === 'session' ? 'Cookie: <session-cookie>' : null;
   const headerLines = ['Content-Type: application/json', authHeader].filter(Boolean);

@@ -1,56 +1,74 @@
 ---
 import AppLayout from '../../../layouts/AppLayout.astro';
-import Card from '../../../components/design-system/Card.astro';
 export const prerender = false;
 ---
+<!-- UI reference: Made Good Designs, https://madegooddesigns.com/inspiration/ui/profile-web-minimal-ff9b4ae8b8fb -->
 <AppLayout title="الملف الشخصي" confidential>
-  <Card>
-    <h1>الملف الشخصي</h1>
-    <p data-profile-status role="status">جارٍ التحقق من حسابك…</p>
-    <dl data-profile-details hidden>
-      <dt>الاسم</dt><dd><bdi data-profile-name></bdi></dd>
-      <dt>البريد الإلكتروني</dt><dd><bdi data-profile-email></bdi></dd>
-    </dl>
+  <section class="profile" data-profile>
+    <header class="profile-header">
+      <p class="eyebrow">حسابك في BRIGHTAI</p>
+      <h1>الملف الشخصي</h1>
+      <p>بيانات حسابك وعضوياتك وحالة تجربتك في مكان واحد.</p>
+    </header>
+    <p data-profile-status role="status" aria-live="polite">جارٍ التحقق من حسابك…</p>
     <a data-profile-login href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden>تسجيل الدخول</a>
-    <nav aria-label="تنقل الملف الشخصي"><a href="/app/trial/">تجربة 48 ساعة</a></nav>
-  </Card>
+    <button type="button" data-profile-retry hidden>إعادة المحاولة</button>
+    <div data-profile-details hidden>
+      <div class="profile-grid">
+        <section class="profile-card identity" aria-labelledby="identity-heading">
+          <p class="eyebrow">الحساب</p><h2 id="identity-heading">بياناتك الشخصية</h2>
+          <span class="avatar" data-profile-avatar aria-hidden="true"></span>
+          <dl>
+            <div><dt>الاسم</dt><dd><bdi data-profile-name></bdi></dd></div>
+            <div><dt>البريد الإلكتروني</dt><dd><bdi dir="auto" data-profile-email></bdi></dd></div>
+            <div><dt>معرّف الحساب</dt><dd><bdi dir="ltr" data-profile-id></bdi></dd></div>
+            <div data-profile-joined-row hidden><dt>تاريخ الانضمام</dt><dd data-profile-joined></dd></div>
+            <div><dt>بداية الجلسة الحالية</dt><dd data-profile-last-login></dd></div>
+            <div data-profile-sessions-row hidden><dt>الجلسات النشطة</dt><dd data-profile-sessions></dd></div>
+          </dl>
+          <a data-profile-verify href="/app/settings/#account" hidden>توثيق البريد الإلكتروني</a>
+          <button type="button" data-profile-copy>نسخ معرّف الحساب</button>
+          <p class="feedback" data-profile-copy-status role="status" aria-live="polite"></p>
+        </section>
+        <section class="profile-card" aria-labelledby="trial-heading">
+          <p class="eyebrow">الاستكشاف</p><h2 id="trial-heading">تجربة 48 ساعة</h2>
+          <p data-profile-trial>جارٍ تحميل حالة التجربة…</p>
+          <a href="/app/trial/">عرض التجربة <span aria-hidden="true">←</span></a>
+        </section>
+        <section class="profile-card memberships" aria-labelledby="membership-heading">
+          <p class="eyebrow">مساحات العمل</p><h2 id="membership-heading">عضوياتك وأدوارك</h2>
+          <p data-profile-memberships-status role="status">جارٍ تحميل العضويات…</p>
+          <ul data-profile-memberships></ul>
+          <a data-profile-create href="/app/kernel/" hidden>إنشاء مساحة عمل</a>
+          <a href="/app/kernel/">إدارة مساحة العمل <span aria-hidden="true">←</span></a>
+        </section>
+        <section class="profile-card" aria-labelledby="account-heading">
+          <p class="eyebrow">إدارة الحساب</p><h2 id="account-heading">الإعدادات والأمان</h2>
+          <nav class="account-links" aria-label="إدارة الحساب"><a href="/app/settings/#account">إعدادات الحساب</a><a href="/app/settings/#security">الأمان والجلسات</a></nav>
+          <button type="button" data-profile-sign-out>تسجيل الخروج</button>
+          <p class="feedback" data-profile-action-status role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+    <noscript>فعّل JavaScript لعرض بيانات الحساب.</noscript>
+  </section>
 </AppLayout>
-<script>
-  import { createWorkspaceAuth, getWorkspaceSession } from '../../../scripts/workspace-context';
-  const status = document.querySelector<HTMLElement>('[data-profile-status]')!;
-  const details = document.querySelector<HTMLElement>('[data-profile-details]')!;
-  const name = details.querySelector('[data-profile-name]')!;
-  const email = details.querySelector('[data-profile-email]')!;
-  const login = document.querySelector<HTMLElement>('[data-profile-login]')!;
-  let generation = 0;
-  function clear() {
-    generation++;
-    details.hidden = true;
-    name.textContent = email.textContent = '';
-  }
-  async function load() {
-    clear();
-    const version = generation;
-    const result = await getWorkspaceSession(createWorkspaceAuth(), true).catch(() => null);
-    if (version !== generation) return;
-    const user = result?.data?.session && result.data.user;
-    if (!user) {
-      status.textContent = !result || result.error ? 'تعذر التحقق من الحساب حاليًا.' : 'سجّل الدخول لعرض ملفك الشخصي.';
-      login.hidden = false;
-      return;
-    }
-    name.textContent = user.name;
-    email.textContent = user.email;
-    details.hidden = false;
-    login.hidden = true;
-    status.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
-  }
-  document.addEventListener('workspace-session-ended', () => {
-    clear();
-    status.textContent = 'انتهت الجلسة.';
-    login.hidden = false;
-  });
-  window.addEventListener('pagehide', clear);
-  window.addEventListener('pageshow', event => { if (event.persisted) void load(); });
-  void load();
-</script>
+<script>import '../../../scripts/profile';</script>
+<style>
+  .profile { max-width: 1050px; margin-inline: auto; padding: clamp(20px, 4vw, 48px); overflow-wrap: anywhere; }
+  .profile-header { margin-block-end: 2rem; } .profile-header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: .35rem; }
+  .profile-header p, .profile-card p { line-height: 1.8; }
+  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .04em; margin: 0; }
+  .avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; font-weight: 700; margin-block: 1rem; }
+  .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .profile-card { border: 1px solid var(--color-border, #d5d9df); border-radius: 16px; padding: clamp(20px, 3vw, 30px); background: var(--color-surface, #fff); color: var(--color-text, #18212b); }
+  .profile-card h2 { font-size: 1.3rem; margin-block: .5rem 1.2rem; }
+  dl { margin: 0; } dl > div { border-block-start: 1px solid var(--color-border, #d5d9df); padding-block: .9rem; } dt { font-size: .85rem; } dd { margin: .25rem 0 0; font-weight: 700; }
+  ul { padding-inline-start: 1.3rem; line-height: 1.9; } .account-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
+  .profile :global(a) { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; text-decoration: underline; text-underline-offset: .2em; }
+  .account-links { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  button { min-height: 44px; padding: .6rem 1rem; font: inherit; cursor: pointer; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; }
+  button:disabled { cursor: wait; opacity: .65; } :is(button,a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .feedback:empty { display: none; } [hidden] { display: none !important; }
+  @media (max-width: 650px) { .profile-grid { grid-template-columns: 1fr; } }
+</style>

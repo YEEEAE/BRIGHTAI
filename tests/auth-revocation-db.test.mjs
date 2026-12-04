@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
-import { beginSubjectRevocation, finishSubjectRevocation } from '../src/server/kernel/auth.mjs';
+import { beginSubjectRevocation, finishSubjectRevocation, abortSubjectRevocation, assertNotRevoked } from '../src/server/kernel/auth.mjs';
+import { proxyAuth } from '../src/server/kernel/auth-proxy.mjs';
 import { installSchema, localDatabaseUrl } from './helpers/database.mjs';
 import { useEnv } from './helpers/security-env.mjs';
 
@@ -31,6 +32,63 @@ test('durable cutoffs are actor-scoped and an older sign-out cannot clear a newe
     assert.equal(ended.pending_through, null);
     assert.ok(Number(ended.revoked_through) >= Math.floor(Date.now() / 1000) - 5);
     assert.equal((await snapshot(users[1])).pending_attempt, second);
+
+    const a = await beginSubjectRevocation(users[0]);
+    const b = await beginSubjectRevocation(users[0]);
+    await admin.query(`UPDATE public.aigas_auth_revocations SET
+      revoked_through=floor(extract(epoch from clock_timestamp()))::bigint-60,
+      pending_through=floor(extract(epoch from clock_timestamp()))::bigint-30 WHERE user_id=$1`, [users[0]]);
+    await finishSubjectRevocation(users[0], a);
+    const delayed = await snapshot(users[0]);
+    assert.equal(delayed.pending_attempt, b);
+    assert.ok(Number(delayed.pending_through) >= Number(delayed.revoked_through));
+    await finishSubjectRevocation(users[0], b);
+    const unresolved = await beginSubjectRevocation(users[0]);
+    const completed = await beginSubjectRevocation(users[0]);
+    await finishSubjectRevocation(users[0], completed);
+    await admin.query("UPDATE public.aigas_auth_revocation_attempts SET created_at=now()-interval '60 seconds' WHERE user_id=$1 AND attempt_id=$2", [users[0], unresolved]);
+    const futureIdentity = { userId: users[0], issuedAt: Math.floor(Date.now() / 1000) + 60 };
+    await assert.rejects(assertNotRevoked(futureIdentity), error => error.status === 401);
+    await finishSubjectRevocation(users[0], unresolved);
+    await assertNotRevoked(futureIdentity);
+
+    useEnv(t, { NEON_AUTH_BASE_URL: 'https://auth.example.test/auth', NEON_AUTH_JWKS_URL: 'https://auth.example.test/jwks', AIGAS_APP_ENABLED: 'true' });
+    const request = new Request('https://brightai.live/auth/api/revoke-other-sessions', {
+      method: 'POST', headers: { origin: 'https://brightai.live', 'content-type': 'application/json', cookie: '__Host-brightai-auth.session_token=synthetic' }, body: '{}',
+    });
+    const response = await proxyAuth(request, 'revoke-other-sessions', async url => {
+      if (new URL(url).pathname.endsWith('/get-session')) return Response.json({ user: { id: users[0] }, session: { userId: users[0] } });
+      throw new Error('provider timeout');
+    });
+    assert.equal(response.status, 503);
+    await admin.query("UPDATE public.aigas_auth_revocation_attempts SET created_at=now()-interval '60 seconds' WHERE user_id=$1", [users[0]]);
+    await assert.rejects(assertNotRevoked(futureIdentity), error => error.status === 401);
+
+    // If the newer provider call finishes first, the older operation must
+    // advance the cutoff again when it later finishes.
+    const older = await beginSubjectRevocation(users[0]);
+    const latest = await beginSubjectRevocation(users[0]);
+    await finishSubjectRevocation(users[0], latest);
+    await admin.query('UPDATE public.aigas_auth_revocations SET revoked_through=0 WHERE user_id=$1', [users[0]]);
+    await finishSubjectRevocation(users[0], older);
+    const lateFinish = await snapshot(users[0]);
+    assert.equal(lateFinish.pending_attempt, null);
+    assert.ok(Number(lateFinish.revoked_through) >= Math.floor(Date.now() / 1000) - 5);
+
+    // A definitive rejection releases its fence without advancing the cutoff,
+    // and aborting a stale attempt cannot clear a newer pending fence.
+    await finishSubjectRevocation(users[1], second);
+    const baseline = await snapshot(users[1]);
+    const stale = await beginSubjectRevocation(users[1]);
+    const newest = await beginSubjectRevocation(users[1]);
+    await abortSubjectRevocation(users[1], stale);
+    assert.equal((await snapshot(users[1])).pending_attempt, newest);
+    await abortSubjectRevocation(users[1], newest);
+    const afterAbort = await snapshot(users[1]);
+    assert.equal(afterAbort.pending_attempt, null);
+    assert.equal(afterAbort.pending_through, null);
+    assert.equal(afterAbort.revoked_through, baseline.revoked_through);
+    await assertNotRevoked({ userId: users[1], issuedAt: Math.floor(Date.now() / 1000) + 60 });
 
     const limited = new pg.Client({ connectionString: app.href });
     await limited.connect();

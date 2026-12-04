@@ -45,13 +45,15 @@ function keySetFor(jwks) {
   return keys;
 }
 
-async function assertNotRevoked(identity) {
+export async function assertNotRevoked(identity) {
   let revoked;
   try {
     revoked = await transaction(async db => {
       await setActorScope(db, identity.userId);
       const { rowCount } = await db.query(
-        'SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1 AND greatest(revoked_through, pending_through) >= $2',
+        `SELECT 1 WHERE EXISTS (
+          SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1 AND greatest(revoked_through, pending_through) >= $2
+        ) OR EXISTS (SELECT 1 FROM public.aigas_auth_revocation_attempts WHERE user_id=$1)`,
         [identity.userId, Math.floor(identity.issuedAt)],
       );
       return rowCount > 0;
@@ -69,19 +71,36 @@ export async function beginSubjectRevocation(userId) {
   const attempt = randomUUID();
   // Neon JWTs identify the user and do not carry a session id. Store the
   // cutoff by provider UUID so every app instance blocks previously issued JWTs.
-  // Cover the 10-second provider call and 5-second confirmation even if the
-  // application exits before it can settle the final cutoff.
+  // Every in-flight operation gets a durable fence; timeout or process death
+  // cannot prove the provider did not mutate the session. The committed cutoff
+  // is only advanced on success: a definitive rejection can abort its fence
+  // without logging the user out.
   await transaction(async db => {
     await setActorScope(db, userId);
     await db.query(`WITH cutoff AS (SELECT floor(extract(epoch FROM clock_timestamp()))::bigint AS second)
       INSERT INTO public.aigas_auth_revocations (user_id, revoked_through, pending_through, pending_attempt)
-      SELECT $1, second, second+20, $2 FROM cutoff
+      SELECT $1, 0, second+20, $2 FROM cutoff
       ON CONFLICT (user_id) DO UPDATE SET
-        revoked_through = greatest(aigas_auth_revocations.revoked_through, aigas_auth_revocations.pending_through, excluded.revoked_through),
         pending_through = greatest(aigas_auth_revocations.pending_through, excluded.pending_through),
         pending_attempt = excluded.pending_attempt`, [userId, attempt]);
+    await db.query('INSERT INTO public.aigas_auth_revocation_attempts (user_id, attempt_id) VALUES ($1,$2)', [userId, attempt]);
   });
   return attempt;
+}
+
+export async function abortSubjectRevocation(userId, attempt) {
+  if (!isUuid(userId) || !attempt) return;
+  await transaction(async db => {
+    await setActorScope(db, userId);
+    const removed = await db.query('DELETE FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2', [userId, attempt]);
+    if (!removed.rowCount) return;
+    // Only the newest fence owns the pending cutoff. Other unresolved attempts
+    // still block access through the attempts table.
+    await db.query(`UPDATE public.aigas_auth_revocations SET
+      pending_through = CASE WHEN pending_attempt=$2 THEN NULL ELSE pending_through END,
+      pending_attempt = CASE WHEN pending_attempt=$2 THEN NULL ELSE pending_attempt END
+      WHERE user_id=$1`, [userId, attempt]);
+  });
 }
 
 export async function finishSubjectRevocation(userId, attempt) {
@@ -89,14 +108,17 @@ export async function finishSubjectRevocation(userId, attempt) {
     await setActorScope(db, userId);
     const result = await db.query(`UPDATE public.aigas_auth_revocations SET
       revoked_through = greatest(revoked_through, floor(extract(epoch FROM clock_timestamp()))::bigint),
-      pending_through = NULL,
-      pending_attempt = NULL
-      WHERE user_id=$1 AND pending_attempt=$2`, [userId, attempt]);
-    // Another still-pending request owns the subject cutoff if it superseded ours.
-    if (!result.rowCount) {
-      const visible = await db.query('SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1', [userId]);
-      if (!visible.rowCount) throw new Error('missing subject cutoff');
-    }
+      pending_through = CASE
+        WHEN pending_attempt=$2 THEN NULL
+        WHEN pending_attempt IS NULL THEN NULL
+        ELSE greatest(pending_through, floor(extract(epoch FROM clock_timestamp()))::bigint) END,
+      pending_attempt = CASE WHEN pending_attempt=$2 THEN NULL ELSE pending_attempt END
+      WHERE user_id=$1 AND EXISTS (
+        SELECT 1 FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2
+      )`, [userId, attempt]);
+    if (!result.rowCount) throw new Error('missing subject cutoff');
+    const removed = await db.query('DELETE FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2', [userId, attempt]);
+    if (removed.rowCount !== 1) throw new Error('missing subject attempt');
   });
 }
 

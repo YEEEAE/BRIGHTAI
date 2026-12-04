@@ -37,3 +37,11 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB PG18.6 1/1 وconversion E2E PASS وbuild 67 صفحة؛ staging/production وقناة الإنتاج NOT VERIFIED. `Audit/commercial-entitlements-pov-2026-11-30/REPORT.md`.
 - 2026-11-29 PARTIAL P11 أساس التجربة/المصادقة: auth E2E محلي كامل (JWT EdDSA/JWKS، Origin/CSRF، دعوة، trial 48h/expiry) + trial DB (حصص/إلغاء/انتهاء/one-per-identity/operator) PASS على PG18.6 + HTTP E2E مصادق لدورة kernel/operator والحصص والانتهاء وفصل self-service PASS؛ MFA مرفوض صراحة وSSO بلا IdP حي؛ البيئة المستهدفة NOT VERIFIED. `Audit/p11-trial-http-2026-11-30/REPORT.md`, `Audit/p11-trial-commercial-auth-2026-11-29/REPORT.md`.
 - 2026-11-26 PARTIAL Firewall agent: API وحلقة metadata-only مع Kernel/Groq؛ مراجعة HG تربط الحمولة والمنحة وتعيد فحص المنحة؛ مفتاح الربط وتوحيد اسمَي مفتاح Groq محليًا PASS بلا اتصال خارجي؛ سجلا الاعتماد والميزانية غير مهيأة والبيئة المستهدفة NOT VERIFIED؛ تجربة فقط غير مدعومة في الربط؛ `Audit/firewall-agent-foundation-2026-11-26.md`, `Audit/firewall-groq-registry-pending-2026-11-26.md`.
+
+## Ledger (الأحدث أولًا)
+
+## [2026-12-04] — حساب/إعدادات وإبطال آمن
+- **تم:** `/app/profile/` و`/app/settings/` كاملتان ومربوطتان بالخادم والتنقل؛ العقود 78 مسارًا/128 أسلوبًا/98 عملية؛ `0059` و`DELTA_ORDER`.
+- **تم:** `abortSubjectRevocation` يفك قفل المحاولة المرفوضة بلا تقديم القطع، وإصلاح سباق `finish` عند اكتمال محاولة قديمة بعد الأحدث.
+- **التحقق:** PASS — build، 292 اختبار عقد/أمن، DB revocation على PG18.6، E2E 320/390/768/1440 مع axe=0، links 8/8، rehearsal، diff-check.
+- **الحالة:** DONE محليًا؛ النشر/الترحيل الخارجي NOT RUN.

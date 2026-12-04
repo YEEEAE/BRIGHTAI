@@ -1,9 +1,10 @@
 import { authOperations } from '../api/routes.mjs';
+import { responseSchemas } from '../api/response-schemas.mjs';
 import { errorBody } from './contracts.mjs';
 import { readJsonObject, validateBody } from '../api/json.mjs';
 import { authBodySchemas } from '../api/request-schemas.mjs';
 import { trustedApiOrigin } from '../api/origin.mjs';
-import { authConfig, beginSubjectRevocation, finishSubjectRevocation } from './auth.mjs';
+import { authConfig, beginSubjectRevocation, finishSubjectRevocation, abortSubjectRevocation } from './auth.mjs';
 import { isPortalEnabled } from './env.mjs';
 import { isUuid } from './core.mjs';
 import { authEvents } from './auth-events.mjs';
@@ -103,7 +104,7 @@ export function clearUnreplacedSessionCookies(request, response, replacementCook
   }
 }
 
-export async function proxyAuth(request, path, fetchUpstream = fetch) {
+export async function proxyAuth(request, path, fetchUpstream = fetch, revocations = { begin: beginSubjectRevocation, finish: finishSubjectRevocation, abort: abortSubjectRevocation }) {
   const url = new URL(request.url);
   const method = request.method;
   if (!Object.hasOwn(authOperations, path) || authOperations[path] !== method) return failure('AUTH_ROUTE_UNAVAILABLE', 404);
@@ -129,10 +130,11 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
   if (clientInfo) headers.set('X-Neon-Client-Info', clientInfo);
 
   let body;
+  let payload;
   if (method === 'POST') {
     if (origin !== expectedOrigin) return failure('ORIGIN_REJECTED', 403);
     try {
-      const payload = validateBody(authBodySchemas[path], await readJsonObject(request, 8192));
+      payload = validateBody(authBodySchemas[path], await readJsonObject(request, 8192));
       delete payload.callbackURL;
       body = JSON.stringify(payload);
     } catch (error) {
@@ -151,17 +153,36 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
   const credentialsEvent = sessionEstablishing.has(path) ? authEvents() : null;
   signOutEvent?.('sign_out.requested');
   credentialsEvent?.('auth.initiated');
+  let signedOutUser = null;
+  let revocation = null;
+  let upstreamStarted = false;
   try {
-    const signedOutUser = signOutEvent ? (await activeSession(config, headers, fetchUpstream))?.user.id : null;
-    const revocation = signedOutUser ? await beginSubjectRevocation(signedOutUser) : null;
+    const needsCutoff = path === 'revoke-session' || path === 'revoke-other-sessions'
+      || (path === 'change-password' && payload?.revokeOtherSessions === true);
+    const session = (signOutEvent || needsCutoff) ? await activeSession(config, headers, fetchUpstream) : null;
+    if (needsCutoff && (!session || session.session.userId !== session.user.id)) throw new Error('invalid active session');
+    signedOutUser = session?.user.id ?? null;
+    revocation = signedOutUser ? await revocations.begin(signedOutUser) : null;
+    if (needsCutoff && !revocation) throw new Error('subject cutoff unavailable');
+    let settled = false;
+    const settle = async commit => {
+      if (!revocation || settled) return;
+      settled = true;
+      if (commit) await revocations.finish(signedOutUser, revocation);
+      else await revocations.abort(signedOutUser, revocation);
+    };
+    upstreamStarted = true;
     const upstream = await fetchUpstream(upstreamUrl, {
       method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000),
     });
     if (signOutEvent) {
-      if (!upstream.ok && upstream.status !== 401) throw new Error('sign-out rejected');
+      if (!upstream.ok && upstream.status !== 401) {
+        await settle(false);
+        throw new Error('sign-out rejected');
+      }
       // Check the original cookie at the provider with its cache disabled.
       if (await activeSession(config, headers, fetchUpstream)) throw new Error('session still active');
-      if (revocation) await finishSubjectRevocation(signedOutUser, revocation);
+      await settle(true);
       const response = json({ success: true });
       clearSsoCookies(response);
       clearGoogleFlow(response);
@@ -177,8 +198,9 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
       return failure('AUTH_UNAVAILABLE', 503);
     }
     if (path === 'get-session' && upstream.status === 401) return json(null);
-    const data = await upstream.json();
+    let data = await upstream.json();
     if (setupErrors.has(data?.code)) {
+      if (needsCutoff) await settle(false);
       credentialsEvent?.('auth.failed');
       return failure('AUTH_SETUP_REQUIRED', 503);
     }
@@ -187,6 +209,9 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
       return json({ success: true });
     }
     if (!upstream.ok) {
+      // A definitive provider rejection means no mutation happened, so the
+      // attempt fence can be released instead of locking the account.
+      if (needsCutoff) await settle(false);
       if (path === 'sign-in/email' || path === 'sign-in/email-otp') {
         credentialsEvent?.('auth.failed');
         return failure('SIGN_IN_REJECTED', 401);
@@ -196,8 +221,19 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     }
     if ((data === null && path !== 'get-session') ||
         (path === 'get-session' && data !== null && (typeof data !== 'object' || !('session' in data) || !('user' in data)))) {
+      // The provider returned success; commit the cutoff even if its body is unusable.
+      if (needsCutoff) await settle(true);
       return failure('AUTH_UNAVAILABLE', 503);
     }
+    if (['update-user', 'change-password', 'list-sessions', 'revoke-session', 'revoke-other-sessions'].includes(path)) {
+      const parsed = responseSchemas[`${method} /auth/api/${path}`].safeParse(data);
+      if (!parsed.success) {
+        if (needsCutoff) await settle(true);
+        return failure('AUTH_UNAVAILABLE', 503);
+      }
+      data = parsed.data;
+    }
+    if (needsCutoff) await settle(true);
     if (data?.twoFactorRedirect) return json({ twoFactorRedirect: true });
     if (data && !Array.isArray(data) && path !== 'token') {
       delete data.token;
@@ -222,6 +258,11 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     }
     return response;
   } catch {
+    // Before the provider call no mutation can have happened, so release the
+    // fence. After it started, an unknown outcome must keep the account locked.
+    if (revocation && !upstreamStarted) {
+      try { await revocations.abort(signedOutUser, revocation); } catch { /* fence remains closed */ }
+    }
     signOutEvent?.('sign_out.failed');
     credentialsEvent?.('auth.failed');
     return failure('AUTH_UNAVAILABLE', 503);

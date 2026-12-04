@@ -21,7 +21,7 @@ export function authDestination(params) {
     return { path: trialPath(product?.slug), auto: true, product };
   }
   if (labReturnPath(returnTo)) return { path: returnTo, auto: true, product: null };
-  if (returnTo === '/app/kernel/' || returnTo === '/app/profile/') return { path: returnTo, auto: true, product: null };
+  if (returnTo === '/app/kernel/' || returnTo === '/app/profile/' || returnTo === '/app/settings/') return { path: returnTo, auto: true, product: null };
   const product = productForReturnTo(returnTo);
   return product
     ? { path: productEntryPath(product.slug), auto: true, product }

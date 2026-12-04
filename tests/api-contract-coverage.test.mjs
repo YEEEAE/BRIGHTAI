@@ -4,7 +4,7 @@
 // method → handler → request schema → authorization → service → DB layer is
 // present in source. Runtime behaviour (status codes, envelopes, HEAD, 405) is
 // proven by tests/api-contract.test.mjs and tests/api-contract-status.test.mjs;
-// this file proves the wiring covers all 118 behaviours and that a route cannot
+// this file proves the wiring covers all 128 behaviours and that a route cannot
 // be registered without its handler, schemas and authorization class.
 import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
@@ -82,14 +82,14 @@ async function reachesAuthorization(relative, depth, seen = new Set()) {
   return false;
 }
 
-test('registry, published catalog and coverage register agree on 71 paths / 118 methods / 90 operations', () => {
+test('registry, published catalog and coverage register agree on 78 paths / 128 methods / 98 operations', () => {
   const summary = coverageSummary();
-  assert.equal(summary.registry.paths, 71);
-  assert.equal(summary.registry.methods, 118);
-  assert.equal(summary.published.operations, 90);
-  assert.equal(summary.published.paths, 71);
-  assert.equal(summary.register.length, 118);
-  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 118);
+  assert.equal(summary.registry.paths, 78);
+  assert.equal(summary.registry.methods, 128);
+  assert.equal(summary.published.operations, 98);
+  assert.equal(summary.published.paths, 78);
+  assert.equal(summary.register.length, 128);
+  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 128);
 
   const published = contractCatalog.operations.map(operation => `${operation.method} ${operation.path}`).sort();
   const nonHead = summary.register.filter(entry => entry.method !== 'HEAD').map(entry => `${entry.method} ${entry.path}`).sort();
@@ -197,7 +197,7 @@ test('every /app/api handler reaches an authorization-aware service and the DB l
   }
 });
 
-test('browser authentication and the prerendered OpenAPI document are covered outside the 118 denominator', async () => {
+test('browser authentication and the prerendered OpenAPI document are covered outside the 128 denominator', async () => {
   assert.deepEqual(OUTSIDE_SCOPE_SURFACES.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
   for (const surface of OUTSIDE_SCOPE_SURFACES) {
@@ -213,7 +213,7 @@ test('browser authentication and the prerendered OpenAPI document are covered ou
   assert.match(openapi, /export const prerender = true/);
 });
 
-test('all 63 TS wrappers are claimed once by the register or the outside-scope list', async () => {
+test('all 65 TS wrappers are claimed once by the register or the outside-scope list', async () => {
   const claimed = new Set();
   for (const entry of buildMethodRegister()) {
     for (const candidate of entry.handlerCandidates) if (await exists(candidate)) claimed.add(candidate);
@@ -229,7 +229,7 @@ test('all 63 TS wrappers are claimed once by the register or the outside-scope l
     if (!/^(?:app\/api|api|auth|docs)\//.test(path) && !/^(?:healthz|readyz)\.ts$/.test(path)) continue;
     wrappers.push(`src/pages/${path}`);
   }
-  assert.equal(wrappers.length, 63, `expected 63 TS wrappers, found ${wrappers.length}`);
+  assert.equal(wrappers.length, 65, `expected 65 TS wrappers, found ${wrappers.length}`);
   assert.deepEqual(wrappers.sort(), [...claimed].sort(), 'every wrapper must be claimed exactly once');
 });
 
@@ -261,10 +261,10 @@ test('409 and 422 are published for writes and produced by a real source path', 
 test('the published OpenAPI document carries the registry coverage block', async () => {
   const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
   const coverage = buildOpenApi()['x-aigas-coverage'];
-  assert.equal(coverage.registryPaths, 71);
-  assert.equal(coverage.methodBehaviours, 118);
-  assert.equal(coverage.publishedOperations, 90);
-  assert.equal(coverage.headProjections, 28);
+  assert.equal(coverage.registryPaths, 78);
+  assert.equal(coverage.methodBehaviours, 128);
+  assert.equal(coverage.publishedOperations, 98);
+  assert.equal(coverage.headProjections, 30);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/docs/openapi.json']);
   assert.ok(coverage.outsideScope.every(item => item.reason && item.verification));

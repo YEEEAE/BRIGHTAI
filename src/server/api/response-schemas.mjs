@@ -27,9 +27,19 @@ const policyHistory = z.strictObject({
   versionsPage: version.max(999), approvalsPage: version.max(999),
   hasMoreVersions: z.boolean(), hasMoreApprovals: z.boolean(),
 });
+const ack = z.union([z.strictObject({ status: z.literal(true) }), success]);
+const deletionRequest = z.strictObject({ id, status: z.enum(['PENDING','CANCELLED','PROCESSING','COMPLETED','REJECTED']), requestedAt: instant, cancelledAt: instant.nullable() });
 const authInvitation = z.object({ invitation: record });
 
 export const responseSchemas = {
+  'POST /auth/api/update-user': z.union([z.object({ user: record }), ack]),
+  'POST /auth/api/change-password': ack,
+  'POST /auth/api/revoke-session': ack,
+  'POST /auth/api/revoke-other-sessions': ack,
+  'GET /auth/api/list-sessions': z.array(z.object({ id: z.string().min(1), token: z.string().min(1), userId: id, expiresAt: instant, createdAt: instant, ipAddress: z.string().max(64).nullish(), userAgent: z.string().max(1024).nullish() })).max(50),
+  'GET /app/api/account/export': z.strictObject({ contract: z.literal('aigas-account-export-v1'), exportedAt: instant, identity: z.strictObject({ userId: id }), memberships: z.array(z.strictObject({tenantId: id, name: z.string(), role: z.string(), joinedAt: instant})), trial: record.nullable() }),
+  'GET /app/api/account/deletion': z.strictObject({ request: deletionRequest.nullable() }),
+  'POST /app/api/account/deletion': z.strictObject({ request: deletionRequest, created: z.boolean(), cancelled: z.boolean() }),
   'GET /app/api/kernel/registry': z.object({ entries: rows.max(100) }),
   'POST /app/api/kernel/registry': persisted.extend({ id, version, status: z.enum(['DRAFT','APPROVED','REVOKED']) }),
   'GET /healthz': z.strictObject({ ...release, status: z.literal('ok') }),

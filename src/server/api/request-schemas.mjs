@@ -30,6 +30,10 @@ const callbackURL = z.string().max(2048).optional();
 const invitation = z.strictObject({ invitationId: text(1, 128) });
 
 export const authBodySchemas = {
+  'update-user': z.strictObject({ name: text(2, 100) }),
+  'change-password': z.strictObject({ currentPassword: password, newPassword: z.string().min(8).max(256), revokeOtherSessions: z.boolean().optional() }),
+  'revoke-session': z.strictObject({ token: z.string().min(1).max(512) }),
+  'revoke-other-sessions': empty,
   'sign-up/email': z.strictObject({ email, password, name: text(1, 100), callbackURL }),
   'sign-in/email': z.strictObject({ email, password, rememberMe: z.boolean().optional(), callbackURL }),
   'sign-in/email-otp': z.strictObject({ email, otp }),
@@ -122,6 +126,10 @@ const agentPlan = z.strictObject({
 });
 
 const methodSchemas = {
+  'POST /app/api/account/deletion': z.discriminatedUnion('operation', [
+    z.strictObject({ operation: z.literal('request'), confirmation: z.literal('DELETE'), reason: z.string().trim().min(3).max(500).optional() }),
+    z.strictObject({ operation: z.literal('cancel') }),
+  ]),
   'POST /api/enterprise-inquiry': enterpriseInquirySchema,
   'POST /app/api/kernel/policies': policyOperation,
   'POST /app/api/kernel/registry': registryMutationSchema,

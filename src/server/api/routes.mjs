@@ -8,6 +8,8 @@ const endpoints = {
   '/api/observability': 'POST',
   '/api/public-demo/groq-sandbox': 'POST',
   '/api/security/csp-report': 'POST',
+  '/app/api/account/export': 'GET',
+  '/app/api/account/deletion': 'GET POST',
   '/app/api/firewall/evaluate': 'POST',
   '/app/api/firewall/agent': 'POST',
   '/app/api/firewall/guarded-executions': 'POST',
@@ -62,6 +64,8 @@ const endpoints = {
 };
 
 export const authOperations = {
+  'update-user': 'POST', 'change-password': 'POST', 'list-sessions': 'GET',
+  'revoke-session': 'POST', 'revoke-other-sessions': 'POST',
   'get-session': 'GET', token: 'GET', 'organization/list': 'GET', 'organization/list-invitations': 'GET',
   'sign-up/email': 'POST', 'sign-in/email': 'POST', 'sign-in/email-otp': 'POST', 'sign-out': 'POST',
   'email-otp/send-verification-otp': 'POST', 'email-otp/verify-email': 'POST',
@@ -86,6 +90,7 @@ export function isApiSurface(path) {
 
 export function queryShape(path, method, params) {
   if (method === 'HEAD') method = 'GET';
+  if (path.startsWith('/app/api/account/')) return {};
   if (path === '/auth/api/organization/list-invitations') return { organizationId: z.string().min(1).max(128) };
   if (path === '/auth/api/get-session') return { disableCookieCache: z.enum(['true', 'false']), disableRefresh: z.enum(['true', 'false']) };
   if (path === '/app/api/kernel/policies' && method === 'GET') {
