@@ -1,0 +1,150 @@
+diff --git a/src/components/WorkspaceAccount.astro b/src/components/WorkspaceAccount.astro
+index 55078044..ebb4cc85 100644
+--- a/src/components/WorkspaceAccount.astro
++++ b/src/components/WorkspaceAccount.astro
+@@ -10,6 +10,7 @@ const { publicLab = false } = Astro.props;
+     <p class="account-feedback" role="status" data-account-feedback></p>
+     <div class="account-actions">
+       <a href="/app/profile/">الملف الشخصي</a>
++      <a href="/app/kernel/" data-account-workspace hidden>مساحة العمل</a>
+       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
+       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
+       <button type="button" data-account-sign-out hidden>تسجيل الخروج</button>
+diff --git a/src/scripts/workspace-account.ts b/src/scripts/workspace-account.ts
+index 6ff63d4e..017278db 100644
+--- a/src/scripts/workspace-account.ts
++++ b/src/scripts/workspace-account.ts
+@@ -15,6 +15,7 @@ function mountAccount(root: HTMLDetailsElement) {
+   const panel = root.querySelector<HTMLElement>('[data-account-panel]')!;
+   const logout = root.querySelector<HTMLButtonElement>('[data-account-sign-out]')!;
+   const signIn = root.querySelector<HTMLAnchorElement>('[data-account-sign-in]')!;
++  const workspace = root.querySelector<HTMLAnchorElement>('[data-account-workspace]')!;
+   const publicLab = root.dataset.publicLab === 'true';
+   const labels = { NOT_STARTED: 'لم تبدأ', NOT_CONFIGURED: 'غير متاحة', ACTIVE: 'نشطة', EXPIRED: 'منتهية' };
+   let generation = 0;
+@@ -30,6 +31,7 @@ function mountAccount(root: HTMLDetailsElement) {
+     initials.textContent = 'م';
+     trialStatus.textContent = 'عرض مدة التجربة';
+     logout.hidden = true;
++    workspace.hidden = true;
+     signIn.hidden = false;
+   }
+ 
+@@ -43,6 +45,7 @@ function mountAccount(root: HTMLDetailsElement) {
+         if (!publicLab) clear();
+         else {
+           logout.hidden = true;
++          workspace.hidden = true;
+           signIn.hidden = false;
+           trialStatus.textContent = 'عرض مدة التجربة';
+         }
+@@ -56,6 +59,7 @@ function mountAccount(root: HTMLDetailsElement) {
+         accountStatus.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
+       }
+       logout.hidden = false;
++      workspace.hidden = false;
+       signIn.hidden = true;
+       root.hidden = false;
+       return true;
+@@ -127,9 +131,11 @@ function mountAccount(root: HTMLDetailsElement) {
+       logout.focus();
+       return;
+     }
++    generation++;
++    clearInterval(trialTimer);
+     for (const field of [name, email, initials, accountStatus, trialStatus]) field.textContent = '';
+-    const main = document.querySelector('main');
+-    main?.setAttribute('hidden', '');
++    workspace.hidden = true;
++    if (!publicLab) document.querySelector('main')?.setAttribute('hidden', '');
+     feedback.textContent = 'تم تسجيل الخروج.';
+     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
+       const exit = panel.animate(
+diff --git a/src/scripts/workspace-context.ts b/src/scripts/workspace-context.ts
+index e13a7a93..90dd010a 100644
+--- a/src/scripts/workspace-context.ts
++++ b/src/scripts/workspace-context.ts
+@@ -32,7 +32,12 @@ export function createWorkspaceAuth(): WorkspaceAuth {
+     get(target, key, receiver) {
+       if (key === 'signOut') return async () => {
+         const result = await target.signOut({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
+-        if (!result.error) { sessionChannel?.postMessage('SIGN_OUT'); document.dispatchEvent(new Event('workspace-session-ended')); setWorkspace(''); }
++        if (result.error) return result;
++        // Only the server's explicit revocation confirmation can end the UI session.
++        if (result.data?.success !== true) throw new Error('تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.');
++        sessionChannel?.postMessage('SIGN_OUT');
++        document.dispatchEvent(new Event('workspace-session-ended'));
++        setWorkspace('');
+         return result;
+       };
+       // The declared contract is a token or null. The provider client throws when no
+diff --git a/tests/auth-browser.e2e.mjs b/tests/auth-browser.e2e.mjs
+index f73264b9..0a590912 100644
+--- a/tests/auth-browser.e2e.mjs
++++ b/tests/auth-browser.e2e.mjs
+@@ -721,21 +721,63 @@ try {
+   assert.equal(await menu.locator('[data-account-email]').textContent(), googleEmail);
+   await audit('Account menu');
+   await screenshot('account-menu');
++  assert.ok(await menu.getByRole('link', { name: 'مساحة العمل', exact: true }).isVisible());
++  const profileHref = await menu.getByRole('link', { name: 'الملف الشخصي' }).getAttribute('href');
++  const profile = await googleContext.newPage();
++  const profileResponse = await profile.goto(new URL(profileHref, newInstance).href);
++  assert.ok(profileResponse.ok());
++  assert.match(await profileResponse.headerValue('cache-control'), /private.*no-store/);
++  assert.equal(await profileResponse.headerValue('referrer-policy'), 'no-referrer');
++  const profileEmail = profile.locator('[data-profile-email]');
++  await profileEmail.filter({ hasText: googleEmail }).waitFor();
++  assert.equal((await profileResponse.text()).includes(googleEmail), false);
+   await googlePage.keyboard.press('Escape');
+   assert.equal(await menu.evaluate(el => el.open), false);
++
++  const profilePath = '/app/profile/';
++  await googlePage.goto(newInstance + '/demo/governance/');
+   await menu.locator('summary').click();
+-  await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
++  await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
++  assert.equal(await menu.locator('[data-account-email]').textContent(), '');
++  await menu.getByRole('link', { name: 'الملف الشخصي' }).click();
++  await googlePage.waitForURL(newInstance + profilePath);
++  await googlePage.locator('[data-profile-email]').filter({ hasText: googleEmail }).waitFor();
++  await audit('Account profile');
++  await screenshot('account-profile');
++
++  const signOutUrl = newInstance + '/auth/api/sign-out/';
++  await googlePage.route(signOutUrl, route => route.fulfill({ status: 200, json: {} }), { times: 1 });
++  await menu.locator('summary').click();
++  const signOut = menu.getByRole('button', { name: 'تسجيل الخروج' });
++  await signOut.click();
++  await menu.getByRole('status').filter({ hasText: /تعذر تأكيد تسجيل الخروج/ }).waitFor();
++  assert.equal(googlePage.url(), newInstance + profilePath);
++  assert.ok(await signOut.isEnabled());
++  assert.ok(await googlePage.locator('[data-profile-details]').isVisible());
++  await screenshot('sign-out-unconfirmed');
++  await signOut.click();
+   await menu.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor();
+   if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
+   await googlePage.waitForURL(newInstance + '/demo/governance/');
+   assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
++  await profile.locator('[data-profile-status]').filter({ hasText: 'انتهت الجلسة.' }).waitFor();
++  assert.equal(await profileEmail.textContent(), '');
++  await profile.reload();
++  const profileLogin = profile.locator('[data-profile-login]');
++  await profileLogin.waitFor();
++  assert.equal(new URL(await profileLogin.getAttribute('href'), newInstance).searchParams.get('returnTo'), '/app/profile/');
++  await profile.close();
+   await screenshot('signed-out');
+   // A second already-running app instance must independently refuse the stale JWT.
+   assert.equal((await fetch(base + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
+   const coldInstance = await startApp({ enabled: true, configured: true, cert });
+   assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
+   await googlePage.goBack();
+-  assert.equal(await menu.isVisible(), false);
++  await googlePage.waitForURL(newInstance + '/demo/governance/');
++  await menu.locator('summary').click();
++  await menu.getByRole('link', { name: 'تسجيل الدخول' }).waitFor();
++  assert.equal(await menu.getByRole('button', { name: 'تسجيل الخروج' }).isVisible(), false);
++  assert.equal(await menu.locator('[data-account-email]').textContent(), '');
+   await delay(1100);
+   await googlePage.goto(entry);
+   await googleButton.click();

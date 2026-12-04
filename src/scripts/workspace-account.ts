@@ -15,6 +15,7 @@ function mountAccount(root: HTMLDetailsElement) {
   const panel = root.querySelector<HTMLElement>('[data-account-panel]')!;
   const logout = root.querySelector<HTMLButtonElement>('[data-account-sign-out]')!;
   const signIn = root.querySelector<HTMLAnchorElement>('[data-account-sign-in]')!;
+  const workspace = root.querySelector<HTMLAnchorElement>('[data-account-workspace]')!;
   const publicLab = root.dataset.publicLab === 'true';
   const labels = { NOT_STARTED: 'لم تبدأ', NOT_CONFIGURED: 'غير متاحة', ACTIVE: 'نشطة', EXPIRED: 'منتهية' };
   let generation = 0;
@@ -30,6 +31,7 @@ function mountAccount(root: HTMLDetailsElement) {
     initials.textContent = 'م';
     trialStatus.textContent = 'عرض مدة التجربة';
     logout.hidden = true;
+    workspace.hidden = true;
     signIn.hidden = false;
   }
 
@@ -43,6 +45,7 @@ function mountAccount(root: HTMLDetailsElement) {
         if (!publicLab) clear();
         else {
           logout.hidden = true;
+          workspace.hidden = true;
           signIn.hidden = false;
           trialStatus.textContent = 'عرض مدة التجربة';
         }
@@ -56,6 +59,7 @@ function mountAccount(root: HTMLDetailsElement) {
         accountStatus.textContent = user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد';
       }
       logout.hidden = false;
+      workspace.hidden = false;
       signIn.hidden = true;
       root.hidden = false;
       return true;
@@ -127,9 +131,11 @@ function mountAccount(root: HTMLDetailsElement) {
       logout.focus();
       return;
     }
+    generation++;
+    clearInterval(trialTimer);
     for (const field of [name, email, initials, accountStatus, trialStatus]) field.textContent = '';
-    const main = document.querySelector('main');
-    main?.setAttribute('hidden', '');
+    workspace.hidden = true;
+    if (!publicLab) document.querySelector('main')?.setAttribute('hidden', '');
     feedback.textContent = 'تم تسجيل الخروج.';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
       const exit = panel.animate(

@@ -32,7 +32,12 @@ export function createWorkspaceAuth(): WorkspaceAuth {
     get(target, key, receiver) {
       if (key === 'signOut') return async () => {
         const result = await target.signOut({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
-        if (!result.error) { sessionChannel?.postMessage('SIGN_OUT'); document.dispatchEvent(new Event('workspace-session-ended')); setWorkspace(''); }
+        if (result.error) return result;
+        // Only the server's explicit revocation confirmation can end the UI session.
+        if (result.data?.success !== true) throw new Error('تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.');
+        sessionChannel?.postMessage('SIGN_OUT');
+        document.dispatchEvent(new Event('workspace-session-ended'));
+        setWorkspace('');
         return result;
       };
       // The declared contract is a token or null. The provider client throws when no

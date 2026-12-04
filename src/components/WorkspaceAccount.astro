@@ -10,6 +10,7 @@ const { publicLab = false } = Astro.props;
     <p class="account-feedback" role="status" data-account-feedback></p>
     <div class="account-actions">
       <a href="/app/profile/">الملف الشخصي</a>
+      <a href="/app/kernel/" data-account-workspace hidden>مساحة العمل</a>
       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
       <button type="button" data-account-sign-out hidden>تسجيل الخروج</button>
