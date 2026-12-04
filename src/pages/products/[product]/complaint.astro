@@ -1,17 +1,13 @@
 ---
+import LabSessionRefresh from '../../../components/LabSessionRefresh.astro';
 import PageShell from '../../../components/PageShell.astro';
 import LabShell from '../../../components/LabShell.astro';
 import { complaintStations, complaintPath } from '../../../shared/complaint-journey';
 import { productForSlug } from '../../../shared/product-navigation.mjs';
 
-export const prerender = true;
-export function getStaticPaths() {
-  return complaintStations.map((station, index) => ({
-    params: { product: station.slug },
-    props: { index },
-  }));
-}
-const { index }: { index: number } = Astro.props;
+export const prerender = false;
+const index = complaintStations.findIndex(station => station.slug === Astro.params.product);
+if (index < 0) return new Response(null, { status: 404 });
 const station = complaintStations[index];
 const next = complaintStations[index + 1];
 const product = productForSlug(station.slug)!;
@@ -74,6 +70,7 @@ const nextProduct = next && productForSlug(next.slug);
       {next && <a class="journey-next" data-journey-next href={complaintPath(next.slug)} hidden>تابع إلى <bdi dir="ltr">{nextProduct?.name}</bdi> <span aria-hidden="true">←</span></a>}
     </section>
   </LabShell>
+  <LabSessionRefresh />
 </PageShell>
 <script src="../../../scripts/complaint-journey.ts"></script>
 <style>

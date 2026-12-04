@@ -32,7 +32,7 @@ const { publicLab = false } = Astro.props;
   summary::after { content: ""; inline-size: .45rem; block-size: .45rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-inline-start: .25rem; }
   details[open] summary::after { transform: rotate(225deg); }
   .account-initials { display: grid; place-content: center; inline-size: 27px; block-size: 27px; border-radius: 50%; color: #201707; background: #f3c876; font-weight: 600; }
-  .account-panel { position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid #484c39; border-radius: 10px; background: #181b14; box-shadow: 0 12px 30px #000a; overflow-wrap: anywhere; }
+  .account-panel { box-sizing: border-box; position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid #484c39; border-radius: 10px; background: #181b14; box-shadow: 0 12px 30px #000a; overflow-wrap: anywhere; }
   .account-name { font-size: 1rem; font-weight: 600; margin: 0; }
   .account-email { color: #c6cbbb; }
   .account-label { display: none; }

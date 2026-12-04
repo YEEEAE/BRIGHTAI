@@ -636,6 +636,21 @@ try {
   upstreamOrigin = newInstance;
   const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
   const googlePage = await googleContext.newPage();
+  const labPaths = [
+    '/demo/governance/', '/demo/developer-workbench/', '/demo/kernel/',
+    ...['firewall', 'human-gate', 'risk-engine', 'ledger', 'secure-chat'].flatMap(slug =>
+      [`/demo/${slug}/`, `/products/${slug}/complaint/`]),
+  ];
+  for (const path of labPaths) {
+    const denied = await googleContext.request.get(newInstance + path, { maxRedirects: 0 });
+    assert.equal(denied.status(), 303, path);
+    assert.match(denied.headers()['cache-control'], /private.*no-store/);
+    assert.equal(new URL(denied.headers().location, newInstance).searchParams.get('returnTo'), path);
+    assert.equal(await denied.text(), '');
+  }
+  const noHeadSession = await googleContext.request.head(newInstance + '/demo/governance/', { maxRedirects: 0 });
+  assert.equal(noHeadSession.status(), 303);
+
   const images = process.env.AUTH_EVIDENCE_DIR;
   if (images) await mkdir(images, { recursive: true });
   const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
@@ -734,6 +749,13 @@ try {
   await googlePage.keyboard.press('Escape');
   assert.equal(await menu.evaluate(el => el.open), false);
 
+  for (const path of labPaths) {
+    const admitted = await googleContext.request.get(newInstance + path, { maxRedirects: 0 });
+    assert.equal(admitted.status(), 200, path);
+    assert.equal(admitted.headers()['x-brightai-lab-session'], 'verified');
+    assert.match(admitted.headers()['cache-control'], /private.*no-store/);
+    assert.doesNotMatch(await admitted.text(), /googletagmanager\.com\/gtag\/js/);
+  }
   const profilePath = '/app/profile/';
   await googlePage.goto(newInstance + '/demo/governance/');
   await menu.locator('summary').click();
@@ -758,7 +780,7 @@ try {
   await signOut.click();
   await menu.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor();
   if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
-  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  await googlePage.waitForURL(newInstance + '/products/#lab');
   assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
   await profile.locator('[data-profile-status]').filter({ hasText: 'انتهت الجلسة.' }).waitFor();
   assert.equal(await profileEmail.textContent(), '');
@@ -773,14 +795,12 @@ try {
   const coldInstance = await startApp({ enabled: true, configured: true, cert });
   assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
   await googlePage.goBack();
-  await googlePage.waitForURL(newInstance + '/demo/governance/');
-  await menu.locator('summary').click();
-  await menu.getByRole('link', { name: 'تسجيل الدخول' }).waitFor();
-  assert.equal(await menu.getByRole('button', { name: 'تسجيل الخروج' }).isVisible(), false);
-  assert.equal(await menu.locator('[data-account-email]').textContent(), '');
+  await googlePage.waitForURL(url => url.pathname === '/auth/sign-up/' && url.searchParams.get('returnTo') === '/demo/governance/');
+  assert.equal(await googlePage.locator('#governance-lab').count(), 0);
   await delay(1100);
-  await googlePage.goto(entry);
   await googleButton.click();
+  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  await googlePage.goto(newInstance + '/app/trial/');
   await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
   assert.deepEqual(await trialWindow(), activatedWindow);
   const flags = (await db.query(`SELECT
@@ -791,7 +811,7 @@ try {
   await googlePage.emulateMedia({ reducedMotion: 'reduce' });
   await menu.locator('summary').click();
   await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
-  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  await googlePage.waitForURL(newInstance + '/products/#lab');
   assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
   await googleContext.close();
   console.log('PASS synthetic Google exchange, product return, one 48h trial, account Escape, sign-out and replica revocation');

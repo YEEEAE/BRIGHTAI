@@ -1,3 +1,4 @@
+import { startLabAuthFixture } from './helpers/lab-auth.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import AxeBuilder from '@axe-core/playwright';
@@ -5,13 +6,14 @@ import { chromium } from 'playwright';
 import { contractCatalog } from '../src/server/api/contract-catalog.mjs';
 
 const origin = 'http://127.0.0.1:4329';
+const labAuth = await startLabAuthFixture();
 const server = spawn(process.execPath, ['scripts/server.mjs'], {
-  env: { PATH: process.env.PATH, HOST: '127.0.0.1', PORT: '4329' }, stdio: 'ignore',
+  env: { PATH: process.env.PATH, HOST: '127.0.0.1', PORT: '4329', ...labAuth.env }, stdio: 'ignore',
 });
 let browser;
 try {
   for (let attempt = 0; ; attempt++) {
-    try { if ((await fetch(origin + '/demo/governance/')).ok) break; } catch {}
+    try { if ((await fetch(origin + '/healthz/')).ok) break; } catch {}
     assert(attempt < 50 && server.exitCode === null, 'Local built server must start');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
@@ -20,6 +22,7 @@ try {
   assert.equal((await openApiResponse.json()).openapi, '3.1.0');
   browser = await chromium.launch({ channel: 'chrome' });
   const context = await browser.newContext();
+  await labAuth.signIn(context, origin);
   const page = await context.newPage();
   const requests = [];
   page.on('request', request => requests.push(request));
@@ -222,6 +225,7 @@ try {
   assert.match(await page.getByRole('status').innerText(), /انتهت مدة الجلسة/);
 
   const liveContext = await browser.newContext();
+  await labAuth.signIn(liveContext, origin);
   const live = await liveContext.newPage();
   const liveUrl = origin + '/demo/governance/#live-governance';
   await live.goto(liveUrl);
@@ -274,6 +278,7 @@ try {
   // Fail closed when WebCrypto is missing: export and verification must report
   // BLOCKED and must not create a placeholder hash or a download.
   const noCrypto = await browser.newContext();
+  await labAuth.signIn(noCrypto, origin);
   const blocked = await noCrypto.newPage();
   await blocked.addInitScript(() => {
     Object.defineProperty(Crypto.prototype, 'subtle', { configurable: true, get: () => undefined });
@@ -298,4 +303,5 @@ try {
 } finally {
   await browser?.close();
   server.kill();
+  await labAuth.close();
 }

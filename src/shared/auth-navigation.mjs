@@ -1,5 +1,9 @@
 import { trialPath } from './access-journey.mjs';
-import { productEntryPath, productForReturnTo, productForSlug } from './product-navigation.mjs';
+import { productEntryPath, productForReturnTo, productForSlug, productNavigation } from './product-navigation.mjs';
+
+const labPaths = new Set(['/demo/governance/', '/demo/developer-workbench/', '/demo/kernel/',
+  ...productNavigation.flatMap(({ slug }) => [`/demo/${slug}/`, `/products/${slug}/complaint/`])]);
+export const labReturnPath = value => labPaths.has(value) ? value : null;
 
 const invitationPath = '/auth/accept-invitation/';
 const invitationQuery = `${invitationPath}?invitationId=`;
@@ -16,6 +20,7 @@ export function authDestination(params) {
     const product = productForSlug(params.get('product'));
     return { path: trialPath(product?.slug), auto: true, product };
   }
+  if (labReturnPath(returnTo)) return { path: returnTo, auto: true, product: null };
   if (returnTo === '/app/kernel/' || returnTo === '/app/profile/') return { path: returnTo, auto: true, product: null };
   const product = productForReturnTo(returnTo);
   return product

@@ -1,6 +1,6 @@
 ---
 import { accessPath } from '../../shared/access-journey.mjs';
-import { authDestination, authPageQuery } from '../../shared/auth-navigation.mjs';
+import { authDestination, authPageQuery, labReturnPath } from '../../shared/auth-navigation.mjs';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { isPortalEnabled } from '../../server/kernel/env.mjs';
 import { authConfig } from '../../server/kernel/auth.mjs';
@@ -25,7 +25,7 @@ const googleMessages = {
 const googleOutcome = Astro.url.searchParams.get('google');
 const googleNotice = googleOutcome && Object.hasOwn(googleMessages, googleOutcome)
   ? googleMessages[googleOutcome as keyof typeof googleMessages] : '';
-const labPath = '/demo/governance/';
+const labPath = '/products/#lab';
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 ---
 
@@ -40,7 +40,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 </head>
 <body>
 <a class="skip-link" href="#main">انتقل للمحتوى</a>
-<header class="auth-header"><BrandLogo /><a class="lab-link" href={labPath}>العودة إلى مختبر الحوكمة <span aria-hidden="true">↗</span></a></header>
+<header class="auth-header"><BrandLogo /><a class="lab-link" href={labPath}>العودة إلى المنتجات <span aria-hidden="true">↗</span></a></header>
 <main id="main" class="auth-layout">
   <div class="auth-screen">
   {destination.product && <p class="product-context">المنتج المختار <bdi dir="ltr">{destination.product.name}</bdi></p>}
@@ -86,7 +86,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
       <div data-auth-session hidden>
         <h2>أنت مسجل دخول</h2>
         <p>الحساب الحالي: <bdi data-current-user></bdi></p>
-        <a class="button" href={destination.path} data-continue hidden>{destination.path.startsWith("/auth/") ? "العودة إلى الدعوات" : "فتح مساحة العمل"}</a>
+        <a class="button" href={destination.path} data-continue hidden>{destination.path.startsWith("/auth/") ? "العودة إلى الدعوات" : labReturnPath(destination.path) ? "فتح المختبر" : "فتح مساحة العمل"}</a>
         <button class="button" type="button" data-refresh>تحديث الجلسة</button>
         <button class="button" type="button" data-sign-out>تسجيل الخروج</button>
       </div>

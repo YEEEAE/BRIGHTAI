@@ -1,0 +1,20 @@
+<script>
+  function recheckLabSession() {
+    document.documentElement.hidden = true;
+    location.reload();
+  }
+
+  // A restored document must pass the server gate again before showing the lab.
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) document.documentElement.hidden = true;
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) recheckLabSession();
+  });
+  if (typeof BroadcastChannel !== 'undefined') {
+    const session = new BroadcastChannel('aigas-session');
+    session.addEventListener('message', event => {
+      if (event.data === 'SIGN_OUT') recheckLabSession();
+    });
+  }
+</script>

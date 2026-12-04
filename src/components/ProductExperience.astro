@@ -7,4 +7,32 @@ import LedgerDemo from './LedgerDemo.astro';
 interface Props { kind: string }
 const { kind } = Astro.props;
 ---
-{kind === 'secure-chat' ? <SecureChatDemo /> : kind === 'risk-engine' ? <RiskWorkspace demo /> : kind === 'human-gate' ? <HumanGateDemo /> : kind === 'firewall' ? <FirewallWorkspace /> : kind === 'ledger' ? <LedgerDemo /> : null}
+{kind === 'secure-chat' ? <SecureChatDemo /> : kind === 'risk-engine' ? <><RiskWorkspace demo />
+  <form class="risk-challenge" data-risk-challenge hidden>
+    <fieldset>
+      <legend>مساعد داخلي يقترح ردًا سيصل إلى عميل. من يراجع القرار؟</legend>
+      <label><input type="radio" name="reviewer" value="model" required /> المساعد نفسه</label>
+      <label><input type="radio" name="reviewer" value="person" /> مراجع بشري مخوّل</label>
+    </fieldset>
+    <button type="submit">تحقق من الاختيار</button>
+    <p role="status"></p>
+  </form>
+</> : kind === 'human-gate' ? <HumanGateDemo /> : kind === 'firewall' ? <FirewallWorkspace /> : kind === 'ledger' ? <LedgerDemo /> : null}
+
+<script>
+  const challenge = document.querySelector<HTMLFormElement>('[data-risk-challenge]');
+  if (challenge) {
+    challenge.hidden = false;
+    challenge.addEventListener('submit', event => {
+      event.preventDefault();
+      const reviewer = new FormData(challenge).get('reviewer');
+      challenge.querySelector('[role="status"]')!.textContent = reviewer === 'person'
+        ? 'أكملت التحدي. يستطيع المراجع المخوّل فحص الرد وتوثيق قراره.'
+        : 'حاول مرة أخرى. المراجعة تتطلب شخصًا مخوّلًا في هذا المثال.';
+    });
+  }
+</script>
+<style>
+  .risk-challenge { margin-block: 1rem; }
+  .risk-challenge label { display: flex; align-items: center; gap: .5rem; min-block-size: 44px; }
+</style>

@@ -1,3 +1,5 @@
+import { labReturnPath } from '../../../src/shared/auth-navigation.mjs';
+
 export const GA4_ID = 'G-9LMB4PGTWJ';
 export const GA4_TAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
 
@@ -136,8 +138,13 @@ function isConfidentialPath(pathname) {
   }
 }
 
+function isLabPath(pathname) {
+  const path = decodeURI(pathname).replace(/\/{2,}/g, '/').replace(/\/index\.html$/, '/');
+  return /^\/demo(?:\/|$)/.test(path) || Boolean(labReturnPath(path.endsWith('/') ? path : path + '/'));
+}
+
 function isPrivatePath(pathname) {
-  try { return PORTAL_PATH_RE.test(decodeURI(pathname)); }
+  try { return PORTAL_PATH_RE.test(decodeURI(pathname)) || isLabPath(pathname); }
   catch { return true; }
 }
 
@@ -199,12 +206,20 @@ function withoutConditionalValidators(request) {
 }
 
 async function handleOrigin(request, originFetch) {
+  const url = new URL(request.url);
+  if (!['brightai.live', 'www.brightai.live'].includes(url.hostname.toLowerCase())) return originFetch(request);
+  const pathname = url.pathname;
+  let lab = false;
+  try { lab = isLabPath(pathname); } catch { /* Invalid paths are handled by the origin. */ }
+  if (lab) {
+    const response = await originFetch(new Request(withoutConditionalValidators(request), { cache: 'no-store' }));
+    // Old static builds can still be served during the origin cutover.
+    if ((response.ok || response.status === 304) && response.headers.get('X-BrightAI-Lab-Session') !== 'verified') {
+      return new Response(null, { status: 503 });
+    }
+    return response;
+  }
   let response = await originFetch(request);
-  // Never inject the production measurement tag into preview or test hosts.
-  if (!['brightai.live', 'www.brightai.live'].includes(new URL(request.url).hostname.toLowerCase())) return response;
-  // Account and workspace documents can contain personal data. Do not inject
-  // analytics on these surfaces, including encoded path aliases.
-  const pathname = new URL(request.url).pathname;
   if (isPrivatePath(pathname)) return response;
   const acceptsHtml = (request.headers.get('accept') ?? '').toLowerCase().includes('text/html');
   if (response.status === 304 && request.method === 'GET' && acceptsHtml) {

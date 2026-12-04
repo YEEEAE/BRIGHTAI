@@ -1,12 +1,12 @@
 ---
+import LabSessionRefresh from '../../components/LabSessionRefresh.astro';
 import '../../styles/variables.css';
 import '../../styles/design-system.css';
 import Button from '../../components/design-system/Button.astro';
 import RiskEvaluation from '../../components/RiskEvaluation.astro';
 import WorkspaceAccount from '../../components/WorkspaceAccount.astro';
-import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../demo/governance.mjs';
-export const prerender = true;
+export const prerender = false;
 
 // Shell geometry and iconography are taken from the pinned reference revision
 // 476546341477171201. Labels stay ours; no reference content is copied.
@@ -51,7 +51,6 @@ const icons = {
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
   <link rel="canonical" href={new URL('/demo/governance/', Astro.site ?? Astro.url)} />
   <title>مختبر الحوكمة | BRIGHTAI</title>
-  <GoogleAnalytics />
 </head>
 <body class="ds-theme governance-page">
 <noscript><p class="ag-noscript">فعّل JavaScript لتشغيل المختبر.</p></noscript>
@@ -188,7 +187,7 @@ const icons = {
                   <div class="ag-step" id="step-risk"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chart}></span><div><b>Risk Engine</b><small>تقييم المخاطر</small></div><span class="ag-step-status" id="step-risk-status">—</span></div>
                   <div class="ag-step" id="step-firewall"><span class="ag-step-icon" aria-hidden="true" set:html={icons.shield}></span><div><b>Firewall</b><small>فحص المدخلات والسياسات</small></div><span class="ag-step-status" id="step-firewall-status">—</span></div>
                   <div class="ag-step" id="step-gate"><span class="ag-step-icon" aria-hidden="true" set:html={icons.user}></span><div><b>Human Gate</b><small>المراجعة عند التصعيد</small></div><span class="ag-step-status" id="step-gate-status">—</span></div>
-                  <div class="ag-step" id="step-chat"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chat}></span><div><b>Secure Chat</b><small>الإرسال غير متاح في المختبر العام</small></div><span class="ag-step-status" id="step-chat-status">—</span></div>
+                  <div class="ag-step" id="step-chat"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chat}></span><div><b>Secure Chat</b><small>الإرسال غير متاح في المختبر</small></div><span class="ag-step-status" id="step-chat-status">—</span></div>
                   <div class="ag-step" id="step-ledger"><span class="ag-step-icon" aria-hidden="true" set:html={icons.file}></span><div><b>Ledger</b><small>توثيق الأدلة</small></div><span class="ag-step-status" id="step-ledger-status">—</span></div>
                 </div>
                 <div class="ag-insight"><span aria-hidden="true" set:html={icons.lock}></span> قرارات الحوكمة تسبق الاستدعاء، وتوثّق جميع مراحل الجلسة.</div>
@@ -216,7 +215,7 @@ const icons = {
                 <div><h2 tabindex="-1">Live Governance</h2><p>تابع تشغيل وكيل موجود باستخدام معرّف التشغيل وصلاحيات مساحة عملك.</p></div>
                 <a class="ag-textbtn" href="#overview">Synthetic Sandbox</a>
               </div>
-              <p>تبدأ عمليات المنتجات من مساحة العمل المؤسسية. المختبر العام متاح للمحاكاة الاصطناعية.</p>
+              <p>تبدأ عمليات المنتجات من مساحة العمل المؤسسية. المختبر مخصص للمحاكاة الاصطناعية.</p>
               <ul class="ag-live-links" aria-label="مساحات عمل المنتجات">
                 {['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].map(key => (
                   <li><a href={`/app/${key}/`}>{[...workspace, ...integration].find(item => item.key === key)?.label ?? 'Secure Chat'}</a></li>
@@ -396,6 +395,7 @@ const icons = {
   import '../../scripts/governance-live';
   import '../../scripts/enterprise-request-modal';
 </script>
+<LabSessionRefresh />
 </body>
 </html>
 
@@ -665,6 +665,7 @@ const icons = {
   }
   @media (max-width: 22rem) {
     .ag-top-actions { gap: 4px; }
+    .ag-sim { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ag-app *, .ag-app *::before, .ag-app *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

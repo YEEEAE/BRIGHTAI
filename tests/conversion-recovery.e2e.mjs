@@ -1,3 +1,4 @@
+import { startLabAuthFixture } from './helpers/lab-auth.mjs';
 // Run after npm run build. The only recipient is a disposable HTTPS inbox on loopback.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
@@ -16,7 +17,7 @@ const address = 'conversion-fixture@example.test';
 const message = 'Synthetic conversion request marker';
 const token = 'disposable-loopback-relay';
 const attempts = [];
-let inbox, app, browser;
+let inbox, app, browser, labAuth;
 
 try {
   execFileSync('openssl', ['req', '-x509', '-nodes', '-newkey', 'rsa:2048', '-days', '1',
@@ -51,10 +52,12 @@ try {
   const port = reservation.address().port;
   await new Promise(resolve => reservation.close(resolve));
   const origin = 'http://127.0.0.1:' + port;
+  labAuth = await startLabAuthFixture();
+  await writeFile(join(directory, 'trusted.pem'), (await readFile(cert, 'utf8')) + '\n' + (await readFile(labAuth.env.NODE_EXTRA_CA_CERTS, 'utf8')));
   app = spawn(process.execPath, ['scripts/server.mjs'], {
     env: {
       PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
-      AIGAS_APP_ENABLED: 'false', NODE_EXTRA_CA_CERTS: cert,
+      ...labAuth.env, NODE_EXTRA_CA_CERTS: join(directory, 'trusted.pem'),
       BRIGHTAI_INQUIRY_RELAY_URL: 'https://127.0.0.1:' + inbox.address().port + '/inbox',
       BRIGHTAI_INQUIRY_RELAY_TOKEN: token,
       BRIGHTAI_INQUIRY_CHANNEL_KIND: 'TEST_INBOX',
@@ -74,6 +77,7 @@ try {
     thirdParty.push(request.url() + ' ' + (request.postData() || ''));
     return route.abort();
   });
+  await labAuth.signIn(page.context(), origin);
   const products = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
   const routes = ['/products/', ...products.map(slug => '/products/' + slug + '/'), '/kernel/', '/trust/', '/demo/governance/', '/demo/kernel/', ...products.map(slug => '/demo/' + slug + '/')];
   for (const width of [320, 375, 768, 1024, 1280, 1440]) {
@@ -135,6 +139,7 @@ try {
     app.kill();
     await once(app, 'exit');
   }
+  await labAuth?.close();
   if (inbox?.listening) await new Promise(resolve => inbox.close(resolve));
   await rm(directory, { recursive: true, force: true });
 }

@@ -1,4 +1,6 @@
+// @ts-expect-error boundary.mjs is a JavaScript module without a declaration file.
 import { apiBoundary } from './server/api/boundary.mjs';
+// @ts-expect-error origin.mjs is a JavaScript module without a declaration file.
 import { hasTrustedApiOrigin } from './server/api/origin.mjs';
 import { encodedPathRejection, isApiSurface, normalizePath } from './server/api/routes.mjs';
 import { applySecurityPolicy } from './server/observability/security-policy.mjs';
@@ -7,6 +9,8 @@ import { publicRedirectForRequest } from './server/seo/redirects.mjs';
 import { env, isPortalEnabled } from './server/kernel/env.mjs';
 import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/unavailable.mjs';
 import { captureServerFailure } from './server/observability/index.mjs';
+import { labReturnPath } from './shared/auth-navigation.mjs';
+import { hasVerifiedLabSession } from './server/kernel/auth-proxy.mjs';
 
 function addVary(headers: Headers, value: string) {
   if (headers.get('Vary') === '*') return;
@@ -75,6 +79,25 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return harden(new Response('Cross-site form submissions are forbidden.', { status: 403 }), {
       portal: isPortalPath(normalizedPath) || normalizedPath.startsWith('/auth/'), secureTransport,
     });
+  }
+
+  const labPath = labReturnPath(normalizedPath.endsWith('/') ? normalizedPath : normalizedPath + '/');
+  if (labPath && !context.isPrerendered) {
+    const options = { portal: true, secureTransport };
+    if (!isPortalEnabled()) return harden(portalUnavailablePage(context.request, { confidential: true }), options);
+    let authenticated;
+    try {
+      authenticated = await hasVerifiedLabSession(context.request);
+    } catch {
+      return harden(portalUnavailablePage(context.request, { confidential: true }), options);
+    }
+    if (!authenticated) {
+      const query = new URLSearchParams({ returnTo: labPath });
+      return harden(new Response(null, { status: 303, headers: { Location: `/auth/sign-in/?${query}` } }), options);
+    }
+    const response = await next();
+    response.headers.set('X-BrightAI-Lab-Session', 'verified');
+    return harden(response, options);
   }
 
   if (isPortalPath(path) || isPortalPath(normalizedPath)) {

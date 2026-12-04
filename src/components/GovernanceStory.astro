@@ -1,5 +1,4 @@
 ---
-import RiskDemo from "./RiskDemo.astro";
 import TextReveal from "./TextReveal.astro";
 
 const chapters = [
@@ -21,19 +20,7 @@ const chapters = [
   </div>
   <div class="story__explore wrap"><div><p class="eyebrow">استكشف بحسب أولويتك</p><TextReveal as="h2" className="story__heading" text="ما السؤال الذي تبدأ منه؟" /><p>اختر السؤال لترى المسار المقترح لك.</p></div><div class="story__questions"><details><summary>كيف أحمي البيانات في الطلب؟</summary><p>ابدأ بفهم المدخلات والضوابط الممكنة، ثم جرّب السيناريو التوضيحي.</p><a href="/products/firewall/">تعرّف على Firewall ←</a></details><details><summary>متى أحتاج مراجعة بشرية؟</summary><p>ابدأ بتحديد أثر القرار والمسؤول عن مراجعته.</p><a href="/products/human-gate/">تعرّف على Human Gate ←</a></details><details><summary>كيف أوثّق القرار وأراجعه؟</summary><p>استكشف العلاقة بين القرار وسياقه والأدلة المرتبطة به.</p><a href="/products/ledger/">تعرّف على Ledger ←</a></details></div></div>
   <div class="story__lab wrap" id="journey-lab">
-    <details>
-      <summary>جرّب تقييم المخاطر داخل الصفحة</summary>
-      <RiskDemo />
-      <form class="story__challenge" data-story-challenge hidden>
-        <fieldset>
-          <legend>تحدٍ قصير: مساعد داخلي يقترح ردًا سيصل إلى عميل. من يراجع القرار؟</legend>
-          <label><input type="radio" name="reviewer" value="model" required /> المساعد نفسه</label>
-          <label><input type="radio" name="reviewer" value="person" /> مراجع بشري مخوّل</label>
-        </fieldset>
-        <button class="button" type="submit">تحقق من الاختيار</button>
-        <p role="status"></p>
-      </form>
-    </details>
+    <a href="/demo/risk-engine/" class="story__cta">افتح مختبر تقييم المخاطر <span aria-hidden="true">↖</span></a>
   </div>
   <p class="story__note wrap">الرحلة توضيحية ولا تمثل بيانات تشغيل حية أو تأكيدًا لإتاحة الخدمات.</p>
 </section>
@@ -44,15 +31,6 @@ const chapters = [
   const chapters = [...(story?.querySelectorAll<HTMLElement>('[data-story-chapter]') ?? [])];
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const links = [...(story?.querySelectorAll<HTMLAnchorElement>('.story__nav a') ?? [])];
-  const challenge = story?.querySelector<HTMLFormElement>('[data-story-challenge]');
-  if (challenge) challenge.hidden = false;
-  challenge?.addEventListener('submit', event => {
-    event.preventDefault();
-    const reviewer = new FormData(challenge).get('reviewer');
-    challenge.querySelector('[role="status"]')!.textContent = reviewer === 'person'
-      ? 'أكملت التحدي. يستطيع المراجع المخوّل فحص الرد قبل إرساله وتوثيق قراره.'
-      : 'حاول مرة أخرى. المساعد يقترح الرد، لكن المراجعة تتطلب شخصًا مخوّلًا في هذا المثال.';
-  });
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const controller = new AbortController();
   const { signal } = controller;
@@ -133,24 +111,6 @@ const chapters = [
   }
   .story__chapter, .story__lab { scroll-margin-block-start: 24px; }
   .story__lab { padding-block-end: 48px; }
-  .story__lab > details {
-    border-block: 1px solid var(--border-strong);
-    background: var(--surface-raised);
-  }
-  .story__lab > details > summary {
-    min-height: 48px;
-    padding: 14px 20px;
-    cursor: pointer;
-    color: var(--icon-accent);
-  }
-  .story__challenge {
-    padding: clamp(16px, 3vw, 32px);
-    border-block-start: 1px solid var(--border-strong);
-  }
-  .story__challenge fieldset { border: 0; padding: 0; margin: 0 0 16px; }
-  .story__challenge legend { font-weight: 600; margin-block-end: 8px; }
-  .story__challenge label { min-height: 44px; display: flex; align-items: center; gap: 10px; }
-  .story__challenge input { accent-color: var(--icon-accent); }
   .story__stage {
     background: radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 50%), #26331b, #0d100b 62%);
   }

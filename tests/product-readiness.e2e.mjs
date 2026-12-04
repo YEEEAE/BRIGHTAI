@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { labReturnPath } from '../src/shared/auth-navigation.mjs';
 import { PRODUCT_SLUGS } from '../src/data/commercial-offer.mjs';
 import { productReadiness, publicLaunchDescription, scopeInquiry } from '../src/server/product-readiness.mjs';
 
@@ -31,6 +32,13 @@ try {
     assert.deepEqual(await availability.json(), { available: false });
     const page = await context.newPage();
     for (const path of paths) {
+      if (labReturnPath(path)) {
+        const gated = await context.request.get(origin + path, { maxRedirects: 0 });
+        assert.ok([303, 503].includes(gated.status()), path);
+        assert.match(gated.headers()['cache-control'], /private.*no-store/, path);
+        if (gated.status() === 303) assert.equal(new URL(gated.headers().location, origin).searchParams.get('returnTo'), path);
+        continue;
+      }
       const response = await page.goto(origin + path, { waitUntil: 'load' });
       assert.equal(response?.status(), 200, path);
       const material = await page.evaluate(() => ({
@@ -72,9 +80,6 @@ try {
         assert.equal(await page.getByRole('link', { name: 'جرّب مختبر الحوكمة', exact: true }).getAttribute('href'), '/demo/governance/');
       }
       if (path === '/trust/') assert.match(material.text, /qwen3\.5:4b.*محليًا/);
-      if (path.startsWith('/demo/') && !['/demo/governance/', '/demo/developer-workbench/'].includes(path)) {
-        assert.equal(await page.getByRole('link', { name: 'حالة النظام', exact: true }).getAttribute('href'), '/status/');
-      }
       const suitePrice = /تبدأ الأسعار من ٥٠٠ ريال سعودي شهريًا/;
       if (path === '/pricing/') {
         assert.match(material.text, suitePrice);

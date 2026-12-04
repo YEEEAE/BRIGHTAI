@@ -5,7 +5,7 @@ interface Props { current: 'demo' | 'request' | 'account' | 'workspace' | 'produ
 const { current, slug, track } = Astro.props;
 const product = productForSlug(slug);
 const steps = [
-  { key: 'demo', label: 'المختبر العام', href: product ? `${product.publicPath}#lab` : '/products/#lab' },
+  { key: 'demo', label: 'المختبر', href: product ? `${product.publicPath}#lab` : '/products/#lab' },
   { key: 'request', label: 'طلب الوصول', href: accessPath(slug, track) },
   { key: 'account', label: 'الحساب' },
   { key: 'workspace', label: 'مساحة العمل' },

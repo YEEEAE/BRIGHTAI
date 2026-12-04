@@ -51,7 +51,7 @@ function forwardedCookies(request, dropSession) {
   return [...values].map(([name, list]) => upstreamPrefix + name.slice(browserPrefix.length) + '=' + list[0]);
 }
 
-async function activeSessionUser(config, headers, fetchUpstream) {
+async function activeSession(config, headers, fetchUpstream) {
   if (!headers.has('Cookie')) return null;
   const url = new URL(`${config.base.replace(/\/+$/, '')}/get-session`);
   url.searchParams.set('disableCookieCache', 'true');
@@ -61,7 +61,24 @@ async function activeSessionUser(config, headers, fetchUpstream) {
   const data = await response.json();
   if (data === null || (data?.session === null && data?.user === null)) return null;
   if (!data?.session || !isUuid(data?.user?.id)) throw new Error('invalid session response');
-  return data.user.id;
+  return data;
+}
+
+export async function hasVerifiedLabSession(request, fetchUpstream = fetch) {
+  const origin = trustedApiOrigin(request);
+  const config = authConfig();
+  if (!config || !origin) throw new Error('auth unavailable');
+  let cookies;
+  try {
+    cookies = forwardedCookies(request, false);
+  } catch (error) {
+    if (error.code === 'INVALID_COOKIE') return false;
+    throw error;
+  }
+  if (!cookies.some(pair => pair.startsWith(upstreamPrefix + 'session_token=') && pair.split('=')[1])) return false;
+  const headers = new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json', Cookie: cookies.join('; ') });
+  const data = await activeSession(config, headers, fetchUpstream);
+  return data?.user.emailVerified === true && data.session.userId === data.user.id;
 }
 
 export function clearSsoCookies(response) {
@@ -135,7 +152,7 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
   signOutEvent?.('sign_out.requested');
   credentialsEvent?.('auth.initiated');
   try {
-    const signedOutUser = signOutEvent ? await activeSessionUser(config, headers, fetchUpstream) : null;
+    const signedOutUser = signOutEvent ? (await activeSession(config, headers, fetchUpstream))?.user.id : null;
     const revocation = signedOutUser ? await beginSubjectRevocation(signedOutUser) : null;
     const upstream = await fetchUpstream(upstreamUrl, {
       method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000),
@@ -143,7 +160,7 @@ export async function proxyAuth(request, path, fetchUpstream = fetch) {
     if (signOutEvent) {
       if (!upstream.ok && upstream.status !== 401) throw new Error('sign-out rejected');
       // Check the original cookie at the provider with its cache disabled.
-      if (await activeSessionUser(config, headers, fetchUpstream)) throw new Error('session still active');
+      if (await activeSession(config, headers, fetchUpstream)) throw new Error('session still active');
       if (revocation) await finishSubjectRevocation(signedOutUser, revocation);
       const response = json({ success: true });
       clearSsoCookies(response);

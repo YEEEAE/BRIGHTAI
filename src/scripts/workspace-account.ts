@@ -101,12 +101,6 @@ function mountAccount(root: HTMLDetailsElement) {
       if (version === generation && root.open) trialStatus.textContent = 'تعذر التحقق';
     }
   });
-  root.querySelector('[data-account-trial-link]')?.addEventListener('click', event => {
-    if (!publicLab || !event.isTrusted || typeof crypto.randomUUID !== 'function') return;
-    window.dispatchEvent(new CustomEvent('brightai:measurement', {
-      detail: { name: 'trial_page_opened', properties: {}, eventId: crypto.randomUUID() },
-    }));
-  });
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape' && root.open && !signingOut) {
       root.open = false;
@@ -144,7 +138,7 @@ function mountAccount(root: HTMLDetailsElement) {
       );
       await exit.finished.catch(() => {});
     }
-    location.replace('/demo/governance/');
+    location.replace('/products/#lab');
   });
 
   document.addEventListener('workspace-session-ended', () => { if (!signingOut) clear(); });

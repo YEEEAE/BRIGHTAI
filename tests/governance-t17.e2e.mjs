@@ -1,3 +1,4 @@
+import { startLabAuthFixture } from './helpers/lab-auth.mjs';
 // T17 — Governance lab, live run console, product labs and Workbench.
 // Local built server + Chrome. Every network call is either same-origin static
 // or a route() mock; no external request, no credential, no production write.
@@ -10,8 +11,9 @@ import { chromium } from 'playwright';
 const origin = 'http://127.0.0.1:4331';
 const evidence = 'Audit/t17-governance-magicpath-2026-12-01/evidence';
 await mkdir(`${evidence}/candidate`, { recursive: true });
+const labAuth = await startLabAuthFixture();
 const server = spawn(process.execPath, ['scripts/server.mjs'], {
-  env: { PATH: process.env.PATH, HOST: '127.0.0.1', PORT: '4331' }, stdio: 'ignore',
+  env: { PATH: process.env.PATH, HOST: '127.0.0.1', PORT: '4331', ...labAuth.env }, stdio: 'ignore',
 });
 const viewports = [
   { key: '390', width: 390, height: 844 },
@@ -41,7 +43,7 @@ const measurements = { viewports, sections: [], axe: [], live: {}, notes: [
 let browser;
 try {
   for (let attempt = 0; ; attempt++) {
-    try { if ((await fetch(origin + '/demo/governance/')).ok) break; } catch {}
+    try { if ((await fetch(origin + '/healthz/')).ok) break; } catch {}
     assert(attempt < 50 && server.exitCode === null, 'Local built server must start');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
@@ -49,6 +51,7 @@ try {
 
   // ---- 12 states x 5 viewports: render, overflow, screenshots ----
   const context = await browser.newContext();
+  await labAuth.signIn(context, origin);
   const page = await context.newPage();
   const external = [];
   const consoleErrors = [];
@@ -127,6 +130,7 @@ try {
 
   // ---- Live Governance against mocked server states (no production write) ----
   const liveContext = await browser.newContext();
+  await labAuth.signIn(liveContext, origin);
   const live = await liveContext.newPage();
   const liveErrors = [];
   live.on('pageerror', error => liveErrors.push(`pageerror: ${error.message}`));
@@ -327,4 +331,5 @@ try {
 } finally {
   await browser?.close();
   server.kill();
+  await labAuth.close();
 }

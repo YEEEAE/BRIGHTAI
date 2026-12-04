@@ -1,9 +1,10 @@
 ---
+import LabSessionRefresh from '../../components/LabSessionRefresh.astro';
 import '../../styles/variables.css';
 import '../../styles/design-system.css';
 import Badge from '../../components/design-system/Badge.astro';
 import { contractCatalog } from '../../server/api/contract-catalog.mjs';
-export const prerender = true;
+export const prerender = false;
 
 // This page is generated from the central contract catalog, which is itself
 // derived from src/server/api/routes.mjs + request/response schemas. It never
@@ -170,6 +171,7 @@ const simulationFor = operation => operation.runtime === 'disabled'
 <script>
   import '../../scripts/developer-workbench';
 </script>
+<LabSessionRefresh />
 </body>
 </html>
 

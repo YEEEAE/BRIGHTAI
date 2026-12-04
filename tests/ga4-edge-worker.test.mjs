@@ -177,3 +177,25 @@ test('does not inject the production tag on non-production hosts', async () => {
     assert.equal(await handleRequest(new Request(`https://${host}/demo/governance/`), async () => original), original);
   }
 });
+
+test('lab responses bypass cache, reject an old static origin and never load GA4', async () => {
+  for (const path of ['/demo/governance/', '/demo/firewall/index.html', '/products/firewall/complaint/']) {
+    const request = new Request(`https://brightai.live${path}`, { headers: { 'If-None-Match': '"old"' } });
+    const stale = await handleRequest(request, async originRequest => {
+      assert.equal(originRequest.cache, 'no-store');
+      assert.equal(originRequest.headers.has('If-None-Match'), false);
+      return new Response('<html>old lab</html>', { headers: { 'content-type': 'text/html' } });
+    });
+    assert.equal(stale.status, 503);
+    assert.equal(await stale.text(), '');
+    assert.match(stale.headers.get('cache-control'), /no-store/);
+
+    const html = '<html><body>authenticated lab</body></html>';
+    const active = await handleRequest(request, async () => new Response(html, { headers: {
+      'content-type': 'text/html', 'X-BrightAI-Lab-Session': 'verified',
+    } }));
+    assert.equal(active.status, 200);
+    assert.equal(await active.text(), html);
+    assert.match(active.headers.get('cache-control'), /no-store/);
+  }
+});
