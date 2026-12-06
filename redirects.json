@@ -647,6 +647,14 @@
     {
       "source": "/resources/responsibility-evidence-matrix/index.html",
       "destination": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "source": "/data-handling.html",
+      "destination": "/data-handling/"
+    },
+    {
+      "source": "/data-handling/index.html",
+      "destination": "/data-handling/"
     }
   ]
 }

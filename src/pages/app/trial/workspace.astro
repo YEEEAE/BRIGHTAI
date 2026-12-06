@@ -1,0 +1,152 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import Card from '../../../components/design-system/Card.astro';
+import Badge from '../../../components/design-system/Badge.astro';
+import Button from '../../../components/design-system/Button.astro';
+import { authConfig } from '../../../server/kernel/auth.mjs';
+import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
+import { DATA_HANDLING } from '../../../server/trial/data-handling.mjs';
+
+export const prerender = false;
+const config = authConfig();
+---
+
+<AppLayout title="مساحة تجربة الحوكمة" confidential>
+  <section class="trial-workspace" data-trial-workspace data-auth-configured={config ? 'true' : 'false'}>
+    <div class="trial-heading">
+      <div>
+        <p class="overline">TRIAL / GOVERNANCE WORKSPACE</p>
+        <h1>مساحة تجربة الحوكمة<span>أربعة محرّكات، بيانات اصطناعية، وحساب واحد.</span></h1>
+        <p class="intro">هذه مساحة تجربة معزولة. لا ترفع بيانات شخصية أو صحية حقيقية. كل كتابة تمر عبر Firewall على الخادم.</p>
+      </div>
+      <div class="trial-badges">
+        <Badge tone="warning" data-trial-mode>تجربة · ليست بيئة إنتاج</Badge>
+        <Badge tone="info" data-trial-role>جارٍ تحديد الدور…</Badge>
+      </div>
+    </div>
+
+    {!config && <Card><p>خدمة الدخول غير مهيأة في هذا التشغيل. <a href="/demo/governance/">المختبر العام متاح</a>.</p></Card>}
+
+    {config && (
+      <>
+        <p class="trial-status" data-trial-status role="status" aria-live="polite">جارٍ تحميل مساحة التجربة…</p>
+
+        <Card data-consent-card hidden>
+          <div class="section-heading"><div><p class="overline">01 / CONSENT</p><h2>موافقة قبل إنشاء المساحة</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
+          <ul class="consent-list">{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
+          <p class="health-note">تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
+          <label class="consent-check"><input type="checkbox" data-consent-check /> أقرأتُ النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
+          <Button type="button" data-consent-accept disabled>أنشئ مساحة التجربة</Button>
+        </Card>
+
+        <div data-trial-content hidden>
+          <div class="trial-grid">
+            <Card data-trial-lifecycle>
+              <p class="overline">02 / LIFECYCLE</p>
+              <h2>نافذة التجربة</h2>
+              <p data-trial-clock>—</p>
+              <p class="health-note" data-trial-state>—</p>
+            </Card>
+            <Card>
+              <p class="overline">03 / RISK ENGINE</p>
+              <h2>تقييم المخاطر</h2>
+              <form data-assess-form class="trial-form">
+                <label for="assess-asset">الأصل</label>
+                <select id="assess-asset" name="asset_id" data-asset-select required></select>
+                <label for="assess-likelihood">الاحتمال (1–3)</label>
+                <select id="assess-likelihood" name="likelihood" required><option value="1">1 · غير مرجح</option><option value="2" selected>2 · ممكن</option><option value="3">3 · مرجح</option></select>
+                <label for="assess-impact">الأثر (1–3)</label>
+                <select id="assess-impact" name="impact" required><option value="1">1 · محدود</option><option value="2">2 · مؤثر</option><option value="3" selected>3 · جسيم</option></select>
+                <Button type="submit">احسب التقييم</Button>
+              </form>
+              <p class="trial-result" data-assess-result>—</p>
+            </Card>
+            <Card>
+              <p class="overline">04 / FIREWALL</p>
+              <h2>فحص نص اصطناعي</h2>
+              <form data-check-form class="trial-form">
+                <label for="check-text">النص</label>
+                <textarea id="check-text" name="text" rows="4" maxlength="4000" required placeholder="مثال اصطناعي فقط"></textarea>
+                <Button type="submit">افحص النص</Button>
+              </form>
+              <p class="trial-result" data-check-result>—</p>
+            </Card>
+            <Card>
+              <p class="overline">05 / HUMAN GATE</p>
+              <h2>قرار بشري</h2>
+              <form data-approval-form class="trial-form">
+                <label for="approval-title">عنوان الطلب</label>
+                <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
+                <Button type="submit">اطلب مراجعة</Button>
+              </form>
+              <div data-approvals class="trial-list"></div>
+            </Card>
+            <Card>
+              <p class="overline">06 / LEDGER</p>
+              <h2>سجل الأدلة</h2>
+              <div class="trial-actions">
+                <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
+                <Button type="button" data-export-report data-variant="secondary">نزّل تقرير الجلسة</Button>
+              </div>
+              <p class="trial-result" data-chain-result>—</p>
+              <ol class="trial-list" data-ledger-list></ol>
+            </Card>
+          </div>
+
+          <Card>
+            <div class="section-heading"><div><p class="overline">07 / ASSETS</p><h2>أصول مساحة التجربة</h2></div><Badge tone="info">بيانات اصطناعية</Badge></div>
+            <form data-asset-form class="trial-form trial-form-inline">
+              <div><label for="asset-name">اسم الأصل</label><input id="asset-name" name="name" maxlength="160" required /></div>
+              <div><label for="asset-purpose">الغرض</label><input id="asset-purpose" name="purpose" maxlength="600" required /></div>
+              <Button type="submit">أضف أصلًا</Button>
+            </form>
+            <p class="trial-result" data-asset-result>—</p>
+            <ul class="trial-list" data-asset-list></ul>
+          </Card>
+
+          <Card>
+            <div class="section-heading"><div><p class="overline">08 / SESSION</p><h2>الجلسة والبيانات</h2></div><Badge tone="info">جلسة محمية</Badge></div>
+            <p class="health-note">انتهاء الجلسة بالخمول أو بالمدة القصوى يوقف الطلبات. تسجيل الخروج من كل مكان يلغي جلسات التجربة المسجلة.</p>
+            <div class="trial-actions">
+              <Button type="button" data-revoke-sessions data-variant="secondary">تسجيل الخروج من كل مكان</Button>
+              <a class="ds-button" data-variant="quiet" href="/data-handling/">معالجة البيانات</a>
+            </div>
+            <p class="trial-result" data-session-result>—</p>
+            <p class="health-note">منطقة الاستضافة المعلنة: {DATA_HANDLING.region.value} — {DATA_HANDLING.region.verified ? 'متحققة' : 'غير متحققة في هذا التشغيل'}. لا ندعي تشفيرًا عند السكون أو إقامة بيانات.</p>
+          </Card>
+        </div>
+      </>
+    )}
+    <noscript><p>فعّل JavaScript لاستخدام مساحة التجربة.</p></noscript>
+  </section>
+</AppLayout>
+<script>import '../../../scripts/trial-workspace';</script>
+<style>
+  .trial-workspace { max-inline-size: 1180px; margin-inline: auto; padding: clamp(16px,3vw,28px); }
+  .trial-heading { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; justify-content:space-between; margin-block-end:24px; }
+  .trial-heading h1 { font-size:clamp(26px,4vw,42px); line-height:1.25; margin:6px 0 10px; }
+  .trial-heading h1 span { display:block; font-size:clamp(14px,2vw,18px); font-weight:400; color:var(--text-secondary,#c4c4cc); margin-block-start:8px; }
+  .trial-heading .intro { max-inline-size:60ch; color:var(--text-secondary,#c4c4cc); line-height:1.9; }
+  .trial-badges { display:flex; flex-wrap:wrap; gap:8px; }
+  .trial-status { min-block-size:28px; line-height:1.8; color:var(--text-secondary,#c4c4cc); margin-block-end:14px; }
+  .trial-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:18px; margin-block-end:18px; }
+  .section-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .section-heading h2 { font-size:clamp(18px,2.4vw,24px); margin:4px 0 10px; }
+  .trial-form { display:grid; gap:8px; margin-block:10px; }
+  .trial-form label { font-weight:600; }
+  .trial-form input, .trial-form select, .trial-form textarea { min-block-size:44px; border-radius:9px; border:1px solid var(--border-strong,#3f3f46); background:var(--surface-canvas,#08080b); color:inherit; font:inherit; padding:9px 11px; inline-size:100%; }
+  .trial-form textarea { min-block-size:96px; resize:vertical; }
+  .trial-form-inline { grid-template-columns:1fr 1.4fr auto; align-items:end; }
+  .trial-form-inline > div { display:grid; gap:6px; }
+  .trial-actions { display:flex; flex-wrap:wrap; gap:10px; margin-block:12px; }
+  .trial-result { min-block-size:26px; line-height:1.8; color:var(--text-secondary,#c4c4cc); overflow-wrap:anywhere; }
+  .trial-list { display:grid; gap:8px; margin:10px 0 0; padding:0; list-style:none; }
+  .trial-list li { border:1px solid var(--border-subtle,#26262c); border-radius:9px; padding:10px 12px; line-height:1.7; overflow-wrap:anywhere; }
+  .trial-list .meta { display:block; color:var(--text-muted,#a1a1aa); font-size:13px; }
+  .consent-list { display:grid; gap:8px; padding-inline-start:18px; color:var(--text-secondary,#c4c4cc); line-height:1.9; }
+  .consent-check { display:flex; gap:10px; align-items:flex-start; margin-block:14px; line-height:1.8; }
+  .consent-check input { min-inline-size:20px; min-block-size:20px; }
+  .health-note { color:var(--text-muted,#a1a1aa); line-height:1.8; font-size:13px; }
+  .ds-button { display:inline-flex; align-items:center; justify-content:center; min-block-size:44px; border-radius:9px; border:1px solid var(--border-strong,#3f3f46); padding:10px 14px; text-decoration:none; }
+  @media (max-width:760px) { .trial-form-inline { grid-template-columns:1fr; } }
+</style>

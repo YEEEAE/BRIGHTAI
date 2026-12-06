@@ -71,6 +71,12 @@ test('route registry matches every first-party handler export and has a response
     const source = await readFile(new URL(file, folder), 'utf8');
     if (path === '/auth/api/[...operation]') {
       for (const [operation, method] of Object.entries(authOperations)) keys.push(`${method} /auth/api/${operation}`);
+    } else if (path === '/app/api/trial/workspace/[...resource]') {
+      // One implementation file serves the trial workspace resources; expand it
+      // to the registered paths so the route/handler contract stays exact.
+      for (const route of routes.filter(item => item.path.startsWith('/app/api/trial/workspace/'))) {
+        for (const method of route.methods.filter(value => value !== 'HEAD')) keys.push(`${method} ${route.path}`);
+      }
     } else if (path === '/healthz' || path === '/readyz') {
       keys.push(`GET ${path}`);
     } else {

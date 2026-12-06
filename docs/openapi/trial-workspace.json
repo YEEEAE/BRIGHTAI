@@ -1,0 +1,255 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BRIGHTAI Trial Workspace API",
+    "version": "1.0.0",
+    "description": "Account-scoped, time-limited trial workspace for the four governance engines. tenant_id is derived from the verified session and never accepted from the client. All amounts and decisions are synthetic; this contract makes no external assurance claim."
+  },
+  "servers": [
+    { "url": "https://brightai.live", "description": "Production origin (only when the portal is enabled)" }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/app/api/trial/workspace/summary": {
+      "get": {
+        "summary": "Workspace state, role, consent and counts",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/Summary" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/consent": {
+      "post": {
+        "summary": "Accept the versioned consent and create the workspace",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConsentInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Workspace created or consent recorded" },
+          "409": { "description": "Consent version changed" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/assets": {
+      "get": { "summary": "List trial assets", "responses": { "200": { "description": "Asset list" } } },
+      "post": {
+        "summary": "Add an asset after a Firewall scan",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AssetInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Asset added, or blocked by Firewall" },
+          "422": { "description": "Firewall blocked the asset" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/assessments": {
+      "get": { "summary": "List risk assessments", "responses": { "200": { "description": "Assessment list" } } },
+      "post": {
+        "summary": "Create a deterministic likelihood × impact assessment",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AssessmentInput" } } }
+        },
+        "responses": { "200": { "description": "Assessment created" } }
+      }
+    },
+    "/app/api/trial/workspace/firewall-checks": {
+      "get": { "summary": "List Firewall checks", "responses": { "200": { "description": "Check list" } } },
+      "post": {
+        "summary": "Scan synthetic text; raw text is not stored for BLOCK/REDACT",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FirewallInput" } } }
+        },
+        "responses": { "200": { "description": "Check result" } }
+      }
+    },
+    "/app/api/trial/workspace/approvals": {
+      "get": { "summary": "List Human Gate requests", "responses": { "200": { "description": "Approval list" } } },
+      "post": {
+        "summary": "Request a human decision",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ApprovalInput" } } }
+        },
+        "responses": { "200": { "description": "Approval created" }, "403": { "description": "Role cannot request" } }
+      }
+    },
+    "/app/api/trial/workspace/approvals/{approvalId}/decision": {
+      "post": {
+        "summary": "Decide a Human Gate request; only ADMIN or APPROVER",
+        "parameters": [{ "$ref": "#/components/parameters/approvalId" }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DecisionInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Decision recorded" },
+          "403": { "description": "Role or separation-of-duties violation" },
+          "409": { "description": "Request is not pending" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/ledger": {
+      "get": { "summary": "List append-only trial ledger entries", "responses": { "200": { "description": "Ledger entries" } } }
+    },
+    "/app/api/trial/workspace/ledger/verify": {
+      "get": {
+        "summary": "Verify the trial hash chain",
+        "responses": {
+          "200": {
+            "description": "VERIFIED, BLOCKED or UNVERIFIED",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChainVerification" } } }
+          }
+        }
+      }
+    },
+    "/app/api/trial/workspace/report": {
+      "get": {
+        "summary": "Export a deterministic report and digest",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "responses": {
+          "200": { "description": "Report and digest" },
+          "403": { "description": "Workspace is not readable" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/lifecycle": {
+      "get": { "summary": "Current lifecycle state and remaining window", "responses": { "200": { "description": "Lifecycle state" } } }
+    },
+    "/app/api/trial/workspace/sessions/revoke-all": {
+      "post": {
+        "summary": "Revoke all recorded trial sessions for this account",
+        "responses": { "200": { "description": "Number revoked" } }
+      }
+    },
+    "/auth/trial/api/request": {
+      "post": {
+        "summary": "Request a one-time code for a work email",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CodeRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Code sent (the response never confirms whether the account existed)" },
+          "400": { "description": "Invalid, disposable or free-mail domain, or bot/challenge failure" },
+          "429": { "description": "Rate limited" }
+        }
+      }
+    },
+    "/auth/trial/api/verify": {
+      "post": {
+        "summary": "Verify the one-time code and establish the session",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CodeVerify" } } }
+        },
+        "responses": {
+          "200": { "description": "Verified; session cookie set" },
+          "400": { "description": "Code rejected or flow expired" },
+          "429": { "description": "Rate limited" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "parameters": {
+      "workspace": {
+        "name": "workspace",
+        "in": "query",
+        "required": false,
+        "schema": { "type": "string", "format": "uuid" },
+        "description": "Optional selector. The server still requires ownership; it is never used as an authorization grant."
+      },
+      "approvalId": { "name": "approvalId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+    },
+    "schemas": {
+      "ConsentInput": { "type": "object", "additionalProperties": false, "required": ["version"], "properties": { "version": { "type": "string", "example": "trial-consent-v1" } } },
+      "AssetInput": {
+        "type": "object", "additionalProperties": false, "required": ["name", "purpose"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+          "purpose": { "type": "string", "minLength": 2, "maxLength": 600 },
+          "data_class": { "type": "string", "enum": ["SYNTHETIC", "INTERNAL", "CONFIDENTIAL"], "default": "SYNTHETIC" }
+        }
+      },
+      "AssessmentInput": {
+        "type": "object", "additionalProperties": false, "required": ["asset_id", "likelihood", "impact"],
+        "properties": {
+          "asset_id": { "type": "string", "format": "uuid" },
+          "likelihood": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "impact": { "type": "integer", "minimum": 1, "maximum": 3 }
+        }
+      },
+      "FirewallInput": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 4000 } } },
+      "ApprovalInput": {
+        "type": "object", "additionalProperties": false, "required": ["title"],
+        "properties": {
+          "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+          "asset_id": { "type": ["string", "null"], "format": "uuid" },
+          "assessment_id": { "type": ["string", "null"], "format": "uuid" }
+        }
+      },
+      "DecisionInput": {
+        "type": "object", "additionalProperties": false, "required": ["decision", "reason"],
+        "properties": {
+          "decision": { "type": "string", "enum": ["APPROVE", "REJECT"] },
+          "reason": { "type": "string", "minLength": 2, "maxLength": 500 }
+        }
+      },
+      "CodeRequest": {
+        "type": "object", "additionalProperties": false, "required": ["email"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "trap": { "type": "string", "maxLength": 200, "description": "Honeypot; must be empty" }
+        }
+      },
+      "CodeVerify": {
+        "type": "object", "additionalProperties": false, "required": ["otp"],
+        "properties": { "otp": { "type": "string", "pattern": "^[0-9]{4,10}$" } }
+      },
+      "ChainVerification": {
+        "type": "object",
+        "required": ["state", "reason", "checked"],
+        "properties": {
+          "state": { "type": "string", "enum": ["VERIFIED", "BLOCKED", "UNVERIFIED"] },
+          "reason": { "type": "string" },
+          "checked": { "type": "integer" },
+          "index": { "type": "integer" },
+          "head": { "type": ["string", "null"] }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": ["configured", "state", "consent", "limits"],
+        "properties": {
+          "configured": { "type": "boolean" },
+          "state": { "type": "string", "enum": ["pending_consent", "pending_verification", "active", "expiring", "read_only_export", "purged"] },
+          "role": { "type": ["string", "null"], "enum": ["ADMIN", "APPROVER", "ANALYST", "VIEWER", null] },
+          "tenant_id": { "type": ["string", "null"], "format": "uuid" },
+          "consent": { "type": "object" },
+          "lifecycle": { "type": ["object", "null"] },
+          "counts": { "type": "object" },
+          "limits": { "type": "object" }
+        }
+      }
+    },
+    "responses": {
+      "Summary": { "description": "Workspace summary", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Summary" } } } },
+      "Unauthorized": { "description": "No verified session" },
+      "Forbidden": { "description": "Role or ownership check failed" }
+    }
+  }
+}

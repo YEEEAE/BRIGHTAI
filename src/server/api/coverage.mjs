@@ -50,6 +50,24 @@ export const OUTSIDE_SCOPE_SURFACES = Object.freeze([
     evidence: 'src/server/kernel/sso.mjs#oidcRoute',
   }),
   Object.freeze({
+    method: 'POST',
+    path: '/auth/trial/api/request',
+    handler: 'src/pages/auth/trial/api/[...operation].ts',
+    boundary: 'astro-route',
+    reason: 'Trial one-time-code request is a browser bootstrap with its own challenge, rate limit and domain policy; it is deliberately outside the workspace API catalog.',
+    verification: 'trial-auth-fixture',
+    evidence: 'tests/trial-workspace.e2e.mjs',
+  }),
+  Object.freeze({
+    method: 'POST',
+    path: '/auth/trial/api/verify',
+    handler: 'src/pages/auth/trial/api/[...operation].ts',
+    boundary: 'astro-route',
+    reason: 'Trial code verification exchanges a provider session and is not a workspace JSON API; it is covered by the trial end-to-end fixture.',
+    verification: 'trial-auth-fixture',
+    evidence: 'tests/trial-workspace.e2e.mjs',
+  }),
+  Object.freeze({
     method: 'GET',
     path: '/docs/openapi.json',
     handler: 'src/pages/docs/openapi.json.ts',
@@ -62,11 +80,13 @@ export const OUTSIDE_SCOPE_SURFACES = Object.freeze([
 
 const AUTH_CATCH_ALL = 'src/pages/auth/api/[...operation].ts';
 const SYSTEM_HANDLERS = Object.freeze({ '/healthz': 'src/pages/healthz.ts', '/readyz': 'src/pages/readyz.ts' });
+const TRIAL_WORKSPACE_HANDLER = 'src/pages/app/api/trial/workspace/[...resource].ts';
 
 // A route path maps either to `path.ts` or to `path/index.ts`. Both candidates
 // are returned so the verifier asserts exactly one exists instead of guessing.
 export function handlerCandidates(path) {
   if (SYSTEM_HANDLERS[path]) return [SYSTEM_HANDLERS[path]];
+  if (path.startsWith('/app/api/trial/workspace/')) return [TRIAL_WORKSPACE_HANDLER];
   if (path.startsWith('/auth/api/')) return [AUTH_CATCH_ALL];
   return [`src/pages${path}.ts`, `src/pages${path}/index.ts`];
 }

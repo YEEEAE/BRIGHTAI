@@ -1,0 +1,82 @@
+import type { APIRoute } from 'astro';
+import { kernelHandler } from '../../../../../server/kernel/http.mjs';
+import { KernelError } from '../../../../../server/kernel/core.mjs';
+import { env } from '../../../../../server/kernel/env.mjs';
+import { clientIp, hashIp } from '../../../../../server/trial/policy.mjs';
+import {
+  acceptConsent,
+  addApproval,
+  addAssessment,
+  addAsset,
+  addCheck,
+  decideApproval,
+  lifecycle,
+  listApprovals,
+  listAssets,
+  listAssessments,
+  listChecks,
+  listLedger,
+  report,
+  revokeSessions,
+  summary,
+  touchSessionForRequest,
+  verify,
+} from '../../../../../server/trial/service.mjs';
+
+export const prerender = false;
+
+const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+
+function parts(context: { params: { resource?: string } }) {
+  return (context.params.resource ?? '').split('/').filter(Boolean);
+}
+
+const read = kernelHandler(async (identity, workspace, _body, request) => {
+  await touchSessionForRequest(identity, request);
+  return readResource(identity, workspace, request);
+});
+
+const write = kernelHandler(async (identity, workspace, body, request) => {
+  await touchSessionForRequest(identity, request);
+  return writeResource(identity, workspace, body, request);
+}, true);
+
+async function readResource(identity: { userId: string }, workspace: string | null, request: Request) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, '');
+  const resource = path.slice('/app/api/trial/workspace'.length);
+  if (resource === '' || resource === '/summary' || resource === '/lifecycle') {
+    return resource === '/lifecycle' ? lifecycle(identity, workspace) : summary(identity, workspace);
+  }
+  if (resource === '/assets') return listAssets(identity, workspace);
+  if (resource === '/assessments') return listAssessments(identity, workspace);
+  if (resource === '/firewall-checks') return listChecks(identity, workspace);
+  if (resource === '/approvals') return listApprovals(identity, workspace);
+  if (resource === '/ledger') return listLedger(identity, workspace);
+  if (resource === '/ledger/verify') return verify(identity, workspace);
+  if (resource === '/report') return report(identity, workspace);
+  throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
+}
+
+async function writeResource(identity: { userId: string }, workspace: string | null, body: Record<string, unknown>, request: Request) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, '');
+  const resource = path.slice('/app/api/trial/workspace'.length);
+  if (resource === '/consent') {
+    const ipHash = hashIp(clientIp(request), env('AIGAS_TRIAL_IP_HASH_SECRET'));
+    return acceptConsent(identity, request, { version: body.version, ipHash });
+  }
+  if (resource === '/assets') return addAsset(identity, workspace, body);
+  if (resource === '/assessments') return addAssessment(identity, workspace, body);
+  if (resource === '/firewall-checks') return addCheck(identity, workspace, body);
+  if (resource === '/approvals') return addApproval(identity, workspace, body);
+  const decision = /^\/approvals\/([^/]+)\/decision$/.exec(resource);
+  if (decision) {
+    if (!uuid(decision[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
+    return decideApproval(identity, workspace, decision[1], body);
+  }
+  if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace);
+  throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
+}
+
+export const GET: APIRoute = context => read(context);
+export const POST: APIRoute = context => write(context);
+export { parts };

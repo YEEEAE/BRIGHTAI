@@ -204,6 +204,17 @@ const methodSchemas = {
     z.strictObject({ decision: z.literal('REJECT'), reason }),
   ]),
   'POST /app/api/operator/trials/[trialId]/expire': empty,
+  'POST /app/api/trial/workspace/consent': z.strictObject({ version: z.string().regex(/^[a-z0-9.-]{3,60}$/) }),
+  'POST /app/api/trial/workspace/assets': z.strictObject({
+    name: text(2, 160), purpose: text(2, 600), data_class: z.enum(['SYNTHETIC', 'INTERNAL', 'CONFIDENTIAL']).optional(),
+  }),
+  'POST /app/api/trial/workspace/assessments': z.strictObject({
+    asset_id: id, likelihood: z.number().int().min(1).max(3), impact: z.number().int().min(1).max(3),
+  }),
+  'POST /app/api/trial/workspace/firewall-checks': z.strictObject({ text: z.string().trim().min(1).max(4000) }),
+  'POST /app/api/trial/workspace/approvals': z.strictObject({ title: text(2, 200), asset_id: id.nullish(), assessment_id: id.nullish() }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
+  'POST /app/api/trial/workspace/sessions/revoke-all': empty,
   'POST /app/api/trial': z.discriminatedUnion('operation', [
     z.strictObject({ operation: z.literal('start') }),
     z.strictObject({ operation: z.literal('open'), product }),

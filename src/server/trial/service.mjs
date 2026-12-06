@@ -1,0 +1,508 @@
+import { randomUUID } from 'node:crypto';
+import { env } from '../kernel/env.mjs';
+import { KernelError } from '../kernel/core.mjs';
+import { transaction, setActorScope, setTenantScope } from '../kernel/db.mjs';
+import {
+  appendLedgerEntry,
+  decideHumanGate,
+  evaluateFirewall,
+  evaluateRisk,
+  exportTrialReport,
+  sha256Hex,
+  stableStringify,
+  verifyLedgerChain,
+} from '../../engines/governance/index.mjs';
+import { CONSENT_TEXT, CONSENT_VERSION, can, hashIp } from './policy.mjs';
+import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe, purgePlan, trialConfig } from './lifecycle.mjs';
+
+const ALLOWED_ASSET_CLASS = new Set(['SYNTHETIC', 'INTERNAL', 'CONFIDENTIAL']);
+const MAX_TEXT = 4000;
+
+export function trialConfigFromEnv() {
+  const number = (name, fallback) => {
+    const value = Number(env(name));
+    return Number.isFinite(value) && value > 0 ? value : fallback;
+  };
+  return trialConfig({
+    activeHours: number('AIGAS_TRIAL_ACTIVE_HOURS', DEFAULT_TRIAL_CONFIG.activeHours),
+    expiringHours: DEFAULT_TRIAL_CONFIG.expiringHours,
+    readOnlyDays: number('AIGAS_TRIAL_READ_ONLY_DAYS', DEFAULT_TRIAL_CONFIG.readOnlyDays),
+  });
+}
+
+export function sessionLimits() {
+  const idle = Number(env('AIGAS_TRIAL_IDLE_MINUTES'));
+  const absolute = Number(env('AIGAS_TRIAL_ABSOLUTE_HOURS'));
+  return {
+    idleMs: (Number.isFinite(idle) && idle > 0 ? idle : 30) * 60 * 1000,
+    absoluteMs: (Number.isFinite(absolute) && absolute > 0 ? absolute : 12) * 60 * 60 * 1000,
+  };
+}
+
+function trialError(code, message, status = 400) {
+  return new KernelError(status, code, message);
+}
+
+function assertText(value, { min = 2, max = 600, field = 'النص' } = {}) {
+  if (typeof value !== 'string' || value.trim().length < min || value.trim().length > max) {
+    throw trialError('INVALID_TEXT', `${field} من ${min} إلى ${max} حرفًا.`);
+  }
+  return value.trim();
+}
+
+function mapDbError(error) {
+  if (error instanceof KernelError) return error;
+  if (error?.code === '42P01' || error?.code === '42703') {
+    return trialError('TRIAL_SCHEMA_MISSING', 'مخطط مساحة التجربة غير مكتمل على هذه القاعدة.', 503);
+  }
+  if (error?.code === '42501') return trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
+  if (error?.code === '23514' || error?.code === '22023') return trialError('INVALID_REQUEST', 'قيمة الطلب غير صالحة.');
+  if (error?.code === '23505') return trialError('CONFLICT', 'العملية مسجلة مسبقًا.', 409);
+  return error;
+}
+
+async function serverNow(db) {
+  return (await db.query('SELECT clock_timestamp() AS at')).rows[0].at;
+}
+
+async function workspaceForOwner(db, userId) {
+  return (await db.query(
+    `SELECT w.*, t.name AS tenant_name
+       FROM public.aigas_trial_workspaces w
+       JOIN public.aigas_tenants t ON t.id = w.tenant_id
+      WHERE w.owner_user_id = $1`,
+    [userId],
+  )).rows[0] ?? null;
+}
+
+async function roleFor(db, tenantId, userId) {
+  const row = (await db.query('SELECT role FROM public.aigas_lock_member($1,$2)', [tenantId, userId])).rows[0];
+  return row?.role ?? null;
+}
+
+function permissionFor(operation) {
+  if (operation === 'decide') return 'decide';
+  if (['read', 'export'].includes(operation)) return 'read';
+  return 'write';
+}
+
+// Every trial operation starts from the verified identity, resolves the owner's
+// workspace on the server, and only then sets the tenant GUC. A workspace query
+// value can narrow the selection; it can never grant it.
+export async function withTrial(identity, requestedTenant, operation, work, { allowMissing = false, allowPurged = false } = {}) {
+  if (requestedTenant != null && !/^[0-9a-f-]{36}$/i.test(requestedTenant)) {
+    throw trialError('INVALID_WORKSPACE', 'مساحة التجربة غير صالحة.', 400);
+  }
+  try {
+    return await transaction(async db => {
+      await setActorScope(db, identity.userId);
+      const workspace = await workspaceForOwner(db, identity.userId);
+      if (!workspace) {
+        if (allowMissing) return work(db, { workspace: null, role: null, now: await serverNow(db) });
+        throw trialError('TRIAL_NOT_STARTED', 'لم تبدأ مساحة تجربة لهذا الحساب بعد.', 404);
+      }
+      if (requestedTenant != null && requestedTenant !== workspace.tenant_id) {
+        throw trialError('WORKSPACE_FORBIDDEN', 'مساحة التجربة المحددة لا تخص هذا الحساب.', 403);
+      }
+      await setTenantScope(db, workspace.tenant_id, identity.userId);
+      const role = await roleFor(db, workspace.tenant_id, identity.userId);
+      if (!role) throw trialError('FORBIDDEN', 'العضوية غير سارية.', 403);
+      if (!can(role, permissionFor(operation))) {
+        throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
+      }
+      const now = await serverNow(db);
+      const state = advance(workspace, new Date(now).getTime(), trialConfigFromEnv()).state;
+      if (state === 'purged' && !allowPurged) {
+        throw trialError('TRIAL_PURGED', 'حُذفت محتويات مساحة التجربة.', 410);
+      }
+      if (['write', 'decide'].includes(operation) && !canWrite(state)) {
+        throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.', 403);
+      }
+      if (operation === 'read' && !canRead(state) && !allowPurged) {
+        throw trialError('TRIAL_NOT_READABLE', 'مساحة التجربة غير متاحة للقراءة.', 403);
+      }
+      return work(db, { workspace, role, now, state });
+    });
+  } catch (error) {
+    throw mapDbError(error);
+  }
+}
+
+// A provider token is verified before this point. We store only its hash, and
+// enforce idle + absolute limits in the database so a second process agrees.
+export async function touchSession(db, identity, request, workspace, now) {
+  const authorization = request?.headers?.get?.('authorization') ?? '';
+  const cookie = request?.headers?.get?.('cookie') ?? '';
+  const bearer = /^Bearer\s+(\S+)$/i.exec(authorization)?.[1] ?? null;
+  const sessionCookie = cookie.split(';').map(part => part.trim())
+    .find(part => part.startsWith('__Host-brightai-auth.session_token='))
+    ?.slice('__Host-brightai-auth.session_token='.length) ?? null;
+  const token = bearer ?? sessionCookie;
+  if (!token) return;
+  const id = sha256Hex(token);
+  const limits = sessionLimits();
+  const current = (await db.query(
+    'SELECT user_id, tenant_id, last_seen_at, absolute_expires_at, revoked_at FROM public.aigas_trial_sessions WHERE id=$1',
+    [id],
+  )).rows[0];
+  const at = new Date(now).getTime();
+  if (current) {
+    if (current.revoked_at || current.user_id !== identity.userId || current.tenant_id !== workspace.tenant_id) {
+      throw trialError('SESSION_REVOKED', 'انتهت جلسة التجربة. سجّل الدخول مرة ثانية.', 401);
+    }
+    if (new Date(current.last_seen_at).getTime() + limits.idleMs <= at || new Date(current.absolute_expires_at).getTime() <= at) {
+      await db.query('UPDATE public.aigas_trial_sessions SET revoked_at=$2 WHERE id=$1', [id, now]);
+      throw trialError('SESSION_TIMEOUT', 'انتهت جلسة التجربة بسبب الخمول أو المدة القصوى. سجّل الدخول مرة ثانية.', 401);
+    }
+    await db.query('UPDATE public.aigas_trial_sessions SET last_seen_at=$2 WHERE id=$1', [id, now]);
+    return;
+  }
+  const ip = request?.headers?.get?.('cf-connecting-ip') ?? request?.headers?.get?.('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
+  const ipHash = hashIp(ip, env('AIGAS_TRIAL_IP_HASH_SECRET'));
+  await db.query(
+    `INSERT INTO public.aigas_trial_sessions(id,user_id,tenant_id,created_at,last_seen_at,absolute_expires_at,ip_hash)
+     VALUES($1,$2,$3,$4,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
+    [id, identity.userId, workspace.tenant_id, now, new Date(at + limits.absoluteMs).toISOString(), ipHash],
+  );
+}
+
+async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
+  const last = (await db.query(
+    'SELECT sequence_no, hash FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no DESC LIMIT 1',
+    [tenantId],
+  )).rows[0];
+  const entry = appendLedgerEntry({
+    tenant_id: tenantId,
+    sequence_no: (last?.sequence_no ?? 0) + 1,
+    previous_hash: last?.hash ?? null,
+    event_type: eventType,
+    payload,
+    created_at: new Date(now).toISOString(),
+    created_by: userId,
+  });
+  await db.query(
+    `INSERT INTO public.aigas_trial_ledger(id,tenant_id,sequence_no,event_type,payload,previous_hash,hash,hash_profile,created_by,created_at)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [randomUUID(), tenantId, entry.sequence_no, entry.event_type, entry.payload, entry.previous_hash, entry.hash, entry.hash_profile, entry.created_by, entry.created_at],
+  );
+  return entry;
+}
+
+export async function summary(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now }) => {
+    if (!workspace) {
+      return {
+        configured: true, state: 'pending_consent', role: null, tenant_id: null,
+        consent: { version: CONSENT_VERSION, text: CONSENT_TEXT, accepted_at: null },
+        limits: trialConfigFromEnv(),
+      };
+    }
+    const state = advance(workspace, new Date(now).getTime(), trialConfigFromEnv()).state;
+    const consent = (await db.query(
+      'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 ORDER BY accepted_at DESC LIMIT 1',
+      [workspace.tenant_id, identity.userId],
+    )).rows[0] ?? null;
+    const counts = (await db.query(
+      `SELECT
+        (SELECT count(*)::int FROM public.aigas_trial_assets WHERE tenant_id=$1) AS assets,
+        (SELECT count(*)::int FROM public.aigas_trial_assessments WHERE tenant_id=$1) AS assessments,
+        (SELECT count(*)::int FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1) AS checks,
+        (SELECT count(*)::int FROM public.aigas_trial_approvals WHERE tenant_id=$1) AS approvals,
+        (SELECT count(*)::int FROM public.aigas_trial_ledger WHERE tenant_id=$1) AS ledger`,
+      [workspace.tenant_id],
+    )).rows[0];
+    return {
+      configured: true,
+      state,
+      role,
+      tenant_id: workspace.tenant_id,
+      tenant_name: workspace.tenant_name,
+      consent: consent
+        ? { version: consent.text_version, accepted_at: consent.accepted_at, text: CONSENT_TEXT }
+        : { version: CONSENT_VERSION, accepted_at: null, text: CONSENT_TEXT },
+      lifecycle: describe({ ...workspace, state }, new Date(now).getTime(), trialConfigFromEnv()),
+      counts,
+      limits: trialConfigFromEnv(),
+    };
+  }, { allowMissing: true, allowPurged: true });
+}
+
+export async function seedTrialWorkspace(db, identity, tenantId, now) {
+  const owner = identity.userId;
+  const assetOne = randomUUID();
+  const assetTwo = randomUUID();
+  const assessment = randomUUID();
+  const approval = randomUUID();
+  const risk = evaluateRisk({ likelihood: 2, impact: 3 });
+  await db.query(
+    `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
+     VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6),($7,$2,$8,$9,'SYNTHETIC',$5,$6)`,
+    [assetOne, tenantId, 'مساعد صيدلة سريرية (بيانات اصطناعية)',
+      'صياغة مسودة إجابة عن تعارض دوائي لمراجعة صيدلي بشري. البيانات في هذا المثال اصطناعية.', owner, now,
+      assetTwo, 'مساعد ملخصات دوائية (بيانات اصطناعية)', 'تلخيص نشرة دواء اصطناعية داخل نطاق تدريبي.'],
+  );
+  await db.query(
+    `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at)
+     VALUES($1,$2,$3,1,$4,$5,$6,$7,$8,$9,$10)`,
+    [assessment, tenantId, assetOne, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, owner, now],
+  );
+  await db.query(
+    `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,status,requested_by,seeded,created_at)
+     VALUES($1,$2,$3,$4,$5,'PENDING',NULL,true,$6)`,
+    [approval, tenantId, assetOne, assessment, 'مراجعة مسودة إجابة صيدلية اصطناعية', now],
+  );
+  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'trial.started', payload: { synthetic: true, consent_version: CONSENT_VERSION } });
+  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'asset.created', payload: { asset_id: assetOne, synthetic: true } });
+  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'assessment.created', payload: { assessment_id: assessment, risk_level: risk.risk_level } });
+  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'approval.requested', payload: { approval_id: approval, synthetic: true } });
+}
+
+export async function acceptConsent(identity, request, { version, ipHash } = {}) {
+  if (version !== CONSENT_VERSION) throw trialError('CONSENT_VERSION_STALE', 'نسخة الموافقة تغيرت. أعد تحميل الصفحة واقرأ النص الجديد.', 409);
+  const config = trialConfigFromEnv();
+  try {
+    return await transaction(async db => {
+      await setActorScope(db, identity.userId);
+      let workspace = await workspaceForOwner(db, identity.userId);
+      if (!workspace) {
+        const tenantId = (await db.query(
+          'SELECT public.aigas_start_trial_workspace($1,$2,$3,$4,$5) AS tenant_id',
+          [identity.userId, CONSENT_VERSION, ipHash ?? null, config.activeHours, config.readOnlyDays],
+        )).rows[0].tenant_id;
+        await setTenantScope(db, tenantId, identity.userId);
+        const now = await serverNow(db);
+        await seedTrialWorkspace(db, identity, tenantId, now);
+        workspace = await workspaceForOwner(db, identity.userId);
+      } else {
+        await setTenantScope(db, workspace.tenant_id, identity.userId);
+        await db.query(
+          `INSERT INTO public.aigas_trial_consents(id,tenant_id,user_id,text_version,accepted_at,ip_hash)
+           VALUES($1,$2,$3,$4,clock_timestamp(),$5) ON CONFLICT (user_id,text_version) DO NOTHING`,
+          [randomUUID(), workspace.tenant_id, identity.userId, CONSENT_VERSION, ipHash ?? null],
+        );
+      }
+      return { tenant_id: workspace.tenant_id, state: workspace.state, consent_version: CONSENT_VERSION };
+    });
+  } catch (error) {
+    throw mapDbError(error);
+  }
+}
+
+function firewallCheckValue(text) {
+  return evaluateFirewall({ text });
+}
+
+async function storeCheck(db, { tenantId, userId, now, check }) {
+  await db.query(
+    `INSERT INTO public.aigas_trial_firewall_checks(id,tenant_id,input_digest,input_length,action,rule_id,rule_version,reason,text_excerpt,created_by,created_at)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+    [randomUUID(), tenantId, check.input_digest, check.input_length, check.action, check.rule_id, check.rule_version, check.reason, check.text_excerpt, userId, now],
+  );
+}
+
+export async function addAsset(identity, requestedTenant, body) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإضافة أصل.', 403);
+    const name = assertText(body.name, { min: 2, max: 160, field: 'اسم الأصل' });
+    const purpose = assertText(body.purpose, { min: 2, max: 600, field: 'الغرض' });
+    const dataClass = body.data_class ?? 'SYNTHETIC';
+    if (!ALLOWED_ASSET_CLASS.has(dataClass)) throw trialError('INVALID_CLASS', 'تصنيف البيانات غير صالح.');
+    const check = firewallCheckValue(`${name}\n${purpose}`);
+    await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id } });
+    if (['BLOCK', 'REDACT'].includes(check.action)) {
+      return { blocked: true, check, asset: null };
+    }
+    const id = randomUUID();
+    await db.query(
+      `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
+       VALUES($1,$2,$3,$4,$5,$6,$7)`,
+      [id, workspace.tenant_id, name, purpose, dataClass, identity.userId, now],
+    );
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'asset.created', payload: { asset_id: id, data_class: dataClass } });
+    return { blocked: false, check, asset: { id, name, purpose, data_class: dataClass, created_at: now } };
+  });
+}
+
+export async function addAssessment(identity, requestedTenant, body) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإضافة تقييم.', 403);
+    const assetId = body.asset_id;
+    if (typeof assetId !== 'string') throw trialError('INVALID_ASSET', 'اختر أصلًا.');
+    const asset = (await db.query('SELECT id, version FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, assetId])).rows[0];
+    if (!asset) throw trialError('ASSET_NOT_FOUND', 'الأصل غير موجود في مساحة التجربة.', 404);
+    const risk = evaluateRisk({ likelihood: body.likelihood, impact: body.impact });
+    const id = randomUUID();
+    await db.query(
+      `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      [id, workspace.tenant_id, assetId, asset.version, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, identity.userId, now],
+    );
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'assessment.created', payload: { assessment_id: id, risk_level: risk.risk_level } });
+    return { assessment: { id, asset_id: assetId, ...risk, created_at: now } };
+  });
+}
+
+export async function addCheck(identity, requestedTenant, body) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بفحص النص.', 403);
+    const text = typeof body.text === 'string' ? body.text : '';
+    if (!text.trim() || text.length > MAX_TEXT) throw trialError('INVALID_TEXT', 'اكتب نصًا اصطناعيًا من 1 إلى 4000 حرف.');
+    const check = firewallCheckValue(text);
+    await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id } });
+    return { check };
+  });
+}
+
+export async function addApproval(identity, requestedTenant, body) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بطلب مراجعة.', 403);
+    const title = assertText(body.title, { min: 2, max: 200, field: 'عنوان الطلب' });
+    let assetId = null;
+    let assessmentId = null;
+    if (body.asset_id != null) {
+      const asset = (await db.query('SELECT id FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, body.asset_id])).rows[0];
+      if (!asset) throw trialError('ASSET_NOT_FOUND', 'الأصل غير موجود.', 404);
+      assetId = asset.id;
+    }
+    if (body.assessment_id != null) {
+      const assessment = (await db.query('SELECT id FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, body.assessment_id])).rows[0];
+      if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
+      assessmentId = assessment.id;
+    }
+    const id = randomUUID();
+    await db.query(
+      `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,status,requested_by,seeded,created_at)
+       VALUES($1,$2,$3,$4,$5,'PENDING',$6,false,$7)`,
+      [id, workspace.tenant_id, assetId, assessmentId, title, identity.userId, now],
+    );
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id } });
+    return { approval: { id, title, status: 'PENDING', requested_by: identity.userId, created_at: now } };
+  });
+}
+
+export async function decideApproval(identity, requestedTenant, approvalId, body) {
+  return withTrial(identity, requestedTenant, 'decide', async (db, { workspace, role, now }) => {
+    if (!can(role, 'decide')) throw trialError('FORBIDDEN', 'قرار Human Gate يحتاج دور مراجع أو مدير.', 403);
+    const approval = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2 FOR UPDATE', [workspace.tenant_id, approvalId])).rows[0];
+    if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'الطلب غير موجود.', 404);
+    const decision = decideHumanGate({
+      request: { status: approval.status, requested_by: approval.seeded ? null : approval.requested_by },
+      actor: { id: identity.userId, role },
+      decision: body.decision,
+      reason: body.reason,
+      now: new Date(now).getTime(),
+      expiresAt: approval.expires_at,
+    });
+    await db.query(
+      `UPDATE public.aigas_trial_approvals SET status=$3,decision=$4,decided_by=$5,reason=$6,decided_at=$7 WHERE tenant_id=$1 AND id=$2`,
+      [workspace.tenant_id, approvalId, decision.status, decision.decision, identity.userId, decision.reason, decision.decided_at],
+    );
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided', payload: { approval_id: approvalId, decision: decision.decision } });
+    return { approval: { id: approvalId, ...decision } };
+  });
+}
+
+export async function listAssets(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    return { assets: rows };
+  });
+}
+
+export async function listAssessments(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    return { assessments: rows };
+  });
+}
+
+export async function listChecks(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    return { checks: rows };
+  });
+}
+
+export async function listApprovals(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    return { approvals: rows };
+  });
+}
+
+export async function listLedger(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
+    return { entries: rows };
+  });
+}
+
+export async function verify(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
+    return verifyLedgerChain(rows);
+  });
+}
+
+export async function report(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'export', async (db, { workspace, now }) => {
+    // A single pg client serializes queries; run them in order rather than
+    // queueing five concurrent statements on the same connection.
+    const assets = await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id]);
+    const assessments = await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id]);
+    const checks = await db.query('SELECT * FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id]);
+    const approvals = await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id]);
+    const ledger = await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id]);
+    return exportTrialReport({
+      tenant: { id: workspace.tenant_id, name: workspace.tenant_name },
+      assets: assets.rows, assessments: assessments.rows, checks: checks.rows,
+      approvals: approvals.rows, ledger: ledger.rows, generated_at: new Date(now).toISOString(),
+    });
+  });
+}
+
+export async function revokeSessions(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const result = await db.query(
+      'UPDATE public.aigas_trial_sessions SET revoked_at=clock_timestamp() WHERE user_id=$1 AND tenant_id=$2 AND revoked_at IS NULL',
+      [identity.userId, workspace.tenant_id],
+    );
+    return { revoked: result.rowCount };
+  });
+}
+
+export async function lifecycle(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, now }) => {
+    const next = advance(workspace, new Date(now).getTime(), trialConfigFromEnv());
+    return { ...describe({ ...workspace, state: next.state }, new Date(now).getTime(), trialConfigFromEnv()), changed: next.changed, events: next.events };
+  });
+}
+
+export async function purge(tenantId) {
+  const result = await transaction(async db => {
+    return (await db.query('SELECT * FROM public.aigas_purge_trial_workspace($1)', [tenantId])).rows[0];
+  });
+  return purgePlan({ tenant_id: tenantId, ...result });
+}
+
+// Enforces idle and absolute limits before the feature operation. The provider
+// still verifies the token; this table adds the trial-specific window and
+// supports logout-everywhere.
+export async function touchSessionForRequest(identity, request) {
+  try {
+    await transaction(async db => {
+      await setActorScope(db, identity.userId);
+      const workspace = await workspaceForOwner(db, identity.userId);
+      if (!workspace) return;
+      await setTenantScope(db, workspace.tenant_id, identity.userId);
+      const now = await serverNow(db);
+      await touchSession(db, identity, request, workspace, now);
+    });
+  } catch (error) {
+    throw mapDbError(error);
+  }
+}
+
+export { CONSENT_VERSION, stableStringify };

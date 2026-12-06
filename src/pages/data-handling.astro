@@ -1,0 +1,61 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { DATA_HANDLING } from '../server/trial/data-handling.mjs';
+
+export const prerender = true;
+const value = (item: { value: string; verified: boolean }) => item.verified ? item.value : `${item.value} (غير متحقق)`;
+---
+
+<PageShell
+  title="معالجة بيانات التجربة | BRIGHTAI"
+  description="بيانات تشغيلية عن مساحة تجربة الحوكمة: ما يُحفظ، ومدة الاحتفاظ، والمعالجون الفرعيون، وما لم يُتحقق بعد."
+  crumbs={[{ name: 'معالجة بيانات التجربة' }]}
+>
+  <p class="eyebrow">TRIAL / DATA HANDLING</p>
+  <h1>معالجة بيانات التجربة</h1>
+  <p class="note">هذه الصفحة مصدر واحد للعبارات المتعلقة بالاستضافة والاحتفاظ والمعالجين الفرعيين. كل سطر يوضح هل تحققنا منه أم لا. لا تُستخدم عبارات الشهادات أو الامتثال في واجهة التجربة.</p>
+
+  <section class="block">
+    <h2>نافذة التجربة والاحتفاظ</h2>
+    <ul>
+      <li>الكتابة: {DATA_HANDLING.trial.write_window_hours} ساعة من بدء المساحة.</li>
+      <li>تنبيه الانتهاء: آخر {DATA_HANDLING.trial.expiring_banner_hours} ساعات تظهر حالة «تنتهي قريبًا».</li>
+      <li>القراءة والتصدير: {DATA_HANDLING.trial.read_only_export_days} أيام بعد انتهاء الكتابة.</li>
+      <li>الحذف: {DATA_HANDLING.trial.purge}.</li>
+      <li>سجل الحذف: {DATA_HANDLING.trial.deletion_record}.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>الموقع والتشفير</h2>
+    <p>المنطقة المعلنة: <bdi dir="ltr">{DATA_HANDLING.region.value}</bdi> — {DATA_HANDLING.region.verified ? 'متحققة' : 'غير متحققة في هذا التشغيل'}. المصدر: {DATA_HANDLING.region.source}.</p>
+    <p>النقل: {value(DATA_HANDLING.encryption.in_transit)}</p>
+    <p>التخزين عند السكون: {value(DATA_HANDLING.encryption.at_rest)}</p>
+    <p>النسخ الاحتياطية: {value(DATA_HANDLING.retention.backups)}</p>
+  </section>
+
+  <section class="block">
+    <h2>المعالجون الفرعيون</h2>
+    <ul>
+      {DATA_HANDLING.subprocessors.map(processor => (
+        <li><bdi dir="ltr">{processor.name}</bdi> — {processor.role}. المنطقة: <bdi dir="ltr">{processor.region}</bdi> — {processor.verified ? 'متحققة' : 'غير متحققة'}.</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>الذكاء الاصطناعي والتحليلات</h2>
+    <p>مزوّد الذكاء الاصطناعي الافتراضي في التجربة: {DATA_HANDLING.ai_providers.trial_default}. Secure Chat: {DATA_HANDLING.ai_providers.secure_chat}.</p>
+    <p>التحليلات في مساحة التجربة: {DATA_HANDLING.analytics.trial_workspace}.</p>
+  </section>
+
+  <section class="block">
+    <h2>الموافقة</h2>
+    <p>نسخة النص: <bdi dir="ltr">{DATA_HANDLING.consent.version}</bdi>. يُحفظ: {DATA_HANDLING.consent.stored.join('، ')}.</p>
+  </section>
+
+  <section class="block">
+    <h2>ما لا ندّعيه</h2>
+    <p>لا نعرض في هذه الصفحة أو في واجهة التجربة أيًا من: {DATA_HANDLING.not_claimed.join('، ')}. أي عبارة عن التشفير أو المنطقة أو الاحتفاظ أو المعالجين الفرعيين خارج هذه الصفحة لا تُعد بيانًا موثقًا.</p>
+  </section>
+</PageShell>
