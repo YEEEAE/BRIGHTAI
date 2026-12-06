@@ -24,6 +24,7 @@ try {
     let deletionRequest = null;
     const writes = [];
     const sessionToken = 'fixture-session-token-private';
+    let linked = [{ providerId: 'credential', createdAt: '2026-01-01T00:00:00.000Z' }];
     const exportData = { account: { name: 'Test User', email: 'user@example.test' } };
     await context.addInitScript(() => {
       window.__accountRefreshCount = 0;
@@ -39,6 +40,7 @@ try {
         } : null });
       }
       if (authenticated && url.pathname === '/auth/api/token/') return route.fulfill({ json: { token: 'test-token' } });
+      if (authenticated && url.pathname === '/auth/api/list-accounts/') return route.fulfill({ json: linked });
       if (authenticated && url.pathname === '/auth/api/list-sessions/') return route.fulfill({ json: [
         { id: 'test-session', token: sessionToken, userAgent: 'Chrome/1 Linux' },
         { id: 'other-session', token: 'fixture-other-token-private', userAgent: 'Firefox/1 Linux' },
@@ -119,6 +121,7 @@ try {
       });
       await check('password mismatch blocks POST', async () => {
         const form = page.locator('[data-password-form]');
+        assert.equal(await form.isVisible(), true);
         await form.locator('[name=currentPassword]').fill('current-password');
         await form.locator('[name=newPassword]').fill('new-password');
         await form.locator('[name=confirmPassword]').fill('different-password');
@@ -173,6 +176,14 @@ try {
         await page.locator('[data-deletion-status]').filter({ hasText: 'ملغى' }).waitFor({ timeout: 5000 });
         assert.equal(await form.isVisible(), true);
         assert.deepEqual(writes.filter(item => item.path === '/app/api/account/deletion/').map(item => item.body), [{ operation: 'request', confirmation: 'DELETE' }, { operation: 'cancel' }]);
+      });
+      await check('Google-only account hides the password form', async () => {
+        linked = [{ providerId: 'google', createdAt: '2026-01-01T00:00:00.000Z' }];
+        await page.goto(origin + '/app/settings/', { waitUntil: 'domcontentloaded' });
+        await page.locator('[data-settings]').waitFor({ state: 'visible' });
+        await page.locator('[data-password-managed]').waitFor({ state: 'visible', timeout: 5000 });
+        assert.equal(await page.locator('[data-password-local]').isVisible(), false);
+        assert.match(await page.locator('[data-providers]').textContent(), /Google/);
       });
     }
     await context.close();

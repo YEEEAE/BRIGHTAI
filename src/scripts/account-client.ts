@@ -3,7 +3,7 @@ import { appFetch, createWorkspaceAuth } from './workspace-context';
 export const auth = createWorkspaceAuth();
 // Only same-origin auth operations are accepted; never expose the response error body.
 export async function accountRequest(path: string, body?: object): Promise<{ ok: boolean; status: number; data: any }> {
-  if (!/^\/auth\/api\/(update-user|change-password|list-sessions|revoke-session|revoke-other-sessions|email-otp\/send-verification-otp|email-otp\/verify-email)\/$/.test(path)) return { ok: false, status: 0, data: null };
+  if (!/^\/auth\/api\/(update-user|change-password|list-sessions|list-accounts|revoke-session|revoke-other-sessions|email-otp\/send-verification-otp|email-otp\/verify-email)\/$/.test(path)) return { ok: false, status: 0, data: null };
   try {
     const response = await fetch(path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store', redirect: 'error', headers: body ? { 'Content-Type': 'application/json' } : {}, ...(body ? { body: JSON.stringify(body) } : {}) });
     const data = response.ok ? await response.json().catch(() => null) : null;

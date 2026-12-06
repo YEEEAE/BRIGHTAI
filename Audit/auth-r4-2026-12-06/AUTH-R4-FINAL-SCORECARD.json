@@ -1,0 +1,130 @@
+{
+  "asOf": "2026-12-06T16:12:00Z",
+  "candidateSha": "f3aed4f472da24a24bac3c986536668020d3da33",
+  "releaseDecision": "NO-GO",
+  "pendingChanges": {
+    "workingTree": [
+      "src/server/api/routes.mjs: allow GET /auth/api/list-accounts",
+      "src/server/kernel/auth-proxy.mjs + provider-inventory.mjs: sanitize provider inventory",
+      "src/pages/app/settings/index.astro + src/scripts/settings.ts: hide password form for non-credential accounts",
+      "tests/provider-inventory.test.mjs, tests/profile-settings.e2e.mjs, tests/account-contract.test.mjs"
+    ],
+    "status": "verified locally; not committed, pushed, or deployed"
+  },
+  "decisionRule": "Any open P0/P1 security or operational blocker prevents GO regardless of total.",
+  "blockingFindings": [
+    { "id": "R4-P0-01", "domain": "Production DB", "issue": "Production has 31 tables / 2 policies / no ledger; destructive gap remains unapplied", "severity": "P0" },
+    { "id": "R4-P0-02", "domain": "Real Auth completion", "issue": "Google consent and email OTP delivery not completed with a real account on Staging", "severity": "P0" },
+    { "id": "R4-P1-01", "domain": "CI", "issue": "GitHub Actions locked by billing; zero steps executed on candidate", "severity": "P1" },
+    { "id": "R4-P1-02", "domain": "Cloudflare", "issue": "No API access; origin cutover and edge headers unverified", "severity": "P1" },
+    { "id": "R4-P2-01", "domain": "Retention", "issue": "No managed scheduler; retention duration unapproved", "severity": "P2" },
+    { "id": "R4-P3-01", "domain": "Account UI", "issue": "Password form shown to Google-only users — fixed in working tree, not committed/deployed", "severity": "P3" },
+    { "id": "R4-P3-02", "domain": "Staging Auth config", "issue": "allow_localhost true on Staging", "severity": "P3" }
+  ],
+  "domains": [
+    {
+      "domain": "Neon Database & Migration Integrity",
+      "weight": 15,
+      "score": 11,
+      "status": "PARTIAL",
+      "evidence": [
+        "Staging: 58 APPLIED receipts, head 0062, 0 FAILED; 76 tables, 149 policies",
+        "Schema diff vs reference branch migrated from source: empty (0 bytes)",
+        "Role privileges verified by catalog and by real SET ROLE behavior (5 cases)",
+        "Local PG18: 2/2 DB tests + trial e2e purge journey + full migration rehearsal (7 phases, 16 negative cases)",
+        "Production: read-only census only; untouched"
+      ],
+      "gap": "Production migration not executed; production restore window not read"
+    },
+    {
+      "domain": "Render Deployment Integrity",
+      "weight": 15,
+      "score": 12,
+      "status": "DONE (staging only)",
+      "evidence": [
+        "Candidate f3aed4f4 deployed live as dep-dcaodmm7bikc73d79opg after clear-cache rebuild",
+        "/healthz and /readyz report the candidate; release.consistent=true; artifact digest present",
+        "22-path HTTP matrix: all R3 routes 200; unauth APIs 401; demo route 303 to sign-in",
+        "Security headers complete on Staging; logs show no 5xx",
+        "Env names verified; AIGAS_TRIAL_AUTH_SECRET and AIGAS_TRIAL_IP_HASH_SECRET set without disclosure"
+      ],
+      "gap": "Production Node service not deployed or verified; first deploy silently served the old build though status=live"
+    },
+    {
+      "domain": "Cloudflare Routing & Security",
+      "weight": 10,
+      "score": 1,
+      "status": "BLOCKED",
+      "evidence": ["Public observation: server cloudflare, cf-ray present, nosniff only on brightai.live, cache-control public s-maxage=300"],
+      "gap": "No DNS/Worker/cache/SSL API verification; no cutover"
+    },
+    {
+      "domain": "Google & OTP Authentication",
+      "weight": 15,
+      "score": 7,
+      "status": "PARTIAL",
+      "evidence": [
+        "Live POST /auth/google/start/ reached Neon Auth then accounts.google.com with PKCE S256, state, scope email profile openid",
+        "Flow/challenge cookies set HttpOnly/Secure/SameSite=Lax; callback without state returns 303 safe",
+        "OTP endpoint live: origin 403, missing challenge 400, invalid email 400, honeypot 400; page issues challenge cookie",
+        "Local auth e2e and OTP paths PASS with synthetic provider"
+      ],
+      "gap": "No Google account consent, no real email delivery, no resulting session"
+    },
+    {
+      "domain": "Trial Workspace & Five Products",
+      "weight": 15,
+      "score": 10,
+      "status": "PARTIAL",
+      "evidence": [
+        "161 product tests local: 150 pass, 10 skipped, 1 fixture-dependent re-run PASS",
+        "Trial workspace e2e PASS on PG18 (workspace -> approval -> expiry -> purge, axe)",
+        "Staging serves workspace/settings/profile/ledger/firewall/human-gate/risk/secure-chat gates and trial pages",
+        "Staging schema, ledger append-only guard and RLS proven at catalog and behavior level"
+      ],
+      "gap": "No authenticated product execution or cross-tenant HTTP isolation test on Staging"
+    },
+    {
+      "domain": "Session Security & Account Management",
+      "weight": 10,
+      "score": 6,
+      "status": "PARTIAL",
+      "evidence": [
+        "auth-revocation DB test PASS: durable cutoff; older sign-out cannot clear newer pending",
+        "Unauth export/deletion/trial APIs return 401 with clean JSON and requestId",
+        "Local sign-out and two-device revocation PASS"
+      ],
+      "gap": "No Staging session recovery proof; Google-password UI defect; deletion operator processing path still open"
+    },
+    {
+      "domain": "Retention & Operational Readiness",
+      "weight": 5,
+      "score": 2,
+      "status": "PARTIAL",
+      "evidence": ["aigas_run_trial_retention verified: lifecycle-only EXECUTE, runtime denied", "preview returns 0 on empty staging", "purge semantics proven locally"],
+      "gap": "No Cron Job, no alerts, retention duration unapproved"
+    },
+    {
+      "domain": "CI & Regression Testing",
+      "weight": 10,
+      "score": 4,
+      "status": "BLOCKED",
+      "evidence": ["All local suites PASS on candidate", "GitHub run 47657481190 annotation: account locked due to billing; 0 steps"],
+      "gap": "No CI run on candidate SHA"
+    },
+    {
+      "domain": "UI/UX & Accessibility",
+      "weight": 5,
+      "score": 4,
+      "status": "PARTIAL",
+      "evidence": ["axe failures [] on 11 local paths", "Staging auth pages, app gates and R3 pages render; responsive/auth e2e covers account menu and Escape"],
+      "gap": "Not re-run on Staging; logout animation vs references not re-reviewed"
+    }
+  ],
+  "totalWeightedScore": 57,
+  "maximum": 100,
+  "notes": [
+    "Score counts only evidence produced or re-verified in R4; historical R3 claims are not scored.",
+    "Staging now runs the candidate and real Google handshake starts correctly; the customer journey is still unproven because it needs a human account."
+  ]
+}

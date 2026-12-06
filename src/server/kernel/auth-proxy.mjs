@@ -8,6 +8,7 @@ import { authConfig, beginSubjectRevocation, finishSubjectRevocation, abortSubje
 import { isPortalEnabled } from './env.mjs';
 import { isUuid } from './core.mjs';
 import { authEvents } from './auth-events.mjs';
+import { providerInventory } from './provider-inventory.mjs';
 
 const upstreamPrefix = '__Secure-neon-auth.';
 const browserPrefix = '__Host-brightai-auth.';
@@ -230,6 +231,13 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
       }
       if (path === 'email-otp/verify-email') return failure('VERIFICATION_REJECTED', 400);
       return failure(upstream.status === 401 ? 'UNAUTHORIZED' : 'AUTH_REQUEST_REJECTED', upstream.status);
+    }
+    if (path === 'list-accounts') {
+      // Provider inventory only: the browser may learn which sign-in methods are
+      // linked, never the provider tokens or account identifiers behind them.
+      const inventory = providerInventory(data);
+      if (!inventory) return failure('AUTH_UNAVAILABLE', 503);
+      data = inventory;
     }
     if ((data === null && path !== 'get-session') ||
         (path === 'get-session' && data !== null && (typeof data !== 'object' || !('session' in data) || !('user' in data)))) {

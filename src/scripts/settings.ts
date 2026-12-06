@@ -12,7 +12,7 @@ let currentSessionId = '';
 const sessionError = 'إدارة الجلسات غير متاحة في هذا التشغيل.';
 async function accountRequest(path: string, body?: object) { const version = generation; const result = await request(path, body); if (version !== generation || !result.ok) throw new Error(); return result.data; }
 async function apiRequest(path: string, body?: object) { const version = generation; const result = await api(path, body); if (version !== generation) throw new Error(); return result; }
-function clear() { generation++; tokens.clear(); currentSessionId = ''; email = ''; content.hidden = true; $<HTMLElement>('[data-sessions]').replaceChildren(); $<HTMLInputElement>('[data-email]').value = ''; $<HTMLElement>('[data-verification]').textContent = ''; $<HTMLInputElement>('[data-name-form] input').value = ''; $<HTMLFormElement>('[data-password-form]').reset(); $<HTMLSelectElement>('[data-workspace]').replaceChildren(); $<HTMLElement>('[data-workspace-detail]').textContent = ''; $<HTMLElement>('[data-manage-members]').hidden = true; }
+function clear() { generation++; tokens.clear(); currentSessionId = ''; email = ''; content.hidden = true; $<HTMLElement>('[data-sessions]').replaceChildren(); $<HTMLInputElement>('[data-email]').value = ''; $<HTMLElement>('[data-verification]').textContent = ''; $<HTMLInputElement>('[data-name-form] input').value = ''; $<HTMLFormElement>('[data-password-form]').reset(); $<HTMLElement>('[data-providers]').textContent = ''; $<HTMLElement>('[data-password-local]').hidden = false; $<HTMLElement>('[data-password-managed]').hidden = true; $<HTMLSelectElement>('[data-workspace]').replaceChildren(); $<HTMLElement>('[data-workspace-detail]').textContent = ''; $<HTMLElement>('[data-manage-members]').hidden = true; }
 function message(text: string) { status.textContent = text; }
 async function busy(button: HTMLButtonElement, task: () => Promise<void>) {
   const version = generation; button.disabled = true;
@@ -61,6 +61,28 @@ async function sessions() {
     }
     state.textContent = list.children.length ? '' : 'لا توجد جلسات للعرض.';
   } catch { if (version === generation) { tokens.clear(); list.replaceChildren(); state.textContent = sessionError; } }
+}
+async function linkedAccounts() {
+  const version = generation;
+  const node = $<HTMLElement>('[data-providers]');
+  try {
+    const accounts = await accountRequest('/auth/api/list-accounts/');
+    if (version !== generation) return;
+    if (!Array.isArray(accounts) || !accounts.length) throw new Error();
+    const ids = [...new Set(accounts.map((row: any) => row?.providerId).filter((value: unknown): value is string => typeof value === 'string'))];
+    if (!ids.length) throw new Error();
+    const hasPassword = ids.includes('credential');
+    $<HTMLElement>('[data-password-local]').hidden = !hasPassword;
+    $<HTMLElement>('[data-password-managed]').hidden = hasPassword;
+    const labels: Record<string, string> = { credential: 'كلمة المرور', google: 'Google' };
+    node.textContent = `طرق الدخول: ${ids.map(id => labels[id] || 'مزوّد خارجي').join(' · ')}`;
+  } catch {
+    if (version !== generation) return;
+    // An unknown provider inventory must not hide the form from password users.
+    $<HTMLElement>('[data-password-local]').hidden = false;
+    $<HTMLElement>('[data-password-managed]').hidden = true;
+    node.textContent = '';
+  }
 }
 async function workspace() {
   const version = generation; const state = $<HTMLElement>('[data-workspace-status]');
@@ -143,7 +165,7 @@ async function load() {
     const user = result.data?.session && result.data.user;
     if (!user) { login.hidden = false; message('سجّل الدخول لعرض الإعدادات.'); return; }
     currentSessionId = result.data.session.id || ''; email = user.email; $<HTMLInputElement>('[data-email]').value = email; $<HTMLElement>('[data-verification]').textContent = user.emailVerified ? 'بريد موثّق' : 'البريد غير موثّق'; $<HTMLElement>('[data-verify]').hidden = user.emailVerified; $<HTMLInputElement>('[data-name-form] input').value = user.name || '';
-    login.hidden = true; content.hidden = false; message(''); if (location.hash) focusSection(location.hash); void sessions(); void workspace(); void deletion();
+    login.hidden = true; content.hidden = false; message(''); if (location.hash) focusSection(location.hash); void sessions(); void linkedAccounts(); void workspace(); void deletion();
   } catch { if (version === generation) { login.hidden = true; $<HTMLElement>('[data-retry]').hidden = false; message('تعذر التحقق من الحساب. حاول مرة أخرى.'); } }
 }
 $<HTMLButtonElement>('[data-retry]').addEventListener('click', () => void load());

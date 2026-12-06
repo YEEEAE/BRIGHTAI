@@ -77,7 +77,7 @@ const endpoints = {
 };
 
 export const authOperations = {
-  'update-user': 'POST', 'change-password': 'POST', 'list-sessions': 'GET',
+  'update-user': 'POST', 'change-password': 'POST', 'list-sessions': 'GET', 'list-accounts': 'GET',
   'revoke-session': 'POST', 'revoke-other-sessions': 'POST',
   'get-session': 'GET', token: 'GET', 'organization/list': 'GET', 'organization/list-invitations': 'GET',
   'sign-up/email': 'POST', 'sign-in/email': 'POST', 'sign-in/email-otp': 'POST', 'sign-out': 'POST',

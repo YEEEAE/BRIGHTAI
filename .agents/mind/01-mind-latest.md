@@ -40,6 +40,15 @@
 
 ## Ledger (الأحدث أولًا)
 
+## [2026-12-06] — R4: Staging على المرشّح وإغلاق جزئي
+- **تم:** Neon Staging `br-cold-fog-be0qasyy` 0058→0062 (58 APPLIED، 76 جدولًا، 149 سياسة، diff=0)؛ نقطة رجوع `br-noisy-sunset-be1uyox9`.
+- **تم:** نشر `f3aed4f4` على Staging عبر Render API؛ لزم `clearCache=clear` لأن النشر الأول أعلن live وهو يخدم البناء القديم (درس: الهوية من `/healthz` لا من `deploy.status`).
+- **تم:** بدء Google حي إلى `accounts.google.com` بـPKCE، ورفض OTP السالب (origin/challenge/email/honeypot) على Staging؛ الإكمال بجلسة إنسان NOT TESTED.
+- **تم:** إصلاح P3 محليًا: إخفاء نموذج كلمة المرور لغير `credential` عبر `list-accounts` + منقٍّ للتوكنات؛ 21 وحدة/عقد + 8 فحوص متصفح PASS، غير ملتزم/غير منشور.
+- **التحقق:** build 68، security 72، healthz 15، links 8/8، axe 0، profile-settings 8/8، رؤوس Staging كاملة.
+- **الحالة:** PARTIAL — NO-GO (57/100)؛ الإنتاج لم يُلمس (31 جدولًا/سياستان).
+- **مفتوح:** GitHub Actions مقفل بالفوترة، لا Cloudflare API، Google/OTP بجلسة حقيقية، Cron للاحتفاظ، `allow_localhost=true` على Staging، commit/push لإصلاح P3.
+
 ## [2026-12-04] — حساب/إعدادات وإبطال آمن
 - **تم:** `/app/profile/` و`/app/settings/` كاملتان ومربوطتان بالخادم والتنقل؛ العقود 78 مسارًا/128 أسلوبًا/98 عملية؛ `0059` و`DELTA_ORDER`.
 - **تم:** `abortSubjectRevocation` يفك قفل المحاولة المرفوضة بلا تقديم القطع، وإصلاح سباق `finish` عند اكتمال محاولة قديمة بعد الأحدث.

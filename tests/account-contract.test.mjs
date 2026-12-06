@@ -5,7 +5,7 @@ import { authBodySchemas, requestSchemaFor } from '../src/server/api/request-sch
 import { responseSchemas } from '../src/server/api/response-schemas.mjs';
 
 test('account routes and auth operations enforce strict request contracts', () => {
-  for (const [op, method] of Object.entries({'update-user':'POST','change-password':'POST','list-sessions':'GET','revoke-session':'POST','revoke-other-sessions':'POST'})) assert.equal(authOperations[op], method);
+  for (const [op, method] of Object.entries({'update-user':'POST','change-password':'POST','list-sessions':'GET','list-accounts':'GET','revoke-session':'POST','revoke-other-sessions':'POST'})) assert.equal(authOperations[op], method);
   assert(authBodySchemas['update-user'].safeParse({name:'Ab'}).success);
   assert(!authBodySchemas['update-user'].safeParse({name:'A',role:'ADMIN'}).success);
   assert(!authBodySchemas['change-password'].safeParse({currentPassword:'x',newPassword:'short'}).success);

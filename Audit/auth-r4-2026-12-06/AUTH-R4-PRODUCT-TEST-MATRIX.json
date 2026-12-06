@@ -1,0 +1,106 @@
+{
+  "asOf": "2026-12-06T15:40:00Z",
+  "candidateSha": "f3aed4f472da24a24bac3c986536668020d3da33",
+  "environment": "local (PG 18.6 disposable); Staging runs candidate f3aed4f4 — authenticated product execution NOT TESTED",
+  "stagingEnvironment": {
+    "sha": "f3aed4f472da24a24bac3c986536668020d3da33",
+    "url": "https://brightai-auth-staging.onrender.com",
+    "ready": true,
+    "pages": {
+      "/app/trial/": 200,
+      "/app/trial/workspace/": "200 gate (sign-in required)",
+      "/app/settings/": "200 gate",
+      "/app/profile/": "200 gate",
+      "/app/ledger/": "200 gate",
+      "/app/firewall/": "200 gate",
+      "/app/human-gate/": "200 gate",
+      "/app/risk-engine/": "200 gate",
+      "/app/secure-chat/": "200 gate",
+      "/app/operator/trials/": "200 gate",
+      "/data-handling/": 200
+    },
+    "unauthApis": {
+      "/app/api/ledger/events/": 401,
+      "/app/api/account/export/": 401,
+      "/app/api/trial/": 401,
+      "/app/api/trial/workspace/assets/": 401,
+      "/app/api/kernel/health/": 200
+    },
+    "note": "Gate pages contain no tenant data before a session; only a sign-in prompt."
+  },
+  "products": [
+    {
+      "name": "AI Firewall",
+      "local": "PASS",
+      "evidence": [
+        "node --test tests/firewall*.test.mjs — pass",
+        "tests/trial-workspace.e2e.mjs — firewall check inside trial workspace",
+        "tests/auth-browser.e2e.mjs — 'Firewall browser: LAB tools and Kernel-blocked GUARD verified'"
+      ],
+      "checks": ["input inspection", "ALLOW/WARN/REDACT/ESCALATE/BLOCK engine", "ledger decision receipt", "output inspection"],
+      "staging": "NOT TESTED",
+      "production": "NOT TESTED"
+    },
+    {
+      "name": "Human Gate",
+      "local": "PASS",
+      "evidence": [
+        "node --test tests/human-gate*.test.mjs — pass",
+        "tests/trial-workspace.e2e.mjs — approval created, decided, expiry"
+      ],
+      "checks": ["approval creation", "decisions", "role enforcement (ADMIN/APPROVER/ANALYST/VIEWER constraints)", "rejection of unauthorized decision (unit)"],
+      "staging": "NOT TESTED",
+      "production": "NOT TESTED"
+    },
+    {
+      "name": "Risk Engine",
+      "local": "PASS (unit; DB fixtures skipped)",
+      "evidence": [
+        "node --test tests/risk*.test.mjs — pass, DB variants skipped without fixture env",
+        "tests/trial-workspace.e2e.mjs — assessment created in workspace"
+      ],
+      "checks": ["asset registration", "assessment", "likelihood×impact score", "method version", "history"],
+      "staging": "NOT TESTED",
+      "production": "NOT TESTED"
+    },
+    {
+      "name": "Ledger",
+      "local": "PASS (unit; DB fixtures skipped)",
+      "evidence": [
+        "node --test tests/ledger*.test.mjs — pass",
+        "trial ledger append-only trigger verified on Neon Staging (migration 0060/0061 + behavioral role tests)"
+      ],
+      "checks": ["event recording", "hash chain", "verification", "append-only enforcement (runtime denied UPDATE/DELETE)", "retention purge only via definer"],
+      "staging": "SCHEMA VERIFIED — execution NOT TESTED",
+      "production": "NOT TESTED"
+    },
+    {
+      "name": "Secure Chat",
+      "local": "PASS",
+      "evidence": [
+        "node --test tests/secure-chat*.test.mjs — pass",
+        "tests/secure-chat-db.test.mjs with CHAT_TEST_DATABASE_URL — PASS (restricted runtime, refusal, conservative cancellation)",
+        "tests/trial-workspace.e2e.mjs — synthetic local simulation, no external provider"
+      ],
+      "checks": ["local synthetic simulation", "firewall enforcement", "safe response", "decision evidence", "no raw chat text stored contrary to policy"],
+      "capability": "SYNTHETIC_LOCAL — not a live model",
+      "staging": "NOT TESTED",
+      "production": "NOT TESTED"
+    }
+  ],
+  "isolation": {
+    "local": "PASS",
+    "evidence": [
+      "tests/trial-tenancy-db.test.mjs — tenant A cannot read/write tenant B trial content",
+      "Neon Staging behavioral: runtime cross-tenant INSERT rejected by RLS (42501)"
+    ],
+    "notTested": ["cross-tenant export via HTTP on Staging", "cross-tenant ledger read via API", "second trial via alternate path on Staging"]
+  },
+  "trialPolicy": {
+    "onePerIdentity": "PASS (unit + e2e)",
+    "activeHours": 48,
+    "expiringWindowHours": 6,
+    "readOnlyDays": 7,
+    "retention": "function available; managed schedule BLOCKED (Render)"
+  }
+}
