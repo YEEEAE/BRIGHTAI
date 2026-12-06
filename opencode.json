@@ -52,6 +52,10 @@
         "type": "remote",
         "url": "https://uberdesigner.ai/api/mcp"
       },
+      "juice": {
+        "type": "remote",
+        "url": "https://api.tryjuice.ai/mcp"
+      },
       "memory": {
         "type": "local",
         "command": [
