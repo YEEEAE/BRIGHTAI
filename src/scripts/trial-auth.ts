@@ -9,7 +9,7 @@ let requestedEmail = '';
 let busy = false;
 
 const messages: Record<string, string> = {
-  INVALID_EMAIL: 'اكتب بريد عمل صالحًا.',
+  INVALID_EMAIL: 'اكتب بريدًا إلكترونيًا صالحًا.',
   DISPOSABLE_EMAIL: 'هذا النطاق غير مقبول للتجربة. استخدم بريد عمل.',
   WORK_EMAIL_REQUIRED: 'استخدم بريد عمل؛ البريد الشخصي غير مفعّل لهذه التجربة.',
   BOT_REJECTED: 'تعذر إكمال الطلب.',
@@ -82,7 +82,7 @@ verifyForm?.addEventListener('submit', event => {
   void withBusy(async () => {
     await post('/auth/trial/api/verify/', { otp: code?.value.trim() ?? '' });
     setStatus('تم التحقق. جارٍ فتح مساحة التجربة…');
-    location.assign('/app/trial/workspace/');
+    location.assign(requestForm?.dataset.destination ?? '/app/trial/workspace/');
   }, 'جارٍ التحقق من الرمز…');
 });
 
@@ -93,4 +93,4 @@ verifyForm?.querySelector('[data-resend]')?.addEventListener('click', () => {
   }, 'جارٍ إرسال رمز جديد…');
 });
 
-setStatus('أدخل بريد العمل لإرسال رمز لمرة واحدة.');
+setStatus('أدخل بريدك لإرسال رمز لمرة واحدة.');

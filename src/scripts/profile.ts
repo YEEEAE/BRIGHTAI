@@ -19,6 +19,7 @@ const login = root.querySelector<HTMLElement>('[data-profile-login]')!;
 const memberships = root.querySelector<HTMLUListElement>('[data-profile-memberships]')!;
 const membershipStatus = root.querySelector<HTMLElement>('[data-profile-memberships-status]')!;
 const trial = root.querySelector<HTMLElement>('[data-profile-trial]')!;
+const trialLink = root.querySelector<HTMLAnchorElement>('[data-profile-trial-link]')!;
 const copy = root.querySelector<HTMLButtonElement>('[data-profile-copy]')!;
 const copyStatus = root.querySelector<HTMLElement>('[data-profile-copy-status]')!;
 const logout = root.querySelector<HTMLButtonElement>('[data-profile-sign-out]')!;
@@ -39,6 +40,7 @@ function clear() {
   memberships.replaceChildren();
   membershipStatus.textContent = '';
   trial.textContent = '';
+  trialLink.href = '/app/trial/';
 }
 
 async function readApi(path: string, useSelectedWorkspace = false) {
@@ -102,7 +104,19 @@ async function load() {
     membershipStatus.textContent = data.memberships.length ? 'عضويات الحساب:' : 'لا توجد عضويات في مساحات عمل بعد.';
   }).catch(() => { if (version === generation) { memberships.replaceChildren(); membershipStatus.textContent = 'تعذر تحميل العضويات حاليًا.'; retry.hidden = false; } });
 
-  void readApi('/app/api/trial/').then(data => {
+  void (async () => {
+    const workspace = await readApi('/app/api/trial/workspace/summary/').catch(() => null);
+    if (version !== generation) return;
+    if (workspace?.tenant_id) {
+      const labels: Record<string, string> = {
+        active: 'مساحة تجربة الحوكمة نشطة.', expiring: 'تنتهي مساحة التجربة قريبًا.',
+        read_only_export: 'مساحة التجربة للقراءة والتصدير.', purged: 'حُذفت محتويات مساحة التجربة.',
+      };
+      trial.textContent = labels[workspace.state] ?? 'حالة مساحة التجربة غير متاحة حاليًا.';
+      trialLink.href = '/app/trial/workspace/';
+      return;
+    }
+    const data = await readApi('/app/api/trial/');
     if (version !== generation) return;
     const labels: Record<string, string> = { NOT_STARTED: 'لم تبدأ التجربة بعد.', NOT_CONFIGURED: 'التجربة غير مهيأة حاليًا.', ACTIVE: 'التجربة نشطة.', EXPIRED: 'انتهت التجربة.' };
     trial.textContent = labels[data.status] || 'حالة التجربة غير متاحة حاليًا.';
@@ -118,7 +132,7 @@ async function load() {
       tick();
       if (duration > 0) trialTimer = setInterval(tick, 1000);
     }
-  }).catch(() => { if (version === generation) { trial.textContent = 'تعذر تحميل حالة التجربة حاليًا.'; retry.hidden = false; } });
+  })().catch(() => { if (version === generation) { trial.textContent = 'تعذر تحميل حالة التجربة حاليًا.'; retry.hidden = false; } });
 
   void fetch('/auth/api/list-sessions/', { credentials: 'same-origin', cache: 'no-store', redirect: 'error' })
     .then(response => { if (!response.ok) throw new Error('unavailable'); return response.json(); })

@@ -2,7 +2,7 @@
 const { publicLab = false } = Astro.props;
 ---
 <details class="workspace-account" data-workspace-account data-public-lab={publicLab} hidden={!publicLab}>
-  <summary aria-label="قائمة الحساب"><span class="account-initials" data-account-initials aria-hidden="true">م</span><span class:list={{ 'account-label': publicLab }}>حسابي</span></summary>
+  <summary aria-label={publicLab ? 'قائمة الحساب' : undefined}><span class="account-initials" data-account-initials aria-hidden="true">م</span><span class:list={{ 'account-label': publicLab }}>حسابي</span></summary>
   <div class="account-panel" data-account-panel>
     <p class="account-name"><bdi data-account-name></bdi></p>
     <bdi class="account-email" data-account-email></bdi>

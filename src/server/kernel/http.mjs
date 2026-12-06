@@ -49,7 +49,12 @@ export function kernelHandler(work, write = false) {
         const schema = bodySchemaFor(request);
         if (schema) body = validateBody(schema, body);
       }
-      return Response.json(await work(identity, workspaceSelector(new URL(request.url).searchParams), body, request), { headers });
+      const result = await work(identity, workspaceSelector(new URL(request.url).searchParams), body, request);
+      if (result instanceof Response) {
+        for (const [name, value] of Object.entries(headers)) if (!result.headers.has(name)) result.headers.set(name, value);
+        return result;
+      }
+      return Response.json(result, { headers });
     } catch (error) {
       const known = error instanceof KernelError;
       const code = known ? error.code : error?.code === '42P01' || error?.code === '42703' ? 'KERNEL_SCHEMA_MISSING' : error?.code === '42501' ? 'KERNEL_DB_PRIVILEGE' : 'DB_UNAVAILABLE';

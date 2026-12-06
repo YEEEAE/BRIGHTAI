@@ -70,6 +70,7 @@ const endpoints = {
   '/app/api/trial/workspace/ledger': 'GET',
   '/app/api/trial/workspace/ledger/verify': 'GET',
   '/app/api/trial/workspace/report': 'GET',
+  '/app/api/trial/workspace/secure-chat': 'POST',
   '/app/api/trial/workspace/sessions/revoke-all': 'POST',
   '/healthz': 'GET HEAD',
   '/readyz': 'GET HEAD',

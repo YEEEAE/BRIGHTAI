@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
+import AxeBuilder from '@axe-core/playwright';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import { installSchema, localDatabaseUrl } from './helpers/database.mjs';
 
@@ -41,14 +42,19 @@ execFileSync('openssl', ['req', '-x509', '-nodes', '-newkey', 'rsa:2048', '-days
 
 const users = new Map();
 const sessions = new Map();
+const sentCodes = new Set();
 const { privateKey, publicKey } = await generateKeyPair('EdDSA');
 const jwks = { keys: [{ ...await exportJWK(publicKey), kid: 'trial-e2e', alg: 'EdDSA' }] };
 let issuer = '';
+const issueToken = (userId, claims = {}) => new SignJWT(claims)
+  .setProtectedHeader({ alg: 'EdDSA', kid: 'trial-e2e' })
+  .setIssuer(issuer).setAudience(issuer).setSubject(userId).setIssuedAt().setExpirationTime('10m').sign(privateKey);
+
 
 const provider = createHttpsServer({ key: await readFile(key), cert: await readFile(cert) }, (request, response) => {
   let raw = '';
   request.on('data', chunk => { raw += chunk; });
-  request.on('end', () => {
+  request.on('end', async () => {
     const path = new URL(request.url, 'https://127.0.0.1').pathname;
     const body = raw ? JSON.parse(raw) : {};
     const reply = (data, headers = {}) => response.writeHead(200, { 'Content-Type': 'application/json', ...headers }).end(JSON.stringify(data));
@@ -58,34 +64,48 @@ const provider = createHttpsServer({ key: await readFile(key), cert: await readF
       const id = randomUUID();
       users.set(body.email, { id, email: body.email, emailVerified: false, name: body.name ?? 'Trial' });
       const token = 'session-' + randomUUID();
-      sessions.set(token, body.email);
+      sessions.set(token, { email: body.email, id: randomUUID(), createdAt: new Date().toISOString() });
       return reply({ user: users.get(body.email), token: 'raw-token' }, cookieFor(token));
     }
     if (path === '/auth/email-otp/send-verification-otp') {
       if (!users.has(body.email)) users.set(body.email, { id: randomUUID(), email: body.email, emailVerified: false, name: 'Trial' });
+      sentCodes.add(body.email);
       return reply({ success: true });
     }
     if (path === '/auth/email-otp/verify-email') {
       const user = users.get(body.email);
-      if (!user || body.otp !== '123456') return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
+      if (!user || body.otp !== '123456' || !sentCodes.delete(body.email)) return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
       user.emailVerified = true;
       const token = 'session-' + randomUUID();
-      sessions.set(token, body.email);
+      sessions.set(token, { email: body.email, id: randomUUID(), createdAt: new Date().toISOString() });
       return reply({ status: true, user }, cookieFor(token));
     }
     if (path === '/auth/sign-in/email-otp') {
       const user = users.get(body.email);
-      if (!user || body.otp !== '123456') return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
+      if (!user || body.otp !== '123456' || !sentCodes.delete(body.email)) return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
+      user.emailVerified = true;
       const token = 'session-' + randomUUID();
-      sessions.set(token, body.email);
+      sessions.set(token, { email: body.email, id: randomUUID(), createdAt: new Date().toISOString() });
       return reply({ user, token: 'raw-token' }, cookieFor(token));
     }
-    if (path === '/auth/get-session') {
-      const token = (request.headers.cookie ?? '').split(';').map(part => part.trim())
-        .find(part => part.startsWith('__Secure-neon-auth.session_token='))?.split('=')[1];
-      const email = sessions.get(token);
-      const user = email ? users.get(email) : null;
-      return reply(user ? { user, session: { id: randomUUID(), userId: user.id, expiresAt: new Date(Date.now() + 600000) } } : null);
+    const token = (request.headers.cookie ?? '').split(';').map(part => part.trim())
+      .find(part => part.startsWith('__Secure-neon-auth.session_token='))?.split('=')[1];
+    const session = sessions.get(token);
+    const user = session ? users.get(session.email) : null;
+    if (path === '/auth/revoke-other-sessions' && user) {
+      for (const [key, other] of sessions) if (key !== token && other.email === session.email) sessions.delete(key);
+      return reply({ status: true });
+    }
+    if (path === '/auth/sign-out' && user) {
+      sessions.delete(token);
+      return reply({ success: true });
+    }
+    if (path === '/auth/get-session' || path === '/auth/token') {
+      if (path === '/auth/token') {
+        return user ? reply({ token: await issueToken(user.id) })
+          : response.writeHead(401, { 'Content-Type': 'application/json' }).end('{}');
+      }
+      return reply(user ? { user, session: { id: session.id, createdAt: session.createdAt, userId: user.id } } : null);
     }
     return response.writeHead(404, { 'Content-Type': 'application/json' }).end('{}');
   });
@@ -120,7 +140,7 @@ const server = spawn(process.execPath, ['scripts/server.mjs'], {
     NODE_EXTRA_CA_CERTS: cert,
     AIGAS_TRIAL_AUTH_SECRET: 'trial-e2e-secret-0123456789abcdef0123456789abcdef',
     AIGAS_TRIAL_IP_HASH_SECRET: 'trial-e2e-ip-secret-0123456789abcdef0123456789abcdef',
-    AIGAS_TRIAL_ALLOW_FREEMAIL: 'false',
+    AIGAS_TRIAL_ALLOW_FREEMAIL: 'true',
   },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
@@ -154,13 +174,62 @@ const syncUser = async (id, email) => owner.query(
   [id, 'Trial user', email],
 );
 
+let browser;
 try {
+  const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const context = await browser.newContext();
+  const browserPage = await context.newPage();
+  const browserSignIn = async (page, email) => {
+    await page.goto(origin + '/auth/trial/?product=secure-chat');
+    await page.locator('#trial-email').fill(email);
+    await new Promise(resolve => setTimeout(resolve, 1300));
+    await page.locator('[data-submit]').click();
+    await page.locator('#trial-code').fill('123456');
+    const verifiedRequest = page.waitForResponse(response => response.url().includes('/auth/trial/api/verify/'));
+    await page.locator('[data-verify]').click();
+    assert.equal((await verifiedRequest).status(), 200);
+    await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
+  };
+  await browserSignIn(browserPage, 'brightai.browser.fixture@gmail.com');
+  const accepted = (await context.cookies()).find(cookie => cookie.name === '__Host-brightai-auth.session_token');
+  assert.equal(accepted?.domain, '127.0.0.1');
+  assert.equal(accepted?.path, '/');
+  assert.equal(accepted?.httpOnly, true);
+  assert.equal(accepted?.secure, true);
+  assert.equal(accepted?.sameSite, 'Lax');
+  assert.ok(accepted?.expires > Date.now() / 1000);
+  const browserSession = await context.request.get(origin + '/auth/api/get-session/');
+  const browserUser = (await browserSession.json()).user;
+  assert.equal(browserUser.emailVerified, true);
+  await syncUser(browserUser.id, browserUser.email);
+  await browserPage.waitForURL('**/app/trial/workspace/?product=secure-chat');
+  await browserPage.locator('[data-consent-check]').check();
+  await browserPage.locator('[data-consent-accept]').click();
+  await browserPage.locator('[data-secure-chat-form]').waitFor({ state: 'visible' });
+  await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
+  await browserPage.locator('[data-secure-chat-form] button').click();
+  await browserPage.locator('[data-secure-chat-result]').filter({ hasText: 'ALLOW' }).waitFor();
+  const axe = await new AxeBuilder({ page: browserPage }).analyze();
+  assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), []);
+  const secondDevice = await browser.newContext();
+  await browserSignIn(await secondDevice.newPage(), browserUser.email);
+  const otherSession = await secondDevice.request.get(origin + '/auth/api/get-session/');
+  assert.equal((await otherSession.json()).user.id, browserUser.id);
+  await browserPage.locator('[data-revoke-sessions]').click();
+  await browserPage.waitForURL('**/auth/trial/?product=secure-chat');
+  assert.ok(!(await context.cookies()).some(cookie => cookie.name === '__Host-brightai-auth.session_token'));
+  assert.equal(await (await secondDevice.request.get(origin + '/auth/api/get-session/')).json(), null);
+  await secondDevice.close();
+  console.log('PASS Chrome: OTP cookies, product context, consent, Secure Chat, two-device sign-out and axe');
+  await context.close();
+
   const page = await call('/auth/trial/');
   assert.equal(page.status, 200);
   const challenge = page.cookies.find(cookie => cookie.startsWith('__Host-brightai-trial-challenge='));
   assert.ok(challenge, 'challenge cookie set');
   const challengePair = challenge.split(';')[0];
-  const noChallenge = await call('/auth/trial/api/request', { method: 'POST', body: { email: 'analyst@acme-pharma.test', trap: '' } });
+  const noChallenge = await call('/auth/trial/api/request', { method: 'POST', body: { email: 'brightai.synthetic@gmail.com', trap: '' } });
   assert.equal(noChallenge.status, 400);
   assert.equal(noChallenge.body.code, 'CHALLENGE_REQUIRED');
 
@@ -188,7 +257,7 @@ try {
   assert.equal(limited.body.code, 'RATE_LIMITED');
 
   const request = await call('/auth/trial/api/request', {
-    method: 'POST', headers: { Cookie: challengePair }, body: { email: 'analyst@acme-pharma.test', trap: '' },
+    method: 'POST', headers: { Cookie: challengePair }, body: { email: 'brightai.synthetic@gmail.com', trap: '' },
   });
   assert.equal(request.status, 200, JSON.stringify(request.body));
   const flow = request.cookies.find(cookie => cookie.startsWith('__Host-brightai-trial-flow='));
@@ -197,21 +266,37 @@ try {
     method: 'POST', headers: { Cookie: flow.split(';')[0] }, body: { otp: '123456' },
   });
   assert.equal(verify.status, 200, JSON.stringify(verify.body));
-  const user = users.get('analyst@acme-pharma.test');
+  const user = users.get('brightai.synthetic@gmail.com');
   await syncUser(user.id, user.email);
-  const jwt = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'trial-e2e' })
-    .setIssuer(issuer).setAudience(issuer).setSubject(user.id).setIssuedAt().setExpirationTime('10m').sign(privateKey);
-  const auth = { Authorization: `Bearer ${jwt}` };
+  const jwt = await issueToken(user.id);
+  const session = verify.cookies.find(cookie => cookie.startsWith('__Host-brightai-auth.session_token='));
+  assert.ok(session);
+  for (const flag of ['Secure','HttpOnly','Path=/','SameSite=Lax','Max-Age=600']) assert.ok(session.includes('; ' + flag));
+  assert.doesNotMatch(session, /; Domain=/i);
+  const auth = { Authorization: `Bearer ${jwt}`, Cookie: session.split(';', 1)[0] };
 
   const before = await call('/app/api/trial/workspace/summary', { headers: auth });
   assert.equal(before.status, 200, JSON.stringify(before.body));
   assert.equal(before.body.state, 'pending_consent');
 
-  const consent = await call('/app/api/trial/workspace/consent', { method: 'POST', headers: auth, body: { version: 'trial-consent-v1' } });
+  const accept = () => call('/app/api/trial/workspace/consent', { method: 'POST', headers: auth, body: { version: 'trial-consent-v1' } });
+  const [consent, repeated] = await Promise.all([accept(), accept()]);
   assert.equal(consent.status, 200, JSON.stringify(consent.body));
+  assert.equal(repeated.status, 200, JSON.stringify(repeated.body));
   const tenant = consent.body.tenant_id;
   assert.ok(tenant);
+  assert.equal(repeated.body.tenant_id, tenant);
+  const legacy = await call('/app/api/trial/', { method: 'POST', headers: auth, body: { operation: 'start' } });
+  assert.equal(legacy.status, 409, JSON.stringify(legacy.body));
+  assert.equal(legacy.body.code, 'TRIAL_ALREADY_ALLOCATED');
 
+  const kernel = await call('/app/api/kernel/', { headers: auth });
+  assert.equal(kernel.status, 200, JSON.stringify(kernel.body));
+  assert.equal(kernel.body.memberships.some(member => member.tenant_id === tenant), false);
+  const account = await call('/app/api/account/export/', { headers: auth });
+  assert.equal(account.status, 200, JSON.stringify(account.body));
+  assert.equal(account.body.trialWorkspace.tenantId, tenant);
+  assert.equal(account.body.trialWorkspace.consent.version, 'trial-consent-v1');
   const summary = await call('/app/api/trial/workspace/summary', { headers: auth });
   assert.equal(summary.body.state, 'active');
   assert.equal(summary.body.role, 'ADMIN');
@@ -228,6 +313,16 @@ try {
   assert.equal(decided.status, 200, JSON.stringify(decided.body));
   assert.equal(decided.body.approval.status, 'APPROVED');
 
+  const chat = await call('/app/api/trial/workspace/secure-chat', {
+    method: 'POST', headers: auth, body: { text: 'كيف ألخص دليل تشغيل عام؟' },
+  });
+  assert.equal(chat.status, 200, JSON.stringify(chat.body));
+  assert.equal(chat.body.mode, 'SYNTHETIC_LOCAL');
+  assert.equal(chat.body.decision, 'ALLOW');
+  const timeline = await call('/app/api/trial/workspace/ledger', { headers: auth });
+  const chatEvidence = timeline.body.entries.find(entry => entry.event_type === 'secure_chat.simulated');
+  assert.deepEqual(chatEvidence?.payload, { decision: 'ALLOW', mode: 'SYNTHETIC_LOCAL' });
+
   const chain = await call('/app/api/trial/workspace/ledger/verify', { headers: auth });
   assert.equal(chain.body.state, 'VERIFIED');
   const report = await call('/app/api/trial/workspace/report', { headers: auth });
@@ -243,14 +338,31 @@ try {
 
   // The only remaining write is the scheduled purge. It removes content and
   // leaves a content-free record.
-  await owner.query('SELECT * FROM public.aigas_purge_trial_workspace($1)', [tenant]);
+  await owner.query("UPDATE public.aigas_trial_workspaces SET read_only_until=clock_timestamp()-interval '500 milliseconds' WHERE tenant_id=$1", [tenant]);
+  const scheduler = await owner.connect();
+  try {
+    await scheduler.query('BEGIN');
+    await scheduler.query('SET LOCAL ROLE aigas_trial_lifecycle');
+    assert.equal((await scheduler.query('SELECT public.aigas_run_trial_retention(true) AS n')).rows[0].n, 1);
+    await scheduler.query('COMMIT');
+  } finally {
+    await scheduler.query('ROLLBACK');
+    scheduler.release();
+  }
   const purged = await call('/app/api/trial/workspace/summary', { headers: auth });
   assert.equal(purged.body.state, 'purged');
   const gone = await call('/app/api/trial/workspace/assets', { headers: auth });
   assert.equal(gone.status, 410);
   assert.equal(gone.body.code, 'TRIAL_PURGED');
+  const freshJwt = await issueToken(user.id, { probe: 'refresh' });
+  const refreshed = { ...auth, Authorization: `Bearer ${freshJwt}` };
+  assert.equal((await call('/app/api/trial/workspace/summary', { headers: refreshed })).status, 200);
+  assert.equal((await owner.query('SELECT count(*)::int AS n FROM public.aigas_trial_sessions WHERE tenant_id=$1', [tenant])).rows[0].n, 1);
+  await owner.query("UPDATE public.aigas_trial_sessions SET last_seen_at=now()-interval '1 hour' WHERE tenant_id=$1", [tenant]);
+  assert.equal((await call('/app/api/trial/workspace/summary', { headers: refreshed })).body.code, 'SESSION_TIMEOUT');
   console.log('PASS: sign-up -> verified -> workspace -> approval -> expiry -> purge');
 } finally {
+  await browser?.close();
   server.kill('SIGTERM');
   await new Promise(resolve => provider.close(resolve));
   await owner.end();

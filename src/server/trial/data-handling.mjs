@@ -37,7 +37,7 @@ export const DATA_HANDLING = Object.freeze({
   ]),
   ai_providers: Object.freeze({
     trial_default: 'none',
-    secure_chat: 'disabled in the trial unless a separate configuration flag and provider disclosure are enabled',
+    secure_chat: 'local deterministic simulation only; no external provider or chat transcript stored',
     verified: true,
   }),
   analytics: Object.freeze({

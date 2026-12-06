@@ -56,13 +56,29 @@ test('durable cutoffs are actor-scoped and an older sign-out cannot clear a newe
     const request = new Request('https://brightai.live/auth/api/revoke-other-sessions', {
       method: 'POST', headers: { origin: 'https://brightai.live', 'content-type': 'application/json', cookie: '__Host-brightai-auth.session_token=synthetic' }, body: '{}',
     });
-    const response = await proxyAuth(request, 'revoke-other-sessions', async url => {
+    const response = await proxyAuth(request.clone(), 'revoke-other-sessions', async url => {
       if (new URL(url).pathname.endsWith('/get-session')) return Response.json({ user: { id: users[0] }, session: { userId: users[0] } });
       throw new Error('provider timeout');
     });
     assert.equal(response.status, 503);
     await admin.query("UPDATE public.aigas_auth_revocation_attempts SET created_at=now()-interval '60 seconds' WHERE user_id=$1", [users[0]]);
     await assert.rejects(assertNotRevoked(futureIdentity), error => error.status === 401);
+
+    const recovered = await proxyAuth(request, 'revoke-other-sessions', async url => {
+      if (new URL(url).pathname.endsWith('/get-session')) {
+        return Response.json({
+          user: { id: users[0], emailVerified: true },
+          session: { id: 'reauthenticated-fixture', userId: users[0], createdAt: new Date().toISOString() },
+        });
+      }
+      return Response.json({ status: true });
+    });
+    assert.equal(recovered.status, 200);
+    const history = await admin.query(`SELECT resolution FROM public.aigas_auth_revocation_attempts
+      WHERE user_id=$1 ORDER BY created_at`, [users[0]]);
+    assert.ok(history.rows.some(row => row.resolution === 'RECONCILED'));
+    await assert.rejects(assertNotRevoked({ userId: users[0], issuedAt: Math.floor(Date.now() / 1000)-1 }), error => error.status === 401);
+    await assertNotRevoked(futureIdentity);
 
     // If the newer provider call finishes first, the older operation must
     // advance the cutoff again when it later finishes.

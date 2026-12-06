@@ -42,6 +42,9 @@ async function withTrialActor(identity, tenantId, work) {
     try {
       return await work(db);
     } catch (error) {
+      if (error.code === '23505' && error.message === 'TRIAL_ALREADY_ALLOCATED') {
+        throw new KernelError(409, 'TRIAL_ALREADY_ALLOCATED', 'لهذا الحساب مساحة تجربة. افتح مساحة الحوكمة الحالية.');
+      }
       if (error.code === '42501') {
         if (error.message === 'IDENTITY_NOT_VERIFIED') {
           throw new KernelError(403, 'IDENTITY_NOT_VERIFIED', 'وثّق بريدك بحساب نشط أولًا.');

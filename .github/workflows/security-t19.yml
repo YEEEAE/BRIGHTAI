@@ -87,3 +87,53 @@ jobs:
         run: >-
           node scripts/ci-reports.mjs gate --require
           security-lockfile,security-auth,security-boundary,security-egress,security-supply-chain,security-secrets
+
+  authentication-trial-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TRIAL_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/trial_db
+      AUTH_REVOCATION_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/revocation_db
+      TRIAL_E2E_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/trial_http
+      TRIAL_FIXTURE_CONTROL_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - run: npm install --global npm@10.9.7
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chrome
+      - name: Prepare isolated fixture databases
+        run: |
+          node --input-type=module <<'JS'
+          import pg from 'pg';
+          const client = new pg.Client({ connectionString: process.env.TRIAL_FIXTURE_CONTROL_URL });
+          await client.connect();
+          try {
+            await client.query('CREATE ROLE aigas_runtime NOLOGIN NOINHERIT NOBYPASSRLS');
+            await client.query('CREATE ROLE aigas_app_login LOGIN NOSUPERUSER NOBYPASSRLS');
+            await client.query('GRANT aigas_runtime TO aigas_app_login');
+            await client.query('CREATE ROLE aigas_trial_lifecycle NOLOGIN NOSUPERUSER NOBYPASSRLS');
+            await client.query('CREATE DATABASE trial_db');
+            await client.query('CREATE DATABASE revocation_db');
+            await client.query('CREATE DATABASE trial_http');
+          } finally { await client.end(); }
+          JS
+      - run: npm run test:trial:workspace

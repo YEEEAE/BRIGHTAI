@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { readJsonObject } from '../../../../server/api/json.mjs';
 import { hasTrustedApiOrigin } from '../../../../server/api/origin.mjs';
 import { KernelError } from '../../../../server/kernel/core.mjs';
 import { requestCode, verifyCode } from '../../../../server/trial/auth.mjs';
@@ -16,23 +17,15 @@ function failure(error: unknown) {
   });
 }
 
-async function body(request: Request) {
-  const raw = await request.text();
-  if (raw.length > 4096) throw new KernelError(413, 'BODY_TOO_LARGE', 'الطلب أكبر من الحد المسموح.');
-  try {
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
-    return parsed;
-  } catch {
-    throw new KernelError(400, 'INVALID_BODY', 'بيانات الطلب غير صالحة.');
-  }
-}
-
 export const POST: APIRoute = async ({ request, params }) => {
   try {
     if (!hasTrustedApiOrigin(request)) throw new KernelError(403, 'ORIGIN_REJECTED', 'مصدر الطلب غير مسموح.');
     const operation = params.operation;
-    const payload = await body(request);
+    const payload = await readJsonObject(request, 4096);
+    const keys = operation === 'request' ? ['email', 'trap'] : ['otp'];
+    if (Object.keys(payload).some(key => !keys.includes(key))) {
+      throw new KernelError(400, 'INVALID_BODY', 'يتضمن الطلب حقولًا غير مسموحة.');
+    }
     if (operation === 'request') return await requestCode(request, payload);
     if (operation === 'verify') return await verifyCode(request, payload);
     throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');

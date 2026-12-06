@@ -18,6 +18,7 @@ import {
   listLedger,
   report,
   revokeSessions,
+  simulateSecureChat,
   summary,
   touchSessionForRequest,
   verify,
@@ -73,7 +74,8 @@ async function writeResource(identity: { userId: string }, workspace: string | n
     if (!uuid(decision[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
     return decideApproval(identity, workspace, decision[1], body);
   }
-  if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace);
+  if (resource === '/secure-chat') return simulateSecureChat(identity, workspace, body);
+  if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace, request);
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 

@@ -1,4 +1,4 @@
-import { appFetch, createWorkspaceAuth } from './workspace-context';
+import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspace-context';
 
 type Summary = {
   configured: boolean;
@@ -32,6 +32,7 @@ const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
 const auth = configured ? createWorkspaceAuth() : null;
 let latest: Summary | null = null;
+let openedProduct = false;
 let tick: ReturnType<typeof setInterval> | undefined;
 
 const labels: Record<string, string> = {
@@ -111,6 +112,14 @@ async function load() {
     consentCard.hidden = true;
     content.hidden = false;
     renderClock(summary);
+    if (summary.state === 'purged') {
+      content.hidden = true;
+      setStatus('انتهت فترة الاحتفاظ وحُذفت محتويات المساحة.');
+      return;
+    }
+    for (const control of root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      '[data-trial-content] form button, [data-trial-content] form input, [data-trial-content] form textarea, [data-trial-content] form select',
+    )) control.disabled = summary.lifecycle?.can_write !== true;
     setStatus('مساحة التجربة جاهزة.');
     const [assets, assessments, approvals, ledger] = await Promise.all([
       call<{ assets: any[] }>('assets'),
@@ -121,13 +130,19 @@ async function load() {
     renderAssets(assets.assets, assessments.assessments);
     renderApprovals(approvals.approvals);
     renderLedger(ledger.entries);
+    if (!openedProduct && root.dataset.product) {
+      openedProduct = true;
+      const product = document.getElementById(root.dataset.product);
+      product?.scrollIntoView({ block: 'start' });
+      product?.focus({ preventScroll: true });
+    }
     if (!summary.lifecycle?.can_write) setStatus('نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
   } catch (error) {
     const known = error as Error & { status?: number };
     setStatus(known.message);
     if (known.status === 401) {
       status.textContent = 'انتهت الجلسة. جارٍ فتح صفحة الدخول…';
-      setTimeout(() => location.assign('/auth/trial/'), 1200);
+      setTimeout(() => location.assign(root.dataset.signIn ?? '/auth/trial/'), 1200);
     }
   }
 }
@@ -144,7 +159,7 @@ function renderApprovals(approvals: any[]) {
   if (!approvals.length) { approvalsList.append(item('لا توجد طلبات', 'أنشئ طلبًا للمراجعة.')); return; }
   for (const approval of approvals) {
     const li = item(`${approval.title} · ${labels[approval.status] ?? approval.status}`, `طلب ${approval.seeded ? 'اصطناعي مبدئي' : 'من عضو'} · ${new Date(approval.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`);
-    if (approval.status === 'PENDING' && ['ADMIN', 'APPROVER'].includes(latest?.role ?? '')) {
+    if (latest?.lifecycle?.can_write && approval.status === 'PENDING' && ['ADMIN', 'APPROVER'].includes(latest?.role ?? '')) {
       const reason = document.createElement('input');
       reason.placeholder = 'سبب القرار (حرفان على الأقل)';
       reason.maxLength = 500;
@@ -269,10 +284,28 @@ root.querySelector<HTMLButtonElement>('[data-revoke-sessions]')?.addEventListene
     try {
       const result = await post<{ revoked: number }>('sessions/revoke-all', {});
       setResult(sessionResult, `أُلغيت ${result.revoked} جلسة. جارٍ الخروج…`);
-      await auth?.signOut();
-      location.assign('/auth/trial/');
+      notifyWorkspaceSignOut();
+      location.assign(root.dataset.signIn ?? '/auth/trial/');
     } catch (error) { setResult(sessionResult, (error as Error).message); }
   })();
 });
 
+const chatForm = root.querySelector<HTMLFormElement>('[data-secure-chat-form]')!;
+chatForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const text = new FormData(chatForm).get('text');
+  const feedback = root.querySelector<HTMLElement>('[data-secure-chat-result]')!;
+  const submit = chatForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  submit.disabled = true;
+  void post<{ decision: string; reply: string }>('secure-chat', { text })
+    .then(result => { feedback.textContent = `${result.decision} · ${result.reply}`; })
+    .catch(error => { feedback.textContent = error.message; })
+    .finally(() => { submit.disabled = latest?.lifecycle?.can_write !== true; });
+});
+
+document.addEventListener('workspace-session-ended', () => {
+  content.hidden = true;
+  consentCard.hidden = true;
+  setStatus('انتهت جلسة الدخول.');
+});
 if (auth) void load();

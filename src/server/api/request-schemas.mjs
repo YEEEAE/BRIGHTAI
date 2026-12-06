@@ -214,6 +214,7 @@ const methodSchemas = {
   'POST /app/api/trial/workspace/firewall-checks': z.strictObject({ text: z.string().trim().min(1).max(4000) }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({ title: text(2, 200), asset_id: id.nullish(), assessment_id: id.nullish() }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
+  'POST /app/api/trial/workspace/secure-chat': z.strictObject({ text: z.string().trim().min(1).max(2000) }),
   'POST /app/api/trial/workspace/sessions/revoke-all': empty,
   'POST /app/api/trial': z.discriminatedUnion('operation', [
     z.strictObject({ operation: z.literal('start') }),

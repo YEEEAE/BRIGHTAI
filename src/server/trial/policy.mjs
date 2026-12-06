@@ -1,4 +1,6 @@
-import { sha256Hex } from '../../engines/governance/index.mjs';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
+import { env } from '../kernel/env.mjs';
 
 // One versioned consent text. Changing the text requires a new version; a stored
 // acceptance always names the exact version the account accepted.
@@ -42,6 +44,10 @@ export function emailDomain(email) {
   return normalized ? normalized.slice(normalized.lastIndexOf('@') + 1) : null;
 }
 
+export function freeMailEnabled() {
+  return env('AIGAS_TRIAL_ALLOW_FREEMAIL') !== 'false';
+}
+
 export function classifyEmail(email, { allowFreeMail = false } = {}) {
   const normalized = normalizeEmail(email);
   if (!normalized) return Object.freeze({ allowed: false, code: 'INVALID_EMAIL', domain: null });
@@ -81,15 +87,15 @@ export function requirePermission(role, permission) {
 // pepper is absent the caller must store null rather than an unkeyed hash.
 export function hashIp(ip, secret) {
   if (!ip || !secret) return null;
-  return sha256Hex(`${secret}|${ip}`);
+  return createHmac('sha256', secret).update(ip).digest('hex');
 }
 
 export function clientIp(request) {
-  const headers = request?.headers;
-  if (!headers) return null;
-  const cloudflare = headers.get?.('cf-connecting-ip');
-  if (cloudflare) return cloudflare.trim();
-  const forwarded = headers.get?.('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return null;
+  const secret = env('AIGAS_TRIAL_EDGE_SECRET');
+  const proof = request?.headers?.get('x-brightai-trial-edge-proof');
+  if (!secret || secret.length < 32 || !proof || proof.length > 512) return null;
+  const digest = value => createHash('sha256').update(value).digest();
+  if (!timingSafeEqual(digest(secret), digest(proof))) return null;
+  const ip = request.headers.get('cf-connecting-ip')?.trim();
+  return ip && isIP(ip) ? ip : null;
 }

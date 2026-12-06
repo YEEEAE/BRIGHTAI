@@ -21,6 +21,11 @@ export function trialPath(slug) {
   return product ? `/app/trial/?product=${product.slug}` : '/app/trial/';
 }
 
+export function trialWorkspaceEntryPath(slug) {
+  const product = productForSlug(slug);
+  return product ? '/auth/trial/?' + new URLSearchParams({ product: product.slug }) : '/auth/trial/';
+}
+
 export function trialAccountPath(slug) {
   const product = productForSlug(slug);
   return `/auth/sign-up/?trial=48h${product ? `&product=${product.slug}` : ''}`;
@@ -37,7 +42,7 @@ export function productJourney(slug, { track = 'trial' } = {}) {
   const resultQuery = new URLSearchParams({ product: product.slug });
   return [
     { id: 'show', label: 'شاهد الدور', detail: 'افهم دور المنتج وحدوده قبل أي التزام.', href: product.publicPath },
-    { id: 'trial', label: 'جرّب ببيانات اصطناعية', detail: 'تجربة محدودة ببيانات اصطناعية افتراضيًا؛ لا دفع تلقائي.', href: trialPath(product.slug) },
+    { id: 'trial', label: 'جرّب ببيانات اصطناعية', detail: 'تجربة محدودة ببيانات اصطناعية افتراضيًا؛ لا دفع تلقائي.', href: trialWorkspaceEntryPath(product.slug) },
     { id: 'result', label: 'راجع النتيجة', detail: 'نتيجة المختبر توضيحية ولا تُعد قياس أثر أو امتثالًا.', href: `/demo/governance/?${resultQuery}` },
     { id: 'request', label: 'اطلب الوصول', detail: 'يُراجع النطاق قبل أي عرض سعر أو ترخيص معتمد.', href: accessPath(product.slug, track) },
   ];

@@ -24,7 +24,13 @@ export async function memberships(userId, db = database()) {
   await setActorScope(db, userId);
   await assertActiveAccount(db, userId);
   const result = await db.query('SELECT m.tenant_id, m.role, t.name, t.created_at FROM public.aigas_memberships m JOIN public.aigas_tenants t ON t.id = m.tenant_id WHERE m.user_id = $1 ORDER BY m.created_at, m.tenant_id', [userId]);
-  return result.rows;
+  if (!result.rows.length) return result.rows;
+  const { rows: [catalog] } = await db.query("SELECT to_regprocedure('public.aigas_is_trial_workspace(uuid)') IS NOT NULL AS available");
+  if (!catalog?.available) return result.rows;
+  const { rows: trials } = await db.query(`SELECT tenant_id FROM unnest($1::uuid[]) AS scope(tenant_id)
+    WHERE public.aigas_is_trial_workspace(tenant_id)`, [result.rows.map(row => row.tenant_id)]);
+  const scopedTrials = new Set(trials.map(row => row.tenant_id));
+  return result.rows.filter(row => !scopedTrials.has(row.tenant_id));
 }
 export async function enforceWorkspaceSso(db, identity, workspace) {
   await setTenantScope(db, workspace, identity.userId);

@@ -1,0 +1,16 @@
+# Staging candidate for review. This schedule previews eligibility by default.
+services:
+  - type: cron
+    name: brightai-auth-staging-retention
+    runtime: node
+    branch: main
+    region: ohio
+    autoDeployTrigger: off
+    schedule: "*/15 * * * *"
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run trial:lifecycle
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: AIGAS_TRIAL_LIFECYCLE_DATABASE_URL
+        sync: false

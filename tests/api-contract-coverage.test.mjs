@@ -82,14 +82,14 @@ async function reachesAuthorization(relative, depth, seen = new Set()) {
   return false;
 }
 
-test('registry, published catalog and coverage register agree on 90 paths / 153 methods / 114 operations', () => {
+test('registry, published catalog and coverage register agree on 91 paths / 154 methods / 115 operations', () => {
   const summary = coverageSummary();
-  assert.equal(summary.registry.paths, 90);
-  assert.equal(summary.registry.methods, 153);
-  assert.equal(summary.published.operations, 114);
-  assert.equal(summary.published.paths, 90);
-  assert.equal(summary.register.length, 153);
-  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 153);
+  assert.equal(summary.registry.paths, 91);
+  assert.equal(summary.registry.methods, 154);
+  assert.equal(summary.published.operations, 115);
+  assert.equal(summary.published.paths, 91);
+  assert.equal(summary.register.length, 154);
+  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 154);
 
   const published = contractCatalog.operations.map(operation => `${operation.method} ${operation.path}`).sort();
   const nonHead = summary.register.filter(entry => entry.method !== 'HEAD').map(entry => `${entry.method} ${entry.path}`).sort();
@@ -261,9 +261,9 @@ test('409 and 422 are published for writes and produced by a real source path', 
 test('the published OpenAPI document carries the registry coverage block', async () => {
   const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
   const coverage = buildOpenApi()['x-aigas-coverage'];
-  assert.equal(coverage.registryPaths, 90);
-  assert.equal(coverage.methodBehaviours, 153);
-  assert.equal(coverage.publishedOperations, 114);
+  assert.equal(coverage.registryPaths, 91);
+  assert.equal(coverage.methodBehaviours, 154);
+  assert.equal(coverage.publishedOperations, 115);
   assert.equal(coverage.headProjections, 39);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/auth/trial/api/request', '/auth/trial/api/verify', '/docs/openapi.json']);

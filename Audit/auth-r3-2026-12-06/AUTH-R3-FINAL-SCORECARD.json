@@ -1,0 +1,23 @@
+{
+  "reviewDate": "2026-12-06",
+  "status": "PARTIAL",
+  "releaseDecision": "NO-GO",
+  "source": {
+    "baselineSha": "19a217ddb3f393a19b48b47be1c06b781126095e",
+    "status": "R3_IMPLEMENTED_IN_WORKING_TREE",
+    "migrationHead": "0062"
+  },
+  "verification": {
+    "local": "PASS_FOR_THE_LISTED_CHECKS",
+    "staging": "BLOCKED_BEFORE_REAL_AUTHENTICATION",
+    "production": "BASELINE_VERIFIED_AND_RELEASE_BLOCKED",
+    "gitHubActions": "BLOCKED_BY_BILLING"
+  },
+  "remaining": [
+    "Compatible Staging deploy and approved database restore and migration window",
+    "Real Google and OTP, provider-side account linking and managed scheduled purge",
+    "Approval for the commercial retention and account deletion processing policy",
+    "CI runs and authorization for the production Node origin and database release"
+  ],
+  "evidence": ["AUTH-R3-EXECUTION-REPORT.md", "AUTH-R3-TEST-MATRIX.json", "AUTH-R3-BLOCKER-REGISTER.json", "AUTH-R3-RELEASE-CHECKLIST.md"]
+}

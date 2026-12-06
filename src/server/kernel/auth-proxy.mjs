@@ -65,7 +65,7 @@ async function activeSession(config, headers, fetchUpstream) {
   return data;
 }
 
-export async function hasVerifiedLabSession(request, fetchUpstream = fetch) {
+async function labSession(request, fetchUpstream) {
   const origin = trustedApiOrigin(request);
   const config = authConfig();
   if (!config || !origin) throw new Error('auth unavailable');
@@ -79,7 +79,19 @@ export async function hasVerifiedLabSession(request, fetchUpstream = fetch) {
   if (!cookies.some(pair => pair.startsWith(upstreamPrefix + 'session_token=') && pair.split('=')[1])) return false;
   const headers = new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json', Cookie: cookies.join('; ') });
   const data = await activeSession(config, headers, fetchUpstream);
-  return data?.user.emailVerified === true && data.session.userId === data.user.id;
+  return data?.user.emailVerified === true && data.session.userId === data.user.id ? data : null;
+}
+
+export async function hasVerifiedLabSession(request, fetchUpstream = fetch) {
+  return Boolean(await labSession(request, fetchUpstream));
+}
+
+export async function verifiedLabSession(request, userId) {
+  const data = await labSession(request, fetch);
+  return data?.user.id && (!userId || data.user.id === userId)
+    && typeof data.session.id === 'string' && data.session.id.length > 0
+    && typeof data.session.createdAt === 'string' && Number.isFinite(Date.parse(data.session.createdAt))
+    ? data : null;
 }
 
 export function clearSsoCookies(response) {
@@ -165,10 +177,10 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
     revocation = signedOutUser ? await revocations.begin(signedOutUser) : null;
     if (needsCutoff && !revocation) throw new Error('subject cutoff unavailable');
     let settled = false;
-    const settle = async commit => {
+    const settle = async (commit, reconciledBefore = null) => {
       if (!revocation || settled) return;
       settled = true;
-      if (commit) await revocations.finish(signedOutUser, revocation);
+      if (commit) await revocations.finish(signedOutUser, revocation, reconciledBefore);
       else await revocations.abort(signedOutUser, revocation);
     };
     upstreamStarted = true;
@@ -233,7 +245,19 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
       }
       data = parsed.data;
     }
-    if (needsCutoff) await settle(true);
+    if (needsCutoff) {
+      let reconciledBefore = null;
+      if (path === 'revoke-other-sessions' && session.user.emailVerified === true
+        && typeof session.session.id === 'string' && session.session.id.length > 0
+        && typeof session.session.createdAt === 'string' && Date.parse(session.session.createdAt) <= Date.now()) {
+        const survivor = await activeSession(config, headers, fetchUpstream);
+        if (survivor?.user.id === signedOutUser && survivor.session.id === session.session.id
+          && survivor.session.userId === signedOutUser) {
+          reconciledBefore = session.session.createdAt;
+        }
+      }
+      await settle(true, reconciledBefore);
+    }
     if (data?.twoFactorRedirect) return json({ twoFactorRedirect: true });
     if (data && !Array.isArray(data) && path !== 'token') {
       delete data.token;

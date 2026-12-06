@@ -55,3 +55,13 @@ test('IP hashing is keyed and never returns the raw address', () => {
   assert.equal(hashIp(raw, null), null);
   assert.notEqual(hashIp(raw, 'pepper-a'), hashIp(raw, 'pepper-b'));
 });
+
+test('signed email flow expires on the server and uses a separate purpose from the challenge', async () => {
+  const { issueEmailFlow, verifyChallenge, readEmailFlow } = await import('../src/server/trial/auth.mjs');
+  const at = 1_700_000_000_000;
+  const flow = issueEmailFlow('person@example.test', 'signin', at);
+  assert.equal(readEmailFlow(flow, at + 899_999).email, 'person@example.test');
+  assert.equal(readEmailFlow(flow, at + 900_000), null);
+  assert.equal(readEmailFlow(flow, at - 1), null);
+  assert.equal(verifyChallenge(flow, at + 2_000), false);
+});

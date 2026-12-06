@@ -69,6 +69,18 @@ export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations =
         FROM pg_class WHERE oid = to_regclass('public.aigas_auth_revocations')`);
       if (!revocation) return { state: 'SCHEMA_MISSING' };
       if (!revocation.enforced || !revocation.writable) return { state: 'PRIVILEGE_DENIED' };
+      const { rows: [trial] } = await client.query(`SELECT
+        to_regclass('public.aigas_trial_workspaces') IS NOT NULL AS workspace,
+        to_regprocedure('public.aigas_run_trial_retention(boolean)') IS NOT NULL AS retention,
+        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public'
+          AND table_name='aigas_auth_revocation_attempts' AND column_name='resolved_at') AS recovery`);
+      if (!trial.workspace || !trial.retention || !trial.recovery) return { state: 'SCHEMA_MISSING' };
+      const { rows: [acl] } = await client.query(`SELECT
+        has_table_privilege('public.aigas_trial_workspaces', 'SELECT')
+          AND has_column_privilege('public.aigas_auth_revocation_attempts', 'resolved_at', 'UPDATE')
+          AND NOT has_function_privilege(current_user, 'public.aigas_purge_trial_workspace(uuid)', 'EXECUTE')
+          AND NOT has_function_privilege(current_user, 'public.aigas_run_trial_retention(boolean)', 'EXECUTE') AS ready`);
+      if (!acl.ready) return { state: 'PRIVILEGE_DENIED' };
     }
     await client.query('COMMIT');
     return { state: row.kernel_schema === true ? 'READY' : 'SCHEMA_MISSING' };

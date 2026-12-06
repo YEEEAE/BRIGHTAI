@@ -3,18 +3,22 @@ import BrandLogo from '../../../components/BrandLogo.astro';
 import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
 import { issueChallenge, challengeCookie } from '../../../server/trial/auth.mjs';
-import { env } from '../../../server/kernel/env.mjs';
 import { isPortalEnabled } from '../../../server/kernel/env.mjs';
-import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
+import { authDestination } from '../../../shared/auth-navigation.mjs';
+import { googleAuthEnabled } from '../../../server/kernel/google-auth.mjs';
+import { CONSENT_TEXT, freeMailEnabled } from '../../../server/trial/policy.mjs';
 
 export const prerender = false;
 const portalEnabled = isPortalEnabled();
+const query = new URLSearchParams({ trial: 'workspace', product: Astro.url.searchParams.get('product') ?? '' });
+const destination = authDestination(query);
+const googlePath = '/auth/sign-in/?' + query;
 let challengeReady = false;
 if (portalEnabled) {
   try {
     Astro.cookies.set(challengeCookie(), issueChallenge(), {
       httpOnly: true,
-      secure: Astro.url.protocol === 'https:' || env('NODE_ENV') === 'production',
+      secure: true,
       sameSite: 'lax',
       path: '/',
       maxAge: 600,
@@ -43,12 +47,14 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   <section class="trial-auth-card" aria-labelledby="trial-auth-title">
     <p class="eyebrow">TRIAL / GOVERNANCE WORKSPACE</p>
     <h1 id="trial-auth-title">ابدأ تجربة مساحة الحوكمة</h1>
-    <p class="lead">بريد عمل، ورمز لمرة واحدة. مساحة معزولة، بيانات اصطناعية، وأربعة أدوار.</p>
-    {portalEnabled && challengeReady ? (
+    <p class="lead">سجّل الدخول لتجربة الحوكمة ببيانات اصطناعية.</p>
+    {portalEnabled && (googleAuthEnabled() || challengeReady) ? (
       <div class="trial-auth-body">
+        {googleAuthEnabled() && <a href={googlePath}>المتابعة باستخدام <bdi dir="ltr">Google</bdi></a>}
+        {challengeReady && <>
         <p class="trial-auth-status" id="trial-auth-status" role="status" aria-live="polite">جارٍ التحقق من الجلسة…</p>
-        <form id="trial-request-form" class="trial-auth-form" novalidate>
-          <label for="trial-email">بريد العمل</label>
+        <form id="trial-request-form" class="trial-auth-form" data-destination={destination.path} novalidate>
+          <label for="trial-email">{freeMailEnabled() ? 'البريد الإلكتروني' : 'بريد العمل'}</label>
           <input id="trial-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="254" />
           <label for="trial-trap" class="trap-label" aria-hidden="true">اترك هذا الحقل فارغًا</label>
           <input id="trial-trap" name="trap" class="trap-field" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -61,6 +67,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
           <button type="submit" class="ds-button" data-verify>تحقق وافتح المساحة</button>
           <button type="button" class="ds-button" data-variant="quiet" data-resend>إرسال رمز جديد</button>
         </form>
+        </>}
         <div class="trial-auth-consent">
           <h2>قبل البدء</h2>
           <ul>{CONSENT_TEXT.body.map((line) => (<li>{line}</li>))}</ul>
@@ -86,6 +93,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   h1 { font-size:clamp(26px,5vw,40px); line-height:1.25; margin:8px 0 12px; }
   .lead { color:var(--text-secondary,#c4c4cc); line-height:1.9; margin-block-end:20px; }
   .trial-auth-form { display:grid; gap:10px; margin-block:18px; }
+  .trial-auth-form[hidden] { display:none; }
   .trial-auth-form label { font-weight:600; }
   .trial-auth-form input { min-block-size:48px; border-radius:10px; border:1px solid var(--border-strong,#3f3f46); background:var(--surface-canvas,#08080b); color:inherit; padding:10px 12px; font:inherit; }
   .trial-auth-form input:focus-visible { outline:2px solid var(--focus,#c4b5fd); outline-offset:2px; }

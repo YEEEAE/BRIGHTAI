@@ -1,6 +1,7 @@
-import { transaction, setActorScope } from './db.mjs';
+import { transaction, setActorScope, setTenantScope } from './db.mjs';
 import { assertActiveAccount } from './service.mjs';
 import { trialHome } from './self-service-trial.mjs';
+import { derivedState } from '../trial/lifecycle.mjs';
 import { KernelError } from './core.mjs';
 
 const fields = 'id, status, requested_at, cancelled_at';
@@ -23,7 +24,24 @@ export async function exportAccount(identity) {
     FROM public.aigas_memberships m JOIN public.aigas_tenants t ON t.id=m.tenant_id
     WHERE m.user_id=$1 ORDER BY m.created_at, m.tenant_id`, [identity.userId])).rows.map(row => ({ tenantId: row.tenant_id, name: row.name, role: row.role, joinedAt: asInstant(row.created_at) })));
   const trial = await trialHome(identity, null);
-  return { contract: 'aigas-account-export-v1', exportedAt: new Date().toISOString(), identity: { userId: identity.userId }, memberships, trial: trial.tenantId ? trial : null };
+  const trialWorkspace = await scoped(identity, async db => {
+    const { rows: [catalog] } = await db.query("SELECT to_regclass('public.aigas_trial_workspaces') IS NOT NULL AS available");
+    if (!catalog.available) return null;
+    const { rows: [workspace] } = await db.query(`SELECT tenant_id, state, started_at, expires_at,
+      expiring_at, read_only_until, clock_timestamp() AS observed_at
+      FROM public.aigas_trial_workspaces WHERE owner_user_id=$1`, [identity.userId]);
+    if (!workspace) return null;
+    await setTenantScope(db, workspace.tenant_id, identity.userId);
+    const { rows: [consent] } = await db.query(`SELECT text_version, accepted_at FROM public.aigas_trial_consents
+      WHERE tenant_id=$1 AND user_id=$2 ORDER BY accepted_at DESC LIMIT 1`, [workspace.tenant_id, identity.userId]);
+    return {
+      tenantId: workspace.tenant_id, status: derivedState(workspace, workspace.observed_at),
+      startedAt: asInstant(workspace.started_at), expiresAt: asInstant(workspace.expires_at),
+      readOnlyUntil: asInstant(workspace.read_only_until),
+      consent: consent ? { version: consent.text_version, acceptedAt: asInstant(consent.accepted_at) } : null,
+    };
+  });
+  return { contract: 'aigas-account-export-v1', exportedAt: new Date().toISOString(), identity: { userId: identity.userId }, memberships, trial: trial.tenantId ? trial : null, trialWorkspace };
 }
 export async function readDeletion(identity) {
   return scoped(identity, async db => ({ request: await latest(db, identity.userId) }));

@@ -5,18 +5,21 @@ import Badge from '../../../components/design-system/Badge.astro';
 import Button from '../../../components/design-system/Button.astro';
 import { authConfig } from '../../../server/kernel/auth.mjs';
 import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
+import { productForSlug, productNavigation } from '../../../shared/product-navigation.mjs';
 import { DATA_HANDLING } from '../../../server/trial/data-handling.mjs';
 
 export const prerender = false;
 const config = authConfig();
+const product = productForSlug(Astro.url.searchParams.get('product'));
+const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: product.slug }) : '');
 ---
 
 <AppLayout title="مساحة تجربة الحوكمة" confidential>
-  <section class="trial-workspace" data-trial-workspace data-auth-configured={config ? 'true' : 'false'}>
+  <section class="trial-workspace" data-trial-workspace data-product={product?.slug} data-sign-in={signIn} data-auth-configured={config ? 'true' : 'false'}>
     <div class="trial-heading">
       <div>
         <p class="overline">TRIAL / GOVERNANCE WORKSPACE</p>
-        <h1>مساحة تجربة الحوكمة<span>أربعة محرّكات، بيانات اصطناعية، وحساب واحد.</span></h1>
+        <h1>مساحة تجربة الحوكمة<span>خمسة منتجات ببيانات اصطناعية وحساب واحد.</span></h1>
         <p class="intro">هذه مساحة تجربة معزولة. لا ترفع بيانات شخصية أو صحية حقيقية. كل كتابة تمر عبر Firewall على الخادم.</p>
       </div>
       <div class="trial-badges">
@@ -40,6 +43,9 @@ const config = authConfig();
         </Card>
 
         <div data-trial-content hidden>
+          <nav aria-label="منتجات مساحة التجربة">
+            {productNavigation.map(item => <a href={'#' + item.slug}>{item.name}</a>)}
+          </nav>
           <div class="trial-grid">
             <Card data-trial-lifecycle>
               <p class="overline">02 / LIFECYCLE</p>
@@ -47,7 +53,7 @@ const config = authConfig();
               <p data-trial-clock>—</p>
               <p class="health-note" data-trial-state>—</p>
             </Card>
-            <Card>
+            <Card id="risk-engine" tabindex="-1">
               <p class="overline">03 / RISK ENGINE</p>
               <h2>تقييم المخاطر</h2>
               <form data-assess-form class="trial-form">
@@ -61,7 +67,7 @@ const config = authConfig();
               </form>
               <p class="trial-result" data-assess-result>—</p>
             </Card>
-            <Card>
+            <Card id="firewall" tabindex="-1">
               <p class="overline">04 / FIREWALL</p>
               <h2>فحص نص اصطناعي</h2>
               <form data-check-form class="trial-form">
@@ -71,7 +77,7 @@ const config = authConfig();
               </form>
               <p class="trial-result" data-check-result>—</p>
             </Card>
-            <Card>
+            <Card id="human-gate" tabindex="-1">
               <p class="overline">05 / HUMAN GATE</p>
               <h2>قرار بشري</h2>
               <form data-approval-form class="trial-form">
@@ -79,9 +85,9 @@ const config = authConfig();
                 <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
                 <Button type="submit">اطلب مراجعة</Button>
               </form>
-              <div data-approvals class="trial-list"></div>
+              <ul data-approvals class="trial-list"></ul>
             </Card>
-            <Card>
+            <Card id="ledger" tabindex="-1">
               <p class="overline">06 / LEDGER</p>
               <h2>سجل الأدلة</h2>
               <div class="trial-actions">
@@ -90,6 +96,16 @@ const config = authConfig();
               </div>
               <p class="trial-result" data-chain-result>—</p>
               <ol class="trial-list" data-ledger-list></ol>
+            </Card>
+            <Card id="secure-chat" tabindex="-1">
+              <h2>المحادثة الآمنة</h2>
+              <p>محاكاة محلية برد محدد مسبقًا. لا يُحفظ نص المحادثة.</p>
+              <form data-secure-chat-form class="trial-form">
+                <label for="secure-chat-text">رسالة اصطناعية</label>
+                <textarea id="secure-chat-text" name="text" rows="4" maxlength="2000" required></textarea>
+                <Button type="submit">شغّل المحاكاة</Button>
+              </form>
+              <p class="trial-result" data-secure-chat-result role="status"></p>
             </Card>
           </div>
 
@@ -106,7 +122,7 @@ const config = authConfig();
 
           <Card>
             <div class="section-heading"><div><p class="overline">08 / SESSION</p><h2>الجلسة والبيانات</h2></div><Badge tone="info">جلسة محمية</Badge></div>
-            <p class="health-note">انتهاء الجلسة بالخمول أو بالمدة القصوى يوقف الطلبات. تسجيل الخروج من كل مكان يلغي جلسات التجربة المسجلة.</p>
+            <p class="health-note">انتهاء الجلسة بالخمول أو بالمدة القصوى يوقف الطلبات. تسجيل الخروج من كل مكان ينهي جلسات حسابك.</p>
             <div class="trial-actions">
               <Button type="button" data-revoke-sessions data-variant="secondary">تسجيل الخروج من كل مكان</Button>
               <a class="ds-button" data-variant="quiet" href="/data-handling/">معالجة البيانات</a>
@@ -122,6 +138,7 @@ const config = authConfig();
 </AppLayout>
 <script>import '../../../scripts/trial-workspace';</script>
 <style>
+  .trial-workspace nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-end: 1rem; }
   .trial-workspace { max-inline-size: 1180px; margin-inline: auto; padding: clamp(16px,3vw,28px); }
   .trial-heading { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; justify-content:space-between; margin-block-end:24px; }
   .trial-heading h1 { font-size:clamp(26px,4vw,42px); line-height:1.25; margin:6px 0 10px; }

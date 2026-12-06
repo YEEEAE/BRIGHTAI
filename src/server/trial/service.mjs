@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { simulateChat } from '../../shared/secure-chat-demo.mjs';
+import { consumeDatabaseRateLimit } from './rate-limit.mjs';
+import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
 import { env } from '../kernel/env.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { transaction, setActorScope, setTenantScope } from '../kernel/db.mjs';
@@ -12,23 +15,11 @@ import {
   stableStringify,
   verifyLedgerChain,
 } from '../../engines/governance/index.mjs';
-import { CONSENT_TEXT, CONSENT_VERSION, can, hashIp } from './policy.mjs';
-import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe, purgePlan, trialConfig } from './lifecycle.mjs';
+import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
+import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe } from './lifecycle.mjs';
 
 const ALLOWED_ASSET_CLASS = new Set(['SYNTHETIC', 'INTERNAL', 'CONFIDENTIAL']);
 const MAX_TEXT = 4000;
-
-export function trialConfigFromEnv() {
-  const number = (name, fallback) => {
-    const value = Number(env(name));
-    return Number.isFinite(value) && value > 0 ? value : fallback;
-  };
-  return trialConfig({
-    activeHours: number('AIGAS_TRIAL_ACTIVE_HOURS', DEFAULT_TRIAL_CONFIG.activeHours),
-    expiringHours: DEFAULT_TRIAL_CONFIG.expiringHours,
-    readOnlyDays: number('AIGAS_TRIAL_READ_ONLY_DAYS', DEFAULT_TRIAL_CONFIG.readOnlyDays),
-  });
-}
 
 export function sessionLimits() {
   const idle = Number(env('AIGAS_TRIAL_IDLE_MINUTES'));
@@ -57,6 +48,7 @@ function mapDbError(error) {
   }
   if (error?.code === '42501') return trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
   if (error?.code === '23514' || error?.code === '22023') return trialError('INVALID_REQUEST', 'قيمة الطلب غير صالحة.');
+  if (error?.message === 'TRIAL_ALREADY_ALLOCATED') return trialError('TRIAL_ALREADY_ALLOCATED', 'لهذا الحساب تجربة قراءة سابقة. افتحها من صفحة التجربة المحدودة.', 409);
   if (error?.code === '23505') return trialError('CONFLICT', 'العملية مسجلة مسبقًا.', 409);
   return error;
 }
@@ -96,7 +88,11 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
   try {
     return await transaction(async db => {
       await setActorScope(db, identity.userId);
-      const workspace = await workspaceForOwner(db, identity.userId);
+      let workspace = await workspaceForOwner(db, identity.userId);
+      if (workspace) {
+        await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [workspace.tenant_id]);
+        workspace = await workspaceForOwner(db, identity.userId);
+      }
       if (!workspace) {
         if (allowMissing) return work(db, { workspace: null, role: null, now: await serverNow(db) });
         throw trialError('TRIAL_NOT_STARTED', 'لم تبدأ مساحة تجربة لهذا الحساب بعد.', 404);
@@ -111,7 +107,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
       }
       const now = await serverNow(db);
-      const state = advance(workspace, new Date(now).getTime(), trialConfigFromEnv()).state;
+      const state = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state;
       if (state === 'purged' && !allowPurged) {
         throw trialError('TRIAL_PURGED', 'حُذفت محتويات مساحة التجربة.', 410);
       }
@@ -121,6 +117,10 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       if (operation === 'read' && !canRead(state) && !allowPurged) {
         throw trialError('TRIAL_NOT_READABLE', 'مساحة التجربة غير متاحة للقراءة.', 403);
       }
+      if (['write', 'decide'].includes(operation)) {
+        const budget = await consumeDatabaseRateLimit(db, 'workspace_write', workspace.tenant_id);
+        if (!budget.allowed) throw trialError('RATE_LIMITED', 'تجاوزت عمليات التجربة الحد المسموح. حاول لاحقًا.', 429);
+      }
       return work(db, { workspace, role, now, state });
     });
   } catch (error) {
@@ -128,42 +128,27 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
   }
 }
 
-// A provider token is verified before this point. We store only its hash, and
-// enforce idle + absolute limits in the database so a second process agrees.
-export async function touchSession(db, identity, request, workspace, now) {
-  const authorization = request?.headers?.get?.('authorization') ?? '';
-  const cookie = request?.headers?.get?.('cookie') ?? '';
-  const bearer = /^Bearer\s+(\S+)$/i.exec(authorization)?.[1] ?? null;
-  const sessionCookie = cookie.split(';').map(part => part.trim())
-    .find(part => part.startsWith('__Host-brightai-auth.session_token='))
-    ?.slice('__Host-brightai-auth.session_token='.length) ?? null;
-  const token = bearer ?? sessionCookie;
-  if (!token) return;
-  const id = sha256Hex(token);
+// The provider session survives JWT refresh. Keep separate idle windows for
+// distinct provider sessions, with an absolute window from provider creation.
+export async function touchSession(db, identity, session, workspace, now) {
+  const id = sha256Hex(session.id);
   const limits = sessionLimits();
-  const current = (await db.query(
-    'SELECT user_id, tenant_id, last_seen_at, absolute_expires_at, revoked_at FROM public.aigas_trial_sessions WHERE id=$1',
-    [id],
-  )).rows[0];
   const at = new Date(now).getTime();
-  if (current) {
-    if (current.revoked_at || current.user_id !== identity.userId || current.tenant_id !== workspace.tenant_id) {
-      throw trialError('SESSION_REVOKED', 'انتهت جلسة التجربة. سجّل الدخول مرة ثانية.', 401);
-    }
-    if (new Date(current.last_seen_at).getTime() + limits.idleMs <= at || new Date(current.absolute_expires_at).getTime() <= at) {
-      await db.query('UPDATE public.aigas_trial_sessions SET revoked_at=$2 WHERE id=$1', [id, now]);
-      throw trialError('SESSION_TIMEOUT', 'انتهت جلسة التجربة بسبب الخمول أو المدة القصوى. سجّل الدخول مرة ثانية.', 401);
-    }
-    await db.query('UPDATE public.aigas_trial_sessions SET last_seen_at=$2 WHERE id=$1', [id, now]);
-    return;
+  const expires = Date.parse(session.createdAt) + limits.absoluteMs;
+  if (!Number.isFinite(expires) || expires <= at) {
+    throw trialError('SESSION_TIMEOUT', 'انتهت المدة القصوى للجلسة. سجّل الدخول مرة ثانية.', 401);
   }
-  const ip = request?.headers?.get?.('cf-connecting-ip') ?? request?.headers?.get?.('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
-  const ipHash = hashIp(ip, env('AIGAS_TRIAL_IP_HASH_SECRET'));
-  await db.query(
-    `INSERT INTO public.aigas_trial_sessions(id,user_id,tenant_id,created_at,last_seen_at,absolute_expires_at,ip_hash)
-     VALUES($1,$2,$3,$4,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
-    [id, identity.userId, workspace.tenant_id, now, new Date(at + limits.absoluteMs).toISOString(), ipHash],
+  const result = await db.query(
+    `INSERT INTO public.aigas_trial_sessions AS s(id,user_id,tenant_id,created_at,last_seen_at,absolute_expires_at)
+     VALUES($1,$2,$3,$4,$5,$6)
+     ON CONFLICT (id) DO UPDATE SET last_seen_at=greatest(s.last_seen_at, excluded.last_seen_at)
+     WHERE s.user_id=excluded.user_id AND s.tenant_id=excluded.tenant_id AND s.revoked_at IS NULL
+       AND s.absolute_expires_at > clock_timestamp()
+       AND s.last_seen_at + ($7 * interval '1 millisecond') > clock_timestamp()
+     RETURNING id`,
+    [id, identity.userId, workspace.tenant_id, session.createdAt, now, new Date(expires).toISOString(), limits.idleMs],
   );
+  if (!result.rowCount) throw trialError('SESSION_TIMEOUT', 'انتهت جلسة التجربة. سجّل الدخول مرة ثانية.', 401);
 }
 
 async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
@@ -194,10 +179,10 @@ export async function summary(identity, requestedTenant) {
       return {
         configured: true, state: 'pending_consent', role: null, tenant_id: null,
         consent: { version: CONSENT_VERSION, text: CONSENT_TEXT, accepted_at: null },
-        limits: trialConfigFromEnv(),
+        limits: DEFAULT_TRIAL_CONFIG,
       };
     }
-    const state = advance(workspace, new Date(now).getTime(), trialConfigFromEnv()).state;
+    const state = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state;
     const consent = (await db.query(
       'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 ORDER BY accepted_at DESC LIMIT 1',
       [workspace.tenant_id, identity.userId],
@@ -220,9 +205,9 @@ export async function summary(identity, requestedTenant) {
       consent: consent
         ? { version: consent.text_version, accepted_at: consent.accepted_at, text: CONSENT_TEXT }
         : { version: CONSENT_VERSION, accepted_at: null, text: CONSENT_TEXT },
-      lifecycle: describe({ ...workspace, state }, new Date(now).getTime(), trialConfigFromEnv()),
+      lifecycle: describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG),
       counts,
-      limits: trialConfigFromEnv(),
+      limits: DEFAULT_TRIAL_CONFIG,
     };
   }, { allowMissing: true, allowPurged: true });
 }
@@ -259,28 +244,25 @@ export async function seedTrialWorkspace(db, identity, tenantId, now) {
 
 export async function acceptConsent(identity, request, { version, ipHash } = {}) {
   if (version !== CONSENT_VERSION) throw trialError('CONSENT_VERSION_STALE', 'نسخة الموافقة تغيرت. أعد تحميل الصفحة واقرأ النص الجديد.', 409);
-  const config = trialConfigFromEnv();
   try {
     return await transaction(async db => {
       await setActorScope(db, identity.userId);
-      let workspace = await workspaceForOwner(db, identity.userId);
-      if (!workspace) {
-        const tenantId = (await db.query(
-          'SELECT public.aigas_start_trial_workspace($1,$2,$3,$4,$5) AS tenant_id',
-          [identity.userId, CONSENT_VERSION, ipHash ?? null, config.activeHours, config.readOnlyDays],
-        )).rows[0].tenant_id;
-        await setTenantScope(db, tenantId, identity.userId);
-        const now = await serverNow(db);
-        await seedTrialWorkspace(db, identity, tenantId, now);
-        workspace = await workspaceForOwner(db, identity.userId);
-      } else {
-        await setTenantScope(db, workspace.tenant_id, identity.userId);
-        await db.query(
-          `INSERT INTO public.aigas_trial_consents(id,tenant_id,user_id,text_version,accepted_at,ip_hash)
-           VALUES($1,$2,$3,$4,clock_timestamp(),$5) ON CONFLICT (user_id,text_version) DO NOTHING`,
-          [randomUUID(), workspace.tenant_id, identity.userId, CONSENT_VERSION, ipHash ?? null],
-        );
+      await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 34))', [identity.userId]);
+      const existing = await workspaceForOwner(db, identity.userId);
+      if (!existing) {
+        const provider = await verifiedLabSession(request, identity.userId);
+        const policy = classifyEmail(provider?.user.email, { allowFreeMail: freeMailEnabled() });
+        if (!policy.allowed) throw trialError(policy.code, 'البريد الموثّق غير مؤهل لمساحة التجربة.', 403);
       }
+      const tenantId = (await db.query(
+        'SELECT public.aigas_start_trial_workspace($1,$2,$3) AS tenant_id',
+        [identity.userId, CONSENT_VERSION, ipHash ?? null],
+      )).rows[0].tenant_id;
+      if (!existing) {
+        await setTenantScope(db, tenantId, identity.userId);
+        await seedTrialWorkspace(db, identity, tenantId, await serverNow(db));
+      }
+      const workspace = await workspaceForOwner(db, identity.userId);
       return { tenant_id: workspace.tenant_id, state: workspace.state, consent_version: CONSENT_VERSION };
     });
   } catch (error) {
@@ -463,28 +445,56 @@ export async function report(identity, requestedTenant) {
   });
 }
 
-export async function revokeSessions(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
-    const result = await db.query(
-      'UPDATE public.aigas_trial_sessions SET revoked_at=clock_timestamp() WHERE user_id=$1 AND tenant_id=$2 AND revoked_at IS NULL',
-      [identity.userId, workspace.tenant_id],
-    );
-    return { revoked: result.rowCount };
+export async function simulateSecureChat(identity, requestedTenant, body) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, now }) => {
+    const text = assertText(body?.text, { min: 1, max: 2000 });
+    const firewall = evaluateFirewall({ text });
+    const demo = simulateChat(text);
+    const order = ['ALLOW', 'REDACT', 'BLOCK'];
+    const firewallDecision = ['WARN', 'ESCALATE'].includes(firewall.action) ? 'BLOCK' : firewall.action;
+    const decision = order[Math.max(order.indexOf(firewallDecision), order.indexOf(demo.decision))];
+    const reply = decision === 'BLOCK' ? 'حُجبت المحاكاة وفق سياسة التجربة.'
+      : decision === 'REDACT' && demo.decision === 'ALLOW' ? 'نُقحت مدخلات المحاكاة قبل المعالجة.'
+        : demo.reply;
+    await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now,
+      eventType: 'secure_chat.simulated', payload: { decision, mode: 'SYNTHETIC_LOCAL' },
+    });
+    return { decision, mode: 'SYNTHETIC_LOCAL', reply };
   });
+}
+
+export async function revokeSessions(identity, requestedTenant, request) {
+  await withTrial(identity, requestedTenant, 'read', async () => null, { allowPurged: true });
+  const authRequest = path => new Request(new URL('/auth/api/' + path + '/', request.url), {
+    method: 'POST',
+    body: '{}',
+    headers: {
+      Origin: request.headers.get('origin') ?? '',
+      Cookie: request.headers.get('cookie') ?? '',
+      'Content-Type': 'application/json',
+    },
+  });
+  const others = await proxyAuth(authRequest('revoke-other-sessions'), 'revoke-other-sessions');
+  if (!others.ok) return others;
+  const signOut = await proxyAuth(authRequest('sign-out'), 'sign-out');
+  if (!signOut.ok) return signOut;
+  const result = await withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => db.query(
+    'UPDATE public.aigas_trial_sessions SET revoked_at=clock_timestamp() WHERE user_id=$1 AND tenant_id=$2 AND revoked_at IS NULL',
+    [identity.userId, workspace.tenant_id],
+  ), { allowPurged: true });
+  const response = Response.json({ revoked: result.rowCount }, {
+    headers: { 'Cache-Control': 'private, no-store, max-age=0' },
+  });
+  for (const cookie of signOut.headers.getSetCookie()) response.headers.append('Set-Cookie', cookie);
+  return response;
 }
 
 export async function lifecycle(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace, now }) => {
-    const next = advance(workspace, new Date(now).getTime(), trialConfigFromEnv());
-    return { ...describe({ ...workspace, state: next.state }, new Date(now).getTime(), trialConfigFromEnv()), changed: next.changed, events: next.events };
+    const next = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
+    return { ...describe({ ...workspace, state: next.state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG), changed: next.changed, events: next.events };
   });
-}
-
-export async function purge(tenantId) {
-  const result = await transaction(async db => {
-    return (await db.query('SELECT * FROM public.aigas_purge_trial_workspace($1)', [tenantId])).rows[0];
-  });
-  return purgePlan({ tenant_id: tenantId, ...result });
 }
 
 // Enforces idle and absolute limits before the feature operation. The provider
@@ -498,7 +508,9 @@ export async function touchSessionForRequest(identity, request) {
       if (!workspace) return;
       await setTenantScope(db, workspace.tenant_id, identity.userId);
       const now = await serverNow(db);
-      await touchSession(db, identity, request, workspace, now);
+      const provider = await verifiedLabSession(request, identity.userId);
+      if (!provider) throw trialError('SESSION_REQUIRED', 'سجّل الدخول لمتابعة استخدام مساحة التجربة.', 401);
+      await touchSession(db, identity, provider.session, workspace, now);
     });
   } catch (error) {
     throw mapDbError(error);

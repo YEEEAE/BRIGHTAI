@@ -1,10 +1,9 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { env } from '../kernel/env.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { transaction } from '../kernel/db.mjs';
-import { proxyAuth } from '../kernel/auth-proxy.mjs';
-import { sha256Hex } from '../../engines/governance/index.mjs';
-import { classifyEmail, clientIp, hashIp, normalizeEmail } from './policy.mjs';
+import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
+import { classifyEmail, clientIp, freeMailEnabled, hashIp, normalizeEmail } from './policy.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
 
 const CHALLENGE_COOKIE = '__Host-brightai-trial-challenge';
@@ -25,48 +24,50 @@ function secret() {
   return ephemeralSecret;
 }
 
-function sign(value) {
-  return sha256Hex(`${secret()}|${value}`);
+function sign(purpose, value) {
+  return createHmac('sha256', secret()).update(purpose + '\0' + value).digest('hex');
+}
+
+function validSignature(purpose, value, signature) {
+  return /^[0-9a-f]{64}$/.test(signature ?? '')
+    && timingSafeEqual(Buffer.from(sign(purpose, value), 'hex'), Buffer.from(signature, 'hex'));
 }
 
 export function issueChallenge(now = Date.now()) {
   const at = now.toString(36);
   const nonce = randomBytes(12).toString('base64url');
-  return `${at}.${nonce}.${sign(`${at}.${nonce}`)}`;
+  return `${at}.${nonce}.${sign('challenge', `${at}.${nonce}`)}`;
 }
 
 export function verifyChallenge(value, now = Date.now()) {
   if (typeof value !== 'string') return false;
-  const [at, nonce, signature] = value.split('.');
-  if (!at || !nonce || !signature) return false;
+  const [at, nonce, signature, extra] = value.split('.');
+  if (extra !== undefined || !/^[0-9a-z]{1,12}$/.test(at) || !/^[A-Za-z0-9_-]{16}$/.test(nonce ?? '')) return false;
   const issued = Number.parseInt(at, 36);
   if (!Number.isFinite(issued)) return false;
   const age = now - issued;
   if (age < CHALLENGE_MIN_AGE_MS || age > CHALLENGE_MAX_AGE_MS) return false;
-  return sign(`${at}.${nonce}`) === signature;
+  return validSignature('challenge', `${at}.${nonce}`, signature);
 }
 
 export function issueEmailFlow(email, mode, now = Date.now()) {
   const payload = Buffer.from(JSON.stringify({ email, mode, at: now })).toString('base64url');
-  return `${payload}.${sign(payload)}`;
+  return `${payload}.${sign('email-flow', payload)}`;
 }
 
-export function readEmailFlow(value) {
-  if (typeof value !== 'string') return null;
-  const [payload, signature] = value.split('.');
-  if (!payload || !signature || sign(payload) !== signature) return null;
+export function readEmailFlow(value, now = Date.now()) {
+  if (typeof value !== 'string' || value.length > 1024) return null;
+  const [payload, signature, extra] = value.split('.');
+  if (extra !== undefined || !/^[A-Za-z0-9_-]+$/.test(payload)
+    || !validSignature('email-flow', payload, signature)) return null;
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!['signup', 'signin'].includes(parsed.mode)) return null;
+    if (!Number.isSafeInteger(parsed.at) || now < parsed.at || now - parsed.at >= FLOW_MAX_AGE_SECONDS * 1000) return null;
     const email = normalizeEmail(parsed.email);
     if (!email) return null;
     return { ...parsed, email };
   } catch { return null; }
-}
-
-function cookieAttributes(request) {
-  const secure = new URL(request.url).protocol === 'https:' || env('NODE_ENV') === 'production';
-  return { httpOnly: true, secure, sameSite: 'Lax', path: '/', maxAge: FLOW_MAX_AGE_SECONDS };
 }
 
 export function challengeCookie() {
@@ -138,20 +139,20 @@ export async function requestCode(request, body) {
   if (!verifyChallenge(challenge, now)) {
     throw new KernelError(400, 'CHALLENGE_REQUIRED', 'أعد تحميل الصفحة ثم حاول مرة ثانية.');
   }
-  const policy = classifyEmail(body?.email, { allowFreeMail: env('AIGAS_TRIAL_ALLOW_FREEMAIL') === 'true' });
+  const policy = classifyEmail(body?.email, { allowFreeMail: freeMailEnabled() });
   if (!policy.allowed) {
     const messages = {
-      INVALID_EMAIL: 'اكتب بريد عمل صالحًا.',
+      INVALID_EMAIL: 'اكتب بريدًا إلكترونيًا صالحًا.',
       DISPOSABLE_EMAIL: 'هذا النطاق غير مقبول للتجربة. استخدم بريد عمل.',
       WORK_EMAIL_REQUIRED: 'استخدم بريد عمل؛ البريد الشخصي غير مفعّل لهذه التجربة.',
     };
     throw new KernelError(400, policy.code, messages[policy.code] ?? 'البريد غير مقبول.');
   }
   const ip = clientIp(request);
-  const ipHash = hashIp(ip, env('AIGAS_TRIAL_IP_HASH_SECRET')) ?? 'anonymous';
-  const emailHash = hashIp(policy.email, env('AIGAS_TRIAL_IP_HASH_SECRET')) ?? policy.email;
+  const ipHash = hashIp(ip, env('AIGAS_TRIAL_IP_HASH_SECRET'));
+  const emailHash = hashIp(policy.email, env('AIGAS_TRIAL_IP_HASH_SECRET') || secret());
   const limits = await transaction(async db => ({
-    ip: await consumeDatabaseRateLimit(db, 'signup', ipHash),
+    ip: ipHash ? await consumeDatabaseRateLimit(db, 'signup', ipHash) : { allowed: true },
     email: await consumeDatabaseRateLimit(db, 'code', emailHash),
   }));
   if (!limits.ip.allowed || !limits.email.allowed) {
@@ -169,11 +170,10 @@ export async function requestCode(request, body) {
     throw publicSignupError(otp);
   }
   const mode = 'signin';
-  const cookiesOut = cookieValues(parseSetCookies(otp));
+  const cookiesOut = parseSetCookies(otp);
   await audit('request', 'CODE_SENT_SIGNIN', policy.email, ip);
   const flow = issueEmailFlow(policy.email, mode, now);
-  const attributes = cookieAttributes(request);
-  const flowCookieValue = `${FLOW_COOKIE}=${flow}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${attributes.maxAge}${attributes.secure ? '; Secure' : ''}`;
+  const flowCookieValue = `${FLOW_COOKIE}=${flow}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=${FLOW_MAX_AGE_SECONDS}`;
   return json({ success: true, mode }, 200, [...cookiesOut, flowCookieValue]);
 }
 
@@ -190,7 +190,7 @@ export async function verifyCode(request, body) {
     throw new KernelError(400, 'INVALID_CODE', 'اكتب الرمز المكوّن من أرقام.');
   }
   const ip = clientIp(request);
-  const emailHash = hashIp(flow.email, env('AIGAS_TRIAL_IP_HASH_SECRET')) ?? flow.email;
+  const emailHash = hashIp(flow.email, env('AIGAS_TRIAL_IP_HASH_SECRET') || secret());
   const limit = await transaction(db => consumeDatabaseRateLimit(db, 'verify', emailHash));
   if (!limit.allowed) {
     await audit('verify', 'RATE_LIMITED', flow.email, ip);
@@ -208,13 +208,22 @@ export async function verifyCode(request, body) {
     await audit('verify', 'CODE_REJECTED', flow.email, ip);
     throw new KernelError(400, 'CODE_REJECTED', 'تعذر التحقق من الرمز. راجع الرمز أو اطلب رمزًا جديدًا.');
   }
-  const issued = cookieValues(parseSetCookies(response));
+  const issued = parseSetCookies(response);
+  const sessionPair = cookieValues(issued).find(cookie => /^__Host-brightai-auth\.session_token=.+/.test(cookie));
+  const confirmation = new Request(request.url, { headers: {
+    Origin: new URL(request.url).origin,
+    Cookie: sessionPair ?? '',
+  } });
+  const verified = sessionPair && await verifiedLabSession(confirmation);
+  if (!verified || normalizeEmail(verified.user.email) !== flow.email) {
+    await audit('verify', 'SESSION_UNCONFIRMED', flow.email, ip);
+    throw new KernelError(503, 'TRIAL_AUTH_UNAVAILABLE', 'تعذر تأكيد جلسة الدخول. اطلب رمزًا جديدًا.');
+  }
   await audit('verify', 'VERIFIED', flow.email, ip);
-  const attributes = cookieAttributes(request);
-  const clearFlow = `${FLOW_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${attributes.secure ? '; Secure' : ''}`;
+  const clearFlow = `${FLOW_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`;
   return json({ success: true, verified: true }, 200, [...issued, clearFlow]);
 }
 
 export function clearChallengeCookie() {
-  return `${CHALLENGE_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+  return `${CHALLENGE_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`;
 }

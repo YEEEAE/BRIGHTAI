@@ -3,7 +3,7 @@ import Card from '../../../components/design-system/Card.astro';
 import EmptyState from '../../../components/design-system/EmptyState.astro';
 import LinkButton from '../../../components/design-system/LinkButton.astro';
 import Button from '../../../components/design-system/Button.astro';
-import { trialAccountPath } from '../../../shared/access-journey.mjs';
+import { trialAccountPath, trialWorkspaceEntryPath } from '../../../shared/access-journey.mjs';
 import { productForSlug } from '../../../shared/product-navigation.mjs';
 import AppLayout from '../../../layouts/AppLayout.astro';
 import {authConfig} from '../../../server/kernel/auth.mjs';
@@ -24,7 +24,7 @@ const product = productForSlug(Astro.url.searchParams.get('product'));
   <EmptyState data-trial-empty role="status" hidden>لا توجد منتجات متاحة للقراءة في هذه المساحة الآن.</EmptyState>
   <div class="trial-grid" data-trial-products></div>
   <noscript><p>فعّل JavaScript للتحقق من الجلسة والإتاحة.</p></noscript>
-  <p><a href="/demo/governance/">مختبر الحوكمة دون حساب</a> · <a href="/products/">المختبرات العامة</a> · <a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></p>
+  <p><a href={trialWorkspaceEntryPath(product?.slug)}>افتح مساحة تجربة الحوكمة</a> · <a href="/demo/governance/">مختبر الحوكمة دون حساب</a> · <a href="/products/">المختبرات العامة</a> · <a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></p>
  </section>
 </AppLayout>
 <script>import '../../../scripts/trial-home';</script>

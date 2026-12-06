@@ -14,6 +14,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; sessionCheck = undefined; });
 const sessionChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aigas-session') : null;
 sessionChannel?.addEventListener('message', event => { if (event.data === 'SIGN_OUT') document.dispatchEvent(new Event('workspace-session-ended')); });
+export function notifyWorkspaceSignOut() {
+  sessionChannel?.postMessage('SIGN_OUT');
+  document.dispatchEvent(new Event('workspace-session-ended'));
+  setWorkspace('');
+}
+
 export function createWorkspaceAuth(): WorkspaceAuth {
   if (workspaceAuth) return workspaceAuth;
   const client = createAuthClient(new URL('/auth/api', location.origin).href, {
@@ -35,9 +41,7 @@ export function createWorkspaceAuth(): WorkspaceAuth {
         if (result.error) return result;
         // Only the server's explicit revocation confirmation can end the UI session.
         if (result.data?.success !== true) throw new Error('تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.');
-        sessionChannel?.postMessage('SIGN_OUT');
-        document.dispatchEvent(new Event('workspace-session-ended'));
-        setWorkspace('');
+        notifyWorkspaceSignOut();
         return result;
       };
       // The declared contract is a token or null. The provider client throws when no

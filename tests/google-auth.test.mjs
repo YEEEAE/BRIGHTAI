@@ -66,6 +66,18 @@ test('Google uses Neon challenge exchange, rotates the app session and returns t
   }
 });
 
+test('Google returns to the selected product in the new trial workspace', async t => {
+  settings(t);
+  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
+    const { callback, cookie } = await flowFor(`trial=workspace&product=${slug}`);
+    callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
+    const returned = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }),
+      async () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
+    assert.equal(returned.status, 303);
+    assert.equal(returned.headers.get('Location'), `/app/trial/workspace/?product=${slug}`);
+  }
+});
+
 test('Google rejects cross-site initiation and provider failures', async t => {
   settings(t);
   const unreachable = () => assert.fail('request must not reach upstream');

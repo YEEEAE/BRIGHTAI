@@ -53,7 +53,7 @@ export async function assertNotRevoked(identity) {
       const { rowCount } = await db.query(
         `SELECT 1 WHERE EXISTS (
           SELECT 1 FROM public.aigas_auth_revocations WHERE user_id=$1 AND greatest(revoked_through, pending_through) >= $2
-        ) OR EXISTS (SELECT 1 FROM public.aigas_auth_revocation_attempts WHERE user_id=$1)`,
+        ) OR EXISTS (SELECT 1 FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND resolved_at IS NULL)`,
         [identity.userId, Math.floor(identity.issuedAt)],
       );
       return rowCount > 0;
@@ -77,6 +77,7 @@ export async function beginSubjectRevocation(userId) {
   // without logging the user out.
   await transaction(async db => {
     await setActorScope(db, userId);
+    await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 74))', [userId]);
     await db.query(`WITH cutoff AS (SELECT floor(extract(epoch FROM clock_timestamp()))::bigint AS second)
       INSERT INTO public.aigas_auth_revocations (user_id, revoked_through, pending_through, pending_attempt)
       SELECT $1, 0, second+20, $2 FROM cutoff
@@ -92,8 +93,11 @@ export async function abortSubjectRevocation(userId, attempt) {
   if (!isUuid(userId) || !attempt) return;
   await transaction(async db => {
     await setActorScope(db, userId);
-    const removed = await db.query('DELETE FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2', [userId, attempt]);
-    if (!removed.rowCount) return;
+    await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 74))', [userId]);
+    const rejected = await db.query(`UPDATE public.aigas_auth_revocation_attempts
+      SET resolved_at=clock_timestamp(), resolution='REJECTED'
+      WHERE user_id=$1 AND attempt_id=$2 AND resolved_at IS NULL`, [userId, attempt]);
+    if (!rejected.rowCount) return;
     // Only the newest fence owns the pending cutoff. Other unresolved attempts
     // still block access through the attempts table.
     await db.query(`UPDATE public.aigas_auth_revocations SET
@@ -103,9 +107,10 @@ export async function abortSubjectRevocation(userId, attempt) {
   });
 }
 
-export async function finishSubjectRevocation(userId, attempt) {
+export async function finishSubjectRevocation(userId, attempt, reconciledBefore = null) {
   await transaction(async db => {
     await setActorScope(db, userId);
+    await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 74))', [userId]);
     const result = await db.query(`UPDATE public.aigas_auth_revocations SET
       revoked_through = greatest(revoked_through, floor(extract(epoch FROM clock_timestamp()))::bigint),
       pending_through = CASE
@@ -117,8 +122,17 @@ export async function finishSubjectRevocation(userId, attempt) {
         SELECT 1 FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2
       )`, [userId, attempt]);
     if (!result.rowCount) throw new Error('missing subject cutoff');
-    const removed = await db.query('DELETE FROM public.aigas_auth_revocation_attempts WHERE user_id=$1 AND attempt_id=$2', [userId, attempt]);
-    if (removed.rowCount !== 1) throw new Error('missing subject attempt');
+    await db.query(`UPDATE public.aigas_auth_revocation_attempts
+      SET resolved_at=clock_timestamp(), resolution='CONFIRMED'
+      WHERE user_id=$1 AND attempt_id=$2 AND resolved_at IS NULL`, [userId, attempt]);
+    if (reconciledBefore) {
+      // A verified session created after the unresolved operation survived a
+      // successful provider-wide revocation of all other sessions.
+      await db.query(`UPDATE public.aigas_auth_revocation_attempts
+        SET resolved_at=clock_timestamp(), resolution='RECONCILED'
+        WHERE user_id=$1 AND resolved_at IS NULL AND created_at < $2::timestamptz`,
+      [userId, reconciledBefore]);
+    }
   });
 }
 

@@ -1,0 +1,23 @@
+{
+  "baseline": "19a217ddb3f393a19b48b47be1c06b781126095e",
+  "localTarget": "Baseline plus the R3 working tree, Node 22.23.5 and PostgreSQL 18.6, synthetic local fixtures",
+  "checks": [
+    {"check":"npm ci","status":"PASS","scope":"Fresh isolated install from package.json and package-lock.json","npmVersion":"10.9.7","note":"Installation succeeded with existing peer dependency warnings"},
+    {"check":"npm run build","status":"PASS","scope":"Astro SSR, client bundles and sitemap"},
+    {"check":"npm run config:check","status":"PASS","scope":"Runtime configuration syntax"},
+    {"check":"npm run test:links","status":"PASS","passed":8,"broken":0},
+    {"check":"npm run test:auth:e2e","status":"PASS","scope":"Chrome, local Neon fixture, legacy trials, Google callback, account and revocation"},
+    {"check":"npm run test:trial:e2e","status":"PASS","scope":"Enterprise trial lifecycle, quota, expiry and self-service separation"},
+    {"check":"npm run test:trial:workspace","status":"PASS","unitPassed":24,"databasePassed":2,"skipped":0,"scope":"Real Chrome with synthetic Neon, OTP cookies, product continuity, consent, Secure Chat, axe, two browser contexts and PostgreSQL"},
+    {"check":"npm run test:security:smoke","status":"PASS","scope":"72 built documents, auth, API, Secure Chat and GA4/CSP fixtures"},
+    {"check":"npm run test:accessibility:smoke","status":"PASS","scope":"Default smoke paths. Opened trial workspace additionally verified while authenticated by the Chrome trial test."},
+    {"check":"npm run test:healthz","status":"PASS","passed":16,"skipped":0,"scope":"Includes positive PostgreSQL fixture"},
+    {"check":"npm run db:migration:rehearsal","status":"PASS","scope":"Fresh, delta, resume, rollback and retry of schema/receipt failures and client-role variations"},
+    {"check":"HTTP contracts, coverage, account, and migration order","status":"PASS","passed":296,"skipped":0},
+    {"check":"trial:lifecycle preview, apply, parallel retry and privileged login refusal","status":"PASS","scope":"Loopback-only, dedicated scheduler login and synthetic due fixtures"},
+    {"check":"Recognized Staging deployment and Neon catalog","status":"VERIFIED_BASELINE","scope":"Existing SHA and read-only catalog only"},
+    {"check":"Staging migration, licensed schedule and real Google/OTP","status":"BLOCKED","reason":"Existing SHA is earlier, new routes return 404 and the database lacks 0059 and 0060 structures"},
+    {"check":"Production public routes and catalog","status":"FAIL","scope":"8 required routes returned 404 and production catalog is missing R3 prerequisites"},
+    {"check":"GitHub Actions on R3","status":"BLOCKED","reason":"Observed billing lock on both referenced workflows; R3 is local"}
+  ]
+}

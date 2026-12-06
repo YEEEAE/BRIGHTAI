@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
-import { installSchema, localDatabaseUrl } from './helpers/database.mjs';
+import { applyFixtureMigrations, installSchema, localDatabaseUrl, runtime } from './helpers/database.mjs';
 
 const url = localDatabaseUrl('TRIAL_TEST_DATABASE_URL');
 const options = url ? { skip: false } : { skip: 'TRIAL_TEST_DATABASE_URL is not set' };
@@ -12,14 +12,32 @@ test('tenant A cannot read or write tenant B trial content', options, async () =
   const ownerA = randomUUID();
   const ownerB = randomUUID();
   try {
-    await installSchema(db);
+    await installSchema(db, { through: '0060' });
+    await applyFixtureMigrations(db, { after: '0060' });
     await db.query(
       `INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified")
        VALUES($1,'A','a@acme-sa.test',false,true),($2,'B','b@acme-sa.test',false,true)`,
       [ownerA, ownerB],
     );
-    const tenantA = (await db.query('SELECT public.aigas_start_trial_workspace($1,$2,NULL,48,7) AS id', [ownerA, 'trial-consent-v1'])).rows[0].id;
-    const tenantB = (await db.query('SELECT public.aigas_start_trial_workspace($1,$2,NULL,48,7) AS id', [ownerB, 'trial-consent-v1'])).rows[0].id;
+    const create = async userId => {
+      const client = await db.connect();
+      try {
+        await client.query('BEGIN');
+        await runtime(client);
+        await client.query("SELECT set_config('aigas.user_id',$1,true)", [userId]);
+        const { rows: [row] } = await client.query(
+          'SELECT public.aigas_start_trial_workspace($1,$2,NULL) AS id', [userId, 'trial-consent-v1'],
+        );
+        await client.query('COMMIT');
+        return row.id;
+      } finally {
+        await client.query('ROLLBACK');
+        client.release();
+      }
+    };
+    const tenantA = await create(ownerA);
+    const tenantB = await create(ownerB);
+    assert.equal(await create(ownerA), tenantA);
 
     // Seed one asset in each tenant through the runtime role and its real scope.
     const client = await db.connect();
@@ -85,14 +103,47 @@ test('tenant A cannot read or write tenant B trial content', options, async () =
       foreign.release();
     }
 
-    // Purge removes content and leaves a content-free record. It runs as the
-    // function owner, not as the runtime role.
-    const counts = (await db.query('SELECT * FROM public.aigas_purge_trial_workspace($1)', [tenantB])).rows[0];
+    const catalog = await db.query(`SELECT
+      has_function_privilege('aigas_runtime','public.aigas_purge_trial_workspace(uuid)','EXECUTE') AS runtime_purge,
+      has_function_privilege('aigas_runtime','public.aigas_run_trial_retention(boolean)','EXECUTE') AS runtime_schedule,
+      has_table_privilege('aigas_runtime','public.aigas_trial_workspaces','UPDATE') AS runtime_window,
+      has_table_privilege('aigas_trial_lifecycle','public.aigas_trial_assets','SELECT') AS operator_reads_content`);
+    assert.deepEqual(catalog.rows[0], {
+      runtime_purge: false, runtime_schedule: false, runtime_window: false, operator_reads_content: false,
+    });
+    const operator = await db.connect();
+    try {
+      await operator.query('BEGIN');
+      await operator.query('SET LOCAL ROLE aigas_trial_lifecycle');
+      const run = async apply => (await operator.query(
+        'SELECT public.aigas_run_trial_retention($1) AS n', [apply],
+      )).rows[0].n;
+      assert.equal(await run(true), 0);
+      await operator.query('COMMIT');
+      await db.query(`UPDATE public.aigas_trial_workspaces
+        SET started_at=now()-interval '10 days', expires_at=now()-interval '8 days',
+            expiring_at=now()-interval '8 days 6 hours', read_only_until=now()-interval '1 day'
+        WHERE tenant_id=$1`, [tenantB]);
+      await operator.query('BEGIN');
+      await operator.query('SET LOCAL ROLE aigas_trial_lifecycle');
+      assert.equal(await run(false), 1);
+      assert.equal(await run(true), 1);
+      await operator.query('COMMIT');
+      await operator.query('BEGIN');
+      await operator.query('SET LOCAL ROLE aigas_trial_lifecycle');
+      assert.equal(await run(true), 0);
+      await operator.query('COMMIT');
+    } finally {
+      await operator.query('ROLLBACK');
+      operator.release();
+    }
     assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_trial_assets WHERE tenant_id=$1', [tenantB])).rows[0].n, 0);
     assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_trial_ledger WHERE tenant_id=$1', [tenantB])).rows[0].n, 0);
     const deletion = (await db.query('SELECT * FROM public.aigas_trial_deletions WHERE tenant_id=$1', [tenantB])).rows[0];
     assert.ok(deletion);
-    assert.equal(deletion.counts.assets, counts.assets);
+    assert.equal(deletion.counts.assets, 1);
+    assert.equal((await db.query('SELECT 1 FROM public.aigas_trial_deletions WHERE tenant_id=$1', [tenantB])).rowCount, 1);
+    assert.equal((await db.query('SELECT 1 FROM public.aigas_trial_assets WHERE tenant_id=$1', [tenantA])).rowCount, 1);
     assert.equal(Object.keys(deletion).includes('content'), false);
     assert.equal((await db.query('SELECT state FROM public.aigas_trial_workspaces WHERE tenant_id=$1', [tenantB])).rows[0].state, 'purged');
   } finally {

@@ -124,6 +124,21 @@
     "/app/api/trial/workspace/lifecycle": {
       "get": { "summary": "Current lifecycle state and remaining window", "responses": { "200": { "description": "Lifecycle state" } } }
     },
+    "/app/api/trial/workspace/secure-chat": {
+      "post": {
+        "summary": "Simulate a governed chat using synthetic data",
+        "requestBody": { "required": true, "content": { "application/json": {
+          "schema": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": {
+            "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          } }
+        } } },
+        "responses": {
+          "200": { "description": "Local synthetic reply and policy decision" },
+          "403": { "description": "The workspace is read-only or permission is unavailable" },
+          "429": { "description": "Workspace write quota exhausted" }
+        }
+      }
+    },
     "/app/api/trial/workspace/sessions/revoke-all": {
       "post": {
         "summary": "Revoke all recorded trial sessions for this account",

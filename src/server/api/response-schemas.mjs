@@ -37,7 +37,11 @@ export const responseSchemas = {
   'POST /auth/api/revoke-session': ack,
   'POST /auth/api/revoke-other-sessions': ack,
   'GET /auth/api/list-sessions': z.array(z.object({ id: z.string().min(1), token: z.string().min(1), userId: id, expiresAt: instant, createdAt: instant, ipAddress: z.string().max(64).nullish(), userAgent: z.string().max(1024).nullish() })).max(50),
-  'GET /app/api/account/export': z.strictObject({ contract: z.literal('aigas-account-export-v1'), exportedAt: instant, identity: z.strictObject({ userId: id }), memberships: z.array(z.strictObject({tenantId: id, name: z.string(), role: z.string(), joinedAt: instant})), trial: record.nullable() }),
+  'GET /app/api/account/export': z.strictObject({ contract: z.literal('aigas-account-export-v1'), exportedAt: instant, identity: z.strictObject({ userId: id }), memberships: z.array(z.strictObject({tenantId: id, name: z.string(), role: z.string(), joinedAt: instant})), trial: record.nullable(),
+    trialWorkspace: z.strictObject({
+      tenantId: id, status: z.string(), startedAt: instant, expiresAt: instant, readOnlyUntil: instant,
+      consent: z.strictObject({ version: z.string(), acceptedAt: instant }).nullable(),
+    }).nullable() }),
   'GET /app/api/account/deletion': z.strictObject({ request: deletionRequest.nullable() }),
   'POST /app/api/account/deletion': z.strictObject({ request: deletionRequest, created: z.boolean(), cancelled: z.boolean() }),
   'GET /app/api/kernel/registry': z.object({ entries: rows.max(100) }),
@@ -218,5 +222,8 @@ export const responseSchemas = {
     index: z.number().int().optional(), head: z.string().nullable().optional(),
   }),
   'GET /app/api/trial/workspace/report': z.strictObject({ report: record, digest: z.string().regex(/^[0-9a-f]{64}$/) }),
+  'POST /app/api/trial/workspace/secure-chat': z.strictObject({
+    decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.literal('SYNTHETIC_LOCAL'), reply: z.string(),
+  }),
   'POST /app/api/trial/workspace/sessions/revoke-all': z.strictObject({ revoked: z.number().int().min(0) }),
 };
