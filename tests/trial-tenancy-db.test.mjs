@@ -99,4 +99,3 @@ test('tenant A cannot read or write tenant B trial content', options, async () =
     await db.end();
   }
 });
-
