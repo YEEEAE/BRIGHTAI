@@ -64,9 +64,7 @@ if (example) {
   .product-lab-back { display: inline-flex; align-items: center; min-block-size: 44px; }
   main { background: var(--workbench-surface); border: 1px solid var(--workbench-line); border-radius: var(--workbench-radius); overflow-wrap: anywhere; }
   nav a, .demo-enterprise-cta { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 12px; border-radius: var(--workbench-row-radius); }
-  .product-lab .lab-switcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); padding: 0 0 12px; border-block-end: 1px solid var(--workbench-line); }
-  nav a:hover { background: var(--workbench-panel); }
-  nav a[aria-current] { color: var(--workbench-surface); background: var(--workbench-action); }
+  .product-lab .lab-switcher { flex-wrap: nowrap; padding: 0 0 0; border-block-end: 1px solid var(--workbench-line); }
   a { color: var(--workbench-text); }
   label { display: block; margin-block-start: 16px; }
   textarea, select, button { box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--workbench-control-line); border-radius: var(--workbench-control-radius); font: inherit; }

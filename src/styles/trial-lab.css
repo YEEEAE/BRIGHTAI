@@ -16,6 +16,7 @@
   --workbench-error: #92283d;
   --workbench-small-radius: 5px;
   --workbench-motion: 160ms;
+  --workbench-panel-motion: 220ms;
   --workbench-muted: #565656;
   --workbench-line: #e6e6e6;
   --workbench-panel-line: #d9d9d9;
@@ -100,10 +101,12 @@
   box-shadow: var(--workbench-shadow);
 }
 .lab-switcher {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px var(--workbench-inset) 0;
+  border-block-end: 1px solid var(--workbench-rule);
+  overflow-x: auto;
 }
 .lab-switcher a {
   display: flex;
@@ -111,13 +114,18 @@
   justify-content: center;
   gap: 7px;
   min-block-size: 46px;
-  padding: 6px;
-  border-radius: var(--workbench-row-radius);
+  flex: none;
+  padding: 10px 2px 16px;
+  border-block-end: 2px solid transparent;
+  color: var(--workbench-muted);
+  text-decoration: none;
   text-align: center;
+  white-space: nowrap;
+  transition: color var(--workbench-motion), border-color var(--workbench-motion);
 }
 .lab-switcher svg { flex: none; }
-.lab-switcher a:hover { background: var(--workbench-panel); }
-.lab-switcher a[aria-current="location"] { color: var(--workbench-surface); background: var(--workbench-action); }
+.lab-switcher a:hover { color: var(--workbench-text); }
+.lab-switcher a[aria-current] { color: var(--workbench-text); border-block-end-color: var(--workbench-action); font-weight: 600; }
 .lab-controls {
   background: var(--workbench-bar);
   border-block: 1px solid var(--workbench-line);
@@ -126,17 +134,19 @@
 }
 .lab-controls div { display: grid; gap: 3px; }
 .lab-controls span { color: var(--workbench-muted); }
-.lab-product { padding: var(--workbench-inset); overflow-wrap: anywhere; }
+.lab-product { padding: 28px var(--workbench-inset) 32px; overflow-wrap: anywhere; }
+.lab-product:not([hidden]) { animation: lab-panel-reveal var(--workbench-panel-motion) ease; }
+@keyframes lab-panel-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .lab-product h2 { margin-block: 0 16px; font-size: 1.35rem; }
-.lab-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lab-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; align-items: start; }
 .lab-panel {
   min-inline-size: 0;
   padding: var(--workbench-inset);
-  background: var(--workbench-soft);
+  background: var(--workbench-panel);
   border: 1px solid var(--workbench-panel-line);
   border-radius: var(--workbench-panel-radius);
 }
-.lab-outcome { background: var(--workbench-panel); }
+.lab-outcome { background: var(--workbench-soft); }
 .trial-workspace [data-trial-content] > .ds-card { margin-block-start: 16px; }
 .trial-workspace .section-heading h2 { font-size: 1.2rem; }
 .trial-form, .trial-form-inline > div { display: grid; gap: 8px; }
@@ -170,9 +180,9 @@
 .consent-check input { inline-size: 20px; min-block-size: 20px; flex: none; }
 .lab-footer { margin-block-start: 16px; }
 .lab-footer a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
-@media (max-width: 767px) {
+@media (max-width: 900px) {
   .lab-split, .trial-form-inline { grid-template-columns: minmax(0, 1fr); }
-  .lab-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-split { gap: 24px; }
 }
 .trial-lab-theme .workspace-account {
   --color-text: var(--workbench-text);
@@ -202,8 +212,6 @@
 }
 .trial-lab-theme [aria-busy="true"] button:disabled { cursor: progress; }
 .trial-lab-theme [data-operation-state]:not([data-operation-state="pending"], [data-operation-state="complete"]) {
-  border-inline-start: 3px solid var(--workbench-error);
-  padding-inline-start: 10px;
   color: var(--workbench-error);
 }
 .lab-result-details { margin-block-start: 12px; }
@@ -238,6 +246,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .trial-lab-theme .ds-button { transition: none; }
+  .trial-lab-theme .lab-switcher a { transition: none; }
+  .lab-product:not([hidden]) { animation: none; }
 }
 
 .lab-evidence-fields { display: grid; gap: 4px; }
