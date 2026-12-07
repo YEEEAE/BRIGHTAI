@@ -8,6 +8,14 @@
   --workbench-action: #101010;
   --workbench-hover: #252424;
   --workbench-text: #111;
+  --workbench-strong: #222;
+  --workbench-rule: #f1f1f1;
+  --workbench-success: #185443;
+  --workbench-warning: #714607;
+  --workbench-info: #254e79;
+  --workbench-error: #92283d;
+  --workbench-small-radius: 5px;
+  --workbench-motion: 160ms;
   --workbench-muted: #565656;
   --workbench-line: #e6e6e6;
   --workbench-panel-line: #d9d9d9;
@@ -19,6 +27,24 @@
   --workbench-shadow: 0 20px 40px rgba(0, 0, 0, .04);
   --workbench-width: 1200px;
   --workbench-inset: clamp(14px, 3vw, 30px);
+  --workbench-focus: #101010;
+  --color-focus: var(--workbench-focus);
+  --color-text: var(--workbench-text);
+  --color-text-muted: var(--workbench-muted);
+  --border-strong: var(--workbench-control-line);
+  --color-text-copy: var(--workbench-muted);
+  --surface-sunken: var(--workbench-ground);
+  --surface-raised: var(--workbench-surface);
+  --state-error-text: var(--workbench-error);
+  --lab-canvas: var(--workbench-ground);
+  --lab-sidebar: var(--workbench-surface);
+  --lab-topbar: var(--workbench-bar);
+  --lab-panel: var(--workbench-soft);
+  --lab-line: var(--workbench-panel-line);
+  --lab-accent: var(--workbench-action);
+  --lab-accent-strong: var(--workbench-strong);
+  --lab-text: var(--workbench-text);
+  --lab-muted: var(--workbench-muted);
   --ds-surface: var(--workbench-surface);
   --ds-ink: var(--workbench-text);
   --ds-copy: var(--workbench-muted);
@@ -148,9 +174,6 @@
   .lab-split, .trial-form-inline { grid-template-columns: minmax(0, 1fr); }
   .lab-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .trial-lab-theme .ds-button { transition: none; }
-}
 .trial-lab-theme .workspace-account {
   --color-text: var(--workbench-text);
   --color-text-copy: var(--workbench-muted);
@@ -173,3 +196,65 @@
 .trial-list details { margin-block-start: 6px; }
 .trial-list summary { display: list-item; min-block-size: 44px; align-content: center; cursor: pointer; }
 .trial-list dd { margin: 0 0 6px; }
+
+.trial-lab-theme .ds-button {
+  transition: background-color var(--workbench-motion), color var(--workbench-motion), border-color var(--workbench-motion);
+}
+.trial-lab-theme [aria-busy="true"] button:disabled { cursor: progress; }
+.trial-lab-theme [data-operation-state]:not([data-operation-state="pending"], [data-operation-state="complete"]) {
+  border-inline-start: 3px solid var(--workbench-error);
+  padding-inline-start: 10px;
+  color: var(--workbench-error);
+}
+.lab-result-details { margin-block-start: 12px; }
+.lab-result-details summary { min-block-size: 44px; align-content: center; cursor: pointer; }
+.lab-result-details code { background: var(--workbench-rule); border-radius: var(--workbench-small-radius); direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.lab-matrix button {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 4px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.lab-matrix button:hover:not(:disabled) { text-decoration: underline; }
+.lab-matrix button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+.lab-matrix button:disabled { cursor: default; }
+[data-firewall-redacted-text] mark {
+  padding-inline: 4px;
+  color: var(--workbench-warning);
+  background: var(--workbench-surface);
+  border: 1px solid currentColor;
+  border-radius: var(--workbench-small-radius);
+}
+[data-firewall-redacted-text], [data-secure-chat-result] { white-space: pre-wrap; }
+.lab-chat-response {
+  background: var(--workbench-surface);
+  border: 1px solid var(--workbench-panel-line);
+  border-radius: var(--workbench-panel-radius);
+  padding: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trial-lab-theme .ds-button { transition: none; }
+}
+
+.lab-evidence-fields { display: grid; gap: 4px; }
+.lab-evidence-fields dt { font-weight: 600; }
+.lab-evidence-fields dd { margin: 0 0 8px; }
+[data-chat-action-status]:empty { display: none; }
+
+.lab-review-timeline {
+  margin-block: 10px;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 2px solid var(--workbench-control-line);
+}
+.trial-list .lab-review-timeline li {
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+}
+.lab-review-timeline p { margin-block: 4px 0; }
+.lab-inline-link { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }

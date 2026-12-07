@@ -214,7 +214,28 @@ try {
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
   await browserPage.locator('[data-secure-chat-form] button').click();
   await browserPage.locator('[data-secure-chat-result]').filter({ hasText: 'يتطلب تقييم المخاطر مراجعة بشرية' }).waitFor();
+  const chatReference = await browserPage.locator('[data-chat-correlation]').textContent();
+  assert.match(chatReference, /^[a-f0-9-]{36}$/);
+  await browserPage.locator('[data-chat-ledger]').click();
+  await browserPage.locator('#ledger').waitFor({ state: 'visible' });
+  assert.equal(await browserPage.locator('#ledger-search').inputValue(), chatReference);
+  assert.equal(await browserPage.locator('[data-ledger-list] li').count(), 1);
+  assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /secure_chat.preflight/);
+  await browserPage.locator('[data-ledger-clear]').click();
+  assert.equal(await browserPage.locator('#ledger-search').inputValue(), '');
+  await browserPage.locator('nav a[href="#human-gate"]').click();
+  await browserPage.getByRole('list', { name: 'مراحل الطلب المسجلة' }).first().waitFor();
+  await browserPage.getByRole('link', { name: 'أحداث الطلب' }).first().click();
+  await browserPage.locator('#ledger').waitFor({ state: 'visible' });
+  assert.match(await browserPage.locator('#ledger-search').inputValue(), /^[a-f0-9-]{36}$/);
+  assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /approval.requested/);
+  await browserPage.locator('[data-ledger-clear]').click();
+  await browserPage.locator('nav a[href="#secure-chat"]').click();
+  await browserPage.locator('#secure-chat').waitFor({ state: 'visible' });
+  await browserPage.route(/\/app\/api\/trial\/workspace\/summary\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
   await browserPage.reload();
+  await browserPage.locator('[data-trial-status][data-operation-state="network"]').waitFor();
+  await browserPage.locator('[data-trial-retry]').click();
   await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
   assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
   assert.equal(await browserPage.locator('#trial-access-status').isVisible(), false);
@@ -224,6 +245,55 @@ try {
     assert.equal(new URL(browserPage.url()).hash, '#' + slug);
     await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
   }
+  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  const riskChoice = browserPage.locator('[data-risk-choice="1-2"]');
+  await riskChoice.waitFor({ state: 'visible' });
+  await riskChoice.press('Space');
+  await browserPage.locator('[data-risk-choice="1-2"][aria-pressed="true"]').waitFor();
+  assert.equal(await riskChoice.getAttribute('aria-pressed'), 'true');
+  assert.equal(await browserPage.locator('#assess-likelihood').inputValue(), '1');
+  assert.equal(await browserPage.locator('#assess-impact').inputValue(), '2');
+  const riskForm = browserPage.locator('[data-assess-form]');
+  await riskForm.locator('button[type="submit"]').click();
+  await browserPage.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
+  await browserPage.locator('nav a[href="#secure-chat"]').click();
+  const draft = 'لخّص دليل تشغيل اصطناعي.';
+  await browserPage.locator('#secure-chat-text').fill(draft);
+  await browserPage.locator('#secure-chat-assessment').selectOption({ label: await browserPage.locator('#secure-chat-assessment option').filter({ hasText: '2/9' }).textContent() });
+  await browserPage.locator('[data-secure-chat-form] button').click();
+  const unavailable = browserPage.locator('[data-secure-chat-result][data-operation-state="model-unavailable"]');
+  await unavailable.waitFor();
+  assert.match(await unavailable.innerText(), /تنتظر اعتماد سياسة البيانات/);
+  assert.equal(await browserPage.locator('#secure-chat-text').inputValue(), draft);
+  assert(await browserPage.locator('[data-chat-actions]').isHidden());
+  if (process.env.TRIAL_E2E_SCREENSHOT_DIR) {
+    await browserPage.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, 'secure-chat-processing-unavailable.png'), fullPage: true });
+  }
+  const livePath = /\/app\/api\/trial\/workspace\/secure-chat\/(?:\?.*)?$/;
+  for (const [httpStatus, code, state] of [
+    [429, 'RATE_LIMITED', 'rate-limited'],
+    [504, 'PROVIDER_TIMEOUT', 'timeout'],
+  ]) {
+    await browserPage.route(livePath, route => route.fulfill({
+      status: httpStatus, json: { code, message: code === 'PROVIDER_TIMEOUT' ? 'انتهت مهلة النموذج المحلي.' : 'وصلت إلى حد الطلبات.' },
+    }), { times: 1 });
+    await browserPage.locator('[data-secure-chat-form] button').click();
+    await browserPage.locator(`[data-secure-chat-result][data-operation-state="${state}"]`).waitFor();
+    assert.equal(await browserPage.locator('#secure-chat-text').inputValue(), draft);
+    assert(await browserPage.locator('[data-chat-actions]').isHidden());
+  }
+  await browserPage.locator('nav a[href="#human-gate"]').click();
+  const selectedAsset = await browserPage.locator('#assess-asset').inputValue();
+  await browserPage.locator('#approval-asset').selectOption(selectedAsset);
+  await browserPage.locator('#approval-assessment').selectOption({
+    label: await browserPage.locator('#approval-assessment option').filter({ hasText: '2/9' }).textContent(),
+  });
+  const reviewTitle = 'مراجعة التقييم الاصطناعي المرتبط';
+  await browserPage.locator('#approval-title').fill(reviewTitle);
+  await browserPage.locator('[data-approval-form] button').click();
+  const linkedReview = browserPage.locator('[data-approvals] > li').filter({ hasText: reviewTitle });
+  await linkedReview.waitFor();
+  assert.match(await linkedReview.innerText(), /2\/9/);
   const firewallLink = browserPage.locator('nav a[href="#firewall"]');
   await firewallLink.focus();
   await browserPage.keyboard.press('Enter');
@@ -234,16 +304,20 @@ try {
   await browserPage.locator('#check-text').waitFor({ state: 'visible' });
   assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
   assert.equal(await firewallLink.getAttribute('aria-current'), 'location');
+  await browserPage.route(/\/app\/api\/trial\/workspace\/firewall-checks\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
+  await browserPage.locator('[data-check-form] button').click();
+  await browserPage.locator('[data-check-result][data-operation-state="network"]').waitFor();
+  assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
   await browserPage.locator('[data-check-form] button').click();
   await browserPage.locator('[data-check-result]').filter({ hasText: 'ALLOW' }).waitFor();
   assert.equal(await browserPage.locator('html').getAttribute('dir'), 'rtl');
-  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await browserPage.setViewportSize({ width, height: 900 });
     for (const slug of products) {
       await browserPage.locator(`nav a[href="#${slug}"]`).click();
       await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
       assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${slug}: ${width}px`);
-      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 1440].includes(width)) {
+      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 768, 1440].includes(width)) {
         await browserPage.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `${slug}-${width}.png`), fullPage: true });
       }
     }
@@ -258,9 +332,34 @@ try {
     const axe = await new AxeBuilder({ page: browserPage }).analyze();
     assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), [], slug);
   }
-  console.log('PASS Chrome: five products, seven widths, keyboard navigation, preserved draft and five axe scans');
+  await firewallLink.click();
+  await browserPage.locator('#check-text').fill('راسل العنوان الاصطناعي demo@example.test.');
+  const checkRequests = [];
+  const recordCheck = request => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/firewall-checks/')) checkRequests.push(request);
+  };
+  browserPage.on('request', recordCheck);
+  await browserPage.locator('[data-check-form]').evaluate(form => {
+    form.requestSubmit();
+    form.requestSubmit();
+  });
+  await browserPage.locator('[data-firewall-redacted-text] mark').waitFor();
+  assert.match(await browserPage.locator('[data-firewall-redacted-text]').innerText(), /بيانات منقحة/);
+  assert.doesNotMatch(await browserPage.locator('[data-firewall-redacted-text]').innerText(), /demo@example.test/);
+  await browserPage.locator('[data-check-form] button:enabled').waitFor();
+  assert.equal(checkRequests.length, 1);
+  browserPage.off('request', recordCheck);
+  await browserPage.locator('[data-firewall-history] summary').click();
+  const lastCheck = browserPage.locator('[data-firewall-history-list] li').first();
+  assert.match(await lastCheck.innerText(), /REDACT/);
+  await lastCheck.getByRole('link').click();
+  await browserPage.locator('#ledger').waitFor({ state: 'visible' });
+  assert.equal(await browserPage.locator('[data-ledger-list] li').count(), 1);
+  assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /firewall.checked/);
+  await browserPage.locator('[data-ledger-clear]').click();
+  console.log('PASS Chrome: five products, nine widths, keyboard navigation, preserved draft and five axe scans');
   await browserPage.locator('nav a[href="#ledger"]').click();
-  await browserPage.locator('#ledger-search').fill('secure_chat.preflight');
+  await browserPage.locator('#ledger-search').fill(chatReference);
   await browserPage.getByText('تفاصيل الدليل', { exact: true }).click();
   assert.match(await browserPage.locator('[data-ledger-list] dd').nth(1).textContent(), /^[a-f0-9]{64}$/);
   const secondDevice = await browser.newContext();

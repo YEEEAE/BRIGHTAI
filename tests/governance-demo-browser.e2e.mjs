@@ -121,10 +121,12 @@ try {
     const results = await new AxeBuilder({ page }).analyze();
     assert.deepEqual(results.violations.map(item => item.id), []);
   }
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({ path: 'Audit/magicpath-p10-2026-11-26/candidate-overview-1440x900.png' });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: 'Audit/magicpath-p10-2026-11-26/candidate-overview-390x844.png' });
+  if (process.env.BRIGHTAI_R62_CAPTURE_DIR) {
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.screenshot({ path: `${process.env.BRIGHTAI_R62_CAPTURE_DIR}/governance-${width}.png` });
+    }
+  }
   assert(await page.locator('#governance-export').isDisabled());
   await page.locator('#governance-consent').check();
   const saved = page.waitForEvent('download');
@@ -161,7 +163,18 @@ try {
   });
   const workbench = await page.goto(origin + '/demo/developer-workbench/');
   assert.equal(workbench?.status(), 200);
-  assert.match(await page.locator('.dw-lead').innerText(), /routes\.mjs/);
+  assert.match(await page.locator('.dw-lead').innerText(), /عقود API/);
+  await page.locator('.dw-contract summary').press('Space');
+  assert.match(await page.locator('.dw-contract .dw-caption').first().innerText(), /routes\.mjs/);
+  await page.locator('.dw-contract summary').press('Space');
+  await page.locator('.dw-skip').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'dw-search');
+  const families = page.locator('.dw-jump');
+  assert.equal(await families.evaluate(details => details.open), false);
+  await families.locator('summary').press('Space');
+  await families.locator('nav a').first().waitFor();
+  await families.locator('summary').press('Space');
   assert.equal(await page.locator('.dw-op').count(), contractCatalog.counts.operations);
   const firewallCard = page.locator('#op-post-app-api-firewall-evaluate');
   await firewallCard.scrollIntoViewIfNeeded();
@@ -181,7 +194,10 @@ try {
   await page.locator('#dw-search').fill('secure-chat');
   const visiblePaths = await page.locator('.dw-op:visible .dw-op-path').allInnerTexts();
   assert(visiblePaths.length > 0);
-  assert(visiblePaths.every(path => path.includes('/app/api/secure-chat/')), 'search must narrow the list');
+  assert(visiblePaths.some(path => path.includes('/app/api/secure-chat/')));
+  assert(visiblePaths.length < contractCatalog.counts.operations, 'search must narrow the list');
+  const searchIndex = await page.locator('.dw-op:visible').evaluateAll(cards => cards.map(card => card.dataset.search));
+  assert(searchIndex.every(value => value.includes('secure-chat')), 'each visible operation must match the query');
   await page.locator('#dw-reset').click();
   assert.equal(await page.locator('.dw-op:visible').count(), contractCatalog.counts.operations);
 
@@ -191,10 +207,14 @@ try {
   assert.equal(await page.locator('a[href^="/demo/developer-workbench/#"]').count(), contractCatalog.counts.operations);
 
   await page.goto(origin + '/demo/developer-workbench/');
-  for (const width of [390, 1440]) {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
     assert(layout.scrollWidth <= layout.width, `Workbench overflow at ${width}px: ${JSON.stringify(layout)}`);
+    if (process.env.BRIGHTAI_R62_CAPTURE_DIR && [390, 768, 1440].includes(width)) {
+      await page.screenshot({ path: `${process.env.BRIGHTAI_R62_CAPTURE_DIR}/developer-workbench-${width}.png` });
+    }
+    if (![390, 768, 1440].includes(width)) continue;
     const results = await new AxeBuilder({ page }).analyze();
     assert.deepEqual(results.violations.map(item => item.id), []);
   }

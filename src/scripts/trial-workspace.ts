@@ -14,6 +14,7 @@ type Summary = {
 const root = document.querySelector<HTMLElement>('[data-trial-workspace]')!;
 const configured = root.dataset.authConfigured === 'true';
 const status = root.querySelector<HTMLElement>('[data-trial-status]')!;
+const retryLoad = root.querySelector<HTMLButtonElement>('[data-trial-retry]')!;
 const consentCard = root.querySelector<HTMLElement>('[data-consent-card]')!;
 const consentCheck = root.querySelector<HTMLInputElement>('[data-consent-check]')!;
 const consentAccept = root.querySelector<HTMLButtonElement>('[data-consent-accept]')!;
@@ -26,7 +27,10 @@ const assetSelect = root.querySelector<HTMLSelectElement>('[data-asset-select]')
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
 const approvalsList = root.querySelector<HTMLElement>('[data-approvals]')!;
 const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
+const firewallHistory = root.querySelector<HTMLUListElement>('[data-firewall-history-list]')!;
 const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
+const approvalAsset = root.querySelector<HTMLSelectElement>('[data-approval-asset]')!;
+const approvalAssessment = root.querySelector<HTMLSelectElement>('[data-approval-assessment]')!;
 const riskCells = root.querySelectorAll<HTMLElement>('[data-risk-cell]');
 const assessmentHistory = root.querySelector<HTMLUListElement>('[data-assessment-history]')!;
 const assessResult = root.querySelector<HTMLElement>('[data-assess-result]')!;
@@ -69,16 +73,80 @@ const labels: Record<string, string> = {
 function setStatus(text: string) { status.textContent = text; }
 function setResult(node: HTMLElement, text: string) { node.textContent = text; }
 
+class TrialRequestError extends Error {
+  constructor(message: string, readonly status?: number, readonly code?: string) {
+    super(message);
+  }
+}
+
+const trialErrorStates: Record<string, string> = {
+  NETWORK: 'network',
+  PROVIDER_TIMEOUT: 'timeout',
+  PROVIDER_UNAVAILABLE: 'model-unavailable',
+  NO_APPROVED_MODEL: 'model-unavailable',
+  PROVIDER_NOT_CONFIGURED: 'model-unavailable',
+  PROVIDER_CIRCUIT_OPEN: 'model-unavailable',
+  PROCESSING_ENVELOPE_NOT_APPROVED: 'model-unavailable',
+  TRIAL_READ_ONLY: 'read-only',
+};
+
+function showRequestError(feedback: HTMLElement, error: unknown) {
+  const request = error instanceof TrialRequestError ? error : undefined;
+  feedback.dataset.operationState = (request?.code && trialErrorStates[request.code])
+    || (request?.status === 429 ? 'rate-limited' : request?.status === 401 ? 'authentication' : 'error');
+  setResult(feedback, error instanceof Error ? error.message : 'تعذر إكمال الطلب.');
+}
+
+const pendingForms = new Set<HTMLFormElement>();
+
+function onWrite(selector: string, feedback: HTMLElement, run: (form: HTMLFormElement) => Promise<void>) {
+  const form = root.querySelector<HTMLFormElement>(selector);
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pendingForms.has(form) || latest?.lifecycle?.can_write !== true) return;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"], button:not([type])')!;
+    pendingForms.add(form);
+    form.setAttribute('aria-busy', 'true');
+    feedback.dataset.operationState = 'pending';
+    submit.disabled = true;
+    setResult(feedback, 'جارٍ تنفيذ الطلب…');
+    try {
+      await run(form);
+      feedback.dataset.operationState = 'complete';
+    } catch (error) {
+      showRequestError(feedback, error);
+    } finally {
+      pendingForms.delete(form);
+      form.removeAttribute('aria-busy');
+      submit.disabled = latest?.lifecycle?.can_write !== true;
+    }
+  });
+}
+
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (!auth) throw new Error('خدمة الدخول غير مهيأة.');
   const normalized = path.replace(/\/+$/, '');
-  const response = await appFetch(auth, `/app/api/trial/workspace/${normalized}/`, { cache: 'no-store', ...init });
+  let response: Response;
+  try {
+    response = await appFetch(auth, `/app/api/trial/workspace/${normalized}/`, { cache: 'no-store', ...init });
+  } catch (error) {
+    if (error instanceof Error && 'unauthorized' in error && error.unauthorized === true) {
+      throw new TrialRequestError(error.message, 401);
+    }
+    if (!(error instanceof TypeError)) throw error;
+    throw new TrialRequestError(
+      init.method === 'POST'
+        ? 'انقطع الاتصال قبل تأكيد الطلب. بقيت مدخلاتك في الحقول. تحقق من النتيجة قبل إعادة الإرسال.'
+        : 'تعذر الاتصال بالخادم. أعد تحميل بيانات المساحة بعد عودة الاتصال.',
+      undefined, 'NETWORK',
+    );
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(data.message ?? 'تعذر إكمال الطلب.') as Error & { code?: string; status?: number };
-    error.code = data.code;
-    error.status = response.status;
-    throw error;
+    const message = response.status === 429 ? 'وصلت إلى حد الطلبات. انتظر قليلًا ثم حاول مرة أخرى.'
+      : data.code === 'PROCESSING_ENVELOPE_NOT_APPROVED' ? 'المعالجة بالنموذج المحلي تنتظر اعتماد سياسة البيانات. بقيت الرسالة في حقل الإدخال.'
+      : data.message ?? 'تعذر إكمال الطلب.';
+    throw new TrialRequestError(message, response.status, data.code);
   }
   return data as T;
 }
@@ -122,13 +190,22 @@ function renderClock(summary: Summary) {
   }
 }
 
+retryLoad.addEventListener('click', () => {
+  status.focus({ preventScroll: true });
+  void load();
+});
+
 async function load() {
   if (!auth) return;
+  retryLoad.hidden = true;
+  status.dataset.operationState = 'pending';
+  setStatus('جارٍ تحميل مساحة التجربة…');
   clearInterval(tick);
   try {
     const summary = await call<Summary>('summary');
     latest = summary;
     if (accessBadge) accessBadge.hidden = true;
+    status.dataset.operationState = 'complete';
     if (summary.state === 'pending_consent' || !summary.tenant_id) {
       content.hidden = true;
       consentCard.hidden = false;
@@ -145,7 +222,9 @@ async function load() {
     }
     for (const control of root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
       '[data-trial-content] form button, [data-trial-content] form input, [data-trial-content] form textarea, [data-trial-content] form select',
-    )) control.disabled = summary.lifecycle?.can_write !== true;
+    )) control.disabled = summary.lifecycle?.can_write !== true
+      || (control instanceof HTMLButtonElement && !!control.form && pendingForms.has(control.form));
+    for (const button of riskChoices) button.disabled = summary.lifecycle?.can_write !== true;
     setStatus('جارٍ تحميل نتائج المنتجات…');
     const [assets, assessments, approvals, ledger] = await Promise.all([
       call<{ assets: any[] }>('assets'),
@@ -154,16 +233,17 @@ async function load() {
       call<{ entries: any[] }>('ledger'),
     ]);
     renderAssets(assets.assets, assessments.assessments);
-    renderApprovals(approvals.approvals);
+    renderApprovals(approvals.approvals, assessments.assessments);
     renderLedger(ledger.entries);
     setStatus(summary.lifecycle?.can_write ? 'مساحة التجربة جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
   } catch (error) {
-    const known = error as Error & { status?: number };
-    setStatus(known.message);
-    if (known.status === 401) {
+    showRequestError(status, error);
+    if (error instanceof TrialRequestError && error.status === 401) {
       status.textContent = 'انتهت الجلسة. جارٍ فتح صفحة الدخول…';
       setTimeout(() => location.assign(root.dataset.signIn ?? '/auth/trial/'), 1200);
+      return;
     }
+    retryLoad.hidden = false;
   }
 }
 
@@ -182,6 +262,19 @@ function renderAssets(assets: any[], assessments: any[]) {
     )),
   );
   if (assessments.some(assessment => assessment.id === previousChatAssessment)) chatAssessment.value = previousChatAssessment;
+  const selectedApprovalAsset = approvalAsset.value;
+  approvalAsset.replaceChildren(new Option('بدون أصل مرتبط', ''), ...assets.map(asset => new Option(asset.name, asset.id)));
+  if (names.has(selectedApprovalAsset)) approvalAsset.value = selectedApprovalAsset;
+  const renderApprovalAssessments = () => {
+    const selected = approvalAssessment.value;
+    const options = assessments.filter(assessment => approvalAsset.value === assessment.asset_id);
+    approvalAssessment.replaceChildren(new Option('بدون تقييم مرتبط', ''), ...options.map(assessment =>
+      new Option(`${assessment.risk_level} · ${assessment.score}/9`, assessment.id),
+    ));
+    if (options.some(assessment => assessment.id === selected)) approvalAssessment.value = selected;
+  };
+  approvalAsset.onchange = renderApprovalAssessments;
+  renderApprovalAssessments();
   function showAssessmentHistory() {
     const [current, previous] = assessments.filter(assessment => assessment.asset_id === assetSelect.value);
     assessmentHistory.replaceChildren();
@@ -203,17 +296,47 @@ function renderAssets(assets: any[], assessments: any[]) {
   showAssessmentHistory();
 }
 
-function renderApprovals(approvals: any[]) {
+type Approval = {
+  id: string; title: string; status: string; seeded: boolean; created_at: string;
+  assessment_id: string | null; reason: string | null; decided_at: string | null;
+};
+
+const pendingDecisions = new Set<string>();
+const reviewTime = new Intl.DateTimeFormat('ar-SA', {
+  timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short',
+});
+
+function renderApprovals(approvals: Approval[], assessments: { id: string; risk_level: string; score: number }[]) {
+  const assessmentsById = new Map(assessments.map(assessment => [assessment.id, assessment]));
   approvalsList.replaceChildren();
   if (!approvals.length) { approvalsList.append(item('لا توجد طلبات', 'أنشئ طلبًا للمراجعة.')); return; }
   for (const approval of approvals) {
-    const li = item(`${approval.title} · ${labels[approval.status] ?? approval.status}`, `طلب ${approval.seeded ? 'اصطناعي مبدئي' : 'من عضو'} · ${new Date(approval.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`);
-    if (approval.reason && approval.decided_at) {
-      const decision = document.createElement('p');
-      const date = new Date(approval.decided_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' });
-      decision.textContent = `${approval.reason} · ${date}`;
-      li.append(decision);
+    const assessment = approval.assessment_id ? assessmentsById.get(approval.assessment_id) : undefined;
+    const context = assessment ? ` · تقييم مرتبط: ${assessment.risk_level} (${assessment.score}/9)` : '';
+    const li = item(`${approval.title} · ${labels[approval.status] ?? approval.status}`, `طلب ${approval.seeded ? 'اصطناعي مبدئي' : 'من عضو'}${context}`);
+    const timeline = document.createElement('ol');
+    timeline.className = 'lab-review-timeline';
+    timeline.setAttribute('aria-label', 'مراحل الطلب المسجلة');
+    const created = document.createElement('li');
+    created.textContent = `أُنشئ الطلب · ${reviewTime.format(new Date(approval.created_at))}`;
+    timeline.append(created);
+    if (approval.decided_at) {
+      const decision = document.createElement('li');
+      decision.textContent = `قرار بشري: ${labels[approval.status] ?? approval.status} · ${reviewTime.format(new Date(approval.decided_at))}`;
+      if (approval.reason) {
+        const reason = document.createElement('p');
+        reason.textContent = approval.reason;
+        decision.append(reason);
+      }
+      timeline.append(decision);
     }
+    li.append(timeline);
+    const history = document.createElement('a');
+    history.href = '#ledger';
+    history.className = 'lab-inline-link';
+    history.textContent = 'أحداث الطلب';
+    history.addEventListener('click', () => filterLedger(approval.id));
+    li.append(history);
     if (latest?.lifecycle?.can_write && approval.status === 'PENDING' && ['ADMIN', 'APPROVER'].includes(latest?.role ?? '')) {
       const reason = document.createElement('input');
       reason.setAttribute('aria-label', 'سبب القرار');
@@ -221,28 +344,48 @@ function renderApprovals(approvals: any[]) {
       reason.maxLength = 500;
       const approve = document.createElement('button');
       approve.type = 'button'; approve.textContent = 'اعتماد'; approve.className = 'ds-button';
-      approve.addEventListener('click', () => void decide(approval.id, 'APPROVE', reason.value));
       const reject = document.createElement('button');
       reject.type = 'button'; reject.textContent = 'رفض'; reject.className = 'ds-button'; reject.dataset.variant = 'quiet';
-      reject.addEventListener('click', () => void decide(approval.id, 'REJECT', reason.value));
+      const controls = [approve, reject];
+      for (const [button, decision] of [[approve, 'APPROVE'], [reject, 'REJECT']] as const) {
+        button.disabled = pendingDecisions.has(approval.id);
+        button.addEventListener('click', () => void decide(approval.id, decision, reason.value, controls));
+      }
       const row = document.createElement('div');
-      row.className = 'trial-actions'; row.append(reason, approve, reject);
+      row.className = 'trial-actions';
+      row.dataset.decisionControls = approval.id;
+      row.append(reason, approve, reject);
       li.append(row);
     }
     approvalsList.append(li);
   }
 }
 
-async function decide(id: string, decision: string, reason: string) {
+async function decide(id: string, decision: string, reason: string, controls: HTMLButtonElement[]) {
+  if (pendingDecisions.has(id)) return;
+  const feedback = root.querySelector<HTMLElement>('[data-approval-result]')!;
+  if (reason.trim().length < 2) {
+    setResult(feedback, 'اكتب سبب القرار بحرفين على الأقل.');
+    return;
+  }
+  pendingDecisions.add(id);
+  for (const button of controls) button.disabled = true;
+  setResult(feedback, 'جارٍ تسجيل القرار…');
   try {
     const result = await post<{ approval: { scenario?: { decision: string; reply: string } } }>(
       `approvals/${id}/decision`, { decision, reason },
     );
     const scenario = result.approval.scenario;
-    const feedback = root.querySelector<HTMLElement>('[data-approval-result]')!;
     setResult(feedback, scenario ? `Secure Chat · محاكاة محلية · ${scenario.decision}. ${scenario.reply}` : 'حُفظ القرار.');
     await load();
-  } catch (error) { setResult(root.querySelector<HTMLElement>('[data-approval-result]')!, (error as Error).message); }
+  } catch (error) {
+    setResult(feedback, (error as Error).message);
+  } finally {
+    pendingDecisions.delete(id);
+    for (const button of approvalsList.querySelectorAll<HTMLButtonElement>(
+      `[data-decision-controls="${CSS.escape(id)}"] button`,
+    )) button.disabled = latest?.lifecycle?.can_write !== true;
+  }
 }
 
 type LedgerEntry = {
@@ -252,6 +395,7 @@ type LedgerEntry = {
 };
 const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
 const ledgerType = root.querySelector<HTMLSelectElement>('[data-ledger-type]');
+const ledgerClear = root.querySelector<HTMLButtonElement>('[data-ledger-clear]')!;
 const ledgerPage = root.querySelector<HTMLElement>('[data-ledger-page]');
 const ledgerPrev = root.querySelector<HTMLButtonElement>('[data-ledger-prev]');
 const ledgerNext = root.querySelector<HTMLButtonElement>('[data-ledger-next]');
@@ -260,6 +404,25 @@ let ledgerPageIndex = 0;
 
 function renderLedger(entries: LedgerEntry[]) {
   ledgerEntries = entries.slice().reverse();
+  const checks = ledgerEntries.filter(entry => entry.event_type === 'firewall.checked').slice(0, 5);
+  firewallHistory.replaceChildren(...checks.map(entry => {
+    const action = typeof entry.payload?.action === 'string' ? entry.payload.action : 'فحص مسجّل';
+    const policy = [entry.payload?.rule_id, entry.payload?.rule_version]
+      .filter(value => typeof value === 'string' || typeof value === 'number').join(' · ');
+    const row = item(action, policy);
+    const evidence = document.createElement('a');
+    evidence.className = 'lab-inline-link';
+    evidence.href = '#ledger';
+    evidence.textContent = 'افتح دليل الفحص';
+    evidence.addEventListener('click', () => filterLedger(entry.hash));
+    row.append(evidence);
+    return row;
+  }));
+  if (!checks.length) {
+    const empty = document.createElement('li');
+    empty.textContent = 'لا توجد فحوص مسجلة بعد.';
+    firewallHistory.append(empty);
+  }
   if (!ledgerType) return;
   const type = ledgerType.value;
   const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
@@ -271,9 +434,10 @@ function renderLedger(entries: LedgerEntry[]) {
 function refreshLedgerPage() {
   if (!ledgerSearch || !ledgerType || !ledgerPrev || !ledgerNext || !ledgerPage) return;
   const query = ledgerSearch.value.trim().toLowerCase();
+  ledgerClear.hidden = !query && !ledgerType.value;
   const entries = ledgerEntries.filter(entry =>
     (!ledgerType.value || entry.event_type === ledgerType.value) &&
-    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id]
+    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id]
       .some(value => String(value ?? '').toLowerCase().includes(query)));
   const pageSize = 10;
   const pages = Math.max(1, Math.ceil(entries.length / pageSize));
@@ -295,6 +459,9 @@ function refreshLedgerPage() {
       'البصمة السابقة': entry.previous_hash,
       'خوارزمية السلسلة': entry.hash_profile,
       'معرّف الربط': entry.payload?.correlation_id,
+      'طلب المراجعة': entry.payload?.approval_id,
+      'تقييم المخاطر': entry.payload?.risk_level,
+      'معرّف القاعدة': entry.payload?.rule,
       'المزوّد': entry.payload?.provider,
       'النموذج': entry.payload?.model,
       'الكمون بالمللي ثانية': entry.payload?.latency_ms,
@@ -316,6 +483,16 @@ function refreshLedgerPage() {
   }));
 }
 function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
+function filterLedger(reference: string) {
+  if (!ledgerSearch || !ledgerType) return;
+  ledgerSearch.value = reference;
+  ledgerType.value = '';
+  resetLedgerPage();
+}
+ledgerClear.addEventListener('click', () => {
+  filterLedger('');
+  ledgerSearch?.focus();
+});
 ledgerSearch?.addEventListener('input', resetLedgerPage);
 ledgerType?.addEventListener('change', resetLedgerPage);
 ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
@@ -334,32 +511,41 @@ consentAccept?.addEventListener('click', async () => {
   }
 });
 
-root.querySelector<HTMLFormElement>('[data-asset-form]')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
+onWrite('[data-asset-form]', assetResult, async form => {
   const data = new FormData(form);
-  void (async () => {
-    try {
-      const result = await post<{ blocked: boolean; check: any }>('assets', { name: data.get('name'), purpose: data.get('purpose') });
-      setResult(assetResult, result.blocked ? `حجب Firewall: ${result.check.reason}` : 'أُضيف الأصل وسُجّل في Ledger.');
-      form.reset();
-      await load();
-    } catch (error) { setResult(assetResult, (error as Error).message); }
-  })();
+  const result = await post<{ blocked: boolean; check: { reason: string } }>('assets', {
+    name: data.get('name'), purpose: data.get('purpose'),
+  });
+  setResult(assetResult, result.blocked ? `حجب Firewall: ${result.check.reason}` : 'أُضيف الأصل وسُجّل في Ledger.');
+  if (!result.blocked) form.reset();
+  await load();
 });
 
-root.querySelector<HTMLFormElement>('[data-assess-form]')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget as HTMLFormElement);
-  void (async () => {
-    try {
-      const result = await post<{ assessment: any }>('assessments', {
-        asset_id: data.get('asset_id'), likelihood: Number(data.get('likelihood')), impact: Number(data.get('impact')),
-      });
-      setResult(assessResult, `${result.assessment.risk_level} · ${result.assessment.score}/9 · ${result.assessment.method_version}`);
-      await load();
-    } catch (error) { setResult(assessResult, (error as Error).message); }
-  })();
+const likelihoodSelect = root.querySelector<HTMLSelectElement>('#assess-likelihood')!;
+const impactSelect = root.querySelector<HTMLSelectElement>('#assess-impact')!;
+const riskChoices = root.querySelectorAll<HTMLButtonElement>('[data-risk-choice]');
+function updateRiskChoice() {
+  const selected = `${likelihoodSelect.value}-${impactSelect.value}`;
+  for (const button of riskChoices) button.setAttribute('aria-pressed', String(button.dataset.riskChoice === selected));
+}
+for (const button of riskChoices) {
+  button.addEventListener('click', () => {
+    const [likelihood, impact] = button.dataset.riskChoice!.split('-');
+    likelihoodSelect.value = likelihood;
+    impactSelect.value = impact;
+    updateRiskChoice();
+  });
+}
+likelihoodSelect.addEventListener('change', updateRiskChoice);
+impactSelect.addEventListener('change', updateRiskChoice);
+
+onWrite('[data-assess-form]', assessResult, async form => {
+  const data = new FormData(form);
+  await post('assessments', {
+    asset_id: data.get('asset_id'), likelihood: Number(data.get('likelihood')), impact: Number(data.get('impact')),
+  });
+  setResult(assessResult, 'حُفظ التقييم.');
+  await load();
 });
 
 const checkScenario = root.querySelector<HTMLSelectElement>('[data-check-scenario]');
@@ -368,39 +554,46 @@ checkScenario?.addEventListener('change', () => {
   if (input && checkScenario.value) input.value = checkScenario.value;
 });
 
-root.querySelector<HTMLFormElement>('[data-check-form]')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
-  const data = new FormData(form);
+onWrite('[data-check-form]', checkResult, async form => {
   const comparison = root.querySelector<HTMLElement>('[data-firewall-redaction]')!;
   const redacted = root.querySelector<HTMLElement>('[data-firewall-redacted-text]')!;
-  comparison.hidden = true;
-  redacted.textContent = '';
-  setResult(checkResult, 'جارٍ فحص النص…');
-  void (async () => {
-    try {
-      const result = await post<{ check: any; redacted_text: string | null; evidence_hash: string }>('firewall-checks', { text: data.get('text') });
-      setResult(checkResult, `${result.check.action} · ${result.check.reason} · القاعدة: ${result.check.rule_id} (نسخة ${result.check.rule_version}) · الدليل: ${result.evidence_hash}`);
-      comparison.hidden = result.redacted_text === null;
-      redacted.textContent = result.redacted_text;
-      await load();
-    } catch (error) { setResult(checkResult, (error as Error).message); }
-  })();
+  const evidence = root.querySelector<HTMLDetailsElement>('[data-firewall-evidence]')!;
+  comparison.hidden = evidence.hidden = true;
+  const data = new FormData(form);
+  const result = await post<{
+    check: { action: string; reason: string; rule_id: string; rule_version: string };
+    redacted_text: string | null;
+    evidence_hash: string;
+  }>('firewall-checks', { text: data.get('text') });
+  setResult(checkResult, `${result.check.action} · ${result.check.reason}`);
+  evidence.querySelector('[data-firewall-policy]')!.textContent = `القاعدة: ${result.check.rule_id} · النسخة ${result.check.rule_version}`;
+  evidence.querySelector('[data-firewall-hash]')!.textContent = result.evidence_hash;
+  evidence.hidden = false;
+  comparison.hidden = result.redacted_text === null;
+  const sanitizedText = result.redacted_text ?? '';
+  const marker = '[بيانات منقحة]';
+  const fragments = sanitizedText.split(marker);
+  redacted.replaceChildren();
+  for (const [index, fragment] of fragments.entries()) {
+    if (index > 0) {
+      const highlight = document.createElement('mark');
+      highlight.textContent = marker;
+      redacted.append(highlight);
+    }
+    redacted.append(fragment);
+  }
+  await load();
 });
 
-root.querySelector<HTMLFormElement>('[data-approval-form]')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
+const approvalResult = root.querySelector<HTMLElement>('[data-approval-result]')!;
+onWrite('[data-approval-form]', approvalResult, async form => {
   const data = new FormData(form);
-  const feedback = root.querySelector<HTMLElement>('[data-approval-result]')!;
-  void (async () => {
-    try {
-      await post('approvals', { title: data.get('title'), asset_id: assetSelect.value || null });
-      form.reset();
-      setResult(feedback, 'أُرسل الطلب للمراجعة.');
-      await load();
-    } catch (error) { setResult(feedback, (error as Error).message); }
-  })();
+  await post('approvals', {
+    title: data.get('title'), asset_id: data.get('asset_id') || null, assessment_id: data.get('assessment_id') || null,
+  });
+  form.reset();
+  setResult(approvalResult, 'أُرسل الطلب للمراجعة.');
+  await load();
 });
 
 root.querySelector<HTMLButtonElement>('[data-verify-chain]')?.addEventListener('click', () => {
@@ -437,24 +630,49 @@ root.querySelector<HTMLButtonElement>('[data-revoke-sessions]')?.addEventListene
   })();
 });
 
-const chatForm = root.querySelector<HTMLFormElement>('[data-secure-chat-form]');
-chatForm?.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(chatForm);
-  const feedback = root.querySelector<HTMLElement>('[data-secure-chat-result]')!;
-  const submit = chatForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  submit.disabled = true;
-  setResult(feedback, 'جارٍ فحص الرسالة وتنفيذ الطلب…');
-  void post<{ decision: string; mode: string; reply: string; evidence_hash: string }>('secure-chat', {
-    text: data.get('text'), mode: 'live', assessment_id: data.get('assessment_id'),
-  })
-    .then(result => {
-      const source = result.mode === 'OLLAMA' ? 'Ollama' : 'قرار الحوكمة';
-      setResult(feedback, `${source} · ${result.decision} · ${result.reply} · الدليل: ${result.evidence_hash}`);
-      void load();
-    })
-    .catch(error => { setResult(feedback, error.message); })
-    .finally(() => { submit.disabled = latest?.lifecycle?.can_write !== true; });
+const chatFeedback = root.querySelector<HTMLElement>('[data-secure-chat-result]')!;
+const chatDecision = root.querySelector<HTMLElement>('[data-secure-chat-decision]')!;
+const chatEvidence = root.querySelector<HTMLDetailsElement>('[data-secure-chat-evidence]')!;
+const chatReference = root.querySelector<HTMLElement>('[data-chat-correlation]')!;
+const chatActions = root.querySelector<HTMLElement>('[data-chat-actions]')!;
+const chatActionStatus = root.querySelector<HTMLElement>('[data-chat-action-status]')!;
+const copyChat = root.querySelector<HTMLButtonElement>('[data-chat-copy]')!;
+copyChat.hidden = !navigator.clipboard?.writeText;
+copyChat.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(chatFeedback.textContent ?? '');
+    setResult(chatActionStatus, 'نُسخ الرد.');
+  } catch {
+    setResult(chatActionStatus, 'تعذر نسخ الرد.');
+  }
+});
+root.querySelector('[data-chat-ledger]')!.addEventListener('click', event => {
+  if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+  filterLedger(chatReference.textContent ?? '');
+});
+
+onWrite('[data-secure-chat-form]', chatFeedback, async form => {
+  const data = new FormData(form);
+  chatEvidence.hidden = chatActions.hidden = true;
+  setResult(chatDecision, '');
+  setResult(chatActionStatus, '');
+  try {
+    const result = await post<{
+      decision: string; mode: string; reply: string; evidence_hash: string; correlation_id: string;
+    }>('secure-chat', { text: data.get('text'), mode: 'live', assessment_id: data.get('assessment_id') });
+    const source = result.mode === 'OLLAMA' ? 'Ollama' : 'قرار الحوكمة';
+    setResult(chatDecision, `${source} · ${result.decision}`);
+    chatReference.textContent = result.correlation_id;
+    chatEvidence.querySelector('[data-chat-hash]')!.textContent = result.evidence_hash;
+    setResult(chatFeedback, result.reply);
+    await load();
+    chatEvidence.hidden = chatActions.hidden = false;
+    copyChat.disabled = result.mode !== 'OLLAMA' || result.decision === 'BLOCK';
+  } catch (error) {
+    // The server can record preflight even when inference fails.
+    await load();
+    throw error;
+  }
 });
 
 document.addEventListener('workspace-session-ended', () => {
@@ -463,6 +681,7 @@ document.addEventListener('workspace-session-ended', () => {
   roleBadge.hidden = true;
   content.hidden = true;
   consentCard.hidden = true;
+  retryLoad.hidden = true;
   setStatus('انتهت جلسة الدخول.');
 });
 if (auth) void load();
