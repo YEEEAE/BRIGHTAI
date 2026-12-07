@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "release": "NO_GO",
+  "baseline": "7fe2bae6",
+  "build": "PASS",
+  "focusedTests": 21,
+  "directModelSamplesPassed": 1,
+  "customerEndToEnd": "BLOCKED",
+  "fullyVerifiedCustomerProducts": 0,
+  "durableInferenceReceipts": "OPEN",
+  "production": "NOT_MODIFIED"
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "direct loopback synthetic provider evaluation",
+  "cases": [
+    {
+      "scenario": "Arabic synthetic false rejection risk",
+      "httpStatus": 200,
+      "exactConfiguredModel": true,
+      "completed": true,
+      "strictSampleShape": true,
+      "arabicScript": true,
+      "latencyMs": 27803,
+      "inputTokens": 61,
+      "outputTokens": 61,
+      "totalTokens": 122
+    }
+  ],
+  "authenticatedCustomerPath": "NOT_RUN"
+}

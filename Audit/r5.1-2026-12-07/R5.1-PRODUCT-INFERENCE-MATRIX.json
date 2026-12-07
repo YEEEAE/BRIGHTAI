@@ -1,0 +1,49 @@
+{
+  "baseline": "7fe2bae6",
+  "authenticatedLiveInvocation": "NOT_RUN",
+  "products": [
+    {
+      "product": "risk-engine",
+      "operation": "assist",
+      "classification": "HYBRID_INFERENCE",
+      "integration": "LOCAL_SOURCE",
+      "customerStatus": "BLOCKED_PROCESSING_APPROVAL",
+      "auditEvidence": "RESPONSE_RECEIPT_ONLY",
+      "deterministicAuthority": "risk engine"
+    },
+    {
+      "product": "secure-chat",
+      "classification": "HYBRID_INFERENCE",
+      "integration": "EXISTING_OLLAMA_ADAPTER",
+      "customerStatus": "NOT_VERIFIED",
+      "deterministicAuthority": "input/output protection and policy"
+    },
+    {
+      "product": "firewall",
+      "classification": "DETERMINISTIC_ENFORCEMENT",
+      "integration": "LOCAL_MODEL_NOT_CONNECTED",
+      "deterministicAuthority": "firewall rules",
+      "legacyAdvisory": "Groq path with approval gates"
+    },
+    {
+      "product": "human-gate",
+      "classification": "DETERMINISTIC_ENFORCEMENT",
+      "integration": "LOCAL_MODEL_NOT_CONNECTED",
+      "deterministicAuthority": "human reviewer"
+    },
+    {
+      "product": "ledger",
+      "classification": "DETERMINISTIC_ENFORCEMENT",
+      "integration": "LOCAL_MODEL_NOT_CONNECTED",
+      "deterministicAuthority": "cryptographic verification"
+    }
+  ],
+  "kernel": {
+    "classification": "NOT_CONNECTED",
+    "scope": "shared cross-product local inference"
+  },
+  "publicDemo": {
+    "classification": "SIMULATION"
+  },
+  "exhaustiveLabInventory": false
+}

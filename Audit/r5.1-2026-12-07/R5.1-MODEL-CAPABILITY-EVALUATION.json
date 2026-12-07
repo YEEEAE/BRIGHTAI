@@ -1,0 +1,29 @@
+{
+  "configuredModelPresent": true,
+  "digestPresent": true,
+  "declaredContextTokens": 262144,
+  "declaredCapabilities": [
+    "completion",
+    "vision",
+    "thinking",
+    "tools"
+  ],
+  "sampleAcceptance": [
+    "HTTP 200",
+    "exact model identity",
+    "stop",
+    "exact JSON keys and value type",
+    "Arabic script in answer"
+  ],
+  "singleSample": "PASS",
+  "notMeasured": [
+    "Arabic semantic quality across cases",
+    "context limit under load",
+    "native JSON Schema mode",
+    "tool calling with the actual model",
+    "reasoning quality",
+    "memory consumption",
+    "safe concurrency",
+    "adversarial and tenant isolation corpus"
+  ]
+}

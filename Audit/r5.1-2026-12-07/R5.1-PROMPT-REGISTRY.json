@@ -1,0 +1,17 @@
+{
+  "active": [
+    {
+      "product": "risk-engine",
+      "operation": "assist",
+      "version": "risk-assist-v1",
+      "source": "src/server/risk-engine/assist.mjs",
+      "outputKeys": [
+        "scenarios",
+        "suggestedControls",
+        "reviewQuestions"
+      ],
+      "decisionEffect": "NONE"
+    }
+  ],
+  "coverage": "PARTIAL"
+}

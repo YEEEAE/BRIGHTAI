@@ -2,12 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRiskAssist,createAssistHandler,validateDraft} from '../src/server/risk-engine/assist.mjs';
 import {evaluate,acceptanceDecision} from '../src/server/risk-engine/core.mjs';
-process.env.GROQ_MODEL = 'isolated-test-model';
 const draft={scenarios:['سيناريو اصطناعي'],suggestedControls:['مراجعة بشرية'],reviewQuestions:['ما حدود الاستخدام؟']};
 const body={purpose:'غرض اصطناعي',data_classification:'PUBLIC',synthetic:true};
 function fixture(options={}){
  let calls=0;
- const assist=createRiskAssist({transact:fn=>fn({}),guard:async()=>({tenant:{tenant_id:'tenant-a'}}),access:async()=>({role:'OWNER'}),models:tenant=>{assert.equal(tenant,'tenant-a');return [{providerModel:'other-model'}, {providerModel:'isolated-test-model'}];},request:async input=>{calls++;assert.equal(input.model.providerModel,'isolated-test-model');assert.ok(!JSON.stringify(input).includes('person@example.com'));return {choices:[{message:{content:JSON.stringify(draft)}}]};},...options});
+ const assist=createRiskAssist({transact:fn=>fn({}),guard:async()=>({tenant:{tenant_id:'tenant-a'}}),access:async()=>({role:'OWNER'}),resolveModel:tenant=>{assert.equal(tenant,'tenant-a');return {providerModel:'isolated-test-model'};},request:async input=>{calls++;assert.equal(input.model.providerModel,'isolated-test-model');assert.ok(!JSON.stringify(input).includes('person@example.com'));return {choices:[{message:{content:JSON.stringify(draft)}}]};},...options});
  return {assist,calls:()=>calls};
 }
 test('strict complete output, no extra/nested/numeric/empty fields or malformed JSON',()=>{
@@ -23,7 +22,7 @@ test('admin can request an advisory draft',async()=>{
  const f=fixture({access:async()=>({role:'ADMIN'})});assert.equal((await f.assist({},'tenant-a',body)).advisory_only,true);assert.equal(f.calls(),1);
 });
 test('member, tenant denial, missing approval, secrets and invalid inputs never call provider',async()=>{
- for(const options of [{access:async()=>({role:'MEMBER'})},{guard:async()=>{throw Error('denied');}},{models:()=>[]}]){const f=fixture(options);await assert.rejects(f.assist({},'tenant-b',body));assert.equal(f.calls(),0);}
+ for(const options of [{access:async()=>({role:'MEMBER'})},{guard:async()=>{throw Error('denied');}},{resolveModel:()=>null}]){const f=fixture(options);await assert.rejects(f.assist({},'tenant-b',body));assert.equal(f.calls(),0);}
  for(const bad of [{...body,synthetic:false},{...body,score:1},{...body,purpose:'password=secret123'},{...body,data_classification:'UNKNOWN'},{...body,purpose:null}]){const f=fixture();await assert.rejects(f.assist({},'tenant-a',bad));assert.equal(f.calls(),0);}
 });
 test('model score injection rejected, deterministic score and high acceptance unchanged',async()=>{
@@ -67,4 +66,49 @@ test('a consumed Risk Assist key suppresses provider retries after ambiguous fai
  await assert.rejects(send(body), {code:'ASSIST_ALREADY_ATTEMPTED'});
  await assert.rejects(send({...body,purpose:'وصف اصطناعي مختلف'}), {code:'IDEMPOTENCY_CONFLICT'});
  assert.equal(attempts, 1);
+});
+
+test('provider runs outside the transaction and a revoked grant suppresses the draft', async () => {
+ let transactionOpen = false;
+ let authorized = true;
+ const f = fixture({
+  transact: async fn => {
+   assert.equal(transactionOpen, false);
+   transactionOpen = true;
+   try { return await fn({}); } finally { transactionOpen = false; }
+  },
+  access: async () => ({ role: authorized ? 'OWNER' : 'MEMBER' }),
+  request: async () => {
+   assert.equal(transactionOpen, false);
+   authorized = false;
+   return { choices: [{ message: { content: JSON.stringify(draft) } }] };
+  },
+ });
+ await assert.rejects(f.assist({}, 'tenant-a', body), error => error.status === 403);
+});
+
+test('default Ollama path denies processing before any network request', async t => {
+ const original = { ...process.env };
+ for (const [key, value] of Object.entries({
+  NODE_ENV: 'test',
+  AIGAS_SC_PROVIDER: 'ollama',
+  OLLAMA_MODEL: 'qwen3.5:4b',
+  OLLAMA_BASE_URL: 'http://127.0.0.1:11434/v1',
+ })) {
+  process.env[key] = value;
+  t.after(() => {
+   if (original[key] === undefined) delete process.env[key];
+   else process.env[key] = original[key];
+  });
+ }
+ const fetch = t.mock.method(globalThis, 'fetch', async () => {
+  throw new Error('unexpected provider request');
+ });
+ const assist = createRiskAssist({
+  transact: fn => fn({}),
+  guard: async () => ({ tenant: { tenant_id: 'tenant-a' } }),
+  access: async () => ({ role: 'OWNER' }),
+ });
+ await assert.rejects(assist({}, 'tenant-a', body), { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
+ assert.equal(fetch.mock.callCount(), 0);
 });
