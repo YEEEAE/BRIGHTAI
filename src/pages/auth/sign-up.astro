@@ -1,4 +1,5 @@
 ---
+import BrandIcons from '../../components/BrandIcons.astro';
 import { accessPath } from '../../shared/access-journey.mjs';
 import { authDestination, authPageQuery, labReturnPath } from '../../shared/auth-navigation.mjs';
 import BrandLogo from '../../components/BrandLogo.astro';
@@ -37,7 +38,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="/favicon.png" />
+  <BrandIcons />
   <title>{signingIn ? "تسجيل الدخول | BRIGHTAI" : "إنشاء حساب | BRIGHTAI"}</title>
 </head>
 <body>

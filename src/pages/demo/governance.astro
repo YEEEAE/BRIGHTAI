@@ -1,4 +1,6 @@
 ---
+import BrandIcons from '../../components/BrandIcons.astro';
+import { brand } from '../../data/brand';
 import LabSessionRefresh from '../../components/LabSessionRefresh.astro';
 import '../../styles/variables.css';
 import '../../styles/design-system.css';
@@ -50,6 +52,7 @@ const icons = {
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
   <link rel="canonical" href={new URL('/demo/governance/', Astro.site ?? Astro.url)} />
+  <BrandIcons />
   <title>مختبر الحوكمة | BRIGHTAI</title>
 </head>
 <body class="ds-theme governance-page">
@@ -60,7 +63,7 @@ const icons = {
   <div id="governance-lab" hidden>
     <aside class="ag-sidebar" aria-label="التنقل في مساحة التجربة">
       <a class="ag-brand" href="/products/#lab">
-        <span class="ag-logo" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 3 35 12v16L20 37 5 28V12z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 28 9-19 9 19-9-5z" fill="currentColor"/></svg></span>
+        <img class="ag-logo" src={brand.displayLogo} width="42" height="42" alt="" />
         <span class="ag-brand-copy"><strong>BRIGHT<span> AI</span></strong><small>AIGAS / مُشرقة</small></span>
       </a>
       <details class="governance-drawer" id="governance-drawer">
@@ -433,8 +436,7 @@ const icons = {
     border-inline-end: 1px solid var(--lab-line);
   }
   .ag-brand { display: flex; align-items: center; gap: 11px; padding: 3px 6px 28px; color: var(--lab-text); text-decoration: none; direction: ltr; text-align: left; }
-  .ag-logo { display: grid; place-items: center; inline-size: 42px; block-size: 42px; flex: 0 0 auto; color: var(--lab-accent); background: #212515; border: 1px solid #3b4326; border-radius: 12px; }
-  .ag-logo svg { inline-size: 30px; }
+  .ag-logo { display: block; inline-size: 42px; block-size: 42px; flex: 0 0 auto; }
   .ag-brand-copy { min-inline-size: 0; direction: ltr; text-align: start; }
   .ag-brand-copy strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: 2px; line-height: 1.1; }
   .ag-brand-copy strong span { color: var(--lab-accent); }

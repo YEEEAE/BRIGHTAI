@@ -85,7 +85,7 @@ BRIGHT AI علامة سعودية متخصصة **حصريًا في حوكمة و
 
 ## 03. العلامة الرسومية والملكية
 
-**في المصدر:** `src/data/brand.ts` يعرّف `logo: '/images/brightai-logo.webp'`، والأصل `/images/brightai-logo.png`، وFavicon وApple Touch Icon. يُعاد استخدام `BrandLogo.astro` في Header وFooter. السجل يذكر اعتماد صورة شعار واحدة من المستخدم وعدم استخدام شعار بديل، لكن لم يفحص هذا المستند حقوق أصل الصورة المرفقة.
+**في المصدر:** `src/data/brand.ts` يعرّف الأصل `/images/brightai-logo.png` بصيغة PNG للمشاركة والبيانات المنظمة، ونسخة العرض `/images/brightai-logo.webp` بخلفية فاتحة، وأيقونتي المتصفح وApple Touch. يُعاد استخدام `BrandLogo.astro` في Header وFooter. السجل يذكر اعتماد صورة شعار واحدة من المستخدم وعدم استخدام شعار بديل، لكن لم يفحص هذا المستند حقوق أصل الصورة المرفقة.
 
 **قواعد إلزامية:**
 
