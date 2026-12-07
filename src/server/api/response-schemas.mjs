@@ -212,7 +212,9 @@ export const responseSchemas = {
   'GET /app/api/trial/workspace/assessments': z.strictObject({ assessments: rows }),
   'POST /app/api/trial/workspace/assessments': z.strictObject({ assessment: record }),
   'GET /app/api/trial/workspace/firewall-checks': z.strictObject({ checks: rows }),
-  'POST /app/api/trial/workspace/firewall-checks': z.strictObject({ check: record }),
+  'POST /app/api/trial/workspace/firewall-checks': z.strictObject({
+    check: record, redacted_text: z.string().nullable(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+  }),
   'GET /app/api/trial/workspace/approvals': z.strictObject({ approvals: rows }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({ approval: record }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ approval: record }),
@@ -222,8 +224,12 @@ export const responseSchemas = {
     index: z.number().int().optional(), head: z.string().nullable().optional(),
   }),
   'GET /app/api/trial/workspace/report': z.strictObject({ report: record, digest: z.string().regex(/^[0-9a-f]{64}$/) }),
-  'POST /app/api/trial/workspace/secure-chat': z.strictObject({
-    decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.literal('SYNTHETIC_LOCAL'), reply: z.string(),
-  }),
+  'POST /app/api/trial/workspace/secure-chat': z.union([
+    z.strictObject({ decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.literal('SYNTHETIC_LOCAL'), reply: z.string() }),
+    z.strictObject({
+      decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.enum(['OLLAMA','GOVERNANCE_BLOCKED']),
+      reply: z.string(), correlation_id: id, evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    }),
+  ]),
   'POST /app/api/trial/workspace/sessions/revoke-all': z.strictObject({ revoked: z.number().int().min(0) }),
 };

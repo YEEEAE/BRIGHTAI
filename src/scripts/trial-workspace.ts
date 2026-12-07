@@ -20,11 +20,15 @@ const consentAccept = root.querySelector<HTMLButtonElement>('[data-consent-accep
 const content = root.querySelector<HTMLElement>('[data-trial-content]')!;
 const clock = root.querySelector<HTMLElement>('[data-trial-clock]')!;
 const stateText = root.querySelector<HTMLElement>('[data-trial-state]')!;
+const accessBadge = document.getElementById('trial-access-status');
 const roleBadge = root.querySelector<HTMLElement>('[data-trial-role]')!;
 const assetSelect = root.querySelector<HTMLSelectElement>('[data-asset-select]')!;
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
 const approvalsList = root.querySelector<HTMLElement>('[data-approvals]')!;
 const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
+const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
+const riskCells = root.querySelectorAll<HTMLElement>('[data-risk-cell]');
+const assessmentHistory = root.querySelector<HTMLUListElement>('[data-assessment-history]')!;
 const assessResult = root.querySelector<HTMLElement>('[data-assess-result]')!;
 const checkResult = root.querySelector<HTMLElement>('[data-check-result]')!;
 const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
@@ -32,7 +36,27 @@ const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
 const auth = configured ? createWorkspaceAuth() : null;
 let latest: Summary | null = null;
-let openedProduct = false;
+const productLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-lab-product]'));
+const productPanels = root.querySelectorAll<HTMLElement>('[data-lab-panel]');
+
+function activateProduct(focus = false) {
+  const slug = location.hash.slice(1);
+  const link = productLinks.find(item => item.dataset.labProduct === slug)
+    ?? productLinks.find(item => item.dataset.labProduct === root.dataset.product)
+    ?? productLinks[0];
+  if (!link) return;
+  for (const item of productLinks) {
+    if (item === link) item.setAttribute('aria-current', 'location');
+    else item.removeAttribute('aria-current');
+  }
+  for (const panel of productPanels) {
+    panel.hidden = panel.id !== link.dataset.labProduct;
+    if (!panel.hidden && focus && !content.hidden) panel.focus({ preventScroll: true });
+  }
+}
+
+activateProduct();
+window.addEventListener('hashchange', () => activateProduct(true));
 let tick: ReturnType<typeof setInterval> | undefined;
 
 const labels: Record<string, string> = {
@@ -85,6 +109,7 @@ function renderClock(summary: Summary) {
   const readOnly = new Date(summary.lifecycle.read_only_until);
   clock.textContent = `الكتابة متاحة حتى ${ends.toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short' })} (الرياض). المتبقي: ${remaining(summary.lifecycle.remaining_ms)}.`;
   stateText.textContent = `الحالة: ${labels[summary.lifecycle.state] ?? summary.lifecycle.state}. التصدير متاح حتى ${readOnly.toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short' })}.`;
+  roleBadge.hidden = false;
   roleBadge.textContent = labels[summary.role ?? ''] ?? 'دور غير محدد';
   clearInterval(tick);
   if (summary.lifecycle.can_read && summary.lifecycle.remaining_ms > 0) {
@@ -103,6 +128,7 @@ async function load() {
   try {
     const summary = await call<Summary>('summary');
     latest = summary;
+    if (accessBadge) accessBadge.hidden = true;
     if (summary.state === 'pending_consent' || !summary.tenant_id) {
       content.hidden = true;
       consentCard.hidden = false;
@@ -130,12 +156,6 @@ async function load() {
     renderAssets(assets.assets, assessments.assessments);
     renderApprovals(approvals.approvals);
     renderLedger(ledger.entries);
-    if (!openedProduct && root.dataset.product) {
-      openedProduct = true;
-      const product = document.getElementById(root.dataset.product);
-      product?.scrollIntoView({ block: 'start' });
-      product?.focus({ preventScroll: true });
-    }
     setStatus(summary.lifecycle?.can_write ? 'مساحة التجربة جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
   } catch (error) {
     const known = error as Error & { status?: number };
@@ -148,10 +168,39 @@ async function load() {
 }
 
 function renderAssets(assets: any[], assessments: any[]) {
+  const selected = assetSelect.value;
   assetSelect.replaceChildren(...assets.map(asset => new Option(asset.name, asset.id)));
+  if (assets.some(asset => asset.id === selected)) assetSelect.value = selected;
   assetList.replaceChildren(...assets.map(asset => item(asset.name, `${asset.purpose} · ${asset.data_class} · النسخة ${asset.version}`)));
-  const latestAssessment = assessments[0];
-  if (latestAssessment) setResult(assessResult, `آخر تقييم: ${latestAssessment.risk_level} · ${latestAssessment.score}/9 · ${latestAssessment.method_version}`);
+  const previousChatAssessment = chatAssessment.value;
+  const names = new Map(assets.map(asset => [asset.id, asset.name]));
+  chatAssessment.replaceChildren(
+    new Option('اختر تقييمًا محفوظًا', ''),
+    ...assessments.map(assessment => new Option(
+      `${names.get(assessment.asset_id) ?? 'أصل التجربة'} · ${assessment.risk_level} · ${assessment.score}/9`,
+      assessment.id,
+    )),
+  );
+  if (assessments.some(assessment => assessment.id === previousChatAssessment)) chatAssessment.value = previousChatAssessment;
+  function showAssessmentHistory() {
+    const [current, previous] = assessments.filter(assessment => assessment.asset_id === assetSelect.value);
+    assessmentHistory.replaceChildren();
+    for (const cell of riskCells) {
+      if (current && cell.dataset.riskCell === `${current.likelihood}-${current.impact}`) cell.setAttribute('aria-current', 'true');
+      else cell.removeAttribute('aria-current');
+    }
+    if (!current) {
+      setResult(assessResult, 'ستظهر النتيجة بعد تنفيذ تقييم لهذا الأصل.');
+      return;
+    }
+    setResult(assessResult, `آخر تقييم: ${current.risk_level} · ${current.score}/9 · ${current.method_version}`);
+    if (previous) assessmentHistory.append(item(
+      `التقييم السابق: ${previous.risk_level} · ${previous.score}/9`,
+      `الاحتمال: ${previous.likelihood} ← ${current.likelihood} · الأثر: ${previous.impact} ← ${current.impact} · ${previous.method_version}`,
+    ));
+  }
+  assetSelect.onchange = showAssessmentHistory;
+  showAssessmentHistory();
 }
 
 function renderApprovals(approvals: any[]) {
@@ -159,8 +208,15 @@ function renderApprovals(approvals: any[]) {
   if (!approvals.length) { approvalsList.append(item('لا توجد طلبات', 'أنشئ طلبًا للمراجعة.')); return; }
   for (const approval of approvals) {
     const li = item(`${approval.title} · ${labels[approval.status] ?? approval.status}`, `طلب ${approval.seeded ? 'اصطناعي مبدئي' : 'من عضو'} · ${new Date(approval.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`);
+    if (approval.reason && approval.decided_at) {
+      const decision = document.createElement('p');
+      const date = new Date(approval.decided_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' });
+      decision.textContent = `${approval.reason} · ${date}`;
+      li.append(decision);
+    }
     if (latest?.lifecycle?.can_write && approval.status === 'PENDING' && ['ADMIN', 'APPROVER'].includes(latest?.role ?? '')) {
       const reason = document.createElement('input');
+      reason.setAttribute('aria-label', 'سبب القرار');
       reason.placeholder = 'سبب القرار (حرفان على الأقل)';
       reason.maxLength = 500;
       const approve = document.createElement('button');
@@ -189,12 +245,81 @@ async function decide(id: string, decision: string, reason: string) {
   } catch (error) { setResult(root.querySelector<HTMLElement>('[data-approval-result]')!, (error as Error).message); }
 }
 
-function renderLedger(entries: any[]) {
-  ledgerList.replaceChildren(...entries.slice().reverse().map(entry => item(
-    `#${entry.sequence_no} · ${entry.event_type}`,
-    `${entry.hash.slice(0, 16)}… · ${entry.payload?.correlation_id ? `سيناريو ${entry.payload.correlation_id.slice(0, 8)} · ` : ''} ${new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`,
-  )));
+type LedgerEntry = {
+  id: string; sequence_no: number; event_type: string; hash: string;
+  hash_profile: string; previous_hash: string | null; created_at: string;
+  payload?: Record<string, unknown>;
+};
+const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
+const ledgerType = root.querySelector<HTMLSelectElement>('[data-ledger-type]');
+const ledgerPage = root.querySelector<HTMLElement>('[data-ledger-page]');
+const ledgerPrev = root.querySelector<HTMLButtonElement>('[data-ledger-prev]');
+const ledgerNext = root.querySelector<HTMLButtonElement>('[data-ledger-next]');
+let ledgerEntries: LedgerEntry[] = [];
+let ledgerPageIndex = 0;
+
+function renderLedger(entries: LedgerEntry[]) {
+  ledgerEntries = entries.slice().reverse();
+  if (!ledgerType) return;
+  const type = ledgerType.value;
+  const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
+  ledgerType.replaceChildren(new Option('كل الأحداث', ''), ...types.map(value => new Option(value, value)));
+  if (types.includes(type)) ledgerType.value = type;
+  refreshLedgerPage();
 }
+
+function refreshLedgerPage() {
+  if (!ledgerSearch || !ledgerType || !ledgerPrev || !ledgerNext || !ledgerPage) return;
+  const query = ledgerSearch.value.trim().toLowerCase();
+  const entries = ledgerEntries.filter(entry =>
+    (!ledgerType.value || entry.event_type === ledgerType.value) &&
+    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id]
+      .some(value => String(value ?? '').toLowerCase().includes(query)));
+  const pageSize = 10;
+  const pages = Math.max(1, Math.ceil(entries.length / pageSize));
+  ledgerPageIndex = Math.min(Math.max(0, ledgerPageIndex), pages - 1);
+  ledgerPrev.disabled = ledgerPageIndex === 0;
+  ledgerNext.disabled = ledgerPageIndex >= pages - 1;
+  ledgerPage.textContent = entries.length ? `${ledgerPageIndex + 1} / ${pages} · ${entries.length} حدث` : 'لا توجد أحداث مطابقة.';
+  ledgerList.replaceChildren(...entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize).map(entry => {
+    const row = item(`#${entry.sequence_no} · ${entry.event_type}`,
+      new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
+    const details = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = 'تفاصيل الدليل';
+    details.append(title);
+    const fields = document.createElement('dl');
+    for (const [key, value] of Object.entries({
+      'معرّف الحدث': entry.id,
+      'بصمة الحدث': entry.hash,
+      'البصمة السابقة': entry.previous_hash,
+      'خوارزمية السلسلة': entry.hash_profile,
+      'معرّف الربط': entry.payload?.correlation_id,
+      'المزوّد': entry.payload?.provider,
+      'النموذج': entry.payload?.model,
+      'الكمون بالمللي ثانية': entry.payload?.latency_ms,
+      'نتيجة التحقق من المخطط': entry.payload?.schema,
+      'القرار': entry.payload?.decision,
+      'السياسة': entry.payload?.policy,
+    })) {
+      if (typeof value !== 'string' && typeof value !== 'number') continue;
+      const label = document.createElement('dt');
+      const field = document.createElement('dd');
+      label.textContent = key;
+      field.textContent = String(value);
+      field.dir = 'auto';
+      fields.append(label, field);
+    }
+    details.append(fields);
+    row.append(details);
+    return row;
+  }));
+}
+function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
+ledgerSearch?.addEventListener('input', resetLedgerPage);
+ledgerType?.addEventListener('change', resetLedgerPage);
+ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
+ledgerNext?.addEventListener('click', () => { ledgerPageIndex++; refreshLedgerPage(); });
 
 consentCheck?.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
 consentAccept?.addEventListener('click', async () => {
@@ -237,13 +362,27 @@ root.querySelector<HTMLFormElement>('[data-assess-form]')?.addEventListener('sub
   })();
 });
 
+const checkScenario = root.querySelector<HTMLSelectElement>('[data-check-scenario]');
+checkScenario?.addEventListener('change', () => {
+  const input = root.querySelector<HTMLTextAreaElement>('#check-text');
+  if (input && checkScenario.value) input.value = checkScenario.value;
+});
+
 root.querySelector<HTMLFormElement>('[data-check-form]')?.addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget as HTMLFormElement);
+  const form = event.currentTarget as HTMLFormElement;
+  const data = new FormData(form);
+  const comparison = root.querySelector<HTMLElement>('[data-firewall-redaction]')!;
+  const redacted = root.querySelector<HTMLElement>('[data-firewall-redacted-text]')!;
+  comparison.hidden = true;
+  redacted.textContent = '';
+  setResult(checkResult, 'جارٍ فحص النص…');
   void (async () => {
     try {
-      const result = await post<{ check: any }>('firewall-checks', { text: data.get('text') });
-      setResult(checkResult, `${result.check.action} · ${result.check.reason}`);
+      const result = await post<{ check: any; redacted_text: string | null; evidence_hash: string }>('firewall-checks', { text: data.get('text') });
+      setResult(checkResult, `${result.check.action} · ${result.check.reason} · القاعدة: ${result.check.rule_id} (نسخة ${result.check.rule_version}) · الدليل: ${result.evidence_hash}`);
+      comparison.hidden = result.redacted_text === null;
+      redacted.textContent = result.redacted_text;
       await load();
     } catch (error) { setResult(checkResult, (error as Error).message); }
   })();
@@ -251,13 +390,16 @@ root.querySelector<HTMLFormElement>('[data-check-form]')?.addEventListener('subm
 
 root.querySelector<HTMLFormElement>('[data-approval-form]')?.addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget as HTMLFormElement);
+  const form = event.currentTarget as HTMLFormElement;
+  const data = new FormData(form);
+  const feedback = root.querySelector<HTMLElement>('[data-approval-result]')!;
   void (async () => {
     try {
       await post('approvals', { title: data.get('title'), asset_id: assetSelect.value || null });
-      (event.currentTarget as HTMLFormElement).reset();
+      form.reset();
+      setResult(feedback, 'أُرسل الطلب للمراجعة.');
       await load();
-    } catch (error) { setResult(sessionResult, (error as Error).message); }
+    } catch (error) { setResult(feedback, (error as Error).message); }
   })();
 });
 
@@ -295,20 +437,30 @@ root.querySelector<HTMLButtonElement>('[data-revoke-sessions]')?.addEventListene
   })();
 });
 
-const chatForm = root.querySelector<HTMLFormElement>('[data-secure-chat-form]')!;
-chatForm.addEventListener('submit', event => {
+const chatForm = root.querySelector<HTMLFormElement>('[data-secure-chat-form]');
+chatForm?.addEventListener('submit', event => {
   event.preventDefault();
-  const text = new FormData(chatForm).get('text');
+  const data = new FormData(chatForm);
   const feedback = root.querySelector<HTMLElement>('[data-secure-chat-result]')!;
   const submit = chatForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   submit.disabled = true;
-  void post<{ decision: string; reply: string }>('secure-chat', { text })
-    .then(result => { feedback.textContent = `${result.decision} · ${result.reply}`; })
-    .catch(error => { feedback.textContent = error.message; })
+  setResult(feedback, 'جارٍ فحص الرسالة وتنفيذ الطلب…');
+  void post<{ decision: string; mode: string; reply: string; evidence_hash: string }>('secure-chat', {
+    text: data.get('text'), mode: 'live', assessment_id: data.get('assessment_id'),
+  })
+    .then(result => {
+      const source = result.mode === 'OLLAMA' ? 'Ollama' : 'قرار الحوكمة';
+      setResult(feedback, `${source} · ${result.decision} · ${result.reply} · الدليل: ${result.evidence_hash}`);
+      void load();
+    })
+    .catch(error => { setResult(feedback, error.message); })
     .finally(() => { submit.disabled = latest?.lifecycle?.can_write !== true; });
 });
 
 document.addEventListener('workspace-session-ended', () => {
+  if (!configured) return;
+  if (accessBadge) accessBadge.hidden = false;
+  roleBadge.hidden = true;
   content.hidden = true;
   consentCard.hidden = true;
   setStatus('انتهت جلسة الدخول.');

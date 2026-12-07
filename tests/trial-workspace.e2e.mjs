@@ -141,6 +141,9 @@ const server = spawn(process.execPath, ['scripts/server.mjs'], {
     AIGAS_TRIAL_AUTH_SECRET: 'trial-e2e-secret-0123456789abcdef0123456789abcdef',
     AIGAS_TRIAL_IP_HASH_SECRET: 'trial-e2e-ip-secret-0123456789abcdef0123456789abcdef',
     AIGAS_TRIAL_ALLOW_FREEMAIL: 'true',
+    AIGAS_SC_PROVIDER: 'ollama',
+    OLLAMA_BASE_URL: 'http://127.0.0.1:1/v1',
+    OLLAMA_MODEL: 'qwen3.5:4b',
   },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
@@ -207,26 +210,59 @@ try {
   await browserPage.locator('[data-consent-check]').check();
   await browserPage.locator('[data-consent-accept]').click();
   await browserPage.locator('[data-secure-chat-form]').waitFor({ state: 'visible' });
+  await browserPage.locator('#secure-chat-assessment').selectOption({ index: 1 });
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
   await browserPage.locator('[data-secure-chat-form] button').click();
-  await browserPage.locator('[data-secure-chat-result]').filter({ hasText: 'ALLOW' }).waitFor();
+  await browserPage.locator('[data-secure-chat-result]').filter({ hasText: 'يتطلب تقييم المخاطر مراجعة بشرية' }).waitFor();
   await browserPage.reload();
   await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
   assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
+  assert.equal(await browserPage.locator('#trial-access-status').isVisible(), false);
   const products = ['risk-engine', 'firewall', 'human-gate', 'ledger', 'secure-chat'];
   for (const slug of products) {
     await browserPage.locator(`nav a[href="#${slug}"]`).click();
     assert.equal(new URL(browserPage.url()).hash, '#' + slug);
-    assert.equal(await browserPage.locator(`#${slug}`).isVisible(), true);
+    await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
+  }
+  const firewallLink = browserPage.locator('nav a[href="#firewall"]');
+  await firewallLink.focus();
+  await browserPage.keyboard.press('Enter');
+  await browserPage.locator('#check-text').fill('أرغب في تحديث حالة شحنة تجريبية.');
+  await browserPage.locator('nav a[href="#ledger"]').click();
+  await browserPage.locator('#firewall').waitFor({ state: 'hidden' });
+  await firewallLink.click();
+  await browserPage.locator('#check-text').waitFor({ state: 'visible' });
+  assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
+  assert.equal(await firewallLink.getAttribute('aria-current'), 'location');
+  await browserPage.locator('[data-check-form] button').click();
+  await browserPage.locator('[data-check-result]').filter({ hasText: 'ALLOW' }).waitFor();
+  assert.equal(await browserPage.locator('html').getAttribute('dir'), 'rtl');
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await browserPage.setViewportSize({ width, height: 900 });
+    for (const slug of products) {
+      await browserPage.locator(`nav a[href="#${slug}"]`).click();
+      await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
+      assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${slug}: ${width}px`);
+      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 1440].includes(width)) {
+        await browserPage.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `${slug}-${width}.png`), fullPage: true });
+      }
+    }
   }
   await browserPage.setViewportSize({ width: 390, height: 844 });
-  assert.equal(await browserPage.locator('html').getAttribute('dir'), 'rtl');
-  assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   if (process.env.TRIAL_E2E_SCREENSHOT) {
     await browserPage.screenshot({ path: process.env.TRIAL_E2E_SCREENSHOT, fullPage: true });
   }
-  const axe = await new AxeBuilder({ page: browserPage }).analyze();
-  assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), []);
+  for (const slug of products) {
+    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+    await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
+    const axe = await new AxeBuilder({ page: browserPage }).analyze();
+    assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), [], slug);
+  }
+  console.log('PASS Chrome: five products, seven widths, keyboard navigation, preserved draft and five axe scans');
+  await browserPage.locator('nav a[href="#ledger"]').click();
+  await browserPage.locator('#ledger-search').fill('secure_chat.preflight');
+  await browserPage.getByText('تفاصيل الدليل', { exact: true }).click();
+  assert.match(await browserPage.locator('[data-ledger-list] dd').nth(1).textContent(), /^[a-f0-9]{64}$/);
   const secondDevice = await browser.newContext();
   await browserSignIn(await secondDevice.newPage(), browserUser.email);
   const otherSession = await secondDevice.request.get(origin + '/auth/api/get-session/');
@@ -325,11 +361,26 @@ try {
   });
   assert.equal(firewall.status, 200);
   assert.equal(firewall.body.check.action, 'ALLOW');
+  const redaction = await call('/app/api/trial/workspace/firewall-checks', {
+    method: 'POST', headers: auth, body: { text: 'راسل العنوان الاصطناعي demo@example.test.' },
+  });
+  assert.equal(redaction.status, 200);
+  assert.equal(redaction.body.check.action, 'REDACT');
+  assert.equal(redaction.body.check.text_excerpt, null);
+  assert.match(redaction.body.redacted_text, /بيانات منقحة/);
+  assert.doesNotMatch(JSON.stringify(redaction.body), /demo@example.test/);
+  assert.match(redaction.body.evidence_hash, /^[a-f0-9]{64}$/);
   const risk = await call('/app/api/trial/workspace/assessments', {
     method: 'POST', headers: auth, body: { asset_id: assets.body.assets[0].id, likelihood: 2, impact: 2 },
   });
   assert.equal(risk.status, 200);
   assert.equal(risk.body.assessment.score, 4);
+  const deniedLive = await call('/app/api/trial/workspace/secure-chat', {
+    method: 'POST', headers: auth, body: { text: 'لخّص دليل تشغيل عام.', mode: 'live', assessment_id: risk.body.assessment.id },
+  });
+  assert.equal(deniedLive.status, 403);
+  assert.equal(deniedLive.body.code, 'PROCESSING_ENVELOPE_NOT_APPROVED');
+
   const approvals = await call('/app/api/trial/workspace/approvals', { headers: auth });
   assert.equal(approvals.body.approvals.length, 1);
   const approval = approvals.body.approvals[0];
@@ -353,6 +404,8 @@ try {
     timeline.body.entries.filter(entry => entry.payload.correlation_id === approval.id).map(entry => entry.event_type),
     ['firewall.checked', 'assessment.created', 'approval.requested', 'scenario.reviewed', 'scenario.chat_simulated'],
   );
+  assert.equal(timeline.body.entries.filter(entry => entry.event_type === 'secure_chat.preflight').length, 1);
+  assert.equal(timeline.body.entries.some(entry => entry.event_type === 'secure_chat.completion'), false);
   const chatEvidence = timeline.body.entries.find(entry => entry.event_type === 'secure_chat.simulated');
   assert.deepEqual(chatEvidence?.payload, { decision: 'ALLOW', mode: 'SYNTHETIC_LOCAL' });
 
@@ -360,6 +413,17 @@ try {
   assert.equal(chain.body.state, 'VERIFIED');
   const report = await call('/app/api/trial/workspace/report', { headers: auth });
   assert.match(report.body.digest, /^[0-9a-f]{64}$/);
+
+  const ledgerReadDurations = (await Promise.all(
+    Array.from({ length: 12 }, async () => {
+      const start = performance.now();
+      const response = await call('/app/api/trial/workspace/ledger', { headers: auth });
+      assert.equal(response.status, 200);
+      assert.equal(response.body.entries.length, timeline.body.entries.length);
+      return performance.now() - start;
+    }),
+  )).sort((a, b) => a - b);
+  console.log(`PERF Ledger reads count=12 concurrency=12 median_ms=${Math.round((ledgerReadDurations[5] + ledgerReadDurations[6]) / 2)} max_ms=${Math.round(ledgerReadDurations.at(-1))}`);
 
   // Expiry: move the window with the database clock, then read the lifecycle.
   await owner.query("UPDATE public.aigas_trial_workspaces SET expires_at=clock_timestamp()-interval '1 second', expiring_at=clock_timestamp()-interval '2 seconds' WHERE tenant_id=$1", [tenant]);

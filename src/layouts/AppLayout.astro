@@ -49,8 +49,19 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 <!doctype html>
 <html lang="ar-SA" dir="rtl">
   <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>{title} | BRIGHTAI</title>{!confidential && <GoogleAnalytics />}<BrandIcons /></head>
-  <body class="ds-theme">{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
-    <div class="app-frame">
+  <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
+    {trialWorkspacePage ? (
+      <div class="lab-shell">
+        <header class="lab-header">
+          <BrandLogo />
+          <div class="lab-account">
+            <Badge id="trial-access-status" tone="info" data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge>
+            {accountsConfigured && <WorkspaceAccount />}
+          </div>
+        </header>
+        <main id="main" tabindex="-1"><slot /></main>
+      </div>
+    ) : <div class="app-frame">
       <aside class="app-nav"><BrandLogo /><span class="overline">AIGAS / WORKSPACE</span>{trialPage
         ? <nav aria-label="مساحة التجربة"><a href={trialWorkspacePage ? Astro.url.pathname + Astro.url.search : trialPath(trialProduct?.slug)} aria-current="page">{trialWorkspacePage ? 'مساحة تجربة الحوكمة' : 'التجربة المحدودة'}</a></nav>
         : <WorkspaceNavigation mode="app" current={currentProduct?.slug ?? 'kernel'}/>}<a class="site-link" href="/products/">المختبرات العامة <span aria-hidden="true">↗</span></a></aside>
@@ -63,7 +74,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
         <slot />
         {selectedProduct && <section class="journey-nav" aria-label="الخطوة التالية"><a href={selectedProduct.publicPath}>تفاصيل <bdi dir="ltr">{selectedProduct.name}</bdi></a><a href={productContactPath(selectedProduct.slug, true)}>طلب اشتراك مستقل</a><a href={productContactPath(selectedProduct.slug)}>تواصل بشأن التقييم</a></section>}
       </main><footer class="app-footer"><a href="/status/">حالة النظام</a><a href="/docs/design-system/">نظام التصميم</a></footer></div>
-    </div>
+    </div>}
   </body>
 </html>
 

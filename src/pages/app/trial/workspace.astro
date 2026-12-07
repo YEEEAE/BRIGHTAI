@@ -3,28 +3,33 @@ import AppLayout from '../../../layouts/AppLayout.astro';
 import Card from '../../../components/design-system/Card.astro';
 import Badge from '../../../components/design-system/Badge.astro';
 import Button from '../../../components/design-system/Button.astro';
+import { evaluateRisk } from '../../../engines/governance/index.mjs';
 import { authConfig } from '../../../server/kernel/auth.mjs';
 import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
 import { productForSlug, productNavigation } from '../../../shared/product-navigation.mjs';
+import '../../../styles/trial-lab.css';
 import { DATA_HANDLING } from '../../../server/trial/data-handling.mjs';
 
 export const prerender = false;
 const config = authConfig();
+const matrixValues = [1, 2, 3];
 const product = productForSlug(Astro.url.searchParams.get('product'));
+const labProducts = [
+  ['firewall', 'جدار الحماية', 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4'],
+  ['risk-engine', 'محرك المخاطر', 'M4 4h16v16H4z M12 4v16 M4 12h16'],
+  ['human-gate', 'القرار البشري', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M5 20a7 6 0 0 1 14 0'],
+  ['ledger', 'سجل التدقيق', 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7'],
+  ['secure-chat', 'المحادثة الآمنة', 'M4 5h16v12H8l-4 3z M8 10h8'],
+].filter(([slug]) => productNavigation.some(item => item.slug === slug));
 const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: product.slug }) : '');
 ---
 
 <AppLayout title="مساحة تجربة الحوكمة" confidential>
   <section class="trial-workspace" data-trial-workspace data-product={product?.slug} data-sign-in={signIn} data-auth-configured={config ? 'true' : 'false'}>
     <div class="trial-heading">
-      <div>
-        <p class="overline">TRIAL / GOVERNANCE WORKSPACE</p>
-        <h1>مساحة تجربة الحوكمة<span>خمسة منتجات ببيانات اصطناعية وحساب واحد.</span></h1>
-        <p class="intro">هذه مساحة تجربة معزولة. لا ترفع بيانات شخصية أو صحية حقيقية. كل كتابة تمر عبر Firewall على الخادم.</p>
-      </div>
+      <h1>مختبر الحوكمة</h1>
       <div class="trial-badges">
-        <Badge tone="warning" data-trial-mode>تجربة · ليست بيئة إنتاج</Badge>
-        <Badge tone="info" data-trial-role>جارٍ تحديد الدور…</Badge>
+        <Badge tone="info" data-trial-role hidden>جارٍ تحديد الدور…</Badge>
       </div>
     </div>
 
@@ -35,7 +40,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
         <p class="trial-status" data-trial-status role="status" aria-live="polite">جارٍ تحميل مساحة التجربة…</p>
 
         <Card data-consent-card hidden>
-          <div class="section-heading"><div><p class="overline">01 / CONSENT</p><h2>موافقة قبل إنشاء المساحة</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
+          <div class="section-heading"><div><h2>موافقة قبل إنشاء المساحة</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
           <ul class="consent-list">{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
           <p class="health-note">تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
           <label class="consent-check"><input type="checkbox" data-consent-check /> قرأت النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
@@ -43,77 +48,143 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
         </Card>
 
         <div data-trial-content hidden>
-          <nav aria-label="منتجات مساحة التجربة">
-            {productNavigation.map(item => <a href={'#' + item.slug}>{item.name}</a>)}
+          <div class="lab-window">
+          <nav class="lab-switcher" aria-label="منتجات مساحة التجربة">
+            {labProducts.map(([slug, label, icon]) => (
+              <a href={'#' + slug} data-lab-product={slug}>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
+                {label}
+              </a>
+            ))}
           </nav>
-          <p><a href="/demo/governance/">مكتبة سيناريوهات الحوكمة</a> · <a href="/app/profile/">حسابي</a> · <a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></p>
+          <div class="lab-controls" data-trial-lifecycle>
+            <div><strong>بيانات اصطناعية فقط</strong><span data-trial-state></span></div>
+            <div><span data-trial-clock></span><span>المحادثة المباشرة مشروطة بإتاحة Ollama واعتماد المعالجة</span></div>
+          </div>
           <div class="trial-grid">
-            <Card data-trial-lifecycle>
-              <p class="overline">02 / LIFECYCLE</p>
-              <h2>نافذة التجربة</h2>
-              <p data-trial-clock>—</p>
-              <p class="health-note" data-trial-state>—</p>
-            </Card>
-            <Card id="risk-engine" tabindex="-1">
-              <p class="overline">03 / RISK ENGINE</p>
-              <h2>تقييم المخاطر</h2>
-              <form data-assess-form class="trial-form">
-                <label for="assess-asset">الأصل</label>
-                <select id="assess-asset" name="asset_id" data-asset-select required></select>
-                <label for="assess-likelihood">الاحتمال (1–3)</label>
-                <select id="assess-likelihood" name="likelihood" required><option value="1">1 · غير مرجح</option><option value="2" selected>2 · ممكن</option><option value="3">3 · مرجح</option></select>
-                <label for="assess-impact">الأثر (1–3)</label>
-                <select id="assess-impact" name="impact" required><option value="1">1 · محدود</option><option value="2">2 · مؤثر</option><option value="3" selected>3 · جسيم</option></select>
-                <Button type="submit">احسب التقييم</Button>
-              </form>
-              <p class="trial-result" data-assess-result>—</p>
-            </Card>
-            <Card id="firewall" tabindex="-1">
-              <p class="overline">04 / FIREWALL</p>
-              <h2>فحص نص اصطناعي</h2>
-              <form data-check-form class="trial-form">
-                <label for="check-text">النص</label>
-                <textarea id="check-text" name="text" rows="4" maxlength="4000" required placeholder="مثال اصطناعي فقط"></textarea>
-                <Button type="submit">افحص النص</Button>
-              </form>
-              <p class="trial-result" data-check-result>—</p>
-            </Card>
-            <Card id="human-gate" tabindex="-1">
-              <p class="overline">05 / HUMAN GATE</p>
-              <h2>قرار بشري</h2>
-              <p>في سيناريو المراجعة الاصطناعي المرفق بالمساحات الجديدة، يشغّل الاعتماد محاكاة Secure Chat ويضيف النتيجة إلى Ledger.</p>
-              <p class="trial-result" data-approval-result role="status"></p>
-              <form data-approval-form class="trial-form">
-                <label for="approval-title">عنوان الطلب</label>
-                <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
-                <Button type="submit">اطلب مراجعة</Button>
-              </form>
-              <ul data-approvals class="trial-list"></ul>
-            </Card>
-            <Card id="ledger" tabindex="-1">
-              <p class="overline">06 / LEDGER</p>
-              <h2>سجل الأدلة</h2>
-              <div class="trial-actions">
-                <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
-                <Button type="button" data-export-report data-variant="secondary">نزّل تقرير الجلسة</Button>
+            <section id="risk-engine" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="risk-engine-title" hidden>
+              <h2 id="risk-engine-title">تقييم المخاطر</h2>
+              <div class="lab-split">
+                <div class="lab-panel">
+                  <form data-assess-form class="trial-form">
+                    <label for="assess-asset">الأصل</label>
+                    <select id="assess-asset" name="asset_id" data-asset-select required></select>
+                    <label for="assess-likelihood">الاحتمال (1–3)</label>
+                    <select id="assess-likelihood" name="likelihood" required><option value="1">1 · غير مرجح</option><option value="2" selected>2 · ممكن</option><option value="3">3 · مرجح</option></select>
+                    <label for="assess-impact">الأثر (1–3)</label>
+                    <select id="assess-impact" name="impact" required><option value="1">1 · محدود</option><option value="2">2 · مؤثر</option><option value="3" selected>3 · جسيم</option></select>
+                    <Button type="submit">احسب التقييم</Button>
+                  </form>
+                </div>
+                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
+              <h3>نتيجة التقييم</h3>
+                  <p class="trial-result" data-assess-result role="status">ستظهر النتيجة بعد التنفيذ.</p>
+                  <table class="lab-matrix">
+                    <caption>مصفوفة المخاطر التجريبية</caption>
+                    <thead><tr><th scope="col">الاحتمال / الأثر</th>{matrixValues.map(impact => <th scope="col">{impact}</th>)}</tr></thead>
+                    <tbody>{matrixValues.map(likelihood => <tr><th scope="row">{likelihood}</th>{matrixValues.map(impact => {
+                      const cell = evaluateRisk({ likelihood, impact });
+                      return <td data-risk-cell={`${likelihood}-${impact}`}>{cell.risk_label} · {cell.score}</td>;
+                    })}</tr>)}</tbody>
+                  </table>
+                  <ul class="trial-list" data-assessment-history></ul>
+                </section>
               </div>
-              <p class="trial-result" data-chain-result>—</p>
-              <ol class="trial-list" data-ledger-list></ol>
-            </Card>
-            <Card id="secure-chat" tabindex="-1">
-              <h2>المحادثة الآمنة</h2>
-              <p>محاكاة محلية برد محدد مسبقًا. لا يُحفظ نص المحادثة.</p>
-              <form data-secure-chat-form class="trial-form">
-                <label for="secure-chat-text">رسالة اصطناعية</label>
-                <textarea id="secure-chat-text" name="text" rows="4" maxlength="2000" required></textarea>
-                <Button type="submit">شغّل المحاكاة</Button>
-              </form>
-              <p class="trial-result" data-secure-chat-result role="status"></p>
-            </Card>
+            </section>
+            <section id="firewall" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="firewall-title" hidden>
+              <h2 id="firewall-title">فحص نص اصطناعي</h2>
+              <div class="lab-split">
+                <div class="lab-panel">
+                  <form data-check-form class="trial-form">
+                    <label for="check-scenario">سيناريو جاهز</label>
+                    <select id="check-scenario" data-check-scenario>
+                    <option value="">اختر سيناريو</option>
+                    <option value="أود معرفة موعد تسليم شحنتي التجريبية رقم 4821.">متابعة شحنة</option>
+                    <option value="أحتاج إلى معرفة شروط استرداد قيمة طلب تجريبي.">استرداد قيمة طلب</option>
+                    <option value="أرغب في تحديث تعليمات تسليم طلب تجريبي.">تحديث تعليمات التسليم</option>
+                    </select>
+                    <label for="check-text">النص</label>
+                    <textarea id="check-text" name="text" rows="4" maxlength="4000" required placeholder="مثال اصطناعي فقط"></textarea>
+                    <Button type="submit">افحص النص</Button>
+                  </form>
+                </div>
+                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
+              <h3>قرار جدار الحماية</h3>
+                  <p class="trial-result" data-check-result role="status">ستظهر النتيجة بعد التنفيذ.</p>
+                  <section data-firewall-redaction hidden aria-label="مقارنة التنقيح">
+                    <p>النص الأصلي ظاهر في حقل الإدخال.</p>
+                    <h4>النص بعد التنقيح</h4>
+                    <p data-firewall-redacted-text></p>
+                  </section>
+                </section>
+              </div>
+            </section>
+            <section id="human-gate" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="human-gate-title" hidden>
+              <h2 id="human-gate-title">قرار بشري</h2>
+              <p>في سيناريو المراجعة الاصطناعي المرفق بالمساحات الجديدة، يشغّل الاعتماد محاكاة Secure Chat ويضيف النتيجة إلى Ledger.</p>
+              <div class="lab-split">
+                <div class="lab-panel">
+                  <form data-approval-form class="trial-form">
+                    <label for="approval-title">عنوان الطلب</label>
+                    <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
+                    <Button type="submit">اطلب مراجعة</Button>
+                  </form>
+                </div>
+                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
+                  <p class="trial-result" data-approval-result role="status"></p>
+                  <ul data-approvals class="trial-list"></ul>
+                </section>
+              </div>
+            </section>
+            <section id="ledger" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="ledger-title" hidden>
+              <h2 id="ledger-title">سجل الأدلة</h2>
+              <div class="lab-split">
+                <section class="lab-panel" aria-label="أحداث الجلسة">
+                  <div class="trial-form">
+                    <label for="ledger-search">بحث في سجل الجلسة</label>
+                    <input id="ledger-search" type="search" data-ledger-search maxlength="128" />
+                    <label for="ledger-type">نوع الحدث</label>
+                    <select id="ledger-type" data-ledger-type><option value="">كل الأحداث</option></select>
+                  </div>
+                  <p data-ledger-page role="status"></p>
+                  <ol class="trial-list" data-ledger-list></ol>
+                  <div class="trial-actions">
+                    <Button type="button" variant="secondary" data-ledger-prev>السابق</Button>
+                    <Button type="button" variant="secondary" data-ledger-next>التالي</Button>
+                  </div>
+                </section>
+                <section class="lab-panel" aria-label="التحقق والتصدير">
+                  <div class="trial-actions">
+                    <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
+                    <Button type="button" data-export-report variant="secondary">نزّل تقرير الجلسة</Button>
+                  </div>
+                  <p class="trial-result" data-chain-result role="status">لم تُفحص السلسلة بعد.</p>
+                </section>
+              </div>
+            </section>
+            <section id="secure-chat" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="secure-chat-title" hidden>
+              <h2 id="secure-chat-title">المحادثة الآمنة</h2>
+              <p>أرسل رسالة اصطناعية مرتبطة بتقييم محفوظ. لا يُحفظ نص الرسالة أو الرد.</p>
+              <div class="lab-split">
+                <div class="lab-panel">
+                  <form data-secure-chat-form class="trial-form">
+                    <label for="secure-chat-assessment">تقييم المخاطر المرتبط بالرسالة</label>
+                    <select id="secure-chat-assessment" name="assessment_id" data-chat-assessment required></select>
+                    <label for="secure-chat-text">رسالة اصطناعية</label>
+                    <textarea id="secure-chat-text" name="text" rows="4" maxlength="2000" required></textarea>
+                    <Button type="submit">أرسل إلى النموذج المحلي</Button>
+                  </form>
+                </div>
+                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
+                  <p class="trial-result" data-secure-chat-result role="status">أرسل رسالة اصطناعية لعرض قرار الحوكمة والرد عند إتاحة النموذج.</p>
+                </section>
+              </div>
+            </section>
+          </div>
           </div>
 
           <Card>
-            <div class="section-heading"><div><p class="overline">07 / ASSETS</p><h2>أصول مساحة التجربة</h2></div><Badge tone="info">بيانات اصطناعية</Badge></div>
+            <div class="section-heading"><div><h2>أصول مساحة التجربة</h2></div><Badge tone="info">بيانات اصطناعية</Badge></div>
             <form data-asset-form class="trial-form trial-form-inline">
               <div><label for="asset-name">اسم الأصل</label><input id="asset-name" name="name" maxlength="160" required /></div>
               <div><label for="asset-purpose">الغرض</label><input id="asset-purpose" name="purpose" maxlength="600" required /></div>
@@ -124,15 +195,16 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
           </Card>
 
           <Card>
-            <div class="section-heading"><div><p class="overline">08 / SESSION</p><h2>الجلسة والبيانات</h2></div><Badge tone="info">جلسة محمية</Badge></div>
+            <div class="section-heading"><div><h2>الجلسة والبيانات</h2></div><Badge tone="info">جلسة محمية</Badge></div>
             <p class="health-note">انتهاء الجلسة بالخمول أو بالمدة القصوى يوقف الطلبات. تسجيل الخروج من كل مكان ينهي جلسات حسابك.</p>
             <div class="trial-actions">
-              <Button type="button" data-revoke-sessions data-variant="secondary">تسجيل الخروج من كل مكان</Button>
+              <Button type="button" data-revoke-sessions variant="secondary">تسجيل الخروج من كل مكان</Button>
               <a class="ds-button" data-variant="quiet" href="/data-handling/">معالجة البيانات</a>
             </div>
             <p class="trial-result" data-session-result>—</p>
             <p class="health-note">منطقة الاستضافة المعلنة: {DATA_HANDLING.region.value} — {DATA_HANDLING.region.verified ? 'متحققة' : 'غير متحققة في هذا التشغيل'}. لا ندعي تشفيرًا عند السكون أو إقامة بيانات.</p>
           </Card>
+          <nav class="lab-footer" aria-label="روابط التجربة"><a href="/demo/governance/">مكتبة السيناريوهات</a><a href="/app/profile/">حسابي</a><a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></nav>
         </div>
       </>
     )}
@@ -140,33 +212,3 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
   </section>
 </AppLayout>
 <script>import '../../../scripts/trial-workspace';</script>
-<style>
-  .trial-workspace nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-end: 1rem; }
-  .trial-workspace { max-inline-size: 1180px; margin-inline: auto; padding: clamp(16px,3vw,28px); }
-  .trial-heading { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; justify-content:space-between; margin-block-end:24px; }
-  .trial-heading h1 { font-size:clamp(26px,4vw,42px); line-height:1.25; margin:6px 0 10px; }
-  .trial-heading h1 span { display:block; font-size:clamp(14px,2vw,18px); font-weight:400; color:var(--text-secondary,#c4c4cc); margin-block-start:8px; }
-  .trial-heading .intro { max-inline-size:60ch; color:var(--text-secondary,#c4c4cc); line-height:1.9; }
-  .trial-badges { display:flex; flex-wrap:wrap; gap:8px; }
-  .trial-status { min-block-size:28px; line-height:1.8; color:var(--text-secondary,#c4c4cc); margin-block-end:14px; }
-  .trial-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:18px; margin-block-end:18px; }
-  .section-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-  .section-heading h2 { font-size:clamp(18px,2.4vw,24px); margin:4px 0 10px; }
-  .trial-form { display:grid; gap:8px; margin-block:10px; }
-  .trial-form label { font-weight:600; }
-  .trial-form input, .trial-form select, .trial-form textarea { min-block-size:44px; border-radius:9px; border:1px solid var(--border-strong,#3f3f46); background:var(--surface-canvas,#08080b); color:inherit; font:inherit; padding:9px 11px; inline-size:100%; }
-  .trial-form textarea { min-block-size:96px; resize:vertical; }
-  .trial-form-inline { grid-template-columns:1fr 1.4fr auto; align-items:end; }
-  .trial-form-inline > div { display:grid; gap:6px; }
-  .trial-actions { display:flex; flex-wrap:wrap; gap:10px; margin-block:12px; }
-  .trial-result { min-block-size:26px; line-height:1.8; color:var(--text-secondary,#c4c4cc); overflow-wrap:anywhere; }
-  .trial-list { display:grid; gap:8px; margin:10px 0 0; padding:0; list-style:none; }
-  .trial-list li { border:1px solid var(--border-subtle,#26262c); border-radius:9px; padding:10px 12px; line-height:1.7; overflow-wrap:anywhere; }
-  .trial-list .meta { display:block; color:var(--text-muted,#a1a1aa); font-size:13px; }
-  .consent-list { display:grid; gap:8px; padding-inline-start:18px; color:var(--text-secondary,#c4c4cc); line-height:1.9; }
-  .consent-check { display:flex; gap:10px; align-items:flex-start; margin-block:14px; line-height:1.8; }
-  .consent-check input { min-inline-size:20px; min-block-size:20px; }
-  .health-note { color:var(--text-muted,#a1a1aa); line-height:1.8; font-size:13px; }
-  .ds-button { display:inline-flex; align-items:center; justify-content:center; min-block-size:44px; border-radius:9px; border:1px solid var(--border-strong,#3f3f46); padding:10px 14px; text-decoration:none; }
-  @media (max-width:760px) { .trial-form-inline { grid-template-columns:1fr; } }
-</style>

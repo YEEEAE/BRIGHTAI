@@ -126,16 +126,25 @@
     },
     "/app/api/trial/workspace/secure-chat": {
       "post": {
-        "summary": "Simulate a governed chat using synthetic data",
+        "summary": "Submit a governed synthetic chat exercise or a gated Ollama request",
         "requestBody": { "required": true, "content": { "application/json": {
-          "schema": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": {
-            "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
-          } }
+          "schema": { "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["text"], "properties": {
+              "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+            } },
+            { "type": "object", "additionalProperties": false, "required": ["text", "mode", "assessment_id"], "properties": {
+              "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+              "mode": { "const": "live" }, "assessment_id": { "type": "string", "format": "uuid" }
+            } }
+          ] }
         } } },
         "responses": {
-          "200": { "description": "Local synthetic reply and policy decision" },
-          "403": { "description": "The workspace is read-only or permission is unavailable" },
-          "429": { "description": "Workspace write quota exhausted" }
+          "200": { "description": "Synthetic reply, or live-path disposition with mode, decision, correlation ID and ledger evidence hash" },
+          "403": { "description": "Workspace permission, write window or provider processing approval refused" },
+          "422": { "description": "Invalid input, missing assessment or invalid model output" },
+          "429": { "description": "Workspace write quota or model concurrency limit exhausted" },
+          "503": { "description": "Model configuration unavailable or circuit open" },
+          "504": { "description": "Model deadline exceeded" }
         }
       }
     },
