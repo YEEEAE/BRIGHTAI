@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL",
+  "release": "NO_GO",
+  "baseline": "193adaa58aee04518799fafd4307c6f81092e306",
+  "gates": {
+    "implementation": "PARTIAL",
+    "localBrowserAndDatabase": "PASS",
+    "capabilityParity": "PARTIAL",
+    "neonIsolatedReplay": "NOT_TESTED",
+    "realIdentityProvider": "NOT_TESTED",
+    "stagingR5": "BLOCKED_PENDING_DEPLOY_AUTHORIZATION",
+    "production": "NOT_RELEASED"
+  }
+}

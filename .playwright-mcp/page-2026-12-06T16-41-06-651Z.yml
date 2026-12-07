@@ -1,0 +1,362 @@
+- generic [active] [ref=e1]:
+  - link "تخطّ إلى المحتوى" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "BRIGHTAI — الرئيسية" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "BRIGHTAI" [ref=e5]
+    - group [ref=e6]:
+      - navigation "التنقل الرئيسي" [ref=e7]:
+        - link "المنتجات" [ref=e8] [cursor=pointer]:
+          - /url: /products/
+        - link "الحلول" [ref=e9] [cursor=pointer]:
+          - /url: /#solutions
+        - link "الخدمات" [ref=e10] [cursor=pointer]:
+          - /url: /services/
+        - link "الأسعار" [ref=e11] [cursor=pointer]:
+          - /url: /pricing/
+        - link "مركز المعرفة" [ref=e12] [cursor=pointer]:
+          - /url: /docs/
+    - link "جرّب، لا تتخيّل — افتح مختبر الحوكمة" [ref=e13] [cursor=pointer]:
+      - /url: /demo/governance/
+      - generic [ref=e15]: جرّب، لا تتخيّل
+      - generic [aria-hidden] [ref=e16]: ←
+  - main [ref=e17]:
+    - region [ref=e18]:
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: AIGAS / حوكمة وأمان الذكاء الاصطناعي
+        - heading "ذكاء اصطناعي تثق به... وتحاسبه" [level=1] [ref=e21]: ذكاء اصطناعيتثق به...وتحاسبه
+    - region [ref=e22]:
+      - generic [ref=e23]:
+        - paragraph [ref=e24]: رحلة واحدة / قرارات أوضح
+        - heading "من أول طلب، إلى أثر يمكن مراجعته." [level=2] [ref=e25]: من أول طلب،إلى أثر يمكن مراجعته.
+        - paragraph [ref=e26]: اكتشف تصور AIGAS لرحلة الحوكمة، ثم جرّب السيناريو التفاعلي ببيانات توضيحية.
+        - link "افتح مختبر الحوكمة" [ref=e27] [cursor=pointer]:
+          - /url: /demo/governance/
+          - text: افتح مختبر الحوكمة
+          - generic [aria-hidden] [ref=e28]: ↖
+      - navigation "فصول رحلة الحوكمة" [ref=e29]:
+        - link "ابدأ بالسياق" [ref=e30] [cursor=pointer]:
+          - /url: "#journey-discover"
+        - link "افحص قبل العبور" [ref=e31] [cursor=pointer]:
+          - /url: "#journey-protect"
+        - link "اترك مساحة للحكم البشري" [ref=e32] [cursor=pointer]:
+          - /url: "#journey-review"
+        - link "احتفظ بأثر القرار" [ref=e33] [cursor=pointer]:
+          - /url: "#journey-evidence"
+        - link "جرّب التقييم" [ref=e34] [cursor=pointer]:
+          - /url: "#journey-lab"
+      - generic [ref=e35]:
+        - generic [aria-hidden] [ref=e36]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: AIGAS
+            - strong [ref=e41]: الحوكمة في السياق
+            - generic [ref=e42]: ✳
+          - generic [ref=e43]: مسار توضيحي / 01
+        - generic [ref=e44]:
+          - article [ref=e45]:
+            - generic [ref=e46]: 01 / Kernel
+            - heading "ابدأ بالسياق" [level=3] [ref=e47]:
+              - generic [aria-hidden] [ref=e49]:
+                - generic [ref=e50]: ابدأ
+                - generic [ref=e52]: بالسياق
+            - paragraph [ref=e54]: عرّف حالة الاستخدام وحدد البيانات والأطراف والمسؤول عن القرار.
+            - link "اكتشف Kernel" [ref=e55] [cursor=pointer]:
+              - /url: /kernel/
+              - text: اكتشف Kernel
+              - generic [aria-hidden] [ref=e56]: ←
+          - article [ref=e57]:
+            - generic [ref=e58]: 02 / Firewall
+            - heading "افحص قبل العبور" [level=3] [ref=e59]:
+              - generic [aria-hidden] [ref=e61]:
+                - generic [ref=e62]: افحص
+                - generic [ref=e64]: قبل
+                - generic [ref=e66]: العبور
+            - paragraph [ref=e68]: استكشف كيف يمكن للسياسات فحص الطلبات والمخرجات قبل انتقالها.
+            - link "اكتشف Firewall" [ref=e69] [cursor=pointer]:
+              - /url: /products/firewall/
+              - text: اكتشف Firewall
+              - generic [aria-hidden] [ref=e70]: ←
+          - article [ref=e71]:
+            - generic [ref=e72]: 03 / Risk Engine / Human Gate
+            - heading "اترك مساحة للحكم البشري" [level=3] [ref=e73]:
+              - generic [aria-hidden] [ref=e75]:
+                - generic [ref=e76]: اترك
+                - generic [ref=e78]: مساحة
+                - generic [ref=e80]: للحكم
+                - generic [ref=e82]: البشري
+            - paragraph [ref=e84]: راجع المخاطر وحدد الحالات التي تتطلب قرارًا من شخص مخوّل.
+            - link "اكتشف Risk Engine / Human Gate" [ref=e85] [cursor=pointer]:
+              - /url: /products/human-gate/
+              - text: اكتشف Risk Engine / Human Gate
+              - generic [aria-hidden] [ref=e86]: ←
+          - article [ref=e87]:
+            - generic [ref=e88]: 04 / Ledger
+            - heading "احتفظ بأثر القرار" [level=3] [ref=e89]:
+              - generic [aria-hidden] [ref=e91]:
+                - generic [ref=e92]: احتفظ
+                - generic [ref=e94]: بأثر
+                - generic [ref=e96]: القرار
+            - paragraph [ref=e98]: اربط القرار بسياقه والأدلة اللازمة لمراجعته لاحقًا.
+            - link "اكتشف Ledger" [ref=e99] [cursor=pointer]:
+              - /url: /products/ledger/
+              - text: اكتشف Ledger
+              - generic [aria-hidden] [ref=e100]: ←
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - paragraph [ref=e103]: استكشف بحسب أولويتك
+          - heading "ما السؤال الذي تبدأ منه؟" [level=2] [ref=e104]:
+            - generic [aria-hidden] [ref=e106]:
+              - generic [ref=e107]: ما
+              - generic [ref=e109]: السؤال
+              - generic [ref=e111]: الذي
+              - generic [ref=e113]: تبدأ
+              - generic [ref=e115]: منه؟
+          - paragraph [ref=e117]: اختر السؤال لترى المسار المقترح لك.
+        - generic [ref=e118]:
+          - group [ref=e119]:
+            - generic "كيف أحمي البيانات في الطلب؟" [ref=e120] [cursor=pointer]
+          - group [ref=e121]:
+            - generic "متى أحتاج مراجعة بشرية؟" [ref=e122] [cursor=pointer]
+          - group [ref=e123]:
+            - generic "كيف أوثّق القرار وأراجعه؟" [ref=e124] [cursor=pointer]
+      - link "افتح مختبر تقييم المخاطر" [ref=e126] [cursor=pointer]:
+        - /url: /demo/risk-engine/
+        - text: افتح مختبر تقييم المخاطر
+        - generic [aria-hidden] [ref=e127]: ↖
+      - paragraph [ref=e128]: الرحلة توضيحية ولا تمثل بيانات تشغيل حية أو تأكيدًا لإتاحة الخدمات.
+    - region "حوكمة وحماية البيانات" [ref=e129]:
+      - paragraph [ref=e130]:
+        - generic [ref=e131]: حوكمة تراعي طبيعة عملك.
+        - generic [ref=e132]: وحماية تبدأ من بياناتك.
+    - region [ref=e133]:
+      - generic [ref=e134]:
+        - paragraph [ref=e135]: 01 / السؤال الذي يستحق إجابة
+        - heading [level=2] [ref=e136]:
+          - text: موظفوك يستخدمونالذكاء الاصطناعي اليوم.
+          - generic [ref=e137]: "السؤال: هل تعرفماذا يرسلون؟"
+      - generic [ref=e138]:
+        - paragraph [ref=e139]: قد تتضمن المحادثة معلومات شخصية أو داخلية. قبل استخدام أي أداة، حدّد البيانات والغرض والحساب وشروط الخدمة والضوابط المصرح بها. تختلف الالتزامات حسب الجهة والسياق؛ لا تكفي عبارة عامة لإثبات الامتثال.
+        - paragraph [ref=e140]: كيف تختار من أين تبدأ حوكمة وأمان الذكاء الاصطناعي في منشأتك؟ تتبّع طلبًا واحدًا من لحظة إدخال البيانات إلى مراجعة النتيجة. إذا كان القلق هو مشاركة بيانات سرية، ابدأ بضبط المدخلات. وإذا كان المخرج سيؤثر في قرار، حدّد المراجع والدليل الذي يحتاجه.
+        - link "اقرأ إرشادات الاستخدام" [ref=e141] [cursor=pointer]:
+          - /url: /docs/
+          - text: اقرأ إرشادات الاستخدام
+          - generic [aria-hidden] [ref=e142]: ↓
+    - region [ref=e143]:
+      - paragraph [ref=e144]: 02 / ثلاثة أركان. أساس واحد للثقة.
+      - heading "ذكاء أقوى. وضوابط أوضح." [level=2] [ref=e145]: ذكاء أقوى.وضوابط أوضح.
+      - generic [ref=e146]:
+        - article [ref=e147]:
+          - generic [ref=e149]: "01"
+          - generic [ref=e153]:
+            - heading "السلامة والموثوقية" [level=3] [ref=e154]
+            - paragraph [ref=e155]: حدد حدود الاستخدام والأضرار المحتملة ومسار المراجعة والإيقاف قبل اعتماد أي حالة استخدام.
+            - generic [ref=e156]: حدود واضحة ومسؤوليات محددة.
+            - link "اكتشف هذا الركن" [ref=e157] [cursor=pointer]:
+              - /url: /pillars/safety/
+              - text: اكتشف هذا الركن
+              - generic [aria-hidden] [ref=e158]: ←
+        - article [ref=e159]:
+          - generic [ref=e161]: "02"
+          - generic [ref=e165]:
+            - heading "الشفافية والمساءلة" [level=3] [ref=e166]
+            - paragraph [ref=e167]: وثّق الغرض والمالك والضوابط والقرارات لتسهيل المراجعة والمحاسبة.
+            - generic [ref=e168]: لكل استخدام مالك ودليل.
+            - link "اكتشف هذا الركن" [ref=e169] [cursor=pointer]:
+              - /url: /pillars/transparency/
+              - text: اكتشف هذا الركن
+              - generic [aria-hidden] [ref=e170]: ←
+        - article [ref=e171]:
+          - generic [ref=e173]: "03"
+          - generic [ref=e177]:
+            - heading "الخصوصية وحماية البيانات" [level=3] [ref=e178]
+            - paragraph [ref=e179]: حدد البيانات والغرض والمستلمين والقناة المعتمدة قبل استخدام أي خدمة خارجية.
+            - generic [ref=e180]: تحقق قبل مشاركة البيانات.
+            - link "اكتشف هذا الركن" [ref=e181] [cursor=pointer]:
+              - /url: /pillars/privacy/
+              - text: اكتشف هذا الركن
+              - generic [aria-hidden] [ref=e182]: ←
+    - region [ref=e183]:
+      - generic [ref=e184]:
+        - paragraph [ref=e185]: 03 / من الطلب إلى الرد
+        - heading "حوكمة واضحة. من تحديد الاستخدام حتى المراجعة." [level=2] [ref=e186]: حوكمة واضحة.من تحديد الاستخدامحتى المراجعة.
+        - paragraph [ref=e187]: مراحل مقترحة للتصميم؛وليست دليلاً على تشغيل منتج.
+        - paragraph [ref=e188]: عند بدء حوكمة الذكاء الاصطناعي في منشأتك، سجّل الغرض ومالك الاستخدام ومتى يُعاد تقييمه. مثلًا، إذا توسّع مساعد داخلي من تلخيص المستندات إلى إرسال ردود للعملاء، أعِد مراجعة الصلاحيات والأثر.
+      - list [ref=e189]:
+        - listitem [ref=e190]:
+          - generic [aria-hidden] [ref=e191]: ١
+          - heading "حدد حالة الاستخدام ومالكها" [level=3] [ref=e192]
+          - generic [aria-hidden] [ref=e193]: ↓
+        - listitem [ref=e194]:
+          - generic [aria-hidden] [ref=e195]: ٢
+          - heading "صنّف البيانات والأطراف المتأثرة" [level=3] [ref=e196]
+          - generic [aria-hidden] [ref=e197]: ↓
+        - listitem [ref=e198]:
+          - generic [aria-hidden] [ref=e199]: ٣
+          - heading "قيّم المخاطر واختر الضوابط" [level=3] [ref=e200]
+          - generic [aria-hidden] [ref=e201]: ↓
+        - listitem [ref=e202]:
+          - generic [aria-hidden] [ref=e203]: ٤
+          - heading "راقب النتائج وراجع القرار" [level=3] [ref=e204]
+    - region [ref=e205]:
+      - paragraph [ref=e206]: 04 / التصور المستهدف
+      - heading "خمسة منتجات مستقلة. وKernel أساس مشترك." [level=2] [ref=e207]: خمسة منتجات مستقلة.وKernel أساس مشترك.
+      - paragraph [ref=e208]: الإتاحة التشغيلية للمنتجات غير متحققة. القائمة تصف نطاق الـBlueprint ولا تعني توفر خدمات حالياً.
+      - generic [ref=e209]:
+        - link [ref=e210] [cursor=pointer]:
+          - /url: /products/firewall/
+          - heading "AIGAS Firewall" [level=3] [ref=e211]
+          - paragraph [ref=e212]: تصور لفحص المدخلات والمخرجات وفق سياسة الجهة.
+        - link [ref=e213] [cursor=pointer]:
+          - /url: /products/risk-engine/
+          - heading "AIGAS Risk Engine" [level=3] [ref=e214]
+          - paragraph [ref=e215]: تصور لتقييم مخاطر حالات الاستخدام وربطها بالضوابط.
+        - link [ref=e216] [cursor=pointer]:
+          - /url: /products/human-gate/
+          - heading "AIGAS Human Gate" [level=3] [ref=e217]
+          - paragraph [ref=e218]: تصور لمسارات المراجعة البشرية والاعتماد.
+        - link [ref=e219] [cursor=pointer]:
+          - /url: /products/ledger/
+          - heading "AIGAS Ledger" [level=3] [ref=e220]
+          - paragraph [ref=e221]: تصور لحوكمة الأدلة التشغيلية والوصول إليها.
+        - link [ref=e222] [cursor=pointer]:
+          - /url: /products/secure-chat/
+          - heading "AIGAS Secure Chat" [level=3] [ref=e223]
+          - paragraph [ref=e224]: تصور لواجهة مؤسسية لمساعدات الذكاء الاصطناعي.
+      - link "تفاصيل المنتجات وحالتها" [ref=e225] [cursor=pointer]:
+        - /url: /products/
+        - text: تفاصيل المنتجات وحالتها
+        - generic [aria-hidden] [ref=e226]: ←
+    - region [ref=e227]:
+      - generic [ref=e229]:
+        - paragraph [ref=e230]: 05 / أسئلة حسب القطاع
+        - heading "ابدأ من مسؤولياتك وسياقك التنظيمي." [level=2] [ref=e231]: ابدأ من مسؤولياتكوسياقك التنظيمي.
+      - generic [ref=e232]:
+        - link [ref=e233] [cursor=pointer]:
+          - /url: /solutions/government/
+          - text: 01 / GOVERNMENT
+          - heading "الجهات الحكومية" [level=3] [ref=e234]:
+            - text: الجهات الحكومية
+            - generic [aria-hidden] [ref=e235]: ↖
+          - paragraph [ref=e236]: ابتكار يخدم الناس، ضمن حدود واضحة.
+          - generic [ref=e237]:
+            - text: اكتشف الحل
+            - generic [aria-hidden] [ref=e238]: ←
+        - link [ref=e239] [cursor=pointer]:
+          - /url: /solutions/finance/
+          - text: 02 / FINANCIAL SERVICES
+          - heading "البنوك والمالية" [level=3] [ref=e240]:
+            - text: البنوك والمالية
+            - generic [aria-hidden] [ref=e241]: ↖
+          - paragraph [ref=e242]: حماية البيانات في كل تفاعل وقرار.
+          - generic [ref=e243]:
+            - text: اكتشف الحل
+            - generic [aria-hidden] [ref=e244]: ←
+        - link [ref=e245] [cursor=pointer]:
+          - /url: /solutions/healthcare/
+          - text: 03 / HEALTHCARE
+          - heading "الصحة" [level=3] [ref=e246]:
+            - text: الصحة
+            - generic [aria-hidden] [ref=e247]: ↖
+          - paragraph [ref=e248]: خصوصية المريض أولاً. دائماً.
+          - generic [ref=e249]:
+            - text: اكتشف الحل
+            - generic [aria-hidden] [ref=e250]: ←
+        - link [ref=e251] [cursor=pointer]:
+          - /url: /solutions/enterprise/
+          - text: 04 / ENTERPRISE
+          - heading "الشركات" [level=3] [ref=e252]:
+            - text: الشركات
+            - generic [aria-hidden] [ref=e253]: ↖
+          - paragraph [ref=e254]: مساحة لفريقك يبتكر فيها بثقة.
+          - generic [ref=e255]:
+            - text: اكتشف الحل
+            - generic [aria-hidden] [ref=e256]: ←
+    - region [ref=e257]:
+      - paragraph [ref=e258]: 06 / المعرفة أولاً
+      - heading "ابدأ بفهم المخاطر قبل اختيار الأداة." [level=2] [ref=e259]: ابدأ بفهم المخاطرقبل اختيار الأداة.
+      - paragraph [ref=e260]: أدلة عربية عن السياسات وتقييم المخاطر وحماية بيانات المنشأة.
+      - link "تصفح مركز المعرفة" [ref=e261] [cursor=pointer]:
+        - /url: /docs/
+        - text: تصفح مركز المعرفة
+        - generic [aria-hidden] [ref=e262]: ↖
+      - navigation "أدلة عملية للمنشآت السعودية" [ref=e263]:
+        - paragraph [ref=e264]:
+          - 'link "حوكمة الذكاء الاصطناعي في السعودية: من أين تبدأ؟" [ref=e265] [cursor=pointer]':
+            - /url: /knowledge/ai-governance-saudi/
+        - paragraph [ref=e266]:
+          - link "إعداد سياسة استخدام الذكاء الاصطناعي للموظفين" [ref=e267] [cursor=pointer]:
+            - /url: /knowledge/ai-use-policy-employees/
+        - paragraph [ref=e268]:
+          - link "ورقة عمل تقييم مخاطر الذكاء الاصطناعي" [ref=e269] [cursor=pointer]:
+            - /url: /knowledge/ai-risk-assessment/
+        - paragraph [ref=e270]:
+          - link "حماية بيانات المنشأة عند استخدام ChatGPT" [ref=e271] [cursor=pointer]:
+            - /url: /knowledge/protect-company-data-chatgpt/
+  - contentinfo [ref=e272]:
+    - generic [ref=e273]:
+      - link "BRIGHTAI — الرئيسية" [ref=e274] [cursor=pointer]:
+        - /url: /
+        - img "BRIGHTAI" [ref=e275]
+      - paragraph [ref=e276]: ذكاء اصطناعي تثق به... وتحاسبه.
+    - generic [ref=e277]:
+      - generic [ref=e278]:
+        - heading "المنصة" [level=2] [ref=e279]
+        - list [ref=e280]:
+          - listitem [ref=e281]:
+            - link "Kernel والمنتجات" [ref=e282] [cursor=pointer]:
+              - /url: /products/
+              - generic [ref=e283]: Kernel
+              - text: والمنتجات
+          - listitem [ref=e284]:
+            - link "محاكاة توضيحية" [ref=e285] [cursor=pointer]:
+              - /url: /kernel/
+          - listitem [ref=e286]:
+            - link "طلب عرض سعر" [ref=e287] [cursor=pointer]:
+              - /url: /pricing/
+          - listitem [ref=e288]:
+            - link "حالة النظام" [ref=e289] [cursor=pointer]:
+              - /url: /status/
+          - listitem [ref=e290]:
+            - link "مركز المعرفة" [ref=e291] [cursor=pointer]:
+              - /url: /docs/
+      - generic [ref=e292]:
+        - heading "الحوكمة" [level=2] [ref=e293]
+        - list [ref=e294]:
+          - listitem [ref=e295]:
+            - link "السلامة" [ref=e296] [cursor=pointer]:
+              - /url: /pillars/safety/
+          - listitem [ref=e297]:
+            - link "الشفافية" [ref=e298] [cursor=pointer]:
+              - /url: /pillars/transparency/
+          - listitem [ref=e299]:
+            - link "الخصوصية" [ref=e300] [cursor=pointer]:
+              - /url: /pillars/privacy/
+          - listitem [ref=e301]:
+            - link "الامتثال" [ref=e302] [cursor=pointer]:
+              - /url: /compliance/
+      - generic [ref=e303]:
+        - heading "الشركة" [level=2] [ref=e304]
+        - list [ref=e305]:
+          - listitem [ref=e306]:
+            - link "الخدمات" [ref=e307] [cursor=pointer]:
+              - /url: /services/
+          - listitem [ref=e308]:
+            - link "من نحن" [ref=e309] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=e310]:
+            - link "مركز الثقة" [ref=e311] [cursor=pointer]:
+              - /url: /trust/
+          - listitem [ref=e312]:
+            - link "تواصل معنا" [ref=e313] [cursor=pointer]:
+              - /url: /contact/
+      - generic [ref=e314]:
+        - heading "قانوني" [level=2] [ref=e315]
+        - list [ref=e316]:
+          - listitem [ref=e317]:
+            - link "سياسة الخصوصية" [ref=e318] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=e319]:
+            - link "الشروط والأحكام" [ref=e320] [cursor=pointer]:
+              - /url: /terms/
+    - generic [ref=e321]: © 2026 BRIGHTAI

@@ -15,6 +15,7 @@ const signUpAvailability = getSignUpAvailability(authUrl, portalEnabled);
 const destination = authDestination(Astro.url.searchParams);
 const trial = destination.path.startsWith('/app/trial/');
 const trialWorkspace = destination.path.startsWith('/app/trial/workspace/');
+const legacyTrial = trial && !trialWorkspace;
 const track = trial ? 'trial' : Astro.url.searchParams.get('access') === 'production' ? 'production' : 'beta';
 const requestPath = accessPath(destination.product?.slug, track);
 const signingIn = Astro.url.searchParams.get('mode') === 'sign-in';
@@ -46,7 +47,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   <div class="auth-screen">
   {destination.product && <p class="product-context">المنتج المختار <bdi dir="ltr">{destination.product.name}</bdi></p>}
   <h1 id="account-title">{trial ? 'ادخل إلى تجربتك' : signingIn ? 'تسجيل الدخول' : 'إنشاء حساب'}</h1>
-  {trial && <p class="lead">{trialWorkspace ? 'سجّل الدخول ثم وافق على بدء مساحة التجربة ببيانات اصطناعية.' : 'سجّل الدخول، ثم فعّل تجربة القراءة لمدة 48 ساعة ببيانات اصطناعية.'}</p>}
+  {trial && <p class="lead">{legacyTrial ? 'سجّل الدخول ثم وافق على تفعيل مساحة الحوكمة التفاعلية لمدة 48 ساعة ببيانات اصطناعية.' : 'سجّل الدخول ثم وافق على بدء مساحة التجربة ببيانات اصطناعية.'}</p>}
   {signUpAvailability.available ? (
     <>
     <p class="auth-status" id="auth-status" data-auth-status data-initial-notice={googleNotice} role="status">{googleNotice || 'جارٍ التحقق من جلسة الدخول…'}</p>
@@ -117,7 +118,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
     <div class="context-copy">
       <p lang="en" dir="ltr">BRIGHTAI / AIGAS</p>
       <h2>{trial ? 'من المختبر العام إلى مساحة تجربتك' : 'بوابة مساحة العمل'}</h2>
-      <p>{trial ? 'استكشف أدوات الحوكمة الخمس في مساحة مخصصة لحسابك.' : 'ادخل بحسابك للوصول إلى مساحات العمل والمنتجات المتاحة لك.'}</p>
+      <p>{trial ? 'استخدم تجارب المنتجات الخمسة واحتفظ بنتائجك في مساحة مخصصة لحسابك.' : 'ادخل بحسابك للوصول إلى مساحات العمل والمنتجات المتاحة لك.'}</p>
     </div>
   </aside>
 </main>

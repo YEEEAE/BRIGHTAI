@@ -210,6 +210,21 @@ try {
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
   await browserPage.locator('[data-secure-chat-form] button').click();
   await browserPage.locator('[data-secure-chat-result]').filter({ hasText: 'ALLOW' }).waitFor();
+  await browserPage.reload();
+  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
+  assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
+  const products = ['risk-engine', 'firewall', 'human-gate', 'ledger', 'secure-chat'];
+  for (const slug of products) {
+    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+    assert.equal(new URL(browserPage.url()).hash, '#' + slug);
+    assert.equal(await browserPage.locator(`#${slug}`).isVisible(), true);
+  }
+  await browserPage.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await browserPage.locator('html').getAttribute('dir'), 'rtl');
+  assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  if (process.env.TRIAL_E2E_SCREENSHOT) {
+    await browserPage.screenshot({ path: process.env.TRIAL_E2E_SCREENSHOT, fullPage: true });
+  }
   const axe = await new AxeBuilder({ page: browserPage }).analyze();
   assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), []);
   const secondDevice = await browser.newContext();
@@ -280,6 +295,9 @@ try {
   assert.equal(before.body.state, 'pending_consent');
 
   const accept = () => call('/app/api/trial/workspace/consent', { method: 'POST', headers: auth, body: { version: 'trial-consent-v1' } });
+  const beforeConsent = await call('/app/api/trial/', { method: 'POST', headers: auth, body: { operation: 'start' } });
+  assert.equal(beforeConsent.status, 409);
+  assert.equal(beforeConsent.body.code, 'TRIAL_CONSENT_REQUIRED');
   const [consent, repeated] = await Promise.all([accept(), accept()]);
   assert.equal(consent.status, 200, JSON.stringify(consent.body));
   assert.equal(repeated.status, 200, JSON.stringify(repeated.body));
@@ -287,8 +305,8 @@ try {
   assert.ok(tenant);
   assert.equal(repeated.body.tenant_id, tenant);
   const legacy = await call('/app/api/trial/', { method: 'POST', headers: auth, body: { operation: 'start' } });
-  assert.equal(legacy.status, 409, JSON.stringify(legacy.body));
-  assert.equal(legacy.body.code, 'TRIAL_ALREADY_ALLOCATED');
+  assert.equal(legacy.status, 200, JSON.stringify(legacy.body));
+  assert.equal(legacy.body.tenantId, tenant);
 
   const kernel = await call('/app/api/kernel/', { headers: auth });
   assert.equal(kernel.status, 200, JSON.stringify(kernel.body));
@@ -302,6 +320,16 @@ try {
   assert.equal(summary.body.role, 'ADMIN');
   const assets = await call('/app/api/trial/workspace/assets', { headers: auth });
   assert.equal(assets.body.assets.length, 2);
+  const firewall = await call('/app/api/trial/workspace/firewall-checks', {
+    method: 'POST', headers: auth, body: { text: 'لخّص دليل التشغيل الاصطناعي.' },
+  });
+  assert.equal(firewall.status, 200);
+  assert.equal(firewall.body.check.action, 'ALLOW');
+  const risk = await call('/app/api/trial/workspace/assessments', {
+    method: 'POST', headers: auth, body: { asset_id: assets.body.assets[0].id, likelihood: 2, impact: 2 },
+  });
+  assert.equal(risk.status, 200);
+  assert.equal(risk.body.assessment.score, 4);
   const approvals = await call('/app/api/trial/workspace/approvals', { headers: auth });
   assert.equal(approvals.body.approvals.length, 1);
   const approval = approvals.body.approvals[0];
@@ -312,6 +340,7 @@ try {
   });
   assert.equal(decided.status, 200, JSON.stringify(decided.body));
   assert.equal(decided.body.approval.status, 'APPROVED');
+  assert.equal(decided.body.approval.scenario.mode, 'SYNTHETIC_LOCAL');
 
   const chat = await call('/app/api/trial/workspace/secure-chat', {
     method: 'POST', headers: auth, body: { text: 'كيف ألخص دليل تشغيل عام؟' },
@@ -320,6 +349,10 @@ try {
   assert.equal(chat.body.mode, 'SYNTHETIC_LOCAL');
   assert.equal(chat.body.decision, 'ALLOW');
   const timeline = await call('/app/api/trial/workspace/ledger', { headers: auth });
+  assert.deepEqual(
+    timeline.body.entries.filter(entry => entry.payload.correlation_id === approval.id).map(entry => entry.event_type),
+    ['firewall.checked', 'assessment.created', 'approval.requested', 'scenario.reviewed', 'scenario.chat_simulated'],
+  );
   const chatEvidence = timeline.body.entries.find(entry => entry.event_type === 'secure_chat.simulated');
   assert.deepEqual(chatEvidence?.payload, { decision: 'ALLOW', mode: 'SYNTHETIC_LOCAL' });
 

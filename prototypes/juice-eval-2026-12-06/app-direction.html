@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIGAS — مساحة عمل الحوكمة | BRIGHTAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Grounds */
+      --bg-page: #020102;
+      --bg-panel: #09080a;
+      --bg-console: #050405;
+      --bg-elevated: #111111;
+      --bg-track: #161616;
+      --bg-chip: #242424;
+
+      /* Borders */
+      --border-panel: #292929;
+      --border-subtle: #222222;
+      --border-active: #333333;
+      --border-rule: #202020;
+
+      /* Ink */
+      --ink-primary: #ffffff;
+      --ink-secondary: #cccccc;
+      --ink-muted: #aaaaaa;
+      --ink-dim: #888888;
+      --ink-tab: #777777;
+      --ink-mono: #666666;
+      --ink-request: #b6b5b8;
+
+      /* Brand & Primary Action (Electric Violet) */
+      --violet-top: #7826f7;
+      --violet-bottom: #6713d6;
+      --violet-border: #8934ff;
+      --violet-logo: #7552ff;
+      --violet-kernel: #7040ee;
+      --violet-slider: #7246e6;
+      --violet-bar: #7447ea;
+      --violet-text: #a78bea;
+      --violet-value: #a890df;
+      --violet-keyword: #a183df;
+
+      /* Saffron Amber (Attention & Trial Only) */
+      --amber-text: #e7b457;
+      --amber-escalated: #d99738;
+      --amber-top: #ffae00;
+      --amber-bottom: #ff9100;
+      --amber-ink: #33230d;
+
+      /* Status */
+      --status-approved: #24884f;
+      --status-approved-bright: #31c970;
+      --status-denied: #b33a47;
+      --status-denied-bright: #e5484d;
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-brand: 'Noto Kufi Arabic', sans-serif;
+
+      /* Radii */
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-btn: 10px;
+      --radius-chip: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* App Shell */
+    .workspace {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+      background: var(--bg-page);
+    }
+
+    /* Right-hand Sidebar (RTL first column) */
+    .sidebar {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 20;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border-rule);
+      margin-bottom: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--violet-logo);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-brand);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--ink-primary);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-panel);
+    }
+
+    .brand-product {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink-secondary);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      text-align: right;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+    }
+
+    .nav-btn.is-active {
+      background: rgba(116, 71, 234, 0.12);
+      color: var(--ink-primary);
+      border-color: rgba(116, 71, 234, 0.35);
+    }
+
+    .nav-btn.is-active .nav-icon {
+      color: var(--violet-text);
+    }
+
+    .nav-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-tab);
+      flex-shrink: 0;
+      transition: color 150ms ease;
+    }
+
+    .nav-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-mono);
+    }
+
+    .nav-dot-amber {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber-escalated);
+      box-shadow: 0 0 8px rgba(217, 151, 56, 0.6);
+      flex-shrink: 0;
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-rule);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .officer-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-active);
+      flex-shrink: 0;
+    }
+
+    .officer-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .officer-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .officer-role {
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    /* Main Content Area */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Trial Notice Bar */
+    .trial-strip {
+      background: linear-gradient(90deg, rgba(255, 174, 0, 0.10) 0%, rgba(255, 145, 0, 0.04) 100%);
+      border-bottom: 1px solid rgba(231, 180, 87, 0.25);
+      padding: 9px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .trial-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber-text);
+    }
+
+    .trial-strip-link {
+      color: var(--amber-text);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(231, 180, 87, 0.4);
+      padding-bottom: 1px;
+      transition: opacity 150ms ease;
+    }
+
+    .trial-strip-link:hover {
+      opacity: 0.85;
+    }
+
+    /* Workspace Header */
+    .topbar {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-page);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+    }
+
+    .kernel-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--violet-kernel);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .page-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--ink-primary);
+    }
+
+    .page-subtitle {
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Provider Mode Segmented Control */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-option {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .mode-option.is-active {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-active);
+    }
+
+    .mode-option.is-active[data-mode="live"] {
+      color: var(--status-approved-bright);
+    }
+
+    .mode-option.is-active[data-mode="lab"] {
+      color: var(--amber-text);
+    }
+
+    /* Primary Violet Button */
+    .btn-primary {
+      background: linear-gradient(180deg, var(--violet-top) 0%, var(--violet-bottom) 100%);
+      border: 1px solid var(--violet-border);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: var(--radius-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: filter 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-active);
+      color: var(--ink-primary);
+    }
+
+    .btn-danger {
+      background: rgba(179, 58, 71, 0.14);
+      border: 1px solid rgba(179, 58, 71, 0.55);
+      color: #f39ca5;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-danger:hover {
+      background: rgba(179, 58, 71, 0.24);
+    }
+
+    /* Workspace Body */
+    .workspace-body {
+      padding: 24px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1360px;
+      width: 100%;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .view-section.is-active {
+      display: flex;
+    }
+
+    /* Live Policy State Strip */
+    .state-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .state-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-panel);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 200ms ease;
+    }
+
+    .state-card:hover {
+      border-color: var(--border-active);
+    }
+
+    .state-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .state-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .state-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .state-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Control Points Slider (Signature Visual) */
+    .policy-slider-track {
+      position: relative;
+      height: 5px;
+      background: var(--bg-track);
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .policy-slider-fill {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 65%;
+      background: var(--violet-slider);
+      border-radius: 999px;
+      transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .policy-slider-knob {
+      position: absolute;
+      top: 50%;
+      right: 65%;
+      transform: translate(50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--border-active);
+      transition: right 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Status Pills (Explicit, Never Softened) */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-approved {
+      background: rgba(36, 136, 79, 0.14);
+      border-color: rgba(49, 201, 112, 0.30);
+      color: var(--status-approved-bright);
+    }
+
+    .status-denied {
+      background: rgba(179, 58, 71, 0.16);
+      border-color: rgba(229, 72, 77, 0.35);
+      color: #f28b94;
+    }
+
+    .status-escalated {
+      background: rgba(217, 151, 56, 0.14);
+      border-color: rgba(231, 180, 87, 0.35);
+      color: var(--amber-text);
+    }
+
+    .status-disabled {
+      background: var(--bg-elevated);
+      border-color: var(--border-active);
+      color: var(--ink-muted);
+    }
+
+    .receipt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      color: #a6a6a6;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Main Kernel Grid */
+    .kernel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Console Panel */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+    }
+
+    .panel-console {
+      background: var(--bg-console);
+      box-shadow: 0 24px 60px rgba(112, 64, 238, 0.08);
+    }
+
+    .panel-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .filter-tab {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      color: var(--ink-tab);
+      border: 1px solid transparent;
+      transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink-secondary);
+    }
+
+    .filter-tab.is-active {
+      background: rgba(116, 71, 234, 0.14);
+      border-color: rgba(116, 71, 234, 0.35);
+      color: var(--violet-text);
+    }
+
+    /* Runs List */
+    .runs-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .run-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto 58px auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-rule);
+      text-align: right;
+      width: 100%;
+      transition: background-color 150ms ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .run-row:last-child {
+      border-bottom: none;
+    }
+
+    .run-row:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .run-row.is-selected {
+      background: rgba(116, 71, 234, 0.09);
+      box-shadow: inset -2px 0 0 var(--violet-bar);
+    }
+
+    .run-id {
+      font-size: 11px;
+      color: var(--violet-value);
+      font-weight: 500;
+    }
+
+    .run-summary {
+      font-size: 13px;
+      color: var(--ink-request);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .run-latency {
+      font-size: 11px;
+      color: var(--ink-mono);
+      text-align: left;
+    }
+
+    /* Inspector Panel */
+    .inspector-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inspector-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-request {
+      background: var(--bg-console);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inspector-request-title {
+      font-size: 13px;
+      color: var(--ink-primary);
+      line-height: 1.6;
+    }
+
+    .inspector-policy {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-cell {
+      background: var(--bg-console);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-key {
+      font-size: 11px;
+      color: var(--ink-tab);
+    }
+
+    .meta-val {
+      font-size: 12px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .receipt-box {
+      background: var(--bg-console);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .receipt-hash {
+      font-size: 11px;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .inspector-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .inspector-actions > button {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Ledger Table */
+    .ledger-table-wrap {
+      overflow-x: auto;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    .ledger-table th {
+      padding: 12px 18px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-tab);
+      border-bottom: 1px solid var(--border-rule);
+      white-space: nowrap;
+    }
+
+    .ledger-table td {
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--border-rule);
+      white-space: nowrap;
+    }
+
+    .ledger-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ledger-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Secondary Module Placeholder (Honest State) */
+    .module-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-panel);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .module-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .module-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .module-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Entrance Animation */
+    .is-entering .run-row {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .run-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 320ms ease-out, transform 320ms ease-out, background-color 150ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .policy-slider-fill,
+      .policy-slider-knob,
+      .run-row {
+        transition: none !important;
+      }
+      .is-entering .run-row {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .kernel-grid {
+        grid-template-columns: 1fr;
+      }
+      .state-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 260px;
+        transform: translateX(100%);
+        transition: transform 220ms ease;
+      }
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+      }
+      .workspace-body {
+        padding: 18px;
+      }
+      .trial-strip {
+        padding: 9px 18px;
+      }
+      .run-row {
+        grid-template-columns: 84px minmax(0, 1fr) auto;
+      }
+      .run-latency,
+      .run-receipt-col {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="workspace">
+    <!-- Right-hand Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div>
+        <div class="brand-row">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="5 18 12 5 19 18"></polyline>
+                <line x1="8.5" y1="13" x2="15.5" y2="13"></line>
+              </svg>
+            </div>
+            <span class="brand-wordmark">BRIGHTAI</span>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-product">AIGAS</span>
+          </div>
+        </div>
+
+        <nav>
+          <ul class="nav-list">
+            <li>
+              <button class="nav-btn is-active" data-view="kernel" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M7 12h10"></path></svg>
+                  <span>Kernel</span>
+                </span>
+                <span class="nav-sub">Gateway</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="firewall" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path></svg>
+                  <span>Firewall</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="risk" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"></path><line x1="12" y1="10" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.5"></circle></svg>
+                  <span>Risk Engine</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="human-gate" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"></path></svg>
+                  <span>Human Gate</span>
+                </span>
+                <span class="nav-dot-amber" id="humanGateDot" title="بانتظار موافقة بشرية"></span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="ledger" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
+                  <span>Ledger</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="chat" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 3V5z"></path></svg>
+                  <span>Secure Chat</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="trials" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                  <span>Trials</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="settings" type="button">
+                <span class="nav-btn-main">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+                  <span>Settings</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <img
+          class="officer-avatar"
+          src="https://images.tryjuice.ai/assets/gen_39_aDvRGVElyRspjbzjI8AGC/0.jpg"
+          alt="صورة شخصية لمشرف النظام ومسؤول الامتثال"
+          width="32"
+          height="32"
+          data-img="2"
+        >
+        <div class="officer-meta">
+          <span class="officer-name">مشرف النظام</span>
+          <span class="officer-role">مسؤول الامتثال</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <!-- 48-Hour Trial Banner -->
+      <div class="trial-strip" role="status">
+        <div class="trial-strip-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+          <span>الفترة التجريبية النشطة: متبقي <strong class="mono">36h</strong> من أصل <span class="mono">48h</span></span>
+        </div>
+        <button class="trial-strip-link" data-jump="trials" type="button">تفاصيل التجربة</button>
+      </div>
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="فتح القائمة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          </button>
+          <div class="kernel-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#050405">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+            </svg>
+          </div>
+          <div class="page-title-group">
+            <h1 class="page-title" id="viewTitle">Kernel</h1>
+            <span class="page-subtitle" id="viewSubtitle">البوابة الموحدة للحوكمة</span>
+          </div>
+        </div>
+
+        <div class="topbar-left">
+          <div class="mode-switch" role="group" aria-label="وضع المزوّد">
+            <button class="mode-option is-active" data-mode="live" type="button">مباشر معتمد</button>
+            <button class="mode-option" data-mode="lab" type="button">مختبر اصطناعي</button>
+          </div>
+          <button class="btn-primary" id="simulateRunBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span>اختبار طلب</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="workspace-body">
+        <!-- KERNEL VIEW -->
+        <section class="view-section is-active" id="view-kernel">
+          <!-- Live Policy State Strip -->
+          <div class="state-strip">
+            <div class="state-card">
+              <div class="state-header">
+                <span class="state-label">حالة السياسة النشطة</span>
+                <span class="status-pill status-approved">سجل موقّع</span>
+              </div>
+              <div class="state-value-row">
+                <span class="state-value">نقاط التحكم النشطة</span>
+                <span class="mono" style="font-size: 12px; color: var(--violet-value);">65%</span>
+              </div>
+              <div class="policy-slider-track" aria-hidden="true">
+                <div class="policy-slider-fill" id="sliderFill" style="width: 0%;"></div>
+                <div class="policy-slider-knob" id="sliderKnob" style="right: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="state-card">
+              <div class="state-header">
+                <span class="state-label">وضع المزوّد</span>
+                <span class="status-pill status-approved" id="providerModeBadge">مباشر معتمد</span>
+              </div>
+              <div class="state-value-row">
+                <span class="state-value" id="providerModeValue">بوابة الإنتاج المعتمدة</span>
+                <span class="mono" style="font-size: 11px; color: var(--ink-mono);" id="providerModeCode">LIVE_APPROVED</span>
+              </div>
+            </div>
+
+            <div class="state-card">
+              <div class="state-header">
+                <span class="state-label">الحظر التلقائي للتصدير الخارجي</span>
+                <span class="status-pill status-disabled">غير مُفعّل</span>
+              </div>
+              <div class="state-value-row">
+                <span class="state-value">Firewall — وضع المراقبة</span>
+                <button class="trial-strip-link" data-jump="firewall" type="button" style="font-size: 11px;">إعداد</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kernel Console & Receipt Inspector -->
+          <div class="kernel-grid">
+            <!-- Recent Runs -->
+            <div class="panel panel-console">
+              <div class="panel-head">
+                <h2 class="panel-title">التشغيلات الأخيرة</h2>
+                <div class="filter-tabs" role="tablist" aria-label="تصفية القرارات">
+                  <button class="filter-tab is-active" data-filter="all" type="button">الكل</button>
+                  <button class="filter-tab" data-filter="approved" type="button">تمت الموافقة</button>
+                  <button class="filter-tab" data-filter="escalated" type="button">بانتظار موافقة بشرية</button>
+                  <button class="filter-tab" data-filter="denied" type="button">مرفوض</button>
+                </div>
+              </div>
+              <div class="runs-list is-entering" id="runsList" role="list">
+                <!-- Populated by JS with initial static fallback rendered immediately -->
+              </div>
+            </div>
+
+            <!-- Selected Run Evidence & Receipt Inspector -->
+            <aside class="panel" aria-label="تفاصيل القرار والإيصال الموقّع">
+              <div class="panel-head">
+                <h2 class="panel-title">إيصال الحوكمة</h2>
+                <span class="receipt-chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                  <span>سجل موقّع</span>
+                </span>
+              </div>
+              <div class="inspector-body" id="inspectorBody">
+                <!-- Populated by JS -->
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- LEDGER VIEW -->
+        <section class="view-section" id="view-ledger">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">سجل الأدلة الموقّعة (Ledger)</h2>
+              <span class="receipt-chip">تثبيت تشفيري لكل قرار</span>
+            </div>
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>معرّف التشغيل</th>
+                    <th>القرار</th>
+                    <th>التوقيع</th>
+                    <th>حالة التثبيت</th>
+                    <th>الإيصال</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECONDARY MODULES VIEW -->
+        <section class="view-section" id="view-module">
+          <div class="module-panel">
+            <div class="module-info">
+              <h2 class="module-title" id="moduleTitle">Firewall</h2>
+              <p class="module-desc" id="moduleDesc">الحالة الحالية لهذه الوحدة في مساحة العمل.</p>
+            </div>
+            <span class="status-pill status-disabled" id="moduleStatus">غير مُفعّل</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const runs = [
+        {
+          id: 'RUN_8F4K2',
+          title: 'تحضير تقرير مالي مبني على بيانات مالية داخلية حساسة.',
+          policy: 'يتطلب هذا النوع من العمليات موافقة بشرية قبل التنفيذ.',
+          decision: 'escalated',
+          decisionLabel: 'بانتظار موافقة بشرية',
+          latency: '120ms',
+          mode: 'مباشر معتمد',
+          hash: 'sha256:9f4a8e2c1b7d40a3...c81e7b',
+          anchorStatus: 'قيد التثبيت',
+          anchorClass: 'status-escalated'
+        },
+        {
+          id: 'RUN_7G3J1',
+          title: 'تلخيص مسودة سياسة داخلية لقسم المشتريات.',
+          policy: 'مطابقة السياسة المعتمدة ضمن نطاق البيانات المصرح به.',
+          decision: 'approved',
+          decisionLabel: 'تمت الموافقة',
+          latency: '80ms',
+          mode: 'مباشر معتمد',
+          hash: 'sha256:4c19d7a0e82f5b11...a304f2',
+          anchorStatus: 'مُثبّت',
+          anchorClass: 'status-approved'
+        },
+        {
+          id: 'RUN_9H5L3',
+          title: 'تصدير بيانات تعريفية خارج النطاق المصرح به.',
+          policy: 'تم الاعتراض: مخالفة سياسة عزل البيانات الحساسة.',
+          decision: 'denied',
+          decisionLabel: 'مرفوض',
+          latency: '80ms',
+          mode: 'مباشر معتمد',
+          hash: 'sha256:7e02b5f9d31c8a64...e912d0',
+          anchorStatus: 'مُثبّت',
+          anchorClass: 'status-approved'
+        },
+        {
+          id: 'RUN_6D2P8',
+          title: 'مراجعة بنود دليل الامتثال الداخلي.',
+          policy: 'تم التحقق من الصلاحية والموافقة التلقائية.',
+          decision: 'approved',
+          decisionLabel: 'تمت الموافقة',
+          latency: '120ms',
+          mode: 'مختبر اصطناعي',
+          hash: 'sha256:2b84f1c6a90e3d75...5f08a9',
+          anchorStatus: 'مُثبّت',
+          anchorClass: 'status-approved'
+        }
+      ];
+
+      let selectedRunId = 'RUN_8F4K2';
+      let activeFilter = 'all';
+      let providerMode = 'live';
+
+      const runsListEl = document.getElementById('runsList');
+      const inspectorBodyEl = document.getElementById('inspectorBody');
+      const ledgerBodyEl = document.getElementById('ledgerBody');
+      const humanGateDot = document.getElementById('humanGateDot');
+
+      function getStatusClass(decision) {
+        if (decision === 'approved') return 'status-approved';
+        if (decision === 'denied') return 'status-denied';
+        return 'status-escalated';
+      }
+
+      function renderRuns() {
+        const filtered = activeFilter === 'all'
+          ? runs
+          : runs.filter(r => r.decision === activeFilter);
+
+        runsListEl.innerHTML = filtered.map(run => `
+          <button class="run-row ${run.id === selectedRunId ? 'is-selected' : ''}" data-run-id="${run.id}" type="button" role="listitem">
+            <span class="run-id mono">${run.id}</span>
+            <span class="run-summary">${run.title}</span>
+            <span class="status-pill ${getStatusClass(run.decision)}">${run.decisionLabel}</span>
+            <span class="run-latency mono">${run.latency}</span>
+            <span class="receipt-chip run-receipt-col">سجل موقّع</span>
+          </button>
+        `).join('');
+
+        const rows = runsListEl.querySelectorAll('.run-row');
+        rows.forEach((row, idx) => {
+          row.addEventListener('click', () => {
+            selectedRunId = row.dataset.runId;
+            renderRuns();
+            renderInspector();
+          });
+          setTimeout(() => row.classList.add('is-visible'), 60 + idx * 75);
+        });
+
+        const hasPending = runs.some(r => r.decision === 'escalated');
+        if (humanGateDot) {
+          humanGateDot.style.display = hasPending ? 'block' : 'none';
+        }
+      }
+
+      function renderInspector() {
+        const run = runs.find(r => r.id === selectedRunId) || runs[0];
+        if (!run) return;
+
+        const actionButtons = run.decision === 'escalated'
+          ? `
+            <div class="inspector-actions">
+              <button class="btn-primary" id="approveRunBtn" type="button">اعتماد التنفيذ</button>
+              <button class="btn-danger" id="denyRunBtn" type="button">رفض الطلب</button>
+            </div>
+          `
+          : '';
+
+        inspectorBodyEl.innerHTML = `
+          <div class="inspector-top">
+            <span class="mono" style="font-size: 13px; color: var(--violet-value); font-weight: 600;">${run.id}</span>
+            <span class="status-pill ${getStatusClass(run.decision)}">${run.decisionLabel}</span>
+          </div>
+
+          <div class="inspector-request">
+            <div class="inspector-request-title">${run.title}</div>
+            <div class="inspector-policy">${run.policy}</div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <span class="meta-key">زمن الاستجابة</span>
+              <span class="meta-val mono">${run.latency}</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-key">وضع المزوّد</span>
+              <span class="meta-val">${run.mode}</span>
+            </div>
+          </div>
+
+          <div class="receipt-box">
+            <div class="receipt-head">
+              <span class="meta-key">بصمة الإيصال الموقّع</span>
+              <span class="status-pill ${run.anchorClass}" style="font-size: 10px; padding: 2px 7px;">${run.anchorStatus}</span>
+            </div>
+            <div class="receipt-hash mono">${run.hash}</div>
+          </div>
+
+          ${actionButtons}
+        `;
+
+        const approveBtn = document.getElementById('approveRunBtn');
+        const denyBtn = document.getElementById('denyRunBtn');
+
+        if (approveBtn) {
+          approveBtn.addEventListener('click', () => {
+            run.decision = 'approved';
+            run.decisionLabel = 'تمت الموافقة';
+            run.anchorStatus = 'مُثبّت';
+            run.anchorClass = 'status-approved';
+            run.policy = 'تم الاعتماد بواسطة مسؤول الامتثال وتوقيع السجل.';
+            renderRuns();
+            renderInspector();
+            renderLedger();
+          });
+        }
+
+        if (denyBtn) {
+          denyBtn.addEventListener('click', () => {
+            run.decision = 'denied';
+            run.decisionLabel = 'مرفوض';
+            run.anchorStatus = 'مُثبّت';
+            run.anchorClass = 'status-approved';
+            run.policy = 'تم الرفض بواسطة مسؤول الامتثال وتوثيق القرار.';
+            renderRuns();
+            renderInspector();
+            renderLedger();
+          });
+        }
+      }
+
+      function renderLedger() {
+        ledgerBodyEl.innerHTML = runs.map(run => `
+          <tr>
+            <td class="mono" style="color: var(--violet-value);">${run.id}</td>
+            <td><span class="status-pill ${getStatusClass(run.decision)}">${run.decisionLabel}</span></td>
+            <td class="mono" style="color: var(--ink-muted); font-size: 11px;">${run.hash}</td>
+            <td><span class="status-pill ${run.anchorClass}">${run.anchorStatus}</span></td>
+            <td><span class="receipt-chip">سجل موقّع</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // Navigation switching
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const viewTitle = document.getElementById('viewTitle');
+      const viewSubtitle = document.getElementById('viewSubtitle');
+      const moduleTitle = document.getElementById('moduleTitle');
+      const moduleDesc = document.getElementById('moduleDesc');
+      const moduleStatus = document.getElementById('moduleStatus');
+      const sidebar = document.getElementById('sidebar');
+
+      const moduleMeta = {
+        kernel: { title: 'Kernel', sub: 'البوابة الموحدة للحوكمة' },
+        ledger: { title: 'Ledger', sub: 'سجل الأدلة الموقّعة وحالة التثبيت' },
+        firewall: { title: 'Firewall', sub: 'حماية السياسات ومنع التجاوز', status: 'غير مُفعّل', statusClass: 'status-disabled', desc: 'قواعد الحظر التلقائي للتصدير الخارجي غير مُفعّلة حالياً.' },
+        risk: { title: 'Risk Engine', sub: 'تقييم المخاطر قبل التنفيذ', status: 'سجل موقّع', statusClass: 'status-approved', desc: 'يعمل محرك المخاطر ضمن بوابة Kernel لتقييم كل طلب قبل التنفيذ.' },
+        'human-gate': { title: 'Human Gate', sub: 'بوابة الموافقة البشرية', status: 'بانتظار موافقة بشرية', statusClass: 'status-escalated', desc: 'الطلبات المصعّدة متاحة للمراجعة والاعتماد الفوري من شاشة Kernel.' },
+        chat: { title: 'Secure Chat', sub: 'المحادثة المشفرة', status: 'غير مُفعّل', statusClass: 'status-disabled', desc: 'قناة المحادثة الآمنة غير مُفعّلة في هذا النطاق حالياً.' },
+        trials: { title: 'Trials', sub: 'الفترة التجريبية (48 ساعة)', status: 'متبقي 36h من 48h', statusClass: 'status-escalated', desc: 'مساحة العمل تعمل ضمن الفترة التجريبية الكاملة لمدة 48 ساعة.' },
+        settings: { title: 'Settings', sub: 'إعدادات مساحة العمل', status: 'سجل موقّع', statusClass: 'status-approved', desc: 'إدارة وضع المزوّد وصلاحيات مسؤولي الامتثال.' }
+      };
+
+      function switchView(viewKey) {
+        navButtons.forEach(b => b.classList.toggle('is-active', b.dataset.view === viewKey));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('is-active'));
+
+        const meta = moduleMeta[viewKey] || moduleMeta.kernel;
+        viewTitle.textContent = meta.title;
+        viewSubtitle.textContent = meta.sub;
+
+        if (viewKey === 'kernel') {
+          document.getElementById('view-kernel').classList.add('is-active');
+        } else if (viewKey === 'ledger') {
+          document.getElementById('view-ledger').classList.add('is-active');
+        } else {
+          document.getElementById('view-module').classList.add('is-active');
+          moduleTitle.textContent = meta.title;
+          moduleDesc.textContent = meta.desc;
+          moduleStatus.textContent = meta.status;
+          moduleStatus.className = 'status-pill ' + meta.statusClass;
+        }
+
+        sidebar.classList.remove('is-open');
+      }
+
+      navButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => switchView(el.dataset.jump));
+      });
+
+      // Filter tabs
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          activeFilter = tab.dataset.filter;
+          renderRuns();
+        });
+      });
+
+      // Provider Mode Switch
+      const modeButtons = document.querySelectorAll('.mode-option');
+      const providerModeBadge = document.getElementById('providerModeBadge');
+      const providerModeValue = document.getElementById('providerModeValue');
+      const providerModeCode = document.getElementById('providerModeCode');
+
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          providerMode = btn.dataset.mode;
+          modeButtons.forEach(b => b.classList.toggle('is-active', b === btn));
+          if (providerMode === 'live') {
+            providerModeBadge.textContent = 'مباشر معتمد';
+            providerModeBadge.className = 'status-pill status-approved';
+            providerModeValue.textContent = 'بوابة الإنتاج المعتمدة';
+            providerModeCode.textContent = 'LIVE_APPROVED';
+          } else {
+            providerModeBadge.textContent = 'مختبر اصطناعي';
+            providerModeBadge.className = 'status-pill status-escalated';
+            providerModeValue.textContent = 'بيئة اختبار معزولة';
+            providerModeCode.textContent = 'SYNTHETIC_LAB';
+          }
+        });
+      });
+
+      // Simulate new governed request
+      document.getElementById('simulateRunBtn').addEventListener('click', () => {
+        const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const newRun = {
+          id: 'RUN_' + suffix,
+          title: 'تحليل مستند امتثال داخلي والتحقق من الصلاحيات.',
+          policy: 'تم التحقق من السياسة وإصدار إيصال موقّع.',
+          decision: 'approved',
+          decisionLabel: 'تمت الموافقة',
+          latency: '95ms',
+          mode: providerMode === 'live' ? 'مباشر معتمد' : 'مختبر اصطناعي',
+          hash: 'sha256:6a1e9c4b2f08d37a...' + suffix.toLowerCase(),
+          anchorStatus: 'مُثبّت',
+          anchorClass: 'status-approved'
+        };
+        runs.unshift(newRun);
+        selectedRunId = newRun.id;
+        switchView('kernel');
+        renderRuns();
+        renderInspector();
+        renderLedger();
+      });
+
+      // Mobile sidebar toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        sidebar.classList.toggle('is-open');
+      });
+
+      // Initial render & signature slider glide
+      renderRuns();
+      renderInspector();
+      renderLedger();
+
+      requestAnimationFrame(() => {
+        const fill = document.getElementById('sliderFill');
+        const knob = document.getElementById('sliderKnob');
+        if (fill && knob) {
+          fill.style.width = '65%';
+          knob.style.right = '65%';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

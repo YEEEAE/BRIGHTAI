@@ -4,7 +4,7 @@
 .env.*.local
 .env.production
 .env.staging
-.env.test
+.env.test 
 
 # === ملفات بيئة المنصة ===
 brightai-platform/.env

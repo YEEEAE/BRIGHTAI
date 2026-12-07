@@ -1,0 +1,188 @@
+{
+  "status": "PARTIAL",
+  "apiPrefix": "/app/api/trial/workspace/",
+  "capabilities": [
+    {
+      "id": "firewall",
+      "paths": [
+        "/demo/firewall/",
+        "/products/firewall/#lab",
+        "/app/trial/workspace/?product=firewall"
+      ],
+      "components": [
+        "src/components/FirewallWorkspace.astro",
+        "src/components/ProductExperience.astro",
+        "src/pages/app/trial/workspace.astro"
+      ],
+      "trialApi": [
+        "GET firewall-checks",
+        "POST firewall-checks"
+      ],
+      "authentication": "verified session for workspace; public simulations retain their entry rules",
+      "data": "synthetic; workspace evidence in PostgreSQL",
+      "authorization": "owner membership, lifecycle, trial role and server write limits",
+      "execution": "browser simulation or tenant-scoped server operation; Secure Chat model is simulated",
+      "labAccess": "shared workspace switcher plus preserved dedicated demo"
+    },
+    {
+      "id": "human-gate",
+      "paths": [
+        "/demo/human-gate/",
+        "/products/human-gate/#lab",
+        "/app/trial/workspace/?product=human-gate"
+      ],
+      "components": [
+        "src/components/HumanGateDemo.astro",
+        "src/components/ProductExperience.astro",
+        "src/pages/app/trial/workspace.astro"
+      ],
+      "trialApi": [
+        "GET approvals",
+        "POST approvals",
+        "POST approvals/{approvalId}/decision"
+      ],
+      "authentication": "verified session for workspace; public simulations retain their entry rules",
+      "data": "synthetic; workspace evidence in PostgreSQL",
+      "authorization": "owner membership, lifecycle, trial role and server write limits",
+      "execution": "browser simulation or tenant-scoped server operation; Secure Chat model is simulated",
+      "labAccess": "shared workspace switcher plus preserved dedicated demo"
+    },
+    {
+      "id": "risk-engine",
+      "paths": [
+        "/demo/risk-engine/",
+        "/products/risk-engine/#lab",
+        "/app/trial/workspace/?product=risk-engine"
+      ],
+      "components": [
+        "src/components/RiskWorkspace.astro",
+        "src/components/ProductExperience.astro",
+        "src/pages/app/trial/workspace.astro"
+      ],
+      "trialApi": [
+        "GET assets",
+        "POST assets",
+        "GET assessments",
+        "POST assessments"
+      ],
+      "authentication": "verified session for workspace; public simulations retain their entry rules",
+      "data": "synthetic; workspace evidence in PostgreSQL",
+      "authorization": "owner membership, lifecycle, trial role and server write limits",
+      "execution": "browser simulation or tenant-scoped server operation; Secure Chat model is simulated",
+      "labAccess": "shared workspace switcher plus preserved dedicated demo"
+    },
+    {
+      "id": "ledger",
+      "paths": [
+        "/demo/ledger/",
+        "/products/ledger/#lab",
+        "/app/trial/workspace/?product=ledger"
+      ],
+      "components": [
+        "src/components/LedgerDemo.astro",
+        "src/components/ProductExperience.astro",
+        "src/pages/app/trial/workspace.astro"
+      ],
+      "trialApi": [
+        "GET ledger",
+        "GET ledger/verify",
+        "GET report"
+      ],
+      "authentication": "verified session for workspace; public simulations retain their entry rules",
+      "data": "synthetic; workspace evidence in PostgreSQL",
+      "authorization": "owner membership, lifecycle, trial role and server write limits",
+      "execution": "browser simulation or tenant-scoped server operation; Secure Chat model is simulated",
+      "labAccess": "shared workspace switcher plus preserved dedicated demo"
+    },
+    {
+      "id": "secure-chat",
+      "paths": [
+        "/demo/secure-chat/",
+        "/products/secure-chat/#lab",
+        "/app/trial/workspace/?product=secure-chat"
+      ],
+      "components": [
+        "src/components/SecureChatDemo.astro",
+        "src/components/ProductExperience.astro",
+        "src/pages/app/trial/workspace.astro"
+      ],
+      "trialApi": [
+        "POST secure-chat"
+      ],
+      "authentication": "verified session for workspace; public simulations retain their entry rules",
+      "data": "synthetic; workspace evidence in PostgreSQL",
+      "authorization": "owner membership, lifecycle, trial role and server write limits",
+      "execution": "browser simulation or tenant-scoped server operation; Secure Chat model is simulated",
+      "labAccess": "shared workspace switcher plus preserved dedicated demo"
+    },
+    {
+      "id": "governance",
+      "paths": [
+        "/demo/governance/"
+      ],
+      "components": [
+        "src/demo/governance.mjs",
+        "src/scripts/governance-demo.ts",
+        "src/scripts/governance-live.ts"
+      ],
+      "authentication": "public simulation; live agent reads require authenticated authorized workspace",
+      "data": "local fixtures or separately authorized agent run",
+      "authorization": "public simulation; enterprise runtime separately authorized",
+      "execution": "browser simulation and separate server read",
+      "trialApi": [
+        "POST consent",
+        "GET summary",
+        "GET ledger"
+      ],
+      "labAccess": "existing public lab links to authenticated workspace; synthetic review scenario has a correlated server path"
+    },
+    {
+      "id": "kernel",
+      "paths": [
+        "/demo/kernel/",
+        "/app/kernel/"
+      ],
+      "components": [
+        "src/components/KernelLab.astro"
+      ],
+      "authentication": "public simulation; enterprise Kernel requires workspace access",
+      "data": "synthetic examples or enterprise context",
+      "authorization": "trial runtime uses scoped membership; no Kernel administrative grants",
+      "execution": "browser simulation and shared authorization on server",
+      "trialApi": [
+        "GET summary"
+      ],
+      "labAccess": "shared context through trial APIs; dedicated authenticated Kernel scenario view pending"
+    },
+    {
+      "id": "developer-workbench",
+      "paths": [
+        "/demo/developer-workbench/"
+      ],
+      "components": [
+        "src/server/api/contract-catalog.mjs"
+      ],
+      "authentication": "public catalog",
+      "data": "contract registry and static synthetic examples",
+      "authorization": "no endpoint execution from public page",
+      "execution": "catalog rendered on server; examples simulated in browser",
+      "trialApi": [],
+      "labAccess": "preserved URL; authenticated execution coverage pending"
+    },
+    {
+      "id": "workshop-previews",
+      "paths": [
+        "/demo/workshop-preview/{view}/"
+      ],
+      "components": [
+        "src/pages/demo/workshop-preview/[view].astro"
+      ],
+      "authentication": "NOT_TESTED",
+      "data": "NOT_TESTED",
+      "authorization": "NOT_TESTED",
+      "execution": "NOT_TESTED",
+      "trialApi": [],
+      "labAccess": "existing preview preserved and pending capability-by-capability verification"
+    }
+  ]
+}

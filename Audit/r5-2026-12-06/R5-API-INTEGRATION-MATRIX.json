@@ -1,0 +1,39 @@
+{
+  "prefix": "/app/api/trial/workspace/",
+  "products": {
+    "firewall": [
+      "GET firewall-checks",
+      "POST firewall-checks"
+    ],
+    "human-gate": [
+      "GET approvals",
+      "POST approvals",
+      "POST approvals/{approvalId}/decision"
+    ],
+    "risk-engine": [
+      "GET assets",
+      "POST assets",
+      "GET assessments",
+      "POST assessments"
+    ],
+    "ledger": [
+      "GET ledger",
+      "GET ledger/verify",
+      "GET report"
+    ],
+    "secure-chat": [
+      "POST secure-chat"
+    ]
+  },
+  "shared": [
+    "GET summary",
+    "GET lifecycle",
+    "POST consent",
+    "POST sessions/revoke-all"
+  ],
+  "legacy": {
+    "path": "/app/api/trial/",
+    "start": "Returns existing tenant or 409 TRIAL_CONSENT_REQUIRED",
+    "GET and open": "Legacy read compatibility"
+  }
+}

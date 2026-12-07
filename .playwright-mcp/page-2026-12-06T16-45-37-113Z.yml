@@ -1,0 +1,327 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - strong [ref=f2e3]: "AIGAS:"
+    - text: حوكمة وأمن الذكاء الاصطناعي بمستوى المؤسسات للشركات السعودية.
+  - banner [ref=f2e4]:
+    - navigation "التنقل الرئيسي" [ref=f2e6]:
+      - link "BRIGHTAI" [ref=f2e7] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=f2e12]:
+        - link "المنتجات" [ref=f2e13] [cursor=pointer]:
+          - /url: "#products"
+        - link "الأسعار" [ref=f2e14] [cursor=pointer]:
+          - /url: "#pricing"
+        - link "الموارد" [ref=f2e15] [cursor=pointer]:
+          - /url: "#resources"
+        - link "احجز عرضاً توضيحياً" [ref=f2e16] [cursor=pointer]:
+          - /url: "#demo"
+  - main [ref=f2e17]:
+    - generic [ref=f2e18]:
+      - 'img "illustration: fine hairline circuit diagram in pale grey-lilac on pure black"'
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20]:
+          - heading "حوكمة الذكاء الاصطناعي، الأمن، والسلامة" [level=1] [ref=f2e21]:
+            - generic [ref=f2e22]: حوكمة الذكاء الاصطناعي،
+            - generic [ref=f2e24]: الأمن،
+            - generic [ref=f2e26]: والسلامة
+          - paragraph [ref=f2e28]: "موظفوك يستخدمون الذكاء الاصطناعي اليوم. السؤال هو: هل تعرف ما الذي يرسلونه؟"
+        - generic [ref=f2e29]:
+          - generic [ref=f2e30]: AIGAS Firewall
+          - generic [ref=f2e34]: AIGAS Risk Engine
+          - generic [ref=f2e39]: AIGAS Human Gate
+          - generic [ref=f2e44]: AIGAS Ledger
+          - generic [ref=f2e49]: AIGAS Secure Chat
+    - generic [ref=f2e54]:
+      - 'img "illustration: broad diagonal ribbon of warm olive-yellow light fading through forest green and violet into black"'
+      - generic [ref=f2e56]:
+        - paragraph [ref=f2e57]: قوتك العاملة تستخدم الذكاء الاصطناعي بالفعل. السؤال هو هل تعرف ما الذي يرسلونه، وأين يذهب، ومن يمكنه رؤيته. منظومة AIGAS تمنحك الرؤية والتحكم لاستخدام الذكاء الاصطناعي بأمان.
+        - link "استكشف منظومة AIGAS" [ref=f2e59] [cursor=pointer]:
+          - /url: "#products"
+    - generic [ref=f2e61]:
+      - generic [ref=f2e62]: المنتجات
+      - heading "خمسة منتجات مستقلة. نواة Kernel واحدة مشتركة. دون تقيّد بمورّد." [level=2] [ref=f2e63]
+      - generic [ref=f2e65]:
+        - article [ref=f2e66]:
+          - heading "AIGAS Firewall" [level=3] [ref=f2e69]
+          - paragraph [ref=f2e70]: يفحص المدخلات والمخرجات وفق سياسة مؤسستك.
+        - article [ref=f2e71]:
+          - heading "AIGAS Risk Engine" [level=3] [ref=f2e75]
+          - paragraph [ref=f2e76]: تقييم المخاطر لحالات استخدام الذكاء الاصطناعي قبل الإطلاق وأثناءه وبعده.
+        - article [ref=f2e77]:
+          - heading "AIGAS Human Gate" [level=3] [ref=f2e81]
+          - paragraph [ref=f2e82]: مسارات المراجعة البشرية والاعتماد لقرارات الذكاء الاصطناعي الحساسة.
+        - article [ref=f2e83]:
+          - heading "AIGAS Ledger" [level=3] [ref=f2e87]
+          - paragraph [ref=f2e88]: أدلة تشغيلية محوكمة لنشاط الذكاء الاصطناعي عبر مؤسستك.
+        - article [ref=f2e89]:
+          - heading "AIGAS Secure Chat" [level=3] [ref=f2e93]
+          - paragraph [ref=f2e94]: واجهة مؤسسية لمساعدي الذكاء الاصطناعي مع تطبيق مدمج للسياسات.
+    - generic [ref=f2e95]:
+      - 'img "illustration: charcoal sphere with luminous olive-gold rim and electric violet shadow on black"'
+      - generic [ref=f2e96]:
+        - generic [ref=f2e97]: مصمم للذكاء الاصطناعي في المؤسسات السعودية
+        - heading "مصمم لـالذكاء الاصطناعي المؤسسي السعودي" [level=2] [ref=f2e98]
+        - generic [ref=f2e99]:
+          - generic [ref=f2e100]:
+            - article [ref=f2e101]:
+              - heading "السلامة والموثوقية" [level=3] [ref=f2e105]
+              - paragraph [ref=f2e106]: ضمان عمل أنظمة الذكاء الاصطناعي بأمان وموثوقية وضمن الحدود التقنية المقبولة.
+            - article [ref=f2e107]:
+              - heading "الشفافية والمساءلة" [level=3] [ref=f2e111]
+              - paragraph [ref=f2e112]: جعل قرارات الذكاء الاصطناعي قابلة للتفسير والتدقيق ومحكومة بمساءلة مؤسسية واضحة.
+          - article [ref=f2e113]:
+            - heading "الخصوصية وحماية البيانات" [level=3] [ref=f2e117]
+            - paragraph [ref=f2e118]: حماية البيانات الشخصية والمعلومات الحساسة بما يتوافق مع التوقعات التنظيمية في المملكة.
+          - generic [ref=f2e119]:
+            - heading "حوكمة الذكاء الاصطناعي للمؤسسات السعودية" [level=3] [ref=f2e120]: حوكمة الذكاء الاصطناعيللمؤسسات السعودية
+            - paragraph [ref=f2e121]: تبني BRIGHTAI أنظمة مخصصة لحوكمة وأمن الذكاء الاصطناعي للمؤسسات العاملة في المملكة العربية السعودية. كل نظام مصمم حول سياساتك، ومستوى تقبلك للمخاطر، وسياقك التنظيمي.
+            - link "استكشف المنتجات" [ref=f2e123] [cursor=pointer]:
+              - /url: "#products"
+    - generic [ref=f2e124]:
+      - 'img "illustration: wide olive-yellow and forest green light field with violet fringe on black"'
+      - generic [ref=f2e125]:
+        - generic [ref=f2e126]: سير العمل
+        - heading "كيف تعمل حوكمة الذكاء الاصطناعي فعلياً" [level=2] [ref=f2e127]
+        - generic [ref=f2e128]:
+          - generic [ref=f2e130]:
+            - generic [ref=f2e131]:
+              - generic [ref=f2e132]: "1"
+              - generic [ref=f2e133]: التعريف
+            - heading "حدّد حالة الاستخدام ومالكها" [level=3] [ref=f2e134]
+            - paragraph [ref=f2e135]: حدّد حالة استخدام الذكاء الاصطناعي، والبيانات التي تتعامل معها، والشخص المسؤول عنها.
+          - generic [ref=f2e137]:
+            - generic [ref=f2e138]:
+              - generic [ref=f2e139]: "2"
+              - generic [ref=f2e140]: التصنيف
+            - heading "صنّف البيانات والأطراف المعنية" [level=3] [ref=f2e141]
+            - paragraph [ref=f2e142]: ارسم خريطة المدخلات والمخرجات والأطراف الثالثة التي سيتفاعل معها النظام.
+          - generic [ref=f2e144]:
+            - generic [ref=f2e145]:
+              - generic [ref=f2e146]: "3"
+              - generic [ref=f2e147]: التقييم
+            - heading "قيّم المخاطر واختر الضوابط" [level=3] [ref=f2e148]
+            - paragraph [ref=f2e149]: احسب درجة المخاطر، واختر مكونات AIGAS التي تعالجها، واضبط قواعد السياسات.
+          - generic [ref=f2e151]:
+            - generic [ref=f2e152]:
+              - generic [ref=f2e153]: "4"
+              - generic [ref=f2e154]: التشغيل
+            - heading "راقب النتائج وراجع القرار" [level=3] [ref=f2e155]
+            - paragraph [ref=f2e156]: شغّل النظام مع الفحص المباشر، وسجّل كل قرار، وراجع الأدلة بانتظام.
+    - generic [ref=f2e158]:
+      - generic [ref=f2e159]: القطاعات
+      - heading "مصمم للقطاعات التي لا تحتمل إخفاقات الذكاء الاصطناعي" [level=2] [ref=f2e160]: مصمم للقطاعات التي لا تحتملإخفاقات الذكاء الاصطناعي
+      - generic [ref=f2e161]:
+        - article [ref=f2e162]:
+          - heading "القطاع الحكومي" [level=3] [ref=f2e165]
+          - paragraph [ref=f2e166]: حوكمة الذكاء الاصطناعي المتوافقة مع الاستراتيجية الوطنية ومساءلة القطاع العام.
+        - article [ref=f2e167]:
+          - heading "المصارف والمالية" [level=3] [ref=f2e171]
+          - paragraph [ref=f2e172]: التحكم وقابلية التدقيق للخدمات المالية الخاضعة للتنظيم.
+        - article [ref=f2e173]:
+          - heading "الرعاية الصحية" [level=3] [ref=f2e176]
+          - paragraph [ref=f2e177]: حماية بيانات المرضى وسلامة الذكاء الاصطناعي السريري.
+        - article [ref=f2e178]:
+          - heading "المؤسسات الكبرى" [level=3] [ref=f2e181]
+          - paragraph [ref=f2e182]: حوكمة وأمن الذكاء الاصطناعي بمستوى المؤسسات.
+    - generic [ref=f2e184]:
+      - generic [ref=f2e185]: نطاق العمل
+      - heading "نعمل في جميع أنحاء المملكة العربية السعودية" [level=2] [ref=f2e186]
+      - generic [ref=f2e187]:
+        - generic [ref=f2e188]:
+          - 'img "cutout: flat dark charcoal map of Saudi Arabia seen from above with crisp borders"'
+        - generic [ref=f2e189]:
+          - paragraph [ref=f2e190]: يقع المقر الرئيسي لشركة BRIGHTAI في الرياض وتخدم المؤسسات في جميع أنحاء المملكة. أنظمتنا مبنية للسياق التنظيمي والتشغيلي في المملكة العربية السعودية، من الاستراتيجية الوطنية للذكاء الاصطناعي إلى نظام حماية البيانات الشخصية.
+          - heading "المقر الرئيسي بالرياض" [level=3] [ref=f2e191]
+          - paragraph [ref=f2e192]: التصميم، والهندسة، والتسليم.
+          - generic [ref=f2e193]:
+            - generic [ref=f2e194]:
+              - generic [ref=f2e195]: المنطقة الشرقية
+              - paragraph [ref=f2e200]: تطبيقات القطاع الصناعي وقطاع الطاقة.
+            - generic [ref=f2e201]:
+              - generic [ref=f2e202]: جدة
+              - paragraph [ref=f2e207]: عملاء الرعاية الصحية والمؤسسات الكبرى.
+            - generic [ref=f2e208]:
+              - generic [ref=f2e209]: الدمام
+              - paragraph [ref=f2e214]: الجهات الحكومية والخدمات المالية.
+            - generic [ref=f2e215]:
+              - generic [ref=f2e216]: أبها
+              - paragraph [ref=f2e221]: القطاع العام والتعليم.
+    - generic [ref=f2e222]:
+      - 'img "illustration: tall olive-yellow and forest green light field with violet fringe on black"'
+      - generic [ref=f2e223]:
+        - generic [ref=f2e224]: الأسعار
+        - heading "منصة واحدة. أربع باقات. دون مفاجآت." [level=2] [ref=f2e225]
+        - paragraph [ref=f2e226]: كل باقة تتضمن نواة AIGAS Kernel الكاملة. الباقات الأعلى تضيف عمقاً، لا منتجات مختلفة.
+        - generic [ref=f2e227]:
+          - generic [ref=f2e228]:
+            - generic [ref=f2e229]:
+              - generic [ref=f2e230]: منظومة AIGAS المتكاملة
+              - generic [ref=f2e231]: تبدأ من 500 ريال سعودي / شهرياً
+            - generic [ref=f2e232]:
+              - link "احجز عرضاً توضيحياً" [ref=f2e233] [cursor=pointer]:
+                - /url: "#demo"
+              - link "اطلب عرض سعر" [ref=f2e234] [cursor=pointer]:
+                - /url: "#proposal"
+          - generic [ref=f2e236]:
+            - generic [ref=f2e237]:
+              - generic [ref=f2e238]:
+                - heading "Starter" [level=3] [ref=f2e239]
+                - generic [ref=f2e240]: البداية
+              - paragraph [ref=f2e241]: للفرق التي تقيّم أول نظام حوكمة للذكاء الاصطناعي لديها.
+              - list [ref=f2e242]:
+                - listitem [ref=f2e243]: النواة الأساسية Kernel مع محرك السياسات
+                - listitem [ref=f2e244]: تقييم المخاطر الأساسي
+                - listitem [ref=f2e245]: سجل تدقيق ومراجعة قياسي
+              - link "اطلب عرض سعر" [ref=f2e246] [cursor=pointer]:
+                - /url: "#proposal"
+            - generic [ref=f2e247]:
+              - generic [ref=f2e248]:
+                - heading "Growth" [level=3] [ref=f2e249]
+                - generic [ref=f2e250]: الأكثر طلباً
+              - paragraph [ref=f2e251]: للمؤسسات التي توسّع استخدام الذكاء الاصطناعي عبر الإدارات.
+              - list [ref=f2e252]:
+                - listitem [ref=f2e253]: كل ما في باقة Starter
+                - listitem [ref=f2e254]: قواعد فحص متقدمة في Firewall
+                - listitem [ref=f2e255]: مسارات اعتماد Human Gate
+                - listitem [ref=f2e256]: التحكم في الوصول المبني على الأدوار
+              - link "اطلب عرض سعر" [ref=f2e257] [cursor=pointer]:
+                - /url: "#proposal"
+            - generic [ref=f2e258]:
+              - heading "Scale" [level=3] [ref=f2e260]
+              - paragraph [ref=f2e261]: للمؤسسات الكبيرة ذات المحافظ المعقدة للذكاء الاصطناعي.
+              - list [ref=f2e262]:
+                - listitem [ref=f2e263]: كل ما في باقة Growth
+                - listitem [ref=f2e264]: حزم سياسات مخصصة
+                - listitem [ref=f2e265]: نسخة Kernel مخصصة
+                - listitem [ref=f2e266]: حفظ وتصدير متقدم في Ledger
+              - link "اطلب عرض سعر" [ref=f2e267] [cursor=pointer]:
+                - /url: "#proposal"
+            - generic [ref=f2e268]:
+              - heading "Enterprise" [level=3] [ref=f2e270]
+              - paragraph [ref=f2e271]: للقطاعات المنظمة والجهات الحكومية.
+              - list [ref=f2e272]:
+                - listitem [ref=f2e273]: كل ما في باقة Scale
+                - listitem [ref=f2e274]: فريق تنفيذ مخصص
+                - listitem [ref=f2e275]: اتفاقية مستوى خدمة ودعم مخصصة
+                - listitem [ref=f2e276]: خيار النشر المحلي (On-Premise)
+              - link "اطلب عرض سعر" [ref=f2e277] [cursor=pointer]:
+                - /url: "#proposal"
+    - generic [ref=f2e279]:
+      - generic [ref=f2e280]: مركز المعرفة
+      - heading "أدلة، قوائم تحقق، وأطر عمل" [level=2] [ref=f2e281]
+      - paragraph [ref=f2e282]: موارد عملية حول حوكمة وأمن وسلامة الذكاء الاصطناعي للمؤسسات في المملكة العربية السعودية وخارجها.
+      - generic [ref=f2e283]:
+        - 'link "حوكمة الذكاء الاصطناعي في السعودية: دليل عملي لقادة المؤسسات دليل" [ref=f2e284] [cursor=pointer]':
+          - /url: "#"
+          - generic [ref=f2e285]:
+            - generic [ref=f2e286]: "حوكمة الذكاء الاصطناعي في السعودية: دليل عملي لقادة المؤسسات"
+            - generic [ref=f2e287]: دليل
+        - link "بناء سياسة استخدام الذكاء الاصطناعي للموظفين يلتزم بها الجميع دليل" [ref=f2e290] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f2e291]:
+            - generic [ref=f2e292]: بناء سياسة استخدام الذكاء الاصطناعي للموظفين يلتزم بها الجميع
+            - generic [ref=f2e293]: دليل
+        - 'link "أوراق عمل تقييم مخاطر الذكاء الاصطناعي: إطار عمل خطوة بخطوة إطار عمل" [ref=f2e296] [cursor=pointer]':
+          - /url: "#"
+          - generic [ref=f2e297]:
+            - generic [ref=f2e298]: "أوراق عمل تقييم مخاطر الذكاء الاصطناعي: إطار عمل خطوة بخطوة"
+            - generic [ref=f2e299]: إطار عمل
+        - link "حماية بيانات شركتك عند استخدام الموظفين لأدوات الذكاء الاصطناعي قائمة تحقق" [ref=f2e302] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f2e303]:
+            - generic [ref=f2e304]: حماية بيانات شركتك عند استخدام الموظفين لأدوات الذكاء الاصطناعي
+            - generic [ref=f2e305]: قائمة تحقق
+      - link "تصفح جميع الموارد" [ref=f2e309] [cursor=pointer]:
+        - /url: "#resources"
+    - generic [ref=f2e310]:
+      - 'img "illustration: soft pale lavender to violet radial glow fading to black"'
+      - generic [ref=f2e311]:
+        - heading "مستعد لـحوكمة ذكائك الاصطناعي؟" [level=2] [ref=f2e312]
+        - generic [ref=f2e313]:
+          - link "احجز عرضاً توضيحياً" [ref=f2e314] [cursor=pointer]:
+            - /url: "#demo"
+          - link "استكشف المنتجات" [ref=f2e315] [cursor=pointer]:
+            - /url: "#products"
+  - contentinfo [ref=f2e316]:
+    - generic [ref=f2e317]:
+      - generic [ref=f2e318]:
+        - link "BRIGHTAI" [ref=f2e319] [cursor=pointer]:
+          - /url: "#"
+        - link "جرّب المختبر التفاعلي" [ref=f2e324] [cursor=pointer]:
+          - /url: "#lab"
+      - generic [ref=f2e325]:
+        - generic [ref=f2e326]:
+          - heading "المنتجات" [level=4] [ref=f2e327]
+          - list [ref=f2e328]:
+            - listitem [ref=f2e329]:
+              - link "AIGAS Firewall" [ref=f2e330] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=f2e331]:
+              - link "AIGAS Risk Engine" [ref=f2e332] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=f2e333]:
+              - link "AIGAS Human Gate" [ref=f2e334] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=f2e335]:
+              - link "AIGAS Ledger" [ref=f2e336] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=f2e337]:
+              - link "AIGAS Secure Chat" [ref=f2e338] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=f2e339]:
+              - link "AIGAS Kernel" [ref=f2e340] [cursor=pointer]:
+                - /url: "#products"
+        - generic [ref=f2e341]:
+          - heading "الحلول" [level=4] [ref=f2e342]
+          - list [ref=f2e343]:
+            - listitem [ref=f2e344]:
+              - link "القطاع الحكومي" [ref=f2e345] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f2e346]:
+              - link "المصارف والمالية" [ref=f2e347] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f2e348]:
+              - link "الرعاية الصحية" [ref=f2e349] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f2e350]:
+              - link "المؤسسات الكبرى" [ref=f2e351] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=f2e352]:
+          - heading "الموارد" [level=4] [ref=f2e353]
+          - list [ref=f2e354]:
+            - listitem [ref=f2e355]:
+              - link "الأسعار" [ref=f2e356] [cursor=pointer]:
+                - /url: "#pricing"
+            - listitem [ref=f2e357]:
+              - link "المدونة" [ref=f2e358] [cursor=pointer]:
+                - /url: "#resources"
+            - listitem [ref=f2e359]:
+              - link "من نحن" [ref=f2e360] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f2e361]:
+              - link "الوظائف" [ref=f2e362] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=f2e363]:
+              - link "سياسة الخصوصية" [ref=f2e364] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=f2e365]:
+          - heading "تواصل معنا" [level=4] [ref=f2e366]
+          - link "[email protected]" [ref=f2e367] [cursor=pointer]:
+            - /url: /cdn-cgi/l/email-protection#80e8e5ececefc0e2f2e9e7e8f4e1e9aef3e1
+          - paragraph [ref=f2e368]: الرياض، المملكة العربية السعودية
+        - generic [ref=f2e369]:
+          - heading "تابعنا" [level=4] [ref=f2e370]
+          - generic [ref=f2e371]:
+            - link "Facebook" [ref=f2e372] [cursor=pointer]:
+              - /url: "#"
+            - link "LinkedIn" [ref=f2e375] [cursor=pointer]:
+              - /url: "#"
+            - link "X" [ref=f2e380] [cursor=pointer]:
+              - /url: "#"
+            - link "YouTube" [ref=f2e384] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=f2e388]:
+        - generic [ref=f2e389]: © 2026 BRIGHTAI. جميع الحقوق محفوظة.
+        - generic [ref=f2e390]:
+          - generic [ref=f2e391]: SA
+          - generic [ref=f2e392]: صُنع في المملكة العربية السعودية. نحكم الذكاء الاصطناعي عالمياً.

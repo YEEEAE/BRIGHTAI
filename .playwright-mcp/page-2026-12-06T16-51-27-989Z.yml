@@ -1,0 +1,133 @@
+- generic [ref=f5e2]:
+  - complementary "التنقل الرئيسي" [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - generic [ref=f5e6]:
+        - generic [ref=f5e10]: BRIGHTAI
+        - generic [ref=f5e12]: AIGAS
+      - navigation [ref=f5e13]:
+        - list [ref=f5e14]:
+          - listitem [ref=f5e15]:
+            - button "Kernel Gateway" [ref=f5e16] [cursor=pointer]:
+              - generic [ref=f5e17]: Kernel
+              - generic [ref=f5e22]: Gateway
+          - listitem [ref=f5e23]:
+            - button "Firewall" [ref=f5e24] [cursor=pointer]
+          - listitem [ref=f5e29]:
+            - button "Risk Engine" [ref=f5e30] [cursor=pointer]
+          - listitem [ref=f5e36]:
+            - button "Human Gate بانتظار موافقة بشرية" [ref=f5e37] [cursor=pointer]:
+              - generic [ref=f5e38]: Human Gate
+              - generic "بانتظار موافقة بشرية" [ref=f5e43]
+          - listitem [ref=f5e44]:
+            - button "Ledger" [ref=f5e45] [cursor=pointer]
+          - listitem [ref=f5e50]:
+            - button "Secure Chat" [ref=f5e51] [cursor=pointer]
+          - listitem [ref=f5e56]:
+            - button "Trials" [ref=f5e57] [cursor=pointer]
+          - listitem [ref=f5e63]:
+            - button "Settings" [ref=f5e64] [cursor=pointer]
+    - generic [ref=f5e70]:
+      - img "صورة شخصية لمشرف النظام ومسؤول الامتثال" [ref=f5e71]
+      - generic [ref=f5e72]:
+        - generic [ref=f5e73]: مشرف النظام
+        - generic [ref=f5e74]: مسؤول الامتثال
+  - generic [ref=f5e75]:
+    - status [ref=f5e76]:
+      - generic [ref=f5e81]:
+        - text: "الفترة التجريبية النشطة: متبقي"
+        - strong [ref=f5e82]: 36h
+        - text: من أصل 48h
+      - button "تفاصيل التجربة" [ref=f5e83] [cursor=pointer]
+    - banner [ref=f5e84]:
+      - generic [ref=f5e89]:
+        - heading "Kernel" [level=1] [ref=f5e90]
+        - generic [ref=f5e91]: البوابة الموحدة للحوكمة
+      - generic [ref=f5e92]:
+        - group "وضع المزوّد" [ref=f5e93]:
+          - button "مباشر معتمد" [ref=f5e94] [cursor=pointer]
+          - button "مختبر اصطناعي" [ref=f5e95] [cursor=pointer]
+        - button "اختبار طلب" [ref=f5e96] [cursor=pointer]
+    - main [ref=f5e100]:
+      - generic [ref=f5e101]:
+        - generic [ref=f5e102]:
+          - generic [ref=f5e103]:
+            - generic [ref=f5e104]:
+              - generic [ref=f5e105]: حالة السياسة النشطة
+              - generic [ref=f5e106]: سجل موقّع
+            - generic [ref=f5e107]:
+              - generic [ref=f5e108]: نقاط التحكم النشطة
+              - generic [ref=f5e109]: 65%
+          - generic [ref=f5e113]:
+            - generic [ref=f5e114]:
+              - generic [ref=f5e115]: وضع المزوّد
+              - generic [ref=f5e116]: مباشر معتمد
+            - generic [ref=f5e117]:
+              - generic [ref=f5e118]: بوابة الإنتاج المعتمدة
+              - generic [ref=f5e119]: LIVE_APPROVED
+          - generic [ref=f5e120]:
+            - generic [ref=f5e121]:
+              - generic [ref=f5e122]: الحظر التلقائي للتصدير الخارجي
+              - generic [ref=f5e123]: غير مُفعّل
+            - generic [ref=f5e124]:
+              - generic [ref=f5e125]: Firewall — وضع المراقبة
+              - button "إعداد" [ref=f5e126] [cursor=pointer]
+        - generic [ref=f5e127]:
+          - generic [ref=f5e128]:
+            - generic [ref=f5e129]:
+              - heading "التشغيلات الأخيرة" [level=2] [ref=f5e130]
+              - tablist "تصفية القرارات" [ref=f5e131]:
+                - button "الكل" [ref=f5e132] [cursor=pointer]
+                - button "تمت الموافقة" [ref=f5e133] [cursor=pointer]
+                - button "بانتظار موافقة بشرية" [ref=f5e134] [cursor=pointer]
+                - button "مرفوض" [ref=f5e135] [cursor=pointer]
+            - list [ref=f5e136]:
+              - listitem [ref=f5e137] [cursor=pointer]:
+                - generic [ref=f5e138]: RUN_8F4K2
+                - generic [ref=f5e139]: تحضير تقرير مالي مبني على بيانات مالية داخلية حساسة.
+                - generic [ref=f5e140]: بانتظار موافقة بشرية
+                - generic [ref=f5e141]: 120ms
+                - generic [ref=f5e142]: سجل موقّع
+              - listitem [ref=f5e143] [cursor=pointer]:
+                - generic [ref=f5e144]: RUN_7G3J1
+                - generic [ref=f5e145]: تلخيص مسودة سياسة داخلية لقسم المشتريات.
+                - generic [ref=f5e146]: تمت الموافقة
+                - generic [ref=f5e147]: 80ms
+                - generic [ref=f5e148]: سجل موقّع
+              - listitem [ref=f5e149] [cursor=pointer]:
+                - generic [ref=f5e150]: RUN_9H5L3
+                - generic [ref=f5e151]: تصدير بيانات تعريفية خارج النطاق المصرح به.
+                - generic [ref=f5e152]: مرفوض
+                - generic [ref=f5e153]: 80ms
+                - generic [ref=f5e154]: سجل موقّع
+              - listitem [ref=f5e155] [cursor=pointer]:
+                - generic [ref=f5e156]: RUN_6D2P8
+                - generic [ref=f5e157]: مراجعة بنود دليل الامتثال الداخلي.
+                - generic [ref=f5e158]: تمت الموافقة
+                - generic [ref=f5e159]: 120ms
+                - generic [ref=f5e160]: سجل موقّع
+          - complementary "تفاصيل القرار والإيصال الموقّع" [ref=f5e161]:
+            - generic [ref=f5e162]:
+              - heading "إيصال الحوكمة" [level=2] [ref=f5e163]
+              - generic [ref=f5e164]: سجل موقّع
+            - generic [ref=f5e169]:
+              - generic [ref=f5e170]:
+                - generic [ref=f5e171]: RUN_8F4K2
+                - generic [ref=f5e172]: بانتظار موافقة بشرية
+              - generic [ref=f5e173]:
+                - generic [ref=f5e174]: تحضير تقرير مالي مبني على بيانات مالية داخلية حساسة.
+                - generic [ref=f5e175]: يتطلب هذا النوع من العمليات موافقة بشرية قبل التنفيذ.
+              - generic [ref=f5e176]:
+                - generic [ref=f5e177]:
+                  - generic [ref=f5e178]: زمن الاستجابة
+                  - generic [ref=f5e179]: 120ms
+                - generic [ref=f5e180]:
+                  - generic [ref=f5e181]: وضع المزوّد
+                  - generic [ref=f5e182]: مباشر معتمد
+              - generic [ref=f5e183]:
+                - generic [ref=f5e184]:
+                  - generic [ref=f5e185]: بصمة الإيصال الموقّع
+                  - generic [ref=f5e186]: قيد التثبيت
+                - generic [ref=f5e187]: sha256:9f4a8e2c1b7d40a3...c81e7b
+              - generic [ref=f5e188]:
+                - button "اعتماد التنفيذ" [ref=f5e189] [cursor=pointer]
+                - button "رفض الطلب" [ref=f5e190] [cursor=pointer]

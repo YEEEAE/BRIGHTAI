@@ -1,0 +1,277 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - generic [ref=f3e4]:
+        - link "BRIGHTAI" [ref=f3e5] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f3e10]:
+            - generic [ref=f3e11]: BRIGHTAI
+            - generic [ref=f3e12]: AI SAFETY · GOVERNANCE
+        - navigation "التنقل الرئيسي" [ref=f3e13]:
+          - link "المسار" [ref=f3e14] [cursor=pointer]:
+            - /url: "#path"
+          - link "القطاعات" [ref=f3e15] [cursor=pointer]:
+            - /url: "#sectors"
+          - link "المعرفة" [ref=f3e16] [cursor=pointer]:
+            - /url: "#knowledge"
+          - link "الأسعار" [ref=f3e17] [cursor=pointer]:
+            - /url: "#pricing"
+          - link "المنصة" [ref=f3e18] [cursor=pointer]:
+            - /url: "#lab"
+      - generic [ref=f3e19]:
+        - link "عرض" [ref=f3e20] [cursor=pointer]:
+          - /url: "#lab"
+        - link "تواصل" [ref=f3e21] [cursor=pointer]:
+          - /url: "#contact"
+        - link "اطلب العرض" [ref=f3e22] [cursor=pointer]:
+          - /url: "#pricing"
+  - main [ref=f3e23]:
+    - generic [ref=f3e24]:
+      - generic [ref=f3e25]:
+        - 'heading "الموظف يستخدم AI اليوم. السؤال: ماذا يرسل؟" [level=1] [ref=f3e26]':
+          - generic [ref=f3e27]: الموظف يستخدم AI اليوم.
+          - generic [ref=f3e29]: "السؤال: ماذا يرسل؟"
+        - paragraph [ref=f3e31]: من اكتشاف الاستخدام غير المصرح به إلى البوابة الآمنة والموافقات — في منصة واحدة.
+        - generic [ref=f3e32]:
+          - link "اطلب العرض" [ref=f3e33] [cursor=pointer]:
+            - /url: "#pricing"
+          - link "جرّب المختبر" [ref=f3e34] [cursor=pointer]:
+            - /url: "#lab"
+      - img "شبكة منظورية تعرض طلبات ذكاء اصطناعي، منها طلب بيانات حساسة غير مصرح به وطلب مطابق للسياسة يُرسل إلى بوابة الذكاء الاصطناعي" [ref=f3e35]:
+        - generic:
+          - generic [ref=f3e41]:
+            - generic [ref=f3e42]: طلب بيانات حساسة
+            - generic [ref=f3e47]: غير مصرح
+          - generic [ref=f3e48]:
+            - generic [ref=f3e49]: مطابقة للسياسة
+            - generic [ref=f3e57]:
+              - generic [ref=f3e58]: إرسال إلى AI Gateway
+              - generic [aria-hidden] [ref=f3e59]: ←
+    - generic [ref=f3e61]:
+      - generic [ref=f3e62]: AI SAFETY · GOVERNANCE
+      - paragraph [ref=f3e63]: الذكاء الاصطناعي موجود بالفعل في مؤسستك. السؤال ليس هل سيستخدمه الموظفون — السؤال هو هل تستطيع رؤيته، وضبطه، والثقة بما يحدث خلفه.
+    - generic [ref=f3e65]:
+      - generic [ref=f3e66]:
+        - generic [ref=f3e67]: المسار
+        - heading "كل طلب يعرف طريقه الآمن" [level=2] [ref=f3e68]
+        - paragraph [ref=f3e69]: خمسة منتجات مستقلة تعمل على نواة مشتركة واحدة (AIGAS Kernel) لضمان أن كل تفاعل مع الذكاء الاصطناعي مرئي وقابل للتحكم.
+      - generic [ref=f3e70]:
+        - article [ref=f3e71]:
+          - heading "AIGAS Firewall" [level=3] [ref=f3e75]
+          - paragraph [ref=f3e76]: افحص كل إدخال وإخراج ذكاء اصطناعي ضد سياسات مؤسستك. امنع التسريب، وحدد المخاطر، وسجّل كل شيء.
+        - article [ref=f3e77]:
+          - heading "AIGAS Risk Engine" [level=3] [ref=f3e81]
+          - paragraph [ref=f3e82]: تقييم منهجي لمخاطر حالات استخدام الذكاء الاصطناعي — قبل التنفيذ وخلال التشغيل اليومي وفق سياسات واضحة.
+        - article [ref=f3e83]:
+          - heading "AIGAS Human Gate" [level=3] [ref=f3e88]
+          - paragraph [ref=f3e89]: مسار مراجعة وموافقات بشرية واضح لكل استخدام حساس. اعرف من طلب ماذا، ولماذا، وما القرار — مع سجل كامل قابل للتحقق.
+        - article [ref=f3e90]:
+          - heading "AIGAS Ledger" [level=3] [ref=f3e96]
+          - paragraph [ref=f3e97]: أدلة تشغيلية محكومة وسجل تدقيق شامل لكل تفاعل وقرار — جاهز للمراجعة الداخلية والخارجية في أي وقت.
+        - article [ref=f3e98]:
+          - heading "AIGAS Secure Chat" [level=3] [ref=f3e105]
+          - paragraph [ref=f3e106]: واجهة مؤسسية آمنة لمساعدي الذكاء الاصطناعي — تصل إلى النماذج المصرح بها فقط، عبر طبقة تحقق وسياسة واضحة.
+      - generic [ref=f3e107]:
+        - heading "كيف يعمل AIGAS؟" [level=3] [ref=f3e108]
+        - generic [ref=f3e110]:
+          - generic [ref=f3e111]: "1"
+          - generic [ref=f3e112]: "2"
+          - generic [ref=f3e113]: "3"
+          - generic [ref=f3e114]: "4"
+          - generic [ref=f3e115]: AI Gateway
+        - generic [ref=f3e123]:
+          - generic [ref=f3e125]:
+            - heading "حدد الاستخدام" [level=4] [ref=f3e126]
+            - paragraph [ref=f3e127]: حدد حالة الاستخدام ومالكها. ما الخدمة؟ من المستخدم؟ ما نوع البيانات؟
+          - generic [ref=f3e128]:
+            - heading "صنّف البيانات" [level=4] [ref=f3e129]
+            - paragraph [ref=f3e130]: حساسة / داخلية / عامة — مع تحديد الأطراف المتأثرة.
+          - generic [ref=f3e131]:
+            - heading "قيّم المخاطر" [level=4] [ref=f3e132]
+            - paragraph [ref=f3e133]: "تحليل تلقائي + سياسات مخصصة واختيار الضوابط. القرار: سماح / حجب / مراجعة."
+          - generic [ref=f3e134]:
+            - heading "راقب النتائج" [level=4] [ref=f3e135]
+            - paragraph [ref=f3e136]: ماذا حدث بعد القرار؟ هل تغيرت المخاطر؟ مراجعة مستمرة للقرار.
+    - generic [ref=f3e138]:
+      - heading "مختبر الحوكمة التفاعلي" [level=2] [ref=f3e139]
+      - generic [ref=f3e140]:
+        - generic [ref=f3e141]: AI Gateway
+        - group "ضوابط مختبر الحوكمة" [ref=f3e147]:
+          - button "تبديل Firewall" [pressed] [ref=f3e148] [cursor=pointer]
+          - button "تبديل Risk Engine" [pressed] [ref=f3e152] [cursor=pointer]
+          - button "تبديل Human Gate" [pressed] [ref=f3e157] [cursor=pointer]
+          - button "تبديل Ledger" [ref=f3e161] [cursor=pointer]
+          - button "تبديل Secure Chat" [ref=f3e166] [cursor=pointer]
+      - paragraph [ref=f3e170]: خمسة منتجات. مسار واحد. كل طلب يمر عبر نفس البنية — فحص، تقييم مخاطر، موافقات بشرية، سجل أدلة، ثم الوصول الآمن.
+      - paragraph [ref=f3e171]: "الوضع النشط: 3 ضوابط مفعّلة على مسار AIGAS Kernel"
+      - button "تفعيل أو إيقاف الحوكمة الكاملة في المختبر" [pressed] [ref=f3e173] [cursor=pointer]
+    - generic [ref=f3e176]:
+      - heading "ثلاثة أعمدة. منصة واحدة." [level=2] [ref=f3e177]
+      - generic [ref=f3e178]:
+        - article [ref=f3e179]:
+          - heading "الأمان والموثوقية" [level=3] [ref=f3e183]
+          - paragraph [ref=f3e184]: فحص مستمر للمخاطر. منع التسريب. حماية من الهجمات المستهدفة عبر أي أداة ذكاء اصطناعي.
+        - article [ref=f3e185]:
+          - heading "الشفافية والمساءلة" [level=3] [ref=f3e191]
+          - paragraph [ref=f3e192]: سجل كامل لكل تفاعل. تعرف من أرسل ماذا، ومتى، ولماذا. جاهز للمراجعة الداخلية والخارجية.
+        - article [ref=f3e193]:
+          - heading "الخصوصية وحماية البيانات" [level=3] [ref=f3e197]
+          - paragraph [ref=f3e198]: تحكم دقيق في ما يصل إلى أي نموذج خارجي. بياناتك الحساسة لا تغادر نطاقك دون موافقة واضحة.
+      - generic [ref=f3e199]:
+        - generic [ref=f3e200]:
+          - heading "حلول لقطاعات محددة" [level=2] [ref=f3e202]
+          - paragraph [ref=f3e205]: كل قطاع له متطلباته الخاصة. AIGAS يتكيف معها.
+        - generic [ref=f3e206]:
+          - article [ref=f3e207]:
+            - heading "القطاع الحكومي" [level=3] [ref=f3e211]
+            - paragraph [ref=f3e212]: حوكمة ذكاء اصطناعي مصممة للجهات الحكومية — حماية البيانات السيادية، والامتثال للمعايير الوطنية.
+          - article [ref=f3e213]:
+            - heading "البنوك والخدمات المالية" [level=3] [ref=f3e216]
+            - paragraph [ref=f3e217]: ضوابط صارمة للبيانات المالية الحساسة ومسارات موافقة قابلة للتدقيق في كل معاملة واستعلام.
+          - article [ref=f3e218]:
+            - heading "الرعاية الصحية" [level=3] [ref=f3e221]
+            - paragraph [ref=f3e222]: حماية سجلات المرضى والبيانات السريرية مع تمكين الفرق الطبية من الاستفادة الآمنة من الذكاء الاصطناعي.
+          - article [ref=f3e223]:
+            - heading "القطاع الخاص والمؤسسات" [level=3] [ref=f3e227]
+            - paragraph [ref=f3e228]: حماية الابتكار دون إعاقته. سياسات مرنة تتكيف مع سرعة عملك — من الشركات الناشئة إلى المؤسسات الكبرى.
+    - generic [ref=f3e230]:
+      - heading "مركز المعرفة" [level=2] [ref=f3e231]
+      - generic [ref=f3e232]:
+        - link "دليل حوكمة الذكاء الاصطناعي في السعودية كيف تضع إطارًا فعّالًا لإدارة الذكاء الاصطناعي — من السياسات إلى الأدوات — بما يتوافق مع المتطلبات التنظيمية المحلية والدولية. اقرأ" [ref=f3e233] [cursor=pointer]:
+          - /url: "#contact"
+          - generic [ref=f3e234]: دليل
+          - heading "حوكمة الذكاء الاصطناعي في السعودية" [level=3] [ref=f3e235]
+          - paragraph [ref=f3e236]: كيف تضع إطارًا فعّالًا لإدارة الذكاء الاصطناعي — من السياسات إلى الأدوات — بما يتوافق مع المتطلبات التنظيمية المحلية والدولية.
+          - generic [ref=f3e237]:
+            - text: اقرأ
+            - generic [aria-hidden] [ref=f3e238]: ←
+        - link "سياسة سياسة استخدام الذكاء الاصطناعي للموظفين قالب جاهز لتوزيعه على فريقك — يوضح ما هو مسموح، وما يتطلب موافقة، وما هو ممنوع تمامًا. اقرأ" [ref=f3e239] [cursor=pointer]:
+          - /url: "#contact"
+          - generic [ref=f3e240]: سياسة
+          - heading "سياسة استخدام الذكاء الاصطناعي للموظفين" [level=3] [ref=f3e241]
+          - paragraph [ref=f3e242]: قالب جاهز لتوزيعه على فريقك — يوضح ما هو مسموح، وما يتطلب موافقة، وما هو ممنوع تمامًا.
+          - generic [ref=f3e243]:
+            - text: اقرأ
+            - generic [aria-hidden] [ref=f3e244]: ←
+        - link "ورقة عمل تقييم مخاطر الذكاء الاصطناعي خطوات عملية لتقييم المخاطر المرتبطة باستخدام الذكاء الاصطناعي — قبل التنفيذ وخلال العمليات اليومية. اقرأ" [ref=f3e245] [cursor=pointer]:
+          - /url: "#contact"
+          - generic [ref=f3e246]: ورقة عمل
+          - heading "تقييم مخاطر الذكاء الاصطناعي" [level=3] [ref=f3e247]
+          - paragraph [ref=f3e248]: خطوات عملية لتقييم المخاطر المرتبطة باستخدام الذكاء الاصطناعي — قبل التنفيذ وخلال العمليات اليومية.
+          - generic [ref=f3e249]:
+            - text: اقرأ
+            - generic [aria-hidden] [ref=f3e250]: ←
+        - link "حماية حماية البيانات المؤسسية من تسربها كيف تمنع الموظفين من إرسال بيانات حساسة إلى أدوات خارجية — سياسات واضحة + أدوات تقنية. اقرأ" [ref=f3e251] [cursor=pointer]:
+          - /url: "#contact"
+          - generic [ref=f3e252]: حماية
+          - heading "حماية البيانات المؤسسية من تسربها" [level=3] [ref=f3e253]
+          - paragraph [ref=f3e254]: كيف تمنع الموظفين من إرسال بيانات حساسة إلى أدوات خارجية — سياسات واضحة + أدوات تقنية.
+          - generic [ref=f3e255]:
+            - text: اقرأ
+            - generic [aria-hidden] [ref=f3e256]: ←
+      - generic [ref=f3e257]:
+        - heading "ابدأ بحماية بياناتك" [level=2] [ref=f3e258]
+        - generic [ref=f3e259]:
+          - article [ref=f3e260]:
+            - heading "AIGAS — الحل المتكامل" [level=3] [ref=f3e261]
+            - generic [ref=f3e262]:
+              - generic [ref=f3e263]: "500"
+              - generic [ref=f3e264]: SAR/month
+            - paragraph [ref=f3e265]: البنية الكاملة — جاهزة للتخصيص حسب احتياجاتك.
+            - link "اطلب العرض" [ref=f3e266] [cursor=pointer]:
+              - /url: "#contact"
+            - generic [ref=f3e267]: "يشمل:"
+            - list [ref=f3e268]:
+              - listitem [ref=f3e269]:
+                - generic [ref=f3e272]: AIGAS Firewall — فحص المدخلات والمخرجات
+              - listitem [ref=f3e273]:
+                - generic [ref=f3e276]: AIGAS Risk Engine — تقييم مخاطر حالات الاستخدام
+              - listitem [ref=f3e277]:
+                - generic [ref=f3e280]: AIGAS Human Gate — مسار المراجعة والموافقات
+              - listitem [ref=f3e281]:
+                - generic [ref=f3e284]: AIGAS Ledger — سجل الأدلة التشغيلية المحكومة
+              - listitem [ref=f3e285]:
+                - generic [ref=f3e288]: AIGAS Secure Chat — الواجهة المؤسسية الآمنة
+          - article [ref=f3e289]:
+            - generic [ref=f3e290]: سعر خاص
+            - heading "Enterprise" [level=3] [ref=f3e291]
+            - generic [ref=f3e292]: حسب متطلباتك
+            - paragraph [ref=f3e294]: حلول مخصصة — بما في ذلك نشر داخل نطاقك (On-Premise).
+            - link "اطلب العرض" [ref=f3e295] [cursor=pointer]:
+              - /url: "#contact"
+            - generic [ref=f3e296]: "يشمل:"
+            - list [ref=f3e297]:
+              - listitem [ref=f3e298]:
+                - generic [ref=f3e301]: كل ما في AIGAS
+              - listitem [ref=f3e302]:
+                - generic [ref=f3e305]: نشر On-Premise — بياناتك لا تغادر بنيتك
+              - listitem [ref=f3e306]:
+                - generic [ref=f3e309]: تكامل مخصص مع الأنظمة الداخلية
+              - listitem [ref=f3e310]:
+                - generic [ref=f3e313]: دعم مخصص
+    - generic [ref=f3e315]:
+      - heading "هل أنت جاهز للتحكم في ذكائك الاصطناعي؟" [level=2] [ref=f3e316]: هل أنت جاهز للتحكمفي ذكائك الاصطناعي؟
+      - paragraph [ref=f3e317]: ابدأ بتقييم مجاني. فريقنا يساعدك في اختيار الحل المناسب — دون أي التزام.
+      - generic [ref=f3e318]:
+        - link "ابدأ الآن" [ref=f3e319] [cursor=pointer]:
+          - /url: "#pricing"
+        - link "تواصل معنا" [ref=f3e320] [cursor=pointer]:
+          - /url: /cdn-cgi/l/email-protection#ed8588818182ad8f9f848a85998c84c39e8c
+  - contentinfo [ref=f3e321]:
+    - generic [ref=f3e322]:
+      - generic [ref=f3e323]:
+        - link "BRIGHTAI" [ref=f3e325] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f3e330]:
+            - generic [ref=f3e331]: BRIGHTAI
+            - generic [ref=f3e332]: AI SAFETY · GOVERNANCE
+        - generic [ref=f3e333]:
+          - heading "المنصة" [level=3] [ref=f3e334]
+          - list [ref=f3e335]:
+            - listitem [ref=f3e336]:
+              - link "المسار" [ref=f3e337] [cursor=pointer]:
+                - /url: "#path"
+            - listitem [ref=f3e338]:
+              - link "المعرفة" [ref=f3e339] [cursor=pointer]:
+                - /url: "#knowledge"
+            - listitem [ref=f3e340]:
+              - link "الأسعار" [ref=f3e341] [cursor=pointer]:
+                - /url: "#pricing"
+        - generic [ref=f3e342]:
+          - heading "القطاعات" [level=3] [ref=f3e343]
+          - list [ref=f3e344]:
+            - listitem [ref=f3e345]:
+              - link "القطاع الحكومي" [ref=f3e346] [cursor=pointer]:
+                - /url: "#sectors"
+            - listitem [ref=f3e347]:
+              - link "البنوك والخدمات المالية" [ref=f3e348] [cursor=pointer]:
+                - /url: "#sectors"
+            - listitem [ref=f3e349]:
+              - link "الرعاية الصحية" [ref=f3e350] [cursor=pointer]:
+                - /url: "#sectors"
+            - listitem [ref=f3e351]:
+              - link "القطاع الخاص" [ref=f3e352] [cursor=pointer]:
+                - /url: "#sectors"
+        - generic [ref=f3e353]:
+          - heading "الشركة" [level=3] [ref=f3e354]
+          - list [ref=f3e355]:
+            - listitem [ref=f3e356]:
+              - link "من نحن" [ref=f3e357] [cursor=pointer]:
+                - /url: "#path"
+            - listitem [ref=f3e358]:
+              - link "الوظائف" [ref=f3e359] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f3e360]:
+              - link "تواصل معنا" [ref=f3e361] [cursor=pointer]:
+                - /url: "#contact"
+      - generic [ref=f3e362]:
+        - paragraph [ref=f3e363]: © 2025 BRIGHTAI — AI SAFETY · GOVERNANCE
+        - generic "روابط التواصل" [ref=f3e364]:
+          - link "LinkedIn BRIGHTAI" [ref=f3e365] [cursor=pointer]:
+            - /url: "#"
+          - link "LinkedIn AIGAS" [ref=f3e370] [cursor=pointer]:
+            - /url: "#"
+          - link "LinkedIn Security" [ref=f3e375] [cursor=pointer]:
+            - /url: "#"
+          - link "LinkedIn Governance" [ref=f3e380] [cursor=pointer]:
+            - /url: "#"

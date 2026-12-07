@@ -1,0 +1,33 @@
+{
+  "status": "PARTIAL",
+  "authentication": "synthetic provider over HTTPS",
+  "database": "isolated PostgreSQL 18",
+  "browser": {
+    "status": "PASS",
+    "engine": "Chrome",
+    "mobileWidth": 390,
+    "axeViolations": 0,
+    "screenshot": "lab-mobile-synthetic.png"
+  },
+  "checks": [
+    "OTP fixture",
+    "consent and reload",
+    "product context and navigation",
+    "real trial PostgreSQL operations for five products",
+    "correlated review scenario",
+    "chain verification and export",
+    "concurrent provisioning",
+    "legacy consent gate",
+    "expiry write denial",
+    "isolated purge fixture",
+    "two-device revocation"
+  ],
+  "notTested": [
+    "real Google return",
+    "real email OTP delivery",
+    "password authentication end to end on R5",
+    "staging R5",
+    "every public scenario",
+    "injected seed failure and retry"
+  ]
+}

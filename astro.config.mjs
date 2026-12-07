@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import seoBuild from './scripts/seo-build.mjs';
 import buildVersion from './scripts/build-version.mjs';
 import { publicSite, isPublicIndexPath } from './src/server/seo/indexability.mjs';
-
+ 
 const stagingOrigin = process.env.BRIGHTAI_STAGING_ORIGIN;
 const staging = stagingOrigin ? new URL(stagingOrigin) : null;
 if (staging && (staging.protocol !== 'https:' || staging.origin !== stagingOrigin || staging.port

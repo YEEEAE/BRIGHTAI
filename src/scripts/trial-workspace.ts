@@ -120,7 +120,7 @@ async function load() {
     for (const control of root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
       '[data-trial-content] form button, [data-trial-content] form input, [data-trial-content] form textarea, [data-trial-content] form select',
     )) control.disabled = summary.lifecycle?.can_write !== true;
-    setStatus('مساحة التجربة جاهزة.');
+    setStatus('جارٍ تحميل نتائج المنتجات…');
     const [assets, assessments, approvals, ledger] = await Promise.all([
       call<{ assets: any[] }>('assets'),
       call<{ assessments: any[] }>('assessments'),
@@ -136,7 +136,7 @@ async function load() {
       product?.scrollIntoView({ block: 'start' });
       product?.focus({ preventScroll: true });
     }
-    if (!summary.lifecycle?.can_write) setStatus('نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
+    setStatus(summary.lifecycle?.can_write ? 'مساحة التجربة جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
   } catch (error) {
     const known = error as Error & { status?: number };
     setStatus(known.message);
@@ -179,20 +179,25 @@ function renderApprovals(approvals: any[]) {
 
 async function decide(id: string, decision: string, reason: string) {
   try {
-    await post(`approvals/${id}/decision`, { decision, reason });
+    const result = await post<{ approval: { scenario?: { decision: string; reply: string } } }>(
+      `approvals/${id}/decision`, { decision, reason },
+    );
+    const scenario = result.approval.scenario;
+    const feedback = root.querySelector<HTMLElement>('[data-approval-result]')!;
+    setResult(feedback, scenario ? `Secure Chat · محاكاة محلية · ${scenario.decision}. ${scenario.reply}` : 'حُفظ القرار.');
     await load();
-  } catch (error) { setResult(sessionResult, (error as Error).message); }
+  } catch (error) { setResult(root.querySelector<HTMLElement>('[data-approval-result]')!, (error as Error).message); }
 }
 
 function renderLedger(entries: any[]) {
   ledgerList.replaceChildren(...entries.slice().reverse().map(entry => item(
     `#${entry.sequence_no} · ${entry.event_type}`,
-    `${entry.hash.slice(0, 16)}… · ${new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`,
+    `${entry.hash.slice(0, 16)}… · ${entry.payload?.correlation_id ? `سيناريو ${entry.payload.correlation_id.slice(0, 8)} · ` : ''} ${new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' })}`,
   )));
 }
 
-consentCheck.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
-consentAccept.addEventListener('click', async () => {
+consentCheck?.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
+consentAccept?.addEventListener('click', async () => {
   consentAccept.disabled = true;
   setStatus('جارٍ إنشاء مساحة التجربة…');
   try {

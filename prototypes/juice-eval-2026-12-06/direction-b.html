@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRIGHTAI — منصة حوكمة وأمان الذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-charcoal: #111111;
+      --bg-stone: #e8e6e4;
+      --bg-card: #191919;
+      --bg-grey-btn: #272727;
+      --bg-white: #ffffff;
+
+      --ink-light: #f6f6f6;
+      --ink-white: #ffffff;
+      --ink-dark: #080808;
+      --ink-charcoal: #111111;
+      --ink-muted-dark: #999999;
+      --ink-muted-stone: #888888;
+
+      --violet: #7955ff;
+      --violet-hover: #c8bcff;
+      --amber: #ffb300;
+
+      --line-card: #222222;
+      --line-dark: #333333;
+      --line-dashed: #444444;
+      --line-stone: #dddddd;
+      --lab-inactive: #eeeeee;
+
+      --bubble-fill: #1b1b1b;
+      --bubble-border: #171717;
+      --skeleton: #454545;
+
+      --status-deny-bg: #d9826c;
+      --status-deny-ink: #222222;
+      --status-approve-text: #5fb37a;
+      --status-approve-dot: #6cc07a;
+      --status-block-dot: #e06060;
+
+      --container-max: 1270px;
+      --side-margin: 85px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--ink-light);
+      font-family: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--ink-light);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container-max) + var(--side-margin) * 2);
+      margin-inline: auto;
+      padding-inline: var(--side-margin);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-header {
+      height: 40px;
+      padding: 0 20px;
+      font-size: 13px;
+    }
+
+    .btn-main {
+      height: 52px;
+      padding: 0 28px;
+      font-size: 15px;
+      border-radius: 6px;
+    }
+
+    .btn-hero-primary {
+      height: 52px;
+      padding: 0 28px;
+      font-size: 15px;
+      border-radius: 11px;
+    }
+
+    .btn-violet {
+      background-color: var(--violet);
+      color: var(--ink-white);
+    }
+
+    .btn-violet:hover {
+      background-color: var(--violet-hover);
+      color: var(--ink-charcoal);
+    }
+
+    .btn-grey {
+      background-color: var(--bg-grey-btn);
+      color: var(--ink-white);
+    }
+
+    .btn-grey:hover {
+      background-color: #333333;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-black);
+      height: 78px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background-color: var(--violet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-wordmark {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.44px;
+      line-height: 1;
+      color: var(--ink-white);
+    }
+
+    .brand-tagline {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted-dark);
+      margin-top: 6px;
+      line-height: 1;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+      transition: color 160ms ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--violet-hover);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      color: var(--ink-white);
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .demo-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      margin-left: 7px;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--bg-black);
+      min-height: 952px;
+      padding-top: 96px;
+      padding-bottom: 48px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-headline {
+      max-width: 920px;
+      margin-inline: auto;
+      font-size: 64px;
+      line-height: 78px;
+      font-weight: 500;
+      letter-spacing: -1.6px;
+      color: var(--ink-light);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-subhead {
+      max-width: 680px;
+      margin: 26px auto 0;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .hero-cta-row {
+      margin-top: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Perspective Grid Stage */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      height: 440px;
+      margin: 48px auto 0;
+      overflow: hidden;
+    }
+
+    .hero-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, #000000 0%, transparent 14%, transparent 86%, #000000 100%),
+        linear-gradient(to top, #000000 0%, transparent 26%);
+      z-index: 3;
+    }
+
+    .hero-widgets {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .chat-bubble {
+      position: absolute;
+      background-color: var(--bubble-fill);
+      border: 1px solid var(--bubble-border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      width: 196px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .chat-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 18px;
+      width: 12px;
+      height: 12px;
+      background-color: var(--bubble-fill);
+      border-right: 1px solid var(--bubble-border);
+      border-bottom: 1px solid var(--bubble-border);
+      transform: rotate(45deg);
+    }
+
+    .skeleton-line {
+      height: 7px;
+      border-radius: 4px;
+      background-color: var(--skeleton);
+    }
+
+    .skeleton-line + .skeleton-line {
+      margin-top: 9px;
+      width: 68%;
+    }
+
+    .bubble-1 { top: 44px; left: 10%; width: 184px; }
+    .bubble-2 { top: 158px; left: 36%; width: 204px; }
+    .bubble-3 { top: 274px; left: 49%; width: 190px; }
+    .bubble-4 { top: 214px; right: 9%; width: 188px; }
+
+    .approval-card {
+      position: absolute;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: right;
+      pointer-events: auto;
+    }
+
+    .approval-card.deny-card {
+      width: 268px;
+      min-height: 118px;
+      bottom: 64px;
+      left: 11%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .approval-card.allow-card {
+      width: 326px;
+      min-height: 148px;
+      top: 38px;
+      right: 12%;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .approval-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .approval-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.red { background-color: var(--status-block-dot); }
+    .status-dot.green { background-color: var(--status-approve-dot); }
+
+    .deny-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--status-deny-bg);
+      color: var(--status-deny-ink);
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .approve-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(108, 192, 122, 0.14);
+      color: var(--status-approve-dot);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gateway-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--status-approve-text);
+    }
+
+    /* Statement Band */
+    .statement-band {
+      background-color: var(--bg-stone);
+      color: var(--ink-dark);
+      min-height: 440px;
+      padding: 112px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.24px;
+    }
+
+    .eyebrow-stone {
+      color: var(--ink-muted-stone);
+      border: 1px solid var(--line-stone);
+      direction: ltr;
+    }
+
+    .eyebrow-dark {
+      color: var(--ink-light);
+      border: 1px solid var(--line-dashed);
+    }
+
+    .statement-text {
+      margin-top: 28px;
+      max-width: 880px;
+      font-size: 38px;
+      line-height: 50px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    /* Path Band */
+    .path-band {
+      background-color: var(--bg-charcoal);
+      padding: 116px 0 120px;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    .section-heading {
+      font-size: 50px;
+      line-height: 62px;
+      font-weight: 500;
+      letter-spacing: -1.25px;
+    }
+
+    .section-intro .section-heading {
+      margin-top: 16px;
+      color: var(--ink-light);
+    }
+
+    .section-intro p {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--ink-muted-dark);
+    }
+
+    /* 6-Column Product Grid */
+    .product-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: 14px;
+      padding: 28px 26px;
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card.wide {
+      grid-column: span 3;
+    }
+
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--violet);
+      flex-shrink: 0;
+    }
+
+    .product-name {
+      font-size: 26px;
+      line-height: 34px;
+      font-weight: 500;
+      color: var(--ink-light);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .product-body {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink-muted-dark);
+    }
+
+    /* Workflow */
+    .workflow-block {
+      margin-top: 84px;
+    }
+
+    .workflow-heading {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .workflow-diagram {
+      position: relative;
+      height: 120px;
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .workflow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .workflow-nodes {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 24px;
+    }
+
+    .wf-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted-stone);
+      transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease;
+    }
+
+    .wf-circle.lit {
+      background-color: var(--violet);
+      border-color: var(--violet);
+      color: var(--bg-black);
+      font-weight: 600;
+    }
+
+    .wf-circle.bright {
+      border-color: var(--violet);
+      color: var(--ink-light);
+    }
+
+    .gateway-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      direction: ltr;
+    }
+
+    .gateway-node-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background-color: var(--ink-white);
+      color: var(--ink-charcoal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gateway-node span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .workflow-steps-wrap {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .workflow-connector-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--line-card);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .workflow-steps {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: 12px;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .step-card.active-step {
+      background-color: var(--bg-card);
+      border-color: var(--violet);
+    }
+
+    .step-card.active-step .step-fill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--violet);
+      transform-origin: right center;
+      z-index: 0;
+    }
+
+    .step-card.active-step .step-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .step-card.active-step .step-title {
+      color: var(--bg-black);
+    }
+
+    .step-body {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-muted-dark);
+    }
+
+    .step-card.active-step .step-body {
+      color: #1a1233;
+    }
+
+    /* Lab Band */
+    .lab-band {
+      background-color: var(--bg-stone);
+      color: var(--ink-dark);
+      padding: 116px 0;
+      text-align: center;
+    }
+
+    .lab-heading {
+      font-size: 38px;
+      line-height: 46px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .lab-stage {
+      position: relative;
+      margin-top: 24px;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    .lab-channel-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .lab-gateway-box {
+      position: relative;
+      z-index: 2;
+      width: 136px;
+      height: 96px;
+      border-radius: 10px;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+      flex-shrink: 0;
+    }
+
+    .lab-gateway-box span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-white);
+    }
+
+    .lab-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lab-ctrl {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease;
+    }
+
+    .lab-ctrl.is-on {
+      background-color: var(--bg-charcoal);
+      color: var(--ink-white);
+      border-color: var(--line-dark);
+    }
+
+    .lab-ctrl.is-off {
+      background-color: var(--lab-inactive);
+      color: var(--ink-muted-stone);
+      border-color: var(--line-stone);
+    }
+
+    .lab-ctrl:hover {
+      transform: translateY(-2px);
+    }
+
+    .lab-caption {
+      margin-top: 44px;
+      font-size: 14px;
+      line-height: 24px;
+      color: var(--ink-muted-stone);
+    }
+
+    .lab-status-readout {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      min-height: 20px;
+    }
+
+    .lab-toggle-wrap {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lab-toggle {
+      position: relative;
+      width: 116px;
+      height: 58px;
+      border-radius: 999px;
+      background-color: var(--violet);
+      padding: 6px;
+      transition: background-color 240ms ease-in-out;
+    }
+
+    .lab-toggle[aria-pressed="false"] {
+      background-color: #b8b5b2;
+    }
+
+    .lab-toggle-knob {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      transition: transform 240ms ease-in-out;
+    }
+
+    .lab-toggle[aria-pressed="false"] .lab-toggle-knob {
+      transform: translateX(-58px);
+    }
+
+    /* Pillars & Sectors Charcoal Band */
+    .pillars-sectors-band {
+      background-color: var(--bg-charcoal);
+      padding: 116px 0 120px;
+    }
+
+    .pillars-heading {
+      text-align: center;
+      color: var(--ink-light);
+    }
+
+    .pillars-grid {
+      margin-top: 68px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .pillar-emblem {
+      width: 34px;
+      height: 34px;
+      color: var(--violet);
+    }
+
+    .pillar-title {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .pillar-body {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink-muted-dark);
+    }
+
+    /* Sectors */
+    .sectors-block {
+      padding-top: 96px;
+    }
+
+    .sectors-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .sectors-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sectors-title-wrap .section-heading {
+      color: var(--ink-light);
+    }
+
+    .sectors-sub {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--ink-muted-dark);
+      max-width: 380px;
+    }
+
+    .sectors-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .sector-card {
+      border-radius: 12px;
+      padding: 40px 32px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .sector-card.dark {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      color: var(--ink-white);
+    }
+
+    .sector-card.amber {
+      background-color: var(--amber);
+      color: var(--ink-dark);
+    }
+
+    .sector-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .sector-card.dark .sector-icon {
+      color: var(--ink-white);
+    }
+
+    .sector-card.amber .sector-icon {
+      color: var(--ink-charcoal);
+    }
+
+    .sector-title {
+      margin-top: 22px;
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 500;
+    }
+
+    .sector-body {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .sector-card.dark .sector-body {
+      color: var(--ink-muted-dark);
+    }
+
+    .sector-card.amber .sector-body {
+      color: #221a00;
+    }
+
+    /* Knowledge & Pricing Stone Band */
+    .stone-lower-band {
+      background-color: var(--bg-stone);
+      color: var(--ink-dark);
+      padding: 112px 0;
+    }
+
+    .knowledge-heading {
+      color: var(--ink-dark);
+    }
+
+    .knowledge-grid {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .knowledge-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-stone);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease;
+    }
+
+    .knowledge-card:hover {
+      border-color: var(--ink-muted-stone);
+    }
+
+    .knowledge-tag {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: var(--ink-light);
+      color: var(--ink-muted-stone);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .knowledge-title {
+      margin-top: 18px;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .knowledge-body {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-muted-stone);
+      flex: 1;
+    }
+
+    .knowledge-link {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-charcoal);
+    }
+
+    .knowledge-arrow {
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+
+    .knowledge-card:hover .knowledge-arrow {
+      transform: translateX(-4px);
+    }
+
+    /* Pricing */
+    .pricing-block {
+      padding-top: 112px;
+    }
+
+    .pricing-heading {
+      text-align: center;
+      color: var(--ink-dark);
+    }
+
+    .pricing-grid {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tier-card {
+      position: relative;
+      background-color: var(--bg-white);
+      border: 1px solid var(--line-stone);
+      border-radius: 12px;
+      padding: 36px 32px;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: var(--amber);
+      color: var(--ink-charcoal);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .tier-name {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .tier-price-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .tier-price {
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -1.2px;
+      color: var(--ink-dark);
+    }
+
+    .tier-unit {
+      font-size: 13px;
+      color: var(--ink-muted-stone);
+      direction: ltr;
+    }
+
+    .tier-desc {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-muted-stone);
+    }
+
+    .tier-cta {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .tier-includes-label {
+      margin-top: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .tier-list {
+      margin-top: 14px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted-stone);
+    }
+
+    .tier-check {
+      width: 18px;
+      height: 18px;
+      color: var(--violet);
+      flex-shrink: 0;
+    }
+
+    /* Closing Call */
+    .closing-band {
+      background-color: var(--bg-black);
+      min-height: 540px;
+      padding: 120px 0;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .closing-headline {
+      max-width: 760px;
+      margin-inline: auto;
+      font-size: 56px;
+      line-height: 66px;
+      font-weight: 500;
+      letter-spacing: -1.4px;
+      color: var(--ink-light);
+    }
+
+    .closing-sub {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--ink-muted-dark);
+    }
+
+    .closing-actions {
+      margin-top: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-charcoal);
+      border-top: 1px solid var(--line-dark);
+      padding: 84px 0 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-col-head {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--ink-muted-stone);
+      transition: color 160ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-light);
+    }
+
+    .footer-bottom {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--ink-muted-stone);
+      direction: ltr;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-socials a {
+      color: var(--ink-white);
+      display: inline-flex;
+      opacity: 0.85;
+      transition: opacity 160ms ease;
+    }
+
+    .footer-socials a:hover {
+      opacity: 1;
+    }
+
+    /* Motion States (JS-enhanced, visible by default if JS fails) */
+    .js-motion .hero-line {
+      transform: translateY(110%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion.is-loaded .hero-line-1 {
+      transform: translateY(0);
+    }
+    .js-motion.is-loaded .hero-line-2 {
+      transform: translateY(0);
+      transition-delay: 140ms;
+    }
+
+    .js-motion .hero-subhead,
+    .js-motion .hero-cta-row {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 500ms ease-out 400ms, transform 500ms ease-out 400ms;
+    }
+    .js-motion.is-loaded .hero-subhead,
+    .js-motion.is-loaded .hero-cta-row {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .grid-draw-line {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      transition: stroke-dashoffset 900ms linear 500ms;
+    }
+    .js-motion.is-loaded .grid-draw-line {
+      stroke-dashoffset: 0;
+    }
+
+    .js-motion .chat-bubble {
+      opacity: 0;
+      transition: opacity 380ms ease-out;
+    }
+    .js-motion.is-loaded .bubble-1 { opacity: 1; transition-delay: 560ms; }
+    .js-motion.is-loaded .bubble-2 { opacity: 1; transition-delay: 620ms; }
+    .js-motion.is-loaded .bubble-3 { opacity: 1; transition-delay: 680ms; }
+    .js-motion.is-loaded .bubble-4 { opacity: 1; transition-delay: 740ms; }
+
+    .js-motion .deny-card {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms ease-out 1000ms, transform 500ms ease-out 1000ms;
+    }
+    .js-motion.is-loaded .deny-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .deny-tag {
+      opacity: 0;
+      transition: opacity 300ms ease-out 1200ms;
+    }
+    .js-motion.is-loaded .deny-tag {
+      opacity: 1;
+    }
+
+    .js-motion .allow-card {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms ease-out 1150ms, transform 500ms ease-out 1150ms;
+    }
+    .js-motion.is-loaded .allow-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll reveals */
+    .js-motion .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+    .js-motion .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Workflow signature */
+    .js-motion .wf-dash-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset 900ms ease-out;
+    }
+    .js-motion .workflow-block.is-visible .wf-dash-path {
+      stroke-dashoffset: 0;
+    }
+
+    .js-motion .step-fill {
+      transform: scaleX(0);
+      transition: transform 400ms ease-out 900ms;
+    }
+    .js-motion .workflow-block.is-visible .step-fill {
+      transform: scaleX(1);
+    }
+
+    /* Lab channel reveal */
+    .js-motion .lab-dash-path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      transition: stroke-dashoffset 700ms ease-out;
+    }
+    .js-motion .lab-band.is-visible .lab-dash-path {
+      stroke-dashoffset: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 120ms !important;
+        transition-delay: 0ms !important;
+      }
+      .js-motion .hero-line,
+      .js-motion .hero-subhead,
+      .js-motion .hero-cta-row,
+      .js-motion .chat-bubble,
+      .js-motion .deny-card,
+      .js-motion .deny-tag,
+      .js-motion .allow-card,
+      .js-motion .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .js-motion .grid-draw-line,
+      .js-motion .wf-dash-path,
+      .js-motion .lab-dash-path {
+        stroke-dashoffset: 0 !important;
+      }
+      .js-motion .step-fill {
+        transform: scaleX(1) !important;
+      }
+    }
+
+    /* Responsive <= 1080px */
+    @media (max-width: 1080px) {
+      :root {
+        --side-margin: 32px;
+      }
+
+      .hero-headline {
+        font-size: 48px;
+        line-height: 58px;
+      }
+
+      .section-heading {
+        font-size: 38px;
+        line-height: 48px;
+      }
+
+      .statement-text {
+        font-size: 28px;
+        line-height: 40px;
+      }
+
+      .closing-headline {
+        font-size: 42px;
+        line-height: 52px;
+      }
+
+      .hero-stage {
+        height: 360px;
+      }
+
+      .hero-widgets {
+        transform: scale(0.76);
+        transform-origin: center top;
+        width: 131.5%;
+        left: -15.75%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-card,
+      .product-card.wide {
+        grid-column: span 1;
+      }
+
+      .workflow-connector-line {
+        display: none;
+      }
+
+      .workflow-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sectors-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Responsive <= 720px */
+    @media (max-width: 720px) {
+      :root {
+        --side-margin: 20px;
+      }
+
+      .header-nav,
+      .demo-pill {
+        display: none;
+      }
+
+      .brand-wordmark {
+        font-size: 18px;
+      }
+
+      .hero-headline {
+        font-size: 34px;
+        line-height: 44px;
+        letter-spacing: -0.8px;
+      }
+
+      .section-heading {
+        font-size: 30px;
+        line-height: 38px;
+      }
+
+      .product-grid,
+      .workflow-steps,
+      .pillars-grid,
+      .sectors-grid,
+      .knowledge-grid,
+      .pricing-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lab-stage {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .lab-channel-svg {
+        display: none;
+      }
+
+      .lab-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .workflow-diagram {
+        display: none;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-right">
+        <a href="#" class="brand-lockup" aria-label="BRIGHTAI">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 5h7a4 4 0 0 1 0 7H6V5z"/>
+              <path d="M6 12h8a4 4 0 0 1 0 7H6v-7z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-wordmark">BRIGHTAI</span>
+            <span class="brand-tagline">AI SAFETY · GOVERNANCE</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="التنقل الرئيسي">
+          <a href="#path">المسار</a>
+          <a href="#sectors">القطاعات</a>
+          <a href="#knowledge">المعرفة</a>
+          <a href="#pricing">الأسعار</a>
+          <a href="#lab">المنصة</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="#lab" class="demo-pill">عرض</a>
+        <a href="#contact" class="btn btn-header btn-grey">تواصل</a>
+        <a href="#pricing" class="btn btn-header btn-violet">اطلب العرض</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-headline">
+          <span class="hero-line-mask"><span class="hero-line hero-line-1">الموظف يستخدم AI اليوم.</span></span>
+          <span class="hero-line-mask"><span class="hero-line hero-line-2">السؤال: ماذا يرسل؟</span></span>
+        </h1>
+        <p class="hero-subhead">
+          من اكتشاف الاستخدام غير المصرح به إلى البوابة الآمنة والموافقات — في منصة واحدة.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#pricing" class="btn btn-hero-primary btn-violet">اطلب العرض</a>
+          <a href="#lab" class="btn btn-main btn-grey">جرّب المختبر</a>
+        </div>
+      </div>
+
+      <!-- Perspective Grid Stage -->
+      <div class="hero-stage" role="img" aria-label="شبكة منظورية تعرض طلبات ذكاء اصطناعي، منها طلب بيانات حساسة غير مصرح به وطلب مطابق للسياسة يُرسل إلى بوابة الذكاء الاصطناعي">
+        <svg class="hero-grid-svg" viewBox="0 0 1360 440" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Perspective vertical lines -->
+          <line class="grid-draw-line" x1="680" y1="0" x2="680" y2="440" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="520" y1="0" x2="260" y2="440" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="840" y1="0" x2="1100" y2="440" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="360" y1="0" x2="-40" y2="440" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="1000" y1="0" x2="1400" y2="440" stroke="#333333" stroke-width="1"/>
+          <!-- Horizontal receding lines -->
+          <line class="grid-draw-line" x1="0" y1="54" x2="1360" y2="54" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="0" y1="120" x2="1360" y2="120" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="0" y1="202" x2="1360" y2="202" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="0" y1="300" x2="1360" y2="300" stroke="#333333" stroke-width="1"/>
+          <line class="grid-draw-line" x1="0" y1="408" x2="1360" y2="408" stroke="#333333" stroke-width="1"/>
+        </svg>
+
+        <div class="hero-widgets">
+          <div class="chat-bubble bubble-1">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="chat-bubble bubble-2">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="chat-bubble bubble-3">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="chat-bubble bubble-4">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+
+          <!-- Denied Approval Card -->
+          <div class="approval-card deny-card">
+            <div class="approval-top">
+              <div class="approval-title-group">
+                <span class="status-dot red"></span>
+                <span>طلب بيانات حساسة</span>
+              </div>
+            </div>
+            <div class="skeleton-line" style="width: 82%;"></div>
+            <span class="deny-tag">غير مصرح</span>
+          </div>
+
+          <!-- Approved Card -->
+          <div class="approval-card allow-card">
+            <div class="approval-top">
+              <div class="approval-title-group">
+                <span class="status-dot green"></span>
+                <span>مطابقة للسياسة</span>
+              </div>
+              <span class="approve-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+            </div>
+            <div class="skeleton-line" style="width: 76%;"></div>
+            <div class="gateway-link">
+              <span>إرسال إلى AI Gateway</span>
+              <span aria-hidden="true">←</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statement Band (Still) -->
+    <section class="statement-band">
+      <div class="container">
+        <span class="eyebrow-pill eyebrow-stone">AI SAFETY · GOVERNANCE</span>
+        <p class="statement-text">
+          الذكاء الاصطناعي موجود بالفعل في مؤسستك. السؤال ليس هل سيستخدمه الموظفون — السؤال هو هل تستطيع رؤيته، وضبطه، والثقة بما يحدث خلفه.
+        </p>
+      </div>
+    </section>
+
+    <!-- Path Band -->
+    <section id="path" class="path-band">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow-pill eyebrow-dark">المسار</span>
+          <h2 class="section-heading">كل طلب يعرف طريقه الآمن</h2>
+          <p>
+            خمسة منتجات مستقلة تعمل على نواة مشتركة واحدة (AIGAS Kernel) لضمان أن كل تفاعل مع الذكاء الاصطناعي مرئي وقابل للتحكم.
+          </p>
+        </div>
+
+        <!-- 5 Products on 6-column grid -->
+        <div class="product-grid">
+          <article class="product-card reveal-item" data-delay="0">
+            <div class="product-header">
+              <svg class="product-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <h3 class="product-name">AIGAS Firewall</h3>
+            </div>
+            <p class="product-body">
+              افحص كل إدخال وإخراج ذكاء اصطناعي ضد سياسات مؤسستك. امنع التسريب، وحدد المخاطر، وسجّل كل شيء.
+            </p>
+          </article>
+
+          <article class="product-card reveal-item" data-delay="90">
+            <div class="product-header">
+              <svg class="product-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1 3 2.5 3 0-3-1-5 0-8z"/>
+              </svg>
+              <h3 class="product-name">AIGAS Risk Engine</h3>
+            </div>
+            <p class="product-body">
+              تقييم منهجي لمخاطر حالات استخدام الذكاء الاصطناعي — قبل التنفيذ وخلال التشغيل اليومي وفق سياسات واضحة.
+            </p>
+          </article>
+
+          <article class="product-card reveal-item" data-delay="180">
+            <div class="product-header">
+              <svg class="product-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <polyline points="9 10 11 12 15 8"/>
+              </svg>
+              <h3 class="product-name">AIGAS Human Gate</h3>
+            </div>
+            <p class="product-body">
+              مسار مراجعة وموافقات بشرية واضح لكل استخدام حساس. اعرف من طلب ماذا، ولماذا، وما القرار — مع سجل كامل قابل للتحقق.
+            </p>
+          </article>
+
+          <article class="product-card wide reveal-item" data-delay="270">
+            <div class="product-header">
+              <svg class="product-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+              </svg>
+              <h3 class="product-name">AIGAS Ledger</h3>
+            </div>
+            <p class="product-body">
+              أدلة تشغيلية محكومة وسجل تدقيق شامل لكل تفاعل وقرار — جاهز للمراجعة الداخلية والخارجية في أي وقت.
+            </p>
+          </article>
+
+          <article class="product-card wide reveal-item" data-delay="360">
+            <div class="product-header">
+              <svg class="product-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="15" r="4"/>
+                <path d="M10.85 12.15L19 4"/>
+                <path d="M18 5l2 2"/>
+                <path d="M15 8l2 2"/>
+              </svg>
+              <h3 class="product-name">AIGAS Secure Chat</h3>
+            </div>
+            <p class="product-body">
+              واجهة مؤسسية آمنة لمساعدي الذكاء الاصطناعي — تصل إلى النماذج المصرح بها فقط، عبر طبقة تحقق وسياسة واضحة.
+            </p>
+          </article>
+        </div>
+
+        <!-- Workflow -->
+        <div class="workflow-block" id="workflow">
+          <h3 class="workflow-heading">كيف يعمل AIGAS؟</h3>
+
+          <div class="workflow-diagram" aria-hidden="true">
+            <svg class="workflow-svg" viewBox="0 0 1270 120" preserveAspectRatio="none">
+              <path class="wf-dash-path" d="M 1270 60 L 120 60" fill="none" stroke="#444444" stroke-width="1.5" stroke-dasharray="6 6"/>
+            </svg>
+            <div class="workflow-nodes">
+              <span class="wf-circle lit">1</span>
+              <span class="wf-circle">2</span>
+              <span class="wf-circle">3</span>
+              <span class="wf-circle">4</span>
+              <div class="gateway-node">
+                <span class="gateway-node-mark">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 5h7a4 4 0 0 1 0 7H6V5z"/>
+                    <path d="M6 12h8a4 4 0 0 1 0 7H6v-7z"/>
+                  </svg>
+                </span>
+                <span>AI Gateway</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-steps-wrap">
+            <div class="workflow-connector-line" aria-hidden="true"></div>
+            <div class="workflow-steps">
+              <div class="step-card active-step">
+                <div class="step-fill" aria-hidden="true"></div>
+                <div class="step-content">
+                  <h4 class="step-title">حدد الاستخدام</h4>
+                  <p class="step-body">حدد حالة الاستخدام ومالكها. ما الخدمة؟ من المستخدم؟ ما نوع البيانات؟</p>
+                </div>
+              </div>
+              <div class="step-card">
+                <h4 class="step-title">صنّف البيانات</h4>
+                <p class="step-body">حساسة / داخلية / عامة — مع تحديد الأطراف المتأثرة.</p>
+              </div>
+              <div class="step-card">
+                <h4 class="step-title">قيّم المخاطر</h4>
+                <p class="step-body">تحليل تلقائي + سياسات مخصصة واختيار الضوابط. القرار: سماح / حجب / مراجعة.</p>
+              </div>
+              <div class="step-card">
+                <h4 class="step-title">راقب النتائج</h4>
+                <p class="step-body">ماذا حدث بعد القرار؟ هل تغيرت المخاطر؟ مراجعة مستمرة للقرار.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Governance Lab Band -->
+    <section id="lab" class="lab-band">
+      <div class="container">
+        <h2 class="lab-heading">مختبر الحوكمة التفاعلي</h2>
+
+        <div class="lab-stage">
+          <svg class="lab-channel-svg" viewBox="0 0 1270 140" preserveAspectRatio="none" aria-hidden="true">
+            <path class="lab-dash-path" d="M 1270 70 L 760 70 M 620 70 L 320 70" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 6"/>
+          </svg>
+
+          <div class="lab-gateway-box">
+            <span class="brand-mark" style="width: 26px; height: 26px; background-color: #ffffff;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 5h7a4 4 0 0 1 0 7H6V5z"/>
+                <path d="M6 12h8a4 4 0 0 1 0 7H6v-7z"/>
+              </svg>
+            </span>
+            <span>AI Gateway</span>
+          </div>
+
+          <div class="lab-controls" role="group" aria-label="ضوابط مختبر الحوكمة">
+            <button type="button" class="lab-ctrl is-on" data-label="AIGAS Firewall: فحص المدخلات والمخرجات مفعّل" aria-pressed="true" aria-label="تبديل Firewall">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <rect x="7" y="7" width="10" height="10" rx="1"/>
+              </svg>
+            </button>
+            <button type="button" class="lab-ctrl is-on" data-label="AIGAS Risk Engine: تقييم المخاطر مفعّل" aria-pressed="true" aria-label="تبديل Risk Engine">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="15" r="4"/>
+                <path d="M10.85 12.15L19 4"/>
+                <path d="M18 5l2 2"/>
+              </svg>
+            </button>
+            <button type="button" class="lab-ctrl is-on" data-label="AIGAS Human Gate: الموافقات البشرية مفعّلة" aria-pressed="true" aria-label="تبديل Human Gate">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </button>
+            <button type="button" class="lab-ctrl is-off" data-label="AIGAS Ledger: سجل الأدلة التشغيلية" aria-pressed="false" aria-label="تبديل Ledger">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <path d="M9 8h4a2 2 0 0 1 0 4H9V8z"/>
+                <path d="M9 12h4.5a2 2 0 0 1 0 4H9v-4z"/>
+              </svg>
+            </button>
+            <button type="button" class="lab-ctrl is-off" data-label="AIGAS Secure Chat: الواجهة المؤسسية" aria-pressed="false" aria-label="تبديل Secure Chat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <line x1="4" y1="4" x2="20" y2="20"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="lab-caption">
+          خمسة منتجات. مسار واحد. كل طلب يمر عبر نفس البنية —<br>
+          فحص، تقييم مخاطر، موافقات بشرية، سجل أدلة، ثم الوصول الآمن.
+        </p>
+        <p class="lab-status-readout" id="labReadout" aria-live="polite">
+          الوضع النشط: 3 ضوابط مفعّلة على مسار AIGAS Kernel
+        </p>
+
+        <div class="lab-toggle-wrap">
+          <button type="button" class="lab-toggle" id="labToggle" aria-pressed="true" aria-label="تفعيل أو إيقاف الحوكمة الكاملة في المختبر">
+            <span class="lab-toggle-knob"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars & Sectors Band -->
+    <section class="pillars-sectors-band">
+      <div class="container">
+        <h2 class="section-heading pillars-heading">ثلاثة أعمدة. منصة واحدة.</h2>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal-item" data-delay="0">
+            <svg class="pillar-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+            <h3 class="pillar-title">الأمان والموثوقية</h3>
+            <p class="pillar-body">
+              فحص مستمر للمخاطر. منع التسريب. حماية من الهجمات المستهدفة عبر أي أداة ذكاء اصطناعي.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item" data-delay="100">
+            <svg class="pillar-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="15" r="4"/>
+              <path d="M10.85 12.15L19 4"/>
+              <path d="M18 5l2 2"/>
+              <path d="M15 8l2 2"/>
+            </svg>
+            <h3 class="pillar-title">الشفافية والمساءلة</h3>
+            <p class="pillar-body">
+              سجل كامل لكل تفاعل. تعرف من أرسل ماذا، ومتى، ولماذا. جاهز للمراجعة الداخلية والخارجية.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item" data-delay="200">
+            <svg class="pillar-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="4" y1="4" x2="20" y2="20"/>
+            </svg>
+            <h3 class="pillar-title">الخصوصية وحماية البيانات</h3>
+            <p class="pillar-body">
+              تحكم دقيق في ما يصل إلى أي نموذج خارجي. بياناتك الحساسة لا تغادر نطاقك دون موافقة واضحة.
+            </p>
+          </article>
+        </div>
+
+        <!-- Sectors -->
+        <div id="sectors" class="sectors-block">
+          <div class="sectors-head">
+            <div class="sectors-title-wrap">
+              <h2 class="section-heading">حلول لقطاعات محددة</h2>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+            <p class="sectors-sub">كل قطاع له متطلباته الخاصة. AIGAS يتكيف معها.</p>
+          </div>
+
+          <div class="sectors-grid">
+            <article class="sector-card dark reveal-item" data-delay="0">
+              <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+              <h3 class="sector-title">القطاع الحكومي</h3>
+              <p class="sector-body">
+                حوكمة ذكاء اصطناعي مصممة للجهات الحكومية — حماية البيانات السيادية، والامتثال للمعايير الوطنية.
+              </p>
+            </article>
+
+            <article class="sector-card dark reveal-item" data-delay="60">
+              <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"/>
+                <path d="M5 10v8"/>
+                <path d="M9 10v8"/>
+                <path d="M15 10v8"/>
+                <path d="M19 10v8"/>
+                <path d="M2 18h20"/>
+                <path d="M12 3L2 10h20L12 3z"/>
+              </svg>
+              <h3 class="sector-title">البنوك والخدمات المالية</h3>
+              <p class="sector-body">
+                ضوابط صارمة للبيانات المالية الحساسة ومسارات موافقة قابلة للتدقيق في كل معاملة واستعلام.
+              </p>
+            </article>
+
+            <article class="sector-card dark reveal-item" data-delay="120">
+              <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+              <h3 class="sector-title">الرعاية الصحية</h3>
+              <p class="sector-body">
+                حماية سجلات المرضى والبيانات السريرية مع تمكين الفرق الطبية من الاستفادة الآمنة من الذكاء الاصطناعي.
+              </p>
+            </article>
+
+            <article class="sector-card amber reveal-item" data-delay="180">
+              <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <line x1="9" y1="7" x2="9" y2="7.01"/>
+                <line x1="15" y1="7" x2="15" y2="7.01"/>
+                <line x1="9" y1="11" x2="9" y2="11.01"/>
+                <line x1="15" y1="11" x2="15" y2="11.01"/>
+                <path d="M9 21v-4h6v4"/>
+              </svg>
+              <h3 class="sector-title">القطاع الخاص والمؤسسات</h3>
+              <p class="sector-body">
+                حماية الابتكار دون إعاقته. سياسات مرنة تتكيف مع سرعة عملك — من الشركات الناشئة إلى المؤسسات الكبرى.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge & Pricing Stone Band -->
+    <section id="knowledge" class="stone-lower-band">
+      <div class="container">
+        <h2 class="section-heading knowledge-heading">مركز المعرفة</h2>
+
+        <div class="knowledge-grid">
+          <a href="#contact" class="knowledge-card">
+            <span class="knowledge-tag">دليل</span>
+            <h3 class="knowledge-title">حوكمة الذكاء الاصطناعي في السعودية</h3>
+            <p class="knowledge-body">
+              كيف تضع إطارًا فعّالًا لإدارة الذكاء الاصطناعي — من السياسات إلى الأدوات — بما يتوافق مع المتطلبات التنظيمية المحلية والدولية.
+            </p>
+            <span class="knowledge-link">اقرأ <span class="knowledge-arrow" aria-hidden="true">←</span></span>
+          </a>
+
+          <a href="#contact" class="knowledge-card">
+            <span class="knowledge-tag">سياسة</span>
+            <h3 class="knowledge-title">سياسة استخدام الذكاء الاصطناعي للموظفين</h3>
+            <p class="knowledge-body">
+              قالب جاهز لتوزيعه على فريقك — يوضح ما هو مسموح، وما يتطلب موافقة، وما هو ممنوع تمامًا.
+            </p>
+            <span class="knowledge-link">اقرأ <span class="knowledge-arrow" aria-hidden="true">←</span></span>
+          </a>
+
+          <a href="#contact" class="knowledge-card">
+            <span class="knowledge-tag">ورقة عمل</span>
+            <h3 class="knowledge-title">تقييم مخاطر الذكاء الاصطناعي</h3>
+            <p class="knowledge-body">
+              خطوات عملية لتقييم المخاطر المرتبطة باستخدام الذكاء الاصطناعي — قبل التنفيذ وخلال العمليات اليومية.
+            </p>
+            <span class="knowledge-link">اقرأ <span class="knowledge-arrow" aria-hidden="true">←</span></span>
+          </a>
+
+          <a href="#contact" class="knowledge-card">
+            <span class="knowledge-tag">حماية</span>
+            <h3 class="knowledge-title">حماية البيانات المؤسسية من تسربها</h3>
+            <p class="knowledge-body">
+              كيف تمنع الموظفين من إرسال بيانات حساسة إلى أدوات خارجية — سياسات واضحة + أدوات تقنية.
+            </p>
+            <span class="knowledge-link">اقرأ <span class="knowledge-arrow" aria-hidden="true">←</span></span>
+          </a>
+        </div>
+
+        <!-- Pricing -->
+        <div id="pricing" class="pricing-block">
+          <h2 class="section-heading pricing-heading">ابدأ بحماية بياناتك</h2>
+
+          <div class="pricing-grid">
+            <article class="tier-card">
+              <h3 class="tier-name">AIGAS — الحل المتكامل</h3>
+              <div class="tier-price-row">
+                <span class="tier-price">500</span>
+                <span class="tier-unit">SAR/month</span>
+              </div>
+              <p class="tier-desc">البنية الكاملة — جاهزة للتخصيص حسب احتياجاتك.</p>
+              <a href="#contact" class="btn btn-main btn-violet tier-cta">اطلب العرض</a>
+              <div class="tier-includes-label">يشمل:</div>
+              <ul class="tier-list">
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>AIGAS Firewall — فحص المدخلات والمخرجات</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>AIGAS Risk Engine — تقييم مخاطر حالات الاستخدام</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>AIGAS Human Gate — مسار المراجعة والموافقات</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>AIGAS Ledger — سجل الأدلة التشغيلية المحكومة</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>AIGAS Secure Chat — الواجهة المؤسسية الآمنة</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="tier-card">
+              <span class="tier-badge">سعر خاص</span>
+              <h3 class="tier-name">Enterprise</h3>
+              <div class="tier-price-row">
+                <span class="tier-price" style="font-size: 36px;">حسب متطلباتك</span>
+              </div>
+              <p class="tier-desc">حلول مخصصة — بما في ذلك نشر داخل نطاقك (On-Premise).</p>
+              <a href="#contact" class="btn btn-main btn-violet tier-cta">اطلب العرض</a>
+              <div class="tier-includes-label">يشمل:</div>
+              <ul class="tier-list">
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>كل ما في AIGAS</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>نشر On-Premise — بياناتك لا تغادر بنيتك</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>تكامل مخصص مع الأنظمة الداخلية</span>
+                </li>
+                <li>
+                  <svg class="tier-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>دعم مخصص</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Call -->
+    <section id="contact" class="closing-band">
+      <div class="container">
+        <h2 class="closing-headline">
+          هل أنت جاهز للتحكم<br>في ذكائك الاصطناعي؟
+        </h2>
+        <p class="closing-sub">
+          ابدأ بتقييم مجاني. فريقنا يساعدك في اختيار الحل المناسب — دون أي التزام.
+        </p>
+        <div class="closing-actions">
+          <a href="#pricing" class="btn btn-main btn-violet">ابدأ الآن</a>
+          <a href="/cdn-cgi/l/email-protection#ed8588818182ad8f9f848a85998c84c39e8c" class="btn btn-main btn-grey">تواصل معنا</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Still) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand-lockup" aria-label="BRIGHTAI">
+            <span class="brand-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 5h7a4 4 0 0 1 0 7H6V5z"/>
+                <path d="M6 12h8a4 4 0 0 1 0 7H6v-7z"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-wordmark">BRIGHTAI</span>
+              <span class="brand-tagline">AI SAFETY · GOVERNANCE</span>
+            </span>
+          </a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">المنصة</h3>
+          <ul class="footer-links">
+            <li><a href="#path">المسار</a></li>
+            <li><a href="#knowledge">المعرفة</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">القطاعات</h3>
+          <ul class="footer-links">
+            <li><a href="#sectors">القطاع الحكومي</a></li>
+            <li><a href="#sectors">البنوك والخدمات المالية</a></li>
+            <li><a href="#sectors">الرعاية الصحية</a></li>
+            <li><a href="#sectors">القطاع الخاص</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">الشركة</h3>
+          <ul class="footer-links">
+            <li><a href="#path">من نحن</a></li>
+            <li><a href="#contact">الوظائف</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 BRIGHTAI — AI SAFETY · GOVERNANCE</p>
+        <div class="footer-socials" aria-label="روابط التواصل">
+          <a href="#" aria-label="LinkedIn BRIGHTAI">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn AIGAS">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn Security">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn Governance">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          document.documentElement.classList.add('js-motion');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.add('is-loaded');
+            });
+          });
+        }
+
+        // Scroll reveals
+        if (!reduced && 'IntersectionObserver' in window) {
+          var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var el = entry.target;
+                var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                setTimeout(function () {
+                  el.classList.add('is-visible');
+                }, delay);
+                revealObserver.unobserve(el);
+              }
+            });
+          }, { threshold: 0.16 });
+
+          document.querySelectorAll('.reveal-item').forEach(function (item) {
+            revealObserver.observe(item);
+          });
+
+          // Workflow signature
+          var workflowEl = document.getElementById('workflow');
+          if (workflowEl) {
+            var wfObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  workflowEl.classList.add('is-visible');
+                  var circles = workflowEl.querySelectorAll('.wf-circle');
+                  circles.forEach(function (c, idx) {
+                    if (idx > 0) {
+                      setTimeout(function () {
+                        c.classList.add('bright');
+                      }, idx * 220);
+                    }
+                  });
+                  wfObserver.unobserve(workflowEl);
+                }
+              });
+            }, { threshold: 0.35 });
+            wfObserver.observe(workflowEl);
+          }
+
+          // Lab band reveal
+          var labEl = document.getElementById('lab');
+          if (labEl) {
+            var labObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  labEl.classList.add('is-visible');
+                  labObserver.unobserve(labEl);
+                }
+              });
+            }, { threshold: 0.25 });
+            labObserver.observe(labEl);
+          }
+        }
+
+        // Interactive Governance Lab
+        var labToggle = document.getElementById('labToggle');
+        var labControls = document.querySelectorAll('.lab-ctrl');
+        var labReadout = document.getElementById('labReadout');
+
+        function updateLabReadout(customMsg) {
+          if (!labReadout) return;
+          if (customMsg) {
+            labReadout.textContent = customMsg;
+            return;
+          }
+          var activeCount = document.querySelectorAll('.lab-ctrl.is-on').length;
+          labReadout.textContent = 'الوضع النشط: ' + activeCount + ' ضوابط مفعّلة على مسار AIGAS Kernel';
+        }
+
+        labControls.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var isOn = btn.classList.toggle('is-on');
+            btn.classList.toggle('is-off', !isOn);
+            btn.setAttribute('aria-pressed', String(isOn));
+            updateLabReadout(isOn ? btn.getAttribute('data-label') : null);
+          });
+        });
+
+        if (labToggle) {
+          labToggle.addEventListener('click', function () {
+            var nextState = labToggle.getAttribute('aria-pressed') !== 'true';
+            labToggle.setAttribute('aria-pressed', String(nextState));
+            labControls.forEach(function (btn, idx) {
+              var shouldBeOn = nextState ? (idx < 3) : false;
+              btn.classList.toggle('is-on', shouldBeOn);
+              btn.classList.toggle('is-off', !shouldBeOn);
+              btn.setAttribute('aria-pressed', String(shouldBeOn));
+            });
+            updateLabReadout(nextState ? 'تم تفعيل مسار الحوكمة القياسي (3 ضوابط نشطة)' : 'تم إيقاف الضوابط في المختبر للمقارنة');
+          });
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
+</body>
+</html>

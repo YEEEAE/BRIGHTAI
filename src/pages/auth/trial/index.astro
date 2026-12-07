@@ -6,15 +6,17 @@ import { issueChallenge, challengeCookie } from '../../../server/trial/auth.mjs'
 import { isPortalEnabled } from '../../../server/kernel/env.mjs';
 import { authDestination } from '../../../shared/auth-navigation.mjs';
 import { googleAuthEnabled } from '../../../server/kernel/google-auth.mjs';
+import { authConfig } from '../../../server/kernel/auth.mjs';
 import { CONSENT_TEXT, freeMailEnabled } from '../../../server/trial/policy.mjs';
 
 export const prerender = false;
 const portalEnabled = isPortalEnabled();
 const query = new URLSearchParams({ trial: 'workspace', product: Astro.url.searchParams.get('product') ?? '' });
 const destination = authDestination(query);
-const googlePath = '/auth/sign-in/?' + query;
+const passwordAuthReady = Boolean(authConfig()) && portalEnabled;
+const signInPath = '/auth/sign-in/?' + query;
 let challengeReady = false;
-if (portalEnabled) {
+if (passwordAuthReady) {
   try {
     Astro.cookies.set(challengeCookie(), issueChallenge(), {
       httpOnly: true,
@@ -50,7 +52,8 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     <p class="lead">سجّل الدخول لتجربة الحوكمة ببيانات اصطناعية.</p>
     {portalEnabled && (googleAuthEnabled() || challengeReady) ? (
       <div class="trial-auth-body">
-        {googleAuthEnabled() && <a href={googlePath}>المتابعة باستخدام <bdi dir="ltr">Google</bdi></a>}
+        {googleAuthEnabled() && <a href={signInPath}>المتابعة باستخدام <bdi dir="ltr">Google</bdi></a>}
+        {passwordAuthReady && <a href={signInPath}>تسجيل الدخول بالبريد وكلمة المرور</a>}
         {challengeReady && <>
         <p class="trial-auth-status" id="trial-auth-status" role="status" aria-live="polite">جارٍ التحقق من الجلسة…</p>
         <form id="trial-request-form" class="trial-auth-form" data-destination={destination.path} novalidate>
@@ -71,7 +74,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
         <div class="trial-auth-consent">
           <h2>قبل البدء</h2>
           <ul>{CONSENT_TEXT.body.map((line) => (<li>{line}</li>))}</ul>
-          <p class="trial-auth-note">ستظهر شاشة الموافقة الكاملة مرة ثانية داخل المساحة قبل إنشاء مساحة العمل. <a href="/data-handling/">معالجة البيانات</a></p>
+          <p class="trial-auth-note"><a href="/data-handling/">معالجة البيانات</a></p>
         </div>
       </div>
     ) : (

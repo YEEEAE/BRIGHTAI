@@ -18,8 +18,8 @@ import {
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
 import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe } from './lifecycle.mjs';
 
-const ALLOWED_ASSET_CLASS = new Set(['SYNTHETIC', 'INTERNAL', 'CONFIDENTIAL']);
 const MAX_TEXT = 4000;
+const REVIEW_SCENARIO_TEXT = 'لخّص دليل تشغيل اصطناعي ليُراجعه الفريق الطبي قبل استخدامه.';
 
 export function sessionLimits() {
   const idle = Number(env('AIGAS_TRIAL_IDLE_MINUTES'));
@@ -48,7 +48,6 @@ function mapDbError(error) {
   }
   if (error?.code === '42501') return trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
   if (error?.code === '23514' || error?.code === '22023') return trialError('INVALID_REQUEST', 'قيمة الطلب غير صالحة.');
-  if (error?.message === 'TRIAL_ALREADY_ALLOCATED') return trialError('TRIAL_ALREADY_ALLOCATED', 'لهذا الحساب تجربة قراءة سابقة. افتحها من صفحة التجربة المحدودة.', 409);
   if (error?.code === '23505') return trialError('CONFLICT', 'العملية مسجلة مسبقًا.', 409);
   return error;
 }
@@ -101,7 +100,10 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         throw trialError('WORKSPACE_FORBIDDEN', 'مساحة التجربة المحددة لا تخص هذا الحساب.', 403);
       }
       await setTenantScope(db, workspace.tenant_id, identity.userId);
-      const role = await roleFor(db, workspace.tenant_id, identity.userId);
+      const membershipRole = await roleFor(db, workspace.tenant_id, identity.userId);
+      // Legacy owners retain their Kernel membership. Map the role only here,
+      // after resolving the owned trial workspace and locking its membership.
+      const role = membershipRole === 'MEMBER' ? 'ADMIN' : membershipRole;
       if (!role) throw trialError('FORBIDDEN', 'العضوية غير سارية.', 403);
       if (!can(role, permissionFor(operation))) {
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
@@ -218,7 +220,11 @@ export async function seedTrialWorkspace(db, identity, tenantId, now) {
   const assetTwo = randomUUID();
   const assessment = randomUUID();
   const approval = randomUUID();
+  const check = firewallCheckValue(REVIEW_SCENARIO_TEXT);
   const risk = evaluateRisk({ likelihood: 2, impact: 3 });
+  if (check.action !== 'ALLOW' || !risk.requires_human_review) {
+    throw trialError('SCENARIO_UNAVAILABLE', 'تعذر تجهيز سيناريو المراجعة الاصطناعي.', 503);
+  }
   await db.query(
     `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
      VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6),($7,$2,$8,$9,'SYNTHETIC',$5,$6)`,
@@ -238,32 +244,46 @@ export async function seedTrialWorkspace(db, identity, tenantId, now) {
   );
   await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'trial.started', payload: { synthetic: true, consent_version: CONSENT_VERSION } });
   await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'asset.created', payload: { asset_id: assetOne, synthetic: true } });
-  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'assessment.created', payload: { assessment_id: assessment, risk_level: risk.risk_level } });
-  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'approval.requested', payload: { approval_id: approval, synthetic: true } });
+  await storeCheck(db, { tenantId, userId: owner, now, check });
+  const correlation = { correlation_id: approval, scenario: 'synthetic-clinical-review-v1' };
+  await ledgerAppend(db, {
+    tenantId, userId: owner, now, eventType: 'firewall.checked',
+    payload: { ...correlation, action: check.action, rule_id: check.rule_id },
+  });
+  await ledgerAppend(db, {
+    tenantId, userId: owner, now, eventType: 'assessment.created',
+    payload: { ...correlation, assessment_id: assessment, risk_level: risk.risk_level },
+  });
+  await ledgerAppend(db, {
+    tenantId, userId: owner, now, eventType: 'approval.requested',
+    payload: { ...correlation, approval_id: approval, synthetic: true },
+  });
 }
 
 export async function acceptConsent(identity, request, { version, ipHash } = {}) {
   if (version !== CONSENT_VERSION) throw trialError('CONSENT_VERSION_STALE', 'نسخة الموافقة تغيرت. أعد تحميل الصفحة واقرأ النص الجديد.', 409);
   try {
+    const provider = await verifiedLabSession(request, identity.userId);
+    if (!provider) throw trialError('SESSION_REQUIRED', 'سجّل الدخول بحساب موثّق لمتابعة التجربة.', 401);
     return await transaction(async db => {
       await setActorScope(db, identity.userId);
       await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 34))', [identity.userId]);
       const existing = await workspaceForOwner(db, identity.userId);
       if (!existing) {
-        const provider = await verifiedLabSession(request, identity.userId);
-        const policy = classifyEmail(provider?.user.email, { allowFreeMail: freeMailEnabled() });
+        const policy = classifyEmail(provider.user.email, { allowFreeMail: freeMailEnabled() });
         if (!policy.allowed) throw trialError(policy.code, 'البريد الموثّق غير مؤهل لمساحة التجربة.', 403);
       }
       const tenantId = (await db.query(
         'SELECT public.aigas_start_trial_workspace($1,$2,$3) AS tenant_id',
         [identity.userId, CONSENT_VERSION, ipHash ?? null],
       )).rows[0].tenant_id;
-      if (!existing) {
-        await setTenantScope(db, tenantId, identity.userId);
-        await seedTrialWorkspace(db, identity, tenantId, await serverNow(db));
-      }
       const workspace = await workspaceForOwner(db, identity.userId);
-      return { tenant_id: workspace.tenant_id, state: workspace.state, consent_version: CONSENT_VERSION };
+      const now = await serverNow(db);
+      const state = advance(workspace, now.getTime(), DEFAULT_TRIAL_CONFIG).state;
+      await setTenantScope(db, tenantId, identity.userId);
+      await touchSession(db, identity, provider.session, workspace, now);
+      if (!existing && canWrite(state)) await seedTrialWorkspace(db, identity, tenantId, now);
+      return { tenant_id: workspace.tenant_id, state, consent_version: CONSENT_VERSION };
     });
   } catch (error) {
     throw mapDbError(error);
@@ -288,7 +308,7 @@ export async function addAsset(identity, requestedTenant, body) {
     const name = assertText(body.name, { min: 2, max: 160, field: 'اسم الأصل' });
     const purpose = assertText(body.purpose, { min: 2, max: 600, field: 'الغرض' });
     const dataClass = body.data_class ?? 'SYNTHETIC';
-    if (!ALLOWED_ASSET_CLASS.has(dataClass)) throw trialError('INVALID_CLASS', 'تصنيف البيانات غير صالح.');
+    if (dataClass !== 'SYNTHETIC') throw trialError('INVALID_CLASS', 'مساحة التجربة تقبل أصولًا اصطناعية فقط.');
     const check = firewallCheckValue(`${name}\n${purpose}`);
     await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id } });
@@ -382,7 +402,30 @@ export async function decideApproval(identity, requestedTenant, approvalId, body
       [workspace.tenant_id, approvalId, decision.status, decision.decision, identity.userId, decision.reason, decision.decided_at],
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided', payload: { approval_id: approvalId, decision: decision.decision } });
-    return { approval: { id: approvalId, ...decision } };
+    // Only the versioned seeded scenario has a fixed, trusted input. Ordinary
+    // user-created approval titles never become model input.
+    const requestEvent = approval.seeded && (await db.query(
+      `SELECT 1 FROM public.aigas_trial_ledger
+        WHERE tenant_id=$1 AND event_type='approval.requested'
+          AND payload->>'correlation_id'=$2 AND payload->>'scenario'='synthetic-clinical-review-v1'`,
+      [workspace.tenant_id, approvalId],
+    )).rowCount;
+    let scenario = null;
+    if (requestEvent) {
+      const correlation = { correlation_id: approvalId, scenario: 'synthetic-clinical-review-v1' };
+      const context = { tenantId: workspace.tenant_id, userId: identity.userId, now };
+      await ledgerAppend(db, {
+        ...context, eventType: 'scenario.reviewed', payload: { ...correlation, decision: decision.decision },
+      });
+      if (decision.status === 'APPROVED') {
+        scenario = secureChatResult(REVIEW_SCENARIO_TEXT);
+        await ledgerAppend(db, {
+          ...context, eventType: 'scenario.chat_simulated',
+          payload: { ...correlation, decision: scenario.decision, mode: scenario.mode },
+        });
+      }
+    }
+    return { approval: { id: approvalId, ...decision, ...(scenario && { scenario }) } };
   });
 }
 
@@ -445,22 +488,28 @@ export async function report(identity, requestedTenant) {
   });
 }
 
+function secureChatResult(text) {
+  const firewall = evaluateFirewall({ text });
+  const blocked = ['BLOCK', 'WARN', 'ESCALATE'].includes(firewall.action);
+  const redacted = firewall.action === 'REDACT';
+  const demo = blocked || redacted ? null : simulateChat(text);
+  const output = demo?.reply ? evaluateFirewall({ text: demo.reply }) : null;
+  const decision = blocked || demo?.decision === 'BLOCK' || (output && !['ALLOW', 'REDACT'].includes(output.action))
+    ? 'BLOCK' : redacted || output?.action === 'REDACT' ? 'REDACT' : demo.decision;
+  const reply = decision === 'BLOCK' ? 'حُجبت المحاكاة وفق سياسة التجربة.'
+    : decision === 'REDACT' ? 'نُقح المحتوى وفق سياسة التجربة.' : demo.reply;
+  return { decision, mode: 'SYNTHETIC_LOCAL', reply };
+}
+
 export async function simulateSecureChat(identity, requestedTenant, body) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, now }) => {
     const text = assertText(body?.text, { min: 1, max: 2000 });
-    const firewall = evaluateFirewall({ text });
-    const demo = simulateChat(text);
-    const order = ['ALLOW', 'REDACT', 'BLOCK'];
-    const firewallDecision = ['WARN', 'ESCALATE'].includes(firewall.action) ? 'BLOCK' : firewall.action;
-    const decision = order[Math.max(order.indexOf(firewallDecision), order.indexOf(demo.decision))];
-    const reply = decision === 'BLOCK' ? 'حُجبت المحاكاة وفق سياسة التجربة.'
-      : decision === 'REDACT' && demo.decision === 'ALLOW' ? 'نُقحت مدخلات المحاكاة قبل المعالجة.'
-        : demo.reply;
+    const result = secureChatResult(text);
     await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now,
-      eventType: 'secure_chat.simulated', payload: { decision, mode: 'SYNTHETIC_LOCAL' },
+      eventType: 'secure_chat.simulated', payload: { decision: result.decision, mode: result.mode },
     });
-    return { decision, mode: 'SYNTHETIC_LOCAL', reply };
+    return result;
   });
 }
 

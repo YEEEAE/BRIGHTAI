@@ -38,14 +38,15 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
           <div class="section-heading"><div><p class="overline">01 / CONSENT</p><h2>موافقة قبل إنشاء المساحة</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
           <ul class="consent-list">{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
           <p class="health-note">تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
-          <label class="consent-check"><input type="checkbox" data-consent-check /> أقرأتُ النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
-          <Button type="button" data-consent-accept disabled>أنشئ مساحة التجربة</Button>
+          <label class="consent-check"><input type="checkbox" data-consent-check /> قرأت النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
+          <Button type="button" data-consent-accept disabled>أوافق وأفتح المختبر</Button>
         </Card>
 
         <div data-trial-content hidden>
           <nav aria-label="منتجات مساحة التجربة">
             {productNavigation.map(item => <a href={'#' + item.slug}>{item.name}</a>)}
           </nav>
+          <p><a href="/demo/governance/">مكتبة سيناريوهات الحوكمة</a> · <a href="/app/profile/">حسابي</a> · <a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></p>
           <div class="trial-grid">
             <Card data-trial-lifecycle>
               <p class="overline">02 / LIFECYCLE</p>
@@ -80,6 +81,8 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
             <Card id="human-gate" tabindex="-1">
               <p class="overline">05 / HUMAN GATE</p>
               <h2>قرار بشري</h2>
+              <p>في سيناريو المراجعة الاصطناعي المرفق بالمساحات الجديدة، يشغّل الاعتماد محاكاة Secure Chat ويضيف النتيجة إلى Ledger.</p>
+              <p class="trial-result" data-approval-result role="status"></p>
               <form data-approval-form class="trial-form">
                 <label for="approval-title">عنوان الطلب</label>
                 <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />

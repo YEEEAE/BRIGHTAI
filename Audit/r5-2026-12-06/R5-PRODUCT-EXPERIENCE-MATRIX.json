@@ -1,0 +1,40 @@
+{
+  "status": "PARTIAL",
+  "products": [
+    {
+      "product": "firewall",
+      "coreOperation": "PASS_LOCAL",
+      "fullParity": "PARTIAL",
+      "production": "NOT_TESTED",
+      "detail": "فحص اصطناعي خادمي، حفظ القرار وسببه، وLedger. محرك التجربة لا يثبت تكافؤ كل قواعد الإنتاج."
+    },
+    {
+      "product": "human-gate",
+      "coreOperation": "PASS_LOCAL",
+      "fullParity": "PARTIAL",
+      "production": "NOT_TESTED",
+      "detail": "طلب وقرار مراجعة، فصل مسؤوليات، وحالة محفوظة. السيناريو المرفق يستخدم طالبًا اصطناعيًا معلنًا."
+    },
+    {
+      "product": "risk-engine",
+      "coreOperation": "PASS_LOCAL",
+      "fullParity": "PARTIAL",
+      "production": "NOT_TESTED",
+      "detail": "سجل أصول وتقييم 3×3 وتاريخ في التصدير. المعالجة المتقدمة والمقارنة غير متكاملتين في المساحة."
+    },
+    {
+      "product": "ledger",
+      "coreOperation": "PASS_LOCAL",
+      "fullParity": "PARTIAL",
+      "production": "NOT_TESTED",
+      "detail": "سلسلة الأدلة، التحقق والتصدير. لا توجد عملية تعديل أو حذف للعميل."
+    },
+    {
+      "product": "secure-chat",
+      "coreOperation": "PASS_LOCAL",
+      "fullParity": "PARTIAL",
+      "production": "NOT_TESTED",
+      "detail": "فحص خادمي للمدخل والمخرج ومحاكاة محلية بلا مزود خارجي. يحفظ Ledger القرار دون نص المحادثة."
+    }
+  ]
+}

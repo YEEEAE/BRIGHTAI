@@ -77,16 +77,17 @@ function mountAccount(root: HTMLDetailsElement) {
     trialStatus.textContent = 'جارٍ التحقق…';
     try {
       // An account's own trial is independent of the currently selected workspace.
-      const response = await appFetch(auth, '/app/api/trial/', {}, { useSelectedWorkspace: false });
+      const response = await appFetch(auth, '/app/api/trial/workspace/summary/', {}, { useSelectedWorkspace: false });
       if (version !== generation || !root.open) return;
       if (!response.ok) throw new Error('trial unavailable');
       const data = await response.json();
       if (version !== generation || !root.open) return;
-      const state = data.status as keyof typeof labels;
+      const state = ['active', 'expiring'].includes(data.state) ? 'ACTIVE'
+        : data.state === 'pending_consent' ? 'NOT_STARTED' : 'EXPIRED';
       trialStatus.textContent = labels[state] ?? 'غير متاحة';
-      if (state === 'ACTIVE' && Number.isFinite(data.remainingSeconds)) {
+      if (state === 'ACTIVE' && Number.isFinite(data.lifecycle?.remaining_ms)) {
         const started = performance.now();
-        const duration = Math.max(0, data.remainingSeconds);
+        const duration = Math.max(0, Math.ceil(data.lifecycle.remaining_ms / 1000));
         const tick = () => {
           const seconds = Math.max(0, duration - Math.floor((performance.now() - started) / 1000));
           const clock = [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]

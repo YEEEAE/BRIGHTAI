@@ -1,38 +1,9 @@
 ---
-import Card from '../../../components/design-system/Card.astro';
-import EmptyState from '../../../components/design-system/EmptyState.astro';
-import LinkButton from '../../../components/design-system/LinkButton.astro';
-import Button from '../../../components/design-system/Button.astro';
-import { trialAccountPath, trialWorkspaceEntryPath } from '../../../shared/access-journey.mjs';
 import { productForSlug } from '../../../shared/product-navigation.mjs';
-import AppLayout from '../../../layouts/AppLayout.astro';
-import {authConfig} from '../../../server/kernel/auth.mjs';
-export const prerender=false;
-const config=authConfig();
+
+export const prerender = false;
 const product = productForSlug(Astro.url.searchParams.get('product'));
+const suffix = product ? '?' + new URLSearchParams({ product: product.slug }) : '';
+Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+return Astro.redirect('/app/trial/workspace/' + suffix, 302);
 ---
-<AppLayout title="استكشافك المحدود">
- <section data-trial-home data-auth-configured={!!config} data-trial-product={product?.slug}>
-  <h1>تجربة BRIGHTAI لمدة 48 ساعة</h1>
-  {product && <p>المنتج المختار <bdi dir="ltr">{product.name}</bdi></p>}
-  <details><summary>نطاق التجربة</summary><p>لكل حساب موثّق تجربة واحدة للقراءة في مساحة ببيانات اصطناعية. يبدأ العدّ عند التفعيل.</p></details>
-  <p data-trial-status role="status" aria-live="polite">{config ? 'جارٍ التحقق من الجلسة…' : 'خدمة الدخول غير مهيأة حاليًا.'}</p>
-  <LinkButton data-trial-signin href={trialAccountPath(product?.slug)} hidden>إنشاء حساب أو تسجيل الدخول</LinkButton>
-  <Button type="button" data-trial-start hidden>ابدأ تجربة 48 ساعة</Button>
-  <Button variant="secondary" type="button" data-trial-refresh hidden>تحديث الحالة</Button>
-  <Card data-trial-summary hidden><h2>مدة التجربة</h2><p data-trial-clock></p></Card>
-  <EmptyState data-trial-empty role="status" hidden>لا توجد منتجات متاحة للقراءة في هذه المساحة الآن.</EmptyState>
-  <div class="trial-grid" data-trial-products></div>
-  <noscript><p>فعّل JavaScript للتحقق من الجلسة والإتاحة.</p></noscript>
-  <p><a href={trialWorkspaceEntryPath(product?.slug)}>افتح مساحة تجربة الحوكمة</a> · <a href="/demo/governance/">مختبر الحوكمة دون حساب</a> · <a href="/products/">المختبرات العامة</a> · <a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></p>
- </section>
-</AppLayout>
-<script>import '../../../scripts/trial-home';</script>
-<style>
- [data-trial-home]{max-width:1100px;margin:auto;padding:24px;overflow-wrap:anywhere}
- h1{font-size:clamp(28px,5vw,48px)}p{line-height:1.9;margin-block:18px}
- .trial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-block:24px}
- summary { cursor:pointer; line-height:var(--ds-control-size); }
- [data-trial-home] :global(p a:not(.ds-button)) { text-decoration:underline; }
- [data-trial-home] :global(.ds-button) { margin-block:var(--spacing-6); margin-inline-end:var(--spacing-6); }
-</style>
