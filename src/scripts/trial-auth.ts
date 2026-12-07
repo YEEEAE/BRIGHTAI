@@ -23,7 +23,7 @@ const messages: Record<string, string> = {
 };
 
 function setStatus(text: string) {
-  if (status) status.textContent = text;
+  if (status) (status as HTMLElement).textContent = text;
 }
 
 async function post(path: string, body: object) {
@@ -71,6 +71,8 @@ requestForm?.addEventListener('submit', event => {
     requestedEmail = value;
     if (emailDisplay) emailDisplay.textContent = value;
     requestForm.hidden = true;
+    document.querySelector('[data-trial-entry]')?.removeAttribute('aria-current');
+    document.querySelector('[data-trial-verification]')?.setAttribute('aria-current', 'step');
     if (verifyForm) verifyForm.hidden = false;
     code?.focus();
     setStatus('أُرسل الرمز. أدخله لفتح المساحة.');

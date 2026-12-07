@@ -1,0 +1,44 @@
+[
+  {
+    "reference": "Profile.html",
+    "route": "/app/profile/",
+    "files": [
+      "src/pages/app/profile/index.astro",
+      "src/layouts/AppLayout.astro",
+      "src/scripts/profile.ts"
+    ],
+    "status": "implemented_partial"
+  },
+  {
+    "reference": "Trial-Onboarding.html",
+    "route": "/auth/trial/",
+    "files": [
+      "src/pages/auth/trial/index.astro",
+      "src/scripts/trial-auth.ts",
+      "public/images/trial-onboarding",
+      "src/pages/app/trial/workspace.astro",
+      "src/scripts/trial-workspace.ts"
+    ],
+    "status": "implemented_partial"
+  },
+  {
+    "reference": "bright-ai-8-settings.html",
+    "route": "/app/settings/",
+    "status": "missing"
+  },
+  {
+    "reference": "bright-ai-9-account-menu.html",
+    "route": "WorkspaceAccount",
+    "status": "missing"
+  },
+  {
+    "reference": "bright-ai-11-trial-lifecycle.html",
+    "route": "/app/trial/workspace/",
+    "status": "missing"
+  },
+  {
+    "reference": "bright-ai-12-workspace.html",
+    "route": "/app/kernel/",
+    "status": "missing"
+  }
+]

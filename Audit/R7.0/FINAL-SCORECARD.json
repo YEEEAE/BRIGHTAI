@@ -1,0 +1,48 @@
+{
+  "status": "BLOCKED — OWNER ACTION REQUIRED",
+  "acceptanceThreshold": 95,
+  "verifiedScore": null,
+  "criteria": [
+    {
+      "area": "visual fidelity",
+      "weight": 25,
+      "score": null
+    },
+    {
+      "area": "backend integration",
+      "weight": 20,
+      "score": null
+    },
+    {
+      "area": "authentication and security",
+      "weight": 15,
+      "score": null
+    },
+    {
+      "area": "trial lifecycle",
+      "weight": 10,
+      "score": null
+    },
+    {
+      "area": "lab integration",
+      "weight": 10,
+      "score": null
+    },
+    {
+      "area": "component architecture",
+      "weight": 5,
+      "score": null
+    },
+    {
+      "area": "responsive and accessibility",
+      "weight": 10,
+      "score": null
+    },
+    {
+      "area": "performance and motion",
+      "weight": 5,
+      "score": null
+    }
+  ],
+  "reason": "Four approved references are missing. Visual, functional and performance evidence does not cover the full R7 acceptance boundary."
+}

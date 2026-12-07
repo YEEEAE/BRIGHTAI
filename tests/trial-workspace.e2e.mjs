@@ -183,12 +183,30 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext();
   const browserPage = await context.newPage();
+  const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
+  async function checkAccountLayout(page, surface) {
+    const viewport = page.viewportSize();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${surface}: ${width}px`);
+      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 1440].includes(width)) {
+        await page.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `${surface}-${width}.png`), fullPage: true });
+      }
+    }
+    if (viewport) await page.setViewportSize(viewport);
+  }
   const browserSignIn = async (page, email) => {
     await page.goto(origin + '/auth/trial/?product=secure-chat');
+    if (page === browserPage) {
+      await checkAccountLayout(page, 'onboarding');
+      const image = page.locator('.trial-door');
+      await image.evaluate(node => node.decode());
+    }
     await page.locator('#trial-email').fill(email);
     await new Promise(resolve => setTimeout(resolve, 1300));
     await page.locator('[data-submit]').click();
     await page.locator('#trial-code').fill('123456');
+    assert.equal(await page.locator('[data-trial-verification]').getAttribute('aria-current'), 'step');
     const verifiedRequest = page.waitForResponse(response => response.url().includes('/auth/trial/api/verify/'));
     await page.locator('[data-verify]').click();
     assert.equal((await verifiedRequest).status(), 200);
@@ -210,6 +228,20 @@ try {
   await browserPage.locator('[data-consent-check]').check();
   await browserPage.locator('[data-consent-accept]').click();
   await browserPage.locator('[data-secure-chat-form]').waitFor({ state: 'visible' });
+  const profilePage = await context.newPage();
+  await profilePage.goto(origin + '/app/profile/');
+  await profilePage.locator('[data-profile-window]').waitFor({ state: 'visible' });
+  assert.equal(await profilePage.locator('[data-profile-email]').textContent(), browserUser.email);
+  assert.match(await profilePage.locator('[data-profile-clock]').textContent(), /^\d{2}:\d{2}:\d{2}$/);
+  const trialStart = await profilePage.locator('[data-profile-start]').textContent();
+  const trialEnd = await profilePage.locator('[data-profile-end]').textContent();
+  await profilePage.reload();
+  await profilePage.locator('[data-profile-window]').waitFor({ state: 'visible' });
+  assert.equal(await profilePage.locator('[data-profile-start]').textContent(), trialStart);
+  assert.equal(await profilePage.locator('[data-profile-end]').textContent(), trialEnd);
+  await checkAccountLayout(profilePage, 'profile');
+  await profilePage.close();
+  console.log('PASS Chrome: onboarding and authenticated profile at nine widths, OTP step and stable trial dates');
   await browserPage.locator('#secure-chat-assessment').selectOption({ index: 1 });
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
   await browserPage.locator('[data-secure-chat-form] button').click();
@@ -535,6 +567,9 @@ try {
   // The only remaining write is the scheduled purge. It removes content and
   // leaves a content-free record.
   await owner.query("UPDATE public.aigas_trial_workspaces SET read_only_until=clock_timestamp()-interval '500 milliseconds' WHERE tenant_id=$1", [tenant]);
+  const pendingPurge = await call('/app/api/trial/workspace/summary', { headers: auth });
+  assert.equal(pendingPurge.body.state, 'purged');
+  assert.equal(pendingPurge.body.purge_confirmed, false);
   const scheduler = await owner.connect();
   try {
     await scheduler.query('BEGIN');
@@ -547,6 +582,7 @@ try {
   }
   const purged = await call('/app/api/trial/workspace/summary', { headers: auth });
   assert.equal(purged.body.state, 'purged');
+  assert.equal(purged.body.purge_confirmed, true);
   const gone = await call('/app/api/trial/workspace/assets', { headers: auth });
   assert.equal(gone.status, 410);
   assert.equal(gone.body.code, 'TRIAL_PURGED');

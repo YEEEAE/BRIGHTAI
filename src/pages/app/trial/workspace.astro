@@ -42,7 +42,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
         <Button type="button" variant="secondary" data-trial-retry hidden>أعد تحميل بيانات المساحة</Button>
 
         <Card data-consent-card hidden>
-          <div class="section-heading"><div><h2>موافقة قبل إنشاء المساحة</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
+          <div class="section-heading"><div><h2>{CONSENT_TEXT.title}</h2></div><Badge tone="info">نسخة {CONSENT_TEXT.version}</Badge></div>
           <ul class="consent-list">{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
           <p class="health-note">تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
           <label class="consent-check"><input type="checkbox" data-consent-check /> قرأت النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
@@ -245,4 +245,14 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
     <noscript><p>فعّل JavaScript لاستخدام مساحة التجربة.</p></noscript>
   </section>
 </AppLayout>
+<style>
+  .trial-workspace :global([data-consent-card]) {
+    background: #e5f8ef;
+    color: #15241d;
+    border-color: #c7ded2;
+  }
+  .trial-workspace :global([data-consent-card] :is(.health-note, .consent-list, .consent-check, h2)) {
+    color: inherit;
+  }
+</style>
 <script>import '../../../scripts/trial-workspace';</script>

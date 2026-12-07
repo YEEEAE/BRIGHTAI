@@ -2,6 +2,7 @@ import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspa
 
 type Summary = {
   configured: boolean;
+  purge_confirmed?: boolean;
   state: string;
   role: string | null;
   tenant_id: string | null;
@@ -217,7 +218,9 @@ async function load() {
     renderClock(summary);
     if (summary.state === 'purged') {
       content.hidden = true;
-      setStatus('انتهت فترة الاحتفاظ وحُذفت محتويات المساحة.');
+      setStatus(summary.purge_confirmed
+        ? 'انتهت فترة الاحتفاظ وحُذفت محتويات المساحة.'
+        : 'انتهت فترة إتاحة مساحة التجربة.');
       return;
     }
     for (const control of root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(

@@ -1,0 +1,67 @@
+{
+  "profile": [
+    {
+      "ui": "identity and current session",
+      "controller": "profile.ts",
+      "api": "GET /auth/api/get-session/",
+      "authority": "Neon Auth session"
+    },
+    {
+      "ui": "session count",
+      "controller": "profile.ts",
+      "api": "GET /auth/api/list-sessions/",
+      "authority": "Neon Auth session"
+    },
+    {
+      "ui": "memberships",
+      "controller": "profile.ts",
+      "api": "GET /app/api/kernel/",
+      "authority": "Kernel membership resolution"
+    },
+    {
+      "ui": "trial state and progress",
+      "controller": "profile.ts",
+      "api": "GET /app/api/trial/workspace/summary/",
+      "authority": "owned workspace, role and database clock"
+    },
+    {
+      "ui": "profile sign-out",
+      "controller": "profile.ts",
+      "api": "POST /auth/api/sign-out/",
+      "authority": "existing workspace auth adapter"
+    }
+  ],
+  "onboarding": [
+    {
+      "ui": "Google and password",
+      "controller": "existing auth-page.ts",
+      "destination": "/auth/sign-in/?trial=workspace",
+      "authority": "existing Neon Auth integration"
+    },
+    {
+      "ui": "registration",
+      "controller": "existing auth-page.ts",
+      "destination": "/auth/sign-up/?trial=workspace",
+      "authority": "existing Neon Auth integration"
+    },
+    {
+      "ui": "OTP request and resend",
+      "controller": "trial-auth.ts",
+      "api": "POST /auth/trial/api/request/",
+      "authority": "trial challenge, email policy and rate limit"
+    },
+    {
+      "ui": "OTP verification",
+      "controller": "trial-auth.ts",
+      "api": "POST /auth/trial/api/verify/",
+      "authority": "existing provider verification and session cookies"
+    },
+    {
+      "ui": "consent and provisioning",
+      "controller": "trial-workspace.ts",
+      "api": "/app/api/trial/workspace/",
+      "authority": "versioned consent, authenticated identity and transactional workspace service"
+    }
+  ],
+  "scope": "Changed entry points and their existing operations. The four missing visual references prevent a complete R7 interaction matrix."
+}

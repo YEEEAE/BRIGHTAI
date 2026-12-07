@@ -3,24 +3,22 @@ import AppLayout from '../../../layouts/AppLayout.astro';
 export const prerender = false;
 ---
 <!-- UI reference: Made Good Designs, https://madegooddesigns.com/inspiration/ui/profile-web-minimal-ff9b4ae8b8fb -->
-<AppLayout title="الملف الشخصي" confidential>
+<AppLayout title="الملف الشخصي" confidential accountPage>
   <section class="profile" data-profile>
-    <header class="profile-header">
-      <p class="eyebrow">حسابك في BRIGHTAI</p>
-      <h1>الملف الشخصي</h1>
-      <p>بيانات حسابك وعضوياتك وحالة تجربتك في مكان واحد.</p>
-    </header>
-    <p data-profile-status role="status" aria-live="polite">جارٍ التحقق من حسابك…</p>
+    <h1 class="profile-title" id="identity-heading">الملف الشخصي</h1>
+    <p class="profile-status" data-profile-status role="status" aria-live="polite">جارٍ التحقق من حسابك…</p>
     <a data-profile-login href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden>تسجيل الدخول</a>
     <button type="button" data-profile-retry hidden>إعادة المحاولة</button>
     <div data-profile-details hidden>
       <div class="profile-grid">
         <section class="profile-card identity" aria-labelledby="identity-heading">
-          <p class="eyebrow">الحساب</p><h2 id="identity-heading">بياناتك الشخصية</h2>
-          <span class="avatar" data-profile-avatar aria-hidden="true"></span>
+          <h2>بياناتك الشخصية</h2>
+          <div class="identity-hero">
+            <span class="avatar" data-profile-avatar aria-hidden="true"></span>
+            <strong><bdi data-profile-name></bdi></strong>
+            <bdi dir="ltr" data-profile-email></bdi>
+          </div>
           <dl>
-            <div><dt>الاسم</dt><dd><bdi data-profile-name></bdi></dd></div>
-            <div><dt>البريد الإلكتروني</dt><dd><bdi dir="auto" data-profile-email></bdi></dd></div>
             <div><dt>معرّف الحساب</dt><dd><bdi dir="ltr" data-profile-id></bdi></dd></div>
             <div data-profile-joined-row hidden><dt>تاريخ الانضمام</dt><dd data-profile-joined></dd></div>
             <div><dt>بداية الجلسة الحالية</dt><dd data-profile-last-login></dd></div>
@@ -30,22 +28,35 @@ export const prerender = false;
           <button type="button" data-profile-copy>نسخ معرّف الحساب</button>
           <p class="feedback" data-profile-copy-status role="status" aria-live="polite"></p>
         </section>
-        <section class="profile-card" aria-labelledby="trial-heading">
-          <p class="eyebrow">الاستكشاف</p><h2 id="trial-heading">تجربة 48 ساعة</h2>
+        <section class="profile-card trial" aria-labelledby="trial-heading">
+          <h2 id="trial-heading">نظرة عامة على التجربة</h2>
           <p data-profile-trial>جارٍ تحميل حالة التجربة…</p>
+          <div data-profile-window hidden>
+            <bdi class="trial-clock" dir="ltr" data-profile-clock></bdi>
+            <progress max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-profile-progress></progress>
+            <dl class="trial-dates">
+              <div><dt>بدء التجربة</dt><dd data-profile-start></dd></div>
+              <div><dt>انتهاء الكتابة</dt><dd data-profile-end></dd></div>
+            </dl>
+          </div>
           <a data-profile-trial-link href="/app/trial/">عرض التجربة <span aria-hidden="true">←</span></a>
         </section>
         <section class="profile-card memberships" aria-labelledby="membership-heading">
-          <p class="eyebrow">مساحات العمل</p><h2 id="membership-heading">عضوياتك وأدوارك</h2>
+          <h2 id="membership-heading">عضوياتك وأدوارك</h2>
           <p data-profile-memberships-status role="status">جارٍ تحميل العضويات…</p>
           <ul data-profile-memberships></ul>
           <a data-profile-create href="/app/kernel/" hidden>إنشاء مساحة عمل</a>
           <a href="/app/kernel/">إدارة مساحة العمل <span aria-hidden="true">←</span></a>
         </section>
-        <section class="profile-card" aria-labelledby="account-heading">
-          <p class="eyebrow">إدارة الحساب</p><h2 id="account-heading">الإعدادات والأمان</h2>
-          <nav class="account-links" aria-label="إدارة الحساب"><a href="/app/settings/#account">إعدادات الحساب</a><a href="/app/settings/#security">الأمان والجلسات</a></nav>
-          <button type="button" data-profile-sign-out>تسجيل الخروج</button>
+        <section class="profile-card management" aria-labelledby="account-heading">
+          <h2 id="account-heading">إدارة الحساب</h2>
+          <nav class="account-links" aria-label="إدارة الحساب">
+            <a href="/app/settings/#account">إعدادات الحساب</a>
+            <a href="/app/settings/#security">الأمان والجلسات</a>
+            <a href="/app/kernel/">مساحة العمل</a>
+            <a href="/app/trial/workspace/">إدارة التجربة</a>
+            <button type="button" data-profile-sign-out>تسجيل الخروج</button>
+          </nav>
           <p class="feedback" data-profile-action-status role="status" aria-live="polite"></p>
         </section>
       </div>
@@ -55,20 +66,38 @@ export const prerender = false;
 </AppLayout>
 <script>import '../../../scripts/profile';</script>
 <style>
-  .profile { max-width: 1050px; margin-inline: auto; padding: clamp(20px, 4vw, 48px); overflow-wrap: anywhere; }
-  .profile-header { margin-block-end: 2rem; } .profile-header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: .35rem; }
-  .profile-header p, .profile-card p { line-height: 1.8; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .04em; margin: 0; }
-  .avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; font-weight: 700; margin-block: 1rem; }
-  .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .profile-card { border: 1px solid var(--color-border, #d5d9df); border-radius: 16px; padding: clamp(20px, 3vw, 30px); background: var(--color-surface, #fff); color: var(--color-text, #18212b); }
+  .profile { max-width: 1200px; margin-inline: auto; padding: clamp(16px, 3vw, 32px); overflow-wrap: anywhere; color: #111; background: #f3f3f3; border-radius: 28px; }
+  .profile-status { color: #444; }
+  .identity-hero { display: grid; justify-items: center; gap: .35rem; padding-block: .5rem 1.65rem; text-align: center; }
+  .identity-hero strong { font-size: 1.45rem; }
+  .trial-clock { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600; }
+  progress { display: block; inline-size: 100%; block-size: .65rem; margin-block: .7rem; accent-color: #c64327; }
+  .trial-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; }
+  .profile-card::before { content: ""; display: block; height: 10px; background: var(--profile-strip); position: absolute; inset: 0 0 auto; transform-origin: right; animation: strip-draw 420ms ease-out both; }
+  .identity { --profile-strip: #1578f2; grid-area: identity; }
+  .trial { --profile-strip: #f8613f; grid-area: trial; }
+  .memberships { --profile-strip: #9082f2; grid-area: memberships; }
+  .management { grid-area: management; }
+  .management::before { display: none; }
+  @keyframes strip-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .profile-card::before { animation: none; } }
+  .profile-title { font-size: clamp(1.5rem, 4vw, 2.2rem); margin-block: 0 .5rem; }
+  .profile-card p { line-height: 1.8; }
+  .avatar { display: grid; place-items: center; width: 5rem; height: 5rem; background: #111; color: #fff; font-size: 1.65rem; border-radius: 50%; font-weight: 700; margin-block: 1rem; }
+  .profile-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "identity trial" "identity memberships" "management management"; align-items: start; gap: 1.5rem; }
+  .profile-card { border: 1px solid var(--color-border, #d5d9df); position: relative; overflow: hidden; border-radius: 28px; padding: clamp(20px, 3vw, 30px); background: #fff; color: #111; }
+  .profile-card.trial { background: #fafafa; }
+  .profile-card.memberships { background: #f0f0f0; }
   .profile-card h2 { font-size: 1.3rem; margin-block: .5rem 1.2rem; }
   dl { margin: 0; } dl > div { border-block-start: 1px solid var(--color-border, #d5d9df); padding-block: .9rem; } dt { font-size: .85rem; } dd { margin: .25rem 0 0; font-weight: 700; }
   ul { padding-inline-start: 1.3rem; line-height: 1.9; } .account-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
   .profile :global(a) { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; text-decoration: underline; text-underline-offset: .2em; }
-  .account-links { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .account-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .65rem; }
+  .profile .account-links > :is(a, button) { justify-content: center; text-align: center; padding: .65rem; border: 1px solid #ddd; border-radius: 12px; text-decoration: none; }
+  .profile .account-links > :is(a, button):hover { background: #f3f3f3; }
+  .profile .account-links > button { color: #9d2929; }
   button { min-height: 44px; padding: .6rem 1rem; font: inherit; cursor: pointer; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; }
   button:disabled { cursor: wait; opacity: .65; } :is(button,a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .feedback:empty { display: none; } [hidden] { display: none !important; }
-  @media (max-width: 650px) { .profile-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 650px) { .profile-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "identity" "trial" "memberships" "management"; } }
 </style>

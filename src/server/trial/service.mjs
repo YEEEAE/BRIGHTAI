@@ -210,6 +210,7 @@ export async function summary(identity, requestedTenant) {
       consent: consent
         ? { version: consent.text_version, accepted_at: consent.accepted_at, text: CONSENT_TEXT }
         : { version: CONSENT_VERSION, accepted_at: null, text: CONSENT_TEXT },
+      purge_confirmed: workspace.state === 'purged',
       lifecycle: describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG),
       counts,
       limits: DEFAULT_TRIAL_CONFIG,

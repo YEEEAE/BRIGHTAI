@@ -1,5 +1,19 @@
 import { appFetch, createWorkspaceAuth, getWorkspaceSession } from './workspace-context';
 
+interface TrialSummary {
+  tenant_id: string | null;
+  state: string;
+  purge_confirmed?: boolean;
+  lifecycle?: {
+    started_at: string;
+    expires_at: string;
+    read_only_until: string;
+    remaining_ms: number;
+    can_write: boolean;
+    can_read: boolean;
+  };
+}
+
 const root = document.querySelector<HTMLElement>('[data-profile]')!;
 const status = root.querySelector<HTMLElement>('[data-profile-status]')!;
 const details = root.querySelector<HTMLElement>('[data-profile-details]')!;
@@ -19,6 +33,11 @@ const login = root.querySelector<HTMLElement>('[data-profile-login]')!;
 const memberships = root.querySelector<HTMLUListElement>('[data-profile-memberships]')!;
 const membershipStatus = root.querySelector<HTMLElement>('[data-profile-memberships-status]')!;
 const trial = root.querySelector<HTMLElement>('[data-profile-trial]')!;
+const trialWindow = root.querySelector<HTMLElement>('[data-profile-window]')!;
+const trialClock = root.querySelector<HTMLElement>('[data-profile-clock]')!;
+const trialProgress = root.querySelector<HTMLProgressElement>('[data-profile-progress]')!;
+const trialStart = root.querySelector<HTMLElement>('[data-profile-start]')!;
+const trialEnd = root.querySelector<HTMLElement>('[data-profile-end]')!;
 const trialLink = root.querySelector<HTMLAnchorElement>('[data-profile-trial-link]')!;
 const copy = root.querySelector<HTMLButtonElement>('[data-profile-copy]')!;
 const copyStatus = root.querySelector<HTMLElement>('[data-profile-copy-status]')!;
@@ -39,11 +58,13 @@ function clear() {
   copy.disabled = true;
   memberships.replaceChildren();
   membershipStatus.textContent = '';
-  trial.textContent = '';
+  trial.textContent = trialClock.textContent = trialStart.textContent = trialEnd.textContent = '';
+  trialWindow.hidden = true;
+  trialProgress.value = 0;
   trialLink.href = '/app/trial/';
 }
 
-async function readApi(path: string, useSelectedWorkspace = false) {
+async function readApi<T = any>(path: string, useSelectedWorkspace = false): Promise<T> {
   const response = await appFetch(auth, path, {}, { useSelectedWorkspace });
   if (!response.ok) throw new Error('unavailable');
   return response.json();
@@ -105,15 +126,41 @@ async function load() {
   }).catch(() => { if (version === generation) { memberships.replaceChildren(); membershipStatus.textContent = 'تعذر تحميل العضويات حاليًا.'; retry.hidden = false; } });
 
   void (async () => {
-    const workspace = await readApi('/app/api/trial/workspace/summary/').catch(() => null);
+    const measuredAt = performance.now();
+    const workspace = await readApi<TrialSummary>('/app/api/trial/workspace/summary/').catch(() => null);
     if (version !== generation) return;
     if (workspace?.tenant_id) {
       const labels: Record<string, string> = {
         active: 'مساحة تجربة الحوكمة نشطة.', expiring: 'تنتهي مساحة التجربة قريبًا.',
-        read_only_export: 'مساحة التجربة للقراءة والتصدير.', purged: 'حُذفت محتويات مساحة التجربة.',
+        read_only_export: 'مساحة التجربة للقراءة والتصدير.',
+        purged: workspace.purge_confirmed ? 'حُذفت محتويات مساحة التجربة.' : 'انتهت فترة إتاحة مساحة التجربة.',
       };
       trial.textContent = labels[workspace.state] ?? 'حالة مساحة التجربة غير متاحة حاليًا.';
       trialLink.href = '/app/trial/workspace/';
+      const lifecycle = workspace.lifecycle;
+      const start = formatDate(lifecycle?.started_at);
+      const end = formatDate(lifecycle?.expires_at);
+      if (lifecycle && start && end && Number.isFinite(lifecycle.remaining_ms)) {
+        const duration = Date.parse(lifecycle.expires_at) - Date.parse(lifecycle.started_at);
+        if (duration <= 0) return;
+        trialWindow.hidden = false;
+        trialStart.textContent = start;
+        trialEnd.textContent = end;
+        const tick = () => {
+          const remaining = Math.max(0, lifecycle.remaining_ms - (performance.now() - measuredAt));
+          const seconds = Math.ceil(remaining / 1000);
+          trialProgress.value = Math.max(0, 100 * (1 - remaining / duration));
+          trialClock.textContent = [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]
+            .map(value => String(value).padStart(2, '0')).join(':');
+          trialClock.hidden = !lifecycle.can_write || !seconds;
+          if (!seconds) {
+            clearInterval(trialTimer);
+            if (lifecycle.can_write) trial.textContent = 'انتهت نافذة الكتابة. افتح مساحة التجربة للتحقق من الإتاحة الحالية.';
+          }
+        };
+        if (lifecycle.can_write) trialTimer = setInterval(tick, 1000);
+        tick();
+      }
       return;
     }
     const data = await readApi('/app/api/trial/');

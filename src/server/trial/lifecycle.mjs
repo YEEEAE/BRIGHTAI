@@ -126,6 +126,7 @@ export function describe(record, now = Date.now(), config = DEFAULT_TRIAL_CONFIG
     can_read: canRead(state),
     can_export: canExport(state),
     remaining_ms: remaining(record, now),
+    started_at: record.started_at,
     expires_at: record.expires_at,
     read_only_until: record.read_only_until,
   });

@@ -17,7 +17,7 @@ import { productSlug, sectionFor } from '../server/observability/redact.mjs';
 import '../styles/variables.css';
 import '../styles/kernel.css';
 import '../styles/design-system.css';
-const { title = 'مساحة العمل', confidential = false } = Astro.props;
+const { title = 'مساحة العمل', confidential = false, accountPage = false } = Astro.props;
 const currentProduct = productNavigation.find(product => Astro.url.pathname.startsWith(product.workspacePath));
 const intendedProduct = productNavigation.find(product => Astro.url.searchParams.get('returnTo') === product.workspacePath);
 const selectedProduct = currentProduct ?? intendedProduct;
@@ -49,8 +49,23 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 <!doctype html>
 <html lang="ar-SA" dir="rtl">
   <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>{title} | BRIGHTAI</title>{!confidential && <GoogleAnalytics />}<BrandIcons /></head>
-  <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
-    {trialWorkspacePage ? (
+  <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage, 'account-page': accountPage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
+    {accountPage ? (
+      <div class="account-shell">
+        <header class="account-top">
+          <div class="account-top-inner">
+            <BrandLogo />
+            <nav aria-label="تنقل الحساب">
+              <a href="/app/profile/" aria-current="page">الملف الشخصي</a>
+              <a href="/app/trial/workspace/">المختبر</a>
+              <a href="/app/kernel/">مساحة العمل</a>
+            </nav>
+            {accountsConfigured && <WorkspaceAccount />}
+          </div>
+        </header>
+        <main id="main" tabindex="-1"><slot /></main>
+      </div>
+    ) : trialWorkspacePage ? (
       <div class="lab-shell">
         <header class="lab-header">
           <BrandLogo />
@@ -79,6 +94,13 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 </html>
 
 <style>
+  .account-page { background: #f3f3f3; color: #111; }
+  .account-top { background: #fff; border-block-end: 1px solid #ddd; }
+  .account-top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; max-inline-size: 1200px; margin-inline: auto; padding: .5rem clamp(16px, 3vw, 32px); }
+  .account-top-inner :global(.brand-logo img) { inline-size: 84px; block-size: 52px; }
+  .account-top-inner nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 0 1rem; }
+  .account-top-inner nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: #222; }
+  .account-top-inner [aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
   .journey-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-6) var(--spacing-18); padding-block: var(--spacing-12); margin-block-end: var(--spacing-18); border-block-end: 1px solid var(--border-subtle); line-height: 1.8; }
   .journey-nav a { display: inline-flex; align-items: center; min-block-size: 44px; overflow-wrap: anywhere; }
   .app-footer { display:flex; flex-wrap:wrap; gap:var(--spacing-6) var(--spacing-18); }
