@@ -214,6 +214,16 @@ export const responseSchemas = {
   'GET /app/api/trial/workspace/firewall-checks': z.strictObject({ checks: rows }),
   'POST /app/api/trial/workspace/firewall-checks': z.strictObject({
     check: record, redacted_text: z.string().nullable(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    operation_id: id, checked_at: z.iso.datetime(),
+    findings: z.array(z.strictObject({
+      name: z.string(), rule_id: z.string(), rule_version: z.number().int(),
+      severity: z.enum(['high', 'med', 'low']),
+      spans: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().positive()])),
+    })),
+  }),
+  'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({
+    explanation: z.string(), recommendation: z.string(), inference_id: id, model: z.string(),
+    evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
   }),
   'GET /app/api/trial/workspace/approvals': z.strictObject({ approvals: rows }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({ approval: record }),

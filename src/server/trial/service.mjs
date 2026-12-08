@@ -1,7 +1,8 @@
+import { decideMatches, normalizeText, scanAll, scanEncoded, scanTyped } from '../../shared/firewall-policy.mjs';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
-import { protectText } from '../secure-chat/policy.mjs';
+import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { simulateChat } from '../../shared/secure-chat-demo.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
 import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
@@ -298,11 +299,11 @@ function firewallCheckValue(text) {
   return evaluateFirewall({ text });
 }
 
-async function storeCheck(db, { tenantId, userId, now, check }) {
+async function storeCheck(db, { tenantId, userId, now, check, id = randomUUID() }) {
   await db.query(
     `INSERT INTO public.aigas_trial_firewall_checks(id,tenant_id,input_digest,input_length,action,rule_id,rule_version,reason,text_excerpt,created_by,created_at)
      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
-    [randomUUID(), tenantId, check.input_digest, check.input_length, check.action, check.rule_id, check.rule_version, check.reason, check.text_excerpt, userId, now],
+    [id, tenantId, check.input_digest, check.input_length, check.action, check.rule_id, check.rule_version, check.reason, check.text_excerpt, userId, now],
   );
 }
 
@@ -349,26 +350,147 @@ export async function addAssessment(identity, requestedTenant, body) {
   });
 }
 
+const checkRequestId = z.string().uuid();
+const firewallAdvisorySchema = z.strictObject({
+  explanation: z.string().trim().min(1).max(700),
+  recommendation: z.string().trim().min(1).max(500),
+});
+
+function inspectTrialFirewall(text) {
+  const normalized = normalizeText(text);
+  const hits = [...scanEncoded(text), ...scanTyped(text).map(hit => ({
+    ...hit, spans: hit.spans.map(([start, end]) => [normalized.starts[start], normalized.ends[end - 1]]),
+  }))];
+  const detected = decideMatches(text, hits);
+  let check = firewallCheckValue(text);
+  let redactedText = null;
+  const restrictive = { ALLOW: 0, WARN: 1, REDACT: 2, ESCALATE: 3, BLOCK: 4 };
+  const winner = detected?.winner;
+  if (winner) {
+    const action = winner.action === 'DENY' ? 'BLOCK' : winner.action;
+    if (restrictive[action] > restrictive[check.action]) {
+      check = { ...check, action, rule_id: winner.id, rule_version: winner.version, reason: winner.name };
+    }
+  }
+  if (['ALLOW', 'REDACT'].includes(check.action)) {
+    const inspection = inspectChatText(text);
+    if (inspection.decision === 'BLOCK') {
+      check = { ...check, action: 'BLOCK', rule_id: inspection.rule, rule_version: 1,
+        reason: 'حُجب نص يشبه بيانات اعتماد أو لم يجتز فحص التنقيح.' };
+    } else if (inspection.decision === 'REDACT') {
+      if (check.action === 'ALLOW') check = { ...check, action: 'REDACT', rule_id: 'sc-baseline-v1', rule_version: 1,
+        reason: 'استُبدلت بيانات حساسة وفق سياسة الحماية الأساسية.' };
+      // Reapply the hardened scan to the baseline output before exposing it.
+      const remaining = decideMatches(inspection.text, scanEncoded(inspection.text));
+      redactedText = remaining ? remaining.output : inspection.text;
+    } else if (winner?.action === 'REDACT') {
+      redactedText = detected.output;
+    }
+  }
+  if (redactedText !== null && (check.action !== 'REDACT' || scanAll(redactedText).some(hit => hit.action !== 'ALLOW'))) {
+    redactedText = null;
+  }
+  const findings = hits.map(hit => ({
+    name: hit.name, rule_id: hit.id, rule_version: hit.version, spans: hit.spans,
+    severity: hit.id === 'email' ? 'low' : ['WARN', 'ESCALATE'].includes(hit.action) || hit.id === 'sa-mobile' ? 'med' : 'high',
+  }));
+  if (redactedText !== null) {
+    const baselineSpans = INPUT_POLICY.redact.flatMap(pattern =>
+      [...normalized.value.matchAll(pattern)].map(match =>
+        [normalized.starts[match.index], normalized.ends[match.index + match[0].length - 1]],
+      ),
+    ).filter(([start, end]) => !findings.some(finding =>
+      finding.spans.some(([left, right]) => left <= start && right >= end),
+    ));
+    if (baselineSpans.length) findings.push({
+      name: 'بيانات حساسة وفق سياسة الحماية الأساسية', rule_id: INPUT_POLICY.version, rule_version: 1,
+      spans: baselineSpans, severity: 'med',
+    });
+  }
+  if (check.action !== 'ALLOW' && !findings.some(finding => finding.rule_id === check.rule_id)) {
+    findings.unshift({ name: check.reason, rule_id: check.rule_id, rule_version: check.rule_version, spans: [],
+      severity: check.action === 'BLOCK' ? 'high' : 'med' });
+  }
+  return { check: { ...check, text_excerpt: null }, redacted_text: redactedText, findings };
+}
+
 export async function addCheck(identity, requestedTenant, body) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بفحص النص.', 403);
     const text = typeof body.text === 'string' ? body.text : '';
     if (!text.trim() || text.length > MAX_TEXT) throw trialError('INVALID_TEXT', 'اكتب نصًا اصطناعيًا من 1 إلى 4000 حرف.');
-    let check = firewallCheckValue(text);
-    let redactedText = null;
-    if (['ALLOW', 'REDACT'].includes(check.action)) {
-      const inspection = inspectChatText(text);
-      if (inspection.decision !== 'ALLOW' && (check.action === 'ALLOW' || inspection.decision === 'REDACT')) {
-        check = { ...check, action: inspection.decision, rule_id: 'sc-baseline-v1', rule_version: 1,
-          reason: inspection.decision === 'BLOCK' ? 'حُجب نص يشبه بيانات اعتماد.' : 'استُبدلت بيانات حساسة وفق سياسة الحماية الأساسية.',
-          text_excerpt: null };
-      }
-      redactedText = inspection.decision === 'REDACT' ? inspection.text : null;
+    const requestId = body.request_id ?? randomUUID();
+    if (!checkRequestId.safeParse(requestId).success) throw trialError('INVALID_ID', 'معرّف الطلب غير صالح.');
+    const requestDigest = sha256Hex(text);
+    const prior = (await db.query(
+      `SELECT hash, created_at, payload FROM public.aigas_trial_ledger
+       WHERE tenant_id=$1 AND created_by=$2 AND event_type='firewall.checked' AND payload->>'request_id'=$3`,
+      [workspace.tenant_id, identity.userId, requestId],
+    )).rows[0];
+    if (prior && prior.payload.request_digest !== requestDigest) {
+      throw trialError('REQUEST_CONFLICT', 'معرّف العملية مرتبط بمحتوى آخر.', 409);
     }
-    await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
+    const result = inspectTrialFirewall(text);
+    const { check } = result;
+    if (prior) {
+      if (prior.payload.action !== check.action || prior.payload.rule_id !== check.rule_id
+        || prior.payload.rule_version !== check.rule_version) {
+        throw trialError('POLICY_CHANGED', 'تغيّرت سياسة الفحص. ابدأ فحصًا جديدًا.', 409);
+      }
+      return { ...result, operation_id: prior.payload.operation_id, checked_at: new Date(prior.created_at).toISOString(), evidence_hash: prior.hash };
+    }
+    const operationId = randomUUID();
+    const safeScenario = ['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review'].includes(body.scenario)
+      ? body.scenario : null;
+    await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check, id: operationId });
     const evidence = await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
-      eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id, rule_version: check.rule_version } });
-    return { check, redacted_text: redactedText, evidence_hash: evidence.hash };
+      eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id, rule_version: check.rule_version,
+        operation_id: operationId, request_id: requestId, request_digest: requestDigest, scenario: safeScenario } });
+    return { ...result, operation_id: operationId, checked_at: evidence.created_at, evidence_hash: evidence.hash };
+  });
+}
+
+export async function explainTrialFirewall(identity, requestedTenant, body, signal) {
+  if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
+  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace }) => {
+    const check = (await db.query(
+      'SELECT action FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+      [workspace.tenant_id, body.operation_id, identity.userId],
+    )).rows[0];
+    if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
+    return { tenantId: workspace.tenant_id, action: check.action };
+  });
+  const model = resolveLocalIntelligenceModel();
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  const result = await runLocalAdvisory({
+    tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
+    promptVersion: 'trial-firewall-advisory-v1', model, signal, schema: firewallAdvisorySchema,
+    messages: [
+      { role: 'system', content: 'In Arabic, explain the meaning of this policy action and suggest safe follow-up. Do not infer facts about the inspected text or recommend overriding the policy.' },
+      { role: 'user', content: JSON.stringify({ action: context.action }) },
+    ],
+    validate: value => {
+      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW'
+        || scanAll(text).length > 0)) {
+        throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
+      }
+      return value;
+    },
+  });
+  signal?.throwIfAborted();
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state }) => {
+    signal?.throwIfAborted();
+    if (!can(role, 'write') || !canWrite(state)) {
+      throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    }
+    const receipt = result.receipt;
+    const evidence = await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.advisory.completed',
+      payload: { operation_id: body.operation_id, inference_id: receipt.inferenceId, model: receipt.servedModel,
+        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+        output_digest: receipt.outputDigest },
+    });
+    return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
   });
 }
 

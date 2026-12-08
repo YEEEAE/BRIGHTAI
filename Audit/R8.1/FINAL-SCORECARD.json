@@ -1,0 +1,36 @@
+{
+  "phase": "R8.1",
+  "baseline": "00d7ce8a2dc11455fd0f6de0172cd4315856d7b5",
+  "status": "PARTIAL",
+  "localImplementation": "PASS",
+  "componentCoverage": {
+    "mapped": 21,
+    "implemented": 16,
+    "documentedExceptions": 5,
+    "dispositionCoveragePct": 100,
+    "evidence": "REFERENCE-COVERAGE.json"
+  },
+  "visual": {
+    "status": "PASS",
+    "threshold": 95,
+    "score": 99.41,
+    "lowestViewport": 99.11,
+    "scope": "Computed layout/style similarity for the ALLOW state across six viewports",
+    "evidence": "VISUAL-COMPARISON.md"
+  },
+  "verification": {
+    "build": "PASS",
+    "trialUnit": "24 PASS",
+    "firewallAndProviderUnit": "62 PASS",
+    "postgres": "PASS after serial Ledger retry",
+    "authenticatedChromeAndHttp": "PASS",
+    "axe": "PASS for scanned states",
+    "manualWcag22AA": "NOT RUN",
+    "ollamaProcessingGate": "PASS",
+    "realOllamaResponse": "BLOCKED: PROCESSING_ENVELOPE_NOT_APPROVED",
+    "apiContractSuite": "284 PASS, 4 FAIL (baseline registry/schema drift)"
+  },
+  "scopedOpenP0P1Found": [],
+  "fullAcceptance": "Held for real Ollama response and complete WCAG 2.2 AA verification",
+  "deployment": "LOCAL_ONLY"
+}

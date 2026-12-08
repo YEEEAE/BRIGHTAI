@@ -1,3 +1,4 @@
+import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
 import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
 import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspace-context';
@@ -30,14 +31,12 @@ const assetSelect = root.querySelector<HTMLSelectElement>('[data-asset-select]')
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
 const approvalsList = root.querySelector<HTMLElement>('[data-approvals]')!;
 const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
-const firewallHistory = root.querySelector<HTMLUListElement>('[data-firewall-history-list]')!;
 const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
 const approvalAsset = root.querySelector<HTMLSelectElement>('[data-approval-asset]')!;
 const approvalAssessment = root.querySelector<HTMLSelectElement>('[data-approval-assessment]')!;
 const riskCells = root.querySelectorAll<HTMLElement>('[data-risk-cell]');
 const assessmentHistory = root.querySelector<HTMLUListElement>('[data-assessment-history]')!;
 const assessResult = root.querySelector<HTMLElement>('[data-assess-result]')!;
-const checkResult = root.querySelector<HTMLElement>('[data-check-result]')!;
 const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
 const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
@@ -154,9 +153,13 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
-function post<T>(path: string, body: object): Promise<T> {
-  return call<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
+  return call<T>(path, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 }
+
+const firewall = mountFirewall(root.querySelector<HTMLElement>('#firewall')!, {
+  post, openEvidence: filterLedger, refresh: load,
+});
 
 function item(primary: string, meta: string) {
   const li = document.createElement('li');
@@ -215,6 +218,7 @@ async function load() {
   try {
     const summary = await call<Summary>('summary');
     latest = summary;
+    firewall.setWritable(summary.lifecycle?.can_write === true);
     if (accessBadge) accessBadge.hidden = true;
     status.dataset.operationState = 'complete';
     if (summary.state === 'pending_consent' || !summary.tenant_id) {
@@ -417,25 +421,7 @@ let ledgerPageIndex = 0;
 
 function renderLedger(entries: LedgerEntry[]) {
   ledgerEntries = entries.slice().reverse();
-  const checks = ledgerEntries.filter(entry => entry.event_type === 'firewall.checked').slice(0, 5);
-  firewallHistory.replaceChildren(...checks.map(entry => {
-    const action = typeof entry.payload?.action === 'string' ? entry.payload.action : 'فحص مسجّل';
-    const policy = [entry.payload?.rule_id, entry.payload?.rule_version]
-      .filter(value => typeof value === 'string' || typeof value === 'number').join(' · ');
-    const row = item(action, policy);
-    const evidence = document.createElement('a');
-    evidence.className = 'lab-inline-link';
-    evidence.href = '#ledger';
-    evidence.textContent = 'افتح دليل الفحص';
-    evidence.addEventListener('click', () => filterLedger(entry.hash));
-    row.append(evidence);
-    return row;
-  }));
-  if (!checks.length) {
-    const empty = document.createElement('li');
-    empty.textContent = 'لا توجد فحوص مسجلة بعد.';
-    firewallHistory.append(empty);
-  }
+  firewall.setHistory(ledgerEntries);
   if (!ledgerType) return;
   const type = ledgerType.value;
   const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
@@ -558,43 +544,6 @@ onWrite('[data-assess-form]', assessResult, async form => {
     asset_id: data.get('asset_id'), likelihood: Number(data.get('likelihood')), impact: Number(data.get('impact')),
   });
   setResult(assessResult, 'حُفظ التقييم.');
-  await load();
-});
-
-const checkScenario = root.querySelector<HTMLSelectElement>('[data-check-scenario]');
-checkScenario?.addEventListener('change', () => {
-  const input = root.querySelector<HTMLTextAreaElement>('#check-text');
-  if (input && checkScenario.value) input.value = checkScenario.value;
-});
-
-onWrite('[data-check-form]', checkResult, async form => {
-  const comparison = root.querySelector<HTMLElement>('[data-firewall-redaction]')!;
-  const redacted = root.querySelector<HTMLElement>('[data-firewall-redacted-text]')!;
-  const evidence = root.querySelector<HTMLDetailsElement>('[data-firewall-evidence]')!;
-  comparison.hidden = evidence.hidden = true;
-  const data = new FormData(form);
-  const result = await post<{
-    check: { action: string; reason: string; rule_id: string; rule_version: string };
-    redacted_text: string | null;
-    evidence_hash: string;
-  }>('firewall-checks', { text: data.get('text') });
-  setResult(checkResult, `${result.check.action} · ${result.check.reason}`);
-  evidence.querySelector('[data-firewall-policy]')!.textContent = `القاعدة: ${result.check.rule_id} · النسخة ${result.check.rule_version}`;
-  evidence.querySelector('[data-firewall-hash]')!.textContent = result.evidence_hash;
-  evidence.hidden = false;
-  comparison.hidden = result.redacted_text === null;
-  const sanitizedText = result.redacted_text ?? '';
-  const marker = '[بيانات منقحة]';
-  const fragments = sanitizedText.split(marker);
-  redacted.replaceChildren();
-  for (const [index, fragment] of fragments.entries()) {
-    if (index > 0) {
-      const highlight = document.createElement('mark');
-      highlight.textContent = marker;
-      redacted.append(highlight);
-    }
-    redacted.append(fragment);
-  }
   await load();
 });
 

@@ -1,0 +1,61 @@
+{
+  "connections": [
+    {
+      "ui": "حالة التجربة",
+      "endpoint": "GET /app/api/trial/workspace/summary/",
+      "fields": [
+        "lifecycle.can_write"
+      ],
+      "enforcement": "Kernel session and withTrial lifecycle"
+    },
+    {
+      "ui": "فحص، بطاقة قرار، مقارنة، نتائج، تعدد الطلبات",
+      "endpoint": "POST /app/api/trial/workspace/firewall-checks/",
+      "request": [
+        "text",
+        "request_id",
+        "scenario"
+      ],
+      "response": [
+        "check",
+        "redacted_text",
+        "findings",
+        "operation_id",
+        "checked_at",
+        "evidence_hash"
+      ],
+      "ledger": "firewall.checked",
+      "enforcement": "Kernel auth and trial tenant lock; existing trial rules, shared hardened matchers and baseline protection"
+    },
+    {
+      "ui": "التاريخ وروابط الأدلة",
+      "endpoint": "GET /app/api/trial/workspace/ledger/",
+      "fields": [
+        "entries[].hash",
+        "entries[].payload",
+        "entries[].created_at"
+      ],
+      "enforcement": "withTrial tenant scope"
+    },
+    {
+      "ui": "طلب تعريف القرار والتوصيات",
+      "endpoint": "POST /app/api/trial/workspace/firewall-advisory/",
+      "request": [
+        "operation_id"
+      ],
+      "response": [
+        "explanation",
+        "recommendation",
+        "model",
+        "inference_id",
+        "evidence_hash"
+      ],
+      "provider_input": [
+        "action"
+      ],
+      "ledger": "firewall.advisory.completed",
+      "enforcement": "owned check, write scope, shared provider processing gate, validated schema, output scan and authorization recheck",
+      "decision_effect": "NONE"
+    }
+  ]
+}

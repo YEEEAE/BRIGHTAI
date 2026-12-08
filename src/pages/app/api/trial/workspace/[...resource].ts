@@ -10,6 +10,7 @@ import {
   addAsset,
   addCheck,
   decideApproval,
+  explainTrialFirewall,
   completeTrialChat,
   lifecycle,
   listApprovals,
@@ -69,6 +70,7 @@ async function writeResource(identity: { userId: string }, workspace: string | n
   if (resource === '/assets') return addAsset(identity, workspace, body);
   if (resource === '/assessments') return addAssessment(identity, workspace, body);
   if (resource === '/firewall-checks') return addCheck(identity, workspace, body);
+  if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal);
   if (resource === '/approvals') return addApproval(identity, workspace, body);
   const decision = /^\/approvals\/([^/]+)\/decision$/.exec(resource);
   if (decision) {

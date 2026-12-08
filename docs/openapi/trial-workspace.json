@@ -63,12 +63,27 @@
     "/app/api/trial/workspace/firewall-checks": {
       "get": { "summary": "List Firewall checks", "responses": { "200": { "description": "Check list" } } },
       "post": {
-        "summary": "Scan synthetic text; raw text is not stored for BLOCK/REDACT",
+        "summary": "Scan synthetic text and link the decision to its Ledger evidence",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FirewallInput" } } }
         },
         "responses": { "200": { "description": "Check result" } }
+      }
+    },
+    "/app/api/trial/workspace/firewall-advisory": {
+      "post": {
+        "summary": "Request metadata-only advice for an owned Firewall operation",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["operation_id"], "properties": { "operation_id": { "type": "string", "format": "uuid" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Advisory explanation, recommendation, inference reference and Ledger evidence hash" },
+          "403": { "description": "Processing or trial write access denied" },
+          "404": { "description": "Firewall operation unavailable to this account" },
+          "503": { "description": "Local model unavailable" }
+        }
       }
     },
     "/app/api/trial/workspace/approvals": {
@@ -217,7 +232,7 @@
           "impact": { "type": "integer", "minimum": 1, "maximum": 3 }
         }
       },
-      "FirewallInput": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 4000 } } },
+      "FirewallInput": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 4000 }, "request_id": { "type": "string", "format": "uuid" }, "scenario": { "enum": ["normal", "pii", "sensitive", "credentials", "injection", "policy", "review"] } } },
       "ApprovalInput": {
         "type": "object", "additionalProperties": false, "required": ["title"],
         "properties": {

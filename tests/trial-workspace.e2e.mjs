@@ -5,11 +5,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer as createHttpsServer } from 'node:https';
 import { createServer as createTcpServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import AxeBuilder from '@axe-core/playwright';
@@ -332,6 +333,8 @@ try {
   await browserPage.locator('[data-ledger-clear]').click();
   await browserPage.locator('nav a[href="#secure-chat"]').click();
   await browserPage.locator('#secure-chat').waitFor({ state: 'visible' });
+  // Drain the preceding action's status refresh before intercepting the reload.
+  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
   await browserPage.route(/\/app\/api\/trial\/workspace\/summary\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
   await browserPage.reload();
   await browserPage.locator('[data-trial-status][data-operation-state="network"]').waitFor();
@@ -405,10 +408,10 @@ try {
   assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
   assert.equal(await firewallLink.getAttribute('aria-current'), 'location');
   await browserPage.route(/\/app\/api\/trial\/workspace\/firewall-checks\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
-  await browserPage.locator('[data-check-form] button').click();
+  await browserPage.locator('#inspectBtn').click();
   await browserPage.locator('[data-check-result][data-operation-state="network"]').waitFor();
   assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
-  await browserPage.locator('[data-check-form] button').click();
+  await browserPage.locator('#inspectBtn').click();
   await browserPage.locator('[data-check-result]').filter({ hasText: 'ALLOW' }).waitFor();
   assert.equal(await browserPage.locator('html').getAttribute('dir'), 'rtl');
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
@@ -442,24 +445,114 @@ try {
     if (request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/firewall-checks/')) checkRequests.push(request);
   };
   browserPage.on('request', recordCheck);
-  await browserPage.locator('[data-check-form]').evaluate(form => {
-    form.requestSubmit();
-    form.requestSubmit();
+  await browserPage.locator('#inspectBtn').evaluate(button => {
+    button.click();
+    button.click();
   });
   await browserPage.locator('[data-firewall-redacted-text] mark').waitFor();
   assert.match(await browserPage.locator('[data-firewall-redacted-text]').innerText(), /بيانات منقحة/);
   assert.doesNotMatch(await browserPage.locator('[data-firewall-redacted-text]').innerText(), /demo@example.test/);
-  await browserPage.locator('[data-check-form] button:enabled').waitFor();
+  await browserPage.locator('#inspectBtn:enabled').waitFor();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await browserPage.locator('#copySanitizedBtn').click();
+  assert.match(await browserPage.evaluate(() => navigator.clipboard.readText()), /بيانات منقحة/);
+  await context.clearPermissions();
   assert.equal(checkRequests.length, 1);
   browserPage.off('request', recordCheck);
-  await browserPage.locator('[data-firewall-history] summary').click();
-  const lastCheck = browserPage.locator('[data-firewall-history-list] li').first();
+  await browserPage.locator('#historySearch').fill('REDACT');
+  const lastCheck = browserPage.locator('#historyList .history-row').first();
   assert.match(await lastCheck.innerText(), /REDACT/);
   await lastCheck.getByRole('link').click();
   await browserPage.locator('#ledger').waitFor({ state: 'visible' });
   assert.equal(await browserPage.locator('[data-ledger-list] li').count(), 1);
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /firewall.checked/);
   await browserPage.locator('[data-ledger-clear]').click();
+  await firewallLink.click();
+  const expectations = { normal: 'ALLOW', pii: 'REDACT', sensitive: 'REDACT', credentials: 'BLOCK',
+    injection: 'BLOCK', policy: 'BLOCK', review: 'ESCALATE' };
+  for (const [scenario, expected] of Object.entries(expectations)) {
+    await browserPage.locator(`[data-scenario="${scenario}"]`).click();
+    await browserPage.locator('#inspectBtn').click();
+    await browserPage.locator('#decisionTitle').filter({ hasText: expected }).waitFor();
+    if (expected !== 'ALLOW') {
+      const finding = browserPage.locator('.finding-trigger').first();
+      await finding.focus();
+      await browserPage.keyboard.press('Enter');
+      assert.equal(await finding.getAttribute('aria-expanded'), 'true');
+    }
+  }
+  await browserPage.locator('#viewUnifiedBtn').click();
+  assert.equal(await browserPage.locator('#viewUnifiedBtn').getAttribute('aria-pressed'), 'true');
+  await browserPage.locator('#viewSideBtn').click();
+  await browserPage.locator('#requestAdvisory').click();
+  await browserPage.locator('#modelStatusCode').filter({ hasText: 'PROCESSING_ENVELOPE_NOT_APPROVED' }).waitFor();
+  assert.match(await browserPage.locator('#decisionTitle').innerText(), /ESCALATE/);
+  await browserPage.locator('#toggleTechMetaBtn').click();
+  assert.match(await browserPage.locator('#inspectionEvidence').innerText(), /^[a-f0-9]{64}$/);
+  const foreignOperationId = await browserPage.locator('#polTraceId').innerText();
+  await browserPage.emulateMedia({ reducedMotion: 'reduce' });
+  assert.ok(await browserPage.locator('.scenario-chip').first().evaluate(el =>
+    parseFloat(getComputedStyle(el).transitionDuration) < 0.001));
+  const firewallAxe = await new AxeBuilder({ page: browserPage })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).include('#firewall').analyze();
+  assert.deepEqual(firewallAxe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), []);
+  if (process.env.R81_REFERENCE && process.env.R81_EVIDENCE) {
+    const reference = await context.newPage({ viewport: { width: 1440, height: 900 } });
+    await reference.goto(pathToFileURL(process.env.R81_REFERENCE).href);
+    await reference.locator('#decisionTitle').filter({ hasText: 'السماح' }).waitFor();
+    await browserPage.locator('#historySearch').fill('');
+    await browserPage.locator('#toggleTechMetaBtn').click();
+    await browserPage.locator('[data-scenario="normal"]').click();
+    await browserPage.locator('#inspectBtn').click();
+    await browserPage.locator('#decisionTitle').filter({ hasText: 'ALLOW' }).waitFor();
+    const measure = page => page.locator('.shell').evaluate(async shell => {
+      await document.fonts.ready;
+      const selectors = ['.app-header', '.workbench-window', '.scenario-bar', '.control-strip', '.workspace-grid',
+        '.panel-card', '.outcome-panel', '.decision-card', '.comparison-grid', '.diff-pane-body',
+        '.local-ai-body', '.history-section'];
+      return Object.fromEntries(selectors.map(selector => {
+        const element = shell.querySelector(selector);
+        const css = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        return [selector, {
+          width: box.width, height: box.height, padding: css.padding, gap: css.gap,
+          borderRadius: css.borderRadius, background: css.backgroundColor, columns: css.gridTemplateColumns,
+          font: css.fontFamily, direction: css.direction,
+        }];
+      }));
+    });
+    const metrics = [];
+    const frames = [];
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await reference.setViewportSize({ width, height: 900 });
+      await browserPage.setViewportSize({ width, height: 900 });
+      const snapshot = async (page, name) => {
+        const values = await measure(page);
+        await page.locator('.shell').screenshot({ path: join(process.env.R81_EVIDENCE, name + '-' + width + '.png') });
+        return values;
+      };
+      metrics.push({ width, reference: await snapshot(reference, 'reference'),
+        implementation: await snapshot(browserPage, 'implementation') });
+      if ([390, 1440].includes(width)) {
+        await browserPage.emulateMedia({ reducedMotion: 'no-preference' });
+        const sample = await browserPage.locator('#comparisonGrid').evaluate(async grid => {
+          const times = [];
+          for (let index = 0; index < 31; index++) {
+            times.push(await new Promise(resolve => requestAnimationFrame(resolve)));
+            grid.classList.toggle('unified');
+            grid.getBoundingClientRect();
+          }
+          grid.classList.remove('unified');
+          return times.slice(1).map((time, index) => time - times[index]);
+        });
+        frames.push({ width, frameIntervalsMs: sample });
+      }
+    }
+    await reference.close();
+    await writeFile(join(process.env.R81_EVIDENCE, 'visual-metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
+    await writeFile(join(process.env.R81_EVIDENCE, 'frame-samples.json'), JSON.stringify(frames, null, 2) + '\n');
+  }
+  console.log('PASS Firewall: seven scenarios, findings keyboard disclosure, comparison, advisory gate, evidence, reduced motion and axe');
   console.log('PASS Chrome: five products, nine widths, keyboard navigation, preserved draft and five axe scans');
   await browserPage.locator('nav a[href="#ledger"]').click();
   await browserPage.locator('#ledger-search').fill(chatReference);
@@ -563,6 +656,13 @@ try {
   });
   assert.equal(firewall.status, 200);
   assert.equal(firewall.body.check.action, 'ALLOW');
+  const foreignAdvisory = await call('/app/api/trial/workspace/firewall-advisory', {
+    method: 'POST', headers: auth, body: { operation_id: foreignOperationId },
+  });
+  assert.equal(foreignAdvisory.status, 404);
+  assert.equal(foreignAdvisory.body.code, 'CHECK_NOT_FOUND');
+  const ownHistory = await call('/app/api/trial/workspace/ledger', { headers: auth });
+  assert.ok(ownHistory.body.entries.every(entry => entry.payload.operation_id !== foreignOperationId));
   const redaction = await call('/app/api/trial/workspace/firewall-checks', {
     method: 'POST', headers: auth, body: { text: 'راسل العنوان الاصطناعي demo@example.test.' },
   });
@@ -572,6 +672,18 @@ try {
   assert.match(redaction.body.redacted_text, /بيانات منقحة/);
   assert.doesNotMatch(JSON.stringify(redaction.body), /demo@example.test/);
   assert.match(redaction.body.evidence_hash, /^[a-f0-9]{64}$/);
+  const retryBody = { request_id: randomUUID(), text: 'فحص اصطناعي للتحقق من تكرار الطلب.' };
+  const duplicated = await Promise.all([0, 1].map(() => call('/app/api/trial/workspace/firewall-checks', {
+    method: 'POST', headers: auth, body: retryBody,
+  })));
+  assert.ok(duplicated.every(item => item.status === 200));
+  assert.equal(duplicated[0].body.operation_id, duplicated[1].body.operation_id);
+  assert.equal(duplicated[0].body.evidence_hash, duplicated[1].body.evidence_hash);
+  const conflict = await call('/app/api/trial/workspace/firewall-checks', {
+    method: 'POST', headers: auth, body: { ...retryBody, text: 'محتوى مختلف.' },
+  });
+  assert.equal(conflict.status, 409);
+  assert.equal(conflict.body.code, 'REQUEST_CONFLICT');
   const risk = await call('/app/api/trial/workspace/assessments', {
     method: 'POST', headers: auth, body: { asset_id: assets.body.assets[0].id, likelihood: 2, impact: 2 },
   });
@@ -631,6 +743,11 @@ try {
   await owner.query("UPDATE public.aigas_trial_workspaces SET expires_at=clock_timestamp()-interval '1 second', expiring_at=clock_timestamp()-interval '2 seconds' WHERE tenant_id=$1", [tenant]);
   const expired = await call('/app/api/trial/workspace/lifecycle', { headers: auth });
   assert.equal(expired.body.state, 'read_only_export');
+  const expiredScan = await call('/app/api/trial/workspace/firewall-checks', {
+    method: 'POST', headers: auth, body: { text: 'فحص بعد انتهاء مدة التجربة.' },
+  });
+  assert.equal(expiredScan.status, 403);
+  assert.equal(expiredScan.body.code, 'TRIAL_READ_ONLY');
   const blocked = await call('/app/api/trial/workspace/assets', { method: 'POST', headers: auth, body: { name: 'أصل بعد الانتهاء', purpose: 'اختبار المنع' } });
   assert.equal(blocked.status, 403);
   assert.equal(blocked.body.code, 'TRIAL_READ_ONLY');

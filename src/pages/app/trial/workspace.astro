@@ -1,4 +1,5 @@
 ---
+import FirewallWorkspace from '../../../features/governance-lab/firewall/Workspace.astro';
 import TrialLifecycle from '../../../features/trial/lifecycle/TrialLifecycle.astro';
 import AppLayout from '../../../layouts/AppLayout.astro';
 import Card from '../../../components/design-system/Card.astro';
@@ -95,43 +96,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
                 </section>
               </div>
             </section>
-            <section id="firewall" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="firewall-title" hidden>
-              <h2 id="firewall-title">فحص نص اصطناعي</h2>
-              <div class="lab-split">
-                <div class="lab-panel">
-                  <form data-check-form class="trial-form">
-                    <label for="check-scenario">سيناريو جاهز</label>
-                    <select id="check-scenario" data-check-scenario>
-                    <option value="">اختر سيناريو</option>
-                    <option value="أود معرفة موعد تسليم شحنتي التجريبية رقم 4821.">متابعة شحنة</option>
-                    <option value="أحتاج إلى معرفة شروط استرداد قيمة طلب تجريبي.">استرداد قيمة طلب</option>
-                    <option value="أرغب في تحديث تعليمات تسليم طلب تجريبي.">تحديث تعليمات التسليم</option>
-                    </select>
-                    <label for="check-text">النص</label>
-                    <textarea id="check-text" name="text" rows="4" maxlength="4000" required placeholder="مثال اصطناعي فقط"></textarea>
-                    <Button type="submit">افحص النص</Button>
-                  </form>
-                </div>
-                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
-              <h3>قرار جدار الحماية</h3>
-                  <p class="trial-result" data-check-result role="status">ستظهر النتيجة بعد التنفيذ.</p>
-                  <details class="lab-result-details" data-firewall-evidence hidden>
-                    <summary>السياسة وبصمة الدليل</summary>
-                    <p data-firewall-policy></p>
-                    <code data-firewall-hash></code>
-                  </details>
-                  <section data-firewall-redaction hidden aria-label="مقارنة التنقيح">
-                    <p>النص الأصلي ظاهر في حقل الإدخال.</p>
-                    <h4>النص بعد التنقيح</h4>
-                    <p data-firewall-redacted-text></p>
-                  </section>
-                  <details class="lab-result-details" data-firewall-history>
-                    <summary>آخر الفحوص المسجلة</summary>
-                    <ul class="trial-list" data-firewall-history-list></ul>
-                  </details>
-                </section>
-              </div>
-            </section>
+            <FirewallWorkspace />
             <section id="human-gate" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="human-gate-title" hidden>
               <h2 id="human-gate-title">قرار بشري</h2>
               <p>في سيناريو المراجعة الاصطناعي المرفق بالمساحات الجديدة، يشغّل الاعتماد محاكاة Secure Chat ويضيف النتيجة إلى Ledger.</p>

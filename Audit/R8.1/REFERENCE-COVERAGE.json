@@ -1,0 +1,133 @@
+{
+  "reference": "bright-ai-ai-firewall.html",
+  "sha256": "8b50dca57197dc87800d823dac84a395f2e7b3f5ed361b1e561d96417f01991a",
+  "baseline": "00d7ce8a2dc11455fd0f6de0172cd4315856d7b5",
+  "entries": [
+    {
+      "component": "header",
+      "baseline": "مفقود",
+      "status": "implemented",
+      "implementation": "ترويسة المرجع وشارات فعلية داخل غلاف المختبر."
+    },
+    {
+      "component": "system-selector",
+      "baseline": "مفقود",
+      "status": "documented_exception",
+      "implementation": "مؤشر حالة الخادم بدل تحكم محاكاة الشبكة والمهلة والقراءة فقط."
+    },
+    {
+      "component": "scenario-chips",
+      "baseline": "قائمة بثلاث حالات",
+      "status": "implemented",
+      "implementation": "سبعة أزرار. صياغتا المخالفة والمراجعة تستخدمان أمثلة محرك التجربة."
+    },
+    {
+      "component": "policy-option",
+      "baseline": "مفقود",
+      "status": "documented_exception",
+      "implementation": "تظهر سياسة التجربة الخادمية الثابتة. خيارات صارم وDLP تحتاج عقدًا معتمدًا."
+    },
+    {
+      "component": "context-option",
+      "baseline": "مفقود",
+      "status": "documented_exception",
+      "implementation": "سياق جلسة التجربة الفعلي. صاحب الطلب لا يختار دورًا أو مصدرًا يغير الصلاحيات."
+    },
+    {
+      "component": "inspection-actions",
+      "baseline": "زر فحص فقط",
+      "status": "implemented",
+      "implementation": "فحص وإعادة تعيين وحماية من النقر المتزامن."
+    },
+    {
+      "component": "sender-subject",
+      "baseline": "مفقود",
+      "status": "implemented",
+      "implementation": "بيانات وصفية للسيناريو للقراءة فقط. لا تُرسل للخادم."
+    },
+    {
+      "component": "editor-counter",
+      "baseline": "محرر بلا عداد",
+      "status": "implemented",
+      "implementation": "محرر المرجع بحد ألف حرف وعداد وتغذية راجعة."
+    },
+    {
+      "component": "decision",
+      "baseline": "سطر نتيجة",
+      "status": "implemented",
+      "implementation": "قرار حقيقي؛ WARN تحذير وESCALATE مراجعة. حالة فارغة قبل الفحص."
+    },
+    {
+      "component": "decision-initialization",
+      "baseline": "مفقود",
+      "status": "documented_exception",
+      "implementation": "اختيار السيناريو يهيّئ المسودة؛ بدء الفحص يحتاج إجراء المستخدم لكيلا تكتب الواجهة في Ledger تلقائيًا."
+    },
+    {
+      "component": "before-after",
+      "baseline": "تنقيح فقط",
+      "status": "implemented",
+      "implementation": "نص المدخل في جلسة الصفحة، والتنقيح من الخادم عند توفره. مقارنة منقسمة أو مكدّسة."
+    },
+    {
+      "component": "highlights",
+      "baseline": "علامة على التنقيح فقط",
+      "status": "implemented",
+      "implementation": "نطاقات الخادم، وسم التنقيح، وغياب مخرجات الحجب والمراجعة."
+    },
+    {
+      "component": "copy",
+      "baseline": "مفقود",
+      "status": "implemented",
+      "implementation": "نسخ النص المنقّح فقط، وتغذية راجعة عند فشل الحافظة."
+    },
+    {
+      "component": "findings-accordion",
+      "baseline": "مفقود",
+      "status": "implemented",
+      "implementation": "نقاط المطابقة والخطورة والقاعدة والإجراء مع إفصاح بلوحة المفاتيح."
+    },
+    {
+      "component": "policy-breakdown",
+      "baseline": "نسخة القاعدة",
+      "status": "implemented",
+      "implementation": "سبب القرار، القاعدة، الإجراء، الإصدار والمعرف."
+    },
+    {
+      "component": "ledger-links",
+      "baseline": "بصمة وقائمة قصيرة",
+      "status": "implemented",
+      "implementation": "بصمة حقيقية ومرجع العملية ورابط سجل مضبوط على الدليل."
+    },
+    {
+      "component": "ollama",
+      "baseline": "مفقود",
+      "status": "implemented",
+      "implementation": "طلب شرح صريح، بيانات وصفية محدودة، نتيجة منفصلة وبوابة اعتماد. إثبات نجاح النموذج معلّق."
+    },
+    {
+      "component": "model-simulation",
+      "baseline": "مفقود",
+      "status": "documented_exception",
+      "implementation": "حالة الاتصال ومرجع الاستدلال يظهران فقط بعد استجابة محكومة موثّقة."
+    },
+    {
+      "component": "history",
+      "baseline": "أحدث خمسة أحداث",
+      "status": "implemented",
+      "implementation": "سجل حقيقي قابل للبحث والتصفية وروابط الدليل، وبدون أمثلة افتراضية."
+    },
+    {
+      "component": "loading-error-readonly",
+      "baseline": "تغذية راجعة جزئية",
+      "status": "implemented",
+      "implementation": "تقدم، شبكة، مهلة المتصفح، تجميد الكتابة، وخطأ النموذج مستقلة عن قرار الفحص."
+    },
+    {
+      "component": "responsive-motion",
+      "baseline": "أحجام عامة",
+      "status": "implemented",
+      "implementation": "خصائص المرجع وطي الأعمدة واستجابة ضيقة وتقليل الحركة؛ التحقق مفصّل في المقارنة."
+    }
+  ]
+}
