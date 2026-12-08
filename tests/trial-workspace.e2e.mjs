@@ -271,6 +271,16 @@ try {
   assert.equal(await accountTrigger.evaluate(element => document.activeElement === element), true);
   const settingsAxe = await new AxeBuilder({ page: settingsPage }).analyze();
   assert.deepEqual(settingsAxe.violations.map(issue => issue.id), []);
+  const settingsSignOut = settingsPage.locator('[data-settings] [data-request-sign-out]');
+  const signOutDialog = settingsPage.getByRole('dialog', { name: 'تسجيل الخروج' });
+  await settingsSignOut.press('Enter');
+  await signOutDialog.waitFor({ timeout: 5000 });
+  await checkAccountLayout(settingsPage, 'settings-sign-out');
+  const signOutAxe = await new AxeBuilder({ page: settingsPage }).analyze();
+  assert.deepEqual(signOutAxe.violations.map(issue => issue.id), []);
+  await settingsPage.keyboard.press('Escape');
+  await signOutDialog.waitFor({ state: 'hidden', timeout: 5000 });
+  assert.equal(await settingsSignOut.evaluate(element => document.activeElement === element), true);
   const nameField = settingsPage.locator('[data-name-form] input');
   await nameField.fill('اسم اختبار الحساب');
   await settingsPage.locator('[data-name-form] button').click();
@@ -298,7 +308,7 @@ try {
   await settingsPage.locator('[data-kernel]').waitFor();
   await checkAccountLayout(settingsPage, 'kernel');
   await settingsPage.close();
-  console.log('PASS Chrome: settings at nine widths, axe, provider and session, persistent name, account export, deletion request and cancellation');
+  console.log('PASS Chrome: settings at nine widths, axe, sign-out confirmation, provider and session, persistent name, account export, deletion request and cancellation');
 
   await browserPage.locator('#secure-chat-assessment').selectOption({ index: 1 });
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');

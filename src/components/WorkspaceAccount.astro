@@ -7,7 +7,6 @@ const { publicLab = false } = Astro.props;
     <p class="account-name"><bdi data-account-name></bdi></p>
     <bdi class="account-email" data-account-email></bdi>
     <p data-account-status></p>
-    <p class="account-feedback" role="status" data-account-feedback></p>
     <div class="account-actions">
       <span data-account-trial-summary role="status" hidden></span>
       <a href="/app/profile/">الملف الشخصي</a>
@@ -16,13 +15,22 @@ const { publicLab = false } = Astro.props;
       <bdi class="account-email" data-account-workspace-name></bdi>
       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
-      <button type="button" data-account-sign-out hidden>تسجيل الخروج</button>
+      <button type="button" data-account-sign-out data-request-sign-out aria-haspopup="dialog" hidden>تسجيل الخروج</button>
       <a class="account-trial" data-account-trial-link href="/app/trial/workspace/">
         <span>تجربة 48 ساعة</span><bdi data-account-trial>عرض مدة التجربة</bdi>
       </a>
     </div>
   </div>
 </details>
+<dialog class="account-confirmation" data-sign-out-dialog aria-labelledby="sign-out-heading" aria-describedby="sign-out-description">
+  <h2 id="sign-out-heading">تسجيل الخروج</h2>
+  <p id="sign-out-description">هل تريد إنهاء جلستك الحالية؟</p>
+  <p class="account-feedback" role="status" data-account-feedback></p>
+  <div class="confirmation-actions">
+    <button type="button" data-cancel-sign-out autofocus>إلغاء</button>
+    <button type="button" data-confirm-sign-out>تأكيد تسجيل الخروج</button>
+  </div>
+</dialog>
 
 <script>
   import '../scripts/workspace-account';
@@ -46,6 +54,11 @@ const { publicLab = false } = Astro.props;
   [data-public-lab="true"] summary { background: var(--surface-raised-hover); color: var(--color-text); border-color: var(--border-strong); }
   [data-public-lab="true"] .account-panel { background: var(--surface-raised); border-color: var(--border-strong); }
   [hidden] { display: none !important; }
+  .account-confirmation { box-sizing: border-box; inline-size: min(26rem, calc(100% - 2rem)); padding: 1.5rem; border: 1px solid var(--border-strong); border-radius: 18px; color: var(--color-text); background: var(--surface-raised); }
+  .account-confirmation::backdrop { background: rgb(0 0 0 / 55%); }
+  .account-confirmation h2 { margin-block-start: 0; }
+  .confirmation-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .confirmation-actions button { min-block-size: 44px; padding-inline: .75rem; }
   .account-feedback { margin: .25rem 0; }
   .account-feedback:empty { display: none; }
   .account-actions { display: grid; gap: .25rem; }

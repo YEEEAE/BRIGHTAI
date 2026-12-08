@@ -23,12 +23,6 @@
       "controller": "profile.ts",
       "api": "GET /app/api/trial/workspace/summary/",
       "authority": "owned workspace, role and database clock"
-    },
-    {
-      "ui": "profile sign-out",
-      "controller": "profile.ts",
-      "api": "POST /auth/api/sign-out/",
-      "authority": "existing workspace auth adapter"
     }
   ],
   "onboarding": [
@@ -63,5 +57,20 @@
       "authority": "versioned consent, authenticated identity and transactional workspace service"
     }
   ],
-  "scope": "Changed entry points and their existing operations. The four missing visual references prevent a complete R7 interaction matrix."
+  "scope": "Changed entry points and their existing operations. The four missing visual references prevent a complete R7 interaction matrix.",
+  "sharedAccount": [
+    {
+      "ui": "sign-out confirmation from profile, settings or account menu",
+      "view": "src/components/WorkspaceAccount.astro",
+      "controller": "src/scripts/workspace-account.ts",
+      "api": "POST /auth/api/sign-out/",
+      "authority": "existing workspace auth adapter and server revocation",
+      "states": [
+        "cancelled",
+        "pending",
+        "unconfirmed",
+        "confirmed"
+      ]
+    }
+  ]
 }

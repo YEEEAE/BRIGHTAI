@@ -12,8 +12,10 @@ function mountAccount(root: HTMLDetailsElement) {
   const initials = root.querySelector<HTMLElement>('[data-account-initials]')!;
   const accountStatus = root.querySelector<HTMLElement>('[data-account-status]')!;
   const trialStatus = root.querySelector<HTMLElement>('[data-account-trial]')!;
-  const feedback = root.querySelector<HTMLElement>('[data-account-feedback]')!;
-  const panel = root.querySelector<HTMLElement>('[data-account-panel]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-sign-out-dialog]')!;
+  const feedback = dialog.querySelector<HTMLElement>('[data-account-feedback]')!;
+  const cancel = dialog.querySelector<HTMLButtonElement>('[data-cancel-sign-out]')!;
+  const confirm = dialog.querySelector<HTMLButtonElement>('[data-confirm-sign-out]')!;
   const logout = root.querySelector<HTMLButtonElement>('[data-account-sign-out]')!;
   const signIn = root.querySelector<HTMLAnchorElement>('[data-account-sign-in]')!;
   const workspace = root.querySelector<HTMLAnchorElement>('[data-account-workspace]')!;
@@ -28,6 +30,7 @@ function mountAccount(root: HTMLDetailsElement) {
     generation++;
     clearInterval(trialTimer);
     root.hidden = !publicLab;
+    dialog.close();
     root.open = false;
     for (const field of [name, email, initials, accountStatus, feedback]) field.textContent = '';
     initials.textContent = 'م';
@@ -122,21 +125,30 @@ function mountAccount(root: HTMLDetailsElement) {
     }
   });
   document.addEventListener('click', event => {
-    if (!signingOut && event.target instanceof Node && !root.contains(event.target)) root.open = false;
+    if (!(event.target instanceof Element) || dialog.contains(event.target) || signingOut) return;
+    const trigger = event.target.closest('[data-request-sign-out]');
+    if (trigger && !dialog.open) {
+      feedback.textContent = '';
+      dialog.showModal();
+      return;
+    }
+    if (!dialog.open && !root.contains(event.target)) root.open = false;
   });
-  logout.addEventListener('click', async () => {
+  cancel.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('cancel', event => { if (signingOut) event.preventDefault(); });
+  confirm.addEventListener('click', async () => {
     if (signingOut) return;
     signingOut = true;
-    logout.disabled = true;
+    confirm.disabled = cancel.disabled = true;
     feedback.textContent = 'جارٍ إنهاء الجلسة…';
     try {
       const { error } = await auth.signOut();
       if (error) throw error;
     } catch {
       signingOut = false;
-      logout.disabled = false;
+      confirm.disabled = cancel.disabled = false;
       feedback.textContent = 'تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.';
-      logout.focus();
+      confirm.focus();
       return;
     }
     generation++;
@@ -145,13 +157,6 @@ function mountAccount(root: HTMLDetailsElement) {
     workspace.hidden = true;
     if (!publicLab) document.querySelector('main')?.setAttribute('hidden', '');
     feedback.textContent = 'تم تسجيل الخروج.';
-    if (document.documentElement.dataset.motion !== 'reduce' && !matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
-      const exit = panel.animate(
-        [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
-        { duration: 180, easing: 'ease-in', fill: 'forwards' },
-      );
-      await exit.finished.catch(() => {});
-    }
     location.replace('/products/#lab');
   });
 

@@ -39,11 +39,8 @@ const trialEnd = root.querySelector<HTMLElement>('[data-profile-end]')!;
 const trialLink = root.querySelector<HTMLAnchorElement>('[data-profile-trial-link]')!;
 const copy = root.querySelector<HTMLButtonElement>('[data-profile-copy]')!;
 const copyStatus = root.querySelector<HTMLElement>('[data-profile-copy-status]')!;
-const logout = root.querySelector<HTMLButtonElement>('[data-profile-sign-out]')!;
-const actionStatus = root.querySelector<HTMLElement>('[data-profile-action-status]')!;
 const auth = createWorkspaceAuth();
 let generation = 0;
-let signingOut = false;
 let trialTimer: ReturnType<typeof setInterval> | undefined;
 
 function clear() {
@@ -51,7 +48,7 @@ function clear() {
   clearInterval(trialTimer);
   trialTimer = undefined;
   details.hidden = true;
-  name.textContent = email.textContent = accountId.textContent = avatar.textContent = joined.textContent = lastLogin.textContent = sessions.textContent = copyStatus.textContent = actionStatus.textContent = '';
+  name.textContent = email.textContent = accountId.textContent = avatar.textContent = joined.textContent = lastLogin.textContent = sessions.textContent = copyStatus.textContent = '';
   joinedRow.hidden = sessionsRow.hidden = verify.hidden = create.hidden = retry.hidden = true;
   copy.disabled = true;
   memberships.replaceChildren();
@@ -200,23 +197,6 @@ copy.addEventListener('click', async () => {
     if (version === generation) copyStatus.textContent = 'تم نسخ معرّف الحساب.';
   } catch {
     if (version === generation) copyStatus.textContent = 'تعذر النسخ. يمكنك تحديد المعرّف ونسخه يدويًا.';
-  }
-});
-logout.addEventListener('click', async () => {
-  if (signingOut) return;
-  signingOut = true;
-  logout.disabled = true;
-  const version = generation;
-  actionStatus.textContent = 'جارٍ إنهاء الجلسة…';
-  try {
-    const result = await auth.signOut();
-    if (result.error) throw result.error;
-    location.replace('/products/#lab');
-  } catch {
-    if (version === generation) actionStatus.textContent = 'تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.';
-  } finally {
-    signingOut = false;
-    logout.disabled = false;
   }
 });
 document.addEventListener('workspace-session-ended', () => {

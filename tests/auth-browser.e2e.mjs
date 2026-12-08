@@ -750,17 +750,39 @@ try {
 
   const signOutUrl = newInstance + '/auth/api/sign-out/';
   await googlePage.route(signOutUrl, route => route.fulfill({ status: 200, json: {} }), { times: 1 });
+  const signOutDialog = googlePage.getByRole('dialog', { name: 'تسجيل الخروج' });
+  const confirmSignOut = signOutDialog.getByRole('button', { name: 'تأكيد تسجيل الخروج' });
+  await googlePage.locator('[data-profile] [data-request-sign-out]').click();
+  await signOutDialog.getByRole('button', { name: 'إلغاء' }).click();
+  assert.equal(await signOutDialog.isVisible(), false);
+  assert.ok(await googlePage.locator('[data-profile] [data-request-sign-out]').evaluate(button => button === document.activeElement));
   await menu.locator('summary').click();
   const signOut = menu.getByRole('button', { name: 'تسجيل الخروج' });
   await signOut.click();
-  await menu.getByRole('status').filter({ hasText: /تعذر تأكيد تسجيل الخروج/ }).waitFor();
+  await googlePage.keyboard.press('Escape');
+  assert.equal(await signOutDialog.isVisible(), false);
+  assert.ok(await signOut.evaluate(button => button === document.activeElement));
+  await signOut.click();
+  await confirmSignOut.click();
+  await signOutDialog.getByRole('status').filter({ hasText: /تعذر تأكيد تسجيل الخروج/ }).waitFor();
   assert.equal(googlePage.url(), newInstance + profilePath);
-  assert.ok(await signOut.isEnabled());
+  assert.ok(await confirmSignOut.isEnabled());
   assert.ok(await googlePage.locator('[data-profile-details]').isVisible());
   await screenshot('sign-out-unconfirmed');
-  await signOut.click();
-  await menu.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor();
-  if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
+  let releaseSignOut;
+  const signOutPending = new Promise(resolve => { releaseSignOut = resolve; });
+  await googlePage.route(signOutUrl, async route => {
+    await signOutPending;
+    await route.continue();
+  }, { times: 1 });
+  try {
+    await confirmSignOut.click();
+    await signOutDialog.getByRole('status').filter({ hasText: /جارٍ إنهاء الجلسة/ }).waitFor({ timeout: 5000 });
+    assert.ok(await confirmSignOut.isDisabled());
+    if (images) await googlePage.screenshot({ path: join(images, 'sign-out-pending.png') });
+  } finally {
+    releaseSignOut();
+  }
   await googlePage.waitForURL(newInstance + '/products/#lab');
   assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
   await profile.locator('[data-profile-status]').filter({ hasText: 'انتهت الجلسة.' }).waitFor();
@@ -792,6 +814,7 @@ try {
   await googlePage.emulateMedia({ reducedMotion: 'reduce' });
   await menu.locator('summary').click();
   await menu.getByRole('button', { name: 'تسجيل الخروج' }).click();
+  await confirmSignOut.click();
   await googlePage.waitForURL(newInstance + '/products/#lab');
   assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
   await googleContext.close();
