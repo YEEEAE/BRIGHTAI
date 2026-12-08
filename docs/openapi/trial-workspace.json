@@ -50,7 +50,7 @@
       }
     },
     "/app/api/trial/workspace/assessments": {
-      "get": { "summary": "List risk assessments", "responses": { "200": { "description": "Assessment list" } } },
+      "get": { "summary": "List the signed-in account’s risk assessments", "responses": { "200": { "description": "Assessment list" } } },
       "post": {
         "summary": "Create a deterministic likelihood × impact assessment",
         "requestBody": {
@@ -82,6 +82,22 @@
           "200": { "description": "Advisory explanation, recommendation, inference reference and Ledger evidence hash" },
           "403": { "description": "Processing or trial write access denied" },
           "404": { "description": "Firewall operation unavailable to this account" },
+          "503": { "description": "Local model unavailable" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/risk-advisory": {
+      "post": {
+        "summary": "Request metadata-only advice for an owned Risk Engine assessment",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "additionalProperties": false, "required": ["assessment_id"], "properties": { "assessment_id": { "type": "string", "format": "uuid" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Advisory explanation, controls, treatment, inference reference and Ledger hash" },
+          "403": { "description": "Processing or trial write access denied" },
+          "404": { "description": "Assessment unavailable to this account" },
+          "502": { "description": "Model response rejected" },
           "503": { "description": "Local model unavailable" }
         }
       }
@@ -229,7 +245,23 @@
         "properties": {
           "asset_id": { "type": "string", "format": "uuid" },
           "likelihood": { "type": "integer", "minimum": 1, "maximum": 3 },
-          "impact": { "type": "integer", "minimum": 1, "maximum": 3 }
+          "impact": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "details": {
+            "type": "object", "additionalProperties": false, "required": ["description"],
+            "properties": {
+              "description": { "type": "string", "minLength": 2, "maxLength": 300 },
+              "controls": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
+              "effectiveness": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
+              "treatment": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
+              "residual": {
+                "type": ["object", "null"], "additionalProperties": false, "required": ["likelihood", "impact"],
+                "properties": {
+                  "likelihood": { "type": "integer", "minimum": 1, "maximum": 3 },
+                  "impact": { "type": "integer", "minimum": 1, "maximum": 3 }
+                }
+              }
+            }
+          }
         }
       },
       "FirewallInput": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 4000 }, "request_id": { "type": "string", "format": "uuid" }, "scenario": { "enum": ["normal", "pii", "sensitive", "credentials", "injection", "policy", "review"] } } },

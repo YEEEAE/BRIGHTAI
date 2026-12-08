@@ -1,0 +1,15 @@
+{
+  "surface": "/app/trial/workspace/#risk-engine",
+  "sharedClient": "src/scripts/trial-workspace.ts",
+  "featureController": "src/features/governance-lab/risk-engine/controller.ts",
+  "operations": [
+    {"ui": "Asset selector and metadata", "api": "GET /app/api/trial/workspace/assets", "service": "listAssets"},
+    {"ui": "History, latest assessment and comparison", "api": "GET /app/api/trial/workspace/assessments", "service": "listAssessments", "scope": "owned workspace and created_by"},
+    {"ui": "Save inherent and residual risk, controls, effectiveness and treatment", "api": "POST /app/api/trial/workspace/assessments", "service": "addAssessment", "engine": "src/engines/governance/index.mjs#evaluateRisk", "storage": "aigas_trial_assessments", "audit": "assessment.created"},
+    {"ui": "Recommend controls and treatment", "api": "POST /app/api/trial/workspace/risk-advisory", "service": "explainTrialRisk", "provider": "src/server/ai/local-intelligence.mjs#runLocalAdvisory", "scope": "owned workspace and created_by", "auditOnSuccess": "assessment.advisory.completed", "decisionEffect": "NONE", "verification": "REAL_GATE_REFUSAL"},
+    {"ui": "Send to Human Gate", "api": "POST /app/api/trial/workspace/approvals", "service": "addApproval", "audit": "approval.requested", "relation": "assessment_id and asset_id"},
+    {"ui": "Open evidence", "api": "GET /app/api/trial/workspace/ledger", "service": "listLedger", "filter": "payload.assessment_id"}
+  ],
+  "migration": "migrations/0064_aigas_trial_risk_details.sql",
+  "contract": "docs/openapi/trial-workspace.json"
+}

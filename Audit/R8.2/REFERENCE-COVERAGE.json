@@ -1,0 +1,23 @@
+{
+  "reference": "bright-ai-4.html",
+  "surface": "/app/trial/workspace/#risk-engine",
+  "components": [
+    {"reference": "Brand and lab shell", "implementation": "Shared R8.1 account shell and product navigation", "status": "ADAPTED"},
+    {"reference": "Control strip and three scenario chips", "implementation": "Three original scenario descriptions and matrix selections", "status": "IMPLEMENTED"},
+    {"reference": "Editable use-case input", "implementation": "Synthetic text saved with the account assessment", "status": "IMPLEMENTED"},
+    {"reference": "3×3 matrix with likelihood and impact axes", "implementation": "Nine keyboard-operable buttons, pressed state, saved-state marker and axis selectors", "status": "IMPLEMENTED"},
+    {"reference": "Risk levels and score", "implementation": "Shared deterministic risk methodology. Score 9 is HIGH", "status": "ADAPTED"},
+    {"reference": "Save, reset and validation", "implementation": "Authenticated write with input validation, draft reset and pending/error feedback", "status": "IMPLEMENTED"},
+    {"reference": "Result, reason cards and comparison", "implementation": "Reloadable current and previous assessments per asset with score delta", "status": "IMPLEMENTED"},
+    {"reference": "Empty state and methodology", "implementation": "Per-asset empty state and current trial methodology display", "status": "IMPLEMENTED"}
+  ],
+  "supplemental": [
+    "Real asset selection and asset version",
+    "Inherent and residual risk",
+    "Existing controls and documented effectiveness estimate",
+    "Treatment plan",
+    "Persistent assessment history",
+    "Human Gate request handoff and Ledger evidence filter",
+    "Governed advisory request with explicit processing refusal"
+  ]
+}

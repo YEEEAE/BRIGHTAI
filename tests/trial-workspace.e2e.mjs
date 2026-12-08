@@ -357,8 +357,13 @@ try {
   assert.equal(await browserPage.locator('#assess-likelihood').inputValue(), '1');
   assert.equal(await browserPage.locator('#assess-impact').inputValue(), '2');
   const riskForm = browserPage.locator('[data-assess-form]');
+  const firstRiskWrite = browserPage.waitForResponse(response =>
+    response.url().includes('/trial/workspace/assessments/') && response.request().method() === 'POST');
   await riskForm.locator('button[type="submit"]').click();
+  const firstRiskResponse = await firstRiskWrite;
+  assert.equal(firstRiskResponse.status(), 200, await firstRiskResponse.text());
   await browserPage.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
+  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
   await browserPage.locator('nav a[href="#secure-chat"]').click();
   const draft = 'لخّص دليل تشغيل اصطناعي.';
   await browserPage.locator('#secure-chat-text').fill(draft);
@@ -558,6 +563,100 @@ try {
   await browserPage.locator('#ledger-search').fill(chatReference);
   await browserPage.getByText('تفاصيل الدليل', { exact: true }).click();
   assert.match(await browserPage.locator('[data-ledger-list] dd').nth(1).textContent(), /^[a-f0-9]{64}$/);
+  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  const riskAsset = browserPage.locator('#assess-asset');
+  const savedAsset = await riskAsset.inputValue();
+  await riskAsset.selectOption({ index: 1 });
+  await browserPage.locator('#risk-empty').waitFor({ state: 'visible' });
+  await riskAsset.selectOption(savedAsset);
+  const matrix = [[1, 'منخفض'], [2, 'منخفض'], [3, 'متوسط'], [2, 'منخفض'], [4, 'متوسط'], [6, 'مرتفع'], [3, 'متوسط'], [6, 'مرتفع'], [9, 'مرتفع']];
+  for (const [index, [score, label]] of matrix.entries()) {
+    const likelihood = index % 3 + 1;
+    const impact = Math.floor(index / 3) + 1;
+    const cell = browserPage.locator(`[data-risk-choice="${likelihood}-${impact}"]`);
+    await cell.press('Enter');
+    assert.match(await cell.textContent(), new RegExp(`${score} · ${label}`));
+    assert.equal(await cell.getAttribute('aria-pressed'), 'true');
+    assert.equal(await browserPage.locator('#assess-likelihood').inputValue(), String(likelihood));
+    assert.equal(await browserPage.locator('#assess-impact').inputValue(), String(impact));
+  }
+  await browserPage.locator('#risk-engine [data-preset="1"]').click();
+  await browserPage.locator('#risk-engine .risk-supplement summary').filter({ hasText: 'الضوابط' }).click();
+  await browserPage.locator('#risk-residual-likelihood').selectOption('1');
+  await riskForm.locator('[type=submit]').click();
+  await browserPage.locator('#risk-error').filter({ hasText: 'اختر الاحتمالية والأثر معًا' }).waitFor();
+  await browserPage.locator('#risk-residual-impact').selectOption('2');
+  await browserPage.locator('#risk-controls').fill('قصر الصلاحيات على موظفي العمليات.');
+  await browserPage.locator('#risk-effectiveness').fill('اختبر المقيّم قصر الوصول على مجموعة العمليات.');
+  await browserPage.locator('#risk-treatment').fill('راجع الصلاحيات دوريًا.');
+  await riskForm.locator('[type=submit]').click();
+  await browserPage.locator('#risk-score').filter({ hasText: '9/9' }).waitFor();
+  await browserPage.locator('#risk-factors').filter({ hasText: 'الخطر المتبقي · منخفض · 2/9' }).waitFor();
+  await browserPage.locator('#risk-previous').filter({ hasText: '2/9' }).waitFor();
+  await browserPage.reload();
+  await browserPage.locator('#risk-score').filter({ hasText: '9/9' }).waitFor();
+  await browserPage.locator('#risk-factors').filter({ hasText: 'راجع الصلاحيات دوريًا.' }).waitFor();
+  await browserPage.locator('#risk-previous').filter({ hasText: '2/9' }).waitFor();
+  await browserPage.locator('#risk-engine [data-preset="2"]').click();
+  await riskForm.locator('[type=reset]').click();
+  assert.equal(await browserPage.locator('#assess-likelihood').inputValue(), '2');
+  assert.equal(await browserPage.locator('#assess-impact').inputValue(), '3');
+  assert.equal(await browserPage.locator('#risk-score').textContent(), '9/9');
+  await browserPage.locator('#risk-advisory').click();
+  await browserPage.locator('#risk-advisory-result').filter({ hasText: /اعتماد سياسة البيانات/ }).waitFor();
+  await browserPage.locator('#risk-review').click();
+  const riskAssessmentId = await browserPage.locator('#approval-assessment').inputValue();
+  assert.match(riskAssessmentId, /^[a-f0-9-]{36}$/);
+  await browserPage.locator('[data-approval-form] button[type=submit]').click();
+  await browserPage.locator('[data-approval-result]').filter({ hasText: 'أُرسل' }).waitFor();
+  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  await browserPage.locator('#risk-ledger').click();
+  assert.equal(await browserPage.locator('#ledger-search').inputValue(), riskAssessmentId);
+  await browserPage.locator('[data-ledger-list]').filter({ hasText: 'assessment.created' }).waitFor();
+  await browserPage.locator('[data-ledger-list]').filter({ hasText: 'approval.requested' }).waitFor();
+  console.log('PASS Risk Engine: all nine matrix cells, invalid residual input, saved inherent and residual scores, comparison, reload, reset, advisory gate, human review and Ledger');
+
+  if (process.env.R82_EVIDENCE && process.env.R82_REFERENCE) {
+    const reference = await context.newPage();
+    await reference.goto(pathToFileURL(process.env.R82_REFERENCE).href);
+    await browserPage.locator('nav a[href="#risk-engine"]').click();
+    await browserPage.locator('#risk-engine [data-preset="1"]').click();
+    await reference.locator('[data-preset="address"]').click();
+    await reference.locator('#save-btn').click();
+    await reference.locator('[data-preset="share"]').click();
+    await reference.locator('#save-btn').click();
+    const metrics = [];
+    const cdp = await context.newCDPSession(browserPage);
+    await cdp.send('Performance.enable');
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      const measure = async (page, windowSelector, name) => {
+        await page.setViewportSize({ width, height: 900 });
+        const window = page.locator(windowSelector);
+        await page.evaluate(() => document.fonts.ready);
+        await window.screenshot({ path: join(process.env.R82_EVIDENCE, `risk-${name}-${width}.png`) });
+        return window.evaluate(element => {
+          const properties = ['backgroundColor', 'borderRadius', 'gridTemplateColumns', 'rowGap', 'paddingInlineStart'];
+          const selectors = [
+            '.control-strip', '.scenario-group', '.chip-btn', '.workspace', '.split-grid', '.col-heading',
+            '.message-box', '.text-area', '.matrix-grid', '.matrix-cell', '.action-row', '.btn-primary',
+            '.outcome-card', '.risk-score-row', '.reason-item', '.compare-grid', '.compare-box', '.methodology-box',
+          ];
+          return Object.fromEntries(selectors.map(selector => {
+            const target = element.querySelector(selector);
+            const style = getComputedStyle(target);
+            const rect = target.getBoundingClientRect();
+            return [selector, { width: rect.width, height: rect.height, ...Object.fromEntries(properties.map(key => [key, style[key]])) }];
+          }));
+        });
+      };
+      metrics.push({ width, reference: await measure(reference, '.lab-window', 'reference'), implementation: await measure(browserPage, '#risk-engine .lab-window', 'implementation') });
+    }
+    await reference.close();
+    await writeFile(join(process.env.R82_EVIDENCE, 'visual-metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
+    const { metrics: chromeMetrics } = await cdp.send('Performance.getMetrics');
+    await cdp.detach();
+    await writeFile(join(process.env.R82_EVIDENCE, 'chrome-performance.json'), JSON.stringify(chromeMetrics, null, 2) + '\n');
+  }
   const secondDevice = await browser.newContext();
   await browserSignIn(await secondDevice.newPage(), browserUser.email);
   const otherSession = await secondDevice.request.get(origin + '/auth/api/get-session/');
@@ -684,6 +783,18 @@ try {
   });
   assert.equal(conflict.status, 409);
   assert.equal(conflict.body.code, 'REQUEST_CONFLICT');
+  const foreignRisk = await call('/app/api/trial/workspace/risk-advisory', {
+    method: 'POST', headers: auth, body: { assessment_id: riskAssessmentId },
+  });
+  assert.equal(foreignRisk.status, 404);
+  const visibleRisks = await call('/app/api/trial/workspace/assessments', { headers: auth });
+  assert.ok(!visibleRisks.body.assessments.some(record => record.id === riskAssessmentId));
+  for (const value of [0, 4, 1.5, '2', null]) {
+    const invalidRisk = await call('/app/api/trial/workspace/assessments', {
+      method: 'POST', headers: auth, body: { asset_id: assets.body.assets[0].id, likelihood: value, impact: 2 },
+    });
+    assert.equal(invalidRisk.status, 400);
+  }
   const risk = await call('/app/api/trial/workspace/assessments', {
     method: 'POST', headers: auth, body: { asset_id: assets.body.assets[0].id, likelihood: 2, impact: 2 },
   });

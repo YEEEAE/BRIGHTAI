@@ -245,7 +245,7 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
       if (needsCutoff) await settle(true);
       return failure('AUTH_UNAVAILABLE', 503);
     }
-    if (['update-user', 'change-password', 'list-sessions', 'revoke-session', 'revoke-other-sessions'].includes(path)) {
+    if (['update-user', 'change-password', 'list-sessions', 'list-accounts', 'revoke-session', 'revoke-other-sessions'].includes(path)) {
       const parsed = responseSchemas[`${method} /auth/api/${path}`].safeParse(data);
       if (!parsed.success) {
         if (needsCutoff) await settle(true);

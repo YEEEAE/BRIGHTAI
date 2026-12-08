@@ -1,0 +1,49 @@
+{
+  "status": "PARTIAL",
+  "baseline": "c938bf5bd0ec",
+  "visual": {
+    "status": "PASS",
+    "threshold": 95,
+    "structuralMean": 98.4,
+    "lowestViewportScore": 95.16,
+    "scope": "18 shared reference selectors at six widths and one persisted comparison state"
+  },
+  "referenceComponents": "IMPLEMENTED_WITH_ACCOUNT_SHELL_AND_METHODOLOGY_ADAPTATIONS",
+  "deterministicCalculation": "PASS",
+  "assessmentPersistenceComparisonReload": "PASS",
+  "accountIsolation": "PASS",
+  "humanGateAndLedger": "PASS",
+  "keyboardRtlAndAutomatedAccessibility": "PASS",
+  "productRegressionCoverage": "PASS",
+  "build": "PASS",
+  "focusedTests": {
+    "passed": 52,
+    "failed": 0
+  },
+  "apiContractTests": {
+    "passed": 262,
+    "failed": 0,
+    "evidence": "evidence/closure-tests.txt"
+  },
+  "ollama": {
+    "realLocalServerAndModelListing": "PASS",
+    "processingDenial": "PASS",
+    "transportFailureFixtures": "PASS",
+    "realWorkspaceInference": "BLOCKED",
+    "blocker": "PROCESSING_ENVELOPE_NOT_APPROVED",
+    "syntheticTransportFirstAttempt": "TIMEOUT",
+    "syntheticTransportRetry": {
+      "status": "FAIL",
+      "httpStatus": 504,
+      "code": "PROVIDER_TIMEOUT",
+      "runtimeObservation": "Local Ollama reported missing xgrammar library",
+      "evidence": "evidence/ollama-transport-retry.txt"
+    }
+  },
+  "runtimeDeployment": "LOCAL_ONLY",
+  "closureFocusedTests": {
+    "passed": 281,
+    "failed": 0,
+    "includesApiContractTests": true
+  }
+}

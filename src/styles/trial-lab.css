@@ -153,7 +153,7 @@
 .trial-form label { margin: 0; font-weight: 600; }
 .trial-form button { justify-self: start; margin-block-start: 8px; }
 .trial-form-inline { grid-template-columns: 1fr 1.4fr auto; align-items: end; }
-.trial-workspace :is(input:not([type="checkbox"]), textarea, select):not(#firewall *) {
+.trial-workspace :is(input:not([type="checkbox"]), textarea, select):not(#firewall *, #risk-engine *) {
   min-inline-size: 0;
   inline-size: 100%;
   min-block-size: 46px;

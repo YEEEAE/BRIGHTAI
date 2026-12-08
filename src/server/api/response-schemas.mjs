@@ -36,6 +36,10 @@ export const responseSchemas = {
   'POST /auth/api/change-password': ack,
   'POST /auth/api/revoke-session': ack,
   'POST /auth/api/revoke-other-sessions': ack,
+  'GET /auth/api/list-accounts': z.array(z.strictObject({
+    providerId: z.string().regex(/^[a-z0-9_-]{1,32}$/i),
+    createdAt: z.string().refine(value => !Number.isNaN(Date.parse(value))),
+  })).min(1).max(20),
   'GET /auth/api/list-sessions': z.array(z.object({ id: z.string().min(1), token: z.string().min(1), userId: id, expiresAt: instant, createdAt: instant, ipAddress: z.string().max(64).nullish(), userAgent: z.string().max(1024).nullish() })).max(50),
   'GET /app/api/account/export': z.strictObject({ contract: z.literal('aigas-account-export-v1'), exportedAt: instant, identity: z.strictObject({ userId: id }), memberships: z.array(z.strictObject({tenantId: id, name: z.string(), role: z.string(), joinedAt: instant})), trial: record.nullable(),
     trialWorkspace: z.strictObject({
@@ -220,6 +224,10 @@ export const responseSchemas = {
       severity: z.enum(['high', 'med', 'low']),
       spans: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().positive()])),
     })),
+  }),
+  'POST /app/api/trial/workspace/risk-advisory': z.strictObject({
+    advisory: z.strictObject({ explanation: z.string(), controls: z.string(), treatment: z.string() }),
+    inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
   }),
   'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({
     explanation: z.string(), recommendation: z.string(), inference_id: id, model: z.string(),

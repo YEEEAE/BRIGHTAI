@@ -339,14 +339,38 @@ export async function addAssessment(identity, requestedTenant, body) {
     const asset = (await db.query('SELECT id, version FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, assetId])).rows[0];
     if (!asset) throw trialError('ASSET_NOT_FOUND', 'الأصل غير موجود في مساحة التجربة.', 404);
     const risk = evaluateRisk({ likelihood: body.likelihood, impact: body.impact });
+    let details = null;
+    if (body.details) {
+      const safeText = (value, required = false) => {
+        if (value == null && !required) return null;
+        const text = assertText(value, { max: 300 });
+        const protectedText = protectText(text);
+        const check = firewallCheckValue(text);
+        if (protectedText.redacted || check.action === 'REDACT' || check.action === 'BLOCK') {
+          throw trialError('ASSESSMENT_TEXT_BLOCKED', 'استخدم تفاصيل اصطناعية خالية من البيانات الحساسة.', 422);
+        }
+        return text;
+      };
+      const effectiveness = safeText(body.details.effectiveness, !!body.details.residual);
+      const residual = body.details.residual ? evaluateRisk(body.details.residual) : null;
+      details = {
+        description: safeText(body.details.description, true),
+        controls: safeText(body.details.controls),
+        effectiveness,
+        treatment: safeText(body.details.treatment),
+        residual,
+      };
+    }
     const id = randomUUID();
     await db.query(
-      `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
-      [id, workspace.tenant_id, assetId, asset.version, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, identity.userId, now],
+      `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      [id, workspace.tenant_id, assetId, asset.version, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, identity.userId, now, details],
     );
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'assessment.created', payload: { assessment_id: id, risk_level: risk.risk_level } });
-    return { assessment: { id, asset_id: assetId, ...risk, created_at: now } };
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'assessment.created',
+      payload: { assessment_id: id, risk_level: risk.risk_level, score: risk.score,
+        method_version: risk.method_version, residual_level: details?.residual?.risk_level ?? null } });
+    return { assessment: { id, asset_id: assetId, asset_version: asset.version, ...risk, details, created_at: now } };
   });
 }
 
@@ -494,6 +518,61 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
   });
 }
 
+const riskAdvisorySchema = z.strictObject({
+  explanation: z.string().trim().min(2).max(450),
+  controls: z.string().trim().min(2).max(450),
+  treatment: z.string().trim().min(2).max(450),
+});
+
+export async function explainTrialRisk(identity, requestedTenant, body, signal) {
+  const { assessment_id: assessmentId } = body;
+  if (!checkRequestId.safeParse(assessmentId).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.');
+  const authorize = async (db, { workspace, role, state }) => {
+    if (!can(role, 'write') || !canWrite(state)) {
+      throw trialError('TRIAL_READ_ONLY', 'اقتراحات المخاطر تتطلب مساحة قابلة للكتابة.', 403);
+    }
+    const assessment = (await db.query(
+      'SELECT likelihood, impact, risk_level, details FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+      [workspace.tenant_id, assessmentId, identity.userId],
+    )).rows[0];
+    if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
+    return { tenantId: workspace.tenant_id, assessment };
+  };
+  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', authorize);
+  const model = resolveLocalIntelligenceModel();
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  const result = await runLocalAdvisory({
+    tenantId, product: 'risk-engine', operation: 'trial-explanation',
+    promptVersion: 'trial-risk-advisory-v1', model, signal, schema: riskAdvisorySchema,
+    messages: [
+      { role: 'system', content: 'Explain this risk category in Arabic and suggest generic controls and treatment steps. Return explanation, controls and treatment as strings. Do not invent a use case, assign a score, or authorize acceptance or execution.' },
+      { role: 'user', content: JSON.stringify({
+        likelihood: assessment.likelihood, impact: assessment.impact,
+        inherent_level: assessment.risk_level, residual_level: assessment.details?.residual?.risk_level ?? null,
+      }) },
+    ],
+    validate: value => {
+      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+        throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصيات النموذج فحص المخرجات.', 502);
+      }
+      return value;
+    },
+  });
+  signal?.throwIfAborted();
+  return withTrial(identity, tenantId, 'read', async (db, scope) => {
+    signal?.throwIfAborted();
+    await authorize(db, scope);
+    const receipt = result.receipt;
+    const evidence = await ledgerAppend(db, {
+      tenantId, userId: identity.userId, now: scope.now, eventType: 'assessment.advisory.completed',
+      payload: { assessment_id: assessmentId, inference_id: receipt.inferenceId, model: receipt.servedModel,
+        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+        output_digest: receipt.outputDigest },
+    });
+    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
+  });
+}
+
 export async function addApproval(identity, requestedTenant, body) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بطلب مراجعة.', 403);
@@ -506,8 +585,12 @@ export async function addApproval(identity, requestedTenant, body) {
       assetId = asset.id;
     }
     if (body.assessment_id != null) {
-      const assessment = (await db.query('SELECT id FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, body.assessment_id])).rows[0];
+      const assessment = (await db.query('SELECT id, asset_id FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, body.assessment_id])).rows[0];
       if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
+      if (assetId && assetId !== assessment.asset_id) {
+        throw trialError('ASSESSMENT_ASSET_MISMATCH', 'التقييم مرتبط بأصل مختلف.', 422);
+      }
+      assetId = assessment.asset_id;
       assessmentId = assessment.id;
     }
     const id = randomUUID();
@@ -516,7 +599,7 @@ export async function addApproval(identity, requestedTenant, body) {
        VALUES($1,$2,$3,$4,$5,'PENDING',$6,false,$7)`,
       [id, workspace.tenant_id, assetId, assessmentId, title, identity.userId, now],
     );
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id } });
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id, assessment_id: assessmentId } });
     return { approval: { id, title, status: 'PENDING', requested_by: identity.userId, created_at: now } };
   });
 }
@@ -575,7 +658,7 @@ export async function listAssets(identity, requestedTenant) {
 
 export async function listAssessments(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
-    const rows = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    const rows = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND created_by=$2 ORDER BY created_at DESC, id', [workspace.tenant_id, identity.userId])).rows;
     return { assessments: rows };
   });
 }

@@ -1,3 +1,5 @@
+import { mountRisk } from '../features/governance-lab/risk-engine/controller';
+import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
 import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
@@ -27,16 +29,12 @@ const clock = root.querySelector<HTMLElement>('[data-trial-clock]')!;
 const stateText = root.querySelector<HTMLElement>('[data-trial-state]')!;
 const accessBadge = document.getElementById('trial-access-status');
 const roleBadge = root.querySelector<HTMLElement>('[data-trial-role]')!;
-const assetSelect = root.querySelector<HTMLSelectElement>('[data-asset-select]')!;
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
 const approvalsList = root.querySelector<HTMLElement>('[data-approvals]')!;
 const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
 const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
 const approvalAsset = root.querySelector<HTMLSelectElement>('[data-approval-asset]')!;
 const approvalAssessment = root.querySelector<HTMLSelectElement>('[data-approval-assessment]')!;
-const riskCells = root.querySelectorAll<HTMLElement>('[data-risk-cell]');
-const assessmentHistory = root.querySelector<HTMLUListElement>('[data-assessment-history]')!;
-const assessResult = root.querySelector<HTMLElement>('[data-assess-result]')!;
 const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
 const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
@@ -161,6 +159,17 @@ const firewall = mountFirewall(root.querySelector<HTMLElement>('#firewall')!, {
   post, openEvidence: filterLedger, refresh: load,
 });
 
+const risk = mountRisk(root.querySelector<HTMLElement>('#risk-engine')!, {
+  post, openEvidence: filterLedger, refresh: load,
+  prepareReview(assessment) {
+    approvalAsset.value = assessment.asset_id;
+    approvalAsset.dispatchEvent(new Event('change'));
+    approvalAssessment.value = assessment.id;
+    const title = root.querySelector<HTMLInputElement>('#approval-title')!;
+    title.value ||= 'مراجعة تقييم مخاطر';
+  },
+});
+
 function item(primary: string, meta: string) {
   const li = document.createElement('li');
   const strong = document.createElement('b');
@@ -241,11 +250,11 @@ async function load() {
       '[data-trial-content] form button, [data-trial-content] form input, [data-trial-content] form textarea, [data-trial-content] form select',
     )) control.disabled = summary.lifecycle?.can_write !== true
       || (control instanceof HTMLButtonElement && !!control.form && pendingForms.has(control.form));
-    for (const button of riskChoices) button.disabled = summary.lifecycle?.can_write !== true;
+    risk.setWritable(summary.lifecycle?.can_write === true);
     setStatus('جارٍ تحميل نتائج المنتجات…');
     const [assets, assessments, approvals, ledger] = await Promise.all([
-      call<{ assets: any[] }>('assets'),
-      call<{ assessments: any[] }>('assessments'),
+      call<{ assets: Asset[] }>('assets'),
+      call<{ assessments: Assessment[] }>('assessments'),
       call<{ approvals: any[] }>('approvals'),
       call<{ entries: any[] }>('ledger'),
     ]);
@@ -264,10 +273,8 @@ async function load() {
   }
 }
 
-function renderAssets(assets: any[], assessments: any[]) {
-  const selected = assetSelect.value;
-  assetSelect.replaceChildren(...assets.map(asset => new Option(asset.name, asset.id)));
-  if (assets.some(asset => asset.id === selected)) assetSelect.value = selected;
+function renderAssets(assets: Asset[], assessments: Assessment[]) {
+  risk.update(assets, assessments);
   assetList.replaceChildren(...assets.map(asset => item(asset.name, `${asset.purpose} · ${asset.data_class} · النسخة ${asset.version}`)));
   const previousChatAssessment = chatAssessment.value;
   const names = new Map(assets.map(asset => [asset.id, asset.name]));
@@ -292,25 +299,7 @@ function renderAssets(assets: any[], assessments: any[]) {
   };
   approvalAsset.onchange = renderApprovalAssessments;
   renderApprovalAssessments();
-  function showAssessmentHistory() {
-    const [current, previous] = assessments.filter(assessment => assessment.asset_id === assetSelect.value);
-    assessmentHistory.replaceChildren();
-    for (const cell of riskCells) {
-      if (current && cell.dataset.riskCell === `${current.likelihood}-${current.impact}`) cell.setAttribute('aria-current', 'true');
-      else cell.removeAttribute('aria-current');
-    }
-    if (!current) {
-      setResult(assessResult, 'ستظهر النتيجة بعد تنفيذ تقييم لهذا الأصل.');
-      return;
-    }
-    setResult(assessResult, `آخر تقييم: ${current.risk_level} · ${current.score}/9 · ${current.method_version}`);
-    if (previous) assessmentHistory.append(item(
-      `التقييم السابق: ${previous.risk_level} · ${previous.score}/9`,
-      `الاحتمال: ${previous.likelihood} ← ${current.likelihood} · الأثر: ${previous.impact} ← ${current.impact} · ${previous.method_version}`,
-    ));
-  }
-  assetSelect.onchange = showAssessmentHistory;
-  showAssessmentHistory();
+
 }
 
 type Approval = {
@@ -436,7 +425,7 @@ function refreshLedgerPage() {
   ledgerClear.hidden = !query && !ledgerType.value;
   const entries = ledgerEntries.filter(entry =>
     (!ledgerType.value || entry.event_type === ledgerType.value) &&
-    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id]
+    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id, entry.payload?.assessment_id]
       .some(value => String(value ?? '').toLowerCase().includes(query)));
   const pageSize = 10;
   const pages = Math.max(1, Math.ceil(entries.length / pageSize));
@@ -459,7 +448,8 @@ function refreshLedgerPage() {
       'خوارزمية السلسلة': entry.hash_profile,
       'معرّف الربط': entry.payload?.correlation_id,
       'طلب المراجعة': entry.payload?.approval_id,
-      'تقييم المخاطر': entry.payload?.risk_level,
+      'تقييم المخاطر': entry.payload?.assessment_id,
+      'مستوى المخاطر': entry.payload?.risk_level,
       'معرّف القاعدة': entry.payload?.rule,
       'المزوّد': entry.payload?.provider,
       'النموذج': entry.payload?.model,
@@ -517,33 +507,6 @@ onWrite('[data-asset-form]', assetResult, async form => {
   });
   setResult(assetResult, result.blocked ? `حجب Firewall: ${result.check.reason}` : 'أُضيف الأصل وسُجّل في Ledger.');
   if (!result.blocked) form.reset();
-  await load();
-});
-
-const likelihoodSelect = root.querySelector<HTMLSelectElement>('#assess-likelihood')!;
-const impactSelect = root.querySelector<HTMLSelectElement>('#assess-impact')!;
-const riskChoices = root.querySelectorAll<HTMLButtonElement>('[data-risk-choice]');
-function updateRiskChoice() {
-  const selected = `${likelihoodSelect.value}-${impactSelect.value}`;
-  for (const button of riskChoices) button.setAttribute('aria-pressed', String(button.dataset.riskChoice === selected));
-}
-for (const button of riskChoices) {
-  button.addEventListener('click', () => {
-    const [likelihood, impact] = button.dataset.riskChoice!.split('-');
-    likelihoodSelect.value = likelihood;
-    impactSelect.value = impact;
-    updateRiskChoice();
-  });
-}
-likelihoodSelect.addEventListener('change', updateRiskChoice);
-impactSelect.addEventListener('change', updateRiskChoice);
-
-onWrite('[data-assess-form]', assessResult, async form => {
-  const data = new FormData(form);
-  await post('assessments', {
-    asset_id: data.get('asset_id'), likelihood: Number(data.get('likelihood')), impact: Number(data.get('impact')),
-  });
-  setResult(assessResult, 'حُفظ التقييم.');
   await load();
 });
 
