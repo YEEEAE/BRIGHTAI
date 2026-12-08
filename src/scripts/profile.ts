@@ -1,17 +1,12 @@
+import { trialClockText, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
+import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
 import { appFetch, createWorkspaceAuth, getWorkspaceSession } from './workspace-context';
 
 interface TrialSummary {
   tenant_id: string | null;
   state: string;
   purge_confirmed?: boolean;
-  lifecycle?: {
-    started_at: string;
-    expires_at: string;
-    read_only_until: string;
-    remaining_ms: number;
-    can_write: boolean;
-    can_read: boolean;
-  };
+  lifecycle?: TrialLifecycle;
 }
 
 const root = document.querySelector<HTMLElement>('[data-profile]')!;
@@ -37,6 +32,9 @@ const trialWindow = root.querySelector<HTMLElement>('[data-profile-window]')!;
 const trialClock = root.querySelector<HTMLElement>('[data-profile-clock]')!;
 const trialProgress = root.querySelector<HTMLProgressElement>('[data-profile-progress]')!;
 const trialStart = root.querySelector<HTMLElement>('[data-profile-start]')!;
+const trialProducts = root.querySelector<HTMLElement>('[data-profile-products]')!;
+const exportRow = root.querySelector<HTMLElement>('[data-profile-export-row]')!;
+const exportEnd = root.querySelector<HTMLElement>('[data-profile-export-end]')!;
 const trialEnd = root.querySelector<HTMLElement>('[data-profile-end]')!;
 const trialLink = root.querySelector<HTMLAnchorElement>('[data-profile-trial-link]')!;
 const copy = root.querySelector<HTMLButtonElement>('[data-profile-copy]')!;
@@ -59,7 +57,8 @@ function clear() {
   memberships.replaceChildren();
   membershipStatus.textContent = '';
   trial.textContent = trialClock.textContent = trialStart.textContent = trialEnd.textContent = '';
-  trialWindow.hidden = true;
+  trialWindow.hidden = trialProducts.hidden = exportRow.hidden = true;
+  exportEnd.textContent = '';
   trialProgress.value = 0;
   trialLink.href = '/app/trial/';
 }
@@ -130,14 +129,10 @@ async function load() {
     const workspace = await readApi<TrialSummary>('/app/api/trial/workspace/summary/').catch(() => null);
     if (version !== generation) return;
     if (workspace?.tenant_id) {
-      const labels: Record<string, string> = {
-        active: 'مساحة تجربة الحوكمة نشطة.', expiring: 'تنتهي مساحة التجربة قريبًا.',
-        read_only_export: 'مساحة التجربة للقراءة والتصدير.',
-        purged: workspace.purge_confirmed ? 'حُذفت محتويات مساحة التجربة.' : 'انتهت فترة إتاحة مساحة التجربة.',
-      };
-      trial.textContent = labels[workspace.state] ?? 'حالة مساحة التجربة غير متاحة حاليًا.';
+      trial.textContent = trialStateLabel(workspace.state, workspace.purge_confirmed);
       trialLink.href = '/app/trial/workspace/';
       const lifecycle = workspace.lifecycle;
+      trialProducts.hidden = lifecycle?.can_read !== true;
       const start = formatDate(lifecycle?.started_at);
       const end = formatDate(lifecycle?.expires_at);
       if (lifecycle && start && end && Number.isFinite(lifecycle.remaining_ms)) {
@@ -146,12 +141,15 @@ async function load() {
         trialWindow.hidden = false;
         trialStart.textContent = start;
         trialEnd.textContent = end;
+        if (lifecycle.can_export && formatDate(lifecycle.read_only_until)) {
+          exportEnd.textContent = trialDate(lifecycle.read_only_until);
+          exportRow.hidden = false;
+        }
         const tick = () => {
           const remaining = Math.max(0, lifecycle.remaining_ms - (performance.now() - measuredAt));
           const seconds = Math.ceil(remaining / 1000);
           trialProgress.value = Math.max(0, 100 * (1 - remaining / duration));
-          trialClock.textContent = [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]
-            .map(value => String(value).padStart(2, '0')).join(':');
+          trialClock.textContent = trialClockText(remaining);
           trialClock.hidden = !lifecycle.can_write || !seconds;
           if (!seconds) {
             clearInterval(trialTimer);
@@ -161,6 +159,11 @@ async function load() {
         if (lifecycle.can_write) trialTimer = setInterval(tick, 1000);
         tick();
       }
+      return;
+    }
+    if (workspace?.state === 'pending_consent') {
+      trial.textContent = trialStateLabel(workspace.state);
+      trialLink.href = '/app/trial/workspace/';
       return;
     }
     const data = await readApi('/app/api/trial/');

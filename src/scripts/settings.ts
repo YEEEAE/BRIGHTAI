@@ -12,7 +12,7 @@ let currentSessionId = '';
 const sessionError = 'إدارة الجلسات غير متاحة في هذا التشغيل.';
 async function accountRequest(path: string, body?: object) { const version = generation; const result = await request(path, body); if (version !== generation || !result.ok) throw new Error(); return result.data; }
 async function apiRequest(path: string, body?: object) { const version = generation; const result = await api(path, body); if (version !== generation) throw new Error(); return result; }
-function clear() { generation++; tokens.clear(); currentSessionId = ''; email = ''; content.hidden = true; $<HTMLElement>('[data-sessions]').replaceChildren(); $<HTMLInputElement>('[data-email]').value = ''; $<HTMLElement>('[data-verification]').textContent = ''; $<HTMLInputElement>('[data-name-form] input').value = ''; $<HTMLFormElement>('[data-password-form]').reset(); $<HTMLElement>('[data-providers]').textContent = ''; $<HTMLElement>('[data-password-local]').hidden = false; $<HTMLElement>('[data-password-managed]').hidden = true; $<HTMLSelectElement>('[data-workspace]').replaceChildren(); $<HTMLElement>('[data-workspace-detail]').textContent = ''; $<HTMLElement>('[data-manage-members]').hidden = true; }
+function clear() { generation++; tokens.clear(); currentSessionId = ''; email = ''; content.hidden = true; $<HTMLElement>('[data-sessions]').replaceChildren(); $<HTMLInputElement>('[data-email]').value = ''; $<HTMLElement>('[data-verification]').textContent = ''; $<HTMLInputElement>('[data-name-form] input').value = ''; $<HTMLFormElement>('[data-password-form]').reset(); $<HTMLElement>('[data-providers]').textContent = ''; $<HTMLElement>('[data-password-local]').hidden = true; $<HTMLElement>('[data-password-managed]').hidden = true; $<HTMLSelectElement>('[data-workspace]').replaceChildren(); $<HTMLElement>('[data-workspace-detail]').textContent = ''; $<HTMLElement>('[data-manage-members]').hidden = true; }
 function message(text: string) { status.textContent = text; }
 async function busy(button: HTMLButtonElement, task: () => Promise<void>) {
   const version = generation; button.disabled = true;
@@ -78,10 +78,9 @@ async function linkedAccounts() {
     node.textContent = `طرق الدخول: ${ids.map(id => labels[id] || 'مزوّد خارجي').join(' · ')}`;
   } catch {
     if (version !== generation) return;
-    // An unknown provider inventory must not hide the form from password users.
-    $<HTMLElement>('[data-password-local]').hidden = false;
+    $<HTMLElement>('[data-password-local]').hidden = true;
     $<HTMLElement>('[data-password-managed]').hidden = true;
-    node.textContent = '';
+    node.textContent = 'تعذر التحقق من طرق الدخول. أعد تحميل الصفحة للمحاولة مرة أخرى.';
   }
 }
 async function workspace() {

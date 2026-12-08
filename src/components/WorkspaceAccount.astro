@@ -13,10 +13,11 @@ const { publicLab = false } = Astro.props;
       <a href="/app/profile/">الملف الشخصي</a>
       <a href="/app/settings/" hidden={publicLab}>الإعدادات</a>
       <a href="/app/kernel/" data-account-workspace hidden>مساحة العمل</a>
+      <bdi class="account-email" data-account-workspace-name></bdi>
       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
       <button type="button" data-account-sign-out hidden>تسجيل الخروج</button>
-      <a class="account-trial" data-account-trial-link href="/app/trial/">
+      <a class="account-trial" data-account-trial-link href="/app/trial/workspace/">
         <span>تجربة 48 ساعة</span><bdi data-account-trial>عرض مدة التجربة</bdi>
       </a>
     </div>
@@ -34,7 +35,11 @@ const { publicLab = false } = Astro.props;
   summary::after { content: ""; inline-size: .45rem; block-size: .45rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-inline-start: .25rem; }
   details[open] summary::after { transform: rotate(225deg); }
   .account-initials { display: grid; place-content: center; inline-size: 27px; block-size: 27px; border-radius: 50%; color: var(--surface-sunken); background: var(--color-focus); font-weight: 600; }
-  .account-panel { box-sizing: border-box; position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-raised); overflow-wrap: anywhere; }
+  .account-panel { box-sizing: border-box; position: absolute; z-index: 12; inset-inline-end: 0; inset-block-start: calc(100% + 8px); inline-size: min(19rem, calc(100vw - 30px)); padding: 16px; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface-raised); box-shadow: 0 12px 32px #0002; max-block-size: min(70dvh, 32rem); overflow-y: auto; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-motion='reduce'])) details[open] .account-panel { animation: account-open 150ms ease-out; }
+  }
+  @keyframes account-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
   .account-name { font-size: 1rem; font-weight: 600; margin: 0; }
   .account-email { color: var(--color-text-copy); }
   .account-label { display: none; }

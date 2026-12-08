@@ -1,0 +1,16 @@
+{
+  "status": "PARTIAL",
+  "acceptanceThreshold": 95,
+  "verifiedScore": null,
+  "weights": {
+    "visualQuality": 25,
+    "backendIntegration": 20,
+    "authenticationAndSecurity": 15,
+    "trialLifecycle": 10,
+    "labIntegration": 10,
+    "featureArchitecture": 5,
+    "responsiveAndAccessibility": 10,
+    "performanceAndMotion": 5
+  },
+  "unverified": ["full visual state comparison", "all settings and Kernel operations in browser", "before-and-after performance", "full WCAG 2.2 AA verification"]
+}

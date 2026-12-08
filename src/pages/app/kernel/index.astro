@@ -20,7 +20,7 @@ const showSso = ssoWorkspace && workspaceSsoAvailable(ssoWorkspace);
 const intendedProduct = productForReturnTo(Astro.url.searchParams.get('returnTo'));
 const signupPath = `/auth/sign-up/${intendedProduct ? `?returnTo=${encodeURIComponent(intendedProduct.workspacePath)}` : ''}`;
 ---
-<AppLayout title="نواة المنظومة">
+<AppLayout title="نواة المنظومة" confidential accountPage>
   <section class="kernel" data-kernel data-return-to={intendedProduct?.workspacePath} data-auth-configured={!!config}>
     {showSso && <a href={'/auth/sso/start/?workspace=' + encodeURIComponent(ssoWorkspace!)}>التحقق عبر موفر هوية المؤسسة</a>}
     {intendedProduct && <Alert as="section" tone="warning" class="notice" aria-label="المنتج المختار"><div><h2>متابعة إلى <bdi dir="ltr">{intendedProduct.name}</bdi></h2><p data-product-intent role="status" aria-live="polite">سجّل الدخول ثم اختر مساحة عملك للمتابعة.</p><a href={intendedProduct.publicPath}>العودة إلى تفاصيل المنتج</a> · <a href={productContactPath(intendedProduct.slug)}>استفسار عن تقييم</a></div></Alert>}
@@ -109,3 +109,35 @@ const signupPath = `/auth/sign-up/${intendedProduct ? `?returnTo=${encodeURIComp
   </section>
 </AppLayout>
 <script src="../../../scripts/kernel.ts"></script>
+
+<style>
+  .kernel {
+    padding: clamp(16px, 3vw, 40px);
+    --ui-ink: #111;
+    --ui-copy: #414141;
+    --ui-muted: #505050;
+    --ui-line: #d7d7d7;
+    --ui-panel: #fff;
+    --app-line-soft: #d7d7d7;
+    --state-info-text: #254e79;
+    --state-warning-text: #714607;
+    --state-success-text: #185443;
+    --state-error-text: #92283d;
+  }
+  .kernel :global(.health-state.muted),
+  .kernel :global(.member-list span),
+  .kernel :global(.member-list time),
+  .kernel :global(.activity time) { color: #484848; }
+  .kernel :global(.health-state.warn) { color: #ffdda5; }
+  .kernel :global(.health-summary) { color: #185443; }
+  .kernel :global(.metric strong) { color: #43580d; }
+  .kernel :global(.count) { color: #714607; }
+  .kernel :global([data-members-state]:not(:empty)),
+  .kernel :global([data-activity-state]:not(:empty)) { background: #f5f5f5; color: #414141; }
+  .kernel :is(input, select, textarea):not([type='checkbox'], [type='radio']) { background: #fff; color: #111; }
+  .kernel :is(.panel, .health, .product-card, .notice) { background: #fff; color: #111; border-color: #dedede; border-radius: 22px; }
+  .kernel :is(.panel, .health, .product-card) :is(p, .overline, .wave, .product-number) { color: #4c4c4c; }
+  .kernel :is(.wave, .connection) { background: #eee; color: #333; border-color: #aaa; }
+  .kernel :is(a, summary):focus-visible { outline-color: #135998; }
+  .kernel :is(.health, .panel, .product-card) :is(pre, code) { overflow-wrap: anywhere; }
+</style>

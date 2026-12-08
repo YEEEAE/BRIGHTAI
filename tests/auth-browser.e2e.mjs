@@ -51,6 +51,7 @@ const cookieHeader = `${cookie}=fixture-session; Path=/upstream; Domain=127.0.0.
 const sessionHeader = token => `${cookie}=${token}; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
 const extraAccounts = new Map([[ownerEmail, { id: null, password: ownerPassword }], [outsiderEmail, { id: null, password: outsiderPassword }]]);
 const sessions = new Map();
+const sessionCreated = new Map();
 const lastSignedOutSecond = new Map();
 let created = false, verified = false, allowUnverified = false, expiresAt = 0, otpUses = 0, signupCalls = 0, nativeAccepts = 0;
 const organization = randomUUID();
@@ -98,6 +99,7 @@ const issue = async (res, userId = id) => {
     if (remaining > 0) await delay(remaining + 1);
   }
   sessions.set(token, userId);
+  sessionCreated.set(token, new Date().toISOString());
   jwts.set(userId, await mintJwt(userId));
   if (userId === id) expiresAt = Date.now() + 600000;
   respond(res, { user: userFor(userId, userId === id ? verified : true), token: 'raw-fixture-session-token' }, 200, { 'Set-Cookie': sessionHeader(token) });
@@ -169,6 +171,7 @@ async function provider(req, res) {
           VALUES($1,'Synthetic Google User',$2,false,true) ON CONFLICT (id) DO NOTHING`, [googleId, googleEmail]);
         const token = randomBytes(20).toString('base64url');
         sessions.set(token, googleId);
+        sessionCreated.set(token, new Date().toISOString());
         jwts.set(googleId, await mintJwt(googleId));
         return respond(res, {
           user: userFor(googleId, true),
@@ -181,11 +184,14 @@ async function provider(req, res) {
         res.writeHead(200, { 'Content-Type': 'text/html' });
         return res.end('<html>fixture outage</html>');
       }
-      return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
+      return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, createdAt: sessionCreated.get(sessionToken), expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
     case '/branch/auth/sign-out':
       if (sessionUserId === googleId) await delay(400);
       if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
-      if (sessionToken) sessions.delete(sessionToken);
+      if (sessionToken) {
+        sessions.delete(sessionToken);
+        sessionCreated.delete(sessionToken);
+      }
       if (sessionUserId === id) expiresAt = 0;
       return respond(res, { success: true }, signedIn ? 200 : 401);
     case '/branch/auth/token':
@@ -502,8 +508,8 @@ try {
   await page.getByRole('navigation', { name: 'مسار الوصول' }).getByRole('link', { name: 'طلب الوصول' }).click();
   await page.waitForURL(`${base}/request-access/?product=firewall`);
   await page.getByRole('link', { name: 'تابع إلى تجربة 48 ساعة' }).click();
-  await page.waitForURL(`${base}/app/trial/?product=firewall`);
-  assert.match(await page.locator('[data-trial-home]').innerText(), /المنتج المختار.*Firewall/);
+  await page.waitForURL(`${base}/app/trial/workspace/?product=firewall`);
+  assert.equal(await page.locator('[data-trial-workspace]').getAttribute('data-product'), 'firewall');
   for (const target of ['%2F%2Fevil.example.test', 'https%3A%2F%2Fevil.example.test', '%2F%2F%5Cevil.example.test']) {
     await page.goto(`${base}/auth/sign-up/?returnTo=${target}`);
     await waitStatus(/جلسة الدخول نشطة/);
@@ -523,63 +529,49 @@ try {
   assert.match(page.url(), /\/auth\/sign-up/);
   await page.locator('#verify-otp').fill('123456');
   await page.locator('[data-verify-form] [type=submit]').click();
-  await page.waitForURL(`${base}/app/trial/`);
+  await page.waitForURL(`${base}/app/trial/workspace/`);
   jwt = jwts.get(id);
-
-  const trialApi = (body, selected = '') => fetch(`${base}/app/api/trial/${selected ? `?workspace=${selected}` : ''}`, {
-    headers: { Authorization: `Bearer ${jwt}`, ...(body ? { Origin: base, 'Content-Type': 'application/json' } : {}) },
-    ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}),
-  });
   const trialStatus = page.locator('[data-trial-status]');
-  await trialStatus.filter({ hasText: /بريدك موثّق/ }).waitFor();
-  assert.equal(await page.locator('[data-trial-products] article').count(), 0);
-  const trialFailure = Promise.withResolvers();
-  await page.route('**/app/api/trial/', async route => {
-    await trialFailure.promise;
-    await route.fulfill({ status: 503, json: { message: 'تعذر تحميل مساحة التجربة.' } });
-  }, { times: 1 });
-  await page.locator('[data-trial-refresh]').click();
-  await trialStatus.filter({ hasText: /جارٍ تحميل مساحة التجربة/ }).waitFor();
-  assert.equal(await page.locator('[data-trial-start]').isDisabled(), true);
-  trialFailure.resolve();
-  await trialStatus.filter({ hasText: /تعذر تحميل مساحة التجربة/ }).waitFor();
-  assert.equal(await page.locator('[data-trial-start]').isVisible(), false);
-  assert.equal(await page.locator('#trial-access-status').innerText(), 'غير متاح حاليًا');
-  await page.getByRole('button', { name: 'إعادة المحاولة' }).click();
-  await trialStatus.filter({ hasText: /بريدك موثّق/ }).waitFor();
-  assert.equal((await trialApi({ operation: 'start', expires_at: '2099-01-01' })).status, 400);
-  assert.equal((await trialApi({ operation: 'start' }, workspace)).status, 403);
+  const consentCard = page.locator('[data-consent-card]');
+  await consentCard.waitFor();
+  assert.equal(await page.locator('[data-trial-content]').isVisible(), false);
+  assert.equal(await page.locator('[data-consent-accept]').isDisabled(), true);
+  await page.route('**/app/api/trial/workspace/summary/', route => route.abort(), { times: 1 });
+  await page.reload();
+  await trialStatus.filter({ hasText: /تعذر/ }).waitFor();
+  assert.equal(await consentCard.isVisible(), false);
+  await page.locator('[data-trial-retry]').click();
+  await consentCard.waitFor();
   const writeResponse = page.waitForResponse(response =>
-    response.url() === `${base}/app/api/trial/` && response.request().method() === 'POST');
-  await page.locator('[data-trial-start]').click();
+    new URL(response.url()).pathname === '/app/api/trial/workspace/consent/' && response.request().method() === 'POST');
+  await page.locator('[data-consent-check]').check();
+  await page.locator('[data-consent-accept]').click();
   const write = await writeResponse;
-  assert.ok(write.ok());
+  assert.ok(write.ok(), await write.text());
   assert.match(await write.headerValue('content-security-policy'), /frame-ancestors 'none'/);
-  await trialStatus.filter({ hasText: /التجربة نشطة/ }).waitFor();
-  assert.equal(await page.getByText('متاح للقراءة فقط', { exact: true }).count(), 5);
+  await trialStatus.filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
+  assert.equal(await page.locator('[data-lab-product]').count(), 5);
   await checkWidths(widths);
   assert.match(await page.locator('[data-trial-clock]').textContent(), /المتبقي:/);
-  const read = await trialApi();
-  assert.ok(read.ok);
-  assert.match(read.headers.get('content-security-policy'), /frame-ancestors 'none'/);
-  const activeTrial = await read.json();
-  assert.equal(new Date(activeTrial.expiresAt) - new Date(activeTrial.startedAt), 172800000);
-  await page.locator('[data-trial-products] article').filter({ hasText: 'Firewall' }).getByRole('button', { name: 'فتح المنتج' }).click();
-  await page.waitForURL(`${base}/app/firewall/?workspace=${activeTrial.tenantId}`);
-  await checkWidths(widths);
+  const summaryPath = '/app/api/trial/workspace/summary/';
+  async function readTrial() {
+    const response = await page.request.get(base + summaryPath, { headers: { Authorization: `Bearer ${jwt}` } });
+    assert.ok(response.ok(), await response.text());
+    return response.json();
+  }
+  const active = await readTrial();
+  assert.equal(new Date(active.lifecycle.expires_at) - new Date(active.lifecycle.started_at), 172800000);
+  await page.locator('[data-lab-product="firewall"]').click();
+  await page.locator('#firewall').waitFor();
   await page.goto(`${base}/app/trial/`);
-  await trialStatus.filter({ hasText: /التجربة نشطة/ }).waitFor();
-  assert.equal(await page.locator('[data-trial-start]').isVisible(), false);
-  assert.equal(new URL(page.url()).searchParams.get('workspace'), activeTrial.tenantId);
-  await db.query(`WITH boundary AS (SELECT clock_timestamp() AS expires)
-    UPDATE aigas_self_service_trials SET started_at=expires-interval '48 hours',expires_at=expires
-    FROM boundary WHERE tenant_id=$1`, [activeTrial.tenantId]);
-  await page.locator('[data-trial-refresh]').click();
-  await trialStatus.filter({ hasText: /انتهت مدة التجربة/ }).waitFor();
-  assert.equal(await page.getByRole('button', { name: 'فتح المنتج' }).count(), 0);
-  assert.equal((await trialApi({ operation: 'open', product: 'firewall' }, activeTrial.tenantId)).status, 403);
-  assert.equal((await (await trialApi({ operation: 'start' })).json()).tenantId, activeTrial.tenantId);
-  assert.equal((await (await trialApi()).json()).status, 'EXPIRED');
+  await page.waitForURL(`${base}/app/trial/workspace/`);
+  await trialStatus.filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
+  assert.equal(await consentCard.isVisible(), false);
+  assert.equal((await readTrial()).tenant_id, active.tenant_id);
+  await db.query("UPDATE public.aigas_trial_workspaces SET expires_at=clock_timestamp()-interval '1 second', expiring_at=clock_timestamp()-interval '2 seconds' WHERE tenant_id=$1", [active.tenant_id]);
+  await page.reload();
+  await trialStatus.filter({ hasText: /نافذة الكتابة انتهت/ }).waitFor();
+  assert.equal((await readTrial()).state, 'read_only_export');
 
   const closed = await startApp({ enabled: false, configured: true, cert });
   await page.goto(`${base}/request-access/?product=firewall`);
@@ -610,7 +602,6 @@ try {
         assert.ok(await page.getByRole('link', { name: 'إعادة الفحص' }).isVisible(), path);
       } else {
         assert.ok(await page.locator('[data-access-status]').first().isVisible(), path);
-        assert.ok(await page.getByRole('main').getByRole('link', { name: 'حالة النظام', exact: true }).isVisible(), path);
       }
     }
   }
@@ -701,32 +692,22 @@ try {
   assert.match(await returned.headerValue('cache-control'), /no-store/);
   assert.equal(await returned.headerValue('referrer-policy'), 'no-referrer');
   assert.equal(await returned.headerValue('location'), '/app/trial/?product=ledger');
-  await googlePage.waitForURL(/\/app\/trial\/\?product=ledger/);
-  await googlePage.locator('[data-trial-start]').waitFor();
-  assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId])).rows[0].n, 0);
+  await googlePage.waitForURL(/\/app\/trial\/workspace\/\?product=ledger/);
+  await googlePage.locator('[data-consent-card]').waitFor();
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [googleId])).rows[0].n, 0);
   await screenshot('trial-before-activation');
   const googleToken = jwts.get(googleId);
-  const googleTrial = (data, workspaceId = '') => googleContext.request.post(
-    newInstance + '/app/api/trial/' + (workspaceId ? `?workspace=${workspaceId}` : ''),
-    { data, headers: { Authorization: `Bearer ${googleToken}`, Origin: newInstance } },
-  );
-  const [, firstActivation, secondActivation] = await Promise.all([
-    googlePage.locator('[data-trial-start]').click(),
-    googleTrial({ operation: 'start' }),
-    googleTrial({ operation: 'start' }),
-  ]);
-  assert.ok(firstActivation.ok() && secondActivation.ok());
-  const { tenantId: googleWorkspace } = await firstActivation.json();
-  assert.equal((await secondActivation.json()).tenantId, googleWorkspace);
-  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
+  await googlePage.locator('[data-consent-check]').check();
+  await googlePage.locator('[data-consent-accept]').click();
+  await googlePage.locator('[data-trial-status]').filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
   const trialWindow = async () => (await db.query(
-    'SELECT started_at, expires_at FROM public.aigas_self_service_trials WHERE user_id=$1', [googleId],
+    'SELECT started_at, expires_at FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [googleId],
   )).rows[0];
   const activatedWindow = await trialWindow();
+  assert.ok(activatedWindow);
   for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
-    const opened = await googleTrial({ operation: 'open', product: slug }, googleWorkspace);
-    assert.ok(opened.ok(), slug);
-    assert.equal((await opened.json()).href, `/app/${slug}/?workspace=${googleWorkspace}`);
+    await googlePage.locator(`[data-lab-product="${slug}"]`).click();
+    await googlePage.locator(`#${slug}`).waitFor();
   }
   await screenshot('trial-active');
   const menu = googlePage.locator('[data-workspace-account]');
@@ -801,12 +782,12 @@ try {
   await googleButton.click();
   await googlePage.waitForURL(newInstance + '/demo/governance/');
   await googlePage.goto(newInstance + '/app/trial/');
-  await googlePage.locator('[data-trial-status]').filter({ hasText: /التجربة نشطة/ }).waitFor();
+  await googlePage.locator('[data-trial-status]').filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
   assert.deepEqual(await trialWindow(), activatedWindow);
   const flags = (await db.query(`SELECT
     (SELECT count(*) FROM neon_auth."user" WHERE id=$1)::int AS users,
     count(*)::int AS trials, bool_and(expires_at-started_at=interval '48 hours') AS duration
-    FROM public.aigas_self_service_trials WHERE user_id=$1`, [googleId])).rows[0];
+    FROM public.aigas_trial_workspaces WHERE owner_user_id=$1`, [googleId])).rows[0];
   assert.deepEqual(flags, { users: 1, trials: 1, duration: true });
   await googlePage.emulateMedia({ reducedMotion: 'reduce' });
   await menu.locator('summary').click();

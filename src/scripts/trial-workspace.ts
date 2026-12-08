@@ -1,3 +1,5 @@
+import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
+import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
 import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspace-context';
 
 type Summary = {
@@ -7,7 +9,7 @@ type Summary = {
   role: string | null;
   tenant_id: string | null;
   consent: { version: string; accepted_at: string | null; text: { version: string; title: string; body: string[] } };
-  lifecycle?: { state: string; can_write: boolean; can_read: boolean; can_export: boolean; remaining_ms: number; expires_at: string; read_only_until: string };
+  lifecycle?: TrialLifecycle;
   counts?: Record<string, number>;
   limits: { activeHours: number; expiringHours: number; readOnlyDays: number };
 };
@@ -167,26 +169,34 @@ function item(primary: string, meta: string) {
   return li;
 }
 
-function remaining(ms: number) {
-  const seconds = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(seconds / 3600)} ساعة و${Math.floor((seconds % 3600) / 60)} دقيقة و${seconds % 60} ثانية`;
-}
-
 function renderClock(summary: Summary) {
-  if (!summary.lifecycle) return;
-  const ends = new Date(summary.lifecycle.expires_at);
-  const readOnly = new Date(summary.lifecycle.read_only_until);
-  clock.textContent = `الكتابة متاحة حتى ${ends.toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short' })} (الرياض). المتبقي: ${remaining(summary.lifecycle.remaining_ms)}.`;
-  stateText.textContent = `الحالة: ${labels[summary.lifecycle.state] ?? summary.lifecycle.state}. التصدير متاح حتى ${readOnly.toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short' })}.`;
+  clearInterval(tick);
+  const lifecycle = summary.lifecycle;
+  if (!lifecycle) return;
+  const period = root.querySelector<HTMLElement>('[data-trial-period]')!;
+  const retention = root.querySelector<HTMLElement>('[data-trial-retention]')!;
+  const progress = root.querySelector<HTMLProgressElement>('[data-trial-progress]')!;
+  const duration = Date.parse(lifecycle.expires_at) - Date.parse(lifecycle.started_at);
+  const left = trialCountdown(lifecycle.remaining_ms);
+  stateText.textContent = trialStateLabel(summary.state, summary.purge_confirmed);
+  period.textContent = `البداية ${trialDate(lifecycle.started_at)} · انتهاء الكتابة ${trialDate(lifecycle.expires_at)} (الرياض)`;
+  retention.textContent = lifecycle.can_export
+    ? `التصدير متاح حتى ${trialDate(lifecycle.read_only_until)} (الرياض)`
+    : 'التصدير غير متاح';
   roleBadge.hidden = false;
   roleBadge.textContent = labels[summary.role ?? ''] ?? 'دور غير محدد';
-  clearInterval(tick);
-  if (summary.lifecycle.can_read && summary.lifecycle.remaining_ms > 0) {
-    let left = summary.lifecycle.remaining_ms;
+  function renderRemaining() {
+    const remaining = left();
+    clock.textContent = remaining > 0 ? `المتبقي: ${trialClockText(remaining)}` : 'انتهت نافذة الكتابة.';
+    progress.hidden = !(duration > 0);
+    if (duration > 0) progress.value = Math.max(0, 100 * (1 - remaining / duration));
+    return remaining;
+  }
+  if (renderRemaining() > 0 && lifecycle.can_write) {
     tick = setInterval(() => {
-      left -= 1000;
-      if (left <= 0) { clearInterval(tick); void load(); return; }
-      clock.textContent = clock.textContent?.replace(/المتبقي:.*?\.$/, `المتبقي: ${remaining(left)}.`) ?? '';
+      if (renderRemaining() > 0) return;
+      clearInterval(tick);
+      void load();
     }, 1000);
   }
 }

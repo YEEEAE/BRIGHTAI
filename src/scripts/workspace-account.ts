@@ -1,3 +1,4 @@
+import { trialClockText, trialCountdown, trialStateLabel } from '../features/trial/lifecycle/presentation';
 import { appFetch, createWorkspaceAuth, getWorkspaceSession } from './workspace-context';
 
 const account = document.querySelector<HTMLDetailsElement>('[data-workspace-account]');
@@ -17,7 +18,8 @@ function mountAccount(root: HTMLDetailsElement) {
   const signIn = root.querySelector<HTMLAnchorElement>('[data-account-sign-in]')!;
   const workspace = root.querySelector<HTMLAnchorElement>('[data-account-workspace]')!;
   const publicLab = root.dataset.publicLab === 'true';
-  const labels = { NOT_STARTED: 'لم تبدأ', NOT_CONFIGURED: 'غير متاحة', ACTIVE: 'نشطة', EXPIRED: 'منتهية' };
+  const trialLink = root.querySelector<HTMLAnchorElement>('[data-account-trial-link]')!;
+  const workspaceLabel = root.querySelector<HTMLElement>('[data-account-workspace-name]')!;
   let generation = 0;
   let signingOut = false;
   let trialTimer = 0;
@@ -32,6 +34,9 @@ function mountAccount(root: HTMLDetailsElement) {
     trialStatus.textContent = 'عرض مدة التجربة';
     logout.hidden = true;
     workspace.hidden = true;
+    workspace.href = '/app/kernel/';
+    workspaceLabel.textContent = '';
+    trialLink.href = '/app/trial/workspace/';
     signIn.hidden = false;
   }
 
@@ -75,6 +80,19 @@ function mountAccount(root: HTMLDetailsElement) {
     if (!root.open) return;
     const version = generation;
     trialStatus.textContent = 'جارٍ التحقق…';
+    if (!publicLab) {
+      const resource = '/app/api/kernel/';
+      void appFetch(auth, resource, {}, { useSelectedWorkspace: true }).then(async response => {
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!root.open || generation !== version) return;
+        const tenant = data.tenant;
+        workspaceLabel.textContent = typeof tenant?.name === 'string' ? tenant.name : '';
+        if (typeof tenant?.tenant_id === 'string') {
+          workspace.href = '/app/kernel/?' + new URLSearchParams({ workspace: tenant.tenant_id });
+        }
+      }).catch(() => {});
+    }
     try {
       // An account's own trial is independent of the currently selected workspace.
       const response = await appFetch(auth, '/app/api/trial/workspace/summary/', {}, { useSelectedWorkspace: false });
@@ -82,18 +100,13 @@ function mountAccount(root: HTMLDetailsElement) {
       if (!response.ok) throw new Error('trial unavailable');
       const data = await response.json();
       if (version !== generation || !root.open) return;
-      const state = ['active', 'expiring'].includes(data.state) ? 'ACTIVE'
-        : data.state === 'pending_consent' ? 'NOT_STARTED' : 'EXPIRED';
-      trialStatus.textContent = labels[state] ?? 'غير متاحة';
-      if (state === 'ACTIVE' && Number.isFinite(data.lifecycle?.remaining_ms)) {
-        const started = performance.now();
-        const duration = Math.max(0, Math.ceil(data.lifecycle.remaining_ms / 1000));
+      trialStatus.textContent = trialStateLabel(data.state, data.purge_confirmed);
+      if (data.lifecycle?.can_write && Number.isFinite(data.lifecycle.remaining_ms)) {
+        const remaining = trialCountdown(data.lifecycle.remaining_ms);
         const tick = () => {
-          const seconds = Math.max(0, duration - Math.floor((performance.now() - started) / 1000));
-          const clock = [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]
-            .map(value => String(value).padStart(2, '0')).join(':');
-          trialStatus.textContent = seconds ? `متبقي ${clock}` : labels.EXPIRED;
-          if (!seconds) clearInterval(trialTimer);
+          const left = remaining();
+          trialStatus.textContent = left > 0 ? `متبقي ${trialClockText(left)}` : 'انتهت نافذة الكتابة';
+          if (!left) clearInterval(trialTimer);
         };
         trialTimer = window.setInterval(tick, 1000);
         tick();
@@ -132,7 +145,7 @@ function mountAccount(root: HTMLDetailsElement) {
     workspace.hidden = true;
     if (!publicLab) document.querySelector('main')?.setAttribute('hidden', '');
     feedback.textContent = 'تم تسجيل الخروج.';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
+    if (document.documentElement.dataset.motion !== 'reduce' && !matchMedia('(prefers-reduced-motion: reduce)').matches && root.open) {
       const exit = panel.animate(
         [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
         { duration: 180, easing: 'ease-in', fill: 'forwards' },

@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "controller": "src/scripts/profile.ts",
+    "reads": ["/auth/api/get-session/", "/auth/api/list-sessions/", "/app/api/kernel/", "/app/api/trial/workspace/summary/"],
+    "authority": "جلسة المزود، عضوية Kernel، ودورة الحياة المحسوبة بساعة قاعدة البيانات"
+  },
+  "settings": {
+    "controller": "src/scripts/settings.ts",
+    "provider": ["/auth/api/update-user/", "/auth/api/list-accounts/", "/auth/api/list-sessions/", "/auth/api/change-password/", "/auth/api/email-otp/send-verification-otp/", "/auth/api/email-otp/verify-email/", "/auth/api/revoke-session/", "/auth/api/revoke-other-sessions/"],
+    "application": ["/app/api/kernel/", "/app/api/account/export/", "/app/api/account/deletion/"],
+    "preferences": "تفضيلات عرض محلية"
+  },
+  "accountMenu": {
+    "controller": "src/scripts/workspace-account.ts",
+    "reads": ["/auth/api/get-session/", "/app/api/kernel/", "/app/api/trial/workspace/summary/"],
+    "writes": ["/auth/api/sign-out/"],
+    "authority": "خدمة المصادقة المشتركة، والبيانات الشخصية في الأسطح الخاصة"
+  },
+  "trialOnboarding": {
+    "controller": "src/scripts/trial-auth.ts",
+    "operations": ["/auth/sign-in/", "/auth/sign-up/", "/auth/trial/api/request/", "/auth/trial/api/verify/", "/app/api/trial/workspace/consent/"]
+  },
+  "trialLifecycle": {
+    "controller": "src/scripts/trial-workspace.ts",
+    "authority": "وضع مساحة التجربة المحسوب في الخادم، ثم صلاحية العملية داخل خدمة التجربة",
+    "operations": ["/app/api/trial/workspace/summary/", "/app/api/trial/workspace/report/"]
+  },
+  "kernel": {
+    "view": "src/pages/app/kernel/index.astro",
+    "authority": "عضوية المؤسسة وأدوارها وإتاحة المنتجات بحسب عقود Kernel القائمة",
+    "operations": ["/app/api/kernel/"]
+  }
+}

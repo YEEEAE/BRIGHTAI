@@ -1,0 +1,65 @@
+{
+  "scope": "local",
+  "surfaces": {
+    "profile": {
+      "route": "/app/profile/",
+      "checks": [
+        "verified identity",
+        "server trial dates",
+        "reload",
+        "nine viewports"
+      ]
+    },
+    "onboarding": {
+      "route": "/auth/trial/",
+      "checks": [
+        "OTP step",
+        "approved local artwork",
+        "nine viewports"
+      ]
+    },
+    "settings": {
+      "route": "/app/settings/",
+      "checks": [
+        "provider eligibility",
+        "current session",
+        "name persistence",
+        "account export",
+        "deletion request and cancellation",
+        "nine viewports",
+        "axe"
+      ]
+    },
+    "menu": {
+      "component": "WorkspaceAccount",
+      "checks": [
+        "Escape",
+        "shared sign-out",
+        "synthetic account session",
+        "focus restoration",
+        "nine viewports"
+      ]
+    },
+    "trial": {
+      "route": "/app/trial/workspace/",
+      "checks": [
+        "consent",
+        "provisioning",
+        "resume",
+        "read-only expiry",
+        "five lab products",
+        "export window",
+        "purge confirmation"
+      ]
+    },
+    "kernel": {
+      "route": "/app/kernel/",
+      "checks": [
+        "organization role boundaries in authentication suite",
+        "nine viewports",
+        "desktop and mobile screenshots"
+      ],
+      "limit": "مراجعة كل عمليات الإدارة بصريًا وعمليًا غير مكتملة"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import { productNavigation } from '../../../shared/product-navigation.mjs';
 import AppLayout from '../../../layouts/AppLayout.astro';
 export const prerender = false;
 ---
@@ -37,7 +38,13 @@ export const prerender = false;
             <dl class="trial-dates">
               <div><dt>بدء التجربة</dt><dd data-profile-start></dd></div>
               <div><dt>انتهاء الكتابة</dt><dd data-profile-end></dd></div>
+              <div data-profile-export-row hidden><dt>التصدير متاح حتى</dt><dd data-profile-export-end></dd></div>
             </dl>
+            <nav class="trial-products" aria-label="منتجات مساحة التجربة" data-profile-products hidden>
+              {productNavigation.map(({ slug, name }) => (
+                <a href={`/app/trial/workspace/#${slug}`}><bdi dir="ltr">{slug === 'firewall' ? 'AI Firewall' : name}</bdi></a>
+              ))}
+            </nav>
           </div>
           <a data-profile-trial-link href="/app/trial/">عرض التجربة <span aria-hidden="true">←</span></a>
         </section>
@@ -72,6 +79,7 @@ export const prerender = false;
   .identity-hero strong { font-size: 1.45rem; }
   .trial-clock { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600; }
   progress { display: block; inline-size: 100%; block-size: .65rem; margin-block: .7rem; accent-color: #c64327; }
+  .trial-products { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block-start: .8rem; }
   .trial-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; }
   .profile-card::before { content: ""; display: block; height: 10px; background: var(--profile-strip); position: absolute; inset: 0 0 auto; transform-origin: right; animation: strip-draw 420ms ease-out both; }
   .identity { --profile-strip: #1578f2; grid-area: identity; }

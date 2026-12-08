@@ -92,6 +92,18 @@ const provider = createHttpsServer({ key: await readFile(key), cert: await readF
       .find(part => part.startsWith('__Secure-neon-auth.session_token='))?.split('=')[1];
     const session = sessions.get(token);
     const user = session ? users.get(session.email) : null;
+    if (path === '/auth/list-sessions' && user) {
+      return reply([...sessions].filter(([, row]) => row.email === user.email)
+        .map(([key, row]) => ({
+          id: row.id, token: key, userId: user.id, createdAt: row.createdAt,
+          expiresAt: new Date(Date.parse(row.createdAt) + 600000).toISOString(),
+        })));
+    }
+    if (path === '/auth/list-accounts' && user) return reply([{ providerId: 'google', createdAt: session.createdAt }]);
+    if (path === '/auth/update-user' && user) {
+      user.name = body.name;
+      return reply({ status: true });
+    }
     if (path === '/auth/revoke-other-sessions' && user) {
       for (const [key, other] of sessions) if (key !== token && other.email === session.email) sessions.delete(key);
       return reply({ status: true });
@@ -242,6 +254,52 @@ try {
   await checkAccountLayout(profilePage, 'profile');
   await profilePage.close();
   console.log('PASS Chrome: onboarding and authenticated profile at nine widths, OTP step and stable trial dates');
+  const settingsPage = await context.newPage();
+  await settingsPage.goto(origin + '/app/settings/');
+  await settingsPage.locator('[data-settings]').waitFor();
+  await settingsPage.locator('[data-password-managed]').waitFor();
+  assert.equal(await settingsPage.locator('[data-password-local]').isVisible(), false);
+  await settingsPage.getByText('الجلسة الحالية', { exact: false }).waitFor();
+  await checkAccountLayout(settingsPage, 'settings');
+  const accountMenu = settingsPage.locator('[data-workspace-account]');
+  const accountTrigger = accountMenu.locator('summary');
+  await accountTrigger.press('Enter');
+  await accountMenu.locator('[data-account-trial]').filter({ hasText: 'متبقي' }).waitFor();
+  await checkAccountLayout(settingsPage, 'menu');
+  await accountTrigger.press('Escape');
+  assert.equal(await accountMenu.evaluate(element => element.open), false);
+  assert.equal(await accountTrigger.evaluate(element => document.activeElement === element), true);
+  const settingsAxe = await new AxeBuilder({ page: settingsPage }).analyze();
+  assert.deepEqual(settingsAxe.violations.map(issue => issue.id), []);
+  const nameField = settingsPage.locator('[data-name-form] input');
+  await nameField.fill('اسم اختبار الحساب');
+  await settingsPage.locator('[data-name-form] button').click();
+  await settingsPage.locator('[data-status]').filter({ hasText: 'تم حفظ الاسم' }).waitFor();
+  await settingsPage.reload();
+  await settingsPage.locator('[data-settings]').waitFor();
+  assert.equal(await nameField.inputValue(), 'اسم اختبار الحساب');
+  const downloaded = settingsPage.waitForEvent('download');
+  await settingsPage.locator('[data-export]').click();
+  const exportFile = await downloaded;
+  assert.match(exportFile.suggestedFilename(), /\.json$/);
+  const accountExport = JSON.parse(await readFile(await exportFile.path(), 'utf8'));
+  assert.ok(accountExport.trialWorkspace.tenantId);
+  await settingsPage.locator('[data-deletion-status]').filter({ hasText: 'لا يوجد طلب حذف' }).waitFor();
+  const deleteForm = settingsPage.locator('[data-delete-form]');
+  assert.equal(await deleteForm.locator('button').isDisabled(), true);
+  await deleteForm.locator('[name=confirmation]').fill('حذف');
+  await deleteForm.locator('[name=acknowledge]').check();
+  await deleteForm.locator('button').click();
+  await settingsPage.locator('[data-deletion-status]').filter({ hasText: 'قيد الانتظار' }).waitFor();
+  settingsPage.once('dialog', dialog => dialog.accept());
+  await settingsPage.locator('[data-cancel-deletion]').click();
+  await settingsPage.locator('[data-deletion-status]').filter({ hasText: 'ملغى' }).waitFor();
+  await settingsPage.goto(origin + '/app/kernel/');
+  await settingsPage.locator('[data-kernel]').waitFor();
+  await checkAccountLayout(settingsPage, 'kernel');
+  await settingsPage.close();
+  console.log('PASS Chrome: settings at nine widths, axe, provider and session, persistent name, account export, deletion request and cancellation');
+
   await browserPage.locator('#secure-chat-assessment').selectOption({ index: 1 });
   await browserPage.locator('#secure-chat-text').fill('كيف ألخص دليل تشغيل عام؟');
   await browserPage.locator('[data-secure-chat-form] button').click();
@@ -361,6 +419,9 @@ try {
   for (const slug of products) {
     await browserPage.locator(`nav a[href="#${slug}"]`).click();
     await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
+    await browserPage.locator(`#${slug}`).evaluate(async panel => {
+      await Promise.all(panel.getAnimations().map(animation => animation.finished.catch(() => {})));
+    });
     const axe = await new AxeBuilder({ page: browserPage }).analyze();
     assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), [], slug);
   }

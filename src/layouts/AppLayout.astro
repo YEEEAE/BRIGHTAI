@@ -18,6 +18,7 @@ import '../styles/variables.css';
 import '../styles/kernel.css';
 import '../styles/design-system.css';
 const { title = 'مساحة العمل', confidential = false, accountPage = false } = Astro.props;
+const accountCurrent = Astro.url.pathname;
 const currentProduct = productNavigation.find(product => Astro.url.pathname.startsWith(product.workspacePath));
 const intendedProduct = productNavigation.find(product => Astro.url.searchParams.get('returnTo') === product.workspacePath);
 const selectedProduct = currentProduct ?? intendedProduct;
@@ -56,9 +57,10 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
           <div class="account-top-inner">
             <BrandLogo />
             <nav aria-label="تنقل الحساب">
-              <a href="/app/profile/" aria-current="page">الملف الشخصي</a>
+              <a href="/app/profile/" aria-current={accountCurrent.startsWith('/app/profile') ? 'page' : undefined}>الملف الشخصي</a>
               <a href="/app/trial/workspace/">المختبر</a>
-              <a href="/app/kernel/">مساحة العمل</a>
+              <a href="/app/settings/" aria-current={accountCurrent.startsWith('/app/settings') ? 'page' : undefined}>الإعدادات</a>
+              <a href="/app/kernel/" aria-current={accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
             </nav>
             {accountsConfigured && <WorkspaceAccount />}
           </div>
@@ -94,10 +96,33 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 </html>
 
 <style>
-  .account-page { background: #f3f3f3; color: #111; }
+  .account-page.ds-theme {
+    min-block-size: 100vh;
+    color-scheme: light;
+    color: #111;
+    background: #f3f3f3;
+    --ds-surface: #fff;
+    --ds-ink: #111;
+    --ds-copy: #4c4c4c;
+    --ds-action: #111;
+    --ds-action-hover: #333;
+    --ds-control-border: #777;
+    --ds-focus-color: #135998;
+    --color-action: #111;
+    --color-focus: #135998;
+    --color-text: #111;
+    --color-text-copy: #4c4c4c;
+    --surface-raised: #fff;
+    --surface-raised-hover: #f5f5f5;
+    --surface-sunken: #eee;
+    --border-subtle: #dedede;
+    --border-strong: #777;
+  }
+  .account-page :global(.skip) { color: #fff; }
   .account-top { background: #fff; border-block-end: 1px solid #ddd; }
   .account-top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; max-inline-size: 1200px; margin-inline: auto; padding: .5rem clamp(16px, 3vw, 32px); }
   .account-top-inner :global(.brand-logo img) { inline-size: 84px; block-size: 52px; }
+  .account-top-inner :global(.workspace-account) { margin-inline-start: auto; }
   .account-top-inner nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 0 1rem; }
   .account-top-inner nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: #222; }
   .account-top-inner [aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
