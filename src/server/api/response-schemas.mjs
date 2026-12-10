@@ -250,12 +250,14 @@ export const responseSchemas = {
     index: z.number().int().optional(), head: z.string().nullable().optional(),
   }),
   'GET /app/api/trial/workspace/report': z.strictObject({ report: record, digest: z.string().regex(/^[0-9a-f]{64}$/) }),
-  'POST /app/api/trial/workspace/secure-chat': z.union([
-    z.strictObject({ decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.literal('SYNTHETIC_LOCAL'), reply: z.string() }),
-    z.strictObject({
-      decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.enum(['OLLAMA','GOVERNANCE_BLOCKED']),
-      reply: z.string(), correlation_id: id, evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
-    }),
-  ]),
+  'POST /app/api/trial/workspace/secure-chat': z.strictObject({
+    decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.enum(['OLLAMA','GOVERNANCE_BLOCKED','PREFLIGHT']),
+    reply: z.string(), correlation_id: id, evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    safe_text: z.string().optional(), rule: z.string().optional(), risk_level: z.string().optional(),
+    risk_score: z.number().int().optional(), assessment_id: id.optional(),
+    output_decision: z.enum(['ALLOW','REDACT','BLOCK']).optional(),
+    approval_id: id.optional(), approval_status: z.string().optional(),
+    model: z.string().optional(), context_receipt: z.string().optional(),
+  }),
   'POST /app/api/trial/workspace/sessions/revoke-all': z.strictObject({ revoked: z.number().int().min(0) }),
 };

@@ -232,10 +232,12 @@ const methodSchemas = {
   }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': empty,
-  'POST /app/api/trial/workspace/secure-chat': z.union([
-    z.strictObject({ text: z.string().trim().min(1).max(2000) }),
-    z.strictObject({ text: z.string().trim().min(1).max(2000), mode: z.literal('live'), assessment_id: id }),
-  ]),
+  'POST /app/api/trial/workspace/secure-chat': z.strictObject({
+    text: z.string().trim().min(1).max(2000), mode: z.literal('live'), assessment_id: id,
+    phase: z.enum(['review', 'send']), operation_id: id, conversation_id: id,
+    context_receipt: z.string().regex(/^\d{13}\.[a-f0-9]{64}$/).optional(),
+    history: z.array(z.strictObject({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(2000) })).length(2).optional(),
+  }),
   'POST /app/api/trial/workspace/sessions/revoke-all': empty,
   'POST /app/api/trial': z.discriminatedUnion('operation', [
     z.strictObject({ operation: z.literal('start') }),

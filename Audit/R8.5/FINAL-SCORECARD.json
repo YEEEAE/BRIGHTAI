@@ -1,0 +1,51 @@
+{
+  "status": "PARTIAL",
+  "build": {
+    "status": "PASS",
+    "public_pages": 68
+  },
+  "contracts": {
+    "status": "PASS",
+    "count": 318
+  },
+  "inference": {
+    "status": "PASS_AUTHENTICATED_LOOPBACK_HTTP",
+    "model": "qwen3.5:4b",
+    "cold_browser_attempt": "TIMEOUT"
+  },
+  "visual": {
+    "widths_px": [
+      320,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "overall_score": null,
+    "threshold_verified": false
+  },
+  "governance": {
+    "independent_trial_reviewer": "UNAVAILABLE_IN_ACCOUNT_SCOPED_TRIAL",
+    "real_multi_turn": "NOT_VERIFIED",
+    "trial_expiration_during_inference": "NOT_VERIFIED"
+  },
+  "production": "UNTOUCHED",
+  "browser": {
+    "status": "PASS",
+    "chrome": "Playwright",
+    "checks": [
+      "trial and session lifecycle",
+      "preflight",
+      "redaction",
+      "prompt injection",
+      "literal HTML in Markdown",
+      "table and code rendering",
+      "provider failure",
+      "network retry",
+      "cancel waiting",
+      "correlation navigation",
+      "axe"
+    ]
+  }
+}

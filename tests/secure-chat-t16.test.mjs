@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createSecureChatAgent } from '../src/server/agents/secure-chat-agent.mjs';
 import { providerMode } from '../src/server/secure-chat/adapter.mjs';
-import { localModel } from '../src/server/secure-chat/ollama.mjs';
+import { localModel, localStructured, localTrialStructured } from '../src/server/secure-chat/ollama.mjs';
+import { z } from 'zod';
 import { completionEvidence, validateCompletion } from '../src/server/secure-chat/service.mjs';
 import { syntheticChatModel } from './helpers/secure-chat-model.mjs';
 
@@ -127,5 +128,31 @@ test('unknown or over-wide tool proposals are rejected before any tool step or o
     assert.deepEqual(steps, ['PLAN']);
     assert.equal(gated, 0);
     assert.equal(cancelled, 1);
+  }
+});
+
+test('trial processing exception cannot open private Ollama or the shared structured path', async t => {
+  const settings = {
+    NODE_ENV: 'test', AIGAS_SC_PROVIDER: 'ollama', OLLAMA_MODEL: localModel.id,
+    OLLAMA_BASE_URL: 'https://ollama.internal/v1', AIGAS_EGRESS_ALLOW: 'https://ollama.internal',
+  };
+  const previous = new Map(Object.keys(settings).map(key => [key, process.env[key]]));
+  Object.assign(process.env, settings);
+  const network = t.mock.method(globalThis, 'fetch', async () => { throw new Error('unexpected provider call'); });
+  try {
+    const signal = new AbortController().signal;
+    const schema = z.object({ reply: z.string() });
+    const messages = [{ role: 'user', content: 'رسالة اختبار اصطناعية.' }];
+    await assert.rejects(localTrialStructured(localModel, messages, signal, schema),
+      { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
+    process.env.OLLAMA_BASE_URL = 'http://127.0.0.1:11434/v1';
+    await assert.rejects(localStructured(localModel, messages, signal, schema),
+      { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
+    assert.equal(network.mock.callCount(), 0);
+  } finally {
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   }
 });

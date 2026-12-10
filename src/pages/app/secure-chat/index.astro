@@ -10,8 +10,12 @@ import '../../../styles/secure-chat.css';
 import { authConfig } from '../../../server/kernel/auth.mjs';
 export const prerender = false;
 const config = authConfig();
+if (Astro.url.searchParams.get('mode') === 'trial') {
+  return Astro.redirect('/app/trial/workspace/?product=secure-chat#secure-chat', 302);
+}
 ---
 <AppLayout title="Secure Chat" confidential>
+  <a href="?mode=trial">افتح المحادثة الآمنة في مختبر الحوكمة</a>
   <section class="secure-chat" data-secure-chat data-auth-configured={!!config}>
     <aside class="chat-sidebar" aria-label="جلسات المحادثة">
       <div class="sidebar-brand"><span class="sidebar-mark" aria-hidden="true">◈</span><div><bdi>Secure Chat</bdi><small>مساحة مؤسسية</small></div></div>

@@ -23,7 +23,6 @@ import {
   listLedger,
   report,
   revokeSessions,
-  simulateSecureChat,
   summary,
   touchSessionForRequest,
   verify,
@@ -48,8 +47,8 @@ const readTrialResource: TrialResource = async (identity, workspace, _body, requ
 };
 
 const writeTrialResource: TrialResource = async (identity, workspace, body, request) => {
-  await touchSessionForRequest(identity, request);
-  return writeResource(identity, workspace, body, request);
+  const session = await touchSessionForRequest(identity, request);
+  return writeResource(identity, workspace, body, request, session);
 };
 
 const read = kernelHandler(readTrialResource);
@@ -71,7 +70,7 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 
-async function writeResource(identity: TrialIdentity, workspace: string | null, body: Record<string, unknown>, request: Request) {
+async function writeResource(identity: TrialIdentity, workspace: string | null, body: Record<string, unknown>, request: Request, session: string | undefined) {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const resource = path.slice('/app/api/trial/workspace'.length);
   if (resource === '/consent') {
@@ -96,8 +95,8 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
     return explainTrialApproval(identity, workspace, advisory[1], request.signal);
   }
   if (resource === '/secure-chat') {
-    return body.mode === 'live' ? completeTrialChat(identity, workspace, body, request.signal)
-      : simulateSecureChat(identity, workspace, body);
+    return completeTrialChat(identity, workspace, body, request.signal, session,
+      () => touchSessionForRequest(identity, request));
   }
   if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace, request);
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');

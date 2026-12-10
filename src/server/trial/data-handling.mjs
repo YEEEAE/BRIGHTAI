@@ -37,7 +37,7 @@ export const DATA_HANDLING = Object.freeze({
   ]),
   ai_providers: Object.freeze({
     trial_default: 'none',
-    secure_chat: 'local deterministic simulation only; no external provider or chat transcript stored',
+    secure_chat: 'Synthetic local trials use governed loopback Ollama. Private provider processing requires approval. Trial chat stores operation evidence without conversation text.',
     verified: true,
   }),
   analytics: Object.freeze({

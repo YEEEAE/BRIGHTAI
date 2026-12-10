@@ -153,7 +153,7 @@
 .trial-form label { margin: 0; font-weight: 600; }
 .trial-form button { justify-self: start; margin-block-start: 8px; }
 .trial-form-inline { grid-template-columns: 1fr 1.4fr auto; align-items: end; }
-.trial-workspace :is(input:not([type="checkbox"]), textarea, select):not(#firewall *, #risk-engine *) {
+.trial-workspace :is(input:not([type="checkbox"]), textarea, select):not(#firewall *, #risk-engine *, #secure-chat *) {
   min-inline-size: 0;
   inline-size: 100%;
   min-block-size: 46px;
@@ -261,3 +261,10 @@
 }
 .lab-review-timeline p { margin-block: 4px 0; }
 .lab-inline-link { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+
+.lab-product[data-chat-workspace] { padding: 0; }
+@media (max-width: 960px) {
+  .lab-product[data-chat-workspace] {
+    margin-inline: calc(-1 * var(--workbench-inset) - 1px);
+  }
+}

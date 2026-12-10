@@ -1,4 +1,5 @@
 ---
+import SecureChatWorkspace from '../../../features/governance-lab/secure-chat/Workspace.astro';
 import LedgerWorkspace from "../../../features/governance-lab/ledger/Workspace.astro";
 import RiskWorkspace from '../../../features/governance-lab/risk-engine/Workspace.astro';
 import FirewallWorkspace from '../../../features/governance-lab/firewall/Workspace.astro';
@@ -68,38 +69,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
             <FirewallWorkspace />
             <HumanGateWorkspace />
             <LedgerWorkspace />
-            <section id="secure-chat" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="secure-chat-title" hidden>
-              <h2 id="secure-chat-title">المحادثة الآمنة</h2>
-              <p>أرسل رسالة اصطناعية مرتبطة بتقييم محفوظ. لا يُحفظ نص الرسالة أو الرد.</p>
-              <div class="lab-split">
-                <div class="lab-panel">
-                  <form data-secure-chat-form class="trial-form">
-                    <label for="secure-chat-assessment">تقييم المخاطر المرتبط بالرسالة</label>
-                    <select id="secure-chat-assessment" name="assessment_id" data-chat-assessment required></select>
-                    <label for="secure-chat-text">رسالة اصطناعية</label>
-                    <textarea id="secure-chat-text" name="text" rows="4" maxlength="2000" required></textarea>
-                    <Button type="submit">أرسل إلى النموذج المحلي</Button>
-                  </form>
-                </div>
-                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
-                  <h3>رد المحادثة</h3>
-                  <p data-secure-chat-decision></p>
-                  <p class="trial-result lab-chat-response" dir="auto" data-secure-chat-result role="status">أرسل رسالة اصطناعية لعرض قرار الحوكمة والرد عند إتاحة النموذج.</p>
-                  <details class="lab-result-details" data-secure-chat-evidence hidden>
-                    <summary>مرجع العملية وبصمة الدليل</summary>
-                    <dl class="lab-evidence-fields">
-                      <dt>مرجع العملية</dt><dd><code data-chat-correlation></code></dd>
-                      <dt>البصمة</dt><dd><code data-chat-hash></code></dd>
-                    </dl>
-                  </details>
-                  <div class="trial-actions" data-chat-actions hidden>
-                    <a class="ds-button" data-variant="secondary" href="#ledger" data-chat-ledger>اعرض أحداث العملية</a>
-                    <Button type="button" variant="quiet" data-chat-copy>انسخ الرد</Button>
-                  </div>
-                  <p class="trial-result" role="status" data-chat-action-status></p>
-                </section>
-              </div>
-            </section>
+            <SecureChatWorkspace />
           </div>
           </div>
 

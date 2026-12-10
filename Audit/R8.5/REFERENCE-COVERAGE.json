@@ -1,0 +1,23 @@
+{
+  "surface": "/app/trial/workspace/?product=secure-chat#secure-chat",
+  "reference": "bright-ai-secure-chat.html",
+  "components": {
+    "appWindow": "implemented",
+    "integratedHeader": "implemented",
+    "modelGovernanceTrialStatus": "implemented",
+    "collapseConversationSidebar": "implemented",
+    "newConversationAndSessionSearch": "implemented",
+    "emptyStateAndPromptCards": "implemented",
+    "userMessagesAndGovernedReplies": "implemented",
+    "safeMarkdownTablesAndCode": "implemented",
+    "composerSendCopyRetry": "implemented",
+    "preflightAndRedactionComparison": "implemented",
+    "governanceDrawerAndRisk": "implemented",
+    "humanReview": "operation bound, independent reviewer workflow limited by trial ownership",
+    "ledgerEvidence": "implemented",
+    "offlineReadOnlyAndExpiration": "implemented",
+    "motionAndReducedMotion": "implemented",
+    "prototypeStateSwitches": "removed",
+    "standaloneEnterpriseLayout": "existing enterprise flow with link to reference implementation"
+  }
+}

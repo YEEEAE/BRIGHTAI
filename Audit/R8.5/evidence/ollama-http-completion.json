@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:4b",
+  "provider": "ollama",
+  "policy": "trial-live-chat-v2",
+  "schema": "PASSED",
+  "decision": "ALLOW",
+  "latency_ms": 62778,
+  "total_tokens": 148,
+  "correlation_id": "e425ca1b-1ac0-4cca-bf0e-4db3bd739206",
+  "evidence_hash": "255cd5a259fdbb52ecc01ff1c9498555358f449f13731d750fc1da66a45e6aab",
+  "source": "PostgreSQL completion event from the authenticated local HTTP fixture"
+}

@@ -248,6 +248,17 @@ export async function localStructured(model, messages, signal, schema, policy, p
     requestStructured(model, messages, signal, schema, policy, settings));
 }
 
+// The owner authorized this path for synthetic trial conversations on the
+// local machine. HTTP callers cannot pick the operation or transport.
+export async function localTrialStructured(model, messages, signal, schema) {
+  return withSlot(model, signal, settings => {
+    if (settings.transport !== 'loopback' || process.env.NODE_ENV === 'production') {
+      requireProviderProcessing();
+    }
+    return requestStructured(model, messages, signal, schema, undefined, settings);
+  });
+}
+
 async function requestStructured(model, messages, signal, schema, policy, settings) {
   const rejected = () => new KernelError(422, 'INVALID_STRUCTURED_REQUEST', 'عقد المخرجات المنظمة غير صالح.');
   if (!schema?.safeParse || !Array.isArray(messages) || !messages.length || messages.length > 32) throw rejected();

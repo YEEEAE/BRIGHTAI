@@ -1,0 +1,191 @@
+---
+import './styles.css';
+const prompts = [
+  ['حلّل مخاطر حالة استخدام', 'حلّل مخاطر استخدام نموذج ذكاء اصطناعي محلي لمراجعة عقود الموردين.'],
+  ['راجع سياسة للذكاء الاصطناعي', 'اقترح ضوابط سياسة استخدام الذكاء الاصطناعي التوليدي لمنع تسرب البيانات.'],
+  ['افحص محتوى يحتوي على بيانات حساسة', 'افحص هذا البريد الاصطناعي demo.user@example.test.'],
+  ['فسّر قرار حوكمة', 'اشرح متى تتطلب معالجة طلب ذكاء اصطناعي موافقة مراجع مستقل.'],
+];
+---
+<section id="secure-chat" class="lab-product" data-lab-panel data-chat-workspace tabindex="-1" aria-label="المحادثة الآمنة" hidden>
+  <div class="app-viewport">
+    <div class="app-window" id="appWindow">
+      <!-- Compact Application Header -->
+      <header class="app-header">
+        <div class="header-group">
+          <button class="icon-btn" id="toggleNavBtn" aria-expanded="true" aria-controls="navSidebar" aria-label="تبديل قائمة المحادثات" title="قائمة المحادثات">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="15" y1="4" x2="15" y2="20" />
+            </svg>
+          </button>
+
+          <div class="brand">
+            <!-- BRIGHT AI Emblem -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="4" width="10" height="10" rx="1.5" transform="rotate(45 11 9)" stroke="#555555" stroke-width="1.6" />
+              <rect x="8" y="8" width="10" height="10" rx="1.5" transform="rotate(45 13 13)" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
+            </svg>
+            <span class="brand-wordmark">BRIGHT AI</span>
+            <span class="brand-divider"></span>
+            <span class="product-title">Secure Chat</span>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <span class="pill is-disconnected" id="modelStatusPill" title="حالة النموذج المحلي">
+            <span class="pill-dot"></span>
+            <span id="modelStatusText">النموذج المحلي غير متصل</span>
+            <span class="mono hide-tablet" id="modelIdText">qwen3.5:4b</span>
+          </span>
+          <span class="pill is-trial hide-mobile" id="trialStatusPill">التحقق من التجربة…</span>
+          <span class="pill is-gov hide-tablet" id="govStatusPill">الحوكمة مفعّلة</span>
+        </div>
+
+        <div class="header-group">
+          <button class="header-action-btn" id="toggleEvidenceBtn" aria-controls="evidenceDrawer" aria-label="سجل الأدلة" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span>سجل الأدلة</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Three-Region Workspace -->
+      <div class="workspace-body">
+        <!-- 1. Collapsible Conversation Navigation -->
+        <aside class="nav-sidebar" id="navSidebar" aria-label="التنقل بين المحادثات">
+          <div class="nav-top">
+            <button class="new-chat-btn" id="newChatBtn">
+              <span>محادثة جديدة</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+              </svg>
+              <input type="search" id="convSearchInput" class="search-input" placeholder="البحث في المحادثات" aria-label="البحث في المحادثات" />
+            </div>
+          </div>
+
+          <div class="nav-section-label">
+            <span>المحادثات الحالية</span>
+            <span class="mono" style="font-size: 10px;">مؤقتة</span>
+          </div>
+
+          <div class="conv-list" id="convList"></div>
+
+          <div class="nav-footer">
+            <span>جلسة مؤقتة · بدون حفظ دائم</span>
+            <button class="icon-btn" id="collapseNavInnerBtn" style="width:26px;height:26px;" title="طي القائمة" aria-label="طي القائمة">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- 2. Main Conversation Workspace -->
+        <div class="chat-main">
+          <div id="workspaceBanner" class="workspace-banner" hidden role="status"></div>
+
+          <div class="chat-scroll" id="chatScroll">
+            <div class="chat-column" id="chatColumn">
+              <section class="empty-state" id="chatEmpty" aria-label="بداية المحادثة">
+                <div class="empty-head">
+                  <h2 class="empty-title">كيف أقدر أساعدك اليوم؟</h2>
+                  <p class="empty-subtitle">تفاعل مع الذكاء الاصطناعي ضمن بيئة خاضعة للحوكمة.</p>
+                </div>
+                <div class="prompt-grid">
+                  {prompts.map(([label, prompt]) => (
+                    <button type="button" class="prompt-card" data-prompt={prompt}>
+                      <span class="prompt-card-text">{label}</span><span class="prompt-card-icon" aria-hidden="true">←</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <div id="chatMessages" role="log" aria-label="الرسائل"></div>
+              <div id="chatReview" hidden></div>
+            </div>
+          </div>
+
+          <!-- Multiline Chat Composer -->
+          <form class="composer-wrap" id="chatComposer" method="post" autocomplete="off">
+            <label class="chat-assessment">تقييم المخاطر
+              <select class="btn-xs" id="chatAssessment" required></select>
+            </label>
+            <div class="composer-box" id="composerBox">
+              <textarea
+                id="composerInput"
+                class="composer-input"
+                rows="1" maxlength="2000" required spellcheck="false"
+                placeholder="اكتب رسالتك هنا..."
+                aria-label="اكتب رسالتك هنا"
+              ></textarea>
+              <div class="composer-footer">
+                <div class="composer-meta">
+                  <span style="display:inline-flex;align-items:center;gap:5px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
+                    </svg>
+                    <span>فحص تلقائي قبل المعالجة</span>
+                  </span>
+                  <span>·</span>
+                  <span id="composerModelHint">النموذج المحلي غير متصل</span>
+                  <span class="hide-mobile">·</span>
+                  <span class="hide-mobile">Enter للإرسال · Shift+Enter سطر جديد</span>
+                </div>
+
+                <div class="composer-controls">
+                  <button class="btn-xs" id="retryBtn" type="button" hidden>إعادة المحاولة</button>
+                  <button class="send-btn" id="sendBtn" type="submit" disabled aria-label="إرسال الرسالة" title="إرسال">
+                    <svg id="sendIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                    </button><button class="send-btn is-stop" id="stopBtn" type="button" hidden aria-label="إلغاء انتظار الرد"><svg id="stopIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6" y="6" width="12" height="12" rx="2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. On-Demand Governance & Evidence Drawer (Ledger) -->
+        <div class="drawer-backdrop" id="drawerBackdrop"></div>
+        <aside class="evidence-drawer" id="evidenceDrawer" inert aria-label="سجل الأدلة والحوكمة">
+          <div class="drawer-header">
+            <div class="drawer-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+              <span>سجل الأدلة — Ledger</span>
+            </div>
+            <button class="icon-btn" id="closeDrawerBtn" aria-label="إغلاق سجل الأدلة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div class="drawer-body" id="drawerBody"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+</section>

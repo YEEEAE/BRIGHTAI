@@ -1,0 +1,14 @@
+{
+  "status": "PASS_AUTHENTICATED_LOOPBACK_HTTP",
+  "model": "qwen3.5:4b",
+  "model_manifest_digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "identity_sources": ["Ollama /api/tags on loopback", "Served model in completion validated by Local Intelligence"],
+  "completion_evidence": "evidence/ollama-http-completion.json",
+  "request_scope": "synthetic local trial using a local identity fixture and PostgreSQL 18",
+  "provider_request_status": 200,
+  "output_validation": "PASSED",
+  "streamed": false,
+  "cold_browser_attempt": "PROVIDER_TIMEOUT",
+  "multi_turn_live": "NOT_VERIFIED",
+  "private_or_production_provider": "NOT_TESTED"
+}

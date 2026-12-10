@@ -1,3 +1,4 @@
+import { mountSecureChat } from '../features/governance-lab/secure-chat/controller';
 import { mountLedger } from '../features/governance-lab/ledger/controller';
 import type { LedgerEntry } from '../features/governance-lab/ledger/types';
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
@@ -34,7 +35,6 @@ const stateText = root.querySelector<HTMLElement>('[data-trial-state]')!;
 const accessBadge = document.getElementById('trial-access-status');
 const roleBadge = root.querySelector<HTMLElement>('[data-trial-role]')!;
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
-const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
 const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
 const auth = configured ? createWorkspaceAuth() : null;
@@ -156,6 +156,15 @@ function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
 
 const ledgerWorkspace = mountLedger(root.querySelector<HTMLElement>('#ledger')!, { call, post });
 const filterLedger = ledgerWorkspace.filter;
+const chatRoot = root.querySelector<HTMLElement>('[data-chat-workspace]');
+const chat = chatRoot ? mountSecureChat(chatRoot, {
+  post,
+  openEvidence(reference) {
+    location.hash = 'ledger';
+    filterLedger(reference);
+    void load();
+  },
+}) : null;
 
 const firewall = mountFirewall(root.querySelector<HTMLElement>('#firewall')!, {
   post, openEvidence: filterLedger, refresh: load,
@@ -210,6 +219,7 @@ function renderClock(summary: Summary) {
     tick = setInterval(() => {
       if (renderRemaining() > 0) return;
       clearInterval(tick);
+      chat?.setAccess(summary.tenant_id, false, 'انتهت الفترة التجريبية');
       void load();
     }, 1000);
   }
@@ -229,6 +239,8 @@ async function load() {
   try {
     const summary = await call<Summary>('summary');
     latest = summary;
+    chat?.setAccess(summary.tenant_id, summary.lifecycle?.can_write === true,
+      trialStateLabel(summary.state, summary.purge_confirmed));
     firewall.setWritable(summary.lifecycle?.can_write === true);
     if (accessBadge) accessBadge.hidden = true;
     status.dataset.operationState = 'complete';
@@ -280,16 +292,7 @@ async function load() {
 function renderAssets(assets: Asset[], assessments: Assessment[]) {
   risk.update(assets, assessments);
   assetList.replaceChildren(...assets.map(asset => item(asset.name, `${asset.purpose} · ${asset.data_class} · النسخة ${asset.version}`)));
-  const previousChatAssessment = chatAssessment.value;
-  const names = new Map(assets.map(asset => [asset.id, asset.name]));
-  chatAssessment.replaceChildren(
-    new Option('اختر تقييمًا محفوظًا', ''),
-    ...assessments.map(assessment => new Option(
-      `${names.get(assessment.asset_id) ?? 'أصل التجربة'} · ${assessment.risk_level} · ${assessment.score}/9`,
-      assessment.id,
-    )),
-  );
-  if (assessments.some(assessment => assessment.id === previousChatAssessment)) chatAssessment.value = previousChatAssessment;
+  chat?.updateAssessments(assets, assessments);
 }
 
 
@@ -328,53 +331,9 @@ root.querySelector<HTMLButtonElement>('[data-revoke-sessions]')?.addEventListene
   })();
 });
 
-const chatFeedback = root.querySelector<HTMLElement>('[data-secure-chat-result]')!;
-const chatDecision = root.querySelector<HTMLElement>('[data-secure-chat-decision]')!;
-const chatEvidence = root.querySelector<HTMLDetailsElement>('[data-secure-chat-evidence]')!;
-const chatReference = root.querySelector<HTMLElement>('[data-chat-correlation]')!;
-const chatActions = root.querySelector<HTMLElement>('[data-chat-actions]')!;
-const chatActionStatus = root.querySelector<HTMLElement>('[data-chat-action-status]')!;
-const copyChat = root.querySelector<HTMLButtonElement>('[data-chat-copy]')!;
-copyChat.hidden = !navigator.clipboard?.writeText;
-copyChat.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(chatFeedback.textContent ?? '');
-    setResult(chatActionStatus, 'نُسخ الرد.');
-  } catch {
-    setResult(chatActionStatus, 'تعذر نسخ الرد.');
-  }
-});
-root.querySelector('[data-chat-ledger]')!.addEventListener('click', event => {
-  if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
-  filterLedger(chatReference.textContent ?? '');
-});
-
-onWrite('[data-secure-chat-form]', chatFeedback, async form => {
-  const data = new FormData(form);
-  chatEvidence.hidden = chatActions.hidden = true;
-  setResult(chatDecision, '');
-  setResult(chatActionStatus, '');
-  try {
-    const result = await post<{
-      decision: string; mode: string; reply: string; evidence_hash: string; correlation_id: string;
-    }>('secure-chat', { text: data.get('text'), mode: 'live', assessment_id: data.get('assessment_id') });
-    const source = result.mode === 'OLLAMA' ? 'Ollama' : 'قرار الحوكمة';
-    setResult(chatDecision, `${source} · ${result.decision}`);
-    chatReference.textContent = result.correlation_id;
-    chatEvidence.querySelector('[data-chat-hash]')!.textContent = result.evidence_hash;
-    setResult(chatFeedback, result.reply);
-    await load();
-    chatEvidence.hidden = chatActions.hidden = false;
-    copyChat.disabled = result.mode !== 'OLLAMA' || result.decision === 'BLOCK';
-  } catch (error) {
-    // The server can record preflight even when inference fails.
-    await load();
-    throw error;
-  }
-});
-
 document.addEventListener('workspace-session-ended', () => {
   if (!configured) return;
+  chat?.setAccess(null, false, 'انتهت الجلسة');
   if (accessBadge) accessBadge.hidden = false;
   roleBadge.hidden = true;
   content.hidden = true;
