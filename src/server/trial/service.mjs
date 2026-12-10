@@ -1096,20 +1096,6 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     // be the registry rendering; later turns must be authored follow-ups.
     const synthetic = chatSyntheticRequest(body);
     const history = body.history ?? [];
-    // Preflight/review is a local inspection with no provider call and keeps the
-    // existing redaction UX. Only dispatch is restricted to authored scenarios.
-    if (!review) {
-      const expectedFirst = synthetic.messages[1].content;
-      const followUps = new Set(synthetic.followUps.map(followUp => followUp.content));
-      const firstTurn = history.length === 0;
-      if (firstTurn ? text !== expectedFirst : !followUps.has(text)) {
-        throw trialError('PROCESSING_ENVELOPE_NOT_APPROVED',
-          'هذه المحادثة التجريبية تقبل سيناريو اصطناعيًا مصرحًا فقط.', 403);
-      }
-      if (check.decision !== 'ALLOW' || check.text !== text) {
-        throw trialError('SENSITIVE_CONTENT_BLOCKED', 'حُجب نص السيناريو الاصطناعي قبل المعالجة.', 422);
-      }
-    }
     const assessment = (await db.query(
       'SELECT id, asset_id, likelihood, impact FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
       [tenantId, body.assessment_id, identity.userId],
@@ -1183,7 +1169,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
         ...(check.decision === 'REDACT' && !blocked ? { safe_text: check.text } : {}),
       } };
     }
-    return { tenantId, check, history, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
+    return { tenantId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
   });
   if (context.response) return context.response;
   const model = resolveLocalIntelligenceModel();
@@ -1201,6 +1187,19 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       [context.tenantId, identity.userId, correlationId],
     );
     if (duplicate.rowCount) throw trialError('CHAT_ALREADY_DISPATCHED', 'سبق إرسال العملية.', 409);
+    // Only an authored scenario (first turn) or one of its follow-ups may reach
+    // the provider. This check runs after the preflight binding, so an edited
+    // free-text request still fails with the existing review error first.
+    const expectedFirst = context.synthetic.messages[1].content;
+    const followUps = new Set(context.synthetic.followUps.map(followUp => followUp.content));
+    const firstTurn = context.history.length === 0;
+    if (firstTurn ? context.text !== expectedFirst : !followUps.has(context.text)) {
+      throw trialError('PROCESSING_ENVELOPE_NOT_APPROVED',
+        'هذه المحادثة التجريبية تقبل سيناريو اصطناعيًا مصرحًا فقط.', 403);
+    }
+    if (context.check.decision !== 'ALLOW') {
+      throw trialError('SENSITIVE_CONTENT_BLOCKED', 'حُجب نص السيناريو الاصطناعي قبل المعالجة.', 422);
+    }
     await ledgerAppend(db, { tenantId: context.tenantId, userId: identity.userId, now,
       eventType: 'secure_chat.dispatched', payload: { correlation_id: correlationId, model: model.id } });
   });

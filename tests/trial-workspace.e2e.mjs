@@ -1173,6 +1173,9 @@ try {
   if (deniedLive.status === 200) {
     assert.equal(deniedLive.body.model, 'qwen3.5:4b');
     assert.equal(deniedLive.body.mode, 'OLLAMA');
+  } else if (deniedLive.status === 403) {
+    // Free text is preflight-only; dispatch requires an authored scenario.
+    assert.equal(deniedLive.body.code, 'PROCESSING_ENVELOPE_NOT_APPROVED');
   } else {
     assert.ok(['PROVIDER_UNAVAILABLE', 'PROVIDER_TIMEOUT', 'INVALID_PROVIDER_REPLY'].includes(deniedLive.body.code), JSON.stringify(deniedLive.body));
   }
