@@ -11,20 +11,13 @@ import Badge from '../../../components/design-system/Badge.astro';
 import Button from '../../../components/design-system/Button.astro';
 import { authConfig } from '../../../server/kernel/auth.mjs';
 import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
-import { productForSlug, productNavigation } from '../../../shared/product-navigation.mjs';
+import { productForSlug } from '../../../shared/product-navigation.mjs';
 import '../../../styles/trial-lab.css';
 import { DATA_HANDLING } from '../../../server/trial/data-handling.mjs';
 
 export const prerender = false;
 const config = authConfig();
 const product = productForSlug(Astro.url.searchParams.get('product'));
-const labProducts = [
-  ['firewall', 'جدار الحماية', 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4'],
-  ['risk-engine', 'محرك المخاطر', 'M4 4h16v16H4z M12 4v16 M4 12h16'],
-  ['human-gate', 'القرار البشري', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M5 20a7 6 0 0 1 14 0'],
-  ['ledger', 'سجل التدقيق', 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7'],
-  ['secure-chat', 'المحادثة الآمنة', 'M4 5h16v12H8l-4 3z M8 10h8'],
-].filter(([slug]) => productNavigation.some(item => item.slug === slug));
 const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: product.slug }) : '');
 ---
 
@@ -55,14 +48,6 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
 
         <div data-trial-content hidden>
           <div class="lab-window">
-          <nav class="lab-switcher" aria-label="منتجات مساحة التجربة">
-            {labProducts.map(([slug, label, icon]) => (
-              <a href={'#' + slug} data-lab-product={slug}>
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={icon} /></svg>
-                {label}
-              </a>
-            ))}
-          </nav>
           <TrialLifecycle />
           <div class="trial-grid">
             <RiskWorkspace />
@@ -73,7 +58,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
           </div>
           </div>
 
-          <Card>
+          <Card id="trial-assets">
             <div class="section-heading"><div><h2>أصول مساحة التجربة</h2></div><Badge tone="info">بيانات اصطناعية</Badge></div>
             <form data-asset-form class="trial-form trial-form-inline">
               <div><label for="asset-name">اسم الأصل</label><input id="asset-name" name="name" maxlength="160" required /></div>

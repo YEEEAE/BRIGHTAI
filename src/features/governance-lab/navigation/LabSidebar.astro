@@ -1,0 +1,35 @@
+---
+import BrandLogo from '../../../components/BrandLogo.astro';
+import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
+import './styles.css';
+const products = [
+  ['firewall', 'AI Firewall', 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'],
+  ['risk-engine', 'Risk Engine', 'M4 4h16v16H4z M12 4v16 M4 12h16'],
+  ['human-gate', 'Human Gate', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M5 20a7 6 0 0 1 14 0'],
+  ['ledger', 'Ledger', 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7'],
+  ['secure-chat', 'Secure Chat', 'M4 5h16v12H8l-4 3z M8 10h8'],
+];
+---
+<div class="lab-nav-shell" data-lab-navigation hidden>
+  <header class="lab-nav-mobile"><button type="button" data-nav-open aria-controls="lab-navigation" aria-expanded="false" aria-label="فتح القائمة">☰</button><span>مختبر الحوكمة</span></header>
+  <div class="lab-nav-backdrop" data-nav-backdrop hidden></div>
+  <aside id="lab-navigation" class="lab-sidebar" aria-label="التنقل في مساحة العمل">
+    <div class="lab-nav-brand"><BrandLogo /><button type="button" data-nav-collapse aria-label="طي القائمة" title="طي القائمة">‹</button><button type="button" data-nav-close aria-label="إغلاق القائمة">×</button></div>
+    <nav aria-label="تنقل المختبر">
+      <p class="lab-nav-heading">المختبر</p>
+      <a href="/app/trial/workspace/" data-nav-overview title="نظرة عامة"><span aria-hidden="true">⌂</span><span class="lab-nav-label">نظرة عامة</span></a>
+      {products.map(([slug, label, path]) => <a href={(Astro.url.pathname === '/app/trial/workspace/' ? '#' : '/app/trial/workspace/#') + slug} data-lab-product={slug} title={label}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg><span class="lab-nav-label" dir="ltr">{label}</span></a>)}
+      <p class="lab-nav-heading">مساحة العمل</p>
+      <a href="/app/kernel/" data-nav-kernel hidden title="Kernel Workspace"><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel Workspace</span></a>
+      <a href="/app/trial/workspace/#trial-lifecycle" title="دورة حياة التجربة"><span aria-hidden="true">◷</span><span class="lab-nav-label">دورة حياة التجربة</span></a>
+      <a href="/app/trial/workspace/#trial-assets" title="الأصول والسيناريوهات"><span aria-hidden="true">◇</span><span class="lab-nav-label">الأصول والسيناريوهات</span></a>
+      <p class="lab-nav-heading">الحساب</p>
+      <a href="/app/profile/" data-nav-profile title="الملف الشخصي"><span aria-hidden="true">♙</span><span class="lab-nav-label">الملف الشخصي</span></a>
+      <a href="/app/settings/" data-nav-settings title="الإعدادات"><span aria-hidden="true">⚙</span><span class="lab-nav-label">الإعدادات</span></a>
+      <a href="/contact/" title="الدعم"><span aria-hidden="true">?</span><span class="lab-nav-label">الدعم</span></a>
+      <a href="/" title="الموقع العام"><span aria-hidden="true">↗</span><span class="lab-nav-label">الموقع العام</span></a>
+    </nav>
+    <div class="lab-nav-bottom"><div class="lab-nav-trial" data-nav-trial></div><WorkspaceAccount /></div>
+  </aside>
+</div>
+<script>import './controller';</script>

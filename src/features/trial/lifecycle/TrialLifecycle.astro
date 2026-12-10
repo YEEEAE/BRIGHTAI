@@ -4,7 +4,7 @@ const { variant = 'lab' } = Astro.props;
 {variant === 'profile' ? (
   <progress class="profile-progress" max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-trial-progress></progress>
 ) : (
-<div class="lab-controls" data-trial-lifecycle>
+<div id="trial-lifecycle" class="lab-controls" data-trial-lifecycle>
   <div>
     <strong data-trial-state></strong>
     <span data-trial-period></span>

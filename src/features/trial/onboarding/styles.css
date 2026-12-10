@@ -116,7 +116,7 @@
 .ob-screen:not([hidden]) .ob-window { animation: ob-window-in 260ms ease-out; }
 .ob-window--narrow { max-inline-size: 680px; }
 .ob-window--wide { max-inline-size: 960px; }
-@keyframes ob-window-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ob-window-in { from { transform: translateY(6px); } to { transform: translateY(0); } }
 
 .ob-window-header { padding: 18px 28px; border-block-end: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ob-window-brand { display: flex; align-items: center; gap: 10px; }

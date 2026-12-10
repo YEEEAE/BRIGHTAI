@@ -39,7 +39,7 @@ const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
 const auth = configured ? createWorkspaceAuth() : null;
 let latest: Summary | null = null;
-const productLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-lab-product]'));
+const productLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lab-product]'));
 const productPanels = root.querySelectorAll<HTMLElement>('[data-lab-panel]');
 
 function activateProduct(focus = false) {
@@ -239,6 +239,7 @@ async function load() {
   try {
     const summary = await call<Summary>('summary');
     latest = summary;
+    root.dataset.trialTenant = summary.tenant_id ?? '';
     chat?.setAccess(summary.tenant_id, summary.lifecycle?.can_write === true,
       trialStateLabel(summary.state, summary.purge_confirmed));
     firewall.setWritable(summary.lifecycle?.can_write === true);

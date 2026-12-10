@@ -202,6 +202,11 @@ try {
   const context = await browser.newContext();
   context.setDefaultTimeout(60000);
   const browserPage = await context.newPage();
+  async function selectLabProduct(slug) {
+    const trigger = browserPage.locator('[data-nav-open]');
+    if (await trigger.isVisible()) await trigger.click();
+    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+  }
   const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
   async function checkAccountLayout(page, surface) {
     const viewport = page.viewportSize();
@@ -398,14 +403,14 @@ try {
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /approval.requested/);
   await browserPage.locator('[data-ledger-clear]').click();
   assert.equal(await browserPage.locator('#ledger-search').inputValue(), '');
-  await browserPage.locator('nav a[href="#human-gate"]').click();
+  await selectLabProduct('human-gate');
   await browserPage.getByRole('list', { name: 'مراحل الطلب المسجلة' }).first().waitFor();
   await browserPage.getByRole('link', { name: 'أحداث الطلب' }).first().click();
   await browserPage.locator('#ledger').waitFor({ state: 'visible' });
   assert.match(await browserPage.locator('#ledger-search').inputValue(), /^[a-f0-9-]{36}$/);
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /approval.requested/);
   await browserPage.locator('[data-ledger-clear]').click();
-  await browserPage.locator('nav a[href="#secure-chat"]').click();
+  await selectLabProduct('secure-chat');
   await browserPage.locator('#secure-chat').waitFor({ state: 'visible' });
   // Drain the preceding action's status refresh before intercepting the reload.
   await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
@@ -418,11 +423,11 @@ try {
   assert.equal(await browserPage.locator('#trial-access-status').isVisible(), false);
   const products = ['risk-engine', 'firewall', 'human-gate', 'ledger', 'secure-chat'];
   for (const slug of products) {
-    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+    await selectLabProduct(slug);
     assert.equal(new URL(browserPage.url()).hash, '#' + slug);
     await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
   }
-  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  await selectLabProduct('risk-engine');
   const riskChoice = browserPage.locator('[data-risk-choice="1-2"]');
   await riskChoice.waitFor({ state: 'visible' });
   await riskChoice.press('Space');
@@ -438,7 +443,7 @@ try {
   assert.equal(firstRiskResponse.status(), 200, await firstRiskResponse.text());
   await browserPage.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
   await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
-  await browserPage.locator('nav a[href="#secure-chat"]').click();
+  await selectLabProduct('secure-chat');
   const draft = 'احسب 7 + 5. اكتب الناتج فقط.';
   await browserPage.locator('#composerInput').fill(draft);
   await browserPage.locator('#chatAssessment').selectOption({ label: await browserPage.locator('#chatAssessment option').filter({ hasText: '2/9' }).textContent() });
@@ -576,7 +581,7 @@ try {
     await reference.close();
     await browserPage.setViewportSize({ width: 390, height: 844 });
   }
-  await browserPage.locator('nav a[href="#human-gate"]').click();
+  await selectLabProduct('human-gate');
   const assetValues = await browserPage.locator('#approval-asset option')
     .evaluateAll(options => options.map(option => option.value).filter(Boolean));
   let linkedAsset = '';
@@ -615,12 +620,14 @@ try {
   assert.equal(await browserPage.locator('#hg-submit').isDisabled(), true);
   assert.match(await browserPage.locator('[data-approvals]').innerText(), /موافَق عليه/);
   const firewallLink = browserPage.locator('nav a[href="#firewall"]');
+  if (await browserPage.locator('[data-nav-open]').isVisible()) await browserPage.locator('[data-nav-open]').click();
+  await firewallLink.waitFor({ state: 'visible' });
   await firewallLink.focus();
   await browserPage.keyboard.press('Enter');
   await browserPage.locator('#check-text').fill('أرغب في تحديث حالة شحنة تجريبية.');
-  await browserPage.locator('nav a[href="#ledger"]').click();
+  await selectLabProduct('ledger');
   await browserPage.locator('#firewall').waitFor({ state: 'hidden' });
-  await firewallLink.click();
+  await selectLabProduct('firewall');
   await browserPage.locator('#check-text').waitFor({ state: 'visible' });
   assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
   assert.equal(await firewallLink.getAttribute('aria-current'), 'location');
@@ -634,7 +641,7 @@ try {
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await browserPage.setViewportSize({ width, height: 900 });
     for (const slug of products) {
-      await browserPage.locator(`nav a[href="#${slug}"]`).click();
+      await selectLabProduct(slug);
       await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
       await browserPage.locator(`#${slug}`).evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished.catch(() => {}))));
       assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${slug}: ${width}px`);
@@ -652,7 +659,7 @@ try {
     await browserPage.screenshot({ path: process.env.TRIAL_E2E_SCREENSHOT, fullPage: true });
   }
   for (const slug of products) {
-    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+    await selectLabProduct(slug);
     await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
     await browserPage.locator(`#${slug}`).evaluate(async panel => {
       await Promise.all(panel.getAnimations().map(animation => animation.finished.catch(() => {})));
@@ -660,7 +667,7 @@ try {
     const axe = await new AxeBuilder({ page: browserPage }).analyze();
     assert.deepEqual(axe.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), [], slug);
   }
-  await firewallLink.click();
+  await selectLabProduct('firewall');
   await browserPage.locator('#check-text').fill('راسل العنوان الاصطناعي demo@example.test.');
   const checkRequests = [];
   const recordCheck = request => {
@@ -689,7 +696,7 @@ try {
   assert.equal(await browserPage.locator('[data-ledger-list] li').count(), 1);
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /firewall.checked/);
   await browserPage.locator('[data-ledger-clear]').click();
-  await firewallLink.click();
+  await selectLabProduct('firewall');
   const expectations = { normal: 'ALLOW', pii: 'REDACT', sensitive: 'REDACT', credentials: 'BLOCK',
     injection: 'BLOCK', policy: 'BLOCK', review: 'ESCALATE' };
   for (const [scenario, expected] of Object.entries(expectations)) {
@@ -776,7 +783,7 @@ try {
   }
   console.log('PASS Firewall: seven scenarios, findings keyboard disclosure, comparison, advisory gate, evidence, reduced motion and axe');
   console.log('PASS Chrome: five products, nine widths, keyboard navigation, preserved draft and five axe scans');
-  await browserPage.locator('nav a[href="#ledger"]').click();
+  await selectLabProduct('ledger');
   const browserLedger = async () => (await owner.query(
     `SELECT l.* FROM public.aigas_trial_ledger l
       JOIN public.aigas_trial_workspaces w USING (tenant_id)
@@ -889,7 +896,7 @@ try {
   await exercise.getByRole('button', { name: 'عرض الأحداث المرتبطة' }).click();
   assert.equal(await exercise.locator('#ledger-search').inputValue(), chatReference);
   console.log('PASS Ledger: real correlation navigation and provider policy refusal');
-  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  await selectLabProduct('risk-engine');
   const riskAsset = browserPage.locator('#assess-asset');
   const savedAsset = await riskAsset.inputValue();
   await riskAsset.selectOption({ index: 1 });
@@ -936,7 +943,7 @@ try {
   assert.match(riskAssessmentId, /^[a-f0-9-]{36}$/);
   await browserPage.locator('[data-approval-form] button[type=submit]').click();
   await browserPage.locator('[data-approval-result]').filter({ hasText: 'أُرسل' }).waitFor();
-  await browserPage.locator('nav a[href="#risk-engine"]').click();
+  await selectLabProduct('risk-engine');
   await browserPage.locator('#risk-ledger').click();
   assert.equal(await browserPage.locator('#ledger-search').inputValue(), riskAssessmentId);
   await browserPage.locator('[data-ledger-list]').filter({ hasText: 'assessment.created' }).waitFor();
@@ -946,7 +953,7 @@ try {
   if (process.env.R82_EVIDENCE && process.env.R82_REFERENCE) {
     const reference = await context.newPage();
     await reference.goto(pathToFileURL(process.env.R82_REFERENCE).href);
-    await browserPage.locator('nav a[href="#risk-engine"]').click();
+    await selectLabProduct('risk-engine');
     await browserPage.locator('#risk-engine [data-preset="1"]').click();
     await reference.locator('[data-preset="address"]').click();
     await reference.locator('#save-btn').click();

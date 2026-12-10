@@ -11,6 +11,7 @@ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import WorkspaceNavigation from '../components/WorkspaceNavigation.astro';
 import WorkspaceAccount from '../components/WorkspaceAccount.astro';
+import LabSidebar from '../features/governance-lab/navigation/LabSidebar.astro';
 import MonitoringGate from '../components/MonitoringGate.astro';
 import { captureProductEvent } from '../server/observability/index.mjs';
 import { productSlug, sectionFor } from '../server/observability/redact.mjs';
@@ -50,7 +51,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 <!doctype html>
 <html lang="ar-SA" dir="rtl">
   <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>{title} | BRIGHTAI</title>{!confidential && <GoogleAnalytics />}<BrandIcons /></head>
-  <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage, 'account-page': accountPage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
+  <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage, 'account-page': accountPage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>{(accountPage || trialWorkspacePage) && accountsConfigured && <LabSidebar />}
     {accountPage ? (
       <div class="account-shell">
         <header class:list={['account-top', { 'profile-top': profilePage }]}>
@@ -63,7 +64,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
               <a href="/app/kernel/" aria-current={accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
               {profilePage && <a href="/contact/">الدعم</a>}
             </nav>
-            {accountsConfigured && <WorkspaceAccount />}
+            {accountsConfigured && !accountPage && !trialWorkspacePage && <WorkspaceAccount />}
           </div>
         </header>
         <main id="main" tabindex="-1"><slot /></main>
@@ -74,7 +75,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
           <BrandLogo />
           <div class="lab-account">
             <Badge id="trial-access-status" tone="info" data-access-status={accountsConfigured ? "account" : "unavailable"}>{accountsConfigured ? "يتطلب حسابًا" : "غير متاح حاليًا"}</Badge>
-            {accountsConfigured && <WorkspaceAccount />}
+            {accountsConfigured && !accountPage && !trialWorkspacePage && <WorkspaceAccount />}
           </div>
         </header>
         <main id="main" tabindex="-1"><slot /></main>
