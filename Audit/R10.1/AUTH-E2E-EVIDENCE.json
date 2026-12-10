@@ -1,0 +1,21 @@
+{
+  "schema":"brightai-r10.1-auth-e2e-v1",
+  "status":"BLOCKED",
+  "local":{
+    "authAndTrialUnitSuite":"25/25 PASS (reported local run)",
+    "browserOAuthE2E":"NOT RUN; requires isolated PostgreSQL 18 local test database and authorized test identity",
+    "localRoutes":{"/auth/trial/":{"status":200,"meaning":"entry page only"},"/auth/sign-up/":{"status":200,"meaning":"page response only; no OAuth proof"}}
+  },
+  "staging":{"oauth":"NOT TESTED","session":"NOT TESTED","freshness":"503 cache-hit; current readiness not established"},
+  "production":{
+    "routes":{"/auth/trial/":404,"/auth/sign-up/":404},
+    "googleOAuth":"NOT TESTED",
+    "callbackAndTrustedOrigins":"NOT TESTED",
+    "cookiesCSRFRefreshLogout":"NOT TESTED",
+    "consentAndWorkspaceProvisioning":"NOT TESTED",
+    "48HourTrialExpiryRevocationPurge":"NOT TESTED",
+    "tenantIsolation":"BLOCKED by unknown BRIGHT AI database identity"
+  },
+  "safety":"No test login, OAuth exchange, user data, or QC database was used.",
+  "requiredBeforeAcceptance":["approved isolated Neon project/branch","authorized test user or owner completes Google step","verified callback URLs and trusted origins","end-to-end session and trial lifecycle evidence"]
+}

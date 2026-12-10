@@ -1,0 +1,13 @@
+{
+  "source":"functions.fetch GET, Render MCP service/deploy read-only",
+  "observedAt":"2026-12-10T21:45Z-21:46Z",
+  "observations":[
+    {"url":"https://brightai-r51-audit.onrender.com/readyz/","fetch":"JSON response extracted","responseCheckedAt":"2026-11-30T09:48:40.437Z","responseCommit":"5387cdf6282cc3775f73ade30c82f199967d9409","status":"ready","dependencies":{"database":"READY","auth":"READY","authProbe":"ACTIVE","portal":"DISABLED"},"renderApi":{"latestLiveCommit":"72050901a30c4d89fd87a53e1cf1f59deb36adb6","latestAttempt69e872":"build_failed"},"assessment":"STALE_ORIGIN_RESPONSE_OR_UNKNOWN_ROUTE; NOT CURRENT READY evidence because response timestamp/commit differ from latest Render live deployment."},
+    {"url":"https://brightai-auth-staging.onrender.com/readyz/","fetch":"JSON response extracted","responseCheckedAt":"2026-12-10T21:46:03.128Z","responseCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4","status":"ready","dependencies":{"database":"READY","auth":"READY","authProbe":"ACTIVE","portal":"ENABLED"},"renderApi":{"latestDeployStatus":"live","latestDeployCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4","healthCheckPath":"/readyz/"},"assessment":"STAGING READINESS VERIFIED at one point-in-time; DB identity/schema and complete customer journey not verified."},
+    {"url":"https://brightai.live/auth/sign-in/","fetch":"no markdown extracted; HTTP status not returned by extraction tool","assessment":"HTTP CODE NOT VERIFIED by this tool call; prior R10.0 HTTP sweep recorded public SSR paths 404."},
+    {"url":"https://brightai.live/app/trial/","fetch":"no markdown extracted; HTTP status not returned by extraction tool","assessment":"HTTP CODE NOT VERIFIED by this tool call; prior R10.0 HTTP sweep recorded public SSR paths 404."}
+  ],
+  "conclusion":"The candidate onrender origin's served version conflicts with Render's live deployment metadata. Reconcile via fresh origin request with unique query/no-cache and Render runtime logs before any cutover. Staging is latest commit and Ready, but not approved production and its DB identity is unknown.",
+  "secretsRead":false,
+  "mutationsPerformed":false
+}

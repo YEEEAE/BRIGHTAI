@@ -1,0 +1,85 @@
+{
+  "schema": "brightai-r10.1-infrastructure-reconciliation-v1",
+  "capturedAt": "2026-12-11T01:08:07+03:00",
+  "overall": "BLOCKED",
+  "mutations": "none",
+  "repository": {
+    "branch": "main",
+    "localHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "publicMainHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "statusBeforeAuditOutputs": ["?? Audit/R10.0/"],
+    "source": "https://github.com/YEEEAE/BRIGHTAI"
+  },
+  "services": [
+    {
+      "name": "BRIGHTAI",
+      "id": "srv-d7m5bcjbc2fs73826v20",
+      "classification": "PRODUCTION_PUBLIC_STATIC_ORIGIN",
+      "type": "Render Static Site",
+      "origin": "https://brightai-4x39.onrender.com",
+      "publishDirectory": "dist/client",
+      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "state": "LIVE",
+      "limitation": "does not run Astro SSR or backend APIs"
+    },
+    {
+      "name": "brightai-r51-audit",
+      "id": "srv-dc400fk9v7es73df3cc0",
+      "classification": "NODE_CANDIDATE",
+      "type": "Render Node Web Service",
+      "origin": "https://brightai-r51-audit.onrender.com",
+      "branch": "main",
+      "autoDeploy": "off",
+      "buildCommand": "npm ci && npm run build",
+      "startCommand": "npm start",
+      "latestLiveCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+      "healthCheckPathLive": "empty",
+      "healthCheckPathBlueprint": "/readyz/",
+      "latestCurrentCommitDeploy": "FAILED: RELEASE_SOURCE_UNVERIFIED release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4, claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)",
+      "liveReadyz": {"status": 200, "commit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6", "portal": "DISABLED", "interpretation": "old artifact only"},
+      "secretValuesRead": false
+    },
+    {
+      "name": "brightai-auth-staging",
+      "id": "srv-dc95jn8m7kps73fek4ng",
+      "classification": "STAGING",
+      "type": "Render Node Web Service",
+      "origin": "https://brightai-auth-staging.onrender.com",
+      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "healthCheckPath": "/readyz/",
+      "latestExternalReadinessObservation": "503; stale/cache-hit response, freshness unestablished",
+      "productionUse": false
+    }
+  ],
+  "dependencyMap": [
+    {"from":"Users","to":"Cloudflare proxy and Worker routes"},
+    {"from":"Cloudflare apex/www DNS","to":"brightai-4x39.onrender.com (Static Site)"},
+    {"from":"Static Site","to":"dist/client only; no SSR runtime"},
+    {"from":"Node candidate","to":"Render runtime; DB/Auth names present, values unread"},
+    {"from":"Node candidate","to":"Neon BRIGHT AI project/branch: unverified"},
+    {"from":"Products and AIGAS","to":"Node backend and approved provider: not proven live"}
+  ],
+  "cloudflare": {
+    "zone": "brightai.live",
+    "records": [
+      {"name":"brightai.live","type":"CNAME","target":"brightai-4x39.onrender.com","proxied":true},
+      {"name":"www.brightai.live","type":"CNAME","target":"brightai-4x39.onrender.com","proxied":true}
+    ],
+    "worker": {"name":"brightai-ga4-edge","routes":["brightai.live/*","www.brightai.live/*"],"deployedSourceParity":"NOT VERIFIED"},
+    "sslMode":"Full",
+    "alwaysUseHttps":false
+  },
+  "neon": {
+    "candidateProjectId":"wispy-hat-00021838",
+    "region":"Ohio",
+    "branches":["production","default"],
+    "association":"QC/qclevel.top evidence; not used",
+    "brightaiIdentity":"NOT VERIFIED",
+    "tablesOrRowsRead":false
+  },
+  "sources": [
+    "evidence/external-observations.json",
+    "https://render.com/docs/environment-variables",
+    "https://brightai.live/readyz/"
+  ]
+}

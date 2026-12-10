@@ -1,0 +1,12 @@
+{
+  "source":"Cloudflare API MCP; account 57d0d932a745121c290dceb9f1443f8a; zone brightai.live / 84f10ab197fbc115d772951fd43dc52a",
+  "observedAt":"2026-12-10T21:45Z-21:47Z",
+  "dns":[
+    {"name":"brightai.live","type":"CNAME","content":"brightai-4x39.onrender.com","proxied":true,"recordId":"3ca2e7042f778fa5db59343e0e7c61cd"},
+    {"name":"www.brightai.live","type":"CNAME","content":"brightai-4x39.onrender.com","proxied":true,"recordId":"faf0075c8d2ffb040109e2fccd2c8c54"}
+  ],
+  "worker":{"name":"brightai-ga4-edge","deployedVersion":"12999260-8fae-4585-a11a-62df22e4342f","deploymentId":"c79389c4-25cf-41c0-81dc-3a0473bfd01c","routes":["brightai.live/*","www.brightai.live/*"],"bindingsFound":[],"logs":"disabled","traces":"disabled","coverage":"routes/settings/bindings complete; previews partial, workers.dev lookup failed; this is configuration not traffic"},
+  "deployedSourceRead":"GET workers/scripts/brightai-ga4-edge succeeded with correct account. fetch(request) forwards request to originFetch; HTML status 200 GET responses may be modified to inject GA4; non-HTML/non-200/method other than GET pass through. No explicit URL hostname rewrite was seen in source. End-to-end origin reachability after DNS change is untested.",
+  "domainSource":"DNS CNAMEs and Render static service configuration point to same static origin. Worker route remains on host.",
+  "mutationsPerformed":false
+}

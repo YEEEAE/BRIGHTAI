@@ -1,0 +1,1786 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T21:36:00Z",
+  "source": {
+    "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "tree": "local working tree at inspection; no source modifications made"
+  },
+  "framework": {
+    "name": "Astro",
+    "version": "7.4.13",
+    "output": "server",
+    "adapter": "@astrojs/node 11.1.14 (standalone)",
+    "trailingSlash": "always"
+  },
+  "counts": {
+    "astroPageFiles": 129,
+    "apiRoutePatterns": 97,
+    "apiMethods": 161,
+    "dynamicDemoProducts": 6
+  },
+  "deploymentInterpretation": {
+    "staticService": "publishes dist/client only; cannot execute SSR routes",
+    "nodeService": "Astro SSR capable but current deployment is stale and latest build failed",
+    "productionDomain": "currently resolves to static service by Cloudflare DNS"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "source": "src/pages/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/404/",
+      "source": "src/pages/404.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/about/",
+      "source": "src/pages/about.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/enterprise-inquiry/",
+      "source": "src/pages/api/enterprise-inquiry.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/measurement-status/",
+      "source": "src/pages/api/measurement-status.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/observability/",
+      "source": "src/pages/api/observability.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/public-demo/groq-sandbox/",
+      "source": "src/pages/api/public-demo/groq-sandbox.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/security/csp-report/",
+      "source": "src/pages/api/security/csp-report.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/api/trial-availability/",
+      "source": "src/pages/api/trial-availability.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/",
+      "source": "src/pages/app/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/account/deletion/",
+      "source": "src/pages/app/api/account/deletion.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/account/export/",
+      "source": "src/pages/app/api/account/export.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/orchestrations/",
+      "source": "src/pages/app/api/agents/orchestrations.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/",
+      "source": "src/pages/app/api/agents/runs.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/",
+      "source": "src/pages/app/api/agents/runs/[runId].ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/cancel/",
+      "source": "src/pages/app/api/agents/runs/[runId]/cancel.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/resume/",
+      "source": "src/pages/app/api/agents/runs/[runId]/resume.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/retry/",
+      "source": "src/pages/app/api/agents/runs/[runId]/retry.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/step/",
+      "source": "src/pages/app/api/agents/runs/[runId]/step.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/firewall/agent/",
+      "source": "src/pages/app/api/firewall/agent.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/firewall/evaluate/",
+      "source": "src/pages/app/api/firewall/evaluate.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/firewall/guarded-executions/",
+      "source": "src/pages/app/api/firewall/guarded-executions.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/firewall/rules/",
+      "source": "src/pages/app/api/firewall/rules.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/delegations/",
+      "source": "src/pages/app/api/human-gate/delegations/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/delegations/[delegationId]/revoke/",
+      "source": "src/pages/app/api/human-gate/delegations/[delegationId]/revoke.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/policy/",
+      "source": "src/pages/app/api/human-gate/policy.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/requests/",
+      "source": "src/pages/app/api/human-gate/requests/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/cancel/",
+      "source": "src/pages/app/api/human-gate/requests/[requestId]/cancel.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/decide/",
+      "source": "src/pages/app/api/human-gate/requests/[requestId]/decide.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/execute/",
+      "source": "src/pages/app/api/human-gate/requests/[requestId]/execute.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/",
+      "source": "src/pages/app/api/kernel.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/health/",
+      "source": "src/pages/app/api/kernel/health.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/invitations/",
+      "source": "src/pages/app/api/kernel/invitations.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/members/",
+      "source": "src/pages/app/api/kernel/members.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/pilot-report/",
+      "source": "src/pages/app/api/kernel/pilot-report.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/policies/",
+      "source": "src/pages/app/api/kernel/policies.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/products/",
+      "source": "src/pages/app/api/kernel/products.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/registry/",
+      "source": "src/pages/app/api/kernel/registry.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/trials/",
+      "source": "src/pages/app/api/kernel/trials/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/trials/[trialId]/cancel/",
+      "source": "src/pages/app/api/kernel/trials/[trialId]/cancel.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/kernel/trials/[trialId]/submit/",
+      "source": "src/pages/app/api/kernel/trials/[trialId]/submit.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/ledger/events/",
+      "source": "src/pages/app/api/ledger/events/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]/",
+      "source": "src/pages/app/api/ledger/events/[eventId]/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]/export/",
+      "source": "src/pages/app/api/ledger/events/[eventId]/export.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]/verify/",
+      "source": "src/pages/app/api/ledger/events/[eventId]/verify.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/operator/trials/",
+      "source": "src/pages/app/api/operator/trials/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/activate/",
+      "source": "src/pages/app/api/operator/trials/[trialId]/activate.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/close/",
+      "source": "src/pages/app/api/operator/trials/[trialId]/close.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/decide/",
+      "source": "src/pages/app/api/operator/trials/[trialId]/decide.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/expire/",
+      "source": "src/pages/app/api/operator/trials/[trialId]/expire.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/actions/",
+      "source": "src/pages/app/api/risk-engine/actions.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/",
+      "source": "src/pages/app/api/risk-engine/assets/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/",
+      "source": "src/pages/app/api/risk-engine/assets/[assetId]/index.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/assessments/",
+      "source": "src/pages/app/api/risk-engine/assets/[assetId]/assessments.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/revisions/",
+      "source": "src/pages/app/api/risk-engine/assets/[assetId]/revisions.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments/",
+      "source": "src/pages/app/api/risk-engine/assets/[assetId]/treatments.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/assist/",
+      "source": "src/pages/app/api/risk-engine/assist.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/risk-engine/export/",
+      "source": "src/pages/app/api/risk-engine/export.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/secure-chat/messages/",
+      "source": "src/pages/app/api/secure-chat/messages.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/secure-chat/models/",
+      "source": "src/pages/app/api/secure-chat/models.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/trial/",
+      "source": "src/pages/app/api/trial.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/api/trial/workspace/[resource...]/",
+      "source": "src/pages/app/api/trial/workspace/[...resource].ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/firewall/",
+      "source": "src/pages/app/firewall/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/human-gate/",
+      "source": "src/pages/app/human-gate/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/kernel/",
+      "source": "src/pages/app/kernel/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/ledger/",
+      "source": "src/pages/app/ledger/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/operator/trials/",
+      "source": "src/pages/app/operator/trials/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/profile/",
+      "source": "src/pages/app/profile/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/risk-engine/",
+      "source": "src/pages/app/risk-engine/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/risk-engine/[assetId]/",
+      "source": "src/pages/app/risk-engine/[assetId].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/secure-chat/",
+      "source": "src/pages/app/secure-chat/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/settings/",
+      "source": "src/pages/app/settings/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/trial/",
+      "source": "src/pages/app/trial/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/app/trial/workspace/",
+      "source": "src/pages/app/trial/workspace.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/accept-invitation/",
+      "source": "src/pages/auth/accept-invitation.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/api/[operation...]/",
+      "source": "src/pages/auth/api/[...operation].ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/google/callback/",
+      "source": "src/pages/auth/google/callback.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/google/start/",
+      "source": "src/pages/auth/google/start.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/sign-in/",
+      "source": "src/pages/auth/sign-in.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/sign-up/",
+      "source": "src/pages/auth/sign-up.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/sso/callback/",
+      "source": "src/pages/auth/sso/callback.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/sso/start/",
+      "source": "src/pages/auth/sso/start.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/trial/",
+      "source": "src/pages/auth/trial/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/auth/trial/api/[operation...]/",
+      "source": "src/pages/auth/trial/api/[...operation].ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/authors/",
+      "source": "src/pages/authors/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/authors/[author]/",
+      "source": "src/pages/authors/[author].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/compliance/",
+      "source": "src/pages/compliance.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/contact/",
+      "source": "src/pages/contact.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/data-handling/",
+      "source": "src/pages/data-handling.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/demo/[product]/",
+      "source": "src/pages/demo/[product].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/demo/developer-workbench/",
+      "source": "src/pages/demo/developer-workbench.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/demo/governance/",
+      "source": "src/pages/demo/governance.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/demo/workshop-preview/[view]/",
+      "source": "src/pages/demo/workshop-preview/[view].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/docs/",
+      "source": "src/pages/docs.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/docs/api-contract/",
+      "source": "src/pages/docs/api-contract.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/docs/design-system/",
+      "source": "src/pages/docs/design-system/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/docs/openapi.json",
+      "source": "src/pages/docs/openapi.json.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/docs/topics/[topic]/",
+      "source": "src/pages/docs/topics/[topic].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/healthz/",
+      "source": "src/pages/healthz.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/kernel/",
+      "source": "src/pages/kernel.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/[article]/",
+      "source": "src/pages/knowledge/[article].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "source": "src/pages/knowledge/ai-governance-saudi.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "source": "src/pages/knowledge/ai-risk-assessment.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "source": "src/pages/knowledge/ai-use-policy-employees.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "source": "src/pages/knowledge/iso-42001-saudi.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "source": "src/pages/knowledge/pdpl-and-ai.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "source": "src/pages/knowledge/prompt-injection.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "source": "src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "source": "src/pages/knowledge/saudi-ai-ethics-principles.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "source": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "source": "src/pages/knowledge/sdaia-ai-adoption-framework.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "source": "src/pages/knowledge/sdaia-ai-ethics-self-assessment.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "source": "src/pages/knowledge/sdaia-generative-ai-guidelines.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/pillars/[pillar]/",
+      "source": "src/pages/pillars/[pillar].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/pricing/",
+      "source": "src/pages/pricing.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/privacy/",
+      "source": "src/pages/privacy.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/products/",
+      "source": "src/pages/products/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/products/[product]/",
+      "source": "src/pages/products/[product].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/products/[product]/complaint/",
+      "source": "src/pages/products/[product]/complaint.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/readyz/",
+      "source": "src/pages/readyz.ts",
+      "kind": "endpoint",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/request-access/",
+      "source": "src/pages/request-access.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/resources/",
+      "source": "src/pages/resources/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/resources/[slug]/",
+      "source": "src/pages/resources/[slug].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/services/",
+      "source": "src/pages/services.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/solutions/",
+      "source": "src/pages/solutions/index.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/solutions/[sector]/",
+      "source": "src/pages/solutions/[sector].astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/status/",
+      "source": "src/pages/status.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/terms/",
+      "source": "src/pages/terms.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    },
+    {
+      "path": "/trust/",
+      "source": "src/pages/trust.astro",
+      "kind": "page",
+      "rendering": "SSR unless prerendered"
+    }
+  ],
+  "apiRoutes": [
+    {
+      "path": "/api/enterprise-inquiry",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/api/trial-availability",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/api/measurement-status",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/api/observability",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/api/public-demo/groq-sandbox",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/api/security/csp-report",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/app/api/account/export",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/account/deletion",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/firewall/evaluate",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/firewall/agent",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/firewall/guarded-executions",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/firewall/rules",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PATCH",
+        "DELETE"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/delegations",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/delegations/[delegationId]/revoke",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/policy",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/requests",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/cancel",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/decide",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/human-gate/requests/[requestId]/execute",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/orchestrations",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/cancel",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/resume",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/retry",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/agents/runs/[runId]/step",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/health",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/invitations",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/pilot-report",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/members",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/policies",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/registry",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/products",
+      "methods": [
+        "PATCH"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/trials",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/trials/[trialId]/cancel",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/kernel/trials/[trialId]/submit",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/ledger/events",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]/export",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/ledger/events/[eventId]/verify",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/operator/trials",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/activate",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/close",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/decide",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/operator/trials/[trialId]/expire",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/actions",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assets",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/revisions",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PATCH"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/assist",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/risk-engine/export",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/secure-chat/messages",
+      "methods": [
+        "POST",
+        "DELETE"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/secure-chat/models",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/summary",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/provisioning",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/lifecycle",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/consent",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/assets",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/assessments",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/firewall-checks",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/ledger/advisory",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/risk-advisory",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/firewall-advisory",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/approvals",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/approvals/[approvalId]/decision",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/approvals/[approvalId]/advisory",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/ledger",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/ledger/verify",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/report",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/secure-chat",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/app/api/trial/workspace/sessions/revoke-all",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "workspace/session authorization"
+    },
+    {
+      "path": "/healthz",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/readyz",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "route-specific/public"
+    },
+    {
+      "path": "/auth/api/update-user",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/change-password",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/list-sessions",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/list-accounts",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/revoke-session",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/revoke-other-sessions",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/get-session",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/token",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/list",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/list-invitations",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/sign-up/email",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/sign-in/email",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/sign-in/email-otp",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/sign-out",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/email-otp/send-verification-otp",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/email-otp/verify-email",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/accept-invitation",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/cancel-invitation",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/invite-member",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    },
+    {
+      "path": "/auth/api/organization/create",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/server/api/routes.mjs",
+      "runtime": "Node SSR API",
+      "auth": "auth operation"
+    }
+  ],
+  "importantFlows": [
+    {
+      "path": "/demo/governance/",
+      "source": "src/pages/demo/governance.astro",
+      "localBuild": "prerendered static HTML",
+      "liveObserved": "200 on current static domain; public illustrative lab, not proof of authenticated product workflows"
+    },
+    {
+      "path": "/demo/[product]/",
+      "source": "src/pages/demo/[product].astro",
+      "slugs": [
+        "firewall",
+        "ledger",
+        "human-gate",
+        "risk-engine",
+        "secure-chat",
+        "kernel"
+      ],
+      "localBuild": "SSR; `prerender=false`",
+      "liveObserved": "404 on current static domain for required product slugs"
+    },
+    {
+      "path": "/auth/sign-in/",
+      "source": "src/pages/auth/sign-in.astro",
+      "localBuild": "SSR redirect to /auth/sign-up/?mode=sign-in",
+      "liveObserved": "404 on current static domain"
+    },
+    {
+      "path": "/app/trial/",
+      "source": "src/pages/app/trial/index.astro",
+      "localBuild": "SSR redirect to /app/trial/workspace/",
+      "liveObserved": "404 on current static domain"
+    },
+    {
+      "path": "/app/settings/ and /app/profile/",
+      "source": "src/pages/app/settings/index.astro; src/pages/app/profile/index.astro",
+      "localBuild": "SSR, private no-store and auth-gated",
+      "liveObserved": "404 on current static domain"
+    }
+  ],
+  "notes": [
+    "This is a source-derived manifest, not proof of deployed route health.",
+    "Dynamic SSR page slugs are constrained by source product registries; unknown slugs return 404.",
+    "Route availability requires the domain/edge to reach the Node SSR origin; a static fallback is not equivalent."
+  ]
+}

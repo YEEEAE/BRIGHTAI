@@ -1,0 +1,31 @@
+{
+  "schema":"brightai-r10.1-scorecard-v1",
+  "status":"BLOCKED; PRODUCTION GO DENIED",
+  "weightedScore":11,
+  "outOf":100,
+  "scoringBasis":"Conservative evidence-coverage score. Local unit/build/security evidence earns only limited credit; no domain gets production acceptance without live evidence. This score is not an average that overrides mandatory gates.",
+  "criteria":[
+    {"domain":"Production SSR & Infrastructure","weight":20,"earned":0,"status":"BLOCKED","evidence":"public origin is static; Node candidate deploy failed and readiness is unverified"},
+    {"domain":"Routing & HTTP Reliability","weight":10,"earned":0,"status":"VERIFIED FAIL","evidence":"primary app/product routes return production 404"},
+    {"domain":"Neon & Data Isolation","weight":15,"earned":0,"status":"BLOCKED","evidence":"BRIGHT AI database identity, schema and RLS not verified"},
+    {"domain":"Authentication & Trial Lifecycle","weight":15,"earned":0,"status":"BLOCKED","evidence":"25 local unit tests do not prove OAuth/session/trial E2E"},
+    {"domain":"Five-Product Functionality","weight":15,"earned":3,"status":"PARTIAL LOCAL ONLY","evidence":"133 unit tests pass; none of five products accepted through live backend"},
+    {"domain":"Real Governed AI Integration","weight":10,"earned":0,"status":"BLOCKED","evidence":"Ollama connection refused; no inference request; processing envelope not approved"},
+    {"domain":"Security & Privacy","weight":10,"earned":5,"status":"PARTIAL LOCAL ONLY","evidence":"security smoke and local suite pass; moderate advisories and production RLS/auth unverified"},
+    {"domain":"SEO, Analytics & Performance","weight":5,"earned":3,"status":"PARTIAL LOCAL ONLY","evidence":"22 SEO tests and link graph pass; deployed analytics ingestion and post-cutover SEO untested"}
+  ],
+  "mandatoryGates":{
+    "minimumScore95":false,
+    "zeroP0P1":false,
+    "noUnexpectedCore404":false,
+    "liveShaMatchesApprovedRelease":false,
+    "SSRReadinessProven":false,
+    "realLoginProven":false,
+    "allFiveProductsLive":false,
+    "tenantIsolationProven":false,
+    "noFakeAIResults":false,
+    "rollbackPlanExists":true,
+    "productionGo":false
+  },
+  "note":"Evidence and failures are detailed in FINAL-CLOSURE-REPORT.md and the linked R10.1 evidence files."
+}

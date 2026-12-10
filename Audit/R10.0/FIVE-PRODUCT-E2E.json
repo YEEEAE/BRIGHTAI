@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-10T21:37:00Z",
+  "overall": "BLOCKED_NOT_RUN",
+  "acceptanceRule": "Each product needs UI → authorized backend → approved inference/decision → UI response and evidence linkage; an isolated API/unit test does not satisfy E2E.",
+  "products": [
+    {"product":"AI Firewall","uiToBackend":"NOT RUN","policyDecision":"NOT RUN","redactionAndRisk":"NOT RUN","modelConsultation":"NOT RUN","ledgerEvidence":"NOT RUN","localSourceEvidence":"Route/source exists; build PASS only","staging":"NOT VERIFIED","production":"BLOCKED: public route 404 on static origin","blockingReasons":["domain does not reach SSR", "no authorized production processing envelope/provider test"]},
+    {"product":"Risk Engine","uiToBackend":"NOT RUN","deterministicRiskCalculation":"NOT RUN","residualRiskAndControls":"NOT RUN","modelConsultation":"NOT RUN","persistenceAndComparison":"NOT RUN","localSourceEvidence":"Route/source exists; build PASS only","staging":"NOT VERIFIED","production":"BLOCKED: product workspace routes require SSR","blockingReasons":["no authenticated workspace test", "DB identity/schema parity NOT VERIFIED"]},
+    {"product":"Human Gate","uiToBackend":"NOT RUN","authorizedDecisionAndDenial":"NOT RUN","approvalAudit":"NOT RUN","advisoryNoDecisionAuthority":"NOT RUN","localSourceEvidence":"R8.3 historical tests only; no R10 live test","staging":"NOT VERIFIED","production":"BLOCKED: authenticated route unavailable via current static origin","blockingReasons":["no authorized reviewer/session", "no verified target DB"]},
+    {"product":"Ledger","uiToBackend":"NOT RUN","chainVerification":"NOT RUN","tamperDetectionIsolatedCopy":"NOT RUN","evidenceCrossLink":"NOT RUN","localSourceEvidence":"Build and source route only","staging":"NOT VERIFIED","production":"BLOCKED: route origin mismatch","blockingReasons":["no E2E operation", "no live evidence store proof"]},
+    {"product":"Secure Chat","uiToBackend":"NOT RUN","governancePreflight":"NOT RUN","realApprovedModel":"NOT RUN","followupCancelTimeout":"NOT RUN","contentFreeEvidence":"NOT RUN","localSourceEvidence":"No live provider was called; local unit batch does not test inference","staging":"NOT VERIFIED","production":"BLOCKED_NOT_APPROVED","blockingReasons":["no approved production data processing envelope", "no private Ollama endpoint or approved alternative", "route origin mismatch"]}
+  ],
+  "integratedKernelJourney": {"status":"NOT RUN", "evidence":"None", "reason":"Would require authorized account, ready SSR origin, verified DB identity, and approved inference envelope."},
+  "scoreContribution": {"productionPointsAwarded":0,"reason":"No product UI-to-backend-to-model E2E was executed."}
+}

@@ -1,0 +1,42 @@
+{
+  "schema":"brightai-r10.1-release-provenance-v1",
+  "status":"BLOCKED_FOR_DEPLOYMENT; VERIFICATION_GATE_PRESERVED",
+  "sourceCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+  "sourceCommitMatchesPublicMain":true,
+  "platform":{
+    "service":"brightai-r51-audit",
+    "liveCommit":"72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+    "failedCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "failure":"RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4,claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)",
+    "secretValuesRead":false
+  },
+  "implementation":{
+    "file":"scripts/build-version.mjs",
+    "platformClaim":"RENDER_GIT_COMMIT",
+    "operatorClaim":"AIGAS_RELEASE_SHA (optional; if present it must match exactly)",
+    "checks":"40-hex commit, claim agreement, clean source, canonical origin, lockfile digest and artifact digest at runtime",
+    "policy":"do not weaken or bypass provenance"
+  },
+  "officialPlatformReference":{
+    "url":"https://render.com/docs/environment-variables",
+    "finding":"RENDER_GIT_COMMIT is documented as the service/deploy commit SHA and available at build and runtime"
+  },
+  "tests":{
+    "reportedRun":"4/4 PASS in the recorded local build/release provenance verification set; command grouping was not preserved",
+    "sourceFileReviewed":"tests/build-version.test.mjs",
+    "coverageObservedInSource":["platform SHA accepted when exact","mismatched operator claim rejected at build and startup","missing claim rejected in pinned mode","invalid abbreviated claim rejected","dirty tree rejected","unreadable Git rejected","wrong service identity rejected","artifact digest and lockfile checked"]
+  },
+  "artifact":{
+    "distServerVersionCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "sourceClean":false,
+    "reason":"pre-existing untracked Audit/R10.0/ was present during the recorded local build",
+    "interpretation":"not evidence of a clean deployable artifact; Render clone at committed SHA must build clean after approved configuration repair"
+  },
+  "localToolchain":{
+    "projectNode":"22.23.5",
+    "observedNodeForRecordedBuild":"22.23.5",
+    "observedNpm":"10.9.9",
+    "declaredNpm":"10.9.7",
+    "npmCi":"NOT RUN"
+  }
+}

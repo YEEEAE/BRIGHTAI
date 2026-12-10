@@ -1,0 +1,10 @@
+{
+  "schema":"brightai-r10.1-ai-inference-evidence-v1",
+  "status":"BLOCKED; NO REAL INFERENCE PROVED",
+  "localProvider":{"provider":"Ollama","endpoint":"http://127.0.0.1:11434/v1","probe":"ECONNREFUSED","promptSent":false,"model":"qwen3.5:4b (requested local configuration; availability not proved)"},
+  "productionProvider":{"status":"NOT CONFIGURED/NOT VERIFIED","publicOllama":"not exposed","fallbackProvider":"none; Groq/Gemini not used as substitute"},
+  "dataProcessing":{"envelope":"NOT_APPROVED per docs/DATA-PROCESSING-ENVELOPE.md","ownerDecisionRef":null,"specialistSignoffRef":null,"providerPayload":"blocked by processing gate; no user/customer data sent"},
+  "fiveProducts":{"sharedKernelLive":"NOT TESTED","productInference":"NOT TESTED"},
+  "evidenceBoundaries":["Unit tests do not establish provider availability.","Synthetic demo output is not inference evidence.","No prompt, API key, or personal data was submitted."],
+  "productionGatewayDesignRequirements":["private or authenticated gateway","TLS and service authentication","egress allowlist","input validation and minimization","rate/concurrency limits","timeouts and circuit breaker","structured output validation","audit evidence","explicit owner and specialist processing approval"]
+}

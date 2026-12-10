@@ -1,0 +1,20 @@
+{
+  "schema":"brightai-r10.1-local-verification-v1",
+  "scope":"reported local evidence from this task context; not production acceptance",
+  "projectContract":{"node":"22.23.5","npm":"10.9.7"},
+  "observedToolchain":{"node":"22.23.5 for recorded build; current shell also provides Node 24.20.0","npm":"10.9.9 for recorded build; current shell npm 11.19.0","npmCi":"NOT RUN"},
+  "results":[
+    {"check":"npm run build","result":"PASS","scope":"SSR artifact created; local version manifest sourceClean=false because pre-existing untracked Audit/R10.0/ was present"},
+    {"check":"npm run test:seo","result":"22 PASS","scope":"local build/SEO contracts"},
+    {"check":"npm run test:healthz","result":"15 PASS, 1 SKIP","scope":"one DB-related check skipped because isolated test database unavailable"},
+    {"check":"npm run test:security:smoke","result":"PASS","scope":"73 built documents"},
+    {"check":"auth/trial unit suite","result":"25/25 PASS","scope":"unit contracts; not browser OAuth"},
+    {"check":"five-product module suite","result":"133 PASS, 1 SKIP, 0 FAIL","scope":"unit/module behavior only"},
+    {"check":"build/release provenance verification set","result":"4/4 PASS","scope":"reported aggregate; exact command grouping not preserved; tests/build-version.test.mjs reviewed for coverage"},
+    {"check":"npm run test:links","result":"PASS","scope":"73 pages, 298 unique targets, 132 server routes, zero broken links"},
+    {"check":"broader local suite","result":"172 PASS, 1 SKIP, 0 FAIL","scope":"reported aggregate; not counted again in per-suite totals"},
+    {"check":"Node local smoke","result":"healthz 200; readyz 503 when dependencies/release identity absent","scope":"fail-closed behavior"},
+    {"check":"npm audit","result":"5 moderate affected packages, 0 high/critical","scope":"no fix applied; 3 css-what advisories listed in Security Acceptance"}
+  ],
+  "interpretation":"Test names and observed values above do not imply live backend, OAuth, tenant isolation, provider inference or deployment readiness."
+}

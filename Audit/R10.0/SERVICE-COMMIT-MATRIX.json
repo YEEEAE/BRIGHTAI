@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-10T21:35:42Z",
+  "repository": {
+    "url": "https://github.com/YEEEAE/BRIGHTAI",
+    "branch": "main",
+    "localHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "githubMain": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "workingTree": "clean before R10.0 audit artifact creation; prior untracked SEO/engine/ preserved"
+  },
+  "services": [
+    {
+      "name": "BRIGHTAI",
+      "id": "srv-d7m5bcjbc2fs73826v20",
+      "type": "static_site",
+      "environment": "PRODUCTION_PUBLIC_ORIGIN",
+      "url": "https://brightai-4x39.onrender.com",
+      "domains": ["brightai.live", "www.brightai.live"],
+      "deployCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "deployStatus": "live",
+      "buildCommand": "npm ci && npm run build",
+      "startCommand": null,
+      "publishPath": "dist/client",
+      "function": "public static artifact only; no SSR runtime",
+      "source": "Render MCP get_service/list_deploys; Cloudflare DNS API"
+    },
+    {
+      "name": "brightai-r51-audit",
+      "id": "srv-dc400fk9v7es73df3cc0",
+      "type": "node_web_service",
+      "environment": "ISOLATED_NODE_CANDIDATE (production association not approved/verified)",
+      "url": "https://brightai-r51-audit.onrender.com",
+      "deployCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+      "deployStatus": "live; latest attempt for 69e872cc failed",
+      "latestAttempt": {
+        "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+        "status": "build_failed",
+        "reason": "release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4,claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)",
+        "observedAt": "2026-12-10T21:34Z"
+      },
+      "buildCommand": "npm ci && npm run build",
+      "startCommand": "npm start",
+      "configuredHealthCheckInRenderAPI": "empty",
+      "healthCheckInRepositoryBlueprint": "/readyz/",
+      "environmentVariableNamesOnly": ["AIGAS_APP_ENABLED", "AIGAS_DB_RUNTIME_ROLE", "AIGAS_HEALTH_AUTH_PROBE", "AIGAS_RELEASE_SHA", "AIGAS_REQUIRE_RLS", "DATABASE_URL", "HOST", "NEON_AUTH_BASE_URL", "NEON_AUTH_JWKS_URL", "NODE_VERSION"],
+      "function": "Astro SSR-capable; not proven ready/production-backed",
+      "source": "Render MCP get_service/list_deploys/list_environment_variables/list_logs"
+    },
+    {
+      "name": "brightai-auth-staging",
+      "id": "srv-dc95jn8m7kps73fek4ng",
+      "type": "node_web_service",
+      "environment": "STAGING",
+      "url": "https://brightai-auth-staging.onrender.com",
+      "deployCommit": "f3aed4f472da24a24bac3c986536668020d3da33",
+      "deployStatus": "live; old relative to local main",
+      "buildCommand": "guard + npm ci && npm run build",
+      "startCommand": "reads attached staging secret file then npm start",
+      "healthCheckInRenderAPI": "/readyz/",
+      "environmentVariableNamesOnly": ["AIGAS_API_ORIGINS", "AIGAS_APP_ENABLED", "AIGAS_DB_RUNTIME_ROLE", "AIGAS_GOOGLE_OAUTH_ENABLED", "AIGAS_HEALTH_AUTH_PROBE", "AIGAS_REQUIRE_PINNED_RELEASE", "AIGAS_REQUIRE_RLS", "AIGAS_TRIAL_AUTH_SECRET", "AIGAS_TRIAL_IP_HASH_SECRET", "BRIGHTAI_STAGING_ORIGIN", "HOST", "NEON_AUTH_BASE_URL", "NEON_AUTH_JWKS_URL", "NODE_VERSION"],
+      "function": "staging-only according to name/config; DB/schema readiness not reverified",
+      "source": "Render MCP get_service/list_deploys/list_environment_variables"
+    }
+  ],
+  "cloudflare": {
+    "zone": "brightai.live",
+    "zoneId": "84f10ab197fbc115d772951fd43dc52a",
+    "dns": {
+      "brightai.live": "proxied CNAME → brightai-4x39.onrender.com",
+      "www.brightai.live": "proxied CNAME → brightai-4x39.onrender.com"
+    },
+    "worker": "brightai-ga4-edge",
+    "workerVersion": "12999260-8fae-4585-a11a-62df22e4342f",
+    "routes": ["brightai.live/*", "www.brightai.live/*"],
+    "analyticsBindings": "none found; worker deployed source behavior not inspected"
+  },
+  "neon": {
+    "candidateProject": "wispy-hat-00021838",
+    "candidateBranch": "br-bitter-river-b59dpz92",
+    "candidateBranchName": "production",
+    "database": "neondb",
+    "branchState": "ready",
+    "auth": {
+      "trustedOrigins": ["https://qclevel.top"],
+      "allowLocalhost": true,
+      "googleOAuth": "shared credentials; no own client ID/secret set"
+    },
+    "linkToRenderService": "NOT VERIFIED; secret values were not read",
+    "schemaParity": "NOT VERIFIED; catalog contains neon_auth and qc schemas/tables; no AIGAS target linkage established"
+  },
+  "notes": [
+    "Values and contents of secrets were not retrieved or recorded.",
+    "No Render, Cloudflare, or Neon mutations were performed by this audit.",
+    "The failed build event is observed in Render logs/API and was not initiated by the audit agent."
+  ]
+}

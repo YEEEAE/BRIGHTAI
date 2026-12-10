@@ -1,0 +1,104 @@
+{
+  "capturedAt": "2026-12-11T01:08:07+03:00",
+  "scope": "read-only observations; no Render, Neon, Cloudflare, DNS, Worker, or deployment mutation",
+  "repository": {
+    "localHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "publicMainObservedCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "gitStatusBeforeR10_1Outputs": "main...origin/main; only pre-existing untracked Audit/R10.0/",
+    "githubMcp": "not available; public commits feed fetched; terminal GitHub access failed DNS"
+  },
+  "render": {
+    "productionSite": {
+      "name": "BRIGHTAI",
+      "serviceId": "srv-d7m5bcjbc2fs73826v20",
+      "type": "static",
+      "origin": "https://brightai-4x39.onrender.com",
+      "publishDirectory": "dist/client",
+      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "state": "live"
+    },
+    "nodeCandidate": {
+      "name": "brightai-r51-audit",
+      "serviceId": "srv-dc400fk9v7es73df3cc0",
+      "origin": "https://brightai-r51-audit.onrender.com",
+      "branch": "main",
+      "autoDeploy": "off",
+      "healthCheckPathObservedInRenderApi": "empty",
+      "healthCheckPathInRepositoryBlueprint": "/readyz/",
+      "latestLiveCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+      "latestDeploymentOfCurrentCommit": {
+        "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+        "status": "build_failed",
+        "reason": "RELEASE_SOURCE_UNVERIFIED: release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4, claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)"
+      },
+      "latestLiveReadyz": {
+        "httpStatus": 200,
+        "reportedCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+        "portal": "DISABLED",
+        "note": "HTTP 200 describes the old live artifact, not the current repository commit or trial availability"
+      },
+      "environmentVariableNamesObserved": ["AIGAS_RELEASE_SHA", "AIGAS_APP_ENABLED", "NODE_VERSION", "DATABASE_URL", "NEON_AUTH_BASE_URL", "NEON_AUTH_JWKS_URL"],
+      "secretValues": "not read"
+    },
+    "staging": {
+      "name": "brightai-auth-staging",
+      "serviceId": "srv-dc95jn8m7kps73fek4ng",
+      "origin": "https://brightai-auth-staging.onrender.com",
+      "healthCheckPath": "/readyz/",
+      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "freshness": "not established; external fetch returned Render sleeping/loading 503 with a cache hit of older response data",
+      "productionUse": "prohibited"
+    },
+    "officialEnvironmentVariableDocumentation": {
+      "url": "https://render.com/docs/environment-variables",
+      "finding": "Render documents RENDER_GIT_COMMIT as the commit SHA for a service or deploy, available at build time and runtime"
+    }
+  },
+  "cloudflare": {
+    "zone": "brightai.live",
+    "dns": [
+      {"name": "brightai.live", "type": "CNAME", "target": "brightai-4x39.onrender.com", "proxied": true},
+      {"name": "www.brightai.live", "type": "CNAME", "target": "brightai-4x39.onrender.com", "proxied": true}
+    ],
+    "worker": {
+      "name": "brightai-ga4-edge",
+      "routes": ["brightai.live/*", "www.brightai.live/*"],
+      "bindingsObserved": [],
+      "sourceObservation": "local Cloudflare Worker code forwards the original request to originFetch and injects GA4 into public 200 HTML; Cloudflare deployed source and post-cutover recursion were not independently proved in this task"
+    },
+    "sslMode": "Full",
+    "alwaysUseHttps": false
+  },
+  "neon": {
+    "candidateProjectId": "wispy-hat-00021838",
+    "region": "Ohio",
+    "branchesObserved": ["production", "default"],
+    "association": "prior verified project records associate this candidate with QC/qclevel.top; not used for BRIGHT AI",
+    "brightaiDatabaseIdentity": "unverified",
+    "schemaOrRowsRead": false,
+    "decision": "do not use; owner must identify the correct isolated BRIGHT AI project/branch"
+  },
+  "firecrawl": {
+    "observedAt": "2026-12-11T01:07:30+03:00",
+    "cacheState": "miss for all results below",
+    "routes": [
+      {"url":"https://brightai.live/demo/governance/","status":200,"contentType":"text/html; charset=utf-8","robots":"noindex, follow","content":"synthetic local governance lab; page explicitly says it sends no requests to an external provider"},
+      {"url":"https://brightai.live/demo/firewall/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/demo/risk-engine/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/demo/human-gate/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/demo/ledger/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/demo/secure-chat/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/app/trial/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/app/trial/workspace/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/app/profile/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/auth/sign-up/","status":404,"contentType":"text/html; charset=utf-8"},
+      {"url":"https://brightai.live/readyz/","status":404,"contentType":"text/html; charset=utf-8"}
+    ],
+    "otherKnownRoute": {"url":"https://brightai.live/auth/trial/","status":404,"source":"R10.0 live route observation"}
+  },
+  "analyticsConnectors": {
+    "posthog": "MCP requires user authentication; no PostHog event queries performed",
+    "googleAnalyticsOrWindsor": "no connected Google Analytics/Windsor MCP observed",
+    "localEvidence": "source contracts and local GA4 Worker tests only; no property ingestion data"
+  }
+}

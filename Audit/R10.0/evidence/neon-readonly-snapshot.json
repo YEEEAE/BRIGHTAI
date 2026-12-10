@@ -1,0 +1,11 @@
+{
+  "source":"Neon MCP read-only: describe_project, list_branches, get_neon_auth_config, describe_branch",
+  "observedAt":"2026-12-10T21:46Z-21:47Z",
+  "project":{"id":"wispy-hat-00021838","region":"aws-us-east-2","postgresMajor":18,"accessSetting":"public connections enabled; no IP allowlist","hipaaSetting":false},
+  "branch":{"id":"br-bitter-river-b59dpz92","name":"production","default":true,"primary":true,"protected":false,"state":"ready","database":"neondb"},
+  "auth":{"provider":"Better Auth managed by Neon","trustedOrigins":["https://qclevel.top"],"allowLocalhost":true,"emailPasswordEnabled":true,"emailVerificationRequired":false,"googleOAuth":"shared credentials; no own client ID/secret set","authBaseHost":"ep-fragrant-bar-b5ns86ri.neonauth.c-7.us-east-2.aws.neon.tech"},
+  "catalog":{"schemasObserved":["auth","neon_auth","public","qc"],"qcDomainTablesPresent":true,"aigasApplicationTableNames":"not found in excerpted catalog scan; full parity not verified"},
+  "linkage":"NOT VERIFIED: Render secret values were never retrieved; no connection-string host/database was compared to this project.",
+  "privacy":"No table rows, email addresses, IPs, or user records were queried or stored.",
+  "mutationsPerformed":false
+}

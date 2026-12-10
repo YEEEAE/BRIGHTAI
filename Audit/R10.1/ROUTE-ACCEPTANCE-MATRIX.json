@@ -1,0 +1,22 @@
+{
+  "schema":"brightai-r10.1-route-acceptance-v1",
+  "overall":"FAIL/BLOCKED for production; local partial only",
+  "source":"https://brightai.live; Firecrawl cache-miss observations at 2026-12-11T01:07:30+03:00",
+  "routes":[
+    {"url":"/","expected":"200 public HTML","local":"200","production":"200","auth":"no","redirect":"none observed","contentType":"text/html","backend":"static/public","result":"PASS for page reachability only","evidence":"evidence/external-observations.json"},
+    {"url":"/products/","expected":"200 public HTML","local":"200","production":"NOT TESTED in this sweep","auth":"no","redirect":"none observed locally","contentType":"text/html","backend":"public","result":"NOT TESTED production"},
+    {"url":"/demo/governance/","expected":"200 demo HTML","local":"200","production":"200","auth":"no","redirect":"none observed","contentType":"text/html","backend":"synthetic demo; no provider request","result":"PASS for rendering only; not real product acceptance"},
+    {"url":"/auth/trial/","expected":"200 entry page or defined auth redirect","local":"200","production":"404 (R10.0 live observation)","auth":"entry route","redirect":"not exercised","contentType":"text/html","backend":"auth/trial runtime","result":"FAIL production"},
+    {"url":"/app/trial/","expected":"authenticated workspace 200; anonymous access must follow auth contract","local":"503 safe closed","production":"404","auth":"required","redirect":"E2E not tested","contentType":"text/html","backend":"PostgreSQL/Auth","result":"FAIL production; local BLOCKED by dependencies"},
+    {"url":"/app/trial/workspace/","expected":"authenticated workspace 200; anonymous access must follow auth contract","local":"503 safe closed","production":"404","auth":"required","redirect":"E2E not tested","contentType":"text/html","backend":"PostgreSQL/Auth/trial provisioning","result":"FAIL production; local BLOCKED"},
+    {"url":"/app/profile/","expected":"authenticated profile 200; anonymous access must follow auth contract","local":"503 safe closed","production":"404","auth":"required","redirect":"E2E not tested","contentType":"text/html","backend":"PostgreSQL/Auth/session","result":"FAIL production; local BLOCKED"},
+    {"url":"/auth/sign-up/","expected":"200 page or explicit auth contract","local":"200","production":"404","auth":"entry route","redirect":"OAuth not exercised","contentType":"text/html","backend":"Auth configuration","result":"FAIL production; page-only local PASS does not prove OAuth"},
+    {"url":"/readyz/","expected":"200 only when release, DB and Auth ready; otherwise 503","local":"503","production":"404","auth":"no","redirect":"none","contentType":"application/json expected on Node","backend":"release provenance + PostgreSQL + Auth","result":"BLOCKED; domain currently static"},
+    {"url":"/demo/firewall/","expected":"real product/backend contract","local":"503 safe closed","production":"404","auth":"workspace/tenant per contract","redirect":"not tested","contentType":"HTML expected","backend":"Firewall + kernel","result":"FAIL production; BLOCKED local"},
+    {"url":"/demo/risk-engine/","expected":"real product/backend contract","local":"NOT TESTED","production":"404","auth":"workspace/tenant per contract","redirect":"not tested","contentType":"HTML expected","backend":"Risk Engine + kernel","result":"FAIL production"},
+    {"url":"/demo/human-gate/","expected":"real product/backend contract","local":"NOT TESTED","production":"404","auth":"workspace/tenant per contract","redirect":"not tested","contentType":"HTML expected","backend":"Human Gate + kernel","result":"FAIL production"},
+    {"url":"/demo/ledger/","expected":"real product/backend contract","local":"NOT TESTED","production":"404","auth":"workspace/tenant per contract","redirect":"not tested","contentType":"HTML expected","backend":"Ledger + kernel","result":"FAIL production"},
+    {"url":"/demo/secure-chat/","expected":"real governed inference","local":"NOT TESTED","production":"404","auth":"workspace/tenant per contract","redirect":"not tested","contentType":"HTML expected","backend":"Secure Chat + AI gateway + kernel","result":"FAIL production"}
+  ],
+  "negativeHttpCases":{"401":"NOT TESTED live","403":"NOT TESTED live","429":"NOT TESTED live","500":"NOT TESTED live","503":"local readiness observed; production backend not reached","redirectLoops":"NOT TESTED","assets":"NOT TESTED through authenticated production flow","apiJson":"NOT TESTED live","browserConsoleAndNetwork":"NOT TESTED; browser/Playwright MCP unavailable"}
+}
