@@ -9,7 +9,8 @@ import Button from '../../components/design-system/Button.astro';
 import RiskEvaluation from '../../components/RiskEvaluation.astro';
 import WorkspaceAccount from '../../components/WorkspaceAccount.astro';
 import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../demo/governance.mjs';
-export const prerender = false;
+// The public lab runs in the browser and must also ship with the static site.
+export const prerender = true;
 
 // Shell geometry and iconography are taken from the pinned reference revision
 // 476546341477171201. Labels stay ours; no reference content is copied.

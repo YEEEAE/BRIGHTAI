@@ -4,7 +4,7 @@
 // static file in `dist/client` or a route in the built Node server manifest.
 // Run `npm run build` first; CI runs this after the build step.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -127,4 +127,11 @@ test('server route matching is trailing-slash tolerant and pattern aware', () =>
   assert.equal(isServerRoute(server, '/server/'), true);
   assert.equal(isServerRoute(server, '/app/kernel/'), true);
   assert.equal(isServerRoute(server, '/nope/'), false);
+});
+
+test('the header trial link opens the governance lab on a static host', () => {
+  const home = readFileSync(join(DEFAULT_DIST, 'index.html'), 'utf8');
+  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/demo\/governance\/"/);
+  const lab = readFileSync(join(DEFAULT_DIST, 'demo/governance/index.html'), 'utf8');
+  assert.match(lab, /id="governance-lab"/);
 });
