@@ -20,10 +20,10 @@ const overviewEventsEmpty = get('overview-events-empty');
 const overviewOutput = get('overview-output');
 const overviewOutputTitle = get('overview-output-title-copy');
 const overviewOutputCopy = get('overview-output-copy');
-const panels = [...lab.querySelectorAll('section.ag-view')];
+const panels = [...lab.querySelectorAll<HTMLElement>('section.ag-view')];
 const drawer = get<HTMLDetailsElement>('governance-drawer');
 const mobile = matchMedia('(max-width: 48rem)');
-const links = [...lab.querySelectorAll('nav a')];
+const links = [...lab.querySelectorAll<HTMLAnchorElement>('nav a')];
 const labels: Record<string, string> = {
   'asset.added': 'إضافة أصل', 'policy.changed': 'تغيير الحزمة', 'firewall.checked': 'فحص الطلب',
   'risk.assessed': 'تقييم المخاطر', 'evaluation.replayed': 'إعادة عرض التقييم', 'review.decided': 'قرار المراجعة', 'ledger.sample': 'دليل اصطناعي',
@@ -210,7 +210,7 @@ function render() {
     : 'لا توجد تشغيلات محفوظة لهذه النسخة.';
   list('replay-history', replays.toReversed().map(item =>
     `#${item.id} · ${date.format(item.at)} · نسخة الأصل ${item.version} · ${labels[item.policyPack]}${item.version !== asset.version ? ' · نسخة سابقة' : ''}${item.previousRunId ? ' · التشغيل السابق #' + item.previousRunId : ''}`));
-  list('replay-findings', (replay?.evidence.findings ?? []).map(finding =>
+  list('replay-findings', (replay?.evidence.findings ?? []).map((finding: any) =>
     `${finding.action} · المالك ${finding.owner} · المهلة ${date.format(new Date(finding.dueAt))} · الدليل ${finding.evidence.join('، ')}`));
   const checkReview = state.reviews.find(item => item.sourceId === check?.id);
   const checkDecision = current.find(item => item.id === checkReview?.eventId)?.result;
@@ -246,7 +246,7 @@ function begin() {
 // Only session-scoped demo forms carry data-action. The live run console and the
 // kernel example own their handlers; a shared submit listener must not treat
 // them as session actions (that produced a misleading "outside the lab" error).
-for (const form of lab.querySelectorAll('form[data-action]')) {
+for (const form of lab.querySelectorAll<HTMLFormElement>('form[data-action]')) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!read()) return;

@@ -223,20 +223,24 @@ const methodSchemas = {
     request_id: id.optional(),
     scenario: z.enum(['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review']).optional(),
   }),
-  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ event_id: id }),
-  'POST /app/api/trial/workspace/risk-advisory': z.strictObject({ assessment_id: id }),
-  'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({ operation_id: id }),
+  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ event_id: id, scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
+  'POST /app/api/trial/workspace/risk-advisory': z.strictObject({ assessment_id: id, scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
+  'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({ operation_id: id, scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({
     title: text(2, 200), description: text(2, 500).nullish(),
     asset_id: id.nullish(), assessment_id: id.nullish(),
   }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
-  'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': empty,
+  'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': z.strictObject({ scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
   'POST /app/api/trial/workspace/secure-chat': z.strictObject({
     text: z.string().trim().min(1).max(2000), mode: z.literal('live'), assessment_id: id,
     phase: z.enum(['review', 'send']), operation_id: id, conversation_id: id,
     context_receipt: z.string().regex(/^\d{13}\.[a-f0-9]{64}$/).optional(),
     history: z.array(z.strictObject({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(2000) })).length(2).optional(),
+    synthetic: z.strictObject({
+      scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional(),
+      parameters: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
+    }).optional(),
   }),
   'POST /app/api/trial/workspace/sessions/revoke-all': empty,
   'POST /app/api/trial': z.discriminatedUnion('operation', [

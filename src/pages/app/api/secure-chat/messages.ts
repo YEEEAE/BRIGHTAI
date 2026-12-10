@@ -19,6 +19,6 @@ export const POST: APIRoute = async ({request}) => {
 export const DELETE: APIRoute = async ({request}) => {
   try {
     const body=await bodyFor(request);
-    return Response.json(await cancelMessage(request,body.requestId),{headers:privateHeaders});
+    return Response.json(await cancelMessage(request,(body as { requestId: string }).requestId),{headers:privateHeaders});
   } catch(error) { return errorResponse(error, 'DELETE'); }
 };

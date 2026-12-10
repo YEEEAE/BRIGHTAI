@@ -40,6 +40,11 @@
 
 ## Ledger (الأحدث أولًا)
 
+## [2026-12-10] — MCP عالمي HorizonX
+- **تم:** `horizonx` في `~/.config/opencode/opencode.json` كـ`remote` على `https://horizonx.so/api/mcp` بـ`oauth: {}` (نسخة احتياطية قبل التعديل).
+- **التحقق:** PASS — JSON صالح، و`opencode mcp list` يعرضه `needs authentication`؛ مصرف OAuth: `https://horizonx.so` (DCR + PKCE S256).
+- **الحالة:** PARTIAL — ينقص تسجيل دخول المستخدم (`opencode mcp auth horizonx`) وإعادة تشغيل الجلسة لتحميل أدواته.
+
 ## [2026-12-10] — R8.10 إغلاق تدقيق مستقل جزئي
 - **تم:** إضافة `0065` إلى `DELTA_ORDER` بعد اكتشاف فجوة بين fresh وdelta؛ تحديث اختبارات stale وتأكيد استثناء demo التحليلي دون تخفيف CSP.
 - **التحقق:** PASS — focused 61/61، trial unit وbuild؛ BLOCKED — sweep كامل بسبب localhost EPERM؛ typecheck 243 خطأ بأداة غير مثبتة؛ sign-off file تغيّر أثناء المهمة وغير معتمد.

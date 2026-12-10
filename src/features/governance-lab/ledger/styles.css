@@ -79,9 +79,9 @@
     }
 
     .app-shell {
-      --ledger-window-width: min(1200px, calc(100vw - 48px));
+      --ledger-window-width: min(1200px, 100%);
       inline-size: var(--ledger-window-width);
-      margin-inline: calc((100% - var(--ledger-window-width)) / 2);
+      margin-inline: auto;
     }
 
     /* Top Minimal Header */
@@ -729,7 +729,7 @@
       :scope {
         padding: 14px 14px 36px;
       }
-      .app-shell { --ledger-window-width: calc(100vw - 28px); }
+      .app-shell { --ledger-window-width: 100%; }
       .switcher-bar,
       .control-strip,
       .exercise-panel {

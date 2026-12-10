@@ -14,7 +14,7 @@ import { evaluate } from '../server/risk-engine/core.mjs';
 import '../styles/risk-engine.css';
 const { assetId = '', demo = false } = Astro.props;
 const config=authConfig();
-const levels={LOW:'منخفض',MEDIUM:'متوسط',HIGH:'مرتفع'};
+const levels: Record<string, string>={LOW:'منخفض',MEDIUM:'متوسط',HIGH:'مرتفع'};
 ---
 {demo ? <RiskDemo /> : <AppLayout title="تقييم المخاطر Risk Engine">
  <section class="kernel risk-engine" data-risk-engine data-detail-asset={assetId} data-auth-configured={!!config}>

@@ -2,6 +2,16 @@ import { complaint, complaintPath, complaintStations } from '../shared/complaint
 import { appendComplaint, replayComplaint } from '../shared/complaint-run.mjs';
 import { verifyChain } from '../shared/ledger-demo.mjs';
 
+type ComplaintState = {
+  stage: string;
+  redaction?: { reason: string; ruleId: string; output: string } | null;
+  draft?: string | null;
+  risk?: { initial: { likelihood: number; impact: number; score: number; level: string }; residual: { score: number; level: string }; residualReason: string } | null;
+  revision?: string | null;
+  review?: { reason: string } | null;
+  [key: string]: unknown;
+};
+
 const root = document.querySelector<HTMLElement>('[data-complaint]');
 if (root) void mount(root);
 
@@ -24,7 +34,7 @@ async function mount(root: HTMLElement) {
   }
 
   function render() {
-    const state = replayComplaint(events, complaint);
+    const state = replayComplaint(events, complaint) as unknown as ComplaintState;
     const panels = root.querySelectorAll<HTMLElement>('[data-stages], [data-field-panel]');
     for (const panel of panels) {
       panel.hidden = panel.dataset.stages
@@ -32,11 +42,11 @@ async function mount(root: HTMLElement) {
         : !state[panel.dataset.fieldPanel!];
     }
     const next = root.querySelector<HTMLAnchorElement>('[data-journey-next]');
-    if (next) next.hidden = index === 3 ? !['return', 'approve'].includes(state.stage) : !state[completedFields[index]];
+    if (next) next.hidden = index === 3 ? !['return', 'approve'].includes(state.stage) : !state[completedFields[index] ?? ''];
 
     const resume = root.querySelector<HTMLAnchorElement>('[data-journey-resume]')!;
     const activeIndex = ['start', 'redact', 'draft', 'assess'].indexOf(state.stage);
-    const blocked = index < 4 && !allowed[index].includes(state.stage) && (index === 3 || !state[completedFields[index]]);
+    const blocked = index < 4 && !(allowed[index] ?? []).includes(state.stage) && (index === 3 || !state[completedFields[index] ?? '']);
     resume.hidden = !blocked;
     if (blocked) resume.href = complaintPath(complaintStations[Math.max(0, activeIndex)].slug);
     status.textContent = blocked ? 'أكمل المحطات السابقة لتتوفر نتيجة هذه المحطة.' : '';
@@ -55,7 +65,7 @@ async function mount(root: HTMLElement) {
     if (state.revision) fill('[data-revision]', state.revision);
     if (state.stage === 'return' || state.stage === 'approve') {
       const decision = state.stage === 'return' ? 'أُعيدت المسودة' : 'اعتُمد الرد المعدّل';
-      fill('[data-decision]', `${decision}. ${state.review.reason}`);
+      fill('[data-decision]', `${decision}. ${state.review?.reason ?? ''}`);
     }
     if (slug === 'ledger') {
       fill('[data-ledger-summary]', events.length ? `تم التحقق محليًا من ترابط ${events.length} أحداث.` : 'لا توجد أحداث مسجلة في هذه الجلسة. ابدأ من التنقيح لتسجيل أول حدث.');

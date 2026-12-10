@@ -3,7 +3,7 @@ import { publicEnvelopeClaims, ENVELOPE_VERSION, ENVELOPE_DOCUMENT, ENVELOPE_SIG
 export const prerender = true;
 const rows = publicEnvelopeClaims();
 const unapproved = rows.filter(row => row.approval !== 'APPROVED').length;
-const approvalLabel = state => state === 'APPROVED' ? 'معتمد' : state === 'REVOKED' ? 'ملغى' : 'غير معتمد';
+const approvalLabel = (state: string) => state === 'APPROVED' ? 'معتمد' : state === 'REVOKED' ? 'ملغى' : 'غير معتمد';
 ---
 <section class="block" aria-labelledby="processing-envelope-title">
   <h2 id="processing-envelope-title">حالة موافقة المعالجة والإقامة</h2>

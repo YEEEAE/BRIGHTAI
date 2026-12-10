@@ -67,7 +67,7 @@ document.querySelectorAll<HTMLElement>('[data-demo-workspace]').forEach(root => 
      root.querySelector<HTMLElement>('[data-escalate]')!.hidden=decision.code!=='ESCALATE';
      const index=examples.findIndex(example=>example[0]===decision.code);
      circuit.dataset.state=String(index); circuit.style.setProperty('--branch-color','var(--color-focus)');
-     set('[data-path-label]',decision.label);
+     set('[data-path-label]',decision.label ?? '');
      const packet=root.querySelector('[data-decision-packet]')!; packet.setAttribute('cx',String(60+index*120));
      status.textContent=decision.held ? 'الطلب متوقف: '+decision.label : 'اكتمل المثال: '+decision.label; completeLab(root,'firewall');
    },250);

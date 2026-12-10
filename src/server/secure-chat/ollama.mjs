@@ -12,6 +12,68 @@ const DEFAULT_ENDPOINT = 'http://127.0.0.1:11434/v1';
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
 const STRUCTURED_INSTRUCTION = 'Return only one JSON object matching this JSON Schema. No prose, no code fences: ';
 
+// Flat objects with two or more string fields use a line transport: the local
+// model reliably escapes the final JSON quote of an Arabic value, so JSON is
+// requested only where it is stable (single-field replies and nested shapes).
+// The zod schema still validates every field, length and key exactly.
+function stringFields(jsonSchema) {
+  const properties = jsonSchema?.properties;
+  if (jsonSchema?.type !== 'object' || !properties) return null;
+  const fields = Object.entries(properties);
+  if (fields.length < 2 || !fields.every(([, property]) => property?.type === 'string')) return null;
+  return fields.map(([key]) => key);
+}
+
+function lineInstruction(fields) {
+  return `Return these fields, one per line, as KEY: value. Keys in order: ${fields.join(', ')}. ` +
+    'Do not use quotes, braces, JSON, or any extra text.';
+}
+
+function parseKeyedLines(reply, fields) {
+  const known = new Set(fields.map(field => field.toLowerCase()));
+  const values = new Map();
+  let current = null;
+  for (const rawLine of reply.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const match = /^([a-z][a-z0-9_-]*)\s*:\s*(.*)$/i.exec(line);
+    if (match && known.has(match[1].toLowerCase())) {
+      current = match[1].toLowerCase();
+      values.set(current, match[2].trim());
+    } else if (current) {
+      values.set(current, `${values.get(current)} ${line}`.trim());
+    }
+  }
+  const clean = value => value.replace(/^["'{]+|["'}]+$/g, '').trim();
+  if (fields.some(field => !values.get(field.toLowerCase()))) {
+    // The model sometimes omits the KEY prefixes but keeps one line per field.
+    // Accept that only when the line count matches the field count exactly.
+    const lines = reply.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    if (lines.length !== fields.length) return undefined;
+    return Object.fromEntries(fields.map((field, index) => [field, clean(lines[index])]));
+  }
+  return Object.fromEntries(fields.map(field => [field, clean(values.get(field.toLowerCase()))]));
+}
+
+// A compact object hint avoids a small model echoing the full JSON Schema with
+// double-escaped quotes. Shape and bounds are still enforced by zod below.
+function structuredInstruction(jsonSchema) {
+  const properties = jsonSchema?.properties;
+  if (jsonSchema?.type !== 'object' || !properties || !Object.keys(properties).length) {
+    return STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema);
+  }
+  const typeName = property => property?.type ??
+    (Array.isArray(property?.anyOf) ? property.anyOf.map(item => item?.type).filter(Boolean).join('|') : 'value');
+  if (!Object.values(properties).every(property => property?.type || Array.isArray(property?.anyOf))) {
+    return STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema);
+  }
+  const fields = Object.entries(properties).map(([key, property]) => `${key} (${typeName(property)})`).join(', ');
+  const allStrings = Object.values(properties).every(property => property?.type === 'string');
+  return `Return valid JSON only. Use exactly the keys: ${fields}. ` +
+    `${allStrings ? 'Each value is a plain string. ' : 'Match each field type exactly. '}` +
+    'Do not backslash-escape any character, and return no other keys.';
+}
+
 let activeRequests = 0;
 const circuit = { failures: 0, openUntil: 0 };
 
@@ -270,13 +332,21 @@ async function requestStructured(model, messages, signal, schema, policy, settin
     jsonSchema.properties?.reply?.type === 'string';
   const history = chatReplySchema ? messages.map(message => message.role === 'assistant'
     ? { ...message, content: JSON.stringify({ reply: message.content }) } : message) : messages;
-  const wire = [{ role: 'system', content: STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema) }, ...history];
+  const lineFields = stringFields(jsonSchema);
+  const wire = [{ role: 'system', content: lineFields ? lineInstruction(lineFields) : structuredInstruction(jsonSchema) }, ...history];
   if (wire.some(m => !m || !['system', 'user', 'assistant'].includes(m.role) || typeof m.content !== 'string')) throw rejected();
   if (policy) {
     if (await policy.pre(wire) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');
   }
   const request = {
     model: model.id, messages: wire, stream: false, max_tokens: settings.outputTokens, reasoning_effort: 'none',
+    // Small local models occasionally answer with a bare JSON string instead of
+    // the requested object at the default sampling temperature. Greedy decoding
+    // makes the structured contract reproducible without weakening validation.
+    temperature: 0,
+    // Ollama's native json mode; the OpenAI-compatible json_object mode is
+    // unavailable in this build (501), and the adapter still validates strictly.
+    ...(lineFields ? {} : { format: 'json' }),
     ...(process.env.AIGAS_SC_OLLAMA_STRUCTURED === 'json_schema'
       ? { response_format: { type: 'json_schema', json_schema: { name: 'response', strict: true, schema: jsonSchema } } }
       : {}),
@@ -286,18 +356,51 @@ async function requestStructured(model, messages, signal, schema, policy, settin
     throw new KernelError(413, 'CONTEXT_LIMIT', 'تجاوز الطلب حد النموذج المحلي.');
   }
   const startedAt = Date.now();
-  const body = await postChat(settings, payload, signal);
-  const choice = body?.choices?.[0], reply = choice?.message?.content;
-  if (body?.choices?.length !== 1 || choice?.message?.role !== 'assistant' || choice.finish_reason !== 'stop' ||
-      choice.message.tool_calls || choice.message.function_call || typeof reply !== 'string' ||
-      !reply.trim() || reply.length > 16000) throw invalidReply();
-  const usage = readUsage(body, model, settings);
-  let parsed;
-  try { parsed = JSON.parse(reply); } catch { throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.'); }
-  const result = schema.safeParse(parsed);
-  if (!result.success) throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.');
-  if (policy && await policy.post(result.data) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة النتيجة.');
-  signal.throwIfAborted();
-  return { type: 'structured', value: result.data, usage,
-    receipt: buildReceipt(model, settings, body, usage, { toolCalls: 0, structured: true }, startedAt) };
+  // One corrective retry is enough for the observed bare-string/fence drift and
+  // stays inside the already-approved payload. The schema is still authoritative.
+  let lastUsage = null;
+  let attempts = 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    attempts += 1;
+    const current = await postChat(settings, payload, signal);
+    const choice = current?.choices?.[0], reply = choice?.message?.content;
+    if (current?.choices?.length !== 1 || choice?.message?.role !== 'assistant' || choice.finish_reason !== 'stop' ||
+        choice.message.tool_calls || choice.message.function_call || typeof reply !== 'string' ||
+        !reply.trim() || reply.length > 16000) {
+      if (attempt === 0) continue;
+      throw invalidReply();
+    }
+    const usage = readUsage(current, model, settings);
+    lastUsage = lastUsage
+      ? { inputTokens: lastUsage.inputTokens + usage.inputTokens, outputTokens: lastUsage.outputTokens + usage.outputTokens,
+        totalTokens: lastUsage.totalTokens + usage.totalTokens }
+      : usage;
+    const parsed = lineFields ? (parseStructuredReply(reply) ?? parseKeyedLines(reply, lineFields)) : parseStructuredReply(reply);
+    const result = parsed === undefined ? { success: false } : schema.safeParse(parsed);
+    if (!result.success) {
+      if (attempt === 0) continue;
+      throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.');
+    }
+    if (policy && await policy.post(result.data) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة النتيجة.');
+    signal.throwIfAborted();
+    return { type: 'structured', value: result.data, usage: lastUsage, attempts,
+      receipt: buildReceipt(model, settings, current, lastUsage, { toolCalls: 0, structured: true, attempts }, startedAt) };
+  }
+  throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج JSON مطابقًا.');
+}
+
+// Local models can wrap the object in a single fenced block or add prose around
+// it. Accept only a complete JSON object from those forms; never repair fields.
+function parseStructuredReply(reply) {
+  const text = reply.trim();
+  const candidates = [text];
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(text);
+  if (fenced) candidates.push(fenced[1].trim());
+  const first = text.indexOf('{');
+  const last = text.lastIndexOf('}');
+  if (first >= 0 && last > first) candidates.push(text.slice(first, last + 1));
+  for (const candidate of candidates) {
+    try { return JSON.parse(candidate); } catch { /* try next shape */ }
+  }
+  return undefined;
 }

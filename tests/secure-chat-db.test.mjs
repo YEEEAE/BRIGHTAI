@@ -8,8 +8,9 @@ import { authorizeChatContext } from '../src/server/secure-chat/integration.mjs'
 import { reserve, cancel, settleUnknown } from '../src/server/secure-chat/requests.mjs';
 import { database } from '../src/server/kernel/db.mjs';
 
-test('Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime', async () => {
-  const connectionString = localDatabaseUrl('CHAT_TEST_DATABASE_URL');
+const connectionString = localDatabaseUrl('CHAT_TEST_DATABASE_URL');
+
+test('Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime', { skip: !connectionString }, async () => {
   const db = new pg.Client({ connectionString });
   await db.connect();
   let poolStarted = false;

@@ -9,20 +9,24 @@ const retryButton = document.querySelector<HTMLButtonElement>('#inquiry-availabi
 const feedback = document.querySelector<HTMLElement>('#inquiry-feedback');
 
 if (openButton && dialog && closeButton && draft && fallback && retryButton && feedback) {
+  const messageInput: HTMLTextAreaElement = draft;
+  const fallbackPanel: HTMLElement = fallback;
+  const availabilityRetry: HTMLButtonElement = retryButton;
+  const availabilityFeedback: HTMLElement = feedback;
   let inquiryEnabled = false;
 
   async function checkAvailability() {
-    retryButton.disabled = true;
-    feedback.textContent = 'جارٍ التحقق من قناة الاستقبال المعتمدة…';
-    const available = await enableEnterpriseInquiry(draft);
+    availabilityRetry.disabled = true;
+    availabilityFeedback.textContent = 'جارٍ التحقق من قناة الاستقبال المعتمدة…';
+    const available = await enableEnterpriseInquiry(messageInput);
     // Never keep the form revealed after the channel closed: a stale "available"
     // flag would invite a submit that cannot produce a receipt.
     inquiryEnabled = available;
-    fallback.hidden = inquiryEnabled;
-    feedback.textContent = inquiryEnabled
+    fallbackPanel.hidden = inquiryEnabled;
+    availabilityFeedback.textContent = inquiryEnabled
       ? 'قناة الاختبار المعتمدة متاحة. اكتب بريدك ورسالتك ثم أرسل؛ ستحصل على رقم إيصال.'
       : 'الاستقبال غير متاح الآن. استخدم قناة التواصل البديلة أو أعد التحقق.';
-    retryButton.disabled = false;
+    availabilityRetry.disabled = false;
   }
 
   openButton.addEventListener('click', async () => {

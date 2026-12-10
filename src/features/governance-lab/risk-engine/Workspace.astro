@@ -11,7 +11,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
     <div class="control-strip">
       <span class="strip-meta">صف حالة استخدام اصطناعية، حدد الاحتمالية والأثر على المصفوفة، ثم احفظ التقييم وقارن بعد تعديل أي قيمة</span>
       <div class="scenario-group" role="group" aria-label="أمثلة اصطناعية جاهزة">
-        {scenarios.map((scenario, index) => <button class="chip-btn" type="button" data-preset={index} aria-pressed={String(index === 0)}>{scenario.label}</button>)}
+        {scenarios.map((scenario, index) => <button class={index === 0 ? 'chip-btn active' : 'chip-btn'} type="button" data-preset={index} aria-pressed={index === 0 ? 'true' : 'false'}>{scenario.label}</button>)}
       </div>
     </div>
 
@@ -37,7 +37,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
                   {axes.map(likelihood => {
                     const cell = evaluateRisk({ likelihood: likelihood.value, impact: impact.value });
                     const selected = likelihood.value === 2 && impact.value === 3;
-                    return <button type="button" class:list={['matrix-cell', { selected }]} data-risk-choice={`${likelihood.value}-${impact.value}`} aria-pressed={String(selected)} aria-label={`الاحتمال ${likelihood.value}، الأثر ${impact.value}، ${cell.risk_label}، الدرجة ${cell.score}`}>{cell.score} · {cell.risk_label}</button>;
+                    return <button type="button" class={selected ? 'matrix-cell selected' : 'matrix-cell'} data-risk-choice={`${likelihood.value}-${impact.value}`} aria-pressed={selected ? 'true' : 'false'} aria-label={`الاحتمال ${likelihood.value}، الأثر ${impact.value}، ${cell.risk_label}، الدرجة ${cell.score}`}>{cell.score} · {cell.risk_label}</button>;
                   })}
                 </>)}
               </div>

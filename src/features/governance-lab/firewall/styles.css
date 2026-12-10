@@ -154,9 +154,9 @@
       font-family: var(--font-ar);
       line-height: 1.5;
       min-height: 100vh;
-      --firewall-width: min(1200px, calc(100vw - 48px));
+      --firewall-width: min(1200px, 100%);
       inline-size: var(--firewall-width);
-      margin-inline: calc((100% - var(--firewall-width)) / 2);
+      margin-inline: auto;
       padding: 0 0 48px;
     }
 
@@ -1072,7 +1072,7 @@
 
     @media (max-width: 640px) {
       & {
-        --firewall-width: calc(100vw - 24px);
+        --firewall-width: 100%;
         padding-block-end: 32px;
       }
       .workbench-window {

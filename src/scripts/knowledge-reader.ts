@@ -1,3 +1,4 @@
+export {};
 const root = document.querySelector<HTMLElement>('[data-knowledge-reader]');
 if (root) {
   const back = root.querySelector<HTMLAnchorElement>('[data-back-center]')!;

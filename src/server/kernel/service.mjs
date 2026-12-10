@@ -190,6 +190,7 @@ export async function audit(db, identity, tenantId, action, context = {}) {
   }
   throw new KernelError(503, 'AUDIT_UNAVAILABLE', 'تعذر حفظ سجل الإدارة؛ لم تكتمل العملية.');
 }
+/** @param {string|null} [key] */
 export async function createWorkspace(identity, name, key = null) {
   const validated = workspaceName(name);
   checkIdempotencyKey(key);

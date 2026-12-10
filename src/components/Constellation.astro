@@ -32,7 +32,7 @@ const fallback = preview.map(([x, y, z, r, g, b]) => {
     if (bytes.byteLength !== 100000) return;
     const view = new DataView(bytes);
     const stride = matchMedia('(max-width: 767px)').matches ? 2 : 1;
-    const points = [];
+    const points: Array<{ x: number; y: number; z: number; size: number; angle: number; color: string }> = [];
     for (let index = 0; index < 10000; index += stride) {
       const offset = index * 10;
       points.push({

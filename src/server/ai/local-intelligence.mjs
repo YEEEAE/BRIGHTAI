@@ -34,7 +34,7 @@ export function resolveLocalIntelligenceModel() {
 
 // Callers authorize and minimize context before inference. The Ollama transport
 // enforces the processing policy for the selected transport, egress and deadlines.
-export async function runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt }) {
+export async function runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario }) {
   const contract = localIntelligenceOperations[product + '/' + operation];
   if (!contract || model !== localModel || typeof tenantId !== 'string' || !tenantId ||
       typeof validate !== 'function' || (contextScope && contextScope.tenantId !== tenantId)) {
@@ -45,8 +45,13 @@ export async function runLocalAdvisory({ tenantId, product, operation, model, me
   const cancellation = signal ?? new AbortController().signal;
   // The trusted policy is invoked at the transport gate before any payload is built.
   // Non-trial operations remain on the general, independently closed envelope.
+  let provenance;
   const processingGuard = processingPolicy === 'LOCAL_SYNTHETIC_INFERENCE'
-    ? () => assertLocalSyntheticProcessing({ product, operation, model, messages, contextScope, contextReceipt })
+    ? () => {
+      const decision = assertLocalSyntheticProcessing({ product, operation, model, messages, contextScope, contextReceipt, scenario });
+      provenance = decision.provenance;
+      return decision;
+    }
     : undefined;
   const result = schema
     ? await localStructured(model, messages, cancellation, schema, undefined, processingGuard)
@@ -69,6 +74,7 @@ export async function runLocalAdvisory({ tenantId, product, operation, model, me
       outputDigest: digest(value),
       validation: 'PASSED',
       decisionEffect: 'NONE',
+      ...(provenance ? { synthetic: provenance } : {}),
     }),
   };
 }

@@ -195,5 +195,5 @@ get('[data-assist]').addEventListener('click',()=>{
   const evidence=result.steps?.find((step:any)=>step.tool==='read_evidence');
   const treatment=result.steps?.find((step:any)=>step.tool==='propose_treatment');
   get('[data-assist-state]').textContent=`مسودة استشارية للمراجعة البشرية؛ ${source?.version?`الأصل نسخة ${source.version}`:'مدخلات غير محفوظة'}؛ التقييم ${assessment?.source?.id||'غير محفوظ'}، المعالجة ${treatment?.source?.version?`نسخة ${treatment.source.version}`:'غير محفوظة'}، مراجع الأدلة ${evidence?.result?.references_present?'موجودة ولم يتحقق منها':'غير متاحة'}. المنهج مسودة غير معتمدة. لم يتغير التقييم أو القبول.`;
- },'أُدرجت مسودة وصف غير محفوظة للمراجعة البشرية.',get('[data-assist-state]'));
+ },'أُدرجت مسودة وصف غير محفوظة للمراجعة البشرية.',get<HTMLElement>('[data-assist-state]'));
 });

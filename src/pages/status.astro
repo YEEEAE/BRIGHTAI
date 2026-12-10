@@ -6,7 +6,8 @@ import { evaluateHealth } from '../server/kernel/health-endpoint.mjs';
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 const { body } = await evaluateHealth();
-const portalOpen = body.dependencies.portal === 'ENABLED';
+const dependencies = body.dependencies as { portal?: string };
+const portalOpen = dependencies.portal === 'ENABLED';
 const ready = body.status === 'ready';
 const checkedAt = new Intl.DateTimeFormat('ar-SA', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh', calendar: 'gregory',

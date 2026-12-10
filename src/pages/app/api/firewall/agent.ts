@@ -8,7 +8,7 @@ export const prerender = false;
 export const POST: APIRoute = kernelHandler(async (identity, workspace, body) => {
   const tenantId = await agentTenant(identity, workspace);
   try {
-    return await firewallAgent.run(identity, tenantId, body);
+    return await firewallAgent.run(identity, tenantId, body as { text: string; correlationId: string; idempotencyKey: string });
   } catch (error) {
     if (error instanceof KernelError) throw error;
     const code = error instanceof Error ? error.message : '';

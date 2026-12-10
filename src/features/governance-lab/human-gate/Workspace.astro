@@ -26,7 +26,7 @@ import './styles.css';
         <span class="strip-meta">راجع الطلب الاصطناعي، افتح الأدلة الداعمة، ثم سجّل قرارك ومبرّرك</span>
         <div class="scenario-group" role="group" aria-label="اختر طلباً اصطناعياً">
           {scenarioPresets.map((preset, index) => (
-            <button type="button" class:list={['chip-btn', { active: index === 0 }]} data-hg-scenario={preset.key} aria-pressed={String(index === 0)}>{preset.label}</button>
+            <button type="button" class={index === 0 ? 'chip-btn active' : 'chip-btn'} data-hg-scenario={preset.key} aria-pressed={index === 0 ? 'true' : 'false'}>{preset.label}</button>
           ))}
         </div>
       </div>

@@ -307,7 +307,7 @@ copy.addEventListener('click', async () => {
 });
 document.addEventListener('workspace-session-ended', () => {
   clear();
-  setAccountState('انتهت الجلسة.', true);
+  setAccountState('انتهت الجلسة. سجّل الدخول لعرض ملفك الشخصي.', true);
 });
 document.addEventListener('workspace-session-established', () => void load());
 window.addEventListener('pagehide', clear);

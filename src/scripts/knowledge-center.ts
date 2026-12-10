@@ -1,5 +1,4 @@
 import { topics, products } from '../data/knowledge';
-// @ts-expect-error -- knowledge-search.mjs is intentionally JavaScript-only and has no declaration file.
 import { matches } from './knowledge-search.mjs';
 
 type Entry = {

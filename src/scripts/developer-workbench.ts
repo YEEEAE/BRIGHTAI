@@ -1,9 +1,10 @@
+export {};
 // Developer Workbench enhancement layer. This file never performs a network
 // request and never reads a credential: copy-curl/Node/Python from the DOM,
 // and "simulate" only reveals the synthetic response already rendered by Astro.
-const root = document.querySelector('.dw-page');
+const root = document.querySelector<HTMLElement>('.dw-page');
 
-function copyText(value) {
+function copyText(value: string) {
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(value);
   const area = document.createElement('textarea');
   area.value = value;
@@ -17,7 +18,7 @@ function copyText(value) {
   return ok ? Promise.resolve() : Promise.reject(new Error('copy unavailable'));
 }
 
-function panelText(id) {
+function panelText(id: string) {
   const panel = document.getElementById(id);
   if (!panel) return '';
   return panel.querySelector('code')?.textContent ?? panel.textContent ?? '';
@@ -25,12 +26,12 @@ function panelText(id) {
 
 if (root) {
   for (const group of root.querySelectorAll('.dw-examples')) {
-    const tabs = [...group.querySelectorAll('[role="tab"]')];
-    const panels = [...group.querySelectorAll('[data-panel]')];
-    const copy = group.querySelector('[data-copy]');
-    const status = group.querySelector('.dw-copy-status');
+    const tabs = [...group.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const panels = [...group.querySelectorAll<HTMLElement>('[data-panel]')];
+    const copy = group.querySelector<HTMLElement>('[data-copy]');
+    const status = group.querySelector<HTMLElement>('.dw-copy-status');
 
-    const select = tab => {
+    const select = (tab: HTMLElement) => {
       for (const item of tabs) {
         const active = item === tab;
         item.setAttribute('aria-selected', String(active));
@@ -55,6 +56,7 @@ if (root) {
             : event.key === forward || event.key === 'ArrowDown' ? tabs[(index + 1) % tabs.length]
               : event.key === backward || event.key === 'ArrowUp' ? tabs[(index - 1 + tabs.length) % tabs.length]
                 : tab;
+        if (!next) return;
         next.focus();
         select(next);
       });
@@ -71,8 +73,9 @@ if (root) {
       });
     });
 
-    group.querySelector('[data-simulate]')?.addEventListener('click', event => {
-      const button = event.currentTarget;
+    group.querySelector<HTMLElement>('[data-simulate]')?.addEventListener('click', event => {
+      const button = event.currentTarget as HTMLElement | null;
+      if (!button) return;
       const target = document.getElementById(button.getAttribute('aria-controls') ?? '');
       if (!target) return;
       const open = target.hidden;
@@ -82,15 +85,15 @@ if (root) {
     });
   }
 
-  const search = document.getElementById('dw-search');
-  const family = document.getElementById('dw-family');
-  const method = document.getElementById('dw-method');
-  const reset = document.getElementById('dw-reset');
-  const controls = document.getElementById('dw-controls');
+  const search = document.getElementById('dw-search') as HTMLInputElement | null;
+  const family = document.getElementById('dw-family') as HTMLSelectElement | null;
+  const method = document.getElementById('dw-method') as HTMLSelectElement | null;
+  const reset = document.getElementById('dw-reset') as HTMLButtonElement | null;
+  const controls = document.getElementById('dw-controls') as HTMLFormElement | null;
   const status = document.getElementById('dw-filter-status');
   const empty = document.getElementById('dw-empty');
-  const operations = [...root.querySelectorAll('.dw-op')];
-  const sections = [...root.querySelectorAll('.dw-family')];
+  const operations = [...root.querySelectorAll<HTMLElement>('.dw-op')];
+  const sections = [...root.querySelectorAll<HTMLElement>('.dw-family')];
 
   const apply = () => {
     const query = (search?.value ?? '').trim().toLowerCase();
@@ -98,14 +101,14 @@ if (root) {
     const methodValue = method?.value ?? '';
     let visible = 0;
     for (const operation of operations) {
-      const matches = (!query || operation.dataset.search.includes(query))
+      const matches = (!query || (operation.dataset.search ?? '').includes(query))
         && (!familyValue || operation.dataset.family === familyValue)
         && (!methodValue || operation.dataset.method === methodValue);
       operation.hidden = !matches;
       if (matches) visible += 1;
     }
     for (const section of sections) {
-      const hasVisible = [...section.querySelectorAll('.dw-op')].some(operation => !operation.hidden);
+      const hasVisible = [...section.querySelectorAll<HTMLElement>('.dw-op')].some(operation => !operation.hidden);
       section.hidden = !hasVisible;
     }
     if (empty) empty.hidden = visible !== 0;

@@ -1459,3 +1459,10 @@
     .composer-meta .hide-mobile { display: none; }
   }
 }
+
+.chat-followups { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
+.chat-followups[hidden] { display: none; }
+.chat-followups .btn-xs { border: 1px solid var(--border-strong, #52617d); background: var(--surface-raised, #1d283b); color: inherit; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chat-followups .btn-xs:hover { border-color: var(--color-focus, #77e7df); }
+
+.chat-assessment select { color: var(--color-text, #f7f7f7); background: var(--surface-raised, #1d283b); }

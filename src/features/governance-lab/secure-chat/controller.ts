@@ -88,6 +88,31 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
   const form = get<HTMLFormElement>('chatComposer');
   const input = get<HTMLTextAreaElement>('composerInput');
   const assessment = get<HTMLSelectElement>('chatAssessment');
+  const topic = get<HTMLSelectElement>('chatTopic');
+  const detail = get<HTMLSelectElement>('chatDetail');
+  const followUps = get('chatFollowUps');
+  const catalog = JSON.parse(form.dataset.chatScenarioCatalog ?? '{}') as {
+    scenarioId?: string;
+    messages?: Record<string, Record<string, string>>;
+    followUps?: Array<{ id: string; label: string; content: string }>;
+  };
+  const scenarioText = () => catalog.messages?.[topic.value]?.[detail.value] ?? '';
+  function applyScenario() {
+    input.value = scenarioText();
+    followUps.hidden = true;
+    followUps.replaceChildren();
+    sync();
+  }
+  function renderFollowUps() {
+    const items = catalog.followUps ?? [];
+    followUps.replaceChildren(...items.map(item => button(item.label, () => {
+      input.value = item.content;
+      followUps.hidden = true;
+      sync();
+      void submit('review');
+    }, 'btn-xs')));
+    followUps.hidden = items.length === 0 || !writable || !!controller;
+  }
   const banner = get('workspaceBanner');
   const reviewBox = get('chatReview');
   const messages = get('chatMessages');
@@ -128,7 +153,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
   }
 
   function sync() {
-    assessment.disabled = input.disabled = !writable || !!controller;
+    assessment.disabled = input.disabled = topic.disabled = detail.disabled = !writable || !!controller;
     sendButton.hidden = !!controller;
     sendButton.disabled = !writable || !assessment.value || !input.value.trim();
     get('stopBtn').hidden = !controller;
@@ -329,7 +354,8 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
     if (current) current.draft = input.value;
     current = { id: crypto.randomUUID(), draft: '', turns: [], history: [] };
     conversations.push(current);
-    input.value = '';
+    input.value = scenarioText();
+    followUps.hidden = true;
     clearReview();
     renderList();
     renderMessages();
@@ -367,6 +393,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
         text, mode: 'live', phase, operation_id: operation.id, conversation_id: conversation.id,
         ...(history.length ? { history, context_receipt: conversation.receipt } : {}),
         assessment_id: operation.assessment,
+        ...(catalog.scenarioId ? { synthetic: { scenario_id: catalog.scenarioId, parameters: { topic: topic.value, detail: detail.value } } } : {}),
       }, request.signal);
       if (request.signal.aborted || epoch !== sequence) return;
       lastEvidence = operation.result = result;
@@ -384,6 +411,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
         if (result.model === 'qwen3.5:4b') modelStatus('النموذج المحلي متصل', true);
         clearReview();
         renderMessages();
+        renderFollowUps();
       }
       setBanner('');
       get('chatScroll').scrollTop = get('chatScroll').scrollHeight;
@@ -468,6 +496,9 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
     if (matchMedia('(max-width: 960px)').matches) showNav(false);
     input.focus();
   });
+  topic.addEventListener('change', applyScenario);
+  detail.addEventListener('change', applyScenario);
+  applyScenario();
   search.addEventListener('input', renderList);
   get('stopBtn').addEventListener('click', () => controller?.abort());
   retry.addEventListener('click', () => void submit(pending?.finalAttempt ? 'send' : 'review'));

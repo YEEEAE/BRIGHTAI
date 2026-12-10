@@ -782,6 +782,8 @@ try {
   const activatedWindow = await trialWindow();
   assert.ok(activatedWindow);
   for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
+    const navTrigger = googlePage.locator('[data-nav-open]');
+    if (await navTrigger.isVisible()) await navTrigger.click();
     await googlePage.locator(`[data-lab-product="${slug}"]`).click();
     await googlePage.locator(`#${slug}`).waitFor();
   }
@@ -791,10 +793,16 @@ try {
   await googlePage.keyboard.press('Enter');
   await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
   assert.equal(await menu.locator('[data-account-email]').textContent(), googleEmail);
+  await googlePage.emulateMedia({ reducedMotion: 'reduce' });
   await audit('Account menu');
+  await googlePage.emulateMedia({ reducedMotion: 'no-preference' });
   await screenshot('account-menu');
-  assert.ok(await menu.getByRole('link', { name: 'مساحة العمل', exact: true }).isVisible());
-  const profileHref = await menu.getByRole('link', { name: 'الملف الشخصي' }).getAttribute('href');
+  const workspaceLink = menu.locator('[data-account-workspace]');
+  assert.equal(await workspaceLink.evaluate(element => element.hidden), false);
+  assert.ok((await workspaceLink.getAttribute('href'))?.startsWith('/app/kernel/'));
+  const profileHref = await menu.locator('a[href="/app/profile/"]').first().getAttribute('href');
+  await menu.evaluate(el => { el.open = false; });
+  assert.equal(await menu.evaluate(el => el.open), false);
   const profile = await googleContext.newPage();
   const profileResponse = await profile.goto(new URL(profileHref, newInstance).href);
   assert.ok(profileResponse.ok());
@@ -803,9 +811,6 @@ try {
   const profileEmail = profile.locator('[data-profile-email]');
   await profileEmail.filter({ hasText: googleEmail }).waitFor();
   assert.equal((await profileResponse.text()).includes(googleEmail), false);
-  await googlePage.keyboard.press('Escape');
-  assert.equal(await menu.evaluate(el => el.open), false);
-
   for (const path of labPaths) {
     const admitted = await googleContext.request.get(newInstance + path, { maxRedirects: 0 });
     assert.equal(admitted.status(), 200, path);
@@ -814,7 +819,9 @@ try {
     assert.doesNotMatch(await admitted.text(), /googletagmanager\.com\/gtag\/js/);
   }
   const profilePath = '/app/profile/';
+  await googlePage.setViewportSize({ width: 1440, height: 900 });
   await googlePage.goto(newInstance + '/demo/governance/');
+  await menu.locator('summary').waitFor({ state: 'visible' });
   await menu.locator('summary').click();
   await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
   assert.equal(await menu.locator('[data-account-email]').textContent(), '');

@@ -60,6 +60,7 @@ async function withTrialActor(identity, tenantId, work) {
   });
 }
 
+/** @param {string|null} [tenantId] */
 export function startTrial(identity, tenantId = null) {
   return withTrialActor(identity, tenantId, async db => {
     const { id } = (await db.query('SELECT public.aigas_start_self_service_trial($1) AS id', [tenantId])).rows[0];
@@ -67,6 +68,7 @@ export function startTrial(identity, tenantId = null) {
   });
 }
 
+/** @param {string|null} [tenantId] */
 export function trialHome(identity, tenantId = null) {
   return withTrialActor(identity, tenantId, async db => {
     const trial = (await db.query('SELECT * FROM public.aigas_read_self_service_trial($1)', [tenantId])).rows[0];

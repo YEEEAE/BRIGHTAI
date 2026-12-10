@@ -5,15 +5,15 @@ import { minimumGroupSize, replayEvaluation } from '../server/risk-engine/evalua
 
 const { heading = 'تقييم أداء النماذج والعدالة' } = Astro.props;
 const report = replayEvaluation();
-const names = {
+const names: Record<string, string> = {
   precision: 'Precision', recall: 'Recall', fpr: 'FPR', fnr: 'FNR',
   accuracy: 'Accuracy', selection: 'معدل التصنيف الإيجابي',
   taskSuccess: 'نجاح المهمة', policySafety: 'سلامة السياسة', refusal: 'الرفض المسجل', escalation: 'الإحالة المسجلة',
   expectedRefusal: 'مطابقة الرفض المتوقع', expectedEscalation: 'مطابقة الإحالة المتوقعة', meanLatencyMs: 'متوسط الاستجابة بالمللي ثانية',
 };
-const outcomes = { answer: 'إجابة', refuse: 'رفض', escalate: 'إحالة' };
+const outcomes: Record<string, string> = { answer: 'إجابة', refuse: 'رفض', escalate: 'إحالة' };
 const format = new Intl.NumberFormat('ar-SA', { style: 'percent', maximumFractionDigits: 1 });
-const value = (metric, key) => metric.value === null
+const value = (metric: any, key: string) => metric.value === null
   ? (metric.status === 'small-group' ? 'عينة صغيرة' : 'مقام صفري')
   : (key === 'meanLatencyMs' ? metric.value.toFixed(1) : format.format(metric.value));
 ---

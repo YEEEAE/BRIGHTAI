@@ -349,8 +349,8 @@ export const contractCatalog = {
   contractVersion: API_CONTRACT_VERSION,
   errorContract: ERROR_CONTRACT,
   families: FAMILY_ORDER.map(id => ({ id, label: FAMILY_LABELS[id] })),
-  operations: [],
-  counts: {},
+  operations: /** @type {any[]} */ ([]),
+  counts: /** @type {Record<string, number>} */ ({}),
 };
 
 for (const family of FAMILY_ORDER) {

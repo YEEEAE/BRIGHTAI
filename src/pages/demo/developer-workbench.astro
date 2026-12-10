@@ -16,8 +16,8 @@ const grouped = families
   .map(family => ({ ...family, operations: operations.filter(operation => operation.family === family.id) }))
   .filter(family => family.operations.length);
 const methods = [...new Set(operations.map(operation => operation.method))];
-const formatBytes = value => value === null ? 'لا ينطبق' : `${value.toLocaleString('en-US')} بايت`;
-const simulationFor = operation => operation.runtime === 'disabled'
+const formatBytes = (value: number | null) => value === null ? 'لا ينطبق' : `${value.toLocaleString('en-US')} بايت`;
+const simulationFor = (operation: any) => operation.runtime === 'disabled'
   ? JSON.stringify({
     code: 'SERVICE_UNAVAILABLE',
     message: 'المسار العام التجريبي معطّل؛ لا يوجد استدعاء مزود.',
@@ -128,7 +128,7 @@ const simulationFor = operation => operation.runtime === 'disabled'
                   <div><dt>النطاق</dt><dd>{operation.scope}</dd></div>
                   <div><dt>التكرار</dt><dd>{operation.idempotency}</dd></div>
                   <div><dt>الحدود</dt><dd>{formatBytes(operation.bodyLimit)} · {operation.rateLimit}</dd></div>
-                  <div><dt>الأخطاء</dt><dd><span class="dw-codes">{operation.errors.map(code => <span dir="ltr">{code}</span>)}</span> عبر {errorContract}</dd></div>
+                  <div><dt>الأخطاء</dt><dd><span class="dw-codes">{operation.errors.map((code: string) => <span dir="ltr">{code}</span>)}</span> عبر {errorContract}</dd></div>
                   <div><dt>الإصدار</dt><dd><bdi dir="ltr">{operation.version}</bdi></dd></div>
                 </dl>
 

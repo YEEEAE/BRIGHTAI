@@ -77,7 +77,7 @@ const sourceFiles = [
                 <td><bdi dir="ltr">{operation.path}</bdi></td>
                 <td>{operation.auth.label}</td>
                 <td><bdi dir="ltr">{operation.success}</bdi></td>
-                <td><span class="ac-codes">{operation.errors.map(code => <span dir="ltr">{code}</span>)}</span></td>
+                <td><span class="ac-codes">{operation.errors.map((code: string) => <span dir="ltr">{code}</span>)}</span></td>
                 <td><a href={`/demo/developer-workbench/#${operation.anchor}`} aria-label={`افتح عقد ${operation.method} ${operation.path}`}>فتح</a></td>
               </tr>
             ))}

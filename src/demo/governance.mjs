@@ -65,7 +65,7 @@ export function createGovernanceSession(startedAt = Date.now()) {
   function fresh() {
     return { schemaVersion: 1, expiresAt,
       assets: [{ id: 1, template: 'support', pack: 'privacy', version: 1 }],
-      events: [], reviews: [] };
+      events: /** @type {any[]} */ ([]), reviews: /** @type {any[]} */ ([]) };
   }
   function active(now) {
     if (now >= expiresAt) state = null;

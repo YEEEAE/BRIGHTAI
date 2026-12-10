@@ -33,7 +33,16 @@ const healthErrorType = root.querySelector<HTMLElement>('[data-health-error-type
 const dashboardError = root.querySelector<HTMLElement>('[data-dashboard-error]')!;
 const dashboardErrorType = root.querySelector<HTMLElement>('[data-dashboard-error-type]')!;
 const authConfigured = root.dataset.authConfigured === 'true';
-let auth: ReturnType<typeof makeAuth>;
+type KernelOrganizationClient = {
+  list: (options?: any) => Promise<any>;
+  listInvitations: (options: any) => Promise<any>;
+  acceptInvitation: (options: any) => Promise<any>;
+  cancelInvitation: (options: any) => Promise<any>;
+  create: (options: any) => Promise<any>;
+  inviteMember: (options: any) => Promise<any>;
+};
+const organizations = (client: unknown) => (client as { organization: KernelOrganizationClient }).organization;
+let auth: ReturnType<typeof createAuthClient>;
 let busy = false;
 let currentTenant: any = null;
 let invitationConfig: any = null;
@@ -324,7 +333,7 @@ async function renderMembers(data: any) {
       cancel.addEventListener('click', () => void adminRun(async () => {
         if (!window.confirm(`إلغاء دعوة ${row.email ?? 'هذا البريد'}؟ لن تُمنح عضوية من هذه الدعوة.`)) return;
         // Provider cancellation happens first; the server then confirms and audits it.
-        const native = await auth.organization.cancelInvitation({ invitationId: row.id });
+        const native = await organizations(auth).cancelInvitation({ invitationId: row.id });
         if (native.error) throw new Error('تعذر إلغاء الدعوة لدى Neon Auth؛ قد تكون مقبولة أو منتهية. حدّث القائمة.');
         await endpoint('members','POST',{operation:'cancel',invitationId:row.id},currentTenant?.tenant_id);
         await load(currentTenant?.tenant_id); adminStatus.textContent = 'أُلغيت الدعوة لدى Auth وسُجل الإلغاء في Kernel.';
@@ -657,7 +666,7 @@ async function health() {
     ];
     healthList.replaceChildren(summary, ...rows.map(([key, value]) => {
       const item = document.createElement('li');
-      const label = document.createElement('span'); label.textContent = healthNames[key] ?? key;
+      const label = document.createElement('span'); label.textContent = healthNames[String(key)] ?? String(key);
       const state = healthStates[String(value)] ?? { text: 'حالة غير معروفة', tone: 'muted' };
       const badge = document.createElement('b'); badge.className = `health-state ${state.tone}`; badge.textContent = state.text;
       item.append(label, badge); return item;
@@ -721,7 +730,7 @@ async function adminRun(work: () => Promise<void>) {
 async function loadNativeOrganizations() {
   const tenant = currentTenant?.tenant_id;
   try {
-    const result = await auth.organization.list();
+    const result = await organizations(auth).list();
     if (tenant !== currentTenant?.tenant_id) return;
     if (result.error) throw new Error('تعذر تحميل مؤسسات Auth؛ تحقق من إتاحة Organization لدى المزود.');
     nativeOrganizations.replaceChildren(...(result.data ?? []).map((org: any) => new Option(org.name, org.id)));
@@ -731,7 +740,7 @@ async function loadProviderPending(registered: any[]) {
   const workspace = currentTenant?.tenant_id;
   try {
     const session = await getWorkspaceSession(auth);
-    const result = await auth.organization.listInvitations({query:{organizationId:invitationConfig.organizationId}});
+    const result = await organizations(auth).listInvitations({query:{organizationId:invitationConfig.organizationId}});
     if (workspace !== currentTenant?.tenant_id || result.error) return;
     for (const row of result.data ?? []) {
       if (row.status !== 'pending' || row.inviterId !== session.data?.user?.id || registered.some(item => item.id === row.id)) continue;
@@ -764,7 +773,7 @@ async function loadIncoming() {
         accept.type = 'button'; accept.textContent = invite.status === 'accepted' ? 'إكمال اعتماد العضوية' : 'قبول الانضمام بدور عضو';
         accept.addEventListener('click', () => void adminRun(async () => {
           if (invite.status !== 'accepted') {
-            const result = await auth.organization.acceptInvitation({invitationId:invite.id});
+            const result = await organizations(auth).acceptInvitation({invitationId:invite.id});
             if (result.error) throw new Error('تعذر قبول الدعوة لدى Neon Auth. قد تكون منتهية أو ملغاة؛ حدّث القائمة أو تواصل مع مالك المؤسسة.');
           }
           try {
@@ -798,14 +807,14 @@ root.querySelector('[data-link-existing]')!.addEventListener('click', () => void
 }));
 root.querySelector('[data-create-auth]')!.addEventListener('click', () => void adminRun(async () => {
   if (!currentTenant || !invitationConfig?.canLink) return;
-  const result = await auth.organization.create({name:currentTenant.name,slug:`aigas-${currentTenant.tenant_id}`});
+  const result = await organizations(auth).create({name:currentTenant.name,slug:`aigas-${currentTenant.tenant_id}`});
   if (result.error || !result.data?.id) throw new Error('لم يكتمل إنشاء مؤسسة Auth. إذا سبق إنشاؤها، اخترها من القائمة واربطها؛ لا تكرر الإنشاء.');
   try { await linkOrganization(result.data.id); }
   catch { await loadNativeOrganizations(); throw new Error('أُنشئت مؤسسة Auth لكن لم يُؤكد ربطها؛ اخترها من القائمة لإكمال الربط دون إنشاء أخرى.'); }
 }));
 invitationForm.addEventListener('submit', event => { event.preventDefault(); const email = String(new FormData(invitationForm).get('email')); void adminRun(async () => {
   if (!invitationConfig?.available || !currentTenant) throw new Error('الدعوات غير متاحة لهذه العضوية.');
-  const result = await auth.organization.inviteMember({email,role:'member',organizationId:invitationConfig.organizationId});
+  const result = await organizations(auth).inviteMember({email,role:'member',organizationId:invitationConfig.organizationId});
   if (result.error || !result.data?.id) throw new Error('تعذر إنشاء الدعوة لدى Auth. تحقق من إعداد Organization وصلاحيات حسابك؛ لم تُمنح عضوية Kernel.');
   pendingInvitationId = result.data.id;
   await endpoint('members','POST',{operation:'register',invitationId:pendingInvitationId},currentTenant.tenant_id);

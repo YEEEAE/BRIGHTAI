@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
-import { authenticate, authConfig, verifyIdentity, revokeSubjectTokens, authAudience } from '../src/server/kernel/auth.mjs';
+import { authenticate, authConfig, verifyIdentity, beginSubjectRevocation, assertNotRevoked, authAudience } from '../src/server/kernel/auth.mjs';
 import { grantKindClass, productGrantState, resolveProductAccess } from '../src/server/kernel/access.mjs';
 import { POLICY_SCOPE_ORDER, resolveKernelPolicy } from '../src/server/kernel/policies.mjs';
 
@@ -70,7 +70,7 @@ test('AU01/AU02 auth setup: same-origin HTTPS JWKS only, no false readiness, bou
   }
 });
 
-test('AU02 sign-out revokes already issued bearer tokens until their 15-minute expiry', async () => {
+test('AU02 a revoked-session store outage fails closed instead of accepting a bearer token', async () => {
   const { privateKey, publicKey } = await generateKeyPair('EdDSA');
   const userId = randomUUID();
   const token = await new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'revoke-key' })
@@ -81,9 +81,11 @@ test('AU02 sign-out revokes already issued bearer tokens until their 15-minute e
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => Response.json({ keys: [{ ...await exportJWK(publicKey), kid: 'revoke-key', alg: 'EdDSA' }] });
   try {
-    assert.equal((await authenticate(request())).userId, userId);
-    assert.equal(revokeSubjectTokens(userId), true);
-    await assert.rejects(authenticate(request()), { code: 'UNAUTHORIZED' });
+    // The durable cutoff store is unreachable in this unit environment. Auth
+    // must refuse the request rather than skip the revocation check.
+    await assert.rejects(authenticate(request()), { status: 503, code: 'AUTH_UNAVAILABLE' });
+    assert.equal(await beginSubjectRevocation('not-a-uuid'), null);
+    await assert.rejects(assertNotRevoked({ userId, issuedAt: Math.floor(Date.now() / 1000) }), { status: 503, code: 'AUTH_UNAVAILABLE' });
   } finally {
     globalThis.fetch = originalFetch;
     delete process.env.NEON_AUTH_BASE_URL;

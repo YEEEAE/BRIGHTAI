@@ -29,7 +29,12 @@ export function createWorkspaceAuth(): WorkspaceAuth {
         redirect: 'error',
         onRequest(request) {
           // Astro requires a trailing slash; a redirect on POST can discard its body.
-          if (!request.url.pathname.endsWith('/')) request.url.pathname += '/';
+          const target = request as { url: string | URL };
+          const current = target.url instanceof URL ? target.url : new URL(target.url, location.origin);
+          if (!current.pathname.endsWith('/')) {
+            current.pathname += '/';
+            target.url = current;
+          }
         },
       },
     }),
@@ -52,7 +57,10 @@ export function createWorkspaceAuth(): WorkspaceAuth {
         // Better Auth exposes token(); an unknown getJWTToken property is turned
         // into /get-jwt-token by its proxy and returns 404 even after sign-in.
         try {
-          const result = await target.token({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
+          const tokenClient = target as unknown as {
+            token: (options?: { fetchOptions?: { headers?: Record<string, string> } }) => Promise<{ error?: unknown; data?: { token?: unknown } | null }>;
+          };
+          const result = await tokenClient.token({ fetchOptions: { headers: { 'X-Force-Fetch': 'true' } } });
           return !result.error && typeof result.data?.token === 'string' ? result.data.token : null;
         } catch { return null; }
       };

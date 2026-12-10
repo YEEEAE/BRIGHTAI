@@ -6,6 +6,15 @@ if (card) mount(card);
 
 function mount(card: HTMLElement) {
   const auth = createWorkspaceAuth();
+  const otpAuth = auth as typeof auth & {
+    emailOtp: {
+      sendVerificationOtp: (input: { email: string; type: string }) => Promise<{ error?: unknown }>;
+      verifyEmail: (input: { email: string; otp: string }) => Promise<{ error?: unknown; data?: unknown }>;
+    };
+    signIn: typeof auth.signIn & {
+      emailOtp: (input: { email: string; otp: string }) => Promise<{ error?: unknown; data?: unknown }>;
+    };
+  };
   const form = card.querySelector<HTMLFormElement>('[data-auth-form]')!;
   const formView = card.querySelector<HTMLElement>('[data-auth-form-view]')!;
   const sessionView = card.querySelector<HTMLElement>('[data-auth-session]')!;
@@ -212,7 +221,7 @@ function mount(card: HTMLElement) {
     if (!otpEmail.validity.valid) { setStatus('أدخل بريدًا إلكترونيًا صالحًا.'); otpEmail.focus(); return; }
     void run('جارٍ طلب الرمز…', async () => {
       const type = activeSession || purpose.value !== 'sign-in' ? 'email-verification' : 'sign-in';
-      const { error } = await auth.emailOtp.sendVerificationOtp({ email: otpEmail.value.trim(), type });
+      const { error } = await otpAuth.emailOtp.sendVerificationOtp({ email: otpEmail.value.trim(), type });
       if (error) throw error;
       setStatus('إذا أمكن إرسال رمز لهذا البريد، بيصلك خلال دقائق. راجع صندوق الوارد.');
     });
@@ -225,7 +234,7 @@ function mount(card: HTMLElement) {
       const details = { email: otpEmail.value.trim(), otp: otp.value };
       const signingIn = !activeSession && purpose.value === 'sign-in';
       try {
-        const result = signingIn ? await auth.signIn.emailOtp(details) : await auth.emailOtp.verifyEmail(details);
+        const result = signingIn ? await otpAuth.signIn.emailOtp(details) : await otpAuth.emailOtp.verifyEmail(details);
         requireAuthAvailable(result.error);
         if (result.error) { setStatus(invalidOtp); return; }
         if (needsMfa(result.data)) { setStatus(mfa); return; }

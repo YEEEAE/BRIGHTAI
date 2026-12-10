@@ -28,13 +28,13 @@ document.querySelectorAll<HTMLElement>('[data-risk-demo]').forEach(root=>{
  function render(){
   result=riskDemo({asset:field('asset').value,context:field('context').value,likelihood:Number(field('likelihood').value),impact:Number(field('impact').value),treatment:field('treatment').value,control:field('control').value});
   set('[data-risk-name]',result.risk); set('[data-owner]',result.owner);
-  for(const name of ['initial','residual'] as const){const r=result[name];set(`[data-${name}]`,`${r.score} / 9 · ${r.level} (${r.likelihood} × ${r.impact})`);set(`[data-${name}-reason]`,result[name+'Reason']);}
+  for(const name of ['initial','residual'] as const){const r=result[name];set(`[data-${name}]`,`${r.score} / 9 · ${r.level} (${r.likelihood} × ${r.impact})`);set(`[data-${name}-reason]`,result[name === 'initial' ? 'initialReason' : 'residualReason']);}
   set('[data-delta]',`الفرق: ${result.initial.score-result.residual.score} درجات في هذا المثال فقط`);
   root.querySelectorAll<HTMLButtonElement>('[data-matrix]').forEach(b=>{const key=b.dataset.matrix;const a=key===`${result.initial.likelihood}-${result.initial.impact}`,r=key===`${result.residual.likelihood}-${result.residual.impact}`;b.setAttribute('aria-pressed',String(a));b.dataset.residualCell=String(r);b.querySelector('[data-marker]')!.textContent=a&&r?'أولي · متبقٍ':a?'أولي':r?'متبقٍ':key!.replace('-',' × ');});
   set('[data-decision-status]',decision==='accepted'?`مقبول تجريبيًا · Accepted · ${result.residual.score}/9 — قبول خيالي دون صلاحية تشغيل`:decision==='review'?'قيد مراجعة خيالية · لم يُقبل':'غير مقبول · يلزم قرار جديد بعد أي تغيير');
   root.querySelector<HTMLButtonElement>('[data-decision="accepted"]')!.disabled=field('treatment').value!=='reduce';
  }
- root.querySelectorAll<HTMLSelectElement>('[data-field]').forEach(el=>el.addEventListener('change',()=>{startLab(root,'risk-engine');if(el===field('asset')){const a=riskAssets[el.value];field('likelihood').value=String(a.likelihood);field('impact').value=String(a.impact);field('control').value='none';field('treatment').value='reduce';}decision='unaccepted';set('[data-export-status]','');render();}));
+ root.querySelectorAll<HTMLSelectElement>('[data-field]').forEach(el=>el.addEventListener('change',()=>{startLab(root,'risk-engine');if(el===field('asset')){const a=(riskAssets as Record<string, { likelihood: number; impact: number }>)[el.value]!;field('likelihood').value=String(a.likelihood);field('impact').value=String(a.impact);field('control').value='none';field('treatment').value='reduce';}decision='unaccepted';set('[data-export-status]','');render();}));
  root.querySelectorAll<HTMLButtonElement>('button').forEach(b=>b.disabled=false);
  root.querySelectorAll<HTMLButtonElement>('[data-matrix]').forEach(b=>b.addEventListener('click',()=>{startLab(root,'risk-engine');const [l,i]=b.dataset.matrix!.split('-');field('likelihood').value=l;field('impact').value=i;decision='unaccepted';render();}));
  root.querySelectorAll<HTMLButtonElement>('[data-decision]').forEach(b=>b.addEventListener('click',()=>{startLab(root,'risk-engine');decision=b.dataset.decision!;render();completeLab(root,'risk-engine');}));

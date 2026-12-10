@@ -4,7 +4,7 @@ import { relatedSlugs, journeyFor } from '../data/knowledge-journeys';
 import '../styles/knowledge-reader.css';
 interface Props { content: string; toc: {id:string;title:string}[]; minutes: number; path: string }
 const {content, toc, minutes, path} = Astro.props;
-const related = relatedSlugs(path).map(slug => articles.find(a => a.href === `/knowledge/${slug}/`)).filter(Boolean);
+const related = relatedSlugs(path).map(slug => articles.find(a => a.href === `/knowledge/${slug}/`)).filter((item): item is (typeof articles)[number] => Boolean(item));
 const journey = journeyFor(path, articles.find(a => a.href === path)!.title);
 ---
 <div class="kr" data-knowledge-reader>

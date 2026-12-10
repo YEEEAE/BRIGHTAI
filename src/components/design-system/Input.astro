@@ -13,6 +13,6 @@ const { id, label, hint, error, required, class: className,
   'aria-describedby': description, 'aria-invalid': invalid, ...attrs } = Astro.props;
 const describedBy = [description, hint && id + '-hint', error && id + '-error'].filter(Boolean).join(' ') || undefined;
 ---
-<FieldLabel {id} {label} {required} />
+<FieldLabel {id} {label} required={required ?? undefined} />
 <input {...attrs} id={id} required={required} class:list={['ds-control', className]} aria-describedby={describedBy} aria-invalid={error ? true : invalid} />
 <FieldMessages {id} {hint} {error} />

@@ -238,7 +238,7 @@ test('shared ledger outage stops new workers and withholds an unsettled reply', 
 
 test('ten synthetic complaints exercise the Chat egress policy at the isolated fetch boundary', async t => {
   const { protectContext } = await import('../src/server/secure-chat/integration.mjs');
-  const cases = JSON.parse(readFileSync(new URL('../Audit/outhers/groq-complaints-2026-11-18/cases.json', import.meta.url)));
+  const cases = JSON.parse(readFileSync(new URL('./fixtures/groq-complaints-2026-11-18/cases.json', import.meta.url)));
   const wireModel = { ...model, maxRequestTokens: 2048, maxOutputTokens: 256 };
   const rules = [{ id:'allow-test-marker', name:'Test only', match_type:'CONTAINS', pattern:'SYNTHETIC', action:'ALLOW', priority:10, enabled:true, version:1 }];
   let dispatched = 0;

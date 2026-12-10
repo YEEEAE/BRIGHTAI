@@ -55,6 +55,7 @@ export const RISK_METHOD = Object.freeze({
 
 const RISK_LABELS = Object.freeze({ LOW: 'منخفض', MEDIUM: 'متوسط', HIGH: 'مرتفع' });
 
+/** @param {{ likelihood?: number, impact?: number, methodology?: any }} [input] */
 export function evaluateRisk({ likelihood, impact, methodology = RISK_METHOD } = {}) {
   if (![1, 2, 3].includes(likelihood) || ![1, 2, 3].includes(impact)) {
     throw new EngineError('INVALID_MATRIX', 'الاحتمال والأثر عددان صحيحان من 1 إلى 3.');

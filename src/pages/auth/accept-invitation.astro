@@ -126,7 +126,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
         if (invitation.status !== 'accepted') {
           // A lost response or another tab may have accepted at Neon already.
           // The application endpoint independently checks current provider state.
-          await auth.organization.acceptInvitation({ invitationId: invitation.id }).catch(() => null);
+          await (auth as unknown as { organization: { acceptInvitation: (options: { invitationId: string }) => Promise<unknown> } }).organization.acceptInvitation({ invitationId: invitation.id }).catch(() => null);
         }
         if (version !== sessionVersion) return;
         const result = await post('/app/api/kernel/members/', { operation: 'accept', invitationId: invitation.id });

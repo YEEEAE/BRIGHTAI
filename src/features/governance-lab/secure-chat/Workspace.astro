@@ -1,5 +1,7 @@
 ---
 import './styles.css';
+import { chatScenarioCatalog } from '../../../server/governance/synthetic-scenarios.mjs';
+const chatCatalog = chatScenarioCatalog();
 const prompts = [
   ['حلّل مخاطر حالة استخدام', 'حلّل مخاطر استخدام نموذج ذكاء اصطناعي محلي لمراجعة عقود الموردين.'],
   ['راجع سياسة للذكاء الاصطناعي', 'اقترح ضوابط سياسة استخدام الذكاء الاصطناعي التوليدي لمنع تسرب البيانات.'],
@@ -117,9 +119,19 @@ const prompts = [
           </div>
 
           <!-- Multiline Chat Composer -->
-          <form class="composer-wrap" id="chatComposer" method="post" autocomplete="off">
+          <form class="composer-wrap" id="chatComposer" method="post" autocomplete="off" data-chat-scenario-catalog={JSON.stringify(chatCatalog)}>
             <label class="chat-assessment">تقييم المخاطر
               <select class="btn-xs" id="chatAssessment" required></select>
+            </label>
+            <label class="chat-assessment">موضوع السيناريو
+              <select class="btn-xs" id="chatTopic" aria-label="موضوع السيناريو الاصطناعي">
+                {chatCatalog.topics.map(topic => <option value={topic.id}>{topic.label}</option>)}
+              </select>
+            </label>
+            <label class="chat-assessment">مستوى التفصيل
+              <select class="btn-xs" id="chatDetail" aria-label="مستوى تفصيل السيناريو الاصطناعي">
+                {chatCatalog.details.map(detail => <option value={detail.id}>{detail.label}</option>)}
+              </select>
             </label>
             <div class="composer-box" id="composerBox">
               <textarea
@@ -158,6 +170,7 @@ const prompts = [
               </div>
             </div>
           </form>
+          <div class="chat-followups" id="chatFollowUps" role="group" aria-label="خيارات متابعة مصرح بها" hidden></div>
         </div>
 
         <!-- 3. On-Demand Governance & Evidence Drawer (Ledger) -->
