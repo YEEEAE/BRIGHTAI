@@ -1,0 +1,10 @@
+{
+  "generator": "scripts/organic-growth-report.mjs",
+  "inputs": [
+    "dist/client/**/index.html",
+    "dist/client/sitemap-*.xml",
+    "redirects.json",
+    "src/server/seo/page-registry.mjs"
+  ],
+  "externalToolsUsed": []
+}

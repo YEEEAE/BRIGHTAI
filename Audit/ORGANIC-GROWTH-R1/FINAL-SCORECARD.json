@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-10T20:41:49.598Z",
+  "scope": "Local source tree + local production build. No production, Search Console or GA4 ingestion evidence in this run.",
+  "weights": {
+    "technicalSeo": 15,
+    "crawlability": 15,
+    "keywordResearch": 15,
+    "semanticContent": 15,
+    "ga4": 15,
+    "internalLinking": 5,
+    "structuredData": 5,
+    "geo": 5,
+    "performance": 5,
+    "conversionTracking": 5
+  },
+  "scores": {
+    "technicalSeo": {
+      "weight": 15,
+      "points": 15,
+      "note": "unique titles 68/68, unique descriptions 68/68, canonical self + robots verified on 72 artifacts"
+    },
+    "crawlability": {
+      "weight": 15,
+      "points": 15,
+      "note": "sitemap equals registry exactly: true; 20 exclusions recorded with enforcing control"
+    },
+    "keywordResearch": {
+      "weight": 15,
+      "points": 12,
+      "note": "all pages mapped to one primary + >=3 secondary keywords with intent; search volume/KD/CPC UNVERIFIED (no keyword tool access)"
+    },
+    "semanticContent": {
+      "weight": 15,
+      "points": 15,
+      "note": "68/68 pages render their primary keyword; 0 short descriptions, 0 short titles"
+    },
+    "ga4": {
+      "weight": 15,
+      "points": 15,
+      "note": "68/68 public pages carry exactly one tag; private surfaces intentionally untagged; ingestion UNVERIFIED; consent gate is an owner decision"
+    },
+    "internalLinking": {
+      "weight": 5,
+      "points": 5,
+      "note": "0 orphan pages of 68"
+    },
+    "structuredData": {
+      "weight": 5,
+      "points": 5,
+      "note": "68/68 graphs with canonical @id, 68/68 breadcrumb-or-home"
+    },
+    "geo": {
+      "weight": 5,
+      "points": 5,
+      "note": "llms.txt lists 68/68 public pages; no AI-engine citation measurement performed"
+    },
+    "performance": {
+      "weight": 5,
+      "points": 3,
+      "note": "static HTML delivered server-side with preloaded fonts and externalised bundles; Core Web Vitals NOT MEASURED (no field data, no Lighthouse run)"
+    },
+    "conversionTracking": {
+      "weight": 5,
+      "points": 2.5,
+      "note": "events defined and gated in code; no GA4 ingestion or funnel verification performed"
+    }
+  },
+  "total": 92.5,
+  "gates": {
+    "localImplemented": "PASS",
+    "productionVerified": "NOT VERIFIED",
+    "googleIndexed": "NOT VERIFIED — requires Search Console",
+    "ga4IngestionVerified": "NOT VERIFIED — requires GA4 debug/realtime evidence",
+    "acceptanceThreshold": 95,
+    "acceptanceMet": false
+  }
+}

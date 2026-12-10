@@ -1,0 +1,546 @@
+[
+  {
+    "path": "/about/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/about/"
+  },
+  {
+    "path": "/authors/brightai-team/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/authors/brightai-team/"
+  },
+  {
+    "path": "/authors/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/authors/"
+  },
+  {
+    "path": "/authors/yazeed-alshareef/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/authors/yazeed-alshareef/"
+  },
+  {
+    "path": "/compliance/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/compliance/"
+  },
+  {
+    "path": "/contact/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/contact/"
+  },
+  {
+    "path": "/data-handling/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/data-handling/"
+  },
+  {
+    "path": "/docs/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/docs/"
+  },
+  {
+    "path": "/docs/topics/ai-data-security/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/docs/topics/ai-data-security/"
+  },
+  {
+    "path": "/docs/topics/ai-governance/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/docs/topics/ai-governance/"
+  },
+  {
+    "path": "/docs/topics/ai-risk/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/docs/topics/ai-risk/"
+  },
+  {
+    "path": "/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/"
+  },
+  {
+    "path": "/kernel/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/kernel/"
+  },
+  {
+    "path": "/knowledge/ai-audit-trail/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-audit-trail/"
+  },
+  {
+    "path": "/knowledge/ai-bias-fairness/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-bias-fairness/"
+  },
+  {
+    "path": "/knowledge/ai-contract-clauses/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-contract-clauses/"
+  },
+  {
+    "path": "/knowledge/ai-cybersecurity-nca/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/"
+  },
+  {
+    "path": "/knowledge/ai-data-residency-saudi/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-data-residency-saudi/"
+  },
+  {
+    "path": "/knowledge/ai-employee-training/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-employee-training/"
+  },
+  {
+    "path": "/knowledge/ai-governance-committee-raci/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-governance-committee-raci/"
+  },
+  {
+    "path": "/knowledge/ai-governance-financial-sector/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-governance-financial-sector/"
+  },
+  {
+    "path": "/knowledge/ai-governance-healthcare/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-governance-healthcare/"
+  },
+  {
+    "path": "/knowledge/ai-governance-saudi/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-governance-saudi/"
+  },
+  {
+    "path": "/knowledge/ai-hallucinations-controls/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-hallucinations-controls/"
+  },
+  {
+    "path": "/knowledge/ai-impact-assessment/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-impact-assessment/"
+  },
+  {
+    "path": "/knowledge/ai-inventory-register/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-inventory-register/"
+  },
+  {
+    "path": "/knowledge/ai-risk-assessment/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-risk-assessment/"
+  },
+  {
+    "path": "/knowledge/ai-use-policy-employees/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-use-policy-employees/"
+  },
+  {
+    "path": "/knowledge/ai-vendor-assessment/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/ai-vendor-assessment/"
+  },
+  {
+    "path": "/knowledge/choose-ai-governance-platform/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/choose-ai-governance-platform/"
+  },
+  {
+    "path": "/knowledge/data-breach-72-hours-ai/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/"
+  },
+  {
+    "path": "/knowledge/data-classification-for-ai/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/data-classification-for-ai/"
+  },
+  {
+    "path": "/knowledge/data-governance-vs-ai-governance/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/"
+  },
+  {
+    "path": "/knowledge/deepfake-policy-organizations/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/deepfake-policy-organizations/"
+  },
+  {
+    "path": "/knowledge/iso-42001-saudi/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/iso-42001-saudi/"
+  },
+  {
+    "path": "/knowledge/pdpl-and-ai/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/pdpl-and-ai/"
+  },
+  {
+    "path": "/knowledge/prompt-injection/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/prompt-injection/"
+  },
+  {
+    "path": "/knowledge/protect-company-data-chatgpt/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+  },
+  {
+    "path": "/knowledge/saudi-ai-ethics-principles/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/"
+  },
+  {
+    "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/"
+  },
+  {
+    "path": "/knowledge/saudi-ai-regulators-map/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/"
+  },
+  {
+    "path": "/knowledge/sdaia-ai-adoption-framework/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+  },
+  {
+    "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/"
+  },
+  {
+    "path": "/knowledge/sdaia-generative-ai-guidelines/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/"
+  },
+  {
+    "path": "/knowledge/shadow-ai-detection/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/knowledge/shadow-ai-detection/"
+  },
+  {
+    "path": "/pillars/privacy/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/pillars/privacy/"
+  },
+  {
+    "path": "/pillars/safety/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/pillars/safety/"
+  },
+  {
+    "path": "/pillars/transparency/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/pillars/transparency/"
+  },
+  {
+    "path": "/pricing/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/pricing/"
+  },
+  {
+    "path": "/privacy/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/privacy/"
+  },
+  {
+    "path": "/products/firewall/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/firewall/"
+  },
+  {
+    "path": "/products/human-gate/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/human-gate/"
+  },
+  {
+    "path": "/products/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/"
+  },
+  {
+    "path": "/products/ledger/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/ledger/"
+  },
+  {
+    "path": "/products/risk-engine/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/risk-engine/"
+  },
+  {
+    "path": "/products/secure-chat/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/products/secure-chat/"
+  },
+  {
+    "path": "/resources/ai-risk-register/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/resources/ai-risk-register/"
+  },
+  {
+    "path": "/resources/ai-use-policy/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/resources/ai-use-policy/"
+  },
+  {
+    "path": "/resources/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/resources/"
+  },
+  {
+    "path": "/resources/responsibility-evidence-matrix/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/resources/responsibility-evidence-matrix/"
+  },
+  {
+    "path": "/services/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/services/"
+  },
+  {
+    "path": "/solutions/enterprise/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/solutions/enterprise/"
+  },
+  {
+    "path": "/solutions/finance/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/solutions/finance/"
+  },
+  {
+    "path": "/solutions/government/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/solutions/government/"
+  },
+  {
+    "path": "/solutions/healthcare/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/solutions/healthcare/"
+  },
+  {
+    "path": "/solutions/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/solutions/"
+  },
+  {
+    "path": "/terms/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/terms/"
+  },
+  {
+    "path": "/trust/",
+    "gtag": [
+      "G-9LMB4PGTWJ"
+    ],
+    "robots": "index, follow",
+    "canonical": "https://brightai.live/trust/"
+  }
+]

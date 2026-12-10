@@ -1,0 +1,2 @@
+page_a,page_b,shared_keywords,overlap_ratio,intent_a,intent_b,verdict,resolution
+/knowledge/ai-governance-healthcare/,/solutions/healthcare/,حوكمة الذكاء الاصطناعي في الرعاية الصحية; المراجعة المهنية,0.5,informational,commercial,RESOLVED — intent split,"Intent split recorded in page-registry.mjs: product/sector owns commercial query, guide owns informational query"

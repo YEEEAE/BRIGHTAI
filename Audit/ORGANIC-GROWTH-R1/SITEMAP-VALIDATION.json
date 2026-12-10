@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-10T20:41:49.581Z",
+  "source": "dist/client/sitemap-index.xml + sitemap-*.xml",
+  "site": "https://brightai.live",
+  "indexFiles": [
+    "/sitemap-0.xml"
+  ],
+  "urlCount": 68,
+  "uniqueUrls": 68,
+  "registryCount": 68,
+  "matchesRegistryExactly": true,
+  "lastmodPresent": false,
+  "lastmodPolicy": "omitted — no verified per-page content change date is available",
+  "problems": [],
+  "status": "PASS (local build)"
+}

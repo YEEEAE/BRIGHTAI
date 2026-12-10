@@ -1,6 +1,17 @@
-// Shared sitemap/build policy. HTML robots remains an additional mandatory gate.
-export const publicSite = 'https://brightai.live';
-export function isPublicIndexPath(pathname) {
-  if (/^\/(?:docs\/design-system|docs\/api-contract|404\.html)\/?$/i.test(pathname)) return false;
-  return pathname.startsWith('/') && !/^\/products\/[^/]+\/complaint\/?$/i.test(pathname) && !/^\/(?:app|auth|api|private|demo|healthz|readyz|request-access|status|404|README)(?:\/|$)/i.test(pathname);
-}
+// Shared sitemap/build policy.
+//
+// The policy now lives in `page-registry.mjs` as an explicit, auditable list:
+// a route is indexable only when the registry registers it as index + sitemap.
+// Unregistered paths fail closed, so a new page cannot become discoverable by
+// accident. HTML robots (meta + X-Robots-Tag) remains an additional mandatory
+// gate; this module never replaces the server-side auth or portal gate.
+export {
+  publicSite,
+  clusters,
+  publicPages,
+  gatedSurfaces,
+  isPublicIndexPath,
+  normalizePathname,
+  pageFor,
+  sitemapPaths,
+} from './page-registry.mjs';

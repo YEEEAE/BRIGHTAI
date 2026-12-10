@@ -1,0 +1,245 @@
+// Central public-page registry.
+//
+// This file is the single source of SEO decisions for the public site:
+// which routes may be indexed and listed in the sitemap, which search intent
+// they own, and which primary/secondary keywords belong to them.
+//
+// Rules enforced by tests/seo-page-registry.test.mjs:
+//   - A route is indexable only when it has an entry here with index && sitemap.
+//   - Every indexable built page must have an entry (a new page cannot ship
+//     discoverable without declaring metadata and intent).
+//   - No two indexable entries may claim the same primary keyword.
+//   - Every entry's primary keyword must actually appear in its rendered
+//     title, description, H1 or opening copy.
+//
+// `isPublicIndexPath()` derives from this registry, so an unregistered path is
+// never indexable and never enters the sitemap. That is deliberate: the policy
+// fails closed instead of guessing.
+//
+// Paths below are canonical routes with a trailing slash (the site contract).
+// `intent` is one search intent per page: informational | commercial |
+// transactional | navigational. `goal` is the single business action the page
+// is expected to produce; `null` means the page is supporting evidence.
+
+export const publicSite = 'https://brightai.live';
+
+/** Cluster ids mirror the topical map: one owner per cluster head. */
+export const clusters = {
+  brand: 'الكيان والهوية',
+  governance: 'حوكمة الذكاء الاصطناعي',
+  security: 'أمن وسلامة الذكاء الاصطناعي',
+  risk: 'إدارة المخاطر',
+  oversight: 'الرقابة البشرية',
+  audit: 'التدقيق والمساءلة',
+  privacy: 'الخصوصية والبيانات',
+  standards: 'المعايير والأنظمة',
+  sector: 'القطاعات',
+  product: 'المنتجات',
+  commercial: 'النية التجارية',
+  editorial: 'الأصول والورش',
+  legal: 'البيانات القانونية',
+};
+
+const p = (path, type, cluster, intent, primary, keywords, goal) =>
+  ({ path, type, cluster, intent, primary, keywords: [...new Set([primary, ...keywords])], goal, index: true, sitemap: true });
+
+export const publicPages = [
+  // --- brand, identity and trust -------------------------------------------
+  p('/', 'home', 'brand', 'navigational', 'حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية',
+    ['حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية', 'حوكمة وأمان الذكاء الاصطناعي', 'BRIGHTAI', 'حوكمة الذكاء الاصطناعي في السعودية'], 'product_exploration'),
+  p('/about/', 'about', 'brand', 'navigational', 'عن BRIGHTAI',
+    ['عن BRIGHTAI', 'حوكمة وأمان الذكاء الاصطناعي', 'مؤسسة'], null),
+  p('/authors/', 'editorial', 'brand', 'navigational', 'الناشر والمساهمون',
+    ['الناشر والمساهمون', 'فريق التحرير', 'المراجعة التخصصية'], null),
+  p('/authors/brightai-team/', 'editorial', 'brand', 'navigational', 'فريق التحرير القديم',
+    ['فريق التحرير القديم', 'فريق التحرير', 'نسبة التأليف', 'حدود الأدلة'], null),
+  p('/authors/yazeed-alshareef/', 'editorial', 'brand', 'navigational', 'ملف المؤلف الشخصي',
+    ['المؤلف', 'التأليف', 'المراجعة'], null),
+  p('/trust/', 'trust', 'brand', 'informational', 'الثقة والشفافية في حوكمة الذكاء الاصطناعي',
+    ['الثقة', 'الشفافية', 'الأدلة المعلنة', 'حدود التحقق'], 'contact'),
+  p('/data-handling/', 'trust', 'privacy', 'informational', 'معالجة بيانات التجربة',
+    ['معالجة بيانات التجربة', 'الاحتفاظ', 'المعالجون الفرعيون'], null),
+
+  // --- governance hub and knowledge ----------------------------------------
+  p('/docs/', 'docs-hub', 'governance', 'informational', 'أدلة حوكمة الذكاء الاصطناعي في السعودية',
+    ['أدلة حوكمة الذكاء الاصطناعي', 'حوكمة الذكاء الاصطناعي', 'دليل عملي'], 'guide_read'),
+  p('/docs/topics/ai-governance/', 'topic', 'governance', 'informational', 'حوكمة الذكاء الاصطناعي والرقابة البشرية',
+    ['حوكمة الذكاء الاصطناعي', 'الرقابة البشرية', 'مسؤوليات المراجعة'], 'guide_read'),
+  p('/docs/topics/ai-risk/', 'topic', 'risk', 'informational', 'مسار تقييم مخاطر الذكاء الاصطناعي',
+    ['مسار تقييم مخاطر الذكاء الاصطناعي', 'تقييم المخاطر', 'مخاطر المورد'], 'guide_read'),
+  p('/docs/topics/ai-data-security/', 'topic', 'security', 'informational', 'أمان الذكاء الاصطناعي وحماية بيانات المنشأة',
+    ['أمان الذكاء الاصطناعي', 'تصنيف البيانات', 'حقن التعليمات'], 'guide_read'),
+  p('/knowledge/ai-governance-saudi/', 'article', 'governance', 'informational', 'حوكمة الذكاء الاصطناعي في السعودية',
+    ['حوكمة الذكاء الاصطناعي في السعودية', 'دليل التنفيذ', 'الجهات والشركات'], 'guide_read'),
+  p('/knowledge/choose-ai-governance-platform/', 'article', 'commercial', 'commercial', 'كيف تختار منصة حوكمة ذكاء اصطناعي',
+    ['منصة حوكمة ذكاء اصطناعي', 'مقارنة منصات حوكمة AI', 'نطاق التكامل', 'إنفاذ السياسات'], 'contact'),
+  p('/knowledge/ai-audit-trail/', 'article', 'audit', 'informational', 'سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل',
+    ['سجل تدقيق الذكاء الاصطناعي', 'تقليل البيانات', 'ضبط الوصول', 'سلامة السجل'], 'guide_read'),
+  p('/knowledge/ai-impact-assessment/', 'article', 'risk', 'informational', 'تقييم أثر الذكاء الاصطناعي',
+    ['تقييم أثر الذكاء الاصطناعي', 'الأشخاص والقرارات', 'بدائل الاستخدام'], 'guide_read'),
+  p('/knowledge/ai-risk-assessment/', 'article', 'risk', 'informational', 'تقييم مخاطر الذكاء الاصطناعي',
+    ['تقييم مخاطر الذكاء الاصطناعي', 'ورقة عمل المخاطر', 'الضابط والمالك'], 'guide_read'),
+  p('/knowledge/ai-inventory-register/', 'article', 'governance', 'informational', 'سجل جرد استخدامات الذكاء الاصطناعي',
+    ['سجل جرد استخدامات الذكاء الاصطناعي', 'حصر الاستخدامات', 'المالك والبيانات'], 'template_download'),
+  p('/knowledge/ai-use-policy-employees/', 'article', 'governance', 'informational', 'سياسة استخدام الذكاء الاصطناعي للموظفين',
+    ['سياسة استخدام الذكاء الاصطناعي', 'الموظفون', 'الاستخدام المسموح'], 'template_download'),
+  p('/knowledge/ai-governance-committee-raci/', 'article', 'oversight', 'informational', 'لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI',
+    ['لجنة حوكمة الذكاء الاصطناعي', 'مصفوفة RACI', 'المسؤوليات'], 'template_download'),
+  p('/knowledge/ai-employee-training/', 'article', 'governance', 'informational', 'تدريب الموظفين على الذكاء الاصطناعي',
+    ['تدريب الموظفين على الذكاء الاصطناعي', 'السياسة إلى السلوك', 'التصعيد والإبلاغ'], 'guide_read'),
+  p('/knowledge/ai-hallucinations-controls/', 'article', 'security', 'informational', 'هلوسة الذكاء الاصطناعي',
+    ['هلوسة الذكاء الاصطناعي', 'التحقق من الإجابات', 'المراجعة البشرية'], 'guide_read'),
+  p('/knowledge/ai-bias-fairness/', 'article', 'oversight', 'informational', 'العدالة والتحيز في أنظمة الذكاء الاصطناعي',
+    ['التحيز في الذكاء الاصطناعي', 'الإنصاف', 'أخطاء القرار'], 'guide_read'),
+  p('/knowledge/ai-cybersecurity-nca/', 'article', 'standards', 'informational', 'حوكمة الذكاء الاصطناعي وضوابط NCA ECC',
+    ['ضوابط NCA ECC', 'الأمن السيبراني', 'المواءمة والأدلة'], 'guide_read'),
+  p('/knowledge/ai-contract-clauses/', 'article', 'commercial', 'commercial', 'بنود عقود الذكاء الاصطناعي',
+    ['بنود عقود الذكاء الاصطناعي', 'قائمة مراجعة العقد', 'المعالجون الفرعيون'], 'contact'),
+  p('/knowledge/ai-vendor-assessment/', 'article', 'commercial', 'commercial', 'تقييم موردي الذكاء الاصطناعي',
+    ['تقييم موردي الذكاء الاصطناعي', 'أسئلة المورد', 'المناطق والمعالجون'], 'contact'),
+  p('/knowledge/ai-data-residency-saudi/', 'article', 'privacy', 'informational', 'إقامة بيانات الذكاء الاصطناعي في السعودية',
+    ['إقامة بيانات الذكاء الاصطناعي', 'منطقة المعالجة', 'نقل البيانات'], 'guide_read'),
+  p('/knowledge/data-breach-72-hours-ai/', 'article', 'privacy', 'informational', 'تسرب بيانات عبر AI',
+    ['تسرب البيانات', 'مهلة 72 ساعة', 'الإشعار النظامي'], 'guide_read'),
+  p('/knowledge/data-classification-for-ai/', 'article', 'privacy', 'informational', 'تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي',
+    ['تصنيف البيانات', 'البيانات الشخصية', 'القناة والصلاحيات'], 'guide_read'),
+  p('/knowledge/data-governance-vs-ai-governance/', 'article', 'governance', 'informational', 'حوكمة البيانات وحوكمة الذكاء الاصطناعي',
+    ['حوكمة البيانات', 'حوكمة الذكاء الاصطناعي', 'الفرق والتكامل'], 'guide_read'),
+  p('/knowledge/deepfake-policy-organizations/', 'article', 'security', 'informational', 'سياسة التزييف العميق للمنشآت',
+    ['التزييف العميق', 'الصوت والصورة المولدة', 'التحقق من الطلبات'], 'guide_read'),
+  p('/knowledge/pdpl-and-ai/', 'article', 'standards', 'informational', 'نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي',
+    ['PDPL', 'حماية البيانات الشخصية', 'المتحكم والمعالج'], 'guide_read'),
+  p('/knowledge/iso-42001-saudi/', 'article', 'standards', 'informational', 'ISO/IEC 42001 للمنشآت السعودية',
+    ['ISO 42001', 'نظام إدارة الذكاء الاصطناعي', 'AIMS'], 'guide_read'),
+  p('/knowledge/saudi-ai-ethics-principles/', 'article', 'standards', 'informational', 'مبادئ أخلاقيات الذكاء الاصطناعي في السعودية',
+    ['أخلاقيات الذكاء الاصطناعي', 'سدايا', 'المبادئ السبعة'], 'guide_read'),
+  p('/knowledge/sdaia-ai-ethics-self-assessment/', 'article', 'standards', 'informational', 'التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا',
+    ['التقييم الذاتي لأخلاقيات الذكاء الاصطناعي', 'سدايا', 'معالجة الفجوات'], 'guide_read'),
+  p('/knowledge/sdaia-generative-ai-guidelines/', 'article', 'standards', 'informational', 'مبادئ الذكاء الاصطناعي التوليدي من سدايا',
+    ['الذكاء الاصطناعي التوليدي', 'سدايا', 'نسخة الجهات الحكومية'], 'guide_read'),
+  p('/knowledge/sdaia-ai-adoption-framework/', 'article', 'standards', 'informational', 'إطار تبني الذكاء الاصطناعي من سدايا',
+    ['إطار تبني الذكاء الاصطناعي', 'سدايا', 'مستويات النضج'], 'guide_read'),
+  p('/knowledge/saudi-ai-law-binding-vs-guidance/', 'article', 'standards', 'informational', 'قانون الذكاء الاصطناعي في السعودية',
+    ['قانون الذكاء الاصطناعي', 'الملزم والإرشادي', 'سدايا'], 'guide_read'),
+  p('/knowledge/saudi-ai-regulators-map/', 'article', 'standards', 'informational', 'الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية',
+    ['الجهات التنظيمية', 'المتطلبات المنطبقة', 'سجل الجهات'], 'guide_read'),
+  p('/knowledge/protect-company-data-chatgpt/', 'article', 'privacy', 'informational', 'حماية بيانات المنشأة عند استخدام ChatGPT',
+    ['حماية بيانات المنشأة', 'ChatGPT', 'الإدخال الآمن'], 'guide_read'),
+  p('/knowledge/prompt-injection/', 'article', 'security', 'informational', 'Prompt Injection',
+    ['Prompt Injection', 'حقن التعليمات', 'طبقات الحماية'], 'guide_read'),
+  p('/knowledge/shadow-ai-detection/', 'article', 'security', 'informational', 'اكتشاف Shadow AI',
+    ['Shadow AI', 'الاستخدامات غير المعتمدة', 'حصر الأدوات'], 'guide_read'),
+  p('/knowledge/ai-governance-financial-sector/', 'article', 'sector', 'informational', 'حوكمة الذكاء الاصطناعي في القطاع المالي السعودي',
+    ['حوكمة الذكاء الاصطناعي في القطاع المالي', 'المخاطر والتوصيات', 'مسؤولية القرار'], 'guide_read'),
+  p('/knowledge/ai-governance-healthcare/', 'article', 'sector', 'informational', 'حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية',
+    ['حوكمة الذكاء الاصطناعي في الرعاية الصحية', 'القرار السريري', 'المراجعة المهنية'], 'guide_read'),
+
+  // --- governance pillars --------------------------------------------------
+  p('/pillars/privacy/', 'pillar', 'privacy', 'informational', 'الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي',
+    ['الخصوصية وحماية البيانات', 'الغرض والقناة', 'المستلمون'], 'guide_read'),
+  p('/pillars/safety/', 'pillar', 'security', 'informational', 'السلامة والموثوقية في حوكمة الذكاء الاصطناعي',
+    ['السلامة والموثوقية', 'حدود النظام', 'التحقق والإيقاف'], 'guide_read'),
+  p('/pillars/transparency/', 'pillar', 'audit', 'informational', 'الشفافية والمساءلة في حوكمة الذكاء الاصطناعي',
+    ['الشفافية والمساءلة', 'توثيق القرار', 'الملكية'], 'guide_read'),
+
+  // --- products ------------------------------------------------------------
+  p('/products/', 'product-index', 'product', 'commercial', 'منتجات حوكمة وأمان الذكاء الاصطناعي AIGAS',
+    ['منتجات حوكمة الذكاء الاصطناعي', 'AIGAS', 'منتجات أمان الذكاء الاصطناعي'], 'product_exploration'),
+  p('/products/firewall/', 'product', 'product', 'commercial', 'جدار حماية الذكاء الاصطناعي',
+    ['جدار حماية الذكاء الاصطناعي', 'AI Firewall', 'حماية المدخلات والمخرجات'], 'enterprise_trial'),
+  p('/products/risk-engine/', 'product', 'product', 'commercial', 'إدارة مخاطر الذكاء الاصطناعي',
+    ['إدارة مخاطر الذكاء الاصطناعي', 'Risk Engine', 'مصفوفة المخاطر'], 'enterprise_trial'),
+  p('/products/human-gate/', 'product', 'product', 'commercial', 'الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي',
+    ['الرقابة البشرية', 'Human Gate', 'الموافقات البشرية'], 'enterprise_trial'),
+  p('/products/ledger/', 'product', 'product', 'commercial', 'سجل تدقيق الذكاء الاصطناعي',
+    ['سجل تدقيق الذكاء الاصطناعي Ledger', 'Ledger', 'الأدلة والتتبع'], 'enterprise_trial'),
+  p('/products/secure-chat/', 'product', 'product', 'commercial', 'محادثة ذكاء اصطناعي مؤسسية',
+    ['محادثة ذكاء اصطناعي مؤسسية', 'Secure Chat', 'دردشة مؤسسية آمنة'], 'enterprise_trial'),
+
+  // --- sector solutions ----------------------------------------------------
+  p('/solutions/', 'sector-index', 'sector', 'commercial', 'حلول حوكمة الذكاء الاصطناعي حسب القطاع',
+    ['حلول حوكمة الذكاء الاصطناعي', 'مسارات القطاعات', 'الجهات الحكومية والمالية'], 'contact'),
+  p('/solutions/government/', 'sector', 'sector', 'commercial', 'حلول حوكمة الذكاء الاصطناعي في الجهات الحكومية',
+    ['حوكمة الذكاء الاصطناعي في الجهات الحكومية', 'الخدمة والبيانات', 'الموافقات والتصعيد'], 'contact'),
+  p('/solutions/finance/', 'sector', 'sector', 'commercial', 'حلول حوكمة الذكاء الاصطناعي في القطاع المالي',
+    ['حوكمة الذكاء الاصطناعي في القطاع المالي', 'بيانات العملاء', 'المراجعة البشرية'], 'contact'),
+  p('/solutions/healthcare/', 'sector', 'sector', 'commercial', 'حلول حوكمة الذكاء الاصطناعي في الرعاية الصحية',
+    ['حوكمة الذكاء الاصطناعي في الرعاية الصحية', 'بيانات المرضى', 'المراجعة المهنية'], 'contact'),
+  p('/solutions/enterprise/', 'sector', 'sector', 'commercial', 'حلول حوكمة الذكاء الاصطناعي في المنشآت والشركات',
+    ['حوكمة الذكاء الاصطناعي للشركات', 'سياسة استخدام الموظفين', 'الأدوات المعتمدة'], 'contact'),
+
+  // --- commercial and editorial -------------------------------------------
+  p('/pricing/', 'pricing', 'commercial', 'commercial', 'أسعار حوكمة الذكاء الاصطناعي',
+    ['أسعار حوكمة الذكاء الاصطناعي', 'تكلفة منصة الحوكمة', 'عرض سعر'], 'pricing_inquiry'),
+  p('/compliance/', 'compliance', 'standards', 'informational', 'حوكمة ومتطلبات الذكاء الاصطناعي',
+    ['متطلبات الذكاء الاصطناعي', 'حوكمة', 'الالتزامات حسب القطاع'], 'contact'),
+  p('/services/', 'services', 'editorial', 'commercial', 'ورش وخدمات حوكمة الذكاء الاصطناعي',
+    ['ورشة عربية', 'سياسة استخدام الذكاء الاصطناعي', 'تقييم المخاطر'], 'contact'),
+  p('/contact/', 'contact', 'commercial', 'transactional', 'تواصل مع BRIGHTAI',
+    ['تواصل', 'استفسار', 'طلب عرض سعر'], 'contact'),
+  p('/resources/', 'resource-index', 'editorial', 'commercial', 'أصول حوكمة الذكاء الاصطناعي العربية',
+    ['أصول حوكمة الذكاء الاصطناعي', 'قوالب عربية', 'أدوات العمل'], 'template_download'),
+  p('/resources/ai-use-policy/', 'resource', 'editorial', 'commercial', 'قالب سياسة استخدام الذكاء الاصطناعي',
+    ['قالب سياسة استخدام الذكاء الاصطناعي', 'سياسة استخدام AI', 'نسخة قابلة للتحرير'], 'template_download'),
+  p('/resources/ai-risk-register/', 'resource', 'editorial', 'commercial', 'سجل مخاطر الذكاء الاصطناعي',
+    ['سجل مخاطر الذكاء الاصطناعي', 'قالب سجل المخاطر', 'نسخة قابلة للتحرير'], 'template_download'),
+  p('/resources/responsibility-evidence-matrix/', 'resource', 'editorial', 'commercial', 'مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي',
+    ['مصفوفة المسؤوليات والأدلة', 'من ينفذ ومن يعتمد', 'الدليل'], 'template_download'),
+  p('/kernel/', 'lab', 'product', 'commercial', 'حوكمة الذكاء الاصطناعي من السياسة إلى الدليل',
+    ['AIGAS Kernel', 'حوكمة الذكاء الاصطناعي', 'من السياسة إلى الدليل'], 'lab_open'),
+
+  // --- legal ---------------------------------------------------------------
+  p('/privacy/', 'legal', 'legal', 'navigational', 'الخصوصية',
+    ['الخصوصية', 'Google Analytics', 'ملفات الارتباط'], null),
+  p('/terms/', 'legal', 'legal', 'navigational', 'الشروط وحدود الاستخدام',
+    ['الشروط', 'حدود الاستخدام', 'العقد'], null),
+];
+
+// Surfaces that must never be indexed or listed. Protection is server-side
+// (auth gate, portal gate, noindex header) — robots.txt alone never protects a
+// private page. `reason` is required so the exclusion is a recorded decision,
+// not a silent side effect of a regex.
+export const gatedSurfaces = [
+  { path: '/app/', reason: 'مساحة العمل الخاصة — بوابة عضوية وRLS', protection: 'portal-gate + no-store + X-Robots-Tag' },
+  { path: '/auth/', reason: 'المصادقة وcallbacks — قد تحمل رموزًا', protection: 'noindex layout + route-level no-store' },
+  { path: '/app/api/', reason: 'واجهات API داخلية', protection: 'api-boundary' },
+  { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },
+  { path: '/demo/governance/', reason: 'مختبر حوكمة عام يتطلب جلسة موثقة قبل توليد HTML', protection: 'lab-session gate (303 إلى الدخول)' },
+  { path: '/demo/developer-workbench/', reason: 'أداة مطورين تتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/kernel/', reason: 'مختبر Kernel يتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/firewall/', reason: 'مختبر منتج يتطلب جلسة مختبر — يعيد توجيهًا لا محتوى عامًا', protection: 'lab-session gate' },
+  { path: '/demo/risk-engine/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/human-gate/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/ledger/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/secure-chat/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
+  { path: '/demo/workshop-preview/', reason: 'معاينة تطوير فقط (DEV) وليست محتوى عامًا', protection: 'DEV-only 404 + X-Robots-Tag' },
+  { path: '/status/', reason: 'حالة تشغيلية متغيرة — لا قيمة بحثية', protection: 'noindex, follow' },
+  { path: '/request-access/', reason: 'صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/', protection: 'noindex, follow' },
+  { path: '/docs/design-system/', reason: 'مرجع داخلي للتصميم', protection: 'noindex, follow' },
+  { path: '/docs/api-contract/', reason: 'مرجع تقني داخلي مولّد', protection: 'noindex, follow' },
+  { path: '/products/:product/complaint/', reason: 'مسار الشكوى التفاعلي داخل المختبر', protection: 'lab-session gate' },
+  { path: '/healthz/', reason: 'فحص صحة الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
+  { path: '/readyz/', reason: 'فحص جاهزية الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
+];
+
+/** Normalize a pathname for registry lookup: leading slash, no trailing slash. */
+export const normalizePathname = pathname => {
+  if (typeof pathname !== 'string' || pathname.charAt(0) !== '/') return null;
+  if (pathname.length > 1 && pathname.endsWith('/')) return pathname.slice(0, -1) || '/';
+  return pathname;
+};
+
+const byPath = new Map(publicPages.map(entry => [normalizePathname(entry.path), entry]));
+
+/** The registry entry for a public route, or undefined for an unregistered one. */
+export const pageFor = pathname => byPath.get(normalizePathname(pathname));
+
+/** True only when a registered public page is both indexable and sitemap-listed. */
+export const isPublicIndexPath = pathname => {
+  const entry = byPath.get(normalizePathname(pathname));
+  return Boolean(entry?.index && entry?.sitemap);
+};
+
+/** Sitemap-eligible canonical paths, used by reporting and validation. */
+export const sitemapPaths = () => publicPages.filter(entry => entry.index && entry.sitemap)
+  .map(entry => entry.path).sort();

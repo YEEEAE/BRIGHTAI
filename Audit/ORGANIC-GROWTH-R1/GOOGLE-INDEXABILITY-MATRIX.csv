@@ -1,0 +1,89 @@
+route,decision,indexable,sitemap,robots_meta,enforcing_control,shareable_in_search,note
+/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/about/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/authors/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/authors/brightai-team/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/authors/yazeed-alshareef/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/trust/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/data-handling/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/docs/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/docs/topics/ai-governance/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/docs/topics/ai-risk/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/docs/topics/ai-data-security/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-governance-saudi/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/choose-ai-governance-platform/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/knowledge/ai-audit-trail/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-impact-assessment/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-risk-assessment/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-inventory-register/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-use-policy-employees/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-governance-committee-raci/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-employee-training/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-hallucinations-controls/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-bias-fairness/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-cybersecurity-nca/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-contract-clauses/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/knowledge/ai-vendor-assessment/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/knowledge/ai-data-residency-saudi/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/data-breach-72-hours-ai/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/data-classification-for-ai/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/data-governance-vs-ai-governance/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/deepfake-policy-organizations/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/pdpl-and-ai/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/iso-42001-saudi/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/saudi-ai-ethics-principles/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/sdaia-ai-ethics-self-assessment/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/sdaia-generative-ai-guidelines/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/sdaia-ai-adoption-framework/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/saudi-ai-law-binding-vs-guidance/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/saudi-ai-regulators-map/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/protect-company-data-chatgpt/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/prompt-injection/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/shadow-ai-detection/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-governance-financial-sector/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/knowledge/ai-governance-healthcare/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/pillars/privacy/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/pillars/safety/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/pillars/transparency/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/products/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/products/firewall/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/products/risk-engine/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/products/human-gate/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/products/ledger/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/products/secure-chat/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/solutions/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/solutions/government/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/solutions/finance/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/solutions/healthcare/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/solutions/enterprise/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/pricing/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/compliance/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,informational
+/services/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/contact/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,transactional
+/resources/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/resources/ai-use-policy/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/resources/ai-risk-register/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/resources/responsibility-evidence-matrix/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/kernel/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,commercial
+/privacy/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/terms/,INDEX,yes,yes,"index, follow",registry + meta robots,yes,navigational
+/app/,EXCLUDE,no,no,noindex,portal-gate + no-store + X-Robots-Tag,no,مساحة العمل الخاصة — بوابة عضوية وRLS
+/auth/,EXCLUDE,no,no,noindex,noindex layout + route-level no-store,no,المصادقة وcallbacks — قد تحمل رموزًا
+/app/api/,EXCLUDE,no,no,noindex,api-boundary,no,واجهات API داخلية
+/api/,EXCLUDE,no,no,noindex,api-boundary,no,واجهات API عامة غير قابلة للفهرسة
+/demo/governance/,EXCLUDE,no,no,noindex,lab-session gate (303 إلى الدخول),no,مختبر حوكمة عام يتطلب جلسة موثقة قبل توليد HTML
+/demo/developer-workbench/,EXCLUDE,no,no,noindex,lab-session gate,no,أداة مطورين تتطلب جلسة مختبر
+/demo/kernel/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر Kernel يتطلب جلسة مختبر
+/demo/firewall/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر منتج يتطلب جلسة مختبر — يعيد توجيهًا لا محتوى عامًا
+/demo/risk-engine/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر منتج يتطلب جلسة مختبر
+/demo/human-gate/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر منتج يتطلب جلسة مختبر
+/demo/ledger/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر منتج يتطلب جلسة مختبر
+/demo/secure-chat/,EXCLUDE,no,no,noindex,lab-session gate,no,مختبر منتج يتطلب جلسة مختبر
+/demo/workshop-preview/,EXCLUDE,no,no,noindex,DEV-only 404 + X-Robots-Tag,no,معاينة تطوير فقط (DEV) وليست محتوى عامًا
+/status/,EXCLUDE,no,no,noindex,"noindex, follow",no,حالة تشغيلية متغيرة — لا قيمة بحثية
+/request-access/,EXCLUDE,no,no,noindex,"noindex, follow",no,صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/
+/docs/design-system/,EXCLUDE,no,no,noindex,"noindex, follow",no,مرجع داخلي للتصميم
+/docs/api-contract/,EXCLUDE,no,no,noindex,"noindex, follow",no,مرجع تقني داخلي مولّد
+/products/:product/complaint/,EXCLUDE,no,no,noindex,lab-session gate,no,مسار الشكوى التفاعلي داخل المختبر
+/healthz/,EXCLUDE,no,no,noindex,API contract,no,فحص صحة الخدمة — واجهة تشغيلية غير عامة
+/readyz/,EXCLUDE,no,no,noindex,API contract,no,فحص جاهزية الخدمة — واجهة تشغيلية غير عامة

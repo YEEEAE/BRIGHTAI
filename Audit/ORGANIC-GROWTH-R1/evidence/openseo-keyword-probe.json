@@ -1,0 +1,32 @@
+{
+  "tool": "openseo.research_keywords",
+  "calledAt": "2026-12-10T20:45:27.266Z",
+  "arguments": {
+    "seeds": [{ "seed": "حوكمة الذكاء الاصطناعي" }],
+    "locationCode": 2682,
+    "languageCode": "ar",
+    "limit": 5
+  },
+  "creditsBefore": 127,
+  "creditsAfter": 85,
+  "creditsSpent": 42,
+  "result": {
+    "ok": true,
+    "rowCount": 1,
+    "source": "blended",
+    "usedFallback": true,
+    "rows": [
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي",
+        "searchVolume": null,
+        "keywordDifficulty": null,
+        "cpc": null,
+        "competition": null,
+        "intent": "unknown"
+      }
+    ]
+  },
+  "interpretation": "The connected OpenSEO account returns null volume/difficulty/CPC for an Arabic (ar) Saudi Arabia (locationCode 2682) seed. usedFallback=true marks the upstream metric provider as unavailable for this market. This is missing data, not zero demand.",
+  "decision": "Stopped after a single probe with 85 credits remaining. No keyword metric in this report is estimated, inferred or invented.",
+  "ownerAction": "Enable an Arabic/Saudi keyword metric provider in OpenSEO, or grant Ahrefs/Semrush/Keyword Tool access, then re-run the keyword research step."
+}

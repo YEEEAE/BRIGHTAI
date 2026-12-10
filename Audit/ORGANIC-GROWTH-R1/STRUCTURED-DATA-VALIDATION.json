@@ -1,0 +1,949 @@
+{
+  "generatedAt": "2026-12-10T20:41:49.593Z",
+  "source": "dist/client/**/index.html JSON-LD",
+  "method": "Parse each @graph; verify @context, page @id equals canonical, BreadcrumbList for non-home pages.",
+  "notRun": "Google Rich Results Test and Schema Markup Validator were not run (no network access to those tools).",
+  "pages": [
+    {
+      "route": "/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": "not-required",
+      "mainEntityType": null
+    },
+    {
+      "route": "/about/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/authors/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/authors/brightai-team/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/authors/yazeed-alshareef/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/trust/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/data-handling/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/docs/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/docs/topics/ai-governance/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/docs/topics/ai-risk/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/docs/topics/ai-data-security/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-governance-saudi/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/choose-ai-governance-platform/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-audit-trail/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-impact-assessment/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-risk-assessment/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-inventory-register/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-use-policy-employees/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-governance-committee-raci/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-employee-training/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-hallucinations-controls/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-bias-fairness/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-cybersecurity-nca/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-contract-clauses/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-vendor-assessment/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-data-residency-saudi/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/data-breach-72-hours-ai/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/data-classification-for-ai/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/data-governance-vs-ai-governance/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/deepfake-policy-organizations/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/pdpl-and-ai/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/iso-42001-saudi/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/saudi-ai-ethics-principles/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/sdaia-generative-ai-guidelines/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/sdaia-ai-adoption-framework/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/saudi-ai-regulators-map/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/protect-company-data-chatgpt/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/prompt-injection/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/shadow-ai-detection/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-governance-financial-sector/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/knowledge/ai-governance-healthcare/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/pillars/privacy/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/pillars/safety/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/pillars/transparency/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/firewall/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/risk-engine/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/human-gate/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/ledger/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/products/secure-chat/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/solutions/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/solutions/government/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/solutions/finance/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/solutions/healthcare/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/solutions/enterprise/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/pricing/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/compliance/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/services/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/contact/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/resources/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/resources/ai-use-policy/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/resources/ai-risk-register/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/resources/responsibility-evidence-matrix/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/kernel/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/privacy/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    },
+    {
+      "route": "/terms/",
+      "context": "https://schema.org",
+      "graphTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "pageIdIsCanonical": true,
+      "breadcrumb": true,
+      "mainEntityType": null
+    }
+  ],
+  "summary": {
+    "pages": 68,
+    "withGraph": 68,
+    "pageIdMatchesCanonical": 68,
+    "breadcrumbsRequired": 67,
+    "faqPages": 40,
+    "articlePages": 0,
+    "creativeWorkPages": 0,
+    "productPages": 0
+  }
+}
