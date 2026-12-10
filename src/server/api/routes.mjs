@@ -69,6 +69,7 @@ const endpoints = {
   '/app/api/trial/workspace/firewall-advisory': 'POST',
   '/app/api/trial/workspace/approvals': 'GET POST',
   '/app/api/trial/workspace/approvals/[approvalId]/decision': 'POST',
+  '/app/api/trial/workspace/approvals/[approvalId]/advisory': 'POST',
   '/app/api/trial/workspace/ledger': 'GET',
   '/app/api/trial/workspace/ledger/verify': 'GET',
   '/app/api/trial/workspace/report': 'GET',

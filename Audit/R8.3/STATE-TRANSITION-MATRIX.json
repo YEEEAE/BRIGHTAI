@@ -1,0 +1,125 @@
+{
+  "phase": "R8.3",
+  "generated_at": "2026-12-08",
+  "authority": {
+    "source": "src/server/trial/approval-authority.mjs",
+    "decision_engine": "src/engines/governance/index.mjs#decideHumanGate",
+    "persistence": "public.aigas_trial_approvals",
+    "client_can_override": false
+  },
+  "states": {
+    "PENDING": {
+      "label_ar": "بانتظار القرار",
+      "terminal": false,
+      "allowed_transitions": ["APPROVED", "REJECTED"],
+      "derived_from": "persisted status while the request deadline and the trial write window are open"
+    },
+    "APPROVED": {
+      "label_ar": "موافَق عليه",
+      "terminal": true,
+      "allowed_transitions": [],
+      "derived_from": "decision = APPROVE"
+    },
+    "REJECTED": {
+      "label_ar": "مرفوض",
+      "terminal": true,
+      "allowed_transitions": [],
+      "derived_from": "decision = REJECT"
+    },
+    "EXPIRED": {
+      "label_ar": "منتهي الصلاحية",
+      "terminal": true,
+      "allowed_transitions": [],
+      "derived_from": "request expires_at <= now, or the trial write window is closed; never written by the browser"
+    },
+    "CANCELLED": {
+      "label_ar": "ملغى",
+      "terminal": true,
+      "allowed_transitions": [],
+      "derived_from": "reserved by the persisted vocabulary; no trial endpoint writes it"
+    },
+    "EXECUTED": {
+      "label_ar": "نُفّذ",
+      "terminal": true,
+      "allowed_transitions": [],
+      "derived_from": "reserved by the persisted vocabulary; the trial engine never executes an external action"
+    }
+  },
+  "transition_table": [
+    { "from": "PENDING", "to": "APPROVED", "event": "APPROVE", "http": 200, "writer": "src/server/trial/service.mjs#decideApproval" },
+    { "from": "PENDING", "to": "REJECTED", "event": "REJECT", "http": 200, "writer": "src/server/trial/service.mjs#decideApproval" }
+  ],
+  "block_codes": [
+    {
+      "code": "REQUEST_CLOSED",
+      "condition": "persisted status is not PENDING",
+      "http": 409,
+      "source": "decideApproval + approvalAccess",
+      "ui": "decision controls disabled; block label shown in the request card"
+    },
+    {
+      "code": "REQUEST_EXPIRED",
+      "condition": "approval.expires_at <= now or trial lifecycle can_write is false",
+      "http": 410,
+      "source": "approvalExpired / decideApproval",
+      "ui": "derived_status EXPIRED; decision controls disabled"
+    },
+    {
+      "code": "TRIAL_READ_ONLY",
+      "condition": "trial lifecycle write window closed",
+      "http": 403,
+      "source": "withTrial + approvalAccess",
+      "ui": "all write controls disabled; read/export remain available"
+    },
+    {
+      "code": "ROLE_NOT_PERMITTED",
+      "condition": "role lacks the decide permission (ANALYST, VIEWER)",
+      "http": 403,
+      "source": "policy.can(role,'decide')",
+      "ui": "decision controls disabled; no client-side role inference"
+    },
+    {
+      "code": "SELF_REVIEW",
+      "condition": "requested_by equals the acting user for a non-seeded request",
+      "http": 403,
+      "source": "approvalAccess + decideHumanGate",
+      "ui": "requester sees the separation-of-duties block instead of controls"
+    },
+    {
+      "code": "BINDING_INVALID",
+      "condition": "linked asset or assessment is missing, cross-tenant, or the assessment belongs to another asset",
+      "http": 409,
+      "source": "bindingIsValid / decideApproval re-check",
+      "ui": "decision controls disabled; evidence shows only resolved same-workspace links"
+    },
+    {
+      "code": "STATE_CONFLICT",
+      "condition": "the conditional UPDATE finds the row changed or expired under concurrency",
+      "http": 409,
+      "source": "decideApproval UPDATE ... WHERE status='PENDING'",
+      "ui": "error surfaced and the workspace reloaded"
+    },
+    {
+      "code": "REQUEST_CHANGED",
+      "condition": "the approval was closed or re-bound while the advisory model was running",
+      "http": 409,
+      "source": "explainTrialApproval final transaction",
+      "ui": "advisory refused; no evidence event appended"
+    }
+  ],
+  "concurrency": {
+    "approval_row_lock": "SELECT ... FOR UPDATE on the approval before validation",
+    "conditional_write": "UPDATE ... WHERE status='PENDING' AND (expires_at IS NULL OR expires_at > clock_timestamp()) RETURNING *",
+    "loser_result": "STATE_CONFLICT (409); exactly one decision is persisted"
+  },
+  "tenant_isolation": {
+    "scope": "withTrial resolves the owner workspace and sets aigas.tenant_id before any statement",
+    "rls": "aigas_runtime_tenant policy on aigas_trial_approvals uses aigas_tenant_scope(tenant_id)",
+    "foreign_reference": "asset/assessment lookups are constrained by tenant_id and fail closed"
+  },
+  "verification": {
+    "unit": "tests/human-gate-authority.test.mjs (10 tests)",
+    "e2e": "tests/trial-workspace.e2e.mjs (approval API block)",
+    "status": "PASS for unit rules; E2E status recorded in CLOSURE.md"
+  }
+}

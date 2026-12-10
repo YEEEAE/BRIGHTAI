@@ -225,8 +225,12 @@ const methodSchemas = {
   }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({ assessment_id: id }),
   'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({ operation_id: id }),
-  'POST /app/api/trial/workspace/approvals': z.strictObject({ title: text(2, 200), asset_id: id.nullish(), assessment_id: id.nullish() }),
+  'POST /app/api/trial/workspace/approvals': z.strictObject({
+    title: text(2, 200), description: text(2, 500).nullish(),
+    asset_id: id.nullish(), assessment_id: id.nullish(),
+  }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': empty,
   'POST /app/api/trial/workspace/secure-chat': z.union([
     z.strictObject({ text: z.string().trim().min(1).max(2000) }),
     z.strictObject({ text: z.string().trim().min(1).max(2000), mode: z.literal('live'), assessment_id: id }),

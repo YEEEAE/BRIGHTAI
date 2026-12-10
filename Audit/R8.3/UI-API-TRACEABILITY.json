@@ -1,0 +1,108 @@
+{
+  "phase": "R8.3",
+  "generated_at": "2026-12-08",
+  "base_path": "/app/api/trial/workspace",
+  "server_contract": {
+    "request_schemas": "src/server/api/request-schemas.mjs",
+    "response_schemas": "src/server/api/response-schemas.mjs",
+    "routes": "src/server/api/routes.mjs",
+    "openapi": "docs/openapi/trial-workspace.json",
+    "service": "src/server/trial/service.mjs",
+    "authority_rules": "src/server/trial/approval-authority.mjs"
+  },
+  "ui_controls": [
+    {
+      "control": "Workspace load / refresh",
+      "selector": "[data-trial-workspace]",
+      "calls": [
+        { "method": "GET", "path": "/summary", "response_fields": ["state", "role", "lifecycle", "limits"] },
+        { "method": "GET", "path": "/assets", "response_fields": ["assets[]"] },
+        { "method": "GET", "path": "/assessments", "response_fields": ["assessments[]"] },
+        { "method": "GET", "path": "/approvals", "response_fields": ["approvals[]", "lifecycle", "server_time"] },
+        { "method": "GET", "path": "/ledger", "response_fields": ["entries[]"] }
+      ],
+      "authorization": "session identity; withTrial resolves the owner workspace and sets tenant scope"
+    },
+    {
+      "control": "Scenario chip",
+      "selector": "[data-hg-scenario]",
+      "calls": [],
+      "behavior": "selects the persisted approval whose scenario equals the chip key",
+      "server_fields": ["scenario"]
+    },
+    {
+      "control": "Queue item review",
+      "selector": "[data-approvals] button",
+      "calls": [],
+      "behavior": "renders the already-authorized approval payload; no decision is inferred locally"
+    },
+    {
+      "control": "Decision submit",
+      "selector": "#hg-submit",
+      "calls": [
+        { "method": "POST", "path": "/approvals/{approvalId}/decision", "request": ["decision", "reason"], "response_fields": ["approval.id", "approval.status", "approval.decision", "approval.reason", "approval.decided_at", "approval.scenario"] }
+      ],
+      "authorization": "server: can(role,'decide'), lifecycle can_write, status PENDING, not expired, separation of duties, same-tenant binding; errors 403/409/410 mapped to UI text",
+      "ui_gate_fields": ["can_decide", "review_block", "derived_status"]
+    },
+    {
+      "control": "Reset",
+      "selector": "#hg-reset",
+      "calls": [],
+      "behavior": "clears local selection/rationale and re-renders the persisted approval state"
+    },
+    {
+      "control": "Advisory request",
+      "selector": "#hg-advisory",
+      "calls": [
+        { "method": "POST", "path": "/approvals/{approvalId}/advisory", "request": [], "response_fields": ["advisory.recommendation", "advisory.considerations", "inference_id", "model", "evidence_hash", "authority"] }
+      ],
+      "authorization": "server: write window + processing approval; authority is always ADVISORY_ONLY; 403 PROCESSING_ENVELOPE_NOT_APPROVED is documented, not overridden"
+    },
+    {
+      "control": "Create review request",
+      "selector": "[data-approval-form]",
+      "calls": [
+        { "method": "POST", "path": "/approvals", "request": ["title", "description", "asset_id", "assessment_id"], "response_fields": ["approval.id", "approval.status", "approval.requested_by"] }
+      ],
+      "authorization": "server: can(role,'write') and write window; asset/assessment must resolve inside the tenant; assessment.asset_id must match asset_id"
+    },
+    {
+      "control": "Open request events in Ledger",
+      "selector": "[data-hg-open-ledger], .hg-inline-link",
+      "calls": [
+        { "method": "GET", "path": "/ledger", "response_fields": ["entries[]"] }
+      ],
+      "behavior": "filters the already-fetched ledger by approval id; no extra privileged read"
+    },
+    {
+      "control": "Queue search / status filter",
+      "selector": "#hg-search, #hg-status-filter",
+      "calls": [],
+      "behavior": "client-side filtering over the authorized approvals payload only"
+    }
+  ],
+  "server_payload_fields_rendered": {
+    "GET /approvals": [
+      "id", "title", "description", "status", "derived_status", "decision", "decided_by", "reason",
+      "requested_by", "is_requester", "seeded", "scenario", "created_at", "decided_at", "expires_at",
+      "can_decide", "review_block", "asset", "assessment", "firewall", "review_reasons", "events"
+    ]
+  },
+  "error_mapping": [
+    { "code": "FORBIDDEN", "http": 403, "ui": "القرار غير متاح لهذا الحساب / صلاحياتك لا تسمح" },
+    { "code": "SELF_REVIEW_DENIED", "http": 403, "ui": "فصل المهام يمنع مقدم الطلب من اعتماد طلبه أو رفضه" },
+    { "code": "REQUEST_CLOSED", "http": 409, "ui": "الطلب محسوم ولا يقبل قرارًا آخر" },
+    { "code": "REQUEST_EXPIRED", "http": 410, "ui": "انتهت مهلة الطلب" },
+    { "code": "BINDING_INVALID", "http": 409, "ui": "ارتباط الطلب بالأصل أو التقييم لم يعد صالحًا" },
+    { "code": "STATE_CONFLICT", "http": 409, "ui": "تغيرت حالة الطلب أو انتهت مهلته أثناء الحفظ؛ حدّث الصفحة" },
+    { "code": "REQUEST_CHANGED", "http": 409, "ui": "تغير الطلب أو انتهت مهلته أثناء معالجة التوصية؛ لم تُحفظ التوصية" },
+    { "code": "TRIAL_READ_ONLY", "http": 403, "ui": "انتهت نافذة الكتابة" },
+    { "code": "PROCESSING_ENVELOPE_NOT_APPROVED", "http": 403, "ui": "المعالجة بالنموذج المحلي تنتظر اعتماد سياسة البيانات" }
+  ],
+  "traceability_checks": [
+    { "check": "every UI action reaches a registered route", "result": "PASS", "evidence": "tests/api-contract-coverage.test.mjs (registry 95 paths / 158 methods / 119 operations)" },
+    { "check": "advisory route declared in OpenAPI and route registry", "result": "PASS", "evidence": "tests/trial-openapi.test.mjs; src/server/api/routes.mjs" },
+    { "check": "no caller-supplied tenant or workspace identity", "result": "PASS", "evidence": "tests/api-contract-coverage.test.mjs (request schema guard)" }
+  ]
+}

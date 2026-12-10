@@ -1,0 +1,569 @@
+import {
+  blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
+  riskLabels, statusLabels,
+} from './types';
+import type {
+  Approval, Assessment, Asset, Decision, FirewallEvidence, ReviewStatus, WorkspaceServices,
+} from './types';
+
+type HumanGateServices = WorkspaceServices & {
+  prepareReview?: (assessment: Assessment) => void;
+};
+
+const reviewTime = new Intl.DateTimeFormat('ar-SA', {
+  timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short',
+});
+
+const shortTime = (value: string | null | undefined) => value ? reviewTime.format(new Date(value)) : '—';
+const shortId = (value: string) => value.slice(0, 8);
+const reasonList = (codes: string[]) => codes.map(code => reviewReasonLabels[code] ?? code);
+
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
+  const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+
+  const form = get<HTMLFormElement>('[data-hg-review-form]');
+  const requestId = get('[data-hg-request-id]');
+  const requestTag = get('[data-hg-request-tag]');
+  const requestTitle = get<HTMLElement>('[data-hg-request-title]');
+  const requestSummary = get('[data-hg-request-summary]');
+  const evidenceLabel = get('[data-hg-evidence-label]');
+  const evidenceBody = get('[data-hg-evidence-body]');
+  const rationale = get<HTMLTextAreaElement>('[data-hg-rationale]');
+  const error = get('[data-hg-error]');
+  const submit = get<HTMLButtonElement>('[data-hg-submit]');
+  const reset = get<HTMLButtonElement>('[data-hg-reset]');
+  const stateTag = get('[data-hg-state-tag]');
+  const outcome = get('[data-hg-outcome]');
+  const transitionList = get<HTMLOListElement>('[data-hg-transition-list]');
+  const advisoryButton = get<HTMLButtonElement>('[data-hg-advisory]');
+  const advisoryResult = get('[data-hg-advisory-result]');
+  const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-scenario]'));
+  const decisionInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-hg-decision]'));
+
+  const count = get('[data-hg-count]');
+  const search = get<HTMLInputElement>('[data-hg-search]');
+  const statusFilter = get<HTMLSelectElement>('[data-hg-status-filter]');
+  const clear = get<HTMLButtonElement>('[data-hg-clear]');
+  const empty = get('[data-hg-empty]');
+  const queue = get<HTMLElement>('[data-approvals]');
+  const eventList = get<HTMLElement>('[data-hg-event-list]');
+  const openLedger = get<HTMLAnchorElement>('[data-hg-open-ledger]');
+
+  const createForm = get<HTMLFormElement>('[data-approval-form]');
+  const createTitle = get<HTMLInputElement>('#approval-title');
+  const createDescription = get<HTMLTextAreaElement>('#approval-description');
+  const createAsset = get<HTMLSelectElement>('[data-approval-asset]');
+  const createAssessment = get<HTMLSelectElement>('[data-approval-assessment]');
+  const createResult = get('[data-approval-result]');
+
+  let approvals: Approval[] = [];
+  let assets: Asset[] = [];
+  let assessments: Assessment[] = [];
+  let role: string | null = null;
+  let writable = false;
+  let selectedId: string | null = null;
+  let deciding = false;
+  let asking = false;
+  let creating = false;
+
+  const selected = () => approvals.find(item => item.id === selectedId) ?? null;
+
+  function showError(message = '') {
+    error.textContent = message;
+  }
+
+  function blockText(approval: Approval | null) {
+    if (!approval) return 'اختر طلبًا لعرض التفاصيل.';
+    return approval.review_block ? blockLabels[approval.review_block] ?? approval.review_block : '';
+  }
+
+  function syncControls() {
+    const approval = selected();
+    const busy = deciding || asking || creating;
+    const canDecide = writable && !!approval && approval.can_decide && approval.derived_status === 'PENDING' && !busy;
+    submit.disabled = !canDecide;
+    reset.disabled = busy;
+    for (const input of decisionInputs) input.disabled = !canDecide;
+    rationale.disabled = !approval || approval.derived_status !== 'PENDING' || !writable || deciding;
+    advisoryButton.disabled = !writable || !approval || approval.derived_status !== 'PENDING' || busy;
+    createForm.setAttribute('aria-busy', String(creating));
+    for (const control of Array.from(createForm.elements)) {
+      if (control instanceof HTMLButtonElement || control instanceof HTMLInputElement
+        || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement) {
+        control.disabled = creating || !writable;
+      }
+    }
+    for (const chip of chips) chip.disabled = busy || !approvals.length;
+  }
+
+  function setSelected(id: string, focus = false) {
+    selectedId = id;
+    deciding = false;
+    asking = false;
+    showError(blockText(selected()));
+    for (const input of decisionInputs) input.checked = false;
+    rationale.value = '';
+    if (advisoryResult.dataset.approval !== id) advisoryResult.textContent = 'لم تُطلب توصية بعد.';
+    advisoryResult.dataset.approval = id;
+    render();
+    if (focus) requestTitle.focus({ preventScroll: false });
+  }
+
+  function renderRequest(approval: Approval | null) {
+    if (!approval) {
+      requestId.textContent = '—';
+      requestTag.textContent = '—';
+      requestTitle.textContent = 'جارٍ تحميل طلبات المراجعة…';
+      requestSummary.textContent = 'تُقرأ الطلبات من محرك Human Gate في مساحة التجربة.';
+      evidenceLabel.textContent = 'فتح الأدلة الداعمة';
+      evidenceBody.replaceChildren(element('div', 'evidence-item', 'لا بيانات بعد. حمّل الطلبات من الخادم.'));
+      stateTag.textContent = 'بانتظار التسجيل';
+      return;
+    }
+    const status = approval.derived_status;
+    requestId.textContent = 'REQ-' + shortId(approval.id).toUpperCase();
+    requestTag.textContent = [
+      approval.seeded ? 'سيناريو اصطناعي نظامي' : 'طلب عضو',
+      approval.scenario ? approval.scenario : null,
+      `${statusLabels[status] ?? status}`,
+    ].filter(Boolean).join(' · ');
+    requestTitle.textContent = approval.title;
+    requestSummary.textContent = approval.description
+      ?? 'لا يوجد وصف إضافي مسجّل لهذا الطلب. راجع الأدلة المرتبطة أدناه قبل القرار.';
+    evidenceLabel.textContent = `فتح الأدلة الداعمة (${approval.events.length} أحداث مرتبطة)`;
+    renderEvidence(approval);
+    stateTag.textContent = approval.decision
+      ? `مسجّل: ${decisionLabels[approval.decision] ?? approval.decision}`
+      : statusLabels[status] ?? status;
+    renderTransitions(approval);
+  }
+
+  function evidenceItem(title: string, text: string, meta?: string) {
+    const item = element('div', 'evidence-item');
+    item.append(element('strong', undefined, title));
+    item.append(document.createTextNode(text));
+    if (meta) item.append(element('span', 'hg-evidence-meta', meta));
+    return item;
+  }
+
+  function renderEvidence(approval: Approval) {
+    const nodes: HTMLElement[] = [];
+    if (approval.asset) {
+      nodes.push(evidenceItem(
+        'الأصل المرتبط',
+        approval.asset.purpose,
+        `${approval.asset.name} · التصنيف ${approval.asset.data_class} · النسخة ${approval.asset.version}`,
+      ));
+    }
+    if (approval.assessment) {
+      const assessment = approval.assessment;
+      const residual = assessment.details?.residual;
+      nodes.push(evidenceItem(
+        'تقييم المخاطر',
+        [
+          `المستوى ${riskLabels[assessment.risk_level] ?? assessment.risk_level} · الدرجة ${assessment.score}/9`,
+          `الاحتمالية ${assessment.likelihood} · الأثر ${assessment.impact}`,
+          residual ? `الخطر المتبقي ${riskLabels[residual.risk_level] ?? residual.risk_level} · ${residual.score}/9` : null,
+          assessment.details?.treatment ? `المعالجة: ${assessment.details.treatment}` : null,
+        ].filter(Boolean).join(' — '),
+        `${assessment.method_version} · ${shortTime(assessment.created_at)}`,
+      ));
+    }
+    if (approval.firewall) {
+      const firewall = approval.firewall;
+      nodes.push(firewallItem(firewall));
+    }
+    const reasons = reasonList(approval.review_reasons);
+    if (reasons.length) {
+      nodes.push(evidenceItem('أسباب الإحالة إلى مراجعة بشرية', reasons.join(' · ')));
+    }
+    nodes.push(evidenceItem(
+      'حدود القرار',
+      'القرار يسجّل حالة الطلب فقط. لا ينفّذ إجراءً خارجيًا ولا يمنح صلاحية تنفيذ.',
+    ));
+    evidenceBody.replaceChildren(...nodes);
+  }
+
+  function firewallItem(firewall: FirewallEvidence) {
+    const detail = [
+      `القرار ${firewallLabels[firewall.action] ?? firewall.action}`,
+      firewall.rule_id ? `القاعدة ${firewall.rule_id}` : null,
+      firewall.rule_version != null ? `النسخة ${firewall.rule_version}` : null,
+      firewall.reason ? `السبب: ${firewall.reason}` : null,
+    ].filter(Boolean).join(' · ');
+    const item = evidenceItem('فحص جدار الحماية', detail, `بصمة الدليل ${firewall.evidence_hash}`);
+    return item;
+  }
+
+  function renderTransitions(approval: Approval) {
+    const current = approval.derived_status;
+    for (const item of Array.from(transitionList.querySelectorAll<HTMLLIElement>('li[data-dynamic]'))) item.remove();
+    for (const item of Array.from(transitionList.querySelectorAll<HTMLLIElement>('li'))) {
+      if (item.dataset.state === current) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    }
+    if (!['PENDING', 'APPROVED', 'REJECTED'].includes(current)) {
+      const note = element('li', undefined, `${statusLabels[current] ?? current} — لا انتقال متاح`);
+      note.dataset.state = current;
+      note.dataset.dynamic = 'true';
+      note.setAttribute('aria-current', 'step');
+      transitionList.append(note);
+    }
+  }
+
+  function renderOutcome(approval: Approval | null) {
+    outcome.replaceChildren();
+    if (!approval) {
+      outcome.append(reasonItem('1', 'pending', 'لم يُسجّل قرار بعد', 'اختر طلبًا من القائمة، افتح الأدلة، ثم سجّل قرارك.'));
+      return;
+    }
+    if (approval.decision) {
+      const body = [
+        `الحالة ${statusLabels[approval.derived_status] ?? approval.derived_status}`,
+        `الفاعل ${approval.decided_by ? (approval.decided_by === approval.requested_by ? 'مقدم الطلب' : 'مراجع مسجّل') : 'غير مسجّل'}`,
+        `الوقت ${shortTime(approval.decided_at)}`,
+        approval.reason ? `المبرّر: ${approval.reason}` : null,
+      ].filter(Boolean).join(' · ');
+      outcome.append(reasonItem('✓', undefined, `القرار المسجّل: ${decisionLabels[approval.decision] ?? approval.decision}`, body));
+      return;
+    }
+    if (approval.derived_status !== 'PENDING') {
+      outcome.append(reasonItem('•', 'pending', statusLabels[approval.derived_status] ?? approval.derived_status, 'لا يمكن تسجيل قرار جديد على هذا الطلب.'));
+      return;
+    }
+    if (approval.review_block) {
+      outcome.append(reasonItem('!', 'pending', 'القرار غير متاح لهذا الحساب', blockLabels[approval.review_block] ?? approval.review_block));
+      return;
+    }
+    outcome.append(reasonItem('1', 'pending', 'بانتظار قرارك', 'افتح الأدلة الداعمة، اختر (اعتماد / رفض)، واكتب المبرّر ثم اضغط «تسجيل القرار».'));
+  }
+
+  function reasonItem(node: string, state: string | undefined, title: string, description: string) {
+    const item = element('li', 'reason-item');
+    item.append(element('span', `step-node${state ? ' ' + state : ''}`, node));
+    const body = element('div');
+    body.append(element('span', 'reason-title', title));
+    body.append(element('span', 'reason-desc', description));
+    item.append(body);
+    return item;
+  }
+
+  function renderQueue() {
+    const query = search.value.trim().toLowerCase();
+    const status = statusFilter.value;
+    const filtered = approvals.filter(approval => {
+      if (status && approval.derived_status !== status) return false;
+      if (!query) return true;
+      return [approval.id, approval.title, approval.description, approval.scenario, approval.status]
+        .some(value => String(value ?? '').toLowerCase().includes(query));
+    });
+    count.textContent = `${filtered.length} / ${approvals.length}`;
+    clear.hidden = !query && !status;
+    empty.hidden = filtered.length > 0;
+    queue.replaceChildren(...filtered.map(queueItem));
+    if (!approvals.length) {
+      queue.replaceChildren(element('li', 'hg-empty', 'لا توجد طلبات داخل مساحة التجربة بعد.'));
+    }
+  }
+
+  function queueItem(approval: Approval): HTMLLIElement {
+    const item = element('li');
+    if (approval.id === selectedId) {
+      item.dataset.selected = 'true';
+      item.setAttribute('aria-current', 'true');
+    }
+
+    const head = element('div', 'hg-queue-head');
+    head.append(element('p', 'hg-queue-title', approval.title));
+    const pill = element('span', 'hg-status-pill', statusLabels[approval.derived_status] ?? approval.derived_status);
+    pill.dataset.status = approval.derived_status;
+    head.append(pill);
+    item.append(head);
+
+    const meta = element('p', 'hg-queue-meta', [
+      `REQ-${shortId(approval.id).toUpperCase()}`,
+      approval.assessment ? `${riskLabels[approval.assessment.risk_level] ?? approval.assessment.risk_level} · ${approval.assessment.score}/9` : 'بدون تقييم مرتبط',
+      `ينتهي ${shortTime(approval.expires_at)}`,
+      approval.requested_by ? (approval.is_requester ? 'أنت مقدم الطلب' : 'مقدم الطلب عضو آخر') : 'طلب نظامي اصطناعي',
+    ].join(' · '));
+    item.append(meta);
+
+    const reasons = reasonList(approval.review_reasons);
+    if (reasons.length) item.append(element('p', 'hg-queue-meta', reasons.join(' · ')));
+
+    const timeline = element('ol', 'hg-review-timeline');
+    timeline.setAttribute('aria-label', 'مراحل الطلب المسجلة');
+    const created = element('li', undefined, `أُنشئ الطلب · ${shortTime(approval.created_at)}`);
+    timeline.append(created);
+    if (approval.decided_at) {
+      timeline.append(element('li', undefined, `قرار بشري: ${statusLabels[approval.derived_status] ?? approval.derived_status} · ${shortTime(approval.decided_at)}`));
+    }
+    if (approval.is_requester) timeline.append(element('li', undefined, 'فصل المهام: لا يعتمد مقدم الطلب طلبه'));
+    item.append(timeline);
+
+    const actions = element('div', 'hg-queue-actions');
+    const selectButton = element('button', 'btn-secondary', 'راجع الطلب');
+    selectButton.type = 'button';
+    selectButton.addEventListener('click', () => setSelected(approval.id, true));
+    actions.append(selectButton);
+    const ledgerLink = element('a', 'hg-inline-link', 'أحداث الطلب');
+    ledgerLink.href = '#ledger';
+    ledgerLink.addEventListener('click', () => services.openEvidence(approval.id));
+    actions.append(ledgerLink);
+    item.append(actions);
+
+    return item;
+  }
+
+  function renderEvents(approval: Approval | null) {
+    if (!approval) {
+      eventList.replaceChildren(element('li', 'hg-empty', 'اختر طلبًا لعرض أحداثه المرتبطة.'));
+      return;
+    }
+    const events = approval.events.slice().sort((a, b) => b.sequence_no - a.sequence_no);
+    if (!events.length) {
+      eventList.replaceChildren(element('li', 'hg-empty', 'لا أحداث مسجّلة لهذا الطلب بعد.'));
+      return;
+    }
+    eventList.replaceChildren(...events.map(event => {
+      const item = element('li');
+      const head = element('div', 'hg-event-head');
+      head.append(element('span', 'hg-event-type', event.event_type));
+      head.append(element('span', 'hg-event-time', shortTime(event.created_at)));
+      item.append(head);
+      const label = eventLabels[event.event_type];
+      if (label) item.append(element('span', 'hg-event-time', label));
+      item.append(element('span', 'hg-event-hash', `#${event.sequence_no} · ${event.hash}`));
+      return item;
+    }));
+  }
+
+  function syncChips(approval: Approval | null) {
+    const key = approval?.scenario ?? null;
+    for (const chip of chips) {
+      const active = key != null && chip.dataset.hgScenario === key;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', String(active));
+    }
+  }
+
+  function render() {
+    const approval = selected();
+    syncChips(approval);
+    renderRequest(approval);
+    renderOutcome(approval);
+    renderEvents(approval);
+    renderQueue();
+    syncControls();
+  }
+
+  function updateCreateOptions() {
+    const previousAsset = createAsset.value;
+    createAsset.replaceChildren(
+      new Option('بدون أصل مرتبط', ''),
+      ...assets.map(asset => new Option(asset.name, asset.id)),
+    );
+    if (assets.some(asset => asset.id === previousAsset)) createAsset.value = previousAsset;
+    renderCreateAssessments();
+  }
+
+  function renderCreateAssessments() {
+    const previous = createAssessment.value;
+    const options = assessments.filter(assessment => !createAsset.value || assessment.asset_id === createAsset.value);
+    createAssessment.replaceChildren(
+      new Option('بدون تقييم مرتبط', ''),
+      ...options.map(assessment => new Option(
+        `${riskLabels[assessment.risk_level] ?? assessment.risk_level} · ${assessment.score}/9 · ${shortId(assessment.id)}`,
+        assessment.id,
+      )),
+    );
+    if (options.some(assessment => assessment.id === previous)) createAssessment.value = previous;
+  }
+
+  createAsset.addEventListener('change', () => {
+    renderCreateAssessments();
+    const assessment = assessments.find(item => item.id === createAssessment.value);
+    if (assessment && assessment.asset_id !== createAsset.value) createAssessment.value = '';
+  });
+
+  for (const input of decisionInputs) {
+    input.addEventListener('change', () => showError(blockText(selected())));
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const approval = selected();
+    if (!approval || deciding) return;
+    if (!approval.can_decide || approval.derived_status !== 'PENDING' || !writable) {
+      showError(blockText(approval) || 'القرار غير متاح لهذا الحساب.');
+      return;
+    }
+    const decision = decisionInputs.find(input => input.checked)?.value as Decision | undefined;
+    if (!decision) {
+      showError('اختر أحد القرارات (اعتماد أو رفض) قبل التسجيل.');
+      return;
+    }
+    const reason = rationale.value.trim();
+    if (reason.length < 2) {
+      showError('اكتب مبرّر القرار قبل التسجيل.');
+      rationale.focus();
+      return;
+    }
+    deciding = true;
+    showError('');
+    syncControls();
+    try {
+      const result = await services.post<{
+        approval: { status: ReviewStatus; decision: Decision; reason: string; decided_at: string; scenario?: { decision: string; reply: string } };
+      }>(`approvals/${approval.id}/decision`, { decision, reason });
+      const scenario = result.approval.scenario;
+      stateTag.textContent = `تم التسجيل: ${decisionLabels[decision] ?? decision}`;
+      showError('');
+      if (scenario) {
+        outcome.prepend(reasonItem('✓', undefined, 'محاكاة Secure Chat بعد الاعتماد', `${scenario.decision} · ${scenario.reply}`));
+      }
+      await services.refresh();
+    } catch (cause) {
+      showError((cause as Error).message);
+      await services.refresh().catch(() => undefined);
+    } finally {
+      deciding = false;
+      syncControls();
+    }
+  });
+
+  reset.addEventListener('click', () => {
+    if (selectedId) setSelected(selectedId);
+    else render();
+    requestTitle.focus({ preventScroll: true });
+  });
+
+  advisoryButton.addEventListener('click', async () => {
+    const approval = selected();
+    if (!approval || asking) return;
+    asking = true;
+    syncControls();
+    advisoryResult.textContent = 'جارٍ طلب التوصية من النموذج المحلي…';
+    try {
+      const result = await services.post<{
+        advisory: { recommendation: string; considerations: string };
+        inference_id: string; model: string; evidence_hash: string; authority: 'ADVISORY_ONLY';
+      }>(`approvals/${approval.id}/advisory`, {});
+      advisoryResult.textContent = [
+        `توصية استشارية (لا تمنح قرارًا): ${result.advisory.recommendation}`,
+        `اعتبارات: ${result.advisory.considerations}`,
+        `النموذج ${result.model} · المرجع ${result.inference_id}`,
+        `البصمة ${result.evidence_hash}`,
+        `السلطة ${result.authority}`,
+      ].join('\n');
+      await services.refresh();
+    } catch (cause) {
+      advisoryResult.textContent = (cause as Error).message;
+    } finally {
+      asking = false;
+      syncControls();
+    }
+  });
+
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const key = chip.dataset.hgScenario ?? '';
+    const match = approvals.find(approval => approval.scenario === key);
+    if (match) {
+      for (const item of chips) {
+        item.classList.toggle('active', item === chip);
+        item.setAttribute('aria-pressed', String(item === chip));
+      }
+      setSelected(match.id, true);
+    } else {
+      showError('هذا السيناريو غير موجود داخل مساحة التجربة الحالية؛ أنشئ الطلب أو أعد تحميل المساحة.');
+    }
+  }));
+
+  search.addEventListener('input', renderQueue);
+  statusFilter.addEventListener('change', renderQueue);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    statusFilter.value = '';
+    renderQueue();
+    search.focus();
+  });
+  openLedger.addEventListener('click', () => {
+    const approval = selected();
+    if (approval) services.openEvidence(approval.id);
+  });
+
+  createForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (creating || !writable) return;
+    const title = createTitle.value.trim();
+    if (title.length < 2) {
+      createResult.textContent = 'اكتب عنوانًا للطلب بحرفين على الأقل.';
+      createTitle.focus();
+      return;
+    }
+    const description = createDescription.value.trim();
+    creating = true;
+    createResult.textContent = 'جارٍ إنشاء الطلب…';
+    syncControls();
+    try {
+      const result = await services.post<{ approval: Approval }>('approvals', {
+        title,
+        description: description || null,
+        asset_id: createAsset.value || null,
+        assessment_id: createAssessment.value || null,
+      });
+      createResult.textContent = 'أُرسل الطلب للمراجعة.';
+      createForm.reset();
+      renderCreateAssessments();
+      await services.refresh();
+      if (result.approval?.id) setSelected(result.approval.id);
+    } catch (cause) {
+      createResult.textContent = (cause as Error).message;
+    } finally {
+      creating = false;
+      syncControls();
+    }
+  });
+
+  return {
+    setWritable(value: boolean) {
+      writable = value;
+      syncControls();
+    },
+    update(nextApprovals: Approval[], nextAssets: Asset[], nextAssessments: Assessment[], nextRole: string | null) {
+      approvals = nextApprovals;
+      assets = nextAssets;
+      assessments = nextAssessments;
+      role = nextRole;
+      updateCreateOptions();
+      if (!approvals.some(item => item.id === selectedId)) {
+        const preferred = approvals.find(item => item.derived_status === 'PENDING') ?? approvals[0] ?? null;
+        if (preferred) {
+          selectedId = preferred.id;
+          for (const input of decisionInputs) input.checked = false;
+          rationale.value = '';
+          showError(blockText(preferred));
+        } else {
+          selectedId = null;
+        }
+      }
+      render();
+    },
+    prepareReview(assessment: Assessment) {
+      if (!assets.some(asset => asset.id === assessment.asset_id)) return;
+      createAsset.value = assessment.asset_id;
+      renderCreateAssessments();
+      createAssessment.value = assessment.id;
+      if (!createTitle.value.trim()) createTitle.value = 'مراجعة تقييم مخاطر';
+      createTitle.focus({ preventScroll: true });
+    },
+    state: () => ({ role, writable, selectedId }),
+  };
+}

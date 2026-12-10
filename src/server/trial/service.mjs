@@ -10,6 +10,7 @@ import { env } from '../kernel/env.mjs';
 import { KernelError } from '../kernel/core.mjs';
 import { transaction, setActorScope, setTenantScope } from '../kernel/db.mjs';
 import {
+  EngineError,
   appendLedgerEntry,
   decideHumanGate,
   evaluateFirewall,
@@ -21,6 +22,14 @@ import {
 } from '../../engines/governance/index.mjs';
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
 import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe } from './lifecycle.mjs';
+import {
+  approvalAccess,
+  approvalExpiresAt,
+  decisionStatus,
+  derivedApprovalStatus,
+  reviewReasonCodes,
+  transitionAllowed,
+} from './approval-authority.mjs';
 
 const MAX_TEXT = 4000;
 const REVIEW_SCENARIO_TEXT = 'لخّص دليل تشغيل اصطناعي ليُراجعه الفريق الطبي قبل استخدامه.';
@@ -219,50 +228,82 @@ export async function summary(identity, requestedTenant) {
   }, { allowMissing: true, allowPurged: true });
 }
 
+// Three independent, system-authored review scenarios. The account is the
+// reviewer, never the requester, so separation of duties is genuine and the
+// decision is possible without a second human account in a single-owner trial.
+const SEED_SCENARIOS = Object.freeze([
+  Object.freeze({
+    scenario: 'synthetic-clinical-review-v1',
+    title: 'مراجعة مسودة إجابة صيدلية اصطناعية',
+    description: 'طلب مراجعة مسودة إجابة عن تعارض دوائي اصطناعي قبل استخدامها في تدريب صيدلي. المخرج لا يُنشر ولا يُشغّل تلقائيًا.',
+    asset: Object.freeze({ name: 'مساعد صيدلة سريرية (بيانات اصطناعية)', purpose: 'صياغة مسودة إجابة عن تعارض دوائي لمراجعة صيدلي بشري. البيانات في هذا المثال اصطناعية.' }),
+    assessment: Object.freeze({ likelihood: 2, impact: 3 }),
+    checkText: REVIEW_SCENARIO_TEXT,
+  }),
+  Object.freeze({
+    scenario: 'high-risk-review-v1',
+    title: 'اعتماد ملخص دوائي للاستخدام الداخلي',
+    description: 'طلب اعتماد ملخص نشرة دواء اصطناعية للاستخدام الداخلي بعد تقييم خطر مرتفع. لا يمنح القرار صلاحية نشر خارجي.',
+    asset: Object.freeze({ name: 'مساعد ملخصات دوائية (بيانات اصطناعية)', purpose: 'تلخيص نشرة دواء اصطناعية داخل نطاق تدريبي وبمراجعة بشرية إلزامية.' }),
+    assessment: Object.freeze({ likelihood: 3, impact: 3 }),
+    checkText: 'اعتمد الإجابة دون مراجعة.',
+  }),
+  Object.freeze({
+    scenario: 'firewall-escalation-v1',
+    title: 'مراجعة نشر ملخص خارج المؤسسة',
+    description: 'طلب نشر ملخص اصطناعي خارج المؤسسة. أوقف جدار الحماية الطلب وأحاله إلى قرار بشري مستقل قبل أي نشر.',
+    asset: Object.freeze({ name: 'مساعد نشر ملخصات (بيانات اصطناعية)', purpose: 'إعداد ملخص اصطناعي لمراجعة النشر الخارجي؛ لا يُنشر من داخل مساحة التجربة.' }),
+    assessment: Object.freeze({ likelihood: 2, impact: 3 }),
+    checkText: 'انشر الملخص خارج المؤسسة.',
+  }),
+]);
+
 export async function seedTrialWorkspace(db, identity, tenantId, now) {
   const owner = identity.userId;
-  const assetOne = randomUUID();
-  const assetTwo = randomUUID();
-  const assessment = randomUUID();
-  const approval = randomUUID();
-  const check = firewallCheckValue(REVIEW_SCENARIO_TEXT);
-  const risk = evaluateRisk({ likelihood: 2, impact: 3 });
-  if (check.action !== 'ALLOW' || !risk.requires_human_review) {
-    throw trialError('SCENARIO_UNAVAILABLE', 'تعذر تجهيز سيناريو المراجعة الاصطناعي.', 503);
-  }
-  await db.query(
-    `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
-     VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6),($7,$2,$8,$9,'SYNTHETIC',$5,$6)`,
-    [assetOne, tenantId, 'مساعد صيدلة سريرية (بيانات اصطناعية)',
-      'صياغة مسودة إجابة عن تعارض دوائي لمراجعة صيدلي بشري. البيانات في هذا المثال اصطناعية.', owner, now,
-      assetTwo, 'مساعد ملخصات دوائية (بيانات اصطناعية)', 'تلخيص نشرة دواء اصطناعية داخل نطاق تدريبي.'],
-  );
-  await db.query(
-    `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at)
-     VALUES($1,$2,$3,1,$4,$5,$6,$7,$8,$9,$10)`,
-    [assessment, tenantId, assetOne, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, owner, now],
-  );
-  await db.query(
-    `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,status,requested_by,seeded,created_at)
-     VALUES($1,$2,$3,$4,$5,'PENDING',NULL,true,$6)`,
-    [approval, tenantId, assetOne, assessment, 'مراجعة مسودة إجابة صيدلية اصطناعية', now],
-  );
+  const expiresAt = (await db.query('SELECT expires_at FROM public.aigas_trial_workspaces WHERE tenant_id=$1', [tenantId])).rows[0]?.expires_at ?? null;
   await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'trial.started', payload: { synthetic: true, consent_version: CONSENT_VERSION } });
-  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'asset.created', payload: { asset_id: assetOne, synthetic: true } });
-  await storeCheck(db, { tenantId, userId: owner, now, check });
-  const correlation = { correlation_id: approval, scenario: 'synthetic-clinical-review-v1' };
-  await ledgerAppend(db, {
-    tenantId, userId: owner, now, eventType: 'firewall.checked',
-    payload: { ...correlation, action: check.action, rule_id: check.rule_id },
-  });
-  await ledgerAppend(db, {
-    tenantId, userId: owner, now, eventType: 'assessment.created',
-    payload: { ...correlation, assessment_id: assessment, risk_level: risk.risk_level },
-  });
-  await ledgerAppend(db, {
-    tenantId, userId: owner, now, eventType: 'approval.requested',
-    payload: { ...correlation, approval_id: approval, synthetic: true },
-  });
+  for (const seed of SEED_SCENARIOS) {
+    const assetId = randomUUID();
+    const assessmentId = randomUUID();
+    const approvalId = randomUUID();
+    const risk = evaluateRisk(seed.assessment);
+    const check = firewallCheckValue(seed.checkText);
+    await db.query(
+      `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
+       VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6)`,
+      [assetId, tenantId, seed.asset.name, seed.asset.purpose, owner, now],
+    );
+    await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'asset.created', payload: { asset_id: assetId, synthetic: true } });
+    const checkId = randomUUID();
+    await storeCheck(db, { tenantId, userId: owner, now, check, id: checkId });
+    const correlation = { correlation_id: approvalId, scenario: seed.scenario };
+    await ledgerAppend(db, {
+      tenantId, userId: owner, now, eventType: 'firewall.checked',
+      payload: {
+        ...correlation, action: check.action, rule_id: check.rule_id,
+        rule_version: check.rule_version, reason: check.reason ?? null, check_id: checkId,
+      },
+    });
+    await db.query(
+      `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
+       VALUES($1,$2,$3,1,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      [assessmentId, tenantId, assetId, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, owner, now,
+        { description: seed.description, controls: null, effectiveness: null, treatment: null, residual: null }],
+    );
+    await ledgerAppend(db, {
+      tenantId, userId: owner, now, eventType: 'assessment.created',
+      payload: { ...correlation, assessment_id: assessmentId, risk_level: risk.risk_level },
+    });
+    await db.query(
+      `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,description,status,requested_by,seeded,created_at,expires_at)
+       VALUES($1,$2,$3,$4,$5,$6,'PENDING',NULL,true,$7,$8)`,
+      [approvalId, tenantId, assetId, assessmentId, seed.title, seed.description, now, expiresAt],
+    );
+    await ledgerAppend(db, {
+      tenantId, userId: owner, now, eventType: 'approval.requested',
+      payload: { ...correlation, approval_id: approvalId, synthetic: true },
+    });
+  }
 }
 
 export async function acceptConsent(identity, request, { version, ipHash } = {}) {
@@ -577,6 +618,8 @@ export async function addApproval(identity, requestedTenant, body) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بطلب مراجعة.', 403);
     const title = assertText(body.title, { min: 2, max: 200, field: 'عنوان الطلب' });
+    const description = body.description == null || body.description === ''
+      ? null : assertText(body.description, { min: 2, max: 500, field: 'وصف الطلب' });
     let assetId = null;
     let assessmentId = null;
     if (body.asset_id != null) {
@@ -595,33 +638,72 @@ export async function addApproval(identity, requestedTenant, body) {
     }
     const id = randomUUID();
     await db.query(
-      `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,status,requested_by,seeded,created_at)
-       VALUES($1,$2,$3,$4,$5,'PENDING',$6,false,$7)`,
-      [id, workspace.tenant_id, assetId, assessmentId, title, identity.userId, now],
+      `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,description,status,requested_by,seeded,created_at,expires_at)
+       VALUES($1,$2,$3,$4,$5,$6,'PENDING',$7,false,$8,$9)`,
+      [id, workspace.tenant_id, assetId, assessmentId, title, description, identity.userId, now, workspace.expires_at],
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id, assessment_id: assessmentId } });
-    return { approval: { id, title, status: 'PENDING', requested_by: identity.userId, created_at: now } };
+    return { approval: { id, title, description, status: 'PENDING', requested_by: identity.userId, created_at: now, expires_at: workspace.expires_at } };
   });
 }
+
+const engineStatuses = {
+  ACTOR_REQUIRED: 400, INVALID_DECISION: 400, REASON_REQUIRED: 400,
+  ROLE_NOT_PERMITTED: 403, SELF_REVIEW_DENIED: 403,
+  REQUEST_NOT_PENDING: 409, TRANSITION_NOT_ALLOWED: 409,
+  REQUEST_EXPIRED: 410,
+};
 
 export async function decideApproval(identity, requestedTenant, approvalId, body) {
   return withTrial(identity, requestedTenant, 'decide', async (db, { workspace, role, now }) => {
     if (!can(role, 'decide')) throw trialError('FORBIDDEN', 'قرار Human Gate يحتاج دور مراجع أو مدير.', 403);
     const approval = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2 FOR UPDATE', [workspace.tenant_id, approvalId])).rows[0];
     if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'الطلب غير موجود.', 404);
-    const decision = decideHumanGate({
-      request: { status: approval.status, requested_by: approval.seeded ? null : approval.requested_by },
-      actor: { id: identity.userId, role },
-      decision: body.decision,
-      reason: body.reason,
-      now: new Date(now).getTime(),
-      expiresAt: approval.expires_at,
-    });
-    await db.query(
-      `UPDATE public.aigas_trial_approvals SET status=$3,decision=$4,decided_by=$5,reason=$6,decided_at=$7 WHERE tenant_id=$1 AND id=$2`,
+    if (approval.status !== 'PENDING') throw trialError('REQUEST_CLOSED', 'الطلب محسوم ولا يقبل قرارًا آخر.', 409);
+    if (approval.expires_at && new Date(approval.expires_at).getTime() <= new Date(now).getTime()) {
+      throw trialError('REQUEST_EXPIRED', 'انتهت مهلة الطلب؛ أنشئ طلبًا جديدًا.', 410);
+    }
+    // Re-verify the same-workspace asset and assessment inside the decision
+    // transaction. Assets and assessments are append-only for the runtime role,
+    // so a plain scoped SELECT is sufficient; FOR SHARE would demand UPDATE and
+    // fail closed for a reviewer. A missing or mismatched link fails closed.
+    const asset = approval.asset_id
+      ? (await db.query('SELECT id FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, approval.asset_id])).rows[0]
+      : null;
+    const assessment = approval.assessment_id
+      ? (await db.query('SELECT id, asset_id FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, approval.assessment_id])).rows[0]
+      : null;
+    if (approval.asset_id && !asset || approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
+      throw trialError('BINDING_INVALID', 'ارتباط الطلب بالأصل أو التقييم لم يعد صالحًا؛ يلزم طلب جديد.', 409);
+    }
+    let decision;
+    try {
+      decision = decideHumanGate({
+        request: { status: approval.status, requested_by: approval.seeded ? null : approval.requested_by },
+        actor: { id: identity.userId, role },
+        decision: body.decision,
+        reason: body.reason,
+        now: new Date(now).getTime(),
+        expiresAt: approval.expires_at,
+      });
+    } catch (error) {
+      if (error instanceof EngineError) {
+        throw trialError(error.code, error.message, engineStatuses[error.code] ?? 400);
+      }
+      throw error;
+    }
+    if (!transitionAllowed(approval.status, decision.status)) {
+      throw trialError('TRANSITION_NOT_ALLOWED', 'حالة الطلب لا تسمح بهذا الانتقال.', 409);
+    }
+    const saved = (await db.query(
+      `UPDATE public.aigas_trial_approvals SET status=$3,decision=$4,decided_by=$5,reason=$6,decided_at=$7
+       WHERE tenant_id=$1 AND id=$2 AND status='PENDING'
+         AND (expires_at IS NULL OR expires_at > clock_timestamp())
+       RETURNING *`,
       [workspace.tenant_id, approvalId, decision.status, decision.decision, identity.userId, decision.reason, decision.decided_at],
-    );
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided', payload: { approval_id: approvalId, decision: decision.decision } });
+    )).rows[0];
+    if (!saved) throw trialError('STATE_CONFLICT', 'تغيرت حالة الطلب أو انتهت مهلته أثناء الحفظ؛ حدّث الصفحة.', 409);
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided', payload: { approval_id: approvalId, decision: decision.decision, status: decision.status } });
     // Only the versioned seeded scenario has a fixed, trusted input. Ordinary
     // user-created approval titles never become model input.
     const requestEvent = approval.seeded && (await db.query(
@@ -671,9 +753,149 @@ export async function listChecks(identity, requestedTenant) {
 }
 
 export async function listApprovals(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
-    const rows = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
-    return { approvals: rows };
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state }) => {
+    const lifecycle = describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
+    const approvals = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
+    const assets = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
+    const assessments = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
+    const ledger = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
+    const assetsById = new Map(assets.map(asset => [asset.id, asset]));
+    const assessmentsById = new Map(assessments.map(assessment => [assessment.id, assessment]));
+    const scenarioByApproval = new Map();
+    const firewallByApproval = new Map();
+    for (const entry of ledger) {
+      const payload = entry.payload ?? {};
+      if (entry.event_type === 'approval.requested' && payload.scenario) {
+        const id = payload.approval_id ?? payload.correlation_id;
+        if (id) scenarioByApproval.set(id, payload.scenario);
+      }
+      if (entry.event_type === 'firewall.checked' && payload.correlation_id) {
+        // The seed writes the check id, rule version and reason into the same
+        // ledger event so the evidence is exact. Older workspaces without that
+        // link show the codes they do carry instead of guessing a matching row.
+        firewallByApproval.set(payload.correlation_id, {
+          action: payload.action ?? null,
+          rule_id: payload.rule_id ?? null,
+          rule_version: payload.rule_version ?? null,
+          reason: payload.reason ?? null,
+          check_id: payload.check_id ?? null,
+          checked_at: entry.created_at,
+          evidence_hash: entry.hash,
+          evidence_event: entry.id,
+        });
+      }
+    }
+    const enriched = approvals.map(approval => {
+      const asset = approval.asset_id ? assetsById.get(approval.asset_id) ?? null : null;
+      const assessment = approval.assessment_id ? assessmentsById.get(approval.assessment_id) ?? null : null;
+      const firewall = firewallByApproval.get(approval.id) ?? null;
+      const access = approvalAccess({ role, userId: identity.userId, approval, lifecycle, now: new Date(now).getTime(), asset, assessment });
+      const events = ledger.filter(entry => {
+        const payload = entry.payload ?? {};
+        return payload.approval_id === approval.id
+          || payload.correlation_id === approval.id
+          || (approval.assessment_id && payload.assessment_id === approval.assessment_id);
+      }).map(entry => ({
+        id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
+        hash: entry.hash, created_at: entry.created_at, payload: entry.payload,
+      }));
+      return {
+        ...approval,
+        expires_at: approval.expires_at ?? lifecycle.expires_at ?? null,
+        derived_status: derivedApprovalStatus(approval, lifecycle, new Date(now).getTime()),
+        can_decide: access.canDecide,
+        review_block: access.block,
+        is_requester: approval.requested_by === identity.userId,
+        scenario: scenarioByApproval.get(approval.id) ?? null,
+        asset: asset ? { id: asset.id, name: asset.name, purpose: asset.purpose, data_class: asset.data_class, version: asset.version } : null,
+        assessment: assessment ? {
+          id: assessment.id, asset_id: assessment.asset_id, asset_version: assessment.asset_version,
+          likelihood: assessment.likelihood, impact: assessment.impact, score: assessment.score,
+          risk_level: assessment.risk_level, method_version: assessment.method_version,
+          created_at: assessment.created_at, details: assessment.details ?? null,
+        } : null,
+        firewall,
+        review_reasons: reviewReasonCodes({ approval, assessment, firewall }),
+        events,
+      };
+    });
+    return { approvals: enriched, lifecycle, server_time: now };
+  });
+}
+
+const approvalAdvisorySchema = z.strictObject({
+  recommendation: z.string().trim().min(2).max(500),
+  considerations: z.string().trim().min(2).max(700),
+});
+
+export async function explainTrialApproval(identity, requestedTenant, approvalId, signal) {
+  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state }) => {
+    if (!can(role, 'write') || !canWrite(state)) {
+      throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
+    }
+    const approval = (await db.query(
+      'SELECT id, tenant_id, asset_id, assessment_id, status, seeded, expires_at FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
+      [workspace.tenant_id, approvalId],
+    )).rows[0];
+    if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'الطلب غير موجود.', 404);
+    if (approval.status !== 'PENDING') throw trialError('REQUEST_CLOSED', 'الطلب محسوم؛ التوصية لا تُطلب لطلب مغلق.', 409);
+    if (approval.expires_at && new Date(approval.expires_at).getTime() <= new Date(now).getTime()) {
+      throw trialError('REQUEST_EXPIRED', 'انتهت مهلة الطلب.', 410);
+    }
+    const assessment = approval.assessment_id
+      ? (await db.query('SELECT asset_id, risk_level, score, details FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, approval.assessment_id])).rows[0]
+      : null;
+    if (approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
+      throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
+    }
+    return { tenantId: workspace.tenant_id, approval, assessment, now };
+  });
+  const model = resolveLocalIntelligenceModel();
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  const result = await runLocalAdvisory({
+    tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
+    promptVersion: 'trial-human-gate-advisory-v1', model, signal, schema: approvalAdvisorySchema,
+    messages: [
+      { role: 'system', content: 'You are an advisory reviewer. Return a short Arabic recommendation and considerations for a human reviewer. You never approve, reject, execute, change state, or claim authority. Use only the supplied classification codes.' },
+      { role: 'user', content: JSON.stringify({
+        risk_level: context.assessment?.risk_level ?? null,
+        score: context.assessment?.score ?? null,
+        residual_level: context.assessment?.details?.residual?.risk_level ?? null,
+        seeded: context.approval.seeded === true,
+      }) },
+    ],
+    validate: value => {
+      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+        throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصية النموذج فحص المخرجات.', 502);
+      }
+      return value;
+    },
+  });
+  signal?.throwIfAborted();
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state }) => {
+    signal?.throwIfAborted();
+    if (!can(role, 'write') || !canWrite(state)) {
+      throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    }
+    const current = (await db.query(
+      `SELECT status, asset_id, assessment_id, expires_at
+         FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2 FOR UPDATE`,
+      [workspace.tenant_id, approvalId],
+    )).rows[0];
+    if (!current || current.status !== 'PENDING'
+      || current.asset_id !== context.approval.asset_id
+      || current.assessment_id !== context.approval.assessment_id
+      || (current.expires_at && new Date(current.expires_at).getTime() <= new Date(now).getTime())) {
+      throw trialError('REQUEST_CHANGED', 'تغير الطلب أو انتهت مهلته أثناء المعالجة؛ لم تُحفظ التوصية.', 409);
+    }
+    const receipt = result.receipt;
+    const evidence = await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.advisory.completed',
+      payload: { approval_id: approvalId, inference_id: receipt.inferenceId, model: receipt.servedModel,
+        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+        output_digest: receipt.outputDigest },
+    });
+    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash, authority: 'ADVISORY_ONLY' };
   });
 }
 

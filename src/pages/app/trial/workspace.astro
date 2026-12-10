@@ -1,6 +1,7 @@
 ---
 import RiskWorkspace from '../../../features/governance-lab/risk-engine/Workspace.astro';
 import FirewallWorkspace from '../../../features/governance-lab/firewall/Workspace.astro';
+import HumanGateWorkspace from '../../../features/governance-lab/human-gate/Workspace.astro';
 import TrialLifecycle from '../../../features/trial/lifecycle/TrialLifecycle.astro';
 import AppLayout from '../../../layouts/AppLayout.astro';
 import Card from '../../../components/design-system/Card.astro';
@@ -64,27 +65,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
           <div class="trial-grid">
             <RiskWorkspace />
             <FirewallWorkspace />
-            <section id="human-gate" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="human-gate-title" hidden>
-              <h2 id="human-gate-title">قرار بشري</h2>
-              <p>في سيناريو المراجعة الاصطناعي المرفق بالمساحات الجديدة، يشغّل الاعتماد محاكاة Secure Chat ويضيف النتيجة إلى Ledger.</p>
-              <div class="lab-split">
-                <div class="lab-panel">
-                  <form data-approval-form class="trial-form">
-                    <label for="approval-title">عنوان الطلب</label>
-                    <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
-                    <label for="approval-asset">الأصل المرتبط (اختياري)</label>
-                    <select id="approval-asset" name="asset_id" data-approval-asset></select>
-                    <label for="approval-assessment">تقييم المخاطر (اختياري)</label>
-                    <select id="approval-assessment" name="assessment_id" data-approval-assessment></select>
-                    <Button type="submit">اطلب مراجعة</Button>
-                  </form>
-                </div>
-                <section class="lab-panel lab-outcome" aria-label="نتيجة العملية">
-                  <p class="trial-result" data-approval-result role="status"></p>
-                  <ul data-approvals class="trial-list"></ul>
-                </section>
-              </div>
-            </section>
+            <HumanGateWorkspace />
             <section id="ledger" class="lab-product" data-lab-panel tabindex="-1" aria-labelledby="ledger-title" hidden>
               <h2 id="ledger-title">سجل الأدلة</h2>
               <div class="lab-split">

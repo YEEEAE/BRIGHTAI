@@ -1,0 +1,56 @@
+{
+  "phase": "R8.3",
+  "reference": {
+    "file": "bright-ai-3.html",
+    "sha256": "0376cac92bd9d78735901e2c3a8d2b80f223356aa94daadff8a4d9dfd27f95fc",
+    "lines": 874,
+    "title": "BRIGHT AI — مختبر مراجعة القرار البشري"
+  },
+  "implementation_root": "src/features/governance-lab/human-gate",
+  "files": [
+    "src/features/governance-lab/human-gate/Workspace.astro",
+    "src/features/governance-lab/human-gate/styles.css",
+    "src/features/governance-lab/human-gate/controller.ts",
+    "src/features/governance-lab/human-gate/types.ts"
+  ],
+  "components": [
+    { "id": "ref-01", "reference_lines": "1-14,43-47", "component": "RTL document, Arabic + Outfit fonts, antialiasing", "status": "ADAPTED", "implementation": "styles.css #human-gate (project Plex Arabic + Outfit, tokens inherited from the workbench)", "evidence": "dir=rtl asserted by tests/trial-workspace.e2e.mjs" },
+    { "id": "ref-02", "reference_lines": "60-66", "component": "Ground background and page spacing", "status": "ADAPTED", "implementation": "panel sits inside the existing lab surface; #human-gate spacing keeps the reference rhythm", "evidence": "VISUAL-COMPARISON.md" },
+    { "id": "ref-03", "reference_lines": "68-72", "component": ".en LTR isolation for identifiers", "status": "IMPLEMENTED", "implementation": "styles.css .en; request ids use dir=ltr", "evidence": "Workspace.astro request-id" },
+    { "id": "ref-04", "reference_lines": "74-77", "component": "Centered 1200px shell", "status": "IMPLEMENTED", "implementation": ".hg-shell { max-inline-size: 1200px; margin-inline: auto }", "evidence": "styles.css" },
+    { "id": "ref-05", "reference_lines": "79-86", "component": "Minimal top bar", "status": "IMPLEMENTED", "implementation": "Workspace.astro .topbar", "evidence": "styles.css .topbar" },
+    { "id": "ref-06", "reference_lines": "88-109", "component": "Brand mark and BRIGHT AI wordmark", "status": "IMPLEMENTED", "implementation": "Workspace.astro inline SVG + .brand-name", "evidence": "styles.css .brand/.brand-mark/.brand-name" },
+    { "id": "ref-07", "reference_lines": "111-129", "component": "Lab status badge with dot", "status": "ADAPTED", "implementation": "Workspace.astro .lab-badge; text states synthetic data and server-recorded decisions instead of the reference's offline claim", "evidence": "styles.css .lab-badge" },
+    { "id": "ref-08", "reference_lines": "131-138", "component": "Rounded main lab window", "status": "IMPLEMENTED", "implementation": ".hg-window", "evidence": "styles.css" },
+    { "id": "ref-09", "reference_lines": "140-155", "component": "Control strip with meta line", "status": "IMPLEMENTED", "implementation": ".control-strip + .strip-meta", "evidence": "Workspace.astro" },
+    { "id": "ref-10", "reference_lines": "157-187", "component": "Scenario chips with active state", "status": "ADAPTED", "implementation": "Three chips bound to the three persisted system scenarios (synthetic-clinical-review-v1, high-risk-review-v1, firewall-escalation-v1); clicking selects the real request instead of swapping local fixtures", "evidence": "controller.ts chips handler; types.ts scenarioPresets" },
+    { "id": "ref-11", "reference_lines": "189-192", "component": "Exercise panel padding", "status": "IMPLEMENTED", "implementation": ".exercise-panel", "evidence": "styles.css" },
+    { "id": "ref-12", "reference_lines": "194-199", "component": "Two-column review grid", "status": "IMPLEMENTED", "implementation": ".split-grid 1.05fr/1fr; collapses to one column at 900px", "evidence": "styles.css media query" },
+    { "id": "ref-13", "reference_lines": "201-210", "component": "Column headings", "status": "IMPLEMENTED", "implementation": ".col-heading", "evidence": "Workspace.astro" },
+    { "id": "ref-14", "reference_lines": "212-218", "component": "Inset message box", "status": "IMPLEMENTED", "implementation": ".message-box", "evidence": "styles.css" },
+    { "id": "ref-15", "reference_lines": "220-226", "component": "Request card surface", "status": "IMPLEMENTED", "implementation": ".request-card", "evidence": "Workspace.astro" },
+    { "id": "ref-16", "reference_lines": "228-251", "component": "Request header, id chip and tag", "status": "IMPLEMENTED", "implementation": ".request-header/.request-id/.request-tag; values from the persisted approval", "evidence": "controller.ts renderRequest" },
+    { "id": "ref-17", "reference_lines": "253-264", "component": "Request title and summary", "status": "IMPLEMENTED", "implementation": ".request-title/.request-summary; title/description from the server, summary falls back to a policy note", "evidence": "controller.ts renderRequest; migrations/0065 adds description" },
+    { "id": "ref-18", "reference_lines": "266-332", "component": "Native evidence accordion with chevron and evidence items", "status": "ADAPTED", "implementation": "details/summary preserved 1:1; items now show the linked asset, linked risk assessment, firewall evidence with hash, derived review reasons, and decision limits", "evidence": "controller.ts renderEvidence/firewallItem" },
+    { "id": "ref-19", "reference_lines": "334-341", "component": "Field label", "status": "IMPLEMENTED", "implementation": ".field-label", "evidence": "styles.css" },
+    { "id": "ref-20", "reference_lines": "343-392", "component": "Native radio decision group with checked/focus states", "status": "IMPLEMENTED", "implementation": "fieldset + native radios; APPROVE/REJECT map to the engine. The reference's third option (RETURN) is rendered disabled with a visible note because the trial engine has no return/information-request transition", "evidence": "Workspace.astro #hg-dec-return disabled + #hg-return-note; approval-authority.mjs transition allow-list" },
+    { "id": "ref-21", "reference_lines": "394-413", "component": "Rationale textarea", "status": "IMPLEMENTED", "implementation": ".text-area #hg-rationale maxlength=500", "evidence": "controller.ts submit validation" },
+    { "id": "ref-22", "reference_lines": "415-428", "component": "Inline error note", "status": "IMPLEMENTED", "implementation": ".error-note shown when non-empty (no hidden class toggling in JS)", "evidence": "controller.ts showError" },
+    { "id": "ref-23", "reference_lines": "430-482", "component": "Primary submit and secondary reset", "status": "IMPLEMENTED", "implementation": ".action-row/.btn-primary/.btn-secondary with disabled and focus states", "evidence": "styles.css; controller.ts reset handler" },
+    { "id": "ref-24", "reference_lines": "484-543", "component": "Outcome card, reason list, step nodes, titles and descriptions", "status": "IMPLEMENTED", "implementation": ".outcome-card/.reason-list/.reason-item/.step-node; default pending entry matches the reference", "evidence": "controller.ts renderOutcome/reasonItem" },
+    { "id": "ref-25", "reference_lines": "545-569", "component": "Responsive 900px and 560px rules", "status": "IMPLEMENTED", "implementation": "same breakpoints; decision group stacks at 560px; no horizontal overflow measured at 320-1920", "evidence": "styles.css; e2e width loop" },
+    { "id": "ref-26", "reference_lines": "571-576", "component": "prefers-reduced-motion disables animation/transition", "status": "IMPLEMENTED", "implementation": "media query inside #human-gate", "evidence": "styles.css" },
+    { "id": "ref-27", "reference_lines": "693-799", "component": "Case data, switching and reset", "status": "ADAPTED", "implementation": "Switching selects a persisted request; reset restores the server-rendered state instead of local fixture state", "evidence": "controller.ts setSelected/reset" },
+    { "id": "ref-28", "reference_lines": "826-867", "component": "Decision validation and recorded decision log", "status": "ADAPTED", "implementation": "Validation preserved (decision + rationale); the decision is posted to the real engine and the log renders the server's status, actor, time and reason", "evidence": "controller.ts submit handler; service.decideApproval" },
+    { "id": "ref-29", "reference_lines": "851-858", "component": "Recorded state tag and local time", "status": "ADAPTED", "implementation": "State tag shows the persisted decision label; times are rendered in Asia/Riyadh from server timestamps", "evidence": "controller.ts reviewTime" },
+    { "id": "ext-01", "component": "Approval queue with search and status filter", "status": "ADDED", "implementation": "Workspace.astro queue + controller.ts renderQueue; required to review persisted requests", "evidence": "e2e [data-approvals]" },
+    { "id": "ext-02", "component": "Create review request form", "status": "ADDED", "implementation": "Workspace.astro [data-approval-form]; title/description/asset/assessment; server enforces ownership and binding", "evidence": "trial-workspace.e2e.mjs" },
+    { "id": "ext-03", "component": "Per-request event history", "status": "ADDED", "implementation": "[data-hg-event-list] from approval.events; links to the full Ledger by approval id", "evidence": "controller.ts renderEvents" },
+    { "id": "ext-04", "component": "Advisory recommendation panel", "status": "ADDED", "implementation": "POST approvals/{id}/advisory; advisory-only, no decision or execution authority", "evidence": "service.explainTrialApproval; response authority=ADVISORY_ONLY" },
+    { "id": "ext-05", "component": "Explicit state path (PENDING/APPROVED/REJECTED)", "status": "ADDED", "implementation": "[data-hg-transition-list] marked with aria-current from derived_status", "evidence": "controller.ts renderTransitions" }
+  ],
+  "not_implemented_on_purpose": [
+    { "reference_behavior": "Return for review / request more information", "reason": "The trial engine persists only APPROVE/REJECT and exposes no return or information-request transition; rendering an enabled control would be a dead action", "evidence": "src/server/trial/approval-authority.mjs APPROVAL_TRANSITIONS" },
+    { "reference_behavior": "Client-only decision state and local fixtures", "reason": "Replaced by server-authoritative decisions and persisted synthetic scenarios, as required", "evidence": "src/server/trial/service.mjs" }
+  ]
+}

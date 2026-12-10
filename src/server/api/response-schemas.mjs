@@ -233,9 +233,16 @@ export const responseSchemas = {
     explanation: z.string(), recommendation: z.string(), inference_id: id, model: z.string(),
     evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
   }),
-  'GET /app/api/trial/workspace/approvals': z.strictObject({ approvals: rows }),
+  'GET /app/api/trial/workspace/approvals': z.strictObject({
+    approvals: rows, lifecycle: record, server_time: instant,
+  }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({ approval: record }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ approval: record }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': z.strictObject({
+    advisory: z.strictObject({ recommendation: z.string(), considerations: z.string() }),
+    inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    authority: z.literal('ADVISORY_ONLY'),
+  }),
   'GET /app/api/trial/workspace/ledger': z.strictObject({ entries: rows }),
   'GET /app/api/trial/workspace/ledger/verify': z.strictObject({
     state: z.enum(['VERIFIED', 'BLOCKED', 'UNVERIFIED']), reason: z.string(), checked: z.number().int(),

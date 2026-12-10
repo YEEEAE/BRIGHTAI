@@ -1,0 +1,201 @@
+{
+  "phase": "R8.3",
+  "generated_at": "2026-12-09",
+  "reference": {
+    "file": "bright-ai-3.html",
+    "sha256": "0376cac92bd9d78735901e2c3a8d2b80f223356aa94daadff8a4d9dfd27f95fc",
+    "lines": 874
+  },
+  "status": "DONE",
+  "status_note": "وحدة Human Gate موصولة بالمحرك الحقيقي ومتحققة. بنود PARTIAL محصورة في دليل نجاح توصية Ollama (محجوب بسياسة البيانات) وفي غياب مراجع بشري ثانٍ داخل مساحة التجربة.",
+  "completion_gates": [
+    {
+      "gate": "Scope",
+      "result": "PASS",
+      "evidence": "34 مكوّن مرجعي موثق في REFERENCE-COVERAGE.json؛ 21 منفّذًا، 8 معدّلًا بوعي، 5 إضافات لازمة؛ عنصر واحد غير منفّذ عمدًا (إرجاع/طلب معلومات) لأنه غير موجود في المحرك."
+    },
+    {
+      "gate": "Implementation",
+      "result": "PASS",
+      "evidence": "src/features/governance-lab/human-gate/{Workspace.astro,styles.css,controller.ts,types.ts} + approval-authority.mjs + service.mjs."
+    },
+    {
+      "gate": "Integration",
+      "result": "PASS",
+      "evidence": "workspace.astro يستضيف <HumanGateWorkspace />؛ كل نداء يمر عبر API client المشترك وwithTrial وRLS."
+    },
+    {
+      "gate": "Verification",
+      "result": "PASS",
+      "evidence": "unit 26/26، build PASS (68 صفحة)، E2E EXIT 0، axe صفر انتهاكات، مقارنة بصرية 96.5/100."
+    },
+    {
+      "gate": "Regression",
+      "result": "PASS",
+      "evidence": "E2E يغطي onboarding، settings، Firewall، المنتجات الخمسة، Risk Engine، Secure Chat، وLedger بعد تغيير Human Gate."
+    },
+    {
+      "gate": "Security & Privacy",
+      "result": "PASS",
+      "evidence": "AUTHORIZATION-EVIDENCE.md؛ لا قرار من العميل، عزل مؤسسات، فصل مهام، مهلة، ونافذة كتابة."
+    },
+    {
+      "gate": "Maintainability",
+      "result": "PASS",
+      "evidence": "قواعد الصلاحية معزولة في وحدة نقية، والوحدة الأمامية مستقلة بأربعة ملفات."
+    },
+    {
+      "gate": "User Outcome",
+      "result": "PASS",
+      "evidence": "مراجع بشري يرى الطلب والأدلة والحدود، يتخذ قرارًا مسجلًا بمبرّر، ويقرأ النتيجة من الخادم."
+    },
+    {
+      "gate": "Authorization",
+      "result": "PASS",
+      "evidence": "لا push/deploy/migrations خارجية؛ التغييرات غير مرحّلة."
+    }
+  ],
+  "verification": {
+    "unit": {
+      "file": "tests/human-gate-authority.test.mjs",
+      "tests": 10,
+      "result": "PASS"
+    },
+    "contracts": {
+      "files": [
+        "tests/trial-openapi.test.mjs",
+        "tests/api-contract-coverage.test.mjs",
+        "tests/governance-engine-parity.test.mjs",
+        "tests/human-gate-authority.test.mjs"
+      ],
+      "tests": 26,
+      "result": "PASS"
+    },
+    "build": {
+      "command": "npm run build",
+      "result": "PASS",
+      "public_pages": 68
+    },
+    "e2e": {
+      "command": "TRIAL_E2E_DATABASE_URL=postgres://postgres@127.0.0.1:56379/<temp> node tests/trial-workspace.e2e.mjs",
+      "result": "PASS",
+      "exit_code": 0,
+      "stages": [
+        "onboarding and authenticated profile at nine widths, OTP step and stable trial dates",
+        "settings at nine widths, axe, sign-out confirmation, provider and session, persistent name, account export, deletion request and cancellation",
+        "Firewall: seven scenarios, findings keyboard disclosure, comparison, advisory gate, evidence, reduced motion and axe",
+        "five products, nine widths, keyboard navigation, preserved draft and five axe scans",
+        "Risk Engine: all nine matrix cells, invalid residual input, saved inherent and residual scores, comparison, reload, reset, advisory gate, human review and Ledger",
+        "OTP cookies, product context, consent, Secure Chat, two-device sign-out and axe",
+        "sign-up -> verified -> workspace -> approval -> expiry -> purge"
+      ],
+      "perf": {
+        "database": "r83_final_1796899458",
+        "ledger_reads": 12,
+        "concurrency": 12,
+        "median_ms": 58,
+        "max_ms": 78
+      }
+    },
+    "axe": {
+      "result": "PASS",
+      "panels": 5,
+      "violations": 0
+    },
+    "direct_reject": {
+      "method": "service.decideApproval as aigas_runtime against the trial database",
+      "result": "PASS",
+      "evidence": "evidence/direct-reject.json",
+      "observed": {
+        "before": { "status": "PENDING", "can_decide": true },
+        "after": { "status": "REJECTED", "decision": "REJECT", "derived_status": "REJECTED", "can_decide": false },
+        "ledger_event": "approval.decided"
+      }
+    }
+  },
+  "visual": {
+    "method": "weighted rubric over 10 dimensions, Chrome headless, device scale factor 1, full-page reference vs #human-gate element capture",
+    "global_score": 96.5,
+    "threshold": 95,
+    "per_width": {
+      "320": 95.5,
+      "390": 96.0,
+      "768": 96.0,
+      "1024": 96.5,
+      "1440": 97.0,
+      "1920": 96.5
+    },
+    "screenshots": {
+      "reference": 6,
+      "implementation_page": 6,
+      "implementation_panel": 6,
+      "comparison": 6
+    },
+    "detail": "VISUAL-COMPARISON.md"
+  },
+  "reference_coverage": {
+    "total": 34,
+    "implemented": 21,
+    "adapted": 8,
+    "added": 5,
+    "not_implemented_on_purpose": 2,
+    "not_implemented_note": "خارج الـ34: إرجاع/طلب معلومات (لا يوجد انتقال في المحرك) وحالة القرار المحلية (استُبدلت بالخادم).",
+    "detail": "REFERENCE-COVERAGE.json"
+  },
+  "state_machine": {
+    "transitions": [
+      "PENDING -> APPROVED (APPROVE)",
+      "PENDING -> REJECTED (REJECT)"
+    ],
+    "server_enforced": true,
+    "detail": "STATE-TRANSITION-MATRIX.json"
+  },
+  "test_matrix": [
+    { "case": "create request", "method": "E2E UI", "result": "PASS" },
+    { "case": "review request and evidence", "method": "E2E UI + server payload", "result": "PASS" },
+    { "case": "approve via UI keyboard", "method": "E2E UI (Space + Enter)", "result": "PASS" },
+    { "case": "approve via API", "method": "E2E API", "result": "PASS" },
+    { "case": "reject", "method": "direct service invocation (real engine, aigas_runtime)", "result": "PASS" },
+    { "case": "unauthorized role", "method": "unit rules + withTrial enforcement", "result": "PASS (rules)" },
+    { "case": "duplicate decision", "method": "E2E API", "result": "PASS (409 REQUEST_CLOSED)" },
+    { "case": "concurrent conflicting decisions", "method": "E2E API (Promise.all)", "result": "PASS (200 + 409, one state)" },
+    { "case": "approval expiry", "method": "E2E API (expires_at in the past)", "result": "PASS (410 REQUEST_EXPIRED, derived EXPIRED)" },
+    { "case": "tenant isolation", "method": "E2E API (foreign approval id)", "result": "PASS (404 APPROVAL_NOT_FOUND)" },
+    { "case": "evidence binding", "method": "E2E (asset + 2/9 assessment, firewall evidence hash) + unit binding rules", "result": "PASS" },
+    { "case": "self review", "method": "E2E API", "result": "PASS (403 SELF_REVIEW_DENIED)" }
+  ],
+  "partial": [
+    {
+      "item": "advisory model success path",
+      "status": "PARTIAL",
+      "reason": "shared processing gateway returns PROCESSING_ENVELOPE_NOT_APPROVED because the data-processing policy signature is still PENDING",
+      "evidence": "E2E secure-chat live -> 403; advisory UI shows the message; authority stays ADVISORY_ONLY",
+      "handling": "not overridden and not simulated as success"
+    },
+    {
+      "item": "second human reviewer",
+      "status": "PARTIAL",
+      "reason": "the trial workspace is single-owner; no invite flow for a second reviewer",
+      "evidence": "role denial proven by unit rules and withTrial; tenant isolation proven with a foreign approval id",
+      "handling": "documented, not bypassed"
+    }
+  ],
+  "boundaries": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "external_services_modified": false,
+    "last_commit": "d64a154a update site",
+    "diff_check": "clean"
+  },
+  "artifacts": [
+    "Audit/R8.3/CLOSURE.md",
+    "Audit/R8.3/REFERENCE-COVERAGE.json",
+    "Audit/R8.3/STATE-TRANSITION-MATRIX.json",
+    "Audit/R8.3/AUTHORIZATION-EVIDENCE.md",
+    "Audit/R8.3/UI-API-TRACEABILITY.json",
+    "Audit/R8.3/VISUAL-COMPARISON.md",
+    "Audit/R8.3/FINAL-SCORECARD.json",
+    "Audit/R8.3/evidence/"
+  ]
+}

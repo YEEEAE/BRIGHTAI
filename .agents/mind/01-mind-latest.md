@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
 - 2026-12-03 MCP عالميًا في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` تحقّق في Phase 02 (MCP health/create/export PASS، Aseprite `1.3.18.6-dev`).
 - 2026-12-02 SOURCE روابط داخلية: 0 هدف مكسور من 269 هدفًا على 84 صفحة، و0 `#fragment` مكسور؛ المسارات الخادمية (`/status/`، `/app/*`، `/auth/sign-up/`) تُحل من `dist/server/entry.mjs` لا كملفات HTML، والضمان `npm run test:links` المطلوب في CI؛ الحي 200 ينتظر T-01. `Audit/a3-internal-links-2026-12-02/REPORT.md`.
 - 2026-12-02 سعر بداية AIGAS المتكاملة ٥٠٠ ريال سعودي شهريًا معتمد للعرض في المصدر؛ السعر النهائي بعرض مكتوب، وأسعار المنتجات الفردية وشروطها مستقلة. `SEO/outputs/sa-content-2026-12-02/`.
@@ -35,3 +36,13 @@
 - 2026-11-30 PARTIAL P21 outbox/تعافٍ: `0055` lease+provider attempts+usage (غير مطبق على بيئة)؛ dispatcher بlease وrecover يحوّل عدم يقين المزوّد بلا نداء ثانٍ، retry آمن فقط، resume يعيد فحص policy/quota/fingerprint، وإعادة الخطوة/الأداة لا تنفّذ مجددًا؛ unit 39/39 وagent suite 56/56 وbuild PASS؛ sink حقيقي/worker مجدول وstaging NOT VERIFIED. `Audit/p21-outbox-recovery-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL ذاكرة الوكلاء (P20): 0054 يضيف ACL على tenant/user/agent/run/session وrole binding وconsent/TTL/versioning وreceipts حذف؛ `agents/memory.mjs` يفصل السياق القصير عن الدائم وينقّح قبل التخزين ويبطل cache عند الحذف/تبديل الدور ويرفض الأسرار/hidden reasoning؛ unit 13/13 وDB PG18.6 1/1 وagent regression 61/61 وbuild PASS؛ staging/production وموفر embeddings حي NOT VERIFIED. `Audit/p20-agent-memory-2026-11-30/REPORT.md`.
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
+
+## Ledger (الأحدث أولًا)
+
+## [2026-12-09] — R8.3 Human Gate داخل مختبر الحوكمة
+- **تم:** وحدة مستقلة بأربعة ملفات تحل محل منطق Human Gate المشترك في `trial-workspace.ts`؛ قرار خادمي ذري (`FOR UPDATE` ثم `UPDATE … WHERE status='PENDING'` مع فحص المهلة والربط وفصل المهام) وقواعد نقية في `approval-authority.mjs`.
+- **تم:** `0065` يضيف وصف الطلب ومهلته؛ `POST …/approvals/{id}/advisory` استشاري فقط (`ADVISORY_ONLY`)؛ دليل firewall مربوط بـ`check_id`/`rule_version` في نفس حدث السجل.
+- **التحقق:** PASS — وحدة 10/10، عقود 26/26، build 68 صفحة، E2E EXIT 0 (`r83_final_1796899458`، median 58ms/max 78ms)، axe 0، مقارنة بصرية 96.5/100.
+- **الحالة:** DONE (PARTIAL: نجاح Ollama محجوب بسياسة معالجة `PENDING`؛ لا مراجع ثانٍ في مساحة أحادية المالك).
+- **ملفات:** `src/server/trial/service.mjs`, `src/server/trial/approval-authority.mjs`, `Audit/R8.3/CLOSURE.md`.
+- **مفتوح:** التغييرات غير مرحّلة، ولا push/deploy؛ وهذا الملف نفسه مقتطع نهاية السطر 36 منذ commit `b4b3658c` ولم يُعد بناؤه.

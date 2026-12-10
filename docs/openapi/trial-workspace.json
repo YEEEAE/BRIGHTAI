@@ -128,6 +128,20 @@
         }
       }
     },
+    "/app/api/trial/workspace/approvals/{approvalId}/advisory": {
+      "post": {
+        "summary": "Request an advisory recommendation; it has no decision or execution authority",
+        "parameters": [{ "$ref": "#/components/parameters/approvalId" }],
+        "responses": {
+          "200": { "description": "Advisory recommendation, considerations, inference reference and Ledger hash" },
+          "403": { "description": "Write window or processing approval refused" },
+          "404": { "description": "Approval unavailable to this account" },
+          "409": { "description": "Approval is already closed" },
+          "502": { "description": "Model response rejected" },
+          "503": { "description": "Local model unavailable" }
+        }
+      }
+    },
     "/app/api/trial/workspace/ledger": {
       "get": { "summary": "List append-only trial ledger entries", "responses": { "200": { "description": "Ledger entries" } } }
     },
@@ -269,6 +283,7 @@
         "type": "object", "additionalProperties": false, "required": ["title"],
         "properties": {
           "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+          "description": { "type": ["string", "null"], "minLength": 2, "maxLength": 500 },
           "asset_id": { "type": ["string", "null"], "format": "uuid" },
           "assessment_id": { "type": ["string", "null"], "format": "uuid" }
         }

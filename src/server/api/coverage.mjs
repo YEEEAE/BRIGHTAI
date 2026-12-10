@@ -1,10 +1,10 @@
 // T05 — explicit coverage register for the HTTP/API surface.
 //
-// The registry in `routes.mjs` is the single source of truth: 71 paths and 118
-// method behaviours (GET/HEAD included). `contract-catalog.mjs` publishes 90
-// operations (HEAD is projected from GET and never a separate published
-// operation). This module derives the register instead of hand-listing it, so a
-// route added to the registry cannot silently drop out of the coverage evidence.
+// The registry in `routes.mjs` is the single source of truth. The current
+// register and published catalog counts are asserted in
+// `tests/api-contract-coverage.test.mjs`. This module derives the register
+// instead of hand-listing it, so a route added to the registry cannot silently
+// drop out of the coverage evidence.
 //
 // Browser authentication and build artifacts deliberately sit outside the /api boundary and
 // therefore outside the 118 denominator. They are listed with a reason and an

@@ -1,0 +1,198 @@
+---
+import { scenarioPresets } from './types';
+import './styles.css';
+---
+
+<section id="human-gate" class="lab-product hg-panel" data-lab-panel tabindex="-1" aria-labelledby="human-gate-title" hidden>
+  <div class="hg-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="4" fill="#111111"></rect>
+          <path d="M9 29L29 9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square"></path>
+        </svg>
+        <span class="brand-name en" dir="ltr">BRIGHT AI</span>
+      </div>
+      <div class="lab-badge" role="status">
+        <span class="lab-badge-dot" aria-hidden="true"></span>
+        <span>بيانات اصطناعية · قرارات مسجّلة على الخادم</span>
+      </div>
+    </header>
+
+    <div class="lab-window hg-window">
+      <h2 id="human-gate-title" class="hg-visually-hidden">القرار البشري Human Gate</h2>
+
+      <div class="control-strip">
+        <span class="strip-meta">راجع الطلب الاصطناعي، افتح الأدلة الداعمة، ثم سجّل قرارك ومبرّرك</span>
+        <div class="scenario-group" role="group" aria-label="اختر طلباً اصطناعياً">
+          {scenarioPresets.map((preset, index) => (
+            <button type="button" class:list={['chip-btn', { active: index === 0 }]} data-hg-scenario={preset.key} aria-pressed={String(index === 0)}>{preset.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <section class="exercise-panel" aria-label="تمرين بوابة القرار البشري">
+        <div class="split-grid">
+          <div>
+            <div class="col-heading">
+              <span>الطلب الاصطناعي قيد المراجعة</span>
+              <span class="en" dir="ltr">Human Gate</span>
+            </div>
+
+            <form id="hg-review-form" class="message-box" data-hg-review-form novalidate>
+              <div class="request-card">
+                <div class="request-header">
+                  <span id="hg-req-id" class="request-id" data-hg-request-id>—</span>
+                  <span id="hg-req-tag" class="request-tag" data-hg-request-tag>—</span>
+                </div>
+                <h3 id="hg-req-title" class="request-title" data-hg-request-title tabindex="-1">جارٍ تحميل طلبات المراجعة…</h3>
+                <p id="hg-req-summary" class="request-summary" data-hg-request-summary>تُقرأ الطلبات من محرك Human Gate في مساحة التجربة.</p>
+              </div>
+
+              <details id="hg-evidence" class="evidence-details" data-hg-evidence>
+                <summary class="evidence-summary">
+                  <span data-hg-evidence-label>فتح الأدلة الداعمة</span>
+                  <svg class="evidence-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </summary>
+                <div id="hg-evidence-body" class="evidence-body" data-hg-evidence-body>
+                  <div class="evidence-item"><strong>لا بيانات بعد</strong>تُحمّل الأدلة المرتبطة بالطلب من الخادم.</div>
+                </div>
+              </details>
+
+              <fieldset class="decision-group" aria-label="اختر القرار" data-hg-decision-group>
+                <div class="decision-option">
+                  <input type="radio" id="hg-dec-approve" name="hg-decision" value="APPROVE" data-hg-decision />
+                  <label class="decision-label" for="hg-dec-approve">اعتماد</label>
+                </div>
+                <div class="decision-option">
+                  <input type="radio" id="hg-dec-reject" name="hg-decision" value="REJECT" data-hg-decision />
+                  <label class="decision-label" for="hg-dec-reject">رفض</label>
+                </div>
+                <div class="decision-option">
+                  <input type="radio" id="hg-dec-return" name="hg-decision" value="RETURN" data-hg-decision-return disabled aria-describedby="hg-return-note" />
+                  <label class="decision-label" for="hg-dec-return">إرجاع</label>
+                </div>
+              </fieldset>
+              <p class="hg-field-note" id="hg-return-note">إرجاع الطلب وطلب معلومات إضافية غير مدعوم في محرك التجربة الحالي؛ لا يُرسل قرار غير معرّف إلى الخادم.</p>
+
+              <label class="field-label" for="hg-rationale">مبرّر القرار (مطلوب)</label>
+              <textarea id="hg-rationale" class="text-area" name="hg-rationale" maxlength="500" required data-hg-rationale placeholder="اكتب سبب اختيارك بناءً على الأدلة الداعمة..."></textarea>
+
+              <div id="hg-form-error" class="error-note" role="alert" data-hg-error></div>
+
+              <div class="action-row">
+                <button type="submit" id="hg-submit" class="btn-primary" data-hg-submit>تسجيل القرار</button>
+                <button type="button" id="hg-reset" class="btn-secondary" data-hg-reset>إعادة ضبط</button>
+              </div>
+            </form>
+
+            <div class="hg-advisory" data-hg-advisory-panel>
+              <div class="hg-advisory-head">
+                <span>توصية استشارية من النموذج المحلي</span>
+                <button type="button" class="btn-secondary hg-advisory-btn" data-hg-advisory disabled>اطلب التوصية</button>
+              </div>
+              <p class="hg-advisory-note">استشارية فقط؛ لا تمنح قرارًا ولا إذن تنفيذ. تُرسل رموز تصنيف محدودة عبر بوابة المعالجة المشتركة.</p>
+              <p class="hg-advisory-result" data-hg-advisory-result role="status">لم تُطلب توصية بعد.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="col-heading">
+              <span>قرارك المسجّل</span>
+              <span id="hg-state-tag" data-hg-state-tag>بانتظار التسجيل</span>
+            </div>
+
+            <div class="outcome-card" aria-live="polite">
+              <ul id="hg-log" class="reason-list" data-hg-outcome>
+                <li class="reason-item">
+                  <span class="step-node pending" aria-hidden="true">1</span>
+                  <div>
+                    <span class="reason-title">لم يُسجّل قرار بعد</span>
+                    <span class="reason-desc">افتح الأدلة الداعمة، اختر (اعتماد / رفض)، واكتب المبرّر ثم اضغط «تسجيل القرار».</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="hg-transition" data-hg-transition>
+              <span class="hg-transition-title">مسار الحالة</span>
+              <ol class="hg-transition-list" data-hg-transition-list>
+                <li data-state="PENDING" aria-current="step">بانتظار القرار</li>
+                <li data-state="APPROVED">موافَق عليه</li>
+                <li data-state="REJECTED">مرفوض</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hg-supplement">
+      <section class="hg-panel-card" aria-labelledby="hg-queue-title">
+        <div class="section-heading">
+          <div><h3 id="hg-queue-title">طلبات المراجعة</h3></div>
+          <span data-hg-count class="hg-count">—</span>
+        </div>
+        <div class="hg-filters">
+          <label class="hg-filter" for="hg-search">بحث في الطلبات
+            <input id="hg-search" type="search" maxlength="128" data-hg-search />
+          </label>
+          <label class="hg-filter" for="hg-status-filter">الحالة
+            <select id="hg-status-filter" data-hg-status-filter>
+              <option value="">الكل</option>
+              <option value="PENDING">بانتظار القرار</option>
+              <option value="APPROVED">موافَق عليه</option>
+              <option value="REJECTED">مرفوض</option>
+              <option value="EXPIRED">منتهي الصلاحية</option>
+            </select>
+          </label>
+          <button type="button" class="btn-secondary" data-hg-clear hidden>امسح التصفية</button>
+        </div>
+        <p class="hg-empty" data-hg-empty hidden>لا توجد طلبات مطابقة داخل مساحة العمل.</p>
+        <ul class="hg-queue" data-approvals></ul>
+      </section>
+
+      <section class="hg-panel-card" aria-labelledby="hg-create-title">
+        <div class="section-heading">
+          <div><h3 id="hg-create-title">طلب مراجعة جديد</h3></div>
+          <span class="hg-count">بيانات اصطناعية</span>
+        </div>
+        <p class="hg-help">الطلب الجديد يُنشأ في مساحة التجربة الحالية. قراره يتطلب مراجعًا مستقلًا؛ مقدم الطلب لا يعتمد طلبه.</p>
+        <form data-approval-form class="hg-create" novalidate>
+          <div class="hg-field">
+            <label for="approval-title">عنوان الطلب</label>
+            <input id="approval-title" name="title" maxlength="200" required placeholder="مراجعة مسودة اصطناعية" />
+          </div>
+          <div class="hg-field">
+            <label for="approval-description">وصف مختصر (اختياري)</label>
+            <textarea id="approval-description" name="description" maxlength="500" rows="3" placeholder="نطاق اصطناعي غير حساس للمراجعة."></textarea>
+          </div>
+          <div class="hg-field">
+            <label for="approval-asset">الأصل المرتبط (اختياري)</label>
+            <select id="approval-asset" name="asset_id" data-approval-asset></select>
+          </div>
+          <div class="hg-field">
+            <label for="approval-assessment">تقييم المخاطر (اختياري)</label>
+            <select id="approval-assessment" name="assessment_id" data-approval-assessment></select>
+          </div>
+          <div class="hg-actions">
+            <button type="submit" class="btn-primary">اطلب مراجعة</button>
+          </div>
+        </form>
+        <p class="trial-result" data-approval-result role="status">—</p>
+      </section>
+
+      <section class="hg-panel-card" aria-labelledby="hg-history-title">
+        <div class="section-heading">
+          <div><h3 id="hg-history-title">سجل الطلب والأدلة</h3></div>
+          <a href="#ledger" class="hg-inline-link" data-hg-open-ledger>عرض سجل الأدلة الكامل</a>
+        </div>
+        <ol class="hg-event-list" data-hg-event-list tabindex="0" aria-label="أحداث الطلب">
+          <li class="hg-empty">اختر طلبًا لعرض أحداثه المرتبطة.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</section>

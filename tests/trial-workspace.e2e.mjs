@@ -195,6 +195,7 @@ try {
   const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext();
+  context.setDefaultTimeout(60000);
   const browserPage = await context.newPage();
   const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
   async function checkAccountLayout(page, surface) {
@@ -391,17 +392,43 @@ try {
     assert(await browserPage.locator('[data-chat-actions]').isHidden());
   }
   await browserPage.locator('nav a[href="#human-gate"]').click();
-  const selectedAsset = await browserPage.locator('#assess-asset').inputValue();
-  await browserPage.locator('#approval-asset').selectOption(selectedAsset);
-  await browserPage.locator('#approval-assessment').selectOption({
-    label: await browserPage.locator('#approval-assessment option').filter({ hasText: '2/9' }).textContent(),
-  });
+  const assetValues = await browserPage.locator('#approval-asset option')
+    .evaluateAll(options => options.map(option => option.value).filter(Boolean));
+  let linkedAsset = '';
+  let linkedAssessment = '';
+  for (const value of assetValues) {
+    await browserPage.locator('#approval-asset').selectOption(value);
+    const option = browserPage.locator('#approval-assessment option').filter({ hasText: '2/9' }).first();
+    if (await option.count()) {
+      linkedAsset = value;
+      linkedAssessment = await option.getAttribute('value');
+      break;
+    }
+  }
+  assert.ok(linkedAsset && linkedAssessment, 'expected a synthetic asset with a 2/9 assessment');
+  assert.equal(await browserPage.locator('#approval-asset').inputValue(), linkedAsset);
+  await browserPage.locator('#approval-assessment').selectOption(linkedAssessment);
   const reviewTitle = 'مراجعة التقييم الاصطناعي المرتبط';
   await browserPage.locator('#approval-title').fill(reviewTitle);
   await browserPage.locator('[data-approval-form] button').click();
   const linkedReview = browserPage.locator('[data-approvals] > li').filter({ hasText: reviewTitle });
   await linkedReview.waitFor();
   assert.match(await linkedReview.innerText(), /2\/9/);
+  await browserPage.locator('[data-hg-scenario="synthetic-clinical-review-v1"]').click();
+  await browserPage.locator('#hg-req-title').filter({ hasText: 'مراجعة مسودة إجابة صيدلية اصطناعية' }).waitFor();
+  assert.equal(await browserPage.locator('[data-hg-scenario="synthetic-clinical-review-v1"]').getAttribute('aria-pressed'), 'true');
+  await browserPage.locator('[data-hg-scenario="high-risk-review-v1"]').click();
+  await browserPage.locator('#hg-req-title').filter({ hasText: 'اعتماد ملخص دوائي للاستخدام الداخلي' }).waitFor();
+  await browserPage.locator('#hg-dec-approve').focus();
+  await browserPage.keyboard.press('Space');
+  assert.equal(await browserPage.locator('#hg-dec-approve').isChecked(), true);
+  await browserPage.locator('#hg-rationale').fill('مراجعة بشرية عبر لوحة المفاتيح على طلب اصطناعي عالي الخطر.');
+  await browserPage.locator('#hg-submit').focus();
+  await browserPage.keyboard.press('Enter');
+  await browserPage.locator('#hg-state-tag').filter({ hasText: 'مسجّل: اعتماد' }).waitFor();
+  assert.match(await browserPage.locator('[data-hg-outcome]').innerText(), /القرار المسجّل: اعتماد/);
+  assert.equal(await browserPage.locator('#hg-submit').isDisabled(), true);
+  assert.match(await browserPage.locator('[data-approvals]').innerText(), /موافَق عليه/);
   const firewallLink = browserPage.locator('nav a[href="#firewall"]');
   await firewallLink.focus();
   await browserPage.keyboard.press('Enter');
@@ -424,9 +451,14 @@ try {
     for (const slug of products) {
       await browserPage.locator(`nav a[href="#${slug}"]`).click();
       await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
+      await browserPage.locator(`#${slug}`).evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished.catch(() => {}))));
       assert.ok(await browserPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${slug}: ${width}px`);
-      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 768, 1440].includes(width)) {
+      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && ((slug === 'human-gate' && [320, 390, 768, 1024, 1440, 1920].includes(width))
+        || (slug !== 'human-gate' && [390, 768, 1440].includes(width)))) {
         await browserPage.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `${slug}-${width}.png`), fullPage: true });
+        if (slug === 'human-gate') {
+          await browserPage.locator('#human-gate').screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `gate-${width}.png`) });
+        }
       }
     }
   }
@@ -567,8 +599,9 @@ try {
   const riskAsset = browserPage.locator('#assess-asset');
   const savedAsset = await riskAsset.inputValue();
   await riskAsset.selectOption({ index: 1 });
-  await browserPage.locator('#risk-empty').waitFor({ state: 'visible' });
+  await browserPage.locator('#risk-result').waitFor({ state: 'visible' });
   await riskAsset.selectOption(savedAsset);
+  await browserPage.locator('#risk-result').waitFor({ state: 'visible' });
   const matrix = [[1, 'منخفض'], [2, 'منخفض'], [3, 'متوسط'], [2, 'منخفض'], [4, 'متوسط'], [6, 'مرتفع'], [3, 'متوسط'], [6, 'مرتفع'], [9, 'مرتفع']];
   for (const [index, [score, label]] of matrix.entries()) {
     const likelihood = index % 3 + 1;
@@ -658,6 +691,7 @@ try {
     await writeFile(join(process.env.R82_EVIDENCE, 'chrome-performance.json'), JSON.stringify(chromeMetrics, null, 2) + '\n');
   }
   const secondDevice = await browser.newContext();
+  secondDevice.setDefaultTimeout(60000);
   await browserSignIn(await secondDevice.newPage(), browserUser.email);
   const otherSession = await secondDevice.request.get(origin + '/auth/api/get-session/');
   assert.equal((await otherSession.json()).user.id, browserUser.id);
@@ -749,7 +783,7 @@ try {
   assert.equal(summary.body.state, 'active');
   assert.equal(summary.body.role, 'ADMIN');
   const assets = await call('/app/api/trial/workspace/assets', { headers: auth });
-  assert.equal(assets.body.assets.length, 2);
+  assert.equal(assets.body.assets.length, 3);
   const firewall = await call('/app/api/trial/workspace/firewall-checks', {
     method: 'POST', headers: auth, body: { text: 'لخّص دليل التشغيل الاصطناعي.' },
   });
@@ -807,9 +841,15 @@ try {
   assert.equal(deniedLive.body.code, 'PROCESSING_ENVELOPE_NOT_APPROVED');
 
   const approvals = await call('/app/api/trial/workspace/approvals', { headers: auth });
-  assert.equal(approvals.body.approvals.length, 1);
-  const approval = approvals.body.approvals[0];
+  assert.equal(approvals.body.approvals.length, 3);
+  assert.ok(approvals.body.approvals.every(item => item.status === 'PENDING' && item.derived_status === 'PENDING'));
+  assert.ok(approvals.body.approvals.every(item => Array.isArray(item.events) && item.events.length > 0));
+  const approval = approvals.body.approvals.find(item => item.scenario === 'synthetic-clinical-review-v1');
+  assert.ok(approval, 'seeded clinical scenario is present');
   assert.equal(approval.status, 'PENDING');
+  assert.equal(approval.can_decide, true);
+  assert.equal(approval.review_block, null);
+  assert.equal(approval.is_requester, false);
 
   const decided = await call(`/app/api/trial/workspace/approvals/${approval.id}/decision`, {
     method: 'POST', headers: auth, body: { decision: 'APPROVE', reason: 'مراجعة اصطناعية مستقلة' },
@@ -817,6 +857,68 @@ try {
   assert.equal(decided.status, 200, JSON.stringify(decided.body));
   assert.equal(decided.body.approval.status, 'APPROVED');
   assert.equal(decided.body.approval.scenario.mode, 'SYNTHETIC_LOCAL');
+
+  const reopened = await call(`/app/api/trial/workspace/approvals/${approval.id}/decision`, {
+    method: 'POST', headers: auth, body: { decision: 'REJECT', reason: 'محاولة قرار ثانٍ' },
+  });
+  assert.equal(reopened.status, 409);
+  assert.equal(reopened.body.code, 'REQUEST_CLOSED');
+
+  const ownRequest = await call('/app/api/trial/workspace/approvals', {
+    method: 'POST', headers: auth,
+    body: { title: 'طلب مالك اصطناعي', description: 'فحص فصل المهام على الخادم.' },
+  });
+  assert.equal(ownRequest.status, 200, JSON.stringify(ownRequest.body));
+  const selfReview = await call(`/app/api/trial/workspace/approvals/${ownRequest.body.approval.id}/decision`, {
+    method: 'POST', headers: auth, body: { decision: 'APPROVE', reason: 'محاولة اعتماد ذاتي' },
+  });
+  assert.equal(selfReview.status, 403);
+  assert.equal(selfReview.body.code, 'SELF_REVIEW_DENIED');
+  const afterOwn = await call('/app/api/trial/workspace/approvals', { headers: auth });
+  const ownItem = afterOwn.body.approvals.find(item => item.id === ownRequest.body.approval.id);
+  assert.equal(ownItem.can_decide, false);
+  assert.equal(ownItem.review_block, 'SELF_REVIEW');
+
+  // Concurrent conflicting decisions: the row lock and the conditional write
+  // must persist exactly one outcome; the loser is a 409, never a second state.
+  const raceTarget = afterOwn.body.approvals.find(item => item.status === 'PENDING' && item.id !== ownRequest.body.approval.id && !item.is_requester);
+  assert.ok(raceTarget, 'a second pending system scenario is available');
+  const race = await Promise.all(['APPROVE', 'REJECT'].map(decision =>
+    call(`/app/api/trial/workspace/approvals/${raceTarget.id}/decision`, {
+      method: 'POST', headers: auth, body: { decision, reason: `قرار متزامن ${decision}` },
+    })));
+  assert.deepEqual(race.map(item => item.status).sort(), [200, 409]);
+  const raceWinner = race.find(item => item.status === 200);
+  const raceLoser = race.find(item => item.status === 409);
+  assert.equal(raceLoser.body.code, 'REQUEST_CLOSED');
+  const raceAfter = await call('/app/api/trial/workspace/approvals', { headers: auth });
+  const raceItems = raceAfter.body.approvals.filter(item => item.id === raceTarget.id);
+  assert.equal(raceItems.length, 1);
+  assert.equal(raceItems[0].status, raceWinner.body.approval.status);
+
+  // Approval-level expiry: the deadline is enforced server-side even when the
+  // workspace itself is still writable.
+  const expiring = raceAfter.body.approvals.find(item => item.status === 'PENDING' && item.id !== ownRequest.body.approval.id && !item.is_requester);
+  assert.ok(expiring, 'a third pending system scenario is available');
+  await owner.query("UPDATE public.aigas_trial_approvals SET expires_at=clock_timestamp()-interval '1 second' WHERE tenant_id=$1 AND id=$2", [tenant, expiring.id]);
+  const expiredDecision = await call(`/app/api/trial/workspace/approvals/${expiring.id}/decision`, {
+    method: 'POST', headers: auth, body: { decision: 'APPROVE', reason: 'طلب منتهي الصلاحية' },
+  });
+  assert.equal(expiredDecision.status, 410);
+  assert.equal(expiredDecision.body.code, 'REQUEST_EXPIRED');
+  const expiredList = await call('/app/api/trial/workspace/approvals', { headers: auth });
+  const expiredItem = expiredList.body.approvals.find(item => item.id === expiring.id);
+  assert.equal(expiredItem.derived_status, 'EXPIRED');
+  assert.equal(expiredItem.can_decide, false);
+
+  // Tenant isolation: an approval id from another workspace must not resolve.
+  const foreignApproval = (await owner.query('SELECT id FROM public.aigas_trial_approvals WHERE tenant_id <> $1 LIMIT 1', [tenant])).rows[0];
+  assert.ok(foreignApproval, 'another workspace has a persisted approval');
+  const foreignDecision = await call(`/app/api/trial/workspace/approvals/${foreignApproval.id}/decision`, {
+    method: 'POST', headers: auth, body: { decision: 'REJECT', reason: 'محاولة عبر مؤسسة أخرى' },
+  });
+  assert.equal(foreignDecision.status, 404);
+  assert.equal(foreignDecision.body.code, 'APPROVAL_NOT_FOUND');
 
   const chat = await call('/app/api/trial/workspace/secure-chat', {
     method: 'POST', headers: auth, body: { text: 'كيف ألخص دليل تشغيل عام؟' },
@@ -894,7 +996,7 @@ try {
   console.log('PASS: sign-up -> verified -> workspace -> approval -> expiry -> purge');
 } finally {
   await browser?.close();
-  server.kill('SIGTERM');
+  server.kill('SIGKILL');
   await new Promise(resolve => provider.close(resolve));
   await owner.end();
   await rm(certDir, { recursive: true, force: true });

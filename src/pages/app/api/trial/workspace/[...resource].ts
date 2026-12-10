@@ -10,6 +10,7 @@ import {
   addAsset,
   addCheck,
   decideApproval,
+  explainTrialApproval,
   explainTrialFirewall,
   explainTrialRisk,
   completeTrialChat,
@@ -78,6 +79,11 @@ async function writeResource(identity: { userId: string }, workspace: string | n
   if (decision) {
     if (!uuid(decision[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
     return decideApproval(identity, workspace, decision[1], body);
+  }
+  const advisory = /^\/approvals\/([^/]+)\/advisory$/.exec(resource);
+  if (advisory) {
+    if (!uuid(advisory[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
+    return explainTrialApproval(identity, workspace, advisory[1], request.signal);
   }
   if (resource === '/secure-chat') {
     return body.mode === 'live' ? completeTrialChat(identity, workspace, body, request.signal)
