@@ -1,6 +1,5 @@
 ---
-import BrandIcons from '../../../components/BrandIcons.astro';
-import BrandLogo from '../../../components/BrandLogo.astro';
+import OnboardingView from '../../../features/trial/onboarding/OnboardingView.astro';
 import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
 import { issueChallenge, challengeCookie } from '../../../server/trial/auth.mjs';
@@ -16,7 +15,10 @@ const portalEnabled = isPortalEnabled();
 const query = new URLSearchParams({ trial: 'workspace', product: Astro.url.searchParams.get('product') ?? '' });
 const destination = authDestination(query);
 const passwordAuthReady = Boolean(authConfig()) && portalEnabled;
-const signInPath = '/auth/sign-in/?' + query;
+const authQuery = new URLSearchParams({ trial: 'onboarding' });
+if (destination.product) authQuery.set('product', destination.product.slug);
+const signInPath = '/auth/sign-in/?' + authQuery;
+const signUpPath = '/auth/sign-up/?' + authQuery;
 let challengeReady = false;
 if (passwordAuthReady) {
   try {
@@ -33,115 +35,4 @@ if (passwordAuthReady) {
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
-
-<!doctype html>
-<html lang="ar-SA" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="referrer" content="no-referrer" />
-  <BrandIcons />
-  <title>بدء تجربة الحوكمة | BRIGHTAI</title>
-</head>
-<body class="ds-theme trial-auth-page">
-<a class="ds-skip" href="#main">انتقل للمحتوى</a>
-<header class="trial-auth-header"><BrandLogo /><a class="back-link" href="/demo/governance/">المختبر العام</a></header>
-<main id="main" class="trial-auth-main">
-  <ol class="trial-steps" aria-label="خطوات بدء التجربة">
-    <li aria-current="step" data-trial-entry>١. الدخول</li>
-    <li data-trial-verification>٢. التحقق عند الحاجة</li>
-    <li>٣. الموافقة وفتح المساحة</li>
-  </ol>
-  <section class="trial-auth-card" aria-labelledby="trial-auth-title">
-    <div class="trial-auth-entry">
-    <p class="eyebrow">مختبر حوكمة الذكاء الاصطناعي</p>
-    <h1 id="trial-auth-title">ابدأ تجربة مساحة الحوكمة</h1>
-    <p class="lead">سجّل الدخول لتجربة الحوكمة لمدة {DEFAULT_TRIAL_CONFIG.activeHours} ساعة باستخدام بيانات اصطناعية.</p>
-    {portalEnabled && (googleAuthEnabled() || challengeReady) ? (
-      <div class="trial-auth-body">
-        {googleAuthEnabled() && <a href={signInPath}>المتابعة باستخدام <bdi dir="ltr">Google</bdi></a>}
-        {passwordAuthReady && <>
-          <a href={signInPath}>تسجيل الدخول بالبريد وكلمة المرور</a>
-          <a href={'/auth/sign-up/?' + query}>إنشاء حساب</a>
-        </>}
-        {challengeReady && <>
-        <p class="trial-auth-status" id="trial-auth-status" role="status" aria-live="polite">جارٍ التحقق من الجلسة…</p>
-        <form id="trial-request-form" class="trial-auth-form" data-destination={destination.path}>
-          <label for="trial-email">{freeMailEnabled() ? 'البريد الإلكتروني' : 'بريد العمل'}</label>
-          <input id="trial-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="254" />
-          <label for="trial-trap" class="trap-label" aria-hidden="true">اترك هذا الحقل فارغًا</label>
-          <input id="trial-trap" name="trap" class="trap-field" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button type="submit" class="ds-button" data-submit>أرسل رمز التحقق</button>
-        </form>
-        <form id="trial-verify-form" class="trial-auth-form" hidden>
-          <p class="trial-auth-hint">أرسلنا رمزًا إلى <bdi data-email-display dir="ltr"></bdi>. أدخله خلال 15 دقيقة.</p>
-          <label for="trial-code">الرمز</label>
-          <input id="trial-code" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4,10}" maxlength="10" required dir="ltr" />
-          <button type="submit" class="ds-button" data-verify>تحقق وافتح المساحة</button>
-          <button type="button" class="ds-button" data-variant="quiet" data-resend>إرسال رمز جديد</button>
-        </form>
-        </>}
-        <details class="trial-auth-consent">
-          <summary>شروط استخدام مساحة التجربة</summary>
-          <ul>{CONSENT_TEXT.body.map((line) => (<li>{line}</li>))}</ul>
-          <p class="trial-auth-note"><a href="/data-handling/">معالجة البيانات</a></p>
-        </details>
-      </div>
-    ) : (
-      <p class="trial-auth-status">خدمة التجربة مغلقة في هذا التشغيل. <a href="/demo/governance/">استخدم المختبر العام</a>.</p>
-    )}
-    <noscript><p>فعّل JavaScript لاستخدام الدخول بالرمز.</p></noscript>
-    </div>
-    <aside class="trial-mint">
-      <img class="trial-door" src="/images/trial-onboarding/door.webp" width="970" height="1019" alt="" decoding="async" />
-      <div class="trial-mint-notice">
-        <img src="/images/trial-onboarding/lock.webp" width="1416" height="1034" alt="" decoding="async" />
-        <h2>بيئة اختبار مؤقتة</h2>
-        <p>اقرأ حدود الاستخدام ووافق عليها قبل تفعيل مساحة العمل.</p>
-      </div>
-    </aside>
-  </section>
-</main>
-</body>
-</html>
-<script>import '../../../scripts/trial-auth';</script>
-<style>
-  .ds-skip:not(:focus) { position: absolute; clip-path: inset(50%); }
-  .trial-auth-page { min-block-size: 100dvh; background: #f3f3f3; color: #111; }
-  .trial-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; }
-  .trial-steps li { padding: .4rem .8rem; border-radius: 10px; color: #444; background: #fff; }
-  .trial-steps [aria-current="step"] { background: #111; color: white; }
-  .trial-auth-entry { min-inline-size: 0; padding: clamp(18px, 4vw, 48px); }
-  .trial-mint { min-inline-size: 0; display: grid; align-content: center; justify-items: center; gap: 1rem; padding: clamp(18px, 3vw, 32px); background: #e6f8f0; }
-  .trial-mint-notice { background: #fff; padding: 1.2rem; border-radius: 16px; }
-  .trial-door { inline-size: min(100%, 330px); block-size: auto; }
-  .trial-mint-notice img { inline-size: 4rem; block-size: auto; float: inline-start; margin-inline-end: .75rem; }
-  .trial-mint h2 { font-size: 1rem; margin: 0 0 .35rem; }
-  .trial-mint p { margin: 0; }
-  .trial-auth-body > a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; margin-block: .5rem; padding-inline: .7rem; border: 1px solid #bbb; border-radius: 12px; color: inherit; }
-  @media (max-width: 730px) { .trial-auth-main .trial-auth-card { grid-template-columns: minmax(0, 1fr); } }
-  .trial-auth-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px clamp(18px,4vw,48px); border-block-end:1px solid #ddd; background: #fff; }
-  .back-link { color:inherit; text-underline-offset:4px; }
-  .trial-auth-main { display:grid; place-items:center; padding:clamp(24px,6vw,72px) 18px; }
-  .trial-auth-card { inline-size:min(100%,1120px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); overflow:hidden; border:1px solid #ddd; border-radius:28px; background:#fff; }
-  .eyebrow { font:600 11px/1.4 ui-monospace,monospace; letter-spacing:.14em; color:#555; }
-  h1 { font-size:clamp(26px,5vw,40px); line-height:1.25; margin:8px 0 12px; }
-  .lead { color:#444; line-height:1.9; margin-block-end:20px; }
-  .trial-auth-form { display:grid; gap:10px; margin-block:18px; }
-  .trial-auth-form[hidden] { display:none; }
-  .trial-auth-form label { font-weight:600; }
-  .trial-auth-form input { min-block-size:48px; border-radius:10px; border:1px solid #999; background:#fff; color:inherit; padding:10px 12px; font:inherit; }
-  .trial-auth-form input:focus-visible { outline:2px solid #245caa; outline-offset:2px; }
-  .ds-button { min-block-size:48px; border-radius:10px; border:1px solid #999; background:#111; color:#fff; font:inherit; font-weight:600; cursor:pointer; padding:12px 16px; }
-  .ds-button[data-variant="quiet"] { background:transparent; color:inherit; }
-  .trap-field { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); }
-  .trap-label { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); }
-  .trial-auth-status { min-block-size:28px; color:#444; line-height:1.8; }
-  .trial-auth-hint { color:#444; line-height:1.8; }
-  .trial-auth-consent { margin-block-start:22px; padding-block-start:18px; border-block-start:1px solid #ddd; }
-  .trial-auth-consent summary { min-block-size:44px; align-content:center; cursor:pointer; }
-  .trial-auth-consent ul { padding-inline-start:18px; display:grid; gap:6px; color:#444; line-height:1.8; }
-  .trial-auth-note { font-size:13px; color:#555; line-height:1.8; }
-  .trial-auth-note a { color:inherit; text-decoration:underline; }
-</style>
+<OnboardingView {portalEnabled} googleEnabled={googleAuthEnabled()} {challengeReady} {passwordAuthReady} {signInPath} {signUpPath} {query} {destination} trialHours={DEFAULT_TRIAL_CONFIG.activeHours} freeMail={freeMailEnabled()} consentText={CONSENT_TEXT} />

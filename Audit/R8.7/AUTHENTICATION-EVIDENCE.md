@@ -1,0 +1,3 @@
+# Authentication evidence
+
+`evidence/trial-workspace-e2e-final.log`: Chrome/Playwright against a local synthetic provider and isolated PostgreSQL 18 exercised six-digit OTP, wrong code, resend, changing email, consent refusal, successful consent, resume and two-device session revocation. Signed OTP expiry is covered in the passing contract/policy batch, not as a separate expired-code browser scenario. `evidence/auth-browser-e2e.log`: independent local browser suite tested Google cancellation and a synthetic Google session exchange on the existing trial route. `tests/google-auth.test.mjs` additionally exercises the onboarding callback and external-redirect rejection. These are not evidence of real Google OAuth or external email delivery.

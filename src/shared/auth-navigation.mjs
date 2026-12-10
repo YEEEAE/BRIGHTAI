@@ -16,6 +16,11 @@ export function authDestination(params) {
   const returnTo = params.get('returnTo');
   const id = returnTo?.startsWith(invitationQuery) ? invitationId(returnTo.slice(invitationQuery.length)) : '';
   if (returnTo === invitationPath || id) return { path: invitationReturn(id), auto: true, product: null };
+  if (params.get('trial') === 'onboarding') {
+    const product = productForSlug(params.get('product'));
+    const suffix = product ? '?' + new URLSearchParams({ product: product.slug }) : '';
+    return { path: '/auth/trial/' + suffix, auto: true, product };
+  }
   if (returnTo === '/app/trial/workspace/' || params.get('trial') === 'workspace') {
     const product = productForSlug(params.get('product'));
     const suffix = product ? '?' + new URLSearchParams({ product: product.slug }) : '';
@@ -36,7 +41,10 @@ export function authDestination(params) {
 export function authPageQuery(params) {
   const destination = authDestination(params);
   const query = new URLSearchParams({ mode: 'sign-in' });
-  if (destination.path.startsWith('/app/trial/')) {
+  if (params.get('trial') === 'onboarding') {
+    query.set('trial', 'onboarding');
+    if (destination.product) query.set('product', destination.product.slug);
+  } else if (destination.path.startsWith('/app/trial/')) {
     query.set('trial', destination.path.startsWith('/app/trial/workspace/') ? 'workspace' : '48h');
     if (destination.product) query.set('product', destination.product.slug);
   } else if (destination.auto) {

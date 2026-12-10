@@ -1,0 +1,3 @@
+# Provisioning API evidence
+
+GET `/app/api/trial/workspace/provisioning` is registered in `routes.mjs`, its Zod response schema and OpenAPI document. `coverage.mjs` derives coverage from the registry. The final local browser/HTTP suite checks unauthenticated 401, pending identity/consent facts, a foreign tenant selector against a user without and with a trial (403), explicit consent, repeated consent returning the same tenant, five confirmed steps and five enabled products. The endpoint is read-only; consent creates or resumes the workspace through the existing transactional service. A network abort before the consent request is sent and a reload after completion were tested. Loss of the response after a committed transaction was not simulated.

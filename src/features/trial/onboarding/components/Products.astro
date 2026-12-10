@@ -14,10 +14,10 @@ const { products, interactive = false } = Astro.props;
         </span>
         <span class="ob-product-badge">{product.enabled ? 'متاح' : 'غير متاح'}</span>
       </div>
-      <h3 class="ob-product-name">{product.name}</h3>
+      <h2 class="ob-product-name">{product.name}</h2>
       <p class="ob-product-desc">{product.benefit}</p>
-      {interactive && product.enabled && (
-        <a href={product.href} data-product-link={product.slug}>فتح {product.name}</a>
+      {interactive && (
+        <a href={product.href} data-product-link={product.slug} hidden={!product.enabled}>فتح {product.name}</a>
       )}
     </article>
   ))}

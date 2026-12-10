@@ -78,6 +78,16 @@ test('Google returns to the selected product in the new trial workspace', async 
   }
 });
 
+test('Google trial onboarding keeps the allowlisted product and rejects external destinations', async t => {
+  settings(t);
+  const { callback, cookie } = await flowFor('trial=onboarding&product=ledger&returnTo=https%3A%2F%2Fevil.invalid');
+  callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
+  const result = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }),
+    async () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
+  assert.equal(result.status, 303);
+  assert.equal(result.headers.get('Location'), '/auth/trial/?product=ledger');
+});
+
 test('Google rejects cross-site initiation and provider failures', async t => {
   settings(t);
   const unreachable = () => assert.fail('request must not reach upstream');

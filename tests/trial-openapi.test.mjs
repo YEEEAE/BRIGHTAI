@@ -10,6 +10,7 @@ test('the trial contract is OpenAPI 3.1 and covers every Phase B resource', () =
   const paths = Object.keys(contract.paths);
   for (const expected of [
     '/app/api/trial/workspace/summary',
+    '/app/api/trial/workspace/provisioning',
     '/app/api/trial/workspace/consent',
     '/app/api/trial/workspace/assets',
     '/app/api/trial/workspace/assessments',
@@ -49,7 +50,7 @@ test('new trial copy makes no external assurance claim', async () => {
     'src/server/trial',
     'src/pages/auth/trial',
     'src/pages/app/trial',
-    'src/scripts/trial-auth.ts',
+    'src/features/trial/onboarding/controller.ts',
     'src/scripts/trial-workspace.ts',
     'src/pages/data-handling.astro',
     'docs/openapi/trial-workspace.json',

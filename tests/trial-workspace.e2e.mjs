@@ -78,6 +78,7 @@ const provider = createHttpsServer({ key: await readFile(key), cert: await readF
       const user = users.get(body.email);
       if (!user || body.otp !== '123456' || !sentCodes.delete(body.email)) return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
       user.emailVerified = true;
+      await syncUser(user.id, user.email);
       const token = 'session-' + randomUUID();
       sessions.set(token, { email: body.email, id: randomUUID(), createdAt: new Date().toISOString() });
       return reply({ status: true, user }, cookieFor(token));
@@ -86,6 +87,7 @@ const provider = createHttpsServer({ key: await readFile(key), cert: await readF
       const user = users.get(body.email);
       if (!user || body.otp !== '123456' || !sentCodes.delete(body.email)) return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({ code: 'INVALID_OTP' }));
       user.emailVerified = true;
+      await syncUser(user.id, user.email);
       const token = 'session-' + randomUUID();
       sessions.set(token, { email: body.email, id: randomUUID(), createdAt: new Date().toISOString() });
       return reply({ user, token: 'raw-token' }, cookieFor(token));
@@ -206,7 +208,7 @@ try {
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${surface}: ${width}px`);
-      if (process.env.TRIAL_E2E_SCREENSHOT_DIR && [390, 1440].includes(width)) {
+      if (process.env.TRIAL_E2E_SCREENSHOT_DIR) {
         await page.screenshot({ path: join(process.env.TRIAL_E2E_SCREENSHOT_DIR, `${surface}-${width}.png`), fullPage: true });
       }
     }
@@ -216,17 +218,86 @@ try {
     await page.goto(origin + '/auth/trial/?product=secure-chat');
     if (page === browserPage) {
       await checkAccountLayout(page, 'onboarding');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
+      assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       const image = page.locator('.trial-door');
       await image.evaluate(node => node.decode());
     }
-    await page.locator('#trial-email').fill(email);
+    await page.locator('[data-otp-open]').click();
+    await page.locator('#trial-email').fill(page === browserPage ? 'changed.fixture@gmail.com' : email);
     await new Promise(resolve => setTimeout(resolve, 1300));
     await page.locator('[data-submit]').click();
-    await page.locator('#trial-code').fill('123456');
-    assert.equal(await page.locator('[data-trial-verification]').getAttribute('aria-current'), 'step');
+    await page.locator('[data-screen=verify]').waitFor({ state: 'visible' });
+    if (page === browserPage) {
+      await checkAccountLayout(page, 'onboarding-verify');
+      assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
+      await page.locator('[data-change-email]').click();
+      assert.equal(await page.locator('#trial-email').inputValue(), 'changed.fixture@gmail.com');
+      await page.locator('#trial-email').fill(email);
+      await page.locator('[data-submit]').click();
+      await page.locator('[data-screen=verify]').waitFor({ state: 'visible' });
+      for (const [index, digit] of [...'000000'].entries()) await page.locator('[data-otp-digit]').nth(index).fill(digit);
+      const rejected = page.waitForResponse(response => response.url().includes('/auth/trial/api/verify/'));
+      await page.locator('[data-verify]').click();
+      assert.equal((await rejected).status(), 400);
+      await page.locator('#trial-auth-status').filter({ hasText: 'الرمز' }).waitFor();
+      const resent = page.waitForResponse(response => response.url().includes('/auth/trial/api/request/'));
+      await page.locator('[data-resend]').click();
+      assert.equal((await resent).status(), 200);
+      await page.locator('#trial-auth-status').filter({ hasText: 'أُرسل رمز جديد' }).waitFor();
+    }
+    for (const [index, digit] of [...'123456'].entries()) await page.locator('[data-otp-digit]').nth(index).fill(digit);
+    assert.equal(await page.locator('[data-step=identity]').getAttribute('aria-current'), 'step');
     const verifiedRequest = page.waitForResponse(response => response.url().includes('/auth/trial/api/verify/'));
     await page.locator('[data-verify]').click();
     assert.equal((await verifiedRequest).status(), 200);
+    const consent = page.locator('[data-screen=consent]');
+    const welcome = page.locator('[data-screen=welcome]');
+    await page.locator('[data-screen=consent], [data-screen=welcome]').filter({ visible: true }).first().waitFor();
+    if (await consent.isVisible()) {
+      await checkAccountLayout(page, 'onboarding-consent');
+      assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
+      assert.equal(await page.locator('[data-consent-check]').isChecked(), false);
+      assert.equal(await page.locator('[data-consent-accept]').isDisabled(), true);
+      if (page === browserPage) {
+        const current = (await (await page.request.get(origin + '/auth/api/get-session/')).json()).user;
+        assert.equal((await owner.query('SELECT count(*)::int AS n FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [current.id])).rows[0].n, 0);
+        await consent.getByRole('link', { name: 'إلغاء' }).click();
+        assert.equal((await owner.query('SELECT count(*)::int AS n FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [current.id])).rows[0].n, 0);
+        await page.goto(origin + '/auth/trial/?product=secure-chat');
+        await consent.waitFor({ state: 'visible' });
+        assert.equal(await page.locator('[data-consent-check]').isChecked(), false);
+      }
+      await page.locator('[data-consent-check]').check();
+      if (page === browserPage) {
+        await page.route('**/app/api/trial/workspace/consent/', route => route.abort(), { times: 1 });
+        await page.locator('[data-consent-accept]').click();
+        await page.locator('#trial-auth-status').waitFor({ state: 'visible' });
+        await page.locator('[data-retry]').click();
+        await consent.waitFor({ state: 'visible' });
+        assert.equal(await page.locator('[data-consent-check]').isChecked(), false);
+        await page.locator('[data-consent-check]').check();
+      }
+      await page.locator('[data-consent-accept]').click();
+      await page.locator('[data-welcome]').waitFor({ state: 'visible' });
+      await page.waitForFunction(() => !document.querySelector('[data-welcome]').disabled);
+      assert.equal(await page.locator('[data-provision-steps] [data-status=done]').count(), 5);
+      await checkAccountLayout(page, 'onboarding-provisioning');
+      assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
+      if (page === browserPage) {
+        await page.reload();
+        await welcome.waitFor({ state: 'visible' });
+      } else {
+        await page.locator('[data-welcome]').click();
+      }
+    }
+    await welcome.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('[data-product-link]:visible').count(), 5);
+    await checkAccountLayout(page, 'onboarding-welcome');
+    assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
+    await welcome.getByRole('link', { name: 'فتح مختبر الحوكمة' }).click();
     await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
   };
   await browserSignIn(browserPage, 'brightai.browser.fixture@gmail.com');
@@ -242,8 +313,6 @@ try {
   assert.equal(browserUser.emailVerified, true);
   await syncUser(browserUser.id, browserUser.email);
   await browserPage.waitForURL('**/app/trial/workspace/?product=secure-chat');
-  await browserPage.locator('[data-consent-check]').check();
-  await browserPage.locator('[data-consent-accept]').click();
   await browserPage.locator('#chatComposer').waitFor({ state: 'visible' });
   const profilePage = await context.newPage();
   await profilePage.goto(origin + '/app/profile/');
@@ -979,6 +1048,13 @@ try {
   assert.doesNotMatch(session, /; Domain=/i);
   const auth = { Authorization: `Bearer ${jwt}`, Cookie: session.split(';', 1)[0] };
 
+  assert.equal((await call('/app/api/trial/workspace/provisioning')).status, 401);
+  const pendingProvision = await call('/app/api/trial/workspace/provisioning', { headers: auth });
+  assert.equal(pendingProvision.status, 200);
+  assert.equal(pendingProvision.body.complete, false);
+  assert.deepEqual(pendingProvision.body.steps.map(step => step.status), ['done', 'pending', 'pending', 'pending', 'pending']);
+  const foreignTenant = (await owner.query('SELECT tenant_id FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [browserUser.id])).rows[0].tenant_id;
+  assert.equal((await call(`/app/api/trial/workspace/provisioning?workspace=${foreignTenant}`, { headers: auth })).status, 403);
   const before = await call('/app/api/trial/workspace/summary', { headers: auth });
   assert.equal(before.status, 200, JSON.stringify(before.body));
   assert.equal(before.body.state, 'pending_consent');
@@ -993,6 +1069,13 @@ try {
   const tenant = consent.body.tenant_id;
   assert.ok(tenant);
   assert.equal(repeated.body.tenant_id, tenant);
+  const readyProvision = await call('/app/api/trial/workspace/provisioning', { headers: auth });
+  assert.equal(readyProvision.status, 200);
+  assert.equal(readyProvision.body.complete, true);
+  assert.equal(readyProvision.body.tenant_id, tenant);
+  assert.deepEqual(readyProvision.body.steps.map(step => step.status), ['done', 'done', 'done', 'done', 'done']);
+  assert.equal(readyProvision.body.products.filter(product => product.enabled).length, 5);
+  assert.equal((await call(`/app/api/trial/workspace/provisioning?workspace=${foreignTenant}`, { headers: auth })).status, 403);
   const legacy = await call('/app/api/trial/', { method: 'POST', headers: auth, body: { operation: 'start' } });
   assert.equal(legacy.status, 200, JSON.stringify(legacy.body));
   assert.equal(legacy.body.tenantId, tenant);

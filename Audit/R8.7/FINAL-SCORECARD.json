@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "baseline": "f34d5a7ac7ee902bbf781202d8a9754be1894788",
+  "build": "PASS 68 public pages",
+  "contracts_auth_lifecycle": "PASS 310/310",
+  "trial_chrome_postgresql": "PASS local synthetic",
+  "google_chrome_postgresql": "PASS local synthetic existing flow",
+  "onboarding_google_callback": "PASS unit fixture",
+  "onboarding_axe": "PASS automated 5 states",
+  "wcag_2_2_aa": "NOT VERIFIED",
+  "visual_95": "NOT VERIFIED",
+  "google_real": "NOT RUN",
+  "post_commit_response_loss": "NOT RUN",
+  "deployment": "NOT PERFORMED"
+}

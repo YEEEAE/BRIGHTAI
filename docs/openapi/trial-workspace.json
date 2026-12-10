@@ -21,6 +21,17 @@
         }
       }
     },
+    "/app/api/trial/workspace/provisioning": {
+      "get": {
+        "summary": "Server-confirmed onboarding and provisioning state for the authenticated account",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "responses": {
+          "200": { "description": "Identity, consent, workspace, products and readiness facts", "content": { "application/json": { "schema": { "type": "object", "required": ["configured", "state", "role", "tenant_id", "consent", "lifecycle", "steps", "complete", "products", "limits"], "properties": { "configured": { "type": "boolean" }, "state": { "type": "string" }, "role": { "type": ["string", "null"] }, "tenant_id": { "type": ["string", "null"] }, "consent": { "type": "object" }, "lifecycle": { "type": ["object", "null"] }, "steps": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "object", "required": ["id", "title", "status", "detail"], "properties": { "id": { "enum": ["identity", "consent", "workspace", "products", "ready"] }, "title": { "type": "string" }, "status": { "enum": ["done", "pending"] }, "detail": { "type": "string" } } } }, "complete": { "type": "boolean" }, "products": { "type": "array", "items": { "type": "object" } }, "limits": { "type": "object" } } } } } },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
     "/app/api/trial/workspace/consent": {
       "post": {
         "summary": "Accept the versioned consent and create the workspace",

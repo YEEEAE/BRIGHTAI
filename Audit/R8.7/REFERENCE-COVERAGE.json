@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "reference": "/Users/yzydalshmry/Downloads/tryjuice/Trial-Onboarding.html",
+  "screens": {
+    "entry": "implemented",
+    "verification": "implemented; wrong and resend exercised",
+    "consent": "implemented with server policy",
+    "provisioning": "implemented from server facts",
+    "welcome": "implemented with five server-enabled products",
+    "resume": "implemented; local browser exercised",
+    "expired": "read-only and purge exercised at workspace API; dedicated onboarding browser states incomplete",
+    "failure": "network abort and retry tested; post-commit response loss not tested"
+  },
+  "visual_acceptance": "NOT VERIFIED — diagnostic pixel comparison is not a 95/100 score"
+}

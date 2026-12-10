@@ -275,7 +275,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
   function showReview(result: ChatResult, text: string) {
     reviewBox.hidden = false;
     const panel = node('section', 'risk-panel');
-    const heading = node('h3', 'risk-header', 'مراجعة المحتوى قبل الإرسال');
+    const heading = node('h2', 'risk-header', 'مراجعة المحتوى قبل الإرسال');
     panel.append(heading, trace(result));
     if (result.risk_level) {
       const risk = node('div', 'risk-grid');

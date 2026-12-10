@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL",
+  "states": {
+    "new_user": "PASS local synthetic",
+    "existing_user": "PASS local synthetic",
+    "wrong_code": "PASS browser",
+    "resend": "PASS browser",
+    "change_email": "PASS browser",
+    "expired_code": "PASS signed-flow unit; browser NOT RUN",
+    "consent_rejected": "PASS browser",
+    "consent_accepted": "PASS browser",
+    "network_before_commit": "PASS browser",
+    "network_after_commit": "NOT RUN",
+    "reload_after_provision": "PASS browser",
+    "resume": "PASS browser",
+    "session_revocation": "PASS browser",
+    "five_products": "PASS browser",
+    "expiry_read_only_purge": "PASS local workspace HTTP and DB",
+    "google_cancel": "PASS local synthetic browser on existing trial flow",
+    "google_onboarding_callback": "PASS unit fixture",
+    "google_real": "NOT RUN"
+  }
+}

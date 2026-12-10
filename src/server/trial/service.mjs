@@ -108,6 +108,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         workspace = await workspaceForOwner(db, identity.userId);
       }
       if (!workspace) {
+        if (requestedTenant != null) throw trialError('WORKSPACE_FORBIDDEN', 'مساحة التجربة المحددة لا تخص هذا الحساب.', 403);
         if (allowMissing) return work(db, { workspace: null, role: null, now: await serverNow(db) });
         throw trialError('TRIAL_NOT_STARTED', 'لم تبدأ مساحة تجربة لهذا الحساب بعد.', 404);
       }
