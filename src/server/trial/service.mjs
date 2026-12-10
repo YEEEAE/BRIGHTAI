@@ -21,6 +21,7 @@ import {
   stableStringify,
   verifyLedgerChain,
 } from '../../engines/governance/index.mjs';
+import { productNavigation } from '../../shared/product-navigation.mjs';
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
 import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe } from './lifecycle.mjs';
 import {
@@ -229,6 +230,59 @@ export async function summary(identity, requestedTenant) {
   }, { allowMissing: true, allowPurged: true });
 }
 
+// The onboarding screen may only announce "ready" from server facts. Every step
+// below is read from the database or the verified provider session; nothing is
+// inferred from the browser, a timer, or a previous response. The five products
+// are enabled by the trial workspace itself, so no per-product approval exists.
+export async function provisioning(identity, requestedTenant, request) {
+  const provider = request ? await verifiedLabSession(request, identity.userId) : null;
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now }) => {
+    const consent = workspace
+      ? (await db.query(
+        'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 AND text_version=$3',
+        [workspace.tenant_id, identity.userId, CONSENT_VERSION],
+      )).rows[0] ?? null
+      : null;
+    const state = workspace ? advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state : 'pending_consent';
+    const readable = workspace ? canRead(state) : false;
+    const membershipRole = workspace ? role : null;
+    const productList = productNavigation.map(item => ({
+      slug: item.slug, name: item.name, benefit: item.summary,
+      href: `/app/trial/workspace/?product=${item.slug}`, enabled: readable,
+    }));
+    const step = (id, title, status, detail) => ({ id, title, status, detail });
+    const steps = [
+      step('identity', 'التحقق من أهلية الحساب',
+        provider?.user?.emailVerified === true ? 'done' : 'pending',
+        provider?.user?.emailVerified === true ? 'الحساب موثّق وجلسة المزوّد سارية.' : 'بانتظار توثيق البريد.'),
+      step('consent', `تسجيل الموافقة (${CONSENT_VERSION})`,
+        consent ? 'done' : 'pending',
+        consent ? 'حُفظت نسخة النص ووقت الموافقة.' : 'بانتظار الموافقة الصريحة.'),
+      step('workspace', 'تجهيز مساحة العمل المعزولة',
+        membershipRole ? 'done' : 'pending',
+        membershipRole ? 'المساحة معزولة وعضويتك سارية.' : 'لم تُنشأ مساحة بعد.'),
+      step('products', 'تحميل المنتجات المتاحة',
+        readable ? 'done' : 'pending',
+        readable ? 'خمسة منتجات مفعّلة داخل مساحة التجربة.' : 'تظهر بعد تجهيز المساحة.'),
+      step('ready', 'مساحة العمل جاهزة',
+        readable && membershipRole ? 'done' : 'pending',
+        readable && membershipRole ? 'تحقّق الخادم من اكتمال التهيئة.' : 'لا يُعرض النجاح قبل تحقق الخادم.'),
+    ];
+    return {
+      configured: true,
+      state,
+      role: membershipRole,
+      tenant_id: workspace?.tenant_id ?? null,
+      consent: { version: CONSENT_VERSION, accepted_at: consent?.accepted_at ?? null, text: CONSENT_TEXT },
+      lifecycle: workspace ? describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG) : null,
+      steps,
+      complete: steps.every(item => item.status === 'done'),
+      products: productList,
+      limits: DEFAULT_TRIAL_CONFIG,
+    };
+  }, { allowMissing: true, allowPurged: true });
+}
+
 // Three independent, system-authored review scenarios. The account is the
 // reviewer, never the requester, so separation of duties is genuine and the
 // decision is possible without a second human account in a single-owner trial.
@@ -330,7 +384,7 @@ export async function acceptConsent(identity, request, { version, ipHash } = {})
       await setTenantScope(db, tenantId, identity.userId);
       await touchSession(db, identity, provider.session, workspace, now);
       if (!existing && canWrite(state)) await seedTrialWorkspace(db, identity, tenantId, now);
-      return { tenant_id: workspace.tenant_id, state, consent_version: CONSENT_VERSION };
+      return { tenant_id: workspace.tenant_id, state, consent_version: CONSENT_VERSION, created: !existing };
     });
   } catch (error) {
     throw mapDbError(error);

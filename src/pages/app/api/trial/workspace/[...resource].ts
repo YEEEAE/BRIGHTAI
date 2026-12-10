@@ -21,6 +21,7 @@ import {
   listAssessments,
   listChecks,
   listLedger,
+  provisioning,
   report,
   revokeSessions,
   summary,
@@ -61,6 +62,7 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
     return resource === '/lifecycle' ? lifecycle(identity, workspace) : summary(identity, workspace);
   }
   if (resource === '/assets') return listAssets(identity, workspace);
+  if (resource === '/provisioning') return provisioning(identity, workspace, request);
   if (resource === '/assessments') return listAssessments(identity, workspace);
   if (resource === '/firewall-checks') return listChecks(identity, workspace);
   if (resource === '/approvals') return listApprovals(identity, workspace);

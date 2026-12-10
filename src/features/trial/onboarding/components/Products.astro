@@ -1,0 +1,24 @@
+---
+import type { TrialProduct } from '../types';
+interface Props { products: TrialProduct[]; interactive?: boolean; }
+const { products, interactive = false } = Astro.props;
+---
+<div class="ob-products">
+  {products.map(product => (
+    <article class="ob-product">
+      <div class="ob-product-top">
+        <span class="ob-product-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /><polyline points="9 12 11 14 15 10" />
+          </svg>
+        </span>
+        <span class="ob-product-badge">{product.enabled ? 'متاح' : 'غير متاح'}</span>
+      </div>
+      <h3 class="ob-product-name">{product.name}</h3>
+      <p class="ob-product-desc">{product.benefit}</p>
+      {interactive && product.enabled && (
+        <a href={product.href} data-product-link={product.slug}>فتح {product.name}</a>
+      )}
+    </article>
+  ))}
+</div>

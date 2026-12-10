@@ -157,7 +157,8 @@ export async function requestCode(request, body) {
   }));
   if (!limits.ip.allowed || !limits.email.allowed) {
     await audit('request', 'RATE_LIMITED', policy.email, ip);
-    throw new KernelError(429, 'RATE_LIMITED', 'تجاوزت المحاولات المسموحة. انتظر ثم أعد المحاولة.');
+    const retry = Math.max(limits.ip.retryAfterSeconds || 0, limits.email.retryAfterSeconds || 0);
+    throw new KernelError(429, 'RATE_LIMITED', `تجاوزت المحاولات المسموحة. أعد المحاولة بعد ${Math.max(1, Math.ceil(retry / 60))} دقيقة.`);
   }
 
   // The one-time code is the only credential. The provider's email-OTP sign-in
@@ -194,7 +195,7 @@ export async function verifyCode(request, body) {
   const limit = await transaction(db => consumeDatabaseRateLimit(db, 'verify', emailHash));
   if (!limit.allowed) {
     await audit('verify', 'RATE_LIMITED', flow.email, ip);
-    throw new KernelError(429, 'RATE_LIMITED', 'تجاوزت محاولات التحقق. انتظر ثم أعد المحاولة.');
+    throw new KernelError(429, 'RATE_LIMITED', `تجاوزت محاولات التحقق. أعد المحاولة بعد ${Math.max(1, Math.ceil((limit.retryAfterSeconds || 0) / 60))} دقيقة.`);
   }
   const sessionCookies = cookieValues((request.headers.get('cookie') ?? '').split(';')
     .map(part => part.trim()).filter(part => part.startsWith('__Host-brightai-auth.')));
