@@ -1,0 +1,37 @@
+[
+  {
+    "product": "secure-chat",
+    "operation": "trial-completion",
+    "synthetic": "PASS",
+    "surface": "GATEWAY",
+    "trialProductInference": "PASS_INITIAL_HTTP; FOLLOW_UP_REJECTED_INVALID_STRUCTURED_OUTPUT"
+  },
+  {
+    "product": "firewall",
+    "operation": "trial-explanation",
+    "synthetic": "PASS",
+    "surface": "TRANSPORT",
+    "trialProductInference": "PROCESSING_ENVELOPE_NOT_APPROVED"
+  },
+  {
+    "product": "risk-engine",
+    "operation": "trial-explanation",
+    "synthetic": "PASS",
+    "surface": "TRANSPORT",
+    "trialProductInference": "PROCESSING_ENVELOPE_NOT_APPROVED"
+  },
+  {
+    "product": "human-gate",
+    "operation": "trial-advisory",
+    "synthetic": "PASS",
+    "surface": "TRANSPORT",
+    "trialProductInference": "PROCESSING_ENVELOPE_NOT_APPROVED"
+  },
+  {
+    "product": "ledger",
+    "operation": "trial-explanation",
+    "synthetic": "PASS",
+    "surface": "TRANSPORT",
+    "trialProductInference": "PROCESSING_ENVELOPE_NOT_APPROVED"
+  }
+]

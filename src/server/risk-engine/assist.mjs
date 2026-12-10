@@ -98,7 +98,7 @@ export function createRiskAssist({transact=transaction, guard=tenantGuard, acces
       result = { value: validate(reply?.choices?.[0]?.message?.content) };
     } else {
       result = await runLocalAdvisory({
-        tenantId, product: 'risk-engine', operation: 'assist', promptVersion: 'risk-assist-v1',
+        tenantId, product: 'risk-engine', operation: 'assist',
         model, messages, signal, validate,
       });
     }

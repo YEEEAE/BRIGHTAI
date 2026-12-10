@@ -1,0 +1,3 @@
+{"step":"initial","inferenceId":"5f74b9b4-fee7-4122-9004-4f66cb0584b7","servedModel":"qwen3.5:4b","latencyMs":33658,"validation":"PASSED","surface":"GATEWAY"}
+{"step":"follow-up","inferenceId":"9755090e-b27b-4ed0-bcb9-c77577ca75c9","servedModel":"qwen3.5:4b","latencyMs":1419,"validation":"PASSED","surface":"GATEWAY"}
+{"concurrency":"PROVIDER_BUSY","cancelled":"ABORT_ERROR","receiptIssued":false}

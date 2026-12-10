@@ -1,0 +1,15 @@
+{
+  "trial": {
+    "PENDING": [
+      "APPROVED",
+      "REJECTED"
+    ],
+    "expiry": "DERIVED",
+    "escalation": "OWNER_POLICY_REQUIRED",
+    "requestInformation": "OWNER_POLICY_REQUIRED",
+    "resubmission": "OWNER_POLICY_REQUIRED",
+    "independentTrialReviewer": "OWNER_POLICY_REQUIRED",
+    "advisory": "ADVISORY_ONLY"
+  },
+  "institutionalReviewer": "PASS_LOCAL_POSTGRES_SEPARATE_ACCOUNTS"
+}

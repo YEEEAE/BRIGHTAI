@@ -1,0 +1,140 @@
+{
+  "environment": "LOCAL",
+  "workload": "fixed synthetic fixtures",
+  "requests": [
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "correlationId": "e9b1f768-8dbd-433c-9f05-c9ea2911283e",
+      "promptVersion": "trial-live-chat-v2",
+      "probePrompt": "synthetic-runtime-v1",
+      "inferenceId": "3116bbe6-0669-4178-b5ed-b0ad66994daa",
+      "model": "qwen3.5:4b",
+      "servedModel": "qwen3.5:4b",
+      "provider": "ollama",
+      "latencyMs": 7540,
+      "outputValidation": "PASSED",
+      "decisionEffect": "NONE",
+      "status": "PASS",
+      "evidenceHash": null,
+      "surface": "GATEWAY"
+    },
+    {
+      "product": "firewall",
+      "operation": "trial-explanation",
+      "correlationId": "3c1bb469-f5f9-45f5-b1ba-94280dfabbae",
+      "promptVersion": "trial-firewall-advisory-v1",
+      "probePrompt": "synthetic-runtime-v1",
+      "inferenceId": null,
+      "model": "qwen3.5:4b",
+      "servedModel": "qwen3.5:4b",
+      "provider": "ollama",
+      "latencyMs": 3880,
+      "outputValidation": "PASSED",
+      "decisionEffect": "NONE",
+      "status": "PASS",
+      "evidenceHash": null,
+      "surface": "TRANSPORT"
+    },
+    {
+      "product": "risk-engine",
+      "operation": "trial-explanation",
+      "correlationId": "fa36c8c3-bf75-4300-9648-0e55e9b7ee37",
+      "promptVersion": "trial-risk-advisory-v1",
+      "probePrompt": "synthetic-runtime-v1",
+      "inferenceId": null,
+      "model": "qwen3.5:4b",
+      "servedModel": "qwen3.5:4b",
+      "provider": "ollama",
+      "latencyMs": 4893,
+      "outputValidation": "PASSED",
+      "decisionEffect": "NONE",
+      "status": "PASS",
+      "evidenceHash": null,
+      "surface": "TRANSPORT"
+    },
+    {
+      "product": "human-gate",
+      "operation": "trial-advisory",
+      "correlationId": "17920e27-9961-4b04-ba71-b01d40f0c92e",
+      "promptVersion": "trial-human-gate-advisory-v1",
+      "probePrompt": "synthetic-runtime-v1",
+      "inferenceId": null,
+      "model": "qwen3.5:4b",
+      "servedModel": "qwen3.5:4b",
+      "provider": "ollama",
+      "latencyMs": 4943,
+      "outputValidation": "PASSED",
+      "decisionEffect": "NONE",
+      "status": "PASS",
+      "evidenceHash": null,
+      "surface": "TRANSPORT"
+    },
+    {
+      "product": "ledger",
+      "operation": "trial-explanation",
+      "correlationId": "d907b1f9-0ad3-4594-96e8-1de1a1066a2c",
+      "promptVersion": "trial-ledger-explanation-v1",
+      "probePrompt": "synthetic-runtime-v1",
+      "inferenceId": null,
+      "model": "qwen3.5:4b",
+      "servedModel": "qwen3.5:4b",
+      "provider": "ollama",
+      "latencyMs": 4586,
+      "outputValidation": "PASSED",
+      "decisionEffect": "NONE",
+      "status": "PASS",
+      "evidenceHash": null,
+      "surface": "TRANSPORT"
+    }
+  ],
+  "secureChatGateway": [
+    {
+      "step": "initial",
+      "inferenceId": "5f74b9b4-fee7-4122-9004-4f66cb0584b7",
+      "servedModel": "qwen3.5:4b",
+      "latencyMs": 33658,
+      "validation": "PASSED",
+      "surface": "GATEWAY"
+    },
+    {
+      "step": "follow-up",
+      "inferenceId": "9755090e-b27b-4ed0-bcb9-c77577ca75c9",
+      "servedModel": "qwen3.5:4b",
+      "latencyMs": 1419,
+      "validation": "PASSED",
+      "surface": "GATEWAY"
+    },
+    {
+      "concurrency": "PROVIDER_BUSY",
+      "cancelled": "ABORT_ERROR",
+      "receiptIssued": false
+    }
+  ],
+  "secureChatHttp": [
+    {
+      "step": "initial",
+      "evidenceHash": "e6ab8c2200dd97b29861608dd8dc4cc92c722ca4cf6724ab3d3656fc1d21fd95",
+      "model": "qwen3.5:4b",
+      "policy": "trial-live-chat-v2",
+      "schema": "PASSED",
+      "product": "secure-chat",
+      "decision": "ALLOW",
+      "provider": "ollama",
+      "operation": "trial-completion",
+      "latency_ms": 6030,
+      "inference_id": "0ee709b7-1746-48fd-b056-51ab2d42377b",
+      "total_tokens": 115,
+      "correlation_id": "8fa82aac-fe42-4d7c-9660-0c80ec3f3ccb",
+      "prompt_version": "trial-live-chat-v2",
+      "decision_effect": "NONE",
+      "requested_model": "qwen3.5:4b",
+      "duplicate": "CHAT_ALREADY_DISPATCHED"
+    }
+  ],
+  "secureChatHttpFollowUp": {
+    "status": 422,
+    "code": "INVALID_STRUCTURED_OUTPUT",
+    "receiptIssued": false
+  }
+}

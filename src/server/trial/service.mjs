@@ -2,7 +2,7 @@ import { decideMatches, normalizeText, scanAll, scanEncoded, scanTyped } from '.
 import { createHmac, randomUUID } from 'node:crypto';
 import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs';
 import { z } from 'zod';
-import { resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
+import { localIntelligenceOperations, resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { simulateChat } from '../../shared/secure-chat-demo.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
@@ -167,6 +167,22 @@ export async function touchSession(db, identity, session, workspace, now) {
     [id, identity.userId, workspace.tenant_id, session.createdAt, now, new Date(expires).toISOString(), limits.idleMs],
   );
   if (!result.rowCount) throw trialError('SESSION_TIMEOUT', 'انتهت جلسة التجربة. سجّل الدخول مرة ثانية.', 401);
+}
+
+function inferenceEvidence(receipt, correlationId = receipt.inferenceId) {
+  return {
+    inference_id: receipt.inferenceId,
+    correlation_id: correlationId,
+    product: receipt.product,
+    operation: receipt.operation,
+    prompt_version: receipt.promptVersion,
+    requested_model: receipt.requestedModel,
+    model: receipt.servedModel,
+    provider: receipt.provider,
+    latency_ms: receipt.latencyMs,
+    schema: receipt.validation,
+    decision_effect: receipt.decisionEffect,
+  };
 }
 
 async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
@@ -472,10 +488,6 @@ export async function addAssessment(identity, requestedTenant, body) {
 }
 
 const checkRequestId = z.string().uuid();
-const firewallAdvisorySchema = z.strictObject({
-  explanation: z.string().trim().min(1).max(700),
-  recommendation: z.string().trim().min(1).max(500),
-});
 
 function inspectTrialFirewall(text) {
   const normalized = normalizeText(text);
@@ -585,7 +597,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const result = await runLocalAdvisory({
     tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
-    promptVersion: 'trial-firewall-advisory-v1', model, signal, schema: firewallAdvisorySchema,
+    model, signal,
     messages: [
       { role: 'system', content: 'In Arabic, explain the meaning of this policy action and suggest safe follow-up. Do not infer facts about the inspected text or recommend overriding the policy.' },
       { role: 'user', content: JSON.stringify({ action: context.action }) },
@@ -607,19 +619,13 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.advisory.completed',
-      payload: { operation_id: body.operation_id, inference_id: receipt.inferenceId, model: receipt.servedModel,
-        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+      payload: { operation_id: body.operation_id, ...inferenceEvidence(receipt, body.operation_id),
         output_digest: receipt.outputDigest },
     });
     return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
   });
 }
 
-const riskAdvisorySchema = z.strictObject({
-  explanation: z.string().trim().min(2).max(450),
-  controls: z.string().trim().min(2).max(450),
-  treatment: z.string().trim().min(2).max(450),
-});
 
 export async function explainTrialRisk(identity, requestedTenant, body, signal) {
   const { assessment_id: assessmentId } = body;
@@ -640,7 +646,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal) 
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const result = await runLocalAdvisory({
     tenantId, product: 'risk-engine', operation: 'trial-explanation',
-    promptVersion: 'trial-risk-advisory-v1', model, signal, schema: riskAdvisorySchema,
+    model, signal,
     messages: [
       { role: 'system', content: 'Explain this risk category in Arabic and suggest generic controls and treatment steps. Return explanation, controls and treatment as strings. Do not invent a use case, assign a score, or authorize acceptance or execution.' },
       { role: 'user', content: JSON.stringify({
@@ -662,8 +668,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal) 
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId, userId: identity.userId, now: scope.now, eventType: 'assessment.advisory.completed',
-      payload: { assessment_id: assessmentId, inference_id: receipt.inferenceId, model: receipt.servedModel,
-        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+      payload: { assessment_id: assessmentId, ...inferenceEvidence(receipt),
         output_digest: receipt.outputDigest },
     });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
@@ -879,10 +884,6 @@ export async function listApprovals(identity, requestedTenant) {
   });
 }
 
-const approvalAdvisorySchema = z.strictObject({
-  recommendation: z.string().trim().min(2).max(500),
-  considerations: z.string().trim().min(2).max(700),
-});
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, signal) {
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state }) => {
@@ -910,7 +911,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const result = await runLocalAdvisory({
     tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
-    promptVersion: 'trial-human-gate-advisory-v1', model, signal, schema: approvalAdvisorySchema,
+    model, signal,
     messages: [
       { role: 'system', content: 'You are an advisory reviewer. Return a short Arabic recommendation and considerations for a human reviewer. You never approve, reject, execute, change state, or claim authority. Use only the supplied classification codes.' },
       { role: 'user', content: JSON.stringify({
@@ -947,8 +948,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.advisory.completed',
-      payload: { approval_id: approvalId, inference_id: receipt.inferenceId, model: receipt.servedModel,
-        provider: receipt.provider, latency_ms: receipt.latencyMs, decision_effect: receipt.decisionEffect,
+      payload: { approval_id: approvalId, ...inferenceEvidence(receipt),
         output_digest: receipt.outputDigest },
     });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash, authority: 'ADVISORY_ONLY' };
@@ -962,8 +962,7 @@ export async function listLedger(identity, requestedTenant) {
   });
 }
 
-const ledgerExplanationSchema = z.strictObject({ explanation: z.string().trim().min(1).max(700) });
-const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel']);
+const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger']);
 
 export async function explainTrialLedger(identity, requestedTenant, { event_id }, signal) {
   async function authorize(db, { workspace }) {
@@ -980,8 +979,8 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
   const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const result = await runLocalAdvisory({
-    tenantId, product: 'ledger', operation: 'trial-explanation', promptVersion: 'trial-ledger-explanation-v1',
-    model, signal, schema: ledgerExplanationSchema,
+    tenantId, product: 'ledger', operation: 'trial-explanation',
+    model, signal,
     messages: [
       { role: 'system', content: 'Explain in Arabic what the supplied audit event category generally records. Do not claim any concrete event outcome, hash integrity, signature validity, or authorization. Return an explanation string.' },
       { role: 'user', content: JSON.stringify({ category }) },
@@ -1000,6 +999,10 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     await authorize(db, scope);
+    await ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
+      eventType: 'ledger.advisory.completed',
+      payload: { event_id, ...inferenceEvidence(result.receipt) },
+    });
   });
   return { ...result.value, authority: 'ADVISORY_ONLY' };
 }
@@ -1041,8 +1044,7 @@ function secureChatResult(text) {
   return { decision, mode: 'SYNTHETIC_LOCAL', reply };
 }
 
-const chatReplySchema = z.strictObject({ reply: z.string().trim().min(1).max(1200) });
-const chatPolicyVersion = 'trial-live-chat-v2';
+const chatPolicyVersion = localIntelligenceOperations['secure-chat/trial-completion'].promptVersion;
 
 function inspectChatText(text) {
   const check = firewallCheckValue(text);
@@ -1171,7 +1173,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   const userTurn = { role: 'user', content: context.check.text };
   const result = await runLocalAdvisory({
     tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
-    promptVersion: chatPolicyVersion, model, signal, schema: chatReplySchema,
+    model, signal,
     messages: [instruction, ...context.history, userTurn],
     validate: value => inspectChatText(value.reply),
   });
@@ -1181,14 +1183,16 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     signal?.throwIfAborted();
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'انتهت صلاحية الكتابة في مساحة التجربة.', 403);
     if (!canWrite(state)) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    if (context.approvalExpiresAt && Date.parse(context.approvalExpiresAt) <= Date.parse(now)) {
+      throw trialError('CHAT_REVIEW_REQUIRED', 'انتهت صلاحية الموافقة أثناء المعالجة.', 409);
+    }
     const output = result.value;
     const decision = output.decision === 'BLOCK' ? 'BLOCK'
       : [context.check.decision, output.decision].includes('REDACT') ? 'REDACT' : 'ALLOW';
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'secure_chat.completion',
-      payload: { correlation_id: correlationId, provider: receipt.provider, model: receipt.servedModel,
-        latency_ms: receipt.latencyMs, total_tokens: receipt.totalTokens, schema: receipt.validation,
+      payload: { ...inferenceEvidence(receipt, correlationId), total_tokens: receipt.totalTokens,
         decision, policy: chatPolicyVersion },
     });
     const nextReceipt = output.text && contextReceipt(context.contextScope, [userTurn, { role: 'assistant', content: output.text }]);

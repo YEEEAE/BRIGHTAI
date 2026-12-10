@@ -1,0 +1,41 @@
+{
+  "status": "BLOCKED — OWNER ACTION REQUIRED",
+  "environment": "LOCAL",
+  "build": "PASS",
+  "apiContracts": {
+    "pass": 300,
+    "fail": 0
+  },
+  "focused": {
+    "pass": 45,
+    "fail": 0
+  },
+  "syntheticTransportOrGateway": {
+    "pass": 5,
+    "total": 5
+  },
+  "allFiveTrialProductInference": "BLOCKED",
+  "secureChatVisualScore": null,
+  "staging": "NOT_RUN",
+  "production": "NOT_RUN",
+  "database": {
+    "pass": 4,
+    "fail": 0,
+    "mode": "serial disposable PostgreSQL 18"
+  },
+  "browser": {
+    "status": "FAIL",
+    "stage": "onboarding verification",
+    "code": "axe color-contrast"
+  },
+  "secureChatHttp": {
+    "initial": "PASS",
+    "followUp": "INVALID_STRUCTURED_OUTPUT",
+    "duplicate": "CHAT_ALREADY_DISPATCHED"
+  },
+  "secureChatGateway": {
+    "followUp": "PASS",
+    "concurrency": "PROVIDER_BUSY",
+    "callerAbort": "AbortError"
+  }
+}
