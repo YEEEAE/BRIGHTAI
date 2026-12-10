@@ -145,6 +145,24 @@
     "/app/api/trial/workspace/ledger": {
       "get": { "summary": "List append-only trial ledger entries", "responses": { "200": { "description": "Ledger entries" } } }
     },
+    "/app/api/trial/workspace/ledger/advisory": {
+      "post": {
+        "summary": "Explain a stored evidence category via the local model",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object", "additionalProperties": false, "required": ["event_id"],
+            "properties": { "event_id": { "type": "string", "format": "uuid" } }
+          } } }
+        },
+        "responses": {
+          "200": { "description": "Advisory explanation without verification authority" },
+          "403": { "description": "Processing policy or trial write access denied" },
+          "404": { "description": "Evidence unavailable in the current trial" },
+          "503": { "description": "Local model unavailable" }
+        }
+      }
+    },
     "/app/api/trial/workspace/ledger/verify": {
       "get": {
         "summary": "Verify the trial hash chain",

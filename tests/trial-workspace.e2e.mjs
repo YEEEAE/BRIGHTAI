@@ -592,9 +592,118 @@ try {
   console.log('PASS Firewall: seven scenarios, findings keyboard disclosure, comparison, advisory gate, evidence, reduced motion and axe');
   console.log('PASS Chrome: five products, nine widths, keyboard navigation, preserved draft and five axe scans');
   await browserPage.locator('nav a[href="#ledger"]').click();
+  const browserLedger = async () => (await owner.query(
+    `SELECT l.* FROM public.aigas_trial_ledger l
+      JOIN public.aigas_trial_workspaces w USING (tenant_id)
+      WHERE w.owner_user_id=$1 ORDER BY sequence_no`, [browserUser.id],
+  )).rows;
+  const beforeExercise = await browserLedger();
+  assert.ok(beforeExercise.length > 0);
+  const exercise = browserPage.locator('#ledger');
+  const filter = exercise.locator('#ledger-type');
+  await exercise.locator('#ledger-search').fill('');
+  await filter.selectOption('trial.started');
+  assert.equal(await exercise.locator('[data-ledger-list] li').count(), 1);
+  await filter.selectOption('');
+  const firstPage = await exercise.locator('[data-ledger-list]').innerText();
+  assert.equal(await exercise.locator('[data-ledger-next]').isEnabled(), beforeExercise.length > 10);
+  if (beforeExercise.length > 10) {
+    await exercise.locator('[data-ledger-next]').click();
+    assert.notEqual(await exercise.locator('[data-ledger-list]').innerText(), firstPage);
+    await exercise.locator('[data-ledger-prev]').click();
+    assert.equal(await exercise.locator('[data-ledger-list]').innerText(), firstPage);
+  }
+  const create = exercise.locator('#btn-create-event');
+  await exercise.locator('[data-preset="refund"]').click();
+  await create.click();
+  await create.click();
+  assert.equal(await exercise.locator('.receipt-row').count(), 2);
+  const storedReceipt = await exercise.locator('#receipt-table').innerText();
+  await exercise.locator('#tab-verify').click();
+  await exercise.locator('#btn-run-verify').click();
+  assert.match(await exercise.locator('#verify-result').innerText(), /VALID/);
+  assert.equal(await exercise.locator('#verify-result .reason-item').count(), 2);
+  await exercise.locator('#tab-tamper').click();
+  await exercise.locator('#copy-detail').fill('تعديل اصطناعي مستقل');
+  await exercise.locator('#btn-check-diff').click();
+  assert.match(await exercise.locator('#tamper-result').innerText(), /TAMPERED/);
+  assert.match(await exercise.locator('#tamper-result .reason-item').nth(1).innerText(), /انكسر الرابط/);
+  await exercise.locator('#btn-restore-copy').click();
+  await exercise.locator('#btn-check-diff').click();
+  assert.match(await exercise.locator('#tamper-result').innerText(), /UNCHANGED/);
+  await exercise.locator('#tab-create').click();
+  assert.equal(await exercise.locator('#receipt-table').innerText(), storedReceipt);
+  assert.deepEqual(await browserLedger(), beforeExercise);
+  const verifyStored = exercise.locator('[data-verify-chain]');
+  const verifyRoute = '**/app/api/trial/workspace/ledger/verify/';
+  await browserPage.route(verifyRoute, route => route.abort());
+  await verifyStored.click();
+  await exercise.locator('[data-chain-result]').filter({ hasText: 'تعذر الاتصال' }).waitFor();
+  await browserPage.unroute(verifyRoute);
+  await verifyStored.click();
+  await exercise.locator('[data-chain-result]').filter({ hasText: 'CHAIN_MATCH' }).waitFor();
+  const download = browserPage.waitForEvent('download');
+  await exercise.locator('[data-export-report]').click();
+  assert.equal((await download).suggestedFilename(), 'brightai-trial-report.json');
+  console.log('PASS Ledger: two receipts, verify every receipt, detect upstream tampering, restore, exact original DB equality, network failure/recovery, report download');
+
+  if (process.env.R84_EVIDENCE && process.env.R84_REFERENCE) {
+    const reference = await context.newPage();
+    await reference.goto(pathToFileURL(process.env.R84_REFERENCE).href);
+    await reference.locator('[data-preset="refund"]').click();
+    await reference.locator('#btn-create-event').click();
+    await reference.locator('#btn-create-event').click();
+    const visual = [];
+    const cdp = await context.newCDPSession(browserPage);
+    await cdp.send('Performance.enable');
+    for (const page of [reference, browserPage]) {
+      const lab = page === reference ? page.locator('.app-shell') : exercise.locator('.app-shell');
+      const label = page === reference ? 'reference' : 'implementation';
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      for (const state of ['create', 'verify', 'tamper']) {
+        await lab.locator('#tab-' + state).click();
+        if (state === 'verify') await lab.locator('#btn-run-verify').click();
+        if (state === 'tamper') {
+          await lab.locator('#copy-detail').fill('تعديل اصطناعي مستقل');
+          await lab.locator('#btn-check-diff').click();
+        }
+        for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+          await page.setViewportSize({ width, height: 900 });
+          await lab.evaluate(el => el.ownerDocument.fonts.ready.then(() => undefined));
+          await lab.screenshot({ path: join(process.env.R84_EVIDENCE, `${label}-${state}-${width}.png`) });
+          const geometry = await lab.locator('.exercise-panel.active').evaluate(panel =>
+            Object.fromEntries(['.split-grid', '.message-box', '.outcome-card', '.control-strip'].map(selector => {
+              const node = panel.querySelector(selector);
+              const style = getComputedStyle(node);
+              const { width, height } = node.getBoundingClientRect();
+              return [selector, { width, height, gridTemplateColumns: style.gridTemplateColumns,
+                color: style.backgroundColor, radius: style.borderRadius, padding: style.padding }];
+            })));
+          visual.push({ label, state, width, geometry });
+        }
+      }
+    }
+    await browserPage.setViewportSize({ width: 390, height: 844 });
+    await browserPage.emulateMedia({ reducedMotion: 'no-preference' });
+    await reference.close();
+    const performanceMetrics = await cdp.send('Performance.getMetrics');
+    await cdp.detach();
+    await writeFile(join(process.env.R84_EVIDENCE, 'chrome-performance.json'), JSON.stringify(performanceMetrics, null, 2) + '\n');
+    await writeFile(join(process.env.R84_EVIDENCE, 'visual-metrics.json'), JSON.stringify(visual, null, 2) + '\n');
+  }
   await browserPage.locator('#ledger-search').fill(chatReference);
   await browserPage.getByText('تفاصيل الدليل', { exact: true }).click();
   assert.match(await browserPage.locator('[data-ledger-list] dd').nth(1).textContent(), /^[a-f0-9]{64}$/);
+  const explanation = exercise.getByRole('button', { name: 'شرح استشاري عبر النموذج المحلي' });
+  const explanationResponse = browserPage.waitForResponse(response =>
+    response.url().endsWith('/ledger/advisory/') && response.request().method() === 'POST');
+  await explanation.click();
+  const refusal = await explanationResponse;
+  assert.equal(refusal.status(), 403);
+  assert.equal((await refusal.json()).code, 'PROCESSING_ENVELOPE_NOT_APPROVED');
+  await exercise.getByRole('button', { name: 'عرض الأحداث المرتبطة' }).click();
+  assert.equal(await exercise.locator('#ledger-search').inputValue(), chatReference);
+  console.log('PASS Ledger: real correlation navigation and provider policy refusal');
   await browserPage.locator('nav a[href="#risk-engine"]').click();
   const riskAsset = browserPage.locator('#assess-asset');
   const savedAsset = await riskAsset.inputValue();
@@ -936,6 +1045,13 @@ try {
   const chatEvidence = timeline.body.entries.find(entry => entry.event_type === 'secure_chat.simulated');
   assert.deepEqual(chatEvidence?.payload, { decision: 'ALLOW', mode: 'SYNTHETIC_LOCAL' });
 
+  const foreignEntry = (await owner.query('SELECT id FROM public.aigas_trial_ledger WHERE tenant_id <> $1 LIMIT 1', [tenant])).rows[0];
+  assert.ok(foreignEntry);
+  assert.ok(timeline.body.entries.every(entry => entry.id !== foreignEntry.id));
+  const missingEvidence = await call('/app/api/trial/workspace/ledger/advisory', {
+    method: 'POST', headers: auth, body: { event_id: foreignEntry.id },
+  });
+  assert.equal(missingEvidence.status, 404);
   const chain = await call('/app/api/trial/workspace/ledger/verify', { headers: auth });
   assert.equal(chain.body.state, 'VERIFIED');
   const report = await call('/app/api/trial/workspace/report', { headers: auth });
@@ -956,6 +1072,10 @@ try {
   await owner.query("UPDATE public.aigas_trial_workspaces SET expires_at=clock_timestamp()-interval '1 second', expiring_at=clock_timestamp()-interval '2 seconds' WHERE tenant_id=$1", [tenant]);
   const expired = await call('/app/api/trial/workspace/lifecycle', { headers: auth });
   assert.equal(expired.body.state, 'read_only_export');
+  const retainedLedger = await call('/app/api/trial/workspace/ledger', { headers: auth });
+  assert.deepEqual(retainedLedger.body.entries, timeline.body.entries);
+  assert.equal((await call('/app/api/trial/workspace/ledger/verify', { headers: auth })).body.state, 'VERIFIED');
+  assert.equal((await call('/app/api/trial/workspace/report', { headers: auth })).status, 200);
   const expiredScan = await call('/app/api/trial/workspace/firewall-checks', {
     method: 'POST', headers: auth, body: { text: 'فحص بعد انتهاء مدة التجربة.' },
   });

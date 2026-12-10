@@ -1,0 +1,224 @@
+---
+import "./styles.css";
+import Chain from "./Chain.astro";
+import Receipts from "./Receipts.astro";
+import Verification from "./Verification.astro";
+import Comparison from "./Comparison.astro";
+---
+<section id="ledger" class="lab-product" data-lab-panel tabindex="-1" aria-label="مختبر سجل الأدلة" hidden>
+
+  <div class="app-shell">
+    
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="4" fill="#111111"/>
+          <path d="M9 29L29 9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-name">BRIGHT AI</span>
+      </div>
+      <div class="lab-badge" role="status">
+        <span class="lab-badge-dot" aria-hidden="true"></span>
+        <span>تمرين ببيانات اصطناعية · سلسلة بصمات <span class="en">SHA-256</span></span>
+      </div>
+    </header>
+
+    
+    
+
+    
+    <div class="lab-window">
+      
+      <nav class="switcher-bar" aria-label="مراحل مختبر السلسلة">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" role="tab" id="tab-create" aria-selected="true" aria-controls="panel-create" data-target="create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h9l4 4v14H6z"/>
+              <path d="M15 3v4h4"/>
+              <line x1="9" y1="12" x2="15" y2="12"/>
+              <line x1="9" y1="16" x2="15" y2="16"/>
+            </svg>
+            <span>1. إنشاء الحدثين والإيصالات</span>
+            <span class="tab-count" id="tab-create-count">0/2</span>
+          </button>
+
+          <button class="tab-btn" role="tab" id="tab-verify" aria-selected="false" aria-controls="panel-verify" data-target="verify">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>2. التحقق من السلسلة</span>
+          </button>
+
+          <button class="tab-btn" role="tab" id="tab-tamper" aria-selected="false" aria-controls="panel-tamper" data-target="tamper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>3. نسخة منفصلة وفحص الفرق</span>
+          </button>
+        </div>
+      </nav>
+
+      
+      <section class="exercise-panel active" id="panel-create" role="tabpanel" aria-labelledby="tab-create">
+        <div class="control-strip">
+          <span class="strip-meta">أنشئ حدثين اصطناعيين متتاليين لتوليد إيصالات محلية مرتبطة ببصمة <span class="en">SHA-256</span></span>
+          <div class="scenario-group" role="group" aria-label="نماذج اصطناعية سريعة">
+            <button type="button" class="chip-btn active" aria-pressed="true" data-preset="shipping">نموذج: شحنة #4821</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-preset="refund">نموذج: استرداد #9034</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-preset="address">نموذج: عنوان #7712</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          
+          <div>
+            <div class="col-heading">
+              <span id="create-step-heading">إدخال الحدث الاصطناعي (1 من 2)</span>
+              <span class="en">Synthetic Input</span>
+            </div>
+            <div class="message-box">
+              <div class="field-row">
+                <label class="field-label" for="ev-type">نوع الحدث</label>
+                <select id="ev-type" class="select-input">
+                  <option value="تنقيح بيانات حساسة">تنقيح بيانات حساسة (جدار الحماية)</option>
+                  <option value="تقييم مخاطر تشغيلي">تقييم مخاطر تشغيلي (محرك المخاطر)</option>
+                  <option value="اعتماد قرار بشري">اعتماد قرار بشري (بوابة القرار)</option>
+                  <option value="تحديث حالة طلب">تحديث حالة طلب اصطناعي</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="ev-actor">الجهة المنفّذة</label>
+                <input id="ev-actor" maxlength="120" class="text-input" type="text" value="محرك التنقيح المحلي (تجريبي)">
+              </div>
+
+              <label class="field-label" for="ev-detail">تفاصيل الحدث الاصطناعي</label>
+              <textarea id="ev-detail" maxlength="500" class="text-area">تم حجب البريد الإلكتروني ورقم الهاتف من رسالة الدعم الاصطناعية للطلب #4821 قبل المعالجة.</textarea>
+
+              <div class="action-row">
+                <button type="button" id="btn-create-event" class="btn-primary">
+                  <span>تسجيل الحدث 1 وتوليد البصمة</span>
+                </button>
+                <button type="button" id="btn-reset-lab" class="btn-secondary">إعادة الضبط</button>
+              </div>
+              <p class="status-note" id="create-helper-note" role="status">البيانات محلية واصطناعية بالكامل؛ تبقى مدخلات هذا التمرين في المتصفح.</p>
+            </div>
+          </div>
+
+          
+          <div>
+            <div class="col-heading">
+              <span>الإيصالات والروابط المحلية</span>
+              <span id="receipts-status-label">بانتظار تسجيل الحدث الأول</span>
+            </div>
+            <div class="outcome-card" aria-live="polite">
+              <Receipts />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="exercise-panel" id="panel-verify" role="tabpanel" aria-labelledby="tab-verify">
+        <div class="control-strip">
+          <span class="strip-meta">تحقق محلياً عند الطلب بإعادة حساب بصمات <span class="en">SHA-256</span> ومطابقة رابط كل حدث بالسابق</span>
+          <span class="strip-meta en">On-Demand Verification</span>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="col-heading">
+              <span>نطاق التحقق المحلي</span>
+              <span class="en">Chain Scope</span>
+            </div>
+            <div class="message-box">
+              <div id="verify-prereq-note" class="empty-state" style="text-align: right; padding: 16px;">
+                <strong>أكمل إنشاء الحدثين أولاً</strong>
+                تحتاج السلسلة إلى حدثين اصطناعيين متتاليين على الأقل لتجربة التحقق من الرابط بينهما.
+              </div>
+
+              <div id="verify-ready-box" hidden>
+                <p style="font-size: 14px; color: var(--ink-strong); margin-bottom: 12px;">
+                  تعيد العملية حساب بصمات محتوى <span class="en">EVT-01</span> و <span class="en">EVT-02</span> محلياً بخوارزمية سجل التجربة والتأكد من تطابق <span class="en">prevHash</span> للحدث الثاني مع بصمة الحدث الأول.
+                </p>
+                <div class="action-row">
+                  <button type="button" id="btn-run-verify" class="btn-primary">تحقق من السلسلة الآن</button>
+                  <button type="button" id="btn-go-tamper" class="btn-secondary">اختبار نسخة منفصلة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="col-heading">
+              <span>نتيجة التحقق</span>
+              <span id="verify-status-label">لم يُنفّذ التحقق بعد</span>
+            </div>
+            <div class="outcome-card" aria-live="polite">
+              <Verification />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="exercise-panel" id="panel-tamper" role="tabpanel" aria-labelledby="tab-tamper">
+        <div class="control-strip">
+          <span class="strip-meta">نسخة منفصلة قابلة للتعديل (لا تغيّر السلسلة الأصلية) · عدّل حدثاً ثم افحص الفرق</span>
+          <span class="strip-meta en">Isolated Copy Diff</span>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="col-heading">
+              <span>تعديل النسخة المنفصلة</span>
+              <span>نسخة معزولة</span>
+            </div>
+            <div class="message-box">
+              <div id="tamper-prereq-note" class="empty-state" style="text-align: right; padding: 16px;">
+                <strong>أكمل إنشاء الحدثين أولاً</strong>
+                بعد تسجيل الحدثين في المرحلة الأولى، ستُنشأ هنا نسخة منفصلة يمكنك تعديلها ومقارنتها بالأصل.
+              </div>
+
+              <div id="tamper-editor-box" hidden>
+                <div class="decision-group" role="group" aria-label="اختر الحدث المراد تعديله في النسخة المنفصلة">
+                  <button type="button" class="decision-btn active" data-copy-index="0">تعديل الحدث 1 (EVT-01)</button>
+                  <button type="button" class="decision-btn" data-copy-index="1">تعديل الحدث 2 (EVT-02)</button>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="copy-actor">الجهة المنفّذة</label>
+                  <input id="copy-actor" maxlength="120" class="text-input" type="text">
+                </div>
+
+                <label class="field-label" for="copy-detail">تفاصيل الحدث (في النسخة المنفصلة)</label>
+                <textarea id="copy-detail" maxlength="500" class="text-area"></textarea>
+
+                <div class="action-row">
+                  <button type="button" id="btn-check-diff" class="btn-primary">فحص الفرق والتحقق من النسخة</button>
+                  <button type="button" id="btn-restore-copy" class="btn-secondary">استعادة النسخة الأصلية</button>
+                </div>
+                <p class="status-note">تعديل الحدث الأول يكسر بصمته ويكسر أيضاً رابط الحدث الثاني المعتمد عليه.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="col-heading">
+              <span>مقارنة النسخة المنفصلة بالأصل</span>
+              <span id="tamper-status-label">لم يُفحص الفرق بعد</span>
+            </div>
+            <div class="outcome-card" aria-live="polite">
+              <Comparison />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  
+  <section class="ledger-live" aria-labelledby="ledger-live-title"><Chain /></section>
+</section>

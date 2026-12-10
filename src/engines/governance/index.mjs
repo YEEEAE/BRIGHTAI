@@ -231,6 +231,11 @@ export function hashLedgerEvent(event) {
   return sha256Hex(canonicalLedgerEvent(event));
 }
 
+/**
+ * @template Payload
+ * @param {{ tenant_id: string, sequence_no: number, previous_hash?: string | null,
+ *   event_type: string, payload: Payload, created_at: string, created_by: string }} input
+ */
 export function appendLedgerEntry({ tenant_id, sequence_no, previous_hash = null, event_type, payload, created_at, created_by } = {}) {
   if (typeof tenant_id !== 'string' || !tenant_id) throw new EngineError('TENANT_REQUIRED', 'tenant_id مطلوب.');
   if (!Number.isInteger(sequence_no) || sequence_no < 1) throw new EngineError('INVALID_SEQUENCE', 'رقم التسلسل غير صالح.');

@@ -1,0 +1,148 @@
+{
+  "metrics": [
+    {
+      "name": "Timestamp",
+      "value": 40665.381401
+    },
+    {
+      "name": "AudioHandlers",
+      "value": 0
+    },
+    {
+      "name": "AudioWorkletProcessors",
+      "value": 0
+    },
+    {
+      "name": "Documents",
+      "value": 1
+    },
+    {
+      "name": "Frames",
+      "value": 1
+    },
+    {
+      "name": "JSEventListeners",
+      "value": 159
+    },
+    {
+      "name": "LayoutObjects",
+      "value": 977
+    },
+    {
+      "name": "MediaKeySessions",
+      "value": 0
+    },
+    {
+      "name": "MediaKeys",
+      "value": 0
+    },
+    {
+      "name": "Nodes",
+      "value": 4222
+    },
+    {
+      "name": "Resources",
+      "value": 13
+    },
+    {
+      "name": "ContextLifecycleStateObservers",
+      "value": 38
+    },
+    {
+      "name": "V8PerContextDatas",
+      "value": 3
+    },
+    {
+      "name": "WorkerGlobalScopes",
+      "value": 0
+    },
+    {
+      "name": "UACSSResources",
+      "value": 0
+    },
+    {
+      "name": "RTCPeerConnections",
+      "value": 0
+    },
+    {
+      "name": "ResourceFetchers",
+      "value": 1
+    },
+    {
+      "name": "AdSubframes",
+      "value": 0
+    },
+    {
+      "name": "DetachedScriptStates",
+      "value": 0
+    },
+    {
+      "name": "ArrayBufferContents",
+      "value": 27
+    },
+    {
+      "name": "LayoutCount",
+      "value": 59
+    },
+    {
+      "name": "RecalcStyleCount",
+      "value": 138
+    },
+    {
+      "name": "LayoutDuration",
+      "value": 0.136366
+    },
+    {
+      "name": "RecalcStyleDuration",
+      "value": 0.14175
+    },
+    {
+      "name": "DevToolsCommandDuration",
+      "value": 0.09296
+    },
+    {
+      "name": "ScriptDuration",
+      "value": 0.003443
+    },
+    {
+      "name": "V8CompileDuration",
+      "value": 0
+    },
+    {
+      "name": "TaskDuration",
+      "value": 0.564341
+    },
+    {
+      "name": "TaskOtherDuration",
+      "value": 0.189822
+    },
+    {
+      "name": "ThreadTime",
+      "value": 0.442643
+    },
+    {
+      "name": "ProcessTime",
+      "value": 5.366261
+    },
+    {
+      "name": "JSHeapUsedSize",
+      "value": 20868048
+    },
+    {
+      "name": "JSHeapTotalSize",
+      "value": 93618176
+    },
+    {
+      "name": "FirstMeaningfulPaint",
+      "value": 0
+    },
+    {
+      "name": "DomContentLoaded",
+      "value": 40636.368301
+    },
+    {
+      "name": "NavigationStart",
+      "value": 40636.32397
+    }
+  ]
+}

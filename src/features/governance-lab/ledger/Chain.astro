@@ -1,0 +1,28 @@
+---
+import Button from '../../../components/design-system/Button.astro';
+---
+<h2 id="ledger-live-title">سجل الأدلة المحفوظة</h2>
+  <div class="lab-split">
+    <section class="lab-panel" aria-label="أحداث الجلسة">
+      <div class="trial-form">
+        <label for="ledger-search">بحث في سجل الجلسة</label>
+        <input id="ledger-search" type="search" data-ledger-search maxlength="128" />
+        <button type="button" class="ds-button" data-variant="quiet" data-ledger-clear hidden>امسح البحث والتصفية</button>
+        <label for="ledger-type">نوع الحدث</label>
+        <select id="ledger-type" data-ledger-type><option value="">كل الأحداث</option></select>
+      </div>
+      <p data-ledger-page role="status"></p>
+      <ol class="trial-list" data-ledger-list></ol>
+      <div class="trial-actions">
+        <Button type="button" variant="secondary" data-ledger-prev>السابق</Button>
+        <Button type="button" variant="secondary" data-ledger-next>التالي</Button>
+      </div>
+    </section>
+    <section class="lab-panel" aria-label="التحقق والتصدير">
+      <div class="trial-actions">
+        <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
+        <Button type="button" data-export-report variant="secondary">نزّل تقرير الجلسة</Button>
+      </div>
+      <p class="trial-result" data-chain-result role="status">لم تُفحص السلسلة بعد.</p>
+    </section>
+  </div>

@@ -1,0 +1,46 @@
+{
+  "base": "/app/api/trial/workspace",
+  "actions": [
+    {
+      "ui": "أحداث الجلسة والتصفية والترقيم",
+      "http": "GET /ledger",
+      "service": "listLedger",
+      "authorization": "read"
+    },
+    {
+      "ui": "التحقق من السجل المحفوظ",
+      "http": "GET /ledger/verify",
+      "service": "verify",
+      "engine": "verifyLedgerChain",
+      "authorization": "read"
+    },
+    {
+      "ui": "نزّل تقرير الجلسة",
+      "http": "GET /report",
+      "service": "report",
+      "engine": "exportTrialReport",
+      "authorization": "export"
+    },
+    {
+      "ui": "شرح فئة الدليل",
+      "http": "POST /ledger/advisory",
+      "body": [
+        "event_id"
+      ],
+      "service": "explainTrialLedger",
+      "gateway": "runLocalAdvisory",
+      "authority": "ADVISORY_ONLY",
+      "authorization": "write"
+    },
+    {
+      "ui": "إنشاء التمرين والتحقق واختبار التلاعب والاستعادة",
+      "http": null,
+      "engines": [
+        "appendLedgerEntry",
+        "verifyLedgerChain",
+        "hashLedgerEvent"
+      ],
+      "storage": "browser-memory-only"
+    }
+  ]
+}

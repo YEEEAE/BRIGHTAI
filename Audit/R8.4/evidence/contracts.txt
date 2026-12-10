@@ -1,0 +1,1885 @@
+TAP version 13
+# Subtest: catalog covers every registered non-HEAD operation exactly once
+ok 1 - catalog covers every registered non-HEAD operation exactly once
+  ---
+  duration_ms: 0.928834
+  type: 'test'
+  ...
+# Subtest: every operation carries contract metadata and a schema-backed example
+ok 2 - every operation carries contract metadata and a schema-backed example
+  ---
+  duration_ms: 0.591666
+  type: 'test'
+  ...
+# Subtest: generated request examples validate against the real Zod request schema
+ok 3 - generated request examples validate against the real Zod request schema
+  ---
+  duration_ms: 16.476375
+  type: 'test'
+  ...
+# Subtest: every success response schema is represented or explicitly absent
+ok 4 - every success response schema is represented or explicitly absent
+  ---
+  duration_ms: 0.1405
+  type: 'test'
+  ...
+# Subtest: examples never contain a real bearer token, cookie or invented governance endpoint
+ok 5 - examples never contain a real bearer token, cookie or invented governance endpoint
+  ---
+  duration_ms: 2.138375
+  type: 'test'
+  ...
+# Subtest: page sources derive from the catalog and do not hard-code a fake operation
+ok 6 - page sources derive from the catalog and do not hard-code a fake operation
+  ---
+  duration_ms: 42.44075
+  type: 'test'
+  ...
+# Subtest: summaries describe object fields and required markers
+ok 7 - summaries describe object fields and required markers
+  ---
+  duration_ms: 0.236875
+  type: 'test'
+  ...
+# Subtest: OpenAPI covers the catalog and resolves references within the document
+ok 8 - OpenAPI covers the catalog and resolves references within the document
+  ---
+  duration_ms: 13.323292
+  type: 'test'
+  ...
+# Subtest: registry, published catalog and coverage register agree on 96 paths / 159 methods / 120 operations
+ok 9 - registry, published catalog and coverage register agree on 96 paths / 159 methods / 120 operations
+  ---
+  duration_ms: 4.1705
+  type: 'test'
+  ...
+# Subtest: every method behaviour resolves to exactly one handler file that exports the method
+ok 10 - every method behaviour resolves to exactly one handler file that exports the method
+  ---
+  duration_ms: 182.910542
+  type: 'test'
+  ...
+# Subtest: request schemas exist for every mutating method and never for reads
+ok 11 - request schemas exist for every mutating method and never for reads
+  ---
+  duration_ms: 0.670834
+  type: 'test'
+  ...
+# Subtest: every non-HEAD method has a success response schema
+ok 12 - every non-HEAD method has a success response schema
+  ---
+  duration_ms: 0.454958
+  type: 'test'
+  ...
+# Subtest: no request schema accepts a caller-supplied tenant or workspace identity
+ok 13 - no request schema accepts a caller-supplied tenant or workspace identity
+  ---
+  duration_ms: 47.682916
+  type: 'test'
+  ...
+# Subtest: every /app/api handler reaches an authorization-aware service and the DB layer in source
+ok 14 - every /app/api handler reaches an authorization-aware service and the DB layer in source
+  ---
+  duration_ms: 514.803
+  type: 'test'
+  ...
+# Subtest: browser authentication and the prerendered OpenAPI document are covered outside the 128 denominator
+ok 15 - browser authentication and the prerendered OpenAPI document are covered outside the 128 denominator
+  ---
+  duration_ms: 1.899542
+  type: 'test'
+  ...
+# Subtest: all 67 TS wrappers are claimed once by the register or the outside-scope list
+ok 16 - all 67 TS wrappers are claimed once by the register or the outside-scope list
+  ---
+  duration_ms: 104.179125
+  type: 'test'
+  ...
+# Subtest: 409 and 422 are published for writes and produced by a real source path
+ok 17 - 409 and 422 are published for writes and produced by a real source path
+  ---
+  duration_ms: 205.3505
+  type: 'test'
+  ...
+# Subtest: the published OpenAPI document carries the registry coverage block
+ok 18 - the published OpenAPI document carries the registry coverage block
+  ---
+  duration_ms: 12.982208
+  type: 'test'
+  ...
+# Subtest: 401 from a real workspace read uses the v2 envelope
+ok 19 - 401 from a real workspace read uses the v2 envelope
+  ---
+  duration_ms: 581.638
+  type: 'test'
+  ...
+# Subtest: 403 from a real public write uses the v2 envelope
+ok 20 - 403 from a real public write uses the v2 envelope
+  ---
+  duration_ms: 9.333042
+  type: 'test'
+  ...
+# Subtest: 405 keeps the Allow header and never leaks CORS
+ok 21 - 405 keeps the Allow header and never leaks CORS
+  ---
+  duration_ms: 15.500417
+  type: 'test'
+  ...
+# Subtest: 503 readiness answers the v2 envelope and stays dependency-honest
+ok 22 - 503 readiness answers the v2 envelope and stays dependency-honest
+  ---
+  duration_ms: 8.53275
+  type: 'test'
+  ...
+# Subtest: real 429 from the public CSP intake keeps Retry-After semantics and the envelope
+ok 23 - real 429 from the public CSP intake keeps Retry-After semantics and the envelope
+  ---
+  duration_ms: 369.240791
+  type: 'test'
+  ...
+# Subtest: HEAD projects GET with no body and the same status and request id
+ok 24 - HEAD projects GET with no body and the same status and request id
+  ---
+  duration_ms: 36.282666
+  type: 'test'
+  ...
+# Subtest: a path and its canonical trailing slash behave identically
+ok 25 - a path and its canonical trailing slash behave identically
+  ---
+  duration_ms: 31.106167
+  type: 'test'
+  ...
+# Subtest: idempotency keys are only accepted where the contract declares them
+ok 26 - idempotency keys are only accepted where the contract declares them
+  ---
+  duration_ms: 16.79825
+  type: 'test'
+  ...
+# Subtest: boundary maps stored-state 409 and validation 422 without inventing success
+ok 27 - boundary maps stored-state 409 and validation 422 without inventing success
+  ---
+  duration_ms: 9.138208
+  type: 'test'
+  ...
+# Subtest: boundary preserves Retry-After on 429 and dependency status on 503, and never trusts foreign bodies
+ok 28 - boundary preserves Retry-After on 429 and dependency status on 503, and never trusts foreign bodies
+  ---
+  duration_ms: 4.14375
+  type: 'test'
+  ...
+# Subtest: route registry matches every first-party handler export and has a response schema
+ok 29 - route registry matches every first-party handler export and has a response schema
+  ---
+  duration_ms: 375.539334
+  type: 'test'
+  ...
+# Subtest: GET /api/enterprise-inquiry has an HTTP contract
+ok 30 - GET /api/enterprise-inquiry has an HTTP contract
+  ---
+  duration_ms: 160.04975
+  type: 'test'
+  ...
+# Subtest: HEAD /api/enterprise-inquiry has an HTTP contract
+ok 31 - HEAD /api/enterprise-inquiry has an HTTP contract
+  ---
+  duration_ms: 11.318083
+  type: 'test'
+  ...
+# Subtest: POST /api/enterprise-inquiry has an HTTP contract
+ok 32 - POST /api/enterprise-inquiry has an HTTP contract
+  ---
+  duration_ms: 8.2015
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/enterprise-inquiry refuses CORS preflight
+ok 33 - OPTIONS /api/enterprise-inquiry refuses CORS preflight
+  ---
+  duration_ms: 3.621
+  type: 'test'
+  ...
+# Subtest: GET /api/trial-availability has an HTTP contract
+ok 34 - GET /api/trial-availability has an HTTP contract
+  ---
+  duration_ms: 10.989458
+  type: 'test'
+  ...
+# Subtest: HEAD /api/trial-availability has an HTTP contract
+ok 35 - HEAD /api/trial-availability has an HTTP contract
+  ---
+  duration_ms: 7.400083
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/trial-availability refuses CORS preflight
+ok 36 - OPTIONS /api/trial-availability refuses CORS preflight
+  ---
+  duration_ms: 3.709459
+  type: 'test'
+  ...
+# Subtest: GET /api/measurement-status has an HTTP contract
+ok 37 - GET /api/measurement-status has an HTTP contract
+  ---
+  duration_ms: 8.003917
+  type: 'test'
+  ...
+# Subtest: HEAD /api/measurement-status has an HTTP contract
+ok 38 - HEAD /api/measurement-status has an HTTP contract
+  ---
+  duration_ms: 2.277542
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/measurement-status refuses CORS preflight
+ok 39 - OPTIONS /api/measurement-status refuses CORS preflight
+  ---
+  duration_ms: 2.806209
+  type: 'test'
+  ...
+# Subtest: POST /api/observability has an HTTP contract
+ok 40 - POST /api/observability has an HTTP contract
+  ---
+  duration_ms: 6.1035
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/observability refuses CORS preflight
+ok 41 - OPTIONS /api/observability refuses CORS preflight
+  ---
+  duration_ms: 4.201667
+  type: 'test'
+  ...
+# Subtest: POST /api/public-demo/groq-sandbox has an HTTP contract
+ok 42 - POST /api/public-demo/groq-sandbox has an HTTP contract
+  ---
+  duration_ms: 13.234333
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/public-demo/groq-sandbox refuses CORS preflight
+ok 43 - OPTIONS /api/public-demo/groq-sandbox refuses CORS preflight
+  ---
+  duration_ms: 5.108958
+  type: 'test'
+  ...
+# Subtest: POST /api/security/csp-report has an HTTP contract
+ok 44 - POST /api/security/csp-report has an HTTP contract
+  ---
+  duration_ms: 11.12625
+  type: 'test'
+  ...
+# Subtest: OPTIONS /api/security/csp-report refuses CORS preflight
+ok 45 - OPTIONS /api/security/csp-report refuses CORS preflight
+  ---
+  duration_ms: 3.303666
+  type: 'test'
+  ...
+# Subtest: GET /app/api/account/export has an HTTP contract
+ok 46 - GET /app/api/account/export has an HTTP contract
+  ---
+  duration_ms: 13.986334
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/account/export has an HTTP contract
+ok 47 - HEAD /app/api/account/export has an HTTP contract
+  ---
+  duration_ms: 7.473625
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/account/export refuses CORS preflight
+ok 48 - OPTIONS /app/api/account/export refuses CORS preflight
+  ---
+  duration_ms: 2.039625
+  type: 'test'
+  ...
+# Subtest: GET /app/api/account/deletion has an HTTP contract
+ok 49 - GET /app/api/account/deletion has an HTTP contract
+  ---
+  duration_ms: 8.362833
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/account/deletion has an HTTP contract
+ok 50 - HEAD /app/api/account/deletion has an HTTP contract
+  ---
+  duration_ms: 5.347166
+  type: 'test'
+  ...
+# Subtest: POST /app/api/account/deletion has an HTTP contract
+ok 51 - POST /app/api/account/deletion has an HTTP contract
+  ---
+  duration_ms: 8.064166
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/account/deletion refuses CORS preflight
+ok 52 - OPTIONS /app/api/account/deletion refuses CORS preflight
+  ---
+  duration_ms: 3.275708
+  type: 'test'
+  ...
+# Subtest: POST /app/api/firewall/evaluate has an HTTP contract
+ok 53 - POST /app/api/firewall/evaluate has an HTTP contract
+  ---
+  duration_ms: 13.627584
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/firewall/evaluate refuses CORS preflight
+ok 54 - OPTIONS /app/api/firewall/evaluate refuses CORS preflight
+  ---
+  duration_ms: 2.573333
+  type: 'test'
+  ...
+# Subtest: POST /app/api/firewall/agent has an HTTP contract
+ok 55 - POST /app/api/firewall/agent has an HTTP contract
+  ---
+  duration_ms: 47.432166
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/firewall/agent refuses CORS preflight
+ok 56 - OPTIONS /app/api/firewall/agent refuses CORS preflight
+  ---
+  duration_ms: 4.496291
+  type: 'test'
+  ...
+# Subtest: POST /app/api/firewall/guarded-executions has an HTTP contract
+ok 57 - POST /app/api/firewall/guarded-executions has an HTTP contract
+  ---
+  duration_ms: 19.0265
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/firewall/guarded-executions refuses CORS preflight
+ok 58 - OPTIONS /app/api/firewall/guarded-executions refuses CORS preflight
+  ---
+  duration_ms: 6.669958
+  type: 'test'
+  ...
+# Subtest: GET /app/api/firewall/rules has an HTTP contract
+ok 59 - GET /app/api/firewall/rules has an HTTP contract
+  ---
+  duration_ms: 9.286333
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/firewall/rules has an HTTP contract
+ok 60 - HEAD /app/api/firewall/rules has an HTTP contract
+  ---
+  duration_ms: 3.730417
+  type: 'test'
+  ...
+# Subtest: POST /app/api/firewall/rules has an HTTP contract
+ok 61 - POST /app/api/firewall/rules has an HTTP contract
+  ---
+  duration_ms: 6.476042
+  type: 'test'
+  ...
+# Subtest: PATCH /app/api/firewall/rules has an HTTP contract
+ok 62 - PATCH /app/api/firewall/rules has an HTTP contract
+  ---
+  duration_ms: 10.071458
+  type: 'test'
+  ...
+# Subtest: DELETE /app/api/firewall/rules has an HTTP contract
+ok 63 - DELETE /app/api/firewall/rules has an HTTP contract
+  ---
+  duration_ms: 3.807375
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/firewall/rules refuses CORS preflight
+ok 64 - OPTIONS /app/api/firewall/rules refuses CORS preflight
+  ---
+  duration_ms: 2.964125
+  type: 'test'
+  ...
+# Subtest: GET /app/api/human-gate/delegations has an HTTP contract
+ok 65 - GET /app/api/human-gate/delegations has an HTTP contract
+  ---
+  duration_ms: 11.497042
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/human-gate/delegations has an HTTP contract
+ok 66 - HEAD /app/api/human-gate/delegations has an HTTP contract
+  ---
+  duration_ms: 20.968208
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/delegations has an HTTP contract
+ok 67 - POST /app/api/human-gate/delegations has an HTTP contract
+  ---
+  duration_ms: 23.520959
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/delegations refuses CORS preflight
+ok 68 - OPTIONS /app/api/human-gate/delegations refuses CORS preflight
+  ---
+  duration_ms: 5.8575
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/delegations/[delegationId]/revoke has an HTTP contract
+ok 69 - POST /app/api/human-gate/delegations/[delegationId]/revoke has an HTTP contract
+  ---
+  duration_ms: 20.957125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/delegations/[delegationId]/revoke refuses CORS preflight
+ok 70 - OPTIONS /app/api/human-gate/delegations/[delegationId]/revoke refuses CORS preflight
+  ---
+  duration_ms: 5.0445
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/policy has an HTTP contract
+ok 71 - POST /app/api/human-gate/policy has an HTTP contract
+  ---
+  duration_ms: 9.619334
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/policy refuses CORS preflight
+ok 72 - OPTIONS /app/api/human-gate/policy refuses CORS preflight
+  ---
+  duration_ms: 3.455666
+  type: 'test'
+  ...
+# Subtest: GET /app/api/human-gate/requests has an HTTP contract
+ok 73 - GET /app/api/human-gate/requests has an HTTP contract
+  ---
+  duration_ms: 8.2205
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/human-gate/requests has an HTTP contract
+ok 74 - HEAD /app/api/human-gate/requests has an HTTP contract
+  ---
+  duration_ms: 4.330042
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/requests has an HTTP contract
+ok 75 - POST /app/api/human-gate/requests has an HTTP contract
+  ---
+  duration_ms: 7.310208
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/requests refuses CORS preflight
+ok 76 - OPTIONS /app/api/human-gate/requests refuses CORS preflight
+  ---
+  duration_ms: 2.56125
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/requests/[requestId]/cancel has an HTTP contract
+ok 77 - POST /app/api/human-gate/requests/[requestId]/cancel has an HTTP contract
+  ---
+  duration_ms: 9.05475
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/requests/[requestId]/cancel refuses CORS preflight
+ok 78 - OPTIONS /app/api/human-gate/requests/[requestId]/cancel refuses CORS preflight
+  ---
+  duration_ms: 3.930541
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/requests/[requestId]/decide has an HTTP contract
+ok 79 - POST /app/api/human-gate/requests/[requestId]/decide has an HTTP contract
+  ---
+  duration_ms: 7.614459
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/requests/[requestId]/decide refuses CORS preflight
+ok 80 - OPTIONS /app/api/human-gate/requests/[requestId]/decide refuses CORS preflight
+  ---
+  duration_ms: 2.154667
+  type: 'test'
+  ...
+# Subtest: POST /app/api/human-gate/requests/[requestId]/execute has an HTTP contract
+ok 81 - POST /app/api/human-gate/requests/[requestId]/execute has an HTTP contract
+  ---
+  duration_ms: 12.079125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/human-gate/requests/[requestId]/execute refuses CORS preflight
+ok 82 - OPTIONS /app/api/human-gate/requests/[requestId]/execute refuses CORS preflight
+  ---
+  duration_ms: 1.808208
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/orchestrations has an HTTP contract
+ok 83 - POST /app/api/agents/orchestrations has an HTTP contract
+  ---
+  duration_ms: 12.296166
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/orchestrations refuses CORS preflight
+ok 84 - OPTIONS /app/api/agents/orchestrations refuses CORS preflight
+  ---
+  duration_ms: 6.439
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/runs has an HTTP contract
+ok 85 - POST /app/api/agents/runs has an HTTP contract
+  ---
+  duration_ms: 14.76325
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs refuses CORS preflight
+ok 86 - OPTIONS /app/api/agents/runs refuses CORS preflight
+  ---
+  duration_ms: 1.971334
+  type: 'test'
+  ...
+# Subtest: GET /app/api/agents/runs/[runId] has an HTTP contract
+ok 87 - GET /app/api/agents/runs/[runId] has an HTTP contract
+  ---
+  duration_ms: 7.058583
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/agents/runs/[runId] has an HTTP contract
+ok 88 - HEAD /app/api/agents/runs/[runId] has an HTTP contract
+  ---
+  duration_ms: 3.05675
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs/[runId] refuses CORS preflight
+ok 89 - OPTIONS /app/api/agents/runs/[runId] refuses CORS preflight
+  ---
+  duration_ms: 2.461708
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/runs/[runId]/cancel has an HTTP contract
+ok 90 - POST /app/api/agents/runs/[runId]/cancel has an HTTP contract
+  ---
+  duration_ms: 11.604125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs/[runId]/cancel refuses CORS preflight
+ok 91 - OPTIONS /app/api/agents/runs/[runId]/cancel refuses CORS preflight
+  ---
+  duration_ms: 1.975292
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/runs/[runId]/resume has an HTTP contract
+ok 92 - POST /app/api/agents/runs/[runId]/resume has an HTTP contract
+  ---
+  duration_ms: 6.058625
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs/[runId]/resume refuses CORS preflight
+ok 93 - OPTIONS /app/api/agents/runs/[runId]/resume refuses CORS preflight
+  ---
+  duration_ms: 1.429125
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/runs/[runId]/retry has an HTTP contract
+ok 94 - POST /app/api/agents/runs/[runId]/retry has an HTTP contract
+  ---
+  duration_ms: 7.704708
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs/[runId]/retry refuses CORS preflight
+ok 95 - OPTIONS /app/api/agents/runs/[runId]/retry refuses CORS preflight
+  ---
+  duration_ms: 1.415417
+  type: 'test'
+  ...
+# Subtest: POST /app/api/agents/runs/[runId]/step has an HTTP contract
+ok 96 - POST /app/api/agents/runs/[runId]/step has an HTTP contract
+  ---
+  duration_ms: 2.982625
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/agents/runs/[runId]/step refuses CORS preflight
+ok 97 - OPTIONS /app/api/agents/runs/[runId]/step refuses CORS preflight
+  ---
+  duration_ms: 0.962708
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel has an HTTP contract
+ok 98 - GET /app/api/kernel has an HTTP contract
+  ---
+  duration_ms: 3.665208
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel has an HTTP contract
+ok 99 - HEAD /app/api/kernel has an HTTP contract
+  ---
+  duration_ms: 2.30825
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel has an HTTP contract
+ok 100 - POST /app/api/kernel has an HTTP contract
+  ---
+  duration_ms: 7.138167
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel refuses CORS preflight
+ok 101 - OPTIONS /app/api/kernel refuses CORS preflight
+  ---
+  duration_ms: 2.681958
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/health has an HTTP contract
+ok 102 - GET /app/api/kernel/health has an HTTP contract
+  ---
+  duration_ms: 4.667083
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/health has an HTTP contract
+ok 103 - HEAD /app/api/kernel/health has an HTTP contract
+  ---
+  duration_ms: 3.154792
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/health refuses CORS preflight
+ok 104 - OPTIONS /app/api/kernel/health refuses CORS preflight
+  ---
+  duration_ms: 2.861833
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/invitations has an HTTP contract
+ok 105 - GET /app/api/kernel/invitations has an HTTP contract
+  ---
+  duration_ms: 16.096417
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/invitations has an HTTP contract
+ok 106 - HEAD /app/api/kernel/invitations has an HTTP contract
+  ---
+  duration_ms: 4.70925
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/invitations refuses CORS preflight
+ok 107 - OPTIONS /app/api/kernel/invitations refuses CORS preflight
+  ---
+  duration_ms: 2.063709
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/pilot-report has an HTTP contract
+ok 108 - POST /app/api/kernel/pilot-report has an HTTP contract
+  ---
+  duration_ms: 21.921541
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/pilot-report refuses CORS preflight
+ok 109 - OPTIONS /app/api/kernel/pilot-report refuses CORS preflight
+  ---
+  duration_ms: 7.523708
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/members has an HTTP contract
+ok 110 - GET /app/api/kernel/members has an HTTP contract
+  ---
+  duration_ms: 7.755375
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/members has an HTTP contract
+ok 111 - HEAD /app/api/kernel/members has an HTTP contract
+  ---
+  duration_ms: 5.329209
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/members has an HTTP contract
+ok 112 - POST /app/api/kernel/members has an HTTP contract
+  ---
+  duration_ms: 6.989375
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/members refuses CORS preflight
+ok 113 - OPTIONS /app/api/kernel/members refuses CORS preflight
+  ---
+  duration_ms: 2.578333
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/policies has an HTTP contract
+ok 114 - GET /app/api/kernel/policies has an HTTP contract
+  ---
+  duration_ms: 6.463709
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/policies has an HTTP contract
+ok 115 - HEAD /app/api/kernel/policies has an HTTP contract
+  ---
+  duration_ms: 10.588292
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/policies has an HTTP contract
+ok 116 - POST /app/api/kernel/policies has an HTTP contract
+  ---
+  duration_ms: 6.876417
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/policies refuses CORS preflight
+ok 117 - OPTIONS /app/api/kernel/policies refuses CORS preflight
+  ---
+  duration_ms: 6.146209
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/registry has an HTTP contract
+ok 118 - GET /app/api/kernel/registry has an HTTP contract
+  ---
+  duration_ms: 3.901666
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/registry has an HTTP contract
+ok 119 - HEAD /app/api/kernel/registry has an HTTP contract
+  ---
+  duration_ms: 2.314917
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/registry has an HTTP contract
+ok 120 - POST /app/api/kernel/registry has an HTTP contract
+  ---
+  duration_ms: 4.163958
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/registry refuses CORS preflight
+ok 121 - OPTIONS /app/api/kernel/registry refuses CORS preflight
+  ---
+  duration_ms: 1.538083
+  type: 'test'
+  ...
+# Subtest: PATCH /app/api/kernel/products has an HTTP contract
+ok 122 - PATCH /app/api/kernel/products has an HTTP contract
+  ---
+  duration_ms: 3.686125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/products refuses CORS preflight
+ok 123 - OPTIONS /app/api/kernel/products refuses CORS preflight
+  ---
+  duration_ms: 1.068
+  type: 'test'
+  ...
+# Subtest: GET /app/api/kernel/trials has an HTTP contract
+ok 124 - GET /app/api/kernel/trials has an HTTP contract
+  ---
+  duration_ms: 6.823792
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/kernel/trials has an HTTP contract
+ok 125 - HEAD /app/api/kernel/trials has an HTTP contract
+  ---
+  duration_ms: 3.184084
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/trials has an HTTP contract
+ok 126 - POST /app/api/kernel/trials has an HTTP contract
+  ---
+  duration_ms: 3.675875
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/trials refuses CORS preflight
+ok 127 - OPTIONS /app/api/kernel/trials refuses CORS preflight
+  ---
+  duration_ms: 1.082875
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/trials/[trialId]/cancel has an HTTP contract
+ok 128 - POST /app/api/kernel/trials/[trialId]/cancel has an HTTP contract
+  ---
+  duration_ms: 3.789375
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/trials/[trialId]/cancel refuses CORS preflight
+ok 129 - OPTIONS /app/api/kernel/trials/[trialId]/cancel refuses CORS preflight
+  ---
+  duration_ms: 1.267083
+  type: 'test'
+  ...
+# Subtest: POST /app/api/kernel/trials/[trialId]/submit has an HTTP contract
+ok 130 - POST /app/api/kernel/trials/[trialId]/submit has an HTTP contract
+  ---
+  duration_ms: 3.127208
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/kernel/trials/[trialId]/submit refuses CORS preflight
+ok 131 - OPTIONS /app/api/kernel/trials/[trialId]/submit refuses CORS preflight
+  ---
+  duration_ms: 0.829792
+  type: 'test'
+  ...
+# Subtest: GET /app/api/ledger/events has an HTTP contract
+ok 132 - GET /app/api/ledger/events has an HTTP contract
+  ---
+  duration_ms: 8.428708
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/ledger/events has an HTTP contract
+ok 133 - HEAD /app/api/ledger/events has an HTTP contract
+  ---
+  duration_ms: 7.577666
+  type: 'test'
+  ...
+# Subtest: POST /app/api/ledger/events has an HTTP contract
+ok 134 - POST /app/api/ledger/events has an HTTP contract
+  ---
+  duration_ms: 8.292167
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/ledger/events refuses CORS preflight
+ok 135 - OPTIONS /app/api/ledger/events refuses CORS preflight
+  ---
+  duration_ms: 1.277375
+  type: 'test'
+  ...
+# Subtest: GET /app/api/ledger/events/[eventId] has an HTTP contract
+ok 136 - GET /app/api/ledger/events/[eventId] has an HTTP contract
+  ---
+  duration_ms: 3.982375
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/ledger/events/[eventId] has an HTTP contract
+ok 137 - HEAD /app/api/ledger/events/[eventId] has an HTTP contract
+  ---
+  duration_ms: 1.630834
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/ledger/events/[eventId] refuses CORS preflight
+ok 138 - OPTIONS /app/api/ledger/events/[eventId] refuses CORS preflight
+  ---
+  duration_ms: 0.958667
+  type: 'test'
+  ...
+# Subtest: GET /app/api/ledger/events/[eventId]/export has an HTTP contract
+ok 139 - GET /app/api/ledger/events/[eventId]/export has an HTTP contract
+  ---
+  duration_ms: 4.654625
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/ledger/events/[eventId]/export has an HTTP contract
+ok 140 - HEAD /app/api/ledger/events/[eventId]/export has an HTTP contract
+  ---
+  duration_ms: 3.030417
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/ledger/events/[eventId]/export refuses CORS preflight
+ok 141 - OPTIONS /app/api/ledger/events/[eventId]/export refuses CORS preflight
+  ---
+  duration_ms: 1.22125
+  type: 'test'
+  ...
+# Subtest: POST /app/api/ledger/events/[eventId]/verify has an HTTP contract
+ok 142 - POST /app/api/ledger/events/[eventId]/verify has an HTTP contract
+  ---
+  duration_ms: 3.620959
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/ledger/events/[eventId]/verify refuses CORS preflight
+ok 143 - OPTIONS /app/api/ledger/events/[eventId]/verify refuses CORS preflight
+  ---
+  duration_ms: 1.5655
+  type: 'test'
+  ...
+# Subtest: GET /app/api/operator/trials has an HTTP contract
+ok 144 - GET /app/api/operator/trials has an HTTP contract
+  ---
+  duration_ms: 8.026667
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/operator/trials has an HTTP contract
+ok 145 - HEAD /app/api/operator/trials has an HTTP contract
+  ---
+  duration_ms: 4.411458
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/operator/trials refuses CORS preflight
+ok 146 - OPTIONS /app/api/operator/trials refuses CORS preflight
+  ---
+  duration_ms: 1.667292
+  type: 'test'
+  ...
+# Subtest: POST /app/api/operator/trials/[trialId]/activate has an HTTP contract
+ok 147 - POST /app/api/operator/trials/[trialId]/activate has an HTTP contract
+  ---
+  duration_ms: 9.217291
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/operator/trials/[trialId]/activate refuses CORS preflight
+ok 148 - OPTIONS /app/api/operator/trials/[trialId]/activate refuses CORS preflight
+  ---
+  duration_ms: 3.105584
+  type: 'test'
+  ...
+# Subtest: POST /app/api/operator/trials/[trialId]/close has an HTTP contract
+ok 149 - POST /app/api/operator/trials/[trialId]/close has an HTTP contract
+  ---
+  duration_ms: 4.215667
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/operator/trials/[trialId]/close refuses CORS preflight
+ok 150 - OPTIONS /app/api/operator/trials/[trialId]/close refuses CORS preflight
+  ---
+  duration_ms: 1.045417
+  type: 'test'
+  ...
+# Subtest: POST /app/api/operator/trials/[trialId]/decide has an HTTP contract
+ok 151 - POST /app/api/operator/trials/[trialId]/decide has an HTTP contract
+  ---
+  duration_ms: 4.071958
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/operator/trials/[trialId]/decide refuses CORS preflight
+ok 152 - OPTIONS /app/api/operator/trials/[trialId]/decide refuses CORS preflight
+  ---
+  duration_ms: 3.569916
+  type: 'test'
+  ...
+# Subtest: POST /app/api/operator/trials/[trialId]/expire has an HTTP contract
+ok 153 - POST /app/api/operator/trials/[trialId]/expire has an HTTP contract
+  ---
+  duration_ms: 6.068584
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/operator/trials/[trialId]/expire refuses CORS preflight
+ok 154 - OPTIONS /app/api/operator/trials/[trialId]/expire refuses CORS preflight
+  ---
+  duration_ms: 1.872458
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/actions has an HTTP contract
+ok 155 - GET /app/api/risk-engine/actions has an HTTP contract
+  ---
+  duration_ms: 4.693167
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/actions has an HTTP contract
+ok 156 - HEAD /app/api/risk-engine/actions has an HTTP contract
+  ---
+  duration_ms: 2.127
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/actions refuses CORS preflight
+ok 157 - OPTIONS /app/api/risk-engine/actions refuses CORS preflight
+  ---
+  duration_ms: 1.388875
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/assets has an HTTP contract
+ok 158 - GET /app/api/risk-engine/assets has an HTTP contract
+  ---
+  duration_ms: 5.770792
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/assets has an HTTP contract
+ok 159 - HEAD /app/api/risk-engine/assets has an HTTP contract
+  ---
+  duration_ms: 1.855875
+  type: 'test'
+  ...
+# Subtest: POST /app/api/risk-engine/assets has an HTTP contract
+ok 160 - POST /app/api/risk-engine/assets has an HTTP contract
+  ---
+  duration_ms: 2.101958
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assets refuses CORS preflight
+ok 161 - OPTIONS /app/api/risk-engine/assets refuses CORS preflight
+  ---
+  duration_ms: 0.732208
+  type: 'test'
+  ...
+# Subtest: PATCH /app/api/risk-engine/assets/[assetId] has an HTTP contract
+ok 162 - PATCH /app/api/risk-engine/assets/[assetId] has an HTTP contract
+  ---
+  duration_ms: 2.661417
+  type: 'test'
+  ...
+# Subtest: DELETE /app/api/risk-engine/assets/[assetId] has an HTTP contract
+ok 163 - DELETE /app/api/risk-engine/assets/[assetId] has an HTTP contract
+  ---
+  duration_ms: 4.62025
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assets/[assetId] refuses CORS preflight
+ok 164 - OPTIONS /app/api/risk-engine/assets/[assetId] refuses CORS preflight
+  ---
+  duration_ms: 0.930125
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+ok 165 - GET /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+  ---
+  duration_ms: 2.530125
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+ok 166 - HEAD /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+  ---
+  duration_ms: 1.651042
+  type: 'test'
+  ...
+# Subtest: POST /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+ok 167 - POST /app/api/risk-engine/assets/[assetId]/assessments has an HTTP contract
+  ---
+  duration_ms: 3.121875
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assets/[assetId]/assessments refuses CORS preflight
+ok 168 - OPTIONS /app/api/risk-engine/assets/[assetId]/assessments refuses CORS preflight
+  ---
+  duration_ms: 1.179167
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/assets/[assetId]/revisions has an HTTP contract
+ok 169 - GET /app/api/risk-engine/assets/[assetId]/revisions has an HTTP contract
+  ---
+  duration_ms: 2.725458
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/assets/[assetId]/revisions has an HTTP contract
+ok 170 - HEAD /app/api/risk-engine/assets/[assetId]/revisions has an HTTP contract
+  ---
+  duration_ms: 4.866209
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assets/[assetId]/revisions refuses CORS preflight
+ok 171 - OPTIONS /app/api/risk-engine/assets/[assetId]/revisions refuses CORS preflight
+  ---
+  duration_ms: 1.14875
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+ok 172 - GET /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+  ---
+  duration_ms: 3.131584
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+ok 173 - HEAD /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+  ---
+  duration_ms: 1.795084
+  type: 'test'
+  ...
+# Subtest: POST /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+ok 174 - POST /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+  ---
+  duration_ms: 2.905208
+  type: 'test'
+  ...
+# Subtest: PATCH /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+ok 175 - PATCH /app/api/risk-engine/assets/[assetId]/treatments has an HTTP contract
+  ---
+  duration_ms: 2.563125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assets/[assetId]/treatments refuses CORS preflight
+ok 176 - OPTIONS /app/api/risk-engine/assets/[assetId]/treatments refuses CORS preflight
+  ---
+  duration_ms: 0.839708
+  type: 'test'
+  ...
+# Subtest: POST /app/api/risk-engine/assist has an HTTP contract
+ok 177 - POST /app/api/risk-engine/assist has an HTTP contract
+  ---
+  duration_ms: 9.120042
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/assist refuses CORS preflight
+ok 178 - OPTIONS /app/api/risk-engine/assist refuses CORS preflight
+  ---
+  duration_ms: 1.047167
+  type: 'test'
+  ...
+# Subtest: GET /app/api/risk-engine/export has an HTTP contract
+ok 179 - GET /app/api/risk-engine/export has an HTTP contract
+  ---
+  duration_ms: 2.604708
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/risk-engine/export has an HTTP contract
+ok 180 - HEAD /app/api/risk-engine/export has an HTTP contract
+  ---
+  duration_ms: 1.472708
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/risk-engine/export refuses CORS preflight
+ok 181 - OPTIONS /app/api/risk-engine/export refuses CORS preflight
+  ---
+  duration_ms: 0.949542
+  type: 'test'
+  ...
+# Subtest: POST /app/api/secure-chat/messages has an HTTP contract
+ok 182 - POST /app/api/secure-chat/messages has an HTTP contract
+  ---
+  duration_ms: 5.895542
+  type: 'test'
+  ...
+# Subtest: DELETE /app/api/secure-chat/messages has an HTTP contract
+ok 183 - DELETE /app/api/secure-chat/messages has an HTTP contract
+  ---
+  duration_ms: 1.99
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/secure-chat/messages refuses CORS preflight
+ok 184 - OPTIONS /app/api/secure-chat/messages refuses CORS preflight
+  ---
+  duration_ms: 0.787416
+  type: 'test'
+  ...
+# Subtest: GET /app/api/secure-chat/models has an HTTP contract
+ok 185 - GET /app/api/secure-chat/models has an HTTP contract
+  ---
+  duration_ms: 3.391584
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/secure-chat/models has an HTTP contract
+ok 186 - HEAD /app/api/secure-chat/models has an HTTP contract
+  ---
+  duration_ms: 1.373291
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/secure-chat/models refuses CORS preflight
+ok 187 - OPTIONS /app/api/secure-chat/models refuses CORS preflight
+  ---
+  duration_ms: 0.866084
+  type: 'test'
+  ...
+# {"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"GET"}
+# Subtest: GET /app/api/trial has an HTTP contract
+ok 188 - GET /app/api/trial has an HTTP contract
+  ---
+  duration_ms: 5.9715
+  type: 'test'
+  ...
+# {"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"HEAD"}
+# Subtest: HEAD /app/api/trial has an HTTP contract
+ok 189 - HEAD /app/api/trial has an HTTP contract
+  ---
+  duration_ms: 1.327791
+  type: 'test'
+  ...
+# {"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"POST"}
+# Subtest: POST /app/api/trial has an HTTP contract
+ok 190 - POST /app/api/trial has an HTTP contract
+  ---
+  duration_ms: 2.071667
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial refuses CORS preflight
+ok 191 - OPTIONS /app/api/trial refuses CORS preflight
+  ---
+  duration_ms: 1.21375
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/summary has an HTTP contract
+ok 192 - GET /app/api/trial/workspace/summary has an HTTP contract
+  ---
+  duration_ms: 2.724375
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/summary has an HTTP contract
+ok 193 - HEAD /app/api/trial/workspace/summary has an HTTP contract
+  ---
+  duration_ms: 1.442083
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/summary refuses CORS preflight
+ok 194 - OPTIONS /app/api/trial/workspace/summary refuses CORS preflight
+  ---
+  duration_ms: 1.293209
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/lifecycle has an HTTP contract
+ok 195 - GET /app/api/trial/workspace/lifecycle has an HTTP contract
+  ---
+  duration_ms: 2.039125
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/lifecycle has an HTTP contract
+ok 196 - HEAD /app/api/trial/workspace/lifecycle has an HTTP contract
+  ---
+  duration_ms: 1.461875
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/lifecycle refuses CORS preflight
+ok 197 - OPTIONS /app/api/trial/workspace/lifecycle refuses CORS preflight
+  ---
+  duration_ms: 0.887042
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/consent has an HTTP contract
+ok 198 - POST /app/api/trial/workspace/consent has an HTTP contract
+  ---
+  duration_ms: 2.615708
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/consent refuses CORS preflight
+ok 199 - OPTIONS /app/api/trial/workspace/consent refuses CORS preflight
+  ---
+  duration_ms: 0.933542
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/assets has an HTTP contract
+ok 200 - GET /app/api/trial/workspace/assets has an HTTP contract
+  ---
+  duration_ms: 1.811
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/assets has an HTTP contract
+ok 201 - HEAD /app/api/trial/workspace/assets has an HTTP contract
+  ---
+  duration_ms: 1.346042
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/assets has an HTTP contract
+ok 202 - POST /app/api/trial/workspace/assets has an HTTP contract
+  ---
+  duration_ms: 2.160833
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/assets refuses CORS preflight
+ok 203 - OPTIONS /app/api/trial/workspace/assets refuses CORS preflight
+  ---
+  duration_ms: 0.808167
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/assessments has an HTTP contract
+ok 204 - GET /app/api/trial/workspace/assessments has an HTTP contract
+  ---
+  duration_ms: 1.952584
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/assessments has an HTTP contract
+ok 205 - HEAD /app/api/trial/workspace/assessments has an HTTP contract
+  ---
+  duration_ms: 2.620959
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/assessments has an HTTP contract
+ok 206 - POST /app/api/trial/workspace/assessments has an HTTP contract
+  ---
+  duration_ms: 2.54375
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/assessments refuses CORS preflight
+ok 207 - OPTIONS /app/api/trial/workspace/assessments refuses CORS preflight
+  ---
+  duration_ms: 1.063917
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/firewall-checks has an HTTP contract
+ok 208 - GET /app/api/trial/workspace/firewall-checks has an HTTP contract
+  ---
+  duration_ms: 1.967208
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/firewall-checks has an HTTP contract
+ok 209 - HEAD /app/api/trial/workspace/firewall-checks has an HTTP contract
+  ---
+  duration_ms: 1.376834
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/firewall-checks has an HTTP contract
+ok 210 - POST /app/api/trial/workspace/firewall-checks has an HTTP contract
+  ---
+  duration_ms: 3.04075
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/firewall-checks refuses CORS preflight
+ok 211 - OPTIONS /app/api/trial/workspace/firewall-checks refuses CORS preflight
+  ---
+  duration_ms: 1.729208
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/ledger/advisory has an HTTP contract
+ok 212 - POST /app/api/trial/workspace/ledger/advisory has an HTTP contract
+  ---
+  duration_ms: 3.546667
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/ledger/advisory refuses CORS preflight
+ok 213 - OPTIONS /app/api/trial/workspace/ledger/advisory refuses CORS preflight
+  ---
+  duration_ms: 1.118958
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/risk-advisory has an HTTP contract
+ok 214 - POST /app/api/trial/workspace/risk-advisory has an HTTP contract
+  ---
+  duration_ms: 2.014875
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/risk-advisory refuses CORS preflight
+ok 215 - OPTIONS /app/api/trial/workspace/risk-advisory refuses CORS preflight
+  ---
+  duration_ms: 2.030458
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/firewall-advisory has an HTTP contract
+ok 216 - POST /app/api/trial/workspace/firewall-advisory has an HTTP contract
+  ---
+  duration_ms: 3.063417
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/firewall-advisory refuses CORS preflight
+ok 217 - OPTIONS /app/api/trial/workspace/firewall-advisory refuses CORS preflight
+  ---
+  duration_ms: 0.93275
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/approvals has an HTTP contract
+ok 218 - GET /app/api/trial/workspace/approvals has an HTTP contract
+  ---
+  duration_ms: 2.566208
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/approvals has an HTTP contract
+ok 219 - HEAD /app/api/trial/workspace/approvals has an HTTP contract
+  ---
+  duration_ms: 2.904292
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/approvals has an HTTP contract
+ok 220 - POST /app/api/trial/workspace/approvals has an HTTP contract
+  ---
+  duration_ms: 4.675458
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/approvals refuses CORS preflight
+ok 221 - OPTIONS /app/api/trial/workspace/approvals refuses CORS preflight
+  ---
+  duration_ms: 1.509583
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/approvals/[approvalId]/decision has an HTTP contract
+ok 222 - POST /app/api/trial/workspace/approvals/[approvalId]/decision has an HTTP contract
+  ---
+  duration_ms: 2.974167
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/approvals/[approvalId]/decision refuses CORS preflight
+ok 223 - OPTIONS /app/api/trial/workspace/approvals/[approvalId]/decision refuses CORS preflight
+  ---
+  duration_ms: 1.141041
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/approvals/[approvalId]/advisory has an HTTP contract
+ok 224 - POST /app/api/trial/workspace/approvals/[approvalId]/advisory has an HTTP contract
+  ---
+  duration_ms: 9.288083
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/approvals/[approvalId]/advisory refuses CORS preflight
+ok 225 - OPTIONS /app/api/trial/workspace/approvals/[approvalId]/advisory refuses CORS preflight
+  ---
+  duration_ms: 1.170208
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/ledger has an HTTP contract
+ok 226 - GET /app/api/trial/workspace/ledger has an HTTP contract
+  ---
+  duration_ms: 1.883625
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/ledger has an HTTP contract
+ok 227 - HEAD /app/api/trial/workspace/ledger has an HTTP contract
+  ---
+  duration_ms: 1.827125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/ledger refuses CORS preflight
+ok 228 - OPTIONS /app/api/trial/workspace/ledger refuses CORS preflight
+  ---
+  duration_ms: 1.256209
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/ledger/verify has an HTTP contract
+ok 229 - GET /app/api/trial/workspace/ledger/verify has an HTTP contract
+  ---
+  duration_ms: 1.772292
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/ledger/verify has an HTTP contract
+ok 230 - HEAD /app/api/trial/workspace/ledger/verify has an HTTP contract
+  ---
+  duration_ms: 1.567292
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/ledger/verify refuses CORS preflight
+ok 231 - OPTIONS /app/api/trial/workspace/ledger/verify refuses CORS preflight
+  ---
+  duration_ms: 0.901333
+  type: 'test'
+  ...
+# Subtest: GET /app/api/trial/workspace/report has an HTTP contract
+ok 232 - GET /app/api/trial/workspace/report has an HTTP contract
+  ---
+  duration_ms: 1.629833
+  type: 'test'
+  ...
+# Subtest: HEAD /app/api/trial/workspace/report has an HTTP contract
+ok 233 - HEAD /app/api/trial/workspace/report has an HTTP contract
+  ---
+  duration_ms: 1.433583
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/report refuses CORS preflight
+ok 234 - OPTIONS /app/api/trial/workspace/report refuses CORS preflight
+  ---
+  duration_ms: 3.84825
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/secure-chat has an HTTP contract
+ok 235 - POST /app/api/trial/workspace/secure-chat has an HTTP contract
+  ---
+  duration_ms: 3.528417
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/secure-chat refuses CORS preflight
+ok 236 - OPTIONS /app/api/trial/workspace/secure-chat refuses CORS preflight
+  ---
+  duration_ms: 1.068708
+  type: 'test'
+  ...
+# Subtest: POST /app/api/trial/workspace/sessions/revoke-all has an HTTP contract
+ok 237 - POST /app/api/trial/workspace/sessions/revoke-all has an HTTP contract
+  ---
+  duration_ms: 2.340542
+  type: 'test'
+  ...
+# Subtest: OPTIONS /app/api/trial/workspace/sessions/revoke-all refuses CORS preflight
+ok 238 - OPTIONS /app/api/trial/workspace/sessions/revoke-all refuses CORS preflight
+  ---
+  duration_ms: 1.336291
+  type: 'test'
+  ...
+# Subtest: GET /healthz has an HTTP contract
+ok 239 - GET /healthz has an HTTP contract
+  ---
+  duration_ms: 2.101208
+  type: 'test'
+  ...
+# Subtest: HEAD /healthz has an HTTP contract
+ok 240 - HEAD /healthz has an HTTP contract
+  ---
+  duration_ms: 0.962334
+  type: 'test'
+  ...
+# Subtest: OPTIONS /healthz refuses CORS preflight
+ok 241 - OPTIONS /healthz refuses CORS preflight
+  ---
+  duration_ms: 0.685709
+  type: 'test'
+  ...
+# Subtest: GET /readyz has an HTTP contract
+ok 242 - GET /readyz has an HTTP contract
+  ---
+  duration_ms: 2.825625
+  type: 'test'
+  ...
+# Subtest: HEAD /readyz has an HTTP contract
+ok 243 - HEAD /readyz has an HTTP contract
+  ---
+  duration_ms: 1.419709
+  type: 'test'
+  ...
+# Subtest: OPTIONS /readyz refuses CORS preflight
+ok 244 - OPTIONS /readyz refuses CORS preflight
+  ---
+  duration_ms: 0.731958
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/update-user has an HTTP contract
+ok 245 - POST /auth/api/update-user has an HTTP contract
+  ---
+  duration_ms: 3.322417
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/update-user refuses CORS preflight
+ok 246 - OPTIONS /auth/api/update-user refuses CORS preflight
+  ---
+  duration_ms: 0.869833
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/change-password has an HTTP contract
+ok 247 - POST /auth/api/change-password has an HTTP contract
+  ---
+  duration_ms: 1.797125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/change-password refuses CORS preflight
+ok 248 - OPTIONS /auth/api/change-password refuses CORS preflight
+  ---
+  duration_ms: 0.780542
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/list-sessions has an HTTP contract
+ok 249 - GET /auth/api/list-sessions has an HTTP contract
+  ---
+  duration_ms: 1.479083
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/list-sessions refuses CORS preflight
+ok 250 - OPTIONS /auth/api/list-sessions refuses CORS preflight
+  ---
+  duration_ms: 0.717333
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/list-accounts has an HTTP contract
+ok 251 - GET /auth/api/list-accounts has an HTTP contract
+  ---
+  duration_ms: 1.248208
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/list-accounts refuses CORS preflight
+ok 252 - OPTIONS /auth/api/list-accounts refuses CORS preflight
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/revoke-session has an HTTP contract
+ok 253 - POST /auth/api/revoke-session has an HTTP contract
+  ---
+  duration_ms: 1.619958
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/revoke-session refuses CORS preflight
+ok 254 - OPTIONS /auth/api/revoke-session refuses CORS preflight
+  ---
+  duration_ms: 0.703875
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/revoke-other-sessions has an HTTP contract
+ok 255 - POST /auth/api/revoke-other-sessions has an HTTP contract
+  ---
+  duration_ms: 2.407875
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/revoke-other-sessions refuses CORS preflight
+ok 256 - OPTIONS /auth/api/revoke-other-sessions refuses CORS preflight
+  ---
+  duration_ms: 0.9245
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/get-session has an HTTP contract
+ok 257 - GET /auth/api/get-session has an HTTP contract
+  ---
+  duration_ms: 1.916125
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/get-session refuses CORS preflight
+ok 258 - OPTIONS /auth/api/get-session refuses CORS preflight
+  ---
+  duration_ms: 0.7735
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/token has an HTTP contract
+ok 259 - GET /auth/api/token has an HTTP contract
+  ---
+  duration_ms: 1.450041
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/token refuses CORS preflight
+ok 260 - OPTIONS /auth/api/token refuses CORS preflight
+  ---
+  duration_ms: 0.701833
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/organization/list has an HTTP contract
+ok 261 - GET /auth/api/organization/list has an HTTP contract
+  ---
+  duration_ms: 2.050792
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/list refuses CORS preflight
+ok 262 - OPTIONS /auth/api/organization/list refuses CORS preflight
+  ---
+  duration_ms: 1.7585
+  type: 'test'
+  ...
+# Subtest: GET /auth/api/organization/list-invitations has an HTTP contract
+ok 263 - GET /auth/api/organization/list-invitations has an HTTP contract
+  ---
+  duration_ms: 2.289208
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/list-invitations refuses CORS preflight
+ok 264 - OPTIONS /auth/api/organization/list-invitations refuses CORS preflight
+  ---
+  duration_ms: 1.037583
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/sign-up/email has an HTTP contract
+ok 265 - POST /auth/api/sign-up/email has an HTTP contract
+  ---
+  duration_ms: 1.920333
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/sign-up/email refuses CORS preflight
+ok 266 - OPTIONS /auth/api/sign-up/email refuses CORS preflight
+  ---
+  duration_ms: 0.772917
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/sign-in/email has an HTTP contract
+ok 267 - POST /auth/api/sign-in/email has an HTTP contract
+  ---
+  duration_ms: 1.769083
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/sign-in/email refuses CORS preflight
+ok 268 - OPTIONS /auth/api/sign-in/email refuses CORS preflight
+  ---
+  duration_ms: 0.805667
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/sign-in/email-otp has an HTTP contract
+ok 269 - POST /auth/api/sign-in/email-otp has an HTTP contract
+  ---
+  duration_ms: 1.911917
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/sign-in/email-otp refuses CORS preflight
+ok 270 - OPTIONS /auth/api/sign-in/email-otp refuses CORS preflight
+  ---
+  duration_ms: 1.510084
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/sign-out has an HTTP contract
+ok 271 - POST /auth/api/sign-out has an HTTP contract
+  ---
+  duration_ms: 10.106792
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/sign-out refuses CORS preflight
+ok 272 - OPTIONS /auth/api/sign-out refuses CORS preflight
+  ---
+  duration_ms: 8.196209
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/email-otp/send-verification-otp has an HTTP contract
+ok 273 - POST /auth/api/email-otp/send-verification-otp has an HTTP contract
+  ---
+  duration_ms: 9.227583
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/email-otp/send-verification-otp refuses CORS preflight
+ok 274 - OPTIONS /auth/api/email-otp/send-verification-otp refuses CORS preflight
+  ---
+  duration_ms: 3.956625
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/email-otp/verify-email has an HTTP contract
+ok 275 - POST /auth/api/email-otp/verify-email has an HTTP contract
+  ---
+  duration_ms: 9.668209
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/email-otp/verify-email refuses CORS preflight
+ok 276 - OPTIONS /auth/api/email-otp/verify-email refuses CORS preflight
+  ---
+  duration_ms: 3.408958
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/organization/accept-invitation has an HTTP contract
+ok 277 - POST /auth/api/organization/accept-invitation has an HTTP contract
+  ---
+  duration_ms: 10.267959
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/accept-invitation refuses CORS preflight
+ok 278 - OPTIONS /auth/api/organization/accept-invitation refuses CORS preflight
+  ---
+  duration_ms: 8.220917
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/organization/cancel-invitation has an HTTP contract
+ok 279 - POST /auth/api/organization/cancel-invitation has an HTTP contract
+  ---
+  duration_ms: 14.395042
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/cancel-invitation refuses CORS preflight
+ok 280 - OPTIONS /auth/api/organization/cancel-invitation refuses CORS preflight
+  ---
+  duration_ms: 7.112167
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/organization/invite-member has an HTTP contract
+ok 281 - POST /auth/api/organization/invite-member has an HTTP contract
+  ---
+  duration_ms: 17.879375
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/invite-member refuses CORS preflight
+ok 282 - OPTIONS /auth/api/organization/invite-member refuses CORS preflight
+  ---
+  duration_ms: 3.126416
+  type: 'test'
+  ...
+# Subtest: POST /auth/api/organization/create has an HTTP contract
+ok 283 - POST /auth/api/organization/create has an HTTP contract
+  ---
+  duration_ms: 8.135416
+  type: 'test'
+  ...
+# Subtest: OPTIONS /auth/api/organization/create refuses CORS preflight
+ok 284 - OPTIONS /auth/api/organization/create refuses CORS preflight
+  ---
+  duration_ms: 3.820375
+  type: 'test'
+  ...
+# Subtest: rejects malformed dynamic IDs, duplicate filters and paths outside the inventory
+ok 285 - rejects malformed dynamic IDs, duplicate filters and paths outside the inventory
+  ---
+  duration_ms: 6.391041
+  type: 'test'
+  ...
+# Subtest: policy history accepts independent bounded page parameters on HTTP
+ok 286 - policy history accepts independent bounded page parameters on HTTP
+  ---
+  duration_ms: 13.576
+  type: 'test'
+  ...
+# Subtest: unexpected failures lose internal exception contents and CORS headers
+ok 287 - unexpected failures lose internal exception contents and CORS headers
+  ---
+  duration_ms: 3.287458
+  type: 'test'
+  ...
+# Subtest: untrusted request authority and forwarding headers cannot authorize Origin
+ok 288 - untrusted request authority and forwarding headers cannot authorize Origin
+  ---
+  duration_ms: 0.251041
+  type: 'test'
+  ...
+# Subtest: Node rejects a forged same-origin authority and emits the JSON envelope
+ok 289 - Node rejects a forged same-origin authority and emits the JSON envelope
+  ---
+  duration_ms: 19.12625
+  type: 'test'
+  ...
+# Subtest: an invalid or unsupported idempotency header is rejected before a write
+ok 290 - an invalid or unsupported idempotency header is rejected before a write
+  ---
+  duration_ms: 9.552375
+  type: 'test'
+  ...
+# Subtest: strict auth input validates types, lengths, enums and extra fields
+ok 291 - strict auth input validates types, lengths, enums and extra fields
+  ---
+  duration_ms: 0.41925
+  type: 'test'
+  ...
+# Subtest: JSON transport rejects invalid UTF-8, oversized input and wrong media type
+ok 292 - JSON transport rejects invalid UTF-8, oversized input and wrong media type
+  ---
+  duration_ms: 4.981208
+  type: 'test'
+  ...
+# Subtest: agent endpoints reject malformed run IDs and unregistered methods before authorization
+ok 293 - agent endpoints reject malformed run IDs and unregistered methods before authorization
+  ---
+  duration_ms: 41.111583
+  type: 'test'
+  ...
+# Subtest: agent request schemas reject role, scope and content bypass fields
+ok 294 - agent request schemas reject role, scope and content bypass fields
+  ---
+  duration_ms: 28.018667
+  type: 'test'
+  ...
+# Subtest: risk, firewall and ledger output is byte-identical in a host-free realm
+ok 295 - risk, firewall and ledger output is byte-identical in a host-free realm
+  ---
+  duration_ms: 12.385958
+  type: 'test'
+  ...
+# Subtest: the same report digest is produced in both realms
+ok 296 - the same report digest is produced in both realms
+  ---
+  duration_ms: 1.592667
+  type: 'test'
+  ...
+# Subtest: tampering is detected deterministically and never returns VERIFIED
+ok 297 - tampering is detected deterministically and never returns VERIFIED
+  ---
+  duration_ms: 0.815875
+  type: 'test'
+  ...
+# Subtest: a new trial starts pending and activates into the exact configured window
+ok 298 - a new trial starts pending and activates into the exact configured window
+  ---
+  duration_ms: 17.834709
+  type: 'test'
+  ...
+# Subtest: the clock moves active -> expiring -> read_only_export -> purged
+ok 299 - the clock moves active -> expiring -> read_only_export -> purged
+  ---
+  duration_ms: 0.205875
+  type: 'test'
+  ...
+# Subtest: a missed job run walks every boundary instead of jumping the state machine
+ok 300 - a missed job run walks every boundary instead of jumping the state machine
+  ---
+  duration_ms: 2.609916
+  type: 'test'
+  ...
+# Subtest: a custom window is accepted only within the declared bounds
+ok 301 - a custom window is accepted only within the declared bounds
+  ---
+  duration_ms: 0.593125
+  type: 'test'
+  ...
+# Subtest: derived state is deterministic for the same record and clock
+ok 302 - derived state is deterministic for the same record and clock
+  ---
+  duration_ms: 0.241125
+  type: 'test'
+  ...
+# Subtest: the purge plan names only content tables and keeps a content-free record
+ok 303 - the purge plan names only content tables and keeps a content-free record
+  ---
+  duration_ms: 0.099208
+  type: 'test'
+  ...
+# Subtest: the trial contract is OpenAPI 3.1 and covers every Phase B resource
+ok 304 - the trial contract is OpenAPI 3.1 and covers every Phase B resource
+  ---
+  duration_ms: 2.144167
+  type: 'test'
+  ...
+# Subtest: every referenced schema, parameter and response exists
+ok 305 - every referenced schema, parameter and response exists
+  ---
+  duration_ms: 0.22975
+  type: 'test'
+  ...
+# Subtest: new trial copy makes no external assurance claim
+ok 306 - new trial copy makes no external assurance claim
+  ---
+  duration_ms: 58.227625
+  type: 'test'
+  ...
+# Subtest: work email policy rejects disposable domains and gates free mail
+ok 307 - work email policy rejects disposable domains and gates free mail
+  ---
+  duration_ms: 0.764833
+  type: 'test'
+  ...
+# Subtest: the consent text is versioned and names the retention window without an assurance claim
+ok 308 - the consent text is versioned and names the retention window without an assurance claim
+  ---
+  duration_ms: 0.09325
+  type: 'test'
+  ...
+# Subtest: role permissions are explicit and default closed
+ok 309 - role permissions are explicit and default closed
+  ---
+  duration_ms: 0.098
+  type: 'test'
+  ...
+# Subtest: the memory limiter enforces per-action windows with an injected clock
+ok 310 - the memory limiter enforces per-action windows with an injected clock
+  ---
+  duration_ms: 0.115584
+  type: 'test'
+  ...
+# Subtest: IP hashing is keyed and never returns the raw address
+ok 311 - IP hashing is keyed and never returns the raw address
+  ---
+  duration_ms: 0.297
+  type: 'test'
+  ...
+# Subtest: signed email flow expires on the server and uses a separate purpose from the challenge
+ok 312 - signed email flow expires on the server and uses a separate purpose from the challenge
+  ---
+  duration_ms: 266.722917
+  type: 'test'
+  ...
+1..312
+# tests 312
+# suites 0
+# pass 312
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2182.975375

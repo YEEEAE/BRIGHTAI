@@ -1,0 +1,7 @@
+TypeScript 7.0.2
+Focused strict check: exit 0 (Ledger controller and trial API wrapper; transitively loaded .mjs).
+Whole-project check: 235 source diagnostics.
+Independent baseline at 56ecdb47 with the same resolved strict Astro config: 244 source diagnostics.
+Comparison normalized path line/column locations before multiset subtraction.
+Added source diagnostics: 0.
+Removed source diagnostics: 9 TS7006 diagnostics from the trial workspace wrapper.

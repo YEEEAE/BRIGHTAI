@@ -223,6 +223,7 @@ const methodSchemas = {
     request_id: id.optional(),
     scenario: z.enum(['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review']).optional(),
   }),
+  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ event_id: id }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({ assessment_id: id }),
   'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({ operation_id: id }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({

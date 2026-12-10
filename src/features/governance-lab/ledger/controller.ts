@@ -1,0 +1,183 @@
+import { mountExercise } from './exercise';
+import type { LedgerEntry } from './types';
+
+export function mountLedger(root: HTMLElement, { call, post }: {
+  call: <T>(path: string) => Promise<T>;
+  post: <T>(path: string, body: object) => Promise<T>;
+}) {
+  mountExercise(root);
+  const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
+  const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
+  const setResult = (element: HTMLElement, value: string) => { element.textContent = value; };
+
+  function item(primary: string, meta: string) {
+    const row = document.createElement('li');
+    const title = document.createElement('b');
+    const date = document.createElement('span');
+    title.textContent = primary;
+    date.textContent = meta;
+    date.className = 'meta';
+    row.append(title, date);
+    return row;
+  }
+
+  const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
+  const ledgerType = root.querySelector<HTMLSelectElement>('[data-ledger-type]');
+  const ledgerClear = root.querySelector<HTMLButtonElement>('[data-ledger-clear]')!;
+  const ledgerPage = root.querySelector<HTMLElement>('[data-ledger-page]');
+  const ledgerPrev = root.querySelector<HTMLButtonElement>('[data-ledger-prev]');
+  const ledgerNext = root.querySelector<HTMLButtonElement>('[data-ledger-next]');
+  let ledgerEntries: LedgerEntry[] = [];
+  let ledgerPageIndex = 0;
+  let writable = false;
+
+  function renderLedger(entries: LedgerEntry[]) {
+    ledgerEntries = entries.slice().reverse();
+
+    if (!ledgerType) return;
+    const type = ledgerType.value;
+    const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
+    ledgerType.replaceChildren(new Option('كل الأحداث', ''), ...types.map(value => new Option(value, value)));
+    if (types.includes(type)) ledgerType.value = type;
+    refreshLedgerPage();
+  }
+
+  function refreshLedgerPage() {
+    if (!ledgerSearch || !ledgerType || !ledgerPrev || !ledgerNext || !ledgerPage) return;
+    const query = ledgerSearch.value.trim().toLowerCase();
+    ledgerClear.hidden = !query && !ledgerType.value;
+    const entries = ledgerEntries.filter(entry =>
+      (!ledgerType.value || entry.event_type === ledgerType.value) &&
+      [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id, entry.payload?.assessment_id, entry.payload?.operation_id, entry.payload?.asset_id]
+        .some(value => String(value ?? '').toLowerCase().includes(query)));
+    const pageSize = 10;
+    const pages = Math.max(1, Math.ceil(entries.length / pageSize));
+    ledgerPageIndex = Math.min(Math.max(0, ledgerPageIndex), pages - 1);
+    ledgerPrev.disabled = ledgerPageIndex === 0;
+    ledgerNext.disabled = ledgerPageIndex >= pages - 1;
+    ledgerPage.textContent = entries.length ? `${ledgerPageIndex + 1} / ${pages} · ${entries.length} حدث` : 'لا توجد أحداث مطابقة.';
+    ledgerList.replaceChildren(...entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize).map(entry => {
+      const row = item(`#${entry.sequence_no} · ${entry.event_type}`,
+        new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
+      const details = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = 'تفاصيل الدليل';
+      details.append(title);
+      const fields = document.createElement('dl');
+      for (const [key, value] of Object.entries({
+        'معرّف الحدث': entry.id,
+        'بصمة الحدث': entry.hash,
+        'البصمة السابقة': entry.previous_hash,
+        'خوارزمية السلسلة': entry.hash_profile,
+        'معرّف الربط': entry.payload?.correlation_id,
+        'طلب المراجعة': entry.payload?.approval_id,
+        'تقييم المخاطر': entry.payload?.assessment_id,
+        'مستوى المخاطر': entry.payload?.risk_level,
+        'معرّف القاعدة': entry.payload?.rule,
+        'المزوّد': entry.payload?.provider,
+        'النموذج': entry.payload?.model,
+        'الكمون بالمللي ثانية': entry.payload?.latency_ms,
+        'نتيجة التحقق من المخطط': entry.payload?.schema,
+        'القرار': entry.payload?.decision,
+        'السياسة': entry.payload?.policy,
+      })) {
+        if (typeof value !== 'string' && typeof value !== 'number') continue;
+        const label = document.createElement('dt');
+        const field = document.createElement('dd');
+        label.textContent = key;
+        field.textContent = String(value);
+        field.dir = 'auto';
+        fields.append(label, field);
+      }
+      details.append(fields);
+      if (typeof entry.payload?.correlation_id === 'string') {
+        const related = document.createElement('button');
+        related.type = 'button';
+        related.className = 'btn-secondary';
+        related.textContent = 'عرض الأحداث المرتبطة';
+        related.addEventListener('click', () => {
+          filterLedger(String(entry.payload?.correlation_id));
+          ledgerSearch?.focus();
+        });
+        details.append(related);
+      }
+      const explain = document.createElement('button');
+      explain.className = 'btn-secondary';
+      explain.type = 'button';
+      explain.textContent = 'شرح استشاري عبر النموذج المحلي';
+      const explanation = document.createElement('p');
+      explanation.setAttribute('role', 'status');
+      explain.disabled = !writable;
+      explain.addEventListener('click', async () => {
+        explain.disabled = true;
+        explanation.textContent = 'جارٍ طلب شرح فئة الدليل…';
+        try {
+          const result = await post<{ explanation: string }>('ledger/advisory', { event_id: entry.id });
+          explanation.textContent = 'شرح استشاري: ' + result.explanation;
+        } catch (error) {
+          explanation.textContent = (error as Error).message;
+        } finally {
+          explain.disabled = !writable;
+        }
+      });
+      details.append(explain, explanation);
+      row.append(details);
+      return row;
+    }));
+  }
+  function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
+  function filterLedger(reference: string) {
+    if (!ledgerSearch || !ledgerType) return;
+    ledgerSearch.value = reference;
+    ledgerType.value = '';
+    resetLedgerPage();
+  }
+  ledgerClear.addEventListener('click', () => {
+    filterLedger('');
+    ledgerSearch?.focus();
+  });
+  ledgerSearch?.addEventListener('input', resetLedgerPage);
+  ledgerType?.addEventListener('change', resetLedgerPage);
+  ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
+  ledgerNext?.addEventListener('click', () => { ledgerPageIndex++; refreshLedgerPage(); });
+  function action(selector: string, waiting: string, execute: () => Promise<string>) {
+    const button = root.querySelector<HTMLButtonElement>(selector)!;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      setResult(chainResult, waiting);
+      try {
+        setResult(chainResult, await execute());
+      } catch (error) {
+        setResult(chainResult, (error as Error).message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  action('[data-verify-chain]', 'جارٍ التحقق من السجل المحفوظ…', async () => {
+    const result = await call<{ state: string; reason: string; checked: number; index?: number; head?: string }>('ledger/verify');
+    const failure = result.index === undefined ? '' : ` · موضع التعارض #${result.index + 1}`;
+    return `${result.state} · ${result.reason} · عدد الإيصالات المفحوصة ${result.checked}${failure}`;
+  });
+
+  action('[data-export-report]', 'جارٍ تجهيز التقرير…', async () => {
+    const result = await call<{ report: unknown; digest: string }>('report');
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'brightai-trial-report.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return `نُزّل التقرير · ${result.digest.slice(0, 16)}…`;
+  });
+
+  return {
+    update(entries: LedgerEntry[], canWrite: boolean) {
+      writable = canWrite;
+      renderLedger(entries);
+    },
+    filter: filterLedger,
+  };
+}

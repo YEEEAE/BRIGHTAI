@@ -1,0 +1,73 @@
+{
+  "status": "PARTIAL",
+  "base_commit": "56ecdb47df35",
+  "browser_e2e": {
+    "status": "PASS",
+    "exit": 0,
+    "scope": "local PostgreSQL 18 and fixture auth provider"
+  },
+  "contracts": {
+    "passed": 312,
+    "failed": 0
+  },
+  "institutional_ledger_regression": {
+    "passed": 16,
+    "failed": 0
+  },
+  "visual": {
+    "status": "PASS",
+    "scope": "measured layout and styles for the three reference panels",
+    "target": 95,
+    "overall": 99.1,
+    "lowest": 98.1,
+    "panels": {
+      "320": {
+        "create": 98.5,
+        "verify": 98.6,
+        "tamper": 99.6
+      },
+      "390": {
+        "create": 98.3,
+        "verify": 99.3,
+        "tamper": 99.7
+      },
+      "768": {
+        "create": 98.6,
+        "verify": 99.4,
+        "tamper": 99.8
+      },
+      "1024": {
+        "create": 98.1,
+        "verify": 99.4,
+        "tamper": 99.8
+      },
+      "1440": {
+        "create": 98.1,
+        "verify": 99.5,
+        "tamper": 99.8
+      },
+      "1920": {
+        "create": 98.1,
+        "verify": 99.5,
+        "tamper": 99.8
+      }
+    }
+  },
+  "original_ledger_isolation": "PASS",
+  "provider_advisory": {
+    "integration": "PASS",
+    "rejection": "PROCESSING_ENVELOPE_NOT_APPROVED",
+    "successful_inference": "BLOCKED"
+  },
+  "kernel_event_linkage": {
+    "status": "NOT_VERIFIED",
+    "detail": "No trial-to-institutional Ledger correlation contract established."
+  },
+  "type_check": {
+    "focused": "PASS",
+    "project": "FAIL_BASELINE",
+    "baseline_source_diagnostics": 244,
+    "current_source_diagnostics": 235,
+    "added": 0
+  }
+}

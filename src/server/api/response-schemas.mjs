@@ -225,6 +225,7 @@ export const responseSchemas = {
       spans: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().positive()])),
     })),
   }),
+  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ explanation: z.string(), authority: z.literal('ADVISORY_ONLY') }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({
     advisory: z.strictObject({ explanation: z.string(), controls: z.string(), treatment: z.string() }),
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),

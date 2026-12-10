@@ -1,3 +1,5 @@
+import { mountLedger } from '../features/governance-lab/ledger/controller';
+import type { LedgerEntry } from '../features/governance-lab/ledger/types';
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
 import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
@@ -32,9 +34,7 @@ const stateText = root.querySelector<HTMLElement>('[data-trial-state]')!;
 const accessBadge = document.getElementById('trial-access-status');
 const roleBadge = root.querySelector<HTMLElement>('[data-trial-role]')!;
 const assetList = root.querySelector<HTMLElement>('[data-asset-list]')!;
-const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
 const chatAssessment = root.querySelector<HTMLSelectElement>('[data-chat-assessment]')!;
-const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
 const assetResult = root.querySelector<HTMLElement>('[data-asset-result]')!;
 const sessionResult = root.querySelector<HTMLElement>('[data-session-result]')!;
 const auth = configured ? createWorkspaceAuth() : null;
@@ -154,6 +154,9 @@ function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
   return call<T>(path, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 }
 
+const ledgerWorkspace = mountLedger(root.querySelector<HTMLElement>('#ledger')!, { call, post });
+const filterLedger = ledgerWorkspace.filter;
+
 const firewall = mountFirewall(root.querySelector<HTMLElement>('#firewall')!, {
   post, openEvidence: filterLedger, refresh: load,
 });
@@ -256,11 +259,12 @@ async function load() {
       call<{ assets: Asset[] }>('assets'),
       call<{ assessments: Assessment[] }>('assessments'),
       call<{ approvals: Approval[] }>('approvals'),
-      call<{ entries: any[] }>('ledger'),
+      call<{ entries: LedgerEntry[] }>('ledger'),
     ]);
     renderAssets(assets.assets, assessments.assessments);
     humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
-    renderLedger(ledger.entries);
+    ledgerWorkspace.update(ledger.entries, summary.lifecycle?.can_write === true);
+    firewall.setHistory(ledger.entries.slice().reverse());
     setStatus(summary.lifecycle?.can_write ? 'مساحة التجربة جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
   } catch (error) {
     showRequestError(status, error);
@@ -288,98 +292,7 @@ function renderAssets(assets: Asset[], assessments: Assessment[]) {
   if (assessments.some(assessment => assessment.id === previousChatAssessment)) chatAssessment.value = previousChatAssessment;
 }
 
-type LedgerEntry = {
-  id: string; sequence_no: number; event_type: string; hash: string;
-  hash_profile: string; previous_hash: string | null; created_at: string;
-  payload?: Record<string, unknown>;
-};
-const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
-const ledgerType = root.querySelector<HTMLSelectElement>('[data-ledger-type]');
-const ledgerClear = root.querySelector<HTMLButtonElement>('[data-ledger-clear]')!;
-const ledgerPage = root.querySelector<HTMLElement>('[data-ledger-page]');
-const ledgerPrev = root.querySelector<HTMLButtonElement>('[data-ledger-prev]');
-const ledgerNext = root.querySelector<HTMLButtonElement>('[data-ledger-next]');
-let ledgerEntries: LedgerEntry[] = [];
-let ledgerPageIndex = 0;
 
-function renderLedger(entries: LedgerEntry[]) {
-  ledgerEntries = entries.slice().reverse();
-  firewall.setHistory(ledgerEntries);
-  if (!ledgerType) return;
-  const type = ledgerType.value;
-  const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
-  ledgerType.replaceChildren(new Option('كل الأحداث', ''), ...types.map(value => new Option(value, value)));
-  if (types.includes(type)) ledgerType.value = type;
-  refreshLedgerPage();
-}
-
-function refreshLedgerPage() {
-  if (!ledgerSearch || !ledgerType || !ledgerPrev || !ledgerNext || !ledgerPage) return;
-  const query = ledgerSearch.value.trim().toLowerCase();
-  ledgerClear.hidden = !query && !ledgerType.value;
-  const entries = ledgerEntries.filter(entry =>
-    (!ledgerType.value || entry.event_type === ledgerType.value) &&
-    [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id, entry.payload?.assessment_id]
-      .some(value => String(value ?? '').toLowerCase().includes(query)));
-  const pageSize = 10;
-  const pages = Math.max(1, Math.ceil(entries.length / pageSize));
-  ledgerPageIndex = Math.min(Math.max(0, ledgerPageIndex), pages - 1);
-  ledgerPrev.disabled = ledgerPageIndex === 0;
-  ledgerNext.disabled = ledgerPageIndex >= pages - 1;
-  ledgerPage.textContent = entries.length ? `${ledgerPageIndex + 1} / ${pages} · ${entries.length} حدث` : 'لا توجد أحداث مطابقة.';
-  ledgerList.replaceChildren(...entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize).map(entry => {
-    const row = item(`#${entry.sequence_no} · ${entry.event_type}`,
-      new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
-    const details = document.createElement('details');
-    const title = document.createElement('summary');
-    title.textContent = 'تفاصيل الدليل';
-    details.append(title);
-    const fields = document.createElement('dl');
-    for (const [key, value] of Object.entries({
-      'معرّف الحدث': entry.id,
-      'بصمة الحدث': entry.hash,
-      'البصمة السابقة': entry.previous_hash,
-      'خوارزمية السلسلة': entry.hash_profile,
-      'معرّف الربط': entry.payload?.correlation_id,
-      'طلب المراجعة': entry.payload?.approval_id,
-      'تقييم المخاطر': entry.payload?.assessment_id,
-      'مستوى المخاطر': entry.payload?.risk_level,
-      'معرّف القاعدة': entry.payload?.rule,
-      'المزوّد': entry.payload?.provider,
-      'النموذج': entry.payload?.model,
-      'الكمون بالمللي ثانية': entry.payload?.latency_ms,
-      'نتيجة التحقق من المخطط': entry.payload?.schema,
-      'القرار': entry.payload?.decision,
-      'السياسة': entry.payload?.policy,
-    })) {
-      if (typeof value !== 'string' && typeof value !== 'number') continue;
-      const label = document.createElement('dt');
-      const field = document.createElement('dd');
-      label.textContent = key;
-      field.textContent = String(value);
-      field.dir = 'auto';
-      fields.append(label, field);
-    }
-    details.append(fields);
-    row.append(details);
-    return row;
-  }));
-}
-function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
-function filterLedger(reference: string) {
-  if (!ledgerSearch || !ledgerType) return;
-  ledgerSearch.value = reference;
-  ledgerType.value = '';
-  resetLedgerPage();
-}
-ledgerClear.addEventListener('click', () => {
-  filterLedger('');
-  ledgerSearch?.focus();
-});
-ledgerSearch?.addEventListener('input', resetLedgerPage);
-ledgerType?.addEventListener('change', resetLedgerPage);
-ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
-ledgerNext?.addEventListener('click', () => { ledgerPageIndex++; refreshLedgerPage(); });
 
 consentCheck?.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
 consentAccept?.addEventListener('click', async () => {
@@ -402,29 +315,6 @@ onWrite('[data-asset-form]', assetResult, async form => {
   setResult(assetResult, result.blocked ? `حجب Firewall: ${result.check.reason}` : 'أُضيف الأصل وسُجّل في Ledger.');
   if (!result.blocked) form.reset();
   await load();
-});
-
-root.querySelector<HTMLButtonElement>('[data-verify-chain]')?.addEventListener('click', () => {
-  void (async () => {
-    try {
-      const result = await call<any>('ledger/verify');
-      setResult(chainResult, `${result.state} · ${result.reason}${result.head ? ` · ${result.head.slice(0, 16)}…` : ''}`);
-    } catch (error) { setResult(chainResult, (error as Error).message); }
-  })();
-});
-
-root.querySelector<HTMLButtonElement>('[data-export-report]')?.addEventListener('click', () => {
-  void (async () => {
-    try {
-      const result = await call<{ report: any; digest: string }>('report');
-      const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url; link.download = 'brightai-trial-report.json'; link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setResult(chainResult, `نُزّل التقرير · ${result.digest.slice(0, 16)}…`);
-    } catch (error) { setResult(chainResult, (error as Error).message); }
-  })();
 });
 
 root.querySelector<HTMLButtonElement>('[data-revoke-sessions]')?.addEventListener('click', () => {

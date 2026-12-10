@@ -1,0 +1,10 @@
+     role      | can_select | can_insert | can_update | can_delete 
+---------------+------------+------------+------------+------------
+ aigas_runtime | t          | t          | f          | f
+(1 row)
+
+             tgname             | tgenabled 
+--------------------------------+-----------
+ aigas_trial_ledger_append_only | O
+(1 row)
+

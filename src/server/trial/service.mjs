@@ -906,6 +906,48 @@ export async function listLedger(identity, requestedTenant) {
   });
 }
 
+const ledgerExplanationSchema = z.strictObject({ explanation: z.string().trim().min(1).max(700) });
+const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel']);
+
+export async function explainTrialLedger(identity, requestedTenant, { event_id }, signal) {
+  async function authorize(db, { workspace }) {
+    const event = (await db.query(
+      'SELECT event_type FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2',
+      [workspace.tenant_id, event_id],
+    )).rows[0];
+    if (!event) throw trialError('EVIDENCE_NOT_FOUND', 'الدليل غير موجود.', 404);
+    const category = event.event_type.split('.')[0];
+    return { tenantId: workspace.tenant_id, category: evidenceCategories.has(category) ? category : 'other' };
+  }
+
+  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', authorize);
+  const model = resolveLocalIntelligenceModel();
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  const result = await runLocalAdvisory({
+    tenantId, product: 'ledger', operation: 'trial-explanation', promptVersion: 'trial-ledger-explanation-v1',
+    model, signal, schema: ledgerExplanationSchema,
+    messages: [
+      { role: 'system', content: 'Explain in Arabic what the supplied audit event category generally records. Do not claim any concrete event outcome, hash integrity, signature validity, or authorization. Return an explanation string.' },
+      { role: 'user', content: JSON.stringify({ category }) },
+    ],
+    validate: value => {
+      if (inspectChatText(value.explanation).decision !== 'ALLOW' || scanAll(value.explanation).length > 0) {
+        throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
+      }
+      return value;
+    },
+  });
+  signal?.throwIfAborted();
+  await withTrial(identity, tenantId, 'read', async (db, scope) => {
+    signal?.throwIfAborted();
+    if (!can(scope.role, 'write') || !canWrite(scope.state)) {
+      throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    }
+    await authorize(db, scope);
+  });
+  return { ...result.value, authority: 'ADVISORY_ONLY' };
+}
+
 export async function verify(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;

@@ -12,6 +12,7 @@ import {
   decideApproval,
   explainTrialApproval,
   explainTrialFirewall,
+  explainTrialLedger,
   explainTrialRisk,
   completeTrialChat,
   lifecycle,
@@ -30,23 +31,31 @@ import {
 
 export const prerender = false;
 
-const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+const uuid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
 function parts(context: { params: { resource?: string } }) {
   return (context.params.resource ?? '').split('/').filter(Boolean);
 }
 
-const read = kernelHandler(async (identity, workspace, _body, request) => {
+type TrialIdentity = { userId: string };
+type TrialResource = (
+  identity: TrialIdentity, workspace: string | null, body: Record<string, unknown>, request: Request,
+) => Promise<unknown>;
+
+const readTrialResource: TrialResource = async (identity, workspace, _body, request) => {
   await touchSessionForRequest(identity, request);
   return readResource(identity, workspace, request);
-});
+};
 
-const write = kernelHandler(async (identity, workspace, body, request) => {
+const writeTrialResource: TrialResource = async (identity, workspace, body, request) => {
   await touchSessionForRequest(identity, request);
   return writeResource(identity, workspace, body, request);
-}, true);
+};
 
-async function readResource(identity: { userId: string }, workspace: string | null, request: Request) {
+const read = kernelHandler(readTrialResource);
+const write = kernelHandler(writeTrialResource, true);
+
+async function readResource(identity: TrialIdentity, workspace: string | null, request: Request) {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const resource = path.slice('/app/api/trial/workspace'.length);
   if (resource === '' || resource === '/summary' || resource === '/lifecycle') {
@@ -62,7 +71,7 @@ async function readResource(identity: { userId: string }, workspace: string | nu
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 
-async function writeResource(identity: { userId: string }, workspace: string | null, body: Record<string, unknown>, request: Request) {
+async function writeResource(identity: TrialIdentity, workspace: string | null, body: Record<string, unknown>, request: Request) {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const resource = path.slice('/app/api/trial/workspace'.length);
   if (resource === '/consent') {
@@ -72,6 +81,7 @@ async function writeResource(identity: { userId: string }, workspace: string | n
   if (resource === '/assets') return addAsset(identity, workspace, body);
   if (resource === '/assessments') return addAssessment(identity, workspace, body);
   if (resource === '/firewall-checks') return addCheck(identity, workspace, body);
+  if (resource === '/ledger/advisory') return explainTrialLedger(identity, workspace, body as { event_id: string }, request.signal);
   if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal);
   if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal);
   if (resource === '/approvals') return addApproval(identity, workspace, body);

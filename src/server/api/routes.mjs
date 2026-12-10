@@ -65,6 +65,7 @@ const endpoints = {
   '/app/api/trial/workspace/assets': 'GET POST',
   '/app/api/trial/workspace/assessments': 'GET POST',
   '/app/api/trial/workspace/firewall-checks': 'GET POST',
+  '/app/api/trial/workspace/ledger/advisory': 'POST',
   '/app/api/trial/workspace/risk-advisory': 'POST',
   '/app/api/trial/workspace/firewall-advisory': 'POST',
   '/app/api/trial/workspace/approvals': 'GET POST',
