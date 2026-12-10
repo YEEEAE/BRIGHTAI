@@ -10,7 +10,7 @@ if (shell) {
   const kernel = shell.querySelector<HTMLAnchorElement>('[data-nav-kernel]')!;
   const status = shell.querySelector<HTMLElement>('[data-nav-trial]')!;
   const lab = document.querySelector<HTMLElement>('[data-trial-content]');
-  const media = matchMedia('(max-width: 1600px)');
+  const media = matchMedia('(max-width: 1279px)');
   let previousFocus: HTMLElement | null = null;
   let requestVersion = 0;
   const body = document.body;

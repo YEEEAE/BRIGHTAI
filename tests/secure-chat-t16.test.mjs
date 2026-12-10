@@ -131,7 +131,7 @@ test('unknown or over-wide tool proposals are rejected before any tool step or o
   }
 });
 
-test('trial processing exception cannot open private Ollama or the shared structured path', async t => {
+test('trial and shared structured paths deny unapproved private and loopback processing', async t => {
   const settings = {
     NODE_ENV: 'test', AIGAS_SC_PROVIDER: 'ollama', OLLAMA_MODEL: localModel.id,
     OLLAMA_BASE_URL: 'https://ollama.internal/v1', AIGAS_EGRESS_ALLOW: 'https://ollama.internal',
@@ -146,6 +146,8 @@ test('trial processing exception cannot open private Ollama or the shared struct
     await assert.rejects(localTrialStructured(localModel, messages, signal, schema),
       { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
     process.env.OLLAMA_BASE_URL = 'http://127.0.0.1:11434/v1';
+    await assert.rejects(localTrialStructured(localModel, messages, signal, schema),
+      { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
     await assert.rejects(localStructured(localModel, messages, signal, schema),
       { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
     assert.equal(network.mock.callCount(), 0);

@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { createHash, randomUUID } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
-import { localCompletion, localEnabled, localModel, localStructured, localTrialStructured } from '../secure-chat/ollama.mjs';
+import { localCompletion, localEnabled, localModel, localStructured } from '../secure-chat/ollama.mjs';
+import { assertLocalSyntheticProcessing } from '../governance/local-synthetic-policy.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-const operationContract = (promptVersion, schema, processingPolicy = 'PROCESSING_ENVELOPE') =>
+const operationContract = (promptVersion, schema, processingPolicy = 'LOCAL_SYNTHETIC_INFERENCE') =>
   Object.freeze({ promptVersion, schema, processingPolicy, model: localModel.id });
 
 export const localIntelligenceOperations = Object.freeze({
@@ -23,8 +24,8 @@ export const localIntelligenceOperations = Object.freeze({
   considerations: z.string().trim().min(2).max(700),
 })),
   'ledger/trial-explanation': operationContract('trial-ledger-explanation-v1', z.strictObject({ explanation: z.string().trim().min(1).max(700) })),
-  'secure-chat/trial-completion': operationContract('trial-live-chat-v2', z.strictObject({ reply: z.string().trim().min(1).max(1200) }), 'SECURE_CHAT_SYNTHETIC_LOOPBACK'),
-  'risk-engine/assist': operationContract('risk-assist-v1', null),
+  'secure-chat/trial-completion': operationContract('trial-live-chat-v2', z.strictObject({ reply: z.string().trim().min(1).max(1200) })),
+  'risk-engine/assist': operationContract('risk-assist-v1', null, 'PROCESSING_ENVELOPE'),
 });
 
 export function resolveLocalIntelligenceModel() {
@@ -33,19 +34,22 @@ export function resolveLocalIntelligenceModel() {
 
 // Callers authorize and minimize context before inference. The Ollama transport
 // enforces the processing policy for the selected transport, egress and deadlines.
-export async function runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate }) {
+export async function runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt }) {
   const contract = localIntelligenceOperations[product + '/' + operation];
   if (!contract || model !== localModel || typeof tenantId !== 'string' || !tenantId ||
-      typeof validate !== 'function') {
+      typeof validate !== 'function' || (contextScope && contextScope.tenantId !== tenantId)) {
     throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'عملية الاستدلال المحلي غير مصرح بها.');
   }
   const { schema, promptVersion, processingPolicy } = contract;
   const inferenceId = randomUUID();
   const cancellation = signal ?? new AbortController().signal;
-  const structured = processingPolicy === 'SECURE_CHAT_SYNTHETIC_LOOPBACK'
-    ? localTrialStructured : localStructured;
+  // The trusted policy is invoked at the transport gate before any payload is built.
+  // Non-trial operations remain on the general, independently closed envelope.
+  const processingGuard = processingPolicy === 'LOCAL_SYNTHETIC_INFERENCE'
+    ? () => assertLocalSyntheticProcessing({ product, operation, model, messages, contextScope, contextReceipt })
+    : undefined;
   const result = schema
-    ? await structured(model, messages, cancellation, schema)
+    ? await localStructured(model, messages, cancellation, schema, undefined, processingGuard)
     : await localCompletion(model, messages, cancellation);
   if (result.receipt.servedModel !== model.id) {
     throw new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر التحقق من هوية النموذج المحلي.');

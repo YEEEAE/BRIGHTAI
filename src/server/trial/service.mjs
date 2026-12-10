@@ -1173,7 +1173,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   const userTurn = { role: 'user', content: context.check.text };
   const result = await runLocalAdvisory({
     tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
-    model, signal,
+    model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
     messages: [instruction, ...context.history, userTurn],
     validate: value => inspectChatText(value.reply),
   });

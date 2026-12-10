@@ -590,6 +590,8 @@ try {
   await checkEmailProfile('[data-profile-trial]', /نشطة|تنتهي قريبًا/, 'email-active');
   assert.equal(await emailProfile.locator('[data-profile-products] a').count(), 5);
   assert.equal(await emailProfile.locator('[data-profile-clock]').isVisible(), true);
+  const navOpen = page.locator('[data-nav-open]');
+  if (await navOpen.isVisible()) await navOpen.click();
   await page.locator('[data-lab-product="firewall"]').click();
   await page.locator('#firewall').waitFor();
   await page.goto(`${base}/app/trial/`);

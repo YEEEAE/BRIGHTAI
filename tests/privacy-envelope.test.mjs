@@ -211,8 +211,11 @@ test('public pages and the sign-off record consume the registry, not free-text c
   assert.match(privacy, /ProcessingEnvelopeStatus/);
   assert.match(trust, /ProcessingEnvelopeStatus/);
   const signoff = readFileSync(new URL('../docs/DATA-ENVELOPE-SIGNOFF.md', import.meta.url), 'utf8');
-  assert.match(signoff, /PENDING/);
-  assert.match(signoff, /غير موقّع/);
+  assert.match(signoff, /LOCAL_SYNTHETIC_INFERENCE/);
+  assert.match(signoff, /IDENTITY AND SIGNATURE NOT INDEPENDENTLY VERIFIED/);
+  const provider = evaluateEnvelope({ dataClass: 'PROVIDER_PROMPT_PAYLOAD', now });
+  assert.equal(provider.allowed, false);
+  assert.equal(provider.approvalState, 'NOT_APPROVED');
   const record = readFileSync(new URL('../docs/DATA-PROCESSING-ENVELOPE.md', import.meta.url), 'utf8');
   assert.match(record, /NOT_APPROVED/);
   assert.match(record, /ohio/);

@@ -1,0 +1,1 @@
+{"status":"PARTIAL","local_accepted":false,"production_ready":false,"score":null,"reason":"Acceptance evidence incomplete; no score claimed.","typecheck":{"baseline_errors":373,"current_errors":361,"status":"FAIL"},"five_product_inference":"NOT_VERIFIED_THROUGH_PRODUCT_INTERFACES","auth_e2e":"FAIL","trial_http_e2e":"FAIL","visual_acceptance":"NOT VERIFIED"}

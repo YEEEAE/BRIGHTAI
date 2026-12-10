@@ -248,15 +248,11 @@ export async function localStructured(model, messages, signal, schema, policy, p
     requestStructured(model, messages, signal, schema, policy, settings));
 }
 
-// The owner authorized this path for synthetic trial conversations on the
-// local machine. HTTP callers cannot pick the operation or transport.
+// Trial requests remain subject to the same processing gate as other calls.
 export async function localTrialStructured(model, messages, signal, schema) {
-  return withSlot(model, signal, settings => {
-    if (settings.transport !== 'loopback' || process.env.NODE_ENV === 'production') {
-      requireProviderProcessing();
-    }
-    return requestStructured(model, messages, signal, schema, undefined, settings);
-  });
+  requireProviderProcessing();
+  return withSlot(model, signal, settings =>
+    requestStructured(model, messages, signal, schema, undefined, settings));
 }
 
 async function requestStructured(model, messages, signal, schema, policy, settings) {
@@ -268,7 +264,13 @@ async function requestStructured(model, messages, signal, schema, policy, settin
   } catch { throw rejected(); }
   delete jsonSchema.$schema;
   if (jsonSchema?.type !== 'object') throw rejected();
-  const wire = [{ role: 'system', content: STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema) }, ...messages];
+  // Previous chat replies are stored as plain text for the UI, while the model
+  // must continue returning the same structured reply contract on every turn.
+  const chatReplySchema = Object.keys(jsonSchema.properties ?? {}).length === 1 &&
+    jsonSchema.properties?.reply?.type === 'string';
+  const history = chatReplySchema ? messages.map(message => message.role === 'assistant'
+    ? { ...message, content: JSON.stringify({ reply: message.content }) } : message) : messages;
+  const wire = [{ role: 'system', content: STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema) }, ...history];
   if (wire.some(m => !m || !['system', 'user', 'assistant'].includes(m.role) || typeof m.content !== 'string')) throw rejected();
   if (policy) {
     if (await policy.pre(wire) !== true) throw new KernelError(403, 'POLICY_DENIED', 'حجبت السياسة الطلب.');

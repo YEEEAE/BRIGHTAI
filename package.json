@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "typecheck": "astro check",
     "preview": "astro preview",
     "start": "node ./scripts/server.mjs",
     "start:local": "node --env-file=.env ./scripts/server.mjs",
@@ -24,7 +25,7 @@
     "test:seo": "npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs",
     "test:links": "node --test tests/internal-link-graph.test.mjs",
     "test:healthz": "node --test tests/healthz.test.mjs tests/healthz-integration.test.mjs",
-  "test:measurement": "node --test tests/measurement-status-contract.test.mjs",
+    "test:measurement": "node --test tests/measurement-status-contract.test.mjs",
     "smoke:healthz": "node ./scripts/smoke-healthz.mjs",
     "verify:origin": "node ./scripts/verify-origin-contract.mjs",
     "test:security:smoke": "node tests/security-headers-smoke.mjs",
@@ -48,7 +49,9 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.1",
+    "typescript": "5.9.3"
   }
 }

@@ -1,6 +1,4 @@
-// @ts-expect-error boundary.mjs is a JavaScript module without a declaration file.
 import { apiBoundary } from './server/api/boundary.mjs';
-// @ts-expect-error origin.mjs is a JavaScript module without a declaration file.
 import { hasTrustedApiOrigin } from './server/api/origin.mjs';
 import { encodedPathRejection, isApiSurface, normalizePath } from './server/api/routes.mjs';
 import { applySecurityPolicy } from './server/observability/security-policy.mjs';

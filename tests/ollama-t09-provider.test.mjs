@@ -113,6 +113,17 @@ test('structured output is adapter-validated and rejects non-matching JSON', asy
   await assert.rejects(completeStructured(localModel, messages, signal, schema), { code: 'INVALID_STRUCTURED_OUTPUT' });
 });
 
+test('structured chat formats previous assistant turns as reply objects', async t => {
+  useEnv(t);
+  const upstream = t.mock.method(globalThis, 'fetch', () => served('{"reply":"متابعة اصطناعية"}'));
+  const turns = [{ role: 'user', content: 'مثال اصطناعي' }, { role: 'assistant', content: 'رد اصطناعي' }, { role: 'user', content: 'مثال اصطناعي' }];
+  const result = await completeStructured(localModel, turns, signal, z.strictObject({ reply: z.string() }));
+  const request = JSON.parse(upstream.mock.calls[0].arguments[1].body);
+  assert.deepEqual(JSON.parse(request.messages[2].content), { reply: 'رد اصطناعي' });
+  assert.equal(result.value.reply, 'متابعة اصطناعية');
+  assert.equal(turns[1].content, 'رد اصطناعي');
+});
+
 test('provider unavailable fails closed and never falls back to Groq', async t => {
   useEnv(t);
   const upstream = t.mock.method(globalThis, 'fetch', () => { throw new Error('ECONNREFUSED'); });

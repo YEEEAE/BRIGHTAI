@@ -65,7 +65,7 @@ function clear() {
   trialLink.href = '/app/trial/';
 }
 
-async function readApi<T>(path: string, useSelectedWorkspace = false): Promise<T> {
+async function readApi<T>(path: string, useSelectedWorkspace = false): Promise<{ status: number; data: T | null }> {
   const response = await appFetch(auth, path, {}, { useSelectedWorkspace });
   if (!response.ok) return { status: response.status, data: null };
   return { status: response.status, data: await response.json() as T };
@@ -254,7 +254,7 @@ async function load() {
   name.textContent = user.name?.trim() || 'حساب BRIGHTAI';
   email.textContent = user.email || 'غير متاح';
   accountId.textContent = user.id || 'غير متاح';
-  avatar.textContent = (Array.from(user.name?.trim() || user.email || '')[0] || 'م').toUpperCase();
+  avatar.textContent = (Array.from(String(user.name?.trim() || user.email || ''))[0] || 'م').toUpperCase();
   copy.disabled = !user.id;
   const joinedDate = formatDate(user.createdAt);
   joined.textContent = joinedDate;

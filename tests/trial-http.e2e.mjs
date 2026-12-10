@@ -180,11 +180,12 @@ try {
   assert.equal(trialPage.headers.get('cache-control'), 'private, no-store, max-age=0');
   assert.match(trialPage.headers.get('x-robots-tag') ?? '', /noindex/);
   const trialHtml = await trialPage.text();
-  assert.ok(trialHtml.includes('data-trial-home'), 'Trial page contract marker');
-  assert.ok(trialHtml.includes('تجربة BRIGHTAI لمدة 48 ساعة'), 'Trial page heading');
+  assert.equal(new URL(trialPage.url).pathname, '/app/trial/workspace/');
+  assert.ok(trialHtml.includes('data-trial-workspace'), 'Trial workspace contract marker');
   const trialProductPage = await fetch(`${base}/app/trial/?product=firewall`);
   assert.equal(trialProductPage.status, 200);
-  assert.ok((await trialProductPage.text()).includes('data-trial-product="firewall"'));
+  assert.equal(new URL(trialProductPage.url).searchParams.get('product'), 'firewall');
+  assert.ok((await trialProductPage.text()).includes('data-product="firewall"'));
 
   const signUp = await fetch(`${base}/auth/sign-up/?trial=48h`);
   assert.equal(signUp.status, 200, 'Sign-up page must render');
