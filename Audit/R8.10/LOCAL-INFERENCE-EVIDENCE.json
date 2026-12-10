@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED — OWNER ACTION REQUIRED",
+  "model_required": "qwen3.5:4b",
+  "current_environment": {"ollama_endpoint_reachable":false,"evidence":"Inherited probe returned EPERM while connecting to 127.0.0.1:11434; no request was sent by this audit.","cold_start":"NOT RUN","warm_start":"NOT RUN"},
+  "prior_evidence": {"source":"Audit/R8.8/OLLAMA-RUNTIME-EVIDENCE.md","classification":"HISTORICAL, NOT REPLAYED","observed":"Ollama 0.40.18 and qwen3.5:4b fingerprint; bounded synthetic JSON cases passed after load; JSON-schema response_format returned HTTP 501; application-level Zod validation remained fallback.","limitations":"Prior direct model probes did not prove all five product routes or consent-authorized processing."},
+  "processing_authorization": {"state":"NOT_APPROVED","gate":"PROCESSING_ENVELOPE_NOT_APPROVED","owner_decision_ref":"missing/null in processing registry","specialist_signoff_ref":"missing/null in processing registry","customer_data_sent":false},
+  "product_inference": {"firewall":"BLOCKED","risk-engine":"BLOCKED","human-gate":"BLOCKED","ledger":"BLOCKED","secure-chat":"BLOCKED"},
+  "checks": {"identity":"NOT VERIFIED CURRENTLY","structured_output":"NOT VERIFIED THROUGH ALL PRODUCT ROUTES","input_minimization":"SOURCE/CONTRACT EVIDENCE ONLY","output_protection":"SOURCE/CONTRACT EVIDENCE ONLY","timeout_cancellation_concurrency_retry":"NOT RUN CURRENTLY","inference_receipts":"NOT VERIFIED END-TO-END"},
+  "decision":"Do not start Ollama or bypass provider-processing authorization. Retest only after required owner/specialist approval and a stable isolated environment." 
+}

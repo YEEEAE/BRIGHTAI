@@ -390,13 +390,16 @@ test('the CSP hash of the shipped GA4 snippet matches the middleware allowlist',
 });
 
 
-test('GA4 loader is shared by every HTML template', () => {
+test('GA4 loader is shared by site and app layouts; isolated product demos do not load analytics', () => {
   const snippet = readFileSync(new URL('../src/components/GoogleAnalytics.astro', import.meta.url), 'utf8');
   assert.match(snippet, /type="module" src="\/measurement.mjs"/);
-  for (const path of ['layouts/BaseLayout.astro', 'layouts/AppLayout.astro', 'pages/demo/[product].astro']) {
+  for (const path of ['layouts/BaseLayout.astro', 'layouts/AppLayout.astro']) {
     const source = readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
     assert.equal((source.match(/<GoogleAnalytics \/>/g) ?? []).length, 1, path);
   }
+  const isolatedDemo = readFileSync(new URL('../src/pages/demo/[product].astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(isolatedDemo, /GoogleAnalytics|measurement\.mjs/);
+  assert.match(isolatedDemo, /connect-src 'self'/, 'demo CSP remains isolated from third-party analytics');
 });
 
 test('CSP enforces resource policy across surfaces', async () => {

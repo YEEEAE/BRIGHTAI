@@ -1,0 +1,45 @@
+{
+  "audit": "R8.10 Independent Final Forensic Audit",
+  "date": "2026-12-10",
+  "baseline_sha": "5edb26589839672aca621ccafa99f818aa8dc838",
+  "overall_status": "BLOCKED — OWNER ACTION REQUIRED",
+  "local_acceptance": "NOT ACCEPTED",
+  "production_readiness": "NOT READY / NOT VERIFIED",
+  "score": 29,
+  "maximum": 100,
+  "score_is_acceptance": false,
+  "criteria": [
+    {"name":"Visual Reference Fidelity","weight":15,"awarded":0,"status":"NOT VERIFIED","evidence":"Seven reference files and hashes inventoried; no independent Chrome comparison at required viewports."},
+    {"name":"Modular Architecture","weight":10,"awarded":7,"status":"PARTIAL","evidence":"Source structure, API routing, shared boundaries, and migration registry inspected; no full runtime dependency/cycle audit."},
+    {"name":"Product Functionality","weight":20,"awarded":6,"status":"PARTIAL","evidence":"Server-side product paths and synthetic contracts exist; actual end-to-end execution of five products not verified; public demo is explicitly simulated."},
+    {"name":"Local AI Integration","weight":15,"awarded":0,"status":"BLOCKED","evidence":"Ollama unavailable in current environment; provider processing approval remains pending; no five-product inference proof."},
+    {"name":"Authentication & Trial Lifecycle","weight":10,"awarded":4,"status":"PARTIAL","evidence":"Local unit and prior staged synthetic evidence only; full journey, real auth, expiry/purge and production behavior not freshly verified."},
+    {"name":"Sidebar & Navigation","weight":5,"awarded":2,"status":"PARTIAL","evidence":"R8.9 source and prior E2E evidence exist; required viewport/state matrix not independently rerun."},
+    {"name":"Security & Privacy","weight":15,"awarded":8,"status":"PARTIAL","evidence":"Source controls and focused tests support partial assurance; processing sign-off, live RLS posture, penetration test and full suite remain unverified."},
+    {"name":"Accessibility & Responsive","weight":5,"awarded":1,"status":"PARTIAL","evidence":"Some prior axe/E2E evidence, not complete current WCAG or nine-viewport verification."},
+    {"name":"Performance & Reliability","weight":5,"awarded":1,"status":"NOT VERIFIED","evidence":"No final LCP/CLS/INP/60fps/memory benchmark under a controlled browser run."}
+  ],
+  "verification": {
+    "build": {"status":"PASS","command":"npm run build"},
+    "trial_workspace_unit": {"status":"PASS","command":"npm run test:trial:workspace:unit","exit_code":0},
+    "focused_regressions": {"status":"PASS","tests":61,"fail":0,"command":"node --test tests/migration-order.test.mjs tests/node-readiness.test.mjs tests/observability.test.mjs tests/seo-redirects.test.mjs tests/ga4-attribution.test.mjs"},
+    "full_suite": {"status":"BLOCKED / PARTIAL","reason":"Localhost bind denied (EPERM); privacy-envelope assertion also exposed a concurrent sign-off-file change."},
+    "typescript": {"status":"FAIL / NOT BASELINE-CLASSIFIED","compiler":"global tsc 7.0.2; no local TypeScript dependency or typecheck script","errors":243,"files":36},
+    "ollama": {"status":"BLOCKED","reason":"Unavailable; processing envelope remains NOT_APPROVED."},
+    "production": {"status":"NOT VERIFIED","external_changes":false}
+  },
+  "acceptance_gates": {
+    "seven_references_complete": true,
+    "visual_score_at_least_95_for_each": false,
+    "sidebar_complete_and_verified": false,
+    "full_auth_trial_journey_verified": false,
+    "real_inference_all_five_products": false,
+    "build_and_full_suite_pass": false,
+    "all_p0_p1_closed": false,
+    "no_unverified_mock_claims": false,
+    "no_regression": false,
+    "score_at_least_95": false,
+    "local_accepted": false
+  },
+  "production_ready": false
+}

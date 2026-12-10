@@ -20,7 +20,13 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
     rmSync(dir, { recursive: true });
   });
   pg.Client.prototype.connect = async () => {};
-  pg.Client.prototype.query = async () => ({ rows: [{ kernel_schema: true }] });
+  pg.Client.prototype.query = async sql => {
+    if (sql.includes('AS kernel_schema')) return { rows: [{ kernel_schema: true }] };
+    if (sql.includes('AS enforced') && sql.includes('AS writable')) return { rows: [{ enforced: true, writable: true }] };
+    if (sql.includes('AS workspace') && sql.includes('AS retention')) return { rows: [{ workspace: true, retention: true, recovery: true }] };
+    if (sql.includes('AS ready')) return { rows: [{ ready: true }] };
+    return { rows: [{}] };
+  };
   pg.Client.prototype.end = async () => {};
   process.env.AIGAS_APP_ENABLED = 'true';
   const sha = 'a'.repeat(40);

@@ -31,11 +31,14 @@ test('portal gate ships the identical init; each active template has one loader'
   const html = await portalUnavailablePage().text();
   assert.equal(inlineSnippet(html), inline);
   assert.equal((html.match(/src="\/measurement.mjs"/g) || []).length, 1);
-  for (const file of ['layouts/BaseLayout.astro', 'layouts/AppLayout.astro', 'pages/demo/[product].astro']) {
+  for (const file of ['layouts/BaseLayout.astro', 'layouts/AppLayout.astro']) {
     const src = readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
     assert.equal((src.match(/<GoogleAnalytics \/>/g) || []).length, 1);
     assert.doesNotMatch(src, /GoogleAnalytics 2/);
   }
+  const demo = readFileSync(new URL('../src/pages/demo/[product].astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(demo, /GoogleAnalytics|measurement\.mjs/);
+  assert.match(demo, /connect-src 'self'/, 'isolated demos retain their self-only CSP');
   const appLayout = readFileSync(new URL('../src/layouts/AppLayout.astro', import.meta.url), 'utf8');
   assert.match(appLayout, /\{!confidential\s*&&\s*<GoogleAnalytics \/>\}/);
 });

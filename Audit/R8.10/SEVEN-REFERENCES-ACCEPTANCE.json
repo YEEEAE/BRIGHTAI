@@ -1,0 +1,16 @@
+{
+  "status": "PARTIAL — FILES VERIFIED, VISUAL ACCEPTANCE NOT VERIFIED",
+  "source_directory": "/Users/yzydalshmry/Downloads/tryjuice",
+  "method": "Direct SHA-256 inventory; visual comparison not performed in this closure.",
+  "references": [
+    {"file":"bright-ai-ai-firewall.html","sha256":"8b50dca57197dc87800d823dac84a395f2e7b3f5ed361b1e561d96417f01991a","exists":true,"visual_status":"NOT VERIFIED"},
+    {"file":"bright-ai-4.html","sha256":"12fe344a2d7e5f323266d42a48f91e251af5a766cc6be2432994e36c47ba0f4b","exists":true,"visual_status":"NOT VERIFIED"},
+    {"file":"bright-ai-3.html","sha256":"0376cac92bd9d78735901e2c3a8d2b80f223356aa94daadff8a4d9dfd27f95fc","exists":true,"visual_status":"NOT VERIFIED","cross_check":"Matches Audit/R8.3/REFERENCE-COVERAGE.json"},
+    {"file":"bright-ai-2.html","sha256":"7cd3162387cc4af06db50dee185bce38497b32d57556307fad9b21deea4c3833","exists":true,"visual_status":"NOT VERIFIED"},
+    {"file":"bright-ai-secure-chat.html","sha256":"9a15e546879f4f52e98a8c2a912047485c53fcdcdf11950d72fcf7e7db5890ae","exists":true,"visual_status":"NOT VERIFIED"},
+    {"file":"Profile.html","sha256":"049268d18a78603afcf7035f1e57dd4cbe2783078663b5ad7bb25d326a5130bb","exists":true,"visual_status":"NOT VERIFIED"},
+    {"file":"Trial-Onboarding.html","sha256":"678c179f05c2c8a0ef05f574d67a32a0c1bcfb5122fa19ef173da2454b0bb3aa","exists":true,"visual_status":"NOT VERIFIED"}
+  ],
+  "required_viewports_px": [320,375,390,430,768,1024,1280,1440,1920],
+  "score_policy": "No reference receives a numeric fidelity score without current rendered evidence at required sizes and states. Prior scores apply only to their documented reference/scope."
+}

@@ -2,6 +2,7 @@
 
 ## Current State
 - 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
+- 2026-12-10 R8.10 على `5edb26589839672aca621ccafa99f818aa8dc838`: `BLOCKED — OWNER ACTION REQUIRED`, score 29/100؛ لا `LOCAL ACCEPTED` ولا `PRODUCTION READY`. كان `0065` مفقودًا من `DELTA_ORDER` وأُضيف محليًا؛ focused 61/61، وtrial unit/build PASS. Typecheck عالمي: 243 خطأ في 36 ملفًا، دون تصنيفها مقابل baseline. مزوّد الذكاء الاصطناعي ما زال مغلقًا (`NOT_APPROVED`)؛ النتائج والإجراءات في `Audit/R8.10/`.
 - 2026-12-03 MCP عالميًا في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` تحقّق في Phase 02 (MCP health/create/export PASS، Aseprite `1.3.18.6-dev`).
 - 2026-12-02 SOURCE روابط داخلية: 0 هدف مكسور من 269 هدفًا على 84 صفحة، و0 `#fragment` مكسور؛ المسارات الخادمية (`/status/`، `/app/*`، `/auth/sign-up/`) تُحل من `dist/server/entry.mjs` لا كملفات HTML، والضمان `npm run test:links` المطلوب في CI؛ الحي 200 ينتظر T-01. `Audit/a3-internal-links-2026-12-02/REPORT.md`.
 - 2026-12-02 سعر بداية AIGAS المتكاملة ٥٠٠ ريال سعودي شهريًا معتمد للعرض في المصدر؛ السعر النهائي بعرض مكتوب، وأسعار المنتجات الفردية وشروطها مستقلة. `SEO/outputs/sa-content-2026-12-02/`.
@@ -38,6 +39,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-10] — R8.10 إغلاق تدقيق مستقل جزئي
+- **تم:** إضافة `0065` إلى `DELTA_ORDER` بعد اكتشاف فجوة بين fresh وdelta؛ تحديث اختبارات stale وتأكيد استثناء demo التحليلي دون تخفيف CSP.
+- **التحقق:** PASS — focused 61/61، trial unit وbuild؛ BLOCKED — sweep كامل بسبب localhost EPERM؛ typecheck 243 خطأ بأداة غير مثبتة؛ sign-off file تغيّر أثناء المهمة وغير معتمد.
+- **الحالة:** BLOCKED — OWNER ACTION REQUIRED؛ 29/100، لا قبول محلي ولا جاهزية إنتاج.
+- **ملفات:** `Audit/R8.10/FINAL-CLOSURE-REPORT.md`, `Audit/R8.10/OWNER-ACTION-REGISTER.md`.
 
 ## [2026-12-09] — R8.3 Human Gate داخل مختبر الحوكمة
 - **تم:** وحدة مستقلة بأربعة ملفات تحل محل منطق Human Gate المشترك في `trial-workspace.ts`؛ قرار خادمي ذري (`FOR UPDATE` ثم `UPDATE … WHERE status='PENDING'` مع فحص المهلة والربط وفصل المهام) وقواعد نقية في `approval-authority.mjs`.

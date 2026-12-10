@@ -1,0 +1,12 @@
+{
+  "baseline_sha": "5edb26589839672aca621ccafa99f818aa8dc838",
+  "branch": "main",
+  "requested_base": "00d7ce8a2dc11455fd0f6de0172cd4315856d7b5",
+  "commits_since_requested_base": 10,
+  "changed_files_since_requested_base": 496,
+  "working_tree_at_initial_check": "clean",
+  "audit_local_changes": ["scripts/migration-order.mjs","tests/migration-order.test.mjs","tests/node-readiness.test.mjs","tests/observability.test.mjs","tests/seo-redirects.test.mjs","tests/ga4-attribution.test.mjs"],
+  "concurrent_unverified_user_change": "docs/DATA-ENVELOPE-SIGNOFF.md — appeared during audit; preserved unchanged; not accepted as authorization or proof",
+  "remote_operations": false,
+  "notes": "All findings refer to local HEAD plus the listed audit corrections; no commit, push, deploy, remote write, or production migration occurred."
+}
