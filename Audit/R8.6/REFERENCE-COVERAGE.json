@@ -1,0 +1,57 @@
+{
+  "reference": "Profile.html",
+  "sha256": "049268d18a78603afcf7035f1e57dd4cbe2783078663b5ad7bb25d326a5130bb",
+  "baseline": "24087940e96cc0f71c9e418f0e39fb0d87caa234",
+  "components": [
+    {
+      "component": "Topbar",
+      "implementation": "AppLayout profile variant + WorkspaceAccount",
+      "status": "adapted"
+    },
+    {
+      "component": "Responsive columns, surfaces, strips and radii",
+      "implementation": "ProfileView.astro + styles.css",
+      "status": "implemented"
+    },
+    {
+      "component": "Identity, avatar, verification, dates, ID copy and account edit",
+      "implementation": "ProfileView.astro + controller.ts",
+      "status": "implemented"
+    },
+    {
+      "component": "Trial state, progress, time, dates, five products and actions",
+      "implementation": "TrialLifecycle.astro + presentation.ts + controller.ts",
+      "status": "implemented"
+    },
+    {
+      "component": "Memberships, current workspace, roles, capabilities, disclosure and empty state",
+      "implementation": "ProfileView.astro + controller.ts",
+      "status": "implemented"
+    },
+    {
+      "component": "Management cards, sign-out confirmation, waiting and failure",
+      "implementation": "ProfileView.astro + WorkspaceAccount",
+      "status": "implemented"
+    },
+    {
+      "component": "Loading, signed-out, failure and retry",
+      "implementation": "ProfileView.astro + controller.ts",
+      "status": "implemented"
+    },
+    {
+      "component": "Strip animation, progress, disclosure and reduced motion",
+      "implementation": "styles.css",
+      "status": "implemented"
+    },
+    {
+      "component": "State selectors and simulated navigation messages",
+      "implementation": "Server-driven states and real navigation actions",
+      "status": "prototype-only"
+    },
+    {
+      "component": "Notification bell",
+      "implementation": "Functional WorkspaceAccount menu occupies the header control area. The reference bell has no notification feed.",
+      "status": "adapted"
+    }
+  ]
+}

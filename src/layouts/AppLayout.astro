@@ -17,7 +17,7 @@ import { productSlug, sectionFor } from '../server/observability/redact.mjs';
 import '../styles/variables.css';
 import '../styles/kernel.css';
 import '../styles/design-system.css';
-const { title = 'مساحة العمل', confidential = false, accountPage = false } = Astro.props;
+const { title = 'مساحة العمل', confidential = false, accountPage = false, profilePage = false } = Astro.props;
 const accountCurrent = Astro.url.pathname;
 const currentProduct = productNavigation.find(product => Astro.url.pathname.startsWith(product.workspacePath));
 const intendedProduct = productNavigation.find(product => Astro.url.searchParams.get('returnTo') === product.workspacePath);
@@ -53,14 +53,15 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
   <body class:list={['ds-theme', { 'trial-lab-theme': trialWorkspacePage, 'account-page': accountPage }]}>{!confidential && <MonitoringGate />}<a class="skip ds-skip" href="#main">انتقل للمحتوى</a>
     {accountPage ? (
       <div class="account-shell">
-        <header class="account-top">
+        <header class:list={['account-top', { 'profile-top': profilePage }]}>
           <div class="account-top-inner">
             <BrandLogo />
             <nav aria-label="تنقل الحساب">
               <a href="/app/profile/" aria-current={accountCurrent.startsWith('/app/profile') ? 'page' : undefined}>الملف الشخصي</a>
               <a href="/app/trial/workspace/">المختبر</a>
-              <a href="/app/settings/" aria-current={accountCurrent.startsWith('/app/settings') ? 'page' : undefined}>الإعدادات</a>
+              {!profilePage && <a href="/app/settings/" aria-current={accountCurrent.startsWith('/app/settings') ? 'page' : undefined}>الإعدادات</a>}
               <a href="/app/kernel/" aria-current={accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
+              {profilePage && <a href="/contact/">الدعم</a>}
             </nav>
             {accountsConfigured && <WorkspaceAccount />}
           </div>

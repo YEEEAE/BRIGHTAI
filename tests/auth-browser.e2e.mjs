@@ -185,6 +185,13 @@ async function provider(req, res) {
         return res.end('<html>fixture outage</html>');
       }
       return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, createdAt: sessionCreated.get(sessionToken), expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
+    case '/branch/auth/list-sessions':
+      if (!signedIn) return respond(res, { code: 'NO_SESSION' }, 401);
+      assert.equal(url.searchParams.has('view'), false);
+      return respond(res, [{
+        id: sessionUserId, userId: sessionUserId, createdAt: sessionCreated.get(sessionToken),
+        expiresAt: new Date(Date.now() + 600000), token: 'raw-fixture-list-token',
+      }]);
     case '/branch/auth/sign-out':
       if (sessionUserId === googleId) await delay(400);
       if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
@@ -527,9 +534,28 @@ try {
   assert.equal(await page.locator('[data-continue]').isVisible(), false);
   assert.equal(await page.locator('[data-verify-form]').isVisible(), true);
   assert.match(page.url(), /\/auth\/sign-up/);
+  const emailProfile = await page.context().newPage();
+  await emailProfile.setViewportSize({ width: 390, height: 850 });
+  const emailProfilePath = base + '/app/profile/';
+  const accountEvidence = process.env.AUTH_EVIDENCE_DIR;
+  if (accountEvidence) await mkdir(accountEvidence, { recursive: true });
+  const checkEmailProfile = async (selector, label, image) => {
+    await emailProfile.goto(emailProfilePath);
+    await emailProfile.locator(selector).filter({ hasText: label }).waitFor();
+    if (image && accountEvidence) await emailProfile.screenshot({ path: join(accountEvidence, image + '.png'), fullPage: true });
+  };
+  await checkEmailProfile('[data-profile-email-status]', 'بانتظار التوثيق', 'email-unverified');
   await page.locator('#verify-otp').fill('123456');
   await page.locator('[data-verify-form] [type=submit]').click();
   await page.waitForURL(`${base}/app/trial/workspace/`);
+  await checkEmailProfile('[data-profile-trial]', 'بانتظار الموافقة', 'email-pre-activation');
+  const count = await emailProfile.request.get(base + '/auth/api/list-sessions/?view=count');
+  assert.ok(count.ok(), `Session count response: ${count.status()} ${(await count.json()).code ?? ''}`);
+  assert.deepEqual(await count.json(), { count: 1 });
+  assert.doesNotMatch(await count.text(), /raw-fixture-list-token/);
+  await emailProfile.locator('[data-profile-sessions]').filter({ hasText: '1' }).waitFor();
+  const fullList = await emailProfile.request.get(base + '/auth/api/list-sessions/');
+  assert.equal((await fullList.json())[0].token, 'raw-fixture-list-token');
   jwt = jwts.get(id);
   const trialStatus = page.locator('[data-trial-status]');
   const consentCard = page.locator('[data-consent-card]');
@@ -561,6 +587,9 @@ try {
   }
   const active = await readTrial();
   assert.equal(new Date(active.lifecycle.expires_at) - new Date(active.lifecycle.started_at), 172800000);
+  await checkEmailProfile('[data-profile-trial]', /نشطة|تنتهي قريبًا/, 'email-active');
+  assert.equal(await emailProfile.locator('[data-profile-products] a').count(), 5);
+  assert.equal(await emailProfile.locator('[data-profile-clock]').isVisible(), true);
   await page.locator('[data-lab-product="firewall"]').click();
   await page.locator('#firewall').waitFor();
   await page.goto(`${base}/app/trial/`);
@@ -572,6 +601,51 @@ try {
   await page.reload();
   await trialStatus.filter({ hasText: /نافذة الكتابة انتهت/ }).waitFor();
   assert.equal((await readTrial()).state, 'read_only_export');
+  await checkEmailProfile('[data-profile-trial]', 'للقراءة والتصدير فقط', 'email-read-only');
+  assert.equal(await emailProfile.locator('[data-profile-products]').isVisible(), true);
+  const secondWorkspace = randomUUID();
+  await db.query('INSERT INTO aigas_tenants(id,name) VALUES($1,$2)', [secondWorkspace, 'Second Profile Workspace']);
+  await db.query("INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES($1,$2,'OWNER')", [secondWorkspace, id]);
+  await checkEmailProfile('[data-member-name]', 'Second Profile Workspace', 'email-multiple-memberships');
+  assert.equal(await emailProfile.locator('[data-member-name]').count(), 2);
+  const otherMembership = emailProfile.locator('[data-member-extra]').last();
+  await emailProfile.getByRole('button', { name: 'تفاصيل العضوية' }).last().press('Enter');
+  await otherMembership.locator('[data-member-member-admin]').filter({ hasText: 'متاحة وفق ضوابط المساحة' }).waitFor();
+  if (accountEvidence) await emailProfile.screenshot({ path: join(accountEvidence, 'email-membership-capabilities.png'), fullPage: true });
+  await db.query("UPDATE public.aigas_trial_workspaces SET read_only_until=clock_timestamp()-interval '1 second' WHERE tenant_id=$1", [active.tenant_id]);
+  await checkEmailProfile('[data-profile-trial]', 'انتهت فترة الإتاحة', 'email-expired-unconfirmed');
+  assert.equal((await readTrial()).purge_confirmed, false);
+  const scheduler = await db.connect();
+  try {
+    await scheduler.query('BEGIN');
+    await scheduler.query('SET LOCAL ROLE aigas_trial_lifecycle');
+    const result = await scheduler.query('SELECT public.aigas_run_trial_retention(true) AS processed');
+    assert.ok(result.rows[0].processed > 0);
+    await scheduler.query('COMMIT');
+  } finally {
+    await scheduler.query('ROLLBACK');
+    scheduler.release();
+  }
+  await checkEmailProfile('[data-profile-trial]', 'حُذفت محتويات المساحة', 'email-purge-confirmed');
+  const purged = await readTrial();
+  assert.equal(purged.purge_confirmed, true);
+  assert.ok(Object.values(purged.counts).every(value => value === 0));
+  assert.equal(await emailProfile.locator('[data-profile-email]').textContent(), email);
+  assert.equal(await emailProfile.locator('[data-profile-products]').isVisible(), false);
+  const priorExpiry = expiresAt;
+  expiresAt = Date.now() - 1000;
+  await checkEmailProfile('[data-profile-state-message]', 'سجّل الدخول', 'email-session-expired');
+  assert.equal(await emailProfile.locator('[data-profile-email]').textContent(), '');
+  expiresAt = priorExpiry;
+  malformedSession = true;
+  try {
+    await checkEmailProfile('[data-profile-state-message]', 'تعذر التحقق من الحساب', 'email-account-error');
+  } finally {
+    malformedSession = false;
+  }
+  await emailProfile.close();
+  console.log('PASS profile through email auth, safe session count, memberships, read-only, real retention purge and expired session');
+
 
   const closed = await startApp({ enabled: false, configured: true, cert });
   await page.goto(`${base}/request-access/?product=firewall`);

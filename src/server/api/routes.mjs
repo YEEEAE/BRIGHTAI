@@ -109,6 +109,7 @@ export function queryShape(path, method, params) {
   if (method === 'HEAD') method = 'GET';
   if (path.startsWith('/app/api/account/')) return {};
   if (path === '/auth/api/organization/list-invitations') return { organizationId: z.string().min(1).max(128) };
+  if (path === '/auth/api/list-sessions') return { view: z.literal('count') };
   if (path === '/auth/api/get-session') return { disableCookieCache: z.enum(['true', 'false']), disableRefresh: z.enum(['true', 'false']) };
   if (path === '/app/api/kernel/policies' && method === 'GET') {
     const page = z.string().regex(/^[1-9]\d{0,2}$/);

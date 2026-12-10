@@ -1,0 +1,36 @@
+{
+  "status": "LOCAL_ACCEPTED",
+  "baseline": "24087940e96cc0f71c9e418f0e39fb0d87caa234",
+  "visual": {
+    "score": 95,
+    "maximum": 100,
+    "method": "Engineering review of paired Chrome screenshots and computed layout and style assertions",
+    "widths": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "evidence": "evidence/browser-results.json"
+  },
+  "verification": {
+    "build": "PASS (68 public pages)",
+    "focused_tests": "309 PASS",
+    "auth_chrome_local_postgresql": "PASS",
+    "profile_reference_chrome": "PASS",
+    "profile_settings_regression": "PASS",
+    "axe_profile": "0 violations at 320 / 390 / 768 / 1440"
+  },
+  "open_p0_p1_in_tested_scope": [],
+  "limits": [
+    "External identity providers were represented by a local upstream test service.",
+    "Reference preview controls and the prototype notification bell are replaced by actual account controls and server state.",
+    "The measured frame intervals apply to local desktop Chrome only."
+  ],
+  "publication": "none"
+}

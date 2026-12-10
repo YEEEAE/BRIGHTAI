@@ -1,3 +1,9 @@
+---
+const { variant = 'lab' } = Astro.props;
+---
+{variant === 'profile' ? (
+  <progress class="profile-progress" max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-trial-progress></progress>
+) : (
 <div class="lab-controls" data-trial-lifecycle>
   <div>
     <strong data-trial-state></strong>
@@ -9,7 +15,8 @@
     <progress max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-trial-progress></progress>
   </div>
 </div>
+)}
 <style>
-  progress { inline-size: min(100%, 24rem); block-size: .65rem; accent-color: #111; }
+  .lab-controls progress { inline-size: min(100%, 24rem); block-size: .65rem; accent-color: #111; }
   [data-trial-clock] { font-variant-numeric: tabular-nums; }
 </style>

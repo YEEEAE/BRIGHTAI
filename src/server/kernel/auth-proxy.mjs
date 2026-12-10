@@ -1,5 +1,5 @@
 import { authOperations } from '../api/routes.mjs';
-import { responseSchemas } from '../api/response-schemas.mjs';
+import { authSessionListSchema, responseSchemas } from '../api/response-schemas.mjs';
 import { errorBody } from './contracts.mjs';
 import { readJsonObject, validateBody } from '../api/json.mjs';
 import { authBodySchemas } from '../api/request-schemas.mjs';
@@ -246,7 +246,8 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
       return failure('AUTH_UNAVAILABLE', 503);
     }
     if (['update-user', 'change-password', 'list-sessions', 'list-accounts', 'revoke-session', 'revoke-other-sessions'].includes(path)) {
-      const parsed = responseSchemas[`${method} /auth/api/${path}`].safeParse(data);
+      const schema = path === 'list-sessions' ? authSessionListSchema : responseSchemas[`${method} /auth/api/${path}`];
+      const parsed = schema.safeParse(data);
       if (!parsed.success) {
         if (needsCutoff) await settle(true);
         return failure('AUTH_UNAVAILABLE', 503);
@@ -270,6 +271,9 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
     if (data && !Array.isArray(data) && path !== 'token') {
       delete data.token;
       if (data.session) delete data.session.token;
+    }
+    if (path === 'list-sessions' && url.searchParams.get('view') === 'count') {
+      data = { count: data.length };
     }
     const response = json(data);
     // An SSO proof belongs to the previous sign-in. It must never follow a new

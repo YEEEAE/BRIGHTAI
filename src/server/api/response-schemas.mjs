@@ -31,6 +31,8 @@ const ack = z.union([z.strictObject({ status: z.literal(true) }), success]);
 const deletionRequest = z.strictObject({ id, status: z.enum(['PENDING','CANCELLED','PROCESSING','COMPLETED','REJECTED']), requestedAt: instant, cancelledAt: instant.nullable() });
 const authInvitation = z.object({ invitation: record });
 
+export const authSessionListSchema = z.array(z.object({ id: z.string().min(1), token: z.string().min(1), userId: id, expiresAt: instant, createdAt: instant, ipAddress: z.string().max(64).nullish(), userAgent: z.string().max(1024).nullish() })).max(50);
+
 export const responseSchemas = {
   'POST /auth/api/update-user': z.union([z.object({ user: record }), ack]),
   'POST /auth/api/change-password': ack,
@@ -40,7 +42,7 @@ export const responseSchemas = {
     providerId: z.string().regex(/^[a-z0-9_-]{1,32}$/i),
     createdAt: z.string().refine(value => !Number.isNaN(Date.parse(value))),
   })).min(1).max(20),
-  'GET /auth/api/list-sessions': z.array(z.object({ id: z.string().min(1), token: z.string().min(1), userId: id, expiresAt: instant, createdAt: instant, ipAddress: z.string().max(64).nullish(), userAgent: z.string().max(1024).nullish() })).max(50),
+  'GET /auth/api/list-sessions': z.union([authSessionListSchema, z.strictObject({ count: z.number().int().min(0).max(50) })]),
   'GET /app/api/account/export': z.strictObject({ contract: z.literal('aigas-account-export-v1'), exportedAt: instant, identity: z.strictObject({ userId: id }), memberships: z.array(z.strictObject({tenantId: id, name: z.string(), role: z.string(), joinedAt: instant})), trial: record.nullable(),
     trialWorkspace: z.strictObject({
       tenantId: id, status: z.string(), startedAt: instant, expiresAt: instant, readOnlyUntil: instant,
