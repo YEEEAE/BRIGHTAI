@@ -1,6 +1,6 @@
 ---
-// Compatibility route. The official unified lab path is /app/lab/firewall/.
-import FirewallWorkspace from '../../../features/governance-lab/workspace/FirewallWorkspace.astro';
+// Legacy equivalent of the one official lab route. Permanent redirect only; the
+// product runtime lives at /app/lab/firewall/ and nowhere else.
 export const prerender = false;
+return Astro.redirect('/app/lab/firewall/', 301);
 ---
-<FirewallWorkspace />

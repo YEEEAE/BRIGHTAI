@@ -1,7 +1,8 @@
 ---
 import BrandIcons from '../../components/BrandIcons.astro';
 import { accessPath } from '../../shared/access-journey.mjs';
-import { authDestination, authPageQuery, labReturnPath } from '../../shared/auth-navigation.mjs';
+import { authDestination, authPageQuery } from '../../shared/auth-navigation.mjs';
+import { isLabPublicPath } from '../../shared/lab-routes.mjs';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { isPortalEnabled } from '../../server/kernel/env.mjs';
 import { authConfig } from '../../server/kernel/auth.mjs';
@@ -89,7 +90,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
       <div data-auth-session hidden>
         <h2>أنت مسجل دخول</h2>
         <p>الحساب الحالي: <bdi data-current-user></bdi></p>
-        <a class="button" href={destination.path} data-continue hidden>{destination.path.startsWith("/auth/") ? "العودة إلى الدعوات" : labReturnPath(destination.path) ? "فتح المختبر" : "فتح مساحة العمل"}</a>
+        <a class="button" href={destination.path} data-continue hidden>{destination.path.startsWith("/auth/") ? "العودة إلى الدعوات" : isLabPublicPath(destination.path) ? "فتح المختبر" : "فتح مساحة العمل"}</a>
         <button class="button" type="button" data-refresh>تحديث الجلسة</button>
         <button class="button" type="button" data-sign-out>تسجيل الخروج</button>
       </div>

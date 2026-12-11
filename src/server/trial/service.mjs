@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { localIntelligenceOperations, resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
 import { buildSyntheticRequest } from '../governance/synthetic-scenarios.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
-import { simulateChat } from '../../shared/secure-chat-demo.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
 import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
 import { env } from '../kernel/env.mjs';
@@ -785,10 +784,10 @@ export async function decideApproval(identity, requestedTenant, approvalId, body
         ...context, eventType: 'scenario.reviewed', payload: { ...correlation, decision: decision.decision },
       });
       if (decision.status === 'APPROVED') {
-        scenario = secureChatResult(REVIEW_SCENARIO_TEXT);
+        scenario = scenarioPolicyPreflight(REVIEW_SCENARIO_TEXT);
         await ledgerAppend(db, {
-          ...context, eventType: 'scenario.chat_simulated',
-          payload: { ...correlation, decision: scenario.decision, mode: scenario.mode },
+          ...context, eventType: 'scenario.policy_preflight',
+          payload: { ...correlation, decision: scenario.decision, mode: scenario.mode, rule: scenario.rule },
         });
       }
     }
@@ -1038,17 +1037,13 @@ export async function report(identity, requestedTenant) {
   });
 }
 
-function secureChatResult(text) {
+// The approved scenario never fabricates a model reply. Only the real firewall
+// policy engine decides the preflight outcome; the conversation itself runs in
+// Secure Chat against the configured provider, where every turn is audited.
+function scenarioPolicyPreflight(text) {
   const firewall = evaluateFirewall({ text });
-  const blocked = ['BLOCK', 'WARN', 'ESCALATE'].includes(firewall.action);
-  const redacted = firewall.action === 'REDACT';
-  const demo = blocked || redacted ? null : simulateChat(text);
-  const output = demo?.reply ? evaluateFirewall({ text: demo.reply }) : null;
-  const decision = blocked || demo?.decision === 'BLOCK' || (output && !['ALLOW', 'REDACT'].includes(output.action))
-    ? 'BLOCK' : redacted || output?.action === 'REDACT' ? 'REDACT' : demo.decision;
-  const reply = decision === 'BLOCK' ? 'حُجبت المحاكاة وفق سياسة التجربة.'
-    : decision === 'REDACT' ? 'نُقح المحتوى وفق سياسة التجربة.' : demo.reply;
-  return { decision, mode: 'SYNTHETIC_LOCAL', reply };
+  const decision = ['ALLOW', 'REDACT'].includes(firewall.action) ? firewall.action : 'BLOCK';
+  return { decision, mode: 'POLICY_PREFLIGHT', rule: firewall.rule_id ?? null };
 }
 
 const chatPolicyVersion = localIntelligenceOperations['secure-chat/trial-completion'].promptVersion;

@@ -1,6 +1,5 @@
 ---
 // Workspace/inspector reference: UI by Made Good Designs — https://madegooddesigns.com/inspiration/ui/ai-workspace-web-minimal-2660226124ab
-import ScenarioContext from './ScenarioContext.astro';
 import WorkspaceNavigation from './WorkspaceNavigation.astro';
 import ProductIcon from './ProductIcon.astro';
 import ReleaseStage from './ReleaseStage.astro';
@@ -10,24 +9,21 @@ import { accessPath, trialWorkspaceEntryPath } from '../shared/access-journey.mj
 import { productForSlug } from '../shared/product-navigation.mjs';
 import { labBriefs } from '../shared/lab-briefs';
 import '../styles/experience-hub.css';
-import { complaintPath } from '../shared/complaint-journey';
-const { kind, complaintStep, heading } = Astro.props;
+const { kind, heading } = Astro.props;
 const product = productForSlug(kind)!;
 ---
-<section class="lab-shell" id="lab" tabindex="-1" aria-label={`مختبر ${product.name}`} data-lab-shell data-complaint-step={complaintStep} data-product={kind}>
-  <div class="lab-sidebar"><p class="hub-kicker"><bdi dir="ltr">AIGAS / LABS</bdi></p><WorkspaceNavigation current={kind} complaint={Boolean(complaintStep)}/>
-<a href={scopeInquiry(kind).href}>{scopeInquiry(kind).label}</a>{!complaintStep && <p class="lab-sidebar-note">اختر المنتج ثم سجّل الدخول لفتح مختبره.</p>}</div>
-  <div class="lab-body"><header class="lab-header"><div><ProductIcon kind={kind} size={24}/><div><h1>{heading ? `${heading} ` : ''}<bdi dir="ltr">{product.name}</bdi></h1><p>{complaintStep ? "محاكاة محلية ببيانات افتراضية" : labBriefs[kind].task}</p></div></div><ReleaseStage stage="demo" /></header>
+<section class="lab-shell" id="lab" tabindex="-1" aria-label={`مختبر ${product.name}`} data-lab-shell data-product={kind}>
+  <div class="lab-sidebar"><p class="hub-kicker"><bdi dir="ltr">AIGAS / LABS</bdi></p><WorkspaceNavigation current={kind}/>
+<a href={scopeInquiry(kind).href}>{scopeInquiry(kind).label}</a><p class="lab-sidebar-note">اختر المنتج ثم سجّل الدخول لفتح مختبره.</p></div>
+  <div class="lab-body"><header class="lab-header"><div><ProductIcon kind={kind} size={24}/><div><h1>{heading ? `${heading} ` : ''}<bdi dir="ltr">{product.name}</bdi></h1><p>{labBriefs[kind].task}</p></div></div><ReleaseStage stage="demo" /></header>
   <div class="lab-access"><AccessSteps current="demo" slug={kind} /></div>
-  {!complaintStep && <div class="actions lab-actions">
+  <div class="actions lab-actions">
     <a class="button" href={trialWorkspaceEntryPath(kind)}>ابدأ تجربة المنتج في حسابك</a>
     <a class="ghost" href={`/app/lab/${kind}/`}>استكشف سيناريو التجربة</a>
     <a class="ghost" href={accessPath(kind)}>اطلب الوصول لهذا المنتج</a>
-  </div>}
-  {complaintStep && <ScenarioContext complaintStep={complaintStep} />}
+  </div>
   <div id="lab-controls" tabindex="-1"><slot /></div>
-  {complaintStep ? <footer class="lab-footer"><a href="/products/">العودة للمنتجات</a><a href={complaintPath()} data-complaint-restart>ابدأ الشكوى من جديد</a><a href={`${product.publicPath}#lab`}>جرّب المختبر المستقل</a></footer> : <>
-  <footer class="lab-footer"><a href="/products/">← كل التجارب</a><a href="#product-details">عن المنتج وحدود الاستخدام ↓</a></footer></>}</div>
+  <footer class="lab-footer"><a href="/products/">← كل التجارب</a><a href="#product-details">عن المنتج وحدود الاستخدام ↓</a></footer></div>
 </section>
 
 

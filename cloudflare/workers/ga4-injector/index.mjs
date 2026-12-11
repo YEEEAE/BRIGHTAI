@@ -1,5 +1,3 @@
-import { labReturnPath } from '../../../src/shared/auth-navigation.mjs';
-
 export const GA4_ID = 'G-9LMB4PGTWJ';
 export const GA4_TAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
 
@@ -140,7 +138,7 @@ function isConfidentialPath(pathname) {
 
 function isLabPath(pathname) {
   const path = decodeURI(pathname).replace(/\/{2,}/g, '/').replace(/\/index\.html$/, '/');
-  return /^\/demo(?:\/|$)/.test(path) || Boolean(labReturnPath(path.endsWith('/') ? path : path + '/'));
+  return /^(?:\/demo|\/app\/lab)(?:\/|$)/.test(path);
 }
 
 function isPrivatePath(pathname) {

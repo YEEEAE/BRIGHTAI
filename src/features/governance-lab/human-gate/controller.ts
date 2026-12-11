@@ -421,13 +421,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     syncControls();
     try {
       const result = await services.post<{
-        approval: { status: ReviewStatus; decision: Decision; reason: string; decided_at: string; scenario?: { decision: string; reply: string } };
+        approval: { status: ReviewStatus; decision: Decision; reason: string; decided_at: string; scenario?: { decision: string; mode: string; rule?: string | null } };
       }>(`approvals/${approval.id}/decision`, { decision, reason });
       const scenario = result.approval.scenario;
       stateTag.textContent = `تم التسجيل: ${decisionLabels[decision] ?? decision}`;
       showError('');
       if (scenario) {
-        outcome.prepend(reasonItem('✓', undefined, 'محاكاة Secure Chat بعد الاعتماد', `${scenario.decision} · ${scenario.reply}`));
+        outcome.prepend(reasonItem('✓', undefined, 'فحص Secure Chat بعد الاعتماد', `${decisionLabels[scenario.decision] ?? scenario.decision} · مراجعة أولية بالسياسة؛ إكمال المحادثة من Secure Chat`));
       }
       await services.refresh();
     } catch (cause) {

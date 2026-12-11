@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { evaluateDemo } from '../src/shared/firewall-demo.mjs';
 import { evaluate } from '../src/server/firewall/core.mjs';
 import { policyVersion } from '../src/shared/firewall-policy.mjs';
 import { evaluateToolCall, registry, toolCallFields } from '../src/server/firewall/agent-registry.mjs';
@@ -11,17 +10,10 @@ import { corpus } from './fixtures/firewall-governance-corpus.mjs';
 
 const rules = [{ id:randomUUID(), name:'Allow fixture', match_type:'CONTAINS', pattern:'trusted marker', action:'ALLOW', priority:1, version:1, enabled:true }];
 for (const row of corpus) test('synthetic matcher: ' + row.id, () => {
-  const publicResult = evaluateDemo(row.text);
-  assert.equal(publicResult.code, row.expected);
-  assert.equal(publicResult.ruleId, row.matcher);
-  assert.equal(publicResult.ruleVersion, 1);
-  assert.equal(publicResult.policyVersion, policyVersion);
-  assert.equal(publicResult.output, row.output ?? (row.expected === 'ALLOW' ? row.text : null));
-  if (row.held) assert.equal(publicResult.held, true);
   const stored = evaluate(row.text, rules);
-  assert.equal(stored.action, publicResult.code);
-  assert.equal(stored.output, publicResult.output);
-  assert.equal(stored.matcher_id ?? 'public-no-match', publicResult.ruleId);
+  assert.equal(stored.action, row.expected);
+  assert.equal(stored.output, row.output ?? (row.expected === 'ALLOW' ? row.text : null));
+  assert.equal(stored.matcher_id ?? 'public-no-match', row.matcher);
 });
 
 const kernelPolicy = { decision:'ALLOW' };

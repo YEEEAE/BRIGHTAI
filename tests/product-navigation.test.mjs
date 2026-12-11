@@ -9,7 +9,7 @@ test('all five product entry paths preserve only canonical allowlisted destinati
   for (const product of productNavigation) {
     assert.equal(productForSlug(product.slug), product);
     const entry = new URL(productEntryPath(product.slug), 'https://brightai.live');
-    assert.equal(entry.pathname, '/app/kernel/');
+    assert.equal(entry.pathname, '/app/lab/kernel/');
     assert.equal(productForReturnTo(entry.searchParams.get('returnTo')), product);
     assert.equal(new URL(productContactPath(product.slug, true), entry).pathname, '/contact/');
   }

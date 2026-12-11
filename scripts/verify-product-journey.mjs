@@ -62,7 +62,7 @@ try {
     results.push({ name: `RTL click/reload/back/return five products ${width}px`, status: 'PASS' });
   }
   // Scan rendered anchors from every public product and every workspace shell.
-  for (const path of ['/products/', ...productNavigation.flatMap(p => [p.publicPath, p.workspacePath]), '/app/kernel/']) {
+  for (const path of ['/products/', ...productNavigation.flatMap(p => [p.publicPath, p.workspacePath]), '/app/lab/kernel/']) {
     await page.goto(base + path);
     const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
     for (const link of links) {
@@ -86,12 +86,12 @@ try {
     }
   }
   results.push({ name: 'Five API guards: missing credentials 401; token without Auth configuration 503 (not a signed expiry test)', status: 'PASS' });
-  for (const path of ['/auth/sign-up/', '/app/kernel/']) {
+  for (const path of ['/auth/sign-up/', '/app/trial/']) {
     const response = await fetch(base + path);
     assert.match(response.headers.get('cache-control'), /private.*no-store/);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
   }
-  await page.goto(`${base}/app/kernel/?returnTo=${encodeURIComponent('https://example.com/')}`);
+  await page.goto(`${base}/app/lab/kernel/?returnTo=${encodeURIComponent('https://example.com/')}`);
   assert.equal(await page.locator('[data-kernel]').getAttribute('data-return-to'), null);
   assert.equal(new URL(page.url()).origin, base);
   await page.goto(`${base}/products/`);

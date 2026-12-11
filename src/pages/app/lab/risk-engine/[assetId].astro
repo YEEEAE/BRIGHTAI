@@ -1,7 +1,7 @@
 ---
 // Deep-linked asset detail inside the unified lab. The legacy path
 // /app/risk-engine/{id}/ keeps working and renders this same component.
-import RiskWorkspace from '../../../../components/RiskWorkspace.astro';
+import RiskWorkspace from '../../../../features/governance-lab/workspace/RiskWorkspace.astro';
 import { uuid } from '../../../../server/risk-engine/core.mjs';
 export const prerender = false;
 const assetId = Astro.params.assetId || '';

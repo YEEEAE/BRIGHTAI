@@ -1,30 +1,24 @@
 ---
+// Authenticated overview of the one official lab. It reads workspace state from
+// the server (`/app/api/kernel/`) and links each product to its authoritative
+// workspace. It never runs a local simulation, never imports the retired demo
+// runtime and never fabricates a value: anything the server does not return is
+// rendered as an em dash or "غير متاح".
 import BrandIcons from '../../../components/BrandIcons.astro';
 import { brand } from '../../../data/brand';
 import LabSessionRefresh from '../../../components/LabSessionRefresh.astro';
 import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
 import '../../../styles/trial-lab.css';
-import Button from '../../../components/design-system/Button.astro';
-import RiskEvaluation from '../../../components/RiskEvaluation.astro';
 import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
-import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../../demo/governance.mjs';
-// The public lab runs in the browser and must also ship with the static site.
+import { labProducts, labRouteForSlug } from '../../../shared/lab-routes.mjs';
 
-// Shell geometry and iconography are taken from the pinned reference revision
-// 476546341477171201. Labels stay ours; no reference content is copied.
-const views = [
-  { key: 'overview', label: 'نظرة عامة', sub: 'ملخص الجلسة', icon: 'grid' },
-  { key: 'kernel', label: 'Kernel', sub: 'مركز التحكم', icon: 'layers' },
-  { key: 'firewall', label: 'Firewall', sub: 'جدار الحماية', icon: 'shield' },
-  { key: 'risk-engine', label: 'Risk Engine', sub: 'إدارة المخاطر', icon: 'chart' },
-  { key: 'human-gate', label: 'Human Gate', sub: 'الموافقة البشرية', icon: 'user' },
-  { key: 'ledger', label: 'Ledger', sub: 'سجل الأدلة', icon: 'file' },
-  { key: 'inventory', label: 'سجل الأصول والوكلاء', sub: '', icon: 'grid' },
-  { key: 'policies', label: 'مكتبة السياسات', sub: '', icon: 'check' },
-];
-const workspace = views.slice(0, 6);
-const integration = views.slice(6);
+const products = labProducts.map(product => ({
+  slug: product.slug,
+  name: product.name,
+  heading: product.heading,
+  href: labRouteForSlug(product.slug),
+}));
 const icons = {
   grid: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>',
   layers: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 6-10 6L2 9zM2 13l10 6 10-6M2 17l10 6 10-6"/></svg>',
@@ -36,10 +30,8 @@ const icons = {
   code: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>',
   check: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-4"/></svg>',
   lock: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>',
-  reset: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M6 7a8 8 0 0 1 13 1M5 16a8 8 0 0 0 13 1"/></svg>',
-  download: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>',
-  play: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l12 7-12 7z"/></svg>',
   arrow: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>',
+  refresh: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M6 7a8 8 0 0 1 13 1M5 16a8 8 0 0 0 13 1"/></svg>',
 };
 ---
 
@@ -48,54 +40,51 @@ const icons = {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
-  <meta name="description" content="جرّب جرد الأصول والسياسات والفحص والتقييم والمراجعات والأدلة على بيانات اصطناعية دون حساب." />
-  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="مساحة العمل الموثّقة لمختبر الحوكمة: حالة المؤسسة والمنتجات الخمسة تُقرأ من الخادم داخل جلسة موثّقة." />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'" />
   <link rel="canonical" href={new URL('/app/lab/', Astro.site ?? Astro.url)} />
   <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <BrandIcons />
   <title>مختبر الحوكمة | BRIGHTAI</title>
 </head>
 <body class="ds-theme trial-lab-theme governance-page">
-<noscript><p class="ag-noscript">فعّل JavaScript لتشغيل المختبر.</p></noscript>
-<p id="governance-status" class="ag-status" role="status" aria-live="polite"></p>
-<button id="governance-start" class="ag-start" type="button" hidden>ابدأ جلسة جديدة</button>
-<main class="ag-app" aria-label="مختبر حوكمة BRIGHTAI">
-  <div id="governance-lab" hidden>
+<noscript><p class="ag-noscript">فعّل JavaScript لقراءة حالة مساحة العمل.</p></noscript>
+<main class="ag-app" aria-label="مختبر حوكمة BRIGHTAI" data-lab-overview>
+  <div id="governance-lab">
     <aside class="ag-sidebar" aria-label="التنقل في مساحة التجربة">
       <a class="ag-brand" href="/products/#lab">
         <img class="ag-logo" src={brand.displayLogo} width="42" height="42" alt="" />
         <span class="ag-brand-copy"><strong>BRIGHT<span> AI</span></strong><small>AIGAS / مُشرقة</small></span>
       </a>
-      <details class="governance-drawer" id="governance-drawer">
+      <details class="governance-drawer" id="governance-drawer" open>
         <summary>أقسام المختبر</summary>
         <nav aria-label="أقسام المختبر">
-          <p class="ag-navlabel">مساحة التجربة</p>
-          {workspace.map(view => (
-            <a href={`#${view.key}`}>
-              <span class="ag-nav-icon" aria-hidden="true" set:html={icons[view.icon as keyof typeof icons]}></span>
-              <span class="ag-nav-copy">{view.label}{view.sub && <small>{view.sub}</small>}</span>
+          <p class="ag-navlabel">المنتجات</p>
+          <a href="/app/lab/kernel/">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.layers}></span>
+            <span class="ag-nav-copy">Kernel<small>النواة المشتركة</small></span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
+          </a>
+          {products.filter(product => product.slug !== 'kernel').map(product => (
+            <a href={product.href}>
+              <span class="ag-nav-icon" aria-hidden="true" set:html={icons[product.slug === 'firewall' ? 'shield' : product.slug === 'risk-engine' ? 'chart' : product.slug === 'human-gate' ? 'user' : product.slug === 'ledger' ? 'file' : 'chat']}></span>
+              <span class="ag-nav-copy">{product.name}<small>{product.heading}</small></span>
               <span class="ag-nav-mark" aria-hidden="true"></span>
             </a>
           ))}
-          <a href="/app/lab/secure-chat/">
-            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.chat}></span>
-            <span class="ag-nav-copy">Secure Chat<small>المحادثة الآمنة</small></span>
-            <span class="ag-nav-mark" aria-hidden="true"></span>
-          </a>
+          <p class="ag-navlabel ag-navlabel-group">الحوكمة والتكامل</p>
           <a href="#live-governance">
             <span class="ag-nav-icon" aria-hidden="true" set:html={icons.layers}></span>
             <span class="ag-nav-copy">Live Governance<small>متابعة التشغيل المؤسسي</small></span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
           </a>
-          <p class="ag-navlabel ag-navlabel-group">الحوكمة والتكامل</p>
-          {integration.map(view => (
-            <a href={`#${view.key}`}>
-              <span class="ag-nav-icon" aria-hidden="true" set:html={icons[view.icon as keyof typeof icons]}></span>
-              <span class="ag-nav-copy">{view.label}{view.sub && <small>{view.sub}</small>}</span>
-              <span class="ag-nav-mark" aria-hidden="true"></span>
-            </a>
-          ))}
+          <a href="/app/lab/kernel/">
+            <span class="ag-nav-icon" aria-hidden="true" set:html={icons.grid}></span>
+            <span class="ag-nav-copy">نواة المنظومة<small>العضوية والسياسات</small></span>
+            <span class="ag-nav-mark" aria-hidden="true"></span>
+          </a>
           <a href="/docs/api-contract/">
             <span class="ag-nav-icon" aria-hidden="true" set:html={icons.code}></span>
             <span class="ag-nav-copy">واجهة المطورين</span>
@@ -113,8 +102,8 @@ const icons = {
         </nav>
       </details>
       <div class="ag-sidebottom">
-        <div class="ag-sandbox"><span class="ag-live" aria-hidden="true"></span><span>جلسة تجريبية معزولة</span><small>بيانات اصطناعية · بدون تسجيل</small></div>
-        <a class="ag-request" href="/request-access/">طلب تجربة مؤسسية <span aria-hidden="true">←</span></a>
+        <div class="ag-sandbox"><span class="ag-live" aria-hidden="true"></span><span>جلسة موثّقة</span><small>حالة مساحة العمل تُقرأ من الخادم</small></div>
+        <a class="ag-request" href="/app/trial/workspace/">مساحة التجربة 48 ساعة <span aria-hidden="true">←</span></a>
         <a class="ag-contact" href="/contact/">تواصل مع فريق BRIGHTAI</a>
       </div>
     </aside>
@@ -123,93 +112,100 @@ const icons = {
       <header class="ag-top">
         <p class="ag-breadcrumb"><a href="/products/#lab">المنتجات</a><span aria-hidden="true">/</span><b id="governance-breadcrumb">مختبر الحوكمة</b></p>
         <div class="ag-top-actions">
-          <span class="ag-sim"><span class="ag-live" aria-hidden="true"></span>نموذج تفاعلي · محاكاة محلية</span>
-          <button class="ag-icon" id="governance-top-reset" type="button" aria-label="إعادة ضبط الجلسة" title="إعادة ضبط الجلسة" set:html={icons.reset}></button>
-          <WorkspaceAccount publicLab />
+          <span class="ag-sim"><span class="ag-live" aria-hidden="true"></span>مساحة عمل موثّقة</span>
+          <button class="ag-icon" type="button" aria-label="تحديث الحالة من الخادم" title="تحديث الحالة من الخادم" data-overview-refresh set:html={icons.refresh}></button>
+          <WorkspaceAccount />
         </div>
       </header>
       <div class="ag-content">
         <header class="ag-hero">
           <div>
             <h1>مختبر الحوكمة</h1>
-            <p>راقب رحلة الطلب من تقييم المخاطر إلى القرار والأدلة، في جلسة اصطناعية واحدة مترابطة.</p>
-            <a class="ag-secondary" href="/app/trial/">افتح مساحة التجربة واحفظ نتائجك</a>
+            <p>مساحة عمل واحدة وخمسة منتجات حقيقية على نواة <bdi>Kernel</bdi> مشتركة. تُقرأ الحالة والصلاحيات من الخادم داخل جلستك الموثّقة، ولا تُنشأ أي نتيجة محليًا على هذه الصفحة.</p>
+            <a class="ag-secondary" href="/app/lab/kernel/">إدارة المؤسسة والوصول</a>
           </div>
-          <button id="governance-hero-export" class="ag-secondary" type="button" disabled>
-            <span aria-hidden="true" set:html={icons.download}></span> تصدير الجلسة
+          <button class="ag-secondary" type="button" data-overview-refresh>
+            <span aria-hidden="true" set:html={icons.refresh}></span> تحديث الحالة
           </button>
         </header>
 
-        <div class="ag-metrics" aria-label="مؤشرات الجلسة">
+        <p id="overview-status" class="ag-status" role="status" aria-live="polite">جارٍ قراءة حالة مساحة العمل من الخادم…</p>
+
+        <div class="ag-metrics" aria-label="مؤشرات مساحة العمل">
           <article class="ag-metric">
-            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.layers}></span>
-            <small>الأصول التجريبية</small>
-            <strong id="metric-assets" dir="ltr">0</strong>
-            <span>داخل هذه الجلسة</span>
-          </article>
-          <article class="ag-metric">
-            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.file}></span>
-            <small>أحداث الجلسة</small>
-            <strong id="metric-events" dir="ltr">0</strong>
-            <span>سجل اصطناعي محلي</span>
-          </article>
-          <article class="ag-metric">
-            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.chart}></span>
-            <small>مؤشر المخاطر</small>
-            <strong id="metric-risks" dir="ltr">0/9</strong>
-            <span>3×3 · مسودة غير معتمدة</span>
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.grid}></span>
+            <small>المنتجات المتاحة</small>
+            <strong id="metric-products" dir="ltr">—</strong>
+            <span>من خمسة منتجات</span>
           </article>
           <article class="ag-metric">
             <span class="ag-metric-icon" aria-hidden="true" set:html={icons.user}></span>
-            <small>الموافقات المعلقة</small>
-            <strong id="metric-pending" dir="ltr">0</strong>
-            <span>Human Gate</span>
+            <small>أعضاء المؤسسة</small>
+            <strong id="metric-members" dir="ltr">—</strong>
+            <span>من مساحة العمل</span>
+          </article>
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.file}></span>
+            <small>أحداث التدقيق</small>
+            <strong id="metric-events" dir="ltr">—</strong>
+            <span>سجل الخادم</span>
+          </article>
+          <article class="ag-metric">
+            <span class="ag-metric-icon" aria-hidden="true" set:html={icons.layers}></span>
+            <small>دورة التجربة</small>
+            <strong id="metric-trial">—</strong>
+            <span>من الخادم</span>
           </article>
         </div>
 
         <div class="governance-content">
           <section id="overview" class="ag-view">
             <div class="ag-workspace">
-              <section class="ag-panel" aria-labelledby="overview-title">
-                <div class="ag-panel-head"><div><h2 id="overview-title" tabindex="-1">01 / مختبر الحوكمة</h2><p>ملخص مباشر لما حدث في هذه الجلسة</p></div><span class="ag-chip">جلسة 01</span></div>
-                <div class="ag-context-control">
-                  <label for="governance-asset">الأصل المحدد</label>
-                  <select id="governance-asset" class="ds-control"></select>
-                </div>
-                <p id="governance-summary" class="ag-summary"></p>
-                <div class="ag-quicklinks">
-                  <a href="#firewall"><span>افحص طلبًا</span><small>Firewall</small></a>
-                  <a href="#risk-engine"><span>قيّم المخاطر</span><small>Risk Engine</small></a>
-                  <a href="#human-gate"><span>سجّل قرارًا</span><small>Human Gate</small></a>
-                  <a href="#ledger"><span>سجّل دليلًا</span><small>Ledger</small></a>
-                </div>
-                <p class="ag-caption">ابدأ من جرد الأصول لإضافة أصل اصطناعي، أو افتح أي قسم من القائمة. لا تُرسل هذه التجربة طلبات إلى مزود خارجي.</p>
+              <section class="ag-panel" aria-labelledby="overview-products-title">
+                <div class="ag-panel-head"><div><h2 id="overview-products-title" tabindex="-1">01 / منتجات المختبر</h2><p>كل رابط يفتح واجهة المنتج الفعلية المرتبطة بالخادم</p></div><span class="ag-chip" id="overview-coverage">—</span></div>
+                <ul class="ag-list" id="overview-products">
+                  {products.map(product => (
+                    <li data-product-slug={product.slug}>
+                      <a href={product.href}>{product.name}</a> — {product.heading}
+                      <small data-product-state>جارٍ قراءة الحالة…</small>
+                    </li>
+                  ))}
+                </ul>
+                <p class="ag-caption">الحالة والإتاحة تأتي من سجل الوصول في الخادم. تعطيل منتج أو انتهاء تجربة لا يُخفى في الواجهة.</p>
               </section>
-              <section class="ag-panel" aria-labelledby="overview-pipeline-title">
-                <div class="ag-panel-head"><div><h2 id="overview-pipeline-title">02 / مسار الحوكمة</h2><p>مراحل التنفيذ والقرارات</p></div><span class="ag-chip"><span class="ag-live" aria-hidden="true"></span> جاهز</span></div>
+              <section class="ag-panel" aria-labelledby="overview-map-title">
+                <div class="ag-panel-head"><div><h2 id="overview-map-title">02 / مسار الحوكمة</h2><p>القرارات تسبق الاستدعاء، والدليل يُسجَّل بعد التنفيذ</p></div><span class="ag-chip"><span class="ag-live" aria-hidden="true"></span> خادمي</span></div>
                 <div class="ag-pipeline">
-                  <div class="ag-step" id="step-risk"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chart}></span><div><b>Risk Engine</b><small>تقييم المخاطر</small></div><span class="ag-step-status" id="step-risk-status">—</span></div>
-                  <div class="ag-step" id="step-firewall"><span class="ag-step-icon" aria-hidden="true" set:html={icons.shield}></span><div><b>Firewall</b><small>فحص المدخلات والسياسات</small></div><span class="ag-step-status" id="step-firewall-status">—</span></div>
-                  <div class="ag-step" id="step-gate"><span class="ag-step-icon" aria-hidden="true" set:html={icons.user}></span><div><b>Human Gate</b><small>المراجعة عند التصعيد</small></div><span class="ag-step-status" id="step-gate-status">—</span></div>
-                  <div class="ag-step" id="step-chat"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chat}></span><div><b>Secure Chat</b><small>الإرسال غير متاح في المختبر</small></div><span class="ag-step-status" id="step-chat-status">—</span></div>
-                  <div class="ag-step" id="step-ledger"><span class="ag-step-icon" aria-hidden="true" set:html={icons.file}></span><div><b>Ledger</b><small>توثيق الأدلة</small></div><span class="ag-step-status" id="step-ledger-status">—</span></div>
+                  <a class="ag-step" href="/app/lab/risk-engine/"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chart}></span><div><b>Risk Engine</b><small>تقييم المخاطر</small></div><span class="ag-step-status">→</span></a>
+                  <a class="ag-step" href="/app/lab/firewall/"><span class="ag-step-icon" aria-hidden="true" set:html={icons.shield}></span><div><b>Firewall</b><small>فحص المدخلات والسياسات</small></div><span class="ag-step-status">→</span></a>
+                  <a class="ag-step" href="/app/lab/human-gate/"><span class="ag-step-icon" aria-hidden="true" set:html={icons.user}></span><div><b>Human Gate</b><small>المراجعة عند التصعيد</small></div><span class="ag-step-status">→</span></a>
+                  <a class="ag-step" href="/app/lab/secure-chat/"><span class="ag-step-icon" aria-hidden="true" set:html={icons.chat}></span><div><b>Secure Chat</b><small>محادثة مؤسسية محكومة</small></div><span class="ag-step-status">→</span></a>
+                  <a class="ag-step" href="/app/lab/ledger/"><span class="ag-step-icon" aria-hidden="true" set:html={icons.file}></span><div><b>Ledger</b><small>توثيق الأدلة</small></div><span class="ag-step-status">→</span></a>
                 </div>
-                <div class="ag-insight"><span aria-hidden="true" set:html={icons.lock}></span> قرارات الحوكمة تسبق الاستدعاء، وتوثّق جميع مراحل الجلسة.</div>
+                <div class="ag-insight"><span aria-hidden="true" set:html={icons.lock}></span> كل خطوة تنفَّذ في واجهة منتجها وتمر عبر Kernel والصلاحيات والتجربة والخدمة الخادمية.</div>
               </section>
             </div>
+
             <div class="ag-bottom-grid">
-              <section class="ag-panel" aria-labelledby="overview-events-title">
-                <div class="ag-panel-head"><div><h2 id="overview-events-title">03 / القرارات والأدلة</h2><p>أحدث أحداث هذه الجلسة</p></div><a class="ag-textbtn" href="#ledger">عرض السجل ←</a></div>
-                <ol id="overview-events" class="ag-event-list"></ol>
-                <p id="overview-events-empty" class="ag-empty compact"><b>لا أحداث بعد</b><span>ابدأ بفحص أو تقييم أو إضافة أصل.</span></p>
+              <section class="ag-panel" aria-labelledby="overview-workspace-title">
+                <div class="ag-panel-head"><div><h2 id="overview-workspace-title">03 / حالة مساحة العمل</h2><p>من <bdi>/app/api/kernel/</bdi> داخل جلستك</p></div></div>
+                <dl class="ag-live-block" style="border:0;padding:0;background:transparent">
+                  <dt>المؤسسة</dt><dd data-org-name>—</dd>
+                  <dt>دورك</dt><dd data-role>—</dd>
+                  <dt>الاتصال</dt><dd data-connection>—</dd>
+                  <dt>سياسات Kernel</dt><dd data-policy-state>—</dd>
+                </dl>
+                <p class="ag-caption">القيم غير المتاحة تُعرض «—» ولا تُستكمل تقديرًا. لا تُعرض بيانات أعضاء أو أسرار هنا.</p>
               </section>
-              <section class="ag-panel" aria-labelledby="overview-output-title">
-                <div class="ag-panel-head"><div><h2 id="overview-output-title">مخرجات التجربة</h2><p>ملخص قابل للمراجعة</p></div></div>
-                <div id="overview-output" class="ag-empty compact">
-                  <span aria-hidden="true" set:html={icons.chart}></span>
-                  <b id="overview-output-title-copy">بانتظار نتائج المسار</b>
-                  <p id="overview-output-copy">ستظهر النتيجة هنا بعد تشغيل أول إجراء.</p>
-                </div>
+              <section class="ag-panel" aria-labelledby="overview-next-title">
+                <div class="ag-panel-head"><div><h2 id="overview-next-title">04 / خطوات التشغيل</h2><p>من مساحة العمل إلى الأدلة</p></div></div>
+                <ol class="ag-list">
+                  <li>افتح <a href="/app/lab/kernel/">نواة المنظومة</a> لإدارة العضوية والسياسات وإتاحة المنتجات.</li>
+                  <li>افتح منتجًا من مساحة العمل (<a href="/app/lab/risk-engine/">Risk Engine</a> ثم <a href="/app/lab/firewall/">Firewall</a>) وشغّل العملية ببيانات اصطناعية.</li>
+                  <li>راجع <a href="/app/lab/human-gate/">Human Gate</a> عند التصعيد، ثم اقرأ الأدلة في <a href="/app/lab/ledger/">Ledger</a>.</li>
+                  <li>لمتابعة تشغيل وكيل موجود، استخدم <a href="#live-governance">Live Governance</a> بمعرّف التشغيل.</li>
+                </ol>
+                <p class="ag-caption">المسارات أعلاه تفتح الواجهات الفعلية؛ لا نسخة محاكاة محلية في هذه الصفحة.</p>
               </section>
             </div>
           </section>
@@ -217,14 +213,9 @@ const icons = {
             <div class="ag-panel">
               <div class="ag-panel-head">
                 <div><h2 tabindex="-1">Live Governance</h2><p>تابع تشغيل وكيل موجود باستخدام معرّف التشغيل وصلاحيات مساحة عملك.</p></div>
-                <a class="ag-textbtn" href="#overview">Synthetic Sandbox</a>
+                <a class="ag-textbtn" href="#overview">نظرة عامة</a>
               </div>
-              <p>تبدأ عمليات المنتجات من مساحة العمل المؤسسية. المختبر مخصص للمحاكاة الاصطناعية.</p>
-              <ul class="ag-live-links" aria-label="مساحات عمل المنتجات">
-                {['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].map(key => (
-                  <li><a href={`/app/${key}/`}>{[...workspace, ...integration].find(item => item.key === key)?.label ?? 'Secure Chat'}</a></li>
-                ))}
-              </ul>
+              <p>القراءة فقط من الخادم؛ لا إنشاء ولا تعديل. استخدم معرّف تشغيل من مساحة عملك.</p>
               <form id="governance-live-form" aria-describedby="governance-live-help">
                 <label for="governance-live-id">معرّف تشغيل الوكيل</label>
                 <input id="governance-live-id" type="text" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="governance-live-help" />
@@ -233,137 +224,18 @@ const icons = {
               <p id="governance-live-help" class="ag-caption">قراءة فقط عبر جلسة مساحة العمل؛ لا إعادة تشغيل ولا تنفيذ خطوة. الحقول التي لا يعيدها الخادم تظهر <bdi dir="ltr">SKIPPED</bdi> ولا تُستكمل تقديرًا، و<bdi dir="ltr">SKIPPED</bdi> لا يعني <bdi dir="ltr">COMPLETED</bdi>.</p>
               <p id="governance-live-status" class="ag-live-status" role="status" aria-live="polite" aria-atomic="true"></p>
               <div id="governance-live-result" class="ag-live-result" aria-live="polite" aria-atomic="true" hidden></div>
-
             </div>
           </section>
-
-
-          <section id="kernel" class="ag-view ag-panel" hidden aria-labelledby="kernel-title">
-            <div class="ag-panel-head"><div><h2 id="kernel-title" tabindex="-1"><bdi>Kernel</bdi></h2><p>قرار حتمي محلي على دور اصطناعي</p></div><span class="ag-chip">محاكاة فقط</span></div>
-            <p>هذا المثال لا يقرأ جلسة أو مساحة عمل ولا يغيّر صلاحية فعلية. اختيار الدور يختبر قاعدة العرض فقط.</p>
-            <form id="governance-kernel-form" class="ag-form">
-              <label for="governance-kernel-role">الدور الافتراضي</label>
-              <select id="governance-kernel-role" name="role" class="ds-control"><option value="قارئ">قارئ</option><option value="مدير">مدير</option></select>
-              <Button type="submit">قيّم المثال محليًا</Button>
-            </form>
-            <p id="governance-kernel-result" class="ag-result" role="status" aria-live="polite"></p>
-            <p class="ag-caption">التنفيذ المؤسسي منفصل ويتطلب جلسة مصادقة ومساحة وصلاحية خادمية؛ هذه المحاكاة لا تستدعي `/app/api/*`.</p>
-          </section>
-
-          <section id="inventory" class="ag-view ag-panel" hidden aria-labelledby="inventory-title">
-            <div class="ag-panel-head"><div><h2 id="inventory-title" tabindex="-1">جرد الأصول</h2><p>أصول افتراضية محصورة في جلسة المتصفح الحالية</p></div><span class="ag-chip">Synthetic</span></div>
-            <p id="governance-detail"></p>
-            <ul id="governance-inventory" class="ag-list"></ul>
-            <form data-action="add" class="ag-form">
-              <label for="asset-template">قالب الأصل</label>
-              <select id="asset-template" name="template" class="ds-control">
-                {Object.entries(assetTemplates).map(([id, name]) => <option value={id}>{name}</option>)}
-              </select>
-              <Button type="submit">أضف أصلًا اصطناعيًا</Button>
-            </form>
-          </section>
-
-          <section id="policies" class="ag-view ag-panel" hidden aria-labelledby="policies-title">
-            <div class="ag-panel-head"><div><h2 id="policies-title" tabindex="-1">حزم السياسات</h2><p>قواعد توضيحية مرتبطة بنسخة الأصل</p></div><span class="ag-chip">قوالب عرض</span></div>
-            <ul class="ag-list">{Object.values(policyPacks).map(name => <li>{name}</li>)}</ul>
-            <form data-action="policy" class="ag-form">
-              <label for="policy-pack">حزمة الأصل المحدد</label>
-              <select id="policy-pack" name="pack" class="ds-control">
-                {Object.keys(policyPacks).map(id => <option value={id}>{id === 'privacy' ? 'حماية البيانات' : 'الإشراف البشري'}</option>)}
-              </select>
-              <Button type="submit">طبّق الحزمة على الجلسة</Button>
-            </form>
-            <p class="ag-caption">هذه حزم synthetic وليست سياسات مؤسسية معتمدة أو منشورة.</p>
-          </section>
-
-          <section id="firewall" class="ag-view ag-panel" hidden aria-labelledby="firewall-title">
-            <div class="ag-panel-head"><div><h2 id="firewall-title" tabindex="-1"><bdi>Firewall</bdi></h2><p>فحص حتمي لعينة اصطناعية داخل المتصفح</p></div><span class="ag-chip">محلي</span></div>
-            <form data-action="check" class="ag-form">
-              <label for="firewall-sample">طلب اصطناعي</label>
-              <select id="firewall-sample" name="sample" class="ds-control">
-                {firewallFixtures.map(fixture => <option value={fixture.id}>{fixture.label}</option>)}
-              </select>
-              <Button type="submit">افحص الطلب</Button>
-            </form>
-            <p id="firewall-result" class="ag-result" role="status" aria-live="polite"></p>
-            <ul class="ag-legend" aria-label="قيم الفحص الخمس">
-              <li class="ag-tag tone-allow"><i aria-hidden="true"></i><b>ALLOW</b> مسموح</li>
-              <li class="ag-tag tone-warn"><i aria-hidden="true"></i><b>WARN</b> تحذير</li>
-              <li class="ag-tag tone-redact"><i aria-hidden="true"></i><b>REDACT</b> تنقيح</li>
-              <li class="ag-tag tone-escalate"><i aria-hidden="true"></i><b>ESCALATE</b> تصعيد</li>
-              <li class="ag-tag tone-block"><i aria-hidden="true"></i><b>BLOCK</b> حجب</li>
-            </ul>
-            <p class="ag-caption">خمس عينات ثابتة (ALLOW · WARN · REDACT · ESCALATE · BLOCK) تُقيَّم بقواعد حتمية على النص، لا بشارة ثابتة لكل خيار. BLOCK يقابل DENY في المرجع دون تغيير اسم العقد.</p>
-          </section>
-
-          <section id="risk-engine" class="ag-view ag-panel" hidden aria-labelledby="risk-title">
-            <div class="ag-panel-head"><div><h2 id="risk-title" tabindex="-1"><bdi>Risk Engine</bdi></h2><p>تقييم تجريبي محفوظ ضمن الجلسة</p></div><span class="ag-chip">منهج العرض</span></div>
-            <form data-action="assess" class="ag-form ag-form-grid">
-              <label for="risk-likelihood">الاحتمال
-                <select id="risk-likelihood" name="likelihood" class="ds-control">
-                  <option value="1">1 — غير مرجح</option><option value="2">2 — ممكن</option><option value="3">3 — مرجح</option>
-                </select>
-              </label>
-              <label for="risk-impact">الأثر
-                <select id="risk-impact" name="impact" class="ds-control">
-                  <option value="1">1 — محدود</option><option value="2">2 — مؤثر</option><option value="3">3 — جسيم</option>
-                </select>
-              </label>
-              <Button type="submit">قيّم المخاطر</Button>
-            </form>
-            <p id="risk-result" class="ag-result" role="status" aria-live="polite"></p>
-            <div class="ag-scale-note">
-              <p>المصفوفة المطبقة: <bdi dir="ltr">{riskMethod.id}</bdi> · {riskMethod.name} · الحالة {riskMethod.state} · المرجع البصري استخدم {riskMethod.reference}.</p>
-              <p>لا يوجد تحويل صامت بين 5×5 و3×3، والدرجة حتمية = الاحتمال × الأثر، والخطر المتبقي لا يُخفَّض تلقائيًا. اعتماد المقياس من المالك ما زال مطلوبًا قبل أي ادعاء اعتماد.</p>
-            </div>
-            <RiskEvaluation heading="منهج وأدلة إعادة العرض" />
-            <h3>التشغيلات المؤرخة والتقرير</h3>
-            <p>يُعاد حساب مجموعة الأدلة الثابتة عند الطلب. التشغيلات محفوظة للأصل ونسخته داخل هذه الجلسة. إعادة التقييم تعيد تشغيل المجموعة ذاتها للمقارنة، والمخرجات لا تغيّر درجات المخاطر.</p>
-            <form data-action="replay" class="ag-form"><Button type="submit">شغّل إعادة العرض / أعد التقييم</Button></form>
-            <p id="replay-summary" role="status"></p>
-            <ol id="replay-history" class="ag-list"></ol>
-            <h3>نتائج تحتاج متابعة في أحدث تشغيل</h3>
-            <ul id="replay-findings" class="ag-list"></ul>
-          </section>
-
-          <section id="human-gate" class="ag-view ag-panel" hidden aria-labelledby="human-title">
-            <div class="ag-panel-head"><div><h2 id="human-title" tabindex="-1"><bdi>Human Gate</bdi></h2><p>المراجعة الافتراضية لا تشغّل عملية خارجية</p></div><span class="ag-chip">محاكاة</span></div>
-            <p>اختر إحالة مرتبطة بفحص أو تقييم، أو شغّل مراجعة مستقلة. القرار يبقى داخل هذه الجلسة.</p>
-            <form data-action="review" class="ag-form">
-              <label for="review-source">طلب المراجعة</label>
-              <select id="review-source" name="source" class="ds-control"></select>
-              <label for="review-decision">قرار المراجع الافتراضي</label>
-              <select id="review-decision" name="decision" class="ds-control">
-                <option value="APPROVED">اعتماد</option><option value="REJECTED">رفض</option>
-              </select>
-              <Button type="submit">سجّل القرار</Button>
-            </form>
-            <p id="review-result" class="ag-result" role="status" aria-live="polite"></p>
-            <p class="ag-caption">القرار يُعرض كما سُجّل. لا يُنسخ عيب المرجع الذي يعرض APPROVED بعد الرفض.</p>
-          </section>
-
-          <section id="ledger" class="ag-view ag-panel" hidden aria-labelledby="ledger-title">
-            <div class="ag-panel-head"><div><h2 id="ledger-title" tabindex="-1"><bdi>Ledger</bdi></h2><p>أدلة اصطناعية للأصل ونسخته في هذه الجلسة</p></div><span class="ag-chip">غير موقّع</span></div>
-            <p>سلسلة محلية غير موقّعة؛ التحقق يثبت الاتساق فقط ولا يثبت المصدر أو يمنع إعادة كتابة السجل. عند غياب WebCrypto يفشل الإنشاء والتحقق بصورة صريحة (<bdi dir="ltr">BLOCKED</bdi>) ولا تُولَّد بصمة بديلة.</p>
-            <form data-action="record" class="ag-form"><Button type="submit">سجّل دليلًا اصطناعيًا مستقلًا</Button></form>
-            <p id="governance-evidence-empty" class="ag-empty">لا توجد أدلة لهذا الأصل.</p>
-            <ol id="governance-evidence" class="ag-list"></ol>
-            <div class="ag-verify-row">
-              <label class="ag-check"><input id="governance-tamper" type="checkbox" /> محاكاة العبث بالسجل الأول</label>
-              <button id="governance-verify" class="ag-secondary" type="button">تحقق من نسخة تُنشأ الآن</button>
-            </div>
-            <p class="ag-caption">محاكاة العبث تختبر كشف التغيير على نسخة محلية قبل التحقق؛ لا تُعدّل السجل المحفوظ ولا تُرسل أي بيانات.</p>
-          </section>
-
-          <footer class="ag-footer">
-            <div class="ag-export-controls">
-              <label class="ag-consent"><input id="governance-consent" type="checkbox" /> أوافق على حفظ نسخة من بيانات المحاكاة على جهازي</label>
-              <button id="governance-export" class="ag-secondary" type="button" disabled>نزّل الجلسة بصيغة JSON</button>
-              <button id="governance-summary-export" class="ag-secondary" type="button" disabled>نزّل ملخص المحاكاة للمراجعة</button>
-            </div>
-            <button id="governance-clear" class="ag-danger" type="button">امسح الجلسة</button>
-          </footer>
         </div>
+
+        <footer class="ag-footer">
+          <div class="ag-export-controls">
+            <a href="/app/lab/kernel/">نواة المنظومة</a>
+            <a href="/app/trial/workspace/">مساحة التجربة</a>
+            <a href="/docs/api-contract/">عقد الـAPI</a>
+          </div>
+          <a class="ag-textbtn" href="/trust/">مركز الثقة</a>
+        </footer>
       </div>
     </div>
   </div>
@@ -395,7 +267,7 @@ const icons = {
   </div>
 </dialog>
 <script>
-  import '../../../scripts/governance-demo';
+  import '../../../scripts/lab-overview';
   import '../../../scripts/governance-live';
   import '../../../scripts/enterprise-request-modal';
 </script>

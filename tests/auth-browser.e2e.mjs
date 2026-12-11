@@ -510,7 +510,7 @@ try {
   await checkWidths(widths);
 
   await page.goto(`${base}/auth/sign-up/?returnTo=%2Fapp%2Ffirewall%2F`);
-  await page.waitForURL(`${base}/app/kernel/?returnTo=%2Fapp%2Ffirewall%2F`);
+  await page.waitForURL(`${base}/app/lab/kernel/?returnTo=%2Fapp%2Flab%2Ffirewall%2F`);
   await page.goto(`${base}/products/firewall/#lab`);
   await page.getByRole('navigation', { name: 'مسار الوصول' }).getByRole('link', { name: 'طلب الوصول' }).click();
   await page.waitForURL(`${base}/request-access/?product=firewall`);
@@ -703,20 +703,19 @@ try {
   upstreamOrigin = newInstance;
   const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
   const googlePage = await googleContext.newPage();
-  const labPaths = [
-    '/demo/governance/', '/demo/developer-workbench/', '/demo/kernel/',
-    ...['firewall', 'human-gate', 'risk-engine', 'ledger', 'secure-chat'].flatMap(slug =>
-      [`/demo/${slug}/`, `/products/${slug}/complaint/`]),
-  ];
-  for (const path of labPaths) {
-    const denied = await googleContext.request.get(newInstance + path, { maxRedirects: 0 });
-    assert.equal(denied.status(), 303, path);
-    assert.match(denied.headers()['cache-control'], /private.*no-store/);
-    assert.equal(new URL(denied.headers().location, newInstance).searchParams.get('returnTo'), path);
-    assert.equal(await denied.text(), '');
+  // The retired complaint simulation is gone; every one of its URLs is a
+  // permanent redirect and never a second session-gated lab.
+  for (const slug of ['firewall', 'human-gate', 'risk-engine', 'ledger', 'secure-chat']) {
+    const retired = await googleContext.request.get(`${newInstance}/products/${slug}/complaint/`, { maxRedirects: 0 });
+    assert.equal(retired.status(), 301, slug);
+    assert.equal(new URL(retired.headers().location, newInstance).pathname, `/products/${slug}/`);
   }
-  const noHeadSession = await googleContext.request.head(newInstance + '/demo/governance/', { maxRedirects: 0 });
-  assert.equal(noHeadSession.status(), 303);
+  // /app/lab/* itself serves public product content to an anonymous visitor.
+  const publicLab = await googleContext.request.get(newInstance + '/app/lab/firewall/', { maxRedirects: 0 });
+  assert.equal(publicLab.status(), 200);
+  assert.match(publicLab.headers()['cache-control'], /max-age=0|no-store/);
+  const labPaths = ['/app/lab/', ...['firewall', 'human-gate', 'risk-engine', 'ledger', 'secure-chat']
+    .map(slug => `/app/lab/${slug}/`)];
 
   const images = process.env.AUTH_EVIDENCE_DIR;
   if (images) await mkdir(images, { recursive: true });
@@ -799,7 +798,7 @@ try {
   await screenshot('account-menu');
   const workspaceLink = menu.locator('[data-account-workspace]');
   assert.equal(await workspaceLink.evaluate(element => element.hidden), false);
-  assert.ok((await workspaceLink.getAttribute('href'))?.startsWith('/app/kernel/'));
+  assert.ok((await workspaceLink.getAttribute('href'))?.startsWith('/app/lab/kernel/'));
   const profileHref = await menu.locator('a[href="/app/profile/"]').first().getAttribute('href');
   await menu.evaluate(el => { el.open = false; });
   assert.equal(await menu.evaluate(el => el.open), false);
@@ -820,7 +819,7 @@ try {
   }
   const profilePath = '/app/profile/';
   await googlePage.setViewportSize({ width: 1440, height: 900 });
-  await googlePage.goto(newInstance + '/demo/governance/');
+  await googlePage.goto(newInstance + '/app/lab/kernel/');
   await menu.locator('summary').waitFor({ state: 'visible' });
   await menu.locator('summary').click();
   await menu.locator('[data-account-trial]').filter({ hasText: /متبقي/ }).waitFor();
@@ -880,12 +879,15 @@ try {
   assert.equal((await fetch(base + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
   const coldInstance = await startApp({ enabled: true, configured: true, cert });
   assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
-  await googlePage.goBack();
-  await googlePage.waitForURL(url => url.pathname === '/auth/sign-up/' && url.searchParams.get('returnTo') === '/demo/governance/');
+  // The retired lab-session gate no longer intercepts anonymous visits, so the
+  // deep link lives in the public lab surface: its sign-in link carries the
+  // exact returnTo the member came from.
+  await googlePage.goto(newInstance + '/app/lab/firewall/');
+  const labSignIn = googlePage.locator('a[href^="/auth/sign-in/"]').first();
+  await labSignIn.waitFor();
+  assert.equal(new URL(await labSignIn.getAttribute('href'), newInstance).searchParams.get('returnTo'), '/app/lab/firewall/');
   assert.equal(await googlePage.locator('#governance-lab').count(), 0);
-  await delay(1100);
-  await googleButton.click();
-  await googlePage.waitForURL(newInstance + '/demo/governance/');
+  assert.equal(await googlePage.locator('[data-trial-status]').count(), 0);
   await googlePage.goto(newInstance + '/app/trial/');
   await googlePage.locator('[data-trial-status]').filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
   assert.deepEqual(await trialWindow(), activatedWindow);

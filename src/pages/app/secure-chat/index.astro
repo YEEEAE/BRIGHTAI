@@ -1,9 +1,6 @@
 ---
-// Compatibility route. The official unified lab path is /app/lab/secure-chat/.
-import SecureChatWorkspace from '../../../features/governance-lab/workspace/SecureChatWorkspace.astro';
+// Legacy equivalent of the one official lab route. Permanent redirect only; the
+// product runtime lives at /app/lab/secure-chat/ and nowhere else.
 export const prerender = false;
-if (Astro.url.searchParams.get('mode') === 'trial') {
-  return Astro.redirect('/app/trial/workspace/?product=secure-chat#secure-chat', 302);
-}
+return Astro.redirect('/app/lab/secure-chat/', 301);
 ---
-<SecureChatWorkspace />

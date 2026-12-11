@@ -163,7 +163,7 @@ while (previous !== reachable.size) {
   }
 }
 assert.equal(reachable.size, routes.length, 'Orphan sitemap pages');
-for (const path of ['/app/kernel/', '/app/operator/trials/']) {
+for (const path of ['/app/operator/trials/']) {
   const response = await fetch(new URL(path, base), { redirect: 'manual' });
   assert(![200, 301].includes(response.status), `Private route must not be public: ${path}`);
   assert(!routes.includes(path), `Private route leaked into sitemap: ${path}`);

@@ -1,6 +1,6 @@
 ---
-// Compatibility route. The official unified lab path is /app/lab/ledger/.
-import LedgerWorkspace from '../../../features/governance-lab/workspace/LedgerWorkspace.astro';
+// Legacy equivalent of the one official lab route. Permanent redirect only; the
+// product runtime lives at /app/lab/ledger/ and nowhere else.
 export const prerender = false;
+return Astro.redirect('/app/lab/ledger/', 301);
 ---
-<LedgerWorkspace />

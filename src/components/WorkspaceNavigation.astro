@@ -1,17 +1,15 @@
 ---
 import { productNavigation } from '../shared/product-navigation.mjs';
 import ProductIcon from './ProductIcon.astro';
-import { complaintPath, complaintStations } from '../shared/complaint-journey';
-const { complaint = false, mode = 'lab', current = '' } = Astro.props;
-const products = complaint ? complaintStations.map(station => productNavigation.find(p => p.slug === station.slug)!) : productNavigation;
-const links = products.map(p => ({ ...p, href: complaint ? complaintPath(p.slug) : mode === 'lab' ? `/app/lab/${p.slug}/` : p.workspacePath }));
+const { mode = 'lab', current = '' } = Astro.props;
+const links = productNavigation.map(p => ({ ...p, href: mode === 'lab' ? `/app/lab/${p.slug}/` : p.workspacePath }));
 ---
 <details class="workspace-menu" data-workspace-menu>
   <summary>التنقل بين {mode === 'lab' ? 'المختبرات' : 'المنتجات'} <span aria-hidden="true">⌄</span></summary>
   <nav aria-label={mode === 'lab' ? 'مختبرات المنتجات' : 'تنقل النظام'}>
     <a href="/products/">مركز التجارب <span aria-hidden="true">↗</span></a>
     {links.map(p => <a href={p.href} aria-current={current === p.slug ? 'page' : undefined}><ProductIcon kind={p.slug} size={20}/><bdi dir="ltr">{p.name}</bdi><span class="workspace-current" aria-hidden="true">←</span></a>)}
-    {!complaint && <a href={mode === 'lab' ? '/app/lab/kernel/' : '/app/lab/kernel/'} aria-current={current === 'kernel' ? 'page' : undefined}><span aria-hidden="true">◈</span> بوابة Kernel</a>}
+    <a href={mode === 'lab' ? '/app/lab/kernel/' : '/app/lab/kernel/'} aria-current={current === 'kernel' ? 'page' : undefined}><span aria-hidden="true">◈</span> بوابة Kernel</a>
   </nav>
 </details>
 <script>

@@ -1,9 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {riskDemo,riskAssets} from '../src/shared/risk-demo.mjs';
-const base={asset:'privacy',context:'sandbox',likelihood:3,impact:3,treatment:'reduce',control:'none'};
-test('distinct synthetic assets explain distinct initial scores',()=>{const a=riskDemo(base);const preset=riskAssets.content;const b=riskDemo({...base,asset:'content',likelihood:preset.likelihood,impact:preset.impact});assert.equal(a.initial.score,9);assert.equal(b.initial.score,2);assert.notEqual(a.initialReason,b.initialReason);assert.equal(a.operationalAcceptance,false);});
-test('selecting a control does not automatically reduce residual risk',()=>{for(const control of ['none','human','redact']){const r=riskDemo({...base,control});assert.deepEqual(r.residual,r.initial);assert.match(r.residualReason,/لا يثبت/);}});
-test('public context floor and minimum axes',()=>{assert.equal(riskDemo({...base,context:'public',likelihood:1}).initial.likelihood,2);assert.equal(riskDemo({...base,likelihood:1,impact:1,control:'human'}).residual.score,1);});
-test('review and avoidance never imply zero risk or control reduction',()=>{for(const treatment of ['review','avoid']){const r=riskDemo({...base,treatment,control:'human'});assert.equal(r.residual.score,9);}});
-test('all valid combinations remain bounded and malformed inputs fail',()=>{for(const asset of Object.keys(riskAssets))for(const context of ['sandbox','public'])for(const treatment of ['reduce','review','avoid'])for(const control of ['none','human','redact'])for(const likelihood of [1,2,3])for(const impact of [1,2,3]){const r=riskDemo({asset,context,treatment,control,likelihood,impact});assert.ok(r.residual.score>=1&&r.residual.score<=r.initial.score);}assert.throws(()=>riskDemo({...base,likelihood:4}));});

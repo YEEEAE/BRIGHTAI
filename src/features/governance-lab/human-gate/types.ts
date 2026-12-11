@@ -161,7 +161,7 @@ export const eventLabels: Record<string, string> = {
   'firewall.checked': 'فحص جدار الحماية',
   'assessment.created': 'حُفظ تقييم المخاطر',
   'scenario.reviewed': 'راجع السيناريو',
-  'scenario.chat_simulated': 'محاكاة محادثة',
+  'scenario.policy_preflight': 'فحص سياسة Secure Chat',
 };
 
 // The reference has three ready examples. They map to the three persisted,

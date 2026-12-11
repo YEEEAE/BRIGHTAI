@@ -7,7 +7,6 @@ import { publicRedirectForRequest } from './server/seo/redirects.mjs';
 import { env, isPortalEnabled } from './server/kernel/env.mjs';
 import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/unavailable.mjs';
 import { captureServerFailure } from './server/observability/index.mjs';
-import { labReturnPath } from './shared/auth-navigation.mjs';
 import { hasVerifiedLabSession } from './server/kernel/auth-proxy.mjs';
 import { isLabPublicPath } from './shared/lab-routes.mjs';
 
@@ -117,25 +116,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
     publicResponse.headers.set('CDN-Cache-Control', 'no-store');
     publicResponse.headers.delete('X-Robots-Tag');
     return publicResponse;
-  }
-
-  const labPath = labReturnPath(normalizedPath.endsWith('/') ? normalizedPath : normalizedPath + '/');
-  if (labPath && !context.isPrerendered) {
-    const options = { portal: true, secureTransport };
-    if (!isPortalEnabled()) return harden(portalUnavailablePage(context.request, { confidential: true }), options);
-    let authenticated;
-    try {
-      authenticated = await hasVerifiedLabSession(context.request);
-    } catch {
-      return harden(portalUnavailablePage(context.request, { confidential: true }), options);
-    }
-    if (!authenticated) {
-      const query = new URLSearchParams({ returnTo: labPath });
-      return harden(new Response(null, { status: 303, headers: { Location: `/auth/sign-in/?${query}` } }), options);
-    }
-    const response = await next();
-    response.headers.set('X-BrightAI-Lab-Session', 'verified');
-    return harden(response, options);
   }
 
   if (isPortalPath(path) || isPortalPath(normalizedPath)) {

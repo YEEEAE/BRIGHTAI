@@ -217,7 +217,7 @@ export const gatedSurfaces = [
   { path: '/request-access/', reason: 'صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/', protection: 'noindex, follow' },
   { path: '/docs/design-system/', reason: 'مرجع داخلي للتصميم', protection: 'noindex, follow' },
   { path: '/docs/api-contract/', reason: 'مرجع تقني داخلي مولّد', protection: 'noindex, follow' },
-  { path: '/products/:product/complaint/', reason: 'مسار الشكوى التفاعلي داخل المختبر', protection: 'lab-session gate' },
+  { path: '/products/:product/complaint/', reason: 'أُلغيت رحلة الشكوى المحاكاة محلياً؛ كل مساراتها تُحوَّل 301 إلى صفحة المنتج', protection: '301 redirect table' },
   { path: '/healthz/', reason: 'فحص صحة الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
   { path: '/readyz/', reason: 'فحص جاهزية الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
 ];

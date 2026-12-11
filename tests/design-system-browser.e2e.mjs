@@ -27,8 +27,8 @@ async function assertReflow(page, path, width) {
 }
 
 const appPaths = [
-  '/app/kernel/', '/app/trial/', '/app/secure-chat/', '/app/firewall/',
-  '/app/human-gate/', '/app/ledger/', '/app/risk-engine/', '/app/operator/trials/',
+  '/app/lab/kernel/', '/app/trial/', '/app/lab/secure-chat/', '/app/lab/firewall/',
+  '/app/lab/human-gate/', '/app/lab/ledger/', '/app/lab/risk-engine/', '/app/operator/trials/',
 ];
 try {
   const page = await browser.newPage();
@@ -128,7 +128,7 @@ try {
   await focused(page, '#ds-toast-trigger');
   await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
 
-  await visit(page, '/app/kernel/');
+  await visit(page, '/app/lab/kernel/');
   await page.keyboard.press('Tab');
   await focused(page, '.ds-skip');
   await page.keyboard.press('Enter');

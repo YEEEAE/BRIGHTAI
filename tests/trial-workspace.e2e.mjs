@@ -1229,7 +1229,7 @@ try {
   });
   assert.equal(decided.status, 200, JSON.stringify(decided.body));
   assert.equal(decided.body.approval.status, 'APPROVED');
-  assert.equal(decided.body.approval.scenario.mode, 'SYNTHETIC_LOCAL');
+  assert.equal(decided.body.approval.scenario.mode, 'POLICY_PREFLIGHT');
 
   const reopened = await call(`/app/api/trial/workspace/approvals/${approval.id}/decision`, {
     method: 'POST', headers: auth, body: { decision: 'REJECT', reason: 'محاولة قرار ثانٍ' },
@@ -1300,7 +1300,7 @@ try {
   const timeline = await call('/app/api/trial/workspace/ledger', { headers: auth });
   assert.deepEqual(
     timeline.body.entries.filter(entry => entry.payload.correlation_id === approval.id).map(entry => entry.event_type),
-    ['firewall.checked', 'assessment.created', 'approval.requested', 'scenario.reviewed', 'scenario.chat_simulated'],
+    ['firewall.checked', 'assessment.created', 'approval.requested', 'scenario.reviewed', 'scenario.policy_preflight'],
   );
   assert.equal(timeline.body.entries.filter(entry => entry.event_type === 'secure_chat.preflight').length, 1);
   assert.equal(timeline.body.entries.some(entry => entry.event_type === 'secure_chat.completion'), deniedLive.status === 200);

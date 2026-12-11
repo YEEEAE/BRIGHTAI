@@ -1,12 +1,6 @@
 import { trialPath } from './access-journey.mjs';
-import { productEntryPath, productForReturnTo, productForSlug, productNavigation } from './product-navigation.mjs';
+import { productEntryPath, productForReturnTo, productForSlug } from './product-navigation.mjs';
 import { isLabPublicPath } from './lab-routes.mjs';
-
-// Only the interactive complaint journey stays behind the lab-session gate.
-// The retired /demo/* simulation is served by the permanent redirect table, so
-// it must not be intercepted here before the redirect can run.
-const labPaths = new Set(productNavigation.map(({ slug }) => `/products/${slug}/complaint/`));
-export const labReturnPath = value => labPaths.has(value) ? value : null;
 
 const invitationPath = '/auth/accept-invitation/';
 const invitationQuery = `${invitationPath}?invitationId=`;
@@ -33,9 +27,8 @@ export function authDestination(params) {
     const product = productForSlug(params.get('product'));
     return { path: trialPath(product?.slug), auto: true, product };
   }
-  if (labReturnPath(returnTo)) return { path: returnTo, auto: true, product: null };
   if (isLabPublicPath(returnTo)) return { path: returnTo, auto: true, product: null };
-  if (returnTo === '/app/lab/kernel/' || returnTo === '/app/lab/kernel/' || returnTo === '/app/profile/' || returnTo === '/app/settings/') return { path: returnTo, auto: true, product: null };
+  if (returnTo === '/app/lab/kernel/' || returnTo === '/app/profile/' || returnTo === '/app/settings/') return { path: returnTo, auto: true, product: null };
   const product = productForReturnTo(returnTo);
   return product
     ? { path: productEntryPath(product.slug), auto: true, product }

@@ -773,11 +773,27 @@
       "destination": "/products/firewall/"
     },
     {
+      "source": "/products/firewall/complaint/",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/products/firewall/complaint/index.html",
+      "destination": "/products/firewall/"
+    },
+    {
       "source": "/products/firewall/index.html",
       "destination": "/products/firewall/"
     },
     {
       "source": "/products/human-gate.html",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/products/human-gate/complaint/",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/products/human-gate/complaint/index.html",
       "destination": "/products/human-gate/"
     },
     {
@@ -793,6 +809,14 @@
       "destination": "/products/ledger/"
     },
     {
+      "source": "/products/ledger/complaint/",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/products/ledger/complaint/index.html",
+      "destination": "/products/ledger/"
+    },
+    {
       "source": "/products/ledger/index.html",
       "destination": "/products/ledger/"
     },
@@ -801,11 +825,27 @@
       "destination": "/products/risk-engine/"
     },
     {
+      "source": "/products/risk-engine/complaint/",
+      "destination": "/products/risk-engine/"
+    },
+    {
+      "source": "/products/risk-engine/complaint/index.html",
+      "destination": "/products/risk-engine/"
+    },
+    {
       "source": "/products/risk-engine/index.html",
       "destination": "/products/risk-engine/"
     },
     {
       "source": "/products/secure-chat.html",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/products/secure-chat/complaint/",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/products/secure-chat/complaint/index.html",
       "destination": "/products/secure-chat/"
     },
     {

@@ -1,6 +1,6 @@
 ---
-// Compatibility route. The official unified lab path is /app/lab/kernel/.
-import KernelWorkspace from '../../../features/governance-lab/workspace/KernelWorkspace.astro';
+// Legacy equivalent of the one official lab route. Permanent redirect only; the
+// Kernel workspace lives at /app/lab/kernel/ and nowhere else.
 export const prerender = false;
+return Astro.redirect('/app/lab/kernel/', 301);
 ---
-<KernelWorkspace />

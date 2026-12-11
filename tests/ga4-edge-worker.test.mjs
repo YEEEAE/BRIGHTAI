@@ -179,7 +179,7 @@ test('does not inject the production tag on non-production hosts', async () => {
 });
 
 test('lab responses bypass cache, reject an old static origin and never load GA4', async () => {
-  for (const path of ['/demo/governance/', '/demo/firewall/index.html', '/products/firewall/complaint/']) {
+  for (const path of ['/demo/governance/', '/demo/firewall/index.html', '/app/lab/firewall/']) {
     const request = new Request(`https://brightai.live${path}`, { headers: { 'If-None-Match': '"old"' } });
     const stale = await handleRequest(request, async originRequest => {
       assert.equal(originRequest.cache, 'no-store');

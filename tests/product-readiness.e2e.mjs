@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { labReturnPath } from '../src/shared/auth-navigation.mjs';
 import { PRODUCT_SLUGS } from '../src/data/commercial-offer.mjs';
 import { productReadiness, publicLaunchDescription, scopeInquiry } from '../src/server/product-readiness.mjs';
 
@@ -14,9 +13,8 @@ const screenshots = process.env.T01_SCREENSHOTS;
 if (screenshots) await mkdir(screenshots, { recursive: true });
 const paths = [
   '/', '/kernel/', '/pricing/', '/trust/', '/products/',
-  ...PRODUCT_SLUGS.flatMap(slug => [`/products/${slug}/`, `/products/${slug}/complaint/`]),
-  '/demo/governance/', '/demo/developer-workbench/', '/demo/kernel/',
-  ...PRODUCT_SLUGS.map(slug => `/demo/${slug}/`),
+  ...PRODUCT_SLUGS.map(slug => `/products/${slug}/`),
+  '/app/lab/', ...PRODUCT_SLUGS.map(slug => `/app/lab/${slug}/`),
   '/request-access/', '/status/',
 ];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -32,13 +30,6 @@ try {
     assert.deepEqual(await availability.json(), { available: false });
     const page = await context.newPage();
     for (const path of paths) {
-      if (labReturnPath(path)) {
-        const gated = await context.request.get(origin + path, { maxRedirects: 0 });
-        assert.ok([303, 503].includes(gated.status()), path);
-        assert.match(gated.headers()['cache-control'], /private.*no-store/, path);
-        if (gated.status() === 303) assert.equal(new URL(gated.headers().location, origin).searchParams.get('returnTo'), path);
-        continue;
-      }
       const response = await page.goto(origin + path, { waitUntil: 'load' });
       assert.equal(response?.status(), 200, path);
       const material = await page.evaluate(() => ({
@@ -77,7 +68,6 @@ try {
       }
       if (path === '/') {
         assert.ok(material.text.includes(publicLaunchDescription()));
-        assert.equal(await page.getByRole('link', { name: 'جرّب مختبر الحوكمة', exact: true }).getAttribute('href'), '/demo/governance/');
       }
       if (path === '/trust/') assert.match(material.text, /qwen3\.5:4b.*محليًا/);
       const suitePrice = /تبدأ الأسعار من ٥٠٠ ريال سعودي شهريًا/;
@@ -88,7 +78,7 @@ try {
       } else {
         assert.doesNotMatch(material.text, suitePrice);
       }
-      if (screenshots && paths.indexOf(path) < paths.indexOf('/demo/governance/')) {
+      if (screenshots && paths.indexOf(path) < paths.indexOf('/app/lab/')) {
         await page.screenshot({ path: join(screenshots, `${label}-${path.split('/').filter(Boolean).join('-') || 'home'}.png`), fullPage: true });
       }
       console.log(`${label} HTTP + claims PASS ${path}`);

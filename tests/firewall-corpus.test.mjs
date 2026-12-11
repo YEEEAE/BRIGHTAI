@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { evaluate } from '../src/server/firewall/core.mjs';
-import { evaluateDemo } from '../src/shared/firewall-demo.mjs';
 import { policyVersion, scanEncoded } from '../src/shared/firewall-policy.mjs';
 import { corpusVersion, scoreCorpus } from '../src/server/firewall/metrics.mjs';
 import { cases } from './fixtures/firewall-corpus-v1.mjs';
@@ -37,10 +36,6 @@ test('every decision matches the five-action contract and carries matcher eviden
       assert.equal(result.matcher_version, 1, `${row.id} matcher version`);
       assert.equal(typeof result.rule_name, 'string');
     }
-    const publicResult = evaluateDemo(row.text);
-    assert.equal(publicResult.code, result.action, `${row.id} demo parity`);
-    assert.equal(publicResult.ruleId, result.matcher_id ?? 'public-no-match', `${row.id} matcher parity`);
-    assert.equal(publicResult.policyVersion, policyVersion);
     if (result.action === 'REDACT') {
       assert.equal(typeof result.output, 'string');
       assert.ok(!result.output.includes(row.text.slice(0, 6)) || result.output !== row.text);

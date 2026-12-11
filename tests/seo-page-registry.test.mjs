@@ -8,7 +8,6 @@ import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 
-import { labReturnPath } from '../src/shared/auth-navigation.mjs';
 import { labSitemapPaths } from '../src/shared/lab-routes.mjs';
 
 const SSR_LAB = new Set(labSitemapPaths());
@@ -127,10 +126,12 @@ test('unregistered paths fail closed and recorded exclusions are explicit', () =
 });
 
 test('the legacy simulation is retired by redirect, not kept as a second lab', () => {
-  for (const path of ['/demo/', '/demo/governance/', '/demo/firewall/', '/demo/kernel/', '/demo/secure-chat/']) {
+  for (const path of ['/demo/', '/demo/governance/', '/demo/firewall/', '/demo/kernel/', '/demo/secure-chat/',
+    '/products/firewall/complaint/', '/products/ledger/complaint/']) {
     assert.equal(isPublicIndexPath(path), false, path);
-    assert.equal(labReturnPath(path), null, `${path} must not be a second session-gated lab`);
   }
+  const complaint = gatedSurfaces.find(surface => surface.path === '/products/:product/complaint/');
+  assert.match(complaint.reason, /301/);
   const retired = gatedSurfaces.find(surface => surface.path === '/demo/');
   assert.match(retired.reason, /301/);
   const gone = gatedSurfaces.find(surface => surface.path === '/demo/workshop-preview/');

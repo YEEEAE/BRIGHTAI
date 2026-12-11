@@ -1,8 +1,6 @@
 ---
-import RiskWorkspace from '../../../components/RiskWorkspace.astro';
-export const prerender=false;
+// Legacy equivalent of the one official lab route. Permanent redirect only; the
+// product runtime lives at /app/lab/risk-engine/ and nowhere else.
+export const prerender = false;
+return Astro.redirect('/app/lab/risk-engine/', 301);
 ---
-<RiskWorkspace />
-<script>
-  import '../../../scripts/risk-engine';
-</script>
