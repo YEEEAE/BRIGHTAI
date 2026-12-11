@@ -1,0 +1,87 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "architecture": {
+    "resolutionOrder": [
+      "owned trial workspace",
+      "trial workspace shared by membership",
+      "enterprise membership (non-trial tenant)"
+    ],
+    "trialWindow": "48 hours read/write, 7 days read/export, then purge — enforced by the server, never the browser counter",
+    "paidOverride": "An ACTIVE, in-window, non-revoked product entitlement turns the workspace into licensed access; the 48-hour window no longer limits it",
+    "roleMapping": {
+      "OWNER": "ADMIN",
+      "ADMIN": "ADMIN",
+      "MEMBER": "ANALYST"
+    },
+    "leastPrivilegeFix": "A Kernel MEMBER was previously promoted to lab ADMIN. It now maps to ANALYST (read+write, no decide, no manage).",
+    "parallelTrialRefused": "A user who is already an enterprise member cannot create a parallel trial workspace (409 ENTERPRISE_ACCESS_ACTIVE)."
+  },
+  "personas": [
+    {
+      "persona": "new user",
+      "expected": "no workspace, consent only",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "summary.state=pending_consent, mode NONE, addAsset -> TRIAL_NOT_STARTED"
+    },
+    {
+      "persona": "trial owner, active",
+      "expected": "workspace, write allowed",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "state=active, role=ADMIN, can_write=true"
+    },
+    {
+      "persona": "trial member (limited)",
+      "expected": "read+write, no decide",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "role=ANALYST, decideApproval -> FORBIDDEN"
+    },
+    {
+      "persona": "trial expired",
+      "expected": "read/export only, backend blocks writes",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "state=read_only_export, addAsset -> TRIAL_READ_ONLY"
+    },
+    {
+      "persona": "paid workspace",
+      "expected": "licensed, not forced onto trial expiry",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "active entitlement -> mode ENTERPRISE/source LICENSE, write succeeds after expiry"
+    },
+    {
+      "persona": "enterprise member",
+      "expected": "workspace access as ANALYST",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "summary.state=licensed, mode ENTERPRISE, source MEMBERSHIP, write succeeds"
+    },
+    {
+      "persona": "enterprise manager",
+      "expected": "ADMIN authority",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "role=ADMIN, can_write=true"
+    },
+    {
+      "persona": "workspace selector abuse",
+      "expected": "403, never scope",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "listAssets(member, otherTenant) -> WORKSPACE_FORBIDDEN"
+    }
+  ],
+  "commercialGap": {
+    "subscriptionBilling": "NOT IMPLEMENTED",
+    "detail": "There is no payment provider, invoice, renewal or dunning integration. Licence rows are issued by an authorised operator action. This is a commercial gap, not a technical claim of readiness."
+  },
+  "environments": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED",
+    "production": "BLOCKED"
+  }
+}

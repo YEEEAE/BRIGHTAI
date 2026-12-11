@@ -1,0 +1,56 @@
+{
+  "release": "R10.7",
+  "product": "human-gate",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Create request (PENDING)",
+      "status": "VERIFIED_PASS",
+      "evidence": "human-gate-db + service"
+    },
+    {
+      "check": "APPROVED / REJECTED",
+      "status": "VERIFIED_PASS",
+      "evidence": "atomic UPDATE ... WHERE status=PENDING; transition allow-list"
+    },
+    {
+      "check": "EXPIRED",
+      "status": "VERIFIED_PASS",
+      "evidence": "expiry check before decision; derived_status in list view"
+    },
+    {
+      "check": "Decider identity verified",
+      "status": "VERIFIED_PASS",
+      "evidence": "identity comes from the bearer token; role checked server-side"
+    },
+    {
+      "check": "Unauthorised decision refused",
+      "status": "VERIFIED_PASS",
+      "evidence": "ANALYST/MEMBER -> FORBIDDEN (DB test)"
+    },
+    {
+      "check": "Separation of duties",
+      "status": "VERIFIED_PASS",
+      "evidence": "SELF_REVIEW_DENIED; seeded scenario has no requester"
+    },
+    {
+      "check": "Duplicate decision refused",
+      "status": "VERIFIED_PASS",
+      "evidence": "REQUEST_CLOSED 409; concurrent decisions covered by DB test"
+    },
+    {
+      "check": "Firewall and Risk linkage",
+      "status": "VERIFIED_PASS",
+      "evidence": "asset/assessment binding revalidated in the decision transaction"
+    },
+    {
+      "check": "Approval evidence",
+      "status": "VERIFIED_PASS",
+      "evidence": "approval.decided ledger event with correlation"
+    }
+  ]
+}

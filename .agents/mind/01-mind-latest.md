@@ -45,6 +45,13 @@
 
 ## Ledger (الأحدث أولًا)
 
+## [2026-12-11] — R10.7 استحقاقات مؤسسية + تحقق محلي كامل
+- **تم:** `access.mjs` + `withTrial` يدعمان عضوية مؤسسية وترخيصًا نشطًا (لا يُفرض انتهاء 48h على مدفوع)، و`MEMBER→ANALYST` بدل `ADMIN`، ومنع تجربة موازية لعضو مؤسسة، وحراسة `/app/profile|settings/` على الخادم.
+- **التحقق:** PASS محليًا — build 68/typecheck 0، حزمة 938/1/29 (الفشل `ci-workflow-contract` سابق)، استحقاقات 8/8، DB 13/14 (فشل `risk-engine-db` سابق)، inference 6/6، 9/9 مسارًا خاصًا 302، e2e متصفح PARTIAL لعيوب harness.
+- **الحالة:** CONDITIONAL ACCEPTANCE محليًا؛ staging BLOCKED (بناء `72050901` من 2026-12-02 وportal DISABLED، ومخطط 0063)؛ production NO-GO (static، `/app/lab/` 404، 31 جدولًا).
+- **ملفات:** `src/server/trial/access.mjs`, `src/server/trial/service.mjs`, `Audit/R10.7/R10.7-FINAL-CLOSURE.md`.
+- **مفتوح:** موافقات A–E: نشر staging + تحديث `AIGAS_RELEASE_SHA`، تطبيق 0064–0066 بعد snapshot، Google OAuth حقيقي، قرار مخطط الإنتاج، قرار واجهات المؤسسة المفقودة.
+
 ## [2026-12-11] — R10.6 تطبيق AIGAS موحّد بمصادقة أولًا
 - **تم:** حراسة `/app/lab/*` على الخادم 7/7 إلى sign-in مع allowlist `returnTo`، وحذف الطبقة العامة والتجربة الموازية، وشل موحّد + دورة حياة داخل التطبيق.
 - **التحقق:** PASS محليًا — build 68، typecheck 0، 109 اختبارًا مختارًا، 287 API، 25 تجربة؛ HTTP 7/7 302 لغير المصادق و200 بجلسة اختبار. DB/OAuth/48h/staging/production NOT RUN.

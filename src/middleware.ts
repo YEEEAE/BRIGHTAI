@@ -118,6 +118,34 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return harden(response, { portal: true, secureTransport, confidential });
   }
 
+  // Account pages inside the private portal are session-guarded by the server
+  // exactly like the lab routes. Without this, the shell would render and only
+  // the browser would notice the missing session.
+  const accountPath = ['/app/profile/', '/app/settings/'].find(prefix =>
+    normalizedPath === prefix.slice(0, -1) || normalizedPath.startsWith(prefix)) ?? null;
+  if (accountPath) {
+    if (!isPortalEnabled()) {
+      return harden(portalUnavailablePage(context.request), { portal: true, secureTransport });
+    }
+    let authenticated = false;
+    try {
+      authenticated = await hasVerifiedLabSession(context.request);
+    } catch {
+      authenticated = false;
+    }
+    if (!authenticated) {
+      const headers = {
+        Location: `/auth/sign-in/?returnTo=${encodeURIComponent(accountPath)}`,
+        'Cache-Control': 'private, no-store, max-age=0',
+        'CDN-Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      };
+      return harden(new Response(null, { status: 302, headers }), { portal: false, secureTransport });
+    }
+    const response = await next();
+    return harden(response, { portal: true, secureTransport });
+  }
+
   if (isPortalPath(path) || isPortalPath(normalizedPath)) {
     const confidential = /^\/app\/secure-chat(?:\/|$)/.test(normalizedPath);
     let response: Response;

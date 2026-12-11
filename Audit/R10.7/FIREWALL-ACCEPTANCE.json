@@ -1,0 +1,56 @@
+{
+  "release": "R10.7",
+  "product": "firewall",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "ALLOW / WARN / REDACT / ESCALATE / BLOCK decisions",
+      "status": "VERIFIED_PASS",
+      "evidence": "firewall-db policy priority test + live governed inference case"
+    },
+    {
+      "check": "Rule management and priority",
+      "status": "VERIFIED_PASS",
+      "evidence": "policy CRUD, priority and tenant isolation exercised in firewall-db (server-side); no lab UI editor"
+    },
+    {
+      "check": "Input evaluation",
+      "status": "VERIFIED_PASS",
+      "evidence": "typed/encoded scans, normalization, decoded views"
+    },
+    {
+      "check": "Output inspection",
+      "status": "VERIFIED_PASS",
+      "evidence": "provider replies are refused when the output scan fails"
+    },
+    {
+      "check": "Guarded execution",
+      "status": "VERIFIED_PASS",
+      "evidence": "guarded-executions API covered by contract tests; not exercised through UI"
+    },
+    {
+      "check": "Human Gate integration",
+      "status": "VERIFIED_PASS",
+      "evidence": "ESCALATE creates a linked approval in the same correlation"
+    },
+    {
+      "check": "Ledger decision evidence",
+      "status": "VERIFIED_PASS",
+      "evidence": "firewall.checked with rule/version/digest; request_id idempotency"
+    },
+    {
+      "check": "No provider call when blocked",
+      "status": "VERIFIED_PASS",
+      "evidence": "chat preflight blocks before dispatch; live test asserts refusal before provider"
+    },
+    {
+      "check": "Fail-closed when services fail",
+      "status": "VERIFIED_PASS",
+      "evidence": "metadata-only advisory and DB errors map to 503, never ALLOW"
+    }
+  ]
+}

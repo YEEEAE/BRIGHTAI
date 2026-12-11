@@ -1,0 +1,46 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "localCandidate": {
+    "adapter": "@astrojs/node standalone",
+    "serverEntry": "dist/server/entry.mjs",
+    "clientDir": "dist/client",
+    "build": "PASS",
+    "runtimeProbe": {
+      "command": "node scripts/server.mjs with local PG18 + test env",
+      "anonymousLabRoutes": "9/9 returned 302 to /auth/sign-in/ with private, no-store and noindex",
+      "apiAnonymous": "401 UNAUTHORIZED with contract body",
+      "legacyAliases": "/app/firewall/ -> 301 /app/lab/firewall/, /app/trial/workspace/ -> 302 /app/lab/",
+      "retiredPreview": "/demo/workshop-preview/legacy/ -> 410"
+    },
+    "verdict": "VERIFIED_PASS — the Node SSR candidate serves the current application"
+  },
+  "stagingDeployment": {
+    "url": "https://brightai-r51-audit.onrender.com",
+    "commit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+    "head": "3250e31d10ca954e9f227bf26fd1ea2e0d1db8ea",
+    "builtAt": "2026-12-02T21:31:21Z",
+    "portal": "DISABLED",
+    "labRoutes": "404",
+    "releaseConsistency": {
+      "consistent": true,
+      "claimedCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6"
+    },
+    "blocker": "The pin (AIGAS_REQUIRE_PINNED_RELEASE=true + AIGAS_RELEASE_SHA) still names the old commit. A new deploy must update or unset that value; the gate must not be disabled to force a build.",
+    "verdict": "BLOCKED"
+  },
+  "productionDeployment": {
+    "url": "https://brightai.live",
+    "servedBy": "Cloudflare edge in front of a static build",
+    "readyz": 404,
+    "labRoutes": 404,
+    "verdict": "BLOCKED — Node SSR is not the origin"
+  },
+  "provenance": {
+    "AIGAS_RELEASE_SHA": "must equal the deployed commit when set",
+    "RENDER_GIT_COMMIT": "platform claim",
+    "AIGAS_REQUIRE_PINNED_RELEASE": "true in render.yaml; do not disable",
+    "AIGAS_DEPLOY_ID": "optional operator value, null in the current deployment",
+    "AIGAS_IMAGE_DIGEST": "optional operator value, null in the current deployment"
+  }
+}

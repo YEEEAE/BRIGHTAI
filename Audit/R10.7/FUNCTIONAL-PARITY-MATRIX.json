@@ -1,0 +1,272 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "baseline": "3250e31d10ca954e9f227bf26fd1ea2e0d1db8ea",
+  "comparedAgainst": "Enterprise product workspaces and scripts removed in R10.6 (HEAD^) plus the still-present enterprise APIs under /app/api/*",
+  "note": "Verification level is explicit per row. SOURCE means the capability exists in code and markup; DB means a database test exercised it; BROWSER was only available for the shared shell and product route load in this release.",
+  "totals": {
+    "RETAINED": 17,
+    "MISSING": 7,
+    "REPLACED_WITH_EQUIVALENT": 3,
+    "PARTIAL": 3,
+    "INTENTIONALLY_RESTRICTED": 2
+  },
+  "rows": [
+    {
+      "product": "Kernel",
+      "capability": "Organisation create / select / rename",
+      "before": "Kernel admin panel",
+      "after": "Embedded Kernel workspace at /app/lab/kernel/",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Kernel",
+      "capability": "Members, invitations, roles",
+      "before": "Kernel admin panel",
+      "after": "Embedded Kernel workspace",
+      "status": "RETAINED",
+      "verification": "SOURCE + kernel-db PASS"
+    },
+    {
+      "product": "Kernel",
+      "capability": "Policies, versions, approvals, departments, delegations",
+      "before": "Kernel policy console",
+      "after": "Embedded Kernel workspace policy console",
+      "status": "RETAINED",
+      "verification": "SOURCE + kernel-db PASS"
+    },
+    {
+      "product": "Kernel",
+      "capability": "Product access, trial and licence display",
+      "before": "Kernel product grid",
+      "after": "Embedded Kernel product grid",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Kernel",
+      "capability": "Audit activity and pilot report",
+      "before": "Kernel activity list + pilot report",
+      "after": "Embedded activity list; pilot report button retained",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Firewall",
+      "capability": "Rule create / list / priority",
+      "before": "data-create-rule, data-rules, rules API",
+      "after": "No rule editor in the lab product; /app/api/firewall/rules remains server-side only",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Firewall",
+      "capability": "Evaluate input, decode, redact, escalate, block",
+      "before": "data-evaluate",
+      "after": "Lab firewall panel (evaluate + findings + redacted text)",
+      "status": "REPLACED_WITH_EQUIVALENT",
+      "verification": "SOURCE + firewall-db PASS"
+    },
+    {
+      "product": "Firewall",
+      "capability": "Decision history with filter/search",
+      "before": "data-decisions",
+      "after": "History table with search and action filter",
+      "status": "REPLACED_WITH_EQUIVALENT",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Firewall",
+      "capability": "Rule templates and provider mode control",
+      "before": "data-templates, data-log-mode",
+      "after": "Not present in the unified product",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Firewall",
+      "capability": "Guarded execution queue",
+      "before": "guarded-executions API",
+      "after": "Server API only; no UI",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Asset registry (create/list)",
+      "before": "data-assets, data-asset-form",
+      "after": "Lab asset form + list",
+      "status": "REPLACED_WITH_EQUIVALENT",
+      "verification": "SOURCE + DB"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Assessment with likelihood/impact matrix",
+      "before": "data-assessment-form",
+      "after": "Lab assessment form with preset matrix",
+      "status": "RETAINED",
+      "verification": "SOURCE + DB"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Residual assessment and treatment text",
+      "before": "data-residual-preview, data-treatment-form",
+      "after": "Residual captured in assessment details; no separate treatment CRUD",
+      "status": "PARTIAL",
+      "verification": "SOURCE + risk-residual-db PASS"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Assessment history / revisions",
+      "before": "data-history, data-revisions",
+      "after": "Assessment history list only; revisions API unused",
+      "status": "PARTIAL",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Risk actions register",
+      "before": "data-actions",
+      "after": "Missing",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Comparison, archive, pagination and export",
+      "before": "data-comparison, data-archive-form, data-export",
+      "after": "Export exists only as a server report endpoint; UI exposes the ledger report instead",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Risk Engine",
+      "capability": "Model advisory on an assessment",
+      "before": "data-assist",
+      "after": "Lab advisory action",
+      "status": "RETAINED",
+      "verification": "SOURCE + live inference PASS"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Create approval request",
+      "before": "data-create",
+      "after": "Lab request form",
+      "status": "RETAINED",
+      "verification": "SOURCE + human-gate-db PASS"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Approve / reject with separation of duties",
+      "before": "data-requests decision",
+      "after": "Lab decision form with server authority checks",
+      "status": "RETAINED",
+      "verification": "SOURCE + human-gate-db PASS"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Expiry, idempotent decisions, evidence",
+      "before": "policy summary + decisions",
+      "after": "Server expiry, single transition, ledger evidence",
+      "status": "RETAINED",
+      "verification": "DB"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Delegations (grant/revoke reviewer authority)",
+      "before": "data-delegate, data-delegations",
+      "after": "Missing in the lab product; /app/api/human-gate/delegations unused by the UI",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Policy summary / rename request",
+      "before": "data-policy, data-rename",
+      "after": "Missing in the lab product; Kernel policy console covers policy authoring",
+      "status": "INTENTIONALLY_RESTRICTED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Human Gate",
+      "capability": "Search and status filter",
+      "before": "data-filter",
+      "after": "Search + status filter present",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Ledger",
+      "capability": "Event list, search and filter",
+      "before": "data-search, data-filter",
+      "after": "Lab ledger search and filter",
+      "status": "RETAINED",
+      "verification": "SOURCE + ledger-db PASS"
+    },
+    {
+      "product": "Ledger",
+      "capability": "Chain verify and tamper detection",
+      "before": "data-verify",
+      "after": "verify-chain action + verifier",
+      "status": "RETAINED",
+      "verification": "DB PASS"
+    },
+    {
+      "product": "Ledger",
+      "capability": "Report export",
+      "before": "data-export",
+      "after": "data-export-report action using the server report endpoint",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Ledger",
+      "capability": "Manual event creation and classification filters",
+      "before": "data-create, data-classification",
+      "after": "Events are generated by operations; no manual create, limited classification filters",
+      "status": "INTENTIONALLY_RESTRICTED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Secure Chat",
+      "capability": "Conversation list and new chat",
+      "before": "data-session-list, data-new-chat",
+      "after": "Client conversation list + new chat",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Secure Chat",
+      "capability": "Send, cancel, retry, follow-ups",
+      "before": "data-send, data-cancel, data-retry",
+      "after": "Composer, stop, retry, authored follow-ups",
+      "status": "RETAINED",
+      "verification": "SOURCE + secure-chat-db PASS"
+    },
+    {
+      "product": "Secure Chat",
+      "capability": "Model status and evidence drawer",
+      "before": "data-model-status",
+      "after": "Provider chip + evidence drawer",
+      "status": "RETAINED",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Secure Chat",
+      "capability": "Usage counters and policy limits display",
+      "before": "data-usage, data-limits",
+      "after": "Not present",
+      "status": "MISSING",
+      "verification": "SOURCE"
+    },
+    {
+      "product": "Secure Chat",
+      "capability": "Persistent chat logs across sessions",
+      "before": "Server-side session record",
+      "after": "Ledger evidence per turn; no cross-session transcript view",
+      "status": "PARTIAL",
+      "verification": "SOURCE + DB"
+    }
+  ]
+}

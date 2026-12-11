@@ -1,0 +1,78 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Cross-tenant read/write",
+      "status": "VERIFIED_PASS",
+      "evidence": "trial-tenancy-db: tenant A cannot read or write tenant B content"
+    },
+    {
+      "check": "IDOR on workspace selector",
+      "status": "VERIFIED_PASS",
+      "evidence": "requested workspace not owned -> WORKSPACE_FORBIDDEN (new DB test)"
+    },
+    {
+      "check": "RBAC",
+      "status": "VERIFIED_PASS",
+      "evidence": "MEMBER -> ANALYST; decide refused; least privilege proven"
+    },
+    {
+      "check": "ABAC / licence state",
+      "status": "VERIFIED_PASS",
+      "evidence": "entitlement window and revocation checked per request"
+    },
+    {
+      "check": "RLS",
+      "status": "VERIFIED_PASS",
+      "evidence": "74/76 tables on staging; local fixture install asserts RLS posture"
+    },
+    {
+      "check": "CSRF / origin",
+      "status": "VERIFIED_PASS",
+      "evidence": "apiBoundary + hasTrustedApiOrigin; cross-site form POST 403"
+    },
+    {
+      "check": "Open redirect",
+      "status": "VERIFIED_PASS",
+      "evidence": "safeLabReturnTo allow-list; external/encoded/traversal rejected"
+    },
+    {
+      "check": "Session revocation",
+      "status": "PARTIAL",
+      "evidence": "endpoint and DB update exist; browser flow not exercised"
+    },
+    {
+      "check": "Trial entitlement",
+      "status": "VERIFIED_PASS",
+      "evidence": "expired trial writes refused at the service layer"
+    },
+    {
+      "check": "Direct API access",
+      "status": "VERIFIED_PASS",
+      "evidence": "bearer required; anonymous 401"
+    },
+    {
+      "check": "Private cache and cross-account leakage",
+      "status": "VERIFIED_PASS",
+      "evidence": "private, no-store, CDN-Cache-Control no-store, Vary: Authorization/Cookie on every portal response"
+    },
+    {
+      "check": "Fail-closed",
+      "status": "VERIFIED_PASS",
+      "evidence": "portal disabled -> 503; auth failure -> redirect, never content"
+    },
+    {
+      "check": "Two-account browser isolation",
+      "status": "NOT_VERIFIED",
+      "evidence": "two-account browser flow not completed in this release"
+    }
+  ],
+  "notes": [
+    "Staging and production RLS/role state was read only; no cloud mutation was executed."
+  ]
+}

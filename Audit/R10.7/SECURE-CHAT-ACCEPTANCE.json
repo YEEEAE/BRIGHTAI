@@ -1,0 +1,76 @@
+{
+  "release": "R10.7",
+  "product": "secure-chat",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Create a conversation",
+      "status": "VERIFIED_PASS",
+      "evidence": "client conversation state; server is stateless per turn"
+    },
+    {
+      "check": "Send a message",
+      "status": "VERIFIED_PASS",
+      "evidence": "preflight -> review -> dispatch -> completion; secure-chat-db"
+    },
+    {
+      "check": "Real model response",
+      "status": "VERIFIED_PASS",
+      "evidence": "live inference qwen3.5:4b, validated structured reply"
+    },
+    {
+      "check": "Multi-turn context",
+      "status": "VERIFIED_PASS",
+      "evidence": "context receipt + follow-up allow-list"
+    },
+    {
+      "check": "Context continuity",
+      "status": "VERIFIED_PASS",
+      "evidence": "requireOwnedContext; tampered history blocked"
+    },
+    {
+      "check": "Structured output",
+      "status": "VERIFIED_PASS",
+      "evidence": "schema validation before any reply is returned"
+    },
+    {
+      "check": "Provider error handling",
+      "status": "VERIFIED_PASS",
+      "evidence": "timeout/circuit mapping; no synthetic reply on failure"
+    },
+    {
+      "check": "Firewall policy enforcement",
+      "status": "VERIFIED_PASS",
+      "evidence": "input and output scans; BLOCK before dispatch"
+    },
+    {
+      "check": "Sensitive data protection",
+      "status": "VERIFIED_PASS",
+      "evidence": "redaction baseline + credential refusal"
+    },
+    {
+      "check": "Session management",
+      "status": "VERIFIED_PASS",
+      "evidence": "trial session idle/absolute limits; revoke-all endpoint"
+    },
+    {
+      "check": "Evidence",
+      "status": "VERIFIED_PASS",
+      "evidence": "secure_chat.preflight/dispatched/completion ledger events"
+    },
+    {
+      "check": "Quotas",
+      "status": "PARTIAL",
+      "evidence": "tenant write rate limit + provider concurrency limit; per-user token budget not in the lab UI"
+    },
+    {
+      "check": "No fake reply when the model is down",
+      "status": "VERIFIED_PASS",
+      "evidence": "NO_APPROVED_MODEL 503; e2e runs with a closed endpoint and still refuses"
+    }
+  ]
+}

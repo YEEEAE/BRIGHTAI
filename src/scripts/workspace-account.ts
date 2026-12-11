@@ -104,7 +104,7 @@ function mountAccount(root: HTMLDetailsElement) {
       const data = await response.json();
       if (version !== generation || !root.open) return;
       trialStatus.textContent = trialStateLabel(data.state, data.purge_confirmed);
-      if (data.lifecycle?.can_write && Number.isFinite(data.lifecycle.remaining_ms)) {
+      if (data.lifecycle?.can_write && data.lifecycle.remaining_ms != null && Number.isFinite(data.lifecycle.remaining_ms)) {
         const remaining = trialCountdown(data.lifecycle.remaining_ms);
         const tick = () => {
           const left = remaining();

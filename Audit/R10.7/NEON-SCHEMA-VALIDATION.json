@@ -1,0 +1,81 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "staging": {
+    "project": "rapid-smoke-85386515",
+    "branch": "br-cold-fog-be0qasyy",
+    "database": "neondb",
+    "readOnly": true,
+    "tables": 76,
+    "indexes": 167,
+    "foreignKeys": 148,
+    "uniqueConstraints": 42,
+    "policies": 149,
+    "rlsEnabled": 74,
+    "rlsForced": 18,
+    "aigasTablesWithoutRls": [
+      "aigas_trial_auth_events",
+      "aigas_trial_rate_limits"
+    ],
+    "roles": [
+      {
+        "name": "aigas_app_login",
+        "login": true,
+        "superuser": false,
+        "bypassRls": false
+      },
+      {
+        "name": "aigas_runtime",
+        "login": false,
+        "superuser": false,
+        "bypassRls": false
+      },
+      {
+        "name": "aigas_trial_lifecycle",
+        "login": false,
+        "superuser": false,
+        "bypassRls": false
+      },
+      {
+        "name": "neondb_owner",
+        "login": true,
+        "superuser": false,
+        "bypassRls": true
+      }
+    ],
+    "appliedHead": "0063",
+    "drift": [
+      {
+        "migration": "0064_aigas_trial_risk_details.sql",
+        "missing": "aigas_trial_assessments.details",
+        "impact": "assessment creation with details fails 42703 -> TRIAL_SCHEMA_MISSING"
+      },
+      {
+        "migration": "0065_aigas_trial_approval_description.sql",
+        "missing": "aigas_trial_approvals.description",
+        "impact": "approval creation fails 42703"
+      },
+      {
+        "migration": "0066_aigas_abuse_table_rls.sql",
+        "missing": "RLS on two abuse tables",
+        "impact": "app-level readiness refuses to report RLS ENFORCED"
+      }
+    ],
+    "verdict": "BLOCKED — schema behind source; cannot run the current application"
+  },
+  "production": {
+    "project": "young-frog-60183055",
+    "branch": "br-young-bird-b43proeb",
+    "readOnly": true,
+    "tables": 31,
+    "rlsEnabled": 31,
+    "policies": 2,
+    "verdict": "BLOCKED — production schema is far behind (31 vs 76 tables); no cutover possible without a proven migration path"
+  },
+  "local": {
+    "engine": "PostgreSQL 18 (disposable fixture cluster on 127.0.0.1:5455)",
+    "migrationsApplied": "0001..0066 from migrations/",
+    "verification": "installSchema + 14 DB suites; 13 pass / 1 pre-existing failure",
+    "verdict": "VERIFIED for the schema and isolation assertions exercised"
+  }
+}

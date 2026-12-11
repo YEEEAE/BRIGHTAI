@@ -1,9 +1,9 @@
 export interface TrialLifecycle {
   state: string;
-  started_at: string;
-  expires_at: string;
-  read_only_until: string;
-  remaining_ms: number;
+  started_at: string | null;
+  expires_at: string | null;
+  read_only_until: string | null;
+  remaining_ms: number | null;
   can_write: boolean;
   can_read: boolean;
   can_export: boolean;
@@ -17,6 +17,7 @@ export function trialStateLabel(state: string, purgeConfirmed = false) {
     case 'expiring': return 'تنتهي قريبًا';
     case 'read_only_export': return 'للقراءة والتصدير فقط';
     case 'purged': return purgeConfirmed ? 'حُذفت محتويات المساحة' : 'انتهت فترة الإتاحة';
+    case 'licensed': return 'وصول مؤسسي';
     case 'revoked': return 'أُلغيت صلاحية التجربة';
     default: return 'حالة التجربة غير متاحة';
   }
@@ -33,8 +34,11 @@ export function trialClockText(milliseconds: number) {
     .map(value => String(value).padStart(2, '0')).join(':');
 }
 
-export function trialDate(value: string) {
+export function trialDate(value: string | null | undefined) {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return '—';
   return new Intl.DateTimeFormat('ar-SA', {
     calendar: 'gregory', timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short',
-  }).format(new Date(value));
+  }).format(date);
 }

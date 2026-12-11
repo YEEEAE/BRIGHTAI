@@ -1,0 +1,209 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "baseline": "3250e31d10ca954e9f227bf26fd1ea2e0d1db8ea",
+  "decision": {
+    "staging": "CONDITIONAL ACCEPTANCE (local verified; staging gates blocked on owner actions)",
+    "production": "NO-GO",
+    "rationale": "Local application, database, entitlement, product and provider behaviour are verified with evidence. Staging runs an older build with the portal disabled and a schema three migrations behind; production does not serve the application at all."
+  },
+  "weights": {
+    "infrastructureAndSsr": 10,
+    "neonAndDatabase": 10,
+    "authentication": 10,
+    "trialAndEntitlements": 10,
+    "products": 30,
+    "kernelIntegration": 10,
+    "aiProvider": 5,
+    "securityAndTenancy": 10,
+    "browserAndPerformance": 5
+  },
+  "scores": [
+    {
+      "area": "Infrastructure and SSR",
+      "weight": 10,
+      "score": 3,
+      "status": "PARTIAL",
+      "note": "Local SSR candidate VERIFIED; staging deploy BLOCKED; production static"
+    },
+    {
+      "area": "Neon and database",
+      "weight": 10,
+      "score": 5,
+      "status": "PARTIAL",
+      "note": "Local schema verified by 14 DB suites; staging drift 0064-0066; production 31 tables"
+    },
+    {
+      "area": "Authentication",
+      "weight": 10,
+      "score": 5,
+      "status": "PARTIAL",
+      "note": "Server guard 9/9; OTP sign-up verified; Google OAuth BLOCKED; sign-out/revoke NOT_VERIFIED"
+    },
+    {
+      "area": "Trial and entitlements",
+      "weight": 10,
+      "score": 8,
+      "status": "VERIFIED_PASS",
+      "note": "Eight-persona matrix, paid override, backend expiry; billing integration absent"
+    },
+    {
+      "area": "Products (5 x 6)",
+      "weight": 30,
+      "score": 20,
+      "status": "PARTIAL",
+      "note": "Firewall/Human Gate/Ledger/Chat verified locally; Risk PARTIAL; browser coverage partial"
+    },
+    {
+      "area": "Kernel and integration",
+      "weight": 10,
+      "score": 6,
+      "status": "PARTIAL",
+      "note": "Kernel DB and cross-product chains verified; no orchestration claimed"
+    },
+    {
+      "area": "AI provider",
+      "weight": 5,
+      "score": 3,
+      "status": "PARTIAL",
+      "note": "Live local inference 6/6; staging provider BLOCKED; production envelope NOT_APPROVED"
+    },
+    {
+      "area": "Security and tenancy",
+      "weight": 10,
+      "score": 6,
+      "status": "PARTIAL",
+      "note": "RLS/isolation/RBAC/CSRF/open-redirect verified; two-account browser NOT_VERIFIED; staging RLS gap"
+    },
+    {
+      "area": "Browser and performance",
+      "weight": 5,
+      "score": 2,
+      "status": "PARTIAL",
+      "note": "Onboarding responsive + axe clean; full interactive and expiry audits not run"
+    }
+  ],
+  "readiness": 58,
+  "testSuccessRate": {
+    "passed": 938,
+    "failed": 1,
+    "skipped": 29,
+    "total": 968,
+    "rate": "99.9% of non-skipped tests"
+  },
+  "separationNote": "Readiness (58/100) is not test success (938/939) and not coverage. Blocked and untested areas receive no readiness points.",
+  "gates": [
+    {
+      "gate": "7/7 routes work",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "5/5 products on a real backend",
+      "status": "PARTIAL",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Google authentication proven",
+      "status": "BLOCKED",
+      "environment": "STAGING"
+    },
+    {
+      "gate": "Real database proven",
+      "status": "PARTIAL",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Trial lifecycle proven",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Entitlements correct",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "AI provider connectivity proven",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Kernel and product integration proven",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Zero data leakage",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Zero simulation",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Zero fake results",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Zero unjustified loss of enterprise functions",
+      "status": "PARTIAL",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Zero open P0/P1",
+      "status": "PARTIAL",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Build, typecheck, full tests",
+      "status": "PARTIAL",
+      "environment": "LOCAL"
+    },
+    {
+      "gate": "Staging acceptance",
+      "status": "BLOCKED",
+      "environment": "STAGING"
+    },
+    {
+      "gate": "Production cutover",
+      "status": "BLOCKED",
+      "environment": "PRODUCTION"
+    }
+  ],
+  "p0p1": [
+    {
+      "id": "P1-STAGING-BUILD",
+      "severity": "P1",
+      "status": "OPEN",
+      "detail": "Staging runs commit 72050901 (2026-12-02) with portal DISABLED; no lab route exists in the deployed build. Owner: deploy authorization."
+    },
+    {
+      "id": "P1-STAGING-SCHEMA",
+      "severity": "P1",
+      "status": "OPEN",
+      "detail": "Staging is at 0063; 0064/0065/0066 missing. Owner: migration approval."
+    },
+    {
+      "id": "P1-PROD-ORIGIN",
+      "severity": "P1",
+      "status": "OPEN",
+      "detail": "Production serves a static build; /app/lab/ 404. Owner: DNS/origin decision, out of R10.7 scope."
+    },
+    {
+      "id": "P1-PROD-SCHEMA",
+      "severity": "P1",
+      "status": "OPEN",
+      "detail": "Production has 31 tables vs 76 required. Owner: schema convergence decision."
+    },
+    {
+      "id": "P2-MISSING-ENTERPRISE-UI",
+      "severity": "P2",
+      "status": "OPEN",
+      "detail": "Firewall rule editor, Risk treatments/revisions/actions/comparison, Human Gate delegations, chat usage counters are not exposed in the unified lab. Server APIs remain; classification in FUNCTIONAL-PARITY-MATRIX.json."
+    }
+  ]
+}

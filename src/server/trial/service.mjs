@@ -23,7 +23,8 @@ import {
 } from '../../engines/governance/index.mjs';
 import { productNavigation } from '../../shared/product-navigation.mjs';
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
-import { DEFAULT_TRIAL_CONFIG, advance, canRead, canWrite, describe } from './lifecycle.mjs';
+import { DEFAULT_TRIAL_CONFIG, advance, canWrite, describe } from './lifecycle.mjs';
+import { effectiveAccess, entitlementGrantsAccess, labRoleForKernelRole, licensedLifecycle } from './access.mjs';
 import {
   approvalAccess,
   approvalExpiresAt,
@@ -81,6 +82,80 @@ async function workspaceForOwner(db, userId) {
   )).rows[0] ?? null;
 }
 
+// A member of a trial workspace (not its owner) reaches that same workspace.
+// Inviting a member means sharing the workspace, not starting a second trial.
+// The membership list is read from the actor's own rows; the trial row itself
+// becomes readable only after the tenant scope is set for that exact member.
+async function trialWorkspaceForMember(db, userId) {
+  const ready = (await db.query("SELECT to_regprocedure('public.aigas_is_trial_workspace(uuid)') IS NOT NULL AS ready")).rows[0]?.ready;
+  if (!ready) return null;
+  const memberships = (await db.query(
+    'SELECT tenant_id FROM public.aigas_memberships WHERE user_id = $1 ORDER BY created_at, tenant_id',
+    [userId],
+  )).rows;
+  for (const { tenant_id } of memberships) {
+    const isTrial = (await db.query('SELECT public.aigas_is_trial_workspace($1) AS trial', [tenant_id])).rows[0]?.trial;
+    if (isTrial !== true) continue;
+    await setTenantScope(db, tenant_id, userId);
+    const row = (await db.query(
+      `SELECT w.*, t.name AS tenant_name
+         FROM public.aigas_trial_workspaces w
+         JOIN public.aigas_tenants t ON t.id = w.tenant_id
+        WHERE w.tenant_id = $1`,
+      [tenant_id],
+    )).rows[0];
+    if (row) return row;
+  }
+  // No trial workspace resolved: drop the tenant context so the next
+  // resolution step never inherits a scope it did not select.
+  await setActorScope(db, userId);
+  return null;
+}
+
+// A paying workspace is entitled even when its trial window has closed. The
+// probe is schema-guarded: an older database without the entitlement table is
+// reported as "no licence", never as an active one.
+async function commercialFor(db, tenantId) {
+  try {
+    const ready = (await db.query("SELECT to_regclass('public.aigas_product_entitlements') IS NOT NULL AS ready")).rows[0]?.ready;
+    if (!ready) return false;
+    const rows = (await db.query(
+      `SELECT tenant_id, product_slug, entitlement_kind, state, starts_at, ends_at, revoked_at
+         FROM public.aigas_product_entitlements WHERE tenant_id=$1 AND state='ACTIVE'`,
+      [tenantId],
+    )).rows;
+    const now = Date.now();
+    return rows.some(row => entitlementGrantsAccess(row, now));
+  } catch (error) {
+    // A denied read is not a licence. The trial rules stay in force.
+    if (['42P01', '42703', '42501'].includes(error?.code)) return false;
+    throw error;
+  }
+}
+
+// Enterprise membership for an account that does not own a trial workspace.
+// Trial workspaces are excluded so an invited trial member is still resolved by
+// the trial path, with its lifecycle and its own role. An owner's own trial
+// workspace is never treated as an enterprise workspace.
+async function enterpriseMembership(db, userId) {
+  const rows = (await db.query(
+    `SELECT m.tenant_id, m.role, t.name AS tenant_name, t.created_at
+       FROM public.aigas_memberships m
+       JOIN public.aigas_tenants t ON t.id = m.tenant_id
+      WHERE m.user_id = $1
+      ORDER BY CASE m.role WHEN 'OWNER' THEN 0 WHEN 'ADMIN' THEN 1 ELSE 2 END, t.created_at, m.tenant_id`,
+    [userId],
+  )).rows;
+  if (!rows.length) return null;
+  const ready = (await db.query("SELECT to_regprocedure('public.aigas_is_trial_workspace(uuid)') IS NOT NULL AS ready")).rows[0]?.ready;
+  if (!ready) return rows[0];
+  const trials = new Set((await db.query(
+    'SELECT tenant_id FROM unnest($1::uuid[]) AS scope(tenant_id) WHERE public.aigas_is_trial_workspace(tenant_id)',
+    [rows.map(row => row.tenant_id)],
+  )).rows.map(row => row.tenant_id));
+  return rows.find(row => !trials.has(row.tenant_id)) ?? null;
+}
+
 async function roleFor(db, tenantId, userId) {
   const row = (await db.query('SELECT role FROM public.aigas_lock_member($1,$2)', [tenantId, userId])).rows[0];
   return row?.role ?? null;
@@ -92,8 +167,13 @@ function permissionFor(operation) {
   return 'write';
 }
 
-// Every trial operation starts from the verified identity, resolves the owner's
-// workspace on the server, and only then sets the tenant GUC. A workspace query
+// Every lab operation starts from the verified identity and resolves the
+// workspace on the server. Two independent sources are supported and never
+// merged:
+//   * a trial workspace owned by the account (its 48-hour lifecycle applies),
+//   * an enterprise membership (the lifecycle does not apply).
+// A trial workspace that carries an active licence is treated as a paying
+// customer: the trial window no longer restricts read/write. A workspace query
 // value can narrow the selection; it can never grant it.
 export async function withTrial(identity, requestedTenant, operation, work, { allowMissing = false, allowPurged = false } = {}) {
   if (requestedTenant != null && !/^[0-9a-f-]{36}$/i.test(requestedTenant)) {
@@ -107,9 +187,37 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [workspace.tenant_id]);
         workspace = await workspaceForOwner(db, identity.userId);
       }
+      let mode = workspace ? 'TRIAL' : 'NONE';
+      if (!workspace) {
+        // Invited trial members share the owner's workspace.
+        const shared = await trialWorkspaceForMember(db, identity.userId);
+        if (shared) {
+          await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [shared.tenant_id]);
+          workspace = shared;
+          mode = 'TRIAL';
+        }
+      }
+      if (!workspace) {
+        const membership = await enterpriseMembership(db, identity.userId);
+        if (membership) {
+          await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [membership.tenant_id]);
+          workspace = {
+            tenant_id: membership.tenant_id,
+            tenant_name: membership.tenant_name,
+            state: 'licensed',
+            started_at: null, expires_at: null, expiring_at: null, read_only_until: null,
+          };
+          mode = 'ENTERPRISE';
+        }
+      }
       if (!workspace) {
         if (requestedTenant != null) throw trialError('WORKSPACE_FORBIDDEN', 'مساحة التجربة المحددة لا تخص هذا الحساب.', 403);
-        if (allowMissing) return work(db, { workspace: null, role: null, now: await serverNow(db) });
+        if (allowMissing) {
+          return work(db, {
+            workspace: null, role: null, now: await serverNow(db), state: 'pending_consent',
+            access: effectiveAccess({ mode: 'NONE' }),
+          });
+        }
         throw trialError('TRIAL_NOT_STARTED', 'لم تبدأ مساحة تجربة لهذا الحساب بعد.', 404);
       }
       if (requestedTenant != null && requestedTenant !== workspace.tenant_id) {
@@ -117,29 +225,33 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       }
       await setTenantScope(db, workspace.tenant_id, identity.userId);
       const membershipRole = await roleFor(db, workspace.tenant_id, identity.userId);
-      // Legacy owners retain their Kernel membership. Map the role only here,
-      // after resolving the owned trial workspace and locking its membership.
-      const role = membershipRole === 'MEMBER' ? 'ADMIN' : membershipRole;
+      // Kernel roles map to the lab's least-privilege roles: OWNER/ADMIN manage,
+      // a plain MEMBER is an ANALYST and never inherits ADMIN authority.
+      const role = labRoleForKernelRole(membershipRole);
       if (!role) throw trialError('FORBIDDEN', 'العضوية غير سارية.', 403);
       if (!can(role, permissionFor(operation))) {
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
       }
       const now = await serverNow(db);
-      const state = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state;
-      if (state === 'purged' && !allowPurged) {
+      const commercial = mode === 'ENTERPRISE' ? false : await commercialFor(db, workspace.tenant_id);
+      const state = mode === 'TRIAL'
+        ? advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state
+        : 'licensed';
+      const access = effectiveAccess({ mode, role, state, commercial });
+      if (state === 'purged' && !access.commercial && !allowPurged) {
         throw trialError('TRIAL_PURGED', 'حُذفت محتويات مساحة التجربة.', 410);
       }
-      if (['write', 'decide'].includes(operation) && !canWrite(state)) {
+      if (['write', 'decide'].includes(operation) && !access.can_write) {
         throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.', 403);
       }
-      if (operation === 'read' && !canRead(state) && !allowPurged) {
+      if (operation === 'read' && !access.can_read && !access.commercial && !allowPurged) {
         throw trialError('TRIAL_NOT_READABLE', 'مساحة التجربة غير متاحة للقراءة.', 403);
       }
       if (['write', 'decide'].includes(operation)) {
         const budget = await consumeDatabaseRateLimit(db, 'workspace_write', workspace.tenant_id);
         if (!budget.allowed) throw trialError('RATE_LIMITED', 'تجاوزت عمليات التجربة الحد المسموح. حاول لاحقًا.', 429);
       }
-      return work(db, { workspace, role, now, state });
+      return work(db, { workspace, role, now, state, access, mode });
     });
   } catch (error) {
     throw mapDbError(error);
@@ -208,15 +320,16 @@ async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
 }
 
 export async function summary(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now }) => {
-    if (!workspace) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
+    if (!workspace || access.mode === 'NONE') {
       return {
         configured: true, state: 'pending_consent', role: null, tenant_id: null,
         consent: { version: CONSENT_VERSION, text: CONSENT_TEXT, accepted_at: null },
+        lifecycle: null,
+        access: { mode: 'NONE', source: null, can_read: false, can_write: false, can_export: false },
         limits: DEFAULT_TRIAL_CONFIG,
       };
     }
-    const state = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state;
     const consent = (await db.query(
       'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 ORDER BY accepted_at DESC LIMIT 1',
       [workspace.tenant_id, identity.userId],
@@ -232,15 +345,16 @@ export async function summary(identity, requestedTenant) {
     )).rows[0];
     return {
       configured: true,
-      state,
+      state: access.state,
       role,
       tenant_id: workspace.tenant_id,
       tenant_name: workspace.tenant_name,
       consent: consent
         ? { version: consent.text_version, accepted_at: consent.accepted_at, text: CONSENT_TEXT }
         : { version: CONSENT_VERSION, accepted_at: null, text: CONSENT_TEXT },
-      purge_confirmed: workspace.state === 'purged',
-      lifecycle: describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG),
+      purge_confirmed: access.state === 'purged',
+      lifecycle: access.mode === 'ENTERPRISE' ? licensedLifecycle(access) : describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG),
+      access: { mode: access.mode, source: access.source, can_read: access.can_read, can_write: access.can_write, can_export: access.can_export },
       counts,
       limits: DEFAULT_TRIAL_CONFIG,
     };
@@ -253,16 +367,16 @@ export async function summary(identity, requestedTenant) {
 // are enabled by the trial workspace itself, so no per-product approval exists.
 export async function provisioning(identity, requestedTenant, request) {
   const provider = request ? await verifiedLabSession(request, identity.userId) : null;
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now }) => {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
     const consent = workspace
       ? (await db.query(
         'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 AND text_version=$3',
         [workspace.tenant_id, identity.userId, CONSENT_VERSION],
       )).rows[0] ?? null
       : null;
-    const state = workspace ? advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state : 'pending_consent';
-    const readable = workspace ? canRead(state) : false;
+    const readable = workspace ? access.can_read : false;
     const membershipRole = workspace ? role : null;
+    const enterprise = workspace ? access.mode === 'ENTERPRISE' : false;
     const productList = productNavigation.map(item => ({
       slug: item.slug, name: item.name, benefit: item.summary,
       href: `/app/lab/${item.slug}/`, enabled: readable,
@@ -273,25 +387,29 @@ export async function provisioning(identity, requestedTenant, request) {
         provider?.user?.emailVerified === true ? 'done' : 'pending',
         provider?.user?.emailVerified === true ? 'الحساب موثّق وجلسة المزوّد سارية.' : 'بانتظار توثيق البريد.'),
       step('consent', `تسجيل الموافقة (${CONSENT_VERSION})`,
-        consent ? 'done' : 'pending',
-        consent ? 'حُفظت نسخة النص ووقت الموافقة.' : 'بانتظار الموافقة الصريحة.'),
+        consent || enterprise ? 'done' : 'pending',
+        consent ? 'حُفظت نسخة النص ووقت الموافقة.'
+          : enterprise ? 'وصول مؤسسي عبر عضوية قائمة؛ لا تجربة موازية.' : 'بانتظار الموافقة الصريحة.'),
       step('workspace', 'تجهيز مساحة العمل المعزولة',
         membershipRole ? 'done' : 'pending',
         membershipRole ? 'المساحة معزولة وعضويتك سارية.' : 'لم تُنشأ مساحة بعد.'),
       step('products', 'تحميل المنتجات المتاحة',
         readable ? 'done' : 'pending',
-        readable ? 'خمسة منتجات مفعّلة داخل مساحة التجربة.' : 'تظهر بعد تجهيز المساحة.'),
+        readable ? 'خمسة منتجات مفعّلة داخل مساحة العمل.' : 'تظهر بعد تجهيز المساحة.'),
       step('ready', 'مساحة العمل جاهزة',
         readable && membershipRole ? 'done' : 'pending',
         readable && membershipRole ? 'تحقّق الخادم من اكتمال التهيئة.' : 'لا يُعرض النجاح قبل تحقق الخادم.'),
     ];
     return {
       configured: true,
-      state,
+      state: access.state,
       role: membershipRole,
       tenant_id: workspace?.tenant_id ?? null,
       consent: { version: CONSENT_VERSION, accepted_at: consent?.accepted_at ?? null, text: CONSENT_TEXT },
-      lifecycle: workspace ? describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG) : null,
+      lifecycle: workspace
+        ? (access.mode === 'ENTERPRISE' ? licensedLifecycle(access) : describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG))
+        : null,
+      access: { mode: access.mode, source: access.source, can_read: access.can_read, can_write: access.can_write, can_export: access.can_export },
       steps,
       complete: steps.every(item => item.status === 'done'),
       products: productList,
@@ -388,6 +506,13 @@ export async function acceptConsent(identity, request, { version, ipHash } = {})
       await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 34))', [identity.userId]);
       const existing = await workspaceForOwner(db, identity.userId);
       if (!existing) {
+        // A member of an enterprise workspace already has a real workspace.
+        // Starting a parallel trial would create two access sources for one
+        // account, so it is refused instead of silently allowed.
+        const enterprise = await enterpriseMembership(db, identity.userId);
+        if (enterprise) {
+          throw trialError('ENTERPRISE_ACCESS_ACTIVE', 'هذا الحساب عضو في مساحة مؤسسية؛ استخدم مساحة مؤسستك.', 409);
+        }
         const policy = classifyEmail(provider.user.email, { allowFreeMail: freeMailEnabled() });
         if (!policy.allowed) throw trialError(policy.code, 'البريد الموثّق غير مؤهل لمساحة التجربة.', 403);
       }
@@ -612,9 +737,9 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     },
   });
   signal?.throwIfAborted();
-  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state }) => {
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
-    if (!can(role, 'write') || !canWrite(state)) {
+    if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     const receipt = result.receipt;
@@ -631,8 +756,8 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
 export async function explainTrialRisk(identity, requestedTenant, body, signal) {
   const { assessment_id: assessmentId } = body;
   if (!checkRequestId.safeParse(assessmentId).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.');
-  const authorize = async (db, { workspace, role, state }) => {
-    if (!can(role, 'write') || !canWrite(state)) {
+  const authorize = async (db, { workspace, role, state, access }) => {
+    if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'اقتراحات المخاطر تتطلب مساحة قابلة للكتابة.', 403);
     }
     const assessment = (await db.query(
@@ -817,8 +942,10 @@ export async function listChecks(identity, requestedTenant) {
 }
 
 export async function listApprovals(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state }) => {
-    const lifecycle = describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
+    const lifecycle = access.mode === 'ENTERPRISE'
+      ? licensedLifecycle(access)
+      : describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
     const approvals = (await db.query('SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
     const assets = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
     const assessments = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
@@ -889,8 +1016,8 @@ export async function listApprovals(identity, requestedTenant) {
 
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, signal) {
-  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state }) => {
-    if (!can(role, 'write') || !canWrite(state)) {
+  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access }) => {
+    if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
     const approval = (await db.query(
@@ -934,9 +1061,9 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     },
   });
   signal?.throwIfAborted();
-  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state }) => {
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
-    if (!can(role, 'write') || !canWrite(state)) {
+    if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     const current = (await db.query(
@@ -1001,7 +1128,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
   signal?.throwIfAborted();
   await withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
-    if (!can(scope.role, 'write') || !canWrite(scope.state)) {
+    if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     await authorize(db, scope);
@@ -1209,10 +1336,9 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   });
   signal?.throwIfAborted();
   await recheckSession?.();
-  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state }) => {
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
-    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'انتهت صلاحية الكتابة في مساحة التجربة.', 403);
-    if (!canWrite(state)) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    if (!access.can_write) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     if (context.approvalExpiresAt && Date.parse(context.approvalExpiresAt) <= Date.parse(now)) {
       throw trialError('CHAT_REVIEW_REQUIRED', 'انتهت صلاحية الموافقة أثناء المعالجة.', 409);
     }
@@ -1261,9 +1387,15 @@ export async function revokeSessions(identity, requestedTenant, request) {
 }
 
 export async function lifecycle(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, now }) => {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, now, state, access }) => {
+    if (access.mode === 'ENTERPRISE') {
+      return { ...licensedLifecycle(access), changed: false, events: [], mode: access.mode, source: access.source };
+    }
     const next = advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
-    return { ...describe({ ...workspace, state: next.state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG), changed: next.changed, events: next.events };
+    return {
+      ...describe({ ...workspace, state: next.state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG),
+      changed: next.changed, events: next.events, mode: access.mode, source: access.source,
+    };
   });
 }
 

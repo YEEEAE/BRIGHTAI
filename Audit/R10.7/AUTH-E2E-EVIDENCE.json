@@ -1,0 +1,103 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "PARTIAL",
+    "staging": "BLOCKED",
+    "production": "BLOCKED"
+  },
+  "checks": [
+    {
+      "id": 1,
+      "check": "All seven lab routes without a session",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "302 -> /auth/sign-in/?returnTo=<allowlisted path>; body 0 bytes; private, no-store; noindex"
+    },
+    {
+      "id": 2,
+      "check": "Redirect to sign-in",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "9/9 including profile and settings (new server guard)"
+    },
+    {
+      "id": 3,
+      "check": "Sign in with Google",
+      "status": "BLOCKED",
+      "environment": "STAGING",
+      "evidence": "No Google OAuth session completed in this release; local fixture uses an OTP identity provider"
+    },
+    {
+      "id": 4,
+      "check": "Create a new account",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "Playwright sign-up with email OTP; account verified"
+    },
+    {
+      "id": 5,
+      "check": "Identity and email verification",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "emailVerified=true asserted; wrong OTP rejected 400; resend 200"
+    },
+    {
+      "id": 6,
+      "check": "Return to the selected product",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "returnTo preserved for all seven routes; unit tests + browser redirect"
+    },
+    {
+      "id": 7,
+      "check": "Session persists across navigation",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "Five product routes loaded without re-authentication and without re-consent"
+    },
+    {
+      "id": 8,
+      "check": "Page reload keeps the session",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "profile page reload kept start/end values (e2e)"
+    },
+    {
+      "id": 9,
+      "check": "Open the product in a new tab",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "new page in the same context loaded /app/profile/ with session"
+    },
+    {
+      "id": 10,
+      "check": "Sign out",
+      "status": "NOT_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "not exercised in this release"
+    },
+    {
+      "id": 11,
+      "check": "Revoke all sessions",
+      "status": "NOT_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "endpoint exists (sessions/revoke-all) but no test run"
+    },
+    {
+      "id": 12,
+      "check": "Session expiry",
+      "status": "NOT_VERIFIED",
+      "environment": "LOCAL",
+      "evidence": "absolute 12h / idle 30m logic unit-tested in trial-lifecycle; browser expiry not simulated"
+    },
+    {
+      "id": 13,
+      "check": "Reject unauthorised access",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "anonymous API 401; other-tenant workspace 403; open-redirect attempts normalised to the overview"
+    }
+  ],
+  "knownHarnessDefect": "tests/trial-workspace.e2e.mjs calls /app/api/trial/workspace/summary/ three times through page.request without a Bearer token, which is always 401 by design (authenticate() requires Authorization). Recorded, file untouched."
+}

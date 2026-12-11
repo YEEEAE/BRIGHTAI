@@ -1,0 +1,78 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "baseline": "3250e31d10ca954e9f227bf26fd1ea2e0d1db8ea",
+  "commands": [
+    {
+      "command": "npm run build",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "detail": "astro build complete; 68 public pages in sitemap; dist/server/entry.mjs emitted"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "detail": "astro check: 0 errors, 0 warnings, 12 hints across 277 files"
+    },
+    {
+      "command": "node --test tests/*.test.mjs",
+      "status": "PARTIAL",
+      "environment": "LOCAL",
+      "detail": "968 tests: 938 pass, 29 skipped, 1 pre-existing failure (ci-workflow-contract). Same single failure was present on the untouched baseline run before any R10.7 edit."
+    },
+    {
+      "command": "node --test tests/trial-access.test.mjs tests/trial-entitlement-db.test.mjs",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "detail": "8/8 pass (7 pure access-matrix cases + 1 database acceptance matrix on PostgreSQL 18)"
+    },
+    {
+      "command": "node --test <14 DB suites> (disposable PG18 fixtures)",
+      "status": "PARTIAL",
+      "environment": "LOCAL",
+      "detail": "13 pass / 1 pre-existing failure (risk-engine-db assist needs an enrolled model; zero diff in risk-engine, assist.mjs or its test in this release)"
+    },
+    {
+      "command": "AIGAS_TEST_OLLAMA=1 node --test tests/local-intelligence-live.test.mjs",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "detail": "6/6 governed inference cases on qwen3.5:4b; unregistered scenario refused before provider call"
+    },
+    {
+      "command": "node tests/trial-workspace.e2e.mjs",
+      "status": "PARTIAL",
+      "environment": "LOCAL",
+      "detail": "Real Chromium flow passed anonymous redirect, sign-up OTP, consent, provisioning, and all five product routes (workspace visible, no repeated consent). The harness itself contains three bearer-less summary reads and a late composer wait that time out; the app was not at fault. Harness defect recorded, official file untouched."
+    },
+    {
+      "command": "anonymous route guard (live local server)",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "detail": "9/9 private routes returned 302 to sign-in with no-store/noindex: 7 lab routes + profile + settings"
+    }
+  ],
+  "counts": {
+    "totalTests": 968,
+    "passed": 938,
+    "failed": 1,
+    "skipped": 29,
+    "preExistingFailure": "ci-workflow-contract"
+  },
+  "coverageChanges": {
+    "removed": [
+      "tests entry for the deleted src/scripts/trial-workspace.ts (dead file, removed in R10.7)"
+    ],
+    "added": [
+      "tests/trial-access.test.mjs",
+      "tests/trial-entitlement-db.test.mjs"
+    ],
+    "weakenedAssertions": "none"
+  },
+  "regressionStatement": "No test was deleted or loosened to obtain a pass. The only test edit removes a path to a file this release deleted.",
+  "environments": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED",
+    "production": "BLOCKED"
+  }
+}

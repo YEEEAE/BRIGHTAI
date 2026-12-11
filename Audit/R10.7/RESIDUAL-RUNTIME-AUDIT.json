@@ -1,0 +1,44 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "files": [
+    {
+      "file": "src/scripts/trial-workspace.ts",
+      "classification": "DEAD",
+      "action": "DELETED",
+      "detail": "No page imported it; /app/trial/workspace/ is a redirect. Its only reference was a claims-scan path, updated with the deletion."
+    },
+    {
+      "file": "src/components/RedactionDemo.astro",
+      "classification": "MARKETING",
+      "action": "KEPT",
+      "detail": "Used by PageMotionStudy; an illustrative static demo with no data processing."
+    },
+    {
+      "file": "src/pages/api/public-demo/groq-sandbox.ts",
+      "classification": "FAIL_CLOSED_STUB",
+      "action": "KEPT",
+      "detail": "Returns 503 DISABLED; no provider call, referenced by the API contract."
+    },
+    {
+      "file": "src/pages/demo/workshop-preview/[view].astro",
+      "classification": "RETIRED_410",
+      "action": "KEPT",
+      "detail": "Returns 410 Gone as required."
+    }
+  ],
+  "bundle": {
+    "checked": "dist/client and dist/server after a clean build",
+    "publicSimulationSurfaces": 0,
+    "legacyMarkers": {
+      "PublicLabHub": 0,
+      "trialHome": 0,
+      "RedactionDemoRuntime": 0,
+      "workshopPreview": 0
+    },
+    "notes": [
+      "lab-overview appears only as a CSS class",
+      "groq-sandbox appears as a route path in the server bundle, returning 503"
+    ]
+  }
+}

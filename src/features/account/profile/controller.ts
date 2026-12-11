@@ -171,8 +171,8 @@ async function loadTrial(version: number, refreshOnExpiry = true) {
     continueTrial.textContent = canWrite ? 'متابعة التجربة' : 'فتح المختبر للقراءة';
     const start = formatDate(lifecycle?.started_at);
     const end = formatDate(lifecycle?.expires_at);
-    if (!lifecycle || !start || !end || !Number.isFinite(lifecycle.remaining_ms)) return;
-    const duration = Date.parse(lifecycle.expires_at) - Date.parse(lifecycle.started_at);
+    if (!lifecycle || !start || !end || lifecycle.remaining_ms == null || !Number.isFinite(lifecycle.remaining_ms)) return;
+    const duration = Date.parse(lifecycle.expires_at ?? '') - Date.parse(lifecycle.started_at ?? '');
     if (duration <= 0) return;
     trialWindow.hidden = false;
     trialStart.textContent = start;

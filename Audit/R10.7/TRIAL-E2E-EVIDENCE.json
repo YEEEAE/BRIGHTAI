@@ -1,0 +1,75 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Consent saved with text version",
+      "status": "VERIFIED_PASS",
+      "evidence": "aigas_trial_consents text_version + accepted_at; CONSENT_VERSION mismatch -> 409"
+    },
+    {
+      "check": "Consent text produced by the server",
+      "status": "VERIFIED_PASS",
+      "evidence": "summary/lifecycle return CONSENT_TEXT from policy.mjs; not client-authored"
+    },
+    {
+      "check": "Workspace creation",
+      "status": "VERIFIED_PASS",
+      "evidence": "aigas_start_trial_workspace definer; tenant + membership + consent in one transaction"
+    },
+    {
+      "check": "48-hour window start and end",
+      "status": "VERIFIED_PASS",
+      "evidence": "server clock only; DB test moved expires_at and the backend refused writes"
+    },
+    {
+      "check": "Idempotency",
+      "status": "VERIFIED_PASS",
+      "evidence": "concurrent consent returned the same tenant; duplicate firewall request_id returns the prior evidence"
+    },
+    {
+      "check": "Duration survives product navigation",
+      "status": "VERIFIED_PASS",
+      "evidence": "five product routes, one tenant, no repeated consent (browser + DB count)"
+    },
+    {
+      "check": "Prevent unauthorised re-activation",
+      "status": "VERIFIED_PASS",
+      "evidence": "one workspace per owner (UNIQUE owner_user_id); enterprise member gets 409 instead of a parallel trial"
+    },
+    {
+      "check": "Quotas",
+      "status": "VERIFIED_PASS",
+      "evidence": "database rate limit per tenant on writes; 429 RATE_LIMITED"
+    },
+    {
+      "check": "Expiry to read-only",
+      "status": "VERIFIED_PASS",
+      "evidence": "state=read_only_export; addAsset -> TRIAL_READ_ONLY 403"
+    },
+    {
+      "check": "Read and export mode",
+      "status": "VERIFIED_PASS",
+      "evidence": "can_read/can_export true; /report export remains reachable; writes refused"
+    },
+    {
+      "check": "Upgrade path (paid)",
+      "status": "VERIFIED_PASS",
+      "evidence": "an ACTIVE entitlement lifts the trial window; no separate paid app"
+    },
+    {
+      "check": "Purge per policy",
+      "status": "VERIFIED_PASS",
+      "evidence": "aigas_purge_trial_workspace definer + retention planner; purged state blocks access (410) unless confirmed"
+    },
+    {
+      "check": "Backend enforces expiry (not the UI counter)",
+      "status": "VERIFIED_PASS",
+      "evidence": "DB test with browser closed; withTrial computes state from clock_timestamp()"
+    }
+  ]
+}

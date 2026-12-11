@@ -51,7 +51,6 @@ test('new trial copy makes no external assurance claim', async () => {
     'src/pages/auth/trial',
     'src/pages/app/trial',
     'src/features/trial/onboarding/controller.ts',
-    'src/scripts/trial-workspace.ts',
     'src/pages/data-handling.astro',
     'docs/openapi/trial-workspace.json',
   ];

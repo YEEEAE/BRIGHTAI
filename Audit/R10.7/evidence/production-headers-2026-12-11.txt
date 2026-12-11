@@ -1,0 +1,13 @@
+=== https://brightai.live/
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cf-ray: a686a3732cbf0c47-CDG
+cf-cache-status: DYNAMIC
+cache-control: public, max-age=0, s-maxage=300
+server: cloudflare
+=== https://brightai.live/app/lab/
+HTTP/2 404 
+content-type: text/plain; charset=utf-8
+cf-ray: a686a378defd9ed5-CDG
+cf-cache-status: DYNAMIC
+server: cloudflare

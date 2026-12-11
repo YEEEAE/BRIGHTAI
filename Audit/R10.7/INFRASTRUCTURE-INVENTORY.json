@@ -1,0 +1,129 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "access": {
+    "renderMcp": "UNAVAILABLE — list_workspaces returned unauthorized",
+    "neonMcp": "AVAILABLE — read-only SQL used",
+    "cloudflareMcp": "UNAVAILABLE — no Cloudflare MCP in this environment",
+    "githubMcp": "READ-ONLY — git in-repo; no push performed",
+    "browser": "Playwright (Chromium) local"
+  },
+  "production": {
+    "origin": "https://brightai.live",
+    "edge": "cloudflare (server header, cf-ray present, cf-cache-status DYNAMIC)",
+    "root": {
+      "status": 200,
+      "bytes": 38628,
+      "cache": "public, max-age=0, s-maxage=300"
+    },
+    "routes": {
+      "/healthz/": 404,
+      "/readyz/": 404,
+      "/app/lab/": 404,
+      "/app/lab/firewall/": 404,
+      "/app/profile/": 404,
+      "/api/kernel/": 404
+    },
+    "classification": "STATIC build served at the edge; not the Node SSR application",
+    "verdict": "BLOCKED — the unified lab is not served in production"
+  },
+  "staging": {
+    "service": "brightai-r51-audit",
+    "url": "https://brightai-r51-audit.onrender.com",
+    "serviceId": "srv-dc400fk9v7es73df3cc0",
+    "readyz": {
+      "status": 200,
+      "commit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+      "builtAt": "2026-12-02T21:31:21.019Z",
+      "dependencies": {
+        "database": "READY",
+        "auth": "READY",
+        "authProbe": "ACTIVE",
+        "portal": "DISABLED"
+      },
+      "consistent": true
+    },
+    "headCommit": "3250e31d10ca954e9f227bf26fd1ea2e0d1db8ea",
+    "deployedIsHead": false,
+    "appRoutes": {
+      "/app/lab/": 404,
+      "/app/api/trial/workspace/summary/": 404
+    },
+    "classification": "Node service is alive but runs an older build with the portal disabled; no lab route exists in it",
+    "verdict": "BLOCKED — deploy authorization required"
+  },
+  "renderBlueprint": {
+    "file": "render.yaml",
+    "type": "web",
+    "runtime": "node",
+    "buildCommand": "npm ci && npm run build",
+    "startCommand": "npm start",
+    "healthCheckPath": "/readyz/",
+    "pinnedRelease": "AIGAS_REQUIRE_PINNED_RELEASE=true",
+    "releaseShaEnv": "AIGAS_RELEASE_SHA (sync:false)",
+    "note": "With the pin enforced, a new deploy must carry a matching AIGAS_RELEASE_SHA or the build fails. The currently built commit is 72050901, so the value must be updated or unset by the owner before the next deploy."
+  },
+  "cloudflare": {
+    "cacheRules": "NOT VERIFIED — no MCP",
+    "observations": [
+      "server: cloudflare on every response",
+      "cf-cache-status: DYNAMIC for HTML and 404",
+      "public HTML served with public, max-age=0, s-maxage=300 at origin"
+    ]
+  },
+  "neon": {
+    "organisation": "org-weathered-leaf-02280732",
+    "projects": [
+      {
+        "id": "rapid-smoke-85386515",
+        "name": "BRIGHTAI Auth Staging",
+        "branches": [
+          {
+            "id": "br-cold-fog-be0qasyy",
+            "name": "staging",
+            "primary": true
+          }
+        ],
+        "role": "STAGING CANDIDATE"
+      },
+      {
+        "id": "young-frog-60183055",
+        "name": "AIGAS Kernel",
+        "branches": [
+          {
+            "id": "br-young-bird-b43proeb",
+            "name": "production",
+            "primary": true
+          }
+        ],
+        "role": "PRODUCTION"
+      },
+      {
+        "id": "raspy-surf-09603889",
+        "name": "aigas-r51-synthetic-audit",
+        "branches": [
+          {
+            "id": "br-noisy-frog-bdwi4d6d",
+            "name": "audit",
+            "primary": true
+          }
+        ],
+        "role": "AUDIT"
+      },
+      {
+        "id": "lucky-salad-43566291",
+        "name": "aigas-staging",
+        "branches": [
+          {
+            "id": "br-rough-wind-bdkmg13n",
+            "name": "staging",
+            "primary": true,
+            "state": "archived"
+          }
+        ],
+        "role": "ARCHIVED"
+      }
+    ],
+    "excluded": "No QC or unrelated project was accessed."
+  }
+}

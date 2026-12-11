@@ -1,0 +1,69 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "configured": {
+    "provider": "Ollama",
+    "endpoint": "http://127.0.0.1:11434/v1 (operator machine only)",
+    "model": "qwen3.5:4b",
+    "mode": "SYNTHETIC_LOCAL",
+    "note": "127.0.0.1 inside Render is the Render container, not the owner's Mac. No public Ollama exposure exists."
+  },
+  "checks": [
+    {
+      "check": "Provider identity",
+      "status": "VERIFIED_PASS",
+      "environment": "LOCAL",
+      "evidence": "/api/tags returned the model list"
+    },
+    {
+      "check": "Model identity",
+      "status": "VERIFIED_PASS",
+      "evidence": "qwen3.5:4b digest 7f3251fa…"
+    },
+    {
+      "check": "Network connectivity",
+      "status": "VERIFIED_PASS",
+      "evidence": "HTTP 200 on loopback"
+    },
+    {
+      "check": "Request/response",
+      "status": "VERIFIED_PASS",
+      "evidence": "six governed cases returned validated JSON"
+    },
+    {
+      "check": "Latency",
+      "status": "VERIFIED_PASS",
+      "evidence": "firewall 9.6s / risk 8.6s / gate 2.5s / ledger 2.1s / chat 5.1s in the recorded run"
+    },
+    {
+      "check": "Structured output validation",
+      "status": "VERIFIED_PASS",
+      "evidence": "schema + content scan before returning"
+    },
+    {
+      "check": "Timeout and circuit",
+      "status": "VERIFIED_PASS",
+      "evidence": "adapter deadline and circuit in ollama-t09 tests"
+    },
+    {
+      "check": "Rate limits / concurrency",
+      "status": "VERIFIED_PASS",
+      "evidence": "OLLAMA_MAX_CONCURRENCY enforced"
+    },
+    {
+      "check": "Failure handling",
+      "status": "VERIFIED_PASS",
+      "evidence": "NO_APPROVED_MODEL / provider failure surfaces as 502/503, never a fabricated reply"
+    },
+    {
+      "check": "Policy enforcement / data processing",
+      "status": "PARTIAL",
+      "evidence": "local-synthetic envelope is allowlisted; production processing envelope remains NOT_APPROVED"
+    },
+    {
+      "check": "Approved provider for staging",
+      "status": "BLOCKED",
+      "evidence": "staging runs no model; a private gateway or co-location would require owner approval"
+    }
+  ]
+}

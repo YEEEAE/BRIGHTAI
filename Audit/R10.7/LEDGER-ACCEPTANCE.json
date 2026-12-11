@@ -1,0 +1,61 @@
+{
+  "release": "R10.7",
+  "product": "ledger",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Real events persisted",
+      "status": "VERIFIED_PASS",
+      "evidence": "ledger-db: durable event + readback"
+    },
+    {
+      "check": "Product linkage and correlation ids",
+      "status": "VERIFIED_PASS",
+      "evidence": "event payload correlation_id per product operation"
+    },
+    {
+      "check": "Chain integrity and hash verification",
+      "status": "VERIFIED_PASS",
+      "evidence": "verifyLedgerChain + ledger-db tamper case"
+    },
+    {
+      "check": "Tamper detection in isolation",
+      "status": "VERIFIED_PASS",
+      "evidence": "ledger-db negative test on a modified row"
+    },
+    {
+      "check": "Search and filtering",
+      "status": "VERIFIED_PASS",
+      "evidence": "lab ledger search + correlation filter"
+    },
+    {
+      "check": "Export",
+      "status": "VERIFIED_PASS",
+      "evidence": "export report action + signed export in ledger tests"
+    },
+    {
+      "check": "Read authorisation",
+      "status": "VERIFIED_PASS",
+      "evidence": "role read permission; RLS tenant scope"
+    },
+    {
+      "check": "Tenant isolation",
+      "status": "VERIFIED_PASS",
+      "evidence": "ledger-db isolation assertions"
+    },
+    {
+      "check": "Evidence survives restart",
+      "status": "VERIFIED_PASS",
+      "evidence": "PostgreSQL persistence; replay from a new pool in DB tests"
+    },
+    {
+      "check": "Immutability claim",
+      "status": "PARTIAL",
+      "evidence": "append-only guard + hash chain and anchors verified; no external anchor/custody proof in this release, so no absolute immutability claim"
+    }
+  ]
+}

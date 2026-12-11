@@ -1,0 +1,49 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "verifiedChains": [
+    {
+      "chain": "Firewall ESCALATE -> Human Gate request",
+      "status": "VERIFIED_PASS",
+      "evidence": "correlation_id written in both ledger events; approval.access_test"
+    },
+    {
+      "chain": "Human Gate decision -> policy preflight -> Ledger",
+      "status": "VERIFIED_PASS",
+      "evidence": "scenario.reviewed + scenario.policy_preflight events in one transaction"
+    },
+    {
+      "chain": "Risk assessment -> Human Gate request -> Ledger",
+      "status": "VERIFIED_PASS",
+      "evidence": "asset/assessment binding revalidated at decision time"
+    },
+    {
+      "chain": "Secure Chat risk gate -> Human Gate -> dispatch",
+      "status": "VERIFIED_PASS",
+      "evidence": "requires_human_review creates a 15-minute approval; blocked until an independent approver decides"
+    },
+    {
+      "chain": "Kernel membership/role -> lab access decision",
+      "status": "VERIFIED_PASS",
+      "evidence": "entitlement matrix DB test (eight personas)"
+    },
+    {
+      "chain": "Kernel product entitlement -> paid access",
+      "status": "VERIFIED_PASS",
+      "evidence": "ACTIVE licence lifts the trial window"
+    },
+    {
+      "chain": "Ledger evidence across all five products",
+      "status": "VERIFIED_PASS",
+      "evidence": "ledger-db + product suites; one append function with per-tenant sequence"
+    }
+  ],
+  "notImplemented": [
+    "No automated cross-product orchestration endpoint was assumed or claimed.",
+    "No subscription/billing hand-off exists (commercial gap)."
+  ]
+}

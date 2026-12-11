@@ -18,7 +18,8 @@ type Summary = {
   tenant_id: string | null;
   tenant_name?: string;
   consent: { version: string; accepted_at: string | null };
-  lifecycle?: TrialLifecycle;
+  lifecycle?: TrialLifecycle | null;
+  access?: { mode: string; source: string | null; can_read: boolean; can_write: boolean; can_export: boolean };
   counts?: Record<string, number>;
   limits: { activeHours: number; expiringHours: number; readOnlyDays: number };
 };
@@ -73,7 +74,7 @@ function start(root: HTMLElement) {
     purged: 'محذوفة', pending_consent: 'بانتظار الموافقة', pending_verification: 'بانتظار التحقق',
     ADMIN: 'مدير المساحة', APPROVER: 'مراجع الالتزام', ANALYST: 'محلل', VIEWER: 'مشاهد',
   };
-  const trialLabels: Record<string, string> = { active: 'التجربة نشطة', expiring: 'التجربة تنتهي قريبًا', read_only_export: 'التجربة للقراءة والتصدير' };
+  const trialLabels: Record<string, string> = { active: 'التجربة نشطة', expiring: 'التجربة تنتهي قريبًا', read_only_export: 'التجربة للقراءة والتصدير', licensed: 'وصول مؤسسي' };
 
   class LabRequestError extends Error {
     constructor(message: string, readonly status?: number, readonly code?: string) {
@@ -182,15 +183,21 @@ function start(root: HTMLElement) {
     clearInterval(tick);
     const lifecycle = summary.lifecycle;
     if (!lifecycle) return;
-    const duration = Date.parse(lifecycle.expires_at) - Date.parse(lifecycle.started_at);
-    const left = trialCountdown(lifecycle.remaining_ms);
+    const enterprise = summary.access?.mode === 'ENTERPRISE';
+    const duration = enterprise ? 0
+      : Date.parse(lifecycle.expires_at ?? '') - Date.parse(lifecycle.started_at ?? '');
+    const left = trialCountdown(lifecycle.remaining_ms ?? 0);
     stateText.textContent = trialStateLabel(summary.state, summary.purge_confirmed);
-    period.textContent = `البداية ${trialDate(lifecycle.started_at)} · انتهاء الكتابة ${trialDate(lifecycle.expires_at)} (الرياض)`;
-    retention.textContent = lifecycle.can_export
-      ? `التصدير متاح حتى ${trialDate(lifecycle.read_only_until)} (الرياض)`
-      : 'التصدير غير متاح';
-    sideState.textContent = trialLabels[summary.state] ?? 'التجربة';
-    trialBadge.textContent = trialLabels[summary.state] ?? 'دورة حياة التجربة';
+    period.textContent = enterprise
+      ? `وصول مؤسسي عبر عضويتك${summary.tenant_name ? ` في ${summary.tenant_name}` : ''}`
+      : `البداية ${trialDate(lifecycle.started_at)} · انتهاء الكتابة ${trialDate(lifecycle.expires_at)} (الرياض)`;
+    retention.textContent = enterprise
+      ? (lifecycle.can_export ? 'التصدير متاح وفق صلاحية دورك' : 'التصدير غير متاح لهذا الدور')
+      : lifecycle.can_export
+        ? `التصدير متاح حتى ${trialDate(lifecycle.read_only_until)} (الرياض)`
+        : 'التصدير غير متاح';
+    sideState.textContent = enterprise ? 'وصول مؤسسي' : (trialLabels[summary.state] ?? 'التجربة');
+    trialBadge.textContent = enterprise ? 'وصول مؤسسي' : (trialLabels[summary.state] ?? 'دورة حياة التجربة');
     roleBadge.hidden = !summary.role;
     roleBadge.textContent = labels[summary.role ?? ''] ?? 'دور غير محدد';
     workspaceBadge.hidden = !summary.tenant_name;
@@ -200,7 +207,8 @@ function start(root: HTMLElement) {
 
     function renderRemaining() {
       const remaining = left();
-      const text = remaining > 0 ? `المتبقي: ${trialClockText(remaining)}` : 'انتهت نافذة الكتابة.';
+      const text = enterprise ? 'لا توجد نافذة تجربة على هذا الوصول.'
+        : remaining > 0 ? `المتبقي: ${trialClockText(remaining)}` : 'انتهت نافذة الكتابة.';
       clockText.textContent = text;
       sideClock.hidden = false;
       sideClock.textContent = text;
@@ -213,7 +221,7 @@ function start(root: HTMLElement) {
       }
       return remaining;
     }
-    if (renderRemaining() > 0 && lifecycle.can_write) {
+    if (!enterprise && renderRemaining() > 0 && lifecycle.can_write) {
       tick = setInterval(() => {
         if (renderRemaining() > 0) return;
         clearInterval(tick);

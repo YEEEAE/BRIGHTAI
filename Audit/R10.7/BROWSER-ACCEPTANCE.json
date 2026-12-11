@@ -1,0 +1,81 @@
+{
+  "release": "R10.7",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "PARTIAL",
+    "staging": "BLOCKED"
+  },
+  "tooling": [
+    "Playwright Chromium",
+    "@axe-core/playwright"
+  ],
+  "evidence": [
+    {
+      "artifact": "Audit/R10.7/evidence/shots/onboarding-*.png",
+      "detail": "9 widths (320..1920) for onboarding and 8 for consent"
+    },
+    {
+      "artifact": "Audit/R10.7/evidence/shots/",
+      "detail": "axe run on onboarding and consent screens returned 0 violations in the e2e run"
+    },
+    {
+      "artifact": "Audit/R10.7/evidence/production-headers-2026-12-11.txt",
+      "detail": "production edge headers"
+    },
+    {
+      "artifact": "Audit/R10.7/evidence/staging-readyz-2026-12-11.json",
+      "detail": "staging readiness payload"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Anonymous lab route in Chromium",
+      "status": "VERIFIED_PASS",
+      "evidence": "redirect to /auth/sign-up/ then sign-in with returnTo"
+    },
+    {
+      "check": "Sign-up, consent, provisioning screens",
+      "status": "VERIFIED_PASS",
+      "evidence": "screenshots at nine widths; axe clean"
+    },
+    {
+      "check": "Five product routes render the shell with a session",
+      "status": "VERIFIED_PASS",
+      "evidence": "workspace element visible on all five routes, consent panel hidden"
+    },
+    {
+      "check": "Kernel, profile, settings pages",
+      "status": "PARTIAL",
+      "evidence": "profile reload asserted; kernel and settings not visually audited"
+    },
+    {
+      "check": "All buttons, forms, lists and sidebar",
+      "status": "NOT_VERIFIED",
+      "evidence": "not exhaustively exercised"
+    },
+    {
+      "check": "Loading, error and empty states",
+      "status": "PARTIAL",
+      "evidence": "code paths exist (skeleton/error/blocked); not all screenshots captured"
+    },
+    {
+      "check": "Session and trial expiry in the browser",
+      "status": "NOT_VERIFIED",
+      "evidence": "server-side behaviour proven; browser clock behaviour not captured"
+    },
+    {
+      "check": "Mobile, desktop, RTL",
+      "status": "PARTIAL",
+      "evidence": "responsive screenshots 320..1920 with dir=rtl; interaction audit pending"
+    },
+    {
+      "check": "WCAG 2.2 AA",
+      "status": "PARTIAL",
+      "evidence": "axe 0 on onboarding/consent; not a full manual AA audit"
+    }
+  ],
+  "harnessDefects": [
+    "tests/trial-workspace.e2e.mjs: three bearer-less API reads (401 by design) and a late #chatComposer wait. The application was not the cause."
+  ],
+  "designPreservation": "Juice-approved layouts were not restyled; only state labels and lifecycle fields were extended for licensed access."
+}

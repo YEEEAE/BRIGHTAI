@@ -1,0 +1,61 @@
+{
+  "release": "R10.7",
+  "product": "risk-engine",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "Asset creation",
+      "status": "VERIFIED_PASS",
+      "evidence": "addAsset in entitlement DB test"
+    },
+    {
+      "check": "Risk assessment and methodology",
+      "status": "VERIFIED_PASS",
+      "evidence": "likelihood/impact matrix, method_version persisted"
+    },
+    {
+      "check": "Inherent and residual risk",
+      "status": "VERIFIED_PASS",
+      "evidence": "risk-engine-residual-db PASS"
+    },
+    {
+      "check": "Control application",
+      "status": "PARTIAL",
+      "evidence": "controls stored as assessment detail text; no control register"
+    },
+    {
+      "check": "Re-assessment / history",
+      "status": "VERIFIED_PASS",
+      "evidence": "assessment history list and asset version pinning"
+    },
+    {
+      "check": "Risk acceptance request",
+      "status": "VERIFIED_PASS",
+      "evidence": "Human Gate request linked to assessment"
+    },
+    {
+      "check": "Persistence and readback after reload",
+      "status": "VERIFIED_PASS",
+      "evidence": "listAssessments from the database; no client cache"
+    },
+    {
+      "check": "Export",
+      "status": "NOT_VERIFIED",
+      "evidence": "server report endpoint exists; risk UI export not exercised"
+    },
+    {
+      "check": "Tenant isolation",
+      "status": "VERIFIED_PASS",
+      "evidence": "risk-engine-db isolation assertions (before the pre-existing assist failure)"
+    },
+    {
+      "check": "Advisory model",
+      "status": "PARTIAL",
+      "evidence": "live inference PASS; risk-engine-db assist case fails on a pre-existing model-enrolment expectation"
+    }
+  ]
+}
