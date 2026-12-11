@@ -1,16 +1,15 @@
 ---
-import BrandIcons from '../../components/BrandIcons.astro';
-import { brand } from '../../data/brand';
-import LabSessionRefresh from '../../components/LabSessionRefresh.astro';
-import '../../styles/variables.css';
-import '../../styles/design-system.css';
-import '../../styles/trial-lab.css';
-import Button from '../../components/design-system/Button.astro';
-import RiskEvaluation from '../../components/RiskEvaluation.astro';
-import WorkspaceAccount from '../../components/WorkspaceAccount.astro';
-import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../demo/governance.mjs';
+import BrandIcons from '../../../components/BrandIcons.astro';
+import { brand } from '../../../data/brand';
+import LabSessionRefresh from '../../../components/LabSessionRefresh.astro';
+import '../../../styles/variables.css';
+import '../../../styles/design-system.css';
+import '../../../styles/trial-lab.css';
+import Button from '../../../components/design-system/Button.astro';
+import RiskEvaluation from '../../../components/RiskEvaluation.astro';
+import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
+import { assetTemplates, firewallFixtures, policyPacks, riskMethod } from '../../../demo/governance.mjs';
 // The public lab runs in the browser and must also ship with the static site.
-export const prerender = true;
 
 // Shell geometry and iconography are taken from the pinned reference revision
 // 476546341477171201. Labels stay ours; no reference content is copied.
@@ -53,7 +52,7 @@ const icons = {
   <meta name="robots" content="noindex, follow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
-  <link rel="canonical" href={new URL('/demo/governance/', Astro.site ?? Astro.url)} />
+  <link rel="canonical" href={new URL('/app/lab/', Astro.site ?? Astro.url)} />
   <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <BrandIcons />
   <title>مختبر الحوكمة | BRIGHTAI</title>
@@ -80,7 +79,7 @@ const icons = {
               <span class="ag-nav-mark" aria-hidden="true"></span>
             </a>
           ))}
-          <a href="/demo/secure-chat/">
+          <a href="/app/lab/secure-chat/">
             <span class="ag-nav-icon" aria-hidden="true" set:html={icons.chat}></span>
             <span class="ag-nav-copy">Secure Chat<small>المحادثة الآمنة</small></span>
             <span class="ag-nav-mark" aria-hidden="true"></span>
@@ -97,7 +96,7 @@ const icons = {
               <span class="ag-nav-mark" aria-hidden="true"></span>
             </a>
           ))}
-          <a href="/demo/developer-workbench/">
+          <a href="/docs/api-contract/">
             <span class="ag-nav-icon" aria-hidden="true" set:html={icons.code}></span>
             <span class="ag-nav-copy">واجهة المطورين</span>
             <span class="ag-nav-mark" aria-hidden="true"></span>
@@ -396,9 +395,9 @@ const icons = {
   </div>
 </dialog>
 <script>
-  import '../../scripts/governance-demo';
-  import '../../scripts/governance-live';
-  import '../../scripts/enterprise-request-modal';
+  import '../../../scripts/governance-demo';
+  import '../../../scripts/governance-live';
+  import '../../../scripts/enterprise-request-modal';
 </script>
 <LabSessionRefresh />
 </body>

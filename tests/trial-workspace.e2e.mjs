@@ -224,8 +224,8 @@ try {
   }
   const browserSignIn = async (page, email) => {
     if (page === browserPage) {
-      await page.goto(origin + '/lab/secure-chat/');
-      await page.getByRole('link', { name: 'ابدأ تجربة المنتج في حسابك' }).click();
+      await page.goto(origin + '/app/lab/secure-chat/');
+      await page.getByRole('link', { name: 'ابدأ التجربة ببيانات اصطناعية' }).click();
       await page.waitForURL('**/auth/trial/?product=secure-chat');
       await checkAccountLayout(page, 'onboarding');
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -330,8 +330,8 @@ try {
   for (const slug of selectedProducts) {
     await browserPage.goto(origin + `/products/${slug}/`);
     await browserPage.getByRole('link', { name: 'استكشف سيناريو التجربة' }).click();
-    await browserPage.waitForURL(`**/lab/${slug}/`);
-    await browserPage.getByRole('link', { name: 'ابدأ تجربة المنتج في حسابك' }).click();
+    await browserPage.waitForURL(`**/app/lab/${slug}/`);
+    await browserPage.getByRole('link', { name: 'ابدأ التجربة ببيانات اصطناعية' }).click();
     await browserPage.waitForURL(`**/app/trial/workspace/?product=${slug}`);
     await browserPage.locator(`[data-trial-content] #${slug}`).waitFor({ state: 'visible' });
     assert.equal(await workspace.getAttribute('data-trial-tenant'), initialTenant);

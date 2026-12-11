@@ -1,80 +1,304 @@
 {
   "redirects": [
     {
-      "source": "/lab.html",
-      "destination": "/lab/"
+      "source": "/about.html",
+      "destination": "/about/"
     },
     {
-      "source": "/lab/index.html",
-      "destination": "/lab/"
+      "source": "/about/index.html",
+      "destination": "/about/"
     },
     {
-      "source": "/lab/kernel.html",
-      "destination": "/lab/kernel/"
+      "source": "/app/lab",
+      "destination": "/app/lab/"
     },
     {
-      "source": "/lab/kernel/index.html",
-      "destination": "/lab/kernel/"
+      "source": "/app/lab.html",
+      "destination": "/app/lab/"
     },
     {
-      "source": "/lab/firewall.html",
-      "destination": "/lab/firewall/"
+      "source": "/app/lab/firewall",
+      "destination": "/app/lab/firewall/"
     },
     {
-      "source": "/lab/firewall/index.html",
-      "destination": "/lab/firewall/"
+      "source": "/app/lab/firewall.html",
+      "destination": "/app/lab/firewall/"
     },
     {
-      "source": "/lab/risk-engine.html",
-      "destination": "/lab/risk-engine/"
+      "source": "/app/lab/firewall/index.html",
+      "destination": "/app/lab/firewall/"
     },
     {
-      "source": "/lab/risk-engine/index.html",
-      "destination": "/lab/risk-engine/"
+      "source": "/app/lab/human-gate",
+      "destination": "/app/lab/human-gate/"
     },
     {
-      "source": "/lab/human-gate.html",
-      "destination": "/lab/human-gate/"
+      "source": "/app/lab/human-gate.html",
+      "destination": "/app/lab/human-gate/"
     },
     {
-      "source": "/lab/human-gate/index.html",
-      "destination": "/lab/human-gate/"
+      "source": "/app/lab/human-gate/index.html",
+      "destination": "/app/lab/human-gate/"
     },
     {
-      "source": "/lab/secure-chat.html",
-      "destination": "/lab/secure-chat/"
+      "source": "/app/lab/index.html",
+      "destination": "/app/lab/"
     },
     {
-      "source": "/lab/secure-chat/index.html",
-      "destination": "/lab/secure-chat/"
+      "source": "/app/lab/kernel",
+      "destination": "/app/lab/kernel/"
     },
     {
-      "source": "/lab/ledger.html",
-      "destination": "/lab/ledger/"
+      "source": "/app/lab/kernel.html",
+      "destination": "/app/lab/kernel/"
     },
     {
-      "source": "/lab/ledger/index.html",
-      "destination": "/lab/ledger/"
+      "source": "/app/lab/kernel/index.html",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/app/lab/ledger",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/app/lab/ledger.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/app/lab/ledger/index.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/app/lab/risk-engine",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/app/lab/risk-engine.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/app/lab/risk-engine/index.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/app/lab/secure-chat",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/app/lab/secure-chat.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/app/lab/secure-chat/index.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/authors.html",
+      "destination": "/authors/"
+    },
+    {
+      "source": "/authors/brightai-team.html",
+      "destination": "/authors/brightai-team/"
+    },
+    {
+      "source": "/authors/brightai-team/index.html",
+      "destination": "/authors/brightai-team/"
+    },
+    {
+      "source": "/authors/index.html",
+      "destination": "/authors/"
+    },
+    {
+      "source": "/authors/yazeed-alshareef.html",
+      "destination": "/authors/yazeed-alshareef/"
+    },
+    {
+      "source": "/authors/yazeed-alshareef/index.html",
+      "destination": "/authors/yazeed-alshareef/"
+    },
+    {
+      "source": "/compliance.html",
+      "destination": "/compliance/"
+    },
+    {
+      "source": "/compliance/index.html",
+      "destination": "/compliance/"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/"
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/"
+    },
+    {
+      "source": "/data-handling.html",
+      "destination": "/data-handling/"
+    },
+    {
+      "source": "/data-handling/index.html",
+      "destination": "/data-handling/"
+    },
+    {
+      "source": "/demo",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/developer-workbench",
+      "destination": "/docs/api-contract/"
+    },
+    {
+      "source": "/demo/developer-workbench.html",
+      "destination": "/docs/api-contract/"
+    },
+    {
+      "source": "/demo/developer-workbench/",
+      "destination": "/docs/api-contract/"
+    },
+    {
+      "source": "/demo/developer-workbench/index.html",
+      "destination": "/docs/api-contract/"
+    },
+    {
+      "source": "/demo/firewall",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/demo/firewall.html",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/demo/firewall/",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/demo/firewall/index.html",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/demo/governance",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/governance.html",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/governance/",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/governance/index.html",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/human-gate",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/demo/human-gate.html",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/demo/human-gate/",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/demo/human-gate/index.html",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/demo/index.html",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/demo/kernel",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/demo/kernel.html",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/demo/kernel/",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/demo/kernel/index.html",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/demo/ledger",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/demo/ledger.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/demo/ledger/",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/demo/ledger/index.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/demo/risk-engine",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/demo/risk-engine.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/demo/risk-engine/",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/demo/risk-engine/index.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/demo/secure-chat",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/demo/secure-chat.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/demo/secure-chat/",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/demo/secure-chat/index.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/docs.html",
+      "destination": "/docs/"
     },
     {
       "source": "/docs/ai-governance-saudi-arabia",
       "destination": "/knowledge/ai-governance-saudi/"
     },
     {
-      "source": "/hub/ai-governance",
-      "destination": "/docs/topics/ai-governance/"
+      "source": "/docs/index.html",
+      "destination": "/docs/"
     },
     {
       "source": "/docs/pdpl-ai-complete-guide",
       "destination": "/knowledge/pdpl-and-ai/"
     },
     {
-      "source": "/docs/topics/ai-governance/index.html",
-      "destination": "/docs/topics/ai-governance/"
-    },
-    {
-      "source": "/docs/topics/ai-risk/index.html",
-      "destination": "/docs/topics/ai-risk/"
+      "source": "/docs/topics/ai-data-security.html",
+      "destination": "/docs/topics/ai-data-security/"
     },
     {
       "source": "/docs/topics/ai-data-security/index.html",
@@ -85,131 +309,39 @@
       "destination": "/docs/topics/ai-governance/"
     },
     {
+      "source": "/docs/topics/ai-governance/index.html",
+      "destination": "/docs/topics/ai-governance/"
+    },
+    {
       "source": "/docs/topics/ai-risk.html",
       "destination": "/docs/topics/ai-risk/"
     },
     {
-      "source": "/docs/topics/ai-data-security.html",
-      "destination": "/docs/topics/ai-data-security/"
-    },
-    {
-      "source": "/knowledge",
-      "destination": "/docs/"
+      "source": "/docs/topics/ai-risk/index.html",
+      "destination": "/docs/topics/ai-risk/"
     },
     {
       "source": "/docs/حوكمة الذكاء الاصطناعي في السعودية",
       "destination": "/knowledge/ai-governance-saudi/"
     },
     {
-      "source": "/about.html",
-      "destination": "/about/"
-    },
-    {
-      "source": "/compliance.html",
-      "destination": "/compliance/"
-    },
-    {
-      "source": "/contact.html",
-      "destination": "/contact/"
-    },
-    {
-      "source": "/docs.html",
-      "destination": "/docs/"
-    },
-    {
-      "source": "/kernel.html",
-      "destination": "/kernel/"
-    },
-    {
-      "source": "/pillars/safety.html",
-      "destination": "/pillars/safety/"
-    },
-    {
-      "source": "/pillars/transparency.html",
-      "destination": "/pillars/transparency/"
-    },
-    {
-      "source": "/pillars/privacy.html",
-      "destination": "/pillars/privacy/"
-    },
-    {
-      "source": "/pricing.html",
-      "destination": "/pricing/"
-    },
-    {
-      "source": "/privacy.html",
-      "destination": "/privacy/"
-    },
-    {
-      "source": "/products/firewall.html",
-      "destination": "/products/firewall/"
-    },
-    {
-      "source": "/products/risk-engine.html",
-      "destination": "/products/risk-engine/"
-    },
-    {
-      "source": "/products/human-gate.html",
-      "destination": "/products/human-gate/"
-    },
-    {
-      "source": "/products/ledger.html",
-      "destination": "/products/ledger/"
-    },
-    {
-      "source": "/products/secure-chat.html",
-      "destination": "/products/secure-chat/"
-    },
-    {
-      "source": "/products.html",
-      "destination": "/products/"
-    },
-    {
-      "source": "/services.html",
-      "destination": "/services/"
-    },
-    {
-      "source": "/solutions.html",
-      "destination": "/solutions/"
-    },
-    {
-      "source": "/solutions/index.html",
-      "destination": "/solutions/"
-    },
-    {
-      "source": "/solutions/government.html",
-      "destination": "/solutions/government/"
-    },
-    {
-      "source": "/solutions/finance.html",
-      "destination": "/solutions/finance/"
-    },
-    {
-      "source": "/solutions/healthcare.html",
-      "destination": "/solutions/healthcare/"
-    },
-    {
-      "source": "/solutions/enterprise.html",
-      "destination": "/solutions/enterprise/"
-    },
-    {
-      "source": "/terms.html",
-      "destination": "/terms/"
-    },
-    {
-      "source": "/trust.html",
-      "destination": "/trust/"
+      "source": "/hub/ai-governance",
+      "destination": "/docs/topics/ai-governance/"
     },
     {
       "source": "/index.html",
       "destination": "/"
     },
     {
-      "source": "/products/index.html",
-      "destination": "/products/"
+      "source": "/kernel.html",
+      "destination": "/kernel/"
     },
     {
-      "source": "/knowledge/",
+      "source": "/kernel/index.html",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/knowledge",
       "destination": "/docs/"
     },
     {
@@ -217,348 +349,8 @@
       "destination": "/docs/"
     },
     {
-      "source": "/knowledge/index.html",
+      "source": "/knowledge/",
       "destination": "/docs/"
-    },
-    {
-      "source": "/knowledge/ai-governance-saudi.html",
-      "destination": "/knowledge/ai-governance-saudi/"
-    },
-    {
-      "source": "/knowledge/ai-risk-assessment.html",
-      "destination": "/knowledge/ai-risk-assessment/"
-    },
-    {
-      "source": "/knowledge/ai-use-policy-employees.html",
-      "destination": "/knowledge/ai-use-policy-employees/"
-    },
-    {
-      "source": "/knowledge/iso-42001-saudi.html",
-      "destination": "/knowledge/iso-42001-saudi/"
-    },
-    {
-      "source": "/knowledge/pdpl-and-ai.html",
-      "destination": "/knowledge/pdpl-and-ai/"
-    },
-    {
-      "source": "/knowledge/prompt-injection.html",
-      "destination": "/knowledge/prompt-injection/"
-    },
-    {
-      "source": "/knowledge/protect-company-data-chatgpt.html",
-      "destination": "/knowledge/protect-company-data-chatgpt/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-ethics-principles.html",
-      "destination": "/knowledge/saudi-ai-ethics-principles/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-law-binding-vs-guidance.html",
-      "destination": "/knowledge/saudi-ai-law-binding-vs-guidance/"
-    },
-    {
-      "source": "/knowledge/sdaia-ai-adoption-framework.html",
-      "destination": "/knowledge/sdaia-ai-adoption-framework/"
-    },
-    {
-      "source": "/knowledge/sdaia-ai-ethics-self-assessment.html",
-      "destination": "/knowledge/sdaia-ai-ethics-self-assessment/"
-    },
-    {
-      "source": "/knowledge/sdaia-generative-ai-guidelines.html",
-      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
-    },
-    {
-      "source": "/about/index.html",
-      "destination": "/about/"
-    },
-    {
-      "source": "/compliance/index.html",
-      "destination": "/compliance/"
-    },
-    {
-      "source": "/contact/index.html",
-      "destination": "/contact/"
-    },
-    {
-      "source": "/request-access/index.html",
-      "destination": "/request-access/"
-    },
-    {
-      "source": "/docs/index.html",
-      "destination": "/docs/"
-    },
-    {
-      "source": "/knowledge/ai-governance-saudi/index.html",
-      "destination": "/knowledge/ai-governance-saudi/"
-    },
-    {
-      "source": "/knowledge/ai-risk-assessment/index.html",
-      "destination": "/knowledge/ai-risk-assessment/"
-    },
-    {
-      "source": "/knowledge/ai-use-policy-employees/index.html",
-      "destination": "/knowledge/ai-use-policy-employees/"
-    },
-    {
-      "source": "/knowledge/iso-42001-saudi/index.html",
-      "destination": "/knowledge/iso-42001-saudi/"
-    },
-    {
-      "source": "/knowledge/pdpl-and-ai/index.html",
-      "destination": "/knowledge/pdpl-and-ai/"
-    },
-    {
-      "source": "/knowledge/prompt-injection/index.html",
-      "destination": "/knowledge/prompt-injection/"
-    },
-    {
-      "source": "/knowledge/protect-company-data-chatgpt/index.html",
-      "destination": "/knowledge/protect-company-data-chatgpt/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-ethics-principles/index.html",
-      "destination": "/knowledge/saudi-ai-ethics-principles/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-law-binding-vs-guidance/index.html",
-      "destination": "/knowledge/saudi-ai-law-binding-vs-guidance/"
-    },
-    {
-      "source": "/knowledge/sdaia-ai-adoption-framework/index.html",
-      "destination": "/knowledge/sdaia-ai-adoption-framework/"
-    },
-    {
-      "source": "/knowledge/sdaia-ai-ethics-self-assessment/index.html",
-      "destination": "/knowledge/sdaia-ai-ethics-self-assessment/"
-    },
-    {
-      "source": "/knowledge/sdaia-generative-ai-guidelines/index.html",
-      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
-    },
-    {
-      "source": "/pillars/privacy/index.html",
-      "destination": "/pillars/privacy/"
-    },
-    {
-      "source": "/pillars/safety/index.html",
-      "destination": "/pillars/safety/"
-    },
-    {
-      "source": "/pillars/transparency/index.html",
-      "destination": "/pillars/transparency/"
-    },
-    {
-      "source": "/pricing/index.html",
-      "destination": "/pricing/"
-    },
-    {
-      "source": "/privacy/index.html",
-      "destination": "/privacy/"
-    },
-    {
-      "source": "/products/firewall/index.html",
-      "destination": "/products/firewall/"
-    },
-    {
-      "source": "/products/human-gate/index.html",
-      "destination": "/products/human-gate/"
-    },
-    {
-      "source": "/products/ledger/index.html",
-      "destination": "/products/ledger/"
-    },
-    {
-      "source": "/products/risk-engine/index.html",
-      "destination": "/products/risk-engine/"
-    },
-    {
-      "source": "/products/secure-chat/index.html",
-      "destination": "/products/secure-chat/"
-    },
-    {
-      "source": "/services/index.html",
-      "destination": "/services/"
-    },
-    {
-      "source": "/solutions/enterprise/index.html",
-      "destination": "/solutions/enterprise/"
-    },
-    {
-      "source": "/solutions/finance/index.html",
-      "destination": "/solutions/finance/"
-    },
-    {
-      "source": "/solutions/government/index.html",
-      "destination": "/solutions/government/"
-    },
-    {
-      "source": "/solutions/healthcare/index.html",
-      "destination": "/solutions/healthcare/"
-    },
-    {
-      "source": "/solutions/ai-governance-platform/",
-      "destination": "/products/"
-    },
-    {
-      "source": "/solutions/ai-firewall/",
-      "destination": "/products/firewall/"
-    },
-    {
-      "source": "/solutions/ai-audit-trail/",
-      "destination": "/products/ledger/"
-    },
-    {
-      "source": "/solutions/ai-evidence-file/",
-      "destination": "/products/ledger/"
-    },
-    {
-      "source": "/solutions/human-approval-layer/",
-      "destination": "/products/human-gate/"
-    },
-    {
-      "source": "/solutions/ai-risk-classification/",
-      "destination": "/products/risk-engine/"
-    },
-    {
-      "source": "/solutions/continuous-ai-governance/",
-      "destination": "/products/risk-engine/"
-    },
-    {
-      "source": "/solutions/ai-use-case-discovery/",
-      "destination": "/products/"
-    },
-    {
-      "source": "/solutions/policy-to-control-mapping/",
-      "destination": "/kernel/"
-    },
-    {
-      "source": "/solutions/banking-ai-governance/",
-      "destination": "/solutions/finance/"
-    },
-    {
-      "source": "/solutions/government-ai-governance/",
-      "destination": "/solutions/government/"
-    },
-    {
-      "source": "/solutions/healthcare-ai-governance/",
-      "destination": "/solutions/healthcare/"
-    },
-    {
-      "source": "/solutions/manufacturing-ai-governance/",
-      "destination": "/solutions/enterprise/"
-    },
-    {
-      "source": "/solutions/banking-ai-governance/khobar/",
-      "destination": "/solutions/finance/"
-    },
-    {
-      "source": "/solutions/banking-ai-governance/riyadh/",
-      "destination": "/solutions/finance/"
-    },
-    {
-      "source": "/solutions/government-ai-governance/dammam/",
-      "destination": "/solutions/government/"
-    },
-    {
-      "source": "/solutions/government-ai-governance/madinah/",
-      "destination": "/solutions/government/"
-    },
-    {
-      "source": "/solutions/healthcare-ai-governance/jeddah/",
-      "destination": "/solutions/healthcare/"
-    },
-    {
-      "source": "/solutions/healthcare-ai-governance/mecca/",
-      "destination": "/solutions/healthcare/"
-    },
-    {
-      "source": "/terms/index.html",
-      "destination": "/terms/"
-    },
-    {
-      "source": "/trust/index.html",
-      "destination": "/trust/"
-    },
-    {
-      "source": "/kernel/index.html",
-      "destination": "/kernel/"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap-index.xml"
-    },
-    {
-      "source": "/knowledge/shadow-ai-detection.html",
-      "destination": "/knowledge/shadow-ai-detection/"
-    },
-    {
-      "source": "/knowledge/shadow-ai-detection/index.html",
-      "destination": "/knowledge/shadow-ai-detection/"
-    },
-    {
-      "source": "/knowledge/ai-hallucinations-controls.html",
-      "destination": "/knowledge/ai-hallucinations-controls/"
-    },
-    {
-      "source": "/knowledge/ai-hallucinations-controls/index.html",
-      "destination": "/knowledge/ai-hallucinations-controls/"
-    },
-    {
-      "source": "/knowledge/deepfake-policy-organizations.html",
-      "destination": "/knowledge/deepfake-policy-organizations/"
-    },
-    {
-      "source": "/knowledge/deepfake-policy-organizations/index.html",
-      "destination": "/knowledge/deepfake-policy-organizations/"
-    },
-    {
-      "source": "/knowledge/ai-inventory-register.html",
-      "destination": "/knowledge/ai-inventory-register/"
-    },
-    {
-      "source": "/knowledge/ai-inventory-register/index.html",
-      "destination": "/knowledge/ai-inventory-register/"
-    },
-    {
-      "source": "/knowledge/ai-employee-training.html",
-      "destination": "/knowledge/ai-employee-training/"
-    },
-    {
-      "source": "/knowledge/ai-employee-training/index.html",
-      "destination": "/knowledge/ai-employee-training/"
-    },
-    {
-      "source": "/knowledge/ai-vendor-assessment.html",
-      "destination": "/knowledge/ai-vendor-assessment/"
-    },
-    {
-      "source": "/knowledge/ai-vendor-assessment/index.html",
-      "destination": "/knowledge/ai-vendor-assessment/"
-    },
-    {
-      "source": "/knowledge/data-classification-for-ai.html",
-      "destination": "/knowledge/data-classification-for-ai/"
-    },
-    {
-      "source": "/knowledge/data-classification-for-ai/index.html",
-      "destination": "/knowledge/data-classification-for-ai/"
-    },
-    {
-      "source": "/knowledge/ai-governance-committee-raci.html",
-      "destination": "/knowledge/ai-governance-committee-raci/"
-    },
-    {
-      "source": "/knowledge/ai-governance-committee-raci/index.html",
-      "destination": "/knowledge/ai-governance-committee-raci/"
-    },
-    {
-      "source": "/knowledge/ai-impact-assessment.html",
-      "destination": "/knowledge/ai-impact-assessment/"
-    },
-    {
-      "source": "/knowledge/ai-impact-assessment/index.html",
-      "destination": "/knowledge/ai-impact-assessment/"
     },
     {
       "source": "/knowledge/ai-audit-trail.html",
@@ -567,46 +359,6 @@
     {
       "source": "/knowledge/ai-audit-trail/index.html",
       "destination": "/knowledge/ai-audit-trail/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-regulators-map.html",
-      "destination": "/knowledge/saudi-ai-regulators-map/"
-    },
-    {
-      "source": "/knowledge/saudi-ai-regulators-map/index.html",
-      "destination": "/knowledge/saudi-ai-regulators-map/"
-    },
-    {
-      "source": "/knowledge/choose-ai-governance-platform.html",
-      "destination": "/knowledge/choose-ai-governance-platform/"
-    },
-    {
-      "source": "/knowledge/choose-ai-governance-platform/index.html",
-      "destination": "/knowledge/choose-ai-governance-platform/"
-    },
-    {
-      "source": "/knowledge/ai-cybersecurity-nca.html",
-      "destination": "/knowledge/ai-cybersecurity-nca/"
-    },
-    {
-      "source": "/knowledge/ai-cybersecurity-nca/index.html",
-      "destination": "/knowledge/ai-cybersecurity-nca/"
-    },
-    {
-      "source": "/knowledge/ai-governance-financial-sector.html",
-      "destination": "/knowledge/ai-governance-financial-sector/"
-    },
-    {
-      "source": "/knowledge/ai-governance-financial-sector/index.html",
-      "destination": "/knowledge/ai-governance-financial-sector/"
-    },
-    {
-      "source": "/knowledge/ai-governance-healthcare.html",
-      "destination": "/knowledge/ai-governance-healthcare/"
-    },
-    {
-      "source": "/knowledge/ai-governance-healthcare/index.html",
-      "destination": "/knowledge/ai-governance-healthcare/"
     },
     {
       "source": "/knowledge/ai-bias-fairness.html",
@@ -625,12 +377,12 @@
       "destination": "/knowledge/ai-contract-clauses/"
     },
     {
-      "source": "/knowledge/data-breach-72-hours-ai.html",
-      "destination": "/knowledge/data-breach-72-hours-ai/"
+      "source": "/knowledge/ai-cybersecurity-nca.html",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
     },
     {
-      "source": "/knowledge/data-breach-72-hours-ai/index.html",
-      "destination": "/knowledge/data-breach-72-hours-ai/"
+      "source": "/knowledge/ai-cybersecurity-nca/index.html",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
     },
     {
       "source": "/knowledge/ai-data-residency-saudi.html",
@@ -641,6 +393,118 @@
       "destination": "/knowledge/ai-data-residency-saudi/"
     },
     {
+      "source": "/knowledge/ai-employee-training.html",
+      "destination": "/knowledge/ai-employee-training/"
+    },
+    {
+      "source": "/knowledge/ai-employee-training/index.html",
+      "destination": "/knowledge/ai-employee-training/"
+    },
+    {
+      "source": "/knowledge/ai-governance-committee-raci.html",
+      "destination": "/knowledge/ai-governance-committee-raci/"
+    },
+    {
+      "source": "/knowledge/ai-governance-committee-raci/index.html",
+      "destination": "/knowledge/ai-governance-committee-raci/"
+    },
+    {
+      "source": "/knowledge/ai-governance-financial-sector.html",
+      "destination": "/knowledge/ai-governance-financial-sector/"
+    },
+    {
+      "source": "/knowledge/ai-governance-financial-sector/index.html",
+      "destination": "/knowledge/ai-governance-financial-sector/"
+    },
+    {
+      "source": "/knowledge/ai-governance-healthcare.html",
+      "destination": "/knowledge/ai-governance-healthcare/"
+    },
+    {
+      "source": "/knowledge/ai-governance-healthcare/index.html",
+      "destination": "/knowledge/ai-governance-healthcare/"
+    },
+    {
+      "source": "/knowledge/ai-governance-saudi.html",
+      "destination": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "source": "/knowledge/ai-governance-saudi/index.html",
+      "destination": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "source": "/knowledge/ai-hallucinations-controls.html",
+      "destination": "/knowledge/ai-hallucinations-controls/"
+    },
+    {
+      "source": "/knowledge/ai-hallucinations-controls/index.html",
+      "destination": "/knowledge/ai-hallucinations-controls/"
+    },
+    {
+      "source": "/knowledge/ai-impact-assessment.html",
+      "destination": "/knowledge/ai-impact-assessment/"
+    },
+    {
+      "source": "/knowledge/ai-impact-assessment/index.html",
+      "destination": "/knowledge/ai-impact-assessment/"
+    },
+    {
+      "source": "/knowledge/ai-inventory-register.html",
+      "destination": "/knowledge/ai-inventory-register/"
+    },
+    {
+      "source": "/knowledge/ai-inventory-register/index.html",
+      "destination": "/knowledge/ai-inventory-register/"
+    },
+    {
+      "source": "/knowledge/ai-risk-assessment.html",
+      "destination": "/knowledge/ai-risk-assessment/"
+    },
+    {
+      "source": "/knowledge/ai-risk-assessment/index.html",
+      "destination": "/knowledge/ai-risk-assessment/"
+    },
+    {
+      "source": "/knowledge/ai-use-policy-employees.html",
+      "destination": "/knowledge/ai-use-policy-employees/"
+    },
+    {
+      "source": "/knowledge/ai-use-policy-employees/index.html",
+      "destination": "/knowledge/ai-use-policy-employees/"
+    },
+    {
+      "source": "/knowledge/ai-vendor-assessment.html",
+      "destination": "/knowledge/ai-vendor-assessment/"
+    },
+    {
+      "source": "/knowledge/ai-vendor-assessment/index.html",
+      "destination": "/knowledge/ai-vendor-assessment/"
+    },
+    {
+      "source": "/knowledge/choose-ai-governance-platform.html",
+      "destination": "/knowledge/choose-ai-governance-platform/"
+    },
+    {
+      "source": "/knowledge/choose-ai-governance-platform/index.html",
+      "destination": "/knowledge/choose-ai-governance-platform/"
+    },
+    {
+      "source": "/knowledge/data-breach-72-hours-ai.html",
+      "destination": "/knowledge/data-breach-72-hours-ai/"
+    },
+    {
+      "source": "/knowledge/data-breach-72-hours-ai/index.html",
+      "destination": "/knowledge/data-breach-72-hours-ai/"
+    },
+    {
+      "source": "/knowledge/data-classification-for-ai.html",
+      "destination": "/knowledge/data-classification-for-ai/"
+    },
+    {
+      "source": "/knowledge/data-classification-for-ai/index.html",
+      "destination": "/knowledge/data-classification-for-ai/"
+    },
+    {
       "source": "/knowledge/data-governance-vs-ai-governance.html",
       "destination": "/knowledge/data-governance-vs-ai-governance/"
     },
@@ -649,44 +513,312 @@
       "destination": "/knowledge/data-governance-vs-ai-governance/"
     },
     {
-      "source": "/authors.html",
-      "destination": "/authors/"
+      "source": "/knowledge/deepfake-policy-organizations.html",
+      "destination": "/knowledge/deepfake-policy-organizations/"
     },
     {
-      "source": "/authors/index.html",
-      "destination": "/authors/"
+      "source": "/knowledge/deepfake-policy-organizations/index.html",
+      "destination": "/knowledge/deepfake-policy-organizations/"
     },
     {
-      "source": "/authors/brightai-team.html",
-      "destination": "/authors/brightai-team/"
+      "source": "/knowledge/index.html",
+      "destination": "/docs/"
     },
     {
-      "source": "/authors/brightai-team/index.html",
-      "destination": "/authors/brightai-team/"
+      "source": "/knowledge/iso-42001-saudi.html",
+      "destination": "/knowledge/iso-42001-saudi/"
     },
     {
-      "source": "/authors/yazeed-alshareef.html",
-      "destination": "/authors/yazeed-alshareef/"
+      "source": "/knowledge/iso-42001-saudi/index.html",
+      "destination": "/knowledge/iso-42001-saudi/"
     },
     {
-      "source": "/authors/yazeed-alshareef/index.html",
-      "destination": "/authors/yazeed-alshareef/"
+      "source": "/knowledge/pdpl-and-ai.html",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/knowledge/pdpl-and-ai/index.html",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/knowledge/prompt-injection.html",
+      "destination": "/knowledge/prompt-injection/"
+    },
+    {
+      "source": "/knowledge/prompt-injection/index.html",
+      "destination": "/knowledge/prompt-injection/"
+    },
+    {
+      "source": "/knowledge/protect-company-data-chatgpt.html",
+      "destination": "/knowledge/protect-company-data-chatgpt/"
+    },
+    {
+      "source": "/knowledge/protect-company-data-chatgpt/index.html",
+      "destination": "/knowledge/protect-company-data-chatgpt/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-ethics-principles.html",
+      "destination": "/knowledge/saudi-ai-ethics-principles/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-ethics-principles/index.html",
+      "destination": "/knowledge/saudi-ai-ethics-principles/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-law-binding-vs-guidance.html",
+      "destination": "/knowledge/saudi-ai-law-binding-vs-guidance/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-law-binding-vs-guidance/index.html",
+      "destination": "/knowledge/saudi-ai-law-binding-vs-guidance/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-regulators-map.html",
+      "destination": "/knowledge/saudi-ai-regulators-map/"
+    },
+    {
+      "source": "/knowledge/saudi-ai-regulators-map/index.html",
+      "destination": "/knowledge/saudi-ai-regulators-map/"
+    },
+    {
+      "source": "/knowledge/sdaia-ai-adoption-framework.html",
+      "destination": "/knowledge/sdaia-ai-adoption-framework/"
+    },
+    {
+      "source": "/knowledge/sdaia-ai-adoption-framework/index.html",
+      "destination": "/knowledge/sdaia-ai-adoption-framework/"
+    },
+    {
+      "source": "/knowledge/sdaia-ai-ethics-self-assessment.html",
+      "destination": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    },
+    {
+      "source": "/knowledge/sdaia-ai-ethics-self-assessment/index.html",
+      "destination": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    },
+    {
+      "source": "/knowledge/sdaia-generative-ai-guidelines.html",
+      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "source": "/knowledge/sdaia-generative-ai-guidelines/index.html",
+      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "source": "/knowledge/shadow-ai-detection.html",
+      "destination": "/knowledge/shadow-ai-detection/"
+    },
+    {
+      "source": "/knowledge/shadow-ai-detection/index.html",
+      "destination": "/knowledge/shadow-ai-detection/"
+    },
+    {
+      "source": "/lab",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/lab.html",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/lab/",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/lab/firewall",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/lab/firewall.html",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/lab/firewall/",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/lab/firewall/index.html",
+      "destination": "/app/lab/firewall/"
+    },
+    {
+      "source": "/lab/human-gate",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/lab/human-gate.html",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/lab/human-gate/",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/lab/human-gate/index.html",
+      "destination": "/app/lab/human-gate/"
+    },
+    {
+      "source": "/lab/index.html",
+      "destination": "/app/lab/"
+    },
+    {
+      "source": "/lab/kernel",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/lab/kernel.html",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/lab/kernel/",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/lab/kernel/index.html",
+      "destination": "/app/lab/kernel/"
+    },
+    {
+      "source": "/lab/ledger",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/lab/ledger.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/lab/ledger/",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/lab/ledger/index.html",
+      "destination": "/app/lab/ledger/"
+    },
+    {
+      "source": "/lab/risk-engine",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/risk-engine.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/risk-engine/",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/risk-engine/index.html",
+      "destination": "/app/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/secure-chat",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/lab/secure-chat.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/lab/secure-chat/",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/lab/secure-chat/index.html",
+      "destination": "/app/lab/secure-chat/"
+    },
+    {
+      "source": "/pillars/privacy.html",
+      "destination": "/pillars/privacy/"
+    },
+    {
+      "source": "/pillars/privacy/index.html",
+      "destination": "/pillars/privacy/"
+    },
+    {
+      "source": "/pillars/safety.html",
+      "destination": "/pillars/safety/"
+    },
+    {
+      "source": "/pillars/safety/index.html",
+      "destination": "/pillars/safety/"
+    },
+    {
+      "source": "/pillars/transparency.html",
+      "destination": "/pillars/transparency/"
+    },
+    {
+      "source": "/pillars/transparency/index.html",
+      "destination": "/pillars/transparency/"
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "/pricing/"
+    },
+    {
+      "source": "/pricing/index.html",
+      "destination": "/pricing/"
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy/"
+    },
+    {
+      "source": "/privacy/index.html",
+      "destination": "/privacy/"
+    },
+    {
+      "source": "/products.html",
+      "destination": "/products/"
+    },
+    {
+      "source": "/products/firewall.html",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/products/firewall/index.html",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/products/human-gate.html",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/products/human-gate/index.html",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/products/index.html",
+      "destination": "/products/"
+    },
+    {
+      "source": "/products/ledger.html",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/products/ledger/index.html",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/products/risk-engine.html",
+      "destination": "/products/risk-engine/"
+    },
+    {
+      "source": "/products/risk-engine/index.html",
+      "destination": "/products/risk-engine/"
+    },
+    {
+      "source": "/products/secure-chat.html",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/products/secure-chat/index.html",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/request-access/index.html",
+      "destination": "/request-access/"
     },
     {
       "source": "/resources.html",
       "destination": "/resources/"
-    },
-    {
-      "source": "/resources/index.html",
-      "destination": "/resources/"
-    },
-    {
-      "source": "/resources/ai-use-policy.html",
-      "destination": "/resources/ai-use-policy/"
-    },
-    {
-      "source": "/resources/ai-use-policy/index.html",
-      "destination": "/resources/ai-use-policy/"
     },
     {
       "source": "/resources/ai-risk-register.html",
@@ -697,6 +829,18 @@
       "destination": "/resources/ai-risk-register/"
     },
     {
+      "source": "/resources/ai-use-policy.html",
+      "destination": "/resources/ai-use-policy/"
+    },
+    {
+      "source": "/resources/ai-use-policy/index.html",
+      "destination": "/resources/ai-use-policy/"
+    },
+    {
+      "source": "/resources/index.html",
+      "destination": "/resources/"
+    },
+    {
       "source": "/resources/responsibility-evidence-matrix.html",
       "destination": "/resources/responsibility-evidence-matrix/"
     },
@@ -705,12 +849,148 @@
       "destination": "/resources/responsibility-evidence-matrix/"
     },
     {
-      "source": "/data-handling.html",
-      "destination": "/data-handling/"
+      "source": "/services.html",
+      "destination": "/services/"
     },
     {
-      "source": "/data-handling/index.html",
-      "destination": "/data-handling/"
+      "source": "/services/index.html",
+      "destination": "/services/"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml"
+    },
+    {
+      "source": "/solutions.html",
+      "destination": "/solutions/"
+    },
+    {
+      "source": "/solutions/ai-audit-trail/",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/solutions/ai-evidence-file/",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/solutions/ai-firewall/",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/solutions/ai-governance-platform/",
+      "destination": "/products/"
+    },
+    {
+      "source": "/solutions/ai-risk-classification/",
+      "destination": "/products/risk-engine/"
+    },
+    {
+      "source": "/solutions/ai-use-case-discovery/",
+      "destination": "/products/"
+    },
+    {
+      "source": "/solutions/banking-ai-governance/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/solutions/banking-ai-governance/khobar/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/solutions/banking-ai-governance/riyadh/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/solutions/continuous-ai-governance/",
+      "destination": "/products/risk-engine/"
+    },
+    {
+      "source": "/solutions/enterprise.html",
+      "destination": "/solutions/enterprise/"
+    },
+    {
+      "source": "/solutions/enterprise/index.html",
+      "destination": "/solutions/enterprise/"
+    },
+    {
+      "source": "/solutions/finance.html",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/solutions/finance/index.html",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/solutions/government-ai-governance/",
+      "destination": "/solutions/government/"
+    },
+    {
+      "source": "/solutions/government-ai-governance/dammam/",
+      "destination": "/solutions/government/"
+    },
+    {
+      "source": "/solutions/government-ai-governance/madinah/",
+      "destination": "/solutions/government/"
+    },
+    {
+      "source": "/solutions/government.html",
+      "destination": "/solutions/government/"
+    },
+    {
+      "source": "/solutions/government/index.html",
+      "destination": "/solutions/government/"
+    },
+    {
+      "source": "/solutions/healthcare-ai-governance/",
+      "destination": "/solutions/healthcare/"
+    },
+    {
+      "source": "/solutions/healthcare-ai-governance/jeddah/",
+      "destination": "/solutions/healthcare/"
+    },
+    {
+      "source": "/solutions/healthcare-ai-governance/mecca/",
+      "destination": "/solutions/healthcare/"
+    },
+    {
+      "source": "/solutions/healthcare.html",
+      "destination": "/solutions/healthcare/"
+    },
+    {
+      "source": "/solutions/healthcare/index.html",
+      "destination": "/solutions/healthcare/"
+    },
+    {
+      "source": "/solutions/human-approval-layer/",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/solutions/index.html",
+      "destination": "/solutions/"
+    },
+    {
+      "source": "/solutions/manufacturing-ai-governance/",
+      "destination": "/solutions/enterprise/"
+    },
+    {
+      "source": "/solutions/policy-to-control-mapping/",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/"
+    },
+    {
+      "source": "/terms/index.html",
+      "destination": "/terms/"
+    },
+    {
+      "source": "/trust.html",
+      "destination": "/trust/"
+    },
+    {
+      "source": "/trust/index.html",
+      "destination": "/trust/"
     }
   ]
 }

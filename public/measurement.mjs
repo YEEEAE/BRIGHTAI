@@ -55,7 +55,7 @@ if (!window.__brightaiMeasurementInstalled) {
       ready = false;
     } finally { checking = false; }
   }
-  if (!/^\/(?:app|auth|api)(?:\/|$)/i.test(window.location.pathname)) {
+  if (!(/^\/(?:app|auth|api)(?:\/|$)/i.test(window.location.pathname) && !/^\/app\/lab\//i.test(window.location.pathname))) {
     const controlSelector = 'a[href],area[href],button,summary,input[type="button"],input[type="submit"],input[type="reset"],input[type="image"],[role="button"],[role="link"]';
     const trackClick = event => {
       if (!event.isTrusted || !enabled()) return;

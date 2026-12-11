@@ -5,7 +5,7 @@ export const productNavigation = Object.freeze([
   { slug: 'human-gate', name: 'Human Gate', wave: 1, benefit: 'إحالة القرارات الحساسة إلى موافقة بشرية.', summary: 'تصور لمسار مراجعة بشرية للحالات التي تحددها الجهة.', scope: 'طلب مراجعة وقرار من مراجع مخول وأثر داخلي محدود.' },
   { slug: 'risk-engine', name: 'Risk Engine', wave: 2, benefit: 'تسجيل استخدامات الذكاء الاصطناعي وتقييم مخاطرها.', summary: 'تصور لتقييم مخاطر الاستخدام وربطها بضوابط مناسبة.', scope: 'أصل اصطناعي وتقييم مخاطر ومعالجة وقراءة النتائج.' },
   { slug: 'secure-chat', name: 'Secure Chat', wave: 2, benefit: 'مساحة محادثة مؤسسية محكومة بالسياسات.', summary: 'تصور لواجهة مؤسسية لاستخدام مساعدات الذكاء الاصطناعي.', scope: 'محادثة اصطناعية ضمن سياسة المؤسسة ونماذجها المعتمدة.' },
-].map(product => Object.freeze({ ...product, publicPath: `/products/${product.slug}/`, workspacePath: `/app/${product.slug}/` })));
+].map(product => Object.freeze({ ...product, publicPath: `/products/${product.slug}/`, workspacePath: `/app/lab/${product.slug}/` })));
 
 export const productForSlug = slug => productNavigation.find(product => product.slug === slug) ?? null;
 // Exact canonical paths: reject encoded aliases, queries, fragments, auth paths,
@@ -13,7 +13,7 @@ export const productForSlug = slug => productNavigation.find(product => product.
 export const productForReturnTo = value => productNavigation.find(product => product.workspacePath === value) ?? null;
 export function productEntryPath(slug) {
   const product = productForSlug(slug);
-  return product ? `/app/kernel/?returnTo=${encodeURIComponent(product.workspacePath)}` : '/app/kernel/';
+  return product ? `/app/lab/kernel/?returnTo=${encodeURIComponent(product.workspacePath)}` : '/app/lab/kernel/';
 }
 export function productContactPath(slug, subscription = false) {
   const product = productForSlug(slug);

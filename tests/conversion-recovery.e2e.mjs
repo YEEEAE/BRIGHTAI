@@ -79,7 +79,7 @@ try {
   });
   await labAuth.signIn(page.context(), origin);
   const products = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
-  const routes = ['/products/', ...products.map(slug => '/products/' + slug + '/'), '/kernel/', '/trust/', '/demo/governance/', '/demo/kernel/', ...products.map(slug => '/demo/' + slug + '/')];
+  const routes = ['/products/', ...products.map(slug => '/products/' + slug + '/'), '/kernel/', '/trust/', '/app/lab/', ...products.map(slug => '/app/lab/' + slug + '/')];
   for (const width of [320, 375, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of routes) {
@@ -97,7 +97,7 @@ try {
     assert.equal(alias.status, 301);
     assert.equal(alias.headers.get('location'), path);
   }
-  await page.goto(origin + '/demo/governance/');
+  await page.goto(origin + '/app/lab/');
   const summary = page.locator('#governance-summary-export');
   await summary.waitFor();
   assert.equal(await summary.isDisabled(), true);

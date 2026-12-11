@@ -9,6 +9,9 @@ import test from 'node:test';
 import { existsSync } from 'node:fs';
 
 import { labReturnPath } from '../src/shared/auth-navigation.mjs';
+import { labSitemapPaths } from '../src/shared/lab-routes.mjs';
+
+const SSR_LAB = new Set(labSitemapPaths());
 import {
   publicPages,
   gatedSurfaces,
@@ -123,30 +126,33 @@ test('unregistered paths fail closed and recorded exclusions are explicit', () =
   assert.equal(new Set(gatedSurfaces.map(surface => surface.path)).size, gatedSurfaces.length);
 });
 
-test('demo labs are protected by the server session gate, not robots.txt alone', () => {
-  const labs = gatedSurfaces.filter(surface => surface.path.startsWith('/demo/')
-    && !surface.path.includes('workshop-preview'));
-  // Governance hub, developer workbench, Kernel and the five product labs.
-  assert.equal(labs.length, 8, 'Governance, workbench, Kernel and five product labs');
-  for (const lab of labs) assert.equal(labReturnPath(lab.path), lab.path, `${lab.path} must be a lab path`);
-  const workshop = gatedSurfaces.find(surface => surface.path === '/demo/workshop-preview/');
-  assert.match(workshop.protection, /DEV-only/);
+test('the legacy simulation is retired by redirect, not kept as a second lab', () => {
+  for (const path of ['/demo/', '/demo/governance/', '/demo/firewall/', '/demo/kernel/', '/demo/secure-chat/']) {
+    assert.equal(isPublicIndexPath(path), false, path);
+    assert.equal(labReturnPath(path), null, `${path} must not be a second session-gated lab`);
+  }
+  const retired = gatedSurfaces.find(surface => surface.path === '/demo/');
+  assert.match(retired.reason, /301/);
+  const gone = gatedSurfaces.find(surface => surface.path === '/demo/workshop-preview/');
+  assert.match(gone.protection, /410/);
 });
 
 test('built pages and the registry agree in both directions', { skip: !built && 'run npm run build' }, () => {
   const indexable = records.filter(record => record.indexable);
-  assert.equal(indexable.length, publicPages.length,
-    `Built ${indexable.length} indexable pages but registered ${publicPages.length}`);
+  const builtRegistered = publicPages.filter(entry => !SSR_LAB.has(entry.path));
+  assert.equal(indexable.length, builtRegistered.length,
+    `Built ${indexable.length} indexable pages but registered ${builtRegistered.length} prerendered pages`);
 
   for (const record of indexable) {
     assert(record.path, `Indexable page without canonical: ${record.file}`);
+    assert(!SSR_LAB.has(record.path), `Server-rendered lab route must not be a static artifact: ${record.path}`);
     const entry = publicPages.find(page => page.path === record.path);
     assert(entry, `Indexable page missing from registry: ${record.path}`);
     assert(isPublicIndexPath(record.path), `Registry would exclude: ${record.path}`);
   }
 
   const builtPaths = new Set(indexable.map(record => record.path));
-  for (const entry of publicPages) {
+  for (const entry of builtRegistered) {
     assert(builtPaths.has(entry.path), `Registered page was not built indexable: ${entry.path}`);
   }
 
@@ -161,6 +167,7 @@ test('built pages and the registry agree in both directions', { skip: !built && 
 
 test('every indexable page actually renders the keyword it claims', { skip: !built && 'run npm run build' }, () => {
   for (const entry of publicPages) {
+    if (SSR_LAB.has(entry.path)) continue; // verified live by tests/sitemap-regression.test.mjs
     const record = records.find(item => item.path === entry.path);
     assert(record, `Missing built page: ${entry.path}`);
     const haystack = record.haystack;

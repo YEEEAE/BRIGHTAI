@@ -39,11 +39,10 @@ export const productJourneyStages = Object.freeze(['show', 'trial', 'result', 'r
 export function productJourney(slug, { track = 'trial' } = {}) {
   const product = productForSlug(slug);
   if (!product) return [];
-  const resultQuery = new URLSearchParams({ product: product.slug });
   return [
     { id: 'show', label: 'شاهد الدور', detail: 'افهم دور المنتج وحدوده قبل أي التزام.', href: product.publicPath },
     { id: 'trial', label: 'جرّب ببيانات اصطناعية', detail: 'تجربة محدودة ببيانات اصطناعية افتراضيًا؛ لا دفع تلقائي.', href: trialPath(product.slug) },
-    { id: 'result', label: 'راجع النتيجة', detail: 'نتيجة المختبر توضيحية ولا تُعد قياس أثر أو امتثالًا.', href: `/demo/governance/?${resultQuery}` },
+    { id: 'result', label: 'راجع النتيجة', detail: 'نتيجة المختبر توضيحية ولا تُعد قياس أثر أو امتثالًا.', href: `/app/lab/${product.slug}/` },
     { id: 'request', label: 'اطلب الوصول', detail: 'يُراجع النطاق قبل أي عرض سعر أو ترخيص معتمد.', href: accessPath(product.slug, track) },
   ];
 }

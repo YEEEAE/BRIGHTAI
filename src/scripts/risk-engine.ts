@@ -59,7 +59,7 @@ async function showHistory(id:string,focus=false){
   if(a.human_review){
    const review=a.human_review, states:Record<string,string>={PENDING:'بانتظار المراجعة',APPROVED:'سُجلت الموافقة على التقييم',REJECTED:'رُفض التقييم في المراجعة',EXPIRED:'انتهت المهلة',CANCELLED:'أُلغي الطلب'};
    const link=node('a','فتح المراجعة في Human Gate') as HTMLAnchorElement;
-   link.href=`/app/human-gate/?${new URLSearchParams({workspace:workspace.value,request:review.id})}`;
+   link.href=`/app/lab/human-gate/?${new URLSearchParams({workspace:workspace.value,request:review.id})}`;
    card.append(node('p',`${states[review.status]||review.status}${review.current===true?'':' · المراجعة لا تنطبق على الحالة الحالية'}`),link);
   }
   const fields:Record<string,string>={'التفسير':a.explanation,'سبب الاحتمال':a.likelihood_reason,'سبب الأثر':a.impact_reason,'الضابط الأولي':a.suggested_control,'ضوابط الحالة ومبررها':a.controls_reason,'اسم المنهج':a.method_name,'نسخة المنهج':a.method_version,'مراجع نصية':a.evidence_references||'لم تُضف مراجع','التقييم السابق':a.previous_assessment_id||'أول تقييم','مرجع المقيّم':a.evaluator_id,'مرجع التقييم':a.id,'الحالة وقت التقييم':`${a.asset_snapshot.name} · ${a.asset_snapshot.owner} · ${labels[a.asset_snapshot.data_classification]} · نسخة ${a.asset_version}\nسبب الاستخدام: ${a.asset_snapshot.purpose}\nالمزوّد/النموذج: ${a.asset_snapshot.provider_reference||'غير موثق'} / ${a.asset_snapshot.model_reference||'غير موثق'} ${a.asset_snapshot.model_version||''}\nحالة الاعتماد الموصوفة: ${a.asset_snapshot.approval_status||'غير موثقة'}`};
@@ -115,7 +115,7 @@ if(auth)void run(async()=>{await load();if(detailId){await showHistory(detailId,
 
 document.addEventListener('workspace-session-ended', () => { clear(); status.textContent = 'انتهت الجلسة؛ سجّل الدخول مجددًا من Kernel.'; });
 
-function assetLink(id:string){const q=new URLSearchParams();if(workspace.value)q.set('workspace',workspace.value);return `/app/risk-engine/${encodeURIComponent(id)}/?${q}`;}
+function assetLink(id:string){const q=new URLSearchParams();if(workspace.value)q.set('workspace',workspace.value);return `/app/lab/risk-engine/${encodeURIComponent(id)}/?${q}`;}
 function dateOnly(value:string|null){return value?String(value).slice(0,10):'غير محدد';}
 function isReviewDue(value:string|null){if(!value)return false;const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),part=(type:string)=>parts.find(item=>item.type===type)?.value||'',today=`${part('year')}-${part('month')}-${part('day')}`;return String(value).slice(0,10)<=today;}
 function syncTreatment(){

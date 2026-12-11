@@ -35,13 +35,13 @@ const sourceFiles = [
 <main class="ac-app">
   <header class="ac-top">
     <p class="ac-breadcrumb"><a href="/docs/">مركز المعرفة</a><span aria-hidden="true">/</span><b>عقد API</b></p>
-    <a class="ac-back" href="/demo/developer-workbench/">افتح Developer Workbench <span aria-hidden="true">←</span></a>
+    <a class="ac-back" href="/docs/api-contract/">افتح Developer Workbench <span aria-hidden="true">←</span></a>
   </header>
 
   <section class="ac-hero" aria-labelledby="ac-title">
     <p class="ac-eyebrow"><bdi dir="ltr">AIGAS / CONTRACT EVIDENCE</bdi></p>
     <h1 id="ac-title">عقد API القابل للتحقق</h1>
-    <p class="ac-lead">هذه الصفحة ملخص قابل للتحقق لعقد API الحالي. تُشتق العملية والطريقة من سجل المسارات، ويُشتق مخطط الطلب والاستجابة من مخططات Zod نفسها التي يستخدمها الخادم. كل صف يرتبط بعمق في <a href="/demo/developer-workbench/">Developer Workbench</a>.</p>
+    <p class="ac-lead">هذه الصفحة ملخص قابل للتحقق لعقد API الحالي. تُشتق العملية والطريقة من سجل المسارات، ويُشتق مخطط الطلب والاستجابة من مخططات Zod نفسها التي يستخدمها الخادم. كل صف يرتبط بعمق في <a href="/docs/api-contract/">Developer Workbench</a>.</p>
     <div class="ac-flags">
       <Badge tone="info">{counts.operations} عملية</Badge>
       <Badge tone="info">{counts.paths} مسارًا</Badge>
@@ -72,13 +72,13 @@ const sourceFiles = [
           <thead><tr><th scope="col">الطريقة</th><th scope="col">المسار</th><th scope="col">التفويض</th><th scope="col">النجاح</th><th scope="col">الأخطاء</th><th scope="col">العمق</th></tr></thead>
           <tbody>
             {family.operations.map(operation => (
-              <tr>
+              <tr id={operation.anchor}>
                 <th scope="row"><bdi dir="ltr">{operation.method}</bdi></th>
                 <td><bdi dir="ltr">{operation.path}</bdi></td>
                 <td>{operation.auth.label}</td>
                 <td><bdi dir="ltr">{operation.success}</bdi></td>
                 <td><span class="ac-codes">{operation.errors.map((code: string) => <span dir="ltr">{code}</span>)}</span></td>
-                <td><a href={`/demo/developer-workbench/#${operation.anchor}`} aria-label={`افتح عقد ${operation.method} ${operation.path}`}>فتح</a></td>
+                <td><a href={`/docs/api-contract/#${operation.anchor}`} aria-label={`افتح عقد ${operation.method} ${operation.path}`}>فتح</a></td>
               </tr>
             ))}
           </tbody>
@@ -87,7 +87,7 @@ const sourceFiles = [
     </section>
   ))}
 
-  <footer class="ac-footer"><span>BRIGHTAI · AIGAS</span><a href="/demo/developer-workbench/">Developer Workbench</a><a href="/docs/">مركز المعرفة</a><a href="/trust/">مركز الثقة</a></footer>
+  <footer class="ac-footer"><span>BRIGHTAI · AIGAS</span><a href="/docs/api-contract/">Developer Workbench</a><a href="/docs/">مركز المعرفة</a><a href="/trust/">مركز الثقة</a></footer>
 </main>
 </body>
 </html>

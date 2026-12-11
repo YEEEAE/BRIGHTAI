@@ -20,18 +20,19 @@ import '../styles/kernel.css';
 import '../styles/design-system.css';
 const { title = 'مساحة العمل', confidential = false, accountPage = false, profilePage = false } = Astro.props;
 const accountCurrent = Astro.url.pathname;
-const currentProduct = productNavigation.find(product => Astro.url.pathname.startsWith(product.workspacePath));
+const currentProduct = productNavigation.find(product => Astro.url.pathname.startsWith(product.workspacePath)
+  || Astro.url.pathname === `/app/${product.slug}/` || Astro.url.pathname.startsWith(`/app/${product.slug}/`));
 const intendedProduct = productNavigation.find(product => Astro.url.searchParams.get('returnTo') === product.workspacePath);
 const selectedProduct = currentProduct ?? intendedProduct;
 const trialWorkspacePage = Astro.url.pathname === '/app/trial/workspace/';
 const trialPage = trialWorkspacePage || Astro.url.pathname.replace(/\/$/, '') === '/app/trial';
 const trialProduct = trialPage ? productNavigation.find(product => product.slug === Astro.url.searchParams.get('product')) : null;
 const accountsConfigured = Boolean(authConfig());
-const portalHome = Astro.url.pathname.replace(/\/$/, '') === '/app/kernel';
+const portalHome = ['/app/kernel', '/app/lab/kernel'].includes(Astro.url.pathname.replace(/\/$/, ''));
 const productTrail = [
   { label: 'المنتجات', href: '/products/' },
   ...(selectedProduct ? [{ label: `عن ${selectedProduct.name}`, href: selectedProduct.publicPath }] : []),
-  { label: 'لوحة البوابة', href: '/app/kernel/' },
+  { label: 'لوحة البوابة', href: '/app/lab/kernel/' },
   ...(!portalHome ? [{ label: currentProduct?.name ?? title }] : []),
 ];
 // Server-side, explicit, and disabled unless the analytics approval gates are
@@ -61,7 +62,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
               <a href="/app/profile/" aria-current={accountCurrent.startsWith('/app/profile') ? 'page' : undefined}>الملف الشخصي</a>
               <a href="/app/trial/workspace/">المختبر</a>
               {!profilePage && <a href="/app/settings/" aria-current={accountCurrent.startsWith('/app/settings') ? 'page' : undefined}>الإعدادات</a>}
-              <a href="/app/kernel/" aria-current={accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
+              <a href="/app/lab/kernel/" aria-current={accountCurrent.startsWith('/app/lab/kernel') || accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
               {profilePage && <a href="/contact/">الدعم</a>}
             </nav>
             {accountsConfigured && !accountPage && !trialWorkspacePage && <WorkspaceAccount />}

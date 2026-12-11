@@ -9,6 +9,7 @@ import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/un
 import { captureServerFailure } from './server/observability/index.mjs';
 import { labReturnPath } from './shared/auth-navigation.mjs';
 import { hasVerifiedLabSession } from './server/kernel/auth-proxy.mjs';
+import { isLabPublicPath } from './shared/lab-routes.mjs';
 
 function addVary(headers: Headers, value: string) {
   if (headers.get('Vary') === '*') return;
@@ -79,6 +80,45 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
   }
 
+  // Public permanent redirects run before any surface decision so that legacy
+  // aliases (including /app/lab.html) never fall into the private portal gate
+  // or a 404. API surfaces and non-GET/HEAD requests are excluded by the helper.
+  const earlySearch = new URL(context.request.url).search;
+  const earlyRedirect = publicRedirectForRequest(context.request.method, path, earlySearch, normalizedPath);
+  if (earlyRedirect) {
+    return harden(new Response(null, { status: earlyRedirect.status, headers: { Location: earlyRedirect.location } }),
+      { portal: false, secureTransport });
+  }
+
+  // The unified lab routes serve two surfaces from one URL. The server decides
+  // here (not the client): a verified member gets the private workspace with
+  // no-store/noindex, everyone else gets indexable public product content with
+  // no personal data and no CDN caching.
+  if (isLabPublicPath(normalizedPath)) {
+    let authenticated = false;
+    if (!context.isPrerendered && isPortalEnabled()) {
+      try {
+        authenticated = await hasVerifiedLabSession(context.request);
+      } catch {
+        authenticated = false;
+      }
+    }
+    context.locals.labAuthenticated = authenticated;
+    const response = await next();
+    if (authenticated) {
+      const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
+      return harden(response, { portal: true, secureTransport, confidential });
+    }
+    const publicResponse = harden(response, { portal: false, secureTransport });
+    addVary(publicResponse.headers, 'Cookie');
+    // Never let a CDN serve one visitor's response to another: the public
+    // document is not cached at the edge and varies on the session cookie.
+    publicResponse.headers.set('Cache-Control', 'public, max-age=0, s-maxage=0, must-revalidate');
+    publicResponse.headers.set('CDN-Cache-Control', 'no-store');
+    publicResponse.headers.delete('X-Robots-Tag');
+    return publicResponse;
+  }
+
   const labPath = labReturnPath(normalizedPath.endsWith('/') ? normalizedPath : normalizedPath + '/');
   if (labPath && !context.isPrerendered) {
     const options = { portal: true, secureTransport };
@@ -113,12 +153,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return harden(response, { portal: true, secureTransport, confidential });
   }
 
-  // Use the original request URL so dev and the Node service preserve the same query.
-  const requestSearch = new URL(context.request.url).search;
-  const redirect = publicRedirectForRequest(context.request.method, path, requestSearch, normalizedPath);
-  const response = redirect
-    ? new Response(null, { status: redirect.status, headers: { Location: redirect.location } })
-    : await next();
+  const response = await next();
   const authPage = normalizedPath === '/auth' || normalizedPath.startsWith('/auth/');
   if (['/404', '/404/', '/404.html'].includes(normalizedPath)) {
     return harden(new Response(response.body, { status: 404, headers: response.headers }), { portal: authPage, secureTransport });

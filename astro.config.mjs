@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import seoBuild from './scripts/seo-build.mjs';
+import labSitemap from './scripts/lab-sitemap.mjs';
 import buildVersion from './scripts/build-version.mjs';
 import { publicSite, isPublicIndexPath } from './src/server/seo/indexability.mjs';
  
@@ -34,5 +35,5 @@ export default defineConfig({
   build: { inlineStylesheets: 'never', server: './server', client: './client' },
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [sitemap({ filter: page => isPublicIndexPath(new URL(page).pathname) }), seoBuild(), buildVersion()],
+  integrations: [sitemap({ filter: page => isPublicIndexPath(new URL(page).pathname) }), labSitemap(), seoBuild(), buildVersion()],
 });

@@ -30,7 +30,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
       </div>
     </div>
 
-    {!config && <Card><p>خدمة الدخول غير مهيأة في هذا التشغيل. <a href="/demo/governance/">المختبر العام متاح</a>.</p></Card>}
+    {!config && <Card><p>خدمة الدخول غير مهيأة في هذا التشغيل. <a href="/app/lab/">المختبر العام متاح</a>.</p></Card>}
 
     {config && (
       <>
@@ -79,7 +79,7 @@ const signIn = '/auth/trial/' + (product ? '?' + new URLSearchParams({ product: 
             <p class="trial-result" data-session-result>—</p>
             <p class="health-note">منطقة الاستضافة المعلنة: {DATA_HANDLING.region.value} — {DATA_HANDLING.region.verified ? 'متحققة' : 'غير متحققة في هذا التشغيل'}. لا ندعي تشفيرًا عند السكون أو إقامة بيانات.</p>
           </Card>
-          <nav class="lab-footer" aria-label="روابط التجربة"><a href="/demo/governance/">مكتبة السيناريوهات</a><a href="/app/profile/">حسابي</a><a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></nav>
+          <nav class="lab-footer" aria-label="روابط التجربة"><a href="/app/lab/">مكتبة السيناريوهات</a><a href="/app/profile/">حسابي</a><a href="/request-access/?track=production">طلب تشغيل مؤسسي</a></nav>
         </div>
       </>
     )}

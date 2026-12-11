@@ -103,7 +103,7 @@ function renderMemberships(data: WorkspaceDashboard, version: number) {
     field('name').textContent = field('organization').textContent = title;
     field('current').hidden = !selected;
     field('role').textContent = roleLabels[member.role] ?? 'دور غير معروف';
-    field<HTMLAnchorElement>('link').href = `/app/kernel/?${new URLSearchParams({ workspace: member.tenant_id })}`;
+    field<HTMLAnchorElement>('link').href = `/app/lab/kernel/?${new URLSearchParams({ workspace: member.tenant_id })}`;
 
     const disclosure = field<HTMLButtonElement>('expand');
     const extra = field('extra');

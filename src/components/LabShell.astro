@@ -21,7 +21,7 @@ const product = productForSlug(kind)!;
   <div class="lab-access"><AccessSteps current="demo" slug={kind} /></div>
   {!complaintStep && <div class="actions lab-actions">
     <a class="button" href={trialWorkspaceEntryPath(kind)}>ابدأ تجربة المنتج في حسابك</a>
-    <a class="ghost" href={`/lab/${kind}/`}>استكشف سيناريو التجربة</a>
+    <a class="ghost" href={`/app/lab/${kind}/`}>استكشف سيناريو التجربة</a>
     <a class="ghost" href={accessPath(kind)}>اطلب الوصول لهذا المنتج</a>
   </div>}
   {complaintStep && <ScenarioContext complaintStep={complaintStep} />}

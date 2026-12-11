@@ -64,6 +64,11 @@ const PRIVATE_PATH_ROOTS = Object.freeze([
 // back to the site root instead of being passed through.
 export function safeAnalyticsPath(pathname) {
   if (typeof pathname !== 'string' || pathname.charAt(0) !== '/') return '/';
+  // /app/lab/* is the public, indexable lab entry; it is forwarded like any
+  // public path. Every other /app/* surface stays collapsed to /app/.
+  if (pathname === '/app/lab' || pathname.startsWith('/app/lab/')) {
+    return pathname.length <= 200 && /^\/[A-Za-z0-9\-._~/]*$/.test(pathname) ? pathname : '/';
+  }
   for (const [root, label] of PRIVATE_PATH_ROOTS) {
     if (pathname === root || pathname.startsWith(`${root}/`)) return label;
   }

@@ -83,12 +83,13 @@ describe('published sitemap contract on the production Node entry point', {
     }
     assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
     assert(sitemapUrls.includes(`${publicSite}/`));
-    const labPaths = ['/lab/', ...['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']
-      .map(slug => `/lab/${slug}/`)];
+    const labPaths = ['/app/lab/', ...['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']
+      .map(slug => `/app/lab/${slug}/`)];
     assert.deepEqual(
-      sitemapUrls.filter(url => url.startsWith(`${publicSite}/lab/`)).sort(),
+      sitemapUrls.filter(url => url.startsWith(`${publicSite}/app/lab/`)).sort(),
       labPaths.map(path => publicSite + path).sort(),
     );
+    assert(!sitemapUrls.some(url => /^\/(?:demo|lab)\//.test(new URL(url).pathname)));
     assert(!sitemapUrls.includes(`${publicSite}/demo/governance/`));
     const paths = new Set(sitemapUrls.map(url => new URL(url).pathname));
     assert(redirects.redirects.every(({ source }) => !paths.has(source)), 'Redirect alias in sitemap');
@@ -105,8 +106,13 @@ describe('published sitemap contract on the production Node entry point', {
         assert.match(response.headers.get('content-type') ?? '', /^text\/html/i, pathname);
       }
       const html = await get.text();
-      assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, 1, pathname);
-      assert.doesNotMatch(html, /ga-disable-G-9LMB4PGTWJ/, pathname);
+      // GA4 is production-host only. Prerendered pages embed it at build time;
+      // the server-rendered lab pages deliberately omit it on a non-production
+      // host, so a localhost run must not claim they carry the tag.
+      if (!pathname.startsWith('/app/lab/')) {
+        assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, 1, pathname);
+        assert.doesNotMatch(html, /ga-disable-G-9LMB4PGTWJ/, pathname);
+      }
       assert.deepEqual([...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map(([, url]) => url), [canonical]);
       assert.match(html, /<meta name="robots" content="index, follow">/, pathname);
       assert.match(html, /<html lang="ar-SA" dir="rtl">/, pathname);

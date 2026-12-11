@@ -146,7 +146,7 @@ try {
   }), 'Next portal control is visible and unobscured');
   assert.equal(await page.locator('[data-product-status].ds-product-status').count(), 5);
 
-  for (const path of ['/', '/docs/', '/services/', '/products/', '/products/risk-engine/', '/demo/risk-engine/']) {
+  for (const path of ['/', '/docs/', '/services/', '/products/', '/products/risk-engine/', '/app/lab/risk-engine/']) {
     await visit(page, path);
     assert.equal(await page.locator('.ds-theme').count(), 0, path);
     assert((await page.locator('h1').first().textContent())?.trim(), path);

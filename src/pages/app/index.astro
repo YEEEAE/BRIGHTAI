@@ -1,5 +1,5 @@
 ---
 export const prerender = false;
 const workspace = Astro.url.searchParams.get('workspace');
-return Astro.redirect(`/app/kernel/${workspace ? `?workspace=${encodeURIComponent(workspace)}` : ''}`, 302);
+return Astro.redirect(`/app/lab/kernel/${workspace ? `?workspace=${encodeURIComponent(workspace)}` : ''}`, 302);
 ---

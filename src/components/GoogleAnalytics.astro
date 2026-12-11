@@ -3,8 +3,10 @@
 // tag entirely, so their sessions never enter marketing reports. No second tag
 // is added: a dedicated dev stream needs an owner-approved measurement ID.
 import { labReturnPath } from '../shared/auth-navigation.mjs';
+import { isLabPublicPath } from '../shared/lab-routes.mjs';
 const analyticsHosts = new Set(['brightai.live', 'www.brightai.live']);
-const privateSurface = /^\/(?:app|auth)(?:\/|$)/.test(Astro.url.pathname) || Boolean(labReturnPath(Astro.url.pathname));
+const labPublicPage = isLabPublicPath(Astro.url.pathname) && Astro.locals.labAuthenticated !== true;
+const privateSurface = (!labPublicPage && /^\/(?:app|auth)(?:\/|$)/.test(Astro.url.pathname)) || Boolean(labReturnPath(Astro.url.pathname));
 const analyticsEnabled = analyticsHosts.has(Astro.url.hostname.toLowerCase()) && !privateSurface;
 ---
 <!-- Site-wide GA4: page metadata only; never attach form or demo content. -->

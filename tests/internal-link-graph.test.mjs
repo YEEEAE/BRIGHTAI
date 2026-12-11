@@ -129,25 +129,16 @@ test('server route matching is trailing-slash tolerant and pattern aware', () =>
   assert.equal(isServerRoute(server, '/nope/'), false);
 });
 
-test('the header links to the public lab and its simulation on a static host', () => {
+test('public navigation points at the unified lab and never at the retired simulation', () => {
   const home = readFileSync(join(DEFAULT_DIST, 'index.html'), 'utf8');
-  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/lab\/"/);
-  const landing = readFileSync(join(DEFAULT_DIST, 'lab/index.html'), 'utf8');
-  assert.match(landing, /href="\/demo\/governance\/"/);
-  const lab = readFileSync(join(DEFAULT_DIST, 'demo/governance/index.html'), 'utf8');
-  assert.match(lab, /id="governance-lab"/);
-  for (const section of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {
-    assert(landing.includes(`href="/lab/${section}/"`), section);
-    const sectionPage = readFileSync(join(DEFAULT_DIST, 'lab', section, 'index.html'), 'utf8');
-    const simulation = section === 'secure-chat' ? '/demo/secure-chat/' : `/demo/governance/#${section}`;
-    assert(sectionPage.includes(`href="${simulation}"`), section);
-    if (section !== 'secure-chat') assert(lab.includes(`id="${section}"`), section);
-    if (section !== 'kernel') {
-      const productPage = readFileSync(join(DEFAULT_DIST, 'products', section, 'index.html'), 'utf8');
-      const authLink = `href="/auth/trial/?product=${section}"`;
-      assert(sectionPage.includes(authLink), section);
-      assert(productPage.includes(authLink), section);
-      assert(productPage.includes(`href="/lab/${section}/"`), section);
-    }
+  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/app\/lab\/"/);
+  const product = readFileSync(join(DEFAULT_DIST, 'products', 'firewall', 'index.html'), 'utf8');
+  assert(product.includes('href="/app/lab/firewall/"'), 'product page links to the official lab route');
+  assert(product.includes('href="/auth/trial/?product=firewall"'), 'product page keeps the trial entry');
+  assert.doesNotMatch(product, /href="\/demo\//, 'product page must not link to the retired simulation');
+  const products = readFileSync(join(DEFAULT_DIST, 'products', 'index.html'), 'utf8');
+  for (const slug of ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {
+    assert(products.includes(`href="/app/lab/${slug}/"`), `catalog links to /app/lab/${slug}/`);
   }
+  assert.doesNotMatch(products, /href="\/lab\//, 'catalog must not link to the retired /lab/ tree');
 });

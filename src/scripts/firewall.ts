@@ -313,7 +313,7 @@ function renderGuard(data: any, submitted: string) {
     if (review?.id && review.tenant_id === workspace.value) {
       const link = field('a');
       const query = new URLSearchParams({workspace:workspace.value,request:review.id});
-      link.href = `/app/human-gate/?${query}`;
+      link.href = `/app/lab/human-gate/?${query}`;
       link.textContent = 'فتح طلب المراجعة في Human Gate';
       result.append(metaLine('مرجع المراجعة', review.id), link);
     }

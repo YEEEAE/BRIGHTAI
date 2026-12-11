@@ -36,9 +36,9 @@ test('portal gate ships the identical init; each active template has one loader'
     assert.equal((src.match(/<GoogleAnalytics \/>/g) || []).length, 1);
     assert.doesNotMatch(src, /GoogleAnalytics 2/);
   }
-  const demo = readFileSync(new URL('../src/pages/demo/[product].astro', import.meta.url), 'utf8');
-  assert.doesNotMatch(demo, /GoogleAnalytics|measurement\.mjs/);
-  assert.match(demo, /connect-src 'self'/, 'isolated demos retain their self-only CSP');
+  const workspace = readFileSync(new URL('../src/features/governance-lab/workspace/LabOverviewWorkspace.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(workspace, /GoogleAnalytics|measurement\.mjs/);
+  assert.match(workspace, /connect-src 'self'/, 'the private workspace keeps a self-only CSP');
   const appLayout = readFileSync(new URL('../src/layouts/AppLayout.astro', import.meta.url), 'utf8');
   assert.match(appLayout, /\{!confidential\s*&&\s*<GoogleAnalytics \/>\}/);
 });

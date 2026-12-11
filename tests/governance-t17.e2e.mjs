@@ -1,5 +1,5 @@
 import { startLabAuthFixture } from './helpers/lab-auth.mjs';
-// T17 — Governance lab, live run console, product labs and Workbench.
+// Unified lab QA — public entry, authenticated workspace, live run console.
 // Local built server + Chrome. Every network call is either same-origin static
 // or a route() mock; no external request, no credential, no production write.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 
 const origin = 'http://127.0.0.1:4331';
-const evidence = 'Audit/t17-governance-magicpath-2026-12-01/evidence';
+const evidence = 'Audit/R10.3/evidence/t17';
 await mkdir(`${evidence}/candidate`, { recursive: true });
 const labAuth = await startLabAuthFixture();
 const server = spawn(process.execPath, ['scripts/server.mjs'], {
@@ -23,18 +23,18 @@ const viewports = [
   { key: '1920', width: 1920, height: 1080 },
 ];
 const sections = [
-  { slug: '01-overview', path: '/demo/governance/#overview', selector: '#overview' },
-  { slug: '02-kernel', path: '/demo/governance/#kernel', selector: '#kernel' },
-  { slug: '03-firewall', path: '/demo/governance/#firewall', selector: '#firewall' },
-  { slug: '04-risk-engine', path: '/demo/governance/#risk-engine', selector: '#risk-engine' },
-  { slug: '05-human-gate', path: '/demo/governance/#human-gate', selector: '#human-gate' },
-  { slug: '06-ledger', path: '/demo/governance/#ledger', selector: '#ledger' },
-  { slug: '07-secure-chat', path: '/demo/secure-chat/', selector: 'main' },
-  { slug: '08-registry', path: '/demo/governance/#inventory', selector: '#inventory' },
-  { slug: '09-policy-packs', path: '/demo/governance/#policies', selector: '#policies' },
-  { slug: '10-developer-workbench', path: '/demo/developer-workbench/', selector: '.dw-app' },
+  { slug: '01-overview', path: '/app/lab/#overview', selector: '#overview' },
+  { slug: '02-kernel', path: '/app/lab/#kernel', selector: '#kernel' },
+  { slug: '03-firewall', path: '/app/lab/#firewall', selector: '#firewall' },
+  { slug: '04-risk-engine', path: '/app/lab/#risk-engine', selector: '#risk-engine' },
+  { slug: '05-human-gate', path: '/app/lab/#human-gate', selector: '#human-gate' },
+  { slug: '06-ledger', path: '/app/lab/#ledger', selector: '#ledger' },
+  { slug: '07-secure-chat', path: '/app/lab/secure-chat/', selector: 'main' },
+  { slug: '08-registry', path: '/app/lab/#inventory', selector: '#inventory' },
+  { slug: '09-policy-packs', path: '/app/lab/#policies', selector: '#policies' },
+  { slug: '10-contract', path: '/docs/api-contract/', selector: '.ac-table' },
   { slug: '11-trust-center', path: '/trust/', selector: 'main' },
-  { slug: '12-modal', path: '/demo/governance/#overview', selector: '#enterprise-request-dialog', modal: true },
+  { slug: '12-modal', path: '/app/lab/#overview', selector: '#enterprise-request-dialog', modal: true },
 ];
 const measurements = { viewports, sections: [], axe: [], live: {}, notes: [
   'Candidate screenshots only. No reference pixel overlay is claimed: the pinned reference capture exists at 1440x952 only.',
@@ -177,7 +177,7 @@ try {
     return route.fulfill({ json: queue.shift() ?? { status: 500 } });
   });
 
-  await live.goto(origin + '/demo/governance/#live-governance');
+  await live.goto(origin + '/app/lab/#live-governance');
   await live.locator('#governance-live-form').waitFor();
   const input = live.locator('#governance-live-id');
   const submit = live.locator('#governance-live-form button');
@@ -253,64 +253,33 @@ try {
   assert.deepEqual(liveErrors, [], 'no uncaught console error on the live console');
   await liveContext.close();
 
-  // ---- Workbench examples: ARIA tabs, roving tabindex, RTL arrow keys ----
-  const wbContext = await browser.newContext();
-  const wb = await wbContext.newPage();
-  await wb.goto(origin + '/demo/developer-workbench/');
-  const card = wb.locator('#op-post-app-api-firewall-evaluate');
-  await card.scrollIntoViewIfNeeded();
-  const tabs = card.locator('[role="tab"]');
-  assert.equal(await tabs.count(), 3);
-  assert.equal(await tabs.nth(0).getAttribute('tabindex'), '0');
-  assert.equal(await tabs.nth(1).getAttribute('tabindex'), '-1');
-  assert.equal(await tabs.nth(0).getAttribute('aria-controls'), 'ex-post-app-api-firewall-evaluate-curl');
-  assert.equal(await card.locator('[data-panel="curl"]').getAttribute('role'), 'tabpanel');
-  assert.equal(await card.locator('[data-panel="curl"]').getAttribute('aria-labelledby'), 'tab-post-app-api-firewall-evaluate-curl');
-  await tabs.nth(0).focus();
-  await wb.keyboard.press('ArrowLeft'); // RTL: visually next
-  assert.equal(await wb.evaluate(() => document.activeElement?.getAttribute('data-tab')), 'node');
-  assert.equal(await tabs.nth(1).getAttribute('tabindex'), '0');
-  assert.equal(await tabs.nth(0).getAttribute('tabindex'), '-1');
-  assert(await card.locator('[data-panel="node"]').isVisible());
-  await wb.keyboard.press('End');
-  assert.equal(await wb.evaluate(() => document.activeElement?.getAttribute('data-tab')), 'python');
-  assert(await card.locator('[data-panel="python"]').isVisible());
-  await wb.locator('#dw-search').fill('zzz-none');
-  assert(await wb.locator('#dw-empty').isVisible());
-  assert.match(await wb.locator('#dw-filter-status').innerText(), /^0 عملية معروضة من \d+$/);
-  await wb.locator('#dw-reset').click();
-  assert(await wb.locator('#dw-empty').isHidden());
+  // ---- Contract deep links: the retired workbench is now anchored rows ----
+  const contractContext = await browser.newContext();
+  const contractPage = await contractContext.newPage();
+  const contractResponse = await contractPage.goto(origin + '/docs/api-contract/');
+  assert.equal(contractResponse?.status(), 200);
+  const opLinks = await contractPage.locator('a[href^="/docs/api-contract/#op-"]').count();
+  assert(opLinks > 0, 'the contract page must deep-link every catalog operation');
   for (const width of [390, 768, 1024, 1440, 1920]) {
-    await wb.setViewportSize({ width, height: 900 });
-    assert(await wb.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `workbench overflow at ${width}`);
+    await contractPage.setViewportSize({ width, height: 900 });
+    assert(await contractPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `contract overflow at ${width}`);
   }
-  // Screenshot the Workbench at both extremes for the record.
-  await wb.setViewportSize({ width: 1440, height: 952 });
-  await wb.screenshot({ path: `${evidence}/candidate/10-developer-workbench-1440.png`, animations: 'disabled' });
-  await wbContext.close();
+  await contractPage.setViewportSize({ width: 1440, height: 952 });
+  await contractPage.screenshot({ path: `${evidence}/candidate/10-contract-1440.png`, animations: 'disabled' });
+  await contractContext.close();
 
   // ---- Product labs: axe at three widths ----
   const labsContext = await browser.newContext();
+  await labAuth.signIn(labsContext, origin);
   const labs = await labsContext.newPage();
   for (const product of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {
     for (const width of [390, 1024, 1920]) {
       await labs.setViewportSize({ width, height: 900 });
-      await labs.goto(`${origin}/demo/${product}/`);
+      await labs.goto(`${origin}/app/lab/${product}/`);
       assert(await labs.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${product} overflow at ${width}`);
       const axe = await new AxeBuilder({ page: labs }).analyze();
       assert.deepEqual(axe.violations.map(item => item.id), [], `${product} axe violations at ${width}`);
-      measurements.axe.push({ page: `/demo/${product}/`, width, violations: [] });
-    }
-    if (product === 'kernel') {
-      // The generic lab moves focus to its output so a keyboard user is not
-      // dropped back at the top of the page after running or resetting.
-      await labs.goto(`${origin}/demo/kernel/`);
-      await labs.locator('#input').fill('مدير');
-      await labs.locator('form button[type="submit"]').click();
-      assert.equal(await labs.evaluate(() => document.activeElement?.id), 'result');
-      await labs.locator('form button[type="reset"]').click();
-      assert.match(await labs.locator('#result').innerText(), /جاهز للتجربة/);
-      assert.equal(await labs.evaluate(() => document.activeElement?.id), 'result');
+      measurements.axe.push({ page: `/app/lab/${product}/`, width, violations: [] });
     }
   }
   await labsContext.close();
@@ -327,7 +296,7 @@ try {
     'slug,viewport,scrollWidth,screenshot',
     ...measurements.sections.map(item => `${item.slug},${item.viewport},${item.scrollWidth},candidate/${item.slug}-${item.viewport}.png`),
   ].join('\n'));
-  console.log('PASS: T17 12 states x 5 viewports, live console fields + SKIPPED/error states, ARIA tab keyboard, product labs axe, no external request');
+  console.log('PASS: unified lab 12 states x 5 viewports, live console fields + SKIPPED/error states, anchored contract deep links, five product workspaces axe, no external request');
 } finally {
   await browser?.close();
   server.kill();

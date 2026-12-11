@@ -8,8 +8,18 @@ const query = '?audit=1&topic=%D8%B9%D8%B1%D8%B6';
 
 test('every public alias returns the same 301 destination and preserves the query for GET and HEAD', () => {
   for (const source of ['/lab.html', '/lab/index.html']) {
-    assert(redirects.some(entry => entry.source === source && entry.destination === '/lab/'));
+    assert(redirects.some(entry => entry.source === source && entry.destination === '/app/lab/'));
   }
+  for (const [source, destination] of [
+    ['/demo/governance/', '/app/lab/'],
+    ['/demo/firewall/', '/app/lab/firewall/'],
+    ['/lab/firewall/', '/app/lab/firewall/'],
+    ['/lab.html', '/app/lab/'],
+  ]) {
+    assert(redirects.some(entry => entry.source === source && entry.destination === destination), source);
+  }
+  const sources = new Set(redirects.map(entry => entry.source));
+  assert(!redirects.some(entry => sources.has(entry.destination)), 'redirect chain detected');
   for (const { source, destination } of redirects) {
     for (const method of ['GET', 'HEAD']) {
       assert.deepEqual(publicRedirectForRequest(method, source, query), {
@@ -17,6 +27,7 @@ test('every public alias returns the same 301 destination and preserves the quer
         location: destination + query,
       }, `${method} ${source}`);
     }
+    assert.notEqual(publicRedirectForRequest('GET', destination), { status: 301, location: destination }, `self redirect: ${destination}`);
   }
 });
 

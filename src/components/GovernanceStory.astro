@@ -9,7 +9,7 @@ const chapters = [
 ];
 ---
 <section class="story" aria-labelledby="story-title" id="journey">
-  <div class="story__intro wrap"><p class="eyebrow">رحلة واحدة / قرارات أوضح</p><h2 id="story-title">من أول طلب،<br /><span>إلى أثر يمكن مراجعته.</span></h2><p>اكتشف تصور AIGAS لرحلة الحوكمة، ثم جرّب السيناريو التفاعلي ببيانات توضيحية.</p><a href="/demo/governance/" class="story__cta">افتح مختبر الحوكمة <span aria-hidden="true">↖</span></a></div>
+  <div class="story__intro wrap"><p class="eyebrow">رحلة واحدة / قرارات أوضح</p><h2 id="story-title">من أول طلب،<br /><span>إلى أثر يمكن مراجعته.</span></h2><p>اكتشف تصور AIGAS لرحلة الحوكمة، ثم جرّب السيناريو التفاعلي ببيانات توضيحية.</p><a href="/app/lab/" class="story__cta">افتح مختبر الحوكمة <span aria-hidden="true">↖</span></a></div>
   <nav class="story__nav wrap" aria-label="فصول رحلة الحوكمة">
     {chapters.map(chapter => <a href={`#journey-${chapter.id}`}>{chapter.title}</a>)}
     <a href="#journey-lab">جرّب التقييم</a>
@@ -20,7 +20,7 @@ const chapters = [
   </div>
   <div class="story__explore wrap"><div><p class="eyebrow">استكشف بحسب أولويتك</p><TextReveal as="h2" className="story__heading" text="ما السؤال الذي تبدأ منه؟" /><p>اختر السؤال لترى المسار المقترح لك.</p></div><div class="story__questions"><details><summary>كيف أحمي البيانات في الطلب؟</summary><p>ابدأ بفهم المدخلات والضوابط الممكنة، ثم جرّب السيناريو التوضيحي.</p><a href="/products/firewall/">تعرّف على Firewall ←</a></details><details><summary>متى أحتاج مراجعة بشرية؟</summary><p>ابدأ بتحديد أثر القرار والمسؤول عن مراجعته.</p><a href="/products/human-gate/">تعرّف على Human Gate ←</a></details><details><summary>كيف أوثّق القرار وأراجعه؟</summary><p>استكشف العلاقة بين القرار وسياقه والأدلة المرتبطة به.</p><a href="/products/ledger/">تعرّف على Ledger ←</a></details></div></div>
   <div class="story__lab wrap" id="journey-lab">
-    <a href="/demo/risk-engine/" class="story__cta">افتح مختبر تقييم المخاطر <span aria-hidden="true">↖</span></a>
+    <a href="/app/lab/risk-engine/" class="story__cta">افتح مختبر تقييم المخاطر <span aria-hidden="true">↖</span></a>
   </div>
   <p class="story__note wrap">الرحلة توضيحية ولا تمثل بيانات تشغيل حية أو تأكيدًا لإتاحة الخدمات.</p>
 </section>

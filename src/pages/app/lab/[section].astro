@@ -1,0 +1,35 @@
+---
+// Single product route for the unified lab. The server decides which surface a
+// request may see; the client never chooses between public and private content.
+import PublicLabSection from '../../../features/governance-lab/public/PublicLabSection.astro';
+import FirewallWorkspace from '../../../features/governance-lab/workspace/FirewallWorkspace.astro';
+import HumanGateWorkspace from '../../../features/governance-lab/workspace/HumanGateWorkspace.astro';
+import KernelWorkspace from '../../../features/governance-lab/workspace/KernelWorkspace.astro';
+import LedgerWorkspace from '../../../features/governance-lab/workspace/LedgerWorkspace.astro';
+import SecureChatWorkspace from '../../../features/governance-lab/workspace/SecureChatWorkspace.astro';
+import RiskWorkspace from '../../../components/RiskWorkspace.astro';
+import { labProductForSlug } from '../../../shared/lab-routes.mjs';
+
+export const prerender = false;
+const slug = Astro.params.section ?? '';
+if (!labProductForSlug(slug)) {
+  return new Response('الصفحة غير موجودة.', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
+  });
+}
+if (slug === 'secure-chat' && Astro.url.searchParams.get('mode') === 'trial') {
+  return Astro.redirect('/app/trial/workspace/?product=secure-chat#secure-chat', 302);
+}
+const workspaces = {
+  kernel: KernelWorkspace,
+  firewall: FirewallWorkspace,
+  'risk-engine': RiskWorkspace,
+  'human-gate': HumanGateWorkspace,
+  ledger: LedgerWorkspace,
+  'secure-chat': SecureChatWorkspace,
+};
+const Workspace = workspaces[slug];
+const authed = Astro.locals.labAuthenticated === true;
+---
+{authed ? <Workspace /> : <PublicLabSection slug={slug} />}

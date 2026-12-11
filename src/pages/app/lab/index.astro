@@ -1,0 +1,9 @@
+---
+// One official lab entry. Unauthenticated visitors get indexable product
+// content; verified members get the real governed workspace they already own.
+import LabOverviewWorkspace from '../../../features/governance-lab/workspace/LabOverviewWorkspace.astro';
+import PublicLabHub from '../../../features/governance-lab/public/PublicLabHub.astro';
+export const prerender = false;
+const authed = Astro.locals.labAuthenticated === true;
+---
+{authed ? <LabOverviewWorkspace /> : <PublicLabHub />}

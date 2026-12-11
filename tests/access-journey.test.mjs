@@ -9,7 +9,7 @@ test('each product exposes show, trial, result and access-request stages', () =>
     assert.deepEqual(stages.map(stage => stage.id), ['show', 'trial', 'result', 'request']);
     assert.equal(stages[0].href, `/products/${product.slug}/`);
     assert.equal(stages[1].href, `/app/trial/?product=${product.slug}`);
-    assert.match(stages[2].href, new RegExp(`^/demo/governance/\\?product=${product.slug}$`));
+    assert.equal(stages[2].href, `/app/lab/${product.slug}/`);
     assert.equal(stages[3].href, `/request-access/?track=production&product=${product.slug}`);
     for (const stage of stages) assert.match(stage.href, /^\/(?!\/)/);
   }

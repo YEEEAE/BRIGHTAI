@@ -80,7 +80,7 @@
 /* ============================================================
    05 — App shell + Kernel dashboard polish.
    Every rule below is scoped to .app-frame (rendered by AppLayout
-   only) or to .kernel (the /app/kernel/ dashboard). The public
+   only) or to .kernel (the /app/lab/kernel/ dashboard). The public
    header, hero, hero-art, constellation and interior pages cannot
    match these selectors.
    ============================================================ */

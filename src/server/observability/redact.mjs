@@ -63,7 +63,7 @@ export function safeBooleanTag(value) {
 export function productSlug(pathname) {
   const path = barePath(pathname);
   if (typeof path !== 'string') return null;
-  const match = path.match(/^\/app\/(kernel|firewall|ledger|human-gate|risk-engine|secure-chat)(?:\/|$)/);
+  const match = path.match(/^\/app\/(?:lab\/)?(kernel|firewall|ledger|human-gate|risk-engine|secure-chat)(?:\/|$)/);
   return match && PRODUCT_SLUGS.has(match[1]) ? match[1] : null;
 }
 

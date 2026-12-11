@@ -73,7 +73,7 @@ if (shell) {
       const data = await response.json();
       if (version !== requestVersion) return;
       const member = Array.isArray(data.memberships) && data.memberships.find((m: { tenant_id?: string }) => !!trialTenant && typeof m.tenant_id === 'string' && m.tenant_id !== trialTenant);
-      if (member) { kernel.href = '/app/kernel/?' + new URLSearchParams({ workspace: member.tenant_id }); kernel.hidden = false; }
+      if (member) { kernel.href = '/app/lab/kernel/?' + new URLSearchParams({ workspace: member.tenant_id }); kernel.hidden = false; }
     } catch { /* Keep navigation closed until its access can be verified. */ }
   }
   if (lab) {

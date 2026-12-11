@@ -20,7 +20,7 @@ const products = [
       <a href="/app/trial/workspace/" data-nav-overview title="نظرة عامة"><span aria-hidden="true">⌂</span><span class="lab-nav-label">نظرة عامة</span></a>
       {products.map(([slug, label, path]) => <a href={(Astro.url.pathname === '/app/trial/workspace/' ? '#' : '/app/trial/workspace/#') + slug} data-lab-product={slug} title={label}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg><span class="lab-nav-label" dir="ltr">{label}</span></a>)}
       <p class="lab-nav-heading">مساحة العمل</p>
-      <a href="/app/kernel/" data-nav-kernel hidden title="Kernel Workspace"><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel Workspace</span></a>
+      <a href="/app/lab/kernel/" data-nav-kernel hidden title="Kernel Workspace"><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel Workspace</span></a>
       <a href="/app/trial/workspace/#trial-lifecycle" title="دورة حياة التجربة"><span aria-hidden="true">◷</span><span class="lab-nav-label">دورة حياة التجربة</span></a>
       <a href="/app/trial/workspace/#trial-assets" title="الأصول والسيناريوهات"><span aria-hidden="true">◇</span><span class="lab-nav-label">الأصول والسيناريوهات</span></a>
       <p class="lab-nav-heading">الحساب</p>

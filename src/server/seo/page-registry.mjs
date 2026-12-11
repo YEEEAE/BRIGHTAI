@@ -21,7 +21,7 @@
 // transactional | navigational. `goal` is the single business action the page
 // is expected to produce; `null` means the page is supporting evidence.
 
-import { governanceLabSections } from '../../shared/governance-lab-sections.mjs';
+import { labProducts, labRouteForSlug } from '../../shared/lab-routes.mjs';
 
 export const publicSite = 'https://brightai.live';
 
@@ -62,10 +62,10 @@ export const publicPages = [
   p('/data-handling/', 'trust', 'privacy', 'informational', 'معالجة بيانات التجربة',
     ['معالجة بيانات التجربة', 'الاحتفاظ', 'المعالجون الفرعيون'], null),
 
-  p('/lab/', 'lab', 'governance', 'navigational', 'مختبر حوكمة الذكاء الاصطناعي',
+  p('/app/lab/', 'lab', 'governance', 'navigational', 'مختبر حوكمة الذكاء الاصطناعي',
     ['تقييم المخاطر', 'سجل الأدلة'], 'lab_open'),
-  ...governanceLabSections.map(({ slug, heading, keywords }) =>
-    p(`/lab/${slug}/`, 'lab', 'governance', 'informational', heading, keywords, 'lab_open')),
+  ...labProducts.map(({ slug, heading, keywords }) =>
+    p(labRouteForSlug(slug), 'lab', 'governance', 'informational', heading, keywords, 'lab_open')),
 
   // --- governance hub and knowledge ----------------------------------------
   p('/docs/', 'docs-hub', 'governance', 'informational', 'أدلة حوكمة الذكاء الاصطناعي في السعودية',
@@ -207,19 +207,12 @@ export const publicPages = [
 // private page. `reason` is required so the exclusion is a recorded decision,
 // not a silent side effect of a regex.
 export const gatedSurfaces = [
-  { path: '/app/', reason: 'مساحة العمل الخاصة — بوابة عضوية وRLS', protection: 'portal-gate + no-store + X-Robots-Tag' },
+  { path: '/app/', reason: 'مساحة العمل الخاصة — بوابة عضوية وRLS؛ استثناء عام دقيق: /app/lab/* فقط', protection: 'portal-gate + no-store + X-Robots-Tag' },
   { path: '/auth/', reason: 'المصادقة وcallbacks — قد تحمل رموزًا', protection: 'noindex layout + route-level no-store' },
   { path: '/app/api/', reason: 'واجهات API داخلية', protection: 'api-boundary' },
   { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },
-  { path: '/demo/governance/', reason: 'واجهة المحاكاة التفاعلية؛ مدخل الفهرسة العام هو /lab/', protection: 'noindex, follow' },
-  { path: '/demo/developer-workbench/', reason: 'أداة مطورين تتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/kernel/', reason: 'مختبر Kernel يتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/firewall/', reason: 'مختبر منتج يتطلب جلسة مختبر — يعيد توجيهًا لا محتوى عامًا', protection: 'lab-session gate' },
-  { path: '/demo/risk-engine/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/human-gate/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/ledger/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/secure-chat/', reason: 'مختبر منتج يتطلب جلسة مختبر', protection: 'lab-session gate' },
-  { path: '/demo/workshop-preview/', reason: 'معاينة تطوير فقط (DEV) وليست محتوى عامًا', protection: 'DEV-only 404 + X-Robots-Tag' },
+  { path: '/demo/', reason: 'أُلغيت المحاكاة القديمة كتجربة مستقلة؛ كل روابطها تُحوَّل 301 إلى /app/lab/*', protection: '301 redirect table' },
+  { path: '/demo/workshop-preview/', reason: 'معاينة تطوير أُزيلت نهائيًا دون بديل', protection: '410 Gone + X-Robots-Tag' },
   { path: '/status/', reason: 'حالة تشغيلية متغيرة — لا قيمة بحثية', protection: 'noindex, follow' },
   { path: '/request-access/', reason: 'صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/', protection: 'noindex, follow' },
   { path: '/docs/design-system/', reason: 'مرجع داخلي للتصميم', protection: 'noindex, follow' },

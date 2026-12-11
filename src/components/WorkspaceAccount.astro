@@ -11,7 +11,7 @@ const { publicLab = false } = Astro.props;
       <span data-account-trial-summary role="status" hidden></span>
       <a href="/app/profile/">الملف الشخصي</a>
       <a href="/app/settings/" hidden={publicLab}>الإعدادات</a>
-      <a href="/app/kernel/" data-account-workspace hidden>مساحة العمل</a>
+      <a href="/app/lab/kernel/" data-account-workspace hidden>مساحة العمل</a>
       <bdi class="account-email" data-account-workspace-name></bdi>
       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>

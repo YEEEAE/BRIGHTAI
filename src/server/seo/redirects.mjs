@@ -11,5 +11,8 @@ export function publicRedirect(pathname) {
 export function publicRedirectForRequest(method, pathname, search = '', normalizedPath = pathname) {
   if (!['GET', 'HEAD'].includes(method)) return undefined;
   const destination = publicRedirect(pathname) ?? publicRedirect(normalizedPath);
-  return destination ? { status: 301, location: `${destination}${search}` } : undefined;
+  // A trailing-slash fallback can resolve a canonical URL back to its own bare
+  // alias. Never emit a self-redirect (that would be an infinite loop).
+  if (!destination || destination === pathname || destination === normalizedPath) return undefined;
+  return { status: 301, location: `${destination}${search}` };
 }

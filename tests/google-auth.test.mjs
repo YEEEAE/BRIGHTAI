@@ -134,7 +134,7 @@ test('Google callback requires verified matching identity and a newly issued coo
     Response.json({ ...activeSession(), session: { userId: 'other' } }, { headers: { 'Set-Cookie': upstreamSession } }),
   ]) assert.match((await finishGoogleAuth(request, () => response)).headers.get('Location'), /google=invalid$/);
   const valid = await finishGoogleAuth(request, () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
-  assert.equal(valid.headers.get('Location'), '/app/kernel/');
+  assert.equal(valid.headers.get('Location'), '/app/lab/kernel/');
 });
 
 test('Google accepts the branch social-init endpoint and both Neon challenge cookie names', async t => {
@@ -145,7 +145,7 @@ test('Google accepts the branch social-init endpoint and both Neon challenge coo
   headers.append('Set-Cookie', challenge);
   headers.append('Set-Cookie', legacy);
   let callback;
-  const started = await startGoogleAuth(post('returnTo=%2Fdemo%2Fgovernance%2F'), async (_url, request) => {
+  const started = await startGoogleAuth(post('returnTo=%2Fapp%2Flab%2F'), async (_url, request) => {
     callback = new URL(JSON.parse(request.body).callbackURL);
     return Response.json({ url: init }, { headers });
   });
@@ -157,7 +157,7 @@ test('Google accepts the branch social-init endpoint and both Neon challenge coo
     assert.equal(request.headers.get('cookie'), `${challenge}; ${legacy}`);
     return Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } });
   });
-  assert.equal(finished.headers.get('location'), '/demo/governance/');
+  assert.equal(finished.headers.get('location'), '/app/lab/');
   for (const url of [init + '&token=second', init.replace('/init?', '/other?'), init.replace('/neondb/', '/otherdb/'), init.replace('neon.synthetic.test', 'other.invalid')]) {
     const rejected = await startGoogleAuth(post(''), () => Response.json({ url }, { headers }));
     assert.equal(rejected.status, 503, url);

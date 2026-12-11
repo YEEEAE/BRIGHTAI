@@ -132,7 +132,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
         const result = await post('/app/api/kernel/members/', { operation: 'accept', invitationId: invitation.id });
         if (version !== sessionVersion) return;
         if (!result.persisted || !/^[0-9a-f-]{36}$/i.test(result.tenantId)) throw new Error();
-        openWorkspace.href = `/app/kernel/?workspace=${encodeURIComponent(result.tenantId)}`;
+        openWorkspace.href = `/app/lab/kernel/?workspace=${encodeURIComponent(result.tenantId)}`;
         openWorkspace.hidden = false;
         list.replaceChildren();
         setStatus('اعتمد الخادم عضويتك. تقدر تفتح مساحة العمل الآن.');

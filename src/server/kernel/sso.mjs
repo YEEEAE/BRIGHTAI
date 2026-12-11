@@ -101,7 +101,7 @@ export async function oidcRoute(request, callback, fetchToken = fetch, keysFor =
           !row.bindings.some(b => b.subject === payload.sub)) throw unavailable();
       if (!consumeState(flow.state)) throw unavailable();
       headers.append('Set-Cookie',await seal(proof,{workspace,issuer:row.issuer,subject:payload.sub,userId:row.bindings.find(b => b.subject === payload.sub).userId,clientId:row.clientId,revision:row.revision,issuedAt:Math.floor(Date.now()/1000)},10));
-      headers.set('Location','/app/kernel/?workspace='+workspace);
+      headers.set('Location','/app/lab/kernel/?workspace='+workspace);
     }
     return new Response(null,{status:302,headers});
   } catch { return new Response('تعذر إكمال التحقق المؤسسي. راجع مسؤول الهوية.',{status:403,headers}); }

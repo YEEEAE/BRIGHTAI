@@ -91,12 +91,12 @@ test('examples never contain a real bearer token, cookie or invented governance 
 });
 
 test('page sources derive from the catalog and do not hard-code a fake operation', async () => {
-  for (const file of ['../src/pages/demo/developer-workbench.astro', '../src/pages/docs/api-contract.astro']) {
-    const source = await readFile(new URL(file, import.meta.url), 'utf8');
-    assert.match(source, /contractCatalog/, `${file} must use the catalog`);
-    assert.doesNotMatch(source, /\/api\/governance\/evaluate/, `${file} must not contain the invented endpoint`);
-    assert.match(source, /\/demo\/developer-workbench\//, `${file} deep link`);
-  }
+  const source = await readFile(new URL('../src/pages/docs/api-contract.astro', import.meta.url), 'utf8');
+  assert.match(source, /contractCatalog/, 'the contract page must use the catalog');
+  assert.doesNotMatch(source, /\/api\/governance\/evaluate/, 'the contract page must not contain the invented endpoint');
+  // The retired developer workbench is replaced by anchored rows on this page.
+  assert.match(source, /id=\{operation\.anchor\}/, 'operation rows must expose stable deep-link anchors');
+  assert.doesNotMatch(source, /\/demo\/developer-workbench\//, 'no deep link to the retired workbench');
 });
 
 test('summaries describe object fields and required markers', () => {

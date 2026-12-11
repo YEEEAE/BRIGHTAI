@@ -37,7 +37,7 @@ function mountAccount(root: HTMLDetailsElement) {
     trialStatus.textContent = 'عرض مدة التجربة';
     logout.hidden = true;
     workspace.hidden = true;
-    workspace.href = '/app/kernel/';
+    workspace.href = '/app/lab/kernel/';
     workspaceLabel.textContent = '';
     trialLink.href = '/app/trial/workspace/';
     signIn.hidden = false;
@@ -92,7 +92,7 @@ function mountAccount(root: HTMLDetailsElement) {
         const tenant = data.tenant;
         workspaceLabel.textContent = typeof tenant?.name === 'string' ? tenant.name : '';
         if (typeof tenant?.tenant_id === 'string') {
-          workspace.href = '/app/kernel/?' + new URLSearchParams({ workspace: tenant.tenant_id });
+          workspace.href = '/app/lab/kernel/?' + new URLSearchParams({ workspace: tenant.tenant_id });
         }
       }).catch(() => {});
     }

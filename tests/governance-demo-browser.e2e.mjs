@@ -27,7 +27,7 @@ try {
   const requests = [];
   page.on('request', request => requests.push(request));
   const visit = async fragment => {
-    const response = await page.goto(origin + '/demo/governance/' + fragment) ?? await page.reload();
+    const response = await page.goto(origin + '/app/lab/' + fragment) ?? await page.reload();
     assert.equal(response?.status(), 200);
     await page.locator(fragment).waitFor();
   };
@@ -101,7 +101,7 @@ try {
   assert.equal(await page.locator('#overview-output-title-copy').innerText(), 'ملخص أحدث تشغيل');
 
   const other = await context.newPage();
-  await other.goto(origin + '/demo/governance/#ledger');
+  await other.goto(origin + '/app/lab/#ledger');
   await other.locator('#ledger').waitFor();
   assert.equal(await other.locator('#governance-asset option').count(), 1);
   assert.equal(await other.locator('#governance-evidence li').count(), 0);
@@ -152,77 +152,23 @@ try {
   assert.match(rejected, /REJECTED/);
   assert.doesNotMatch(rejected, /APPROVED/);
 
-  // Developer Workbench is a real route generated from the registry. Copy,
-  // tabs, filters and the local simulation must work without a network request.
-  await page.addInitScript(() => {
-    window.__copied = [];
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: { writeText: async text => { window.__copied.push(text); } },
-    });
-  });
-  const workbench = await page.goto(origin + '/demo/developer-workbench/');
-  assert.equal(workbench?.status(), 200);
-  assert.match(await page.locator('.dw-lead').innerText(), /عقود API/);
-  await page.locator('.dw-contract summary').press('Space');
-  assert.match(await page.locator('.dw-contract .dw-caption').first().innerText(), /routes\.mjs/);
-  await page.locator('.dw-contract summary').press('Space');
-  await page.locator('.dw-skip').focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'dw-search');
-  const families = page.locator('.dw-jump');
-  assert.equal(await families.evaluate(details => details.open), false);
-  await families.locator('summary').press('Space');
-  await families.locator('nav a').first().waitFor();
-  await families.locator('summary').press('Space');
-  assert.equal(await page.locator('.dw-op').count(), contractCatalog.counts.operations);
-  const firewallCard = page.locator('#op-post-app-api-firewall-evaluate');
-  await firewallCard.scrollIntoViewIfNeeded();
-  assert.match(await firewallCard.locator('.dw-op-path').innerText(), /\/app\/api\/firewall\/evaluate/);
-  await firewallCard.locator('[data-copy]').click();
-  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /curl -X POST/);
-  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /Bearer <workspace-session>/);
-  await firewallCard.locator('[role="tab"][data-tab="node"]').click();
-  assert(await firewallCard.locator('[data-panel="node"]').isVisible());
-  assert(await firewallCard.locator('[data-panel="curl"]').isHidden());
-  await firewallCard.locator('[data-copy]').click();
-  assert.match((await page.evaluate(() => window.__copied.at(-1))) ?? '', /await fetch\(/);
-  await firewallCard.locator('[data-simulate]').click();
-  assert(await firewallCard.locator('.dw-sim').isVisible());
-  assert.match(await firewallCard.locator('.dw-sim').innerText(), /محاكاة اصطناعية/);
-
-  await page.locator('#dw-search').fill('secure-chat');
-  const visiblePaths = await page.locator('.dw-op:visible .dw-op-path').allInnerTexts();
-  assert(visiblePaths.length > 0);
-  assert(visiblePaths.some(path => path.includes('/app/api/secure-chat/')));
-  assert(visiblePaths.length < contractCatalog.counts.operations, 'search must narrow the list');
-  const searchIndex = await page.locator('.dw-op:visible').evaluateAll(cards => cards.map(card => card.dataset.search));
-  assert(searchIndex.every(value => value.includes('secure-chat')), 'each visible operation must match the query');
-  await page.locator('#dw-reset').click();
-  assert.equal(await page.locator('.dw-op:visible').count(), contractCatalog.counts.operations);
-
+  // The developer workbench is retired: every catalog operation is deep-linked
+  // from one anchored row on the public contract page instead of a second route.
   const contract = await page.goto(origin + '/docs/api-contract/');
   assert.equal(contract?.status(), 200);
   assert.equal(await page.locator('.ac-table tbody tr').count(), contractCatalog.counts.operations);
-  assert.equal(await page.locator('a[href^="/demo/developer-workbench/#"]').count(), contractCatalog.counts.operations);
-
-  await page.goto(origin + '/demo/developer-workbench/');
+  assert.equal(await page.locator('a[href^="/docs/api-contract/#op-"]').count(), contractCatalog.counts.operations);
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    const layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
-    assert(layout.scrollWidth <= layout.width, `Workbench overflow at ${width}px: ${JSON.stringify(layout)}`);
-    if (process.env.BRIGHTAI_R62_CAPTURE_DIR && [390, 768, 1440].includes(width)) {
-      await page.screenshot({ path: `${process.env.BRIGHTAI_R62_CAPTURE_DIR}/developer-workbench-${width}.png` });
-    }
-    if (![390, 768, 1440].includes(width)) continue;
-    const results = await new AxeBuilder({ page }).analyze();
-    assert.deepEqual(results.violations.map(item => item.id), []);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `contract overflow at ${width}px`);
   }
+  await page.locator('#op-post-app-api-firewall-evaluate').scrollIntoViewIfNeeded();
+  assert.match(await page.locator('#op-post-app-api-firewall-evaluate').innerText(), /\/app\/api\/firewall\/evaluate/);
 
   // Reference modal opened and closed without submission; keyboard Escape must
   // do the same and return focus to the opener.
   await page.setViewportSize({ width: 1440, height: 952 });
-  await page.goto(origin + '/demo/governance/#overview');
+  await page.goto(origin + '/app/lab/#overview');
   await page.locator('#overview').waitFor();
   await page.locator('#enterprise-dialog-open').click();
   assert(await page.locator('#enterprise-request-dialog').evaluate(dialog => dialog.open));
@@ -247,7 +193,7 @@ try {
   const liveContext = await browser.newContext();
   await labAuth.signIn(liveContext, origin);
   const live = await liveContext.newPage();
-  const liveUrl = origin + '/demo/governance/#live-governance';
+  const liveUrl = origin + '/app/lab/#live-governance';
   await live.goto(liveUrl);
   const liveForm = live.locator('#governance-live-form');
   const liveInput = liveForm.locator('input');
@@ -288,7 +234,7 @@ try {
     await live.setViewportSize({ width: 1440, height: 900 });
     const comparison = await liveContext.newPage();
     await comparison.setViewportSize({ width: 1440, height: 900 });
-    await comparison.goto(origin + '/demo/governance/');
+    await comparison.goto(origin + '/app/lab/');
     await comparison.locator('nav a[href="#overview"][aria-current="location"]').waitFor();
     await comparison.screenshot({ path: `${captureDir}/application-overview-1440.png`, animations: 'disabled' });
     await comparison.close();
@@ -303,7 +249,7 @@ try {
   await blocked.addInitScript(() => {
     Object.defineProperty(Crypto.prototype, 'subtle', { configurable: true, get: () => undefined });
   });
-  await blocked.goto(origin + '/demo/governance/#ledger');
+  await blocked.goto(origin + '/app/lab/#ledger');
   await blocked.locator('#ledger').waitFor();
   assert.match(await blocked.locator('#governance-status').innerText(), /WebCrypto غير متاح/);
   await blocked.locator('form[data-action="record"] button').click();
@@ -319,7 +265,7 @@ try {
   await noCrypto.close();
   assert.deepEqual(requests.filter(r => !r.url().startsWith(origin + '/')).map(r => r.url()), []);
   assert.deepEqual(requests.filter(r => !['GET', 'HEAD'].includes(r.method())).map(r => `${r.method()} ${r.url()}`), []);
-  console.log('PASS: four direct products, integration, isolation, consent, reset, expiry, no external or mutating network operations, keyboard, five firewall fixtures, workbench route, modal, 320/768/1440 and axe');
+  console.log('PASS: unified lab overview, four direct products, integration, isolation, consent, reset, expiry, no external or mutating network operations, keyboard, five firewall fixtures, anchored contract deep links, modal, 320/768/1440 and axe');
 } finally {
   await browser?.close();
   server.kill();
