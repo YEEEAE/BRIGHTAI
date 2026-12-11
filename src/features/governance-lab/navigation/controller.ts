@@ -43,11 +43,10 @@ if (shell) {
   sidebar.addEventListener('click', event => { if ((event.target as Element).closest('a[href]') && media.matches) window.setTimeout(() => closeDrawer(false), 0); });
   function active() {
     const path = location.pathname;
-    const hash = location.hash.slice(1);
     shell!.querySelectorAll<HTMLAnchorElement>('a[data-lab-product]').forEach(a => {
-      if (path === '/app/trial/workspace/' && a.dataset.labProduct === hash) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      if (path === `/app/lab/${a.dataset.labProduct}/`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    for (const [selector, selected] of [['[data-nav-profile]', path.startsWith('/app/profile/')], ['[data-nav-settings]', path.startsWith('/app/settings/')], ['[data-nav-overview]', path === '/app/trial/workspace/' && !hash]] as const) {
+    for (const [selector, selected] of [['[data-nav-profile]', path.startsWith('/app/profile/')], ['[data-nav-settings]', path.startsWith('/app/settings/')], ['[data-nav-overview]', path === '/app/lab/']] as const) {
       const a = shell!.querySelector(selector); if (selected) a?.setAttribute('aria-current', 'page'); else a?.removeAttribute('aria-current');
     }
   }

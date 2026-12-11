@@ -14,7 +14,8 @@ if (screenshots) await mkdir(screenshots, { recursive: true });
 const paths = [
   '/', '/kernel/', '/pricing/', '/trust/', '/products/',
   ...PRODUCT_SLUGS.map(slug => `/products/${slug}/`),
-  '/app/lab/', ...PRODUCT_SLUGS.map(slug => `/app/lab/${slug}/`),
+  // /app/lab/* is the private application. It is not a crawlable public page
+  // and is verified by the authenticated lab suites instead.
   '/request-access/', '/status/',
 ];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -78,7 +79,7 @@ try {
       } else {
         assert.doesNotMatch(material.text, suitePrice);
       }
-      if (screenshots && paths.indexOf(path) < paths.indexOf('/app/lab/')) {
+      if (screenshots) {
         await page.screenshot({ path: join(screenshots, `${label}-${path.split('/').filter(Boolean).join('-') || 'home'}.png`), fullPage: true });
       }
       console.log(`${label} HTTP + claims PASS ${path}`);

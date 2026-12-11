@@ -8,7 +8,7 @@ import { env, isPortalEnabled } from './server/kernel/env.mjs';
 import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/unavailable.mjs';
 import { captureServerFailure } from './server/observability/index.mjs';
 import { hasVerifiedLabSession } from './server/kernel/auth-proxy.mjs';
-import { isLabPublicPath } from './shared/lab-routes.mjs';
+import { isLabPath, labSignInFor } from './shared/lab-routes.mjs';
 
 function addVary(headers: Headers, value: string) {
   if (headers.get('Vary') === '*') return;
@@ -89,33 +89,33 @@ export const onRequest = defineMiddleware(async (context, next) => {
       { portal: false, secureTransport });
   }
 
-  // The unified lab routes serve two surfaces from one URL. The server decides
-  // here (not the client): a verified member gets the private workspace with
-  // no-store/noindex, everyone else gets indexable public product content with
-  // no personal data and no CDN caching.
-  if (isLabPublicPath(normalizedPath)) {
-    let authenticated = false;
-    if (!context.isPrerendered && isPortalEnabled()) {
-      try {
-        authenticated = await hasVerifiedLabSession(context.request);
-      } catch {
-        authenticated = false;
-      }
-    }
-    context.locals.labAuthenticated = authenticated;
-    const response = await next();
-    if (authenticated) {
+  // The lab application is private. There is no public variant of these routes:
+  // an unauthenticated request is redirected to the approved sign-in surface
+  // with an allowlisted return path, and no product content is rendered.
+  if (isLabPath(normalizedPath)) {
+    if (!isPortalEnabled()) {
       const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
-      return harden(response, { portal: true, secureTransport, confidential });
+      return harden(portalUnavailablePage(context.request, { confidential }), { portal: true, secureTransport, confidential });
     }
-    const publicResponse = harden(response, { portal: false, secureTransport });
-    addVary(publicResponse.headers, 'Cookie');
-    // Never let a CDN serve one visitor's response to another: the public
-    // document is not cached at the edge and varies on the session cookie.
-    publicResponse.headers.set('Cache-Control', 'public, max-age=0, s-maxage=0, must-revalidate');
-    publicResponse.headers.set('CDN-Cache-Control', 'no-store');
-    publicResponse.headers.delete('X-Robots-Tag');
-    return publicResponse;
+    let authenticated = false;
+    try {
+      authenticated = await hasVerifiedLabSession(context.request);
+    } catch {
+      authenticated = false;
+    }
+    if (!authenticated) {
+      const headers = {
+        Location: labSignInFor(normalizedPath),
+        'Cache-Control': 'private, no-store, max-age=0',
+        'CDN-Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      };
+      return harden(new Response(null, { status: 302, headers }), { portal: false, secureTransport });
+    }
+    context.locals.labAuthenticated = true;
+    const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
+    const response = await next();
+    return harden(response, { portal: true, secureTransport, confidential });
   }
 
   if (isPortalPath(path) || isPortalPath(normalizedPath)) {

@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-11 R10.6: `/app/lab/*` تطبيق خاص فقط؛ 7/7 → sign-in لغير المصادق و200 بجلسة اختبار؛ حُذفت الطبقة العامة والتجربة الموازية؛ build 68/typecheck 0/109+287+25 PASS؛ DB/OAuth/48h/staging/prod NOT VERIFIED.
 - 2026-12-11 R10.1: staging `69e872cc` جاهز 200 (DB/Auth/portal READY) ومصفوفة مسارات PASS؛ production Static يخدم 200 للصفحات prerendered و404 لكل SSR؛ المرشح `r51-audit` محجوب بـ`AIGAS_RELEASE_SHA=72050901…` وHealth Check فارغ؛ لا نشر/DNS/DDL.
 - `origin/main=b4f4363a…`; التغييرات بعد `69e872…` في `Audit/` فقط؛ `69e872…` ما زال آخر SHA لتطبيق المصدر. Render يفرض pin عبر `RENDER=true` رغم غياب مفتاح `AIGAS_REQUIRE_PINNED_RELEASE` من المتغيرات المباشرة.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
@@ -44,6 +45,11 @@
 
 ## Ledger (الأحدث أولًا)
 
+## [2026-12-11] — R10.6 تطبيق AIGAS موحّد بمصادقة أولًا
+- **تم:** حراسة `/app/lab/*` على الخادم 7/7 إلى sign-in مع allowlist `returnTo`، وحذف الطبقة العامة والتجربة الموازية، وشل موحّد + دورة حياة داخل التطبيق.
+- **التحقق:** PASS محليًا — build 68، typecheck 0، 109 اختبارًا مختارًا، 287 API، 25 تجربة؛ HTTP 7/7 302 لغير المصادق و200 بجلسة اختبار. DB/OAuth/48h/staging/production NOT RUN.
+- **الحالة:** PARTIAL — تكامل قاعدة البيانات staging غير متحقق؛ لا push/deploy/DDL.
+- **ملفات:** `src/middleware.ts`, `src/features/governance-lab/app/LabApp.astro`, `Audit/R10.6/R10.6-FINAL-CLOSURE.md`.
 ## [2026-12-11] — R10.1 إغلاق فجوة RLS وإثبات OAuth/inference
 - **تم:** `0066` يفعّل RLS على جدولي التجربة وثابت rehearsal يمنع أي جدول `aigas_*` بلا RLS؛ `DELTA_ORDER` حتى 0066.
 - **تم:** إثبات inference محكوم محليًا 6/6 على `qwen3.5:4b`، وسلسلة Google OAuth حتى شاشة الموافقة مع رفض CSRF/state.

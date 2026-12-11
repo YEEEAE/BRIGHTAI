@@ -134,7 +134,7 @@ test('public navigation points at the unified lab and never at the retired simul
   assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/app\/lab\/"/);
   const product = readFileSync(join(DEFAULT_DIST, 'products', 'firewall', 'index.html'), 'utf8');
   assert(product.includes('href="/app/lab/firewall/"'), 'product page links to the official lab route');
-  assert(product.includes('href="/auth/trial/?product=firewall"'), 'product page keeps the trial entry');
+  assert(product.includes('href="/app/lab/firewall/"'), 'product page keeps the trial entry on the real app route');
   assert.doesNotMatch(product, /href="\/demo\//, 'product page must not link to the retired simulation');
   const products = readFileSync(join(DEFAULT_DIST, 'products', 'index.html'), 'utf8');
   for (const slug of ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {

@@ -265,7 +265,7 @@ export async function provisioning(identity, requestedTenant, request) {
     const membershipRole = workspace ? role : null;
     const productList = productNavigation.map(item => ({
       slug: item.slug, name: item.name, benefit: item.summary,
-      href: `/app/trial/workspace/?product=${item.slug}`, enabled: readable,
+      href: `/app/lab/${item.slug}/`, enabled: readable,
     }));
     const step = (id, title, status, detail) => ({ id, title, status, detail });
     const steps = [

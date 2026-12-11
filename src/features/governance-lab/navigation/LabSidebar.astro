@@ -1,6 +1,7 @@
 ---
 import BrandLogo from '../../../components/BrandLogo.astro';
 import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
+import { labOverviewPath, labRouteForSlug } from '../../../shared/lab-routes.mjs';
 import './styles.css';
 const products = [
   ['firewall', 'AI Firewall', 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'],
@@ -9,20 +10,18 @@ const products = [
   ['ledger', 'Ledger', 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7'],
   ['secure-chat', 'Secure Chat', 'M4 5h16v12H8l-4 3z M8 10h8'],
 ];
+const path = Astro.url.pathname;
 ---
 <div class="lab-nav-shell" data-lab-navigation hidden>
-  <header class="lab-nav-mobile"><button type="button" data-nav-open aria-controls="lab-navigation" aria-expanded="false" aria-label="فتح القائمة">☰</button><span>مختبر الحوكمة</span></header>
+  <header class="lab-nav-mobile"><button type="button" data-nav-open aria-controls="lab-navigation" aria-expanded="false" aria-label="فتح القائمة">☰</button><span>مساحة العمل</span></header>
   <div class="lab-nav-backdrop" data-nav-backdrop hidden></div>
   <aside id="lab-navigation" class="lab-sidebar" aria-label="التنقل في مساحة العمل">
     <div class="lab-nav-brand"><BrandLogo /><button type="button" data-nav-collapse aria-label="طي القائمة" title="طي القائمة">‹</button><button type="button" data-nav-close aria-label="إغلاق القائمة">×</button></div>
-    <nav aria-label="تنقل المختبر">
-      <p class="lab-nav-heading">المختبر</p>
-      <a href="/app/trial/workspace/" data-nav-overview title="نظرة عامة"><span aria-hidden="true">⌂</span><span class="lab-nav-label">نظرة عامة</span></a>
-      {products.map(([slug, label, path]) => <a href={(Astro.url.pathname === '/app/trial/workspace/' ? '#' : '/app/trial/workspace/#') + slug} data-lab-product={slug} title={label}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg><span class="lab-nav-label" dir="ltr">{label}</span></a>)}
-      <p class="lab-nav-heading">مساحة العمل</p>
-      <a href="/app/lab/kernel/" data-nav-kernel hidden title="Kernel Workspace"><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel Workspace</span></a>
-      <a href="/app/trial/workspace/#trial-lifecycle" title="دورة حياة التجربة"><span aria-hidden="true">◷</span><span class="lab-nav-label">دورة حياة التجربة</span></a>
-      <a href="/app/trial/workspace/#trial-assets" title="الأصول والسيناريوهات"><span aria-hidden="true">◇</span><span class="lab-nav-label">الأصول والسيناريوهات</span></a>
+    <nav aria-label="تنقل مساحة العمل">
+      <p class="lab-nav-heading">المنتجات</p>
+      <a href={labOverviewPath} data-nav-overview title="نظرة عامة" aria-current={path === labOverviewPath ? 'page' : undefined}><span aria-hidden="true">⌂</span><span class="lab-nav-label">نظرة عامة</span></a>
+      {products.map(([slug, label, d]) => <a href={labRouteForSlug(slug)} data-lab-product={slug} title={label} aria-current={path === labRouteForSlug(slug) ? 'page' : undefined}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={d}/></svg><span class="lab-nav-label" dir="ltr">{label}</span></a>)}
+      <a href={labRouteForSlug('kernel')} title="Kernel" aria-current={path === labRouteForSlug('kernel') ? 'page' : undefined}><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel</span></a>
       <p class="lab-nav-heading">الحساب</p>
       <a href="/app/profile/" data-nav-profile title="الملف الشخصي"><span aria-hidden="true">♙</span><span class="lab-nav-label">الملف الشخصي</span></a>
       <a href="/app/settings/" data-nav-settings title="الإعدادات"><span aria-hidden="true">⚙</span><span class="lab-nav-label">الإعدادات</span></a>

@@ -8,7 +8,7 @@ test('each product exposes show, trial, result and access-request stages', () =>
     const stages = productJourney(product.slug, { track: 'production' });
     assert.deepEqual(stages.map(stage => stage.id), ['show', 'trial', 'result', 'request']);
     assert.equal(stages[0].href, `/products/${product.slug}/`);
-    assert.equal(stages[1].href, `/app/trial/?product=${product.slug}`);
+    assert.equal(stages[1].href, `/app/lab/${product.slug}/`);
     assert.equal(stages[2].href, `/app/lab/${product.slug}/`);
     assert.equal(stages[3].href, `/request-access/?track=production&product=${product.slug}`);
     for (const stage of stages) assert.match(stage.href, /^\/(?!\/)/);
@@ -31,6 +31,6 @@ test('access and trial paths stay same-origin and product-scoped', () => {
   assert.equal(accessPath('ledger'), '/request-access/?product=ledger');
   assert.equal(accessPath('ledger', 'beta'), '/request-access/?track=beta&product=ledger');
   assert.equal(accessPath('unknown'), '/request-access/');
-  assert.equal(trialPath('ledger'), '/app/trial/?product=ledger');
-  assert.equal(trialPath('unknown'), '/app/trial/');
+  assert.equal(trialPath('ledger'), '/app/lab/ledger/');
+  assert.equal(trialPath('unknown'), '/app/lab/');
 });

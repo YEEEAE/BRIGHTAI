@@ -1,115 +1,96 @@
-// One product vocabulary for the unified lab.
+// One product vocabulary for the authenticated lab application.
 //
-// Every entry backs a single official route under /app/lab/. The same route
-// serves public product content to visitors and the real governed workspace to
-// an authenticated member, so the copy must stay truthful for both states:
-// synthetic fixtures are allowed, but a public page never claims live results.
+// `/app/lab/` is the real product surface of AIGAS. Every route below is
+// private: the server guard in `src/middleware.ts` sends an unauthenticated
+// visitor to the sign-in page and returns them to the exact route afterwards.
+// There is no public or introductory variant of these routes.
 export const labProducts = [
   {
     slug: 'kernel',
     name: 'Kernel',
-    heading: 'اختبار صلاحيات الأدوار في Kernel',
-    description: 'افحص كيف يقرر Kernel صلاحية الوصول بين القارئ والمدير داخل مساحة العمل، ثم قارن القرار بالسياسة المعتمدة لمؤسستك.',
-    exercise: 'اختر دور القارئ وقيّم المثال، ثم أعد التقييم بدور المدير. قارن النتيجتين لمعرفة متى تسمح قاعدة الوصول بالإجراء.',
-    functions: 'تقييم قاعدة الوصول حسب الدور وقراءة سبب نتيجة السياسة داخل مساحة العمل.',
-    scenario: 'قارن صلاحية قارئ ومدير عند تنفيذ إجراء يتطلب دورًا أعلى.',
-    value: 'يساعد فريق الحوكمة على تحديد الأدوار التي يحتاج إلى فصلها قبل ربط المنتجات.',
-    outcome: 'قرار وصول لكل دور يوضّح متى يمر الإجراء في قاعدة المثال.',
-    limits: 'قاعدة العرض توضيحية. إدارة الهوية والصلاحيات الفعلية مرتبطة بمساحة المؤسسة في Kernel.',
-    keywords: ['قرار الوصول', 'القارئ والمدير'],
+    heading: 'نواة المنظومة ومساحة العمل',
+    description: 'افحص العضوية والصلاحيات وسياسات kernel داخل مساحة العمل المؤسسية.',
+    keywords: ['قرار الوصول', 'العضوية والسياسات'],
   },
   {
     slug: 'firewall',
     name: 'Firewall',
-    heading: 'فحص الطلبات في مختبر Firewall',
-    description: 'افحص الطلبات في مختبر Firewall وتعرّف على نتائج التنقيح والتصعيد والحجب باستخدام عينات اصطناعية داخل مساحة العمل.',
-    exercise: 'اختر طلبًا اصطناعيًا وشغّل الفحص. جرّب أكثر من عينة وقارن القرار بين السماح والتحذير والتنقيح والتصعيد والحجب.',
-    functions: 'فحص عينة اصطناعية وقراءة قرار السياسة وسببه، ثم مراجعة أثر الفحص في سجل الأدلة.',
-    scenario: 'قارن طلبًا روتينيًا بعينة تحتوي بيانات تستدعي التنقيح أو التصعيد.',
-    value: 'يساعد فريق الأمن على صياغة قواعد قبول واضحة وتحديد متى يحتاج الطلب مراجعة بشرية.',
-    outcome: 'قرار واضح وسبب يمكن مراجعته لكل عينة، من السماح إلى الحجب.',
-    limits: 'العينات الاصطناعية تساعد على فهم المسار. قياس دقة الكشف على حركة المؤسسة يحتاج مجموعة تقييم معتمدة.',
+    heading: 'جدار حماية الذكاء الاصطناعي',
+    description: 'افحص الطلبات ونتائج التنقيح والتصعيد والحجب باستخدام عينات اصطناعية داخل مساحة العمل.',
     keywords: ['عينات اصطناعية', 'التنقيح والتصعيد والحجب'],
   },
   {
     slug: 'risk-engine',
     name: 'Risk Engine',
-    heading: 'تقييم المخاطر في Risk Engine',
-    description: 'قيّم مخاطر استخدامات الذكاء الاصطناعي بمصفوفة الاحتمال والأثر، ثم راجع الدرجة والضوابط داخل مساحة العمل.',
-    exercise: 'اختر قيمة للاحتمال وقيمة للأثر على مقياس من ١ إلى ٣. شغّل التقييم، ثم غيّر إحدى القيم وقارن الدرجة الجديدة بحاصل ضرب القيمتين.',
-    functions: 'تقييم أصل اصطناعي وحساب الدرجة ومراجعة العوامل، مع توثيق الضوابط والخطر المتبقي في مساحة العمل.',
-    scenario: 'قيّم أصلًا محدود الأثر، ثم أعد التقييم لأثر جسيم وسجّل سبب الاختلاف.',
-    value: 'يساعد فرق المخاطر على توحيد طريقة المقارنة وتحديد الحالات التي تحتاج معالجة أولًا.',
-    outcome: 'درجة قابلة لإعادة الحساب من الاحتمال والأثر، مع عوامل تساعد على شرح النتيجة.',
-    limits: 'المصفوفة التعليمية ٣×٣. اختيار منهج المؤسسة ومعايرته يحتاجان اعتمادًا مستقلًا.',
+    heading: 'تقييم مخاطر الذكاء الاصطناعي',
+    description: 'قيّم مخاطر استخدامات الذكاء الاصطناعي بمصفوفة الاحتمال والأثر، ثم راجع الدرجة والضوابط.',
     keywords: ['مصفوفة الاحتمال والأثر', 'الدرجة داخل الجلسة'],
   },
   {
     slug: 'human-gate',
     name: 'Human Gate',
-    heading: 'المراجعة البشرية في Human Gate',
-    description: 'سجّل قرار الاعتماد أو الرفض لطلب اصطناعي في Human Gate، وتحقّق من فصل المهام وسجل القرار داخل مساحة العمل.',
-    exercise: 'شغّل مراجعة مستقلة، أو اختر إحالة من فحص أو تقييم سابق في الجلسة. سجّل قرار الاعتماد أو الرفض وراجع النتيجة المعروضة.',
-    functions: 'اختيار طلب مراجعة أو إحالة قائمة وتسجيل قرار اعتماد أو رفض؛ يتحقق الخادم من صلاحية صاحب القرار وفصل المهام.',
-    scenario: 'راجع طلبًا صعّده تقييم خطر، وجرّب قرار رفض عندما يكون سياق الإجراء ناقصًا.',
-    value: 'يساعد فرق العمليات على تحديد الإجراءات التي تحتاج مراجعة والأدلة التي يجب أن تصل لصاحب القرار.',
-    outcome: 'حالة مراجعة تعكس القرار المسجل ويمكن ربطها بالإحالة.',
-    limits: 'قرارات التدريب تبقى في مساحة التجربة. التنفيذ الفعلي يتطلب تكاملًا وسياسة صلاحيات معتمدة.',
+    heading: 'المراجعة البشرية والموافقات',
+    description: 'سجّل قرار الاعتماد أو الرفض لطلب اصطناعي، وتحقّق من فصل المهام وسجل القرار.',
     keywords: ['قرار الاعتماد أو الرفض', 'مراجعة مستقلة'],
   },
   {
     slug: 'ledger',
     name: 'Ledger',
-    heading: 'التحقق من الأدلة في Ledger',
-    description: 'راجع أدلة القرارات في Ledger وتحقّق من اتساق السلسلة والحدث، مع مقارنة نسخة محفوظة بأخرى قبل العبث وبعده.',
-    exercise: 'سجّل دليلًا اصطناعيًا وتحقق من اتساق النسخة. فعّل محاكاة العبث وأعد التحقق لترى كيف يظهر التغيير مع بقاء السجل المحفوظ كما هو.',
-    functions: 'قراءة تسلسل الأحداث، وتفاصيل الدليل، ومقارنة نتيجة التحقق قبل تعديل نسخة محلية وبعده.',
-    scenario: 'تتبّع دليل قرار مراجعة، ثم غيّر نسخة من الدليل وتحقق من ظهور الاختلاف.',
-    value: 'يساعد فريق التدقيق على تحديد البيانات اللازمة لإعادة بناء سياق القرار ومراجعة المسؤوليات.',
-    outcome: 'نتيجة تحقق تدل على اتساق النسخة وتكشف تعديلها في التمرين.',
-    limits: 'سجل العرض العام غير موقّع. التحقق المحلي من الاتساق وحده لا يثبت مصدر الدليل.',
-    keywords: ['اتساق سجل محلي', 'محاكاة العبث'],
+    heading: 'سجل الأدلة والتحقق',
+    description: 'راجع أدلة القرارات وتحقّق من اتساق السلسلة والحدث داخل مساحة العمل.',
+    keywords: ['اتساق سجل محلي', 'التحقق من الأدلة'],
   },
   {
     slug: 'secure-chat',
     name: 'Secure Chat',
-    heading: 'سياسات المحادثة في Secure Chat',
-    description: 'اختبر سياسات المحادثة في Secure Chat وقارن طلب تلخيص عاديًا بطلب اصطناعي حساس داخل مساحة مؤسسية محكومة.',
-    exercise: 'اختر مثال التلخيص وشغّله، ثم اختر العينة الحساسة وقارن الرد التعليمي برسالة الحجب.',
-    functions: 'تشغيل عينة رسالة عادية أو طلب اصطناعي حساس وقراءة القرار؛ في مساحة العمل تظهر جاهزية المعالجة وضوابط المحادثة.',
-    scenario: 'قارن طلب تلخيص عاديًا بطلب اصطناعي يحاول الوصول إلى بيانات محمية.',
-    value: 'يساعد فريق الأمن والعمليات على تقييم ما يراه الموظف عند قبول الطلب أو رفضه.',
-    outcome: 'رد تعليمي للعينة المقبولة وسبب حجب الطلب الحساس؛ في مساحة العمل تظهر حالة التوافر الفعلية للمزوّد.',
-    limits: 'الصفحة العامة تعريف فقط ولا تنفّذ محادثة. إكمال المحادثة في مساحة العمل يعتمد على موافقة المعالجة وجاهزية مزوّد معتمد.',
-    keywords: ['سياسات المحادثة في Secure Chat', 'طلب تلخيص', 'محادثة مؤسسية محكومة'],
+    heading: 'محادثة مؤسسية محكومة',
+    description: 'اختبر سياسات المحادثة وقارن طلبًا عاديًا بطلب حساس داخل مساحة مؤسسية محكومة.',
+    keywords: ['سياسات المحادثة', 'محادثة مؤسسية محكومة'],
   },
 ];
+
+export const labOverviewPath = '/app/lab/';
 
 export const labProductForSlug = slug => labProducts.find(product => product.slug === slug) ?? null;
 
 export const labRouteForSlug = slug => `/app/lab/${slug}/`;
 
 export const labRoutes = Object.freeze([
-  { path: '/app/lab/', slug: null, name: 'مختبر الحوكمة', heading: 'مختبر حوكمة الذكاء الاصطناعي' },
+  { path: labOverviewPath, slug: null, name: 'مساحة العمل', heading: 'مساحة عمل AIGAS' },
   ...labProducts.map(({ slug, name, heading }) => ({ path: labRouteForSlug(slug), slug, name, heading })),
 ]);
 
-export const labPublicPaths = Object.freeze(labRoutes.map(route => route.path));
+const labSlugs = new Set(labProducts.map(product => product.slug));
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
-const labPublicSet = new Set(labPublicPaths);
+// Every path that belongs to the private lab application. Trailing slash
+// variants are handled by normalizePath before this runs.
+export const isLabPath = value => typeof value === 'string'
+  && (value === '/app/lab' || value.startsWith('/app/lab/'));
 
-export const isLabPublicPath = value => typeof value === 'string' && labPublicSet.has(value);
+// Canonical product route for a pathname, or null for the overview/unknown.
+export function labSectionFromPath(pathname) {
+  if (typeof pathname !== 'string' || !isLabPath(pathname)) return null;
+  const segment = pathname.slice('/app/lab/'.length).split('/')[0];
+  return labSlugs.has(segment) ? segment : null;
+}
 
-export const labSitemapPaths = () => [...labPublicPaths];
+// Strict allowlist for post-sign-in return destinations. Only exact canonical
+// lab routes and the UUID asset deep link are accepted; anything else returns
+// the safe overview. Encoded aliases, queries, fragments, protocol-relative
+// URLs, backslashes and traversal segments are rejected instead of normalized.
+export function safeLabReturnTo(value) {
+  if (typeof value !== 'string' || value.length > 200) return labOverviewPath;
+  if (value === labOverviewPath) return value;
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return labOverviewPath;
+  if (value.includes('?') || value.includes('#')) return labOverviewPath;
+  if (/%2f|%5c|%00/i.test(value)) return labOverviewPath;
+  if (value.split('/').some(segment => segment === '.' || segment === '..')) return labOverviewPath;
+  const asset = /^\/app\/lab\/risk-engine\/([0-9a-f-]{36})\/$/i.exec(value);
+  if (asset && uuid.test(asset[1])) return value;
+  const section = /^\/app\/lab\/([a-z0-9-]+)\/$/.exec(value);
+  if (section && labSlugs.has(section[1])) return value;
+  return labOverviewPath;
+}
 
-// Search metadata mirrors what the public component actually renders, so the
-// build-time coverage gate and the served page cannot disagree.
-export const labSeoPages = () => labRoutes.map(route => ({
-  path: route.path,
-  title: route.slug ? `${route.heading} | BRIGHTAI` : 'مختبر حوكمة الذكاء الاصطناعي | BRIGHTAI',
-  description: route.slug
-    ? labProductForSlug(route.slug).description
-    : 'مختبر حوكمة الذكاء الاصطناعي من BRIGHTAI: خمسة منتجات حقيقية على نواة Kernel مشتركة، بمساحة عمل واحدة وأدلة قرار قابلة للمراجعة.',
-}));
-
-export const isLabRoute = value => typeof value === 'string' && value.startsWith('/app/lab/');
+export const labSignInFor = pathname => `/auth/sign-in/?returnTo=${encodeURIComponent(safeLabReturnTo(pathname))}`;

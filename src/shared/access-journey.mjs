@@ -18,17 +18,16 @@ export function accessPath(slug, track = 'trial') {
 
 export function trialPath(slug) {
   const product = productForSlug(slug);
-  return product ? `/app/trial/?product=${product.slug}` : '/app/trial/';
+  return product ? `/app/lab/${product.slug}/` : '/app/lab/';
 }
 
 export function trialWorkspaceEntryPath(slug) {
-  const product = productForSlug(slug);
-  return product ? '/auth/trial/?' + new URLSearchParams({ product: product.slug }) : '/auth/trial/';
+  return trialPath(slug);
 }
 
 export function trialAccountPath(slug) {
   const product = productForSlug(slug);
-  return `/auth/sign-up/?trial=48h${product ? `&product=${product.slug}` : ''}`;
+  return `/auth/sign-up/?returnTo=${encodeURIComponent(product ? `/app/lab/${product.slug}/` : '/app/lab/')}`;
 }
 
 // One ordered public journey per product. It is navigation only: every stage

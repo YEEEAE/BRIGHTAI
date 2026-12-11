@@ -39,7 +39,7 @@ function mountAccount(root: HTMLDetailsElement) {
     workspace.hidden = true;
     workspace.href = '/app/lab/kernel/';
     workspaceLabel.textContent = '';
-    trialLink.href = '/app/trial/workspace/';
+    trialLink.href = '/app/lab/';
     signIn.hidden = false;
   }
 

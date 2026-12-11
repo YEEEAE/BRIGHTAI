@@ -1,0 +1,38 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "sitemap": {
+    "publicPages": 68,
+    "labEntries": 0,
+    "authEntries": 0,
+    "evidence": "dist/client/sitemap-0.xml grep 'app/lab' => 0; build log: 68 public pages in sitemap and llms.txt"
+  },
+  "indexing": [
+    { "surface": "/app/lab/*", "robots": "noindex, nofollow", "cache": "private, no-store", "status": "PASS" },
+    { "surface": "/app/trial/*", "robots": "noindex (302 to /app/lab/*)", "status": "PASS" },
+    { "surface": "/auth/*", "robots": "noindex, nofollow", "status": "PASS" },
+    { "surface": "public marketing pages", "robots": "index, follow", "status": "PASS (68 pages)" }
+  ],
+  "legacyRedirects": [
+    { "source": "/lab/", "destination": "/app/lab/", "status": 301 },
+    { "source": "/lab/firewall/", "destination": "/app/lab/firewall/", "status": 301 },
+    { "source": "/demo/", "destination": "/app/lab/", "status": 301 },
+    { "source": "/demo/firewall/", "destination": "/app/lab/firewall/", "status": 301 },
+    { "source": "/app/lab.html", "destination": "/app/lab/", "status": 301 },
+    { "source": "/app/lab/firewall/index.html", "destination": "/app/lab/firewall/", "status": 301 }
+  ],
+  "loopChecks": [
+    "publicRedirectForRequest refuses a destination equal to the request path",
+    "redirects.json sources are unique (build gate)",
+    "private redirect destinations never appear in the sitemap"
+  ],
+  "trialButtons": "trialPath/trialWorkspaceEntryPath now return /app/lab/{product}/; /app/trial/ redirects to the same lab route.",
+  "noSoft404": "Unknown lab sections return a real 404 after authentication; anonymous requests redirect to sign-in.",
+  "cloaking": "No content is served differently to search engines; the private app only returns a redirect to anonymous clients.",
+  "verification": {
+    "seoRegistry": "PASS",
+    "sitemapRegression": "PASS (including 7/7 lab redirect assertions)",
+    "seoRedirects": "PASS",
+    "build": "PASS"
+  }
+}

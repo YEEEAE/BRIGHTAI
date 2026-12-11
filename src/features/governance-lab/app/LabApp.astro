@@ -1,0 +1,226 @@
+---
+// Unified application shell for the one authenticated AIGAS lab.
+//
+// Every product route shares this frame: navigation, workspace identity, trial
+// lifecycle, connection state and account controls. The server has already
+// verified the session before this component renders, so it never branches to
+// a public or introductory variant.
+import BrandIcons from '../../../components/BrandIcons.astro';
+import BrandLogo from '../../../components/BrandLogo.astro';
+import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
+import { CONSENT_TEXT, CONSENT_VERSION } from '../../../server/trial/policy.mjs';
+import { labOverviewPath, labProductForSlug, labProducts, labRouteForSlug, safeLabReturnTo } from '../../../shared/lab-routes.mjs';
+import FirewallWorkspace from '../firewall/Workspace.astro';
+import RiskWorkspace from '../risk-engine/Workspace.astro';
+import HumanGateWorkspace from '../human-gate/Workspace.astro';
+import LedgerWorkspace from '../ledger/Workspace.astro';
+import SecureChatWorkspace from '../secure-chat/Workspace.astro';
+import KernelWorkspace from '../workspace/KernelWorkspace.astro';
+import '../../../styles/variables.css';
+import '../../../styles/design-system.css';
+import '../../../styles/trial-lab.css';
+import '../../../styles/lab-app.css';
+
+const { section = null, assetId = null } = Astro.props;
+const current = section ? labProductForSlug(section) : null;
+const productNav = labProducts.filter(product => product.slug !== 'kernel');
+const path = Astro.url.pathname;
+const returnTo = safeLabReturnTo(path);
+const signIn = `/auth/sign-in/?returnTo=${encodeURIComponent(returnTo)}`;
+const heading = current?.heading ?? 'مساحة عمل AIGAS';
+const description = current?.description ?? 'خمسة منتجات حقيقية على نواة Kernel مشتركة، بمساحة عمل واحدة وأدلة قرار قابلة للمراجعة.';
+const icons: Record<string, string> = {
+  firewall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>',
+  'risk-engine': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M12 4v16 M4 12h16"/></svg>',
+  'human-gate': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/><path d="M5 20a7 6 0 0 1 14 0"/></svg>',
+  ledger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>',
+  'secure-chat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 10h8"/></svg>',
+  kernel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+};
+---
+<!doctype html>
+<html lang="ar-SA" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'" />
+  <title>{heading} | BRIGHTAI</title>
+  <BrandIcons />
+</head>
+<body class="ds-theme trial-lab-theme lab-app-theme">
+<a class="ds-skip" href="#main">انتقل للمحتوى</a>
+<div class="lab-app"
+  data-lab-app
+  data-section={section ?? ''}
+  data-asset-id={assetId ?? ''}
+  data-sign-in={signIn}
+  data-consent-version={CONSENT_VERSION}>
+  <aside class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
+    <a class="lab-app-brand" href={labOverviewPath} aria-label="مساحة عمل BRIGHTAI">
+      <BrandLogo />
+      <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
+    </a>
+    <nav aria-label="تنقل مساحة العمل">
+      <a href={labOverviewPath} class="lab-app-nav-link" aria-current={path === labOverviewPath ? 'page' : undefined}>
+        <span class="lab-app-nav-icon" aria-hidden="true">⌂</span>
+        <span>نظرة عامة</span>
+      </a>
+      <p class="lab-app-nav-label">المنتجات</p>
+      {productNav.map(product => (
+        <a href={labRouteForSlug(product.slug)} class="lab-app-nav-link" data-lab-nav={product.slug}
+          aria-current={section === product.slug ? 'page' : undefined}>
+          <span class="lab-app-nav-icon" set:html={icons[product.slug]}></span>
+          <span dir="ltr">{product.name}</span>
+        </a>
+      ))}
+      <p class="lab-app-nav-label">النواة والحساب</p>
+      <a href={labRouteForSlug('kernel')} class="lab-app-nav-link" aria-current={section === 'kernel' ? 'page' : undefined}>
+        <span class="lab-app-nav-icon" set:html={icons.kernel}></span>
+        <span>Kernel</span>
+      </a>
+      <a href="/app/profile/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">♙</span><span>الملف الشخصي</span></a>
+      <a href="/app/settings/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">⚙</span><span>الإعدادات</span></a>
+      <a href="/contact/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">?</span><span>الدعم</span></a>
+    </nav>
+    <div class="lab-app-sidebar-foot">
+      <p class="lab-app-side-state" data-lab-side-state>جارٍ تحميل الحالة…</p>
+      <p class="lab-app-side-clock" data-lab-side-clock hidden></p>
+      <progress max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-lab-side-progress hidden></progress>
+      <a href="/request-access/?track=production">طلب تجربة مؤسسية</a>
+      <a class="lab-app-site-link" href="/products/">الموقع العام <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="lab-app-body">
+    <header class="lab-app-top">
+      <p class="lab-app-breadcrumb"><a href={labOverviewPath}>مساحة العمل</a><span aria-hidden="true">/</span><b>{current?.name ?? 'نظرة عامة'}</b></p>
+      <div class="lab-app-top-actions">
+        <span class="lab-app-chip" data-lab-connection>جارٍ التحقق من الاتصال</span>
+        <span class="lab-app-chip" data-lab-provider hidden>المزوّد غير متحقق</span>
+        <WorkspaceAccount />
+      </div>
+    </header>
+
+    <main id="main" class="lab-app-main" tabindex="-1">
+      <header class="lab-app-heading">
+        <p class="overline">AIGAS / <bdi dir="ltr">{current?.name ?? 'WORKSPACE'}</bdi></p>
+        <h1>{heading}</h1>
+        <p class="lab-app-intro">{description}</p>
+        <div class="lab-app-heading-meta">
+          <span class="lab-app-chip" data-lab-trial-badge>دورة حياة التجربة</span>
+          <span class="lab-app-chip" data-lab-role-badge hidden>الدور</span>
+          <span class="lab-app-chip" data-lab-workspace-badge hidden>مساحة العمل</span>
+        </div>
+      </header>
+
+      <p class="lab-app-status" data-lab-status role="status" aria-live="polite" tabindex="-1">جارٍ تحميل مساحة العمل من الخادم…</p>
+      <button type="button" class="lab-app-retry" data-lab-retry hidden>أعد تحميل بيانات المساحة</button>
+
+      <section class="lab-app-consent" data-lab-consent hidden aria-labelledby="lab-consent-title">
+        <p class="overline">الموافقة والتهيئة</p>
+        <h2 id="lab-consent-title">{CONSENT_TEXT.title}</h2>
+        <p class="lab-app-consent-version">نسخة {CONSENT_VERSION}</p>
+        <ul>{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
+        <p>تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
+        <label class="lab-app-consent-check"><input type="checkbox" data-lab-consent-check /> قرأت النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
+        <div class="lab-app-consent-actions">
+          <button type="button" class="ds-button" data-lab-consent-accept disabled>أوافق وأبدأ التجربة</button>
+          <a href="/data-handling/">سياسة معالجة البيانات</a>
+          <a href="/terms/">الشروط</a>
+        </div>
+      </section>
+
+      <section class="lab-app-blocked" data-lab-blocked hidden aria-labelledby="lab-blocked-title">
+        <p class="overline">حالة المساحة</p>
+        <h2 id="lab-blocked-title">انتهت إتاحة مساحة التجربة</h2>
+        <p data-lab-blocked-message>يمكنك مراجعة مسار الترقية أو طلب تشغيل مؤسسي.</p>
+        <div class="lab-app-consent-actions">
+          <a class="ds-button" href="/request-access/?track=production">طلب تشغيل مؤسسي</a>
+          <a href="/contact/">تواصل مع فريق BRIGHTAI</a>
+          <a href="/data-handling/">معالجة البيانات</a>
+        </div>
+      </section>
+
+      <section class="lab-app-error" data-lab-error hidden aria-labelledby="lab-error-title">
+        <h2 id="lab-error-title">تعذر تحميل المساحة</h2>
+        <p data-lab-error-message>تحقق من الاتصال ثم أعد المحاولة. لا تُعرض أي بيانات محلية بديلة.</p>
+        <button type="button" class="ds-button" data-lab-error-retry>إعادة المحاولة</button>
+      </section>
+
+      <div class="lab-app-workspace" data-lab-workspace hidden>
+        <div class="lab-app-lifecycle" aria-label="دورة حياة التجربة">
+          <div>
+            <strong data-lab-state>—</strong>
+            <span data-lab-period></span>
+            <span data-lab-retention></span>
+          </div>
+          <div class="lab-app-clock">
+            <span data-lab-clock></span>
+            <progress max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-lab-progress></progress>
+          </div>
+        </div>
+
+        {section === 'firewall' && <FirewallWorkspace />}
+        {section === 'risk-engine' && <RiskWorkspace />}
+        {section === 'human-gate' && <HumanGateWorkspace />}
+        {section === 'ledger' && <LedgerWorkspace />}
+        {section === 'secure-chat' && <SecureChatWorkspace />}
+        {section === 'kernel' && <KernelWorkspace embedded />}
+        {!section && (
+          <section class="lab-overview" aria-label="نظرة عامة على مساحة العمل">
+            <div class="lab-overview-counts" aria-label="أعداد مساحة العمل">
+              <article><strong data-lab-count="assets">—</strong><span>أصول اصطناعية</span></article>
+              <article><strong data-lab-count="assessments">—</strong><span>تقييمات مخاطر</span></article>
+              <article><strong data-lab-count="checks">—</strong><span>فحوص Firewall</span></article>
+              <article><strong data-lab-count="approvals">—</strong><span>طلبات Human Gate</span></article>
+              <article><strong data-lab-count="ledger">—</strong><span>أحداث Ledger</span></article>
+            </div>
+            <h2>المنتجات الخمسة على نواة واحدة</h2>
+            <div class="lab-overview-grid">
+              {productNav.map(product => (
+                <a class="lab-overview-card" href={labRouteForSlug(product.slug)}>
+                  <span class="lab-app-nav-icon" set:html={icons[product.slug]}></span>
+                  <bdi dir="ltr">{product.name}</bdi>
+                  <p>{product.description}</p>
+                  <span aria-hidden="true">فتح ←</span>
+                </a>
+              ))}
+            </div>
+            <p class="lab-overview-note">حالة كل منتج ونتائجه تُقرأ من خدمات الخادم الحقيقية داخل مساحة العمل. لا تُعرض نتائج وهمية عند تعطل أي خدمة.</p>
+          </section>
+        )}
+
+        <details class="lab-app-manage" data-lab-manage>
+          <summary>إدارة مساحة العمل والجلسة</summary>
+          <dl>
+            <div><dt>مساحة العمل</dt><dd data-lab-tenant>—</dd></div>
+            <div><dt>دورك</dt><dd data-lab-role>—</dd></div>
+            <div><dt>المزوّد</dt><dd data-lab-manage-provider>غير متحقق</dd></div>
+          </dl>
+          <div class="lab-app-manage-actions">
+            <button type="button" class="ds-button" data-variant="secondary" data-lab-refresh>تحديث الحالة</button>
+            <button type="button" class="ds-button" data-variant="secondary" data-lab-revoke>تسجيل الخروج من كل مكان</button>
+            <a href="/app/profile/">الملف الشخصي</a>
+            <a href="/app/settings/">الإعدادات</a>
+          </div>
+          <p class="lab-app-result" data-lab-session-result role="status"></p>
+        </details>
+      </div>
+
+      <footer class="lab-app-footer">
+        <a href="/products/">الموقع العام</a>
+        <a href="/request-access/?track=production">طلب تجربة مؤسسية</a>
+        <a href="/docs/">أدلة الحوكمة</a>
+        <a href="/trust/">مركز الثقة</a>
+        <a href="/status/">حالة النظام</a>
+      </footer>
+    </main>
+  </div>
+</div>
+<script>
+  import '../../../scripts/lab-app';
+</script>
+</body>
+</html>

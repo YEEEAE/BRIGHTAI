@@ -10,7 +10,7 @@ const order = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']
 const products = order.map(slug => productNavigation.find(p => p.slug === slug)!);
 ---
 <section id="lab" class="experience-hub" tabindex="-1" aria-labelledby="catalog-title">
-  <header class="hub-heading"><div><p class="hub-kicker"><bdi dir="ltr">AIGAS / EXPERIENCE HUB</bdi></p><h1 id="catalog-title">منتجات حوكمة وأمان الذكاء الاصطناعي <bdi dir="ltr">AIGAS</bdi></h1><p>اختر منتجًا لتفتح مختبره المرتبط بمساحة العمل، أو ابدأ من مختبر الحوكمة الموحّد.</p></div><div class="hub-start"><a class="hub-quickstart" href="/app/lab/">افتح مختبر الحوكمة <span aria-hidden="true">←</span></a><a class="hub-resume" href="/app/lab/">استكشف مختبر الحوكمة</a><a class="hub-resume" href="#catalog-products">اختر مختبرًا</a><a class="hub-resume" data-lab-resume hidden href="/products/firewall/#lab">أكمل آخر مختبر ←</a><small class="hub-resume-status" data-lab-resume-status role="status" aria-live="polite" hidden>تعذر الوصول إلى تخزين الجلسة؛ اختر مختبرًا من القائمة.</small></div></header>
+  <header class="hub-heading"><div><p class="hub-kicker"><bdi dir="ltr">AIGAS / EXPERIENCE HUB</bdi></p><h1 id="catalog-title">منتجات حوكمة وأمان الذكاء الاصطناعي <bdi dir="ltr">AIGAS</bdi></h1><p>اختر منتجًا لتفتح مختبره المرتبط بمساحة العمل، أو ابدأ من مختبر الحوكمة الموحّد.</p></div><div class="hub-start"><a class="hub-quickstart" href="/app/lab/">افتح مختبر الحوكمة <span aria-hidden="true">←</span></a><a class="hub-resume" href="/app/lab/">استكشف مختبر الحوكمة</a><a class="hub-resume" href="#catalog-products">اختر مختبرًا</a></div></header>
   <AccessSteps current="demo" />
   <div class="hub-grid" id="catalog-products" tabindex="-1">
     {products.map((product, i) => <article class:list={['hub-card', { 'hub-featured': i === 0 }]}>
@@ -25,16 +25,3 @@ const products = order.map(slug => productNavigation.find(p => p.slug === slug)!
     <article class="hub-kernel"><p class="hub-kicker">الأساس المشترك</p><h2><bdi dir="ltr">Kernel</bdi><span aria-hidden="true"> ◈</span></h2><p>تتبّع السياسة والفحص والمراجعة والدليل في سيناريو اصطناعي، دون تسجيل.</p><a href="/app/lab/kernel/">استكشف تجربة Kernel ←</a><small>مكوّن مشترك، وليس منتجًا سادسًا مدفوعًا.</small></article>
   </div>
 </section>
-<script>
-  import { readLastLab } from '../shared/lab-session.mjs';
-  const { available, product } = readLastLab();
-  const link = document.querySelector<HTMLAnchorElement>('[data-lab-resume]');
-  const status = document.querySelector<HTMLElement>('[data-lab-resume-status]');
-  if (product && link) {
-    link.href = `${product.publicPath}#lab`;
-    link.textContent = `أكمل مختبر ${product.name} ←`;
-    link.hidden = false;
-  } else if (!available && status) {
-    status.hidden = false;
-  }
-</script>

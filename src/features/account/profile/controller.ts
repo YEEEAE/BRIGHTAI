@@ -62,7 +62,7 @@ function clear() {
   trialWindow.hidden = trialProducts.hidden = exportRow.hidden = true;
   exportEnd.textContent = '';
   trialProgress.value = 0;
-  trialLink.href = '/app/trial/';
+  trialLink.href = '/app/lab/';
 }
 
 async function readApi<T>(path: string, useSelectedWorkspace = false): Promise<{ status: number; data: T | null }> {
@@ -162,7 +162,7 @@ async function loadTrial(version: number, refreshOnExpiry = true) {
   if (workspace?.tenant_id) {
     trial.textContent = trialStateLabel(workspace.state, workspace.purge_confirmed === true);
     plan.hidden = false;
-    trialLink.href = '/app/trial/workspace/';
+    trialLink.href = '/app/lab/';
     const lifecycle = workspace.lifecycle;
     const canWrite = lifecycle?.can_write === true;
     const canRead = lifecycle?.can_read === true;
@@ -204,7 +204,7 @@ async function loadTrial(version: number, refreshOnExpiry = true) {
   }
   if (workspace?.state === 'pending_consent') {
     trial.textContent = trialStateLabel(workspace.state);
-    trialLink.href = '/app/trial/workspace/';
+    trialLink.href = '/app/lab/';
     return;
   }
   // Older installations can expose the legacy trial endpoint alone.

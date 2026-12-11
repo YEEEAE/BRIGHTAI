@@ -1,0 +1,58 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "environment": {
+    "local": "VERIFIED",
+    "staging": "NOT VERIFIED",
+    "production": "NOT VERIFIED"
+  },
+  "guard": {
+    "implementation": "src/middleware.ts",
+    "returnAllowlist": "src/shared/lab-routes.mjs#safeLabReturnTo",
+    "signInTarget": "/auth/sign-in/?returnTo=<encoded>",
+    "portalDisabledBehavior": "503 portal unavailable page, no product content (fail closed)"
+  },
+  "anonymousRequests": [
+    { "path": "/app/lab/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/firewall/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/risk-engine/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/human-gate/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/ledger/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/secure-chat/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 },
+    { "path": "/app/lab/kernel/", "status": 302, "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F", "cacheControl": "private, no-store, max-age=0", "xRobotsTag": "noindex, nofollow", "bodyBytes": 0 }
+  ],
+  "deepLink": {
+    "path": "/app/lab/risk-engine/11111111-1111-4111-8111-111111111111/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F11111111-1111-4111-8111-111111111111%2F",
+    "allowlisted": true
+  },
+  "hostileReturnTo": {
+    "request": "/app/lab/firewall/?returnTo=https%3A%2F%2Fevil.example",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+    "openRedirect": false
+  },
+  "authenticatedRender": {
+    "method": "synthetic verified provider session (test-only HTTPS fixture, no production credential)",
+    "routes": [
+      { "path": "/app/lab/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/firewall/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/risk-engine/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/human-gate/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/ledger/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/secure-chat/", "status": 200, "shell": true, "analytics": false },
+      { "path": "/app/lab/kernel/", "status": 200, "shell": true, "analytics": false }
+    ],
+    "note": "No DATABASE_URL was available, so the workspace summary failed closed into the retry/error panel. Product data was not fabricated."
+  },
+  "unitCoverage": [
+    "tests/lab-routes.test.mjs (allowlist, returnTo, legacy trial mapping)",
+    "tests/google-auth.test.mjs (Google callback returns to the exact lab route)",
+    "tests/sitemap-regression.test.mjs (7/7 anonymous redirects against the Node entry point)"
+  ],
+  "browserEvidence": [
+    "Audit/R10.6/evidence/anonymous-firewall-redirect-desktop.png",
+    "Audit/R10.6/evidence/anonymous-firewall-redirect-mobile.png"
+  ]
+}

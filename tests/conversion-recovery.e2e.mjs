@@ -98,18 +98,15 @@ try {
     assert.equal(alias.headers.get('location'), path);
   }
   await page.goto(origin + '/app/lab/');
-  const summary = page.locator('#governance-summary-export');
-  await summary.waitFor();
-  assert.equal(await summary.isDisabled(), true);
-  await page.locator('#governance-consent').check();
-  const downloaded = page.waitForEvent('download');
-  await summary.click();
-  const download = await downloaded;
-  assert.equal(download.suggestedFilename(), 'brightai-governance-summary.txt');
-  const summaryText = await readFile(await download.path(), 'utf8');
-  assert.match(summaryText, /بيانات اصطناعية/);
+  await page.locator('[data-lab-app]').waitFor();
+  // The authenticated shell either asks for consent or reports a real backend
+  // failure. It never renders a public simulation or fabricated workspace data.
+  await page.locator('[data-lab-app]').waitFor();
+  await page.locator('[data-lab-consent]:visible, [data-lab-error]:visible').first().waitFor();
+  assert.equal(await page.locator('[data-lab-workspace]').isHidden(), true);
+  assert.equal(await page.locator('#governance-summary-export').count(), 0);
   assert.equal(attempts.length, 0);
-  await page.getByRole('link', { name: 'طلب تجربة مؤسسية', exact: true }).click();
+  await page.getByRole('link', { name: 'طلب تجربة مؤسسية', exact: true }).first().click();
   await page.getByRole('link', { name: 'جهّز طلب التواصل' }).click();
   await page.waitForURL('**/contact/**');
   const draft = page.locator('#contact-draft');

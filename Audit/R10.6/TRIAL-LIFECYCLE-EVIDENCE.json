@@ -1,0 +1,28 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "model": "The 48-hour trial is a lifecycle state of the one lab application, not a parallel workspace.",
+  "serverSource": "src/server/trial/service.mjs",
+  "clientSource": "src/scripts/lab-app.ts",
+  "steps": [
+    { "step": "identity", "enforcement": "middleware verifies the provider session and email verification before /app/lab/* renders", "evidence": "7/7 anonymous routes return 302 to sign-in" },
+    { "step": "consent", "enforcement": "POST /app/api/trial/workspace/consent/ stores CONSENT_VERSION and starts the 48h window once", "evidence": "tests/trial-policy.test.mjs, tests/trial-lifecycle.test.mjs PASS" },
+    { "step": "workspace", "enforcement": "withTrial resolves the owned workspace, sets actor/tenant scope and locks it", "evidence": "source-reviewed; DB integration NOT RUN locally (no DATABASE_URL)" },
+    { "step": "start/end storage", "enforcement": "started_at/expires_at stored server-side; page timers only display remaining_ms", "evidence": "tests/trial-lifecycle.test.mjs PASS" },
+    { "step": "refresh safety", "enforcement": "reload calls summary again; no browser value can reset the window", "evidence": "src/scripts/lab-app.ts load()" },
+    { "step": "navigation continuity", "enforcement": "the same session/workspace is reused across product routes", "evidence": "single shell + shared /app/api/trial/workspace/* services" },
+    { "step": "quota/role enforcement", "enforcement": "withTrial checks role permission, read/write state and the rate limiter before work", "evidence": "source-reviewed; DB integration NOT RUN" },
+    { "step": "expiry", "enforcement": "server returns TRIAL_READ_ONLY after can_write=false; client switches to read-only and the upgrade path", "evidence": "tests/trial-lifecycle.test.mjs PASS" },
+    { "step": "upgrade", "enforcement": "the shell exposes /request-access/?track=production after expiry/purge", "evidence": "src/features/governance-lab/app/LabApp.astro" }
+  ],
+  "removedParallelApp": [
+    "src/pages/app/trial/index.astro -> 302 /app/lab/",
+    "src/pages/app/trial/workspace.astro -> 302 /app/lab/"
+  ],
+  "testStatus": {
+    "unit": "PASS (25/25 trial lifecycle/policy/google/auth suite)",
+    "dbIntegration": "NOT RUN — DATABASE_URL unavailable in this environment",
+    "staging": "NOT VERIFIED",
+    "production": "NOT VERIFIED"
+  }
+}

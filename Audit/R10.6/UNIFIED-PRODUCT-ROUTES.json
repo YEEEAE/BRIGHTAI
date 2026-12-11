@@ -1,0 +1,36 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "shell": "src/features/governance-lab/app/LabApp.astro",
+  "shellController": "src/scripts/lab-app.ts",
+  "shellStyles": "src/styles/lab-app.css",
+  "routes": [
+    { "path": "/app/lab/", "section": null, "view": "Overview + lifecycle/consent", "backend": "GET /app/api/trial/workspace/summary/" },
+    { "path": "/app/lab/firewall/", "section": "firewall", "view": "features/governance-lab/firewall/Workspace.astro", "backend": "POST /app/api/trial/workspace/firewall-checks/" },
+    { "path": "/app/lab/risk-engine/", "section": "risk-engine", "view": "features/governance-lab/risk-engine/Workspace.astro", "backend": "POST /app/api/trial/workspace/assessments/" },
+    { "path": "/app/lab/risk-engine/{assetId}/", "section": "risk-engine", "view": "same risk workspace, selected asset", "backend": "GET /app/api/trial/workspace/assets/" },
+    { "path": "/app/lab/human-gate/", "section": "human-gate", "view": "features/governance-lab/human-gate/Workspace.astro", "backend": "POST /app/api/trial/workspace/approvals/{id}/decision/" },
+    { "path": "/app/lab/ledger/", "section": "ledger", "view": "features/governance-lab/ledger/Workspace.astro", "backend": "GET /app/api/trial/workspace/ledger/" },
+    { "path": "/app/lab/secure-chat/", "section": "secure-chat", "view": "features/governance-lab/secure-chat/Workspace.astro", "backend": "POST /app/api/trial/workspace/secure-chat/" },
+    { "path": "/app/lab/kernel/", "section": "kernel", "view": "features/governance-lab/workspace/KernelWorkspace.astro (embedded)", "backend": "GET /app/api/kernel/" }
+  ],
+  "legacyRedirects": [
+    { "source": "/app/trial/", "destination": "/app/lab/ or /app/lab/{product}/", "status": 302 },
+    { "source": "/app/trial/workspace/", "destination": "/app/lab/ or /app/lab/{product}/", "status": 302 },
+    { "source": "/app/{product}/", "destination": "/app/lab/{product}/", "status": 301 },
+    { "source": "/lab/{path}", "destination": "/app/lab/{path}", "status": 301 },
+    { "source": "/demo/{path}", "destination": "/app/lab/{path}", "status": 301 }
+  ],
+  "sharedServices": [
+    "/app/api/trial/workspace/summary/",
+    "/app/api/trial/workspace/assets/",
+    "/app/api/trial/workspace/assessments/",
+    "/app/api/trial/workspace/approvals/",
+    "/app/api/trial/workspace/ledger/",
+    "/app/api/trial/workspace/consent/",
+    "/app/api/trial/workspace/secure-chat/",
+    "/app/api/trial/workspace/sessions/revoke-all/"
+  ],
+  "entitlement": "Effective role, workspace ownership and trial state are resolved by src/server/trial/service.mjs#withTrial on the server; the route does not grant access.",
+  "verification": { "build": "PASS", "typecheck": "0 errors", "localHttp": "7/7 routes render 200 with a verified test session" }
+}

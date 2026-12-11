@@ -1,0 +1,396 @@
+import { mountFirewall } from '../features/governance-lab/firewall/controller';
+import { mountHumanGate } from '../features/governance-lab/human-gate/controller';
+import { mountLedger } from '../features/governance-lab/ledger/controller';
+import type { LedgerEntry } from '../features/governance-lab/ledger/types';
+import { mountRisk } from '../features/governance-lab/risk-engine/controller';
+import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
+import { mountSecureChat } from '../features/governance-lab/secure-chat/controller';
+import type { Approval } from '../features/governance-lab/human-gate/types';
+import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
+import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
+import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspace-context';
+
+type Summary = {
+  configured: boolean;
+  purge_confirmed?: boolean;
+  state: string;
+  role: string | null;
+  tenant_id: string | null;
+  tenant_name?: string;
+  consent: { version: string; accepted_at: string | null };
+  lifecycle?: TrialLifecycle;
+  counts?: Record<string, number>;
+  limits: { activeHours: number; expiringHours: number; readOnlyDays: number };
+};
+
+type Models = { available: boolean; mode: string | null; availabilityCode: string | null; dependencyStatus: string };
+
+const root = document.querySelector<HTMLElement>('[data-lab-app]');
+if (root) start(root);
+
+function start(root: HTMLElement) {
+  const section = root.dataset.section ?? '';
+  const assetId = root.dataset.assetId ?? '';
+  const signIn = root.dataset.signIn || '/auth/sign-in/?returnTo=%2Fapp%2Flab%2F';
+  const consentVersion = root.dataset.consentVersion ?? 'trial-consent-v1';
+  const status = root.querySelector<HTMLElement>('[data-lab-status]')!;
+  const retry = root.querySelector<HTMLButtonElement>('[data-lab-retry]')!;
+  const consent = root.querySelector<HTMLElement>('[data-lab-consent]')!;
+  const consentCheck = root.querySelector<HTMLInputElement>('[data-lab-consent-check]')!;
+  const consentAccept = root.querySelector<HTMLButtonElement>('[data-lab-consent-accept]')!;
+  const blocked = root.querySelector<HTMLElement>('[data-lab-blocked]')!;
+  const blockedMessage = root.querySelector<HTMLElement>('[data-lab-blocked-message]')!;
+  const errorPanel = root.querySelector<HTMLElement>('[data-lab-error]')!;
+  const errorMessage = root.querySelector<HTMLElement>('[data-lab-error-message]')!;
+  const errorRetry = root.querySelector<HTMLButtonElement>('[data-lab-error-retry]')!;
+  const workspace = root.querySelector<HTMLElement>('[data-lab-workspace]')!;
+  const connection = root.querySelector<HTMLElement>('[data-lab-connection]')!;
+  const provider = root.querySelector<HTMLElement>('[data-lab-provider]')!;
+  const providerManage = root.querySelector<HTMLElement>('[data-lab-manage-provider]')!;
+  const trialBadge = root.querySelector<HTMLElement>('[data-lab-trial-badge]')!;
+  const roleBadge = root.querySelector<HTMLElement>('[data-lab-role-badge]')!;
+  const workspaceBadge = root.querySelector<HTMLElement>('[data-lab-workspace-badge]')!;
+  const sideState = root.querySelector<HTMLElement>('[data-lab-side-state]')!;
+  const sideClock = root.querySelector<HTMLElement>('[data-lab-side-clock]')!;
+  const sideProgress = root.querySelector<HTMLProgressElement>('[data-lab-side-progress]')!;
+  const stateText = root.querySelector<HTMLElement>('[data-lab-state]')!;
+  const clockText = root.querySelector<HTMLElement>('[data-lab-clock]')!;
+  const period = root.querySelector<HTMLElement>('[data-lab-period]')!;
+  const retention = root.querySelector<HTMLElement>('[data-lab-retention]')!;
+  const progress = root.querySelector<HTMLProgressElement>('[data-lab-progress]')!;
+  const tenantField = root.querySelector<HTMLElement>('[data-lab-tenant]')!;
+  const roleField = root.querySelector<HTMLElement>('[data-lab-role]')!;
+  const sessionResult = root.querySelector<HTMLElement>('[data-lab-session-result]')!;
+  const revoke = root.querySelector<HTMLButtonElement>('[data-lab-revoke]')!;
+  const refresh = root.querySelector<HTMLButtonElement>('[data-lab-refresh]')!;
+
+  const auth = createWorkspaceAuth();
+  let tick: ReturnType<typeof setInterval> | undefined;
+  let requestVersion = 0;
+  let expiredHandled = false;
+  const labels: Record<string, string> = {
+    active: 'نشطة', expiring: 'تنتهي قريبًا', read_only_export: 'للقراءة والتصدير فقط',
+    purged: 'محذوفة', pending_consent: 'بانتظار الموافقة', pending_verification: 'بانتظار التحقق',
+    ADMIN: 'مدير المساحة', APPROVER: 'مراجع الالتزام', ANALYST: 'محلل', VIEWER: 'مشاهد',
+  };
+  const trialLabels: Record<string, string> = { active: 'التجربة نشطة', expiring: 'التجربة تنتهي قريبًا', read_only_export: 'التجربة للقراءة والتصدير' };
+
+  class LabRequestError extends Error {
+    constructor(message: string, readonly status?: number, readonly code?: string) {
+      super(message);
+    }
+  }
+
+  function setStatus(text: string, state: 'pending' | 'complete' | 'error' = 'complete') {
+    status.textContent = text;
+    status.dataset.operationState = state;
+  }
+
+  function setConnection(text: string, state: 'online' | 'offline' = 'online') {
+    connection.textContent = text;
+    connection.dataset.state = state;
+  }
+
+  async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+    const normalized = path.replace(/\/+$/, '');
+    let response: Response;
+    try {
+      response = await appFetch(auth, `/app/api/trial/workspace/${normalized}/`, { cache: 'no-store', ...init });
+    } catch (error) {
+      if (error instanceof Error && 'unauthorized' in error && error.unauthorized === true) {
+        throw new LabRequestError('انتهت جلسة الدخول. سجّل الدخول مرة ثانية.', 401);
+      }
+      throw new LabRequestError('تعذر الاتصال بالخادم. تعرض هذه المساحة بيانات الخادم فقط؛ لا توجد نتائج محلية بديلة.', undefined, 'NETWORK');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message = response.status === 429 ? 'وصلت إلى حد الطلبات. انتظر قليلًا ثم حاول مرة أخرى.'
+        : data.code === 'PROCESSING_ENVELOPE_NOT_APPROVED' ? 'المعالجة بالنموذج تنتظر اعتماد سياسة البيانات. لم تُرسل أي بيانات.'
+        : data.message ?? 'تعذر إكمال الطلب.';
+      throw new LabRequestError(message, response.status, data.code);
+    }
+    return data as T;
+  }
+
+  function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
+    return call<T>(path, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  }
+
+  function showWorkspace(show: boolean) {
+    workspace.hidden = !show;
+    consent.hidden = true;
+    blocked.hidden = true;
+    errorPanel.hidden = true;
+  }
+
+  function showBlocked(message: string) {
+    workspace.hidden = true;
+    consent.hidden = true;
+    errorPanel.hidden = true;
+    blockedMessage.textContent = message;
+    blocked.hidden = false;
+  }
+
+  function showError(message: string) {
+    workspace.hidden = true;
+    consent.hidden = true;
+    blocked.hidden = true;
+    errorMessage.textContent = message;
+    errorPanel.hidden = false;
+  }
+
+  // Product controllers share one request contract, exactly as they do inside
+  // the workspace. They are mounted lazily on their own route only.
+  let ledger: ReturnType<typeof mountLedger> | null = null;
+  let firewall: ReturnType<typeof mountFirewall> | null = null;
+  let humanGate: ReturnType<typeof mountHumanGate> | null = null;
+  let risk: ReturnType<typeof mountRisk> | null = null;
+  let chat: ReturnType<typeof mountSecureChat> | null = null;
+  let mounted = false;
+
+  function openEvidence(reference: string) {
+    location.assign(`/app/lab/ledger/?event=${encodeURIComponent(reference)}`);
+  }
+
+  function prepareReview(assessment: Assessment) {
+    try { sessionStorage.setItem('aigas:lab:pending-review', assessment.id); } catch { /* navigation still works */ }
+    location.assign('/app/lab/human-gate/');
+  }
+
+  function mountProduct() {
+    if (mounted) return;
+    mounted = true;
+    if (section === 'firewall') {
+      const element = root.querySelector<HTMLElement>('#firewall');
+      if (element) firewall = mountFirewall(element, { post, openEvidence, refresh: load });
+    } else if (section === 'risk-engine') {
+      const element = root.querySelector<HTMLElement>('#risk-engine');
+      if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview });
+    } else if (section === 'human-gate') {
+      const element = root.querySelector<HTMLElement>('#human-gate');
+      if (element) humanGate = mountHumanGate(element, { post, openEvidence, refresh: load });
+    } else if (section === 'ledger') {
+      const element = root.querySelector<HTMLElement>('#ledger');
+      if (element) ledger = mountLedger(element, { call, post });
+    } else if (section === 'secure-chat') {
+      const element = root.querySelector<HTMLElement>('[data-chat-workspace]');
+      if (element) chat = mountSecureChat(element, { post, openEvidence });
+    }
+  }
+
+  function renderClock(summary: Summary) {
+    clearInterval(tick);
+    const lifecycle = summary.lifecycle;
+    if (!lifecycle) return;
+    const duration = Date.parse(lifecycle.expires_at) - Date.parse(lifecycle.started_at);
+    const left = trialCountdown(lifecycle.remaining_ms);
+    stateText.textContent = trialStateLabel(summary.state, summary.purge_confirmed);
+    period.textContent = `البداية ${trialDate(lifecycle.started_at)} · انتهاء الكتابة ${trialDate(lifecycle.expires_at)} (الرياض)`;
+    retention.textContent = lifecycle.can_export
+      ? `التصدير متاح حتى ${trialDate(lifecycle.read_only_until)} (الرياض)`
+      : 'التصدير غير متاح';
+    sideState.textContent = trialLabels[summary.state] ?? 'التجربة';
+    trialBadge.textContent = trialLabels[summary.state] ?? 'دورة حياة التجربة';
+    roleBadge.hidden = !summary.role;
+    roleBadge.textContent = labels[summary.role ?? ''] ?? 'دور غير محدد';
+    workspaceBadge.hidden = !summary.tenant_name;
+    workspaceBadge.textContent = summary.tenant_name ?? '';
+    tenantField.textContent = summary.tenant_name ?? '—';
+    roleField.textContent = labels[summary.role ?? ''] ?? '—';
+
+    function renderRemaining() {
+      const remaining = left();
+      const text = remaining > 0 ? `المتبقي: ${trialClockText(remaining)}` : 'انتهت نافذة الكتابة.';
+      clockText.textContent = text;
+      sideClock.hidden = false;
+      sideClock.textContent = text;
+      sideProgress.hidden = !(duration > 0);
+      progress.hidden = !(duration > 0);
+      if (duration > 0) {
+        const value = Math.max(0, 100 * (1 - remaining / duration));
+        progress.value = value;
+        sideProgress.value = value;
+      }
+      return remaining;
+    }
+    if (renderRemaining() > 0 && lifecycle.can_write) {
+      tick = setInterval(() => {
+        if (renderRemaining() > 0) return;
+        clearInterval(tick);
+        if (expiredHandled) return;
+        expiredHandled = true;
+        setStatus('انتهت نافذة الكتابة. جارٍ تحديث الحالة من الخادم…', 'pending');
+        void load();
+      }, 1000);
+    }
+  }
+
+  function renderCounts(summary: Summary) {
+    const counts = summary.counts ?? {};
+    for (const key of ['assets', 'assessments', 'checks', 'approvals', 'ledger']) {
+      const node = root.querySelector<HTMLElement>(`[data-lab-count="${key}"]`);
+      if (node) node.textContent = typeof counts[key] === 'number' ? String(counts[key]) : '—';
+    }
+  }
+
+  async function loadProvider() {
+    try {
+      const response = await appFetch(auth, '/app/api/secure-chat/models/', { cache: 'no-store' });
+      if (!response.ok) return;
+      const models = await response.json() as Models;
+      const text = models.available
+        ? (models.mode === 'SYNTHETIC_LOCAL' ? 'المزوّد المحلي جاهز' : 'المزوّد المعتمد جاهز')
+        : models.dependencyStatus === 'temporarily unavailable' ? 'المزوّد غير متاح مؤقتًا' : 'المزوّد غير مهيأ';
+      provider.hidden = false;
+      provider.textContent = text;
+      providerManage.textContent = text;
+    } catch {
+      /* Provider state is advisory; the product call itself fails closed. */
+    }
+  }
+
+  async function load() {
+    const version = ++requestVersion;
+    retry.hidden = true;
+    errorPanel.hidden = true;
+    setStatus('جارٍ تحميل مساحة العمل من الخادم…', 'pending');
+    setConnection('جارٍ التحقق من الاتصال', 'online');
+    clearInterval(tick);
+    try {
+      const summary = await call<Summary>('summary');
+      if (version !== requestVersion) return;
+      expiredHandled = false;
+      setConnection('متصل بالخادم');
+      void loadProvider();
+      if (summary.state === 'pending_consent' || !summary.tenant_id) {
+        workspace.hidden = true;
+        blocked.hidden = true;
+        errorPanel.hidden = true;
+        consent.hidden = false;
+        consentAccept.dataset.version = consentVersion;
+        setStatus('راجع الموافقة ثم ابدأ مساحة التجربة.');
+        return;
+      }
+      if (summary.state === 'purged') {
+        setStatus('انتهت إتاحة مساحة التجربة.');
+        showBlocked(summary.purge_confirmed
+          ? 'انتهت فترة الاحتفاظ وحُذفت محتويات المساحة. اطلب تشغيلًا مؤسسيًا للمتابعة.'
+          : 'انتهت فترة إتاحة مساحة التجربة. اطلب تشغيلًا مؤسسيًا للمتابعة.');
+        return;
+      }
+      const lifecycle = summary.lifecycle;
+      if (!lifecycle) {
+        setStatus('حالة مساحة التجربة غير متاحة.');
+        showError('لم يُعد الخادم دورة حياة صالحة لهذه المساحة. أعد المحاولة أو تواصل مع الفريق.');
+        return;
+      }
+      if (!lifecycle.can_read && summary.state !== 'read_only_export') {
+        setStatus('مساحة التجربة غير متاحة للقراءة.');
+        showBlocked('لا يمكن قراءة هذه المساحة حاليًا. راجع مسار الترقية أو تواصل مع الفريق.');
+        return;
+      }
+      showWorkspace(true);
+      renderClock(summary);
+      renderCounts(summary);
+      setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.');
+      mountProduct();
+      if (chat) chat.setAccess(summary.tenant_id, lifecycle.can_write, trialStateLabel(summary.state, summary.purge_confirmed));
+      if (firewall) firewall.setWritable(lifecycle.can_write);
+      if (risk) risk.setWritable(lifecycle.can_write);
+      if (humanGate) humanGate.setWritable(lifecycle.can_write);
+
+      const [assets, assessments, approvals, ledgerEntries] = await Promise.all([
+        call<{ assets: Asset[] }>('assets'),
+        call<{ assessments: Assessment[] }>('assessments'),
+        call<{ approvals: Approval[] }>('approvals'),
+        call<{ entries: LedgerEntry[] }>('ledger'),
+      ]);
+      if (version !== requestVersion) return;
+      if (risk) risk.update(assets.assets, assessments.assessments);
+      if (humanGate) humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
+      if (ledger) {
+        ledger.update(ledgerEntries.entries, lifecycle.can_write);
+        const wanted = new URL(location.href).searchParams.get('event');
+        if (wanted) ledger.filter(wanted);
+      }
+      if (firewall) firewall.setHistory(ledgerEntries.entries.slice().reverse());
+      if (chat) chat.updateAssessments(assets.assets, assessments.assessments);
+      if (section === 'risk-engine' && assetId) {
+        const select = root.querySelector<HTMLSelectElement>('#assess-asset');
+        if (select && Array.from(select.options).some(option => option.value === assetId)) {
+          select.value = assetId;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      if (section === 'human-gate' && humanGate) {
+        let pending = '';
+        try { pending = sessionStorage.getItem('aigas:lab:pending-review') ?? ''; } catch { pending = ''; }
+        if (pending) {
+          const assessment = assessments.assessments.find(item => item.id === pending);
+          if (assessment) humanGate.prepareReview(assessment);
+          try { sessionStorage.removeItem('aigas:lab:pending-review'); } catch { /* noop */ }
+        }
+      }
+      setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
+    } catch (error) {
+      if (version !== requestVersion) return;
+      setConnection('تعذر الاتصال بالخادم', 'offline');
+      if (error instanceof LabRequestError && error.status === 401) {
+        setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
+        setTimeout(() => location.assign(signIn), 900);
+        return;
+      }
+      if (error instanceof LabRequestError && error.code === 'NETWORK') {
+        setStatus('تعذر الاتصال بالخادم.', 'error');
+        showError('تعذر الاتصال بالخادم. لا تُعرض أي بيانات محلية بديلة. أعد المحاولة بعد عودة الاتصال.');
+        return;
+      }
+      setStatus((error as Error).message, 'error');
+      showError((error as Error).message);
+      retry.hidden = false;
+    }
+  }
+
+  consentCheck.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
+  consentAccept.addEventListener('click', async () => {
+    if (!consentCheck.checked) return;
+    consentAccept.disabled = true;
+    setStatus('جارٍ حفظ الموافقة وبدء مساحة التجربة…', 'pending');
+    try {
+      await post('consent', { version: consentAccept.dataset.version ?? consentVersion });
+      consentCheck.checked = false;
+      await load();
+    } catch (error) {
+      setStatus((error as Error).message, 'error');
+      consentAccept.disabled = false;
+    }
+  });
+  retry.addEventListener('click', () => { void load(); });
+  errorRetry.addEventListener('click', () => { void load(); });
+  refresh.addEventListener('click', () => { void load(); });
+  revoke.addEventListener('click', () => {
+    void (async () => {
+      revoke.disabled = true;
+      sessionResult.textContent = 'جارٍ إلغاء الجلسات…';
+      try {
+        const result = await post<{ revoked: number }>('sessions/revoke-all', {});
+        sessionResult.textContent = `أُلغيت ${result.revoked} جلسة. جارٍ الخروج…`;
+        notifyWorkspaceSignOut();
+        location.assign(signIn);
+      } catch (error) {
+        sessionResult.textContent = (error as Error).message;
+        revoke.disabled = false;
+      }
+    })();
+  });
+  document.addEventListener('workspace-session-ended', () => {
+    clearInterval(tick);
+    chat?.setAccess(null, false, 'انتهت الجلسة');
+    workspace.hidden = true;
+    consent.hidden = true;
+    showError('انتهت جلسة الدخول. أعد تسجيل الدخول للمتابعة.');
+    setTimeout(() => location.assign(signIn), 1200);
+  });
+
+  void load();
+}

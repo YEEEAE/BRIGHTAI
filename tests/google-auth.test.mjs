@@ -57,7 +57,7 @@ test('Google uses Neon challenge exchange, rotates the app session and returns t
       return Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } });
     });
     assert.equal(returned.status, 303);
-    assert.equal(returned.headers.get('Location'), `/app/trial/?product=${slug}`);
+    assert.equal(returned.headers.get('Location'), `/app/lab/${slug}/`);
     assert.match(returned.headers.get('cache-control'), /no-store/);
     const cookies = returned.headers.getSetCookie();
     assert.ok(cookies.includes('__Host-brightai-auth.session_token=fixture-session; Path=/; Secure; HttpOnly; SameSite=Lax'));
@@ -66,7 +66,7 @@ test('Google uses Neon challenge exchange, rotates the app session and returns t
   }
 });
 
-test('Google returns to the selected product in the new trial workspace', async t => {
+test('Google returns to the selected product in the unified lab', async t => {
   settings(t);
   for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
     const { callback, cookie } = await flowFor(`trial=workspace&product=${slug}`);
@@ -74,7 +74,7 @@ test('Google returns to the selected product in the new trial workspace', async 
     const returned = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }),
       async () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
     assert.equal(returned.status, 303);
-    assert.equal(returned.headers.get('Location'), `/app/trial/workspace/?product=${slug}`);
+    assert.equal(returned.headers.get('Location'), `/app/lab/${slug}/`);
   }
 });
 
@@ -112,14 +112,14 @@ test('Google callback distinguishes cancellation, missing flow and consumed veri
   const cancelled = new URL(callback);
   cancelled.searchParams.set('error', 'access_denied');
   const stop = await finishGoogleAuth(new Request(cancelled, { headers: { Cookie: cookie } }), () => assert.fail('cancel'));
-  assert.match(stop.headers.get('Location'), /product=ledger&google=cancelled$/);
+  assert.match(stop.headers.get('Location'), /returnTo=%2Fapp%2Flab%2Fledger%2F&google=cancelled$/);
   assert.ok(stop.headers.getSetCookie().every(value => /Max-Age=0/.test(value)));
   callback.searchParams.set('neon_auth_session_verifier', 'synthetic-verifier');
   const absent = await finishGoogleAuth(new Request(callback), () => assert.fail('no challenge'));
   assert.match(absent.headers.get('Location'), /google=invalid$/);
   assert.deepEqual(absent.headers.getSetCookie(), []);
   const consumed = await finishGoogleAuth(new Request(callback, { headers: { Cookie: cookie } }), () => new Response(null, { status: 401 }));
-  assert.match(consumed.headers.get('Location'), /product=ledger&google=invalid$/);
+  assert.match(consumed.headers.get('Location'), /returnTo=%2Fapp%2Flab%2Fledger%2F&google=invalid$/);
   assert.ok(consumed.headers.getSetCookie().every(value => !value.includes('session_token')));
 });
 
@@ -134,7 +134,7 @@ test('Google callback requires verified matching identity and a newly issued coo
     Response.json({ ...activeSession(), session: { userId: 'other' } }, { headers: { 'Set-Cookie': upstreamSession } }),
   ]) assert.match((await finishGoogleAuth(request, () => response)).headers.get('Location'), /google=invalid$/);
   const valid = await finishGoogleAuth(request, () => Response.json(activeSession(), { headers: { 'Set-Cookie': upstreamSession } }));
-  assert.equal(valid.headers.get('Location'), '/app/lab/kernel/');
+  assert.equal(valid.headers.get('Location'), '/app/lab/');
 });
 
 test('Google accepts the branch social-init endpoint and both Neon challenge cookie names', async t => {

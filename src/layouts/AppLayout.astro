@@ -60,7 +60,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
             <BrandLogo />
             <nav aria-label="تنقل الحساب">
               <a href="/app/profile/" aria-current={accountCurrent.startsWith('/app/profile') ? 'page' : undefined}>الملف الشخصي</a>
-              <a href="/app/trial/workspace/">المختبر</a>
+              <a href="/app/lab/">المختبر</a>
               {!profilePage && <a href="/app/settings/" aria-current={accountCurrent.startsWith('/app/settings') ? 'page' : undefined}>الإعدادات</a>}
               <a href="/app/lab/kernel/" aria-current={accountCurrent.startsWith('/app/lab/kernel') || accountCurrent.startsWith('/app/kernel') ? 'page' : undefined}>مساحة العمل</a>
               {profilePage && <a href="/contact/">الدعم</a>}

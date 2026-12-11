@@ -510,13 +510,13 @@ try {
   await checkWidths(widths);
 
   await page.goto(`${base}/auth/sign-up/?returnTo=%2Fapp%2Ffirewall%2F`);
-  await page.waitForURL(`${base}/app/lab/kernel/?returnTo=%2Fapp%2Flab%2Ffirewall%2F`);
+  await page.waitForURL(`${base}/app/lab/firewall/`);
   await page.goto(`${base}/products/firewall/#lab`);
   await page.getByRole('navigation', { name: 'مسار الوصول' }).getByRole('link', { name: 'طلب الوصول' }).click();
   await page.waitForURL(`${base}/request-access/?product=firewall`);
   await page.getByRole('link', { name: 'تابع إلى تجربة 48 ساعة' }).click();
-  await page.waitForURL(`${base}/app/trial/workspace/?product=firewall`);
-  assert.equal(await page.locator('[data-trial-workspace]').getAttribute('data-product'), 'firewall');
+  await page.waitForURL(`${base}/app/lab/firewall/`);
+  await page.locator('[data-lab-app]').waitFor();
   for (const target of ['%2F%2Fevil.example.test', 'https%3A%2F%2Fevil.example.test', '%2F%2F%5Cevil.example.test']) {
     await page.goto(`${base}/auth/sign-up/?returnTo=${target}`);
     await waitStatus(/جلسة الدخول نشطة/);
@@ -710,10 +710,14 @@ try {
     assert.equal(retired.status(), 301, slug);
     assert.equal(new URL(retired.headers().location, newInstance).pathname, `/products/${slug}/`);
   }
-  // /app/lab/* itself serves public product content to an anonymous visitor.
-  const publicLab = await googleContext.request.get(newInstance + '/app/lab/firewall/', { maxRedirects: 0 });
-  assert.equal(publicLab.status(), 200);
-  assert.match(publicLab.headers()['cache-control'], /max-age=0|no-store/);
+  // /app/lab/* is private: an anonymous request is redirected to sign-in with
+  // the exact allowlisted return path and receives no product content.
+  const anonymousLab = await googleContext.request.get(newInstance + '/app/lab/firewall/', { maxRedirects: 0 });
+  assert.equal(anonymousLab.status(), 302);
+  assert.equal(anonymousLab.headers()['location'], '/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F');
+  assert.match(anonymousLab.headers()['cache-control'], /no-store/);
+  assert.match(anonymousLab.headers()['x-robots-tag'] ?? '', /noindex/);
+  assert.equal(await anonymousLab.text(), '');
   const labPaths = ['/app/lab/', ...['firewall', 'human-gate', 'risk-engine', 'ledger', 'secure-chat']
     .map(slug => `/app/lab/${slug}/`)];
 
@@ -813,8 +817,8 @@ try {
   for (const path of labPaths) {
     const admitted = await googleContext.request.get(newInstance + path, { maxRedirects: 0 });
     assert.equal(admitted.status(), 200, path);
-    assert.equal(admitted.headers()['x-brightai-lab-session'], 'verified');
     assert.match(admitted.headers()['cache-control'], /private.*no-store/);
+    assert.match(admitted.headers()['x-robots-tag'] ?? '', /noindex/);
     assert.doesNotMatch(await admitted.text(), /googletagmanager\.com\/gtag\/js/);
   }
   const profilePath = '/app/profile/';
@@ -879,18 +883,14 @@ try {
   assert.equal((await fetch(base + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
   const coldInstance = await startApp({ enabled: true, configured: true, cert });
   assert.equal((await fetch(coldInstance + '/app/api/trial/', { headers: { Authorization: `Bearer ${googleToken}` } })).status, 401);
-  // The retired lab-session gate no longer intercepts anonymous visits, so the
-  // deep link lives in the public lab surface: its sign-in link carries the
-  // exact returnTo the member came from.
+  // The lab is a private surface: an anonymous deep link is redirected by the
+  // server to the approved sign-in page with the exact allowlisted return path.
   await googlePage.goto(newInstance + '/app/lab/firewall/');
-  const labSignIn = googlePage.locator('a[href^="/auth/sign-in/"]').first();
-  await labSignIn.waitFor();
-  assert.equal(new URL(await labSignIn.getAttribute('href'), newInstance).searchParams.get('returnTo'), '/app/lab/firewall/');
-  assert.equal(await googlePage.locator('#governance-lab').count(), 0);
+  assert.equal(new URL(googlePage.url()).pathname, '/auth/sign-up/');
+  assert.equal(new URL(googlePage.url()).searchParams.get('returnTo'), '/app/lab/firewall/');
+  assert.equal(await googlePage.locator('[data-lab-app]').count(), 0);
   assert.equal(await googlePage.locator('[data-trial-status]').count(), 0);
-  await googlePage.goto(newInstance + '/app/trial/');
-  await googlePage.locator('[data-trial-status]').filter({ hasText: /مساحة التجربة جاهزة/ }).waitFor();
-  assert.deepEqual(await trialWindow(), activatedWindow);
+  assert.equal(await googlePage.locator('[data-lab-consent]').count(), 0);
   const flags = (await db.query(`SELECT
     (SELECT count(*) FROM neon_auth."user" WHERE id=$1)::int AS users,
     count(*)::int AS trials, bool_and(expires_at-started_at=interval '48 hours') AS duration

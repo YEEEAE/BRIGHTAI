@@ -7,7 +7,7 @@ const accountLinks = [
   { href: '/app/settings/#account', label: 'إعدادات الحساب', description: 'البيانات والتفضيلات', icon: 'settings' },
   { href: '/app/settings/#security', label: 'الأمان والجلسات', description: 'كلمة المرور والأجهزة', icon: 'security' },
   { href: '/app/lab/kernel/', label: 'مساحة العمل', description: 'الأدوار والأعضاء', icon: 'workspace' },
-  { href: '/app/trial/workspace/', label: 'إدارة التجربة', description: 'المدة والمنتجات', icon: 'trial' },
+  { href: '/app/lab/', label: 'مساحة العمل', description: 'المدة والمنتجات', icon: 'trial' },
 ];
 ---
 <section class="profile page-shell" data-profile aria-label="الملف الشخصي">
@@ -92,13 +92,13 @@ const accountLinks = [
               <span class="trial-products-label">المنتجات المتاحة</span>
               <div class="product-list">
                 {productNavigation.map(({ slug, name }) => (
-                  <a class="product-item" href={`/app/trial/workspace/#${slug}`}><bdi dir="ltr">{slug === 'firewall' ? 'AI Firewall' : name}</bdi></a>
+                  <a class="product-item" href={`/app/lab/${slug}/`}><bdi dir="ltr">{slug === 'firewall' ? 'AI Firewall' : name}</bdi></a>
                 ))}
               </div>
             </nav>
             <div class="trial-actions">
-              <a class="btn btn-primary" data-profile-continue href="/app/trial/workspace/" hidden>متابعة التجربة</a>
-              <a class="btn btn-outline" data-profile-trial-link href="/app/trial/">إدارة التجربة</a>
+              <a class="btn btn-primary" data-profile-continue href="/app/lab/" hidden>متابعة التجربة</a>
+              <a class="btn btn-outline" data-profile-trial-link href="/app/lab/">إدارة التجربة</a>
             </div>
           </div>
         </section>

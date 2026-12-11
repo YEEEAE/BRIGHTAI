@@ -9,7 +9,7 @@ import OtpInputs from './components/OtpInputs.astro';
 import StatusBanner from './components/StatusBanner.astro';
 import './styles.css';
 const { portalEnabled, googleEnabled, challengeReady, passwordAuthReady, signInPath, signUpPath, destination, trialHours, freeMail, consentText } = Astro.props;
-const products = productNavigation.map(item => ({ slug: item.slug, name: item.name, benefit: item.summary, href: `/app/trial/workspace/?product=${item.slug}`, enabled: false }));
+const products = productNavigation.map(item => ({ slug: item.slug, name: item.name, benefit: item.summary, href: `/app/lab/${item.slug}/`, enabled: false }));
 ---
 <!doctype html>
 <html lang="ar-SA" dir="rtl">

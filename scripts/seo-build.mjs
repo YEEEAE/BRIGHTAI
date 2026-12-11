@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 import { publicSite as site, isPublicIndexPath } from '../src/server/seo/indexability.mjs';
-import { labSeoPages } from '../src/shared/lab-routes.mjs';
 const locations = xml => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const plain = text => text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&')
   .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replace(/\s+/g, ' ').trim();
@@ -75,13 +74,8 @@ export default function seoBuild() {
             description: plain(html.match(/name="description" content="([^"]*)"/)?.[1] ?? '') });
         }
         assert(pages.length > 0, 'No public pages built');
-        // Public lab routes are server-rendered (they branch on the session), so
-        // they are not HTML artifacts. They are registered, indexable entries
-        // appended by the lab-sitemap integration and must appear exactly once.
-        const labPages = labSeoPages().map(page => ({ url: `${site}${page.path}`, title: page.title, description: page.description }));
-        assert.deepEqual(sitemapUrls.sort(), [...pages.map(page => page.url), ...labPages.map(page => page.url)].sort(),
+        assert.deepEqual(sitemapUrls.sort(), pages.map(page => page.url).sort(),
           'Sitemap must contain every indexable public page exactly once');
-        pages.push(...labPages);
         const { redirects } = JSON.parse(await readFile(new URL('../redirects.json', import.meta.url), 'utf8'));
         assert.equal(new Set(redirects.map(item => item.source)).size, redirects.length, 'Duplicate redirect sources');
         const titles = new Map();

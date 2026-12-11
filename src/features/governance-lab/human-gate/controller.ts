@@ -427,7 +427,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       stateTag.textContent = `تم التسجيل: ${decisionLabels[decision] ?? decision}`;
       showError('');
       if (scenario) {
-        outcome.prepend(reasonItem('✓', undefined, 'فحص Secure Chat بعد الاعتماد', `${decisionLabels[scenario.decision] ?? scenario.decision} · مراجعة أولية بالسياسة؛ إكمال المحادثة من Secure Chat`));
+        outcome.prepend(reasonItem('✓', undefined, 'فحص Secure Chat بعد الاعتماد', `${decisionLabels[scenario.decision as Decision] ?? scenario.decision} · مراجعة أولية بالسياسة؛ إكمال المحادثة من Secure Chat`));
       }
       await services.refresh();
     } catch (cause) {

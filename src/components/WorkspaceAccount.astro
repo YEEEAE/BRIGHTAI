@@ -16,8 +16,8 @@ const { publicLab = false } = Astro.props;
       <a href="/request-access/?track=production">جرّب ببياناتك الخاصة</a>
       <a data-account-sign-in href="/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F" hidden={!publicLab}>تسجيل الدخول</a>
       <button type="button" data-account-sign-out data-request-sign-out aria-haspopup="dialog" hidden>تسجيل الخروج</button>
-      <a class="account-trial" data-account-trial-link href="/app/trial/workspace/">
-        <span>تجربة 48 ساعة</span><bdi data-account-trial>عرض مدة التجربة</bdi>
+      <a class="account-trial" data-account-trial-link href="/app/lab/">
+        <span>مساحة العمل</span><bdi data-account-trial>عرض مدة التجربة</bdi>
       </a>
     </div>
   </div>

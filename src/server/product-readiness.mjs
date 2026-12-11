@@ -75,7 +75,7 @@ export function publicLaunchDescription() {
   const demo = rows.some(row => row.stage === 'demo' && row.current);
   const institutional = rows.some(row => row.stage !== 'demo' && row.current);
   return [
-    demo ? 'مختبرات AIGAS العامة تعمل ببيانات اصطناعية.' : 'إتاحة المختبرات العامة غير مثبتة.',
+    demo ? 'بيانات المنتجات التجريبية تُعرض داخل تطبيق AIGAS بعد تسجيل الدخول.' : 'إتاحة المنتجات التجريبية غير مثبتة.',
     institutional ? 'راجع نطاق الإتاحة لكل منتج.' : 'إتاحة التقييم المؤسسي والجاهزية الإنتاجية غير مثبتتين.',
   ].join(' ');
 }

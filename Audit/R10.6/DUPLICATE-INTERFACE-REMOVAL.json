@@ -1,0 +1,34 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "decision": "The lab has one operating interface per product. The public/introductory variants and the parallel trial workspace were removed.",
+  "deleted": [
+    { "path": "src/features/governance-lab/public/PublicLabHub.astro", "reason": "public introductory hub replaced by authentication redirect" },
+    { "path": "src/features/governance-lab/public/PublicLabSection.astro", "reason": "public introductory product page replaced by the real workspace" },
+    { "path": "src/features/governance-lab/workspace/FirewallWorkspace.astro", "reason": "legacy duplicate wrapper; production UI is features/governance-lab/firewall/Workspace.astro" },
+    { "path": "src/features/governance-lab/workspace/RiskWorkspace.astro", "reason": "legacy duplicate wrapper; production UI is features/governance-lab/risk-engine/Workspace.astro" },
+    { "path": "src/features/governance-lab/workspace/HumanGateWorkspace.astro", "reason": "legacy duplicate wrapper; production UI is features/governance-lab/human-gate/Workspace.astro" },
+    { "path": "src/features/governance-lab/workspace/LedgerWorkspace.astro", "reason": "legacy duplicate wrapper; production UI is features/governance-lab/ledger/Workspace.astro" },
+    { "path": "src/features/governance-lab/workspace/SecureChatWorkspace.astro", "reason": "legacy duplicate wrapper; production UI is features/governance-lab/secure-chat/Workspace.astro" },
+    { "path": "src/features/governance-lab/workspace/LabOverviewWorkspace.astro", "reason": "legacy public/dual overview replaced by the unified shell overview" },
+    { "path": "scripts/lab-sitemap.mjs", "reason": "the lab is no longer an indexable public surface" },
+    { "path": "src/shared/lab-session.mjs", "reason": "public-lab resume storage no longer has a consumer" },
+    { "path": "tests/lab-session.test.mjs", "reason": "test for the removed public-lab resume helper" }
+  ],
+  "retained": [
+    { "path": "src/features/governance-lab/workspace/KernelWorkspace.astro", "reason": "the one Kernel administration surface; now embeddable in the unified shell" }
+  ],
+  "referenceCheck": {
+    "command": "grep -rn 'PublicLabHub|PublicLabSection|LabOverviewWorkspace|isLabPublicPath|labSitemapPaths|labSeoPages' src tests scripts",
+    "matches": 0
+  },
+  "unifiedDesigns": {
+    "firewall": "features/governance-lab/firewall/Workspace.astro",
+    "risk-engine": "features/governance-lab/risk-engine/Workspace.astro",
+    "human-gate": "features/governance-lab/human-gate/Workspace.astro",
+    "ledger": "features/governance-lab/ledger/Workspace.astro",
+    "secure-chat": "features/governance-lab/secure-chat/Workspace.astro",
+    "kernel": "features/governance-lab/workspace/KernelWorkspace.astro"
+  },
+  "verification": { "build": "PASS", "typecheck": "0 errors", "deadReferenceSweep": "PASS" }
+}

@@ -1,9 +1,10 @@
 ---
+// The 48-hour trial is a lifecycle state inside the one lab application, not a
+// parallel product surface. Legacy entry points resolve to the real route.
 import { productForSlug } from '../../../shared/product-navigation.mjs';
 
 export const prerender = false;
 const product = productForSlug(Astro.url.searchParams.get('product'));
-const suffix = product ? '?' + new URLSearchParams({ product: product.slug }) : '';
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
-return Astro.redirect('/app/trial/workspace/' + suffix, 302);
+return Astro.redirect(product ? `/app/lab/${product.slug}/` : '/app/lab/', 302);
 ---

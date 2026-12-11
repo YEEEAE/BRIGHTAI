@@ -1,0 +1,28 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "closureCriteria": [
+    { "id": "protect-7-routes", "target": "7/7 lab routes protected on the server", "status": "PASS_LOCAL", "evidence": "AUTHENTICATION-FLOW-MATRIX.json; real Node entry point returned 302 for every route" },
+    { "id": "test-5-products", "target": "5/5 real products open", "status": "PARTIAL", "evidence": "All 7 routes render 200 with a verified test session; database-backed product data NOT RUN locally" },
+    { "id": "return-after-auth", "target": "Return to the requested product for all products", "status": "PASS_UNIT", "evidence": "tests/lab-routes.test.mjs + tests/google-auth.test.mjs; full OAuth browser NOT RUN" },
+    { "id": "unified-shell", "target": "One App Shell", "status": "PASS", "evidence": "LabApp.astro + lab-app.ts + lab-app.css used by all 7 routes" },
+    { "id": "trial-lifecycle", "target": "One trial lifecycle inside the app", "status": "PASS_SOURCE_UNIT", "evidence": "TRIAL-LIFECYCLE-EVIDENCE.json" },
+    { "id": "no-public-simulation", "target": "Zero public simulation interfaces", "status": "PASS", "evidence": "PublicLab* deleted, 0 references, sitemap lab entries 0" },
+    { "id": "no-duplicate-interfaces", "target": "Zero unjustified duplicate product interfaces", "status": "PASS", "evidence": "DUPLICATE-INTERFACE-REMOVAL.json" },
+    { "id": "no-auth-bypass", "target": "Zero authentication/authorization bypass", "status": "PASS_LOCAL", "evidence": "SECURITY-ACCEPTANCE.json" },
+    { "id": "no-private-leak", "target": "Zero private content leak", "status": "PASS_LOCAL", "evidence": "anonymous redirect body 0 bytes; no-store/noindex" },
+    { "id": "build-typecheck", "target": "Build and typecheck pass", "status": "PASS", "evidence": "npm run build PASS; npm run typecheck 0 errors (277 files)" },
+    { "id": "tests", "target": "Required tests pass", "status": "PASS_LOCAL", "evidence": "109 selected tests PASS; API contract 287/287; trial suite 25/25" },
+    { "id": "p0-p1", "target": "No open P0/P1", "status": "NO_KNOWN", "evidence": "No P0/P1 identified in scope; DB-backed paths were not exercised locally" }
+  ],
+  "environment": {
+    "local": "VERIFIED (build/typecheck/unit/HTTP)",
+    "staging": "NOT VERIFIED",
+    "production": "NOT VERIFIED"
+  },
+  "residual": [
+    "The trial/entitlement database paths were not executed because DATABASE_URL was unavailable.",
+    "Full browser OAuth + 48h expiry and two-account isolation require the staging database and are NOT RUN.",
+    "Staging/production headers, cache behavior and provider state remain unverified."
+  ]
+}

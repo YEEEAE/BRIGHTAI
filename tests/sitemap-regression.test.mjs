@@ -33,7 +33,7 @@ describe('published sitemap contract on the production Node entry point', {
     origin = `http://127.0.0.1:${port}`;
     server = spawn(process.execPath, ['scripts/server.mjs'], {
       cwd: fileURLToPath(root),
-      env: { PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port) },
+      env: { PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port), AIGAS_APP_ENABLED: 'true' },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let output = '';
@@ -83,12 +83,8 @@ describe('published sitemap contract on the production Node entry point', {
     }
     assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
     assert(sitemapUrls.includes(`${publicSite}/`));
-    const labPaths = ['/app/lab/', ...['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']
-      .map(slug => `/app/lab/${slug}/`)];
-    assert.deepEqual(
-      sitemapUrls.filter(url => url.startsWith(`${publicSite}/app/lab/`)).sort(),
-      labPaths.map(path => publicSite + path).sort(),
-    );
+    // The lab application is private: no lab or auth route may be listed.
+    assert.deepEqual(sitemapUrls.filter(url => /\/(?:app|auth)\//.test(new URL(url).pathname)), []);
     assert(!sitemapUrls.some(url => /^\/(?:demo|lab)\//.test(new URL(url).pathname)));
     assert(!sitemapUrls.includes(`${publicSite}/demo/governance/`));
     const paths = new Set(sitemapUrls.map(url => new URL(url).pathname));
@@ -106,13 +102,8 @@ describe('published sitemap contract on the production Node entry point', {
         assert.match(response.headers.get('content-type') ?? '', /^text\/html/i, pathname);
       }
       const html = await get.text();
-      // GA4 is production-host only. Prerendered pages embed it at build time;
-      // the server-rendered lab pages deliberately omit it on a non-production
-      // host, so a localhost run must not claim they carry the tag.
-      if (!pathname.startsWith('/app/lab/')) {
-        assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, 1, pathname);
-        assert.doesNotMatch(html, /ga-disable-G-9LMB4PGTWJ/, pathname);
-      }
+      assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, 1, pathname);
+      assert.doesNotMatch(html, /ga-disable-G-9LMB4PGTWJ/, pathname);
       assert.deepEqual([...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map(([, url]) => url), [canonical]);
       assert.match(html, /<meta name="robots" content="index, follow">/, pathname);
       assert.match(html, /<html lang="ar-SA" dir="rtl">/, pathname);
@@ -208,9 +199,37 @@ describe('published sitemap contract on the production Node entry point', {
     }
     for (const destination of new Set(redirects.redirects.map(row => row.destination))) {
       const response = await request(destination, 'HEAD');
+      if (destination.startsWith('/app/')) {
+        // Private destinations never render for an anonymous request.
+        assert.equal(response.status, 302, destination);
+        assert.match(response.headers.get('location') ?? '', /^\/auth\/sign-in\//, destination);
+        continue;
+      }
       assert.equal(response.status, 200, destination);
       assert.equal(response.headers.get('location'), null, destination);
     }
+  });
+
+  test('every private lab route redirects an anonymous request to sign-in with returnTo', async () => {
+    const labPaths = ['/app/lab/', '/app/lab/firewall/', '/app/lab/risk-engine/', '/app/lab/human-gate/',
+      '/app/lab/ledger/', '/app/lab/secure-chat/', '/app/lab/kernel/'];
+    for (const path of labPaths) {
+      for (const method of ['GET', 'HEAD']) {
+        const response = await request(path, method);
+        assert.equal(response.status, 302, `${method} ${path}`);
+        assert.equal(response.headers.get('location'), `/auth/sign-in/?returnTo=${encodeURIComponent(path)}`, path);
+        assert.match(response.headers.get('cache-control') ?? '', /no-store/, path);
+        assert.match(response.headers.get('x-robots-tag') ?? '', /noindex/, path);
+        assert.equal(await response.text(), '', `${method} ${path} must not leak content`);
+      }
+    }
+    const asset = '11111111-1111-4111-8111-111111111111';
+    const deep = await request(`/app/lab/risk-engine/${asset}/`);
+    assert.equal(deep.status, 302);
+    assert.equal(deep.headers.get('location'), `/auth/sign-in/?returnTo=${encodeURIComponent(`/app/lab/risk-engine/${asset}/`)}`);
+    const hostile = await request('/app/lab/firewall/?returnTo=https%3A%2F%2Fevil.example');
+    assert.equal(hostile.status, 302);
+    assert.equal(hostile.headers.get('location'), '/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F');
   });
 
   test('explicit and unknown error URLs give a real 404 with custom, noindex HTML', async () => {

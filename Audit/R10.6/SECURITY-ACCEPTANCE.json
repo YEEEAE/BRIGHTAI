@@ -1,0 +1,23 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "checks": [
+    { "control": "Server-side authentication", "implementation": "src/middleware.ts guard for /app/lab/* using hasVerifiedLabSession", "status": "PASS (local 7/7 302, authenticated 200)" },
+    { "control": "No client-only protection", "implementation": "middleware runs before Astro pages; no local/session storage gate", "status": "PASS" },
+    { "control": "Open redirect prevention", "implementation": "safeLabReturnTo exact allowlist; deep link accepts only UUID", "status": "PASS (unit + hostile query returns canonical path)" },
+    { "control": "Tenant isolation", "implementation": "withTrial resolves workspace by owner id and rejects a requested tenant mismatch", "status": "SOURCE REVIEWED; DB integration NOT RUN" },
+    { "control": "RBAC / entitlements", "implementation": "can(role, permission) before each operation; trial state gates read/write", "status": "SOURCE REVIEWED; DB integration NOT RUN" },
+    { "control": "Session revocation", "implementation": "provider session check uses disableCookieCache=true; shell revoke-all endpoint", "status": "PASS (source + tests); live provider NOT VERIFIED" },
+    { "control": "Trial expiration enforcement", "implementation": "server canWrite/canRead checks in withTrial", "status": "PASS (unit); DB integration NOT RUN" },
+    { "control": "API authorization", "implementation": "kernelHandler identity + product access checks; unauthenticated API is 401", "status": "PASS (API suites)" },
+    { "control": "CSRF / origin", "implementation": "apiBoundary + trustedApiOrigin; form submissions require trusted origin", "status": "PASS (existing suites)" },
+    { "control": "Private caching", "implementation": "Cache-Control private,no-store + CDN-Cache-Control no-store on lab responses", "status": "PASS (HTTP headers)" },
+    { "control": "Noindex", "implementation": "X-Robots-Tag noindex,nofollow and meta robots noindex", "status": "PASS (HTTP/HTML)" },
+    { "control": "Fail-closed portal", "implementation": "portal disabled returns 503 unavailable page with no product data", "status": "PASS" },
+    { "control": "Private content leak", "implementation": "anonymous redirect body is 0 bytes; authenticated failure shows no fabricated data", "status": "PASS" }
+  ],
+  "residualRisk": [
+    "Database-backed trial/entitlement behavior was not executed locally because DATABASE_URL was not available.",
+    "Staging and production runtime headers and behavior remain NOT VERIFIED."
+  ]
+}

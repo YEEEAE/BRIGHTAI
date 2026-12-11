@@ -8,9 +8,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 
-import { labSitemapPaths } from '../src/shared/lab-routes.mjs';
+import { labProducts, labOverviewPath, labRouteForSlug } from '../src/shared/lab-routes.mjs';
 
-const SSR_LAB = new Set(labSitemapPaths());
+const SSR_LAB = new Set();
 import {
   publicPages,
   gatedSurfaces,
@@ -123,6 +123,14 @@ test('unregistered paths fail closed and recorded exclusions are explicit', () =
     assert.equal(isPublicIndexPath(surface.path.replace(/:[^/]+/g, 'x')), false, surface.path);
   }
   assert.equal(new Set(gatedSurfaces.map(surface => surface.path)).size, gatedSurfaces.length);
+});
+
+test('the private lab is excluded from the public registry and the sitemap', () => {
+  for (const path of [labOverviewPath, ...labProducts.map(product => labRouteForSlug(product.slug))]) {
+    assert.equal(isPublicIndexPath(path), false, path);
+    assert(!sitemapPaths().includes(path), path);
+  }
+  assert(!sitemapPaths().includes('/app/trial/workspace/'));
 });
 
 test('the legacy simulation is retired by redirect, not kept as a second lab', () => {

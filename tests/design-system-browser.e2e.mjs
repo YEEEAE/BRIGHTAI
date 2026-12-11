@@ -26,12 +26,21 @@ async function assertReflow(page, path, width) {
   assert(size.content <= size.viewport + 1, `${path} at ${width}px: ${JSON.stringify(size)}`);
 }
 
-const appPaths = [
-  '/app/lab/kernel/', '/app/trial/', '/app/lab/secure-chat/', '/app/lab/firewall/',
+// The lab application is auth-first. App visual checks require a real session
+// cookie supplied by the caller; without one they are skipped instead of
+// asserting against a sign-in redirect.
+const appReady = Boolean(process.env.BRIGHTAI_APP_SESSION_COOKIE);
+const appPaths = appReady ? [
+  '/app/lab/kernel/', '/app/lab/secure-chat/', '/app/lab/firewall/',
   '/app/lab/human-gate/', '/app/lab/ledger/', '/app/lab/risk-engine/', '/app/operator/trials/',
-];
+] : [];
+if (!appReady) console.log('SKIP: app visual checks require BRIGHTAI_APP_SESSION_COOKIE');
 try {
   const page = await browser.newPage();
+  if (appReady) {
+    const [name, value] = process.env.BRIGHTAI_APP_SESSION_COOKIE.split('=', 2);
+    await page.context().addCookies([{ name, value, domain: new URL(origin).hostname, path: '/', httpOnly: true, secure: true, sameSite: 'Lax' }]);
+  }
   await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
   const errors = [];
   page.on('pageerror', error => errors.push(`${page.url()}: ${error.message}`));
@@ -128,6 +137,7 @@ try {
   await focused(page, '#ds-toast-trigger');
   await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
 
+  if (appReady) {
   await visit(page, '/app/lab/kernel/');
   await page.keyboard.press('Tab');
   await focused(page, '.ds-skip');
@@ -145,8 +155,9 @@ try {
     return node.contains(document.elementFromPoint(x, y));
   }), 'Next portal control is visible and unobscured');
   assert.equal(await page.locator('[data-product-status].ds-product-status').count(), 5);
+  }
 
-  for (const path of ['/', '/docs/', '/services/', '/products/', '/products/risk-engine/', '/app/lab/risk-engine/']) {
+  for (const path of ['/', '/docs/', '/services/', '/products/', '/products/risk-engine/']) {
     await visit(page, path);
     assert.equal(await page.locator('.ds-theme').count(), 0, path);
     assert((await page.locator('h1').first().textContent())?.trim(), path);

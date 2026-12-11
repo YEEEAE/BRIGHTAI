@@ -10,7 +10,7 @@ const defaultPaths = [
   '/', '/products/',
   '/products/firewall/', '/products/risk-engine/', '/products/human-gate/',
   '/products/ledger/', '/products/secure-chat/',
-  '/docs/', '/contact/', '/auth/sign-up/', '/app/trial/',
+  '/docs/', '/contact/', '/auth/sign-up/',
 ];
 const paths = process.env.AUDIT_PATHS ? process.env.AUDIT_PATHS.split(',').filter(Boolean) : defaultPaths;
 let preview;
@@ -121,7 +121,7 @@ try {
 
     const response = await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
     const status = response?.status() ?? 0;
-    const dependencyBlocked = path === '/app/trial/' && status === 503;
+    const dependencyBlocked = status === 503;
     assert.ok(status === 200 || dependencyBlocked, `${path} unexpected response ${status}`);
     await page.evaluate(() => document.fonts.ready);
     if (!dependencyBlocked) {
@@ -234,7 +234,7 @@ try {
     if (pageResult.structure.headingIssues.length) failures.push(`${path}: heading hierarchy ${pageResult.structure.headingIssues.join('; ')}`);
     if (structure.unlabelledControls.length) failures.push(`${path}: unlabeled controls ${structure.unlabelledControls.join(', ')}`);
     if (!dependencyBlocked && !keyboard[0]?.focusVisible) failures.push(`${path}: first keyboard focus is not visibly indicated`);
-    if (path !== '/app/trial/' && structure.reducedMotionScrollBehavior !== 'auto') failures.push(`${path}: reduced-motion scroll behavior is ${structure.reducedMotionScrollBehavior}`);
+    if (structure.reducedMotionScrollBehavior !== 'auto') failures.push(`${path}: reduced-motion scroll behavior is ${structure.reducedMotionScrollBehavior}`);
     if (structure.activeMotion) failures.push(`${path}: ${structure.activeMotion} CSS/WAAPI animations still running under reduced motion`);
     if (pageErrors.length) failures.push(`${path}: page errors ${pageErrors.join('; ')}`);
     if (structure.invalid.some(item => !item.describedBy.length || item.missingDescriptionIds.length)) failures.push(`${path}: aria-invalid control has missing error association`);

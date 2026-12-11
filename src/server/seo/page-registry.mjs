@@ -21,8 +21,6 @@
 // transactional | navigational. `goal` is the single business action the page
 // is expected to produce; `null` means the page is supporting evidence.
 
-import { labProducts, labRouteForSlug } from '../../shared/lab-routes.mjs';
-
 export const publicSite = 'https://brightai.live';
 
 /** Cluster ids mirror the topical map: one owner per cluster head. */
@@ -61,11 +59,6 @@ export const publicPages = [
     ['الثقة', 'الشفافية', 'الأدلة المعلنة', 'حدود التحقق'], 'contact'),
   p('/data-handling/', 'trust', 'privacy', 'informational', 'معالجة بيانات التجربة',
     ['معالجة بيانات التجربة', 'الاحتفاظ', 'المعالجون الفرعيون'], null),
-
-  p('/app/lab/', 'lab', 'governance', 'navigational', 'مختبر حوكمة الذكاء الاصطناعي',
-    ['تقييم المخاطر', 'سجل الأدلة'], 'lab_open'),
-  ...labProducts.map(({ slug, heading, keywords }) =>
-    p(labRouteForSlug(slug), 'lab', 'governance', 'informational', heading, keywords, 'lab_open')),
 
   // --- governance hub and knowledge ----------------------------------------
   p('/docs/', 'docs-hub', 'governance', 'informational', 'أدلة حوكمة الذكاء الاصطناعي في السعودية',
@@ -207,7 +200,7 @@ export const publicPages = [
 // private page. `reason` is required so the exclusion is a recorded decision,
 // not a silent side effect of a regex.
 export const gatedSurfaces = [
-  { path: '/app/', reason: 'مساحة العمل الخاصة — بوابة عضوية وRLS؛ استثناء عام دقيق: /app/lab/* فقط', protection: 'portal-gate + no-store + X-Robots-Tag' },
+  { path: '/app/', reason: 'تطبيق AIGAS الخاص — بوابة مصادقة مركزية تغطي /app/lab/* وواجهات API؛ لا نسخة تعريفية عامة', protection: 'server auth guard + private no-store + X-Robots-Tag' },
   { path: '/auth/', reason: 'المصادقة وcallbacks — قد تحمل رموزًا', protection: 'noindex layout + route-level no-store' },
   { path: '/app/api/', reason: 'واجهات API داخلية', protection: 'api-boundary' },
   { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },

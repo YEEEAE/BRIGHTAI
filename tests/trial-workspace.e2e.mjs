@@ -225,7 +225,9 @@ try {
   const browserSignIn = async (page, email) => {
     if (page === browserPage) {
       await page.goto(origin + '/app/lab/secure-chat/');
-      await page.getByRole('link', { name: 'ابدأ التجربة ببيانات اصطناعية' }).click();
+      assert.equal(new URL(page.url()).pathname, '/auth/sign-up/');
+      assert.equal(new URL(page.url()).searchParams.get('returnTo'), '/app/lab/secure-chat/');
+      await page.goto(origin + '/auth/trial/?product=secure-chat');
       await page.waitForURL('**/auth/trial/?product=secure-chat');
       await checkAccountLayout(page, 'onboarding');
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -294,7 +296,7 @@ try {
       }
       await page.locator('[data-consent-accept]').click();
       if (page === browserPage) {
-        await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
+        await page.waitForURL('**/app/lab/secure-chat/');
         return;
       }
       await page.locator('[data-welcome]').waitFor({ state: 'visible' });
@@ -309,16 +311,16 @@ try {
     await checkAccountLayout(page, 'onboarding-welcome');
     assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
     await welcome.locator('[data-product-link=secure-chat]').click();
-    await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
+    await page.waitForURL('**/app/lab/secure-chat/');
   };
   const unauthorized = await call('/app/api/trial/workspace/summary');
   assert.equal(unauthorized.status, 401);
   assert.match(unauthorized.headers.get('x-robots-tag'), /noindex/);
   await browserSignIn(browserPage, 'brightai.browser.fixture@gmail.com');
   const selectedProducts = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
-  const workspace = browserPage.locator('[data-trial-workspace]');
-  await browserPage.waitForFunction(() => Boolean(document.querySelector('[data-trial-workspace]').dataset.trialTenant));
-  const initialTenant = await workspace.getAttribute('data-trial-tenant');
+  await browserPage.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
+  const initialTenant = (await (await browserPage.request.get(origin + '/app/api/trial/workspace/summary/')).json()).tenant_id;
+  assert.ok(initialTenant);
   const activeUser = (await (await browserPage.request.get(origin + '/auth/api/get-session/')).json()).user;
   const consentPosts = [];
   const trackConsent = request => {
@@ -331,11 +333,10 @@ try {
     await browserPage.goto(origin + `/products/${slug}/`);
     await browserPage.getByRole('link', { name: 'استكشف سيناريو التجربة' }).click();
     await browserPage.waitForURL(`**/app/lab/${slug}/`);
-    await browserPage.getByRole('link', { name: 'ابدأ التجربة ببيانات اصطناعية' }).click();
-    await browserPage.waitForURL(`**/app/trial/workspace/?product=${slug}`);
-    await browserPage.locator(`[data-trial-content] #${slug}`).waitFor({ state: 'visible' });
-    assert.equal(await workspace.getAttribute('data-trial-tenant'), initialTenant);
-    assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
+    await browserPage.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
+    const summary = await (await browserPage.request.get(origin + '/app/api/trial/workspace/summary/')).json();
+    assert.equal(summary.tenant_id, initialTenant);
+    assert.equal(await browserPage.locator('[data-lab-consent]').isVisible(), false);
   }
   browserPage.off('request', trackConsent);
   assert.deepEqual(consentPosts, []);
@@ -353,7 +354,7 @@ try {
   const browserUser = (await browserSession.json()).user;
   assert.equal(browserUser.emailVerified, true);
   await syncUser(browserUser.id, browserUser.email);
-  await browserPage.waitForURL('**/app/trial/workspace/?product=secure-chat');
+  await browserPage.waitForURL('**/app/lab/secure-chat/');
   await browserPage.locator('#chatComposer').waitFor({ state: 'visible' });
   const profilePage = await context.newPage();
   await profilePage.goto(origin + '/app/profile/');

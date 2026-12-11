@@ -1,8 +1,9 @@
 ---
-// Deep-linked asset detail inside the unified lab. The legacy path
-// /app/risk-engine/{id}/ keeps working and renders this same component.
-import RiskWorkspace from '../../../../features/governance-lab/workspace/RiskWorkspace.astro';
+// Deep-linked asset detail inside the authenticated risk workspace. The shell
+// resolves the workspace from the session and then selects the requested asset.
+import LabApp from '../../../../features/governance-lab/app/LabApp.astro';
 import { uuid } from '../../../../server/risk-engine/core.mjs';
+
 export const prerender = false;
 const assetId = Astro.params.assetId || '';
 if (!uuid(assetId)) {
@@ -12,7 +13,4 @@ if (!uuid(assetId)) {
   });
 }
 ---
-<RiskWorkspace assetId={assetId} />
-<script>
-  import '../../../../scripts/risk-engine';
-</script>
+<LabApp section="risk-engine" assetId={assetId} />

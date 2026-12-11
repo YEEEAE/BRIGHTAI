@@ -397,7 +397,7 @@ test('GA4 loader is shared by site and app layouts; isolated product demos do no
     const source = readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
     assert.equal((source.match(/<GoogleAnalytics \/>/g) ?? []).length, 1, path);
   }
-  const isolatedWorkspace = readFileSync(new URL('../src/features/governance-lab/workspace/LabOverviewWorkspace.astro', import.meta.url), 'utf8');
+  const isolatedWorkspace = readFileSync(new URL('../src/features/governance-lab/app/LabApp.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(isolatedWorkspace, /GoogleAnalytics|measurement\.mjs/);
   assert.match(isolatedWorkspace, /connect-src 'self'/, 'the private workspace CSP stays isolated from third-party analytics');
 });

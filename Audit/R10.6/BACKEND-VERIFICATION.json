@@ -1,0 +1,26 @@
+{
+  "release": "R10.6",
+  "generatedAt": "2026-12-11",
+  "principle": "Every product route calls the real server service. No fake API response, mock backend, synthetic counter or success-on-failure fallback was added.",
+  "products": [
+    { "product": "Firewall", "ui": "features/governance-lab/firewall/Workspace.astro", "backend": "POST /app/api/trial/workspace/firewall-checks/", "realImplementation": "src/server/trial/service.mjs#addCheck (firewall policy + Ledger)", "status": "WIRED" },
+    { "product": "Risk Engine", "ui": "features/governance-lab/risk-engine/Workspace.astro", "backend": "POST /app/api/trial/workspace/assessments/", "realImplementation": "src/server/trial/service.mjs#addAssessment + engines/governance evaluateRisk", "status": "WIRED" },
+    { "product": "Human Gate", "ui": "features/governance-lab/human-gate/Workspace.astro", "backend": "POST /app/api/trial/workspace/approvals/{id}/decision/", "realImplementation": "src/server/trial/service.mjs#decideApproval (separation of duties, durable decision)", "status": "WIRED" },
+    { "product": "Ledger", "ui": "features/governance-lab/ledger/Workspace.astro", "backend": "GET /app/api/trial/workspace/ledger/ + POST .../ledger/advisory", "realImplementation": "src/server/trial/service.mjs#listLedger / explainTrialLedger", "status": "WIRED" },
+    { "product": "Secure Chat", "ui": "features/governance-lab/secure-chat/Workspace.astro", "backend": "POST /app/api/trial/workspace/secure-chat/ + /app/api/secure-chat/models/", "realImplementation": "src/server/trial/service.mjs#completeTrialChat; provider remains gated", "status": "WIRED; provider NOT_APPROVED closes sending" }
+  ],
+  "failureBehavior": [
+    "A network failure shows a retry/error panel; the client does not substitute local data.",
+    "HTTP 401 ends the UI session and redirects to the allowlisted sign-in return path.",
+    "TRIAL_READ_ONLY disables writes and keeps read/export.",
+    "Provider/database failure surfaces the server explanation instead of success."
+  ],
+  "noMocksAdded": true,
+  "verification": {
+    "build": "PASS",
+    "typecheck": "0 errors",
+    "apiContract": "287/287 PASS",
+    "dbIntegration": "NOT RUN — DATABASE_URL unavailable",
+    "providerLive": "NOT VERIFIED (provider approval remains NOT_APPROVED by policy)"
+  }
+}
