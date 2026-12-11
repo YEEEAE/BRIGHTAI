@@ -1,0 +1,30 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { governanceLabSections } from '../../shared/governance-lab-sections.mjs';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return governanceLabSections.map(section => ({
+    params: { section: section.slug },
+    props: { section },
+  }));
+}
+
+const { section } = Astro.props;
+---
+<PageShell
+  title={`${section.heading} | BRIGHTAI`}
+  description={section.description}
+  crumbs={[{ name: 'مختبر الحوكمة', href: '/lab/' }, { name: section.name }]}
+>
+  <section class="block">
+    <h1>{section.heading}</h1>
+    <p>{section.description}</p>
+    <h2>خطوات التجربة</h2>
+    <p>{section.exercise}</p>
+    <div class="actions">
+      <a class="button" href={`/demo/governance/#${section.slug}`}>افتح القسم في المحاكاة</a>
+    </div>
+  </section>
+</PageShell>

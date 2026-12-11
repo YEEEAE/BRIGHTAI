@@ -83,6 +83,8 @@ describe('published sitemap contract on the production Node entry point', {
     }
     assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
     assert(sitemapUrls.includes(`${publicSite}/`));
+    assert(sitemapUrls.includes(`${publicSite}/lab/`));
+    assert(!sitemapUrls.includes(`${publicSite}/demo/governance/`));
     const paths = new Set(sitemapUrls.map(url => new URL(url).pathname));
     assert(redirects.redirects.every(({ source }) => !paths.has(source)), 'Redirect alias in sitemap');
 

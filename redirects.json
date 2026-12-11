@@ -1,6 +1,54 @@
 {
   "redirects": [
     {
+      "source": "/lab.html",
+      "destination": "/lab/"
+    },
+    {
+      "source": "/lab/index.html",
+      "destination": "/lab/"
+    },
+    {
+      "source": "/lab/kernel.html",
+      "destination": "/lab/kernel/"
+    },
+    {
+      "source": "/lab/kernel/index.html",
+      "destination": "/lab/kernel/"
+    },
+    {
+      "source": "/lab/firewall.html",
+      "destination": "/lab/firewall/"
+    },
+    {
+      "source": "/lab/firewall/index.html",
+      "destination": "/lab/firewall/"
+    },
+    {
+      "source": "/lab/risk-engine.html",
+      "destination": "/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/risk-engine/index.html",
+      "destination": "/lab/risk-engine/"
+    },
+    {
+      "source": "/lab/human-gate.html",
+      "destination": "/lab/human-gate/"
+    },
+    {
+      "source": "/lab/human-gate/index.html",
+      "destination": "/lab/human-gate/"
+    },
+    {
+      "source": "/lab/ledger.html",
+      "destination": "/lab/ledger/"
+    },
+    {
+      "source": "/lab/ledger/index.html",
+      "destination": "/lab/ledger/"
+    },
+    {
       "source": "/docs/ai-governance-saudi-arabia",
       "destination": "/knowledge/ai-governance-saudi/"
     },

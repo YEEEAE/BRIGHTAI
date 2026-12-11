@@ -21,6 +21,8 @@
 // transactional | navigational. `goal` is the single business action the page
 // is expected to produce; `null` means the page is supporting evidence.
 
+import { governanceLabSections } from '../../shared/governance-lab-sections.mjs';
+
 export const publicSite = 'https://brightai.live';
 
 /** Cluster ids mirror the topical map: one owner per cluster head. */
@@ -59,6 +61,11 @@ export const publicPages = [
     ['الثقة', 'الشفافية', 'الأدلة المعلنة', 'حدود التحقق'], 'contact'),
   p('/data-handling/', 'trust', 'privacy', 'informational', 'معالجة بيانات التجربة',
     ['معالجة بيانات التجربة', 'الاحتفاظ', 'المعالجون الفرعيون'], null),
+
+  p('/lab/', 'lab', 'governance', 'navigational', 'مختبر حوكمة الذكاء الاصطناعي',
+    ['تقييم المخاطر', 'سجل الأدلة'], 'lab_open'),
+  ...governanceLabSections.map(({ slug, heading, keywords }) =>
+    p(`/lab/${slug}/`, 'lab', 'governance', 'informational', heading, keywords, 'lab_open')),
 
   // --- governance hub and knowledge ----------------------------------------
   p('/docs/', 'docs-hub', 'governance', 'informational', 'أدلة حوكمة الذكاء الاصطناعي في السعودية',
@@ -204,7 +211,7 @@ export const gatedSurfaces = [
   { path: '/auth/', reason: 'المصادقة وcallbacks — قد تحمل رموزًا', protection: 'noindex layout + route-level no-store' },
   { path: '/app/api/', reason: 'واجهات API داخلية', protection: 'api-boundary' },
   { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },
-  { path: '/demo/governance/', reason: 'مختبر حوكمة عام يتطلب جلسة موثقة قبل توليد HTML', protection: 'lab-session gate (303 إلى الدخول)' },
+  { path: '/demo/governance/', reason: 'واجهة المحاكاة التفاعلية؛ مدخل الفهرسة العام هو /lab/', protection: 'noindex, follow' },
   { path: '/demo/developer-workbench/', reason: 'أداة مطورين تتطلب جلسة مختبر', protection: 'lab-session gate' },
   { path: '/demo/kernel/', reason: 'مختبر Kernel يتطلب جلسة مختبر', protection: 'lab-session gate' },
   { path: '/demo/firewall/', reason: 'مختبر منتج يتطلب جلسة مختبر — يعيد توجيهًا لا محتوى عامًا', protection: 'lab-session gate' },

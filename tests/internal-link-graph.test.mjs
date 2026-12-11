@@ -129,9 +129,17 @@ test('server route matching is trailing-slash tolerant and pattern aware', () =>
   assert.equal(isServerRoute(server, '/nope/'), false);
 });
 
-test('the header trial link opens the governance lab on a static host', () => {
+test('the header links to the public lab and its simulation on a static host', () => {
   const home = readFileSync(join(DEFAULT_DIST, 'index.html'), 'utf8');
-  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/demo\/governance\/"/);
+  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/lab\/"/);
+  const landing = readFileSync(join(DEFAULT_DIST, 'lab/index.html'), 'utf8');
+  assert.match(landing, /href="\/demo\/governance\/"/);
   const lab = readFileSync(join(DEFAULT_DIST, 'demo/governance/index.html'), 'utf8');
   assert.match(lab, /id="governance-lab"/);
+  for (const section of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger']) {
+    assert(landing.includes(`href="/lab/${section}/"`), section);
+    const sectionPage = readFileSync(join(DEFAULT_DIST, 'lab', section, 'index.html'), 'utf8');
+    assert(sectionPage.includes(`href="/demo/governance/#${section}"`), section);
+    assert(lab.includes(`id="${section}"`), section);
+  }
 });
