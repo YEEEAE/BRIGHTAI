@@ -47,7 +47,7 @@ const faqPage = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer:
 
 ---
 <PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} structuredData={faqPage} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
-  <LabShell kind={slug} heading={headings[slug]}><p>سجّل الدخول لتشغيل المحاكاة ببيانات اصطناعية.</p></LabShell>
+  <LabShell kind={slug} heading={headings[slug]}><p>تحتفظ مساحة الحساب بنتائج تجربتك ببيانات اصطناعية خلال نافذة التجربة.</p></LabShell>
   <section class="product-intro" id="product-details">
     <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p><p>{labFocus}</p></div>
     <aside class="product-meta"><span class="product-mark"><ProductIcon kind={slug}/></span><div><p>منتج مستقل ضمن المنظومة</p><a class="ghost" href="/products/">كل المنتجات ←</a></div></aside>

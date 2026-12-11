@@ -83,7 +83,12 @@ describe('published sitemap contract on the production Node entry point', {
     }
     assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
     assert(sitemapUrls.includes(`${publicSite}/`));
-    assert(sitemapUrls.includes(`${publicSite}/lab/`));
+    const labPaths = ['/lab/', ...['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']
+      .map(slug => `/lab/${slug}/`)];
+    assert.deepEqual(
+      sitemapUrls.filter(url => url.startsWith(`${publicSite}/lab/`)).sort(),
+      labPaths.map(path => publicSite + path).sort(),
+    );
     assert(!sitemapUrls.includes(`${publicSite}/demo/governance/`));
     const paths = new Set(sitemapUrls.map(url => new URL(url).pathname));
     assert(redirects.redirects.every(({ source }) => !paths.has(source)), 'Redirect alias in sitemap');

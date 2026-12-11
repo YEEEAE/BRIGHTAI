@@ -14,7 +14,7 @@ const products = productNavigation.map(item => ({ slug: item.slug, name: item.na
 <!doctype html>
 <html lang="ar-SA" dir="rtl">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><meta name="referrer" content="no-referrer" /><BrandIcons /><title>بدء تجربة الحوكمة | BRIGHTAI</title></head>
-<body class="ob" data-auth-configured={passwordAuthReady} data-destination={destination.path}>
+<body class="ob" data-auth-configured={passwordAuthReady} data-destination={destination.path} data-selected-product={destination.product?.slug}>
 <a class="ob-skip" href="#main">انتقل للمحتوى</a><TopBar />
 <main id="main" class="ob-stage">
   <Stepper />

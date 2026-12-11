@@ -223,8 +223,10 @@ try {
     if (viewport) await page.setViewportSize(viewport);
   }
   const browserSignIn = async (page, email) => {
-    await page.goto(origin + '/auth/trial/?product=secure-chat');
     if (page === browserPage) {
+      await page.goto(origin + '/lab/secure-chat/');
+      await page.getByRole('link', { name: 'ابدأ تجربة المنتج في حسابك' }).click();
+      await page.waitForURL('**/auth/trial/?product=secure-chat');
       await checkAccountLayout(page, 'onboarding');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
@@ -232,6 +234,8 @@ try {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const image = page.locator('.trial-door');
       await image.evaluate(node => node.decode());
+    } else {
+      await page.goto(origin + '/auth/trial/');
     }
     await page.locator('[data-otp-open]').click();
     await page.locator('#trial-email').fill(page === browserPage ? 'changed.fixture@gmail.com' : email);
@@ -289,26 +293,55 @@ try {
         await page.locator('[data-consent-check]').check();
       }
       await page.locator('[data-consent-accept]').click();
+      if (page === browserPage) {
+        await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
+        return;
+      }
       await page.locator('[data-welcome]').waitFor({ state: 'visible' });
       await page.waitForFunction(() => !document.querySelector('[data-welcome]').disabled);
       assert.equal(await page.locator('[data-provision-steps] [data-status=done]').count(), 5);
       await checkAccountLayout(page, 'onboarding-provisioning');
       assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
-      if (page === browserPage) {
-        await page.reload();
-        await welcome.waitFor({ state: 'visible' });
-      } else {
-        await page.locator('[data-welcome]').click();
-      }
+      await page.locator('[data-welcome]').click();
     }
     await welcome.waitFor({ state: 'visible' });
     assert.equal(await page.locator('[data-product-link]:visible').count(), 5);
     await checkAccountLayout(page, 'onboarding-welcome');
     assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
-    await welcome.getByRole('link', { name: 'فتح مختبر الحوكمة' }).click();
+    await welcome.locator('[data-product-link=secure-chat]').click();
     await page.waitForURL('**/app/trial/workspace/?product=secure-chat');
   };
+  const unauthorized = await call('/app/api/trial/workspace/summary');
+  assert.equal(unauthorized.status, 401);
+  assert.match(unauthorized.headers.get('x-robots-tag'), /noindex/);
   await browserSignIn(browserPage, 'brightai.browser.fixture@gmail.com');
+  const selectedProducts = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
+  const workspace = browserPage.locator('[data-trial-workspace]');
+  await browserPage.waitForFunction(() => Boolean(document.querySelector('[data-trial-workspace]').dataset.trialTenant));
+  const initialTenant = await workspace.getAttribute('data-trial-tenant');
+  const activeUser = (await (await browserPage.request.get(origin + '/auth/api/get-session/')).json()).user;
+  const consentPosts = [];
+  const trackConsent = request => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/app/api/trial/workspace/consent/') {
+      consentPosts.push(request.url());
+    }
+  };
+  browserPage.on('request', trackConsent);
+  for (const slug of selectedProducts) {
+    await browserPage.goto(origin + `/products/${slug}/`);
+    await browserPage.getByRole('link', { name: 'استكشف سيناريو التجربة' }).click();
+    await browserPage.waitForURL(`**/lab/${slug}/`);
+    await browserPage.getByRole('link', { name: 'ابدأ تجربة المنتج في حسابك' }).click();
+    await browserPage.waitForURL(`**/app/trial/workspace/?product=${slug}`);
+    await browserPage.locator(`[data-trial-content] #${slug}`).waitFor({ state: 'visible' });
+    assert.equal(await workspace.getAttribute('data-trial-tenant'), initialTenant);
+    assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
+  }
+  browserPage.off('request', trackConsent);
+  assert.deepEqual(consentPosts, []);
+  assert.equal((await owner.query('SELECT count(*)::int AS n FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [activeUser.id])).rows[0].n, 1);
+  console.log('PASS R10.2: public Secure Chat OTP + consent + provisioning; active trial reused for all five product CTAs and selected panels');
+
   const accepted = (await context.cookies()).find(cookie => cookie.name === '__Host-brightai-auth.session_token');
   assert.equal(accepted?.domain, '127.0.0.1');
   assert.equal(accepted?.path, '/');

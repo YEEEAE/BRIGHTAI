@@ -1,0 +1,47 @@
+{
+  "LOCAL": {
+    "indexStatus": 200,
+    "urls": 75,
+    "required": {
+      "/lab/": true,
+      "/lab/firewall/": true,
+      "/lab/risk-engine/": true,
+      "/lab/human-gate/": true,
+      "/lab/ledger/": true,
+      "/lab/secure-chat/": true,
+      "/lab/kernel/": true
+    },
+    "privateUrls": [],
+    "duplicateUrls": 0
+  },
+  "STAGING": {
+    "indexStatus": 200,
+    "urls": 68,
+    "required": {
+      "/lab/": false,
+      "/lab/firewall/": false,
+      "/lab/risk-engine/": false,
+      "/lab/human-gate/": false,
+      "/lab/ledger/": false,
+      "/lab/secure-chat/": false,
+      "/lab/kernel/": false
+    },
+    "privateUrls": [],
+    "duplicateUrls": 0
+  },
+  "PRODUCTION": {
+    "indexStatus": 200,
+    "urls": 74,
+    "required": {
+      "/lab/": true,
+      "/lab/firewall/": true,
+      "/lab/risk-engine/": true,
+      "/lab/human-gate/": true,
+      "/lab/ledger/": true,
+      "/lab/secure-chat/": false,
+      "/lab/kernel/": true
+    },
+    "privateUrls": [],
+    "duplicateUrls": 0
+  }
+}

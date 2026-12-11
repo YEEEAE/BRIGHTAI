@@ -41,6 +41,14 @@
       "destination": "/lab/human-gate/"
     },
     {
+      "source": "/lab/secure-chat.html",
+      "destination": "/lab/secure-chat/"
+    },
+    {
+      "source": "/lab/secure-chat/index.html",
+      "destination": "/lab/secure-chat/"
+    },
+    {
       "source": "/lab/ledger.html",
       "destination": "/lab/ledger/"
     },

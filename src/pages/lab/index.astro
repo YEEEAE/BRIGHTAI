@@ -12,18 +12,29 @@ export const prerender = true;
   <section class="block">
     <h1>مختبر حوكمة الذكاء الاصطناعي</h1>
     <p>جرّب مسار القرار في AIGAS ببيانات اصطناعية. تعمل المحاكاة في المتصفح دون حساب.</p>
-    <div class="actions"><a class="button" href="/demo/governance/">ابدأ المحاكاة</a></div>
+    <div class="actions">
+      <a class="button" href="/auth/trial/">ابدأ التجربة في حسابك</a>
+      <a class="ghost" href="/demo/governance/">شاهد المحاكاة العامة</a>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="lab-scenarios">
-    <h2 id="lab-scenarios">سيناريوهات المختبر</h2>
+    <h2 id="lab-scenarios">تجارب المنتجات الخمسة</h2>
+    <p>اختر السيناريو الأقرب لعمل فريقك. عند فتح تجربة الحساب، تُجهّز مساحة ببيانات اصطناعية بعد التحقق من الهوية والموافقة المطلوبة. يمكنك العودة إلى نتائجك خلال نافذة التجربة.</p>
     <ul>
-      {governanceLabSections.map(({ slug, name, description }) => (
+      {governanceLabSections.filter(section => section.slug !== 'kernel').map(({ slug, name, description }) => (
         <li>
           <a href={`/lab/${slug}/`}><bdi>{name}</bdi></a>
           <p>{description}</p>
         </li>
       ))}
     </ul>
+  </section>
+  <section class="block">
+    <h2>Kernel طبقة الحوكمة المشتركة</h2>
+    <p>تعرّف على قرارات الهوية والصلاحيات التي تستند إليها تجارب المنتجات.</p>
+    <p><a href="/lab/kernel/">استكشف تجربة الأدوار في Kernel</a></p>
+    <h2>كيف تقيّم النتيجة؟</h2>
+    <p>ابدأ بسؤال عملي، مثل الفئة التي تستدعي الحجب أو المعلومات التي يحتاجها المراجع. شغّل السيناريو ثم قارن القرار ودليله مع سياسة فريقك. استخدم بيانات اصطناعية لتحديد متطلبات التقييم المؤسسي.</p>
   </section>
 </PageShell>

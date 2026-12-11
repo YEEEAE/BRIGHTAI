@@ -1,0 +1,250 @@
+{
+  "LOCAL": {
+    "labAliases": [
+      {
+        "source": "/lab.html",
+        "destination": "/lab/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/index.html",
+        "destination": "/lab/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/kernel.html",
+        "destination": "/lab/kernel/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/kernel/index.html",
+        "destination": "/lab/kernel/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/firewall.html",
+        "destination": "/lab/firewall/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/firewall/index.html",
+        "destination": "/lab/firewall/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/risk-engine.html",
+        "destination": "/lab/risk-engine/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/risk-engine/index.html",
+        "destination": "/lab/risk-engine/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/human-gate.html",
+        "destination": "/lab/human-gate/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/human-gate/index.html",
+        "destination": "/lab/human-gate/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/secure-chat.html",
+        "destination": "/lab/secure-chat/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/secure-chat/index.html",
+        "destination": "/lab/secure-chat/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/ledger.html",
+        "destination": "/lab/ledger/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      },
+      {
+        "source": "/lab/ledger/index.html",
+        "destination": "/lab/ledger/",
+        "GET": 301,
+        "HEAD": 301,
+        "preservesQuery": true,
+        "targetStatus": 200,
+        "hops": 1
+      }
+    ],
+    "observedDemo": [
+      {
+        "path": "/demo/governance/",
+        "status": 200,
+        "location": null,
+        "headerRobots": null,
+        "title": "مختبر الحوكمة | BRIGHTAI",
+        "canonical": "https://brightai.live/demo/governance/",
+        "robots": "noindex, follow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": false
+      },
+      {
+        "path": "/demo/developer-workbench/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/firewall/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/risk-engine/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/human-gate/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/ledger/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/secure-chat/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/kernel/",
+        "status": 503,
+        "location": null,
+        "headerRobots": "noindex, nofollow",
+        "title": "البوابة غير متاحة مؤقتًا | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, nofollow",
+        "openGraph": false,
+        "breadcrumbs": false,
+        "rtl": true
+      },
+      {
+        "path": "/demo/workshop-preview/",
+        "status": 404,
+        "location": null,
+        "headerRobots": null,
+        "title": "الصفحة غير موجودة | BRIGHTAI",
+        "canonical": null,
+        "robots": "noindex, follow",
+        "openGraph": true,
+        "breadcrumbs": false,
+        "rtl": true
+      }
+    ],
+    "loops": 0,
+    "chains": 0
+  },
+  "STAGING": {
+    "status": "NOT_RUN"
+  },
+  "PRODUCTION": {
+    "status": "NOT_RUN"
+  }
+}

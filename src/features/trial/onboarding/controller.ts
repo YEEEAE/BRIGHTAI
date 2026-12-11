@@ -85,6 +85,14 @@ function render(state: ProvisioningResponse, afterConsent = false) {
     const link = card.querySelector<HTMLAnchorElement>('[data-product-link]');
     if (link) link.hidden = !(product?.enabled && link.dataset.productLink === product.slug);
   });
+  const destination = document.body.dataset.destination;
+  const selectedProduct = document.body.dataset.selectedProduct;
+  const readyProduct = state.products.find(product =>
+    product.slug === selectedProduct && product.enabled && product.href === destination);
+  if (state.complete && readyProduct) {
+    location.replace(readyProduct.href);
+    return;
+  }
   if (welcomeButton) welcomeButton.disabled = !state.complete;
   if (state.state === 'pending_consent') { if (consentCheck) consentCheck.checked = false; if (consentAccept) consentAccept.disabled = true; show('consent'); }
   else if (state.complete && !afterConsent) show('welcome');

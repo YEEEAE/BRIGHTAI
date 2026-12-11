@@ -136,10 +136,18 @@ test('the header links to the public lab and its simulation on a static host', (
   assert.match(landing, /href="\/demo\/governance\/"/);
   const lab = readFileSync(join(DEFAULT_DIST, 'demo/governance/index.html'), 'utf8');
   assert.match(lab, /id="governance-lab"/);
-  for (const section of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger']) {
+  for (const section of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {
     assert(landing.includes(`href="/lab/${section}/"`), section);
     const sectionPage = readFileSync(join(DEFAULT_DIST, 'lab', section, 'index.html'), 'utf8');
-    assert(sectionPage.includes(`href="/demo/governance/#${section}"`), section);
-    assert(lab.includes(`id="${section}"`), section);
+    const simulation = section === 'secure-chat' ? '/demo/secure-chat/' : `/demo/governance/#${section}`;
+    assert(sectionPage.includes(`href="${simulation}"`), section);
+    if (section !== 'secure-chat') assert(lab.includes(`id="${section}"`), section);
+    if (section !== 'kernel') {
+      const productPage = readFileSync(join(DEFAULT_DIST, 'products', section, 'index.html'), 'utf8');
+      const authLink = `href="/auth/trial/?product=${section}"`;
+      assert(sectionPage.includes(authLink), section);
+      assert(productPage.includes(authLink), section);
+      assert(productPage.includes(`href="/lab/${section}/"`), section);
+    }
   }
 });
