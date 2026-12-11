@@ -1,0 +1,3 @@
+Computer Use JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+cannot read property 'slice' of undefined
+Invalid arguments for find_elements: validating root: unexpected additional properties ["title"]

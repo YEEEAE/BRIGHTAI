@@ -1,0 +1,3 @@
+Computer Use JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"location":"at <anonymous> (computer-use.js:2:22)"}
+Unknown help topic: typeText; call cu.help() for the topic list

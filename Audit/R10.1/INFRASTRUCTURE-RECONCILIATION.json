@@ -1,14 +1,26 @@
 {
-  "schema": "brightai-r10.1-infrastructure-reconciliation-v1",
-  "capturedAt": "2026-12-11T01:08:07+03:00",
-  "overall": "BLOCKED",
-  "mutations": "none",
+  "schema": "brightai-r10.1-infrastructure-reconciliation-v2",
+  "capturedAt": "2026-12-11T02:35:00+03:00",
+  "overall": "BLOCKED_ON_OWNER_ACTIONS",
+  "mutations": "none (no Render/Neon/Cloudflare/DNS write; local code + tests only)",
+  "method": [
+    "Render MCP reachable but unauthorized for every service read (list_workspaces, get_service, list_services -> 'unauthorized'). Render facts below come from unauthenticated HTTPS probes of each service origin plus the repository blueprint.",
+    "Neon MCP authorized: projects, branches, endpoints, roles, catalogs and row counts read directly.",
+    "Cloudflare has no MCP in this environment; DNS and edge facts come from public DNS resolution and response headers."
+  ],
   "repository": {
     "branch": "main",
-    "localHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
-    "publicMainHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
-    "statusBeforeAuditOutputs": ["?? Audit/R10.0/"],
-    "source": "https://github.com/YEEEAE/BRIGHTAI"
+    "head": "b4f4363a9eea17f037a950ba8df637d74efd1b1b",
+    "appSourceHead": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "note": "69e872cc..b4f4363a contains zero changes outside Audit/, .manus/ and .agents/. Public routes, APIs and product UI in the working tree are therefore identical to the artifact deployed on staging.",
+    "workingTreeChanges": [
+      "scripts/db-migration-rehearsal.mjs",
+      "scripts/migration-order.mjs",
+      "tests/migration-order.test.mjs",
+      "tests/security-t19-secrets.test.mjs",
+      "migrations/0066_aigas_abuse_table_rls.sql",
+      "tests/local-intelligence-live.test.mjs"
+    ]
   },
   "services": [
     {
@@ -17,69 +29,93 @@
       "classification": "PRODUCTION_PUBLIC_STATIC_ORIGIN",
       "type": "Render Static Site",
       "origin": "https://brightai-4x39.onrender.com",
+      "resolvesTo": "gcp-us-west1-1.origin.onrender.com -> 216.24.57.16",
       "publishDirectory": "dist/client",
-      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
       "state": "LIVE",
-      "limitation": "does not run Astro SSR or backend APIs"
+      "observed": {
+        "/": 200, "/products/": 200, "/app/trial/": 404, "/readyz/": 404,
+        "/api/measurement-status/": 404, "/robots.txt": 200, "/sitemap-index.xml": 200
+      },
+      "securityHeadersObserved": ["x-content-type-options: nosniff"],
+      "securityHeadersMissing": ["content-security-policy", "strict-transport-security", "x-frame-options", "referrer-policy", "permissions-policy"],
+      "limitation": "serves prerendered files only; no Astro SSR, no backend APIs, no probes"
     },
     {
       "name": "brightai-r51-audit",
       "id": "srv-dc400fk9v7es73df3cc0",
-      "classification": "NODE_CANDIDATE",
+      "classification": "NODE_CANONICAL_CANDIDATE",
       "type": "Render Node Web Service",
       "origin": "https://brightai-r51-audit.onrender.com",
-      "branch": "main",
-      "autoDeploy": "off",
+      "autoDeploy": "off (render.yaml)",
       "buildCommand": "npm ci && npm run build",
       "startCommand": "npm start",
-      "latestLiveCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
-      "healthCheckPathLive": "empty",
       "healthCheckPathBlueprint": "/readyz/",
-      "latestCurrentCommitDeploy": "FAILED: RELEASE_SOURCE_UNVERIFIED release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4, claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)",
-      "liveReadyz": {"status": 200, "commit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6", "portal": "DISABLED", "interpretation": "old artifact only"},
+      "liveCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+      "liveReadyz": {
+        "status": 200,
+        "state": "ready",
+        "dependencies": { "database": "READY", "auth": "READY", "authProbe": "ACTIVE", "portal": "DISABLED" },
+        "artifactBuiltAt": "2026-12-02T21:31:21.019Z",
+        "coldStartMs": 23800
+      },
+      "deployOfHead": "FAILED: RELEASE_SOURCE_UNVERIFIED release_sha_mismatch(built=69e872cc,claimed=72050901)",
+      "blockers": [
+        "dashboard AIGAS_RELEASE_SHA still pins 72050901",
+        "AIGAS_APP_ENABLED resolves false at runtime (portal DISABLED) although render.yaml says true",
+        "service healthCheckPath is empty in the Render config, not /readyz/",
+        "its database (raspy-surf-09603889) is 18 migrations behind the source"
+      ],
       "secretValuesRead": false
     },
     {
       "name": "brightai-auth-staging",
       "id": "srv-dc95jn8m7kps73fek4ng",
-      "classification": "STAGING",
+      "classification": "STAGING_ISOLATED",
       "type": "Render Node Web Service",
       "origin": "https://brightai-auth-staging.onrender.com",
-      "latestLiveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "liveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
       "healthCheckPath": "/readyz/",
-      "latestExternalReadinessObservation": "503; stale/cache-hit response, freshness unestablished",
-      "productionUse": false
+      "liveReadyz": {
+        "status": 200,
+        "state": "ready",
+        "dependencies": { "database": "READY", "auth": "READY", "authProbe": "ACTIVE", "portal": "ENABLED" },
+        "artifactBuiltAt": "2026-12-10T21:34:34.433Z"
+      },
+      "database": "Neon rapid-smoke-85386515 / br-cold-fog-be0qasyy (endpoint ep-soft-firefly-bee0gzzl)",
+      "authHost": "ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech",
+      "productionUse": false,
+      "reasonNotProduction": "the process enforces host == staging host (isolated staging origin) and answers 421 for any other Host"
     }
   ],
   "dependencyMap": [
-    {"from":"Users","to":"Cloudflare proxy and Worker routes"},
-    {"from":"Cloudflare apex/www DNS","to":"brightai-4x39.onrender.com (Static Site)"},
-    {"from":"Static Site","to":"dist/client only; no SSR runtime"},
-    {"from":"Node candidate","to":"Render runtime; DB/Auth names present, values unread"},
-    {"from":"Node candidate","to":"Neon BRIGHT AI project/branch: unverified"},
-    {"from":"Products and AIGAS","to":"Node backend and approved provider: not proven live"}
+    { "from": "Public DNS brightai.live / www", "to": "Cloudflare proxy (104.21.27.121, 172.67.169.70), NS brad/celeste.ns.cloudflare.com" },
+    { "from": "Cloudflare edge", "to": "Render Static Site brightai-4x39.onrender.com (current)" },
+    { "from": "Worker brightai-ga4-edge", "to": "routes brightai.live/* and www.brightai.live/*; injects production-only GA4 bootstrap at the edge" },
+    { "from": "Node canonical candidate", "to": "Neon raspy-surf-09603889 / br-noisy-frog-bdwi4d6d (schema head 0047)" },
+    { "from": "Node staging", "to": "Neon rapid-smoke-85386515 / br-cold-fog-be0qasyy (schema head 0062 receipt, 0063 objects present, 0064/0065 absent)" },
+    { "from": "Five products and AIGAS Kernel", "to": "Node SSR + Neon + approved model; live inference NOT_APPROVED by policy, local synthetic inference VERIFIED" }
   ],
   "cloudflare": {
     "zone": "brightai.live",
-    "records": [
-      {"name":"brightai.live","type":"CNAME","target":"brightai-4x39.onrender.com","proxied":true},
-      {"name":"www.brightai.live","type":"CNAME","target":"brightai-4x39.onrender.com","proxied":true}
-    ],
-    "worker": {"name":"brightai-ga4-edge","routes":["brightai.live/*","www.brightai.live/*"],"deployedSourceParity":"NOT VERIFIED"},
-    "sslMode":"Full",
-    "alwaysUseHttps":false
+    "nameservers": ["brad.ns.cloudflare.com", "celeste.ns.cloudflare.com"],
+    "apex": { "type": "proxied A record via Cloudflare", "answers": ["104.21.27.121", "172.67.169.70"] },
+    "www": { "status": 301, "note": "redirects to apex" },
+    "worker": { "name": "brightai-ga4-edge", "deployedSourceParity": "NOT VERIFIED", "observedEffect": "production /demo/governance/ HTML carries an edge-injected GA4 bootstrap absent from the same page on staging" },
+    "sslMode": "observed from audit history: Full (not re-verified, no Cloudflare MCP available)"
   },
   "neon": {
-    "candidateProjectId":"wispy-hat-00021838",
-    "region":"Ohio",
-    "branches":["production","default"],
-    "association":"QC/qclevel.top evidence; not used",
-    "brightaiIdentity":"NOT VERIFIED",
-    "tablesOrRowsRead":false
+    "organization": "org-weathered-leaf-02280732",
+    "projects": [
+      { "id": "young-frog-60183055", "name": "AIGAS Kernel", "role": "production candidate (31-table delta baseline)", "branch": "br-young-bird-b43proeb", "tables": 31, "policies": 2, "openClientGrants": 124, "migrationLedger": "absent (no ops schema)", "tenants": 0, "endpoint": "ep-quiet-resonance-b4ad4356", "note": "local .env DATABASE_URL points at this branch" },
+      { "id": "raspy-surf-09603889", "name": "aigas-r51-synthetic-audit", "role": "canonical candidate database", "branch": "br-noisy-frog-bdwi4d6d", "tables": 54, "policies": 112, "openClientGrants": 0, "migrationLedgerHead": "0047", "tenants": 4, "memberships": 4, "selfTrials": 2 },
+      { "id": "rapid-smoke-85386515", "name": "BRIGHTAI Auth Staging", "role": "staging / closest to head", "branch": "br-cold-fog-be0qasyy", "tables": 76, "policies": 149, "openClientGrants": 0, "migrationLedgerHead": "0062", "tenants": 0, "memberships": 0, "note": "58 ledger rows through 0062; no receipts for 0063-0065; 0064/0065 columns absent; two abuse tables still without RLS" },
+      { "id": "lucky-salad-43566291", "name": "aigas-staging", "role": "legacy/archived", "branch": "br-rough-wind-bdkmg13n (archived)", "note": "targeted by .env AIGAS_STAGING_DATABASE_URL_UNPOOLED; branch archived" }
+    ],
+    "rejectedIdentity": { "id": "wispy-hat-00021838", "reason": "referenced by earlier reports as a QC/qclevel.top database; it is not a project in this organization and was not read" }
   },
-  "sources": [
-    "evidence/external-observations.json",
-    "https://render.com/docs/environment-variables",
-    "https://brightai.live/readyz/"
+  "gaps": [
+    "No Neon database is at migration head 0066 plus a matching ledger.",
+    "No Neon database has both a least-privilege aigas_runtime role and a complete schema.",
+    "Render configuration cannot be read or changed through the available MCP credentials."
   ]
 }

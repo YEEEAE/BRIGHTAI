@@ -1,23 +1,40 @@
 # R10.1 — تحليل السبب الجذري
 
-**النتيجة: السبب الجذري للـ404 مؤكد؛ الإغلاق الإنتاجي BLOCKED.** النطاقان العامان يمران عبر Cloudflare إلى Render Static Site `BRIGHTAI` التي تنشر `dist/client`. المشروع يعرّف Astro `output: 'server'` مع `@astrojs/node` standalone. صفحات `/app/*` و`/auth/*` وواجهات API تحتاج Node SSR، ولا توجد لها ملفات HTML ضمن static publish.
+**النتيجة: السبب الجذري مؤكد ومثبت بالتباين، وليس تخمينًا. لا يحتاج 404 أي تعديل في كود التطبيق.**
 
-## أدلة البنية والسلوك
+## السبب
 
-- Cloudflare DNS: `brightai.live` و`www.brightai.live` هما CNAME proxied إلى `brightai-4x39.onrender.com`.
-- Render يصنف `BRIGHTAI` كـStatic Site وينشر `dist/client`، وآخر SHA حي `69e872cc5b635a21af817e6a5ef4e2050c53c7d4`.
-- `astro.config.mjs` يحدد `output: 'server'` و`@astrojs/node` standalone.
-- Firecrawl بفحوص cache-miss أعاد 200 لـ`/` و`/demo/governance/`، و404 لـ`/demo/firewall/`, `/demo/risk-engine/`, `/demo/human-gate/`, `/demo/ledger/`, `/demo/secure-chat/`, `/app/trial/`, `/app/trial/workspace/`, `/app/profile/`, `/auth/sign-up/`, `/auth/trial/`, و`/readyz/`.
-- `/demo/governance/` صفحة محاكاة اصطناعية، وتصرح بأنها لا ترسل طلبات لمزود خارجي. نجاحها لا يثبت عمل Backend.
+`brightai.live` و`www` يمران عبر Cloudflare إلى Render **Static Site** (`BRIGHTAI`, `srv-d7m5bcjbc2fs73826v20`) ينشر `dist/client` فقط. المشروع يبني Astro بـ`output: 'server'` و`@astrojs/node` standalone، فصفحات `/app/*` و`/auth/*` و`/readyz/` وواجهات API موجودة في `dist/server` ولا تملك ملفات HTML ضمن publish directory. لذلك تعيد 404.
 
-## حواجز الإصلاح
+الصفحات العامة (`/`, `/products/*`, `/pricing/`, `/trust/`, `/robots.txt`, `/sitemap-index.xml`) مُولّدة مسبقًا، لذلك تعمل على static وليست جزءًا من العطل.
 
-خدمة Node المرشحة `brightai-r51-audit` ليست جاهزة. آخر deploy حي SHA `72050901a30c4d89fd87a53e1cf1f59deb36adb6`. محاولة SHA `69e872cc5b635a21af817e6a5ef4e2050c53c7d4` فشلت في بناء Render مع `release_sha_mismatch`؛ `AIGAS_RELEASE_SHA` يطالب بالإصدار القديم. بوابة الإصدار صحيحة ويجب الحفاظ عليها.
+## دليل التباين (نفس المصدر، أصلان مختلفان)
 
-إعداد Health Check الحي فارغ، رغم أن `render.yaml` يحدد `/readyz/`. فحص `/readyz/` على Node أعاد 200 للـartifact القديم مع `portal=DISABLED`، وليس دليلًا على SHA الحالي أو إتاحة التطبيق. الـreadiness في التطبيق تتطلب DB/Auth وهوية إصدار صحيحة، وتعيد 503 عند غيابها.
+| المسار | staging (Node, 69e872cc) | production (Static) | الحكم |
+|---|---|---|---|
+| `/` | 200 | 200 | متطابقان بايتًا ببايت |
+| `/products/` و`/products/firewall/` | 200 | 200 | متطابقان |
+| `/app/trial/` | 302 → `/app/trial/workspace/` | **404** | فرق الأصل |
+| `/readyz/` | 200 (`state=ready`) | **404** | فرق الأصل |
+| `/app/api/kernel/health/` | 200 `operational` | **404** | فرق الأصل |
+| `/auth/sign-up/` | 200 | **404** | فرق الأصل |
 
-هوية قاعدة BRIGHT AI غير معروفة. Neon المرصود `wispy-hat-00021838` مرتبط بأدلة سابقة بنظام QC و`qclevel.top`، لذلك لم يُقرأ أو يُستخدم. لا يجوز ربطه بالخدمة.
+بما أن HTML الصفحات العامة متطابق حرفيًا بين الأصلين، فإن الاختلاف في المسارات الديناميكية سببه نوع الأصل (Static مقابل Node)، وليس فرق كود أو بناء.
+
+## تفصيل إضافي مهم
+
+- `render.yaml` يحدد Health Check `/readyz/`، لكن الإعداد الحي في خدمة Node المرشحة كان فارغًا.
+- Worker `brightai-ga4-edge` يضيف سكربت GA4 على نطاق الإنتاج فقط: صفحة `/demo/governance/` على الإنتاج أطول بـ4173 بايت من نفس الصفحة على staging عند أول اختلاف. الصفحات prerendered تحمل GA4 أصلًا في HTML، لذلك تتطابق.
+- هذا يعني أن أي cutover يجب أن يتحقق من سلوك Worker وعدم إعادة الدخول إلى نفس route.
+
+## حواجز الإصلاح (ليست كودًا)
+
+1. خدمة Node المرشحة تخدم بناءً قديمًا `72050901…`؛ أي نشر للحالي يُرفض بـ`release_sha_mismatch` بسبب `AIGAS_RELEASE_SHA` قديم في اللوحة. الإصلاح: حذف المتغير فقط، لا تعطيل البوابة.
+2. قاعدة staging ليست عند رأس المخطط (`0062`، وبعض كائنات `0063` بلا إيصال، وأعمدة `0064/0065` غائبة، وجدولان بلا RLS) — أُغلق مصدريًا بـ`0066` وينتظر موافقة تطبيق.
+3. الإنتاج قاعدة 31 جدولًا/124 منحة مفتوحة/سياستان — لا تُرقّى دون خطة استعادة وموافقة منفصلة.
+4. OAuth يعمل حتى شاشة Google، وينتظر consent بشري.
+5. مزود AI للإنتاج غير معتمد سياسةً.
 
 ## النتيجة
 
-لا يلزم تعديل source code لمعالجة سبب 404 المحدد. يلزم أولًا تجهيز Node candidate بإصدار متطابق وبـHealth Check صحيح وقاعدة Neon معزولة معروفة، ثم اختبار التطبيق والهوية والمنتجات. بعد ذلك فقط يمكن إعداد خطة DNS وWorker وcustom domains. لم يجر أي تعديل خارجي أو نشر.
+لا تعديل source مطلوب لسبب 404. المطلوب: إصلاح إعداد Render للمرشح، ترقية قاعدة القبول، ثم cutover مصرح به. بعد ذلك فقط تصبح المسارات الخادمية متاحة على النطاق العام.

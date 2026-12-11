@@ -1,0 +1,186 @@
+{
+  "schema": "brightai-r10.1-origin-preflight-evidence",
+  "command": "node scripts/verify-origin-contract.mjs <origin> --expect-commit=69e872cc… --dns-target=<host> --expect-app=enabled --json",
+  "staging": {
+    "interpretation": "Refused for binding only because staging host/service is not the canonical Node service named in render.yaml. Every health, readiness, release-consistency and app-surface check passed.",
+    "result": {
+      "allowed": false,
+      "reasons": [
+        "ORIGIN_HOST_NOT_CANONICAL",
+        "ORIGIN_SERVICE_MISMATCH",
+        "DNS_TARGET_DRIFT"
+      ],
+      "checks": [
+        {
+          "id": "expected_commit",
+          "ok": true,
+          "detail": "expect-commit must be a 40-character git SHA",
+          "reason": null
+        },
+        {
+          "id": "canonical_service",
+          "ok": true,
+          "detail": "render.yaml must name exactly one Node web service",
+          "reason": null
+        },
+        {
+          "id": "origin.host",
+          "ok": false,
+          "detail": "origin host brightai-auth-staging.onrender.com must equal brightai-r51-audit.onrender.com",
+          "reason": "ORIGIN_HOST_NOT_CANONICAL"
+        },
+        {
+          "id": "healthz.get",
+          "ok": true,
+          "detail": "GET /healthz/ 200 JSON with status=ok and commit=69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+          "reason": null
+        },
+        {
+          "id": "healthz.head",
+          "ok": true,
+          "detail": "HEAD /healthz/ 200 JSON without redirect",
+          "reason": null
+        },
+        {
+          "id": "readyz.get",
+          "ok": true,
+          "detail": "GET /readyz/ 200 with schema=1, state=ready and commit=69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+          "reason": null
+        },
+        {
+          "id": "readyz.head",
+          "ok": true,
+          "detail": "HEAD /readyz/ 200 JSON without redirect",
+          "reason": null
+        },
+        {
+          "id": "readyz.release_consistent",
+          "ok": true,
+          "detail": "readiness must report release.consistent=true",
+          "reason": null
+        },
+        {
+          "id": "readyz.service_identity",
+          "ok": false,
+          "detail": "readiness service.name must equal brightai-r51-audit",
+          "reason": "ORIGIN_SERVICE_MISMATCH"
+        },
+        {
+          "id": "app.get",
+          "ok": true,
+          "detail": "GET /app/ must not answer 404 (expected enabled)",
+          "reason": null
+        },
+        {
+          "id": "app.head",
+          "ok": true,
+          "detail": "HEAD /app/ must not answer 404 (expected enabled)",
+          "reason": null
+        },
+        {
+          "id": "dns.targets",
+          "ok": true,
+          "detail": "at least one planned CNAME target is required before binding",
+          "reason": null
+        },
+        {
+          "id": "dns.target[0]",
+          "ok": false,
+          "detail": "target 0 must be CNAME brightai-r51-audit.onrender.com, observed brightai-auth-staging.onrender.com",
+          "reason": "DNS_TARGET_DRIFT"
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "interpretation": "Refused: it still serves 72050901, its probes report that commit, and /app/ is 404 because AIGAS_APP_ENABLED resolves false and the portal is DISABLED. This is the stale deploy, not a code defect.",
+    "result": {
+      "allowed": false,
+      "reasons": [
+        "PROBE_CONTRACT",
+        "COMMIT_MISMATCH",
+        "APP_STATE_MISMATCH"
+      ],
+      "checks": [
+        {
+          "id": "expected_commit",
+          "ok": true,
+          "detail": "expect-commit must be a 40-character git SHA",
+          "reason": null
+        },
+        {
+          "id": "canonical_service",
+          "ok": true,
+          "detail": "render.yaml must name exactly one Node web service",
+          "reason": null
+        },
+        {
+          "id": "origin.host",
+          "ok": true,
+          "detail": "origin host brightai-r51-audit.onrender.com must equal brightai-r51-audit.onrender.com",
+          "reason": null
+        },
+        {
+          "id": "healthz.get",
+          "ok": false,
+          "detail": "GET /healthz/ 200 JSON with status=ok and commit=69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+          "reason": "PROBE_CONTRACT"
+        },
+        {
+          "id": "healthz.head",
+          "ok": true,
+          "detail": "HEAD /healthz/ 200 JSON without redirect",
+          "reason": null
+        },
+        {
+          "id": "readyz.get",
+          "ok": false,
+          "detail": "GET /readyz/ 200 with schema=1, state=ready and commit=69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+          "reason": "COMMIT_MISMATCH"
+        },
+        {
+          "id": "readyz.head",
+          "ok": true,
+          "detail": "HEAD /readyz/ 200 JSON without redirect",
+          "reason": null
+        },
+        {
+          "id": "readyz.release_consistent",
+          "ok": true,
+          "detail": "readiness must report release.consistent=true",
+          "reason": null
+        },
+        {
+          "id": "readyz.service_identity",
+          "ok": true,
+          "detail": "readiness service.name must equal brightai-r51-audit",
+          "reason": null
+        },
+        {
+          "id": "app.get",
+          "ok": false,
+          "detail": "GET /app/ must not answer 404 (expected enabled)",
+          "reason": "APP_STATE_MISMATCH"
+        },
+        {
+          "id": "app.head",
+          "ok": false,
+          "detail": "HEAD /app/ must not answer 404 (expected enabled)",
+          "reason": "APP_STATE_MISMATCH"
+        },
+        {
+          "id": "dns.targets",
+          "ok": true,
+          "detail": "at least one planned CNAME target is required before binding",
+          "reason": null
+        },
+        {
+          "id": "dns.target[0]",
+          "ok": true,
+          "detail": "target 0 must be CNAME brightai-r51-audit.onrender.com, observed brightai-r51-audit.onrender.com",
+          "reason": null
+        }
+      ]
+    }
+  }
+}

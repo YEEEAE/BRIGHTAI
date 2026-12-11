@@ -1,32 +1,31 @@
 # خطة Cloudflare وDNS للتحويل — غير منفذة
 
-**القرار الحالي: NO-GO.** Cloudflare apex و`www` يوجهان إلى Static Site. لا تغيّر السجلات قبل اجتياز Node/Neon/Auth/المنتجات والـWorker.
+**القرار الحالي: NO-GO.** النطاقان يوجهان إلى Static Site. لا تغيير للسجلات قبل نجاح المرشح والأصل والـWorker والقاعدة.
 
-## الحالة الراهنة
+## الحالة المرصودة
 
-- `brightai.live` و`www.brightai.live`: CNAME proxied إلى `brightai-4x39.onrender.com`.
-- Worker `brightai-ga4-edge` يغطي `brightai.live/*` و`www.brightai.live/*`.
-- SSL mode `Full`؛ `always_use_https=false`.
-- source المحلي لـWorker يمرر `originFetch(request)`، لكن النسخة المنشورة لم تطابق/تُراجع في هذه الجولة.
-- خدمة Node `brightai-r51-audit` ليس لديها Health Check حي مضبوط وفشل نشر SHA الحالي.
+- `brightai.live` و`www.brightai.live`: سجلات Cloudflare proxied، NS `brad.ns.cloudflare.com` و`celeste.ns.cloudflare.com`، والرد عبر `104.21.27.121` / `172.67.169.70`.
+- الأصل الحالي: `brightai-4x39.onrender.com` → `gcp-us-west1-1.origin.onrender.com`.
+- Worker `brightai-ga4-edge` يغطي `brightai.live/*` و`www.brightai.live/*`، وأثره المرصود: إضافة سكربت GA4 إلى صفحة SSR على نطاق الإنتاج فقط (`/demo/governance/` +4173 بايت).
+- SSL mode: `Full` حسب سجل التدقيق السابق؛ لم يُعد فحصه (لا أدوات Cloudflare في هذه الجلسة).
+- `www` يعيد التوجيه إلى apex.
 
-## خطة التنفيذ المقترحة بعد القبول والموافقة
+## الخطة بعد قبول المرشح (تحتاج موافقة C منفصلة)
 
-1. تجهيز Node candidate على قاعدة BRIGHT AI المعزولة فقط، مع إزالة claim القديم وضبط `/readyz/` بعد موافقة المالك؛ Auto Deploy يبقى off.
-2. نشر SHA كامل محدد على candidate والتحقق من artifact/runtime identity والجاهزية والمسارات والمصادقة والعزل والمنتجات وAI على بيانات اصطناعية معتمدة.
-3. استرجاع Worker المنشور ومقارنته بمصدر المشروع. إثبات أن origin fetch لا يعود إلى route نفسه. إن تطلب الأمر، تنفيذ Worker origin override أو تعديل route على Worker بعد خطة/موافقة مستقلة واختبارها خارج الإنتاج.
-4. التأكد من إضافة `brightai.live` و`www.brightai.live` إلى Custom Domains لخدمة Node. لا تعتمد على DNS وحده؛ استخدم Render target الموثق من لوحة الخدمة وتحقق من domain verification وTLS.
-5. بعد موافقة cutover منفصلة، غيّر CNAME apex وwww إلى Node target المعتمد مع بقاء Cloudflare proxy والـWorker فقط إذا ثبت سلامة origin routing. لا تحذف Static Site.
-6. تحقق مباشرة من Render origin ثم عبر النطاقين: TLS، `/healthz/`, `/readyz/`, canonical, 404، صفحات عامة، auth cookies، API no-store، الأصول، sitemap/robots وGA4. لا cache لمسارات `/app/`, `/auth/`, `/api/` أو الاستجابات الخاصة/المحتوية على cookies.
-7. راقب Render logs وHTTP errors، واحتفظ بسجلات DNS القديمة للرجوع.
+1. إضافة `brightai.live` و`www.brightai.live` كـCustom Domains على خدمة Node المعتمدة، وإكمال تحقق النطاق وTLS. لا تعتمد على DNS وحده.
+2. مقارنة Worker المنشور بمصدر المشروع، وإثبات أن تمرير النطاق إلى Node لا يسبب إعادة دخول (loop) ولا يوجّه إلى أصل غير مقصود. إن لزم، نفّذ origin override للـWorker بعد اختبار خارج الإنتاج.
+3. تغيير CNAME لـapex و`www` إلى target Node الموثق، مع إبقاء proxy والـWorker فقط بعد إثبات سلامة routing.
+4. إبقاء Static Site وDNS القديم كخيار رجوع؛ لا حذف.
+5. ضبط cache: `no-store` لـ`/app/`, `/auth/`, `/api/`، وكوكيز الجلسة، والردود الخاصة؛ وعدم كسر sitemap/robots.
+6. تحقق مباشر من الأصل ثم النطاقين: TLS، `/healthz/`، `/readyz/`، canonical، 404، cookies، no-store، الأصول، sitemap/robots، GA4.
+7. راقب logs وHTTP errors، واحتفظ بسجلات DNS والـWorker قبل/بعد.
 
-## المخاطر والبوابات
+## المخاطر
 
-- Worker منشور غير مطابق أو loop في `fetch(request)`.
-- Render custom domain غير مثبت أو domain collision مع Static Site.
+- Worker منشور غير مطابق أو حلقة fetch.
+- تعارض custom domain مع Static Site.
 - 503 readiness أو mismatch SHA يوقف الخدمة.
-- caching/redirect/cookie errors بعد تحويل origin.
-- ثغرات npm متوسطة غير معالجة؛ لم يجر إصلاح force.
-- Google OAuth callbacks وGA4 قد تتأثر بتغيير origin.
+- cache/redirect/cookie خاطئ بعد التحويل.
+- قيم `4xx/5xx` مخزنة على الحافة.
 
-لا يمكن تثبيت DNS target النهائي أو Worker change في التقرير دون فحص نشر Worker ووجود خدمة Node جاهزة. هذه الخطة ليست تفويضًا أو تنفيذًا.
+هذه الخطة ليست تفويضًا ولا تنفيذًا.

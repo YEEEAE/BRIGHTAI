@@ -1,0 +1,46 @@
+{
+  "schema": "brightai-r10.1-neon-staging-schema-observation-v1",
+  "capturedAt": "2026-12-11T02:01:34+03:00",
+  "scope": "Read-only Neon metadata and local runner simulation; no business rows, secrets, DDL, migration writes, production, DNS, or Cloudflare changes.",
+  "target": {
+    "projectId": "rapid-smoke-85386515",
+    "branchId": "br-cold-fog-be0qasyy",
+    "branchName": "staging",
+    "database": "neondb",
+    "projectName": "BRIGHTAI Auth Staging"
+  },
+  "sources": [
+    "Neon MCP get_database_tables(project_id, branch_id, database_name)",
+    "Neon MCP describe_table_schema(public.aigas_trial_assessments)",
+    "Neon MCP describe_table_schema(public.aigas_trial_approvals)",
+    "Neon MCP describe_table_schema(public.aigas_trial_workspaces)",
+    "Local migrations/0063_aigas_unified_trial.sql, migrations/0064_aigas_trial_risk_details.sql, migrations/0065_aigas_trial_approval_description.sql",
+    "Local scripts/migration-order.mjs resumeOrder/freshOrder simulation using recorded 0060–0062 APPLIED hashes"
+  ],
+  "findings": {
+    "requiredTablesExist": [
+      "public.aigas_trial_assessments",
+      "public.aigas_trial_approvals",
+      "public.aigas_trial_workspaces"
+    ],
+    "missingMigrationColumns": {
+      "0064_aigas_trial_risk_details.sql": {
+        "table": "public.aigas_trial_assessments",
+        "column": "details",
+        "expected": "nullable jsonb with object-type check",
+        "observed": "absent"
+      },
+      "0065_aigas_trial_approval_description.sql": {
+        "table": "public.aigas_trial_approvals",
+        "column": "description",
+        "expected": "nullable text with trimmed length 2–500 check",
+        "observed": "absent"
+      }
+    },
+    "migrationLedger": "0060–0062 APPLIED with hashes matching local files; no ledger rows for 0063–0065 (per prior read-only audit).",
+    "runnerDryRun": "resumeOrder refused: Ledger is not a fresh-order prefix at 0060_aigas_trial_workspace.sql; local fresh order starts at 0001. No workaround or DDL was run.",
+    "migrationSafetySummary": "0063 replaces a trial-start SECURITY DEFINER function with actor/consent/lifecycle checks; 0064 and 0065 are nullable-column additions with checks. These scripts were reviewed, not executed.",
+    "compatibility": "BLOCKED until 0063–0065 are applied through an explicitly authorized and lineage-safe staging plan, or a verified equivalent schema is established.",
+    "otherConfirmedPosture": "Dedicated project boundary from production; public connections remain enabled and no IP allowlist is configured. No production change."
+  }
+}

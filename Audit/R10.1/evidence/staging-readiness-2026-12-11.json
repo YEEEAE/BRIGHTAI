@@ -1,0 +1,43 @@
+{
+  "schema": "brightai-r10.1-staging-readiness-evidence",
+  "source": "GET https://brightai-auth-staging.onrender.com/readyz/",
+  "capturedAt": "2026-12-10T23:42:26.929Z",
+  "payload": {
+    "schema": 1,
+    "version": "2.0.0",
+    "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "status": "ready",
+    "state": "ready",
+    "checkedAt": "2026-12-10T23:40:13.200Z",
+    "dependencies": {
+      "database": "READY",
+      "auth": "READY",
+      "authProbe": "ACTIVE",
+      "portal": "ENABLED"
+    },
+    "release": {
+      "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "consistent": true,
+      "artifact": {
+        "present": true,
+        "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+        "version": "2.0.0",
+        "builtAt": "2026-12-10T21:34:34.433Z",
+        "node": "v22.23.5",
+        "packageLock": "sha256:d6fa1dbc31df632b88f503f7c606985f218b2ed038092e655512d01b11078b6d",
+        "digest": "sha256:58063a3b89ef94369668f1038dcd7bce7365cd6494e44f7b515695901c222d33"
+      },
+      "deploy": {
+        "id": null,
+        "imageDigest": null,
+        "claimedCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4"
+      }
+    },
+    "service": {
+      "id": "srv-dc95jn8m7kps73fek4ng",
+      "name": "brightai-auth-staging",
+      "type": "web"
+    },
+    "error": null
+  }
+}

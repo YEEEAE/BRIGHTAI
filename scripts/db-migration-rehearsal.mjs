@@ -517,9 +517,21 @@ async function main() {
   });
 
   evidence.files = files.map(({ key, name, sha256, historical: h }) => ({ key, name, sha256, historical: h === true }));
+
+  // Hard invariant: migration 0025 asserts that every public.aigas_* table has RLS
+  // enabled. A policy on a table with RLS disabled is inert, so a later migration
+  // that creates a table and forgets the ENABLE silently reopens the client path.
+  // This gate runs on every phase that reached the full closure.
+  evidence.invariants = ['fresh', 'delta', 'resume', 'failureResume'].map(phase => {
+    const tables = evidence.postures[phase]?.tables;
+    if (!Array.isArray(tables)) return { phase, ok: false, detail: 'posture missing' };
+    const missing = tables.filter(table => table.rls !== true).map(table => table.relname);
+    return { phase, ok: missing.length === 0, detail: { tables: tables.length, missing } };
+  });
+
   const refSha = process.env.P02_REF_SHA || null;
   evidence.reference = { referenceSha: refSha, headSha: (await run('git', ['-C', ROOT, 'rev-parse', 'HEAD'])).out.trim() };
-  evidence.result = evidence.negative.every(n => n.ok === true) && Object.values(evidence.phases).every(p => !p.ledger || p.ledger.every(l => l.status === 'APPLIED' || !l.sha256)) ? 'PASS' : 'FAIL';
+  evidence.result = evidence.negative.every(n => n.ok === true) && evidence.invariants.every(i => i.ok === true) && Object.values(evidence.phases).every(p => !p.ledger || p.ledger.every(l => l.status === 'APPLIED' || !l.sha256)) ? 'PASS' : 'FAIL';
   if (evidence.result !== 'PASS') process.exitCode = 1;
   evidence.workDir = WORK;
 
@@ -533,6 +545,7 @@ async function main() {
     fresh: evidence.phases.fresh.ledger.map(l => `${l.file}:${l.status}`),
     delta: evidence.phases.delta.ledger.map(l => `${l.file}:${l.status}`),
     negative: evidence.negative.map(n => ({ case: n.case, ok: n.ok, rejected: n.rejected })),
+    invariants: evidence.invariants,
     findings: evidence.findings,
   }, null, 2));
 

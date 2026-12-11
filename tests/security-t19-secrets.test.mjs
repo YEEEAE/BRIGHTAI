@@ -13,6 +13,12 @@ import { resolve, extname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const SCAN_ROOTS = ['src/', 'scripts/', 'tests/', 'docs/', 'migrations/', '.github/'];
 const SCAN_FILES = ['package.json', 'astro.config.mjs', 'render.yaml', 'opencode.json'];
+// Adversarial corpora exist to be *detected*. The firewall complaint corpus carries a
+// bare PEM private-key header (no key material) as the input the matcher must catch, so
+// scanning it for credential shapes reports the fixture's purpose as a finding.
+// Excluding this one directory keeps the gate meaningful for real code and config; the
+// marker-detection test below still proves the rule itself works.
+const SCAN_EXCLUDED = ['tests/fixtures/groq-complaints-2026-11-18/'];
 const MAX_BYTES = 512 * 1024;
 const MAX_REPORTED = 10;
 
@@ -35,6 +41,7 @@ function trackedFiles() {
 }
 
 function inScope(file) {
+  if (SCAN_EXCLUDED.some(prefix => file.startsWith(prefix))) return false;
   if (SCAN_FILES.includes(file)) return true;
   return SCAN_ROOTS.some(prefix => file.startsWith(prefix) && !file.endsWith('.png') && !file.endsWith('.jpg'));
 }

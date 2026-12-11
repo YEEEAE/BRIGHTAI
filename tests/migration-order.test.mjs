@@ -21,7 +21,7 @@ test('25 matching receipts resume with the complete 0030+ closure; complete ledg
   assert.equal(prefix.length,25);
   const pending=resumeOrder(files,prefix);
   assert.deepEqual(pending.map(f=>f.key),freshOrder(files).filter(key=>key >= '0030'));
-  assert.equal(pending.at(-1).key,'0065');
+  assert.equal(pending.at(-1).key,'0066');
   assert.deepEqual(resumeOrder(files,[...prefix,...pending.map(f=>({filename:f.name,sha256:f.sha256,status:'APPLIED'}))]),[]);
 });
 test('resume refuses changed hashes, holes, unknown and empty ledgers', () => {
@@ -56,7 +56,7 @@ test('all planned SQL files support an atomic schema and receipt transaction', (
 
 test('delta closure includes 0046/0047 and never replays upgrade-only files on fresh', () => {
   assert(DELTA_ORDER.includes('0046') && DELTA_ORDER.includes('0047'));
-  assert.deepEqual(DELTA_ORDER.slice(-16), ['0050','0051','0052','0053','0054','0055','0056','0057','0058','0059','0060','0061','0062','0063','0064','0065']);
+  assert.deepEqual(DELTA_ORDER.slice(-16), ['0051','0052','0053','0054','0055','0056','0057','0058','0059','0060','0061','0062','0063','0064','0065','0066']);
   assert(!freshOrder(files).some(key => UPGRADE_ONLY.includes(key)));
   assert(freshOrder(files).includes('0046') && freshOrder(files).includes('0047'));
 });
@@ -70,5 +70,5 @@ test('target delta runner never replays baseline CREATE migrations', () => {
 test('fresh and delta include the identical complete closure suffix', () => {
   const suffix = freshOrder(files).filter(key => key >= '0030');
   assert.deepEqual(DELTA_ORDER.filter(key => key >= '0030'), suffix);
-  assert.deepEqual(suffix.slice(-28), ['0038','0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057','0058','0059','0060','0061','0062','0063','0064','0065']);
+  assert.deepEqual(suffix.slice(-28), ['0039','0040','0041','0042','0043','0044','0045','0046','0047','0048','0049','0050','0051','0052','0053','0054','0055','0056','0057','0058','0059','0060','0061','0062','0063','0064','0065','0066']);
 });

@@ -1,32 +1,41 @@
-# بنية SSR المقترحة للتحويل
+# بنية SSR — R10.1
 
-## الوضع الحالي
+## الوضع الحالي المثبت
 
-`المستخدم → Cloudflare proxy/Worker → brightai.live DNS → Render Static Site → dist/client`
+`المستخدم → Cloudflare → brightai.live/www → Render Static Site → dist/client`
 
-الـStatic Site يخدم ملفات client فقط. مسارات Astro الديناميكية، صفحات trial والمصادقة وواجهات API لا تصل إلى خادم Node، لذلك تظهر 404.
+Static يخدم ملفات client فقط. مسارات Astro الديناميكية (`/app/*`, `/auth/*`, `/readyz/`, `/api/*`) موجودة في `dist/server` وتعيد 404.
 
 ## المسار المستهدف
 
-`المستخدم → Cloudflare → brightai.live / www → Render Node candidate (بعد اعتمادها) → Astro SSR + ملفات dist/client → Neon BRIGHT AI/Auth + AIGAS Kernel`
+`المستخدم → Cloudflare (+Worker GA4) → brightai.live/www → Render Node → Astro SSR + dist/client → Neon (Auth + AIGAS Kernel) → مزود AI معتمد`
 
-خدمة Node واحدة هي خيار البنية المفضل **بشرط** أن تنجح الجاهزية والاختبارات. المشروع يبني مسبقًا الصفحات العامة والأصول في `dist/client`، ويبني SSR في `dist/server`; `scripts/server.mjs` يخدم الاثنين، ويحافظ على host/canonical checks وsecurity headers وhealth endpoints. هذا يقلل عدد origins وقواعد المسارات مقارنة بتوجيه Worker انتقائي.
+## الدليل أن البنية تعمل
 
-## المقارنة
+- staging Node (`69e872cc`) يخدم كل المسارات العامة والخاصة والتحقيقات وواجهات API بعقودها الصحيحة.
+- `/readyz/` 200 مع `database=READY, auth=READY, portal=ENABLED, release.consistent=true`.
+- الصفحات العامة متطابقة بايتًا ببايت مع الإنتاج، أي أن الانتقال لا يغيّر المحتوى العام.
+- الرؤوس الأمنية تُفرض في العملية: CSP، HSTS، XFO، RP، PP، COOP، و`no-store` للأسطح الخاصة.
+- العملية ترفض أي Host غير مضيفها (421)، لذلك staging ليست إنتاجًا ولا يمكن اعتمادها كذلك.
 
-| المعيار | Unified SSR على Node | Static + path routing بالـWorker |
+## لماذا Node واحد أفضل من Static + Worker routing
+
+| المعيار | Unified Node | Static + Worker path routing |
 |---|---|---|
-| توجيه `/app`, `/auth`, `/api` | Origin واحد | يحتاج match rules وتكافؤًا مستمرًا |
-| Cookies والجلسات | نفس host وruntime | يحتاج تحقق دقيقًا من headers وcookies |
-| الأصول العامة | SSR runtime يخدم `dist/client` | CDN static مستقل وأسرع محتملًا |
-| التعقيد التشغيلي | أقل بعد ربط domains | Worker rules وcache/route overlap أكثر |
-| المخاطر الحالية | Node غير جاهز | Worker المنشور لم يثبت أنه يوجّه للـNode |
-| القرار | المفضل بعد البوابات | بديل فقط إذا تعذر توجيه Worker بشفافية |
+| `/app`, `/auth`, `/api` | أصل واحد | قواعد match يجب صيانتها |
+| الجلسات والكوكيز | نفس host/runtime | يحتاج تحققًا دقيقًا من headers |
+| الأصول العامة | Node يخدم `dist/client` | CDN static أسرع ظاهريًا |
+| التعقيد | أقل بعد ربط النطاق | rules/cache overlap أكثر |
+| الحالة | مثبت على staging | غير مثبت |
 
-## قيود قبل اعتماد المسار
+## قيود يجب حسمها قبل cutover
 
-المصدر المحلي لـ`brightai-ga4-edge` يستدعي `originFetch(request)` بالطلب الأصلي. لم يثبت أن هذا المصدر يطابق Worker المنشور، ولا أن تمرير النطاق نفسه إلى Render Node لا يسبب إعادة دخول إلى Worker أو يرسل طلبًا إلى origin غير مقصود. يلزم فحص نسخة Worker المنشورة أو تغييرها واختبار حلقة origin قبل cutover.
+1. مصدر Worker المنشور: أثره المرصود إضافة GA4 على نطاق الإنتاج فقط. يجب مقارنة المصدر وإثبات عدم وجود loop عند تمرير النطاق إلى Node.
+2. Custom domains على خدمة Node + TLS، لا DNS وحده.
+3. قاعدة قبول عند رأس المخطط (`0066`) قبل تشغيل مسارات Trial الجديدة.
+4. `AIGAS_RELEASE_SHA` القديم على المرشح يمنع أي نشر.
+5. لا cache لمسارات الجلسة/API/الحساب.
 
-يلزم أن يثبت Node `/readyz/` 200 على SHA محدد مع DB/Auth؛ وأن تظهر custom domains على الخدمة الصحيحة؛ وأن تحافظ قواعد cache على `no-store` للمصادقة والجلسات وAPI وصفحات الحساب؛ وأن تبقى الأصول العامة قابلة للكاش وفق قواعد المشروع. يجب التحقق من redirects وcanonical وsitemap وrobots وcookies وsecurity headers وGA4.
+## ما لم يُنفذ
 
-لا يُستخدم staging كإنتاج، ولا تُحذف Static Site. لا يُنفذ DNS أو Worker change في هذه المرحلة.
+لا DNS، لا Worker change، لا custom domain، ولا نشر إنتاج. staging ليست إنتاجًا ولا تُحذف Static Site.

@@ -1,0 +1,118 @@
+{
+  "schema": "brightai-r10.1-google-oauth-chain-evidence",
+  "capturedAt": "2026-12-10T23:43:46.158Z",
+  "origin": "https://brightai-auth-staging.onrender.com",
+  "conclusion": "The staging process completes its own half of the OAuth handshake: it mints flow/challenge cookies, calls Neon Auth, and Neon Auth redirects to Google with PKCE S256, an opaque state and the registered callback. Only the human consent step is missing.",
+  "steps": {
+    "getStart": {
+      "status": 404,
+      "location": ""
+    },
+    "crossSite": {
+      "status": 403,
+      "contentType": "application/json",
+      "body": {
+        "url": null,
+        "code": "ORIGIN_REJECTED"
+      },
+      "cookies": []
+    },
+    "wrongOrigin": {
+      "status": 403,
+      "contentType": "application/json",
+      "body": {
+        "url": null,
+        "code": "ORIGIN_REJECTED"
+      },
+      "cookies": []
+    },
+    "emptyBody": {
+      "status": 400,
+      "contentType": "application/json",
+      "body": {
+        "url": null,
+        "code": "INVALID_BODY"
+      },
+      "cookies": []
+    },
+    "extraKey": {
+      "status": 400,
+      "contentType": "application/json",
+      "body": {
+        "url": null,
+        "code": "INVALID_BODY"
+      },
+      "cookies": []
+    },
+    "valid": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "url": {
+          "host": "ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech",
+          "path": "/neondb/auth/sign-in/social/init",
+          "params": {
+            "token": "<36 chars>"
+          }
+        },
+        "code": null
+      },
+      "cookies": [
+        {
+          "name": "__Host-brightai-google-flow",
+          "attrs": [
+            "Path=/",
+            "Secure",
+            "HttpOnly",
+            "SameSite=Lax",
+            "Max-Age=600"
+          ]
+        },
+        {
+          "name": "__Host-brightai-google-challenge",
+          "attrs": [
+            "Path=/",
+            "Secure",
+            "HttpOnly",
+            "SameSite=Lax",
+            "Max-Age=600"
+          ]
+        }
+      ]
+    },
+    "neonInit": {
+      "status": 302,
+      "location": {
+        "host": "accounts.google.com",
+        "path": "/o/oauth2/v2/auth",
+        "params": {
+          "response_type": "code",
+          "client_id": "<72 chars>",
+          "state": "<212 chars>",
+          "scope": "email profile openid",
+          "redirect_uri": "https://neonauth.c-9.us-east-2.aws.neon.tech/auth/oauth/callback/google",
+          "code_challenge_method": "S256",
+          "code_challenge": "<43 chars>",
+          "include_granted_scopes": "true"
+        }
+      },
+      "cookies": [
+        "__Secure-neon-auth.state",
+        "__Secure-neon-auth.aid"
+      ]
+    },
+    "callbackNoState": {
+      "status": 303,
+      "location": "/auth/sign-up/?mode=sign-in&google=invalid"
+    },
+    "callbackForgedState": {
+      "status": 303,
+      "location": "/auth/sign-up/?mode=sign-in&google=invalid"
+    }
+  },
+  "limits": [
+    "No Google account consent was performed; no session was created.",
+    "Neon Auth token values are redacted; only presence, host and parameter shape are recorded.",
+    "This is the staging Neon Auth host; production Neon Auth identity is still unbound."
+  ]
+}

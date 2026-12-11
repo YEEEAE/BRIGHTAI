@@ -1,0 +1,90 @@
+{
+  "schema": "brightai-r10.1-neon-owner-authenticated-review-v1",
+  "capturedAt": "2026-12-11T01:22:50+03:00",
+  "scope": "Neon metadata/catalog read-only; no application rows, secret values, DDL, migrations, Render changes, or production mutations",
+  "organization": {
+    "name": "brightai",
+    "id": "org-weathered-leaf-02280732",
+    "verifiedBy": "Neon MCP authenticated session after owner requested reconnect"
+  },
+  "candidateDatabase": {
+    "projectName": "BRIGHTAI Auth Staging",
+    "projectId": "rapid-smoke-85386515",
+    "projectPermission": "ADMIN",
+    "region": "aws-us-east-2",
+    "postgresVersion": 18,
+    "branchName": "staging",
+    "branchId": "br-cold-fog-be0qasyy",
+    "branchState": "ready",
+    "branchDefault": true,
+    "branchProtected": false,
+    "branchParentId": null,
+    "databaseName": "neondb",
+    "databaseOwner": "neondb_owner",
+    "creationSource": "neon-mcp-server",
+    "settings": {
+      "allowedIps": [],
+      "blockPublicConnections": false,
+      "blockVpcConnections": false,
+      "hipaa": false
+    },
+    "separateProjectFromProduction": true,
+    "networkIsolation": "NOT CONFIGURED — public connections are not blocked; allowed IP list is empty",
+    "neonAuth": {
+      "provider": "better_auth",
+      "database": "neondb",
+      "baseUrl": "https://ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth",
+      "jwksUrl": "https://ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth/.well-known/jwks.json"
+    },
+    "roleMetadata": [
+      {"name":"aigas_runtime","canLogin":false,"superuser":false,"bypassRls":false,"createdb":false,"createrole":false},
+      {"name":"aigas_app_login","canLogin":true,"superuser":false,"bypassRls":false,"createdb":false,"createrole":false},
+      {"name":"aigas_trial_lifecycle","canLogin":false,"superuser":false,"bypassRls":false,"createdb":false,"createrole":false},
+      {"name":"neondb_owner","canLogin":true,"superuser":false,"bypassRls":true,"createdb":true,"createrole":true}
+    ],
+    "roleMembership": "aigas_app_login is a member of aigas_runtime and is not a member of aigas_trial_lifecycle",
+    "rlsCatalogExceptions": [
+      {"table":"public.aigas_trial_auth_events","rlsEnabled":false,"forceRls":false},
+      {"table":"public.aigas_trial_rate_limits","rlsEnabled":false,"forceRls":false}
+    ],
+    "migrationLedgerLastObserved": "0062_aigas_auth_revocation_recovery.sql",
+    "migrationLedgerStatus": "APPLIED through 0062; 0063–0065 absent in returned ledger; checksum parity and the full migration plan remain to verify",
+    "dataRowsRead": false
+  },
+  "productionDatabase": {
+    "projectName": "AIGAS Kernel",
+    "projectId": "young-frog-60183055",
+    "branchName": "production",
+    "branchId": "br-young-bird-b43proeb",
+    "currentStateAtCapture": "ready, not archived",
+    "recentOperations": [
+      {"action":"timeline_archive","status":"finished","createdAt":"2026-12-09T11:19:38Z"},
+      {"action":"timeline_unarchive","status":"finished","createdAt":"2026-12-10T22:19:58Z"},
+      {"action":"start_compute","status":"finished","createdAt":"2026-12-10T22:19:58Z"},
+      {"action":"apply_config","status":"finished","createdAt":"2026-12-10T22:20:03Z"}
+    ],
+    "archiveRootCause": "not exposed by the operation records; do not infer operator or automatic cause"
+  },
+  "renderCandidate": {
+    "serviceName":"brightai-r51-audit",
+    "serviceId":"srv-dc400fk9v7es73df3cc0",
+    "autoDeploy":"off",
+    "healthCheckPath":"empty at latest read",
+    "environmentVariableNamesOnly":["AIGAS_APP_ENABLED","AIGAS_DB_RUNTIME_ROLE","AIGAS_HEALTH_AUTH_PROBE","AIGAS_RELEASE_SHA","AIGAS_REQUIRE_RLS","DATABASE_URL","HOST","NEON_AUTH_BASE_URL","NEON_AUTH_JWKS_URL","NODE_VERSION"],
+    "secretValuesRead":false,
+    "changesMade":false
+  },
+  "localSource": {
+    "branch":"main",
+    "head":"b4f4363a9eea17f037a950ba8df637d74efd1b1b",
+    "node":"22.23.5",
+    "npm":"10.9.7",
+    "migrationFilesThrough":"0065"
+  },
+  "sources": [
+    "Neon MCP: list_projects, describe_project, get_branch, list_postgres_databases, list_postgres_roles, describe_branch, get_auth, run_sql, list_operations, list_branches",
+    "Render MCP: get_service, list_environment_variables",
+    "Local: .neon, migrations/0060_aigas_trial_workspace.sql, migrations/0061_aigas_trial_lifecycle_authorization.sql, migrations/0062_aigas_auth_revocation_recovery.sql, migrations/0063_aigas_unified_trial.sql, render.yaml, scripts/build-version.mjs",
+    "Owner message at 2026-12-11: approved candidate testing on this staging project after verification; no production migration or DNS/Cloudflare change"
+  ]
+}

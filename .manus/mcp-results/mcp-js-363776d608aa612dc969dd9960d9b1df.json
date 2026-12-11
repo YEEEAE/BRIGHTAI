@@ -1,0 +1,12 @@
+Computer Use JS state was reset; rebuild state before continuing.
+Computer Use requires user intervention; cell stopped: await_user_authorization
+Computer Use JavaScript context initialized for this cell with no state from earlier cells. Read the SDK guide before input.
+[computer_use.meta/v1] {"accessibilityTrusted":true,"helperVersion":"0.2.5","nextAction":"await_user_authorization","permissionGuideDisplayed":true,"platform":"darwin","requiresUserInteraction":true,"resumeCondition":"user_confirms_authorization_completed","sameCallRetryable":false,"screenRecordingGranted":false,"screenRecordingRestartRequired":false,"status":"permissions_required","tool":"computer_use_status","type":"computer_use.status"}
+Computer Use status: permissions_required
+Accessibility: granted
+Screen Recording: missing
+Permission owner: /Users/yzydalshmry/Library/Application Support/Manus/addons/manus-computer-use/1.1.1/helper/darwin/Manus Computer Use.app
+Bundle identifier: im.manus.desktop.computer-use
+Helper: Manus Computer Use 0.2.5
+The Manus Computer Use permission guide is already displayed.
+Stop calling Computer Use tools. Ask the user to complete authorization in that guide and tell you to continue afterward.

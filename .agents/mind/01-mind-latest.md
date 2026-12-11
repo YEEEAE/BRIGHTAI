@@ -1,6 +1,10 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-11 R10.1: staging `69e872cc` جاهز 200 (DB/Auth/portal READY) ومصفوفة مسارات PASS؛ production Static يخدم 200 للصفحات prerendered و404 لكل SSR؛ المرشح `r51-audit` محجوب بـ`AIGAS_RELEASE_SHA=72050901…` وHealth Check فارغ؛ لا نشر/DNS/DDL.
+- `origin/main=b4f4363a…`; التغييرات بعد `69e872…` في `Audit/` فقط؛ `69e872…` ما زال آخر SHA لتطبيق المصدر. Render يفرض pin عبر `RENDER=true` رغم غياب مفتاح `AIGAS_REQUIRE_PINNED_RELEASE` من المتغيرات المباشرة.
+- Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
+- Ollama يعمل على `127.0.0.1:11434` (`qwen3.5:4b`)؛ inference المحكوم 6/6 PASS للمنتجات الخمسة؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED`.
 - 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
 - 2026-12-10 R8.10 على `5edb26589839672aca621ccafa99f818aa8dc838`: `BLOCKED — OWNER ACTION REQUIRED`, score 29/100؛ لا `LOCAL ACCEPTED` ولا `PRODUCTION READY`. كان `0065` مفقودًا من `DELTA_ORDER` وأُضيف محليًا؛ focused 61/61، وtrial unit/build PASS. Typecheck عالمي: 243 خطأ في 36 ملفًا، دون تصنيفها مقابل baseline. مزوّد الذكاء الاصطناعي ما زال مغلقًا (`NOT_APPROVED`)؛ النتائج والإجراءات في `Audit/R8.10/`.
 - 2026-12-03 MCP عالميًا في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` تحقّق في Phase 02 (MCP health/create/export PASS، Aseprite `1.3.18.6-dev`).
@@ -39,6 +43,21 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-11] — R10.1 إغلاق فجوة RLS وإثبات OAuth/inference
+- **تم:** `0066` يفعّل RLS على جدولي التجربة وثابت rehearsal يمنع أي جدول `aigas_*` بلا RLS؛ `DELTA_ORDER` حتى 0066.
+- **تم:** إثبات inference محكوم محليًا 6/6 على `qwen3.5:4b`، وسلسلة Google OAuth حتى شاشة الموافقة مع رفض CSRF/state.
+- **التحقق:** PASS — rehearsal 76 جدولًا/0 RLS ناقص/16 سلبي، build 68، حزمة 965/1/28 (الفشل `ci-workflow-contract` 401 فقط).
+- **الحالة:** BLOCKED — production Static؛ المرشح محجوب بـ`AIGAS_RELEASE_SHA` قديم؛ staging عند 0062؛ لا نشر/DNS/DDL.
+- **ملفات:** `Audit/R10.1/FINAL-CLOSURE-REPORT.md`, `migrations/0066_aigas_abuse_table_rls.sql`, `Audit/R10.1/evidence/google-oauth-chain-2026-12-11.json`.
+- **مفتوح:** موافقتا A/B (Render env + ترقية staging إلى 0066) ثم cutover منفصل.
+
+## [2026-12-11] — R10.1 مرشح Node وNeon staging
+- **تم:** حفظ `/readyz/`؛ لا نشر جديد؛ current-live smoke 8/8 وlocal health 12/12. `69e872…` آخر SHA لتطبيق المصدر؛ main تقدم بملفات تدقيق فقط.
+- **التحقق:** BLOCKED — staging يفتقد أعمدة `0064/0065` و`resumeOrder` يرفض ledger غير المتصل؛ تشغيل Ollama رفض ربط المنفذ (`EPERM`).
+- **الحالة:** BLOCKED — لا تغيير env، نشر، DDL، inference، production، DNS، أو Cloudflare.
+- **ملفات:** `Audit/R10.1/evidence/neon-staging-schema-gap-2026-12-11.json`.
+- **مفتوح:** اعتماد خطة ترحيل staging فقط، مع الحفاظ على receipts الحالية.
 
 ## [2026-12-10] — MCP عالمي HorizonX
 - **تم:** `horizonx` في `~/.config/opencode/opencode.json` كـ`remote` على `https://horizonx.so/api/mcp` بـ`oauth: {}` (نسخة احتياطية قبل التعديل).

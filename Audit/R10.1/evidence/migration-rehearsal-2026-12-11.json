@@ -1,0 +1,111 @@
+{
+  "schema": "brightai-r10.1-migration-rehearsal-evidence",
+  "command": "npm run db:migration:rehearsal",
+  "serverVersion": "18.6 (Homebrew)",
+  "result": "PASS",
+  "freshMigrations": 62,
+  "deltaMigrations": 63,
+  "deltaTail": [
+    "0063_aigas_unified_trial.sql:APPLIED",
+    "0064_aigas_trial_risk_details.sql:APPLIED",
+    "0065_aigas_trial_approval_description.sql:APPLIED",
+    "0066_aigas_abuse_table_rls.sql:APPLIED"
+  ],
+  "negatives": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    }
+  ],
+  "invariants": [
+    {
+      "phase": "fresh",
+      "ok": true,
+      "detail": {
+        "tables": 76,
+        "missing": []
+      }
+    },
+    {
+      "phase": "delta",
+      "ok": true,
+      "detail": {
+        "tables": 76,
+        "missing": []
+      }
+    },
+    {
+      "phase": "resume",
+      "ok": true,
+      "detail": {
+        "tables": 76,
+        "missing": []
+      }
+    },
+    {
+      "phase": "failureResume",
+      "ok": true,
+      "detail": {
+        "tables": 76,
+        "missing": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "SECDEF-0016-ACL",
+      "severity": "none",
+      "status": "CLOSED",
+      "detail": "0016 revokes EXECUTE from PUBLIC, authenticated and anonymous, so the SECURITY DEFINER aggregate is not reachable by a client role even before 0018/0025 runs.",
+      "evidence": {
+        "authenticated_can_execute": false,
+        "prosecdef": true,
+        "owner": "neondb_owner"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "brightai-r10.1-governed-inference-evidence",
+  "command": "AIGAS_TEST_OLLAMA=1 node --test tests/local-intelligence-live.test.mjs",
+  "provider": {
+    "type": "Ollama",
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "qwen3.5:4b",
+    "mode": "local-synthetic"
+  },
+  "processingPolicy": "src/server/governance/local-synthetic-policy.mjs (allowlist over exact env values; production envelope remains NOT_APPROVED)",
+  "path": [
+    "synthetic-scenario-registry renders prompt",
+    "local-synthetic policy authorises",
+    "ollama transport enforces deadline/circuit/concurrency",
+    "adapter validates against z.toJSONSchema"
+  ],
+  "totals": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0
+  },
+  "cases": [
+    {
+      "product": "firewall",
+      "tokens": 110,
+      "ms": 8436
+    },
+    {
+      "product": "risk-engine",
+      "tokens": 128,
+      "ms": 5778
+    },
+    {
+      "product": "human-gate",
+      "tokens": 33,
+      "ms": 1839
+    },
+    {
+      "product": "ledger",
+      "tokens": 31,
+      "ms": 1752
+    },
+    {
+      "product": "secure-chat",
+      "tokens": 91,
+      "ms": 4267
+    }
+  ],
+  "refusals": [
+    {
+      "case": "unregistered scenario",
+      "expected": "refused before provider call",
+      "result": "PASS (3ms, 0 provider calls)"
+    }
+  ],
+  "note": "This proves the governed inference path works against a real local model. It does not prove production provider availability or processing approval."
+}

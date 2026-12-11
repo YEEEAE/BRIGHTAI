@@ -1,21 +1,74 @@
 {
-  "schema":"brightai-r10.1-auth-e2e-v1",
-  "status":"BLOCKED",
-  "local":{
-    "authAndTrialUnitSuite":"25/25 PASS (reported local run)",
-    "browserOAuthE2E":"NOT RUN; requires isolated PostgreSQL 18 local test database and authorized test identity",
-    "localRoutes":{"/auth/trial/":{"status":200,"meaning":"entry page only"},"/auth/sign-up/":{"status":200,"meaning":"page response only; no OAuth proof"}}
+  "schema": "brightai-r10.1-auth-e2e-v2",
+  "capturedAt": "2026-12-11T03:02:00+03:00",
+  "status": "PARTIAL: OAUTH CONTRACT PROVEN TO GOOGLE CONSENT; HUMAN CONSENT AND SESSION NOT TESTED",
+  "local": {
+    "authAndTrialUnitSuite": "25/25 PASS (node --test trial-lifecycle, trial-policy, governance-engine-parity, trial-openapi, google-auth)",
+    "browserOAuthE2E": "NOT RUN; needs an approved isolated database and an authorised Google identity"
   },
-  "staging":{"oauth":"NOT TESTED","session":"NOT TESTED","freshness":"503 cache-hit; current readiness not established"},
-  "production":{
-    "routes":{"/auth/trial/":404,"/auth/sign-up/":404},
-    "googleOAuth":"NOT TESTED",
-    "callbackAndTrustedOrigins":"NOT TESTED",
-    "cookiesCSRFRefreshLogout":"NOT TESTED",
-    "consentAndWorkspaceProvisioning":"NOT TESTED",
-    "48HourTrialExpiryRevocationPurge":"NOT TESTED",
-    "tenantIsolation":"BLOCKED by unknown BRIGHT AI database identity"
+  "staging": {
+    "origin": "https://brightai-auth-staging.onrender.com",
+    "googleStart": {
+      "GET": { "status": 404, "meaning": "POST-only by design; GET is not routed" },
+      "POST valid": { "status": 200, "body": "{url: https://ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth/sign-in/social/init?token=<redacted>}" },
+      "POST cross-site": { "status": 403, "body": "Cross-site form submissions are forbidden." },
+      "POST wrong origin": { "status": 403, "body": "Cross-site form submissions are forbidden." },
+      "POST empty body": { "status": 400, "code": "INVALID_BODY" },
+      "POST extra key": { "status": 400, "code": "INVALID_BODY" }
+    },
+    "cookiesFromStart": [
+      "__Host-brightai-google-flow (Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600)",
+      "__Host-brightai-google-challenge (Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600)"
+    ],
+    "neonAuthHandshake": {
+      "initStatus": 302,
+      "authorizeHost": "accounts.google.com",
+      "authorizePath": "/o/oauth2/v2/auth",
+      "params": {
+        "response_type": "code",
+        "client_id": "present (72 chars)",
+        "state": "opaque (212 chars)",
+        "scope": "email profile openid",
+        "redirect_uri": "https://neonauth.c-9.us-east-2.aws.neon.tech/auth/oauth/callback/google",
+        "code_challenge_method": "S256",
+        "code_challenge": "present (43 chars)",
+        "include_granted_scopes": "true"
+      },
+      "cookiesFromNeonAuth": ["__Secure-neon-auth.state", "__Secure-neon-auth.aid"]
+    },
+    "callback": {
+      "noParams": { "status": 303, "redirect": "/auth/sign-up/?mode=sign-in&google=invalid" },
+      "forgedCodeAndState": { "status": 303, "redirect": "/auth/sign-up/?mode=sign-in&google=invalid" }
+    },
+    "trialEntry": {
+      "path": "/auth/trial/",
+      "status": 200,
+      "setCookie": "__Host-brightai-trial-challenge (Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600)"
+    }
   },
-  "safety":"No test login, OAuth exchange, user data, or QC database was used.",
-  "requiredBeforeAcceptance":["approved isolated Neon project/branch","authorized test user or owner completes Google step","verified callback URLs and trusted origins","end-to-end session and trial lifecycle evidence"]
+  "production": {
+    "routes": { "/auth/sign-up/": 404, "/auth/trial/": 404, "/app/trial/": 404 },
+    "googleOAuth": "NOT REACHABLE: origin is a static site with no SSR runtime"
+  },
+  "whatIsProven": [
+    "Origin/CSRF enforcement rejects cross-site and foreign-origin POSTs with 403 before any upstream call.",
+    "The server rejects a body that is not exactly {destination} (400 INVALID_BODY).",
+    "The server mints two __Host- cookies with HttpOnly/Secure/SameSite=Lax and a 10-minute lifetime.",
+    "The server calls Neon Auth, which redirects to Google with PKCE S256, an opaque state, and the registered callback.",
+    "A callback without valid state is rejected rather than creating a session."
+  ],
+  "notTested": [
+    "Human Google consent and the resulting session",
+    "Session refresh, logout and revocation",
+    "Trial provisioning (48-hour expiry, purge) against a real identity",
+    "Tenant isolation through an authenticated session",
+    "Production OAuth: production still serves the static site"
+  ],
+  "blockers": [
+    "No owner interactive login; consent cannot be automated and must not be faked.",
+    "Production Neon Auth identity and redirect URI registration are not bound to this domain.",
+    "Production origin is static, so no auth surface exists there yet."
+  ],
+  "safety": "No test login, OAuth exchange, user data or QC database was used. Neon Auth token values are redacted in the evidence file.",
+  "evidenceFile": "Audit/R10.1/evidence/google-oauth-chain-2026-12-11.json"
 }

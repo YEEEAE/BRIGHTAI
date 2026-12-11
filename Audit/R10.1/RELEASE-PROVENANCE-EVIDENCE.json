@@ -1,42 +1,41 @@
 {
-  "schema":"brightai-r10.1-release-provenance-v1",
-  "status":"BLOCKED_FOR_DEPLOYMENT; VERIFICATION_GATE_PRESERVED",
-  "sourceCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
-  "sourceCommitMatchesPublicMain":true,
-  "platform":{
-    "service":"brightai-r51-audit",
-    "liveCommit":"72050901a30c4d89fd87a53e1cf1f59deb36adb6",
-    "failedCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
-    "failure":"RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch(built=69e872cc5b635a21af817e6a5ef4e2050c53c7d4,claimed=72050901a30c4d89fd87a53e1cf1f59deb36adb6)",
-    "secretValuesRead":false
+  "schema": "brightai-r10.1-release-provenance-evidence-v2",
+  "capturedAt": "2026-12-11T02:40:00+03:00",
+  "contract": {
+    "platformClaim": "RENDER_GIT_COMMIT (injected by Render, cannot be forged by the repository)",
+    "operatorClaim": "AIGAS_RELEASE_SHA (dashboard/CI value; must agree when present)",
+    "strictMode": "RENDER=true or AIGAS_REQUIRE_PINNED_RELEASE=true",
+    "artifact": "dist/server/version.json records commit, sourceClean, node, packageLock digest and outputDigest",
+    "runtime": "scripts/server.mjs calls verifyReleaseArtifact() before importing dist/server/entry.mjs and exits 1 on refusal"
   },
-  "implementation":{
-    "file":"scripts/build-version.mjs",
-    "platformClaim":"RENDER_GIT_COMMIT",
-    "operatorClaim":"AIGAS_RELEASE_SHA (optional; if present it must match exactly)",
-    "checks":"40-hex commit, claim agreement, clean source, canonical origin, lockfile digest and artifact digest at runtime",
-    "policy":"do not weaken or bypass provenance"
+  "liveMismatch": {
+    "service": "brightai-r51-audit (srv-dc400fk9v7es73df3cc0)",
+    "builtCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "claimedCommit": "72050901a30c4d89fd87a53e1cf1f59deb36adb6",
+    "error": "RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch(built=69e872cc...,claimed=72050901...)",
+    "conclusion": "The deployed process still serves the 72050901 artifact (built 2026-12-02T21:31:21Z). Every attempt to build HEAD fails before the artifact is written, so the service cannot advance. The gate is behaving exactly as designed; the stale dashboard claim is the defect."
   },
-  "officialPlatformReference":{
-    "url":"https://render.com/docs/environment-variables",
-    "finding":"RENDER_GIT_COMMIT is documented as the service/deploy commit SHA and available at build and runtime"
+  "preflightEvidence": {
+    "staging": "Origin preflight refused binding for canonical-identity reasons only (ORIGIN_HOST_NOT_CANONICAL, ORIGIN_SERVICE_MISMATCH, DNS_TARGET_DRIFT). healthz/readyz, release consistency and app-enabled checks all passed.",
+    "candidate": "Origin preflight refused with COMMIT_MISMATCH and APP_STATE_MISMATCH: the process serves 72050901 and /app/ is 404 (portal disabled).",
+    "file": "Audit/R10.1/evidence/origin-preflight-2026-12-11.json"
   },
-  "tests":{
-    "reportedRun":"4/4 PASS in the recorded local build/release provenance verification set; command grouping was not preserved",
-    "sourceFileReviewed":"tests/build-version.test.mjs",
-    "coverageObservedInSource":["platform SHA accepted when exact","mismatched operator claim rejected at build and startup","missing claim rejected in pinned mode","invalid abbreviated claim rejected","dirty tree rejected","unreadable Git rejected","wrong service identity rejected","artifact digest and lockfile checked"]
+  "requiredCases": [
+    { "case": "Matching SHA", "expected": "PASS", "result": "PASS", "evidence": "tests/build-version.test.mjs :: 'platform claim alone must build'; live staging /readyz/ shows release.consistent=true for 69e872cc" },
+    { "case": "Mismatched SHA", "expected": "FAIL", "result": "PASS (fails closed)", "evidence": "build: release_sha_mismatch(built,claimed) names both SHAs; runtime: RELEASE_ARTIFACT_UNVERIFIED:release_sha_mismatch" },
+    { "case": "Missing SHA", "expected": "policy-defined safe behaviour", "result": "PASS", "evidence": "with RENDER_GIT_COMMIT present the build proceeds (platform attestation); with no claim at all and strict mode on: RELEASE_SOURCE_UNVERIFIED:no_claim. Off-platform without the flag: anonymous build, commit recorded, sourceClean=false blocking runtime verification." },
+    { "case": "Invalid SHA", "expected": "FAIL", "result": "PASS (fails closed)", "evidence": "release_sha_invalid(claimed=<first12>) for an abbreviated claim; empty value -> release_sha_missing_value" },
+    { "case": "Unverified release", "expected": "FAIL", "result": "PASS (fails closed)", "evidence": "dirty_tree(...), git_unavailable, and a tampered artifact digest all raise RELEASE_ARTIFACT_UNVERIFIED / RELEASE_SOURCE_UNVERIFIED" }
+  ],
+  "testRuns": [
+    { "command": "node --test tests/build-version.test.mjs", "tests": 2, "pass": 2, "fail": 0 },
+    { "command": "node --test tests/release-manifest.test.mjs", "note": "asserts RELEASE_MANIFEST_UNVERIFIED:release_sha_invalid" }
+  ],
+  "designFinding": {
+    "problem": "A dashboard-managed AIGAS_RELEASE_SHA cannot be kept in sync with a commit that is not known before the deploy. Once it goes stale the service can never deploy again, which is the observed deadlock.",
+    "rejectedFix": "Silently ignoring or overriding AIGAS_RELEASE_SHA on Render. That would remove the operator's assertion and reduce the gate to a self-consistency check.",
+    "acceptedFix": "Remove AIGAS_RELEASE_SHA from the canonical service. RENDER_GIT_COMMIT remains the binding claim, the artifact still records the commit and output digest, and the process still refuses an artifact that does not verify. No verification step is relaxed.",
+    "ownerAction": "Render dashboard -> brightai-r51-audit -> Environment -> delete AIGAS_RELEASE_SHA."
   },
-  "artifact":{
-    "distServerVersionCommit":"69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
-    "sourceClean":false,
-    "reason":"pre-existing untracked Audit/R10.0/ was present during the recorded local build",
-    "interpretation":"not evidence of a clean deployable artifact; Render clone at committed SHA must build clean after approved configuration repair"
-  },
-  "localToolchain":{
-    "projectNode":"22.23.5",
-    "observedNodeForRecordedBuild":"22.23.5",
-    "observedNpm":"10.9.9",
-    "declaredNpm":"10.9.7",
-    "npmCi":"NOT RUN"
-  }
+  "reproducibleVerification": "npm run build (writes dist/server/version.json) -> /readyz/ release.consistent must be true for the deployed commit -> npm run verify:origin against the service origin."
 }

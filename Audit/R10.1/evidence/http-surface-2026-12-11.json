@@ -1,0 +1,300 @@
+{
+  "schema": "brightai-r10.1-http-surface-evidence",
+  "capturedAt": "2026-12-10T23:43:49.674Z",
+  "rows": [
+    {
+      "path": "/",
+      "production": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": true,
+      "prodBytes": 34067,
+      "stageBytes": 34067,
+      "analytics": {
+        "prodGtag": true,
+        "stagingGtag": true,
+        "prodGaId": "G-9LMB4PGTWJ",
+        "stagingGaId": "G-9LMB4PGTWJ"
+      }
+    },
+    {
+      "path": "/products/",
+      "production": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": true,
+      "prodBytes": 37985,
+      "stageBytes": 37985,
+      "analytics": {
+        "prodGtag": true,
+        "stagingGtag": true,
+        "prodGaId": "G-9LMB4PGTWJ",
+        "stagingGaId": "G-9LMB4PGTWJ"
+      }
+    },
+    {
+      "path": "/products/firewall/",
+      "production": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": true,
+      "prodBytes": 30917,
+      "stageBytes": 30917,
+      "analytics": {
+        "prodGtag": true,
+        "stagingGtag": true,
+        "prodGaId": "G-9LMB4PGTWJ",
+        "stagingGaId": "G-9LMB4PGTWJ"
+      }
+    },
+    {
+      "path": "/app/trial/",
+      "production": {
+        "status": 404,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 302,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "private, no-store, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "DENY",
+          "referrerPolicy": "no-referrer",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": false,
+      "prodBytes": 11996,
+      "stageBytes": 0,
+      "analytics": {
+        "prodGtag": true,
+        "stagingGtag": false,
+        "prodGaId": "G-9LMB4PGTWJ",
+        "stagingGaId": null
+      }
+    },
+    {
+      "path": "/readyz/",
+      "production": {
+        "status": 404,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "no-store, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": false,
+      "prodBytes": 11996,
+      "stageBytes": 851,
+      "analytics": {
+        "prodGtag": true,
+        "stagingGtag": false,
+        "prodGaId": "G-9LMB4PGTWJ",
+        "stagingGaId": null
+      }
+    },
+    {
+      "path": "/robots.txt",
+      "production": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=14400, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": true,
+      "prodBytes": 73,
+      "stageBytes": 73,
+      "analytics": {
+        "prodGtag": false,
+        "stagingGtag": false,
+        "prodGaId": null,
+        "stagingGaId": null
+      }
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "production": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "contentSecurityPolicy": null,
+          "strictTransportSecurity": null,
+          "xFrameOptions": null,
+          "referrerPolicy": null,
+          "permissionsPolicy": null,
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": null
+        },
+        "setCookie": []
+      },
+      "staging": {
+        "status": 200,
+        "headers": {
+          "server": "cloudflare",
+          "cacheControl": "public, max-age=0",
+          "contentSecurityPolicy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletag",
+          "strictTransportSecurity": "max-age=15552000",
+          "xFrameOptions": "SAMEORIGIN",
+          "referrerPolicy": "strict-origin-when-cross-origin",
+          "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "xContentTypeOptions": "nosniff",
+          "crossOriginOpenerPolicy": "same-origin"
+        },
+        "setCookie": []
+      },
+      "bytesIdentical": true,
+      "prodBytes": 184,
+      "stageBytes": 184,
+      "analytics": {
+        "prodGtag": false,
+        "stagingGtag": false,
+        "prodGaId": null,
+        "stagingGaId": null
+      }
+    }
+  ]
+}

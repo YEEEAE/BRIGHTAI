@@ -1,31 +1,48 @@
 {
-  "schema":"brightai-r10.1-scorecard-v1",
-  "status":"BLOCKED; PRODUCTION GO DENIED",
-  "weightedScore":11,
-  "outOf":100,
-  "scoringBasis":"Conservative evidence-coverage score. Local unit/build/security evidence earns only limited credit; no domain gets production acceptance without live evidence. This score is not an average that overrides mandatory gates.",
-  "criteria":[
-    {"domain":"Production SSR & Infrastructure","weight":20,"earned":0,"status":"BLOCKED","evidence":"public origin is static; Node candidate deploy failed and readiness is unverified"},
-    {"domain":"Routing & HTTP Reliability","weight":10,"earned":0,"status":"VERIFIED FAIL","evidence":"primary app/product routes return production 404"},
-    {"domain":"Neon & Data Isolation","weight":15,"earned":0,"status":"BLOCKED","evidence":"BRIGHT AI database identity, schema and RLS not verified"},
-    {"domain":"Authentication & Trial Lifecycle","weight":15,"earned":0,"status":"BLOCKED","evidence":"25 local unit tests do not prove OAuth/session/trial E2E"},
-    {"domain":"Five-Product Functionality","weight":15,"earned":3,"status":"PARTIAL LOCAL ONLY","evidence":"133 unit tests pass; none of five products accepted through live backend"},
-    {"domain":"Real Governed AI Integration","weight":10,"earned":0,"status":"BLOCKED","evidence":"Ollama connection refused; no inference request; processing envelope not approved"},
-    {"domain":"Security & Privacy","weight":10,"earned":5,"status":"PARTIAL LOCAL ONLY","evidence":"security smoke and local suite pass; moderate advisories and production RLS/auth unverified"},
-    {"domain":"SEO, Analytics & Performance","weight":5,"earned":3,"status":"PARTIAL LOCAL ONLY","evidence":"22 SEO tests and link graph pass; deployed analytics ingestion and post-cutover SEO untested"}
+  "schema": "brightai-r10.1-scorecard-v2",
+  "capturedAt": "2026-12-11T03:10:00+03:00",
+  "status": "BLOCKED; PRODUCTION GO DENIED",
+  "weightedScore": 47,
+  "outOf": 100,
+  "scoringBasis": "Evidence-coverage score. Credit reflects what is proven, and staging evidence earns partial credit only because production is the acceptance target. No domain earns production acceptance while the public origin is static. This number is not an average that can override a failed mandatory gate.",
+  "criteria": [
+    { "domain": "Production SSR & Infrastructure", "weight": 20, "earned": 6, "status": "PARTIAL (staging) / VERIFIED FAIL (production)", "evidence": "SSR ready on staging at 69e872cc with database/auth/portal READY; production origin is still the static site; candidate cannot deploy because of a stale AIGAS_RELEASE_SHA" },
+    { "domain": "Routing & HTTP Reliability", "weight": 10, "earned": 4, "status": "PARTIAL", "evidence": "Full staging matrix passes (public/private/probe/API/404/redirect); production /app/*, /readyz/, /healthz/ and APIs are 404" },
+    { "domain": "Neon & Data Isolation", "weight": 15, "earned": 7, "status": "PARTIAL", "evidence": "Four projects identified and none is QC; rehearsal PASS with 76 tables and zero RLS gaps after adding 0066; staging schema is still at 0062 and production DB is unsafe to migrate" },
+    { "domain": "Authentication & Trial Lifecycle", "weight": 15, "earned": 7, "status": "PARTIAL", "evidence": "OAuth handshake proven through Neon Auth to Google with PKCE/state; CSRF and forged-state rejection verified; real consent, session, trial expiry and revocation NOT TESTED" },
+    { "domain": "Five-Product Functionality", "weight": 15, "earned": 8, "status": "PARTIAL", "evidence": "Public pages 200 on both origins; app workspaces 200 on staging; one real governed inference per product passes; no authenticated tenant flow" },
+    { "domain": "Real Governed AI Integration", "weight": 10, "earned": 6, "status": "PARTIAL", "evidence": "Five products through the real registry/policy/transport/validation path with a local model, 6/6 PASS; production gateway and processing envelope remain unapproved" },
+    { "domain": "Security & Privacy", "weight": 10, "earned": 6, "status": "PARTIAL", "evidence": "Staging CSP/HSTS/XFO/RP/PP/COOP/no-store/cookie flags and API 401s verified; RLS omission closed by 0066; production static origin sends nosniff only; npm audit 5 moderate, 0 high/critical" },
+    { "domain": "SEO, Analytics & Performance", "weight": 5, "earned": 3, "status": "PARTIAL", "evidence": "robots/sitemap/canonical/H1/JSON-LD verified on both origins; GA4 script and CSP hash verified; no event ingestion or field CWV measurement" }
   ],
-  "mandatoryGates":{
-    "minimumScore95":false,
-    "zeroP0P1":false,
-    "noUnexpectedCore404":false,
-    "liveShaMatchesApprovedRelease":false,
-    "SSRReadinessProven":false,
-    "realLoginProven":false,
-    "allFiveProductsLive":false,
-    "tenantIsolationProven":false,
-    "noFakeAIResults":false,
-    "rollbackPlanExists":true,
-    "productionGo":false
+  "mandatoryGates": {
+    "minimumScore95": false,
+    "zeroP0P1": false,
+    "noUnexpectedCore404": false,
+    "liveShaMatchesApprovedRelease": false,
+    "SSRReadinessProven": false,
+    "realLoginProven": false,
+    "allFiveProductsLive": false,
+    "tenantIsolationProven": false,
+    "noFakeAIResults": true,
+    "rollbackPlanExists": true,
+    "productionGo": false
   },
-  "note":"Evidence and failures are detailed in FINAL-CLOSURE-REPORT.md and the linked R10.1 evidence files."
+  "gateNotes": {
+    "zeroP0P1": "No P0 found. One P1 remains: core application routes return 404 in production because the origin is static.",
+    "liveShaMatchesApprovedRelease": "Staging serves the approved source SHA. Production serves a static artifact; the Node candidate serves the stale 72050901 build.",
+    "SSRReadinessProven": "Proven on staging; not on the production origin.",
+    "tenantIsolationProven": "RLS closure is proven by rehearsal, not by a live cross-tenant attempt on the production database.",
+    "noFakeAIResults": "No fabricated inference is served: the live path is refused when unapproved, and the verified path returns real model output."
+  },
+  "evidence": [
+    "Audit/R10.1/INFRASTRUCTURE-RECONCILIATION.json",
+    "Audit/R10.1/ROUTE-ACCEPTANCE-MATRIX.json",
+    "Audit/R10.1/RELEASE-PROVENANCE-EVIDENCE.json",
+    "Audit/R10.1/AUTH-E2E-EVIDENCE.json",
+    "Audit/R10.1/AI-INFERENCE-EVIDENCE.json",
+    "Audit/R10.1/NEON-PARITY-REPORT.md",
+    "Audit/R10.1/SECURITY-ACCEPTANCE.md",
+    "Audit/R10.1/OWNER-ACTION-REGISTER.md"
+  ]
 }

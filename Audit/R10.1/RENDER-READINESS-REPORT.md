@@ -1,33 +1,70 @@
 # جاهزية Render — R10.1
 
-**الحالة: BLOCKED.** الخدمة العامة الحالية Static Site، وخدمة Node candidate ليست جاهزة. لم تُجر أي تغييرات Render.
+**الحالة: staging جاهز ومثبت؛ الإنتاج Static؛ المرشح محجوب بإعداد قديم. لم تُجرَ أي تغييرات Render.**
 
-## الخدمة العامة
+## الخدمة العامة (الإنتاج)
 
-`BRIGHTAI` (`srv-d7m5bcjbc2fs73826v20`) حية، وتنشر `dist/client` على `https://brightai-4x39.onrender.com`. لا تشغل SSR ولا Backend API. هذا يفسر 404 للمسارات الخادمية على `brightai.live`.
+`BRIGHTAI` (`srv-d7m5bcjbc2fs73826v20`) — Render **Static Site** تنشر `dist/client` على `https://brightai-4x39.onrender.com`. لا SSR ولا API. الرؤوس الأمنية: `nosniff` فقط، وبقية الرؤوس غائبة. هذا هو مصدر 404.
+
+## staging (Node) — الدليل الحالي
+
+`brightai-auth-staging` (`srv-dc95jn8m7kps73fek4ng`)، commit `69e872cc5b635a21af817e6a5ef4e2050c53c7d4`، Health Check `/readyz/`.
+
+`GET /readyz/` = **200**، والحمولة (مختصر):
+
+```json
+{
+  "status": "ready",
+  "state": "ready",
+  "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+  "dependencies": { "database": "READY", "auth": "READY", "authProbe": "ACTIVE", "portal": "ENABLED" },
+  "release": {
+    "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "consistent": true,
+    "artifact": {
+      "present": true,
+      "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "version": "2.0.0",
+      "builtAt": "2026-12-10T21:34:34.433Z",
+      "node": "v22.23.5",
+      "packageLock": "sha256:d6fa1dbc…",
+      "digest": "sha256:58063a3b…"
+    },
+    "deploy": { "claimedCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4" }
+  },
+  "service": { "id": "srv-dc95jn8m7kps73fek4ng", "name": "brightai-auth-staging", "type": "web" }
+}
+```
+
+هذا يثبت: الإصدار متطابق، الأثر موجود، قاعدة البيانات والمصادقة جاهزتان، والبوابة مفتوحة. لا تُستخدم staging كإنتاج لأن العملية تفرض host التطوير وترفض أي Host آخر.
 
 ## خدمة Node المرشحة
 
-`brightai-r51-audit` (`srv-dc400fk9v7es73df3cc0`) فرعها `main`، وAuto Deploy متوقف. Build command `npm ci && npm run build` وStart command `npm start`. Health Check في Render فارغ؛ الملف `render.yaml` يطلب `/readyz/`.
+`brightai-r51-audit` (`srv-dc400fk9v7es73df3cc0`)، Auto Deploy **Off**، تبني `npm ci && npm run build` وتشغّل `npm start`. تعمل ببناء `72050901…` (built 2026-12-02T21:31Z) مع `portal=DISABLED`.
 
-آخر نسخة حية SHA `72050901a30c4d89fd87a53e1cf1f59deb36adb6`. آخر محاولة لبناء `69e872cc5b635a21af817e6a5ef4e2050c53c7d4` فشلت لأن `AIGAS_RELEASE_SHA` ظل على SHA القديم. `/readyz/` أعاد 200 من النسخة القديمة مع `portal=DISABLED`؛ لا يثبت readiness الحالية.
+المشكلة الدقيقة: متغير اللوحة `AIGAS_RELEASE_SHA` ما زال `72050901…`. أي بناء للحالي `69e872cc…`/`b4f4363a…` يفشل قبل كتابة الأثر:
 
-أسماء متغيرات البيئة المرصودة: `AIGAS_RELEASE_SHA`, `AIGAS_APP_ENABLED`, `NODE_VERSION`, `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL` وغيرها. لم تُقرأ أي قيم سرية. لا يوجد دليل على هوية قاعدة BRIGHT AI أو اتصالها.
+```text
+RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch(built=69e872cc…,claimed=72050901…)
+```
 
-## Staging
+هذا سلوك صحيح للبوابة (fail-closed)، والعيب في القيمة القديمة. الإصلاح: **حذف المتغير** ليبقى `RENDER_GIT_COMMIT` هو الادعاء الملزم؛ لا تعطيل ولا تعديل للكود.
 
-`brightai-auth-staging` (`srv-dc95jn8m7kps73fek4ng`) عند SHA `69e872cc…`، وHealth Check `/readyz/`. الفحص الخارجي الأخير رجع 503 مع بيانات cache أقدم؛ الجاهزية الحالية غير مثبتة. لا تستخدم staging كإنتاج.
+كما أن Health Check الحي كان فارغًا خلاف `render.yaml` (`/readyz/`)، وقاعدة المرشح `raspy-surf-09603889` عند `0047` (54 جدولًا)، أي غير مطابقة للمخطط.
 
 ## التحقق المحلي
 
-على Node `22.23.5` نجح `npm run build` سابقًا وأنشأ `dist/server/entry.mjs`. خادم Node استجاب `/healthz` بـ200 وأعاد `/readyz` بـ503 عند غياب dependencies أو هوية release نظيفة؛ هذا سلوك fail-closed صحيح. `npm ci` لم يُنفذ. npm المرصود `10.9.9` مقابل `10.9.7` المعلن. لا يُدّعى تطابق lockfile install.
+- `npm run build`: PASS، 68 صفحة، و`dist/server/version.json` يحمل commit `b4f4363a9eea…` و`sourceClean=false` بسبب تغييرات working tree (اختبارات/سكربتات/`0066`).
+- `npm run test:security:smoke`: PASS على 73 مستندًا.
+- الـrehearsal: PASS (76 جدولًا، 0 بلا RLS).
 
-## الإجراء المطلوب قبل أي تحويل
+## شروط قبول المرشح
 
-1. المالك يحدد Neon project/branch/database معزولة لـBRIGHT AI؛ لا تستخدم `wispy-hat-00021838` المرتبطة بأدلة QC.
-2. بعد موافقة محددة، إزالة المتغير القديم `AIGAS_RELEASE_SHA=72050901…` من خدمة candidate، والإبقاء على `AIGAS_REQUIRE_PINNED_RELEASE=true` حتى يعتمد SHA من Render.
-3. ضبط Health Check على `/readyz/` مع إبقاء Auto Deploy متوقفًا.
-4. ضبط أسرار الاتصال في Render بعد تحديد قاعدة BRIGHT AI؛ لا ترسل الأسرار في التقرير أو المحادثة.
-5. بناء SHA موثق على candidate، والتحقق من `/healthz/`, `/readyz/`, المسارات وE2E. لا تغيير DNS خلال هذه الخطوة.
+1. حذف `AIGAS_RELEASE_SHA` (موافقة A).
+2. Health Check `/readyz/`.
+3. قاعدة قبول عند `0066` (موافقة B).
+4. Deploy لـSHA معتمد معلن.
+5. `/readyz/` = 200 و`consistent=true` وcommit مطابق، ثم مصفوفة المسارات كاملة.
+6. لا DNS أو custom domains في هذه الخطوة.
 
-هذه الخطوات لم تنفذ.
+الأدلة: `evidence/staging-readiness-2026-12-11.json`، `Audit/R10.1/RELEASE-PROVENANCE-EVIDENCE.json`.

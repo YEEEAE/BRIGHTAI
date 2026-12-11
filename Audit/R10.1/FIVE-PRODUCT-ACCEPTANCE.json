@@ -1,16 +1,36 @@
 {
-  "schema":"brightai-r10.1-five-product-acceptance-v1",
-  "status":"BLOCKED; NONE LIVE-ACCEPTED",
-  "localUnitEvidence":{"suite":"product module suite","result":"133 PASS, 1 SKIP, 0 FAIL (reported local run)","scope":"module/unit behavior only; no live tenant backend or provider acceptance"},
-  "products":[
-    {"id":"ai-firewall","demo":"https://brightai.live/demo/firewall/","liveHttp":404,"localBackendAcceptance":"NOT TESTED","required":"input inspection, threat/PII detection, redaction, policy evaluation, evidence and governed advisory"},
-    {"id":"ai-risk-engine","demo":"https://brightai.live/demo/risk-engine/","liveHttp":404,"localBackendAcceptance":"NOT TESTED","required":"risk assessment, controls, residual risk, save/compare and governed advisory"},
-    {"id":"ai-human-gate","demo":"https://brightai.live/demo/human-gate/","liveHttp":404,"localBackendAcceptance":"NOT TESTED","required":"approval/rejection, escalation, independent reviewer and authority evidence"},
-    {"id":"ai-ledger","demo":"https://brightai.live/demo/ledger/","liveHttp":404,"localBackendAcceptance":"NOT TESTED","required":"event recording, hash chain verification, tamper detection on isolated fixture and export"},
-    {"id":"ai-secure-chat","demo":"https://brightai.live/demo/secure-chat/","liveHttp":404,"localBackendAcceptance":"NOT TESTED","required":"real inference, firewall/risk/human gate/output protection/ledger, cancellation, retry and timeout"}
+  "schema": "brightai-r10.1-five-product-acceptance-v2",
+  "capturedAt": "2026-12-11T03:08:00+03:00",
+  "status": "PUBLIC PAGES LIVE; APP SURFACES LIVE ON STAGING ONLY; AUTHENTICATED TENANT ACCEPTANCE NOT TESTED",
+  "slugs": ["firewall", "risk-engine", "human-gate", "ledger", "secure-chat"],
+  "urlNote": "/products/ai-firewall/ etc. are genuine 404s. The real routes are /products/{firewall,risk-engine,human-gate,ledger,secure-chat}/.",
+  "matrix": [
+    { "product": "firewall", "publicProduction": 200, "publicStaging": 200, "appProduction": 404, "appStaging": 200, "demoStaging": "303 -> /auth/sign-in/?returnTo=%2Fdemo%2Ffirewall%2F", "localGovernedInference": "PASS (110 tokens, 8436ms)" },
+    { "product": "risk-engine", "publicProduction": 200, "publicStaging": 200, "appProduction": 404, "appStaging": 200, "demoStaging": "303 -> sign-in", "localGovernedInference": "PASS (128 tokens, 5778ms)" },
+    { "product": "human-gate", "publicProduction": 200, "publicStaging": 200, "appProduction": 404, "appStaging": 200, "demoStaging": "303 -> sign-in", "localGovernedInference": "PASS (33 tokens, 1839ms)" },
+    { "product": "ledger", "publicProduction": 200, "publicStaging": 200, "appProduction": 404, "appStaging": 200, "demoStaging": "303 -> sign-in", "localGovernedInference": "PASS (31 tokens, 1752ms)" },
+    { "product": "secure-chat", "publicProduction": 200, "publicStaging": 200, "appProduction": 404, "appStaging": 200, "demoStaging": "303 -> sign-in", "localGovernedInference": "PASS (91 tokens, 4267ms)" }
   ],
-  "localRouteEvidence":{"/demo/governance/":{"status":200,"classification":"synthetic local simulation; no external provider request"},"/demo/firewall/":{"status":503,"classification":"safe closed response under unconfigured local runtime"}},
-  "entitlements":"NOT VERIFIED against an authenticated BRIGHT AI tenant",
-  "productionActivation":"NOT VERIFIED; no product declared active",
-  "rule":"Unit tests and demo page rendering do not satisfy the Backend acceptance criteria. No product was replaced by a simulation."
+  "interpretation": {
+    "public": "All five product pages are prerendered and served on both origins. Marketing surfaces are not a product activation.",
+    "app": "The five workspaces render under SSR on staging. On production they 404 because the origin is static.",
+    "demo": "Every demo is behind the session gate on staging. The open governance lab is /demo/governance/ only.",
+    "inference": "Each product completed one governed structured inference against a real local model. This is the product code path, not a mock."
+  },
+  "localUnitEvidence": {
+    "focusedProductRun": "74 pass / 5 skipped / 0 fail",
+    "note": "Unit tests are necessary but not sufficient; they do not prove an authenticated tenant can operate a product end-to-end."
+  },
+  "notAccepted": {
+    "authenticatedTenantFlow": "NOT TESTED (no real session)",
+    "entitlements": "NOT VERIFIED against a real tenant",
+    "productionActivation": "NOT VERIFIED; production app routes are 404",
+    "billingAndQuota": "NOT TESTED live"
+  },
+  "rule": "No product is accepted on unit tests, a static page, or a synthetic demo alone. None was replaced by a simulation.",
+  "evidenceFiles": [
+    "Audit/R10.1/AI-INFERENCE-EVIDENCE.json",
+    "Audit/R10.1/ROUTE-ACCEPTANCE-MATRIX.json",
+    "Audit/R10.1/evidence/http-surface-2026-12-11.json"
+  ]
 }
