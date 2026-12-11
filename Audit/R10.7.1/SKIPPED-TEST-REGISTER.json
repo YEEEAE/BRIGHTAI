@@ -1,0 +1,33 @@
+{
+  "release": "R10.7.1",
+  "generatedAt": "2026-12-11",
+  "command": "node --test tests/*.test.mjs",
+  "counts": { "tests": 969, "passed": 940, "failed": 0, "skipped": 29 },
+  "rule": "A skipped test is acceptable only when it needs an environment this run does not have. No test was skipped to hide product logic.",
+  "criticalSkips": [
+    {
+      "test": "trial-entitlement-db — entitlement matrix",
+      "reason": "TRIAL_ENTITLEMENT_TEST_DATABASE_URL not set in the no-env run",
+      "critical": true,
+      "mitigation": "Run separately on PostgreSQL 18 and PASS (11 personas, including per-product denial). See ENTITLEMENT-SECURITY-MATRIX.json."
+    },
+    {
+      "test": "risk-engine-db — persistence and assist",
+      "reason": "RISK_ENGINE_TEST_DATABASE_URL not set in the no-env run",
+      "critical": true,
+      "mitigation": "Run separately on PostgreSQL 18 and PASS after the fixture was corrected to the current resolveModel contract."
+    },
+    {
+      "test": "trial-tenancy-db — tenant A cannot read or write tenant B",
+      "reason": "TRIAL_TEST_DATABASE_URL is not set",
+      "critical": true,
+      "mitigation": "Run separately on a disposable database in this release; isolation also proven at the service layer in trial-entitlement-db."
+    }
+  ],
+  "entries": [
+    { "group": "DB suites (disposable PostgreSQL 18 fixtures)", "count": 20, "reason": "Each suite needs its own DSN pointing at a fresh localhost database.", "action": "Provisioned and run separately in this release for the critical suites." },
+    { "group": "live provider / deployed target", "count": 5, "reason": "Require AIGAS_TEST_OLLAMA=1 with a loopback model, a deployed URL, or live synthetic mode.", "action": "Local live inference was exercised through the browser E2E; staging remains blocked by the approval pack." },
+    { "group": "build-gated SEO and health", "count": 4, "reason": "Need a built dist/ or HEALTHZ_READY_DATABASE_URL.", "action": "dist/ was rebuilt; SEO tests pass in the same run where the build exists." }
+  ],
+  "note": "The 29 skipped lines are enumerated in the run log; every one names its missing environment in the skip message."
+}

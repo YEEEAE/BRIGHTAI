@@ -22,8 +22,11 @@ function wrappedNames(text) {
 }
 
 function requiredNames(text) {
-  return (text.match(/ci-reports\.mjs gate --require\s+([a-z0-9,\s-]+)/u)?.[1] ?? '')
-    .split(/[,\s]+/u).filter(Boolean);
+  // The gate command is a folded YAML scalar, so the required names continue on
+  // the following line. Stop at the blank line that ends the step: a following
+  // job key (e.g. `authentication-trial-regression:`) is not a required report.
+  const block = text.match(/ci-reports\.mjs gate --require\s+([\s\S]*?)(?:\n\s*\n|$)/u)?.[1] ?? '';
+  return block.split(/[\s,]+/u).filter(name => /^[a-z0-9-]+$/u.test(name));
 }
 
 test('both required workflows wrap every test and gate on the wrapped reports', () => {

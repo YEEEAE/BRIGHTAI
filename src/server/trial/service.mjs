@@ -24,7 +24,10 @@ import {
 import { productNavigation } from '../../shared/product-navigation.mjs';
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
 import { DEFAULT_TRIAL_CONFIG, advance, canWrite, describe } from './lifecycle.mjs';
-import { effectiveAccess, entitlementGrantsAccess, labRoleForKernelRole, licensedLifecycle } from './access.mjs';
+import { effectiveAccess, entitlementGrantsAccess, labRoleForKernelRole, licensedLifecycle, LAB_PRODUCTS, productAccessMap, productEntitled } from './access.mjs';
+import { productGrants, resolveProductAccess } from '../kernel/access.mjs';
+import { productEntitlements } from '../kernel/entitlements.mjs';
+import { trialProductAccess } from '../kernel/trial.mjs';
 import {
   approvalAccess,
   approvalExpiresAt,
@@ -167,6 +170,37 @@ function permissionFor(operation) {
   return 'write';
 }
 
+// Per-product decisions for an enterprise workspace. Each product is resolved on
+// its own: one licence never implies another, and the administrative grant, the
+// Kernel trial and the entitlement stay separate sources. A trial workspace is
+// not resolved here; its approved scope is all five products.
+async function productDecisions(db, tenantId) {
+  const ready = (await db.query("SELECT to_regclass('public.aigas_product_access') IS NOT NULL AS ready")).rows[0]?.ready;
+  if (!ready) return {};
+  const stored = (await db.query('SELECT product_slug, status FROM public.aigas_product_access WHERE tenant_id=$1', [tenantId])).rows;
+  const grants = await productGrants(db, tenantId);
+  const entitlements = await productEntitlements(db, tenantId);
+  const decisions = {};
+  for (const slug of LAB_PRODUCTS) {
+    let trial = null;
+    try {
+      trial = await trialProductAccess(db, tenantId, slug);
+    } catch {
+      // An unavailable Kernel trial schema is not a trial. The entitlement and
+      // the administrative grant remain the only sources considered.
+      trial = null;
+    }
+    const decision = resolveProductAccess({
+      storedStatus: stored.find(row => row.product_slug === slug)?.status ?? null,
+      grant: grants.find(row => row.product_slug === slug) ?? null,
+      trial,
+      entitlement: entitlements.find(row => row.product_slug === slug) ?? null,
+    });
+    decisions[slug] = { state: decision.state, source: decision.source, reason: decision.reason, enabled: decision.state === 'ENABLED' };
+  }
+  return decisions;
+}
+
 // Every lab operation starts from the verified identity and resolves the
 // workspace on the server. Two independent sources are supported and never
 // merged:
@@ -175,7 +209,7 @@ function permissionFor(operation) {
 // A trial workspace that carries an active licence is treated as a paying
 // customer: the trial window no longer restricts read/write. A workspace query
 // value can narrow the selection; it can never grant it.
-export async function withTrial(identity, requestedTenant, operation, work, { allowMissing = false, allowPurged = false } = {}) {
+export async function withTrial(identity, requestedTenant, operation, work, { allowMissing = false, allowPurged = false, product = null, withProducts = false } = {}) {
   if (requestedTenant != null && !/^[0-9a-f-]{36}$/i.test(requestedTenant)) {
     throw trialError('INVALID_WORKSPACE', 'مساحة التجربة غير صالحة.', 400);
   }
@@ -215,7 +249,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         if (allowMissing) {
           return work(db, {
             workspace: null, role: null, now: await serverNow(db), state: 'pending_consent',
-            access: effectiveAccess({ mode: 'NONE' }),
+            access: effectiveAccess({ mode: 'NONE' }), products: productAccessMap({ mode: 'NONE' }),
           });
         }
         throw trialError('TRIAL_NOT_STARTED', 'لم تبدأ مساحة تجربة لهذا الحساب بعد.', 404);
@@ -231,6 +265,18 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       if (!role) throw trialError('FORBIDDEN', 'العضوية غير سارية.', 403);
       if (!can(role, permissionFor(operation))) {
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
+      }
+      // A workspace is not a product grant. An enterprise workspace must hold an
+      // independent decision for the product this operation belongs to; a trial
+      // workspace carries all five by its approved scope.
+      const products = product || withProducts
+        ? productAccessMap({ mode, decisions: mode === 'TRIAL' ? {} : await productDecisions(db, workspace.tenant_id) })
+        : null;
+      if (product) {
+        if (!LAB_PRODUCTS.includes(product)) throw trialError('PRODUCT_NOT_FOUND', 'المنتج غير موجود.', 404);
+        if (!productEntitled(products, product)) {
+          throw trialError('PRODUCT_NOT_ENABLED', 'هذا المنتج غير مستحق لهذه المؤسسة؛ راجع استحقاقات الترخيص.', 403);
+        }
       }
       const now = await serverNow(db);
       const commercial = mode === 'ENTERPRISE' ? false : await commercialFor(db, workspace.tenant_id);
@@ -251,7 +297,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         const budget = await consumeDatabaseRateLimit(db, 'workspace_write', workspace.tenant_id);
         if (!budget.allowed) throw trialError('RATE_LIMITED', 'تجاوزت عمليات التجربة الحد المسموح. حاول لاحقًا.', 429);
       }
-      return work(db, { workspace, role, now, state, access, mode });
+      return work(db, { workspace, role, now, state, access, mode, products });
     });
   } catch (error) {
     throw mapDbError(error);
@@ -320,13 +366,14 @@ async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
 }
 
 export async function summary(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access, products: productMap }) => {
     if (!workspace || access.mode === 'NONE') {
       return {
         configured: true, state: 'pending_consent', role: null, tenant_id: null,
         consent: { version: CONSENT_VERSION, text: CONSENT_TEXT, accepted_at: null },
         lifecycle: null,
         access: { mode: 'NONE', source: null, can_read: false, can_write: false, can_export: false },
+        products: productMap ?? productAccessMap({ mode: 'NONE' }),
         limits: DEFAULT_TRIAL_CONFIG,
       };
     }
@@ -357,8 +404,9 @@ export async function summary(identity, requestedTenant) {
       access: { mode: access.mode, source: access.source, can_read: access.can_read, can_write: access.can_write, can_export: access.can_export },
       counts,
       limits: DEFAULT_TRIAL_CONFIG,
+      products: productMap ?? productAccessMap({ mode: access.mode }),
     };
-  }, { allowMissing: true, allowPurged: true });
+  }, { allowMissing: true, allowPurged: true, withProducts: true });
 }
 
 // The onboarding screen may only announce "ready" from server facts. Every step
@@ -566,7 +614,7 @@ export async function addAsset(identity, requestedTenant, body) {
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'asset.created', payload: { asset_id: id, data_class: dataClass } });
     return { blocked: false, check, asset: { id, name, purpose, data_class: dataClass, created_at: now } };
-  });
+  }, { product: 'risk-engine' });
 }
 
 export async function addAssessment(identity, requestedTenant, body) {
@@ -609,7 +657,7 @@ export async function addAssessment(identity, requestedTenant, body) {
       payload: { assessment_id: id, risk_level: risk.risk_level, score: risk.score,
         method_version: risk.method_version, residual_level: details?.residual?.risk_level ?? null } });
     return { assessment: { id, asset_id: assetId, asset_version: asset.version, ...risk, details, created_at: now } };
-  });
+  }, { product: 'risk-engine' });
 }
 
 const checkRequestId = z.string().uuid();
@@ -705,7 +753,7 @@ export async function addCheck(identity, requestedTenant, body) {
       eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id, rule_version: check.rule_version,
         operation_id: operationId, request_id: requestId, request_digest: requestDigest, scenario: safeScenario } });
     return { ...result, operation_id: operationId, checked_at: evidence.created_at, evidence_hash: evidence.hash };
-  });
+  }, { product: 'firewall' });
 }
 
 export async function explainTrialFirewall(identity, requestedTenant, body, signal) {
@@ -717,7 +765,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
     return { tenantId: workspace.tenant_id, action: check.action };
-  });
+  }, { product: 'firewall' });
   const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -749,7 +797,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
         output_digest: receipt.outputDigest },
     });
     return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
-  });
+  }, { product: 'firewall' });
 }
 
 
@@ -767,7 +815,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal) 
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', authorize);
+  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', authorize, { product: 'risk-engine' });
   const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -800,7 +848,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal) 
         output_digest: receipt.outputDigest },
     });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
-  });
+  }, { product: 'risk-engine' });
 }
 
 export async function addApproval(identity, requestedTenant, body) {
@@ -833,7 +881,7 @@ export async function addApproval(identity, requestedTenant, body) {
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id, assessment_id: assessmentId } });
     return { approval: { id, title, description, status: 'PENDING', requested_by: identity.userId, created_at: now, expires_at: workspace.expires_at } };
-  });
+  }, { product: 'human-gate' });
 }
 
 const engineStatuses = {
@@ -917,28 +965,28 @@ export async function decideApproval(identity, requestedTenant, approvalId, body
       }
     }
     return { approval: { id: approvalId, ...decision, ...(scenario && { scenario }) } };
-  });
+  }, { product: 'human-gate' });
 }
 
 export async function listAssets(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
     return { assets: rows };
-  });
+  }, { product: 'risk-engine' });
 }
 
 export async function listAssessments(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND created_by=$2 ORDER BY created_at DESC, id', [workspace.tenant_id, identity.userId])).rows;
     return { assessments: rows };
-  });
+  }, { product: 'risk-engine' });
 }
 
 export async function listChecks(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
     return { checks: rows };
-  });
+  }, { product: 'firewall' });
 }
 
 export async function listApprovals(identity, requestedTenant) {
@@ -1011,7 +1059,7 @@ export async function listApprovals(identity, requestedTenant) {
       };
     });
     return { approvals: enriched, lifecycle, server_time: now };
-  });
+  }, { product: 'human-gate' });
 }
 
 
@@ -1036,7 +1084,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
       throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
     }
     return { tenantId: workspace.tenant_id, approval, assessment, now };
-  });
+  }, { product: 'human-gate' });
   const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -1084,14 +1132,14 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
         output_digest: receipt.outputDigest },
     });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash, authority: 'ADVISORY_ONLY' };
-  });
+  }, { product: 'human-gate' });
 }
 
 export async function listLedger(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
     return { entries: rows };
-  });
+  }, { product: 'ledger' });
 }
 
 const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger']);
@@ -1107,7 +1155,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     return { tenantId: workspace.tenant_id, category: evidenceCategories.has(category) ? category : 'other' };
   }
 
-  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', authorize);
+  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', authorize, { product: 'ledger' });
   const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -1136,7 +1184,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
       eventType: 'ledger.advisory.completed',
       payload: { event_id, ...inferenceEvidence(result.receipt) },
     });
-  });
+  }, { product: 'ledger' });
   return { ...result.value, authority: 'ADVISORY_ONLY' };
 }
 
@@ -1144,7 +1192,7 @@ export async function verify(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
     return verifyLedgerChain(rows);
-  });
+  }, { product: 'ledger' });
 }
 
 export async function report(identity, requestedTenant) {
@@ -1357,7 +1405,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       reply: output.text ?? 'حجبت سياسة الحماية استجابة النموذج.', output_decision: output.decision,
       ...(nextReceipt ? { context_receipt: nextReceipt } : {}),
     };
-  });
+  }, { product: 'secure-chat' });
 }
 
 export async function revokeSessions(identity, requestedTenant, request) {

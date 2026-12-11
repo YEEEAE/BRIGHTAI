@@ -1,0 +1,69 @@
+{
+  "release": "R10.7.1",
+  "generatedAt": "2026-12-11",
+  "baseline": "a3efb94d3156fbe6e5efd95a6ec87b19e78f95a2",
+  "method": "Re-read the R10.7 matrix against the source on the baseline commit, then re-checked each row against the rendered lab shell and the server routes. Rows are not copied: each status below is what the code does today.",
+  "correctedFindings": [
+    {
+      "id": "PANEL-VISIBILITY",
+      "severity": "P0",
+      "r10_7Claim": "Five product routes render the shell",
+      "actual": "Every product panel carried the hidden attribute; the shell never revealed it, so the shell rendered with no product surface.",
+      "fixed": "src/scripts/lab-app.ts now reveals the active panel after the server answers; verified in a real browser."
+    },
+    {
+      "id": "PRODUCT-GRANT",
+      "severity": "P1",
+      "r10_7Claim": "An enterprise member reaches the workspace",
+      "actual": "Any workspace with one active entitlement was treated as fully commercial, so one product licence opened all five products.",
+      "fixed": "Per-product decisions are resolved and enforced in withTrial; a Firewall-only licence no longer opens Risk Engine or Secure Chat."
+    }
+  ],
+  "totals": {
+    "RETAINED": 17,
+    "MISSING": 7,
+    "PARTIAL": 3,
+    "INTENTIONALLY_RESTRICTED": 2,
+    "RESTORED_OR_FIXED_IN_R10_7_1": 0,
+    "FUNCTIONAL_DEFECTS_FIXED": 2
+  },
+  "rows": [
+    { "product": "Kernel", "capability": "Organisation create / select / rename", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Kernel", "capability": "Members, invitations, roles", "status": "RETAINED", "verification": "SOURCE + kernel-db PASS" },
+    { "product": "Kernel", "capability": "Policies, versions, approvals, departments, delegations", "status": "RETAINED", "verification": "SOURCE + kernel-db PASS" },
+    { "product": "Kernel", "capability": "Product access, trial and licence display", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Kernel", "capability": "Audit activity and pilot report", "status": "RETAINED", "verification": "SOURCE" },
+
+    { "product": "Firewall", "capability": "Rule create / list / priority", "status": "MISSING", "requiredFix": "Tenant-scoped rule store + service + editor UI + ledger evidence; server routes exist only for the Kernel product path, not the account trial workspace." },
+    { "product": "Firewall", "capability": "Evaluate input, decode, redact, escalate, block", "status": "RETAINED", "verification": "SOURCE + firewall-db PASS" },
+    { "product": "Firewall", "capability": "Decision history with filter/search", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Firewall", "capability": "Rule templates and provider mode control", "status": "MISSING", "requiredFix": "Template catalogue + approved provider-mode control tied to the processing envelope." },
+    { "product": "Firewall", "capability": "Guarded execution queue", "status": "MISSING", "requiredFix": "Queue read model + execution-to-approval binding; API exists for the Kernel product path only." },
+
+    { "product": "Risk Engine", "capability": "Asset registry (create/list)", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Risk Engine", "capability": "Assessment with likelihood/impact matrix", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Risk Engine", "capability": "Residual and treatment", "status": "PARTIAL", "requiredFix": "Treatment CRUD with its own table and version guard; residual is captured inside assessment details only." },
+    { "product": "Risk Engine", "capability": "Assessment history / revisions", "status": "PARTIAL", "requiredFix": "Revisions table + revision UI; history list exists." },
+    { "product": "Risk Engine", "capability": "Risk actions register", "status": "MISSING", "requiredFix": "Actions table + register UI + approval binding." },
+    { "product": "Risk Engine", "capability": "Comparison, archive, pagination, export", "status": "MISSING", "requiredFix": "UI surfaces over the existing report endpoint; comparison/archive need schema." },
+    { "product": "Risk Engine", "capability": "Model advisory", "status": "RETAINED", "verification": "SOURCE + live inference PASS" },
+
+    { "product": "Human Gate", "capability": "Create approval request", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Human Gate", "capability": "Approve / reject with separation of duties", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Human Gate", "capability": "Expiry, idempotent decisions, evidence", "status": "RETAINED", "verification": "DB" },
+    { "product": "Human Gate", "capability": "Delegations (grant/revoke reviewer authority)", "status": "MISSING", "requiredFix": "Delegation model supports KERNEL_WORKSPACE_RENAME and INTERNAL_DEMO_NOTE only; approval delegation needs a new operation type and migration, then UI." },
+    { "product": "Human Gate", "capability": "Policy summary / rename request", "status": "INTENTIONALLY_RESTRICTED", "verification": "Kernel policy console owns policy authoring" },
+    { "product": "Human Gate", "capability": "Search and status filter", "status": "RETAINED", "verification": "SOURCE" },
+
+    { "product": "Ledger", "capability": "Event list, search and filter", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Ledger", "capability": "Chain verify and tamper detection", "status": "RETAINED", "verification": "DB PASS" },
+    { "product": "Ledger", "capability": "Report export", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Ledger", "capability": "Manual event creation and classification filters", "status": "INTENTIONALLY_RESTRICTED", "verification": "Manual creation would allow forging operational evidence" },
+
+    { "product": "Secure Chat", "capability": "Conversation list and new chat", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Secure Chat", "capability": "Send, cancel, retry, follow-ups", "status": "RETAINED", "verification": "SOURCE + DB" },
+    { "product": "Secure Chat", "capability": "Model status and evidence drawer", "status": "RETAINED", "verification": "SOURCE" },
+    { "product": "Secure Chat", "capability": "Usage counters and policy limits display", "status": "MISSING", "requiredFix": "A server-backed counter needs an approved quota profile; the operator quota table belongs to the operator-approved trial, not the self-service workspace." },
+    { "product": "Secure Chat", "capability": "Persistent chat logs across sessions", "status": "PARTIAL", "requiredFix": "Ledger evidence per turn exists; a cross-session transcript view needs an approved retention policy." }
+  ]
+}

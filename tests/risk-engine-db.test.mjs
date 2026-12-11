@@ -62,7 +62,9 @@ test('Risk Engine DB: persistence, version history, tenant/role rejection, races
   const previousModel=process.env.GROQ_MODEL;process.env.GROQ_MODEL='local-test-model';
   try {
    let calls=0;
-   const assist=createRiskAssist({transact,models:()=>[{providerModel:'local-test-model'}],request:async()=>{calls++;return {choices:[{message:{content:JSON.stringify({scenarios:['حالة اصطناعية'],suggestedControls:['مراجعة بشرية'],reviewQuestions:['ما حدود الاستخدام؟']})}}]};}});
+   // The assist resolves one approved model through `resolveModel`; the provider
+   // call is stubbed here, so the fixture only needs a non-null approved identity.
+   const assist=createRiskAssist({transact,resolveModel:()=>({id:'local-test-model',providerModel:'local-test-model'}),request:async()=>{calls++;return {choices:[{message:{content:JSON.stringify({scenarios:['حالة اصطناعية'],suggestedControls:['مراجعة بشرية'],reviewQuestions:['ما حدود الاستخدام؟']})}}]};}});
    const input={purpose:'Public summaries',data_classification:'PUBLIC',synthetic:true,asset_id:id,asset_version:1};
    const result=await assist(owner,tenant,input);
    const stepResult=tool=>result.steps.find(step=>step.tool===tool).result;

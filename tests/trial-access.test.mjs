@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   effectiveAccess, entitlementGrantsAccess, labRoleForKernelRole, licensedLifecycle,
+  LAB_PRODUCTS, productAccessMap, productEntitled,
 } from '../src/server/trial/access.mjs';
 
 // Pure acceptance matrix for the lab's access decision. No database, no
@@ -79,4 +80,25 @@ test('no membership and no trial resolves to no access', () => {
   assert.equal(none.mode, 'NONE');
   assert.equal(none.can_read, false);
   assert.equal(none.can_write, false);
+});
+
+test('product access is independent: one licence never implies another', () => {
+  const enterprise = productAccessMap({
+    mode: 'ENTERPRISE',
+    decisions: {
+      firewall: { state: 'ENABLED', source: 'SUBSCRIPTION', reason: 'GRANTS_PRODUCT' },
+      'risk-engine': { state: 'DISABLED', reason: 'NO_ACTIVE_ACCESS_SOURCE' },
+    },
+  });
+  assert.equal(productEntitled(enterprise, 'firewall'), true);
+  assert.equal(productEntitled(enterprise, 'risk-engine'), false);
+  assert.equal(productEntitled(enterprise, 'secure-chat'), false, 'a missing decision is not access');
+  assert.equal(enterprise['secure-chat'].reason, 'NO_DECISION');
+
+  // A trial workspace is the approved exception: it carries all five products.
+  const trial = productAccessMap({ mode: 'TRIAL' });
+  assert.deepEqual(LAB_PRODUCTS.filter(slug => productEntitled(trial, slug)), [...LAB_PRODUCTS]);
+
+  // No workspace means no product, even for a product named in a request.
+  assert.equal(productEntitled(productAccessMap({ mode: 'NONE' }), 'firewall'), false);
 });

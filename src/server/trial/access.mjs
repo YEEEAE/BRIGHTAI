@@ -104,3 +104,33 @@ export function entitlementGrantsAccess(row, now = Date.now()) {
   const ends = new Date(row.ends_at).getTime();
   return Number.isFinite(ends) && ends > now;
 }
+
+// The five products are independent. A workspace access mode is not a product
+// grant, and one product licence never implies another. The trial workspace is
+// the one deliberate exception: the 48-hour evaluation includes all five
+// products, which is its approved scope, not a licence.
+export const LAB_PRODUCTS = Object.freeze(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']);
+
+// A missing decision is never access. The projection keeps the server decision
+// verbatim so the UI can only display what the server would enforce.
+export function productAccessMap({ mode, decisions = {} } = {}) {
+  const map = {};
+  for (const slug of LAB_PRODUCTS) {
+    const decision = mode === 'TRIAL'
+      ? { state: 'ENABLED', source: 'TRIAL_48H', reason: 'TRIAL_WORKSPACE', enabled: true }
+      : decisions[slug];
+    map[slug] = decision
+      ? {
+        state: decision.state ?? 'NOT_CONFIGURED',
+        source: decision.source ?? null,
+        reason: decision.reason ?? null,
+        enabled: decision.enabled === true || decision.state === 'ENABLED',
+      }
+      : { state: 'NOT_CONFIGURED', source: null, reason: 'NO_DECISION', enabled: false };
+  }
+  return Object.freeze(map);
+}
+
+export function productEntitled(accessMap, slug) {
+  return accessMap?.[slug]?.enabled === true;
+}

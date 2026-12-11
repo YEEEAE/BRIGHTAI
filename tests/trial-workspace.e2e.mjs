@@ -158,7 +158,11 @@ const server = spawn(process.execPath, ['scripts/server.mjs'], {
     AIGAS_TRIAL_IP_HASH_SECRET: 'trial-e2e-ip-secret-0123456789abcdef0123456789abcdef',
     AIGAS_TRIAL_ALLOW_FREEMAIL: 'true',
     AIGAS_SC_PROVIDER: 'ollama',
-    OLLAMA_BASE_URL: process.env.R85_OLLAMA_BASE_URL || 'http://127.0.0.1:1/v1',
+    // The synthetic-inference envelope only permits the approved loopback
+    // endpoint. Pointing it at a different loopback simulated a provider outage
+    // but was refused before any call; use the approved endpoint so a missing
+    // model surfaces as a provider failure instead of a policy denial.
+    OLLAMA_BASE_URL: process.env.R85_OLLAMA_BASE_URL || 'http://127.0.0.1:11434/v1',
     AIGAS_SC_CONTEXT_KEY: 'trial-e2e-context-0123456789abcdef0123456789abcdef',
     OLLAMA_MODEL: 'qwen3.5:4b',
   },
@@ -206,9 +210,13 @@ try {
     element.dispatchEvent(new Event('input', { bubbles: true }));
   }, value);
   async function selectLabProduct(slug) {
-    const trigger = browserPage.locator('[data-nav-open]');
-    if (await trigger.isVisible()) await trigger.click();
-    await browserPage.locator(`nav a[href="#${slug}"]`).click();
+    // The unified lab routes each product to its own page; there is no hash tab
+    // switcher. Navigate the shell's own sidebar link, exactly as a user would.
+    const link = browserPage.locator(`[data-lab-nav="${slug}"]`);
+    await link.waitFor({ state: 'visible' });
+    await link.click();
+    await browserPage.waitForURL(`**/app/lab/${slug}/`);
+    await browserPage.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
   }
   const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
   async function checkAccountLayout(page, surface) {
@@ -319,9 +327,24 @@ try {
   await browserSignIn(browserPage, 'brightai.browser.fixture@gmail.com');
   const selectedProducts = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
   await browserPage.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
-  const initialTenant = (await (await browserPage.request.get(origin + '/app/api/trial/workspace/summary/')).json()).tenant_id;
-  assert.ok(initialTenant);
-  const activeUser = (await (await browserPage.request.get(origin + '/auth/api/get-session/')).json()).user;
+  // Read through the browser itself, exactly as the app does: the lab API
+  // requires a Bearer JWT minted from the HttpOnly session cookie, so an
+  // APIRequestContext read without that token is not the app's own request.
+  const inPageJson = (path, page = browserPage) => page.evaluate(async url => {
+    const tokenResponse = await fetch('/auth/api/token/', {
+      headers: { accept: 'application/json', 'X-Force-Fetch': 'true' }, credentials: 'same-origin',
+    });
+    const token = tokenResponse.ok ? (await tokenResponse.json().catch(() => null))?.token : null;
+    const response = await fetch(url, {
+      headers: { accept: 'application/json', ...(typeof token === 'string' ? { Authorization: `Bearer ${token}` } : {}) },
+      credentials: 'same-origin',
+    });
+    return { status: response.status, body: await response.json().catch(() => null) };
+  }, path);
+  const initialSummary = await inPageJson('/app/api/trial/workspace/summary/');
+  assert.ok(initialSummary.body?.tenant_id, `summary after sign-in: ${initialSummary.status} ${JSON.stringify(initialSummary.body)}`);
+  const initialTenant = initialSummary.body.tenant_id;
+  const activeUser = (await inPageJson('/auth/api/get-session/')).body?.user;
   const consentPosts = [];
   const trackConsent = request => {
     if (request.method() === 'POST' && new URL(request.url()).pathname === '/app/api/trial/workspace/consent/') {
@@ -334,7 +357,7 @@ try {
     await browserPage.getByRole('link', { name: 'استكشف سيناريو التجربة' }).click();
     await browserPage.waitForURL(`**/app/lab/${slug}/`);
     await browserPage.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
-    const summary = await (await browserPage.request.get(origin + '/app/api/trial/workspace/summary/')).json();
+    const summary = (await inPageJson('/app/api/trial/workspace/summary/')).body;
     assert.equal(summary.tenant_id, initialTenant);
     assert.equal(await browserPage.locator('[data-lab-consent]').isVisible(), false);
   }
@@ -350,8 +373,8 @@ try {
   assert.equal(accepted?.secure, true);
   assert.equal(accepted?.sameSite, 'Lax');
   assert.ok(accepted?.expires > Date.now() / 1000);
-  const browserSession = await context.request.get(origin + '/auth/api/get-session/');
-  const browserUser = (await browserSession.json()).user;
+  const browserSession = await inPageJson('/auth/api/get-session/');
+  const browserUser = browserSession.body?.user;
   assert.equal(browserUser.emailVerified, true);
   await syncUser(browserUser.id, browserUser.email);
   await browserPage.waitForURL('**/app/lab/secure-chat/');
@@ -379,7 +402,7 @@ try {
   await checkAccountLayout(settingsPage, 'settings');
   const accountMenu = settingsPage.locator('[data-workspace-account]');
   const accountTrigger = accountMenu.locator('summary');
-  await accountTrigger.press('Enter');
+  await accountTrigger.click();
   await accountMenu.locator('[data-account-trial]').filter({ hasText: 'متبقي' }).waitFor();
   await checkAccountLayout(settingsPage, 'menu');
   await accountTrigger.press('Escape');
@@ -435,6 +458,9 @@ try {
   assert.match(chatReference, /^[a-f0-9-]{36}$/);
   await browserPage.getByRole('button', { name: 'عرض أحداث العملية في Ledger' }).click();
   await browserPage.locator('#ledger').waitFor({ state: 'visible' });
+  // The ledger list is fetched after the shell renders; wait for the evidence
+  // navigation to be applied instead of racing the first paint.
+  await browserPage.waitForFunction(() => (document.querySelector('#ledger-search')?.value ?? '').length > 0);
   assert.equal(await browserPage.locator('#ledger-search').inputValue(), chatReference);
   await browserPage.locator('[data-ledger-list] li').filter({ hasText: 'secure_chat.preflight' }).waitFor();
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /approval.requested/);
@@ -444,24 +470,25 @@ try {
   await browserPage.getByRole('list', { name: 'مراحل الطلب المسجلة' }).first().waitFor();
   await browserPage.getByRole('link', { name: 'أحداث الطلب' }).first().click();
   await browserPage.locator('#ledger').waitFor({ state: 'visible' });
+  await browserPage.waitForFunction(() => (document.querySelector('#ledger-search')?.value ?? '').length > 0);
   assert.match(await browserPage.locator('#ledger-search').inputValue(), /^[a-f0-9-]{36}$/);
   assert.match(await browserPage.locator('[data-ledger-list]').innerText(), /approval.requested/);
   await browserPage.locator('[data-ledger-clear]').click();
   await selectLabProduct('secure-chat');
   await browserPage.locator('#secure-chat').waitFor({ state: 'visible' });
   // Drain the preceding action's status refresh before intercepting the reload.
-  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
+  await browserPage.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
   await browserPage.route(/\/app\/api\/trial\/workspace\/summary\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
   await browserPage.reload();
-  await browserPage.locator('[data-trial-status][data-operation-state="network"]').waitFor();
-  await browserPage.locator('[data-trial-retry]').click();
-  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
-  assert.equal(await browserPage.locator('[data-consent-card]').isVisible(), false);
-  assert.equal(await browserPage.locator('#trial-access-status').isVisible(), false);
+  await browserPage.locator('[data-lab-status][data-operation-state="error"]').waitFor();
+  // The network error surface owns its retry control; the top retry stays hidden.
+  await browserPage.locator('[data-lab-error-retry]').click();
+  await browserPage.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
+  assert.equal(await browserPage.locator('[data-lab-consent]').isVisible(), false);
   const products = ['risk-engine', 'firewall', 'human-gate', 'ledger', 'secure-chat'];
   for (const slug of products) {
     await selectLabProduct(slug);
-    assert.equal(new URL(browserPage.url()).hash, '#' + slug);
+    assert.equal(new URL(browserPage.url()).pathname, `/app/lab/${slug}/`);
     await browserPage.locator(`#${slug}`).waitFor({ state: 'visible' });
   }
   await selectLabProduct('risk-engine');
@@ -479,7 +506,7 @@ try {
   const firstRiskResponse = await firstRiskWrite;
   assert.equal(firstRiskResponse.status(), 200, await firstRiskResponse.text());
   await browserPage.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
-  await browserPage.locator('[data-trial-status]').filter({ hasText: 'مساحة التجربة جاهزة' }).waitFor();
+  await browserPage.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
   await selectLabProduct('secure-chat');
   await browserPage.locator('#chatTopic').selectOption('governance');
   await browserPage.locator('#chatDetail').selectOption('brief');
@@ -545,7 +572,9 @@ try {
   }
   await browserPage.route(livePath, route => route.abort(), { times: 1 });
   await confirmSend.click();
-  await unavailable.getByText(/انقطع الاتصال/).waitFor();
+  // A transport failure must surface a visible Arabic failure banner; the shell
+  // owns the wording, so accept either network phrasing.
+  await unavailable.getByText(/تعذر الاتصال بالخادم|انقطع الاتصال/).waitFor();
   await browserPage.route(livePath, route => route.fulfill({
     status: 503, json: { code: 'PROVIDER_UNAVAILABLE', message: 'تعذر الاتصال بالنموذج المحلي.' },
   }), { times: 1 });

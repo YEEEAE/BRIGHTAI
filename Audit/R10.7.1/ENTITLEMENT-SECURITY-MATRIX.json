@@ -1,0 +1,47 @@
+{
+  "release": "R10.7.1",
+  "generatedAt": "2026-12-11",
+  "sourceOfTruth": "src/server/trial/access.mjs + src/server/trial/service.mjs withTrial",
+  "principle": "A workspace is not a product grant. Every product is resolved independently on the server; the browser only reflects the decision.",
+  "roles": {
+    "ADMIN": { "kernel": ["OWNER", "ADMIN"], "read": true, "write": true, "decide": true, "manage": true, "export": true },
+    "ANALYST": { "kernel": ["MEMBER"], "read": true, "write": true, "decide": false, "manage": false, "export": true },
+    "VIEWER": { "kernel": [], "read": true, "write": false, "decide": false, "manage": false, "export": true }
+  },
+  "productDecision": {
+    "trialWorkspace": "All five products are the approved scope of the 48-hour evaluation.",
+    "enterpriseWorkspace": "Each product needs its own ENABLED decision from an active administrative grant, Kernel trial entitlement or product entitlement.",
+    "missingRow": "NOT_CONFIGURED — never access.",
+    "oneLicenceDoesNotImplyAnother": true
+  },
+  "cases": [
+    { "id": "ENT-01", "persona": "New account", "workspace": "none", "mode": "NONE", "read": false, "write": false, "products": "none", "verification": "trial-entitlement-db PASS" },
+    { "id": "ENT-02", "persona": "Trial owner", "workspace": "owned trial", "mode": "TRIAL", "read": true, "write": true, "products": "all five", "verification": "trial-entitlement-db PASS" },
+    { "id": "ENT-03", "persona": "Invited trial member", "workspace": "shared trial", "mode": "TRIAL", "role": "ANALYST", "read": true, "write": true, "decide": false, "verification": "DB PASS; FORBIDDEN on decide" },
+    { "id": "ENT-04", "persona": "Expired trial owner", "workspace": "owned trial", "mode": "TRIAL", "state": "read_only_export", "read": true, "write": false, "verification": "DB PASS — TRIAL_READ_ONLY" },
+    { "id": "ENT-05", "persona": "Paid trial workspace", "workspace": "owned trial + licence", "mode": "ENTERPRISE", "source": "LICENSE", "write": true, "trialWindowApplies": false, "verification": "DB PASS" },
+    { "id": "ENT-06", "persona": "Enterprise owner", "workspace": "enterprise", "role": "ADMIN", "read": true, "write": true, "decide": true, "verification": "DB PASS" },
+    { "id": "ENT-07", "persona": "Enterprise member", "workspace": "enterprise", "role": "ANALYST", "read": true, "write": true, "decide": false, "manage": false, "verification": "DB PASS — decide returns FORBIDDEN" },
+    { "id": "ENT-08", "persona": "Workspace id from another tenant", "workspace": "selector only", "result": "WORKSPACE_FORBIDDEN", "verification": "DB PASS" },
+    { "id": "ENT-09", "persona": "Risk Engine licence only", "workspace": "enterprise", "products": { "risk-engine": true, "firewall": false, "secure-chat": false }, "result": "risk-engine writes accepted; firewall check and human-gate list return PRODUCT_NOT_ENABLED", "verification": "DB PASS — new in R10.7.1" },
+    { "id": "ENT-10", "persona": "Missing product row", "workspace": "enterprise", "result": "NOT_CONFIGURED, denied", "verification": "trial-access pure PASS" },
+    { "id": "ENT-11", "persona": "Trial workspace with a single product licence", "workspace": "owned trial", "result": "trial scope still includes all five; the licence only removes the time limit", "verification": "design rule, source-reviewed" }
+  ],
+  "residualRisks": [
+    {
+      "id": "EXPORT-POLICY",
+      "detail": "export permission is derived from read for every data class. There is no per-data-class export policy.",
+      "status": "OPEN — needs an approved policy decision, not a code guess"
+    },
+    {
+      "id": "ROLE-CHANGE-MID-SESSION",
+      "detail": "withTrial re-reads the live membership and role on every operation, so a downgrade takes effect on the next request; it is not asserted end-to-end in a browser in this release.",
+      "status": "SOURCE VERIFIED, browser NOT VERIFIED"
+    },
+    {
+      "id": "MULTI-ORG-MEMBER",
+      "detail": "workspace selection picks the owned trial, then a shared trial, then the highest enterprise role. A user in several enterprises is resolved deterministically but the switch UI is not exercised in a browser here.",
+      "status": "SOURCE VERIFIED, browser NOT VERIFIED"
+    }
+  ]
+}

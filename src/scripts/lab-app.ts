@@ -20,6 +20,7 @@ type Summary = {
   consent: { version: string; accepted_at: string | null };
   lifecycle?: TrialLifecycle | null;
   access?: { mode: string; source: string | null; can_read: boolean; can_write: boolean; can_export: boolean };
+  products?: Record<string, { state: string; source: string | null; reason: string | null; enabled: boolean }>;
   counts?: Record<string, number>;
   limits: { activeHours: number; expiringHours: number; readOnlyDays: number };
 };
@@ -161,6 +162,12 @@ function start(root: HTMLElement) {
   function mountProduct() {
     if (mounted) return;
     mounted = true;
+    // The route decides which product panel is active. The panel ships hidden so
+    // no product renders before the server has answered; the shell reveals the
+    // one panel that belongs to this route.
+    for (const panel of root.querySelectorAll<HTMLElement>('[data-lab-panel], [data-chat-workspace]')) {
+      panel.removeAttribute('hidden');
+    }
     if (section === 'firewall') {
       const element = root.querySelector<HTMLElement>('#firewall');
       if (element) firewall = mountFirewall(element, { post, openEvidence, refresh: load });
@@ -295,6 +302,22 @@ function start(root: HTMLElement) {
       if (!lifecycle.can_read && summary.state !== 'read_only_export') {
         setStatus('مساحة التجربة غير متاحة للقراءة.');
         showBlocked('لا يمكن قراءة هذه المساحة حاليًا. راجع مسار الترقية أو تواصل مع الفريق.');
+        return;
+      }
+      // A workspace is not a product grant. The server decides each product; the
+      // shell only reflects that decision and never opens an unentitled panel.
+      const productMap = summary.products ?? {};
+      for (const link of root.querySelectorAll<HTMLElement>('[data-lab-nav]')) {
+        const slug = link.dataset.labNav ?? '';
+        const decision = productMap[slug];
+        const locked = decision ? decision.enabled === false : false;
+        link.toggleAttribute('aria-disabled', locked);
+        link.classList.toggle('is-locked', locked);
+        if (locked) link.setAttribute('title', 'هذا المنتج غير مستحق لهذه المساحة');
+      }
+      if (section && productMap[section] && productMap[section].enabled === false) {
+        setStatus('هذا المنتج غير مشمول باستحقاق المساحة.');
+        showBlocked('ترخيص هذه المساحة لا يشمل هذا المنتج. لا تُفتح واجهة غير مستحقة؛ اطلب استحقاقًا مستقلًا من مسؤول المؤسسة.');
         return;
       }
       showWorkspace(true);

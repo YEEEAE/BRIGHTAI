@@ -58,6 +58,17 @@ test('entitlement matrix: trial, paid, enterprise, limited role and isolation', 
       "INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES($1,$2,'OWNER'),($1,$3,'ADMIN'),($1,$4,'MEMBER')",
       [enterprise, ids.enterpriseOwner, ids.enterpriseAdmin, ids.enterpriseMember],
     );
+    // The enterprise holds one product entitlement, not a bundle: Risk Engine.
+    // Every other product must stay closed even though the workspace is licensed.
+    await owner.query(
+      "INSERT INTO aigas_product_access(tenant_id,product_slug,status) VALUES($1,'risk-engine','ENABLED')",
+      [enterprise],
+    );
+    await owner.query(
+      `INSERT INTO aigas_product_entitlements(tenant_id,product_slug,entitlement_kind,state,starts_at,ends_at,owner_decision_reference)
+       VALUES($1,'risk-engine','SUBSCRIPTION','ACTIVE',now()-interval '1 day',now()+interval '30 days','OWNER-DECISION-RISK')`,
+      [enterprise],
+    );
 
     // The trial workspace is created by the real definer, exactly as the app does.
     const startTrial = async userId => {
@@ -104,6 +115,18 @@ test('entitlement matrix: trial, paid, enterprise, limited role and isolation', 
     assert.equal(created.blocked, false);
     const listed = await svc.listAssets({ userId: ids.enterpriseMember }, null);
     assert.equal(listed.assets.length, 1);
+    // A Risk Engine licence never opens Firewall, Human Gate or Secure Chat.
+    assert.equal(member.products['risk-engine'].enabled, true);
+    assert.equal(member.products.firewall.enabled, false);
+    assert.equal(member.products['secure-chat'].enabled, false);
+    assert.equal(
+      await statusOf(svc.addCheck({ userId: ids.enterpriseMember }, null, { text: 'نص اصطناعي للمراجعة فقط' })),
+      'PRODUCT_NOT_ENABLED',
+    );
+    assert.equal(
+      await statusOf(svc.listApprovals({ userId: ids.enterpriseMember }, null)),
+      'PRODUCT_NOT_ENABLED',
+    );
     // A limited member cannot decide a Human Gate request.
     assert.equal(await statusOf(svc.decideApproval({ userId: ids.enterpriseMember }, null, randomUUID(), { decision: 'approve', reason: 'synthetic' })), 'FORBIDDEN');
 
