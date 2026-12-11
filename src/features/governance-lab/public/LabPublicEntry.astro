@@ -1,0 +1,186 @@
+---
+// Public entry for one lab product — the anonymous / crawler state of the
+// exact same URL that renders the real workspace once a session is verified.
+//
+// It is NOT a simulation and it renders no results: it describes the product,
+// lists the governed scenarios, and states plainly that live output requires a
+// signed-in workspace. Every number and claim shown to a crawler is the same
+// copy an anonymous visitor sees, so there is no cloaked variant.
+import PageShell from '../../../components/PageShell.astro';
+import ProductIcon from '../../../components/ProductIcon.astro';
+import { publicSite } from '../../../server/seo/indexability.mjs';
+import {
+  labEntryForPath, labOverviewPath, labProductForSlug, labProducts, labRouteForSlug,
+} from '../../../shared/lab-routes.mjs';
+import { accessPath } from '../../../shared/access-journey.mjs';
+import '../../../styles/lab-public.css';
+
+const { section = null } = Astro.props;
+const path = Astro.url.pathname;
+const product = section ? labProductForSlug(section) : null;
+const entry = labEntryForPath(path);
+const canonical = new URL(path, publicSite).href;
+const signIn = (target: string) => `/auth/sign-in/?returnTo=${encodeURIComponent(target)}`;
+const signUp = (target: string) => `/auth/sign-up/?returnTo=${encodeURIComponent(target)}`;
+const others = labProducts.filter(item => item.slug !== section);
+const crumbs = product
+  ? [{ name: 'المختبر', href: labOverviewPath }, { name: product.name }]
+  : [{ name: 'المختبر' }];
+const schema = {
+  '@type': 'SoftwareApplication',
+  name: product ? `AIGAS ${product.name}` : 'AIGAS Governance Lab',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: entry.metaDescription,
+  url: canonical,
+  isAccessibleForFree: false,
+  provider: { '@id': `${publicSite}/#organization` },
+};
+---
+
+<PageShell
+  title={entry.title}
+  description={entry.metaDescription}
+  crumbs={crumbs}
+  structuredData={schema}
+>
+  <div class="lab-public" data-lab-public data-section={section ?? ''}>
+    <section class="lab-public-hero" aria-labelledby="lab-public-title">
+      <p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / <bdi dir="ltr">{product ? product.name.toUpperCase() : 'LAB'}</bdi></p>
+      <h1 id="lab-public-title">{product ? product.heading : 'مختبر حوكمة وأمان الذكاء الاصطناعي'}</h1>
+      <p class="lead">{entry.intro}</p>
+      <div class="lab-public-actions">
+        <a class="button lab-public-primary" href={signIn(path)}>سجّل الدخول وابدأ من هنا</a>
+        <a class="ghost" href={signUp(path)}>أنشئ حسابًا وابدأ التجربة</a>
+        <a class="ghost" href={accessPath(product?.slug ?? 'kernel', 'production')}>اطلب تشغيلًا مؤسسيًا</a>
+      </div>
+      <p class="lab-public-state" role="note">
+        أنت الآن في الصفحة العامة لهذا المنتج. واجهة التشغيل والنتائج الحقيقية تُفتح بعد تسجيل الدخول
+        داخل مساحة عملك؛ لا تُعرض هنا أي بيانات مستخدم أو نتيجة محاكاة.
+      </p>
+    </section>
+
+    <section class="lab-public-block" aria-labelledby="lab-capabilities">
+      <p class="eyebrow">ما يفعله المنتج</p>
+      <h2 id="lab-capabilities">الوظائف التي تُشغَّل فعليًا داخل المساحة</h2>
+      <ul class="lab-public-grid">
+        {entry.capabilities.map(item => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lab-public-block" aria-labelledby="lab-scenarios">
+      <p class="eyebrow">السيناريوهات</p>
+      <h2 id="lab-scenarios">ماذا تجرّب بالضبط</h2>
+      <ol class="lab-public-steps">
+        {entry.scenarios.map(item => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.detail}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="lab-public-block" aria-labelledby="lab-outcomes">
+      <p class="eyebrow">النتائج المتوقعة</p>
+      <h2 id="lab-outcomes">ما تحصل عليه بعد الجلسة</h2>
+      <ul class="lab-public-grid">
+        {entry.outcomes.map(item => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lab-public-block" aria-labelledby="lab-shared">
+      <p class="eyebrow">طبقة الحوكمة المشتركة</p>
+      <h2 id="lab-shared">منتج واحد على نواة واحدة</h2>
+      <p>
+        كل منتج يعمل على <bdi dir="ltr">AIGAS Kernel</bdi> نفسه: جلسة واحدة، مساحة عمل واحدة، دورة حياة
+        تجربة واحدة، وعزل مستأجرين على مستوى الخادم. قرار الوصول والسياسة والمراجعة والدليل تُسجَّل مرة
+        واحدة وتُقرأ من كل منتج.
+      </p>
+      <ul class="lab-public-links">
+        <li><a href="/kernel/">دور النواة ومن السياسة إلى الدليل</a></li>
+        <li><a href="/trust/">حالة الأدلة التشغيلية وحدود الادعاء</a></li>
+        <li><a href="/data-handling/">ما يُعالج وما لا يُحفظ من بيانات التجربة</a></li>
+      </ul>
+    </section>
+
+    <section class="lab-public-block" aria-labelledby="lab-switch">
+      <p class="eyebrow">بقية المختبر</p>
+      <h2 id="lab-switch">المنتجات الخمسة والنواة</h2>
+      <ul class="lab-public-products">
+        <li>
+          <a href={labOverviewPath} aria-current={path === labOverviewPath ? 'page' : undefined}>
+            <span class="lab-public-icon" aria-hidden="true">⌂</span>
+            <b>نظرة عامة على المختبر</b>
+            <small>خمسة منتجات، مساحة عمل واحدة</small>
+          </a>
+        </li>
+        {product && (
+          <li>
+            <a href={labRouteForSlug(product.slug)} aria-current="page">
+              <span class="lab-public-icon"><ProductIcon kind={product.slug} /></span>
+              <b dir="ltr">{product.name}</b>
+              <small>{product.description}</small>
+            </a>
+          </li>
+        )}
+        {others.map(item => (
+          <li>
+            <a href={labRouteForSlug(item.slug)}>
+              <span class="lab-public-icon"><ProductIcon kind={item.slug} /></span>
+              <b dir="ltr">{item.name}</b>
+              <small>{item.description}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lab-public-block lab-public-close" aria-labelledby="lab-start">
+      <h2 id="lab-start">ابدأ من الرابط نفسه الذي ستستخدمه لاحقًا</h2>
+      <p>
+        بعد تسجيل الدخول يعيدك هذا الرابط إلى هذا المنتج تحديدًا، لا إلى صفحة أخرى. تبقى مساحة العمل
+        وجلستك ومدة تجربتك كما هي عند التنقل بين المنتجات.
+      </p>
+      <div class="lab-public-actions">
+        <a class="button lab-public-primary" href={signIn(path)}>سجّل الدخول وابدأ</a>
+        <a class="ghost" href="/pricing/">الأسعار وشروط التشغيل</a>
+        <a class="ghost" href="/contact/">تحدث مع فريق BRIGHTAI</a>
+      </div>
+    </section>
+  </div>
+</PageShell>
+
+<script is:inline>
+  // Legacy fragment compatibility. A URL fragment never reaches the server, so a
+  // 301 cannot fix an old `#product` link. Map only the known legacy fragments
+  // to their clean route, ignore every other fragment, and never self-redirect.
+  (function () {
+    var legacy = {
+      '#governance': '/app/lab/',
+      '#overview': '/app/lab/',
+      '#kernel': '/app/lab/kernel/',
+      '#firewall': '/app/lab/firewall/',
+      '#risk-engine': '/app/lab/risk-engine/',
+      '#risk': '/app/lab/risk-engine/',
+      '#human-gate': '/app/lab/human-gate/',
+      '#approvals': '/app/lab/human-gate/',
+      '#ledger': '/app/lab/ledger/',
+      '#secure-chat': '/app/lab/secure-chat/',
+      '#chat': '/app/lab/secure-chat/'
+    };
+    var target = legacy[location.hash.toLowerCase()];
+    if (!target || target === location.pathname) return;
+    location.replace(target + location.search);
+  })();
+</script>

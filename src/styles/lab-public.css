@@ -1,0 +1,213 @@
+/* Public entry for the lab (`/app/lab/*` anonymous state).
+   Scoped to `.lab-public` so nothing here can affect the workspace shell or the
+   rest of the site. Colours and type come from the approved design tokens. */
+
+.lab-public {
+  --lab-public-gap: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  gap: var(--lab-public-gap);
+  max-width: 78rem;
+}
+
+.lab-public-hero {
+  display: grid;
+  gap: 1rem;
+  padding-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.lab-public-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+  max-width: 26ch;
+}
+
+.lab-public-hero .lead {
+  max-width: 62ch;
+  color: var(--color-text-copy);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.8;
+}
+
+.lab-public-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.lab-public-primary {
+  border: 1px solid var(--color-action);
+}
+
+.lab-public-state {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-inline-start: 2px solid var(--border-strong);
+  background: var(--surface-sunken);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  max-width: 72ch;
+}
+
+.lab-public-block {
+  display: grid;
+  gap: 1rem;
+}
+
+.lab-public-block h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.3;
+}
+
+.lab-public-block > p {
+  max-width: 68ch;
+  color: var(--color-text-copy);
+  line-height: 1.85;
+}
+
+.lab-public-grid {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lab-public-grid > li {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--surface-raised);
+}
+
+.lab-public-grid h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.lab-public-grid p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.lab-public-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lab-step;
+}
+
+.lab-public-steps > li {
+  counter-increment: lab-step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.lab-public-steps > li::before {
+  content: counter(lab-step, decimal-leading-zero);
+  grid-row: span 2;
+  color: var(--icon-accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  padding-block-start: 0.2rem;
+}
+
+.lab-public-steps strong {
+  font-size: 1rem;
+}
+
+.lab-public-steps span {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.lab-public-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lab-public-products {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lab-public-products a {
+  display: grid;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  background: var(--surface-raised);
+  text-decoration: none;
+  color: inherit;
+}
+
+.lab-public-products a:hover,
+.lab-public-products a:focus-visible {
+  background: var(--surface-raised-hover);
+}
+
+.lab-public-products a[aria-current='page'] {
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}
+
+.lab-public-icon {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--icon-accent);
+}
+
+.lab-public-products b {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.lab-public-products small {
+  color: var(--color-text-subtle);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.lab-public-close {
+  padding-block-start: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 40rem) {
+  .lab-public-actions {
+    align-items: stretch;
+  }
+  .lab-public-actions .button,
+  .lab-public-actions .ghost {
+    justify-content: center;
+    text-align: center;
+  }
+}

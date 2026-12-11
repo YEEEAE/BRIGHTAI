@@ -3,7 +3,7 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import seoBuild from './scripts/seo-build.mjs';
 import buildVersion from './scripts/build-version.mjs';
-import { publicSite, isPublicIndexPath } from './src/server/seo/indexability.mjs';
+import { publicSite, isPublicIndexPath, serverRenderedIndexablePaths } from './src/server/seo/indexability.mjs';
  
 const stagingOrigin = process.env.BRIGHTAI_STAGING_ORIGIN;
 const staging = stagingOrigin ? new URL(stagingOrigin) : null;
@@ -34,5 +34,11 @@ export default defineConfig({
   build: { inlineStylesheets: 'never', server: './server', client: './client' },
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [sitemap({ filter: page => isPublicIndexPath(new URL(page).pathname) }), seoBuild(), buildVersion()],
+  integrations: [sitemap({
+    filter: page => isPublicIndexPath(new URL(page).pathname),
+    // The lab entry pages are server-rendered, so the integration cannot see
+    // them in the static build. They are listed from the same registry that
+    // decides indexability, never hand-typed twice.
+    customPages: [...serverRenderedIndexablePaths].map(path => `${publicSite}${path}`),
+  }), seoBuild(), buildVersion()],
 });

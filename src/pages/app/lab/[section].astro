@@ -1,7 +1,11 @@
 ---
-// One official private route per product. The same shell and the same server
-// services back every account; entitlement and trial state decide what runs.
+// One official URL per product, two server-rendered states:
+//   - verified session -> the real product workspace inside the shared shell
+//   - anonymous/crawler -> the indexable public entry for that product
+// A single shell and a single set of server services back every account; the
+// session state only decides which of the two states is rendered.
 import LabApp from '../../../features/governance-lab/app/LabApp.astro';
+import LabPublicEntry from '../../../features/governance-lab/public/LabPublicEntry.astro';
 import { labProductForSlug } from '../../../shared/lab-routes.mjs';
 
 export const prerender = false;
@@ -12,5 +16,6 @@ if (!labProductForSlug(slug)) {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' },
   });
 }
+const authenticated = Astro.locals.labAuthenticated === true;
 ---
-<LabApp section={slug} />
+{authenticated ? <LabApp section={slug} /> : <LabPublicEntry section={slug} />}

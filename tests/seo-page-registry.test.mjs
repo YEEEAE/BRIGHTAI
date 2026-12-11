@@ -8,16 +8,22 @@ import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 
-import { labProducts, labOverviewPath, labRouteForSlug } from '../src/shared/lab-routes.mjs';
+import { labEntryPaths } from '../src/shared/lab-routes.mjs';
 
-const SSR_LAB = new Set();
 import {
   publicPages,
   gatedSurfaces,
   isPublicIndexPath,
   normalizePathname,
+  serverRenderedIndexablePaths,
   sitemapPaths,
 } from '../src/server/seo/indexability.mjs';
+
+// Registered pages that are rendered on demand by the server instead of being
+// written to dist/client. They are indexable and sitemap-listed, but they have
+// no static artifact, so the build-comparison tests must skip them here and
+// verify them against the live Node entry point instead.
+const SSR_LAB = serverRenderedIndexablePaths;
 
 const client = new URL('../dist/client/', import.meta.url);
 const built = existsSync(client);
@@ -125,12 +131,25 @@ test('unregistered paths fail closed and recorded exclusions are explicit', () =
   assert.equal(new Set(gatedSurfaces.map(surface => surface.path)).size, gatedSurfaces.length);
 });
 
-test('the private lab is excluded from the public registry and the sitemap', () => {
-  for (const path of [labOverviewPath, ...labProducts.map(product => labRouteForSlug(product.slug))]) {
+test('the lab entry points are public and indexable, the lab workspace is not', () => {
+  // R10.3: the seven entry URLs are the indexable public face of the one lab.
+  for (const path of labEntryPaths) {
+    assert.equal(isPublicIndexPath(path), true, path);
+    assert(sitemapPaths().includes(path), path);
+    assert(SSR_LAB.has(path), `Server-rendered entry must be declared: ${path}`);
+  }
+  // Everything below an entry point stays private: asset detail, trial, account,
+  // settings and the lab API are never indexable.
+  for (const path of [
+    '/app/lab/risk-engine/11111111-1111-4111-8111-111111111111/',
+    '/app/lab/firewall/extra/',
+    '/app/trial/', '/app/trial/workspace/',
+    '/app/profile/', '/app/settings/', '/app/operator/trials/',
+    '/app/api/kernel/', '/app/api/trial/workspace/consent/',
+  ]) {
     assert.equal(isPublicIndexPath(path), false, path);
     assert(!sitemapPaths().includes(path), path);
   }
-  assert(!sitemapPaths().includes('/app/trial/workspace/'));
 });
 
 test('the legacy simulation is retired by redirect, not kept as a second lab', () => {

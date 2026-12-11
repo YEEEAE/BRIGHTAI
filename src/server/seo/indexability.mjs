@@ -13,5 +13,6 @@ export {
   isPublicIndexPath,
   normalizePathname,
   pageFor,
+  serverRenderedIndexablePaths,
   sitemapPaths,
 } from './page-registry.mjs';

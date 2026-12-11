@@ -2,15 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { authDestination, authPageQuery } from '../src/shared/auth-navigation.mjs';
 import {
-  isLabPath, labOverviewPath, labProducts, labRouteForSlug, safeLabReturnTo,
+  isLabEntryPath, isLabPath, labEntryPaths, labOverviewPath, labProducts, labRouteForSlug, safeLabReturnTo,
 } from '../src/shared/lab-routes.mjs';
 
 const canonicalLabPaths = [labOverviewPath, ...labProducts.map(product => labRouteForSlug(product.slug))];
 
-test('the lab is a private path tree with one canonical route per product', () => {
+test('the lab is one path tree with one canonical route per product', () => {
   for (const path of canonicalLabPaths) assert.equal(isLabPath(path), true, path);
   for (const path of ['/app/', '/app/laboratory/', '/lab/', '/products/', '']) {
     assert.equal(isLabPath(path), false, path);
+  }
+});
+
+test('exactly seven lab routes are public entry points, and nothing deeper is', () => {
+  assert.equal(labEntryPaths.length, 7);
+  assert.deepEqual([...labEntryPaths].sort(), [...canonicalLabPaths].sort());
+  for (const path of labEntryPaths) {
+    assert.equal(isLabEntryPath(path), true, path);
+    assert.equal(isLabEntryPath(path.slice(0, -1)), true, `bare variant ${path}`);
+  }
+  for (const path of ['/app/lab/risk-engine/11111111-1111-4111-8111-111111111111/',
+    '/app/lab/firewall/extra/', '/app/', '/lab/', '/app/lab/nope/', '']) {
+    assert.equal(isLabEntryPath(path), false, String(path));
   }
 });
 

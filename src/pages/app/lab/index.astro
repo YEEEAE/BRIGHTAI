@@ -1,7 +1,13 @@
 ---
-// The single authenticated lab entry. The server guard in middleware.ts has
-// already verified the session; unauthenticated visitors never render this page.
+// One official URL for the lab overview, two server-rendered states:
+//   - verified session -> the real workspace shell (private, no-store, noindex)
+//   - anonymous/crawler -> the indexable public entry (200, public content)
+// middleware.ts has already decided which state applies and set the cache and
+// robots headers accordingly. No product data is read here.
 import LabApp from '../../../features/governance-lab/app/LabApp.astro';
+import LabPublicEntry from '../../../features/governance-lab/public/LabPublicEntry.astro';
+
 export const prerender = false;
+const authenticated = Astro.locals.labAuthenticated === true;
 ---
-<LabApp />
+{authenticated ? <LabApp /> : <LabPublicEntry />}

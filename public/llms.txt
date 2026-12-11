@@ -3,9 +3,19 @@
 > محتوى عربي عن حوكمة وأمان الذكاء الاصطناعي للمنشآت في السعودية.
 
 المواد تعليمية وليست استشارة قانونية أو شهادة امتثال. منتجات AIGAS مخططة وإتاحتها التشغيلية غير متحققة؛ لا توجد أسعار نهائية معتمدة.
-الصفحات التالية هي الروابط العامة الأساسية. لا يشمل الدليل مساحة العمل أو المصادقة أو المحاكاة غير المفهرسة.
+الصفحات التالية هي الروابط العامة الأساسية. مداخل المختبر عامة وقابلة للفهرسة، أما مساحة العمل والمصادقة وبيانات المستخدم فمستبعدة.
 
 خريطة XML: https://brightai.live/sitemap-index.xml
+
+## مختبر الحوكمة العام
+
+- [](https://brightai.live/app/lab/): 
+- [](https://brightai.live/app/lab/firewall/): 
+- [](https://brightai.live/app/lab/human-gate/): 
+- [](https://brightai.live/app/lab/kernel/): 
+- [](https://brightai.live/app/lab/ledger/): 
+- [](https://brightai.live/app/lab/risk-engine/): 
+- [](https://brightai.live/app/lab/secure-chat/): 
 
 ## التعريف والخدمات والثقة
 

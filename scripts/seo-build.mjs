@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
-import { publicSite as site, isPublicIndexPath } from '../src/server/seo/indexability.mjs';
+import { publicSite as site, isPublicIndexPath, publicPages, serverRenderedIndexablePaths } from '../src/server/seo/indexability.mjs';
 const locations = xml => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const plain = text => text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&')
   .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replace(/\s+/g, ' ').trim();
@@ -74,7 +74,13 @@ export default function seoBuild() {
             description: plain(html.match(/name="description" content="([^"]*)"/)?.[1] ?? '') });
         }
         assert(pages.length > 0, 'No public pages built');
-        assert.deepEqual(sitemapUrls.sort(), pages.map(page => page.url).sort(),
+        // Server-rendered indexable routes (the lab entry pages) are listed by
+        // the sitemap integration but have no static artifact. The expected
+        // sitemap is therefore: built indexable pages + the SSR registry set.
+        const ssr = [...serverRenderedIndexablePaths].map(path => `${site}${path}`);
+        for (const url of ssr) assert(isPublicIndexPath(new URL(url).pathname), `SSR page not registered: ${url}`);
+        const expectedSitemap = [...new Set([...pages.map(page => page.url), ...ssr])];
+        assert.deepEqual(sitemapUrls.sort(), expectedSitemap.sort(),
           'Sitemap must contain every indexable public page exactly once');
         const { redirects } = JSON.parse(await readFile(new URL('../redirects.json', import.meta.url), 'utf8'));
         assert.equal(new Set(redirects.map(item => item.source)).size, redirects.length, 'Duplicate redirect sources');
@@ -94,24 +100,29 @@ export default function seoBuild() {
             `Add ${alias} -> ${path} to redirects.json`);
         }
         const groups = [
-          ['التعريف والخدمات والثقة', page => !/^\/(knowledge|products|solutions|pillars)\//.test(new URL(page.url).pathname)],
+          ['مختبر الحوكمة العام', page => new URL(page.url).pathname.startsWith('/app/lab/')],
+          ['التعريف والخدمات والثقة', page => !/^\/(app\/lab|knowledge|products|solutions|pillars)\//.test(new URL(page.url).pathname)],
           ['المنتجات المخططة', page => new URL(page.url).pathname.startsWith('/products/')],
           ['القطاعات وأركان الحوكمة', page => /^\/(solutions|pillars)\//.test(new URL(page.url).pathname)],
           ['أدلة المعرفة', page => new URL(page.url).pathname.startsWith('/knowledge/')],
         ];
+        const allPages = [...pages, ...ssr.map(url => {
+          const entry = publicPages.find(page => page.path === new URL(url).pathname);
+          return { url, title: entry.title ?? '', description: entry.description ?? '' };
+        })];
         const text = ['# BRIGHTAI — مؤسسة مُشرقة', '',
           '> محتوى عربي عن حوكمة وأمان الذكاء الاصطناعي للمنشآت في السعودية.', '',
           'المواد تعليمية وليست استشارة قانونية أو شهادة امتثال. منتجات AIGAS مخططة وإتاحتها التشغيلية غير متحققة؛ لا توجد أسعار نهائية معتمدة.',
-          'الصفحات التالية هي الروابط العامة الأساسية. لا يشمل الدليل مساحة العمل أو المصادقة أو المحاكاة غير المفهرسة.', '',
+          'الصفحات التالية هي الروابط العامة الأساسية. مداخل المختبر عامة وقابلة للفهرسة، أما مساحة العمل والمصادقة وبيانات المستخدم فمستبعدة.', '',
           'خريطة XML: https://brightai.live/sitemap-index.xml', '',
-          ...groups.flatMap(([name, matches]) => [`## ${name}`, '', ...pages.filter(matches)
+          ...groups.flatMap(([name, matches]) => [`## ${name}`, '', ...allPages.filter(matches)
             .sort((a, b) => a.url.localeCompare(b.url))
             .map(page => `- [${page.title}](${page.url}): ${page.description}`), '']),
         ].join('\n');
         await writeFile(new URL('llms.txt', client), text);
         // Keep a reviewable, deployable copy in the source tree as requested.
         await writeFile(new URL('../public/llms.txt', import.meta.url), text);
-        logger.info(`PASS: ${pages.length} public pages in sitemap and llms.txt; HTML aliases covered`);
+        logger.info(`PASS: ${allPages.length} public pages in sitemap and llms.txt (${ssr.length} server-rendered); HTML aliases covered`);
       },
     },
   };
