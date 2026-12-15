@@ -1,0 +1,157 @@
+{
+  "testId": "CLOUDFLARE-CUTOVER",
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "timestampScope": "report UTC",
+  "environment": "brightai.live",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "Verified domain mapping, Worker version and TLS",
+  "actual": {
+    "timestamp": "2026-12-15T22:54:01.175855+00:00",
+    "service": "srv-dcgqkp8n74is73flf1dg",
+    "sha": "645adc82e8a6abeae178b746e5e6954ace656818",
+    "render": "Both verified on Node. No remaining static bindings.",
+    "domains": [
+      "brightai.live",
+      "www.brightai.live"
+    ],
+    "worker": "12999260-8fae-4585-a11a-62df22e4342f",
+    "dns": "proxied CNAME brightai-production.onrender.com",
+    "ssl": "strict active",
+    "tls": "Node tls.connect authorized both names, WE1, 2027-02-13T20:52:26Z",
+    "www": "301 https://brightai.live/",
+    "checks": "96 GET checks before strict. Repeated HTTPS root, www, readiness, health, session, lab and OAuth start after strict.",
+    "chrome": {
+      "widths": [
+        1366,
+        390
+      ],
+      "session": 200,
+      "start": 200,
+      "neon": 302,
+      "google": [
+        302,
+        200
+      ],
+      "account": "NOT TESTED"
+    }
+  },
+  "evidence": "CUTOVER-VERIFIED.json",
+  "httpStatus": null,
+  "beforeTransfer": {
+    "timestamp": "2026-12-15T22:44:39.110197+00:00",
+    "actual": {
+      "changed": false,
+      "before": [
+        [
+          {
+            "id": "3ca2e7042f778fa5db59343e0e7c61cd",
+            "name": "brightai.live",
+            "type": "CNAME",
+            "content": "brightai-4x39.onrender.com",
+            "proxiable": true,
+            "proxied": true,
+            "ttl": 1,
+            "settings": {
+              "flatten_cname": false
+            },
+            "meta": {},
+            "comment": null,
+            "tags": [],
+            "created_on": "2026-11-24T12:15:33.542321Z",
+            "modified_on": "2026-11-24T19:21:34.481645Z"
+          }
+        ],
+        [
+          {
+            "id": "faf0075c8d2ffb040109e2fccd2c8c54",
+            "name": "www.brightai.live",
+            "type": "CNAME",
+            "content": "brightai-4x39.onrender.com",
+            "proxiable": true,
+            "proxied": true,
+            "ttl": 1,
+            "settings": {
+              "flatten_cname": false
+            },
+            "meta": {},
+            "comment": null,
+            "tags": [],
+            "created_on": "2026-11-24T12:15:33.542321Z",
+            "modified_on": "2026-11-24T19:21:41.557894Z"
+          }
+        ],
+        [
+          {
+            "id": "8efd46bd4d9f4d8da6cdd4ba9c109317",
+            "pattern": "brightai.live/*",
+            "script": "brightai-ga4-edge",
+            "request_limit_fail_open": false
+          },
+          {
+            "id": "2bfd9fdd6ca148b2937315ec6ac3a039",
+            "pattern": "www.brightai.live/*",
+            "script": "brightai-ga4-edge",
+            "request_limit_fail_open": false
+          }
+        ],
+        {
+          "id": "ssl",
+          "value": "full",
+          "modified_on": null,
+          "certificate_status": "active",
+          "validation_errors": [],
+          "editable": true
+        },
+        {
+          "description": "",
+          "id": "3c3efd3f8a2e42ebae2f34f4965376fb",
+          "kind": "zone",
+          "last_updated": "2026-11-25T12:05:52.19322Z",
+          "name": "default",
+          "phase": "http_request_cache_settings",
+          "rules": [
+            {
+              "action": "set_cache_settings",
+              "action_parameters": {
+                "cache": false
+              },
+              "description": "Bypass cache for BrightAI runtime routes",
+              "enabled": true,
+              "expression": "(http.host in {\"brightai.live\" \"www.brightai.live\"} and (starts_with(http.request.uri.path, \"/healthz\") or starts_with(http.request.uri.path, \"/readyz\") or http.request.uri.path in {\"/status\" \"/request-access\" \"/app\" \"/auth\" \"/api\"} or starts_with(http.request.uri.path, \"/status/\") or starts_with(http.request.uri.path, \"/request-access/\") or starts_with(http.request.uri.path, \"/app/\") or starts_with(http.request.uri.path, \"/auth/\") or starts_with(http.request.uri.path, \"/api/\")))",
+              "id": "cfde9c04ab3e46a090b9a8c8e6479677",
+              "last_updated": "2026-11-25T12:05:52.19322Z",
+              "ref": "cfde9c04ab3e46a090b9a8c8e6479677",
+              "version": "1"
+            }
+          ],
+          "version": "1"
+        }
+      ],
+      "zoneRulesets": [
+        "http_request_cache_settings"
+      ],
+      "missing": [
+        "Worker version",
+        "origin certificate"
+      ],
+      "Render dashboard": {
+        "static": "srv-d7m5bcjbc2fs73826v20",
+        "verified": [
+          "brightai.live",
+          "www.brightai.live"
+        ],
+        "certificateStatus": "Unknown for both",
+        "www": "redirects to apex",
+        "productionNode": "no custom domains",
+        "actions": [
+          "View DNS details",
+          "Remove domain"
+        ]
+      }
+    },
+    "status": "BLOCKED",
+    "httpStatus": null,
+    "evidence": "Cloudflare DNS, workers/routes, settings/ssl and zone rulesets"
+  }
+}

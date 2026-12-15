@@ -1,0 +1,47 @@
+{
+  "testId": "REAL-GOOGLE-OAUTH",
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "timestampScope": "report UTC",
+  "environment": "brightai.live",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "Google navigation from public CTA",
+  "actual": {
+    "widths": [
+      1366,
+      390
+    ],
+    "session": 200,
+    "start": 200,
+    "neon": 302,
+    "google": [
+      302,
+      200
+    ],
+    "account": "NOT TESTED"
+  },
+  "evidence": "CUTOVER-VERIFIED.json",
+  "httpStatus": [
+    200,
+    200,
+    302,
+    302,
+    200
+  ],
+  "beforeTransfer": {
+    "timestamp": "2026-12-15T22:44:39.110197+00:00",
+    "actual": {
+      "public": "session 404, start 200 without URL, fallback HEAD 404",
+      "node": "AUTH_SETUP_REQUIRED on onrender host",
+      "trusted": "https://brightai.live",
+      "provider": "google standard",
+      "realLogin": "NOT TESTED"
+    },
+    "status": "FAIL",
+    "httpStatus": {
+      "publicStart": 200,
+      "nodeStart": 503
+    },
+    "evidence": "screenshots/public-dialog.png, Chrome response events and JSON probe"
+  }
+}

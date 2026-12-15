@@ -1,0 +1,19 @@
+{
+  "testId": "RESTORE-VERIFICATION",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "Neon",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "Existing isolated snapshot restore receipt",
+  "actual": {
+    "snapshot": "snap-misty-block-b4wxsmb8",
+    "branch": "r12.5.1-prod-restore-verify",
+    "lsn": "0/343E4B8",
+    "state": "ready",
+    "restore_status": "restored",
+    "rowIntegrity": "NOT TESTED"
+  },
+  "evidence": "Neon list_snapshots and list_branches restored_from match",
+  "httpStatus": null
+}

@@ -1,0 +1,12 @@
+{
+  "testId": "SECURITY-VERIFICATION",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Private surfaces and verified tenant separation",
+  "actual": "Node guest summary rejected. Production session and isolation pending. Public static surface still fails.",
+  "evidence": "ROUTING-MATRIX.json",
+  "httpStatus": 401
+}

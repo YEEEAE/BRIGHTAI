@@ -1,0 +1,19 @@
+{
+  "testId": "READINESS-RESULTS",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "ready and SHA consistent",
+  "actual": {
+    "checkedAt": "2026-12-15T22:43:36.314Z",
+    "database": "READY",
+    "auth": "READY",
+    "authProbe": "CACHED",
+    "portal": "ENABLED",
+    "consistent": true
+  },
+  "evidence": "GET /readyz/ after deploy",
+  "httpStatus": 200
+}

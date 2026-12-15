@@ -1,0 +1,19 @@
+{
+  "testId": "SEO-REGRESSION",
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "timestampScope": "report UTC",
+  "environment": "brightai.live",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Local and post-cutover public crawl",
+  "actual": "68 sitemap URLs HTTP 200. No exhaustive live internal link or indexing verification.",
+  "evidence": "CUTOVER-VERIFIED.json",
+  "httpStatus": null,
+  "beforeTransfer": {
+    "timestamp": "2026-12-15T22:44:39.110197+00:00",
+    "actual": "Local build coverage 68 public pages, links passed. No post-cutover crawl.",
+    "status": "BLOCKED",
+    "httpStatus": null,
+    "evidence": "npm run build and test:links"
+  }
+}

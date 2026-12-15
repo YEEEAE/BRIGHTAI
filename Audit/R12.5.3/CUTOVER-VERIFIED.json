@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "service": "srv-dcgqkp8n74is73flf1dg",
+  "sha": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "render": "Both verified on Node. No remaining static bindings.",
+  "domains": [
+    "brightai.live",
+    "www.brightai.live"
+  ],
+  "worker": "12999260-8fae-4585-a11a-62df22e4342f",
+  "dns": "proxied CNAME brightai-production.onrender.com",
+  "ssl": "strict active",
+  "tls": "Node tls.connect authorized both names, WE1, 2027-02-13T20:52:26Z",
+  "www": "301 https://brightai.live/",
+  "checks": "96 GET checks before strict. Repeated HTTPS root, www, readiness, health, session, lab and OAuth start after strict.",
+  "chrome": {
+    "widths": [
+      1366,
+      390
+    ],
+    "session": 200,
+    "start": 200,
+    "neon": 302,
+    "google": [
+      302,
+      200
+    ],
+    "account": "NOT TESTED"
+  }
+}

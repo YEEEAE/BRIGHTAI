@@ -1,0 +1,30 @@
+{
+  "testId": "FINAL-SCORECARD",
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "timestampScope": "report UTC",
+  "environment": "brightai.live",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Public sign-in and resume",
+  "actual": {
+    "node": "PASS",
+    "publicCTA": "PASS",
+    "cutover": "PASS",
+    "authenticated": "NOT TESTED"
+  },
+  "evidence": "CUTOVER-VERIFIED.json",
+  "httpStatus": null,
+  "beforeTransfer": {
+    "timestamp": "2026-12-15T22:44:39.110197+00:00",
+    "actual": {
+      "node": "PASS",
+      "publicCTA": "FAIL",
+      "realLogin": "NOT TESTED",
+      "cutover": "BLOCKED",
+      "release": "NO-GO"
+    },
+    "status": "BLOCKED",
+    "httpStatus": null,
+    "evidence": "READINESS-RESULTS.json and REAL-GOOGLE-OAUTH.json"
+  }
+}

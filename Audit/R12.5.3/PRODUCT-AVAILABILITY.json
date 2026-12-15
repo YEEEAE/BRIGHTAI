@@ -1,0 +1,19 @@
+{
+  "testId": "PRODUCT-AVAILABILITY",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Authenticated deterministic operations",
+  "actual": {
+    "firewall": "NOT TESTED in production",
+    "risk-engine": "NOT TESTED in production",
+    "human-gate": "NOT TESTED in production",
+    "ledger": "NOT TESTED in production",
+    "secure-chat": "NOT TESTED in production",
+    "kernel": "NOT TESTED in production"
+  },
+  "evidence": "Guest route checks only",
+  "httpStatus": null
+}

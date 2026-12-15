@@ -1,0 +1,20 @@
+{
+  "testId": "SKIPPED-TESTS-REVIEW",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "local",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "Account for seven skipped cases",
+  "actual": {
+    "ok 479 - atomic metadata review is visible, independent, revocable and rolls back with decision # SKIP": "PASS separate PG18 fixture. Initial fixture launcher only scans -db.test.mjs, readiness requires populated DB.",
+    "ok 572 - T10 registry lifecycle, policy publish/rollback/revoke and stale/revoked denial on PG18 # SKIP": "PASS separate PG18 fixture. Initial fixture launcher only scans -db.test.mjs, readiness requires populated DB.",
+    "ok 599 - a ready database and configured auth answer 200 # SKIP HEALTHZ_READY_DATABASE_URL not set": "PASS separate PG18 fixture. Initial fixture launcher only scans -db.test.mjs, readiness requires populated DB.",
+    "ok 676 - Postgres dump/restore: restored events and operator checkpoints still verify offline # SKIP": "PASS separate PG18 fixture. Initial fixture launcher only scans -db.test.mjs, readiness requires populated DB.",
+    "ok 695 - live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable": "NOT TESTED, optional local Ollama flag absent",
+    "ok 709 - a deployed target answers the same contract # SKIP": "PASS separate MEASUREMENT_STATUS_LIVE_URL on Node",
+    "ok 865 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model": "NOT TESTED, optional local Ollama flag absent"
+  },
+  "evidence": "TAP plus firewall-review-binding, governance-registry-t10, ledger-anchor-restore, healthz-integration, measurement-status-contract",
+  "httpStatus": null
+}

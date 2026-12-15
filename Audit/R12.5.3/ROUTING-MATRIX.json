@@ -1,0 +1,1485 @@
+{
+  "testId": "ROUTING-MATRIX",
+  "timestamp": "2026-12-15T22:54:01.175855+00:00",
+  "timestampScope": "report UTC",
+  "environment": "brightai.live",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "Per-row guest status",
+  "actual": [
+    {
+      "path": "/app/api/trial/workspace/summary/",
+      "status": 401,
+      "expected": 401,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "ok": true
+    },
+    {
+      "path": "/healthz/",
+      "status": 200,
+      "expected": 200,
+      "cache": "no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "ok": true
+    },
+    {
+      "path": "/auth/sign-in/",
+      "status": 200,
+      "expected": 200,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "ok": true
+    },
+    {
+      "path": "/readyz/",
+      "status": 200,
+      "expected": 200,
+      "cache": "no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "ok": true
+    },
+    {
+      "path": "/app/settings/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/app/profile/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/demo/governance/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/",
+      "ok": true
+    },
+    {
+      "path": "/demo/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/",
+      "ok": true
+    },
+    {
+      "path": "/lab/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/kernel/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/demo/kernel/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/kernel/",
+      "ok": true
+    },
+    {
+      "path": "/demo/firewall/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/firewall/",
+      "ok": true
+    },
+    {
+      "path": "/lab/firewall/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/firewall/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/firewall/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/lab/kernel/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/kernel/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/human-gate/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/demo/risk-engine/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/risk-engine/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/risk-engine/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/lab/risk-engine/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/risk-engine/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/secure-chat/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/demo/secure-chat/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/secure-chat/",
+      "ok": true
+    },
+    {
+      "path": "/demo/human-gate/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/human-gate/",
+      "ok": true
+    },
+    {
+      "path": "/lab/human-gate/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/human-gate/",
+      "ok": true
+    },
+    {
+      "path": "/demo/ledger/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/ledger/",
+      "ok": true
+    },
+    {
+      "path": "/lab/secure-chat/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/secure-chat/",
+      "ok": true
+    },
+    {
+      "path": "/app/lab/ledger/",
+      "status": 302,
+      "expected": 302,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "location": "/auth/sign-in/",
+      "ok": true
+    },
+    {
+      "path": "/lab/ledger/",
+      "status": 301,
+      "expected": 301,
+      "cache": null,
+      "robots": null,
+      "location": "/app/lab/ledger/",
+      "ok": true
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/authors/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/data-handling/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/compliance/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/docs/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/docs/topics/ai-risk/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/kernel/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/pillars/privacy/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/pillars/safety/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/pillars/transparency/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/pricing/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/firewall/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/ledger/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/risk-engine/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/secure-chat/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/products/human-gate/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/resources/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/solutions/finance/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/solutions/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/trust/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/solutions/government/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    },
+    {
+      "path": "/terms/",
+      "status": 200,
+      "expected": 200,
+      "cache": "public, max-age=0",
+      "robots": null,
+      "ok": true
+    }
+  ],
+  "evidence": "CUTOVER-VERIFIED.json",
+  "httpStatus": null,
+  "beforeTransfer": {
+    "timestamp": "2026-12-15T22:44:39.110197+00:00",
+    "actual": [
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/healthz/",
+        "status": 200,
+        "location": null,
+        "cache": "no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:22.002Z",
+        "expected": 200,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/auth/sign-in/",
+        "status": 200,
+        "location": null,
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:22.780Z",
+        "expected": 200,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/profile/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:22.836Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/api/trial/workspace/summary/",
+        "status": 401,
+        "location": null,
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.042Z",
+        "expected": 401,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/readyz/",
+        "status": 200,
+        "location": null,
+        "cache": "no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.452Z",
+        "expected": 200,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/settings/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.713Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/",
+        "status": 301,
+        "location": "/app/lab/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.734Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/governance/",
+        "status": 301,
+        "location": "/app/lab/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.735Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.738Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/",
+        "status": 301,
+        "location": "/app/lab/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:23.948Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/firewall/",
+        "status": 301,
+        "location": "/app/lab/firewall/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.162Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/kernel/",
+        "status": 301,
+        "location": "/app/lab/kernel/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.179Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/firewall/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.187Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/kernel/",
+        "status": 301,
+        "location": "/app/lab/kernel/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.198Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/kernel/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.204Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/risk-engine/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.428Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/risk-engine/",
+        "status": 301,
+        "location": "/app/lab/risk-engine/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.431Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/firewall/",
+        "status": 301,
+        "location": "/app/lab/firewall/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.500Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/risk-engine/",
+        "status": 301,
+        "location": "/app/lab/risk-engine/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.509Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/human-gate/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.637Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/human-gate/",
+        "status": 301,
+        "location": "/app/lab/human-gate/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.870Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/secure-chat/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.870Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/secure-chat/",
+        "status": 301,
+        "location": "/app/lab/secure-chat/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.870Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/secure-chat/",
+        "status": 301,
+        "location": "/app/lab/secure-chat/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.870Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/human-gate/",
+        "status": 301,
+        "location": "/app/lab/human-gate/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:24.870Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/demo/ledger/",
+        "status": 301,
+        "location": "/app/lab/ledger/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.076Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/app/lab/ledger/",
+        "status": 302,
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F",
+        "cache": "private, no-store, max-age=0",
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.080Z",
+        "expected": 302,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai-production.onrender.com",
+        "path": "/lab/ledger/",
+        "status": 301,
+        "location": "/app/lab/ledger/",
+        "cache": null,
+        "robots": "noindex, nofollow",
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.090Z",
+        "expected": 301,
+        "result": "PASS"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/profile/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.756Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/readyz/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.759Z",
+        "expected": 200,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/auth/sign-in/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.760Z",
+        "expected": 200,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/api/trial/workspace/summary/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.764Z",
+        "expected": 401,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/healthz/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:25.782Z",
+        "expected": 200,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.438Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.438Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.439Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/settings/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.450Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/governance/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.490Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/firewall/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.881Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/kernel/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.885Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/kernel/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.907Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/firewall/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.926Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/kernel/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:26.928Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/firewall/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:27.322Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/risk-engine/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:27.337Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/risk-engine/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:27.700Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/human-gate/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:27.727Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/risk-engine/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:27.813Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/secure-chat/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.113Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/human-gate/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.130Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/human-gate/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.196Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/secure-chat/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.197Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/secure-chat/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.288Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/app/lab/ledger/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.632Z",
+        "expected": 302,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/demo/ledger/",
+        "status": 404,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.636Z",
+        "expected": 301,
+        "result": "FAIL"
+      },
+      {
+        "host": "brightai.live",
+        "path": "/lab/ledger/",
+        "status": 200,
+        "location": null,
+        "cache": "public, max-age=0, s-maxage=300",
+        "robots": null,
+        "cf": "DYNAMIC",
+        "at": "2026-12-15T22:38:28.700Z",
+        "expected": 301,
+        "result": "FAIL"
+      }
+    ],
+    "status": "FAIL",
+    "httpStatus": null,
+    "evidence": "GET manual redirects before redeploy, same Node SHA. Public SHA unknown."
+  }
+}

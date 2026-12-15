@@ -1,0 +1,12 @@
+{
+  "testId": "TRIAL-ENTITLEMENTS",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Verified 48h production workspace",
+  "actual": "extended saved before live deploy. Server checks grant and consumes quota transactionally. 48h and resume tested locally only.",
+  "evidence": "src/server/kernel/exploration.mjs, trial.mjs, tests/google-direct-auth.e2e.mjs",
+  "httpStatus": null
+}

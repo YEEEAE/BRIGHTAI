@@ -1,0 +1,178 @@
+{
+  "testId": "ENVIRONMENT-CONTRACT",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Verify values and effective runtime",
+  "actual": {
+    "AIGAS_REQUIRE_PINNED_RELEASE": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_REQUIRE_CANONICAL_ORIGIN": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_RELEASE_SHA": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "NODE_VERSION": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "HOST": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "PORT": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_APP_ENABLED": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_HEALTH_AUTH_PROBE": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_REQUIRE_RLS": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_DB_RUNTIME_ROLE": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_GOOGLE_OAUTH_ENABLED": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_API_ORIGINS": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_TRIAL_AUTH_SECRET": [
+      "CONFIGURED",
+      "SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_TRIAL_IP_HASH_SECRET": [
+      "CONFIGURED",
+      "SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_SC_CONTEXT_KEY": [
+      "CONFIGURED",
+      "SECRET",
+      "REQUIRED"
+    ],
+    "AIGAS_TRIAL_OPERATIONS": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "GROQ_API_KEY": [
+      "MISSING",
+      "SECRET",
+      "OPTIONAL"
+    ],
+    "GROQ_MODEL": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_GROQ_DAILY_BUDGET_USD": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_GROQ_MONTHLY_BUDGET_USD": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_GROQ_BUDGET_FILE": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_SC_PROVIDER": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "OLLAMA_BASE_URL": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "OLLAMA_MODEL": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_SC_OLLAMA_ENROLLMENT": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "AIGAS_SC_OLLAMA_CONNECTIVITY": [
+      "MISSING",
+      "NON-SECRET",
+      "OPTIONAL"
+    ],
+    "DATABASE_URL": [
+      "CONFIGURED",
+      "SECRET",
+      "REQUIRED"
+    ],
+    "NEON_AUTH_BASE_URL": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "NEON_AUTH_JWKS_URL": [
+      "CONFIGURED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "REDIS_URL": [
+      "MISSING",
+      "SECRET",
+      "OPTIONAL"
+    ],
+    "RENDER_GIT_COMMIT": [
+      "PLATFORM-MANAGED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "RENDER_SERVICE_NAME": [
+      "PLATFORM-MANAGED",
+      "NON-SECRET",
+      "REQUIRED"
+    ],
+    "RENDER_SERVICE_ID": [
+      "PLATFORM-MANAGED",
+      "NON-SECRET",
+      "REQUIRED"
+    ]
+  },
+  "evidence": "Render list_environment_variables returns keys only. CONFIGURED denotes presence. Optional SHA absent. Platform claim matched.",
+  "httpStatus": null
+}

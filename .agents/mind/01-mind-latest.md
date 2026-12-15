@@ -1,6 +1,9 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-16 VERIFIED Render brightai-production autoDeployTrigger=commit on YEEEAE/BRIGHTAI main. Push to main triggers production deployment.
+- 2026-12-16 R12.5.3 supersedes R12.5 infrastructure counts below. Production Node srv-dcgqkp8n74is73flf1dg live 645adc82, extended saved, ready 200. Neon prod 76/152/18 FORCE, GUARD CHECK NOT VALID. Cloudflare apex/www proxied to brightai-production.onrender.com, Full (strict), both verified. Public CTA reaches Google (Chrome 1366/390). Staging 7386c821 reaches Google in Chrome. Audit/R12.5.3/
+- 2026-12-16 MCP عالمي: `cloudflare-api` remote على `https://mcp.cloudflare.com/mcp` (OAuth افتراضي)؛ `opencode mcp list` = needs authentication حتى يكمل المستخدم التفويض؛ لا أدوات متاحة قبل المصادقة.
 - 2026-12-15 R12.5 LOCAL: D12 مغلق محليًا (`css-what@8.1.0` override، audit 0، build/typecheck PASS)؛ `/readyz/` يرفض نقص 0064–0066 (`SCHEMA_MISSING`)؛ حزمة 994 اختبارًا: 965 PASS/0 FAIL/29 SKIP؛ rehearsal PG18 76 جدولًا/0 RLS PASS؛ حيًا الإنتاج static 6ad2af2 و7 مسارات 404، staging 69e872cc 404 ومخطط 0062 بجدولين بلا RLS، production 31 جدولًا/بلا `aigas_runtime`/بلا snapshot، score إنتاجي 0/100؛ لا تنفيذ خارجي. `Audit/R12.5/`.
 - 2026-12-15 R12.4 VERIFIED Render static d5d86c69 via Cloudflare brightai-4x39. 7 lab routes, Google entry /auth/sign-in/ and readiness 404. Neon production 31 tables without runtime, staging two tables without RLS. NO-GO.
 - 2026-12-15 R12.3: إصلاح 7 اختبارات عقد قديم → الحزمة 991 اختبارًا: 962 PASS / 0 FAIL / 29 SKIP، typecheck/build PASS، rehearsal PG18 76 جدولًا PASS، E2E Chrome (Google fixture + 5 منتجات + Ollama محلي `qwen3.5:4b` مع متابعة محادثة) PASS. أصلح OAuth: منع النقر المكرر + قائمة سماح صارمة لهدف المزوّد + توحيد زر الحساب؛ أصلح إظهار متابعة Secure Chat. `Audit/R12.3/` (13 ملفًا + evidence/).
@@ -53,6 +56,18 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-16] — R12.5.3 نقل النطاقين
+- **تم:** ربط النطاقين بخدمة Node بعد موافقة المالك، مع إبقاء Static للتراجع.
+- **التحقق:** 96 GET PASS، بدء Google 200 ثم Google 200، الحساب الحقيقي معلّق. Audit/R12.5.3/CUTOVER-VERIFIED.json
+## [2026-12-16] — R12.5.3
+- **تم:** نشر dep-dcgs4hec6qcc73ft45lg بعد ضبط extended بتفويض صريح. لم يتغير DNS.
+- **التحقق:** PG18 987 PASS و7 SKIP، نجح 5 منها منفصلة. Node origin PASS. النطاق العام 7/7 مختبر 404.
+- **الحالة:** PARTIAL — Render domain mapping وTLS ودخول Google الحقيقي معلقة. Audit/R12.5.3/
+## [2026-12-16] — Cloudflare API MCP
+- **تم:** إضافة `cloudflare-api` remote MCP إلى `~/.config/opencode/opencode.json` على `https://mcp.cloudflare.com/mcp` (OAuth افتراضي Code Mode: search/execute/docs/whoami).
+- **التحقق:** PASS — JSON صالح، و`opencode mcp list` يعرض الخادم بـ`needs authentication`.
+- **الحالة:** PARTIAL — التفويض في المتصفح خطوة مستحقة على المستخدم (`/mcps` أو `opencode mcp auth cloudflare-api`)؛ لا push/deploy/تغيير cloudflare.
+- **ملفات:** `~/.config/opencode/opencode.json` (نسخة احتياطية مؤرخة).
 ## [2026-12-15] — R12.5 تجهيز تفعيل الإنتاج
 - **تم:** إغلاق D12 محليًا عبر override `css-what@8.1.0`؛ تقوية `/readyz/` لتشترط مخطط التجربة 0064–0065 وRLS/سياسات 0066؛ تجهيز تقارير وخطة/طلب اعتماد R12.5 من قراءة Render CLI/Neon MCP/dig/curl.
 - **التحقق:** PASS محليًا — audit 0، build 75 صفحة، typecheck 0 أخطاء، 994 اختبارًا (965 PASS/0 FAIL/29 SKIP)، rehearsal PG18 76 جدولًا/0 RLS/16 سلبيًا، 7 مسارات محلية 200 وlegacy 301 وخطوط أمان كاملة.

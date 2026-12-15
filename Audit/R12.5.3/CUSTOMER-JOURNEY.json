@@ -1,0 +1,12 @@
+{
+  "testId": "CUSTOMER-JOURNEY",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Real session through logout and resume",
+  "actual": "No Google callback, consent, provisioning, tenant isolation, profile, settings or re-login verified in production",
+  "evidence": "REAL-GOOGLE-OAUTH.json",
+  "httpStatus": null
+}

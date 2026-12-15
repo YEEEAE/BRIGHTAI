@@ -1,0 +1,89 @@
+{
+  "testId": "DATABASE-VERIFICATION",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "Neon production and staging",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Validated semantic parity and ledger",
+  "actual": {
+    "prod": [
+      {
+        "k": "columns",
+        "count": "741",
+        "digest": "609e95342faa580cf1144399daf77982"
+      },
+      {
+        "k": "constraints",
+        "count": "1259",
+        "digest": "fb765604cd6f669a0614c906fcad6bb6"
+      },
+      {
+        "k": "functions",
+        "count": "55",
+        "digest": "675c79b927ecc7eeab57a51042fffb6b"
+      },
+      {
+        "k": "indexes",
+        "count": "167",
+        "digest": "4f5140518bc0ffc7fa8cd83e9e88cf62"
+      },
+      {
+        "k": "policies",
+        "count": "152",
+        "digest": "64b5d7dbd843627764bcd9affa86ddf2"
+      },
+      {
+        "k": "triggers",
+        "count": "30",
+        "digest": "2702387bab7886d952030ffdd48a71d1"
+      }
+    ],
+    "stage": [
+      {
+        "k": "columns",
+        "count": "741",
+        "digest": "609e95342faa580cf1144399daf77982"
+      },
+      {
+        "k": "constraints",
+        "count": "1259",
+        "digest": "fd465aa831591af5cb753f40ce1a191e"
+      },
+      {
+        "k": "functions",
+        "count": "55",
+        "digest": "675c79b927ecc7eeab57a51042fffb6b"
+      },
+      {
+        "k": "indexes",
+        "count": "167",
+        "digest": "4f5140518bc0ffc7fa8cd83e9e88cf62"
+      },
+      {
+        "k": "policies",
+        "count": "152",
+        "digest": "64b5d7dbd843627764bcd9affa86ddf2"
+      },
+      {
+        "k": "triggers",
+        "count": "30",
+        "digest": "2702387bab7886d952030ffdd48a71d1"
+      }
+    ],
+    "login": "aigas_app_login",
+    "member": true,
+    "inherit": false,
+    "superuser": false,
+    "bypass": false,
+    "owned": 0,
+    "tables": 76,
+    "missingRLS": 0,
+    "forced": 18,
+    "delta": "aigas_fw_decisions GUARD fingerprint CHECK NOT VALID in production only. Same predicate. Historical rows unverified.",
+    "ledger": "42501 schema ops denied on both runtime logins. 0066 historical only.",
+    "tls": "pg_stat_ssl false for MCP backend. Render transport unknown."
+  },
+  "evidence": "Neon run_sql pg_class, pg_roles, pg_policies and catalog definition digests. migrations/0012 vs 0002",
+  "httpStatus": null
+}

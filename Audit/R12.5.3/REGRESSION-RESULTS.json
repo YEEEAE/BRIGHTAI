@@ -1,0 +1,28 @@
+{
+  "testId": "REGRESSION-RESULTS",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "local",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "PASS",
+  "expected": "No failures in executed local suite",
+  "actual": {
+    "build": true,
+    "typecheck": true,
+    "links": true,
+    "audit": 0,
+    "tests": 994,
+    "passed": 987,
+    "skipped": 7,
+    "failed": 0,
+    "additionalRuns": [
+      13,
+      5
+    ],
+    "googleFixture": true,
+    "trialHTTP": true,
+    "initial": "Sandbox listen EPERM. Re-run outside sandbox. Trial fixture concurrent tuple update resolved by serial fresh DB."
+  },
+  "evidence": "node --test --test-concurrency=1 tests/*.test.mjs, PG18, npm audit, google-direct-auth and trial-http E2E",
+  "httpStatus": null
+}

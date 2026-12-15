@@ -1,0 +1,35 @@
+{
+  "testId": "BROWSER-COMPATIBILITY",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "staging",
+  "releaseSHA": "7386c821c5ef44eba8b37464e50081c8740c7d26",
+  "status": "PASS",
+  "expected": "Reach Google in Chrome",
+  "actual": {
+    "widths": [
+      1366,
+      390,
+      768,
+      1440
+    ],
+    "keyboard": 768,
+    "firewall": 390,
+    "others": "home",
+    "unverified": [
+      "Firefox",
+      "Safari",
+      "physical mobile",
+      "slow network"
+    ]
+  },
+  "evidence": "Playwright Chrome fresh contexts, waitForURL Google commit",
+  "httpStatus": [
+    200,
+    200,
+    200,
+    302,
+    302,
+    200
+  ]
+}

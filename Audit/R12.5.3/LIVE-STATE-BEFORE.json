@@ -1,0 +1,21 @@
+{
+  "testId": "LIVE-STATE-BEFORE",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "mixed",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "FAIL",
+  "expected": "Public Node readiness",
+  "actual": {
+    "node": "dep-dcgrh3gu01pc73ent27g",
+    "static": "brightai-4x39.onrender.com",
+    "nodeSeconds": 27.932277,
+    "stagingSeconds": 14.716127
+  },
+  "evidence": "Render list_deploys, Cloudflare CNAME, HTTPS GET /readyz/",
+  "httpStatus": {
+    "node": 200,
+    "public": 404,
+    "stage": 200
+  }
+}

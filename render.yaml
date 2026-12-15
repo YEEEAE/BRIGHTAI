@@ -9,7 +9,8 @@ services:
     name: brightai-production
     plan: free
     region: ohio
-    autoDeployTrigger: off
+    branch: main
+    autoDeployTrigger: commit
     # The committed lockfile is package-lock.json; no pnpm lockfile is present.
     buildCommand: npm ci && npm run build
     # Validate on the isolated service URL first. Production routing requires

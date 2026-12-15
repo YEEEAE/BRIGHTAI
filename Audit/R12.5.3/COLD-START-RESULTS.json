@@ -1,0 +1,12 @@
+{
+  "testId": "COLD-START-RESULTS",
+  "timestamp": "2026-12-15T22:44:39.110197+00:00",
+  "timestampScope": "report UTC",
+  "environment": "production Node",
+  "releaseSHA": "645adc82e8a6abeae178b746e5e6954ace656818",
+  "status": "BLOCKED",
+  "expected": "Confirmed idle and wake retry",
+  "actual": "First observed readyz 27.932277s. Idle interval unknown. Session timeout 8s and OAuth timeout 15s.",
+  "evidence": "curl time_total, src/scripts/google-start.ts",
+  "httpStatus": null
+}
