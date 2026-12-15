@@ -1,0 +1,66 @@
+[
+  {
+    "width": 1366,
+    "network": [
+      [
+        "GET",
+        "/",
+        200
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        200
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200
+      ]
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "google": false
+  },
+  {
+    "width": 390,
+    "network": [
+      [
+        "GET",
+        "/products/firewall/",
+        200
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        200
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200
+      ],
+      [
+        "GET",
+        "ep-soft-firefly-bee0gzzl.neonauth.c-9.us-east-2.aws.neon.tech",
+        302
+      ],
+      [
+        "GET",
+        "accounts.google.com",
+        302
+      ],
+      [
+        "GET",
+        "accounts.google.com",
+        200
+      ],
+      [
+        "GET",
+        "accounts.google.com",
+        200
+      ]
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+    "google": true
+  }
+]

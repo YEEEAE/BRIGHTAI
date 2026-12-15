@@ -1,0 +1,71 @@
+{
+  "db": {
+    "prod": {
+      "project": "young-frog-60183055",
+      "current_database": "neondb",
+      "n": "76",
+      "missing": null,
+      "forced": "18",
+      "login": "aigas_app_login",
+      "policies": "152",
+      "receipts": "52",
+      "last_migration": "0066_aigas_abuse_table_rls.sql",
+      "failed": "0",
+      "role_info": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "snapshots": [
+        "r12.5.1-production-pre-migration"
+      ]
+    },
+    "stage": {
+      "project": "rapid-smoke-85386515",
+      "current_database": "neondb",
+      "n": "76",
+      "missing": null,
+      "forced": "18",
+      "login": "aigas_app_login",
+      "policies": "152",
+      "receipts": "62",
+      "last_migration": "0066_aigas_abuse_table_rls.sql",
+      "failed": "0",
+      "role_info": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "snapshots": [
+        "r4-staging-before-0062"
+      ]
+    }
+  },
+  "role_info_order": [
+    "login",
+    "inherit",
+    "bypassrls",
+    "superuser",
+    "runtime_member"
+  ],
+  "schema": "public.aigas_*",
+  "restore": "NOT RUN, no pending migrations identified",
+  "localPG18Rehearsal": "PASS",
+  "stagingGuards": "see staging.json",
+  "productionAuthenticated": "BLOCKED",
+  "cloudflare": {
+    "cacheBypass": [
+      "/auth/",
+      "/app/",
+      "/healthz",
+      "/readyz"
+    ],
+    "ssl": "full",
+    "worker": "brightai-ga4-edge",
+    "legacyWorkerAttached": false
+  }
+}

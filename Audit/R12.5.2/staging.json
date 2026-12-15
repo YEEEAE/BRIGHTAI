@@ -1,0 +1,203 @@
+[
+  {
+    "path": "/readyz/",
+    "status": 200,
+    "cache": "no-store, max-age=0",
+    "robots": "noindex, nofollow",
+    "commit": "7386c821c5ef44eba8b37464e50081c8740c7d26",
+    "state": "ready",
+    "dependencies": {
+      "database": "READY",
+      "auth": "READY",
+      "authProbe": "CACHED",
+      "portal": "ENABLED"
+    }
+  },
+  {
+    "path": "/healthz/",
+    "status": 200,
+    "cache": "no-store, max-age=0",
+    "robots": "noindex, nofollow",
+    "commit": "7386c821c5ef44eba8b37464e50081c8740c7d26"
+  },
+  {
+    "path": "/app/api/trial/workspace/summary/",
+    "status": 401,
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/auth/sign-in/",
+    "status": 200,
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/profile/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/settings/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/governance/",
+    "status": 301,
+    "location": "/app/lab/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/",
+    "status": 301,
+    "location": "/app/lab/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/",
+    "status": 301,
+    "location": "/app/lab/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/kernel/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/kernel/",
+    "status": 301,
+    "location": "/app/lab/kernel/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/firewall/",
+    "status": 301,
+    "location": "/app/lab/firewall/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/kernel/",
+    "status": 301,
+    "location": "/app/lab/kernel/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/firewall/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/firewall/",
+    "status": 301,
+    "location": "/app/lab/firewall/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/risk-engine/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/risk-engine/",
+    "status": 301,
+    "location": "/app/lab/risk-engine/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/risk-engine/",
+    "status": 301,
+    "location": "/app/lab/risk-engine/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/human-gate/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/human-gate/",
+    "status": 301,
+    "location": "/app/lab/human-gate/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/secure-chat/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/human-gate/",
+    "status": 301,
+    "location": "/app/lab/human-gate/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/secure-chat/",
+    "status": 301,
+    "location": "/app/lab/secure-chat/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/secure-chat/",
+    "status": 301,
+    "location": "/app/lab/secure-chat/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/app/lab/ledger/",
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F",
+    "cache": "private, no-store, max-age=0",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/demo/ledger/",
+    "status": 301,
+    "location": "/app/lab/ledger/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  },
+  {
+    "path": "/lab/ledger/",
+    "status": 301,
+    "location": "/app/lab/ledger/",
+    "cache": null,
+    "robots": "noindex, nofollow"
+  }
+]

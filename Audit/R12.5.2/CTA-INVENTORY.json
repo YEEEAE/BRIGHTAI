@@ -1,0 +1,1212 @@
+[
+  {
+    "page": "404.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "404.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "index.html",
+    "link": "/app/lab/",
+    "label": "افتح مختبر الحوكمة ↖"
+  },
+  {
+    "page": "index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "جرّب التقييم"
+  },
+  {
+    "page": "index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "افتح مختبر تقييم المخاطر ↖"
+  },
+  {
+    "page": "index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "about 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "about 2/index.html",
+    "link": "/app/lab/",
+    "label": "دليل المختبر"
+  },
+  {
+    "page": "about 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "authors 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "authors 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "compliance 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "compliance 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "contact 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "contact 2/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "ارجع إلى نتيجة المختبر"
+  },
+  {
+    "page": "contact 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "data-handling 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "data-handling 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "docs 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "docs 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "kernel 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "kernel 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "افتح مختبر Kernel"
+  },
+  {
+    "page": "kernel 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "pricing 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "pricing 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "privacy 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "privacy 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/",
+    "label": "افتح مختبر الحوكمة ←"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/",
+    "label": "استكشف مختبر الحوكمة"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "استكشف تجربة Firewall"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "استكشف تجربة Risk Engine"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "استكشف تجربة Human Gate"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "استكشف تجربة Ledger"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "استكشف تجربة Secure Chat"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "استكشف تجربة Kernel ←"
+  },
+  {
+    "page": "products 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "جرّب ببيانات اصطناعية"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "راجع النتيجة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "جرّب ببيانات اصطناعية"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "راجع النتيجة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "جرّب ببيانات اصطناعية"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "راجع النتيجة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "جرّب ببيانات اصطناعية"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "راجع النتيجة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "جرّب ببيانات اصطناعية"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "راجع النتيجة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/",
+    "label": "افتح مختبر الحوكمة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/auth/sign-in/?trial=48h",
+    "label": "تابع إلى تجربة 48 ساعة"
+  },
+  {
+    "page": "request-access 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "resources 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "resources 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "services 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "services 2/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "افتح مختبر Firewall وافحص عينة اصطناعية ←"
+  },
+  {
+    "page": "services 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "solutions 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "solutions 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "terms 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "terms 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "trust 2/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "trust 2/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "authors 2/brightai-team/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "authors 2/brightai-team/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "authors 2/yazeed-alshareef/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "authors 2/yazeed-alshareef/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "docs 2/design-system/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "بوابة التطبيق"
+  },
+  {
+    "page": "knowledge 2/ai-audit-trail/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-audit-trail/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "تجربة تعليميةتجربة Ledger التعليمية وحدودهاافحص مثالًا تعليميًا يربط القرار بمرجع دليله."
+  },
+  {
+    "page": "knowledge 2/ai-audit-trail/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-bias-fairness/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-bias-fairness/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-bias-fairness/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-contract-clauses/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-contract-clauses/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "تجربة تعليميةتجربة Ledger التعليمية وحدودهاافحص مثالًا تعليميًا يربط القرار بمرجع دليله."
+  },
+  {
+    "page": "knowledge 2/ai-contract-clauses/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-cybersecurity-nca/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-cybersecurity-nca/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/ai-cybersecurity-nca/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-data-residency-saudi/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-data-residency-saudi/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-data-residency-saudi/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-employee-training/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-employee-training/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "تجربة تعليميةتجربة Secure Chat التعليمية وحدودهاجرّب تمييز الطلب المسموح من الطلب الذي يحتاج مراجعة."
+  },
+  {
+    "page": "knowledge 2/ai-employee-training/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-governance-committee-raci/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-governance-committee-raci/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/ai-governance-committee-raci/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-governance-financial-sector/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-governance-financial-sector/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-governance-financial-sector/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-governance-healthcare/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-governance-healthcare/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-governance-healthcare/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-governance-saudi/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-governance-saudi/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/ai-governance-saudi/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-hallucinations-controls/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-hallucinations-controls/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/ai-hallucinations-controls/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-impact-assessment/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-impact-assessment/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-impact-assessment/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-inventory-register/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-inventory-register/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/ai-inventory-register/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-risk-assessment/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-risk-assessment/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-risk-assessment/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-use-policy-employees/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-use-policy-employees/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "تجربة تعليميةتجربة Secure Chat التعليمية وحدودهاجرّب تمييز الطلب المسموح من الطلب الذي يحتاج مراجعة."
+  },
+  {
+    "page": "knowledge 2/ai-use-policy-employees/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/ai-vendor-assessment/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/ai-vendor-assessment/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/ai-vendor-assessment/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/choose-ai-governance-platform/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/choose-ai-governance-platform/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/choose-ai-governance-platform/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/data-breach-72-hours-ai/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/data-breach-72-hours-ai/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/data-breach-72-hours-ai/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/data-classification-for-ai/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/data-classification-for-ai/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/data-classification-for-ai/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/data-governance-vs-ai-governance/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/data-governance-vs-ai-governance/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/data-governance-vs-ai-governance/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/deepfake-policy-organizations/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/deepfake-policy-organizations/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/deepfake-policy-organizations/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/iso-42001-saudi/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/iso-42001-saudi/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "تجربة تعليميةتجربة Ledger التعليمية وحدودهاافحص مثالًا تعليميًا يربط القرار بمرجع دليله."
+  },
+  {
+    "page": "knowledge 2/iso-42001-saudi/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/pdpl-and-ai/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/pdpl-and-ai/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/pdpl-and-ai/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/prompt-injection/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/prompt-injection/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/prompt-injection/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/protect-company-data-chatgpt/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/protect-company-data-chatgpt/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "تجربة تعليميةتجربة Firewall التعليمية وحدودهاجرّب فحص نص اصطناعي وحدود السماح والتنقيح والمنع."
+  },
+  {
+    "page": "knowledge 2/protect-company-data-chatgpt/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-ethics-principles/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-ethics-principles/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/saudi-ai-ethics-principles/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-law-binding-vs-guidance/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-law-binding-vs-guidance/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/saudi-ai-law-binding-vs-guidance/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-regulators-map/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/saudi-ai-regulators-map/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/saudi-ai-regulators-map/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-adoption-framework/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-adoption-framework/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر نواة الحوكمة"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-adoption-framework/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "تجربة تعليميةتجربة Human Gate التعليمية وحدودهاجرّب فصل إعداد الطلب عن مراجعته واعتماده."
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-adoption-framework/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-ethics-self-assessment/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-ethics-self-assessment/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "اطّلع على مختبر نواة الحوكمة"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-ethics-self-assessment/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "تجربة تعليميةتجربة Risk Engine التعليمية وحدودهاجرّب توثيق الخطر والضابط وحدود قرار القبول ببيانات ا"
+  },
+  {
+    "page": "knowledge 2/sdaia-ai-ethics-self-assessment/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/sdaia-generative-ai-guidelines/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/sdaia-generative-ai-guidelines/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "تجربة تعليميةتجربة Secure Chat التعليمية وحدودهاجرّب تمييز الطلب المسموح من الطلب الذي يحتاج مراجعة."
+  },
+  {
+    "page": "knowledge 2/sdaia-generative-ai-guidelines/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "knowledge 2/shadow-ai-detection/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "knowledge 2/shadow-ai-detection/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "تجربة تعليميةتجربة Secure Chat التعليمية وحدودهاجرّب تمييز الطلب المسموح من الطلب الذي يحتاج مراجعة."
+  },
+  {
+    "page": "knowledge 2/shadow-ai-detection/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "pillars 2/privacy/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "pillars 2/privacy/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "pillars 2/safety/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "pillars 2/safety/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "pillars 2/transparency/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "pillars 2/transparency/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "Firewall←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "Ledger←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "Human Gate←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "Risk Engine←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "Secure Chat←"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "◈ بوابة Kernel"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "ابدأ تجربة المنتج في حسابك"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "استكشف سيناريو التجربة"
+  },
+  {
+    "page": "products 2/firewall/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "Firewall←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "Ledger←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "Human Gate←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "Risk Engine←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "Secure Chat←"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "◈ بوابة Kernel"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "ابدأ تجربة المنتج في حسابك"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "استكشف سيناريو التجربة"
+  },
+  {
+    "page": "products 2/human-gate/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "Firewall←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "Ledger←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "Human Gate←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "Risk Engine←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "Secure Chat←"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "◈ بوابة Kernel"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "ابدأ تجربة المنتج في حسابك"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "استكشف سيناريو التجربة"
+  },
+  {
+    "page": "products 2/ledger/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "Firewall←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "Ledger←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "Human Gate←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "Risk Engine←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "Secure Chat←"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "◈ بوابة Kernel"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "ابدأ تجربة المنتج في حسابك"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "استكشف سيناريو التجربة"
+  },
+  {
+    "page": "products 2/risk-engine/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/firewall/",
+    "label": "Firewall←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/ledger/",
+    "label": "Ledger←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/human-gate/",
+    "label": "Human Gate←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/risk-engine/",
+    "label": "Risk Engine←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "Secure Chat←"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "◈ بوابة Kernel"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "ابدأ تجربة المنتج في حسابك"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/secure-chat/",
+    "label": "استكشف سيناريو التجربة"
+  },
+  {
+    "page": "products 2/secure-chat/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "resources 2/ai-risk-register/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "resources 2/ai-risk-register/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "resources 2/ai-use-policy/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "resources 2/ai-use-policy/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "resources 2/responsibility-evidence-matrix/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "resources 2/responsibility-evidence-matrix/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "solutions 2/enterprise/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "solutions 2/enterprise/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "solutions 2/finance/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "solutions 2/finance/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "solutions 2/government/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "solutions 2/government/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "solutions 2/healthcare/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "solutions 2/healthcare/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "docs 2/topics/ai-data-security/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "docs 2/topics/ai-data-security/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "docs 2/topics/ai-governance/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "docs 2/topics/ai-governance/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  },
+  {
+    "page": "docs 2/topics/ai-risk/index.html",
+    "link": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "label": "جرّب، لا تتخيّل←"
+  },
+  {
+    "page": "docs 2/topics/ai-risk/index.html",
+    "link": "/app/lab/kernel/",
+    "label": "مختبر النواة"
+  }
+]

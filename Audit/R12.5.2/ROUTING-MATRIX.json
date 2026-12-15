@@ -1,0 +1,198 @@
+[
+  [
+    "/app/lab/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/healthz/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/readyz/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/profile/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/settings/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/auth/sign-in/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/api/trial/status/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/governance/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/kernel/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/kernel/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/kernel/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/firewall/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/firewall/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/firewall/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/risk-engine/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/risk-engine/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/risk-engine/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/ledger/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/ledger/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/ledger/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/human-gate/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/human-gate/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/human-gate/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/app/lab/secure-chat/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/lab/secure-chat/",
+    200,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ],
+  [
+    "/demo/secure-chat/",
+    404,
+    null,
+    "public, max-age=0, s-maxage=300",
+    "DYNAMIC"
+  ]
+]

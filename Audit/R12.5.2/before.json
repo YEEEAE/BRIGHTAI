@@ -1,0 +1,152 @@
+[
+  {
+    "width": 1366,
+    "path": "/",
+    "network": [
+      [
+        "GET",
+        "/",
+        200,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        404,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200,
+        "DYNAMIC",
+        null
+      ]
+    ],
+    "errors": [
+      "status of 404"
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "end": "/",
+    "dialog": 0
+  },
+  {
+    "width": 1366,
+    "path": "/products/firewall/",
+    "network": [
+      [
+        "GET",
+        "/products/firewall/",
+        200,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        404,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200,
+        "DYNAMIC",
+        null
+      ],
+      [
+        "HEAD",
+        "/auth/sign-in/",
+        404,
+        "DYNAMIC",
+        null
+      ]
+    ],
+    "errors": [
+      "status of 404",
+      "status of 404",
+      "status of 404"
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "end": "/products/firewall/",
+    "dialog": 1
+  },
+  {
+    "width": 390,
+    "path": "/",
+    "network": [
+      [
+        "GET",
+        "/",
+        200,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        404,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200,
+        "DYNAMIC",
+        null
+      ]
+    ],
+    "errors": [
+      "status of 404"
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "end": "/",
+    "dialog": 0
+  },
+  {
+    "width": 390,
+    "path": "/products/firewall/",
+    "network": [
+      [
+        "GET",
+        "/products/firewall/",
+        200,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "GET",
+        "/auth/api/get-session/",
+        404,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ],
+      [
+        "POST",
+        "/auth/google/start/",
+        200,
+        "DYNAMIC",
+        null
+      ],
+      [
+        "HEAD",
+        "/auth/sign-in/",
+        404,
+        "DYNAMIC",
+        "public, max-age=0, s-maxage=300"
+      ]
+    ],
+    "errors": [
+      "status of 404",
+      "status of 404",
+      "status of 404"
+    ],
+    "href": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "end": "/products/firewall/",
+    "dialog": 1
+  }
+]
