@@ -1,4 +1,5 @@
 import { createWorkspaceAuth, getWorkspaceSession } from './workspace-context';
+import { startGoogleOAuth } from './google-start';
 
 const card = document.querySelector<HTMLElement>('.auth-card');
 if (card) mount(card);
@@ -46,18 +47,7 @@ function mount(card: HTMLElement) {
 
   google?.addEventListener('click', () => {
     void run('جارٍ الانتقال إلى Google…', 'تعذر بدء تسجيل الدخول. حاول مرة ثانية.', async () => {
-      const response = await fetch('/auth/google/start/', {
-        method: 'POST',
-        credentials: 'same-origin',
-        redirect: 'error',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ destination: google.dataset.google }),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error('Google OAuth start failed');
-      const { url } = await response.json();
-      if (typeof url !== 'string') throw new Error('Missing Google OAuth URL');
-      location.assign(url);
+      await startGoogleOAuth(google.dataset.google ?? '', card.dataset.workspacePath);
     });
   });
 

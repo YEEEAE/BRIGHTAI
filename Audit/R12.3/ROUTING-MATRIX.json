@@ -1,0 +1,633 @@
+{
+  "generatedAt": "2026-12-15T16:21:22.530465+00:00",
+  "baselineHead": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "workingTree": "uncommitted R12.3 fixes on baseline",
+  "officialRoutes": [
+    "/app/lab/",
+    "/app/lab/firewall/",
+    "/app/lab/risk-engine/",
+    "/app/lab/human-gate/",
+    "/app/lab/ledger/",
+    "/app/lab/secure-chat/",
+    "/app/lab/kernel/"
+  ],
+  "environments": {
+    "local": {
+      "base": "http://127.0.0.1:4482 (built artifact, no DB/Auth config)",
+      "routes": {
+        "/app/lab/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/firewall/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/risk-engine/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/human-gate/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/ledger/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/secure-chat/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/lab/kernel/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/profile/": {
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/settings/": {
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/auth/sign-in/": {
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/auth/sign-up/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/auth/trial/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/auth/google/callback/": {
+          "status": 303,
+          "location": "/auth/sign-up/?mode=sign-in&google=unavailable",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/healthz/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/readyz/": {
+          "status": 503,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/demo/": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": null,
+          "cdnCacheControl": null
+        },
+        "/lab/": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": null,
+          "cdnCacheControl": null
+        },
+        "/lab/firewall/": {
+          "status": 301,
+          "location": "/app/lab/firewall/",
+          "cacheControl": null,
+          "cdnCacheControl": null
+        },
+        "/app/lab.html": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "/app/trial/": {
+          "status": 302,
+          "location": "/app/lab/",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        },
+        "POST /auth/google/start/ (bad origin)": {
+          "status": 503,
+          "location": null,
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store"
+        }
+      },
+      "verdict": "PASS official seven 200; redirects 301; auth guarded 302/303; readyz 503 expected setup_required"
+    },
+    "candidate": {
+      "base": "https://brightai-r51-audit.onrender.com",
+      "service": "brightai-r51-audit (srv-dc400fk9v7es73df3cc0)",
+      "deployedCommit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "routes": {
+        "/app/lab/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/firewall/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/risk-engine/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/human-gate/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/ledger/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/secure-chat/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/lab/kernel/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "index, follow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/profile/": {
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/settings/": {
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/auth/sign-in/": {
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/auth/sign-up/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/auth/trial/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/auth/google/callback/": {
+          "status": 303,
+          "location": "/auth/sign-up/?mode=sign-in&google=unavailable",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/healthz/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/readyz/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/api/trial-availability/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "no-store",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/demo/": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": null
+        },
+        "/lab/": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": null
+        },
+        "/app/lab.html": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/app/trial/": {
+          "status": 302,
+          "location": "/app/lab/",
+          "cacheControl": "private, no-store, max-age=0",
+          "cdnCacheControl": "no-store",
+          "cloudflareCacheControl": null,
+          "xRobotsTag": "noindex, nofollow",
+          "contentSecurityPolicyPresent": true
+        },
+        "/lab/firewall/": {
+          "status": 301,
+          "location": "/app/lab/firewall/",
+          "cacheControl": null
+        },
+        "/lab/risk-engine/": {
+          "status": 301,
+          "location": "/app/lab/risk-engine/",
+          "cacheControl": null
+        },
+        "/lab/human-gate/": {
+          "status": 301,
+          "location": "/app/lab/human-gate/",
+          "cacheControl": null
+        },
+        "/lab/ledger/": {
+          "status": 301,
+          "location": "/app/lab/ledger/",
+          "cacheControl": null
+        },
+        "/lab/secure-chat/": {
+          "status": 301,
+          "location": "/app/lab/secure-chat/",
+          "cacheControl": null
+        },
+        "/lab/kernel/": {
+          "status": 301,
+          "location": "/app/lab/kernel/",
+          "cacheControl": null
+        },
+        "/demo/governance/": {
+          "status": 301,
+          "location": "/app/lab/",
+          "cacheControl": null
+        },
+        "/demo/firewall/": {
+          "status": 301,
+          "location": "/app/lab/firewall/",
+          "cacheControl": null
+        },
+        "POST /auth/google/start/ (bad origin)": {
+          "status": 503,
+          "note": "candidate lacks AIGAS_GOOGLE_OAUTH_ENABLED; flowConfig returns AUTH_SETUP_REQUIRED before origin decision"
+        },
+        "/app/api/trial/workspace/summary/": {
+          "status": 401,
+          "cacheControl": "private, no-store, max-age=0",
+          "code": "UNAUTHORIZED"
+        },
+        "/app/api/kernel/": {
+          "status": 401,
+          "cacheControl": "private, no-store, max-age=0",
+          "code": "UNAUTHORIZED"
+        },
+        "/auth/api/get-session/": {
+          "status": 200,
+          "cacheControl": "private, no-store, max-age=0",
+          "body": "null"
+        }
+      },
+      "verdict": "PARTIAL: SSR seven 200/no-store, APIs 401, redirects 301; stale commit, no Google OAuth flag, uses audit DB, not production target"
+    },
+    "production": {
+      "base": "https://brightai.live",
+      "routes": {
+        "/app/lab/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/firewall/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/risk-engine/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/human-gate/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/ledger/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/secure-chat/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/lab/kernel/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/profile/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/settings/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/auth/sign-in/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/auth/sign-up/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/auth/trial/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/auth/google/callback/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/healthz/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/readyz/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/api/trial-availability/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/demo/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/app/lab.html": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/app/trial/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "cdnCacheControl": null,
+          "cloudflareCacheControl": null,
+          "xRobotsTag": null,
+          "contentSecurityPolicyPresent": false
+        },
+        "/lab/firewall/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/risk-engine/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/human-gate/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/ledger/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/secure-chat/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/lab/kernel/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/demo/governance/": {
+          "status": 200,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "/demo/firewall/": {
+          "status": 404,
+          "location": null,
+          "cacheControl": "public, max-age=0, s-maxage=300",
+          "legacyNote": "stale public simulator artifact served by static origin"
+        },
+        "POST /auth/google/start/ (bad origin)": {
+          "status": 200,
+          "bodyEmpty": true,
+          "note": "static site answers POST with empty 200; no auth action exists on static origin"
+        }
+      },
+      "verdict": "NO-GO: static origin; seven official routes 404; auth/APIs 404; legacy /lab/* simulator 200; only nosniff security header"
+    },
+    "staging": {
+      "base": "https://brightai-auth-staging.onrender.com",
+      "deployedCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "/app/lab/": {
+        "status": 404
+      },
+      "verdict": "BLOCKED: old commit before lab SSR; Google flag true but no lab routes."
+    }
+  },
+  "evidence": [
+    "evidence/live-http-probes.json",
+    "evidence/legacy-routes-probes.json",
+    "evidence/local-http-probes.json"
+  ]
+}

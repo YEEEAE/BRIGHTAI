@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "stage": "R12.3",
+  "generatedAt": "2026-12-15T16:20:00Z",
+  "baselineHead": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "workingTree": "uncommitted local fixes; no push/deploy/DDL/DNS changes",
+  "localAcceptance": {
+    "status": "PASS_WITH_LIMITS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "unitTests": { "command": "node --test --test-concurrency=3 tests/*.test.mjs", "tests": 991, "pass": 962, "fail": 0, "skipped": 29 },
+    "browserE2E": { "status": "PASS", "googleProvider": "local HTTPS fixture", "productsUi": 5, "secureChatFailClosed": true, "no404": true },
+    "browserE2ELiveLocalOllama": { "status": "PASS", "nodeEnv": "test", "model": "qwen3.5:4b", "secureChatLive": true, "followUp": true },
+    "dbRehearsal": "PASS (PG18.6, 76 tables, 16 negative cases)",
+    "limits": [
+      "Real Google account chooser and real account identity are NOT executed; owner test account is required.",
+      "Production provider approval is NOT granted; live completion was local synthetic only."
+    ]
+  },
+  "stagingAcceptance": {
+    "status": "BLOCKED",
+    "candidateService": "brightai-r51-audit (srv-dc400fk9v7es73df3cc0)",
+    "candidateCommit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+    "candidateBaselineMatch": false,
+    "candidateOfficialRoutes": "7/7 HTTP 200 (public entry) with no-store",
+    "candidateApisUnauthenticated": "401 with private no-store",
+    "candidateGoogleOAuthFlagPresent": false,
+    "candidateDatabase": "Neon audit raspy-surf (76 tables, 152 policies, 0 tables without RLS) — not production",
+    "stagingService": "brightai-auth-staging (srv-dc95jn8m7kps73fek4ng)",
+    "stagingCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+    "stagingLabRoute": "404",
+    "stagingDatabaseGap": "rapid-smoke has 2 tables without RLS (aigas_trial_auth_events, aigas_trial_rate_limits)"
+  },
+  "productionAcceptance": {
+    "status": "NO_GO",
+    "origin": "Render static BRIGHTAI srv-d7m5bcjbc2fs73826v20 publishPath dist/client autoDeploy=yes",
+    "customDomains": ["brightai.live", "www.brightai.live"],
+    "liveCommit": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1 (static build)",
+    "officialRoutes": "0/7 (all 404)",
+    "authRoutes": "404",
+    "apis": "404",
+    "legacyLabRoutes": "7/7 return 200 (stale public simulator artifact) — must be purged/redirected by Node origin",
+    "securityHeadersLive": "only X-Content-Type-Options: nosniff; CSP/HSTS/Referrer-Policy/XFO/Permissions-Policy absent",
+    "nodeOriginBound": false,
+    "productionNeon": "young-frog-60183055 / br-young-bird-b43proeb: 31 tables, 2 policies, aigas_runtime absent; Google standard provider configured with trusted origin https://brightai.live",
+    "provider": "NOT_APPROVED for production (Ollama localhost unreachable from Render; private HTTPS or Groq enrollment required)",
+    "openP0": 4,
+    "openP1": 4
+  },
+  "blockers": [
+    { "id": "B1", "priority": "P0", "title": "Static origin owns brightai.live", "evidence": "evidence/live-http-probes.json; evidence/render-topology.json" },
+    { "id": "B2", "priority": "P0", "title": "Legacy /lab/* public simulator still 200 on production", "evidence": "evidence/legacy-routes-probes.json" },
+    { "id": "B3", "priority": "P0", "title": "No production-ready Node origin at HEAD with Google flag and production Neon", "evidence": "evidence/render-topology.json" },
+    { "id": "B4", "priority": "P0", "title": "Production Neon schema/RLS/runtime role gap", "evidence": "evidence/neon-parity.json" },
+    { "id": "B5", "priority": "P1", "title": "Production live security headers incomplete", "evidence": "evidence/live-http-probes.json" },
+    { "id": "B6", "priority": "P1", "title": "Candidate env lacks pinned-release/canonical-origin and has staging origin", "evidence": "evidence/render-topology.json" },
+    { "id": "B7", "priority": "P1", "title": "Static service holds unused provider secrets", "evidence": "evidence/render-topology.json" },
+    { "id": "B8", "priority": "P1", "title": "Production AI provider not approved", "evidence": "src/server/governance/provider-gate.mjs; local Ollama loopback only" }
+  ],
+  "ownerActionsRequired": [
+    "Review, commit and push the local R12.3 changes (agent may not push).",
+    "Approve production Neon snapshot + parity migration/role provisioning; never use audit/staging DB.",
+    "Create/configure production Node Render service or promote candidate with production env and pinned release SHA.",
+    "Cut over Cloudflare DNS from static to Node origin; purge stale static /lab/* artifacts; align Worker routing/headers.",
+    "Execute real Google consent with an authorized test account and verify identity/claims.",
+    "Approve production AI provider (private HTTPS Ollama or enrolled Groq) or keep Secure Chat fail-closed."
+  ],
+  "evidence": [
+    "evidence/tests-summary.json",
+    "evidence/typecheck.log",
+    "evidence/build.log",
+    "evidence/google-direct-e2e.log",
+    "evidence/google-direct-live-ollama.log",
+    "evidence/t16-live-synthetic.log",
+    "evidence/db-migration-rehearsal.json",
+    "evidence/live-http-probes.json",
+    "evidence/legacy-routes-probes.json",
+    "evidence/local-http-probes.json",
+    "evidence/render-topology.json",
+    "evidence/dns-observations.json",
+    "evidence/neon-parity.json"
+  ]
+}

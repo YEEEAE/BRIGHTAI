@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "stage": "R12.3",
+  "generatedAt": "2026-12-15T16:25:00Z",
+  "baselineHead": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "methodology": "Gate-based; BLOCKED/FAIL gates contribute 0. Local score measures only local-verifiable scope; production is scored separately and never inherits local success.",
+  "scores": {
+    "localAcceptance": {
+      "score": 92,
+      "max": 100,
+      "status": "PASS_WITH_LIMITS",
+      "gates": {
+        "typecheck": { "status": "PASS", "evidence": "evidence/typecheck.log" },
+        "build": { "status": "PASS", "evidence": "evidence/build.log" },
+        "unitTests": { "status": "PASS", "detail": "962/0/29 of 991", "evidence": "evidence/tests-summary.json" },
+        "failedTestsClosure": { "status": "PASS", "detail": "7 stale contracts closed without deletion/weakening" },
+        "oauthBrowserFixture": { "status": "PASS", "detail": "direct CTA, duplicate-click=1 POST, cancel/failure no loop, session reuse, signout no Google bounce" },
+        "fiveProductsUi": { "status": "PASS", "detail": "Firewall/Risk/Human Gate/Ledger/Secure Chat via UI; live local synthetic completion + follow-up" },
+        "dbRehearsal": { "status": "PASS", "detail": "PG18.6 76 tables, 16 negative cases" },
+        "realGoogleAccount": { "status": "NOT_RUN_OWNER", "detail": "no authorized test credentials; fixture is not proof of real Google" },
+        "productionProvider": { "status": "NOT_APPROVED", "detail": "local synthetic only; production must stay fail-closed" }
+      }
+    },
+    "stagingAcceptance": {
+      "score": 27,
+      "max": 100,
+      "status": "BLOCKED",
+      "gates": {
+        "nodeSsrSevenRoutes": { "status": "PASS", "detail": "candidate b17c3753: 7/7 200 no-store; APIs 401 no-store; legacy 301" },
+        "headCommitMatch": { "status": "FAIL", "detail": "candidate b17c3753 vs baseline 5fde9c85 + local fixes" },
+        "googleOAuthEnabled": { "status": "FAIL", "detail": "AIGAS_GOOGLE_OAUTH_ENABLED absent on candidate" },
+        "pinnedReleaseEnforced": { "status": "FAIL", "detail": "AIGAS_REQUIRE_PINNED_RELEASE absent on candidate" },
+        "productionDatabaseIsolation": { "status": "FAIL", "detail": "candidate uses Neon audit; staging rapid has 2 tables without RLS; staging service old 69e872cc with /app/lab 404" },
+        "securityHeadersOnNode": { "status": "PASS", "detail": "candidate returns CSP/HSTS/etc." }
+      }
+    },
+    "productionAcceptance": {
+      "score": 8,
+      "max": 100,
+      "status": "NO_GO",
+      "gates": {
+        "officialSevenRoutes": { "status": "FAIL", "detail": "0/7 (404 on static)" },
+        "authAndApiRoutes": { "status": "FAIL", "detail": "404 on static" },
+        "noLegacyPublicSimulator": { "status": "FAIL", "detail": "/lab/* 7/7 200 and /demo/governance/ 200 stale static artifact" },
+        "nodeOriginBound": { "status": "FAIL", "detail": "custom domains on static BRIGHTAI; candidate no custom domain" },
+        "googleOAuthReal": { "status": "BLOCKED", "detail": "production Neon has standard Google provider + trusted origin; no Node origin/flag/real consent" },
+        "neonProductionParity": { "status": "FAIL", "detail": "31 tables, 2 policies, aigas_runtime absent" },
+        "releaseShaPinned": { "status": "FAIL", "detail": "no production Node release at HEAD; static autoDeploy only" },
+        "securityHeadersLive": { "status": "FAIL", "detail": "only nosniff; CSP/HSTS/Referrer/XFO/Permissions absent" },
+        "cacheControlPrivateNoStore": { "status": "FAIL", "detail": "static returns public s-maxage=300 for app/auth/404" },
+        "providerApproved": { "status": "FAIL", "detail": "NOT_APPROVED" },
+        "realGoogleJourney": { "status": "BLOCKED", "detail": "requires production Node origin + owner test account" },
+        "ownerAuthorization": { "status": "PENDING", "detail": "no external changes authorized/executed" },
+        "githubActions": { "status": "OUT_OF_SCOPE", "detail": "instructed not to fix" }
+      }
+    }
+  },
+  "openBlockers": {
+    "p0": [
+      "Static origin owns brightai.live (all SSR/auth/API 404)",
+      "Legacy /lab/* and /demo/governance/ still 200 (public simulator artifact)",
+      "No production Node origin at HEAD with Google flag on production Neon",
+      "Neon production schema/RLS/runtime role gap (31 tables, no aigas_runtime)"
+    ],
+    "p1": [
+      "Production security headers incomplete (nosniff only)",
+      "Candidate lacks pinned-release/canonical-origin and carries staging origin",
+      "Unused provider secrets on static service",
+      "Production AI provider NOT_APPROVED"
+    ]
+  },
+  "verdict": {
+    "local": "PASS_WITH_LIMITS",
+    "staging": "BLOCKED",
+    "production": "NO_GO",
+    "released": false,
+    "note": "No local pass is promoted to production acceptance. External execution awaits owner authorization."
+  }
+}

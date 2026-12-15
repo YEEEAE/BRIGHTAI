@@ -1,0 +1,246 @@
+{
+  "capturedAt": "2026-12-15T16:21:06.722721+00:00",
+  "environment": "local built artifact, NODE_ENV=production, AIGAS_APP_ENABLED=true, no DATABASE_URL/Neon Auth config, port 4482",
+  "routes": {
+    "/app/lab/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/firewall/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/risk-engine/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/human-gate/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/ledger/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/secure-chat/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/lab/kernel/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "index, follow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000000\"><link rel=\"preloa"
+    },
+    "/app/profile/": {
+      "status": 302,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F"
+      },
+      "body_prefix": ""
+    },
+    "/app/settings/": {
+      "status": 302,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F"
+      },
+      "body_prefix": ""
+    },
+    "/auth/sign-in/": {
+      "status": 302,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/auth/sign-up/?mode=sign-in"
+      },
+      "body_prefix": ""
+    },
+    "/auth/sign-up/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\" data-astro-cid-3dbosyr3><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex"
+    },
+    "/auth/trial/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-type": "text/html"
+      },
+      "body_prefix": "<!DOCTYPE html><html lang=\"ar-SA\" dir=\"rtl\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\""
+    },
+    "/auth/google/callback/": {
+      "status": 303,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/auth/sign-up/?mode=sign-in&google=unavailable"
+      },
+      "body_prefix": ""
+    },
+    "/healthz/": {
+      "status": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body_prefix": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"5fde9c850a6c2f36f9be3454899506fa8d1dbac1\"}"
+    },
+    "/readyz/": {
+      "status": 503,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "cache-control": "no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body_prefix": "{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"الخدمة غير متاحة مؤقتًا.\",\"dependencyStatus\":\"temporarily unavailable\",\"requestId\":\"0379d20f-ede3-4443-bdf9-73b2fbc58032\"}"
+    },
+    "/demo/": {
+      "status": 301,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "location": "/app/lab/"
+      },
+      "body_prefix": ""
+    },
+    "/lab/": {
+      "status": 301,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "location": "/app/lab/"
+      },
+      "body_prefix": ""
+    },
+    "/lab/firewall/": {
+      "status": 301,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'self'; report-uri /api/security/csp-report/",
+        "location": "/app/lab/firewall/"
+      },
+      "body_prefix": ""
+    },
+    "/app/lab.html": {
+      "status": 301,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/app/lab/"
+      },
+      "body_prefix": ""
+    },
+    "/app/trial/": {
+      "status": 302,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "location": "/app/lab/"
+      },
+      "body_prefix": ""
+    },
+    "POST /auth/google/start/ (bad origin)": {
+      "status": 503,
+      "headers": {
+        "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; script-src-attr 'none'; style-src 'self' 'sha256-BdNspLynP6vZMI4tacHjKIg8mS2Jnj3CAcxWk92zRKc='; style-src-attr 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; frame-ancestors 'none'; report-uri /api/security/csp-report/",
+        "cache-control": "private, no-store, max-age=0",
+        "cdn-cache-control": "no-store",
+        "cloudflare-cdn-cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-type": "application/json"
+      },
+      "body_prefix": "{\"code\":\"AUTH_SETUP_REQUIRED\",\"message\":\"تعذر بدء تسجيل الدخول باستخدام Google.\",\"contract\":{\"version\":\"aigas-http-v1\",\"error\":\"aigas-error-v1\"}}"
+    }
+  }
+}

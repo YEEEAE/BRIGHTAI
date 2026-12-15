@@ -111,7 +111,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
       sync();
       void submit('review');
     }, 'btn-xs')));
-    followUps.hidden = items.length === 0 || !writable || !!controller;
+    followUps.hidden = items.length === 0 || !writable || !!controller || !current?.turns.length;
   }
   const banner = get('workspaceBanner');
   const reviewBox = get('chatReview');
@@ -438,6 +438,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
     } finally {
       if (controller === request) controller = undefined;
       renderList();
+      renderFollowUps();
       sync();
     }
   }

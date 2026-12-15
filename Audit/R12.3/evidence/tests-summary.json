@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-15T16:10:15.729916+00:00",
+  "command": "node --test --test-concurrency=3 tests/*.test.mjs",
+  "exitCode": 0,
+  "tests": 991,
+  "suites": 1,
+  "pass": 962,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 29,
+  "baselineHead": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "workingTree": "local modifications (see git diff)"
+}

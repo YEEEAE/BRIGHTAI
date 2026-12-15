@@ -1,7 +1,19 @@
 // Start the existing same-origin Google OAuth contract. The browser posts JSON
 // to /auth/google/start/ (Origin + Sec-Fetch-Site enforced by the server), then
 // navigates to the provider URL. A verified app session skips Google entirely.
-export async function startGoogleOAuth(destination: string, destinationPath?: string): Promise<void> {
+import { isAllowedGoogleOAuthUrl } from '../shared/google-oauth-target.mjs';
+
+type PendingStart = { key: string; promise: Promise<void> };
+
+// Repeated clicks share one in-flight start: the session probe and the OAuth
+// initiation are never sent twice while the first navigation is pending.
+let pendingStart: PendingStart | null = null;
+
+function startKey(destination: string, destinationPath?: string): string {
+  return `${destination}\n${destinationPath ?? ''}`;
+}
+
+async function startOnce(destination: string, destinationPath?: string): Promise<void> {
   if (destinationPath?.startsWith('/') && !destinationPath.startsWith('//') && !/[\\\r\n]/.test(destinationPath)) {
     try {
       const sessionResponse = await fetch('/auth/api/get-session/?disableCookieCache=true', {
@@ -39,6 +51,18 @@ export async function startGoogleOAuth(destination: string, destinationPath?: st
     });
   }
   const { url } = data;
-  if (typeof url !== 'string' || !url.startsWith('https://')) throw new Error('تعذر بدء تسجيل الدخول.');
+  // Never navigate to an arbitrary https URL supplied by a response. Only the
+  // Neon Auth provider contract and Google's own OAuth endpoint are accepted.
+  if (!isAllowedGoogleOAuthUrl(url)) throw new Error('تعذر بدء تسجيل الدخول.');
   location.assign(url);
+}
+
+export function startGoogleOAuth(destination: string, destinationPath?: string): Promise<void> {
+  const key = startKey(destination, destinationPath);
+  if (pendingStart?.key === key) return pendingStart.promise;
+  const promise = startOnce(destination, destinationPath).finally(() => {
+    if (pendingStart?.promise === promise) pendingStart = null;
+  });
+  pendingStart = { key, promise };
+  return promise;
 }

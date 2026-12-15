@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-15T16:20:00Z",
+  "baselineHead": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "environment": "local isolated PG18 + HTTPS Google/Neon-fixture + real Chrome headless (Playwright); no production services touched",
+  "journey": {
+    "1_newVisitorClicksCta": { "status": "PASS", "detail": "Header CTA starts POST /auth/google/start directly; rapid double-click yields exactly one POST" },
+    "2_directToGoogle": { "status": "PASS", "detail": "Browser navigates to https://accounts.google.com/o/oauth2/v2/auth with code+PKCE S256; no intermediate click" },
+    "3_accountSelectionAndAuth": { "status": "PASS_FIXTURE_ONLY", "detail": "Local fixture intercepted accounts.google.com and returned synthetic verifier; real Google account NOT RUN (owner action)" },
+    "4_returnToApp": { "status": "PASS", "detail": "Callback 303 to /app/lab/ (or selected product), no 404, no redirect loop" },
+    "5_identityAndEligibility": { "status": "PASS", "detail": "Callback requires UUID + emailVerified + session.userId match; session established" },
+    "6_consent": { "status": "PASS", "detail": "Workspace is not created before consent; consent creates workspace" },
+    "7_workspaceCreation": { "status": "PASS", "detail": "One workspace per user; duplicate start reuses tenant" },
+    "8_48hTrialStart": { "status": "PASS", "detail": "started_at/expires_at differ by exactly 48h; five products enabled" },
+    "9_openSelectedProduct": { "status": "PASS", "detail": "Deep link and product navigation land on chosen product" },
+    "10_navigateFiveProducts": { "status": "PASS", "detail": "All five products open via unified lab navigation" },
+    "11_kernelAndProfile": { "status": "PASS", "detail": "/app/lab/kernel/, /app/profile/, /app/settings/ render with workspace; kernel eligibility respected" },
+    "12_refreshKeepsSession": { "status": "PASS", "detail": "Reload preserves session and risk assessment; sign-in skips Google when valid" },
+    "13_signOut": { "status": "PASS", "detail": "Server revokes provider session, clears app/Google cookies, lands on /products/#lab, no auto Google bounce" },
+    "14_reloginPreservesTrial": { "status": "PASS", "detail": "Same tenant, same started_at/expires_at, exactly one workspace, no re-consent" }
+  },
+  "products": [
+    {
+      "slug": "firewall",
+      "name": "AI Firewall",
+      "status": "PASS",
+      "uiChecks": [
+        "Entered synthetic PII text via #check-text and clicked inspect",
+        "REDACT decision returned; redacted output contains mark/بيانات منقحة and hides demo@example.test",
+        "credentials scenario returned BLOCK",
+        "Events persisted in Ledger"
+      ],
+      "evidence": "evidence/google-direct-e2e.log; evidence/google-direct-live-ollama.log"
+    },
+    {
+      "slug": "risk-engine",
+      "name": "Risk Engine",
+      "status": "PASS",
+      "uiChecks": [
+        "Selected 1×2 matrix cell and saved assessment 2/9 (HTTP 200)",
+        "Re-assessed 3×3 = 9/9; previous 2/9 comparison displayed",
+        "Reload persisted 9/9 and previous 2/9",
+        "Assessment linked to Human Gate"
+      ],
+      "evidence": "evidence/google-direct-e2e.log"
+    },
+    {
+      "slug": "human-gate",
+      "name": "Human Gate",
+      "status": "PASS",
+      "uiChecks": [
+        "Created review request linked to assessment and asset",
+        "Separation of duties enforced: submit disabled and SELF_REVIEW block shown for requester",
+        "Seeded independent request selected; APPROVE decision recorded with rationale; state shows مسجّل: اعتماد",
+        "Decision traceable in Ledger"
+      ],
+      "evidence": "evidence/google-direct-e2e.log"
+    },
+    {
+      "slug": "ledger",
+      "name": "Ledger",
+      "status": "PASS",
+      "uiChecks": [
+        "Search by assessment id found assessment.created event",
+        "Chain verification returned CHAIN_MATCH",
+        "Session report downloaded as brightai-trial-report.json",
+        "Persisted events came from real UI actions, not mocked rows"
+      ],
+      "evidence": "evidence/google-direct-e2e.log"
+    },
+    {
+      "slug": "secure-chat",
+      "name": "Secure Chat",
+      "status": "PASS_WITH_PROVIDER_LIMIT",
+      "uiChecks": [
+        "Assessment selected and server-rendered synthetic draft loaded",
+        "Preflight review shown before send",
+        "Production-mode local run without provider: request refused fail-closed (no assistant block, draft preserved, model disconnected)",
+        "NODE_ENV=test + local Ollama qwen3.5:4b: real local synthetic completion with model/correlation/evidence; follow-up turn produced second assistant response"
+      ],
+      "providerProduction": "NOT_APPROVED — production requires approved private HTTPS Ollama endpoint or enrolled Groq model; localhost from Render is not valid and port 11434 must not be exposed",
+      "evidence": "evidence/google-direct-e2e.log; evidence/google-direct-live-ollama.log; evidence/t16-live-synthetic.log"
+    }
+  ],
+  "kernel": {
+    "status": "PASS",
+    "checks": ["/app/api/kernel/ 200 for signed in account", "Trial workspace excluded from enterprise membership selection by eligibility policy", "/app/lab/kernel/ renders", "unauthorized /app/api/kernel/ returns 401 with no-store on candidate"]
+  },
+  "profileAndSettings": {
+    "status": "PASS",
+    "checks": ["/app/profile/ and /app/settings/ render for verified session", "settings list-sessions/list-accounts fixture endpoints answered through real auth proxy", "sign-out from account menu clears cookie and does not bounce to Google"]
+  },
+  "mobileAndDesktop": {
+    "status": "PASS",
+    "widths": [390, 768, 1440],
+    "checks": ["no horizontal overflow on home/consent/workspace", "mobile new-user journey completes with exactly one Google request"]
+  },
+  "limitations": [
+    "Real Google account chooser is not executed; see GOOGLE-OAUTH-EVIDENCE.md and OWNER-ACTION-REGISTER.md.",
+    "Production provider approval and production end-to-end are blocked; Secure Chat live run used local synthetic policy in NODE_ENV=test against loopback Ollama only.",
+    "Production site is static and did not serve any of these flows; this E2E is local acceptance evidence, not production acceptance."
+  ]
+}

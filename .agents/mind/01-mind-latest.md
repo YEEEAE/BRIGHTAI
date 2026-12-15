@@ -1,6 +1,9 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-15 R12.3: إصلاح 7 اختبارات عقد قديم → الحزمة 991 اختبارًا: 962 PASS / 0 FAIL / 29 SKIP، typecheck/build PASS، rehearsal PG18 76 جدولًا PASS، E2E Chrome (Google fixture + 5 منتجات + Ollama محلي `qwen3.5:4b` مع متابعة محادثة) PASS. أصلح OAuth: منع النقر المكرر + قائمة سماح صارمة لهدف المزوّد + توحيد زر الحساب؛ أصلح إظهار متابعة Secure Chat. `Audit/R12.3/` (13 ملفًا + evidence/).
+- 2026-12-15 R12.3 حيًا: `brightai.live` ما زال Render static `5fde9c85` (custom domains verified، autoDeploy=yes): 7 مسارات رسمية و`/auth` و`/healthz` و`/readyz` و`/app/api` = 404، و`/lab/*` (+`/demo/governance/`) = 200 قديمة تُخالف التحويل الرسمي، والهيدرات `nosniff` فقط. المرشح `brightai-r51-audit` = `b17c3753`: 7 مسارات 200/no-store وAPIs 401 لكنه بلا `AIGAS_GOOGLE_OAUTH_ENABLED`/`AIGAS_REQUIRE_PINNED_RELEASE` وعلى Neon audit. staging `69e872cc` و`/app/lab/` 404.
+- 2026-12-15 R12.3 Neon: production `young-frog` 31 جدولًا/2 سياسة/بلا `aigas_runtime` (Google standard provider مفعّل، trusted `https://brightai.live`، صفر مستخدمين)؛ audit `raspy-surf` 76/152/0 بلا RLS؛ staging `rapid-smoke` 76/149 وجدولان بلا RLS. لا DDL سحابي. LOCAL PASS محدود؛ STAGING BLOCKED؛ PRODUCTION NO-GO.
 - 2026-12-15 R12.2 SOURCE: CTA «جرّب» يبدأ Google OAuth مباشرة (POST /auth/google/start) ثم /app/lab/ أو المنتج؛ /auth/sign-in يفحص الجلسة ويحوّل تلقائيًا؛ الموافقة تنشئ مساحة 48h دون تصفير الحالي؛ إصلاح سباق خروج المختبر. E2E محلي PASS (Chrome/PG18)؛ حيًا Static 404 وبانتظار ربط النطاق.
 - 2026-12-15 R12.1 VERIFIED Render MCP read restored. Cloudflare apex/www → brightai-4x39 (static b1441a25, autoDeploy=yes), audit b17c3753, staging 69e872cc. No independent Node prod. Neon production requires email verification, audit/staging do not.
 - R12.1 PARTIAL local: explicit exploration allowlist (distinct from withTrial), reset OTP, 80 fixed cases. Production 9/80, seven lab 404s. NO-GO. deploy:preflight requires clean pinned build.
@@ -9,7 +12,7 @@
 - 2026-12-15 خطر تشغيلي: `.env` المحلي يربط `DATABASE_URL`/`NEON_AUTH_*` بمشروع `young-frog` فرع `production`؛ أي `start:local` أو `start:trial` يكتب على إنتاج Neon. لا تشغيل بـ`.env` حتى يُضبط فرع معزول.
 - staging 69e872cc تاريخي (R10.1)، لم يُعد اختباره في R11.1.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` 76 جدولًا وRLS على `aigas_trial_workspaces` (R12.0؛ سطر `0047` السابق غير مطابق للمقاس)؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
-- Ollama يعمل على `127.0.0.1:11434` (`qwen3.5:4b`)؛ inference المحكوم 6/6 PASS للمنتجات الخمسة؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED`.
+- 2026-12-15 Ollama مثبت محليًا مع `qwen3.5:4b` (MLX/nvfp4) على `127.0.0.1:11434` ويُشغّل عند الطلب؛ إكمال Secure Chat المحلي الحقيقي + متابعة PASS؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED` (لا localhost من Render ولا تعريض 11434).
 - 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
 - 2026-12-10 R8.10 على `5edb26589839672aca621ccafa99f818aa8dc838`: `BLOCKED — OWNER ACTION REQUIRED`, score 29/100؛ لا `LOCAL ACCEPTED` ولا `PRODUCTION READY`. كان `0065` مفقودًا من `DELTA_ORDER` وأُضيف محليًا؛ focused 61/61، وtrial unit/build PASS. Typecheck عالمي: 243 خطأ في 36 ملفًا، دون تصنيفها مقابل baseline. مزوّد الذكاء الاصطناعي ما زال مغلقًا (`NOT_APPROVED`)؛ النتائج والإجراءات في `Audit/R8.10/`.
 - 2026-12-03 MCP عالميًا في `~/.config/opencode/mcp/aseprite-mcp` بـ`uv run --no-sync`، 165 أداة)، و`rive` (remote `http://127.0.0.1:9791/mcp`، oauth false، 42 أداة). `rive` يعمل فقط وتطبيق Rive المكتبي مفتوح (session_info PASS)، و`aseprite` تحقّق في Phase 02 (MCP health/create/export PASS، Aseprite `1.3.18.6-dev`).
@@ -48,6 +51,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.3 إغلاق OAuth المحلي وتجهيز الإنتاج
+- **تم:** إصلاح عقد 7 اختبارات (مسارات بريد/OTP متقاعدة 404) دون حذف؛ منع تكرار OAuth بالنقر المزدوج وقائمة سماح صارمة لهدف المزوّد وتوحيد زر Google؛ إصلاح إظهار متابعة Secure Chat؛ إعلان متغيرات الإنتاج في `render.yaml`.
+- **التحقق:** PASS محليًا — typecheck/build 0، 962 PASS/0 FAIL/29 SKIP (991)، rehearsal PG18 76 جدولًا، E2E Chrome (5 منتجات + Ollama محلي `qwen3.5:4b` + متابعة) PASS؛ حيًا الإنتاج static 404 و`/lab/*` 200 قديمة؛ المرشح بلا Google flag؛ Neon production 31 جدولًا/بلا `aigas_runtime`.
+- **الحالة:** LOCAL PASS محدود · STAGING BLOCKED · PRODUCTION NO-GO؛ لا push/deploy/DNS/DDL.
+- **ملفات:** `src/shared/google-oauth-target.mjs`, `src/scripts/google-start.ts`, `Audit/R12.3/`.
+- **مفتوح:** إجراءات المالك A–I في `Audit/R12.3/OWNER-ACTION-REGISTER.md` (commit/push، Neon production، Render Node، Cloudflare، Google حقيقي، مزوّد AI).
 ## [2026-12-15] — R12.2 رحلة Google المباشرة
 - **تم:** زر CTA يبدأ Google OAuth عبر `startGoogleOAuth` دون صفحة دخول وسيطة؛ `/auth/sign-in/` يفحص الجلسة ثم يحوّل تلقائيًا؛ الحفاظ على allowlist وCSRF والكوكيز؛ الموافقة تُنشئ مساحة 48h والمنتجات الخمسة دون تصفير تجربة قائمة؛ إصلاح سباق redirect عند تسجيل الخروج من المختبر.
 - **التحقق:** PASS محليًا — build/typecheck 0 أخطاء؛ focused 62/62؛ E2E متصفح Chrome على PG18: جديد/حالي/جلسة/جوال/سطح مكتب/إلغاء/فشل/انتهاء/منتج محدد/0 عدم 404؛ الحزمة 953 PASS و7 FAIL سابقة (عقد مسارات البريد القديمة 404/503) و29 SKIP.

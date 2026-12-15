@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-15T16:10:15.729916+00:00",
+  "head": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1",
+  "statusShort": [
+    "M render.yaml",
+    " M src/scripts/auth-page.ts",
+    " M src/scripts/google-start.ts",
+    " M tests/api-contract.test.mjs",
+    " M tests/google-direct-auth.e2e.mjs",
+    "?? Audit/R12.3/",
+    "?? src/shared/google-oauth-target.mjs",
+    "?? tests/google-oauth-target.test.mjs"
+  ],
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "playwright": "1.65.1",
+  "postgresRehearsal": "18.6",
+  "workingTreeState": "uncommitted local fixes; no push/deploy performed"
+}

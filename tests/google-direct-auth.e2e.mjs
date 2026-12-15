@@ -150,6 +150,20 @@ async function provider(req, res) {
       .setIssuer(issuer).setAudience(issuer).setSubject(session.userId).setIssuedAt().setExpirationTime('10m').sign(privateKey);
     return providerJson(res, { token: jwt });
   }
+  if (url.pathname === '/branch/auth/list-sessions') {
+    const token = sessionToken(req);
+    const session = token ? sessions.get(token) : null;
+    if (!session) return providerJson(res, { code: 'NO_SESSION' }, 401);
+    const rows = [...sessions].filter(([, row]) => row.email === session.email)
+      .map(([key, row]) => ({ id: row.id, token: key, userId: row.userId, createdAt: row.createdAt, expiresAt: row.expiresAt }));
+    return providerJson(res, rows);
+  }
+  if (url.pathname === '/branch/auth/list-accounts') {
+    const token = sessionToken(req);
+    const session = token ? sessions.get(token) : null;
+    if (!session) return providerJson(res, { code: 'NO_SESSION' }, 401);
+    return providerJson(res, [{ providerId: 'google', createdAt: session.createdAt }]);
+  }
   if (url.pathname === '/branch/auth/sign-out') {
     const token = sessionToken(req);
     if (token) sessions.delete(token);
@@ -167,10 +181,18 @@ async function startApp({ cert, key }) {
   const endpoint = `https://127.0.0.1:${upstream.address().port}/branch/auth`;
   const proc = spawn(process.execPath, ['scripts/server.mjs'], {
     env: {
-      PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
+      PATH: process.env.PATH, NODE_ENV: process.env.R123_E2E_NODE_ENV ?? 'production', HOST: '127.0.0.1', PORT: String(port),
       AIGAS_APP_ENABLED: 'true', AIGAS_GOOGLE_OAUTH_ENABLED: 'true',
+      ...(process.env.R123_LIVE_OLLAMA === '1' ? {
+        AIGAS_SC_PROVIDER: 'ollama', OLLAMA_MODEL: 'qwen3.5:4b',
+        OLLAMA_BASE_URL: process.env.R123_OLLAMA_BASE_URL ?? 'http://127.0.0.1:11434/v1',
+        OLLAMA_TIMEOUT_MS: '90000', OLLAMA_MAX_OUTPUT_TOKENS: '128', OLLAMA_MAX_CONCURRENCY: '1',
+      } : {}),
       NODE_EXTRA_CA_CERTS: cert, SERVER_CERT_PATH: cert, SERVER_KEY_PATH: key,
       DATABASE_URL: appDbUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+      AIGAS_TRIAL_AUTH_SECRET: 'google-direct-e2e-secret-0123456789abcdef0123456789abcdef',
+      AIGAS_TRIAL_IP_HASH_SECRET: 'google-direct-e2e-ip-secret-0123456789abcdef0123456789abcdef',
+      AIGAS_SC_CONTEXT_KEY: 'google-direct-e2e-context-0123456789abcdef0123456789abcdef',
       NEON_AUTH_BASE_URL: endpoint, NEON_AUTH_JWKS_URL: `${endpoint}/jwks`,
     },
     stdio: ['ignore', 'ignore', 'inherit'],
@@ -279,12 +301,24 @@ try {
   //    page without creating a session or workspace.
   googleOutcome = 'cancel';
   googleEmail = desktopEmail;
+  let startInitiations = 0;
+  page.on('request', request => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/auth/google/start/') startInitiations++;
+  });
   await page.goto(`${appOrigin}/`);
   const cta = page.locator('[data-google-cta]');
   await cta.waitFor({ state: 'visible' });
   await expectNoOverflow(page, 'home');
-  await cta.click();
+  // Slow the start endpoint so two rapid clicks overlap. The client must share
+  // one in-flight OAuth initiation instead of posting twice.
+  await page.route('**/auth/google/start/', async route => {
+    await new Promise(resolve => setTimeout(resolve, 250));
+    await route.continue();
+  });
+  await cta.evaluate(element => { element.click(); element.click(); });
   await page.waitForURL(/\/auth\/sign-up\//);
+  assert.equal(startInitiations, 1, 'rapid repeated clicks must not send duplicate OAuth starts');
+  await page.unroute('**/auth/google/start/');
   await page.locator('[data-auth-status]').filter({ hasText: /أُلغيت المتابعة/ }).waitFor();
   assert.equal(new URL(page.url()).searchParams.get('google'), 'cancelled');
   assert.equal((await context.cookies()).some(item => item.name === '__Host-brightai-auth.session_token'), false);
@@ -373,14 +407,163 @@ try {
   assert.equal(kernel.body.memberships.some(item => item.tenant_id === desktopTrial.tenant_id), false);
   assert.equal(desktopTrial.role, 'ADMIN');
 
-  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
+  const openProduct = async slug => {
     await page.locator(`[data-lab-nav="${slug}"]`).click();
     await page.waitForURL(`${appOrigin}/app/lab/${slug}/`);
     await page.locator(`#${slug}`).waitFor({ state: 'visible' });
     await page.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
+  };
+
+  // 3b. Exercise all five product interfaces through the browser, not only
+  //     backend calls: Firewall, Risk Engine, Human Gate, Ledger, Secure Chat.
+  await openProduct('firewall');
+  await page.locator('#inspectBtn:enabled').waitFor();
+  await page.locator('#check-text').fill('راسل العنوان الاصطناعي demo@example.test.');
+  const firewallRedact = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/firewall-checks/') && response.request().method() === 'POST');
+  await page.locator('#inspectBtn').click();
+  assert.equal((await firewallRedact).status(), 200);
+  await page.locator('[data-firewall-redacted-text] mark').waitFor();
+  assert.match(await page.locator('[data-firewall-redacted-text]').innerText(), /بيانات منقحة/);
+  assert.doesNotMatch(await page.locator('[data-firewall-redacted-text]').innerText(), /demo@example.test/);
+  await page.locator('#decisionTitle').filter({ hasText: 'REDACT' }).waitFor();
+  await page.locator('[data-scenario="credentials"]').click();
+  const firewallBlock = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/firewall-checks/') && response.request().method() === 'POST');
+  await page.locator('#inspectBtn').click();
+  assert.equal((await firewallBlock).status(), 200);
+  await page.locator('#decisionTitle').filter({ hasText: 'BLOCK' }).waitFor();
+
+  await openProduct('risk-engine');
+  await page.locator('#assess-asset option').first().waitFor({ state: 'attached' });
+  await page.locator('#assess-asset:enabled').waitFor();
+  const riskAsset = await page.locator('#assess-asset').inputValue();
+  assert.match(riskAsset, /^[a-f0-9-]{36}$/);
+  await page.locator('[data-risk-choice="1-2"]').click();
+  await page.locator('[data-risk-choice="1-2"][aria-pressed="true"]').waitFor();
+  const firstRiskWrite = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/assessments/') && response.request().method() === 'POST');
+  await page.locator('[data-assess-form] button[type="submit"]').click();
+  const firstRiskResponse = await firstRiskWrite;
+  assert.equal(firstRiskResponse.status(), 200, await firstRiskResponse.text());
+  const { assessment: linkedRisk } = await firstRiskResponse.json();
+  assert.ok(linkedRisk?.id && linkedRisk?.asset_id && linkedRisk.score === 2);
+  await page.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
+  await page.locator('[data-risk-choice="3-3"]').click();
+  await page.locator('[data-risk-choice="3-3"][aria-pressed="true"]').waitFor();
+  const secondRiskWrite = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/assessments/') && response.request().method() === 'POST');
+  await page.locator('[data-assess-form] button[type="submit"]').click();
+  assert.equal((await secondRiskWrite).status(), 200);
+  await page.locator('#risk-score').filter({ hasText: '9/9' }).waitFor();
+  await page.locator('#risk-previous').filter({ hasText: '2/9' }).waitFor();
+  await page.reload();
+  await page.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
+  await page.locator('#risk-engine').waitFor({ state: 'visible' });
+  await page.locator(`#assess-asset option[value="${riskAsset}"]`).waitFor({ state: 'attached' });
+  await page.locator('#assess-asset').selectOption(riskAsset);
+  await page.locator('#risk-score').filter({ hasText: '9/9' }).waitFor();
+  await page.locator('#risk-previous').filter({ hasText: '2/9' }).waitFor();
+
+  await openProduct('human-gate');
+  await page.locator('#approval-asset').selectOption(linkedRisk.asset_id);
+  await page.locator('#approval-assessment').selectOption(linkedRisk.id);
+  await page.locator('#approval-title').fill('مراجعة تقييم اصطناعي R12.3');
+  const approvalWrite = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/approvals/') && response.request().method() === 'POST');
+  await page.locator('[data-approval-form] button[type="submit"]').click();
+  assert.equal((await approvalWrite).status(), 200);
+  await page.locator('[data-approvals] > li').filter({ hasText: 'مراجعة تقييم اصطناعي R12.3' }).waitFor();
+  // Requester separation of duties: the creator cannot decide their own request.
+  assert.equal(await page.locator('#hg-submit').isDisabled(), true);
+  await page.locator('#hg-form-error').filter({ hasText: /فصل المهام/ }).waitFor();
+  await page.locator('[data-hg-scenario="high-risk-review-v1"]').click();
+  await page.locator('#hg-req-title').filter({ hasText: 'اعتماد ملخص دوائي' }).waitFor();
+  await page.locator('#hg-dec-approve').check();
+  await page.locator('#hg-rationale').fill('اعتماد اصطناعي بعد مراجعة الأدلة عبر متصفح حقيقي.');
+  const approvalDecision = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/approvals/') && response.url().endsWith('/decision/')
+    && response.request().method() === 'POST');
+  await page.locator('#hg-submit').click();
+  assert.equal((await approvalDecision).status(), 200);
+  await page.locator('#hg-state-tag').filter({ hasText: 'مسجّل: اعتماد' }).waitFor();
+  assert.match(await page.locator('[data-hg-outcome]').innerText(), /اعتماد/);
+
+  await openProduct('ledger');
+  await page.locator('[data-ledger-list] li').first().waitFor();
+  await page.locator('#ledger-search').fill(linkedRisk.id);
+  await page.locator('[data-ledger-list]').filter({ hasText: 'assessment.created' }).waitFor();
+  const verifyChainWrite = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/ledger/verify/') && response.request().method() === 'GET');
+  await page.locator('[data-verify-chain]').click();
+  assert.equal((await verifyChainWrite).status(), 200);
+  await page.locator('[data-chain-result]').filter({ hasText: 'CHAIN_MATCH' }).waitFor();
+  await page.locator('#ledger-search').fill('');
+  const reportDownload = page.waitForEvent('download');
+  await page.locator('[data-export-report]').click();
+  assert.equal((await reportDownload).suggestedFilename(), 'brightai-trial-report.json');
+
+  await openProduct('secure-chat');
+  await page.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
+  await page.locator('#chatAssessment option').filter({ hasText: '2/9' }).first().waitFor({ state: 'attached' });
+  await page.locator('#chatTopic').selectOption('governance');
+  await page.locator('#chatDetail').selectOption('brief');
+  const chatDraft = await page.locator('#composerInput').inputValue();
+  assert.ok(chatDraft.length > 10, 'server-rendered synthetic scenario text');
+  const riskOption = await page.locator('#chatAssessment option').filter({ hasText: '2/9' }).first().getAttribute('value');
+  await page.locator('#chatAssessment').selectOption(riskOption);
+  await page.locator('#sendBtn').click();
+  await page.locator('#chatReview').waitFor({ state: 'visible' });
+  const confirmSend = page.getByRole('button', { name: 'إرسال بعد المراجعة' });
+  await confirmSend.waitFor();
+  const chatCompletion = page.waitForResponse(response =>
+    response.url().includes('/trial/workspace/secure-chat/') && response.request().method() === 'POST'
+    && response.request().postDataJSON()?.phase === 'send', { timeout: 120000 });
+  await confirmSend.click();
+  const chatResponse = await chatCompletion;
+  const chatPayload = await chatResponse.json().catch(() => null);
+  let secureChatProvider = 'FAIL_CLOSED';
+  if (chatResponse.ok()) {
+    assert.equal(chatPayload?.model, 'qwen3.5:4b');
+    assert.ok(chatPayload?.correlation_id && chatPayload?.evidence_hash);
+    await page.locator('#chatMessages .assistant-block').waitFor();
+    secureChatProvider = 'LIVE';
+    // Continue the governed conversation with an authored follow-up.
+    const followUp = page.locator('#chatFollowUps button').first();
+    await followUp.waitFor({ state: 'visible' });
+    await followUp.click();
+    await page.locator('#chatReview').waitFor({ state: 'visible' });
+    const followConfirm = page.locator('#chatReview').getByRole('button', { name: /إرسال بعد المراجعة|متابعة بالمحتوى الآمن/ });
+    await followConfirm.waitFor();
+    const followCompletion = page.waitForResponse(response =>
+      response.url().includes('/trial/workspace/secure-chat/') && response.request().method() === 'POST'
+      && response.request().postDataJSON()?.phase === 'send', { timeout: 120000 });
+    await followConfirm.click();
+    const followResponse = await followCompletion;
+    assert.equal(followResponse.status(), 200, await followResponse.text());
+    await page.waitForFunction(() => document.querySelectorAll('#chatMessages .assistant-block').length >= 2);
+    assert.equal(await page.locator('#chatMessages .assistant-block').count(), 2);
+  } else {
+    // No approved provider in this local fixture: the UI must show the refusal
+    // and must never fabricate an assistant response.
+    assert.ok(['PROCESSING_ENVELOPE_NOT_APPROVED', 'NO_APPROVED_MODEL', 'PROVIDER_UNAVAILABLE',
+      'PROVIDER_TIMEOUT', 'TRIAL_READ_ONLY'].includes(chatPayload?.code), JSON.stringify(chatPayload));
+    assert.equal(await page.locator('#chatMessages .assistant-block').count(), 0);
+    assert.equal(await page.locator('#composerInput').inputValue(), chatDraft);
+    assert.match(await page.locator('#modelStatusPill').getAttribute('class'), /is-disconnected/);
+  }
+
+  for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
+    await openProduct(slug);
   }
   await page.goto(`${appOrigin}/app/lab/kernel/`);
   await page.locator('[data-kernel]').waitFor({ state: 'visible' });
+  await page.goto(`${appOrigin}/app/profile/`);
+  await page.locator('[data-profile-window]').waitFor({ state: 'visible' });
+  await page.goto(`${appOrigin}/app/settings/`);
+  await page.locator('[data-settings]').waitFor({ state: 'visible' });
+  console.log(JSON.stringify({ productsUi: ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'],
+    kernel: true, profile: true, settings: true, secureChatProvider }));
 
   // 4. Session reuse: a valid session reaches the lab or selected product
   //    without contacting Google again.
@@ -494,6 +677,7 @@ try {
     desktopUser: desktopEmail,
     mobileUser: mobileEmail,
     products: ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat'],
+    productsUi: true,
     kernelPolicyRespected: true,
     consentEnforced: true,
     sessionReuse: true,

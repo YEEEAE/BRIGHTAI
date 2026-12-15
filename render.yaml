@@ -54,12 +54,37 @@ services:
       # Runtime secret names required for a working service. Values are set in
       # the Render dashboard only, never in this file:
       #   DATABASE_URL, NEON_AUTH_BASE_URL, NEON_AUTH_JWKS_URL.
-      # This candidate uses only an isolated synthetic Neon branch and a
-      # least-privilege runtime role; never point it at production data.
+      # Production must use the dedicated production Neon branch (young-frog)
+      # after schema parity + least-privilege runtime login are provisioned;
+      # never point production at the audit or staging branch.
+      # Keep AIGAS_RELEASE_SHA equal to the 40-character deployed commit.
       - key: AIGAS_REQUIRE_RLS
         value: "true"
       - key: AIGAS_DB_RUNTIME_ROLE
         value: aigas_runtime
+      # Google is the only credential entry point after R12.2. Enable only on an
+      # environment whose Neon Auth Google provider and Trusted Origins are
+      # verified (production: https://brightai.live); never on a staging branch.
+      - key: AIGAS_GOOGLE_OAUTH_ENABLED
+        sync: false
+      # Extra trusted origins for isolated verification hosts. Canonical
+      # https://brightai.live and https://www.brightai.live are always accepted
+      # by src/server/api/origin.mjs; this value is only for onrender.com probes.
+      - key: AIGAS_API_ORIGINS
+        sync: false
+      # Trial onboarding secrets (signed challenge + IP hash). Values live in the
+      # Render dashboard only and are required when NODE_ENV=production.
+      - key: AIGAS_TRIAL_AUTH_SECRET
+        sync: false
+      - key: AIGAS_TRIAL_IP_HASH_SECRET
+        sync: false
+      # HMAC key (>=32 bytes) for signed multi-turn Secure Chat context.
+      - key: AIGAS_SC_CONTEXT_KEY
+        sync: false
+      # Operator switch for extended trial operations. Default (unset) stays
+      # browse-only; "extended" uses the granted 100-unit quota.
+      - key: AIGAS_TRIAL_OPERATIONS
+        sync: false
       # Server-only Groq. Use the single credential name GROQ_API_KEY; never add
       # AIGAS_SC_GROQ_API_KEY here. No model/provider entry is enrolled in source
       # yet, so live AI stays blocked until an owner approval record is added and

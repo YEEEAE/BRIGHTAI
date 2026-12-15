@@ -52,12 +52,26 @@ async function errorOf(response, status) {
   assert.equal(body.requestId, response.headers.get('x-request-id'));
   return body;
 }
+// Password/OTP credential entry was retired by the Google-only sign-in decision
+// (commit 2323fd10): these routes answer 404 AUTH_ROUTE_UNAVAILABLE before the
+// provider is contacted. All other /auth/api routes still fail closed with 503
+// when Neon Auth is not configured.
+const retiredAuthRoutes = new Set([
+  '/auth/api/sign-up/email',
+  '/auth/api/sign-in/email',
+  '/auth/api/sign-in/email-otp',
+  '/auth/api/email-otp/send-verification-otp',
+  '/auth/api/email-otp/verify-email',
+  '/auth/api/email-otp/request-password-reset',
+  '/auth/api/email-otp/reset-password',
+]);
 function expectedStatus(path, method) {
   if (path === '/api/enterprise-inquiry') return method === 'POST' ? 403 : 200;
   if (path === '/api/trial-availability') return 200;
   if (['/healthz', '/api/measurement-status', '/app/api/kernel/health'].includes(path)) return 200;
   if (['/api/observability', '/api/security/csp-report'].includes(path)) return 204;
   if (path === '/app/api/secure-chat/messages') return 403;
+  if (retiredAuthRoutes.has(path)) return 404;
   if (path.startsWith('/auth/api/') || ['/api/public-demo/groq-sandbox', '/readyz'].includes(path)) return 503;
   return 401;
 }
@@ -103,7 +117,10 @@ for (const { path, methods } of routes) {
       const id = requestIdSchema.parse(response.headers.get('x-request-id'));
       assert.notEqual(id, 'client-supplied');
       if (method === 'HEAD' || status === 204) assert.equal(await response.text(), '');
-      else if (status >= 400) await errorOf(response, status);
+      else if (status >= 400) {
+        const error = await errorOf(response, status);
+        if (retiredAuthRoutes.has(path)) assert.equal(error.code, 'AUTH_ROUTE_UNAVAILABLE', path);
+      }
       else responseSchemas[`${method} ${path}`].parse(await response.json());
 
       url.searchParams.set('unexpected', '1');
