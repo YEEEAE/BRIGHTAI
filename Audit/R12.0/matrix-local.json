@@ -1,0 +1,595 @@
+{
+  "harness": "r12-acceptance",
+  "version": 1,
+  "label": "local",
+  "base": "http://127.0.0.1:4633",
+  "generatedAt": "2026-12-15T10:37:57.997Z",
+  "node": "v22.23.5",
+  "authenticated": false,
+  "matrix": {
+    "infra": {
+      "weight": 10,
+      "title": "Production Infrastructure & SSR"
+    },
+    "auth": {
+      "weight": 10,
+      "title": "Authentication & Identity"
+    },
+    "trial": {
+      "weight": 8,
+      "title": "Trial Lifecycle"
+    },
+    "firewall": {
+      "weight": 8,
+      "title": "AI Firewall"
+    },
+    "risk": {
+      "weight": 8,
+      "title": "Risk Engine"
+    },
+    "gate": {
+      "weight": 8,
+      "title": "Human Gate"
+    },
+    "ledger": {
+      "weight": 8,
+      "title": "Ledger"
+    },
+    "chat": {
+      "weight": 8,
+      "title": "Secure Chat"
+    },
+    "kernel": {
+      "weight": 8,
+      "title": "AIGAS Kernel"
+    },
+    "security": {
+      "weight": 10,
+      "title": "Security & Privacy"
+    },
+    "seo": {
+      "weight": 4,
+      "title": "SEO & Indexability"
+    },
+    "uiux": {
+      "weight": 4,
+      "title": "UI/UX & Accessibility"
+    },
+    "perf": {
+      "weight": 4,
+      "title": "Performance & Reliability"
+    },
+    "ops": {
+      "weight": 2,
+      "title": "Observability & Commercial Readiness"
+    }
+  },
+  "results": [
+    {
+      "domain": "infra",
+      "id": "I1",
+      "title": "Apex serves HTML 200 over HTTPS",
+      "status": "PASS",
+      "http": 200,
+      "ms": 12
+    },
+    {
+      "domain": "infra",
+      "id": "I2",
+      "title": "www redirects to canonical apex",
+      "status": "SKIP",
+      "note": "only applicable to the canonical apex host",
+      "host": "127.0.0.1:4633"
+    },
+    {
+      "domain": "infra",
+      "id": "I3",
+      "title": "Liveness /healthz/ answers from the app",
+      "status": "PASS",
+      "http": 200,
+      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"bcad6575871885030673bef5edf8d7f25d05233e\"}"
+    },
+    {
+      "domain": "infra",
+      "id": "I4",
+      "title": "Readiness reports release + dependencies",
+      "status": "FAIL",
+      "http": 503,
+      "commit": null,
+      "dependencies": null
+    },
+    {
+      "domain": "infra",
+      "id": "I5",
+      "title": "Unknown path returns a real 404",
+      "status": "PASS",
+      "http": 404
+    },
+    {
+      "domain": "infra",
+      "id": "I6",
+      "title": "/app/lab/ is served by SSR (not static 404)",
+      "status": "PASS",
+      "http": 200,
+      "cache": "no-store, max-age=0"
+    },
+    {
+      "domain": "infra",
+      "id": "I7",
+      "title": "Private 404 carries a no-store policy",
+      "status": "PASS",
+      "http": 404,
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "domain": "seo",
+      "id": "S1",
+      "title": "sitemap index is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S2",
+      "title": "robots.txt is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S3",
+      "title": "llms.txt is served without empty headings",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S4",
+      "title": "All seven lab entry pages are indexable SSR",
+      "status": "PASS",
+      "indexable": 7,
+      "expected": 7
+    },
+    {
+      "domain": "seo",
+      "id": "S5",
+      "title": "Legacy /demo/ returns a permanent redirect",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/"
+    },
+    {
+      "domain": "seo",
+      "id": "S6",
+      "title": "Legacy /lab/firewall/ redirects to the app entry",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/firewall/"
+    },
+    {
+      "domain": "security",
+      "id": "X1",
+      "title": "CSP is enforced on HTML",
+      "status": "PASS",
+      "csp": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; scri"
+    },
+    {
+      "domain": "security",
+      "id": "X2",
+      "title": "HSTS (on HTTPS), nosniff and frame denial are present",
+      "status": "PASS",
+      "hsts": null,
+      "httpsBase": false
+    },
+    {
+      "domain": "security",
+      "id": "X3",
+      "title": "Kernel API refuses anonymous callers",
+      "status": "PASS",
+      "http": 503
+    },
+    {
+      "domain": "security",
+      "id": "X4",
+      "title": "Encoded traversal under a private surface is refused with the private policy",
+      "status": "PASS",
+      "http": 400,
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "domain": "security",
+      "id": "X5",
+      "title": "Anonymous write is refused",
+      "status": "PASS",
+      "http": 503
+    },
+    {
+      "domain": "perf",
+      "id": "P1",
+      "title": "Homepage TTFB median under 800ms (5 samples)",
+      "status": "PASS",
+      "median": 1,
+      "samples": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "domain": "perf",
+      "id": "P2",
+      "title": "Static asset is served from the same origin",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "perf",
+      "id": "P3",
+      "title": "No 5xx observed during the run",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U1",
+      "title": "Public lab entry declares Arabic RTL",
+      "status": "PASS",
+      "lang": true,
+      "dir": true
+    },
+    {
+      "domain": "uiux",
+      "id": "U2",
+      "title": "Homepage declares a viewport and a title",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U3",
+      "title": "Anonymous lab entry is public and uncacheable, not private",
+      "status": "PASS",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow"
+    },
+    {
+      "domain": "ops",
+      "id": "O1",
+      "title": "Readiness exposes release identity",
+      "status": "FAIL",
+      "commit": null
+    },
+    {
+      "domain": "ops",
+      "id": "O2",
+      "title": "Readiness exposes dependency states",
+      "status": "FAIL",
+      "dependencies": null
+    },
+    {
+      "domain": "ops",
+      "id": "O3",
+      "title": "Anonymous visit is measurable (GA4/observability hook present)",
+      "status": "PASS"
+    },
+    {
+      "domain": "ops",
+      "id": "O4",
+      "title": "Correlation id is returned on API refusals",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A1",
+      "title": "Email sign-in establishes a session cookie",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "auth",
+      "id": "A2",
+      "title": "Session mints a workspace bearer token",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "auth",
+      "id": "A3",
+      "title": "Signed-in lab entry returns the private workspace",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "auth",
+      "id": "A4",
+      "title": "Profile and settings render for the session",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "auth",
+      "id": "A5",
+      "title": "Sign-out revokes the session",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "trial",
+      "id": "T1",
+      "title": "Trial state is readable for the identity",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "trial",
+      "id": "T2",
+      "title": "Server issues start/expiry timestamps",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "trial",
+      "id": "T3",
+      "title": "Trial provisioning is idempotent",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "trial",
+      "id": "T4",
+      "title": "Expiry is enforced by the server",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "firewall",
+      "id": "F1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "firewall",
+      "id": "F2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "risk",
+      "id": "R1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "risk",
+      "id": "R2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "gate",
+      "id": "G1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "gate",
+      "id": "G2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "ledger",
+      "id": "L1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "ledger",
+      "id": "L2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "chat",
+      "id": "C1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "chat",
+      "id": "C2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "kernel",
+      "id": "K1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "kernel",
+      "id": "K2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "kernel",
+      "id": "K3",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "kernel",
+      "id": "K4",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    }
+  ],
+  "summary": {
+    "domains": {
+      "infra": {
+        "title": "Production Infrastructure & SSR",
+        "weight": 10,
+        "cases": 6,
+        "pass": 5,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 8.33,
+        "coverage": 100
+      },
+      "auth": {
+        "title": "Authentication & Identity",
+        "weight": 10,
+        "cases": 5,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 5,
+        "earned": 0,
+        "coverage": 0
+      },
+      "trial": {
+        "title": "Trial Lifecycle",
+        "weight": 8,
+        "cases": 4,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 4,
+        "earned": 0,
+        "coverage": 0
+      },
+      "firewall": {
+        "title": "AI Firewall",
+        "weight": 8,
+        "cases": 2,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 2,
+        "earned": 0,
+        "coverage": 0
+      },
+      "risk": {
+        "title": "Risk Engine",
+        "weight": 8,
+        "cases": 2,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 2,
+        "earned": 0,
+        "coverage": 0
+      },
+      "gate": {
+        "title": "Human Gate",
+        "weight": 8,
+        "cases": 2,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 2,
+        "earned": 0,
+        "coverage": 0
+      },
+      "ledger": {
+        "title": "Ledger",
+        "weight": 8,
+        "cases": 2,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 2,
+        "earned": 0,
+        "coverage": 0
+      },
+      "chat": {
+        "title": "Secure Chat",
+        "weight": 8,
+        "cases": 2,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 2,
+        "earned": 0,
+        "coverage": 0
+      },
+      "kernel": {
+        "title": "AIGAS Kernel",
+        "weight": 8,
+        "cases": 4,
+        "pass": 0,
+        "fail": 0,
+        "blocked": 4,
+        "earned": 0,
+        "coverage": 0
+      },
+      "security": {
+        "title": "Security & Privacy",
+        "weight": 10,
+        "cases": 5,
+        "pass": 5,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 10,
+        "coverage": 100
+      },
+      "seo": {
+        "title": "SEO & Indexability",
+        "weight": 4,
+        "cases": 6,
+        "pass": 6,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "uiux": {
+        "title": "UI/UX & Accessibility",
+        "weight": 4,
+        "cases": 3,
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "perf": {
+        "title": "Performance & Reliability",
+        "weight": 4,
+        "cases": 3,
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "ops": {
+        "title": "Observability & Commercial Readiness",
+        "weight": 2,
+        "cases": 4,
+        "pass": 2,
+        "fail": 2,
+        "blocked": 0,
+        "earned": 1,
+        "coverage": 100
+      }
+    },
+    "score": 31.33,
+    "weightedTotal": 100,
+    "cases": 50,
+    "pass": 24,
+    "fail": 3,
+    "blocked": 23,
+    "passRate": 48,
+    "coverage": 54
+  }
+}

@@ -2,10 +2,10 @@
 
 ## Current State
 - 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
-- 2026-12-15 R11.1 VERIFIED: Node `brightai-r51-audit` = `1c013843`، `/readyz/` 200، portal ENABLED، DB/auth READY؛ 7/7 مدخلًا و9/9 تحويلًا. `brightai.live` = موقع Render ثابت على نفس HTML (`fd99d483`) فيعطي 0/7 و0/9 و404 موحّدًا `public, s-maxage=300`؛ Render MCP `unauthorized` فلا إثبات هوية من اللوحة. الربط بخدمة Node خارج التفويض.
+- 2026-12-15 R12.0 VERIFIED: القطع لم يُنفّذ (Render MCP `unauthorized`)؛ `brightai.live` ما زال موقعًا ثابتًا (13.46/100). المرشح `1c013843` = 79.78/100 بجلسة موثقة: حساب→تجربة 48h خادمية→7/7 مداخل خاصة→5 منتجات تُفعّل وتقرأ Neon. التجربة `EXPLORATION` قراءة فقط فترفض كل كتابة/قرار/تنفيذ؛ Ledger فارغ؛ Secure Chat `NO_APPROVED_MODEL`. الإصلاحان D1/X4 في HEAD غير منشورين. أدوات: `scripts/r12-acceptance.mjs`, `scripts/deploy-preflight.mjs`, `scripts/r12-report.mjs`؛ الحزمة `Audit/R12.0/`.
 - 2026-12-15 خطر تشغيلي: `.env` المحلي يربط `DATABASE_URL`/`NEON_AUTH_*` بمشروع `young-frog` فرع `production`؛ أي `start:local` أو `start:trial` يكتب على إنتاج Neon. لا تشغيل بـ`.env` حتى يُضبط فرع معزول.
 - staging 69e872cc تاريخي (R10.1)، لم يُعد اختباره في R11.1.
-- Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
+- Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` 76 جدولًا وRLS على `aigas_trial_workspaces` (R12.0؛ سطر `0047` السابق غير مطابق للمقاس)؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
 - Ollama يعمل على `127.0.0.1:11434` (`qwen3.5:4b`)؛ inference المحكوم 6/6 PASS للمنتجات الخمسة؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED`.
 - 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
 - 2026-12-10 R8.10 على `5edb26589839672aca621ccafa99f818aa8dc838`: `BLOCKED — OWNER ACTION REQUIRED`, score 29/100؛ لا `LOCAL ACCEPTED` ولا `PRODUCTION READY`. كان `0065` مفقودًا من `DELTA_ORDER` وأُضيف محليًا؛ focused 61/61، وtrial unit/build PASS. Typecheck عالمي: 243 خطأ في 36 ملفًا، دون تصنيفها مقابل baseline. مزوّد الذكاء الاصطناعي ما زال مغلقًا (`NOT_APPROVED`)؛ النتائج والإجراءات في `Audit/R8.10/`.
@@ -45,6 +45,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.0 قبول آلي وإصلاحان
+- **تم:** قبول آلي من HTTP فعلي (`scripts/r12-acceptance.mjs`)؛ إصلاح traversal مُرمَّز كان يصنّف سطحًا خاصًا كعام؛ إغلاق آمن `SIGTERM`؛ preflight نشر 10/10؛ حزمة `Audit/R12.0/` مولّدة من المصفوفات.
+- **التحقق:** PASS — production 13.46 · candidate 79.78 · local 31.33؛ build 75 صفحة؛ private-surface 4/4؛ preflight 10/10 + drain نظيف.
+- **الحالة:** PARTIAL — القطع والنشر يحتاجان صلاحية/تفويض؛ التجربة للقراءة فقط.
+- **ملفات:** `scripts/server.mjs`, `scripts/r12-acceptance.mjs`, `Audit/R12.0/23-FINAL-SCORECARD.json`.
+- **مفتوح:** B1 ربط النطاق، B2 Render API، B3 نشر HEAD، B4 منح تشغيل للتجربة، B5 مزود النموذج.
 ## [2026-12-15] — R11.1 استعادة المختبر
 - **تم:** إثبات أن 0/7 و0/9 سببهما خدمة الاستضافة الثابتة على النطاق لا الكود؛ إصلاح D1 (404 الخاصة بلا سياسة كاش/فهرسة في `scripts/server.mjs`) وD2 (`Cloudflare-CDN-Cache-Control` ناقص في حارس الحساب).
 - **التحقق:** PASS — Candidate 19/19 و22/49 (28%)، Local 95/95 و21/49، Production 1/19 و1/49 (2.5%)؛ build وtypecheck 0 خطأ، اختبار انحدار جديد 3/3، حزمة 41/41، متصفح ضيف 18/18.

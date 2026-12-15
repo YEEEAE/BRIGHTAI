@@ -19,6 +19,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
+import http from 'node:http';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const ENTRY = fileURLToPath(new URL('../dist/server/entry.mjs', import.meta.url));
@@ -88,6 +89,28 @@ for (const portal of ['true', undefined]) {
     });
   });
 }
+
+test('an encoded traversal under a private surface is refused, not redirected', { skip: BUILT ? false : BUILT_REASON }, async () => {
+  await withServer({}, async base => {
+    // fetch() rewrites `%2e%2e` client-side, so the raw target has to be sent
+    // through node:http to reproduce what a hostile client can actually transmit.
+    const rawGet = (port, rawPath) => new Promise((resolve, reject) => {
+      http.request({ host: '127.0.0.1', port, path: rawPath, method: 'GET', headers: { host: `127.0.0.1:${port}` } }, res => {
+        res.resume();
+        res.on('end', () => resolve(res));
+      }).on('error', reject).end();
+    });
+    const port = Number(new URL(base).port);
+    for (const path of ['/app/lab/%2e%2e/%2e%2e/etc/passwd', '/app/%2e%2e/%2e%2e/secret', '/auth/api/%2e%2e/x']) {
+      const response = await rawGet(port, path);
+      const headers = response.headers;
+      assert.equal(response.statusCode, 400, `${path} must not fall through to the adapter redirect`);
+      assert.match(headers['cache-control'] ?? '', /private/, `${path} must carry the private policy`);
+      assert.match(headers['cache-control'] ?? '', /no-store/);
+      assert.equal(headers['x-robots-tag'], 'noindex, nofollow');
+    }
+  });
+});
 
 test('the fix does not narrow the public surface', { skip: BUILT ? false : BUILT_REASON }, async () => {
   await withServer({}, async base => {

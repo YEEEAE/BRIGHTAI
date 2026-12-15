@@ -1,0 +1,61 @@
+{
+  "environment": "candidate",
+  "provider": {
+    "provider": "better_auth (Neon Auth)",
+    "candidateTrustedOrigin": "https://brightai-r51-audit.onrender.com",
+    "requireEmailVerification": false,
+    "allowLocalhost": true,
+    "google": "shared provider, client_id null (not usable)"
+  },
+  "cases": [
+    {
+      "domain": "auth",
+      "id": "A1",
+      "title": "Email sign-in establishes a session cookie",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A2",
+      "title": "Session mints a workspace bearer token",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A3",
+      "title": "Signed-in lab entry returns the private workspace",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "auth",
+      "id": "A4",
+      "title": "Profile and settings render for the session",
+      "status": "PASS",
+      "profile": 200,
+      "settings": 200
+    },
+    {
+      "domain": "auth",
+      "id": "A5",
+      "title": "All seven lab entries open with the session",
+      "status": "PASS",
+      "open": 7,
+      "expected": 7
+    }
+  ],
+  "observed": {
+    "signUp": "POST /auth/api/sign-up/email/ → {\"success\":true}, no session cookie",
+    "signIn": "POST /auth/api/sign-in/email/ → 200 + __Host-brightai-auth.session_token",
+    "token": "GET /auth/api/token/ → Bearer JWT (851 bytes)",
+    "unverifiedGate": "unverified session renders the PUBLIC lab entry silently",
+    "verifiedGate": "verified session → private workspace, no-store, noindex"
+  },
+  "notVerified": [
+    "Google OAuth end-to-end",
+    "password reset",
+    "email OTP delivery",
+    "MFA/SSO",
+    "session revocation"
+  ]
+}

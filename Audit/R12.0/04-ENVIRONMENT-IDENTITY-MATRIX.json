@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-15T10:48:40.563Z",
+  "environments": [
+    {
+      "env": "local",
+      "origin": "http://127.0.0.1",
+      "release": "bcad6575871885030673bef5edf8d7f25d05233e",
+      "db": "none",
+      "auth": "none",
+      "verified": "build + routing + security fixes"
+    },
+    {
+      "env": "test (unit/contract)",
+      "origin": "in-process",
+      "release": "bcad6575871885030673bef5edf8d7f25d05233e",
+      "db": "none",
+      "auth": "stubbed",
+      "verified": "focused suites"
+    },
+    {
+      "env": "candidate/staging",
+      "origin": "https://brightai-r51-audit.onrender.com",
+      "release": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e",
+      "db": "neon:raspy-surf-09603889/br-noisy-frog-bdwi4d6d",
+      "auth": "READY",
+      "verified": "full authenticated journey"
+    },
+    {
+      "env": "production",
+      "origin": "https://brightai.live",
+      "release": "static build (unknown commit)",
+      "db": "n/a — no SSR",
+      "auth": "n/a",
+      "verified": "no — 0/7 SSR routes"
+    }
+  ],
+  "isolation": {
+    "local vs prod": "no DB configured locally; .env points at production Neon so start:local is forbidden",
+    "candidate vs prod": "separate Neon project and branch; production untouched",
+    "fixture write this round": "one row: emailVerified=true for the synthetic probe user on the audit branch only"
+  }
+}

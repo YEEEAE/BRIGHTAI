@@ -1,0 +1,725 @@
+{
+  "harness": "r12-acceptance",
+  "version": 1,
+  "label": "candidate",
+  "base": "https://brightai-r51-audit.onrender.com",
+  "generatedAt": "2026-12-15T10:37:32.665Z",
+  "node": "v22.23.5",
+  "authenticated": true,
+  "matrix": {
+    "infra": {
+      "weight": 10,
+      "title": "Production Infrastructure & SSR"
+    },
+    "auth": {
+      "weight": 10,
+      "title": "Authentication & Identity"
+    },
+    "trial": {
+      "weight": 8,
+      "title": "Trial Lifecycle"
+    },
+    "firewall": {
+      "weight": 8,
+      "title": "AI Firewall"
+    },
+    "risk": {
+      "weight": 8,
+      "title": "Risk Engine"
+    },
+    "gate": {
+      "weight": 8,
+      "title": "Human Gate"
+    },
+    "ledger": {
+      "weight": 8,
+      "title": "Ledger"
+    },
+    "chat": {
+      "weight": 8,
+      "title": "Secure Chat"
+    },
+    "kernel": {
+      "weight": 8,
+      "title": "AIGAS Kernel"
+    },
+    "security": {
+      "weight": 10,
+      "title": "Security & Privacy"
+    },
+    "seo": {
+      "weight": 4,
+      "title": "SEO & Indexability"
+    },
+    "uiux": {
+      "weight": 4,
+      "title": "UI/UX & Accessibility"
+    },
+    "perf": {
+      "weight": 4,
+      "title": "Performance & Reliability"
+    },
+    "ops": {
+      "weight": 2,
+      "title": "Observability & Commercial Readiness"
+    }
+  },
+  "results": [
+    {
+      "domain": "infra",
+      "id": "I1",
+      "title": "Apex serves HTML 200 over HTTPS",
+      "status": "PASS",
+      "http": 200,
+      "ms": 476
+    },
+    {
+      "domain": "infra",
+      "id": "I2",
+      "title": "www redirects to canonical apex",
+      "status": "SKIP",
+      "note": "only applicable to the canonical apex host",
+      "host": "brightai-r51-audit.onrender.com"
+    },
+    {
+      "domain": "infra",
+      "id": "I3",
+      "title": "Liveness /healthz/ answers from the app",
+      "status": "PASS",
+      "http": 200,
+      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"1c0138433f227cf8cf71c76e31a3a4f46e61da9e\"}"
+    },
+    {
+      "domain": "infra",
+      "id": "I4",
+      "title": "Readiness reports release + dependencies",
+      "status": "PASS",
+      "http": 200,
+      "commit": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e",
+      "dependencies": {
+        "database": "READY",
+        "auth": "READY",
+        "authProbe": "CACHED",
+        "portal": "ENABLED"
+      }
+    },
+    {
+      "domain": "infra",
+      "id": "I5",
+      "title": "Unknown path returns a real 404",
+      "status": "PASS",
+      "http": 404
+    },
+    {
+      "domain": "infra",
+      "id": "I6",
+      "title": "/app/lab/ is served by SSR (not static 404)",
+      "status": "PASS",
+      "http": 200,
+      "cache": "no-store, max-age=0"
+    },
+    {
+      "domain": "infra",
+      "id": "I7",
+      "title": "Private 404 carries a no-store policy",
+      "status": "FAIL",
+      "http": 404,
+      "cache": null
+    },
+    {
+      "domain": "seo",
+      "id": "S1",
+      "title": "sitemap index is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S2",
+      "title": "robots.txt is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S3",
+      "title": "llms.txt is served without empty headings",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S4",
+      "title": "All seven lab entry pages are indexable SSR",
+      "status": "PASS",
+      "indexable": 7,
+      "expected": 7
+    },
+    {
+      "domain": "seo",
+      "id": "S5",
+      "title": "Legacy /demo/ returns a permanent redirect",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/"
+    },
+    {
+      "domain": "seo",
+      "id": "S6",
+      "title": "Legacy /lab/firewall/ redirects to the app entry",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/firewall/"
+    },
+    {
+      "domain": "security",
+      "id": "X1",
+      "title": "CSP is enforced on HTML",
+      "status": "PASS",
+      "csp": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; scri"
+    },
+    {
+      "domain": "security",
+      "id": "X2",
+      "title": "HSTS (on HTTPS), nosniff and frame denial are present",
+      "status": "PASS",
+      "hsts": "max-age=15552000",
+      "httpsBase": true
+    },
+    {
+      "domain": "security",
+      "id": "X3",
+      "title": "Kernel API refuses anonymous callers",
+      "status": "PASS",
+      "http": 401
+    },
+    {
+      "domain": "security",
+      "id": "X4",
+      "title": "Encoded traversal under a private surface is refused with the private policy",
+      "status": "FAIL",
+      "http": 301,
+      "cache": null
+    },
+    {
+      "domain": "security",
+      "id": "X5",
+      "title": "Anonymous write is refused",
+      "status": "PASS",
+      "http": 401
+    },
+    {
+      "domain": "perf",
+      "id": "P1",
+      "title": "Homepage TTFB median under 800ms (5 samples)",
+      "status": "PASS",
+      "median": 303,
+      "samples": [
+        215,
+        229,
+        303,
+        330,
+        532
+      ]
+    },
+    {
+      "domain": "perf",
+      "id": "P2",
+      "title": "Static asset is served from the same origin",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "perf",
+      "id": "P3",
+      "title": "No 5xx observed during the run",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U1",
+      "title": "Public lab entry declares Arabic RTL",
+      "status": "PASS",
+      "lang": true,
+      "dir": true
+    },
+    {
+      "domain": "uiux",
+      "id": "U2",
+      "title": "Homepage declares a viewport and a title",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U3",
+      "title": "Anonymous lab entry is public and uncacheable, not private",
+      "status": "PASS",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow"
+    },
+    {
+      "domain": "ops",
+      "id": "O1",
+      "title": "Readiness exposes release identity",
+      "status": "PASS",
+      "commit": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e"
+    },
+    {
+      "domain": "ops",
+      "id": "O2",
+      "title": "Readiness exposes dependency states",
+      "status": "PASS",
+      "dependencies": {
+        "database": "READY",
+        "auth": "READY",
+        "authProbe": "ACTIVE",
+        "portal": "ENABLED"
+      }
+    },
+    {
+      "domain": "ops",
+      "id": "O3",
+      "title": "Anonymous visit is measurable (GA4/observability hook present)",
+      "status": "PASS"
+    },
+    {
+      "domain": "ops",
+      "id": "O4",
+      "title": "Correlation id is returned on API refusals",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A1",
+      "title": "Email sign-in establishes a session cookie",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A2",
+      "title": "Session mints a workspace bearer token",
+      "status": "PASS"
+    },
+    {
+      "domain": "auth",
+      "id": "A3",
+      "title": "Signed-in lab entry returns the private workspace",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "auth",
+      "id": "A4",
+      "title": "Profile and settings render for the session",
+      "status": "PASS",
+      "profile": 200,
+      "settings": 200
+    },
+    {
+      "domain": "auth",
+      "id": "A5",
+      "title": "All seven lab entries open with the session",
+      "status": "PASS",
+      "open": 7,
+      "expected": 7
+    },
+    {
+      "domain": "trial",
+      "id": "T1",
+      "title": "Trial state is readable for the identity",
+      "status": "ACTIVE",
+      "http": 200
+    },
+    {
+      "domain": "trial",
+      "id": "T2",
+      "title": "Server issues start/expiry timestamps",
+      "status": "PASS",
+      "startedAt": "2026-12-15T10:10:38.556Z",
+      "expiresAt": "2026-12-17T10:10:38.556Z",
+      "hours": 48
+    },
+    {
+      "domain": "trial",
+      "id": "T3",
+      "title": "Trial provisioning is idempotent",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "trial",
+      "id": "T4",
+      "title": "Expiry is enforced by the server",
+      "status": "PASS",
+      "remainingSeconds": 171190,
+      "note": "remainingSeconds is computed from server clock; a past expiry must return status EXPIRED"
+    },
+    {
+      "domain": "trial",
+      "id": "T5",
+      "title": "Trial grants at least one real product operation",
+      "status": "FAIL",
+      "products": [
+        {
+          "slug": "firewall",
+          "status": "READ_ONLY",
+          "operations": [
+            "dashboard"
+          ]
+        },
+        {
+          "slug": "ledger",
+          "status": "READ_ONLY",
+          "operations": [
+            "list"
+          ]
+        },
+        {
+          "slug": "human-gate",
+          "status": "READ_ONLY",
+          "operations": [
+            "list"
+          ]
+        },
+        {
+          "slug": "risk-engine",
+          "status": "READ_ONLY",
+          "operations": [
+            "list",
+            "actions",
+            "history",
+            "revisions",
+            "treatments"
+          ]
+        },
+        {
+          "slug": "secure-chat",
+          "status": "READ_ONLY",
+          "operations": [
+            "browse"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "firewall",
+      "id": "F1",
+      "title": "Firewall exposes its rule inventory to the tenant",
+      "status": "PASS",
+      "http": 200,
+      "matchers": 11
+    },
+    {
+      "domain": "firewall",
+      "id": "F2",
+      "title": "Governed evaluation returns a decision or an explicit entitlement refusal",
+      "status": "PASS",
+      "http": 403,
+      "code": "EXPLORATION_CAPABILITY_DENIED",
+      "decision": null
+    },
+    {
+      "domain": "firewall",
+      "id": "F3",
+      "title": "Firewall returns a decision and separates benign from injection",
+      "status": "FAIL",
+      "benign": 403,
+      "injection": 403,
+      "differs": false
+    },
+    {
+      "domain": "risk",
+      "id": "R1",
+      "title": "Risk register lists tenant assets",
+      "status": "PASS",
+      "http": 200,
+      "assets": 1
+    },
+    {
+      "domain": "risk",
+      "id": "R2",
+      "title": "Risk writes are governed by entitlements",
+      "status": "PASS",
+      "canWrite": false
+    },
+    {
+      "domain": "risk",
+      "id": "R3",
+      "title": "Risk register accepts a tenant write",
+      "status": "FAIL",
+      "canWrite": false
+    },
+    {
+      "domain": "gate",
+      "id": "G1",
+      "title": "Human Gate lists review requests",
+      "status": "PASS",
+      "http": 200,
+      "requests": 0
+    },
+    {
+      "domain": "gate",
+      "id": "G2",
+      "title": "Human Gate exposes decision authority",
+      "status": "PASS",
+      "canManage": false
+    },
+    {
+      "domain": "gate",
+      "id": "G3",
+      "title": "Human Gate accepts a review request from the tenant",
+      "status": "FAIL",
+      "http": 403,
+      "code": "EXPLORATION_CAPABILITY_DENIED"
+    },
+    {
+      "domain": "ledger",
+      "id": "L1",
+      "title": "Ledger lists events with chain state",
+      "status": "PASS",
+      "http": 200,
+      "chain": {
+        "result": "EMPTY",
+        "state": "EMPTY"
+      }
+    },
+    {
+      "domain": "ledger",
+      "id": "L2",
+      "title": "Ledger reports verification honestly",
+      "status": "PASS",
+      "verification": {
+        "state": "UNVERIFIED",
+        "mismatch": false,
+        "reasons": [
+          "NO_EVIDENCE"
+        ]
+      }
+    },
+    {
+      "domain": "ledger",
+      "id": "L3",
+      "title": "Ledger holds evidence produced by product operations",
+      "status": "FAIL",
+      "events": 0,
+      "chain": {
+        "result": "EMPTY",
+        "state": "EMPTY"
+      }
+    },
+    {
+      "domain": "chat",
+      "id": "C1",
+      "title": "Secure Chat reports provider availability truthfully",
+      "status": "PASS",
+      "http": 200,
+      "available": false,
+      "code": "NO_APPROVED_MODEL"
+    },
+    {
+      "domain": "chat",
+      "id": "C2",
+      "title": "Secure Chat never claims a live model without approval",
+      "status": "PASS",
+      "liveSend": {
+        "status": "NOT_VERIFIED",
+        "completionVerified": false
+      }
+    },
+    {
+      "domain": "chat",
+      "id": "C3",
+      "title": "Secure Chat can send a governed message to a real model",
+      "status": "FAIL",
+      "available": false,
+      "code": "NO_APPROVED_MODEL"
+    },
+    {
+      "domain": "kernel",
+      "id": "K1",
+      "title": "Kernel resolves the identity tenant",
+      "status": "PASS",
+      "http": 200,
+      "tenant": "2d0a208f-682a-4ea6-b350-02967a1eb108"
+    },
+    {
+      "domain": "kernel",
+      "id": "K2",
+      "title": "Kernel exposes the five products",
+      "status": "PASS",
+      "products": [
+        "firewall",
+        "ledger",
+        "human-gate",
+        "risk-engine",
+        "secure-chat"
+      ]
+    },
+    {
+      "domain": "kernel",
+      "id": "K3",
+      "title": "Kernel carries role and memberships",
+      "status": "PASS",
+      "role": "MEMBER"
+    },
+    {
+      "domain": "kernel",
+      "id": "K4",
+      "title": "Unknown tenant selector is refused",
+      "status": "PASS",
+      "http": 400
+    }
+  ],
+  "summary": {
+    "domains": {
+      "infra": {
+        "title": "Production Infrastructure & SSR",
+        "weight": 10,
+        "cases": 6,
+        "pass": 5,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 8.33,
+        "coverage": 100
+      },
+      "auth": {
+        "title": "Authentication & Identity",
+        "weight": 10,
+        "cases": 5,
+        "pass": 5,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 10,
+        "coverage": 100
+      },
+      "trial": {
+        "title": "Trial Lifecycle",
+        "weight": 8,
+        "cases": 5,
+        "pass": 3,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 4.8,
+        "coverage": 80
+      },
+      "firewall": {
+        "title": "AI Firewall",
+        "weight": 8,
+        "cases": 3,
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 5.33,
+        "coverage": 100
+      },
+      "risk": {
+        "title": "Risk Engine",
+        "weight": 8,
+        "cases": 3,
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 5.33,
+        "coverage": 100
+      },
+      "gate": {
+        "title": "Human Gate",
+        "weight": 8,
+        "cases": 3,
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 5.33,
+        "coverage": 100
+      },
+      "ledger": {
+        "title": "Ledger",
+        "weight": 8,
+        "cases": 3,
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 5.33,
+        "coverage": 100
+      },
+      "chat": {
+        "title": "Secure Chat",
+        "weight": 8,
+        "cases": 3,
+        "pass": 2,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 5.33,
+        "coverage": 100
+      },
+      "kernel": {
+        "title": "AIGAS Kernel",
+        "weight": 8,
+        "cases": 4,
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 8,
+        "coverage": 100
+      },
+      "security": {
+        "title": "Security & Privacy",
+        "weight": 10,
+        "cases": 5,
+        "pass": 4,
+        "fail": 1,
+        "blocked": 0,
+        "earned": 8,
+        "coverage": 100
+      },
+      "seo": {
+        "title": "SEO & Indexability",
+        "weight": 4,
+        "cases": 6,
+        "pass": 6,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "uiux": {
+        "title": "UI/UX & Accessibility",
+        "weight": 4,
+        "cases": 3,
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "perf": {
+        "title": "Performance & Reliability",
+        "weight": 4,
+        "cases": 3,
+        "pass": 3,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 4,
+        "coverage": 100
+      },
+      "ops": {
+        "title": "Observability & Commercial Readiness",
+        "weight": 2,
+        "cases": 4,
+        "pass": 4,
+        "fail": 0,
+        "blocked": 0,
+        "earned": 2,
+        "coverage": 100
+      }
+    },
+    "score": 79.78,
+    "weightedTotal": 100,
+    "cases": 56,
+    "pass": 47,
+    "fail": 8,
+    "blocked": 0,
+    "passRate": 83.93,
+    "coverage": 98.21
+  }
+}

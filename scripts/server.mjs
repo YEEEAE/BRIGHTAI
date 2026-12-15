@@ -1,7 +1,7 @@
 import { requiresPinnedRelease, verifyReleaseArtifact } from './build-version.mjs';
 import { isolatedStagingOrigin } from '../src/shared/origin-contract.mjs';
 import { enforceCanonicalOrigin } from '../src/server/deployment/origin.mjs';
-import { isApiSurface, normalizePath, resolveRoute } from '../src/server/api/routes.mjs';
+import { encodedPathRejection, isApiSurface, normalizePath, resolveRoute } from '../src/server/api/routes.mjs';
 import { apiBoundary } from '../src/server/api/boundary.mjs';
 import { createServer as httpServer } from 'node:http';
 import { createServer as httpsServer } from 'node:https';
@@ -107,10 +107,42 @@ const listener = (request, response) => {
     badRequest(response);
     return;
   }
+  // The adapter answers its trailing-slash redirect before Astro middleware, so
+  // an encoded traversal under a private surface would get a 301 carrying no
+  // cache policy at all - the one private response shape the D1 header gate
+  // cannot reach. Refuse it here, using the same reason test the middleware
+  // applies, and stamp the private cache policy on the refusal. The reason test
+  // must run on the raw target: the WHATWG URL parser resolves `%2e%2e` before
+  // `url.pathname` is read, which would hide the traversal entirely.
+  const rawTarget = (request.url ?? '/').split('?')[0];
+  if (encodedPathRejection(rawTarget)) {
+    const decodedPath = (() => { try { return decodeURIComponent(rawTarget); } catch { return rawTarget; } })();
+    const privateShaped = /^\/+(?:app|auth)(?:\/|$)/i.test(decodedPath);
+    const apiShaped = /^\/+(?:app|auth|api)(?:\/|$)/i.test(decodedPath);
+    const refusal = {
+      'Content-Type': apiShaped ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      ...(privateShaped ? {
+        'Cache-Control': 'private, no-store, max-age=0',
+        'CDN-Cache-Control': 'no-store',
+        'Cloudflare-CDN-Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      } : { 'Cache-Control': 'no-store' }),
+    };
+    response.writeHead(400, refusal);
+    response.end(apiShaped
+      ? JSON.stringify({ code: 'INVALID_PATH', message: 'مسار الطلب غير صالح.', requestId: crypto.randomUUID() })
+      : 'Invalid request path.');
+    return;
+  }
   // Prerendered HTML bypasses Astro middleware. Apply the same runtime policy
   // before the adapter writes headers, including redirects and error responses.
   const security = new Headers();
-  const privateSurface = /^\/+(?:app|auth)(?:\/|$)/.test(decodeURI(url.pathname));
+  const privateSurface = /^\/+(?:app|auth)(?:\/|$)/.test(decodeURI(url.pathname))
+    // Classify from the raw request target as well: the parser resolves `%2e`
+    // before `pathname` is read, so a raw `%2f`/`%5c` escape could otherwise
+    // present a private request as a public one and receive the public policy.
+    || /^\/+(?:app|auth)(?:\/|$)/i.test(rawTarget.replace(/%2f/gi, '/').replace(/%5c/gi, '/'));
   const forwardedProto = request.headers['x-forwarded-proto']?.split(',')[0]?.trim();
   applySecurityPolicy(security, privateSurface, {
     secureTransport: Boolean(request.socket.encrypted || forwardedProto === 'https'),
@@ -220,3 +252,16 @@ const port = Number(process.env.PORT ?? options.port ?? 8080);
 const host = process.env.HOST || '0.0.0.0';
 server.listen(port, host, () => console.log(`BRIGHTAI listening on ${host}:${server.address().port} origin=${stagingOrigin?.host ?? originIdentity.canonical ?? 'unknown'}`));
 server.on('error', error => { console.error(error); process.exitCode = 1; });
+
+// Every hosting platform stops a process with SIGTERM before replacing it. Drain
+// in-flight requests instead of dropping them, then force-exit if the platform
+// keeps the old instance alive. A second signal exits immediately.
+let draining = false;
+const shutdown = () => {
+  if (draining) process.exit(0);
+  draining = true;
+  server.close(() => process.exit(0));
+  server.closeIdleConnections?.();
+  setTimeout(() => { server.closeAllConnections?.(); process.exit(0); }, 10_000).unref();
+};
+for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, shutdown);

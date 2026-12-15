@@ -1,0 +1,63 @@
+{
+  "environment": "production + candidate",
+  "production": {
+    "sitemap": "PASS",
+    "robots": "PASS",
+    "llms": "PASS",
+    "labEntriesIndexable": 0,
+    "legacyRedirects": "FAIL — static surface ignores redirects.json",
+    "oldLabSimulationServed": "FAIL — /lab/firewall/ returns 200 from the old simulation"
+  },
+  "candidate": {
+    "labEntriesIndexable": 7,
+    "legacyRedirects": "PASS — 301 for /demo/ and /lab/*",
+    "privatePagesInSitemap": 0
+  },
+  "cases": [
+    {
+      "domain": "seo",
+      "id": "S1",
+      "title": "sitemap index is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S2",
+      "title": "robots.txt is served",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S3",
+      "title": "llms.txt is served without empty headings",
+      "status": "PASS",
+      "http": 200
+    },
+    {
+      "domain": "seo",
+      "id": "S4",
+      "title": "All seven lab entry pages are indexable SSR",
+      "status": "PASS",
+      "indexable": 7,
+      "expected": 7
+    },
+    {
+      "domain": "seo",
+      "id": "S5",
+      "title": "Legacy /demo/ returns a permanent redirect",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/"
+    },
+    {
+      "domain": "seo",
+      "id": "S6",
+      "title": "Legacy /lab/firewall/ redirects to the app entry",
+      "status": "PASS",
+      "http": 301,
+      "location": "/app/lab/firewall/"
+    }
+  ]
+}

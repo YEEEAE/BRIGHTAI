@@ -1,0 +1,55 @@
+{
+  "product": "Human Gate",
+  "environment": "candidate",
+  "release": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e",
+  "cases": [
+    {
+      "domain": "gate",
+      "id": "G1",
+      "title": "Human Gate lists review requests",
+      "status": "PASS",
+      "http": 200,
+      "requests": 0
+    },
+    {
+      "domain": "gate",
+      "id": "G2",
+      "title": "Human Gate exposes decision authority",
+      "status": "PASS",
+      "canManage": false
+    },
+    {
+      "domain": "gate",
+      "id": "G3",
+      "title": "Human Gate accepts a review request from the tenant",
+      "status": "FAIL",
+      "http": 403,
+      "code": "EXPLORATION_CAPABILITY_DENIED"
+    }
+  ],
+  "production": [
+    {
+      "domain": "gate",
+      "id": "G1",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    },
+    {
+      "domain": "gate",
+      "id": "G2",
+      "title": "product probe",
+      "status": "BLOCKED",
+      "reason": "no credentials supplied"
+    }
+  ],
+  "findings": {
+    "read": "queue + policy null + canManage=false",
+    "block": "POST request → 403 (entitlement)",
+    "unverified": [
+      "approve/reject",
+      "enforcement",
+      "decision history"
+    ]
+  }
+}

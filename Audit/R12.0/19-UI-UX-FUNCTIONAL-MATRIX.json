@@ -1,0 +1,61 @@
+{
+  "anonymous": [
+    {
+      "domain": "uiux",
+      "id": "U1",
+      "title": "Public lab entry declares Arabic RTL",
+      "status": "PASS",
+      "lang": true,
+      "dir": true
+    },
+    {
+      "domain": "uiux",
+      "id": "U2",
+      "title": "Homepage declares a viewport and a title",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U3",
+      "title": "Anonymous lab entry is public and uncacheable, not private",
+      "status": "FAIL",
+      "cache": "public, max-age=0, s-maxage=300",
+      "robots": ""
+    }
+  ],
+  "authenticated": [
+    {
+      "domain": "uiux",
+      "id": "U1",
+      "title": "Public lab entry declares Arabic RTL",
+      "status": "PASS",
+      "lang": true,
+      "dir": true
+    },
+    {
+      "domain": "uiux",
+      "id": "U2",
+      "title": "Homepage declares a viewport and a title",
+      "status": "PASS"
+    },
+    {
+      "domain": "uiux",
+      "id": "U3",
+      "title": "Anonymous lab entry is public and uncacheable, not private",
+      "status": "PASS",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow"
+    }
+  ],
+  "verified": [
+    "Arabic RTL declared on public and private surfaces",
+    "private workspace is noindex and uncacheable",
+    "anonymous entry is public, no-store, indexable"
+  ],
+  "notVerified": [
+    "keyboard navigation sweep",
+    "axe on authenticated workspace",
+    "mobile viewports",
+    "every interactive control mapped to a handler"
+  ]
+}

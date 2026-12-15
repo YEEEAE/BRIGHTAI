@@ -1,0 +1,472 @@
+{
+  "scale": "100 points, weights frozen before the run",
+  "method": "derived by scripts/r12-acceptance.mjs from observed HTTP results; BLOCKED scores 0 and stays in the denominator",
+  "environments": {
+    "production": {
+      "domains": {
+        "infra": {
+          "title": "Production Infrastructure & SSR",
+          "weight": 10,
+          "cases": 7,
+          "pass": 3,
+          "fail": 4,
+          "blocked": 0,
+          "earned": 4.29,
+          "coverage": 100
+        },
+        "auth": {
+          "title": "Authentication & Identity",
+          "weight": 10,
+          "cases": 5,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 5,
+          "earned": 0,
+          "coverage": 0
+        },
+        "trial": {
+          "title": "Trial Lifecycle",
+          "weight": 8,
+          "cases": 4,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 4,
+          "earned": 0,
+          "coverage": 0
+        },
+        "firewall": {
+          "title": "AI Firewall",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "risk": {
+          "title": "Risk Engine",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "gate": {
+          "title": "Human Gate",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "ledger": {
+          "title": "Ledger",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "chat": {
+          "title": "Secure Chat",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "kernel": {
+          "title": "AIGAS Kernel",
+          "weight": 8,
+          "cases": 4,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 4,
+          "earned": 0,
+          "coverage": 0
+        },
+        "security": {
+          "title": "Security & Privacy",
+          "weight": 10,
+          "cases": 5,
+          "pass": 0,
+          "fail": 5,
+          "blocked": 0,
+          "earned": 0,
+          "coverage": 100
+        },
+        "seo": {
+          "title": "SEO & Indexability",
+          "weight": 4,
+          "cases": 6,
+          "pass": 3,
+          "fail": 3,
+          "blocked": 0,
+          "earned": 2,
+          "coverage": 100
+        },
+        "uiux": {
+          "title": "UI/UX & Accessibility",
+          "weight": 4,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 2.67,
+          "coverage": 100
+        },
+        "perf": {
+          "title": "Performance & Reliability",
+          "weight": 4,
+          "cases": 3,
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "ops": {
+          "title": "Observability & Commercial Readiness",
+          "weight": 2,
+          "cases": 4,
+          "pass": 1,
+          "fail": 3,
+          "blocked": 0,
+          "earned": 0.5,
+          "coverage": 100
+        }
+      },
+      "score": 13.46,
+      "weightedTotal": 100,
+      "cases": 51,
+      "pass": 12,
+      "fail": 16,
+      "blocked": 23,
+      "passRate": 23.53,
+      "coverage": 54.9
+    },
+    "candidate": {
+      "domains": {
+        "infra": {
+          "title": "Production Infrastructure & SSR",
+          "weight": 10,
+          "cases": 6,
+          "pass": 5,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 8.33,
+          "coverage": 100
+        },
+        "auth": {
+          "title": "Authentication & Identity",
+          "weight": 10,
+          "cases": 5,
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 10,
+          "coverage": 100
+        },
+        "trial": {
+          "title": "Trial Lifecycle",
+          "weight": 8,
+          "cases": 5,
+          "pass": 3,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 4.8,
+          "coverage": 80
+        },
+        "firewall": {
+          "title": "AI Firewall",
+          "weight": 8,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 5.33,
+          "coverage": 100
+        },
+        "risk": {
+          "title": "Risk Engine",
+          "weight": 8,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 5.33,
+          "coverage": 100
+        },
+        "gate": {
+          "title": "Human Gate",
+          "weight": 8,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 5.33,
+          "coverage": 100
+        },
+        "ledger": {
+          "title": "Ledger",
+          "weight": 8,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 5.33,
+          "coverage": 100
+        },
+        "chat": {
+          "title": "Secure Chat",
+          "weight": 8,
+          "cases": 3,
+          "pass": 2,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 5.33,
+          "coverage": 100
+        },
+        "kernel": {
+          "title": "AIGAS Kernel",
+          "weight": 8,
+          "cases": 4,
+          "pass": 4,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 8,
+          "coverage": 100
+        },
+        "security": {
+          "title": "Security & Privacy",
+          "weight": 10,
+          "cases": 5,
+          "pass": 4,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 8,
+          "coverage": 100
+        },
+        "seo": {
+          "title": "SEO & Indexability",
+          "weight": 4,
+          "cases": 6,
+          "pass": 6,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "uiux": {
+          "title": "UI/UX & Accessibility",
+          "weight": 4,
+          "cases": 3,
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "perf": {
+          "title": "Performance & Reliability",
+          "weight": 4,
+          "cases": 3,
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "ops": {
+          "title": "Observability & Commercial Readiness",
+          "weight": 2,
+          "cases": 4,
+          "pass": 4,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 2,
+          "coverage": 100
+        }
+      },
+      "score": 79.78,
+      "weightedTotal": 100,
+      "cases": 56,
+      "pass": 47,
+      "fail": 8,
+      "blocked": 0,
+      "passRate": 83.93,
+      "coverage": 98.21
+    },
+    "local": {
+      "domains": {
+        "infra": {
+          "title": "Production Infrastructure & SSR",
+          "weight": 10,
+          "cases": 6,
+          "pass": 5,
+          "fail": 1,
+          "blocked": 0,
+          "earned": 8.33,
+          "coverage": 100
+        },
+        "auth": {
+          "title": "Authentication & Identity",
+          "weight": 10,
+          "cases": 5,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 5,
+          "earned": 0,
+          "coverage": 0
+        },
+        "trial": {
+          "title": "Trial Lifecycle",
+          "weight": 8,
+          "cases": 4,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 4,
+          "earned": 0,
+          "coverage": 0
+        },
+        "firewall": {
+          "title": "AI Firewall",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "risk": {
+          "title": "Risk Engine",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "gate": {
+          "title": "Human Gate",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "ledger": {
+          "title": "Ledger",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "chat": {
+          "title": "Secure Chat",
+          "weight": 8,
+          "cases": 2,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 2,
+          "earned": 0,
+          "coverage": 0
+        },
+        "kernel": {
+          "title": "AIGAS Kernel",
+          "weight": 8,
+          "cases": 4,
+          "pass": 0,
+          "fail": 0,
+          "blocked": 4,
+          "earned": 0,
+          "coverage": 0
+        },
+        "security": {
+          "title": "Security & Privacy",
+          "weight": 10,
+          "cases": 5,
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 10,
+          "coverage": 100
+        },
+        "seo": {
+          "title": "SEO & Indexability",
+          "weight": 4,
+          "cases": 6,
+          "pass": 6,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "uiux": {
+          "title": "UI/UX & Accessibility",
+          "weight": 4,
+          "cases": 3,
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "perf": {
+          "title": "Performance & Reliability",
+          "weight": 4,
+          "cases": 3,
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0,
+          "earned": 4,
+          "coverage": 100
+        },
+        "ops": {
+          "title": "Observability & Commercial Readiness",
+          "weight": 2,
+          "cases": 4,
+          "pass": 2,
+          "fail": 2,
+          "blocked": 0,
+          "earned": 1,
+          "coverage": 100
+        }
+      },
+      "score": 31.33,
+      "weightedTotal": 100,
+      "cases": 50,
+      "pass": 24,
+      "fail": 3,
+      "blocked": 23,
+      "passRate": 48,
+      "coverage": 54
+    }
+  },
+  "gate": {
+    "verifiedProductionReadinessRequired": 95,
+    "verifiedProductionReadinessActual": 13.46,
+    "openP0": 1,
+    "openP1": 8,
+    "verdict": "NO-GO"
+  },
+  "r111Comparison": {
+    "note": "R11.1 used a different 49-case matrix; scores are not comparable line-by-line. R11.1 production readiness was 2.50%; the R12.0 frozen matrix scores the same static surface at 13.46% because it includes SEO/UI/perf cases that a static site can pass."
+  }
+}
