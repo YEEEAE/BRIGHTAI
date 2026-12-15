@@ -14,8 +14,8 @@ const query = new URLSearchParams({ trial: 'workspace', product: Astro.url.searc
 const destination = authDestination(query);
 const authQuery = new URLSearchParams({ trial: 'onboarding' });
 if (destination.product) authQuery.set('product', destination.product.slug);
-const signInPath = '/auth/sign-in/?' + authQuery;
+const googleStart = authQuery.toString();
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
-<OnboardingView {portalEnabled} googleEnabled={googleAuthEnabled()} {signInPath} {destination} trialHours={DEFAULT_TRIAL_CONFIG.activeHours} consentText={CONSENT_TEXT} />
+<OnboardingView {portalEnabled} googleEnabled={googleAuthEnabled()} {googleStart} {destination} trialHours={DEFAULT_TRIAL_CONFIG.activeHours} consentText={CONSENT_TEXT} />

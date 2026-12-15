@@ -420,6 +420,10 @@ function start(root: HTMLElement) {
     chat?.setAccess(null, false, 'انتهت الجلسة');
     workspace.hidden = true;
     consent.hidden = true;
+    // The account menu owns its own post-sign-out destination; navigating here
+    // would race that redirect and could bounce a signed-out visitor back into
+    // the Google sign-in route.
+    if (document.documentElement.dataset.signingOut === 'true') return;
     showError('انتهت جلسة الدخول. أعد تسجيل الدخول للمتابعة.');
     location.replace(signedOut ? location.pathname : signIn);
   });

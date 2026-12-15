@@ -129,9 +129,12 @@ test('server route matching is trailing-slash tolerant and pattern aware', () =>
   assert.equal(isServerRoute(server, '/nope/'), false);
 });
 
-test('public navigation points at the unified lab and never at the retired simulation', () => {
+test('public navigation keeps the lab CTA on the direct Google sign-in entry', () => {
   const home = readFileSync(join(DEFAULT_DIST, 'index.html'), 'utf8');
-  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/app\/lab\/"/);
+  assert.match(home, /<a\b[^>]*class="lab-link"[^>]*href="\/auth\/sign-in\/\?returnTo=%2Fapp%2Flab%2F"/);
+  assert.match(home, /data-google-cta/);
+  assert.match(home, /data-google-destination="mode=sign-in&amp;returnTo=%2Fapp%2Flab%2F"/);
+  assert.match(home, /data-google-target="\/app\/lab\/"/);
   const product = readFileSync(join(DEFAULT_DIST, 'products', 'firewall', 'index.html'), 'utf8');
   assert(product.includes('href="/app/lab/firewall/"'), 'product page links to the official lab route');
   assert(product.includes('href="/app/lab/firewall/"'), 'product page keeps the trial entry on the real app route');

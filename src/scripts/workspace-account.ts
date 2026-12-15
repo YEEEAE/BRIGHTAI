@@ -141,10 +141,12 @@ function mountAccount(root: HTMLDetailsElement) {
     signingOut = true;
     confirm.disabled = cancel.disabled = true;
     feedback.textContent = 'جارٍ إنهاء الجلسة…';
+    document.documentElement.dataset.signingOut = 'true';
     try {
       const { error } = await auth.signOut();
       if (error) throw error;
     } catch {
+      delete document.documentElement.dataset.signingOut;
       signingOut = false;
       confirm.disabled = cancel.disabled = false;
       feedback.textContent = 'تعذر تأكيد تسجيل الخروج. حاول مرة ثانية.';

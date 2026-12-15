@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-15 R12.2 SOURCE: CTA «جرّب» يبدأ Google OAuth مباشرة (POST /auth/google/start) ثم /app/lab/ أو المنتج؛ /auth/sign-in يفحص الجلسة ويحوّل تلقائيًا؛ الموافقة تنشئ مساحة 48h دون تصفير الحالي؛ إصلاح سباق خروج المختبر. E2E محلي PASS (Chrome/PG18)؛ حيًا Static 404 وبانتظار ربط النطاق.
 - 2026-12-15 R12.1 VERIFIED Render MCP read restored. Cloudflare apex/www → brightai-4x39 (static b1441a25, autoDeploy=yes), audit b17c3753, staging 69e872cc. No independent Node prod. Neon production requires email verification, audit/staging do not.
 - R12.1 PARTIAL local: explicit exploration allowlist (distinct from withTrial), reset OTP, 80 fixed cases. Production 9/80, seven lab 404s. NO-GO. deploy:preflight requires clean pinned build.
 - 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
@@ -47,6 +48,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.2 رحلة Google المباشرة
+- **تم:** زر CTA يبدأ Google OAuth عبر `startGoogleOAuth` دون صفحة دخول وسيطة؛ `/auth/sign-in/` يفحص الجلسة ثم يحوّل تلقائيًا؛ الحفاظ على allowlist وCSRF والكوكيز؛ الموافقة تُنشئ مساحة 48h والمنتجات الخمسة دون تصفير تجربة قائمة؛ إصلاح سباق redirect عند تسجيل الخروج من المختبر.
+- **التحقق:** PASS محليًا — build/typecheck 0 أخطاء؛ focused 62/62؛ E2E متصفح Chrome على PG18: جديد/حالي/جلسة/جوال/سطح مكتب/إلغاء/فشل/انتهاء/منتج محدد/0 عدم 404؛ الحزمة 953 PASS و7 FAIL سابقة (عقد مسارات البريد القديمة 404/503) و29 SKIP.
+- **الحالة:** PARTIAL — الإنتاج `brightai.live` ما زال يوجّه Static ويعيد 404/`s-maxage=300`؛ الربط بخدمة Node يحتاج تفويض المالك.
+- **ملفات:** `src/pages/auth/sign-in.astro`, `src/scripts/google-start.ts`, `tests/google-direct-auth.e2e.mjs`.
+- **مفتوح:** ربط النطاق بخدمة Node ونشر build المصرح به.
 ## [2026-12-15] — R12.1
 - **تم:** فصل تصاريح Extended، معالجة جلسة غير موثقة واستعادة الحساب، تثبيت المقام وبوابة الإصدار.
 - **التحقق:** build/typecheck PASS، 961 PASS و29 SKIP، PG18 isolated 22 PASS بعد إعادة فحص exploration، Ollama 6 PASS بعد مهلات.

@@ -7,7 +7,7 @@ import WindowHeader from './components/WindowHeader.astro';
 import Products from './components/Products.astro';
 import StatusBanner from './components/StatusBanner.astro';
 import './styles.css';
-const { portalEnabled, googleEnabled, signInPath, destination, trialHours, consentText } = Astro.props;
+const { portalEnabled, googleEnabled, googleStart, destination, trialHours, consentText } = Astro.props;
 const products = productNavigation.map(item => ({ slug: item.slug, name: item.name, benefit: item.summary, href: `/app/lab/${item.slug}/`, enabled: false }));
 ---
 <!doctype html>
@@ -25,7 +25,7 @@ const products = productNavigation.map(item => ({ slug: item.slug, name: item.na
           <h1 class="ob-entry-heading" id="trial-auth-title">ابدأ تجربة مساحة الحوكمة</h1>
           <p class="ob-entry-desc">سجّل الدخول لتجربة الحوكمة لمدة {trialHours} ساعة باستخدام بيانات اصطناعية.</p>
           {portalEnabled && googleEnabled
-            ? <a class="ob-entry-btn" href={signInPath}>المتابعة باستخدام Google</a>
+            ? <button type="button" class="ob-entry-btn" data-google-start data-google-destination={googleStart} data-google-target={destination.path}>المتابعة باستخدام Google</button>
             : <p>خدمة التجربة غير متاحة حاليًا. <a href="/app/lab/">افتح المختبر العام</a>.</p>}
           <p class="ob-entry-footer">بيئة اختبار ببيانات اصطناعية فقط</p>
           <noscript>فعّل JavaScript لإكمال خطوات التجربة.</noscript>

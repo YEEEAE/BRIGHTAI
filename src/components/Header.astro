@@ -1,5 +1,8 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import { authPageQuery } from '../shared/auth-navigation.mjs';
+const labReturnTo = '/app/lab/';
+const labStart = authPageQuery(new URLSearchParams({ returnTo: labReturnTo })).toString();
 const links = [
   { href: '/products/', label: 'المنتجات' },
   { href: '/#solutions', label: 'الحلول' },
@@ -15,13 +18,16 @@ const links = [
     <summary aria-controls="primary-navigation-links" aria-expanded="false">القائمة</summary>
     <nav id="primary-navigation-links" aria-label="التنقل الرئيسي">{links.map(l => <a href={l.href}>{l.label}</a>)}</nav>
   </details>
-  <a class="lab-link" href="/auth/sign-in/?returnTo=%2Fapp%2Flab%2F" aria-label="جرّب، لا تتخيّل — سجّل الدخول إلى مختبر الحوكمة">
+  <a class="lab-link" href={`/auth/sign-in/?returnTo=${encodeURIComponent(labReturnTo)}`}
+    data-google-cta data-google-destination={labStart} data-google-target={labReturnTo}
+    aria-label="جرّب، لا تتخيّل — ابدأ الدخول عبر Google إلى مختبر الحوكمة">
     <span class="lab-link__pulse" aria-hidden="true"></span>
     <span>جرّب، لا تتخيّل</span>
     <span class="lab-link__arrow" aria-hidden="true">←</span>
   </a>
 </header>
 <script>
+  import { startGoogleOAuth } from '../scripts/google-start';
   const navigation = document.querySelector<HTMLDetailsElement>('[data-primary-navigation]');
   const navigationSummary = navigation?.querySelector('summary');
   if (navigation && navigationSummary) {
@@ -42,6 +48,18 @@ const links = [
     compactViewport.addEventListener('change', syncViewport);
     syncViewport();
   }
+  const cta = document.querySelector<HTMLAnchorElement>('[data-google-cta]');
+  if (cta) {
+    cta.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const fallback = cta.href;
+      cta.setAttribute('aria-busy', 'true');
+      void startGoogleOAuth(cta.dataset.googleDestination ?? '', cta.dataset.googleTarget)
+        .catch(() => { location.assign(fallback); })
+        .finally(() => { cta.removeAttribute('aria-busy'); });
+    });
+  }
 </script>
 <style>
   .topbar { min-height: 108px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -54,7 +72,7 @@ const links = [
      available on desktop until viewport initialization opens the navigation. */
   .primary-navigation:not([open]) summary { display: flex; align-items: center; min-block-size: 44px; }
   .primary-navigation :is(summary, a):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 3px; }
-  .lab-link { display: inline-flex; align-items: center; gap: 10px; min-block-size: 46px; padding: 0 15px; border: 1px solid #6b764d; border-radius: 4px; background: linear-gradient(110deg, #1a1e10, #12140d); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: border-color 180ms ease, background 180ms ease; }
+  .lab-link { display: inline-flex; align-items: center; gap: 10px; min-block-size: 46px; padding: 0 15px; border: 1px solid #6b764d; border-radius: 4px; background: linear-gradient(110deg, #1a1e10, #12140d); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; transition: border-color 180ms ease, background 180ms ease; }
   .lab-link:hover { border-color: #a6d32a; background: #242a16; color: #fff; }
   .lab-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
   .lab-link__pulse { inline-size: 8px; block-size: 8px; flex: none; border-radius: 50%; background: #c5ff8b; box-shadow: 0 0 0 4px #c5ff8b20, 0 0 12px #c5ff8b80; }

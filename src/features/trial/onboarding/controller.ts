@@ -1,4 +1,5 @@
 import { appFetch, createWorkspaceAuth, getWorkspaceSession } from '../../../scripts/workspace-context';
+import { startGoogleOAuth } from '../../../scripts/google-start';
 import type { ProvisioningResponse } from './types';
 
 const status = document.getElementById('trial-auth-status');
@@ -69,6 +70,12 @@ function render(state: ProvisioningResponse, afterConsent = false) {
   else { show('provisioning'); if (!state.complete) setStatus(state.state === 'purged' ? 'حُذفت مساحة التجربة بعد انتهاء فترة الاحتفاظ.' : 'لم تكتمل التهيئة بعد. حدّث الحالة أو سجّل الدخول مجددًا.'); }
 }
 async function load(afterConsent = false) { const state = await workspace('provisioning') as ProvisioningResponse; setStatus(''); render(state, afterConsent); }
+const googleStart = document.querySelector<HTMLButtonElement>('[data-google-start]');
+googleStart?.addEventListener('click', () => { void run(async () => {
+  googleStart.disabled = true;
+  try { await startGoogleOAuth(googleStart.dataset.googleDestination ?? '', googleStart.dataset.googleTarget); }
+  finally { googleStart.disabled = false; }
+}, 'جارٍ الانتقال إلى Google…'); });
 consentCheck?.addEventListener('change', () => { if (consentAccept) consentAccept.disabled = !consentCheck.checked; });
 consentAccept?.addEventListener('click', () => { if (!consentCheck?.checked || !consentVersion || !consentAccept) return; consentAccept.disabled = true; show('provisioning'); void run(async () => {
   try { await workspace('consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: consentVersion }) }); }
