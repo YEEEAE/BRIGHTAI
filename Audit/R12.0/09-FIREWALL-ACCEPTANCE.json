@@ -16,8 +16,8 @@
       "id": "F2",
       "title": "Governed evaluation returns a decision or an explicit entitlement refusal",
       "status": "PASS",
-      "http": 403,
-      "code": "EXPLORATION_CAPABILITY_DENIED",
+      "http": 200,
+      "code": null,
       "decision": null
     },
     {
@@ -25,9 +25,8 @@
       "id": "F3",
       "title": "Firewall returns a decision and separates benign from injection",
       "status": "FAIL",
-      "benign": 403,
-      "injection": 403,
-      "differs": false
+      "benign": 200,
+      "injection": 200
     }
   ],
   "production": [

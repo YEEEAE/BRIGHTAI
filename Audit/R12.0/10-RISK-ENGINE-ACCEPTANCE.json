@@ -9,21 +9,21 @@
       "title": "Risk register lists tenant assets",
       "status": "PASS",
       "http": 200,
-      "assets": 1
+      "assets": 2
     },
     {
       "domain": "risk",
       "id": "R2",
       "title": "Risk writes are governed by entitlements",
       "status": "PASS",
-      "canWrite": false
+      "canWrite": true
     },
     {
       "domain": "risk",
       "id": "R3",
       "title": "Risk register accepts a tenant write",
-      "status": "FAIL",
-      "canWrite": false
+      "status": "PASS",
+      "canWrite": true
     }
   ],
   "production": [

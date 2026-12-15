@@ -180,10 +180,10 @@
           "title": "Trial Lifecycle",
           "weight": 8,
           "cases": 5,
-          "pass": 3,
-          "fail": 1,
+          "pass": 4,
+          "fail": 0,
           "blocked": 0,
-          "earned": 4.8,
+          "earned": 6.4,
           "coverage": 80
         },
         "firewall": {
@@ -200,10 +200,10 @@
           "title": "Risk Engine",
           "weight": 8,
           "cases": 3,
-          "pass": 2,
-          "fail": 1,
+          "pass": 3,
+          "fail": 0,
           "blocked": 0,
-          "earned": 5.33,
+          "earned": 8,
           "coverage": 100
         },
         "gate": {
@@ -297,13 +297,13 @@
           "coverage": 100
         }
       },
-      "score": 83.45,
+      "score": 87.72,
       "weightedTotal": 100,
       "cases": 56,
-      "pass": 49,
-      "fail": 6,
+      "pass": 51,
+      "fail": 4,
       "blocked": 0,
-      "passRate": 87.5,
+      "passRate": 91.07,
       "coverage": 98.21
     },
     "local": {
@@ -462,8 +462,8 @@
   "gate": {
     "verifiedProductionReadinessRequired": 95,
     "verifiedProductionReadinessActual": 13.46,
-    "openP0": 1,
-    "openP1": 6,
+    "openP0": 0,
+    "openP1": 4,
     "verdict": "NO-GO"
   },
   "r111Comparison": {

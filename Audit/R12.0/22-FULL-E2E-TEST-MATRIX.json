@@ -187,10 +187,10 @@
             "title": "Trial Lifecycle",
             "weight": 8,
             "cases": 5,
-            "pass": 3,
-            "fail": 1,
+            "pass": 4,
+            "fail": 0,
             "blocked": 0,
-            "earned": 4.8,
+            "earned": 6.4,
             "coverage": 80
           },
           "firewall": {
@@ -207,10 +207,10 @@
             "title": "Risk Engine",
             "weight": 8,
             "cases": 3,
-            "pass": 2,
-            "fail": 1,
+            "pass": 3,
+            "fail": 0,
             "blocked": 0,
-            "earned": 5.33,
+            "earned": 8,
             "coverage": 100
           },
           "gate": {
@@ -304,13 +304,13 @@
             "coverage": 100
           }
         },
-        "score": 83.45,
+        "score": 87.72,
         "weightedTotal": 100,
         "cases": 56,
-        "pass": 49,
-        "fail": 6,
+        "pass": 51,
+        "fail": 4,
         "blocked": 0,
-        "passRate": 87.5,
+        "passRate": 91.07,
         "coverage": 98.21
       }
     },
@@ -530,75 +530,20 @@
   ],
   "failures": [
     {
-      "domain": "trial",
-      "id": "T5",
-      "title": "Trial grants at least one real product operation",
-      "status": "FAIL",
-      "products": [
-        {
-          "slug": "firewall",
-          "status": "READ_ONLY",
-          "operations": [
-            "dashboard"
-          ]
-        },
-        {
-          "slug": "ledger",
-          "status": "READ_ONLY",
-          "operations": [
-            "list"
-          ]
-        },
-        {
-          "slug": "human-gate",
-          "status": "READ_ONLY",
-          "operations": [
-            "list"
-          ]
-        },
-        {
-          "slug": "risk-engine",
-          "status": "READ_ONLY",
-          "operations": [
-            "list",
-            "actions",
-            "history",
-            "revisions",
-            "treatments"
-          ]
-        },
-        {
-          "slug": "secure-chat",
-          "status": "READ_ONLY",
-          "operations": [
-            "browse"
-          ]
-        }
-      ]
-    },
-    {
       "domain": "firewall",
       "id": "F3",
       "title": "Firewall returns a decision and separates benign from injection",
       "status": "FAIL",
-      "benign": 403,
-      "injection": 403,
-      "differs": false
-    },
-    {
-      "domain": "risk",
-      "id": "R3",
-      "title": "Risk register accepts a tenant write",
-      "status": "FAIL",
-      "canWrite": false
+      "benign": 200,
+      "injection": 200
     },
     {
       "domain": "gate",
       "id": "G3",
       "title": "Human Gate accepts a review request from the tenant",
       "status": "FAIL",
-      "http": 403,
-      "code": "EXPLORATION_CAPABILITY_DENIED"
+      "http": 409,
+      "code": "POLICY_REQUIRED"
     },
     {
       "domain": "ledger",

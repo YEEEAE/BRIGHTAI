@@ -16,15 +16,15 @@
       "id": "G2",
       "title": "Human Gate exposes decision authority",
       "status": "PASS",
-      "canManage": false
+      "canManage": true
     },
     {
       "domain": "gate",
       "id": "G3",
       "title": "Human Gate accepts a review request from the tenant",
       "status": "FAIL",
-      "http": 403,
-      "code": "EXPLORATION_CAPABILITY_DENIED"
+      "http": 409,
+      "code": "POLICY_REQUIRED"
     }
   ],
   "production": [

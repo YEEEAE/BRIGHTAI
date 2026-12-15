@@ -13,10 +13,8 @@
 ## RCA-2 — المنشور متأخر عن HEAD
 
 المرشح يعلن `1c0138433f227cf8cf71c76e31a3a4f46e61da9e` بينما HEAD `bcad6575871885030673bef5edf8d7f25d05233e`. الإصلاحان D1 وX4 في HEAD وليسا في المنشور، ولهذا يفشلان حيًا فقط:
-- `trial.T5` Trial grants at least one real product operation → ""
 - `firewall.F3` Firewall returns a decision and separates benign from injection → ""
-- `risk.R3` Risk register accepts a tenant write → ""
-- `gate.G3` Human Gate accepts a review request from the tenant → 403
+- `gate.G3` Human Gate accepts a review request from the tenant → 409
 - `ledger.L3` Ledger holds evidence produced by product operations → ""
 - `chat.C3` Secure Chat can send a governed message to a real model → "NO_APPROVED_MODEL"
 

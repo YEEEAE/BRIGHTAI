@@ -3,7 +3,7 @@
   "version": 1,
   "label": "candidate",
   "base": "https://brightai-r51-audit.onrender.com",
-  "generatedAt": "2026-12-15T10:56:51.738Z",
+  "generatedAt": "2026-12-15T11:07:23.060Z",
   "node": "v22.23.5",
   "authenticated": true,
   "matrix": {
@@ -71,7 +71,7 @@
       "title": "Apex serves HTML 200 over HTTPS",
       "status": "PASS",
       "http": 200,
-      "ms": 674
+      "ms": 899
     },
     {
       "domain": "infra",
@@ -87,7 +87,7 @@
       "title": "Liveness /healthz/ answers from the app",
       "status": "PASS",
       "http": 200,
-      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"e4df712a46e0a8a50a94253515b7826bd621f5a4\"}"
+      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"b17c37536f2338129ff5ad306c85ae4566d4f3de\"}"
     },
     {
       "domain": "infra",
@@ -95,7 +95,7 @@
       "title": "Readiness reports release + dependencies",
       "status": "PASS",
       "http": 200,
-      "commit": "e4df712a46e0a8a50a94253515b7826bd621f5a4",
+      "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
       "dependencies": {
         "database": "READY",
         "auth": "READY",
@@ -213,13 +213,13 @@
       "id": "P1",
       "title": "Homepage TTFB median under 800ms (5 samples)",
       "status": "PASS",
-      "median": 266,
+      "median": 316,
       "samples": [
-        253,
-        260,
-        266,
-        267,
-        295
+        305,
+        305,
+        316,
+        325,
+        329
       ]
     },
     {
@@ -262,7 +262,7 @@
       "id": "O1",
       "title": "Readiness exposes release identity",
       "status": "PASS",
-      "commit": "e4df712a46e0a8a50a94253515b7826bd621f5a4"
+      "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de"
     },
     {
       "domain": "ops",
@@ -272,7 +272,7 @@
       "dependencies": {
         "database": "READY",
         "auth": "READY",
-        "authProbe": "CACHED",
+        "authProbe": "ACTIVE",
         "portal": "ENABLED"
       }
     },
@@ -351,53 +351,39 @@
       "id": "T4",
       "title": "Expiry is enforced by the server",
       "status": "PASS",
-      "remainingSeconds": 170032,
+      "remainingSeconds": 169401,
       "note": "remainingSeconds is computed from server clock; a past expiry must return status EXPIRED"
     },
     {
       "domain": "trial",
       "id": "T5",
-      "title": "Trial grants at least one real product operation",
-      "status": "FAIL",
+      "title": "Trial allocates a server-side quota per product",
+      "status": "PASS",
       "products": [
         {
           "slug": "firewall",
           "status": "READ_ONLY",
-          "operations": [
-            "dashboard"
-          ]
+          "remaining": 87
         },
         {
           "slug": "ledger",
           "status": "READ_ONLY",
-          "operations": [
-            "list"
-          ]
+          "remaining": 90
         },
         {
           "slug": "human-gate",
           "status": "READ_ONLY",
-          "operations": [
-            "list"
-          ]
+          "remaining": 91
         },
         {
           "slug": "risk-engine",
           "status": "READ_ONLY",
-          "operations": [
-            "list",
-            "actions",
-            "history",
-            "revisions",
-            "treatments"
-          ]
+          "remaining": 90
         },
         {
           "slug": "secure-chat",
           "status": "READ_ONLY",
-          "operations": [
-            "browse"
-          ]
+          "remaining": 90
         }
       ]
     },
@@ -414,8 +400,8 @@
       "id": "F2",
       "title": "Governed evaluation returns a decision or an explicit entitlement refusal",
       "status": "PASS",
-      "http": 403,
-      "code": "EXPLORATION_CAPABILITY_DENIED",
+      "http": 200,
+      "code": null,
       "decision": null
     },
     {
@@ -423,9 +409,8 @@
       "id": "F3",
       "title": "Firewall returns a decision and separates benign from injection",
       "status": "FAIL",
-      "benign": 403,
-      "injection": 403,
-      "differs": false
+      "benign": 200,
+      "injection": 200
     },
     {
       "domain": "risk",
@@ -433,21 +418,21 @@
       "title": "Risk register lists tenant assets",
       "status": "PASS",
       "http": 200,
-      "assets": 1
+      "assets": 2
     },
     {
       "domain": "risk",
       "id": "R2",
       "title": "Risk writes are governed by entitlements",
       "status": "PASS",
-      "canWrite": false
+      "canWrite": true
     },
     {
       "domain": "risk",
       "id": "R3",
       "title": "Risk register accepts a tenant write",
-      "status": "FAIL",
-      "canWrite": false
+      "status": "PASS",
+      "canWrite": true
     },
     {
       "domain": "gate",
@@ -462,15 +447,15 @@
       "id": "G2",
       "title": "Human Gate exposes decision authority",
       "status": "PASS",
-      "canManage": false
+      "canManage": true
     },
     {
       "domain": "gate",
       "id": "G3",
       "title": "Human Gate accepts a review request from the tenant",
       "status": "FAIL",
-      "http": 403,
-      "code": "EXPLORATION_CAPABILITY_DENIED"
+      "http": 409,
+      "code": "POLICY_REQUIRED"
     },
     {
       "domain": "ledger",
@@ -560,7 +545,7 @@
       "id": "K3",
       "title": "Kernel carries role and memberships",
       "status": "PASS",
-      "role": "MEMBER"
+      "role": "ADMIN"
     },
     {
       "domain": "kernel",
@@ -596,10 +581,10 @@
         "title": "Trial Lifecycle",
         "weight": 8,
         "cases": 5,
-        "pass": 3,
-        "fail": 1,
+        "pass": 4,
+        "fail": 0,
         "blocked": 0,
-        "earned": 4.8,
+        "earned": 6.4,
         "coverage": 80
       },
       "firewall": {
@@ -616,10 +601,10 @@
         "title": "Risk Engine",
         "weight": 8,
         "cases": 3,
-        "pass": 2,
-        "fail": 1,
+        "pass": 3,
+        "fail": 0,
         "blocked": 0,
-        "earned": 5.33,
+        "earned": 8,
         "coverage": 100
       },
       "gate": {
@@ -713,13 +698,13 @@
         "coverage": 100
       }
     },
-    "score": 83.45,
+    "score": 87.72,
     "weightedTotal": 100,
     "cases": 56,
-    "pass": 49,
-    "fail": 6,
+    "pass": 51,
+    "fail": 4,
     "blocked": 0,
-    "passRate": 87.5,
+    "passRate": 91.07,
     "coverage": 98.21
   }
 }

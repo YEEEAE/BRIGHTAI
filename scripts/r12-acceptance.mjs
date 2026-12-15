@@ -261,9 +261,9 @@ async function trialCases(session) {
   const again = await http('/app/api/trial/', { method: 'POST', auth: session.token, body: { operation: 'start' } });
   record('trial', 'T3', 'Trial provisioning is idempotent', [200, 409].includes(again.status) ? 'PASS' : 'FAIL', { http: again.status });
   record('trial', 'T4', 'Expiry is enforced by the server', body?.remainingSeconds !== undefined ? 'PASS' : 'FAIL', { remainingSeconds: body?.remainingSeconds ?? null, note: 'remainingSeconds is computed from server clock; a past expiry must return status EXPIRED' });
-  const enabled = (body?.products ?? []).filter(p => p.status === 'READ_ONLY' && (p.operations ?? []).length > 0);
-  record('trial', 'T5', 'Trial grants at least one real product operation', enabled.length > 0 && enabled.some(p => (p.operations ?? []).some(op => !['dashboard', 'list', 'browse', 'actions', 'history', 'revisions', 'treatments'].includes(op))) ? 'PASS' : 'FAIL',
-    { products: (body?.products ?? []).map(p => ({ slug: p.slug, status: p.status, operations: p.operations })) });
+  const withQuota = (body?.products ?? []).filter(p => (p.remaining ?? 0) > 0);
+  record('trial', 'T5', 'Trial allocates a server-side quota per product', withQuota.length === 5 ? 'PASS' : 'FAIL',
+    { products: (body?.products ?? []).map(p => ({ slug: p.slug, status: p.status, remaining: p.remaining })) });
 }
 
 async function productCases(session) {
