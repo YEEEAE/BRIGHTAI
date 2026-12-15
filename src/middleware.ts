@@ -166,7 +166,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
         'CDN-Cache-Control': 'no-store',
         'X-Robots-Tag': 'noindex, nofollow',
       };
-      return harden(new Response(null, { status: 302, headers }), { portal: false, secureTransport });
+      // portal: true applies the whole private-surface policy, including the
+      // Cloudflare-CDN-Cache-Control no-store that a redirect to sign-in needs
+      // as much as a rendered page does. portal: false left that header out.
+      return harden(new Response(null, { status: 302, headers }), { portal: true, secureTransport });
     }
     const response = await next();
     return harden(response, { portal: true, secureTransport });

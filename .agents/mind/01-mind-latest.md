@@ -2,7 +2,8 @@
 
 ## Current State
 - 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
-- 2026-12-15 R11.1 VERIFIED: GitHub main = Render Static 1c013843 (dist/client), brightai.live يطابق بصمة 404 للخدمة الثابتة؛ لا SHA مباشر للنطاق. Node brightai-r51-audit عند 72050901، /readyz/ 200 وportal DISABLED، healthCheckPath أصبح /readyz/ وفق Render؛ فشل نشر 69e872cc، سبب الفشل الحالي غير مثبت. لا تحوّل النطاق إليه قبل إعادة القبول.
+- 2026-12-15 R11.1 VERIFIED: Node `brightai-r51-audit` = `1c013843`، `/readyz/` 200، portal ENABLED، DB/auth READY؛ 7/7 مدخلًا و9/9 تحويلًا. `brightai.live` = موقع Render ثابت على نفس HTML (`fd99d483`) فيعطي 0/7 و0/9 و404 موحّدًا `public, s-maxage=300`؛ Render MCP `unauthorized` فلا إثبات هوية من اللوحة. الربط بخدمة Node خارج التفويض.
+- 2026-12-15 خطر تشغيلي: `.env` المحلي يربط `DATABASE_URL`/`NEON_AUTH_*` بمشروع `young-frog` فرع `production`؛ أي `start:local` أو `start:trial` يكتب على إنتاج Neon. لا تشغيل بـ`.env` حتى يُضبط فرع معزول.
 - staging 69e872cc تاريخي (R10.1)، لم يُعد اختباره في R11.1.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
 - Ollama يعمل على `127.0.0.1:11434` (`qwen3.5:4b`)؛ inference المحكوم 6/6 PASS للمنتجات الخمسة؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED`.
@@ -44,10 +45,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
-## [2026-12-15] — R11.1
-- **التحقق:** Node محلي 7/7 و85 تحويلًا، Live وCandidate ‏0/7 و0/9. أدلة HTTP في `Audit/R11.1/`. تقرير R11.0 في المحادثة.
-- **الحالة:** PARTIAL — لا حساب اختبار مخول، لا إثبات جلسة أو تشغيل، لا نشر أو ترحيلات.
-
+## [2026-12-15] — R11.1 استعادة المختبر
+- **تم:** إثبات أن 0/7 و0/9 سببهما خدمة الاستضافة الثابتة على النطاق لا الكود؛ إصلاح D1 (404 الخاصة بلا سياسة كاش/فهرسة في `scripts/server.mjs`) وD2 (`Cloudflare-CDN-Cache-Control` ناقص في حارس الحساب).
+- **التحقق:** PASS — Candidate 19/19 و22/49 (28%)، Local 95/95 و21/49، Production 1/19 و1/49 (2.5%)؛ build وtypecheck 0 خطأ، اختبار انحدار جديد 3/3، حزمة 41/41، متصفح ضيف 18/18.
+- **الحالة:** PARTIAL — المنتجات وKernel والجلسة BLOCKED، والربط/التحويلات على السطح الثابت خارج التفويض.
+- **ملفات:** `scripts/server.mjs`, `src/middleware.ts`, `Audit/R11.1/REPORT.md`.
+- **مفتوح:** ربط النطاق بخدمة Node ونشر D1/D2، تحويلات السطح الثابت عبر Render، وفرع Neon معزول لحساب اختبار.
 
 ## [2026-12-15] — R10.4
 - **تم:** ربط بيانات SSR بالمولد، توحيد التحويلات وحماية الفهرسة والكاش.

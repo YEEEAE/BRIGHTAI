@@ -117,6 +117,18 @@ const listener = (request, response) => {
     confidential: /^\/+app\/secure-chat(?:\/|$)/.test(decodeURI(url.pathname)),
   });
   for (const [name, value] of security) response.setHeader(name, value);
+  if (privateSurface) {
+    // The adapter answers an unmatched path from the prerendered 404 before
+    // Astro middleware runs, so the private-surface cache policy has to be set
+    // here as well. Without it a 404 under /app or /auth is written with no
+    // Cache-Control at all, which lets a browser or proxy keep a response meant
+    // for an authenticated surface. Headers set by the handler take precedence
+    // (Node merges writeHead() over setHeader()) so mounted routes are unchanged.
+    response.setHeader('Cache-Control', 'private, no-store, max-age=0');
+    response.setHeader('CDN-Cache-Control', 'no-store');
+    response.setHeader('Cloudflare-CDN-Cache-Control', 'no-store');
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (!PUBLIC_HOSTS.has(requestHostname(request.headers.host))) {
     response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   }

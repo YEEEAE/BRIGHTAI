@@ -4,7 +4,7 @@
     {
       "path": "/healthz/",
       "status": 200,
-      "sha256": "4b9fb24ef3b800c14b6ab6ee3b96980934d19c3020fd61042eb9422c6c0ce6ed",
+      "sha256": "0adaf4871750e83ddbcd5a34cdaa139a11c2102e7644ca8871393a9e291afd41",
       "cache": "no-store, max-age=0",
       "robots": "noindex, nofollow",
       "pass": true
@@ -85,168 +85,168 @@
       "path": "/app/lab",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/firewall",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/firewall.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/firewall/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/human-gate",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/human-gate.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/human-gate/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/kernel",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/kernel.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/kernel/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/ledger",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/ledger.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/ledger/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/risk-engine",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/risk-engine.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/risk-engine/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/secure-chat",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/secure-chat.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {
       "path": "/app/lab/secure-chat/index.html",
       "status": 301,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "cache": null,
-      "robots": null,
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
       "pass": true
     },
     {

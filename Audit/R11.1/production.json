@@ -116,7 +116,7 @@
     {
       "path": "/demo/governance/",
       "status": 200,
-      "sha256": "65a6a54b8fc06b5945b9657a82687af0cd8e159e5ad50efc966df9acdb473b4f",
+      "sha256": "7c7bf74d2b6b3becae2b7b213d7f6b334035fc02be25326764884799dcf87fa7",
       "cache": "public, max-age=0, s-maxage=300",
       "robots": null,
       "pass": false
