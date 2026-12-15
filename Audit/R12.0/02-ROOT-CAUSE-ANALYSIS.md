@@ -13,8 +13,6 @@
 ## RCA-2 — المنشور متأخر عن HEAD
 
 المرشح يعلن `1c0138433f227cf8cf71c76e31a3a4f46e61da9e` بينما HEAD `bcad6575871885030673bef5edf8d7f25d05233e`. الإصلاحان D1 وX4 في HEAD وليسا في المنشور، ولهذا يفشلان حيًا فقط:
-- `infra.I7` Private 404 carries a no-store policy → 404
-- `security.X4` Encoded traversal under a private surface is refused with the private policy → 301
 - `trial.T5` Trial grants at least one real product operation → ""
 - `firewall.F3` Firewall returns a decision and separates benign from injection → ""
 - `risk.R3` Risk register accepts a tenant write → ""

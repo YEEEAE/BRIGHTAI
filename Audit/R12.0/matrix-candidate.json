@@ -3,7 +3,7 @@
   "version": 1,
   "label": "candidate",
   "base": "https://brightai-r51-audit.onrender.com",
-  "generatedAt": "2026-12-15T10:37:32.665Z",
+  "generatedAt": "2026-12-15T10:56:51.738Z",
   "node": "v22.23.5",
   "authenticated": true,
   "matrix": {
@@ -71,7 +71,7 @@
       "title": "Apex serves HTML 200 over HTTPS",
       "status": "PASS",
       "http": 200,
-      "ms": 476
+      "ms": 674
     },
     {
       "domain": "infra",
@@ -87,7 +87,7 @@
       "title": "Liveness /healthz/ answers from the app",
       "status": "PASS",
       "http": 200,
-      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"1c0138433f227cf8cf71c76e31a3a4f46e61da9e\"}"
+      "body": "{\"status\":\"ok\",\"version\":\"2.0.0\",\"commit\":\"e4df712a46e0a8a50a94253515b7826bd621f5a4\"}"
     },
     {
       "domain": "infra",
@@ -95,7 +95,7 @@
       "title": "Readiness reports release + dependencies",
       "status": "PASS",
       "http": 200,
-      "commit": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e",
+      "commit": "e4df712a46e0a8a50a94253515b7826bd621f5a4",
       "dependencies": {
         "database": "READY",
         "auth": "READY",
@@ -122,9 +122,9 @@
       "domain": "infra",
       "id": "I7",
       "title": "Private 404 carries a no-store policy",
-      "status": "FAIL",
+      "status": "PASS",
       "http": 404,
-      "cache": null
+      "cache": "private, no-store, max-age=0"
     },
     {
       "domain": "seo",
@@ -197,9 +197,9 @@
       "domain": "security",
       "id": "X4",
       "title": "Encoded traversal under a private surface is refused with the private policy",
-      "status": "FAIL",
-      "http": 301,
-      "cache": null
+      "status": "PASS",
+      "http": 400,
+      "cache": "private, no-store, max-age=0"
     },
     {
       "domain": "security",
@@ -213,13 +213,13 @@
       "id": "P1",
       "title": "Homepage TTFB median under 800ms (5 samples)",
       "status": "PASS",
-      "median": 303,
+      "median": 266,
       "samples": [
-        215,
-        229,
-        303,
-        330,
-        532
+        253,
+        260,
+        266,
+        267,
+        295
       ]
     },
     {
@@ -262,7 +262,7 @@
       "id": "O1",
       "title": "Readiness exposes release identity",
       "status": "PASS",
-      "commit": "1c0138433f227cf8cf71c76e31a3a4f46e61da9e"
+      "commit": "e4df712a46e0a8a50a94253515b7826bd621f5a4"
     },
     {
       "domain": "ops",
@@ -272,7 +272,7 @@
       "dependencies": {
         "database": "READY",
         "auth": "READY",
-        "authProbe": "ACTIVE",
+        "authProbe": "CACHED",
         "portal": "ENABLED"
       }
     },
@@ -351,7 +351,7 @@
       "id": "T4",
       "title": "Expiry is enforced by the server",
       "status": "PASS",
-      "remainingSeconds": 171190,
+      "remainingSeconds": 170032,
       "note": "remainingSeconds is computed from server clock; a past expiry must return status EXPIRED"
     },
     {
@@ -576,10 +576,10 @@
         "title": "Production Infrastructure & SSR",
         "weight": 10,
         "cases": 6,
-        "pass": 5,
-        "fail": 1,
+        "pass": 6,
+        "fail": 0,
         "blocked": 0,
-        "earned": 8.33,
+        "earned": 10,
         "coverage": 100
       },
       "auth": {
@@ -666,10 +666,10 @@
         "title": "Security & Privacy",
         "weight": 10,
         "cases": 5,
-        "pass": 4,
-        "fail": 1,
+        "pass": 5,
+        "fail": 0,
         "blocked": 0,
-        "earned": 8,
+        "earned": 10,
         "coverage": 100
       },
       "seo": {
@@ -713,13 +713,13 @@
         "coverage": 100
       }
     },
-    "score": 79.78,
+    "score": 83.45,
     "weightedTotal": 100,
     "cases": 56,
-    "pass": 47,
-    "fail": 8,
+    "pass": 49,
+    "fail": 6,
     "blocked": 0,
-    "passRate": 83.93,
+    "passRate": 87.5,
     "coverage": 98.21
   }
 }

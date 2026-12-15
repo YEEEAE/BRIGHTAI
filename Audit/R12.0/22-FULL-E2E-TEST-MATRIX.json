@@ -167,10 +167,10 @@
             "title": "Production Infrastructure & SSR",
             "weight": 10,
             "cases": 6,
-            "pass": 5,
-            "fail": 1,
+            "pass": 6,
+            "fail": 0,
             "blocked": 0,
-            "earned": 8.33,
+            "earned": 10,
             "coverage": 100
           },
           "auth": {
@@ -257,10 +257,10 @@
             "title": "Security & Privacy",
             "weight": 10,
             "cases": 5,
-            "pass": 4,
-            "fail": 1,
+            "pass": 5,
+            "fail": 0,
             "blocked": 0,
-            "earned": 8,
+            "earned": 10,
             "coverage": 100
           },
           "seo": {
@@ -304,13 +304,13 @@
             "coverage": 100
           }
         },
-        "score": 79.78,
+        "score": 83.45,
         "weightedTotal": 100,
         "cases": 56,
-        "pass": 47,
-        "fail": 8,
+        "pass": 49,
+        "fail": 6,
         "blocked": 0,
-        "passRate": 83.93,
+        "passRate": 87.5,
         "coverage": 98.21
       }
     },
@@ -529,22 +529,6 @@
     }
   ],
   "failures": [
-    {
-      "domain": "infra",
-      "id": "I7",
-      "title": "Private 404 carries a no-store policy",
-      "status": "FAIL",
-      "http": 404,
-      "cache": null
-    },
-    {
-      "domain": "security",
-      "id": "X4",
-      "title": "Encoded traversal under a private surface is refused with the private policy",
-      "status": "FAIL",
-      "http": 301,
-      "cache": null
-    },
     {
       "domain": "trial",
       "id": "T5",
