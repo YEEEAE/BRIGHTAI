@@ -1,7 +1,7 @@
 import { requireWorkspaceSso } from './sso.mjs';
 import { checkIdempotencyKey } from '../api/idempotency.mjs';
 import { workspaceGuidance } from './guidance.mjs';
-import { explorationGrants, EXPLORATION_CAPABILITIES, selfServiceAccessState } from './exploration.mjs';
+import { explorationGrants, explorationOperations, selfServiceAccessState } from './exploration.mjs';
 import { listApprovedModels } from '../secure-chat/models.mjs';
 import { providerReady } from '../secure-chat/adapter.mjs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -96,7 +96,7 @@ export async function dashboard(identity, requested) {
       const explorationActive = explorationGrant?.active === true && explorationGrant.used < explorationGrant.limit_units;
       const enabled = decision.state === 'ENABLED' || explorationActive;
       const trialIncluded = trial?.products?.includes(p.slug) === true;
-      states.push({ ...p, exploration: explorationGrant ? { ...explorationGrant, capabilities: EXPLORATION_CAPABILITIES[p.slug], readiness: 'NOT_ASSERTED' } : null, state: explorationActive ? 'EXPLORATION' : decision.state, configuredStatus: p.storedState, grantState: decision.administrative.state, enabled, href: enabled && ready ? `/app/${p.slug}/` : null, version: access.find(a => a.product_slug === p.slug)?.version ?? null,
+      states.push({ ...p, exploration: explorationGrant ? { ...explorationGrant, capabilities: explorationOperations(p.slug), readiness: 'NOT_ASSERTED' } : null, state: explorationActive ? 'EXPLORATION' : decision.state, configuredStatus: p.storedState, grantState: decision.administrative.state, enabled, href: enabled && ready ? `/app/lab/${p.slug}/` : null, version: access.find(a => a.product_slug === p.slug)?.version ?? null,
         canEnable: decision.grantsProduct, canManage: adminReady && scope.tenant.role === 'OWNER', readiness: ready ? 'CONFIGURED' : 'SETUP_REQUIRED',
         operationalReadiness: { schema: ready ? 'PRESENT' : 'MISSING', verifiedOperational: false },
         commercial: { kernelIncluded: true, independentProduct: true, separateKernelLicense: false, automaticConversion: false, automaticCharge: false, automaticRenewal: false },

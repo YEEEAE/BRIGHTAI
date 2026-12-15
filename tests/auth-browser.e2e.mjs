@@ -313,7 +313,7 @@ try {
   await fillCredentials('unknown@example.test');
   assert.equal(await waitStatus(/تعذر تسجيل الدخول/), credentialMessage);
 
-  await page.locator('[data-otp-panel] summary').click();
+  assert.equal(await page.locator('[data-otp-panel]').evaluate(el => el.open), true);
   await page.locator('#verify-email').fill('unknown@example.test');
   await page.locator('[data-send-otp]').click();
   const otpMessage = await waitStatus(/إذا أمكن إرسال رمز/);

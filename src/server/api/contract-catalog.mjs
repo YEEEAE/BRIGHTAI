@@ -29,6 +29,7 @@ const FAMILY_LABELS = {
 const PUBLIC_AUTH_OPERATIONS = new Set([
   'sign-up/email', 'sign-in/email', 'sign-in/email-otp',
   'email-otp/send-verification-otp', 'email-otp/verify-email',
+  'email-otp/request-password-reset', 'email-otp/reset-password',
   'organization/accept-invitation', 'organization/cancel-invitation',
 ]);
 const KEYED_CREATES = new Set([

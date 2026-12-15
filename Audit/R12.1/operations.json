@@ -1,0 +1,456 @@
+{
+  "scope": "Direct product registry routes only. HEAD inherits GET policy. Trial workspace uses separate withTrial authorization. Eligibility does not supersede product RBAC, policy or model approval.",
+  "quota": "One unit per committed exploration guard, including reads. Rollback refunds. A fresh committed request incurs another charge. No automatic refund after downstream failure.",
+  "rows": [
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/evaluate",
+      "method": "POST",
+      "op": "evaluate",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/agent",
+      "method": "POST",
+      "op": "agent",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/guarded-executions",
+      "method": "POST",
+      "op": "enforce",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/rules",
+      "method": "GET",
+      "op": "dashboard",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/rules",
+      "method": "HEAD",
+      "op": "dashboard",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/rules",
+      "method": "POST",
+      "op": "create",
+      "category": "ADMIN",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/rules",
+      "method": "PATCH",
+      "op": "update",
+      "category": "ADMIN",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "firewall",
+      "path": "/app/api/firewall/rules",
+      "method": "DELETE",
+      "op": "delete",
+      "category": "DELETE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/delegations",
+      "method": "GET",
+      "op": "delegations",
+      "category": "READ",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/delegations",
+      "method": "HEAD",
+      "op": "delegations",
+      "category": "READ",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/delegations",
+      "method": "POST",
+      "op": "delegate",
+      "category": "ADMIN",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/delegations/[delegationId]/revoke",
+      "method": "POST",
+      "op": "revoke-delegation",
+      "category": "ADMIN",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/policy",
+      "method": "POST",
+      "op": "policy",
+      "category": "ADMIN",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests",
+      "method": "GET",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests",
+      "method": "HEAD",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests",
+      "method": "POST",
+      "op": "create",
+      "category": "CREATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests/[requestId]/cancel",
+      "method": "POST",
+      "op": "cancel",
+      "category": "UPDATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests/[requestId]/decide",
+      "method": "POST",
+      "op": "decide",
+      "category": "APPROVE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "human-gate",
+      "path": "/app/api/human-gate/requests/[requestId]/execute",
+      "method": "POST",
+      "op": "execute",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events",
+      "method": "GET",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events",
+      "method": "HEAD",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events",
+      "method": "POST",
+      "op": "create",
+      "category": "CREATE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events/[eventId]",
+      "method": "GET",
+      "op": "detail",
+      "category": "READ",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events/[eventId]",
+      "method": "HEAD",
+      "op": "detail",
+      "category": "READ",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events/[eventId]/export",
+      "method": "GET",
+      "op": "export",
+      "category": "EXPORT",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events/[eventId]/export",
+      "method": "HEAD",
+      "op": "export",
+      "category": "EXPORT",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "ledger",
+      "path": "/app/api/ledger/events/[eventId]/verify",
+      "method": "POST",
+      "op": "verify",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/actions",
+      "method": "GET",
+      "op": "actions",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/actions",
+      "method": "HEAD",
+      "op": "actions",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets",
+      "method": "GET",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets",
+      "method": "HEAD",
+      "op": "list",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets",
+      "method": "POST",
+      "op": "create",
+      "category": "CREATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]",
+      "method": "PATCH",
+      "op": "update",
+      "category": "UPDATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]",
+      "method": "DELETE",
+      "op": "archive",
+      "category": "DELETE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+      "method": "GET",
+      "op": "history",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+      "method": "HEAD",
+      "op": "history",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+      "method": "POST",
+      "op": "assess",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/revisions",
+      "method": "GET",
+      "op": "revisions",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/revisions",
+      "method": "HEAD",
+      "op": "revisions",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+      "method": "GET",
+      "op": "treatments",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+      "method": "HEAD",
+      "op": "treatments",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+      "method": "POST",
+      "op": "save-treatment",
+      "category": "UPDATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+      "method": "PATCH",
+      "op": "save-treatment",
+      "category": "UPDATE",
+      "browse": false,
+      "extended": true
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/assist",
+      "method": "POST",
+      "op": "assist",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/export",
+      "method": "GET",
+      "op": "export",
+      "category": "EXPORT",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "risk-engine",
+      "path": "/app/api/risk-engine/export",
+      "method": "HEAD",
+      "op": "export",
+      "category": "EXPORT",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "secure-chat",
+      "path": "/app/api/secure-chat/messages",
+      "method": "POST",
+      "op": "send",
+      "category": "EXECUTE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "secure-chat",
+      "path": "/app/api/secure-chat/messages",
+      "method": "DELETE",
+      "op": "cancel",
+      "category": "DELETE",
+      "browse": false,
+      "extended": false
+    },
+    {
+      "product": "secure-chat",
+      "path": "/app/api/secure-chat/models",
+      "method": "GET",
+      "op": "browse",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    },
+    {
+      "product": "secure-chat",
+      "path": "/app/api/secure-chat/models",
+      "method": "HEAD",
+      "op": "browse",
+      "category": "READ",
+      "browse": true,
+      "extended": true
+    }
+  ]
+}

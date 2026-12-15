@@ -92,6 +92,8 @@ export const responseSchemas = {
   'POST /auth/api/sign-in/email-otp': authSignIn,
   'POST /auth/api/sign-out': success,
   'POST /auth/api/email-otp/send-verification-otp': success,
+  'POST /auth/api/email-otp/request-password-reset': success,
+  'POST /auth/api/email-otp/reset-password': success,
   'POST /auth/api/email-otp/verify-email': z.object({ status: z.boolean(), user: record }),
   'POST /auth/api/organization/accept-invitation': authInvitation,
   'POST /auth/api/organization/cancel-invitation': z.object({ id: z.string(), status: z.string() }),

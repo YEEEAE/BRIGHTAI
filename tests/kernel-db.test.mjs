@@ -66,7 +66,7 @@ test('Kernel DB: real product state, tenant-scoped totals, activity and member r
     assert.equal(seen.canManageMembers, true);
     const firewall = seen.products.find(p => p.slug === 'firewall');
     assert.equal(firewall.state, 'ENABLED'); assert.equal(firewall.enabled, true);
-    assert.equal(firewall.label, 'مفعّل للمؤسسة'); assert.equal(firewall.href, '/app/firewall/');
+    assert.equal(firewall.label, 'مفعّل للمؤسسة'); assert.equal(firewall.href, '/app/lab/firewall/');
     assert.equal(seen.products.find(p => p.slug === 'human-gate').href, null);
     assert.equal(seen.products.find(p => p.slug === 'ledger').state, 'NOT_CONFIGURED');
     // Audit rows never cross the tenant boundary, and display names replace raw ids.

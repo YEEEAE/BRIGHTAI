@@ -7,7 +7,7 @@ import { publicRedirectForRequest } from './server/seo/redirects.mjs';
 import { env, isPortalEnabled } from './server/kernel/env.mjs';
 import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/unavailable.mjs';
 import { captureServerFailure } from './server/observability/index.mjs';
-import { hasVerifiedLabSession } from './server/kernel/auth-proxy.mjs';
+import { hasVerifiedLabSession, labSessionState } from './server/kernel/auth-proxy.mjs';
 import { isLabEntryPath, isLabPath, labSignInFor } from './shared/lab-routes.mjs';
 
 function addVary(headers: Headers, value: string) {
@@ -103,8 +103,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
       { portal: false, secureTransport });
   }
 
-  // One lab, two states, same URL.
+  // One lab, three states, same URL.
   //   - verified session  -> the real workspace (private, no-store, noindex)
+  //   - pending verification -> OTP screen with a safe return path
   //   - anonymous/crawler -> the server-rendered public entry (200, indexable)
   // Deep links that point into private data (asset detail) stay private and
   // redirect to sign-in. No product content is ever rendered from a session.
@@ -114,16 +115,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
       return harden(portalUnavailablePage(context.request, { confidential }), { portal: true, secureTransport, confidential });
     }
-    let authenticated = false;
+    let sessionState = 'guest';
     try {
-      authenticated = enabled && await hasVerifiedLabSession(context.request);
+      if (enabled) sessionState = await labSessionState(context.request);
     } catch {
       context.locals.labUnavailable = true;
     }
     const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
 
-    if (!authenticated) {
-      if (!isLabEntryPath(normalizedPath)) {
+    if (sessionState !== 'verified') {
+      if (sessionState === 'verify' || !isLabEntryPath(normalizedPath)) {
         const headers = {
           Location: labSignInFor(normalizedPath),
           'Cache-Control': 'private, no-store, max-age=0',

@@ -8,6 +8,7 @@
     "npm": "10.9.7"
   },
   "scripts": {
+    "deploy:preflight": "node ./scripts/deploy-preflight.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "typecheck": "astro check",

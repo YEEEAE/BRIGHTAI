@@ -8,6 +8,8 @@ function mount(card: HTMLElement) {
   const auth = createWorkspaceAuth();
   const otpAuth = auth as typeof auth & {
     emailOtp: {
+      requestPasswordReset: (input: { email: string }) => Promise<{ error?: unknown }>;
+      resetPassword: (input: { email: string; otp: string; password: string }) => Promise<{ error?: unknown; data?: { success?: boolean } }>;
       sendVerificationOtp: (input: { email: string; type: string }) => Promise<{ error?: unknown }>;
       verifyEmail: (input: { email: string; otp: string }) => Promise<{ error?: unknown; data?: unknown }>;
     };
@@ -31,6 +33,10 @@ function mount(card: HTMLElement) {
   const otp = verify.querySelector<HTMLInputElement>('#verify-otp')!;
   const purpose = verify.querySelector<HTMLSelectElement>('#otp-purpose')!;
   const send = verify.querySelector<HTMLButtonElement>('[data-send-otp]')!;
+  const forgot = card.querySelector<HTMLButtonElement>('[data-forgot]')!;
+  const resetField = verify.querySelector<HTMLElement>('[data-reset-field]')!;
+  const newPassword = verify.querySelector<HTMLInputElement>('#reset-password')!;
+  const verifyButton = verify.querySelector<HTMLButtonElement>('[type=submit]')!;
   const proceed = card.querySelector<HTMLAnchorElement>('[data-continue]')!;
   const status = document.getElementById('auth-status')!;
   const retry = card.querySelector<HTMLButtonElement>('[data-auth-retry]')!;
@@ -42,7 +48,7 @@ function mount(card: HTMLElement) {
   let nextCheck = 0;
   let navigating = false;
   const unavailable = 'خدمة الحسابات غير متاحة مؤقتًا. حاول مرة ثانية.';
-  const rejected = 'تعذر تسجيل الدخول. راجع البيانات أو اطلب رمزًا جديدًا.';
+  const rejected = 'تعذر تسجيل الدخول. راجع البيانات، وإذا ما وثّقت بريدك افتح قسم رمز البريد واطلب رمز توثيق.';
   const invalidOtp = 'تعذر التحقق من الرمز. راجع الرمز أو اطلب رمزًا جديدًا.';
   const mfa = 'يتطلب الدخول خطوة تحقق إضافية لا تدعمها هذه البوابة حاليًا. تواصل مع الدعم.';
   const setStatus = (message: string) => { status.textContent = message; };
@@ -51,7 +57,29 @@ function mount(card: HTMLElement) {
   }
   const needsMfa = (data: unknown) => Boolean((data as { twoFactorRedirect?: unknown } | null)?.twoFactorRedirect);
 
+  function updatePurpose() {
+    const resetting = !activeSession && purpose.value === 'reset';
+    resetField.hidden = !resetting;
+    newPassword.required = resetting;
+    newPassword.value = '';
+    otp.value = '';
+    verifyButton.textContent = resetting ? 'تعيين كلمة المرور' : 'التحقق من الرمز';
+  }
+  purpose.addEventListener('change', updatePurpose);
+  forgot.addEventListener('click', () => {
+    password.value = '';
+    purpose.value = 'reset';
+    otpEmail.value = email.value.trim();
+    otpPanel.open = true;
+    updatePurpose();
+    setStatus('اطلب رمز الاستعادة ثم أدخله مع كلمة المرور الجديدة.');
+    otpEmail.focus();
+  });
+
   function setMode(signUp: boolean) {
+    forgot.hidden = signUp;
+    purpose.value = 'email-verification';
+    updatePurpose();
     signingUp = signUp;
     name.closest<HTMLElement>('[data-name-field]')!.hidden = !signUp;
     name.required = signUp;
@@ -92,7 +120,9 @@ function mount(card: HTMLElement) {
       const authError = error as { status?: number; code?: string; error?: { status?: number; code?: string } };
       const code = authError?.error?.code ?? authError?.code;
       const httpStatus = authError?.error?.status ?? authError?.status ?? 0;
-      if (code === 'AUTH_SETUP_REQUIRED' || code === 'AUTH_PORTAL_CLOSED') {
+      if (httpStatus === 429) {
+        setStatus('طلبات كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى.');
+      } else if (code === 'AUTH_SETUP_REQUIRED' || code === 'AUTH_PORTAL_CLOSED') {
         setStatus(code === 'AUTH_PORTAL_CLOSED' ? 'بوابة مساحة العمل مغلقة حاليًا.' : 'خدمة الحسابات غير مهيأة في هذا التشغيل.');
       } else if (error instanceof TypeError || (error instanceof DOMException && ['TimeoutError', 'AbortError'].includes(error.name))) {
         setStatus('تعذر الاتصال. تحقق من الشبكة وحاول مرة ثانية.');
@@ -128,6 +158,7 @@ function mount(card: HTMLElement) {
     card.querySelector('[data-current-user]')!.textContent = user.email;
     const verified = user.emailVerified === true;
     purpose.value = 'email-verification';
+    updatePurpose();
     otpEmail.value = user.email;
     otpEmail.readOnly = !verified;
     verify.hidden = verified;
@@ -203,6 +234,7 @@ function mount(card: HTMLElement) {
           otpEmail.value = credentials.email;
           purpose.value = 'email-verification';
           setMode(false);
+          otpPanel.open = true;
           setStatus('إذا أمكن إكمال التسجيل بهذا البريد، استخدم رمز التوثيق. تقدر تطلب رمزًا من هذه الصفحة.');
           return;
         }
@@ -221,7 +253,9 @@ function mount(card: HTMLElement) {
     if (!otpEmail.validity.valid) { setStatus('أدخل بريدًا إلكترونيًا صالحًا.'); otpEmail.focus(); return; }
     void run('جارٍ طلب الرمز…', async () => {
       const type = activeSession || purpose.value !== 'sign-in' ? 'email-verification' : 'sign-in';
-      const { error } = await otpAuth.emailOtp.sendVerificationOtp({ email: otpEmail.value.trim(), type });
+      const { error } = !activeSession && purpose.value === 'reset'
+        ? await otpAuth.emailOtp.requestPasswordReset({ email: otpEmail.value.trim() })
+        : await otpAuth.emailOtp.sendVerificationOtp({ email: otpEmail.value.trim(), type });
       if (error) throw error;
       setStatus('إذا أمكن إرسال رمز لهذا البريد، بيصلك خلال دقائق. راجع صندوق الوارد.');
     });
@@ -234,6 +268,16 @@ function mount(card: HTMLElement) {
       const details = { email: otpEmail.value.trim(), otp: otp.value };
       const signingIn = !activeSession && purpose.value === 'sign-in';
       try {
+        if (!activeSession && purpose.value === 'reset') {
+          const reset = await otpAuth.emailOtp.resetPassword({ ...details, password: newPassword.value });
+          if (reset.error) throw reset.error;
+          if (reset.data?.success !== true) throw new Error('Reset not confirmed');
+          setMode(false);
+          email.value = details.email;
+          otpPanel.open = false;
+          setStatus('تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.');
+          return;
+        }
         const result = signingIn ? await otpAuth.signIn.emailOtp(details) : await otpAuth.emailOtp.verifyEmail(details);
         requireAuthAvailable(result.error);
         if (result.error) { setStatus(invalidOtp); return; }
@@ -242,6 +286,7 @@ function mount(card: HTMLElement) {
         await refresh(true, signingIn ? rejected : 'تم توثيق البريد. سجّل الدخول بكلمة المرور أو اطلب رمز دخول.');
       } finally {
         otp.value = '';
+        newPassword.value = '';
       }
     }, invalidOtp);
   });

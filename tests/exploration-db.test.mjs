@@ -56,7 +56,7 @@ test('operator bootstrap and bounded exploration across five products', {skip:!u
   const view=await dashboard(identity,a.tenantId);
   assert.equal(view.products.filter(p=>p.enabled&&p.exploration?.readiness==='NOT_ASSERTED').length,5);
   const {authorizedProductDestination}=await import('../src/shared/product-navigation.mjs');
-  assert.equal(authorizedProductDestination('/app/secure-chat/',view),`/app/secure-chat/?workspace=${a.tenantId}`);
+  assert.equal(authorizedProductDestination('/app/lab/secure-chat/',view),`/app/lab/secure-chat/?workspace=${a.tenantId}`);
   const browse=(tenant,slug,operation)=>transaction(db=>requireProductAccess(db,identity,tenant,slug,operation));
   await createFirewallService()(identity,a.tenantId,'dashboard');
   await createLedgerService()(identity,a.tenantId,'list');
@@ -66,6 +66,20 @@ test('operator bootstrap and bounded exploration across five products', {skip:!u
   await assert.rejects(browse(b.tenantId,'secure-chat','browse'),{status:403});
   await assert.rejects(browse(a.tenantId,'secure-chat','send'),{code:'EXPLORATION_CAPABILITY_DENIED'});
   await assert.rejects(browse(a.tenantId,'ledger','create'),{code:'EXPLORATION_CAPABILITY_DENIED'});
+  process.env.AIGAS_TRIAL_OPERATIONS='extended';
+  try {
+    const balances=async()=> (await pool.query('SELECT tenant_id, product_slug, used FROM aigas_exploration_grants ORDER BY tenant_id,product_slug')).rows;
+    const before=await balances();
+    await assert.rejects(browse(a.tenantId,'firewall','create'),{code:'EXPLORATION_CAPABILITY_DENIED'});
+    await assert.rejects(transaction(async db=>{
+      await requireProductAccess(db,identity,a.tenantId,'firewall','evaluate');
+      throw new Error('cancelled');
+    }),/cancelled/);
+    assert.deepEqual(await balances(),before);
+    await browse(a.tenantId,'firewall','evaluate');
+    before.find(row=>row.tenant_id===a.tenantId&&row.product_slug==='firewall').used++;
+    assert.deepEqual(await balances(),before);
+  } finally { delete process.env.AIGAS_TRIAL_OPERATIONS; }
   // Atomic quota: one remaining unit, concurrent calls cannot both succeed.
   await pool.query("UPDATE aigas_exploration_grants SET used=limit_units-1 WHERE tenant_id=$1 AND product_slug='secure-chat'",[a.tenantId]);
   const race=await Promise.allSettled([browse(a.tenantId,'secure-chat','browse'),browse(a.tenantId,'secure-chat','browse')]);

@@ -1,11 +1,6 @@
 import { KernelError } from './core.mjs';
 
-// Fixed server-owned operations. No outgoing AI, writes or execution permits.
-// Owner switch: AIGAS_TRIAL_OPERATIONS=extended widens the trial to every
-// operation its granted quota allows (100 units per product by default). The
-// default stays browse-only, so nothing changes until the operator opts in on a
-// chosen environment. The quota, the 48-hour window and the server-side
-// entitlement check still apply in both modes.
+// Browse is the default. Product handlers still enforce roles, ownership and policy.
 export const EXPLORATION_CAPABILITIES = Object.freeze({
  firewall: Object.freeze(['dashboard']),
  ledger: Object.freeze(['list']),
@@ -14,6 +9,21 @@ export const EXPLORATION_CAPABILITIES = Object.freeze({
  'secure-chat': Object.freeze(['browse']),
 });
 export const explorationOperationsExtended = () => process.env.AIGAS_TRIAL_OPERATIONS === 'extended';
+const extended = Object.freeze({
+ firewall: Object.freeze(['evaluate','enforce']),
+ ledger: Object.freeze(['detail','verify']),
+ 'human-gate': Object.freeze(['create','decide','cancel']),
+ 'risk-engine': Object.freeze(['create','update','assess','save-treatment']),
+ // Provider dispatch and standalone agents require separate approval.
+ 'secure-chat': Object.freeze([]),
+});
+
+export function explorationOperations(slug) {
+ if (!Object.hasOwn(EXPLORATION_CAPABILITIES, slug)) return [];
+ const browse = EXPLORATION_CAPABILITIES[slug];
+ return explorationOperationsExtended() ? [...browse, ...extended[slug]] : browse;
+}
+
 export async function explorationGrants(db, tenantId) {
  const exists=(await db.query("SELECT to_regclass('public.aigas_exploration_grants') IS NOT NULL AS ready")).rows[0]?.ready;
  if(!exists)return [];
@@ -34,10 +44,10 @@ export async function requireExploration(db, tenantId, slug, operation) {
  const grants=await explorationGrants(db,tenantId);
  const grant=grants.find(row=>row.product_slug===slug);
  if(!grant)return false;
- // The operation allowlist is the throttle. In extended mode the granted quota
- // becomes the throttle instead, so a trial can perform real product work while
- // every call still consumes a unit and stops at the cap.
- if(!explorationOperationsExtended()&&!EXPLORATION_CAPABILITIES[slug]?.includes(operation))denied(403,'EXPLORATION_CAPABILITY_DENIED',slug,'منحة الاستكشاف تسمح بالتصفح فقط؛ هذه العملية تحتاج قرار إتاحة مستقل.');
+ if (!explorationOperations(slug).includes(operation)) {
+  denied(403,'EXPLORATION_CAPABILITY_DENIED',slug,'هذه العملية غير متاحة ضمن صلاحيات التجربة.');
+ }
+ // Charge inside the caller's transaction. A rollback also rolls back the debit.
  const result=(await db.query('SELECT allowed,reason FROM public.aigas_exploration_consume($1,$2)',[tenantId,slug])).rows[0];
  if(result?.reason==='TRIAL_DEPENDENCIES_UNAVAILABLE')denied(503,result.reason,slug,'خدمة التجربة غير مهيأة لهذا المنتج.');
  if(!result?.allowed)denied(result?.reason==='EXPLORATION_QUOTA_EXCEEDED'?429:403,result?.reason??'EXPLORATION_UNAVAILABLE',slug,'انتهت نافذة الاستكشاف أو حصتها؛ راجع مسؤول المؤسسة.');

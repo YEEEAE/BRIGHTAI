@@ -1,0 +1,501 @@
+{
+  "generatedAt": "2026-12-15T11:58:09.474Z",
+  "planHash": "3e14630c25fc9c1215a9ab5fe01d092f894c541936b5b5f632a194c594aa1e92",
+  "scriptHash": "9bf09ef401598ed7bed79e4d2d43738ad2753d8a4d55e9b462150555b4718e3b",
+  "environments": {
+    "local": {
+      "domains": {
+        "infra": {
+          "weight": 10,
+          "pass": 4,
+          "cases": 9,
+          "earned": 4.4444
+        },
+        "auth": {
+          "weight": 10,
+          "pass": 0,
+          "cases": 9,
+          "earned": 0
+        },
+        "trial": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 7,
+          "earned": 0
+        },
+        "firewall": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "risk": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "gate": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "ledger": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "chat": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "kernel": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "security": {
+          "weight": 10,
+          "pass": 1,
+          "cases": 8,
+          "earned": 1.25
+        },
+        "seo": {
+          "weight": 4,
+          "pass": 6,
+          "cases": 8,
+          "earned": 3
+        },
+        "uiux": {
+          "weight": 4,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "perf": {
+          "weight": 4,
+          "pass": 2,
+          "cases": 3,
+          "earned": 2.6667
+        },
+        "ops": {
+          "weight": 2,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        }
+      },
+      "cases": 80,
+      "pass": 13,
+      "fail": 11,
+      "blocked": 56,
+      "score": 11.36,
+      "coverage": 30,
+      "openP0": [
+        "I1",
+        "I2",
+        "I4",
+        "I8",
+        "I9",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8"
+      ],
+      "openP1": [
+        "S7",
+        "S8",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "P3",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "verdict": "NO-GO"
+    },
+    "production": {
+      "domains": {
+        "infra": {
+          "weight": 10,
+          "pass": 3,
+          "cases": 9,
+          "earned": 3.3333
+        },
+        "auth": {
+          "weight": 10,
+          "pass": 0,
+          "cases": 9,
+          "earned": 0
+        },
+        "trial": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 7,
+          "earned": 0
+        },
+        "firewall": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "risk": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "gate": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "ledger": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "chat": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "kernel": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "security": {
+          "weight": 10,
+          "pass": 0,
+          "cases": 8,
+          "earned": 0
+        },
+        "seo": {
+          "weight": 4,
+          "pass": 3,
+          "cases": 8,
+          "earned": 1.5
+        },
+        "uiux": {
+          "weight": 4,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "perf": {
+          "weight": 4,
+          "pass": 3,
+          "cases": 3,
+          "earned": 4
+        },
+        "ops": {
+          "weight": 2,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        }
+      },
+      "cases": 80,
+      "pass": 9,
+      "fail": 16,
+      "blocked": 55,
+      "score": 8.83,
+      "coverage": 31.25,
+      "openP0": [
+        "I3",
+        "I4",
+        "I6",
+        "I7",
+        "I8",
+        "I9",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8"
+      ],
+      "openP1": [
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "verdict": "NO-GO"
+    },
+    "candidate": {
+      "domains": {
+        "infra": {
+          "weight": 10,
+          "pass": 6,
+          "cases": 9,
+          "earned": 6.6667
+        },
+        "auth": {
+          "weight": 10,
+          "pass": 0,
+          "cases": 9,
+          "earned": 0
+        },
+        "trial": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 7,
+          "earned": 0
+        },
+        "firewall": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "risk": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "gate": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "ledger": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "chat": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "kernel": {
+          "weight": 8,
+          "pass": 0,
+          "cases": 5,
+          "earned": 0
+        },
+        "security": {
+          "weight": 10,
+          "pass": 3,
+          "cases": 8,
+          "earned": 3.75
+        },
+        "seo": {
+          "weight": 4,
+          "pass": 6,
+          "cases": 8,
+          "earned": 3
+        },
+        "uiux": {
+          "weight": 4,
+          "pass": 0,
+          "cases": 4,
+          "earned": 0
+        },
+        "perf": {
+          "weight": 4,
+          "pass": 3,
+          "cases": 3,
+          "earned": 4
+        },
+        "ops": {
+          "weight": 2,
+          "pass": 3,
+          "cases": 5,
+          "earned": 1.2
+        }
+      },
+      "cases": 80,
+      "pass": 21,
+      "fail": 3,
+      "blocked": 56,
+      "score": 18.62,
+      "coverage": 30,
+      "openP0": [
+        "I2",
+        "I8",
+        "I9",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8"
+      ],
+      "openP1": [
+        "S7",
+        "S8",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "O3",
+        "O5"
+      ],
+      "verdict": "NO-GO"
+    }
+  }
+}

@@ -78,6 +78,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
           </div>
           <button class="button" type="submit" data-submit disabled>إنشاء الحساب</button>
         </form>
+        <button class="auth-link" type="button" data-forgot hidden>نسيت كلمة المرور؟</button>
         <p class="auth-switch">
           <span data-switch-label>عندك حساب؟</span>
           <button class="auth-link" type="button" data-switch>تسجيل الدخول</button>
@@ -96,10 +97,14 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
       <summary>توثيق البريد أو الدخول برمز</summary>
       <form data-verify-form method="post" hidden>
         <h2>توثيق البريد أو الدخول برمز</h2><p>أدخل بريدك لطلب رمز توثيق أو لتسجيل الدخول برمز من ستة أرقام.</p>
-        <label for="otp-purpose">غرض الرمز</label><select id="otp-purpose"><option value="email-verification">توثيق البريد</option><option value="sign-in">تسجيل الدخول برمز</option></select>
+        <label for="otp-purpose">غرض الرمز</label><select id="otp-purpose"><option value="email-verification">توثيق البريد</option><option value="sign-in">تسجيل الدخول برمز</option><option value="reset">استعادة كلمة المرور</option></select>
         <label for="verify-email">البريد الإلكتروني</label><input id="verify-email" type="email" autocomplete="email" required dir="ltr" maxlength="254" />
         <button type="button" data-send-otp>إرسال الرمز</button>
         <label for="verify-otp">رمز الرسالة</label><input id="verify-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required dir="ltr" />
+        <div data-reset-field hidden>
+          <label for="reset-password">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+          <input id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" dir="ltr" />
+        </div>
         <button type="submit">التحقق من الرمز</button>
       </form>
       </details>

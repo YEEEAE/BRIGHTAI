@@ -506,6 +506,7 @@ try {
   await riskForm.locator('button[type="submit"]').click();
   const firstRiskResponse = await firstRiskWrite;
   assert.equal(firstRiskResponse.status(), 200, await firstRiskResponse.text());
+  const { assessment: linkedRisk } = await firstRiskResponse.json();
   await browserPage.locator('[data-assess-result]').filter({ hasText: '2/9' }).waitFor();
   await browserPage.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
   await selectLabProduct('secure-chat');
@@ -651,22 +652,14 @@ try {
     await browserPage.setViewportSize({ width: 390, height: 844 });
   }
   await selectLabProduct('human-gate');
-  const assetValues = await browserPage.locator('#approval-asset option')
-    .evaluateAll(options => options.map(option => option.value).filter(Boolean));
-  let linkedAsset = '';
-  let linkedAssessment = '';
-  for (const value of assetValues) {
-    await browserPage.locator('#approval-asset').selectOption(value);
-    const option = browserPage.locator('#approval-assessment option').filter({ hasText: '2/9' }).first();
-    if (await option.count()) {
-      linkedAsset = value;
-      linkedAssessment = await option.getAttribute('value');
-      break;
-    }
-  }
-  assert.ok(linkedAsset && linkedAssessment, 'expected a synthetic asset with a 2/9 assessment');
+  // Wait for the new page's data, then link the exact assessment created above.
+  const linkedAsset = linkedRisk.asset_id;
+  const linkedAssessment = linkedRisk.id;
+  assert.ok(linkedAsset && linkedAssessment && linkedRisk.score === 2);
+  await browserPage.locator('#approval-asset').selectOption(linkedAsset);
   assert.equal(await browserPage.locator('#approval-asset').inputValue(), linkedAsset);
   await browserPage.locator('#approval-assessment').selectOption(linkedAssessment);
+  assert.match(await browserPage.locator('#approval-assessment option:checked').innerText(), /2\/9/);
   const reviewTitle = 'مراجعة التقييم الاصطناعي المرتبط';
   await browserPage.locator('#approval-title').fill(reviewTitle);
   await browserPage.locator('[data-approval-form] button').click();
@@ -688,7 +681,7 @@ try {
   assert.match(await browserPage.locator('[data-hg-outcome]').innerText(), /القرار المسجّل: اعتماد/);
   assert.equal(await browserPage.locator('#hg-submit').isDisabled(), true);
   assert.match(await browserPage.locator('[data-approvals]').innerText(), /موافَق عليه/);
-  const firewallLink = browserPage.locator('nav a[href="#firewall"]');
+  const firewallLink = browserPage.locator('[data-lab-nav="firewall"]');
   if (await browserPage.locator('[data-nav-open]').isVisible()) await browserPage.locator('[data-nav-open]').click();
   await firewallLink.waitFor({ state: 'visible' });
   await firewallLink.focus();
@@ -699,7 +692,7 @@ try {
   await selectLabProduct('firewall');
   await browserPage.locator('#check-text').waitFor({ state: 'visible' });
   assert.equal(await browserPage.locator('#check-text').inputValue(), 'أرغب في تحديث حالة شحنة تجريبية.');
-  assert.equal(await firewallLink.getAttribute('aria-current'), 'location');
+  assert.equal(await firewallLink.getAttribute('aria-current'), 'page');
   await browserPage.route(/\/app\/api\/trial\/workspace\/firewall-checks\/(?:\?.*)?$/, route => route.abort(), { times: 1 });
   await browserPage.locator('#inspectBtn').click();
   await browserPage.locator('[data-check-result][data-operation-state="network"]').waitFor();

@@ -174,18 +174,24 @@ try {
   // The two public invitation targets answer their own contract. A static
   // origin answers 404 for both; an SSR origin with the portal closed answers
   // 503 for /app/trial/. Both are regressions this test must catch.
-  const trialPage = await fetch(`${base}/app/trial/`);
-  assert.equal(trialPage.status, 200, 'Trial gate must render when the portal is enabled');
-  assert.match(trialPage.headers.get('content-type') ?? '', /^text\/html/);
-  assert.equal(trialPage.headers.get('cache-control'), 'private, no-store, max-age=0');
-  assert.match(trialPage.headers.get('x-robots-tag') ?? '', /noindex/);
-  const trialHtml = await trialPage.text();
-  assert.equal(new URL(trialPage.url).pathname, '/app/trial/workspace/');
-  assert.ok(trialHtml.includes('data-trial-workspace'), 'Trial workspace contract marker');
-  const trialProductPage = await fetch(`${base}/app/trial/?product=firewall`);
-  assert.equal(trialProductPage.status, 200);
-  assert.equal(new URL(trialProductPage.url).searchParams.get('product'), 'firewall');
-  assert.ok((await trialProductPage.text()).includes('data-product="firewall"'));
+  // The legacy private redirect and the anonymous lab have different cache contracts.
+  for (const slug of ['', 'firewall']) {
+    const entry = '/app/lab/' + (slug ? slug + '/' : '');
+    const redirect = await fetch(base + '/app/trial/' + (slug ? '?product=' + slug : ''), { redirect: 'manual' });
+    assert.equal(redirect.status, 302);
+    assert.equal(redirect.headers.get('cache-control'), 'private, no-store, max-age=0');
+    assert.match(redirect.headers.get('x-robots-tag') ?? '', /noindex/);
+    assert.equal(new URL(redirect.headers.get('location'), base).href, base + entry);
+    const page = await fetch(base + entry, { redirect: 'error' });
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get('content-type') ?? '', /^text\/html/);
+    assert.equal(page.headers.get('cache-control'), 'no-store, max-age=0');
+    assert.equal(page.headers.get('x-robots-tag'), 'index, follow');
+    const html = await page.text();
+    assert.ok(html.includes('data-lab-public'));
+    if (slug) assert.ok(html.includes('data-section="firewall"'));
+    assert.ok(html.includes('/auth/sign-up/?returnTo=' + encodeURIComponent(entry)));
+  }
 
   const signUp = await fetch(`${base}/auth/sign-up/?trial=48h`);
   assert.equal(signUp.status, 200, 'Sign-up page must render');
@@ -194,7 +200,7 @@ try {
   const signUpHtml = await signUp.text();
   assert.ok(signUpHtml.includes('data-auth-form'), 'Sign-up form contract');
   assert.ok(!signUpHtml.includes('التسجيل غير متاح الآن'), 'Auth configuration must be read, not missing');
-  assert.ok(signUpHtml.includes('data-workspace-path="/app/trial/"'), 'Trial destination preserved');
+  assert.ok(signUpHtml.includes('data-workspace-path="/app/lab/"'), 'Trial destination preserved');
 
   // A missing bearer token is refused before any tenant read.
   assert.equal((await fetch(`${base}/app/api/kernel/trials/`)).status, 401);

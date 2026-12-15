@@ -87,6 +87,7 @@ export const authOperations = {
   'get-session': 'GET', token: 'GET', 'organization/list': 'GET', 'organization/list-invitations': 'GET',
   'sign-up/email': 'POST', 'sign-in/email': 'POST', 'sign-in/email-otp': 'POST', 'sign-out': 'POST',
   'email-otp/send-verification-otp': 'POST', 'email-otp/verify-email': 'POST',
+  'email-otp/request-password-reset': 'POST', 'email-otp/reset-password': 'POST',
   'organization/accept-invitation': 'POST', 'organization/cancel-invitation': 'POST',
   'organization/invite-member': 'POST', 'organization/create': 'POST',
 };

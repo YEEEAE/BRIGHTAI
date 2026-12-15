@@ -81,16 +81,22 @@ async function labSession(request, fetchUpstream) {
   const headers = new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json', Cookie: cookies.join('; ') });
   const data = await activeSession(config, headers, fetchUpstream);
   if (data && data.session.expiresAt !== undefined && !(Date.parse(data.session.expiresAt) > Date.now())) return null;
-  return data?.user.emailVerified === true && data.session.userId === data.user.id ? data : null;
+  return data && data.session.userId === data.user.id ? data : null;
+}
+
+export async function labSessionState(request, fetchUpstream = fetch) {
+  const data = await labSession(request, fetchUpstream);
+  if (!data) return 'guest';
+  return data.user.emailVerified === true ? 'verified' : 'verify';
 }
 
 export async function hasVerifiedLabSession(request, fetchUpstream = fetch) {
-  return Boolean(await labSession(request, fetchUpstream));
+  return await labSessionState(request, fetchUpstream) === 'verified';
 }
 
 export async function verifiedLabSession(request, userId) {
   const data = await labSession(request, fetch);
-  return data?.user.id && (!userId || data.user.id === userId)
+  return data && data.user.emailVerified === true && (!userId || data.user.id === userId)
     && typeof data.session.id === 'string' && data.session.id.length > 0
     && typeof data.session.createdAt === 'string' && Number.isFinite(Date.parse(data.session.createdAt))
     ? data : null;
@@ -135,7 +141,8 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
   let cookies;
   try {
     // A new credential must not inherit a session planted before sign-in.
-    cookies = forwardedCookies(request, sessionEstablishing.has(path));
+    const recovery = path === 'email-otp/request-password-reset' || path === 'email-otp/reset-password';
+    cookies = forwardedCookies(request, recovery || sessionEstablishing.has(path));
   } catch (error) {
     return failure(error.code ?? 'INVALID_BODY', error.status ?? 400);
   }
@@ -212,11 +219,21 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
       return failure('AUTH_UNAVAILABLE', 503);
     }
     if (path === 'get-session' && upstream.status === 401) return json(null);
+    if (upstream.status === 429 && path.startsWith('email-otp/')) return failure('RATE_LIMITED', 429);
     let data = await upstream.json();
     if (setupErrors.has(data?.code)) {
       if (needsCutoff) await settle(false);
       credentialsEvent?.('auth.failed');
       return failure('AUTH_SETUP_REQUIRED', 503);
+    }
+    if (path === 'email-otp/request-password-reset') {
+      // Never disclose membership or relay recovery cookies and tokens.
+      if (upstream.status === 400 && data?.code === 'USER_NOT_FOUND') return json({ success: true });
+      return upstream.ok && data?.success === true ? json({ success: true }) : failure('AUTH_UNAVAILABLE', 503);
+    }
+    if (path === 'email-otp/reset-password') {
+      if (!upstream.ok) return failure('VERIFICATION_REJECTED', 400);
+      return data?.success === true ? json({ success: true }) : failure('AUTH_UNAVAILABLE', 503);
     }
     if (path === 'email-otp/send-verification-otp' || path === 'sign-up/email') {
       // The public response never confirms account creation or whether a code was sent.

@@ -1,8 +1,10 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-15 R12.1 VERIFIED Render MCP read restored. Cloudflare apex/www → brightai-4x39 (static b1441a25, autoDeploy=yes), audit b17c3753, staging 69e872cc. No independent Node prod. Neon production requires email verification, audit/staging do not.
+- R12.1 PARTIAL local: explicit exploration allowlist (distinct from withTrial), reset OTP, 80 fixed cases. Production 9/80, seven lab 404s. NO-GO. deploy:preflight requires clean pinned build.
 - 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
-- 2026-12-15 R12.0 VERIFIED: النشر على الخدمة الفرعية تم فعليًا عبر Render REST API (`api.render.com/v1`؛ MCP ما زال `unauthorized`) — المتاح لدى المالك: `brightai-r51-audit` = `b17c3753` حيًا، 87.72/100. `brightai.live` ما زال موقعًا ثابتًا (13.46) لأن له Custom Domains على `BRIGHTAI` static (`srv-d7m5bcjbc2fs73826v20`, autoDeploy=yes). `AIGAS_RELEASE_SHA` يجب أن يكون SHA كاملًا 40 حرفًا وإلا فشل البناء fail-closed. التجربة تمنح حصة 100/منتج؛ `AIGAS_TRIAL_OPERATIONS=extended` على المرشح فقط يفتح التشغيل (افتراضيًا مغلق). Risk write نجح؛ Firewall يصدر `DENY/NO_ACTIVE_POLICY`؛ Human Gate يشترط سياسة منشورة (OWNER)؛ Ledger فارغ؛ Chat `NO_APPROVED_MODEL`. الحزمة `Audit/R12.0/` (33 ملفًا) مولّدة بـ`scripts/r12-report.mjs`.
+- 2026-12-15 R12.0 HISTORICAL: النشر على الخدمة الفرعية تم فعليًا عبر Render REST API (`api.render.com/v1`؛ MCP ما زال `unauthorized`) — المتاح لدى المالك: `brightai-r51-audit` = `b17c3753` حيًا، 87.72/100. `brightai.live` ما زال موقعًا ثابتًا (13.46) لأن له Custom Domains على `BRIGHTAI` static (`srv-d7m5bcjbc2fs73826v20`, autoDeploy=yes). `AIGAS_RELEASE_SHA` يجب أن يكون SHA كاملًا 40 حرفًا وإلا فشل البناء fail-closed. التجربة تمنح حصة 100/منتج؛ `AIGAS_TRIAL_OPERATIONS=extended` على المرشح فقط يفتح التشغيل (افتراضيًا مغلق). Risk write نجح؛ Firewall يصدر `DENY/NO_ACTIVE_POLICY`؛ Human Gate يشترط سياسة منشورة (OWNER)؛ Ledger فارغ؛ Chat `NO_APPROVED_MODEL`. الحزمة `Audit/R12.0/` (33 ملفًا) مولّدة بـ`scripts/r12-report.mjs`.
 - 2026-12-15 خطر تشغيلي: `.env` المحلي يربط `DATABASE_URL`/`NEON_AUTH_*` بمشروع `young-frog` فرع `production`؛ أي `start:local` أو `start:trial` يكتب على إنتاج Neon. لا تشغيل بـ`.env` حتى يُضبط فرع معزول.
 - staging 69e872cc تاريخي (R10.1)، لم يُعد اختباره في R11.1.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` 76 جدولًا وRLS على `aigas_trial_workspaces` (R12.0؛ سطر `0047` السابق غير مطابق للمقاس)؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
@@ -45,6 +47,10 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.1
+- **تم:** فصل تصاريح Extended، معالجة جلسة غير موثقة واستعادة الحساب، تثبيت المقام وبوابة الإصدار.
+- **التحقق:** build/typecheck PASS، 961 PASS و29 SKIP، PG18 isolated 22 PASS بعد إعادة فحص exploration، Ollama 6 PASS بعد مهلات.
+- **الحالة:** PARTIAL — تعذّر قبول المتصفح الكامل، لا نشر أو تغيير خارجي. Audit/R12.1/
 ## [2026-12-15] — R12.0 نشر فرعي حقيقي
 - **تم:** نشر `b17c3753` على `brightai-r51-audit` عبر Render API؛ `AIGAS_RELEASE_SHA` كامل؛ `AIGAS_TRIAL_OPERATIONS=extended` على المرشح فقط؛ إثبات كتابة Risk وفتح حصة التجربة.
 - **التحقق:** PASS — 87.72/100 (51/56)، I7 وX4 يعملان حيًا، private-surface 4/4، preflight 10/10.

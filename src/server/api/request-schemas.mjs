@@ -40,6 +40,8 @@ export const authBodySchemas = {
   'sign-out': empty,
   'email-otp/send-verification-otp': z.strictObject({ email, type: z.enum(['sign-in', 'email-verification']) }),
   'email-otp/verify-email': z.strictObject({ email, otp }),
+  'email-otp/request-password-reset': z.strictObject({ email }),
+  'email-otp/reset-password': z.strictObject({ email, otp: z.string().regex(/^\d{6}$/), password: z.string().min(8).max(128) }),
   'organization/accept-invitation': invitation,
   'organization/cancel-invitation': invitation,
   'organization/invite-member': z.strictObject({ email, role: z.literal('member'), organizationId: text(1, 128) }),
