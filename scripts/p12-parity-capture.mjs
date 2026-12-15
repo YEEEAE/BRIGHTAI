@@ -17,10 +17,10 @@ const sections = [
   ['04-risk-engine', 'risk-engine', '#risk-engine'],
   ['05-human-gate', 'human-gate', '#human-gate'],
   ['06-ledger', 'ledger', '#ledger'],
-  ['07-secure-chat', 'secure', '/demo/secure-chat/'],
+  ['07-secure-chat', 'secure', '/app/lab/secure-chat/'],
   ['08-registry', 'inventory', '#inventory'],
   ['09-policy-packs', 'policies', '#policies'],
-  ['10-developer-workbench', 'workbench', '/demo/developer-workbench/'],
+  ['10-developer-workbench', 'workbench', '/docs/api-contract/'],
   ['11-trust-center', 'trust', '/trust/'],
 ];
 
@@ -58,7 +58,7 @@ async function measure(page, isReference) {
 
 try {
   for (let attempt = 0; ; attempt++) {
-    try { if ((await fetch(origin + '/demo/governance/')).ok) break; } catch { /* starting */ }
+    try { if ((await fetch(origin + '/app/lab/')).ok) break; } catch { /* starting */ }
     if (attempt > 60) throw Error('local server did not start');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
@@ -96,14 +96,14 @@ try {
   for (const [width, height, viewportName] of [[1440, 952, '1440'], [390, 796, '390']]) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
-    await page.goto(origin + '/demo/governance/#overview');
+    await page.goto(origin + '/app/lab/');
     await page.locator('#overview').waitFor();
     result.candidate[viewportName] = { ...(await measure(page, false)) };
     for (const [slug, key, target] of sections) {
       if (target.startsWith('/')) {
         await page.goto(origin + target);
       } else {
-        const go = await page.goto(origin + '/demo/governance/' + target);
+        const go = await page.goto(origin + '/app/lab/' + target);
         if (!go) await page.reload();
         await page.locator(target).waitFor();
       }
@@ -113,7 +113,7 @@ try {
       result.screenshots.push({ side: 'candidate', viewport: viewportName, section: slug, path, sha256: await hash(path) });
     }
     if (viewportName === '1440') {
-      await page.goto(origin + '/demo/governance/#overview');
+      await page.goto(origin + '/app/lab/');
       await page.locator('#overview').waitFor();
       await page.locator('#enterprise-dialog-open').click();
       await page.waitForTimeout(300);

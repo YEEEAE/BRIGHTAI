@@ -80,6 +80,7 @@ async function labSession(request, fetchUpstream) {
   if (!cookies.some(pair => pair.startsWith(upstreamPrefix + 'session_token=') && pair.split('=')[1])) return false;
   const headers = new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json', Cookie: cookies.join('; ') });
   const data = await activeSession(config, headers, fetchUpstream);
+  if (data && data.session.expiresAt !== undefined && !(Date.parse(data.session.expiresAt) > Date.now())) return null;
   return data?.user.emailVerified === true && data.session.userId === data.user.id ? data : null;
 }
 

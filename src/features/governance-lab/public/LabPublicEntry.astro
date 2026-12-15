@@ -20,7 +20,7 @@ const path = Astro.url.pathname;
 const product = section ? labProductForSlug(section) : null;
 const entry = labEntryForPath(path);
 const canonical = new URL(path, publicSite).href;
-const signIn = (target: string) => `/auth/sign-in/?returnTo=${encodeURIComponent(target)}`;
+const signIn = (target: string) => `/auth/sign-up/?mode=sign-in&returnTo=${encodeURIComponent(target)}`;
 const signUp = (target: string) => `/auth/sign-up/?returnTo=${encodeURIComponent(target)}`;
 const others = labProducts.filter(item => item.slug !== section);
 const crumbs = product
@@ -33,7 +33,6 @@ const schema = {
   operatingSystem: 'Web',
   description: entry.metaDescription,
   url: canonical,
-  isAccessibleForFree: false,
   provider: { '@id': `${publicSite}/#organization` },
 };
 ---
@@ -55,14 +54,15 @@ const schema = {
         <a class="ghost" href={accessPath(product?.slug ?? 'kernel', 'production')}>اطلب تشغيلًا مؤسسيًا</a>
       </div>
       <p class="lab-public-state" role="note">
-        أنت الآن في الصفحة العامة لهذا المنتج. واجهة التشغيل والنتائج الحقيقية تُفتح بعد تسجيل الدخول
-        داخل مساحة عملك؛ لا تُعرض هنا أي بيانات مستخدم أو نتيجة محاكاة.
+        {Astro.locals.labUnavailable
+          ? 'التجربة غير متاحة حاليًا. يمكنك قراءة الدليل والعودة لاحقًا.'
+          : 'يتطلب فتح مساحة العمل تسجيل الدخول وتوفر الخدمة وصلاحية الوصول إلى المنتج.'}
       </p>
     </section>
 
     <section class="lab-public-block" aria-labelledby="lab-capabilities">
       <p class="eyebrow">ما يفعله المنتج</p>
-      <h2 id="lab-capabilities">الوظائف التي تُشغَّل فعليًا داخل المساحة</h2>
+      <h2 id="lab-capabilities">وظائف مساحة العمل</h2>
       <ul class="lab-public-grid">
         {entry.capabilities.map(item => (
           <li>
@@ -160,27 +160,3 @@ const schema = {
     </section>
   </div>
 </PageShell>
-
-<script is:inline>
-  // Legacy fragment compatibility. A URL fragment never reaches the server, so a
-  // 301 cannot fix an old `#product` link. Map only the known legacy fragments
-  // to their clean route, ignore every other fragment, and never self-redirect.
-  (function () {
-    var legacy = {
-      '#governance': '/app/lab/',
-      '#overview': '/app/lab/',
-      '#kernel': '/app/lab/kernel/',
-      '#firewall': '/app/lab/firewall/',
-      '#risk-engine': '/app/lab/risk-engine/',
-      '#risk': '/app/lab/risk-engine/',
-      '#human-gate': '/app/lab/human-gate/',
-      '#approvals': '/app/lab/human-gate/',
-      '#ledger': '/app/lab/ledger/',
-      '#secure-chat': '/app/lab/secure-chat/',
-      '#chat': '/app/lab/secure-chat/'
-    };
-    var target = legacy[location.hash.toLowerCase()];
-    if (!target || target === location.pathname) return;
-    location.replace(target + location.search);
-  })();
-</script>

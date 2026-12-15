@@ -1,7 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
-- 2026-12-11 R10.6: `/app/lab/*` تطبيق خاص فقط؛ 7/7 → sign-in لغير المصادق و200 بجلسة اختبار؛ حُذفت الطبقة العامة والتجربة الموازية؛ build 68/typecheck 0/109+287+25 PASS؛ DB/OAuth/48h/staging/prod NOT VERIFIED.
+- 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
 - 2026-12-11 R10.1: staging `69e872cc` جاهز 200 (DB/Auth/portal READY) ومصفوفة مسارات PASS؛ production Static يخدم 200 للصفحات prerendered و404 لكل SSR؛ المرشح `r51-audit` محجوب بـ`AIGAS_RELEASE_SHA=72050901…` وHealth Check فارغ؛ لا نشر/DNS/DDL.
 - `origin/main=b4f4363a…`; التغييرات بعد `69e872…` في `Audit/` فقط؛ `69e872…` ما زال آخر SHA لتطبيق المصدر. Render يفرض pin عبر `RENDER=true` رغم غياب مفتاح `AIGAS_REQUIRE_PINNED_RELEASE` من المتغيرات المباشرة.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
@@ -44,6 +44,11 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-15] — R10.4
+- **تم:** ربط بيانات SSR بالمولد، توحيد التحويلات وحماية الفهرسة والكاش.
+- **التحقق:** build/typecheck PASS، 85 اختبارًا و22 فحص Chrome، 75 رابط اكتشاف. `Audit/R10.4/`.
+- **الحالة:** PARTIAL — 404 حي، التشغيل بحساب وقاعدة فعلية غير مختبر، دون ترحيل أو نشر.
 
 ## [2026-12-11] — R10.7 استحقاقات مؤسسية + تحقق محلي كامل
 - **تم:** `access.mjs` + `withTrial` يدعمان عضوية مؤسسية وترخيصًا نشطًا (لا يُفرض انتهاء 48h على مدفوع)، و`MEMBER→ANALYST` بدل `ADMIN`، ومنع تجربة موازية لعضو مؤسسة، وحراسة `/app/profile|settings/` على الخادم.

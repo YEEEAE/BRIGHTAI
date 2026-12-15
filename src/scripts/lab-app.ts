@@ -399,6 +399,7 @@ function start(root: HTMLElement) {
   retry.addEventListener('click', () => { void load(); });
   errorRetry.addEventListener('click', () => { void load(); });
   refresh.addEventListener('click', () => { void load(); });
+  let signedOut = false;
   revoke.addEventListener('click', () => {
     void (async () => {
       revoke.disabled = true;
@@ -406,8 +407,8 @@ function start(root: HTMLElement) {
       try {
         const result = await post<{ revoked: number }>('sessions/revoke-all', {});
         sessionResult.textContent = `أُلغيت ${result.revoked} جلسة. جارٍ الخروج…`;
+        signedOut = true;
         notifyWorkspaceSignOut();
-        location.assign(signIn);
       } catch (error) {
         sessionResult.textContent = (error as Error).message;
         revoke.disabled = false;
@@ -420,7 +421,7 @@ function start(root: HTMLElement) {
     workspace.hidden = true;
     consent.hidden = true;
     showError('انتهت جلسة الدخول. أعد تسجيل الدخول للمتابعة.');
-    setTimeout(() => location.assign(signIn), 1200);
+    location.replace(signedOut ? location.pathname : signIn);
   });
 
   void load();

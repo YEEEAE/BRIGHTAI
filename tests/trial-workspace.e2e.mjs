@@ -233,6 +233,7 @@ try {
   const browserSignIn = async (page, email) => {
     if (page === browserPage) {
       await page.goto(origin + '/app/lab/secure-chat/');
+      await page.locator('.lab-public-primary').first().click();
       assert.equal(new URL(page.url()).pathname, '/auth/sign-up/');
       assert.equal(new URL(page.url()).searchParams.get('returnTo'), '/app/lab/secure-chat/');
       await page.goto(origin + '/auth/trial/?product=secure-chat');

@@ -4,7 +4,7 @@ import ContentExtension from '../components/ContentExtension.astro';
 import PageShell from '../components/PageShell.astro';
 export const prerender = true;
 ---
-<PageShell title="عن BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي" description="تعرف على توجه BRIGHTAI في حوكمة وأمان الذكاء الاصطناعي، وما هو مخطط وما لم يتم التحقق من تشغيله." crumbs={[{ name: 'عن BRIGHTAI' }]}>
+<PageShell title="عن BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي" description="تعرف على توجه BRIGHTAI في حوكمة وأمان الذكاء الاصطناعي، ودور المختبر وحدود الإتاحة التشغيلية." crumbs={[{ name: 'عن BRIGHTAI' }]}>
   <p class="eyebrow">من نحن</p><h1>حوكمة وأمان الذكاء الاصطناعي</h1>
   <p class="lead">{organization.description}</p>
   <section class="block" aria-label="هوية الناشر"><h2>{organization.name}</h2><p>{organization.description}</p><a href={organization.url}>{organization.url}</a><p class="note">{identityLimit}</p></section>
@@ -18,6 +18,6 @@ export const prerender = true;
     <ContentExtension>
 
 <section><h2>كيف نعرض ما تحقق؟</h2><p>نربط أي وصف للتنفيذ بإصدار ونطاق ودليل يمكن مراجعته، مثل نتائج اختبار أو مثال اصطناعي أو مواصفة منشورة. ونوضح إن كان الدليل من تطوير محلي أو بيئة اختبار أو تشغيل فعلي؛ فلا تحل المحاكاة أو خطة العمل محل دليل تشغيل.</p><p>لا تنسب هذه الصفحة للمؤسسة عملاء أو نتائج أو شهادات أو شراكات غير موثقة. ويظل كل ادعاء عن منتج أو مواءمة تنظيمية مقيدًا بنطاق الدليل المنشور ومراجعته.</p></section>
-<section><h2>ما الذي تعنيه حالات التوفر؟</h2><dl><dt>Available / متاح</dt><dd>وصف لا نستخدمه لمنتج دون دليل تشغيل ونطاق إصدار واضح.</dd><dt>Beta / تجريبي</dt><dd>يتطلب نسخة فعلية وحدوداً معلنة وموافقة مشاركة؛ المحاكاة التعليمية ليست Beta.</dd><dt>Planned / مخطط</dt><dd>متطلب أو تصميم لم تثبت إتاحته بعد؛ هذه هي الحالة المعلنة حالياً لمنتجات الموقع.</dd></dl><p><a href="/products/">تعرّف على المنتجات وأدوارها</a> أو <a href="/trust/">راجع حدود الأدلة المعلنة</a>.</p></section>
+<section><h2>ما الذي تعنيه حالات التوفر؟</h2><dl><dt>Available / متاح</dt><dd>وصف لا نستخدمه لمنتج دون دليل تشغيل ونطاق إصدار واضح.</dd><dt>Beta / تجريبي</dt><dd>يتطلب نسخة فعلية وحدوداً معلنة وموافقة مشاركة؛ المحاكاة التعليمية ليست Beta.</dd><dt>Planned / مخطط</dt><dd>متطلب أو تصميم لم تثبت إتاحته بعد. يتيح <a href="/app/lab/">دليل المختبر</a> استكشاف المنتجات، ويعتمد تشغيلها على صلاحيات الحساب وتوفر الخدمة.</dd></dl><p><a href="/products/">تعرّف على المنتجات وأدوارها</a> أو <a href="/trust/">راجع حدود الأدلة المعلنة</a>.</p></section>
     </ContentExtension>
 </PageShell>

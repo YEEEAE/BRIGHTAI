@@ -1,0 +1,13 @@
+{
+  "count": 75,
+  "pass": true,
+  "lab": [
+    "/app/lab/",
+    "/app/lab/kernel/",
+    "/app/lab/firewall/",
+    "/app/lab/risk-engine/",
+    "/app/lab/human-gate/",
+    "/app/lab/ledger/",
+    "/app/lab/secure-chat/"
+  ]
+}

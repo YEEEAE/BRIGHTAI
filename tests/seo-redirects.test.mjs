@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { publicRedirectForRequest } from '../src/server/seo/redirects.mjs';
 
 const { redirects } = JSON.parse(readFileSync(new URL('../redirects.json', import.meta.url), 'utf8'));
-const query = '?audit=1&topic=%D8%B9%D8%B1%D8%B6';
+const query = '?utm_source=search&utm_campaign=%D8%B9%D8%B1%D8%B6';
 
 test('every public alias returns the same 301 destination and preserves the query for GET and HEAD', () => {
   for (const source of ['/lab.html', '/lab/index.html']) {
@@ -62,4 +62,22 @@ test('the reported aliases match in raw and encoded URL path forms', () => {
 test('unsupported methods and unknown paths do not receive public redirects', () => {
   assert.equal(publicRedirectForRequest('POST', '/knowledge', '?audit=1'), undefined);
   assert.equal(publicRedirectForRequest('GET', '/not-an-alias', '?audit=1'), undefined);
+});
+
+test('lab aliases normalize in one hop and discard unrelated parameters', () => {
+  for (const path of ['/DEMO.html', '/APP/LAB/index.HTML', '/Lab/Governance/']) {
+    assert.deepEqual(publicRedirectForRequest('GET', path, '?utm_source=test&token=x'),
+      { status: 301, location: '/app/lab/?utm_source=test' });
+  }
+  assert.equal(publicRedirectForRequest('GET', '/app/lab/', '?utm_source=test'), undefined);
+});
+
+test('workspace selectors survive canonical navigation without entering analytics', async () => {
+  const { safeAnalyticsPath } = await import('../src/server/observability/url-policy.mjs');
+  const id = '11111111-1111-4111-8111-111111111111';
+  assert.equal(safeAnalyticsPath('/app/lab/risk-engine/' + id + '/'), '/app/');
+  for (const [section, query] of [['ledger', '?event=' + id], ['kernel', '?workspace=' + id],
+    ['kernel', '?returnTo=%2Fapp%2Flab%2Fledger%2F'], ['human-gate', '?request=' + id]]) {
+    assert.equal(publicRedirectForRequest('GET', '/app/lab/' + section + '/', query), undefined);
+  }
 });

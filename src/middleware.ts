@@ -39,11 +39,12 @@ function harden(response: Response, options: { portal: boolean; secureTransport:
     // same URL as the signed-in workspace. Keep it out of every shared cache so
     // a CDN can never hand a workspace response to the next visitor, and key
     // any residual caching on the session cookie.
-    headers.set('Cache-Control', 'public, max-age=0, s-maxage=0, must-revalidate');
+    headers.set('Cache-Control', 'no-store, max-age=0');
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    headers.set('X-BrightAI-Lab-Session', 'public');
     headers.set('X-Robots-Tag', 'index, follow');
-    addVary(headers, 'Cookie');
+    addVary(headers, 'Authorization, Cookie');
   }
 
   return response;
@@ -108,15 +109,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // Deep links that point into private data (asset detail) stay private and
   // redirect to sign-in. No product content is ever rendered from a session.
   if (isLabPath(normalizedPath)) {
-    if (!isPortalEnabled()) {
+    const enabled = isPortalEnabled();
+    if (!enabled && !isLabEntryPath(normalizedPath)) {
       const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
       return harden(portalUnavailablePage(context.request, { confidential }), { portal: true, secureTransport, confidential });
     }
     let authenticated = false;
     try {
-      authenticated = await hasVerifiedLabSession(context.request);
+      authenticated = enabled && await hasVerifiedLabSession(context.request);
     } catch {
-      authenticated = false;
+      context.locals.labUnavailable = true;
     }
     const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
 
@@ -128,15 +130,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
           'CDN-Cache-Control': 'no-store',
           'X-Robots-Tag': 'noindex, nofollow',
         };
-        return harden(new Response(null, { status: 302, headers }), { portal: false, secureTransport });
+        return harden(new Response(null, { status: 302, headers }), { portal: true, secureTransport });
       }
       context.locals.labAuthenticated = false;
+      context.locals.labUnavailable ||= !enabled || !process.env.DATABASE_URL?.trim();
       const response = await next();
-      return harden(response, { portal: false, secureTransport, publicEntry: true });
+      return harden(response, { portal: response.status !== 200, secureTransport, publicEntry: response.status === 200 });
     }
 
     context.locals.labAuthenticated = true;
     const response = await next();
+    if (response.status === 200) response.headers.set('X-BrightAI-Lab-Session', 'verified');
     return harden(response, { portal: true, secureTransport, confidential });
   }
 

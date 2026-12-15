@@ -46,14 +46,16 @@ const p = (path, type, cluster, intent, primary, keywords, goal) =>
 // The lab's seven public entry points come from the same vocabulary the lab
 // shell uses, so route, product name, title, description and keyword cannot
 // drift between the running app and its indexable entry.
-import { labOverviewPath, labOverviewPublic, labProducts, labRouteForSlug } from '../../shared/lab-routes.mjs';
+import { labEntryPaths, labEntryForPath } from '../../shared/lab-routes.mjs';
 
-const labEntryPages = [
-  p(labOverviewPath, 'lab', 'product', 'commercial',
-    labOverviewPublic.primary, labOverviewPublic.keywords, 'lab_open'),
-  ...labProducts.map(product => p(labRouteForSlug(product.slug), 'lab', 'product', 'commercial',
-    product.public.primary, product.public.keywords, 'lab_open')),
-];
+const labEntryPages = labEntryPaths.map(path => {
+  const entry = labEntryForPath(path);
+  return {
+    ...p(path, 'lab', 'product', 'commercial', entry.primary, entry.keywords, 'lab_open'),
+    title: entry.title,
+    description: entry.metaDescription,
+  };
+});
 
 export const publicPages = [
   // --- brand, identity and trust -------------------------------------------

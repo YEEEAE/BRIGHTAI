@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 import { publicSite as site, isPublicIndexPath, publicPages, serverRenderedIndexablePaths } from '../src/server/seo/indexability.mjs';
+export function validateDiscoveryPage({ url, title, description }) {
+  assert(url?.startsWith(site + '/') && isPublicIndexPath(new URL(url).pathname), 'Invalid discovery URL');
+  assert(title?.trim() && description?.trim(), `Missing search metadata: ${url}`);
+}
+
 const locations = xml => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const plain = text => text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&')
   .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replace(/\s+/g, ' ').trim();
@@ -84,10 +89,14 @@ export default function seoBuild() {
           'Sitemap must contain every indexable public page exactly once');
         const { redirects } = JSON.parse(await readFile(new URL('../redirects.json', import.meta.url), 'utf8'));
         assert.equal(new Set(redirects.map(item => item.source)).size, redirects.length, 'Duplicate redirect sources');
+        const allPages = [...pages, ...ssr.map(url => {
+          const entry = publicPages.find(page => page.path === new URL(url).pathname);
+          return { url, title: entry.title ?? '', description: entry.description ?? '' };
+        })];
         const titles = new Map();
         const descriptions = new Map();
-        for (const { url, title, description } of pages) {
-          assert(title && description, `Missing search metadata: ${url}`);
+        for (const { url, title, description } of allPages) {
+          validateDiscoveryPage({ url, title, description });
           for (const [label, value, seen] of [['title', title, titles], ['description', description, descriptions]]) {
             const key = metadataKey(value);
             assert(!seen.has(key), `Duplicate ${label}: ${seen.get(key)} and ${url}`);
@@ -102,17 +111,13 @@ export default function seoBuild() {
         const groups = [
           ['مختبر الحوكمة العام', page => new URL(page.url).pathname.startsWith('/app/lab/')],
           ['التعريف والخدمات والثقة', page => !/^\/(app\/lab|knowledge|products|solutions|pillars)\//.test(new URL(page.url).pathname)],
-          ['المنتجات المخططة', page => new URL(page.url).pathname.startsWith('/products/')],
+          ['منتجات AIGAS', page => new URL(page.url).pathname.startsWith('/products/')],
           ['القطاعات وأركان الحوكمة', page => /^\/(solutions|pillars)\//.test(new URL(page.url).pathname)],
           ['أدلة المعرفة', page => new URL(page.url).pathname.startsWith('/knowledge/')],
         ];
-        const allPages = [...pages, ...ssr.map(url => {
-          const entry = publicPages.find(page => page.path === new URL(url).pathname);
-          return { url, title: entry.title ?? '', description: entry.description ?? '' };
-        })];
         const text = ['# BRIGHTAI — مؤسسة مُشرقة', '',
           '> محتوى عربي عن حوكمة وأمان الذكاء الاصطناعي للمنشآت في السعودية.', '',
-          'المواد تعليمية وليست استشارة قانونية أو شهادة امتثال. منتجات AIGAS مخططة وإتاحتها التشغيلية غير متحققة؛ لا توجد أسعار نهائية معتمدة.',
+          'المواد تعليمية وليست استشارة قانونية أو شهادة امتثال. يتطلب تشغيل منتجات AIGAS تسجيل الدخول وتوفر الخدمة وصلاحيات الحساب.',
           'الصفحات التالية هي الروابط العامة الأساسية. مداخل المختبر عامة وقابلة للفهرسة، أما مساحة العمل والمصادقة وبيانات المستخدم فمستبعدة.', '',
           'خريطة XML: https://brightai.live/sitemap-index.xml', '',
           ...groups.flatMap(([name, matches]) => [`## ${name}`, '', ...allPages.filter(matches)

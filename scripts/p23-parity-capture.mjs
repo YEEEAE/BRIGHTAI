@@ -19,10 +19,10 @@ const screens = [
   ['04-risk-engine', 'risk-engine', '#risk-engine'],
   ['05-human-gate', 'human-gate', '#human-gate'],
   ['06-ledger', 'ledger', '#ledger'],
-  ['07-secure-chat', 'secure', '/demo/secure-chat/'],
+  ['07-secure-chat', 'secure', '/app/lab/secure-chat/'],
   ['08-registry', 'inventory', '#inventory'],
   ['09-policy-packs', 'policies', '#policies'],
-  ['10-developer-workbench', 'workbench', '/demo/developer-workbench/'],
+  ['10-developer-workbench', 'workbench', '/docs/api-contract/'],
   ['11-trust-center', 'trust', '/trust/'],
 ];
 const viewports = [['1440', 1440, 900], ['390', 390, 844]];
@@ -71,7 +71,7 @@ const measure = page => page.evaluate(() => {
 
 try {
   for (let attempt = 0; ; attempt++) {
-    try { if ((await fetch(origin + '/demo/governance/')).ok) break; } catch { /* starting */ }
+    try { if ((await fetch(origin + '/app/lab/')).ok) break; } catch { /* starting */ }
     if (attempt > 60) throw Error('local server did not start');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
@@ -113,7 +113,7 @@ try {
   for (const [name, width, height] of viewports) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto(origin + '/demo/governance/', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/app/lab/', { waitUntil: 'networkidle' });
     await page.locator('#overview').waitFor();
     await page.waitForTimeout(400);
     for (const [slug, key, target] of screens) {
@@ -121,7 +121,7 @@ try {
         const response = await page.goto(origin + target, { waitUntil: 'networkidle' });
         result.candidateRoutes[`${slug}-${name}`] = { status: response?.status(), url: page.url() };
       } else {
-        await page.goto(origin + '/demo/governance/' + target, { waitUntil: 'networkidle' });
+        await page.goto(origin + '/app/lab/' + target, { waitUntil: 'networkidle' });
         await page.locator(target).waitFor();
         await page.waitForTimeout(250);
       }
@@ -131,7 +131,7 @@ try {
       await page.screenshot({ path });
       result.screens.push({ side: 'candidate', viewport: name, section: slug, action: target.startsWith('/') ? `open ${target}` : `nav ${target}`, path, sha256: await hash(path) });
     }
-    await page.goto(origin + '/demo/governance/#overview', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/app/lab/', { waitUntil: 'networkidle' });
     await page.locator('#overview').waitFor();
     await page.waitForTimeout(400);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -156,12 +156,12 @@ try {
     const page = await context.newPage();
     const measurements = {};
     for (const [slug, key, target] of screens) {
-      await page.goto(origin + (target.startsWith('/') ? target : '/demo/governance/' + target), { waitUntil: 'networkidle' });
+      await page.goto(origin + (target.startsWith('/') ? target : '/app/lab/' + target), { waitUntil: 'networkidle' });
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(250);
       measurements[slug] = await measure(page);
     }
-    await page.goto(origin + '/demo/governance/#overview', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/app/lab/', { waitUntil: 'networkidle' });
     if (name === '390') await page.evaluate(() => { document.getElementById('governance-drawer').open = true; });
     await page.locator('#enterprise-dialog-open').click();
     if (name === '390') await page.evaluate(() => { document.getElementById('governance-drawer').open = false; });
@@ -198,7 +198,7 @@ try {
     result.states.push({ id, action, expected, actual: status, path });
   };
 
-  await page.goto(origin + '/demo/governance/#firewall', { waitUntil: 'networkidle' });
+  await page.goto(origin + '/app/lab/firewall/', { waitUntil: 'networkidle' });
   for (const [slug, expected] of [['allow', 'ALLOW'], ['warn', 'WARN'], ['redact', 'REDACT'], ['escalate', 'ESCALATE'], ['block', 'BLOCK']]) {
     await page.locator('#firewall-sample').selectOption(slug);
     await page.locator('form[data-action="check"] button').click();
@@ -207,7 +207,7 @@ try {
     await record(`firewall-${slug}`, slug, `select ${slug} + check`, expected);
   }
 
-  await page.goto(origin + '/demo/governance/#policies', { waitUntil: 'networkidle' });
+  await page.goto(origin + '/app/lab/kernel/', { waitUntil: 'networkidle' });
   await page.locator('#policy-pack').selectOption('supervision');
   await page.locator('form[data-action="policy"] button').click();
   await page.locator('nav a[href="#firewall"]').first().click();
@@ -221,7 +221,7 @@ try {
   assertText(await page.locator('#review-result').innerText(), 'APPROVED');
   await record('review-approved', 'approve', 'supervision check + APPROVED', 'APPROVED');
 
-  await page.goto(origin + '/demo/governance/#policies', { waitUntil: 'networkidle' });
+  await page.goto(origin + '/app/lab/kernel/', { waitUntil: 'networkidle' });
   await page.locator('#policy-pack').selectOption('supervision');
   await page.locator('form[data-action="policy"] button').click();
   await page.locator('nav a[href="#firewall"]').first().click();
@@ -237,7 +237,7 @@ try {
   assertText(rejected, 'مرفوض');
   await record('review-rejected', 'reject', 'supervision check + REJECTED', 'REJECTED (never APPROVED)');
 
-  await page.goto(origin + '/demo/governance/#ledger', { waitUntil: 'networkidle' });
+  await page.goto(origin + '/app/lab/ledger/', { waitUntil: 'networkidle' });
   await page.locator('form[data-action="record"] button').click();
   await page.locator('#governance-tamper').check();
   await page.locator('#governance-verify').click();
@@ -256,7 +256,7 @@ try {
   await blocked.addInitScript(() => {
     Object.defineProperty(Crypto.prototype, 'subtle', { configurable: true, get: () => undefined });
   });
-  await blocked.goto(origin + '/demo/governance/#ledger', { waitUntil: 'networkidle' });
+  await blocked.goto(origin + '/app/lab/ledger/', { waitUntil: 'networkidle' });
   await blocked.locator('form[data-action="record"] button').click();
   await blocked.locator('#governance-consent').check();
   await blocked.locator('#governance-verify').click();

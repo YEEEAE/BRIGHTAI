@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/app/lab/",
+    "title": "مختبر حوكمة الذكاء الاصطناعي | خمسة منتجات على نواة واحدة — BRIGHTAI",
+    "description": "مختبر حوكمة الذكاء الاصطناعي AIGAS: جدار حماية، تقييم مخاطر، موافقات بشرية، سجل أدلة، ومحادثة محكومة — بمساحة عمل واحدة.",
+    "canonical": "https://brightai.live/app/lab/",
+    "h1": "مختبر حوكمة وأمان الذكاء الاصطناعي",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/kernel/",
+    "title": "مختبر نواة الحوكمة AIGAS | العضوية والصلاحيات والسياسات — BRIGHTAI",
+    "description": "مختبر نواة الحوكمة AIGAS: راجع قرارات الوصول والعضوية وسياسات المؤسسة داخل مساحة عمل واحدة، ثم اتبع القرار حتى الدليل.",
+    "canonical": "https://brightai.live/app/lab/kernel/",
+    "h1": "نواة المنظومة ومساحة العمل",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/firewall/",
+    "title": "اختبار جدار حماية الذكاء الاصطناعي | مختبر AIGAS Firewall — BRIGHTAI",
+    "description": "اختبر جدار حماية الذكاء الاصطناعي على عينات اصطناعية: تنقيح وحجب وتصعيد وفق سياسة منشأتك، مع سبب قرار قابل للمراجعة.",
+    "canonical": "https://brightai.live/app/lab/firewall/",
+    "h1": "جدار حماية الذكاء الاصطناعي",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/risk-engine/",
+    "title": "مختبر تقييم مخاطر الذكاء الاصطناعي | الاحتمال والأثر — BRIGHTAI",
+    "description": "مختبر تقييم مخاطر الذكاء الاصطناعي: أصل اصطناعي، مصفوفة احتمال وأثر، درجة وضوابط وخطر متبقٍّ موثق بأساسه.",
+    "canonical": "https://brightai.live/app/lab/risk-engine/",
+    "h1": "تقييم مخاطر الذكاء الاصطناعي",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/human-gate/",
+    "title": "مختبر الموافقات البشرية للذكاء الاصطناعي | Human Gate — BRIGHTAI",
+    "description": "مختبر الموافقات البشرية للذكاء الاصطناعي: طلب قرار، صاحب صلاحية، فصل مهام، وسبب موثق قبل أي تنفيذ.",
+    "canonical": "https://brightai.live/app/lab/human-gate/",
+    "h1": "المراجعة البشرية والموافقات",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/ledger/",
+    "title": "مختبر سجل أدلة الذكاء الاصطناعي | تحقق من السلسلة — BRIGHTAI",
+    "description": "مختبر سجل أدلة الذكاء الاصطناعي: حدث موقّع، تحقق مستقل من الاتساق، وتصدير دليل قابل لإعادة الفحص.",
+    "canonical": "https://brightai.live/app/lab/ledger/",
+    "h1": "سجل الأدلة والتحقق",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/secure-chat/",
+    "title": "مختبر المحادثة المؤسسية الآمنة | سياسات الذكاء الاصطناعي — BRIGHTAI",
+    "description": "مختبر المحادثة المؤسسية الآمنة: ما يمر قبل الإرسال، وأي طلب يحتاج ضابطًا أو مراجعة، وما يبقى خارج السجل.",
+    "canonical": "https://brightai.live/app/lab/secure-chat/",
+    "h1": "محادثة مؤسسية محكومة",
+    "pass": true
+  }
+]

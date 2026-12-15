@@ -145,6 +145,10 @@
       "destination": "/app/lab/"
     },
     {
+      "source": "/demo.html",
+      "destination": "/app/lab/"
+    },
+    {
       "source": "/demo/",
       "destination": "/app/lab/"
     },

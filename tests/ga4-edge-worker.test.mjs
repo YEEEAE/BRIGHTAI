@@ -199,3 +199,15 @@ test('lab responses bypass cache, reject an old static origin and never load GA4
     assert.match(active.headers.get('cache-control'), /no-store/);
   }
 });
+
+test('only marked public entry HTML stays indexable at the edge', async () => {
+  for (const path of ['/app/lab/', '/app/lab/firewall/', '/app/lab/ledger/record/']) {
+    const response = await handleRequest(new Request('https://brightai.live' + path), async () =>
+      new Response('<html>public</html>', { headers: {
+        'Content-Type': 'text/html', 'X-BrightAI-Lab-Session': 'public', 'X-Robots-Tag': 'index, follow',
+      } }));
+    assert.equal(response.status, path.includes('record') ? 503 : 200);
+    assert.equal(response.headers.get('X-Robots-Tag'), response.ok ? 'index, follow' : 'noindex, nofollow');
+    assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');
+  }
+});

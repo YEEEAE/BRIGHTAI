@@ -107,7 +107,7 @@ describe('published sitemap contract on the production Node entry point', {
         assert.match(response.headers.get('content-type') ?? '', /^text\/html/i, pathname);
       }
       const html = await get.text();
-      assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, 1, pathname);
+      assert.equal([...html.matchAll(/src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9LMB4PGTWJ"/g)].length, pathname.startsWith('/app/lab/') ? 0 : 1, pathname);
       assert.doesNotMatch(html, /ga-disable-G-9LMB4PGTWJ/, pathname);
       assert.deepEqual([...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map(([, url]) => url), [canonical]);
       assert.match(html, /<meta name="robots" content="index, follow">/, pathname);
@@ -194,7 +194,7 @@ describe('published sitemap contract on the production Node entry point', {
   });
 
   test('legacy aliases return one permanent hop and preserve the query for GET and HEAD', async () => {
-    const query = '?audit=1&topic=%D8%B9%D8%B1%D8%B6';
+    const query = '?utm_source=search&utm_campaign=%D8%B9%D8%B1%D8%B6';
     for (const { source, destination } of redirects.redirects) {
       for (const method of ['GET', 'HEAD']) {
         const response = await request(source + query, method);
@@ -247,7 +247,7 @@ describe('published sitemap contract on the production Node entry point', {
 
     // Deep links that address private data are not entry points.
     const asset = '11111111-1111-4111-8111-111111111111';
-    for (const path of [`/app/lab/risk-engine/${asset}/`, '/app/lab/firewall/extra/']) {
+    for (const path of [`/app/lab/risk-engine/${asset}/`]) {
       for (const method of ['GET', 'HEAD']) {
         const response = await request(path, method);
         assert.equal(response.status, 302, `${method} ${path}`);
@@ -257,9 +257,10 @@ describe('published sitemap contract on the production Node entry point', {
         assert.equal(await response.text(), '', `${method} ${path} must not leak content`);
       }
     }
+    assert.equal((await request('/app/lab/firewall/extra/')).status, 404);
     const hostile = await request('/app/lab/firewall/?returnTo=https%3A%2F%2Fevil.example');
-    assert.equal(hostile.status, 200);
-    assert.equal(hostile.headers.get('location'), null);
+    assert.equal(hostile.status, 301);
+    assert.equal(hostile.headers.get('location'), '/app/lab/firewall/');
   });
 
   test('explicit and unknown error URLs give a real 404 with custom, noindex HTML', async () => {

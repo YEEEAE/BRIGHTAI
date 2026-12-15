@@ -1,0 +1,101 @@
+{
+  "status": "PARTIAL",
+  "release": "NO-GO",
+  "method": "Equal gates within each weighted category. Implementation counts local verified gates without weighting. Coverage counts executed gates, not code lines. Overall is weighted evidence, not release approval. No live end-to-end category passed.",
+  "areas": [
+    {
+      "area": "Routing",
+      "weight": 20,
+      "passed": [
+        "85 redirects and link crawl"
+      ],
+      "untested": [],
+      "points": 20.0
+    },
+    {
+      "area": "Technical SEO",
+      "weight": 15,
+      "passed": [
+        "7 metadata sets"
+      ],
+      "untested": [],
+      "points": 15.0
+    },
+    {
+      "area": "Discovery",
+      "weight": 10,
+      "passed": [
+        "75 URLs XML and llms"
+      ],
+      "untested": [],
+      "points": 10.0
+    },
+    {
+      "area": "SSR",
+      "weight": 10,
+      "passed": [
+        "7 guest pages and outages"
+      ],
+      "untested": [],
+      "points": 10.0
+    },
+    {
+      "area": "Authentication",
+      "weight": 15,
+      "passed": [
+        "returnTo and session states"
+      ],
+      "untested": [
+        "interactive login",
+        "server logout and deduplication"
+      ],
+      "points": 5.0
+    },
+    {
+      "area": "Privacy",
+      "weight": 15,
+      "passed": [
+        "Node headers and guest isolation",
+        "local Worker policy"
+      ],
+      "untested": [
+        "two-account live cache"
+      ],
+      "points": 10.0
+    },
+    {
+      "area": "Browser",
+      "weight": 10,
+      "passed": [
+        "guest journeys and shell transitions"
+      ],
+      "untested": [
+        "five authorized operations and quotas"
+      ],
+      "points": 5.0
+    },
+    {
+      "area": "Build",
+      "weight": 5,
+      "passed": [
+        "build, typecheck and regression"
+      ],
+      "untested": [],
+      "points": 5.0
+    }
+  ],
+  "implementationVerifiedPct": 69.23,
+  "coveragePct": 69.23,
+  "localTests": {
+    "passed": 85,
+    "run": 85,
+    "percent": 100
+  },
+  "browser": {
+    "passed": 22,
+    "run": 22,
+    "percent": 100
+  },
+  "productionVerifiedPct": 0,
+  "overallPct": 80.0
+}

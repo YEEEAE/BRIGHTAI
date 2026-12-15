@@ -1,3 +1,4 @@
+import { labEntryPaths } from '../../../src/shared/lab-routes.mjs';
 export const GA4_ID = 'G-9LMB4PGTWJ';
 export const GA4_TAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
 
@@ -129,7 +130,7 @@ export function applyEdgeSecurityPolicy(headers, portal, { confidential = false,
 
 function isConfidentialPath(pathname) {
   try {
-    return /^\/+app\/+secure-chat(?:\/|$)/.test(decodeURI(pathname));
+    return /^\/+app\/+(?:lab\/+)?secure-chat(?:\/|$)/.test(decodeURI(pathname));
   } catch {
     // An undecodable path cannot be proven public, so keep the strict policy.
     return true;
@@ -138,7 +139,14 @@ function isConfidentialPath(pathname) {
 
 function isLabPath(pathname) {
   const path = decodeURI(pathname).replace(/\/{2,}/g, '/').replace(/\/index\.html$/, '/');
-  return /^(?:\/demo|\/app\/lab)(?:\/|$)/.test(path);
+  return /^(?:\/demo|\/lab|\/app\/lab)(?:\/|\.html|$)/i.test(path);
+}
+
+function publicLabResponse(response, pathname) {
+  return response.status === 200 && labEntryPaths.includes(pathname)
+    && response.headers.get('X-BrightAI-Lab-Session') === 'public'
+    && response.headers.get('X-Robots-Tag') === 'index, follow'
+    && HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '');
 }
 
 function isPrivatePath(pathname) {
@@ -159,7 +167,8 @@ export function hardenEdgeResponse(response, pathname) {
     secured.headers.set('CDN-Cache-Control', 'no-store');
     secured.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
     secured.headers.set('Referrer-Policy', 'no-referrer');
-    secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    if (!publicLabResponse(response, pathname)) secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    if (secured.headers.get('Vary') !== '*') secured.headers.append('Vary', 'Cookie, Authorization');
   }
   if (html) {
     const confidential = isConfidentialPath(pathname);
@@ -212,7 +221,8 @@ async function handleOrigin(request, originFetch) {
   if (lab) {
     const response = await originFetch(new Request(withoutConditionalValidators(request), { cache: 'no-store' }));
     // Old static builds can still be served during the origin cutover.
-    if ((response.ok || response.status === 304) && response.headers.get('X-BrightAI-Lab-Session') !== 'verified') {
+    if (response.status === 304 || (response.ok && !publicLabResponse(response, pathname)
+      && response.headers.get('X-BrightAI-Lab-Session') !== 'verified')) {
       return new Response(null, { status: 503 });
     }
     return response;

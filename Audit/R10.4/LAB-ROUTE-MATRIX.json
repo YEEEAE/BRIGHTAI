@@ -1,0 +1,121 @@
+[
+  {
+    "path": "/app/lab/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/kernel/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/firewall/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/risk-engine/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/human-gate/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/ledger/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  },
+  {
+    "path": "/app/lab/secure-chat/",
+    "status": 200,
+    "states": {
+      "guest": true,
+      "valid": true,
+      "expired": true,
+      "invalid": true,
+      "down": true,
+      "disabled": true,
+      "missingDB": true,
+      "after": true
+    },
+    "cache": "no-store, max-age=0",
+    "vary": "Authorization, Cookie",
+    "pass": true
+  }
+]
