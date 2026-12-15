@@ -4,12 +4,12 @@ import { accessPath } from '../shared/access-journey.mjs';
 export const readinessManifest = Object.freeze(Object.fromEntries(
   ['kernel', ...PRODUCT_SLUGS].map(slug => {
     const demo = Object.freeze({
-      claim: slug === 'kernel' ? 'مسار Kernel الاصطناعي' : 'مختبر عام ببيانات اصطناعية',
+      claim: slug === 'kernel' ? 'مسار Kernel الاصطناعي' : 'مختبر بحساب ببيانات اصطناعية',
       evidence: 'T01-E02',
       owner: 'فريق المنتج',
-      scope: 'public-synthetic',
+      scope: 'authenticated-synthetic',
       expiry: null, // Source-bound demonstration. Reverify on each candidate build.
-      href: slug === 'kernel' ? '/kernel/#lab' : `/products/${slug}/#lab`,
+      href: `/app/lab/${slug}/`,
     });
     return [slug, Object.freeze({ demo, pilot: null, production: null })];
   }),
@@ -33,7 +33,7 @@ export const claimRegister = Object.freeze([
 
 export const launchStages = Object.freeze(['demo', 'pilot', 'production']);
 const stageCopy = {
-  demo: ['مختبر عام', 'محاكاة ببيانات اصطناعية.', 'لا يوجد مختبر موثق.'],
+  demo: ['مختبر بحساب', 'تجربة ببيانات اصطناعية بعد تسجيل الدخول.', 'لا يوجد مختبر موثق.'],
   pilot: ['تقييم مؤسسي محدود', 'متاح ضمن النطاق المعتمد.', 'الإتاحة غير مثبتة.'],
   production: ['تشغيل إنتاجي', 'متاح ضمن النطاق المعتمد.', 'الجاهزية التشغيلية غير مثبتة.'],
 };
@@ -44,7 +44,7 @@ export function productReadiness(slug, now = Date.now(), manifest = readinessMan
     const proof = entry?.[stage];
     const current = Number.isFinite(now) && Boolean(proof?.claim && proof.evidence && proof.owner && proof.scope)
       && (stage === 'demo'
-        ? proof.scope === 'public-synthetic' && (proof.expiry === null || Date.parse(proof.expiry) > now)
+        ? proof.scope === 'authenticated-synthetic' && (proof.expiry === null || Date.parse(proof.expiry) > now)
         : proof.scope === stage && Boolean(proof.ownerDecisionRef) && Date.parse(proof.expiry) > now);
     const [label, available, unavailable] = stageCopy[stage];
     return { stage, label, current, text: current ? available : unavailable, href: current ? proof.href : null };

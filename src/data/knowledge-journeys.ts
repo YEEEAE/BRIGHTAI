@@ -45,7 +45,7 @@ export function journeyFor(path: string, title: string): Link[] {
   if (!profile) throw new Error(`Missing practical journey: ${path}`);
   const links: Link[] = [
     { href: `/resources/${profile.resource}/`, label: profile.resourceName, stage: 'اتخاذ قرار · أصل قابل للتعديل', reason: 'حوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.' },
-    { href: `/products/${profile.product}/#lab`, label: `تجربة ${profile.productName} التعليمية وحدودها`, stage: 'تجربة تعليمية', reason: profile.reason },
+    { href: `/app/lab/${profile.product}/`, label: `تجربة ${profile.productName} التعليمية وحدودها`, stage: 'تجربة تعليمية', reason: profile.reason },
   ];
   const sector = slug === 'ai-governance-financial-sector' ? ['finance', 'القطاع المالي'] : slug === 'ai-governance-healthcare' ? ['healthcare', 'الرعاية الصحية'] : slug === 'sdaia-generative-ai-guidelines' || slug === 'sdaia-ai-adoption-framework' ? ['government', 'الجهات الحكومية'] : ['ai-use-policy-employees', 'shadow-ai-detection', 'ai-employee-training'].includes(slug) ? ['enterprise', 'الشركات'] : null;
   if (sector) links.splice(1, 0, { href: `/solutions/${sector[0]}/`, label: `أسئلة حوكمة الذكاء الاصطناعي في ${sector[1]}`, stage: 'سياق القطاع', reason: 'راجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.' });

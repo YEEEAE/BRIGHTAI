@@ -8,7 +8,7 @@ const product = productForSlug(slug);
   {!compact && <h2>خطوتك التالية مع <bdi dir="ltr">{product.name}</bdi></h2>}
   {!compact && <p>{product.scope}</p>}
   <div class="actions">
-    <a class="journey-entry" href={`${product.publicPath}#lab`} aria-label={`افتح المختبر العام — ${product.name}`}><span>افتح المختبر العام</span><span class="journey-arrow" aria-hidden="true">←</span></a>
+    <a class="journey-entry" href={product.workspacePath} aria-label={`افتح المختبر — ${product.name}`}><span>افتح المختبر</span><span class="journey-arrow" aria-hidden="true">←</span></a>
     <a class="journey-contact" href={accessPath(slug)} aria-label={`اطلب الوصول — ${product.name}`}>اطلب الوصول <span aria-hidden="true">↗</span></a>
   </div>
 </section>}

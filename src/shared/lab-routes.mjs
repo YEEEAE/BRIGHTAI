@@ -1,15 +1,4 @@
-// One product vocabulary for the lab application.
-//
-// `/app/lab/` is the single real product surface of AIGAS and it serves two
-// states from the same URL:
-//   - anonymous / crawler: a server-rendered, indexable product entry page
-//     built from `public` below. No user data, no backend call, no simulation.
-//   - verified session: the real workspace shell (`LabApp.astro`) wired to the
-//     governed backend.
-// The branch happens on the server in `src/middleware.ts`; the HTML that a
-// crawler receives is byte-for-byte what an anonymous visitor receives, so
-// there is no cloaking. Deep links into private data (asset detail) remain
-// private and redirect to sign-in.
+// Canonical private workspace paths. Marketing metadata grants no public access.
 export const labProducts = [
   {
     slug: 'kernel',
