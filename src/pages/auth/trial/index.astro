@@ -2,37 +2,20 @@
 import OnboardingView from '../../../features/trial/onboarding/OnboardingView.astro';
 import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
-import { issueChallenge, challengeCookie } from '../../../server/trial/auth.mjs';
 import { isPortalEnabled } from '../../../server/kernel/env.mjs';
 import { authDestination } from '../../../shared/auth-navigation.mjs';
 import { googleAuthEnabled } from '../../../server/kernel/google-auth.mjs';
-import { authConfig } from '../../../server/kernel/auth.mjs';
 import { DEFAULT_TRIAL_CONFIG } from '../../../server/trial/lifecycle.mjs';
-import { CONSENT_TEXT, freeMailEnabled } from '../../../server/trial/policy.mjs';
+import { CONSENT_TEXT } from '../../../server/trial/policy.mjs';
 
 export const prerender = false;
 const portalEnabled = isPortalEnabled();
 const query = new URLSearchParams({ trial: 'workspace', product: Astro.url.searchParams.get('product') ?? '' });
 const destination = authDestination(query);
-const passwordAuthReady = Boolean(authConfig()) && portalEnabled;
 const authQuery = new URLSearchParams({ trial: 'onboarding' });
 if (destination.product) authQuery.set('product', destination.product.slug);
 const signInPath = '/auth/sign-in/?' + authQuery;
-const signUpPath = '/auth/sign-up/?' + authQuery;
-let challengeReady = false;
-if (passwordAuthReady) {
-  try {
-    Astro.cookies.set(challengeCookie(), issueChallenge(), {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 600,
-    });
-    challengeReady = true;
-  } catch { /* Missing challenge secret is reported as a closed surface below. */ }
-}
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
-<OnboardingView {portalEnabled} googleEnabled={googleAuthEnabled()} {challengeReady} {passwordAuthReady} {signInPath} {signUpPath} {query} {destination} trialHours={DEFAULT_TRIAL_CONFIG.activeHours} freeMail={freeMailEnabled()} consentText={CONSENT_TEXT} />
+<OnboardingView {portalEnabled} googleEnabled={googleAuthEnabled()} {signInPath} {destination} trialHours={DEFAULT_TRIAL_CONFIG.activeHours} consentText={CONSENT_TEXT} />

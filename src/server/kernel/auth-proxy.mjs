@@ -128,6 +128,9 @@ export async function proxyAuth(request, path, fetchUpstream = fetch, revocation
   const url = new URL(request.url);
   const method = request.method;
   if (!Object.hasOwn(authOperations, path) || authOperations[path] !== method) return failure('AUTH_ROUTE_UNAVAILABLE', 404);
+  if (sessionEstablishing.has(path) || path.startsWith('email-otp/')) {
+    return failure('AUTH_ROUTE_UNAVAILABLE', 404);
+  }
   const config = authConfig();
   if (!config) return failure('AUTH_SETUP_REQUIRED', 503);
   if (!isPortalEnabled()) return failure('AUTH_PORTAL_CLOSED', 503);

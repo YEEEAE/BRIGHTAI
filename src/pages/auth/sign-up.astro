@@ -21,11 +21,12 @@ const signingIn = Astro.url.searchParams.get('mode') === 'sign-in';
 const googleMessages = {
   cancelled: 'أُلغيت المتابعة باستخدام Google. يمكنك المحاولة مرة ثانية.',
   invalid: 'انتهت صلاحية محاولة الدخول باستخدام Google أو لم يكتمل التحقق. ابدأ محاولة جديدة.',
-  unavailable: 'خدمة Google غير متاحة مؤقتًا. يمكنك استخدام البريد الإلكتروني.',
+  unavailable: 'خدمة Google غير متاحة مؤقتًا. حاول مرة ثانية.',
 };
 const googleOutcome = Astro.url.searchParams.get('google');
 const googleNotice = googleOutcome && Object.hasOwn(googleMessages, googleOutcome)
   ? googleMessages[googleOutcome as keyof typeof googleMessages] : '';
+const googleReady = googleAuthEnabled();
 const labPath = '/products/#lab';
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
 ---
@@ -49,40 +50,18 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   {trial && <p class="lead">سجّل الدخول ثم وافق على بدء مساحة التجربة ببيانات اصطناعية داخل تطبيق AIGAS.</p>}
   {signUpAvailability.available ? (
     <>
-    <p class="auth-status" id="auth-status" data-auth-status data-initial-notice={googleNotice} role="status">{googleNotice || 'جارٍ التحقق من جلسة الدخول…'}</p>
+    <p class="auth-status" id="auth-status" data-auth-status data-initial-notice={googleNotice} role="status">{googleNotice}</p>
     <section aria-describedby="auth-status" class="card auth-card" data-workspace-path={destination.path} data-auto-return={destination.auto} data-mode={signingIn ? "sign-in" : "sign-up"} aria-labelledby="account-title">
-      <div data-auth-form-view hidden>
-        {googleAuthEnabled() && (
+      <div data-auth-form-view>
+        {googleReady ? (
           <>
+            <p class="lead">استخدم حساب Google لإنشاء حسابك أو تسجيل الدخول إلى مساحة العمل.</p>
             <button type="button" class="google-button" data-google={authPageQuery(Astro.url.searchParams).toString()}>
               <img src="/images/google-g.png" width="18" height="18" alt="" />
               <span>المتابعة باستخدام <bdi dir="ltr">Google</bdi></span>
             </button>
-            <div class="auth-divider"><span>أو استخدم البريد الإلكتروني</span></div>
           </>
-        )}
-        <h2 id="auth-heading">إنشاء حساب</h2>
-        <form data-auth-form method="post" novalidate>
-          <div class="auth-field" data-name-field>
-            <label for="auth-name">الاسم</label>
-            <input id="auth-name" name="name" type="text" autocomplete="name" dir="auto" required maxlength="80" />
-          </div>
-          <div class="auth-field">
-            <label for="auth-email">البريد الإلكتروني</label>
-            <input id="auth-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="254" />
-          </div>
-          <div class="auth-field">
-            <label for="auth-password">كلمة المرور</label>
-            <div class="password-control"><input id="auth-password" name="password" type="password" autocomplete="new-password" dir="ltr" required minlength="8" maxlength="128" /><button type="button" data-password-toggle aria-pressed="false" aria-controls="auth-password">إظهار كلمة المرور</button></div>
-
-          </div>
-          <button class="button" type="submit" data-submit disabled>إنشاء الحساب</button>
-        </form>
-        <button class="auth-link" type="button" data-forgot hidden>نسيت كلمة المرور؟</button>
-        <p class="auth-switch">
-          <span data-switch-label>عندك حساب؟</span>
-          <button class="auth-link" type="button" data-switch>تسجيل الدخول</button>
-        </p>
+        ) : <p>الدخول باستخدام Google غير متاح حاليًا. <a href="/status/">راجع حالة النظام</a>.</p>}
       </div>
 
       <div data-auth-session hidden>
@@ -93,22 +72,6 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
         <button class="button" type="button" data-sign-out>تسجيل الخروج</button>
       </div>
 
-      <details data-otp-panel hidden>
-      <summary>توثيق البريد أو الدخول برمز</summary>
-      <form data-verify-form method="post" hidden>
-        <h2>توثيق البريد أو الدخول برمز</h2><p>أدخل بريدك لطلب رمز توثيق أو لتسجيل الدخول برمز من ستة أرقام.</p>
-        <label for="otp-purpose">غرض الرمز</label><select id="otp-purpose"><option value="email-verification">توثيق البريد</option><option value="sign-in">تسجيل الدخول برمز</option><option value="reset">استعادة كلمة المرور</option></select>
-        <label for="verify-email">البريد الإلكتروني</label><input id="verify-email" type="email" autocomplete="email" required dir="ltr" maxlength="254" />
-        <button type="button" data-send-otp>إرسال الرمز</button>
-        <label for="verify-otp">رمز الرسالة</label><input id="verify-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required dir="ltr" />
-        <div data-reset-field hidden>
-          <label for="reset-password">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
-          <input id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" dir="ltr" />
-        </div>
-        <button type="submit">التحقق من الرمز</button>
-      </form>
-      </details>
-      <button class="auth-link" type="button" data-auth-retry hidden>إعادة التحقق من الجلسة</button>
       <noscript>فعّل JavaScript لاستخدام خدمة الحسابات.</noscript>
     </section>
     </>
@@ -163,6 +126,9 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   .auth-card h2 { font-size: 1.25rem; margin-block-end: 14px; }
   .auth-card form { display: grid; gap: 14px; }
   .google-button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; padding-inline: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .google-button { margin-block-start: 16px; }
+  .google-button:hover:not(:disabled) { background: #f0f4f9; }
+  .google-button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
   .google-button:disabled { cursor: wait; }
   .google-button img { flex: none; object-fit: contain; }
   .auth-divider { display: flex; align-items: center; gap: 12px; margin-block: 19px; color: #c7c9b8; font-size: .8125rem; }
