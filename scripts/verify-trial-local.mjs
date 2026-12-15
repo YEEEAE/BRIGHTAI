@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import pg from 'pg';
-import { contractDatabaseFixtures } from '../tests/helpers/database.mjs';
+import { fixtureKey, contractDatabaseFixtures } from '../tests/helpers/database.mjs';
 
 const PGBIN = process.env.P06_PG_BIN || '/opt/homebrew/opt/postgresql@18/bin';
 const WORK = await mkdtemp(join(process.env.TMPDIR || '/tmp', 'p06-trial-verify-'));
@@ -76,7 +76,7 @@ async function bootstrap() {
 async function main() {
   await bootstrap();
   const env = {
-    PATH: process.env.PATH,
+    PATH: `${PGBIN}:${process.env.PATH}`,
     TMPDIR: process.env.TMPDIR,
     LANG: 'en_US.UTF-8',
     TZ: 'Asia/Riyadh',
@@ -86,7 +86,7 @@ async function main() {
     AIGAS_RELEASE_SHA: process.env.AIGAS_RELEASE_SHA || 'a'.repeat(40),
   };
   for (const name of contractDatabaseFixtures) {
-    env[`${name}_TEST_DATABASE_URL`] = `postgres://postgres@127.0.0.1:${PORT}/ar_contract_${name.toLowerCase()}`;
+    env[fixtureKey(name)] = `postgres://postgres@127.0.0.1:${PORT}/ar_contract_${name.toLowerCase()}`;
   }
   const child = spawn(process.execPath, ['scripts/verify-contracts-local.mjs'], { env, stdio: 'inherit' });
   const code = await new Promise((resolve, reject) => {

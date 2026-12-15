@@ -1,0 +1,100 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "browser": {
+    "firewall": {
+      "navigationMs": 75.5,
+      "apiMs": [
+        9,
+        43,
+        48,
+        133,
+        136,
+        23,
+        11,
+        11,
+        15,
+        14,
+        18,
+        12
+      ]
+    },
+    "risk-engine": {
+      "navigationMs": 1185.7000000011176,
+      "apiMs": [
+        90,
+        69,
+        84,
+        75,
+        89
+      ]
+    },
+    "human-gate": {
+      "navigationMs": 1509.7999999988824,
+      "apiMs": [
+        40,
+        20,
+        23,
+        23,
+        25,
+        67,
+        10,
+        34,
+        43,
+        53,
+        96
+      ]
+    },
+    "ledger": {
+      "navigationMs": 2920.5999999996275,
+      "apiMs": [
+        74,
+        26,
+        30,
+        21,
+        16
+      ]
+    },
+    "secure-chat": {
+      "navigationMs": 2105,
+      "apiMs": [
+        327,
+        252,
+        261,
+        285,
+        258
+      ]
+    },
+    "kernel": {
+      "navigationMs": 693.7999999988824,
+      "apiMs": [
+        347,
+        74,
+        56
+      ]
+    },
+    "profile": {
+      "navigationMs": 2843.4000000003725,
+      "apiMs": [
+        64,
+        45,
+        48
+      ]
+    },
+    "settings": {
+      "navigationMs": 483,
+      "apiMs": []
+    }
+  },
+  "inferenceMs": [
+    31078,
+    6465,
+    3600,
+    4856,
+    5492,
+    4717
+  ],
+  "limits": "Single navigation sample per route. Resource timings exclude later calls. Model duration from receipt. No representative tail distribution."
+}

@@ -1,0 +1,19 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "build": [
+    "21:44:30 [brightai-seo-coverage] PASS: 75 public pages in sitemap and llms.txt (7 server-rendered); HTML aliases covered",
+    "21:44:30 [brightai-build-version] version.json: d5d86c694651",
+    "21:44:30 [build] Server built in 1.46s",
+    "21:44:30 [build] Complete!"
+  ],
+  "typecheck": [
+    "Result (279 files): ",
+    "- 0 errors",
+    "- 0 warnings",
+    "- 12 hints",
+    ""
+  ]
+}

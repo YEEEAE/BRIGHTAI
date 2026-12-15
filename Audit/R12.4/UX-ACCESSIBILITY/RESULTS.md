@@ -1,0 +1,1 @@
+Chrome desktop axe on eight mounted states, 9 widths each, screenshots at 375/1440. 338 visible control occurrences include repeated navigation. No claim of complete interactions, manual screen reader, zoom, or WCAG compliance. CTA keyboard escape tested separately.

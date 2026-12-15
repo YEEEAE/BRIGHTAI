@@ -1,0 +1,183 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "axes": [
+    "functional",
+    "backend",
+    "AI/registry",
+    "correctness",
+    "security",
+    "UX",
+    "performance",
+    "accessibility"
+  ],
+  "weights": [
+    25,
+    20,
+    15,
+    10,
+    10,
+    10,
+    5,
+    5
+  ],
+  "LOCAL": {
+    "products": {
+      "firewall": {
+        "axes": [
+          0,
+          20,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 45,
+        "verified": 26,
+        "scope": 36,
+        "coverage": 72.22,
+        "status": "PARTIAL"
+      },
+      "risk-engine": {
+        "axes": [
+          0,
+          20,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 45,
+        "verified": 27,
+        "scope": 40,
+        "coverage": 67.5,
+        "status": "PARTIAL"
+      },
+      "human-gate": {
+        "axes": [
+          0,
+          20,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 45,
+        "verified": 27,
+        "scope": 36,
+        "coverage": 75.0,
+        "status": "PARTIAL"
+      },
+      "ledger": {
+        "axes": [
+          0,
+          20,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 45,
+        "verified": 26,
+        "scope": 32,
+        "coverage": 81.25,
+        "status": "PARTIAL"
+      },
+      "secure-chat": {
+        "axes": [
+          0,
+          20,
+          15,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 45,
+        "verified": 25,
+        "scope": 35,
+        "coverage": 71.43,
+        "status": "PARTIAL"
+      },
+      "kernel": {
+        "axes": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 10,
+        "verified": 12,
+        "scope": 29,
+        "coverage": 41.38,
+        "status": "PARTIAL"
+      }
+    },
+    "shared": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "score": 28.5,
+    "scope": 354,
+    "verified": 183,
+    "coverage": 51.69,
+    "decision": "PARTIAL"
+  },
+  "STAGING": {
+    "products": {
+      "firewall": 0,
+      "risk-engine": 0,
+      "human-gate": 0,
+      "ledger": 0,
+      "secure-chat": 0,
+      "kernel": 0
+    },
+    "shared": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "coverage": 0,
+    "score": 0,
+    "decision": "BLOCKED",
+    "reason": "All seven entry routes 404. HTTP probes separate from functional coverage."
+  },
+  "PRODUCTION": {
+    "products": {
+      "firewall": 0,
+      "risk-engine": 0,
+      "human-gate": 0,
+      "ledger": 0,
+      "secure-chat": 0,
+      "kernel": 0
+    },
+    "shared": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "coverage": 0,
+    "score": 0,
+    "decision": "REJECTED",
+    "reason": "All seven entry routes 404. HTTP probes separate from functional coverage."
+  }
+}

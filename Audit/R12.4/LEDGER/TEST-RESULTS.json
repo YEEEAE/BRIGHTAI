@@ -1,0 +1,304 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "cases": [
+    {
+      "id": "ledger-1",
+      "expected": "تسجيل الأحداث الحقيقية.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-2",
+      "expected": "تسجيل هوية المنفذ.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#675",
+        "REGRESSION/finaldb.json#676",
+        "REGRESSION/finaldb.json#678"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-3",
+      "expected": "تسجيل التوقيت.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-4",
+      "expected": "تسجيل القرارات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-5",
+      "expected": "تسجيل الموافقات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-6",
+      "expected": "Correlation IDs.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-7",
+      "expected": "الربط بين المنتجات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-8",
+      "expected": "البصمات الرقمية.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-9",
+      "expected": "تسلسل الأحداث.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-10",
+      "expected": "التحقق من سلامة السجلات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-11",
+      "expected": "اكتشاف التلاعب.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#675",
+        "REGRESSION/finaldb.json#676",
+        "REGRESSION/finaldb.json#678"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-12",
+      "expected": "البحث.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-13",
+      "expected": "التصفية.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-14",
+      "expected": "تفاصيل الأحداث.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-15",
+      "expected": "التصدير.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI14-29"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-16",
+      "expected": "تقارير التدقيق.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-17",
+      "expected": "عزل سجلات المؤسسات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#675",
+        "REGRESSION/finaldb.json#676",
+        "REGRESSION/finaldb.json#678"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-18",
+      "expected": "سياسات الاحتفاظ.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-19",
+      "expected": "تفسير الأدلة باستخدام النموذج المعتمد.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-20",
+      "expected": "الاتصال بالمزود.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-21",
+      "expected": "الاستدلال الحقيقي.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-22",
+      "expected": "هوية النموذج.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-23",
+      "expected": "صحة Structured Output.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-24",
+      "expected": "JSON Schema Validation.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-25",
+      "expected": "معالجة الاستجابات غير الصالحة.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#757"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-26",
+      "expected": "Timeout.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#760"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-27",
+      "expected": "Retry.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-28",
+      "expected": "Circuit Breaker.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#761"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-29",
+      "expected": "Quotas.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "ledger-30",
+      "expected": "Data Minimization.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#694",
+        "REGRESSION/finaldb.json#695",
+        "REGRESSION/finaldb.json#696"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-31",
+      "expected": "Provider Failure.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#759"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ledger-32",
+      "expected": "Inference Evidence.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "LEDGER/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

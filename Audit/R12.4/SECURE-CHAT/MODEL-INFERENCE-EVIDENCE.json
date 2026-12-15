@@ -1,0 +1,38 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "receipts": [
+    {
+      "sequence_no": 26,
+      "created_at": "2026-12-15T21:39:29.543+03:00",
+      "event_type": "secure_chat.completion",
+      "hash": "3870ff0e3d10c92a1a7779c89232a7cc099e19462bdf64cdc68368318f0d4ba2",
+      "operation_id": null,
+      "action": null,
+      "correlation_id": "095814b6-2e0b-45ea-86d1-829a6811504e",
+      "assessment_id": null,
+      "inference_id": "c3430798-64ab-4fe1-b2f2-4aaf786acbf9",
+      "model": "qwen3.5:4b",
+      "latency_ms": "5492",
+      "validation": "PASSED"
+    },
+    {
+      "sequence_no": 29,
+      "created_at": "2026-12-15T21:39:38.193+03:00",
+      "event_type": "secure_chat.completion",
+      "hash": "93435cab1c9abd0c05853aefc4932ec8d449fbf540337629648e05c40e8f8a45",
+      "operation_id": null,
+      "action": null,
+      "correlation_id": "bc6910ac-fc2d-49b4-a93f-9f6432b7eff7",
+      "assessment_id": null,
+      "inference_id": "7fbdc475-4bd2-49ff-ba80-c6c6e135fd54",
+      "model": "qwen3.5:4b",
+      "latency_ms": "4717",
+      "validation": "PASSED"
+    }
+  ],
+  "source": "EVIDENCE/ledger.json",
+  "scope": "loopback, synthetic only"
+}

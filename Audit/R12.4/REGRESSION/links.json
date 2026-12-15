@@ -1,0 +1,52 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "run": "links",
+  "counts": {
+    "tests": "9",
+    "pass": "9",
+    "fail": "0",
+    "cancelled": "0",
+    "skipped": "0"
+  },
+  "results": {
+    "1": [
+      "static pages, assets and server routes resolve; a missing target fails",
+      "PASS"
+    ],
+    "2": [
+      "server-rendered routes without an HTML file are not broken",
+      "PASS"
+    ],
+    "3": [
+      "external, protocol-relative, non-navigable and same-page links are out of scope",
+      "PASS"
+    ],
+    "4": [
+      "a fragment must exist on its static destination",
+      "PASS"
+    ],
+    "5": [
+      "anchors inside scripts and HTML comments are not links",
+      "PASS"
+    ],
+    "6": [
+      "duplicate \" 2\" build artifacts are ignored",
+      "PASS"
+    ],
+    "7": [
+      "the built site has zero broken targets and zero broken anchors",
+      "PASS"
+    ],
+    "8": [
+      "server route matching is trailing-slash tolerant and pattern aware",
+      "PASS"
+    ],
+    "9": [
+      "public navigation keeps the lab CTA on the direct Google sign-in entry",
+      "PASS"
+    ]
+  }
+}

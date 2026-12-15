@@ -2,10 +2,18 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 
 export const contractDatabaseFixtures = [
+  'KERNEL_AGENT_MEMORY', 'KERNEL_AGENT_OUTBOX', 'API_IDEMPOTENCY', 'AUTH_REVOCATION',
+  'KERNEL_ENTITLEMENT', 'REGISTRY', 'REGISTRY_T10', 'LEDGER_ANCHOR',
+  'LEDGER_RESTORE_SOURCE', 'LEDGER_RESTORE_TARGET', 'CHAT_T16',
+  'TRIAL_ENTITLEMENT', 'TRIAL', 'UNIFIED_TRIAL',
   'KERNEL', 'FIREWALL', 'HUMAN_GATE', 'LEDGER', 'RISK_ENGINE',
   'RISK_ENGINE_RESIDUAL', 'KERNEL_IDENTITY', 'KERNEL_INVITATION',
   'KERNEL_TRIAL', 'CHAT', 'EXPLORATION', 'FIREWALL_REVIEW',
 ];
+
+export function fixtureKey(name) {
+  return name.startsWith('LEDGER_RESTORE_') ? `${name}_DATABASE_URL` : `${name}_TEST_DATABASE_URL`;
+}
 
 // Only fresh, dedicated localhost databases. Never load dotenv or infer a DSN.
 export function localDatabaseUrl(name) {

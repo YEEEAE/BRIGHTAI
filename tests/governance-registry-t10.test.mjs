@@ -12,7 +12,7 @@ import { registryMutationSchema } from '../src/server/governance/persistent-cont
 //  - UI: the shipped Kernel screen calls the same registry and policy endpoints.
 //  - API: the published request schema validates the exact payloads used below.
 //  - DB: the real service and PostgreSQL 18 enforce tenant, role and approval rules.
-const url = localDatabaseUrl('REGISTRY_TEST_DATABASE_URL');
+const url = localDatabaseUrl('REGISTRY_T10_TEST_DATABASE_URL');
 
 const productPolicies = ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat'];
 const registryKinds = ['ASSET', 'MODEL', 'THIRD_PARTY_AGENT', 'VENDOR'];

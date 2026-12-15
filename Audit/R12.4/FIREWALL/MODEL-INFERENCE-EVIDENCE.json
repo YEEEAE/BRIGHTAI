@@ -1,0 +1,24 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "receipts": [
+    {
+      "sequence_no": 16,
+      "created_at": "2026-12-15T21:37:41.71+03:00",
+      "event_type": "firewall.advisory.completed",
+      "hash": "143cb49eb5be31d923a0c1481d4cd4a341deb443e654101dc329c70646aa77dc",
+      "operation_id": "d77671c2-c014-4856-a5c4-668cc6562220",
+      "action": null,
+      "correlation_id": "d77671c2-c014-4856-a5c4-668cc6562220",
+      "assessment_id": null,
+      "inference_id": "019ba1d8-8ea3-43ae-b10e-f5f491f32b56",
+      "model": "qwen3.5:4b",
+      "latency_ms": "31078",
+      "validation": "PASSED"
+    }
+  ],
+  "source": "EVIDENCE/ledger.json",
+  "scope": "loopback, synthetic only"
+}

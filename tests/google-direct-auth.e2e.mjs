@@ -262,6 +262,8 @@ try {
 
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true });
+  const acceptance = process.env.R124_ACCEPTANCE === '1';
+  if (acceptance) await context.addInitScript({path:"node_modules/axe-core/axe.min.js"});
   context.setDefaultTimeout(45000);
   const page = await context.newPage();
   const notFound = [];
@@ -407,6 +409,11 @@ try {
   assert.equal(kernel.body.memberships.some(item => item.tenant_id === desktopTrial.tenant_id), false);
   assert.equal(desktopTrial.role, 'ADMIN');
 
+  const probe = async (slug, selector) => {
+    if (!acceptance) return;
+    const { probe: check } = await import('./helpers/lab-acceptance.mjs');
+    await check(page, db, slug, selector);
+  };
   const openProduct = async slug => {
     await page.locator(`[data-lab-nav="${slug}"]`).click();
     await page.waitForURL(`${appOrigin}/app/lab/${slug}/`);
@@ -434,6 +441,7 @@ try {
   assert.equal((await firewallBlock).status(), 200);
   await page.locator('#decisionTitle').filter({ hasText: 'BLOCK' }).waitFor();
 
+  await probe('firewall',page.locator('#requestAdvisory'));
   await openProduct('risk-engine');
   await page.locator('#assess-asset option').first().waitFor({ state: 'attached' });
   await page.locator('#assess-asset:enabled').waitFor();
@@ -465,6 +473,7 @@ try {
   await page.locator('#risk-score').filter({ hasText: '9/9' }).waitFor();
   await page.locator('#risk-previous').filter({ hasText: '2/9' }).waitFor();
 
+  await probe('risk-engine',page.locator('#risk-advisory'));
   await openProduct('human-gate');
   await page.locator('#approval-asset').selectOption(linkedRisk.asset_id);
   await page.locator('#approval-assessment').selectOption(linkedRisk.id);
@@ -479,6 +488,7 @@ try {
   await page.locator('#hg-form-error').filter({ hasText: /فصل المهام/ }).waitFor();
   await page.locator('[data-hg-scenario="high-risk-review-v1"]').click();
   await page.locator('#hg-req-title').filter({ hasText: 'اعتماد ملخص دوائي' }).waitFor();
+  await probe('human-gate',page.locator('[data-hg-advisory]'));
   await page.locator('#hg-dec-approve').check();
   await page.locator('#hg-rationale').fill('اعتماد اصطناعي بعد مراجعة الأدلة عبر متصفح حقيقي.');
   const approvalDecision = page.waitForResponse(response =>
@@ -493,6 +503,8 @@ try {
   await page.locator('[data-ledger-list] li').first().waitFor();
   await page.locator('#ledger-search').fill(linkedRisk.id);
   await page.locator('[data-ledger-list]').filter({ hasText: 'assessment.created' }).waitFor();
+  if (acceptance) await page.locator('[data-ledger-list] summary').first().click();
+  await probe('ledger',page.getByText('شرح استشاري عبر النموذج المحلي').first());
   const verifyChainWrite = page.waitForResponse(response =>
     response.url().includes('/trial/workspace/ledger/verify/') && response.request().method() === 'GET');
   await page.locator('[data-verify-chain]').click();
@@ -508,6 +520,7 @@ try {
   await page.locator('#chatAssessment option').filter({ hasText: '2/9' }).first().waitFor({ state: 'attached' });
   await page.locator('#chatTopic').selectOption('governance');
   await page.locator('#chatDetail').selectOption('brief');
+  await probe('secure-chat');
   const chatDraft = await page.locator('#composerInput').inputValue();
   assert.ok(chatDraft.length > 10, 'server-rendered synthetic scenario text');
   const riskOption = await page.locator('#chatAssessment option').filter({ hasText: '2/9' }).first().getAttribute('value');
@@ -522,6 +535,8 @@ try {
   await confirmSend.click();
   const chatResponse = await chatCompletion;
   const chatPayload = await chatResponse.json().catch(() => null);
+  if (acceptance) assert.equal(chatResponse.status(), 200);
+  if (acceptance) console.log('CHAT',chatResponse.status(),chatPayload?.model,chatPayload?.correlation_id,chatPayload?.evidence_hash);
   let secureChatProvider = 'FAIL_CLOSED';
   if (chatResponse.ok()) {
     assert.equal(chatPayload?.model, 'qwen3.5:4b');
@@ -558,10 +573,13 @@ try {
   }
   await page.goto(`${appOrigin}/app/lab/kernel/`);
   await page.locator('[data-kernel]').waitFor({ state: 'visible' });
+  await probe('kernel');
   await page.goto(`${appOrigin}/app/profile/`);
   await page.locator('[data-profile-window]').waitFor({ state: 'visible' });
+  await probe('profile');
   await page.goto(`${appOrigin}/app/settings/`);
   await page.locator('[data-settings]').waitFor({ state: 'visible' });
+  await probe('settings');
   console.log(JSON.stringify({ productsUi: ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'],
     kernel: true, profile: true, settings: true, secureChatProvider }));
 

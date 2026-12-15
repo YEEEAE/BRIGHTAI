@@ -260,3 +260,10 @@
   .lab-app-clock { justify-items: start; }
   .lab-app-clock progress { inline-size: min(72vw, 300px); }
 }
+
+/* The embedded Kernel shares the light workbench, including status metadata. */
+.lab-app-workspace .kernel-embedded .kernel :is(.health-list li span, .health-meta,
+  .diagram-core, .diagram-core small, .diagram-products bdi) {
+  color: var(--workbench-text);
+  background-color: var(--workbench-surface);
+}

@@ -1,0 +1,24 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "receipts": [
+    {
+      "sequence_no": 23,
+      "created_at": "2026-12-15T21:39:06.871+03:00",
+      "event_type": "ledger.advisory.completed",
+      "hash": "63fa2057fcd71c7312d21729de87c66d7164fce8f4fed5b991b956d5fabcc586",
+      "operation_id": null,
+      "action": null,
+      "correlation_id": "357f4236-d59f-4f63-a149-232a322a02d1",
+      "assessment_id": null,
+      "inference_id": "357f4236-d59f-4f63-a149-232a322a02d1",
+      "model": "qwen3.5:4b",
+      "latency_ms": "4856",
+      "validation": "PASSED"
+    }
+  ],
+  "source": "EVIDENCE/ledger.json",
+  "scope": "loopback, synthetic only"
+}

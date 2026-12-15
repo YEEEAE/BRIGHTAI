@@ -1,0 +1,15 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "primary": "hg-submit",
+  "handler": "src/features/governance-lab/human-gate/controller.ts",
+  "endpoint": "/app/api/trial/workspace/approvals/{id}/decision",
+  "service": "decideApproval",
+  "table": "aigas_trial_approvals",
+  "event": "approval.decided",
+  "advisory": "/app/api/trial/workspace/approvals/{id}/advisory",
+  "advisoryService": "explainTrialApproval",
+  "scope": "Main path. See master for case coverage."
+}

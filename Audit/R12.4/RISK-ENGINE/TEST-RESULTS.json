@@ -1,0 +1,359 @@
+{
+  "sha": "d5d86c694651b3371351f449fe5b05120368a1ed",
+  "environment": "LOCAL",
+  "tree": "working changes, see EVIDENCE/digests.json",
+  "timestamp": "2026-12-15T18:46:08.522071+00:00",
+  "cases": [
+    {
+      "id": "risk-engine-1",
+      "expected": "تسجيل أصول الذكاء الاصطناعي.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#830",
+        "REGRESSION/finaldb.json#968"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-2",
+      "expected": "تصنيف الأصول وحالات الاستخدام.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-3",
+      "expected": "تحديد المخاطر.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-4",
+      "expected": "تقييم الاحتمالية والأثر.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-5",
+      "expected": "حساب المخاطر الأولية.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-6",
+      "expected": "تطبيق الضوابط.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-7",
+      "expected": "حساب المخاطر المتبقية.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#831",
+        "REGRESSION/finaldb.json#843"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-8",
+      "expected": "مصفوفة المخاطر.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-9",
+      "expected": "حفظ التقييمات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#830",
+        "REGRESSION/finaldb.json#968"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-10",
+      "expected": "مقارنة التقييمات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI17-20"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-11",
+      "expected": "إعادة التقييم.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI17-20"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-12",
+      "expected": "سجل المخاطر.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-13",
+      "expected": "قبول المخاطر.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-14",
+      "expected": "إجراءات المعالجة.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-15",
+      "expected": "ربط الموافقات مع Human Gate.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-16",
+      "expected": "تسجيل الأدلة في Ledger.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "EVIDENCE/uib.json",
+        "EVIDENCE/ledger.json#UI17-20"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-17",
+      "expected": "التقارير والتصدير.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#831",
+        "REGRESSION/finaldb.json#843"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-18",
+      "expected": "تفسير النتائج باستخدام النموذج المعتمد.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-19",
+      "expected": "الحدود الدنيا والعليا.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-20",
+      "expected": "القيم المفقودة.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-21",
+      "expected": "القيم غير الصالحة.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-22",
+      "expected": "اتساق درجات المخاطر.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#833",
+        "REGRESSION/finaldb.json#842"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-23",
+      "expected": "أثر إضافة الضوابط وإزالتها.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#843"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-24",
+      "expected": "تكرار التقييم بالمدخلات نفسها.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-25",
+      "expected": "اتساق النتيجة بين الواجهة وAPI وقاعدة البيانات.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-26",
+      "expected": "عزل تقييمات المؤسسات.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#830",
+        "REGRESSION/finaldb.json#968"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-27",
+      "expected": "منع تعديل تقييم معتمد دون المسار المصرح به.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-28",
+      "expected": "الاتصال بالمزود.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-29",
+      "expected": "الاستدلال الحقيقي.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-30",
+      "expected": "هوية النموذج.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-31",
+      "expected": "صحة Structured Output.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-32",
+      "expected": "JSON Schema Validation.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-33",
+      "expected": "معالجة الاستجابات غير الصالحة.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#757"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-34",
+      "expected": "Timeout.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#760"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-35",
+      "expected": "Retry.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-36",
+      "expected": "Circuit Breaker.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#761"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-37",
+      "expected": "Quotas.",
+      "actual": null,
+      "evidence": null,
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "risk-engine-38",
+      "expected": "Data Minimization.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#694",
+        "REGRESSION/finaldb.json#695",
+        "REGRESSION/finaldb.json#696"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-39",
+      "expected": "Provider Failure.",
+      "actual": "Verified locally within cited test scope only",
+      "evidence": [
+        "REGRESSION/finaldb.json#759"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "risk-engine-40",
+      "expected": "Inference Evidence.",
+      "actual": "UI → validated synthetic receipt",
+      "evidence": [
+        "RISK-ENGINE/MODEL-INFERENCE-EVIDENCE.json"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

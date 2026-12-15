@@ -1,0 +1,1 @@
+Local Google/Neon HTTPS fixtures exercise cancellation, failure, return, consent, re-login without resetting 48h, expired session and mobile. PG 968 covers enterprise and paid access after trial expiry and tenant denial. No real OAuth, multi-product paid browser or elapsed 48h soak.

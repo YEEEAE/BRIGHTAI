@@ -265,6 +265,6 @@
 .lab-product[data-chat-workspace] { padding: 0; }
 @media (max-width: 960px) {
   .lab-product[data-chat-workspace] {
-    margin-inline: calc(-1 * var(--workbench-inset) - 1px);
+    margin-inline: calc(-1 * var(--workbench-inset));
   }
 }

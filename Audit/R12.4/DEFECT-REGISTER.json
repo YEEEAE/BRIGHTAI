@@ -1,0 +1,86 @@
+[
+  {
+    "id": "D1",
+    "severity": "P1",
+    "description": "13 isolated test failures from missing or shared fixtures",
+    "evidence": "REGRESSION/finaldb.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D2",
+    "severity": "P1",
+    "description": "Human Gate undefined body, HTTP 503",
+    "evidence": "HUMAN-GATE/after-model.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D3",
+    "severity": "P1",
+    "description": "Ledger undefined body, HTTP 503",
+    "evidence": "LEDGER/after-model.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D4",
+    "severity": "P1",
+    "description": "Firewall stale CSS scope, 717px narrow layout",
+    "evidence": "FIREWALL/after.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D5",
+    "severity": "P2",
+    "description": "Secure Chat 1px overflow",
+    "evidence": "SECURE-CHAT/after.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D6",
+    "severity": "P2",
+    "description": "Kernel embedded theme contrast",
+    "evidence": "KERNEL/after.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D7",
+    "severity": "P1",
+    "description": "CTA navigated to absent sign-in after OAuth failure",
+    "evidence": "AUTH-AND-ENTITLEMENTS/header.json",
+    "status": "CLOSED LOCAL"
+  },
+  {
+    "id": "D8",
+    "severity": "P0",
+    "description": "Static production origin lacks auth, lab and readiness",
+    "evidence": "EVIDENCE/routes.txt",
+    "status": "OPEN"
+  },
+  {
+    "id": "D9",
+    "severity": "P0",
+    "description": "Production DB lacks runtime role and schema parity",
+    "evidence": "DATABASE/neon.json",
+    "status": "OPEN"
+  },
+  {
+    "id": "D10",
+    "severity": "P1",
+    "description": "Staging lab 404",
+    "evidence": "EVIDENCE/routes.txt",
+    "status": "OPEN"
+  },
+  {
+    "id": "D11",
+    "severity": "P1",
+    "description": "Staging two public tables without RLS",
+    "evidence": "DATABASE/neon.json",
+    "status": "OPEN"
+  },
+  {
+    "id": "D12",
+    "severity": "review",
+    "description": "css-what advisory chain, five moderate npm findings",
+    "evidence": "SECURITY/npm-audit.json",
+    "status": "OPEN"
+  }
+]

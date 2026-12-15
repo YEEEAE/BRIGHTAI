@@ -20,3 +20,19 @@ test('no-egress preload rejects outbound sockets before DNS',()=>{
    }`],{env:{PATH:process.env.PATH},encoding:'utf8'});
  assert.equal(child.status,0,child.stderr);
 });
+
+test('every local DB contract has a dedicated disposable fixture', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const { contractDatabaseFixtures, fixtureKey } = await import('./helpers/database.mjs');
+  const keys = new Set(contractDatabaseFixtures.map(name => fixtureKey(name)));
+  const used = new Set();
+  for (const file of await readdir(new URL('.', import.meta.url))) {
+    if (!file.endsWith('.test.mjs')) continue;
+    const source = await readFile(new URL(file, import.meta.url), 'utf8');
+    for (const [, key] of source.matchAll(/localDatabaseUrl\(['"]([A-Z0-9_]+)['"]\)/g)) {
+      assert.ok(keys.has(key), file + ' missing ' + key);
+      assert.ok(!used.has(key), file + ' shares ' + key);
+      used.add(key);
+    }
+  }
+});

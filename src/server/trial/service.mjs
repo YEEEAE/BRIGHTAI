@@ -1089,7 +1089,6 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'human-gate', operation: 'trial-advisory',
-    scenarioId: body.scenario_id,
     parameters: {
       risk_level: context.assessment?.risk_level ?? null,
       score: context.assessment?.score ?? null,
@@ -1160,7 +1159,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'ledger', operation: 'trial-explanation',
-    scenarioId: body.scenario_id, parameters: { category },
+    parameters: { category },
   });
   const result = await runLocalAdvisory({
     tenantId, product: 'ledger', operation: 'trial-explanation',
@@ -1174,18 +1173,19 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     },
   });
   signal?.throwIfAborted();
-  await withTrial(identity, tenantId, 'read', async (db, scope) => {
+  const evidence = await withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     await authorize(db, scope);
-    await ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
+    return ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
       eventType: 'ledger.advisory.completed',
       payload: { event_id, ...inferenceEvidence(result.receipt) },
     });
   }, { product: 'ledger' });
-  return { ...result.value, authority: 'ADVISORY_ONLY' };
+  return { ...result.value, authority: 'ADVISORY_ONLY', inference_id: result.receipt.inferenceId,
+    model: result.receipt.servedModel, evidence_hash: evidence.hash };
 }
 
 export async function verify(identity, requestedTenant) {

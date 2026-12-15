@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-15 R12.4 VERIFIED Render static d5d86c69 via Cloudflare brightai-4x39. 7 lab routes, Google entry /auth/sign-in/ and readiness 404. Neon production 31 tables without runtime, staging two tables without RLS. NO-GO.
 - 2026-12-15 R12.3: إصلاح 7 اختبارات عقد قديم → الحزمة 991 اختبارًا: 962 PASS / 0 FAIL / 29 SKIP، typecheck/build PASS، rehearsal PG18 76 جدولًا PASS، E2E Chrome (Google fixture + 5 منتجات + Ollama محلي `qwen3.5:4b` مع متابعة محادثة) PASS. أصلح OAuth: منع النقر المكرر + قائمة سماح صارمة لهدف المزوّد + توحيد زر الحساب؛ أصلح إظهار متابعة Secure Chat. `Audit/R12.3/` (13 ملفًا + evidence/).
 - 2026-12-15 R12.3 حيًا: `brightai.live` ما زال Render static `5fde9c85` (custom domains verified، autoDeploy=yes): 7 مسارات رسمية و`/auth` و`/healthz` و`/readyz` و`/app/api` = 404، و`/lab/*` (+`/demo/governance/`) = 200 قديمة تُخالف التحويل الرسمي، والهيدرات `nosniff` فقط. المرشح `brightai-r51-audit` = `b17c3753`: 7 مسارات 200/no-store وAPIs 401 لكنه بلا `AIGAS_GOOGLE_OAUTH_ENABLED`/`AIGAS_REQUIRE_PINNED_RELEASE` وعلى Neon audit. staging `69e872cc` و`/app/lab/` 404.
 - 2026-12-15 R12.3 Neon: production `young-frog` 31 جدولًا/2 سياسة/بلا `aigas_runtime` (Google standard provider مفعّل، trusted `https://brightai.live`، صفر مستخدمين)؛ audit `raspy-surf` 76/152/0 بلا RLS؛ staging `rapid-smoke` 76/149 وجدولان بلا RLS. لا DDL سحابي. LOCAL PASS محدود؛ STAGING BLOCKED؛ PRODUCTION NO-GO.
@@ -51,6 +52,10 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.4 قبول مستقل
+- **تم:** إصلاح استشارتي Human Gate وLedger، عرض Firewall وChat، تباين Kernel، عزل 26 قاعدة، ومعالجة رجوع CTA عند غياب مسار الدخول.
+- **التحقق:** 988 PASS / 4 SKIP، استدلال محلي من الواجهات الخمس مع إيصالات وChrome بمصادقة اصطناعية، 7 live synthetic PASS، بناء وأنواع وروابط وCTA ثابت وNode PASS.
+- **الحالة:** PARTIAL — الإنتاج 404، Google الحقيقي والرحلات المتكاملة غير مثبتة. `Audit/R12.4/`.
 ## [2026-12-15] — R12.3 إغلاق OAuth المحلي وتجهيز الإنتاج
 - **تم:** إصلاح عقد 7 اختبارات (مسارات بريد/OTP متقاعدة 404) دون حذف؛ منع تكرار OAuth بالنقر المزدوج وقائمة سماح صارمة لهدف المزوّد وتوحيد زر Google؛ إصلاح إظهار متابعة Secure Chat؛ إعلان متغيرات الإنتاج في `render.yaml`.
 - **التحقق:** PASS محليًا — typecheck/build 0، 962 PASS/0 FAIL/29 SKIP (991)، rehearsal PG18 76 جدولًا، E2E Chrome (5 منتجات + Ollama محلي `qwen3.5:4b` + متابعة) PASS؛ حيًا الإنتاج static 404 و`/lab/*` 200 قديمة؛ المرشح بلا Google flag؛ Neon production 31 جدولًا/بلا `aigas_runtime`.

@@ -1,0 +1,1 @@
+D8–D12 in DEFECT-REGISTER. Unverified flows in CROSS-PRODUCT/RESULTS.md. Missing real OAuth, production processing approval, control-level interaction tests, manual accessibility, representative performance distributions and vendor event evidence. Null fields indicate unresolved traceability.

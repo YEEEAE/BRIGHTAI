@@ -1,0 +1,115 @@
+{
+  "46": {
+    "test": "P20-DB memory ACL, RLS and deletion receipts across two tenants # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "60": {
+    "test": "outbox uniqueness, tenant RLS, expiry and an exclusive dispatch lease # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "401": {
+    "test": "workspace creation replay is atomic, payload-bound and isolated by actor # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "404": {
+    "test": "durable cutoffs are actor-scoped and an older sign-out cannot clear a newer pending cutoff # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "427": {
+    "test": "product entitlements: independent lifecycle, RLS isolation and no Kernel row # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "431": {
+    "test": "operator bootstrap and bounded exploration across five products # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "446": {
+    "test": "Postgres: policy CRUD, priority, tenant isolation, permissions, metadata privacy and fail-closed log # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "479": {
+    "test": "atomic metadata review is visible, independent, revocable and rolls back with decision # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "569": {
+    "test": "registry isolates tenants, revisions and independent expiring decisions # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "572": {
+    "test": "T10 registry lifecycle, policy publish/rollback/revoke and stale/revoked denial on PG18 # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "626": {
+    "test": "Human Gate: durable decisions, independent reviewer, isolation, concurrency, enforced effect, audit rollback # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "632": {
+    "test": "AU04 invitation: identity binding, provider acceptance, replay, expiry, cancellation and revoked inviter # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "633": {
+    "test": "AU02/AU05/AU06/AU07 runtime: identity-scoped memberships, member races and policy lifecycle # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "649": {
+    "test": "Kernel DB: real product state, tenant-scoped totals, activity and member roles # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "673": {
+    "test": "Postgres: operator checkpoint, append concurrency, rotation, revocation and offline verification # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "674": {
+    "test": "Postgres dump/restore: restored events and operator checkpoints still verify offline # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "675": {
+    "test": "Postgres + HTTP: durable event, readback, integrity/tamper, tenant isolation, roles, privacy, paging and rollback # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "693": {
+    "test": "live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable",
+    "resolution": "live opt-in REGRESSION/live.json"
+  },
+  "707": {
+    "test": "a deployed target answers the same contract # SKIP",
+    "resolution": "deployed target NOT TESTED"
+  },
+  "830": {
+    "test": "Risk Engine DB: persistence, version history, tenant/role rejection, races and atomic audit # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "831": {
+    "test": "Risk Engine: residual decisions and export persist with tenant and version guards # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "854": {
+    "test": "Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "862": {
+    "test": "concurrent reservations are atomic per tenant # SKIP CHAT_T16_TEST_DATABASE_URL is not configured",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "863": {
+    "test": "real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model",
+    "resolution": "live opt-in REGRESSION/live.json"
+  },
+  "967": {
+    "test": "P06-A runtime: request, review, operator channel, closed activation, quotas and expiry # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "968": {
+    "test": "entitlement matrix: trial, paid, enterprise, limited role and isolation # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "984": {
+    "test": "tenant A cannot read or write tenant B trial content # SKIP TRIAL_TEST_DATABASE_URL is not set",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "988": {
+    "test": "legacy consent reuses the tenant and clock under concurrent requests # SKIP",
+    "resolution": "PG18 REGRESSION/finaldb.json"
+  },
+  "ready": "finaldb skip 599 covered by unit 599"
+}
