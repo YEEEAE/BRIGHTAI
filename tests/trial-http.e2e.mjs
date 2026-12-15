@@ -182,15 +182,12 @@ try {
     assert.equal(redirect.headers.get('cache-control'), 'private, no-store, max-age=0');
     assert.match(redirect.headers.get('x-robots-tag') ?? '', /noindex/);
     assert.equal(new URL(redirect.headers.get('location'), base).href, base + entry);
-    const page = await fetch(base + entry, { redirect: 'error' });
-    assert.equal(page.status, 200);
-    assert.match(page.headers.get('content-type') ?? '', /^text\/html/);
-    assert.equal(page.headers.get('cache-control'), 'no-store, max-age=0');
-    assert.equal(page.headers.get('x-robots-tag'), 'index, follow');
-    const html = await page.text();
-    assert.ok(html.includes('data-lab-public'));
-    if (slug) assert.ok(html.includes('data-section="firewall"'));
-    assert.ok(html.includes('/auth/sign-up/?returnTo=' + encodeURIComponent(entry)));
+    const page = await fetch(base + entry, { redirect: 'manual' });
+    assert.equal(page.status, 302);
+    assert.equal(page.headers.get('location'), '/auth/sign-in/?returnTo=' + encodeURIComponent(entry));
+    assert.match(page.headers.get('cache-control'), /no-store/);
+    assert.match(page.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(await page.text(), '');
   }
 
   const signUp = await fetch(`${base}/auth/sign-up/?trial=48h`);

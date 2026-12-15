@@ -1,4 +1,4 @@
-import { labEntryPaths } from '../../../src/shared/lab-routes.mjs';
+
 export const GA4_ID = 'G-9LMB4PGTWJ';
 export const GA4_TAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
 
@@ -142,13 +142,6 @@ function isLabPath(pathname) {
   return /^(?:\/demo|\/lab|\/app\/lab)(?:\/|\.html|$)/i.test(path);
 }
 
-function publicLabResponse(response, pathname) {
-  return response.status === 200 && labEntryPaths.includes(pathname)
-    && response.headers.get('X-BrightAI-Lab-Session') === 'public'
-    && response.headers.get('X-Robots-Tag') === 'index, follow'
-    && HTML_CONTENT_TYPE_RE.test(response.headers.get('content-type') ?? '');
-}
-
 function isPrivatePath(pathname) {
   try { return PORTAL_PATH_RE.test(decodeURI(pathname)) || isLabPath(pathname); }
   catch { return true; }
@@ -167,7 +160,7 @@ export function hardenEdgeResponse(response, pathname) {
     secured.headers.set('CDN-Cache-Control', 'no-store');
     secured.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
     secured.headers.set('Referrer-Policy', 'no-referrer');
-    if (!publicLabResponse(response, pathname)) secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    secured.headers.set('X-Robots-Tag', 'noindex, nofollow');
     if (secured.headers.get('Vary') !== '*') secured.headers.append('Vary', 'Cookie, Authorization');
   }
   if (html) {
@@ -221,14 +214,14 @@ async function handleOrigin(request, originFetch) {
   if (lab) {
     const response = await originFetch(new Request(withoutConditionalValidators(request), { cache: 'no-store' }));
     // Old static builds can still be served during the origin cutover.
-    if (response.status === 304 || (response.ok && !publicLabResponse(response, pathname)
+    if (response.status === 304 || (response.ok
       && response.headers.get('X-BrightAI-Lab-Session') !== 'verified')) {
       return new Response(null, { status: 503 });
     }
     return response;
   }
+  if (isPrivatePath(pathname)) return originFetch(new Request(request, { cache: 'no-store' }));
   let response = await originFetch(request);
-  if (isPrivatePath(pathname)) return response;
   const acceptsHtml = (request.headers.get('accept') ?? '').toLowerCase().includes('text/html');
   if (response.status === 304 && request.method === 'GET' && acceptsHtml) {
     response = await originFetch(withoutConditionalValidators(request));

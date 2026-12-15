@@ -37,10 +37,11 @@ test('shared public path policy excludes private, demo and error surfaces', asyn
   for (const path of ['/', '/docs/', '/knowledge/ai-risk-assessment/']) assert.equal(isPublicIndexPath(path), true, path);
 });
 
-test('discovery rejects empty URLs, titles and descriptions, including SSR', async () => {
+test('discovery rejects empty URLs, titles and descriptions and private routes', async () => {
   const { validateDiscoveryPage } = await import('../scripts/seo-build.mjs');
-  const page = { url: 'https://brightai.live/app/lab/', title: 'مختبر', description: 'حوكمة' };
+  const page = { url: 'https://brightai.live/products/', title: 'مختبر', description: 'حوكمة' };
   validateDiscoveryPage(page);
+  assert.throws(() => validateDiscoveryPage({ ...page, url: 'https://brightai.live/app/lab/' }));
   for (const key of Object.keys(page)) {
     for (const value of [undefined, '', '  ']) assert.throws(() => validateDiscoveryPage({ ...page, [key]: value }));
   }

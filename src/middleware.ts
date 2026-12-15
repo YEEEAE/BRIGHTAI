@@ -8,7 +8,7 @@ import { env, isPortalEnabled } from './server/kernel/env.mjs';
 import { portalUnavailableJson, portalUnavailablePage } from './server/kernel/unavailable.mjs';
 import { captureServerFailure } from './server/observability/index.mjs';
 import { hasVerifiedLabSession, labSessionState } from './server/kernel/auth-proxy.mjs';
-import { isLabEntryPath, isLabPath, labSignInFor } from './shared/lab-routes.mjs';
+import { isLabPath, labSignInFor } from './shared/lab-routes.mjs';
 
 function addVary(headers: Headers, value: string) {
   if (headers.get('Vary') === '*') return;
@@ -21,7 +21,7 @@ function addVary(headers: Headers, value: string) {
 const isPortalPath = (pathname: string) => pathname === '/app' || pathname.startsWith('/app/');
 const isApiPath = (pathname: string) => pathname === '/app/api' || pathname.startsWith('/app/api/');
 
-function harden(response: Response, options: { portal: boolean; secureTransport: boolean; confidential?: boolean; publicEntry?: boolean }) {
+function harden(response: Response, options: { portal: boolean; secureTransport: boolean; confidential?: boolean }) {
   const headers = response.headers;
   applySecurityPolicy(headers, options.portal, options);
 
@@ -31,19 +31,6 @@ function harden(response: Response, options: { portal: boolean; secureTransport:
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
     headers.set('X-Robots-Tag', 'noindex, nofollow');
-    addVary(headers, 'Authorization, Cookie');
-  }
-
-  if (options.publicEntry) {
-    // The anonymous lab entry is public and indexable, but it is served by the
-    // same URL as the signed-in workspace. Keep it out of every shared cache so
-    // a CDN can never hand a workspace response to the next visitor, and key
-    // any residual caching on the session cookie.
-    headers.set('Cache-Control', 'no-store, max-age=0');
-    headers.set('CDN-Cache-Control', 'no-store');
-    headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
-    headers.set('X-BrightAI-Lab-Session', 'public');
-    headers.set('X-Robots-Tag', 'index, follow');
     addVary(headers, 'Authorization, Cookie');
   }
 
@@ -103,40 +90,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
       { portal: false, secureTransport });
   }
 
-  // One lab, three states, same URL.
-  //   - verified session  -> the real workspace (private, no-store, noindex)
-  //   - pending verification -> OTP screen with a safe return path
-  //   - anonymous/crawler -> the server-rendered public entry (200, indexable)
-  // Deep links that point into private data (asset detail) stay private and
-  // redirect to sign-in. No product content is ever rendered from a session.
+  // Authorize every lab URL before rendering any workspace HTML.
   if (isLabPath(normalizedPath)) {
-    const enabled = isPortalEnabled();
-    if (!enabled && !isLabEntryPath(normalizedPath)) {
-      const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
-      return harden(portalUnavailablePage(context.request, { confidential }), { portal: true, secureTransport, confidential });
-    }
-    let sessionState = 'guest';
-    try {
-      if (enabled) sessionState = await labSessionState(context.request);
-    } catch {
-      context.locals.labUnavailable = true;
-    }
     const confidential = /^\/app\/lab\/secure-chat(?:\/|$)/.test(normalizedPath);
-
-    if (sessionState !== 'verified') {
-      if (sessionState === 'verify' || !isLabEntryPath(normalizedPath)) {
-        const headers = {
-          Location: labSignInFor(normalizedPath),
-          'Cache-Control': 'private, no-store, max-age=0',
-          'CDN-Cache-Control': 'no-store',
-          'X-Robots-Tag': 'noindex, nofollow',
-        };
-        return harden(new Response(null, { status: 302, headers }), { portal: true, secureTransport });
+    const options = { portal: true, secureTransport, confidential };
+    if (!isPortalEnabled()) return harden(portalUnavailablePage(context.request, { confidential }), options);
+    try {
+      if (await labSessionState(context.request) !== 'verified') {
+        const path = normalizedPath.endsWith('/') ? normalizedPath : normalizedPath + '/';
+        return harden(new Response(null, { status: 302, headers: { Location: labSignInFor(path) } }), options);
       }
-      context.locals.labAuthenticated = false;
-      context.locals.labUnavailable ||= !enabled || !process.env.DATABASE_URL?.trim();
-      const response = await next();
-      return harden(response, { portal: response.status !== 200, secureTransport, publicEntry: response.status === 200 });
+    } catch {
+      return harden(portalUnavailablePage(context.request, { confidential }), options);
     }
 
     context.locals.labAuthenticated = true;

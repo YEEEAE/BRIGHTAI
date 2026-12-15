@@ -83,13 +83,7 @@ describe('published sitemap contract on the production Node entry point', {
     }
     assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
     assert(sitemapUrls.includes(`${publicSite}/`));
-    // The lab entry pages are the public face of the one lab; everything else
-    // under /app or /auth (workspace, account, API) must stay out of the sitemap.
-    const labEntries = ['/app/lab/', '/app/lab/firewall/', '/app/lab/risk-engine/', '/app/lab/human-gate/',
-      '/app/lab/ledger/', '/app/lab/secure-chat/', '/app/lab/kernel/'].map(path => `${publicSite}${path}`);
-    for (const entry of labEntries) assert(sitemapUrls.includes(entry), entry);
-    assert.deepEqual(sitemapUrls.filter(url => /\/(?:app|auth)\//.test(new URL(url).pathname)
-      && !new URL(url).pathname.startsWith('/app/lab/')), []);
+    assert.deepEqual(sitemapUrls.filter(url => /^\/(?:app|auth)\//.test(new URL(url).pathname)), []);
     assert(!sitemapUrls.some(url => /^\/(?:demo|lab)\//.test(new URL(url).pathname)));
     assert(!sitemapUrls.includes(`${publicSite}/demo/governance/`));
     const paths = new Set(sitemapUrls.map(url => new URL(url).pathname));
@@ -204,14 +198,6 @@ describe('published sitemap contract on the production Node entry point', {
     }
     for (const destination of new Set(redirects.redirects.map(row => row.destination))) {
       const anonymous = await request(destination, 'HEAD');
-      if (destination.startsWith('/app/lab/')) {
-        // The lab entry a legacy alias lands on is public: one permanent hop,
-        // then a real 200 with public content — never a second redirect.
-        assert.equal(anonymous.status, 200, destination);
-        assert.equal(anonymous.headers.get('location'), null, destination);
-        assert.doesNotMatch(anonymous.headers.get('x-robots-tag') ?? '', /\b(?:noindex|none)\b/i, destination);
-        continue;
-      }
       if (destination.startsWith('/app/')) {
         // Every other private destination never renders for an anonymous request.
         assert.equal(anonymous.status, 302, destination);
@@ -223,31 +209,11 @@ describe('published sitemap contract on the production Node entry point', {
     }
   });
 
-  test('one lab, two states: entries are public 200, private depth still redirects', async () => {
+  test('all lab entries require authentication and preserve the destination', async () => {
     const labPaths = ['/app/lab/', '/app/lab/firewall/', '/app/lab/risk-engine/', '/app/lab/human-gate/',
       '/app/lab/ledger/', '/app/lab/secure-chat/', '/app/lab/kernel/'];
-    for (const path of labPaths) {
-      for (const method of ['GET', 'HEAD']) {
-        const response = await request(path, method);
-        assert.equal(response.status, 200, `${method} ${path}`);
-        assert.equal(response.headers.get('location'), null, `${method} ${path}`);
-        assert.match(response.headers.get('content-type') ?? '', /^text\/html/i, path);
-        // Indexable, but never stored by a shared cache.
-        assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /\bnoindex\b/i, path);
-        assert.match(response.headers.get('cache-control') ?? '', /(?:^|,)\s*(?:s-maxage=0|no-store|must-revalidate)/i, path);
-        assert.match(response.headers.get('vary') ?? '', /cookie/i, path);
-      }
-      const html = await (await request(path)).text();
-      assert.doesNotMatch(html, /<meta name="robots" content="noindex/i, path);
-      assert.match(html, /rel="canonical" href="https:\/\/brightai\.live\//, path);
-      // The public state must not leak workspace or personal data.
-      assert.doesNotMatch(html, /data-lab-workspace|data-lab-tenant|مساحة العمل الخاصة بك/i, path);
-      assert.doesNotMatch(html, /\b(?:tenant_id|access_token|refresh_token)\b/, path);
-    }
-
-    // Deep links that address private data are not entry points.
     const asset = '11111111-1111-4111-8111-111111111111';
-    for (const path of [`/app/lab/risk-engine/${asset}/`]) {
+    for (const path of [...labPaths, `/app/lab/risk-engine/${asset}/`]) {
       for (const method of ['GET', 'HEAD']) {
         const response = await request(path, method);
         assert.equal(response.status, 302, `${method} ${path}`);

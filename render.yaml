@@ -1,12 +1,12 @@
-# BrightAI Render Blueprint — existing isolated Node SSR candidate.
+# BrightAI Render Blueprint — independent production Node SSR origin.
 # npm start applies redirects.json before static files via scripts/server.mjs;
 # src/middleware.ts also resolves aliases that reach Astro.
 
 services:
   - type: web
     runtime: node
-    # Reuse the already provisioned candidate service, never create a third one.
-    name: brightai-r51-audit
+    # Separate from the audit and staging services.
+    name: brightai-production
     plan: free
     region: ohio
     autoDeployTrigger: off
@@ -48,7 +48,7 @@ services:
       - key: AIGAS_APP_ENABLED
         value: "true"
       # Readiness probes the auth JWKS host (2s timeout, 15s cache). It is the
-      # candidate requires this check to verify Auth connectivity.
+      # production service requires this check to verify Auth connectivity.
       - key: AIGAS_HEALTH_AUTH_PROBE
         value: "true"
       # Runtime secret names required for a working service. Values are set in

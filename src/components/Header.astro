@@ -1,7 +1,9 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import { authPageQuery } from '../shared/auth-navigation.mjs';
-const labReturnTo = '/app/lab/';
+import { labProductForSlug, labRouteForSlug } from '../shared/lab-routes.mjs';
+const slug = Astro.url.pathname === '/kernel/' ? 'kernel' : Astro.params.product ?? '';
+const labReturnTo = labProductForSlug(slug) ? labRouteForSlug(slug) : '/app/lab/';
 const labStart = authPageQuery(new URLSearchParams({ returnTo: labReturnTo })).toString();
 const links = [
   { href: '/products/', label: 'المنتجات' },
@@ -57,22 +59,31 @@ const links = [
     compactViewport.addEventListener('change', syncViewport);
     syncViewport();
   }
-  const cta = document.querySelector<HTMLAnchorElement>('[data-google-cta]');
+  import { labEntryPaths } from '../shared/lab-routes.mjs';
+  const headerCta = document.querySelector<HTMLAnchorElement>('[data-google-cta]');
   const unavailable = document.querySelector<HTMLDialogElement>('[data-lab-unavailable]');
-  if (cta && unavailable) {
+  if (headerCta && unavailable) {
+    let cta = headerCta;
+    let busy = false;
     unavailable.addEventListener('close', () => {
       const retry = unavailable.returnValue === 'retry';
       unavailable.returnValue = '';
       cta.focus();
       if (retry) cta.click();
     });
-    cta.addEventListener('click', async event => {
+    document.addEventListener('click', async event => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!link || link.origin !== location.origin || link.target || link.hasAttribute('download')) return;
+      if (link !== headerCta && (!labEntryPaths.includes(link.pathname) || link.search || link.hash)) return;
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (cta.hasAttribute('aria-busy')) return;
+      if (busy) return;
+      busy = true;
+      cta = link;
+      const target = link === headerCta ? link.dataset.googleTarget! : link.pathname;
       cta.setAttribute('aria-busy', 'true');
       try {
-        await startGoogleOAuth(cta.dataset.googleDestination ?? '', cta.dataset.googleTarget);
+        await startGoogleOAuth(new URLSearchParams({ returnTo: target }).toString(), target);
       } catch {
         // A static origin has neither the OAuth endpoint nor the sign-in page.
         const entry = await fetch(cta.href, {
@@ -85,6 +96,7 @@ const links = [
           unavailable.showModal();
         }
       } finally {
+        busy = false;
         cta.removeAttribute('aria-busy');
       }
     });

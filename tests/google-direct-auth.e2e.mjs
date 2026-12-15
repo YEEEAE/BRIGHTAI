@@ -680,14 +680,14 @@ try {
   await page.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
 
   // 7. Expired session: invalidate the provider session; the protected API
-  //    refuses it and the lab shows the anonymous public entry, not workspace data.
+  //    refuses it and the lab requires authentication, not workspace data.
   for (const [token, session] of sessions) if (session.email === desktopEmail) sessions.delete(token);
   const expired = await api(page, '/app/api/trial/workspace/summary/');
   assert.equal(expired.status, 401);
-  await page.goto(`${appOrigin}/app/lab/`);
-  await page.locator('[data-lab-public]').waitFor({ state: 'visible' });
-  assert.equal(await page.locator('[data-lab-app]').count(), 0);
-  assert.equal(await page.locator('[data-lab-workspace]').count(), 0);
+  const guest = await context.request.get(`${appOrigin}/app/lab/`, { maxRedirects: 0 });
+  assert.equal(guest.status(), 302);
+  assert.equal(guest.headers().location, '/auth/sign-in/?returnTo=%2Fapp%2Flab%2F');
+  assert.equal(await guest.text(), '');
 
   assert.deepEqual(notFound, [], 'no 404 response on the direct auth journey');
   console.log(JSON.stringify({

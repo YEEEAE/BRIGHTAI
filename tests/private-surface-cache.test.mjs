@@ -7,10 +7,7 @@
 // private-surface response is `private, no-store` and `noindex`.
 //
 // This test runs the shipped entry point (`scripts/server.mjs`) with no
-// database: the public entries still render and the private 404 must carry the
-// policy. It also proves the fix did not over-apply: the public entries stay
-// indexable and an unrelated public 404 stays out of the private policy.
-//
+// database. Disabled lab routes fail closed while marketing remains public.
 //   npm run build
 //   node --test tests/private-surface-cache.test.mjs
 import { test } from 'node:test';
@@ -112,15 +109,16 @@ test('an encoded traversal under a private surface is refused, not redirected', 
   });
 });
 
-test('the fix does not narrow the public surface', { skip: BUILT ? false : BUILT_REASON }, async () => {
-  await withServer({}, async base => {
+test('disabled lab is private and marketing stays public', { skip: BUILT ? false : BUILT_REASON }, async () => {
+  await withServer({ AIGAS_APP_ENABLED: 'false' }, async base => {
     for (const path of ['/app/lab/', '/app/lab/firewall/']) {
       const response = await get(base, path);
-      assert.equal(response.status, 200);
-      assert.equal(response.headers.get('x-robots-tag'), 'index, follow');
-      assert.match(response.headers.get('cache-control') ?? '', /no-store/);
+      assert.equal(response.status, 503);
+      assert.match(response.headers.get('x-robots-tag'), /noindex/);
+      assert.ok(isPrivateNoStore(response.headers));
       await response.text();
     }
+    assert.equal((await get(base, '/products/firewall/')).status, 200);
     const public404 = await get(base, '/definitely-not-a-page/');
     assert.equal(public404.status, 404);
     assert.ok(!isPrivateNoStore(public404.headers), 'a public 404 must not become private-only');

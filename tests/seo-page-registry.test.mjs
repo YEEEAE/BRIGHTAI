@@ -131,12 +131,11 @@ test('unregistered paths fail closed and recorded exclusions are explicit', () =
   assert.equal(new Set(gatedSurfaces.map(surface => surface.path)).size, gatedSurfaces.length);
 });
 
-test('the lab entry points are public and indexable, the lab workspace is not', () => {
-  // R10.3: the seven entry URLs are the indexable public face of the one lab.
+test('all lab surfaces stay out of discovery', () => {
   for (const path of labEntryPaths) {
-    assert.equal(isPublicIndexPath(path), true, path);
-    assert(sitemapPaths().includes(path), path);
-    assert(SSR_LAB.has(path), `Server-rendered entry must be declared: ${path}`);
+    assert.equal(isPublicIndexPath(path), false, path);
+    assert(!sitemapPaths().includes(path), path);
+    assert(!SSR_LAB.has(path), path);
   }
   // Everything below an entry point stays private: asset detail, trial, account,
   // settings and the lab API are never indexable.

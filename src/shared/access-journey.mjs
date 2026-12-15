@@ -27,7 +27,7 @@ export function trialWorkspaceEntryPath(slug) {
 
 export function trialAccountPath(slug) {
   const product = productForSlug(slug);
-  return `/auth/sign-up/?returnTo=${encodeURIComponent(product ? `/app/lab/${product.slug}/` : '/app/lab/')}`;
+  return `/auth/sign-in/?returnTo=${encodeURIComponent(product ? `/app/lab/${product.slug}/` : '/app/lab/')}`;
 }
 
 // One ordered public journey per product. It is navigation only: every stage

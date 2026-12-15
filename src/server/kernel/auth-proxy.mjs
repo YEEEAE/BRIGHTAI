@@ -67,9 +67,6 @@ async function activeSession(config, headers, fetchUpstream) {
 }
 
 async function labSession(request, fetchUpstream) {
-  const origin = trustedApiOrigin(request);
-  const config = authConfig();
-  if (!config || !origin) throw new Error('auth unavailable');
   let cookies;
   try {
     cookies = forwardedCookies(request, false);
@@ -78,6 +75,9 @@ async function labSession(request, fetchUpstream) {
     throw error;
   }
   if (!cookies.some(pair => pair.startsWith(upstreamPrefix + 'session_token=') && pair.split('=')[1])) return false;
+  const origin = trustedApiOrigin(request);
+  const config = authConfig();
+  if (!config || !origin) throw new Error('auth unavailable');
   const headers = new Headers({ Origin: origin, 'X-Neon-Auth-Middleware': 'true', Accept: 'application/json', Cookie: cookies.join('; ') });
   const data = await activeSession(config, headers, fetchUpstream);
   if (data && data.session.expiresAt !== undefined && !(Date.parse(data.session.expiresAt) > Date.now())) return null;

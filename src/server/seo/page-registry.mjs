@@ -43,20 +43,6 @@ export const clusters = {
 const p = (path, type, cluster, intent, primary, keywords, goal) =>
   ({ path, type, cluster, intent, primary, keywords: [...new Set([primary, ...keywords])], goal, index: true, sitemap: true });
 
-// The lab's seven public entry points come from the same vocabulary the lab
-// shell uses, so route, product name, title, description and keyword cannot
-// drift between the running app and its indexable entry.
-import { labEntryPaths, labEntryForPath } from '../../shared/lab-routes.mjs';
-
-const labEntryPages = labEntryPaths.map(path => {
-  const entry = labEntryForPath(path);
-  return {
-    ...p(path, 'lab', 'product', 'commercial', entry.primary, entry.keywords, 'lab_open'),
-    title: entry.title,
-    description: entry.metaDescription,
-  };
-});
-
 export const publicPages = [
   // --- brand, identity and trust -------------------------------------------
   p('/', 'home', 'brand', 'navigational', 'حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية',
@@ -208,11 +194,6 @@ export const publicPages = [
   p('/terms/', 'legal', 'legal', 'navigational', 'الشروط وحدود الاستخدام',
     ['الشروط', 'حدود الاستخدام', 'العقد'], null),
 
-  // --- the one lab: indexable public entry, real workspace after sign-in ----
-  // Same URL serves the guest entry and the signed-in workspace. These entries
-  // make the guest state discoverable; they never expose a workspace response,
-  // and every private surface below them stays excluded.
-  ...labEntryPages,
 ];
 
 // Surfaces that must never be indexed or listed. Protection is server-side
@@ -220,7 +201,7 @@ export const publicPages = [
 // private page. `reason` is required so the exclusion is a recorded decision,
 // not a silent side effect of a regex.
 export const gatedSurfaces = [
-  { path: '/app/', reason: 'تطبيق AIGAS الخاص — باستثناء صفحات الدخول العامة السبعة في /app/lab/* المسجّلة كصفحات مفهرسة، كل ما تحت /app/ محمي بالمصادقة', protection: 'server auth guard + private no-store + X-Robots-Tag' },
+  { path: '/app/', reason: 'تطبيق AIGAS الخاص — كل ما تحت /app/ محمي بالمصادقة', protection: 'server auth guard + private no-store + X-Robots-Tag' },
   { path: '/auth/', reason: 'المصادقة وcallbacks — قد تحمل رموزًا', protection: 'noindex layout + route-level no-store' },
   { path: '/app/api/', reason: 'واجهات API داخلية', protection: 'api-boundary' },
   { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },
@@ -263,4 +244,4 @@ export const sitemapPaths = () => publicPages.filter(entry => entry.index && ent
  * so the build and the tests both take them from here. Keeping the set next to
  * the registry means an SSR page cannot be sitemap-listed without a decision.
  */
-export const serverRenderedIndexablePaths = new Set(labEntryPages.map(entry => entry.path));
+export const serverRenderedIndexablePaths = new Set();

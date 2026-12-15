@@ -14,7 +14,7 @@ import {
 } from '../src/shared/origin-contract.mjs';
 
 // Regression coverage for F-01 / T-01: the public domain was bound to a static
-// site (brightai-4x39) while the Node candidate (brightai-r51-audit) served a
+// site (brightai-4x39) while the Node candidate (brightai-production) served a
 // different commit than GitHub. The acceptance condition is that exactly one
 // Node origin is admissible, that /healthz and /readyz agree with the candidate
 // commit over GET and HEAD, and that /app/ is not a 404 — proven before any DNS
@@ -73,13 +73,13 @@ function evaluate(options = {}) {
 test('render.yaml declares exactly one Node origin', () => {
   const services = parseNodeServices(BLUEPRINT);
   assert.equal(services.length, 1, 'a second Node service would be a second origin');
-  assert.equal(services[0].name, 'brightai-r51-audit');
+  assert.equal(services[0].name, 'brightai-production');
   assert.equal(services[0].runtime, 'node');
   assert.equal(services[0].healthCheckPath, '/readyz/');
   assert.deepEqual(CANONICAL, {
-    service: 'brightai-r51-audit',
-    host: 'brightai-r51-audit.onrender.com',
-    origin: 'https://brightai-r51-audit.onrender.com',
+    service: 'brightai-production',
+    host: 'brightai-production.onrender.com',
+    origin: 'https://brightai-production.onrender.com',
   });
   assert.match(BLUEPRINT, /AIGAS_REQUIRE_CANONICAL_ORIGIN\s*\n\s+value: "true"/u);
 });
@@ -90,7 +90,7 @@ test('an ambiguous blueprint fails closed instead of guessing the origin', () =>
     'services:',
     '  - type: web',
     '    runtime: node',
-    '    name: brightai-r51-audit',
+    '    name: brightai-production',
     '  - type: web',
     '    runtime: node',
     '    name: brightai-second',
@@ -176,9 +176,9 @@ test('an explicit portal state is enforced, the default only rejects 404', () =>
 });
 
 test('the process identity guard is inert off-platform and fails closed on a second service', () => {
-  const blueprint = ['services:', '  - type: web', '    runtime: node', '    name: brightai-r51-audit', ''].join('\n');
+  const blueprint = ['services:', '  - type: web', '    runtime: node', '    name: brightai-production', ''].join('\n');
   assert.equal(evaluateOriginService({ blueprintText: blueprint, observedService: undefined, required: true }).enforced, false);
-  const canonical = evaluateOriginService({ blueprintText: blueprint, observedService: 'brightai-r51-audit', required: true });
+  const canonical = evaluateOriginService({ blueprintText: blueprint, observedService: 'brightai-production', required: true });
   assert.equal(canonical.enforced, true);
   assert.equal(canonical.mismatch, false);
   const second = evaluateOriginService({ blueprintText: blueprint, observedService: 'brightai-4x39', required: true });
@@ -234,7 +234,7 @@ test('the Node entry point refuses to serve from a second Node origin', { skip: 
     RENDER_SERVICE_NAME: 'brightai-4x39',
   });
   assert.equal(rejected.code, 1, 'a second Node origin must not start');
-  assert.match(rejected.stderr, /ORIGIN_SERVICE_MISMATCH:brightai-4x39!=brightai-r51-audit/u);
+  assert.match(rejected.stderr, /ORIGIN_SERVICE_MISMATCH:brightai-4x39!=brightai-production/u);
 });
 
 test('the canonical Node origin still starts with the guard enabled', { skip: BUILT ? false : 'run `npm run build` first: dist/server/entry.mjs is missing' }, async () => {
@@ -247,7 +247,7 @@ test('the canonical Node origin still starts with the guard enabled', { skip: BU
       HOST: '127.0.0.1',
       PORT: String(port),
       AIGAS_REQUIRE_CANONICAL_ORIGIN: 'true',
-      RENDER_SERVICE_NAME: 'brightai-r51-audit',
+      RENDER_SERVICE_NAME: 'brightai-production',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -267,7 +267,7 @@ test('the canonical Node origin still starts with the guard enabled', { skip: BU
     });
     assert.equal(response.status, 200);
     assert.equal(JSON.parse(response.body).status, 'ok');
-    assert.match(stdout, /origin=brightai-r51-audit/u);
+    assert.match(stdout, /origin=brightai-production/u);
   } finally {
     if (child.exitCode === null && child.signalCode === null) {
       const exited = new Promise(resolve => child.once('exit', resolve));
