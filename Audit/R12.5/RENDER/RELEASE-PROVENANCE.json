@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "head": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+  "observed": {
+    "staticBrightAI": {
+      "commit": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+      "liveDeploy": "dep-dcgom5gn74is739out90",
+      "status": "live",
+      "releaseCheck": "n/a static"
+    },
+    "candidate": {
+      "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "readyzCommit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "consistent": true,
+      "claimedCommit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "artifactPresent": true,
+      "mismatch": false
+    },
+    "staging": {
+      "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "readyzCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "consistent": true
+    }
+  },
+  "rootCause": {
+    "code": "RELEASE_SOURCE_UNVERIFIED:release_sha_mismatch",
+    "cause": "Render dashboard retains an optional manual AIGAS_RELEASE_SHA from a prior deployment (candidate currently b17c3753…). When a new commit is deployed, build-version.mjs fails closed because AIGAS_RELEASE_SHA != HEAD, and server.mjs refuses the artifact at startup.",
+    "notACodeBugToWeaken": "Verification is correct fail-closed behavior; do not disable AIGAS_REQUIRE_PINNED_RELEASE or mismatch checks.",
+    "fix": "In the approved cutover, atomically set AIGAS_RELEASE_SHA to the approved 40-char release commit before deploying (or remove it and rely on Render-injected RENDER_GIT_COMMIT). Verify RENDER_GIT_COMMIT == AIGAS_RELEASE_SHA (when set) == version.json commit == /readyz/ commit == Render deploy commit == Git main SHA."
+  },
+  "localVerification": {
+    "buildVersionCommit": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+    "tests": [
+      "tests/build-version.test.mjs PASS",
+      "tests/release-manifest.test.mjs PASS",
+      "tests/origin-contract.test.mjs PASS"
+    ]
+  }
+}

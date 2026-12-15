@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "source": "render deploys list -o json (read-only)",
+  "services": {
+    "srv-d7m5bcjbc2fs73826v20": [
+      {
+        "id": "dep-dcgom5gn74is739out90",
+        "status": "live",
+        "commit": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+        "createdAt": "2026-12-15T18:46:46.790777Z",
+        "finishedAt": "2026-12-15T18:47:08.732559Z",
+        "trigger": "new_commit"
+      },
+      {
+        "id": "dep-dcgo84942hec739arfag",
+        "status": "deactivated",
+        "commit": "d5d86c694651b3371351f449fe5b05120368a1ed"
+      },
+      {
+        "id": "dep-dcglv75bedkc73foad80",
+        "status": "deactivated",
+        "commit": "5fde9c850a6c2f36f9be3454899506fa8d1dbac1"
+      }
+    ],
+    "srv-dc400fk9v7es73df3cc0": [
+      {
+        "id": "dep-dcghslg473hc73ad49sg",
+        "status": "live",
+        "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+        "createdAt": "2026-12-15T11:02:46.57536Z",
+        "finishedAt": "2026-12-15T11:03:44.050988Z",
+        "trigger": "api"
+      },
+      {
+        "id": "dep-dcghrmkipgvc73flvhsg",
+        "status": "build_failed",
+        "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+        "createdAt": "2026-12-15T11:00:42.594459Z",
+        "finishedAt": "2026-12-15T11:01:27.874774Z",
+        "trigger": "api"
+      }
+    ],
+    "srv-dc95jn8m7kps73fek4ng": [
+      {
+        "id": "dep-dcdhlmfb9u1s73bgeeqg",
+        "status": "live",
+        "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+        "createdAt": "2026-12-10T21:34:17.989398Z",
+        "finishedAt": "2026-12-10T21:35:31.22265Z",
+        "trigger": "manual"
+      }
+    ]
+  },
+  "productionNodeDeployment": {
+    "status": "NOT EXECUTED — requires owner approval",
+    "reasoning": "No production Node service exists; static BRIGHTAI autoDeploy serves current HEAD as static only."
+  }
+}

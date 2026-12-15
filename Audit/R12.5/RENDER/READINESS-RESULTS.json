@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "live": {
+    "productionApex": {
+      "/healthz/": 404,
+      "/readyz/": 404,
+      "note": "static origin cannot answer Node probes"
+    },
+    "candidate": {
+      "http": 200,
+      "commit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "status": "ready",
+      "state": "ready",
+      "dependencies": {
+        "database": "READY",
+        "auth": "READY",
+        "authProbe": "CACHED",
+        "portal": "ENABLED"
+      },
+      "releaseConsistent": true,
+      "service": "brightai-r51-audit"
+    },
+    "staging": {
+      "http": 200,
+      "commit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "status": "ready",
+      "state": "ready",
+      "note": "false green under new contract: staging schema lacks 0064-0066 markers; local new readiness returns SCHEMA_MISSING/blocked until migration applied"
+    }
+  },
+  "local": {
+    "command": "node scripts/server.mjs with AIGAS_APP_ENABLED=false, no DATABASE_URL, production NODE_ENV, HEAD build",
+    "healthz": {
+      "http": 200,
+      "commit": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+      "status": "ok"
+    },
+    "readyz": {
+      "http": 503,
+      "dependencyStatus": "temporarily unavailable",
+      "note": "honest not-ready without DB; no secrets disclosed"
+    },
+    "tests": {
+      "unit": "tests/healthz.test.mjs + tests/node-readiness.test.mjs PASS including new 0064-0066 marker fail-closed cases",
+      "integration": "tests/healthz-integration.test.mjs PASS (1 skip: requires HEALTHZ_READY_DATABASE_URL)"
+    }
+  }
+}

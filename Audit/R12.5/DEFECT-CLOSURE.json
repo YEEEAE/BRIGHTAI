@@ -1,0 +1,84 @@
+[
+  {
+    "id": "D1",
+    "severity": "P1",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/REGRESSION/finaldb.json"
+  },
+  {
+    "id": "D2",
+    "severity": "P1",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/HUMAN-GATE/after-model.json"
+  },
+  {
+    "id": "D3",
+    "severity": "P1",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/LEDGER/after-model.json"
+  },
+  {
+    "id": "D4",
+    "severity": "P1",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/FIREWALL/after.json"
+  },
+  {
+    "id": "D5",
+    "severity": "P2",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/SECURE-CHAT/after.json"
+  },
+  {
+    "id": "D6",
+    "severity": "P2",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/KERNEL/after.json"
+  },
+  {
+    "id": "D7",
+    "severity": "P1",
+    "status": "CLOSED LOCAL (R12.4) — unchanged",
+    "evidence": "Audit/R12.4/AUTH-AND-ENTITLEMENTS/header.json"
+  },
+  {
+    "id": "D8",
+    "severity": "P0",
+    "defect": "Static production origin lacks auth, lab and readiness",
+    "status": "OPEN — BLOCKED ON OWNER APPROVAL",
+    "evidence": "Live probes 2026-12-15T19:00Z: brightai.live / 200; /healthz /readyz /app/lab/* /auth/* /app/api/* 404; /lab/* and /demo/governance 200 legacy; headers only nosniff. DNS points to Cloudflare -> static Render srv-d7m5bcjbc2fs73826v20.",
+    "requiredAction": "Approve production Node service + pinned release + env, then Cloudflare cutover and worker deploy (APPROVAL-REGISTER A1-A3)."
+  },
+  {
+    "id": "D9",
+    "severity": "P0",
+    "defect": "Production DB lacks runtime role and schema parity",
+    "status": "OPEN — BLOCKED ON OWNER APPROVAL",
+    "evidence": "Neon live query: young-frog production has 31 tables, 2 policies, 0 aigas_runtime, no ops ledger; audit baseline has 76 tables, 152 policies, runtime role; local PG18 delta rehearsal PASS.",
+    "requiredAction": "Approve snapshot/restore verification and delta migration of 52 steps plus least-privilege login role (APPROVAL-REGISTER B1-B4)."
+  },
+  {
+    "id": "D10",
+    "severity": "P1",
+    "defect": "Staging lab 404",
+    "status": "OPEN — BLOCKED ON OWNER APPROVAL",
+    "evidence": "Live staging commit 69e872cc (2026-12-10) predates lab SSR closure; /app/lab/ etc 404, /healthz/ and /readyz/ 200. Local build of HEAD serves all seven routes 200. Staging deploy and migrations 0063-0066 required.",
+    "requiredAction": "Approve staging migration 0063-0066 and deploy of approved HEAD to brightai-auth-staging."
+  },
+  {
+    "id": "D11",
+    "severity": "P1",
+    "defect": "Staging two public tables without RLS",
+    "status": "OPEN — FIX PREPARED, NOT CLOSED",
+    "evidence": "Neon live query: staging rapid-smoke has 76 tables, 149 policies, 2 tables without RLS: aigas_trial_rate_limits, aigas_trial_auth_events; ledger ends at 0062 (58 receipts); audit ends at 0066 (62 receipts). 0066 is rehearsed PASS locally (76 tables, 0 missing RLS). New readiness guard fails closed on these markers.",
+    "requiredAction": "Apply 0063-0066 to staging after approval and verify 0 no-RLS tables and 152 policies."
+  },
+  {
+    "id": "D12",
+    "severity": "review",
+    "defect": "css-what advisory chain, five moderate npm findings",
+    "status": "CLOSED LOCAL — PRODUCTION BUILD NOT YET VERIFIED",
+    "evidence": "package.json overrides css-what=8.1.0; npm audit reports 0 vulnerabilities; npm run build exit 0 (75 public pages); npm run typecheck 0 errors; full node test suite exit 0.",
+    "requiredAction": "Re-run npm audit and build on the approved production release service after approval."
+  }
+]

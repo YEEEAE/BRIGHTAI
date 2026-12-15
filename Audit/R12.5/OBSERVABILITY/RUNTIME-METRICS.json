@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "production": "NOT MEASURED — no production Node service; brightai.live static (no runtime metrics, no /healthz//readyz)",
+  "candidate": {
+    "samples": "single-shot probes only",
+    "readyz": "200 commit b17c3753, deps READY, release.consistent=true",
+    "note": "long-term stability/error rate NOT PROVEN"
+  },
+  "local": {
+    "healthz": "200",
+    "readyz": "503 expected without DB",
+    "routes": "7 lab routes 200, legacy 301",
+    "build": "exit 0, 75 pages",
+    "tests": "994/965 pass/0 fail/29 skip (7.1s)"
+  },
+  "vendor": {
+    "sentry": "not configured on services; AIGAS_SENTRY_* absent",
+    "posthog": "not configured; AIGAS_POSTHOG_* absent",
+    "ga4": "edge worker source present; live headers indicate worker not active; real journey events NOT VERIFIED"
+  },
+  "stability": "NOT PROVEN — requires post-cutover sampling and logs"
+}

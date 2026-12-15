@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "environment": "PRODUCTION",
+  "status": "NOT RUN — BLOCKED",
+  "blocker": "brightai.live is still Render static; /app/lab/*, /auth/*, /healthz/, /readyz/ return 404. Owner approval required for production Node deploy, Neon migration, Google config/cutover.",
+  "steps": [
+    {
+      "id": "J1",
+      "action": "Visit https://brightai.live",
+      "expected": "public homepage 200",
+      "actual": "200 static",
+      "status": "PASS (public static only)"
+    },
+    {
+      "id": "J2",
+      "action": "Click جرّب",
+      "expected": "direct Google OAuth start without intermediate sign-in page",
+      "actual": "static site cannot run /auth/google/start; fetch returns 404",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "J3",
+      "action": "Google account selection/consent",
+      "expected": "Google OAuth real account returns to brightai.live",
+      "actual": "NOT TESTED",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "J4",
+      "action": "Callback + session",
+      "expected": "session cookie + /app/lab/ 200",
+      "actual": "NOT TESTED",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "J5",
+      "action": "Consent/trial provisioning",
+      "expected": "48h isolated workspace",
+      "actual": "NOT TESTED",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "J6",
+      "action": "Five products + Kernel routes",
+      "expected": "all 7 routes functional with session",
+      "actual": "live 404; candidate 200 but audit data",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "J7",
+      "action": "Deterministic operations persisted in Neon",
+      "expected": "writes persisted + Ledger evidence",
+      "actual": "NOT TESTED in production",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "J8",
+      "action": "Profile/Settings",
+      "expected": "200/302 per session with no-store",
+      "actual": "NOT TESTED in production",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "J9",
+      "action": "Logout, re-login, trial window preserved",
+      "expected": "new session, same trial clock",
+      "actual": "NOT TESTED in production",
+      "status": "NOT TESTED"
+    }
+  ],
+  "localEvidence": {
+    "status": "PASS LOCAL (R12.4 Chrome E2E with synthetic Google fixture + PG18 + five products + local Ollama qwen3.5:4b)",
+    "notTransferableToProduction": true,
+    "screenshots": "Audit/R12.5/BROWSER/screenshots/local-*.png (local public pages only)"
+  },
+  "screenshots": [
+    "local-home-1440.png",
+    "local-lab-1440.png",
+    "local-lab-390.png"
+  ]
+}

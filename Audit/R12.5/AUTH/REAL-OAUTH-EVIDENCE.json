@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "status": "NOT TESTED — BLOCKED",
+  "reason": "Production Node origin and cutover not approved/executed; real Google OAuth cannot be exercised from https://brightai.live while it serves static 404s. No owner test account or manual consent supplied; no fixture is counted as real OAuth.",
+  "productionNeonAuthVerified": {
+    "source": "Neon MCP get_neon_auth_config project young-frog-60183055 branch br-young-bird-b43proeb",
+    "provider": "standard (Google OAuth client_id and client_secret present; values not printed)",
+    "trusted_origins": [
+      "https://brightai.live"
+    ],
+    "allow_localhost": false,
+    "require_email_verification": true,
+    "base_url_host": "ep-quiet-resonance-b4ad4356.neonauth.c-6.us-east-2.aws.neon.tech",
+    "jwks_url_present": true,
+    "auth_users": 0
+  },
+  "localEvidenceHistorical": {
+    "fixture": "R12.3/R12.4 Google fixture + Chrome; not equivalent to real Google authentication",
+    "certificates": "local HTTPS test harness",
+    "notUsedAsRealOAuth": true
+  },
+  "requiredProductionCapture": [
+    "Test ID",
+    "Release SHA",
+    "URL",
+    "preconditions",
+    "new vs returning user",
+    "action",
+    "expected/actual",
+    "HTTP status",
+    "callback response",
+    "Neon auth user row created",
+    "trial workspace/consent row",
+    "session cookies flags (redacted)",
+    "screenshot without PII",
+    "correlation id"
+  ],
+  "notRunCases": [
+    "new user",
+    "returning user",
+    "active session",
+    "Google cancel",
+    "consent denied",
+    "invalid callback",
+    "expired/replayed state",
+    "duplicate clicks",
+    "direct product URL",
+    "mobile sign-in",
+    "logout/re-login",
+    "trial resume"
+  ],
+  "postApprovalBlockers": [
+    "D8 Node origin",
+    "D9 production DB migration",
+    "Cloudflare cutover",
+    "real Google account consent by owner"
+  ]
+}

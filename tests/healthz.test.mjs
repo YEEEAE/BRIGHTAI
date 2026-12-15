@@ -48,6 +48,30 @@ function stubPostgres({ rows = [{ kernel_schema: true }], queryError, connectErr
   };
 }
 
+function stubPortalPostgres(trial = {}) {
+  pg.Client.prototype.connect = async () => {};
+  pg.Client.prototype.end = async () => {};
+  pg.Client.prototype.query = async sql => {
+    if (/SET LOCAL ROLE/.test(sql)) return { rows: [] };
+    if (/pg_roles/.test(sql)) return { rows: [{ role: 'aigas_runtime', rolsuper: false, rolbypassrls: false }] };
+    if (/session_user AS login/.test(sql)) return { rows: [{ login: 'aigas_app_login', owns_tables: false }] };
+    if (/relforcerowsecurity AS enforced/.test(sql)) return { rows: [{ enforced: true, writable: true }] };
+    if (/AS risk_details/.test(sql)) {
+      return {
+        rows: [{
+          workspace: true, retention: true, recovery: true,
+          risk_details: true, approval_description: true,
+          rate_limits_rls: true, auth_events_rls: true,
+          abuse_client_deny: true, abuse_append_policy: true,
+          ...trial,
+        }],
+      };
+    }
+    if (/AS ready/.test(sql)) return { rows: [{ ready: true }] };
+    return { rows: [{ kernel_schema: true }] };
+  };
+}
+
 function assertFixedEnvelope(body) {
   assert.deepEqual(Object.keys(body).sort(), ['checkedAt', 'commit', 'dependencies', 'error', 'release', 'schema', 'service', 'state', 'status', 'version']);
   assert.deepEqual(Object.keys(body.dependencies).sort(), ['auth', 'authProbe', 'database', 'portal']);
@@ -139,6 +163,51 @@ test('a missing kernel schema answers 503 blocked', async t => {
   const body = await response.json();
   assert.equal(body.state, 'blocked');
   assert.equal(body.dependencies.database, 'SCHEMA_MISSING');
+});
+
+test('portal readiness fails closed when trial schema markers (0064-0066) are missing', async t => {
+  prepare(t);
+  process.env.AIGAS_APP_ENABLED = 'true';
+  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
+  configureAuth();
+  for (const missing of [
+    { risk_details: false },
+    { approval_description: false },
+    { rate_limits_rls: false },
+    { auth_events_rls: false },
+    { abuse_client_deny: false },
+    { abuse_append_policy: false },
+  ]) {
+    stubPortalPostgres(missing);
+    const response = await readyResponse('GET');
+    assert.equal(response.status, 503, JSON.stringify(missing));
+    const body = await response.json();
+    assertFixedEnvelope(body);
+    assert.equal(body.state, 'blocked', JSON.stringify(missing));
+    assert.equal(body.dependencies.database, 'SCHEMA_MISSING', JSON.stringify(missing));
+    assertNoDisclosure(JSON.stringify(body));
+  }
+});
+
+test('portal readiness answers 200 only when every required schema marker is present', async t => {
+  prepare(t);
+  process.env.AIGAS_APP_ENABLED = 'true';
+  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
+  configureAuth();
+  stubPortalPostgres();
+
+  const response = await readyResponse('GET');
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assertFixedEnvelope(body);
+  assert.equal(body.status, 'ready');
+  assert.equal(body.state, 'ready');
+  assert.deepEqual(body.dependencies, {
+    database: 'READY', auth: 'READY', authProbe: 'SKIPPED', portal: 'ENABLED',
+  });
+  assertNoDisclosure(JSON.stringify(body));
 });
 
 test('a configured runtime role is used but never returned', async t => {

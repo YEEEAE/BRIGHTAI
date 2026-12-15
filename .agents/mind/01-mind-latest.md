@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-15 R12.5 LOCAL: D12 مغلق محليًا (`css-what@8.1.0` override، audit 0، build/typecheck PASS)؛ `/readyz/` يرفض نقص 0064–0066 (`SCHEMA_MISSING`)؛ حزمة 994 اختبارًا: 965 PASS/0 FAIL/29 SKIP؛ rehearsal PG18 76 جدولًا/0 RLS PASS؛ حيًا الإنتاج static 6ad2af2 و7 مسارات 404، staging 69e872cc 404 ومخطط 0062 بجدولين بلا RLS، production 31 جدولًا/بلا `aigas_runtime`/بلا snapshot، score إنتاجي 0/100؛ لا تنفيذ خارجي. `Audit/R12.5/`.
 - 2026-12-15 R12.4 VERIFIED Render static d5d86c69 via Cloudflare brightai-4x39. 7 lab routes, Google entry /auth/sign-in/ and readiness 404. Neon production 31 tables without runtime, staging two tables without RLS. NO-GO.
 - 2026-12-15 R12.3: إصلاح 7 اختبارات عقد قديم → الحزمة 991 اختبارًا: 962 PASS / 0 FAIL / 29 SKIP، typecheck/build PASS، rehearsal PG18 76 جدولًا PASS، E2E Chrome (Google fixture + 5 منتجات + Ollama محلي `qwen3.5:4b` مع متابعة محادثة) PASS. أصلح OAuth: منع النقر المكرر + قائمة سماح صارمة لهدف المزوّد + توحيد زر الحساب؛ أصلح إظهار متابعة Secure Chat. `Audit/R12.3/` (13 ملفًا + evidence/).
 - 2026-12-15 R12.3 حيًا: `brightai.live` ما زال Render static `5fde9c85` (custom domains verified، autoDeploy=yes): 7 مسارات رسمية و`/auth` و`/healthz` و`/readyz` و`/app/api` = 404، و`/lab/*` (+`/demo/governance/`) = 200 قديمة تُخالف التحويل الرسمي، والهيدرات `nosniff` فقط. المرشح `brightai-r51-audit` = `b17c3753`: 7 مسارات 200/no-store وAPIs 401 لكنه بلا `AIGAS_GOOGLE_OAUTH_ENABLED`/`AIGAS_REQUIRE_PINNED_RELEASE` وعلى Neon audit. staging `69e872cc` و`/app/lab/` 404.
@@ -52,6 +53,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R12.5 تجهيز تفعيل الإنتاج
+- **تم:** إغلاق D12 محليًا عبر override `css-what@8.1.0`؛ تقوية `/readyz/` لتشترط مخطط التجربة 0064–0065 وRLS/سياسات 0066؛ تجهيز تقارير وخطة/طلب اعتماد R12.5 من قراءة Render CLI/Neon MCP/dig/curl.
+- **التحقق:** PASS محليًا — audit 0، build 75 صفحة، typecheck 0 أخطاء، 994 اختبارًا (965 PASS/0 FAIL/29 SKIP)، rehearsal PG18 76 جدولًا/0 RLS/16 سلبيًا، 7 مسارات محلية 200 وlegacy 301 وخطوط أمان كاملة.
+- **الحالة:** BLOCKED خارجيًا — D8–D11 تحتاج تفويض المالك (commit/push، Neon staging/prod snapshot+ترحيل، Render Node إنتاجي، Cloudflare cutover، Google حقيقي)؛ score إنتاجي 0/100؛ لا push/deploy/DDL/DNS.
+- **ملفات:** `src/server/kernel/db.mjs`, `package.json`, `Audit/R12.5/APPROVAL-REGISTER.md`.
+- **مفتوح:** حِزم الاعتماد 1–5؛ الإنتاج ما زال static؛ staging 404؛ حقيقة Google الإنتاجي غير مثبتة.
 ## [2026-12-15] — R12.4 قبول مستقل
 - **تم:** إصلاح استشارتي Human Gate وLedger، عرض Firewall وChat، تباين Kernel، عزل 26 قاعدة، ومعالجة رجوع CTA عند غياب مسار الدخول.
 - **التحقق:** 988 PASS / 4 SKIP، استدلال محلي من الواجهات الخمس مع إيصالات وChrome بمصادقة اصطناعية، 7 live synthetic PASS، بناء وأنواع وروابط وCTA ثابت وNode PASS.

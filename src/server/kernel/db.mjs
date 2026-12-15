@@ -73,8 +73,29 @@ export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations =
         to_regclass('public.aigas_trial_workspaces') IS NOT NULL AS workspace,
         to_regprocedure('public.aigas_run_trial_retention(boolean)') IS NOT NULL AS retention,
         EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public'
-          AND table_name='aigas_auth_revocation_attempts' AND column_name='resolved_at') AS recovery`);
+          AND table_name='aigas_auth_revocation_attempts' AND column_name='resolved_at') AS recovery,
+        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public'
+          AND table_name='aigas_trial_assessments' AND column_name='details') AS risk_details,
+        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public'
+          AND table_name='aigas_trial_approvals' AND column_name='description') AS approval_description,
+        COALESCE((SELECT relrowsecurity FROM pg_class
+          WHERE oid = to_regclass('public.aigas_trial_rate_limits')), false) AS rate_limits_rls,
+        COALESCE((SELECT relrowsecurity FROM pg_class
+          WHERE oid = to_regclass('public.aigas_trial_auth_events')), false) AS auth_events_rls,
+        (SELECT count(*)::int FROM pg_policies WHERE schemaname='public'
+          AND tablename IN ('aigas_trial_rate_limits','aigas_trial_auth_events')
+          AND policyname='aigas_client_deny') = 2 AS abuse_client_deny,
+        EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public'
+          AND tablename='aigas_trial_auth_events' AND policyname='aigas_runtime_append') AS abuse_append_policy`);
       if (!trial.workspace || !trial.retention || !trial.recovery) return { state: 'SCHEMA_MISSING' };
+      // Readiness must refuse a schema that lacks the migrations the portal
+      // contract depends on (0064 risk details, 0065 approval description,
+      // 0066 abuse-table RLS). Staging at 0062 answered ready despite these
+      // gaps; the platform health check is the last gate before traffic.
+      if (!trial.risk_details || !trial.approval_description || !trial.rate_limits_rls
+        || !trial.auth_events_rls || !trial.abuse_client_deny || !trial.abuse_append_policy) {
+        return { state: 'SCHEMA_MISSING' };
+      }
       const { rows: [acl] } = await client.query(`SELECT
         has_table_privilege('public.aigas_trial_workspaces', 'SELECT')
           AND has_column_privilege('public.aigas_auth_revocation_attempts', 'resolved_at', 'UPDATE')

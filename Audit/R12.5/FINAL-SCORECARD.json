@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-15T19:21:05.973Z",
+  "sha": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+  "environment": "PRODUCTION",
+  "note": "Production acceptance score only; local preparation is listed separately and is not transferred to production points. FAIL/BLOCKED/NOT TESTED = 0; no partial credit across environments.",
+  "axes": [
+    {
+      "axis": "Production Node Runtime",
+      "weight": 15,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "No production Node service; brightai.live is Render static; /healthz /readyz /app 404. Local build and readiness tests PASS only."
+    },
+    {
+      "axis": "Neon Schema & Runtime Security",
+      "weight": 20,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "Production 31 tables/2 policies/no aigas_runtime/no ledger; local PG18 delta rehearsal PASS but not applied to production."
+    },
+    {
+      "axis": "Staging Acceptance",
+      "weight": 10,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "Staging 69e872cc 404 on seven lab routes; schema at 0062 with 2 tables without RLS."
+    },
+    {
+      "axis": "Cloudflare & Domain Routing",
+      "weight": 15,
+      "status": "FAIL",
+      "score": 0,
+      "reason": "Apex routes to static origin; legacy /lab/* 200; six security headers missing live; private 404 cached public; worker not active."
+    },
+    {
+      "axis": "Real Google Authentication",
+      "weight": 15,
+      "status": "NOT TESTED",
+      "score": 0,
+      "reason": "Production Neon Google provider configured but real Google OAuth blocked by production origin; fixture/local runs not counted."
+    },
+    {
+      "axis": "Customer Journey & Product Availability",
+      "weight": 10,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "Seven production routes 404; no real trial session/product journey; local Chrome synthetic evidence not transferable."
+    },
+    {
+      "axis": "Security & Privacy",
+      "weight": 10,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "D12 closed locally (audit 0); local headers/cache/RLS tests PASS; production headers/cache/RLS/real session isolation not verified. No transfer from local."
+    },
+    {
+      "axis": "Observability & Rollback Readiness",
+      "weight": 5,
+      "status": "BLOCKED",
+      "score": 0,
+      "reason": "No production runtime metrics/logs/error review; Cloudflare snapshot and Neon restore rehearsal not executed; plans ready."
+    }
+  ],
+  "productionScore": 0,
+  "productionDecision": "NOT ACCEPTED — BLOCKED ON EXTERNAL APPROVALS",
+  "localPreparation": {
+    "gateA": "PASS",
+    "build": "PASS (exit 0, 75 public pages)",
+    "typecheck": "PASS (0 errors, 12 hints)",
+    "tests": {
+      "total": 994,
+      "pass": 965,
+      "fail": 0,
+      "skipped": 29,
+      "exit": 0,
+      "note": "+2 tests added for readiness schema; none deleted or weakened"
+    },
+    "migrationRehearsal": "PASS (PG18.6; 76 tables; 0 no-RLS; 16 negative; fresh/delta/resume/failure)",
+    "dependencyAudit": {
+      "before": 5,
+      "after": 0,
+      "fix": "css-what override 8.1.0"
+    },
+    "localRoutes": "seven /app/lab/* 200; legacy 301; health 200; ready 503 without DB; full headers"
+  },
+  "requiredToReachAcceptance": [
+    "Bundle 1: commit/push approved release + staging migration 0063-0066 + staging deploy/verification",
+    "Bundle 2: Neon production snapshot/restore evidence + delta migration + least-privilege runtime login",
+    "Bundle 3: independent production Node service with environment contract and pinned release provenance",
+    "Bundle 4: Cloudflare worker deploy + DNS cutover + cache/header/SEO verification",
+    "Bundle 5: real Google OAuth with owner test account + customer journey + 24-48h monitoring"
+  ]
+}

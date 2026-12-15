@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "localAndCandidate": {
+    "privatePaths": [
+      "/app/*",
+      "/auth/*"
+    ],
+    "headersObserved": [
+      "cache-control: no-store, max-age=0",
+      "cdn-cache-control: no-store",
+      "cloudflare-cdn-cache-control: no-store",
+      "x-robots-tag: noindex, nofollow for private responses",
+      "vary: Authorization, Cookie"
+    ],
+    "candidateSample": "/app/lab/ 200 no-store; /auth/sign-in/ 302 private, no-store; /app/api/kernel/ 401 private, no-store (prior evidence)"
+  },
+  "liveStatic": {
+    "/app/lab/": {
+      "status": 404,
+      "cacheControl": "public, max-age=0, s-maxage=300",
+      "finding": "static origin serves 404 with public cache; no user data because static has no session, but this violates private-surface cache isolation once auth works and must be removed by cutover"
+    }
+  },
+  "worker": {
+    "source": "cloudflare/workers/ga4-injector hardenEdgeResponse sets private no-store/noindex for /app,/auth,/lab paths",
+    "unitTests": "tests/security-headers-edge.test.mjs PASS",
+    "deployed": "NOT VERIFIED / NOT ACTIVE (live headers show no CSP/cache overrides)"
+  },
+  "verdict": "LOCAL PASS; PRODUCTION BLOCKED pending cutover and cache purge; verify no cross-user cache leak after Node origin is bound."
+}

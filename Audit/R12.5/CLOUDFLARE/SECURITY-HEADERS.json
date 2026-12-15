@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "required": [
+    "Content-Security-Policy",
+    "Strict-Transport-Security",
+    "X-Content-Type-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "X-Frame-Options"
+  ],
+  "local": {
+    "allSix": true,
+    "tests": "tests/security-headers-edge.test.mjs + tests/security-headers-smoke.mjs PASS (full suite)",
+    "sample": "local /app/lab/ has CSP, HSTS, nosniff, XFO, Referrer-Policy, Permissions-Policy"
+  },
+  "candidate": {
+    "allSix": true,
+    "sample": "candidate /app/lab/ 200 and /auth/sign-in/ 302 have full headers",
+    "observedMissing": []
+  },
+  "liveProduction": {
+    "allSix": false,
+    "present": [
+      "x-content-type-options: nosniff"
+    ],
+    "missing": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Frame-Options",
+      "Referrer-Policy",
+      "Permissions-Policy"
+    ],
+    "rootCause": "static Render origin emits only nosniff; Cloudflare worker source exists in repo but live response not hardened, so worker not active/attached",
+    "fix": "After Node origin ready, deploy current cloudflare/workers/ga4-injector (preserving OAuth/analytics allowlist) and verify headers on public/private/404/5xx; TLS full strict and HTTPS enforced."
+  }
+}

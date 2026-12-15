@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "sources": [
+    "Render CLI v2.15.1 services list/deploys list (read-only)",
+    "Render REST API verify/custom-domains read-only",
+    "Render MCP unavailable: unauthorized"
+  ],
+  "services": [
+    {
+      "name": "BRIGHTAI",
+      "id": "srv-d7m5bcjbc2fs73826v20",
+      "type": "static_site",
+      "autoDeploy": "yes",
+      "branch": "main",
+      "liveCommit": "6ad2af24575aaf2632c4f8191bdb04f5319df41a",
+      "url": "https://brightai-4x39.onrender.com",
+      "customDomains": [
+        "brightai.live (verified)",
+        "www.brightai.live (verified)"
+      ],
+      "publishPath": "dist/client",
+      "buildCommand": "npm ci && npm run build",
+      "envNames": [
+        "deepseekai_MODEL",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "GROQ_API_KEY",
+        "GROQ_MODEL",
+        "NODE_ENV",
+        "NODE_VERSION"
+      ],
+      "notes": "Receives production brightai.live traffic; serves only static dist/client, hence 404 for auth/lab/APIs."
+    },
+    {
+      "name": "brightai-r51-audit",
+      "id": "srv-dc400fk9v7es73df3cc0",
+      "type": "web_service",
+      "runtime": "node",
+      "autoDeploy": "no",
+      "branch": "main",
+      "liveCommit": "b17c37536f2338129ff5ad306c85ae4566d4f3de",
+      "url": "https://brightai-r51-audit.onrender.com",
+      "plan": "free",
+      "region": "ohio",
+      "healthCheckPath": "/readyz/",
+      "buildCommand": "npm ci && npm run build",
+      "startCommand": "npm start",
+      "customDomains": [],
+      "envNames": [
+        "AIGAS_API_ORIGINS",
+        "AIGAS_APP_ENABLED",
+        "AIGAS_DB_RUNTIME_ROLE",
+        "AIGAS_HEALTH_AUTH_PROBE",
+        "AIGAS_RELEASE_SHA",
+        "AIGAS_REQUIRE_RLS",
+        "AIGAS_TRIAL_AUTH_SECRET",
+        "AIGAS_TRIAL_IP_HASH_SECRET",
+        "AIGAS_TRIAL_OPERATIONS",
+        "BRIGHTAI_STAGING_ORIGIN",
+        "DATABASE_URL",
+        "HOST",
+        "NEON_AUTH_BASE_URL",
+        "NEON_AUTH_JWKS_URL",
+        "NODE_VERSION"
+      ],
+      "notes": "Isolated audit candidate tied to audit Neon DB; do not repurpose as production. Missing Google OAuth flag, pinned/canonical flags, SC context key."
+    },
+    {
+      "name": "brightai-auth-staging",
+      "id": "srv-dc95jn8m7kps73fek4ng",
+      "type": "web_service",
+      "runtime": "node",
+      "autoDeploy": "no",
+      "branch": "main",
+      "liveCommit": "69e872cc5b635a21af817e6a5ef4e2050c53c7d4",
+      "url": "https://brightai-auth-staging.onrender.com",
+      "plan": "free",
+      "region": "ohio",
+      "healthCheckPath": "/readyz/",
+      "buildCommand": "guards && npm ci && npm run build",
+      "startCommand": "export DATABASE_URL=\"$(cat /etc/secrets/brightai-staging-database-url)\" && exec npm start",
+      "customDomains": [],
+      "envNames": [
+        "AIGAS_API_ORIGINS",
+        "AIGAS_APP_ENABLED",
+        "AIGAS_DB_RUNTIME_ROLE",
+        "AIGAS_GOOGLE_OAUTH_ENABLED",
+        "AIGAS_HEALTH_AUTH_PROBE",
+        "AIGAS_REQUIRE_PINNED_RELEASE",
+        "AIGAS_REQUIRE_RLS",
+        "AIGAS_TRIAL_AUTH_SECRET",
+        "AIGAS_TRIAL_IP_HASH_SECRET",
+        "BRIGHTAI_STAGING_ORIGIN",
+        "HOST",
+        "NEON_AUTH_BASE_URL",
+        "NEON_AUTH_JWKS_URL",
+        "NODE_VERSION"
+      ],
+      "notes": "Old build predating lab SSR; /app/lab/* 404. Needs migration 0063-0066 and redeploy of approved HEAD."
+    },
+    {
+      "name": "PRODUCTION NODE (not created)",
+      "id": null,
+      "type": "web_service",
+      "status": "MISSING",
+      "recommendation": "Create independent production Node service (e.g. brightai-production) with production Neon/Render env; update render.yaml canonical name in the approved release commit. Keep BRIGHTAI static as rollback until verified."
+    }
+  ]
+}

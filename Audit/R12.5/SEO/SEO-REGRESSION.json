@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "localTests": "npm run build + tests/sitemap-regression.test.mjs, seo-build, seo-redirects, editorial-schema, seo-keyword-coverage, internal-link-graph — included in full suite PASS",
+  "livePublicPages": {
+    "status": "PASS static 200 responses for sampled public routes; prior R12.4 75-page inventory retained",
+    "note": "post-cutover recrawl required to compare all 75 pages and canonical/robots"
+  },
+  "productionPostCutover": "NOT RUN — blocked by D8"
+}

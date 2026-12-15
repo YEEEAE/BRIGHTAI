@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "method": "Neon MCP read-only SQL (information_schema/pg_catalog) on live branches; semantic compare per table column digest plus object counts",
+  "branches": {
+    "production": {
+      "project_id": "young-frog-60183055",
+      "branch_id": "br-young-bird-b43proeb",
+      "name": "production"
+    },
+    "staging": {
+      "project_id": "rapid-smoke-85386515",
+      "branch_id": "br-cold-fog-be0qasyy",
+      "name": "staging"
+    },
+    "audit": {
+      "project_id": "raspy-surf-09603889",
+      "branch_id": "br-noisy-frog-bdwi4d6d",
+      "name": "audit"
+    }
+  },
+  "production_vs_audit": {
+    "status": "MISMATCH",
+    "table_counts": {
+      "production": 31,
+      "audit": 76
+    },
+    "missing_tables_count": 45,
+    "missing_tables": [
+      "aigas_account_deletion_requests",
+      "aigas_agent_runs",
+      "aigas_agent_steps",
+      "aigas_auth_revocation_attempts",
+      "aigas_auth_revocations",
+      "aigas_budget_reservations",
+      "aigas_checkpoints",
+      "aigas_command_idempotency",
+      "aigas_exploration_grants",
+      "aigas_hg_delegations",
+      "aigas_hg_grants",
+      "aigas_ld_anchors",
+      "aigas_ld_event_signatures",
+      "aigas_memory_deletions",
+      "aigas_outbox",
+      "aigas_product_entitlement_events",
+      "aigas_product_entitlements",
+      "aigas_provider_attempts",
+      "aigas_registry_decisions",
+      "aigas_registry_entries",
+      "aigas_release_readiness",
+      "aigas_risk_assist_attempts",
+      "aigas_self_service_trials",
+      "aigas_tenant_memory",
+      "aigas_tool_invocations",
+      "aigas_trial_approvals",
+      "aigas_trial_assessments",
+      "aigas_trial_assets",
+      "aigas_trial_auth_events",
+      "aigas_trial_consents",
+      "aigas_trial_deletions",
+      "aigas_trial_entitlements",
+      "aigas_trial_events",
+      "aigas_trial_firewall_checks",
+      "aigas_trial_ledger",
+      "aigas_trial_operators",
+      "aigas_trial_quota_limits",
+      "aigas_trial_quota_reservations",
+      "aigas_trial_quota_usage",
+      "aigas_trial_rate_limits",
+      "aigas_trial_requests",
+      "aigas_trial_sessions",
+      "aigas_trial_workspaces",
+      "aigas_workspace_idempotency",
+      "aigas_workspace_sso_requirements"
+    ],
+    "extra_tables": [],
+    "changed_columns_tables": [
+      {
+        "table": "aigas_audit_events",
+        "production_columns": 5,
+        "audit_columns": 8
+      },
+      {
+        "table": "aigas_fw_decisions",
+        "production_columns": 11,
+        "audit_columns": 13
+      },
+      {
+        "table": "aigas_hg_decisions",
+        "production_columns": 10,
+        "audit_columns": 12
+      },
+      {
+        "table": "aigas_hg_policies",
+        "production_columns": 7,
+        "audit_columns": 12
+      },
+      {
+        "table": "aigas_hg_requests",
+        "production_columns": 19,
+        "audit_columns": 23
+      },
+      {
+        "table": "aigas_policy_versions",
+        "production_columns": 17,
+        "audit_columns": 17
+      },
+      {
+        "table": "aigas_re_treatment_revisions",
+        "production_columns": 15,
+        "audit_columns": 20
+      }
+    ],
+    "policies": {
+      "production": 2,
+      "audit": 152
+    },
+    "force_rls": {
+      "production": 0,
+      "audit": 18
+    },
+    "runtime_role_present": {
+      "production": false,
+      "audit": true,
+      "staging": true
+    },
+    "migration_ledger": {
+      "production": "absent",
+      "staging": "58 APPLIED receipts ending 0062",
+      "audit": "62 APPLIED receipts ending 0066"
+    },
+    "objects": {
+      "production": {
+        "functions": 10,
+        "triggers": 15,
+        "indexes": 75,
+        "constraints": 511,
+        "sequences": 0,
+        "extensions": "pg_session_jwt,plpgsql",
+        "auth_users": 0
+      },
+      "audit": {
+        "functions": 55,
+        "triggers": 30,
+        "indexes": 167,
+        "constraints": 1259,
+        "sequences": 0,
+        "extensions": "plpgsql",
+        "auth_users": 3
+      }
+    },
+    "semantic_notes": [
+      "Production is the 31-table pre-delta baseline; DELTA_ORDER applies 52 migration steps ending at 0066.",
+      "Production has extension pg_session_jwt that audit lacks; delta migrations do not drop it and migration plan must preserve it.",
+      "Production auth provider is production-configured (standard Google provider, trusted origin https://brightai.live, allow_localhost=false, require_email_verification=true)."
+    ]
+  },
+  "staging_vs_audit": {
+    "status": "MISMATCH — 0063-0066 pending",
+    "table_counts": {
+      "staging": 76,
+      "audit": 76
+    },
+    "missing_tables": [],
+    "extra_tables": [],
+    "changed_columns_tables": [
+      {
+        "table": "aigas_trial_assessments",
+        "missing_column": "details (0064)",
+        "staging_columns": 11,
+        "audit_columns": 12
+      },
+      {
+        "table": "aigas_trial_approvals",
+        "missing_column": "description (0065)",
+        "staging_columns": 14,
+        "audit_columns": 15
+      }
+    ],
+    "rls": {
+      "staging_no_rls_tables": [
+        "aigas_trial_auth_events",
+        "aigas_trial_rate_limits"
+      ],
+      "audit_no_rls_tables": [],
+      "staging_policies": 149,
+      "audit_policies": 152,
+      "force_rls": 18
+    },
+    "ledger": {
+      "staging_max": "0062",
+      "audit_max": "0066",
+      "staging_missing": [
+        "0063_aigas_unified_trial.sql",
+        "0064_aigas_trial_risk_details.sql",
+        "0065_aigas_trial_approval_description.sql",
+        "0066_aigas_abuse_table_rls.sql"
+      ]
+    },
+    "objects": {
+      "staging": {
+        "functions": 55,
+        "triggers": 30,
+        "indexes": 167,
+        "constraints": 1257,
+        "extensions": "plpgsql",
+        "auth_users": 2
+      },
+      "audit": {
+        "functions": 55,
+        "triggers": 30,
+        "indexes": 167,
+        "constraints": 1259,
+        "extensions": "plpgsql",
+        "auth_users": 3
+      }
+    }
+  }
+}

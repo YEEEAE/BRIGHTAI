@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-15T19:18:19.354Z",
+  "cloudflareMcp": "UNAVAILABLE (no Cloudflare MCP tools exposed; no API credentials used; no Cloudflare changes)",
+  "dns": {
+    "nameservers": [
+      "celeste.ns.cloudflare.com",
+      "brad.ns.cloudflare.com"
+    ],
+    "apexA": [
+      "172.67.169.70",
+      "104.21.27.121"
+    ],
+    "wwwA": [
+      "172.67.169.70",
+      "104.21.27.121"
+    ],
+    "cname": "flattened by Cloudflare; prior R12.3/R12.4 evidence identifies origin brightai-4x39.onrender.com",
+    "proxied": true
+  },
+  "currentPath": "Customer -> Cloudflare proxy -> Render static site srv-d7m5bcjbc2fs73826v20 (brightai-4x39.onrender.com) -> dist/client only",
+  "targetPath": "Customer -> Cloudflare proxy (worker brightai-ga4-edge current source) -> independent Render Node production service -> Neon production PostgreSQL",
+  "liveSurface": {
+    "/": 200,
+    "/healthz/": 404,
+    "/readyz/": 404,
+    "/app/lab/": 404,
+    "/app/lab/firewall/": 404,
+    "/app/lab/kernel/": 404,
+    "/auth/sign-in/": 404,
+    "/auth/sign-up/": 404,
+    "/app/api/kernel/": 404,
+    "/lab/": 200,
+    "/demo/governance/": 200,
+    "headers": "server: cloudflare; rndr-id present; x-content-type-options: nosniff only; no CSP/HSTS/XFO/Referrer-Policy/Permissions-Policy on live HTML; cache-control public, max-age=0, s-maxage=300 on static 404s"
+  },
+  "workerSource": {
+    "repo": "cloudflare/workers/ga4-injector/index.mjs",
+    "routes": [
+      "brightai.live/*",
+      "www.brightai.live/*"
+    ],
+    "expectedHeaders": "six headers + private no-store/noindex; tests/security-headers-edge.test.mjs PASS locally",
+    "observedLive": "headers absent → worker not active or older/not deployed; requires owner approval to deploy/verify"
+  },
+  "legacyWorkerRemoval": "cloudflare/workers/lab-public is a temporary anonymous static-aid worker; must not be active after cutover. Source still present; do not deploy it."
+}

@@ -23,7 +23,12 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
   pg.Client.prototype.query = async sql => {
     if (sql.includes('AS kernel_schema')) return { rows: [{ kernel_schema: true }] };
     if (sql.includes('AS enforced') && sql.includes('AS writable')) return { rows: [{ enforced: true, writable: true }] };
-    if (sql.includes('AS workspace') && sql.includes('AS retention')) return { rows: [{ workspace: true, retention: true, recovery: true }] };
+    if (sql.includes('AS workspace') && sql.includes('AS retention')) return { rows: [{
+      workspace: true, retention: true, recovery: true,
+      risk_details: true, approval_description: true,
+      rate_limits_rls: true, auth_events_rls: true,
+      abuse_client_deny: true, abuse_append_policy: true,
+    }] };
     if (sql.includes('AS ready')) return { rows: [{ ready: true }] };
     return { rows: [{}] };
   };
