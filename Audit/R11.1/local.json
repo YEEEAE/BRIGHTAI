@@ -1,0 +1,765 @@
+{
+  "target": "local",
+  "results": [
+    {
+      "path": "/healthz/",
+      "status": 200,
+      "sha256": "4b9fb24ef3b800c14b6ab6ee3b96980934d19c3020fd61042eb9422c6c0ce6ed",
+      "cache": "no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/",
+      "status": 200,
+      "sha256": "12b0764b141d4c821ff2215ad57c08c6d6623ddb59f2007069e27ac44b1227d3",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/kernel/",
+      "status": 200,
+      "sha256": "fc5f095292059e19396409f64857b535461a2c432ea5a8da058e9ac2c6a31865",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/firewall/",
+      "status": 200,
+      "sha256": "bfa7277f041a0c9d99679047a5974a03bb66b2284585ecf981994085c191660b",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/risk-engine/",
+      "status": 200,
+      "sha256": "2469f734ef5189952e60d354182ff3a2c9571e61e586287f68071792ec5b6bf5",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/human-gate/",
+      "status": 200,
+      "sha256": "51d144de7f1ec8201379246f1188c1e131f2858698ea556bf9ac3e9c77638f8b",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/ledger/",
+      "status": 200,
+      "sha256": "2aa96b51bff54ced542ec8e215ae18bdf2775b7d34e6987a3852e3d37f160889",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/app/lab/secure-chat/",
+      "status": 200,
+      "sha256": "afb5a991a2bf85ab0e9a67d7c59bb3223174bddeee6c2310c358988f3ff5b703",
+      "cache": "no-store, max-age=0",
+      "robots": "index, follow",
+      "pass": true
+    },
+    {
+      "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+      "status": 200,
+      "sha256": "6090ef1b66635887da8b9177c4ed634d071a55afa13007498edde927cde7c605",
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": true
+    },
+    {
+      "path": "/docs/api-contract/",
+      "status": 200,
+      "sha256": "55d367cc31e6fdffd4bffcf6415f441f4217ce754da803a3122bf14475d2c53f",
+      "cache": "public, max-age=0",
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/firewall",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/firewall.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/firewall/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/human-gate",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/human-gate.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/human-gate/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/kernel",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/kernel.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/kernel/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/ledger",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/ledger.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/ledger/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/risk-engine",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/risk-engine.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/risk-engine/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/secure-chat",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/secure-chat.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/app/lab/secure-chat/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/developer-workbench",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/developer-workbench.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/developer-workbench/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/developer-workbench/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/firewall",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/firewall.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/firewall/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/firewall/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/governance",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/governance.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/governance/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/governance/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/human-gate",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/human-gate.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/human-gate/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/human-gate/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/kernel",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/kernel.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/kernel/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/kernel/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/ledger",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/ledger.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/ledger/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/ledger/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/risk-engine",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/risk-engine.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/risk-engine/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/risk-engine/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/secure-chat",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/secure-chat.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/secure-chat/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/demo/secure-chat/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/firewall",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/firewall.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/firewall/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/firewall/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/human-gate",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/human-gate.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/human-gate/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/human-gate/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/kernel",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/kernel.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/kernel/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/kernel/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/ledger",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/ledger.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/ledger/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/ledger/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/risk-engine",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/risk-engine.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/risk-engine/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/risk-engine/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/secure-chat",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/secure-chat.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/secure-chat/",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    },
+    {
+      "path": "/lab/secure-chat/index.html",
+      "status": 301,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache": null,
+      "robots": null,
+      "pass": true
+    }
+  ]
+}

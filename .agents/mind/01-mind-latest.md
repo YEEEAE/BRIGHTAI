@@ -2,8 +2,8 @@
 
 ## Current State
 - 2026-12-15 R10.4: سبعة مداخل /app/lab/ عامة SSR حتى عند تعطيل البوابة، والواجهة الخاصة بجلسة موثقة فقط. Node وWorker محليًا public/verified وno-store. المنشور 404 للسبعة.
-- 2026-12-11 R10.1: staging `69e872cc` جاهز 200 (DB/Auth/portal READY) ومصفوفة مسارات PASS؛ production Static يخدم 200 للصفحات prerendered و404 لكل SSR؛ المرشح `r51-audit` محجوب بـ`AIGAS_RELEASE_SHA=72050901…` وHealth Check فارغ؛ لا نشر/DNS/DDL.
-- `origin/main=b4f4363a…`; التغييرات بعد `69e872…` في `Audit/` فقط؛ `69e872…` ما زال آخر SHA لتطبيق المصدر. Render يفرض pin عبر `RENDER=true` رغم غياب مفتاح `AIGAS_REQUIRE_PINNED_RELEASE` من المتغيرات المباشرة.
+- 2026-12-15 R11.1 VERIFIED: GitHub main = Render Static 1c013843 (dist/client), brightai.live يطابق بصمة 404 للخدمة الثابتة؛ لا SHA مباشر للنطاق. Node brightai-r51-audit عند 72050901، /readyz/ 200 وportal DISABLED، healthCheckPath أصبح /readyz/ وفق Render؛ فشل نشر 69e872cc، سبب الفشل الحالي غير مثبت. لا تحوّل النطاق إليه قبل إعادة القبول.
+- staging 69e872cc تاريخي (R10.1)، لم يُعد اختباره في R11.1.
 - Neon: staging `rapid-smoke` عند `0062` (76 جدولًا/149 سياسة/جدولا abuse بلا RLS)؛ prod `young-frog` 31 جدولًا/سياسيتان/124 منحة؛ audit `raspy-surf` عند `0047`؛ `0066` يغلق RLS وrehearsal PASS (0 بلا RLS)؛ لا DDL سحابي.
 - Ollama يعمل على `127.0.0.1:11434` (`qwen3.5:4b`)؛ inference المحكوم 6/6 PASS للمنتجات الخمسة؛ مزود الإنتاج وسياسة المعالجة ما زالا `NOT_APPROVED`.
 - 2026-12-09 SOURCE R8.3 Human Gate: وحدة مستقلة `src/features/governance-lab/human-gate/` موصولة بـ`decideApproval` (SQL ذري + `approval-authority.mjs` + `0065` وصف/مهلة) ومسار advisory استشاري؛ التحقق: وحدة 10/10 وعقود 26/26 وbuild 68 وE2E EXIT 0 (median 58ms/max 78ms) وaxe 0 ومقارنة 96.5/100؛ حي/staging NOT VERIFIED وغير مرحّل. `Audit/R8.3/CLOSURE.md`.
@@ -44,6 +44,10 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+## [2026-12-15] — R11.1
+- **التحقق:** Node محلي 7/7 و85 تحويلًا، Live وCandidate ‏0/7 و0/9. أدلة HTTP في `Audit/R11.1/`. تقرير R11.0 في المحادثة.
+- **الحالة:** PARTIAL — لا حساب اختبار مخول، لا إثبات جلسة أو تشغيل، لا نشر أو ترحيلات.
+
 
 ## [2026-12-15] — R10.4
 - **تم:** ربط بيانات SSR بالمولد، توحيد التحويلات وحماية الفهرسة والكاش.

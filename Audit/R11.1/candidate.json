@@ -1,0 +1,157 @@
+{
+  "target": "candidate",
+  "results": [
+    {
+      "path": "/healthz/",
+      "status": 200,
+      "sha256": "175f8f5bd672d70430887bb6f210efc69ac54ae62980431d08a02192c5a1ed12",
+      "cache": "no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/kernel/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/firewall/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/risk-engine/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/human-gate/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/ledger/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/app/lab/secure-chat/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+      "status": 200,
+      "sha256": "dc6ea12fe0dd2b6fbad5f23a91d96535879dfcc3312583d3680cccd71d1cc849",
+      "cache": "private, no-store, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": true
+    },
+    {
+      "path": "/docs/api-contract/",
+      "status": 200,
+      "sha256": "670a7f9b24d547cff066226927ac2c30d8321731fab26eb165c4afdc431b67a6",
+      "cache": "public, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": true
+    },
+    {
+      "path": "/demo.html",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/demo/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/demo/developer-workbench/",
+      "status": 200,
+      "sha256": "7ad100eac9beec7a57cc0263f7612be046d369552c755784e6d1f0cd2f4c6f10",
+      "cache": "public, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/demo/governance.html",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/demo/governance/",
+      "status": 200,
+      "sha256": "5a28ff756710df9ce9db8a0fc7d37a4db2a07a4089c933a8550c1d1509d8cfd5",
+      "cache": "public, max-age=0",
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/lab/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/lab/firewall.html",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/lab/firewall/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    },
+    {
+      "path": "/lab/ledger/",
+      "status": 404,
+      "sha256": "262cacfa426364d498470842d392731f024c8a779eb37287ca34b8313f8fde0f",
+      "cache": null,
+      "robots": "noindex, nofollow",
+      "pass": false
+    }
+  ]
+}
