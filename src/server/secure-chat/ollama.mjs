@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { parseToolReply, validateToolMessages } from '../ai/tool-contract.mjs';
-import { assertEgress } from '../security/egress.mjs';
+import { sign, validKey } from '../ai/inference-auth.mjs';
+import { assertEgress, deploymentOrigins } from '../security/egress.mjs';
 import { requireProviderProcessing } from '../governance/provider-gate.mjs';
 
 // Provider identity and transport are server-owned. OLLAMA_API_KEY is never read:
@@ -100,7 +101,8 @@ function endpointConfig() {
   if (process.env.NODE_ENV === 'production') {
     // Render loopback is the container itself, never the operator's Mac. A live
     // production provider needs an approved private route over TLS.
-    if (url.protocol !== 'https:' || loopback) throw invalidConfig();
+    if (url.protocol !== 'https:' || loopback || !deploymentOrigins().includes(url.origin) ||
+        !validKey(process.env.AIGAS_INFERENCE_KEY) || !validKey(process.env.AIGAS_MODEL_DIGEST)) throw invalidConfig();
   } else if (url.protocol === 'http:' && !loopback) {
     throw invalidConfig();
   }
@@ -199,8 +201,18 @@ async function postChat(settings, payload, signal) {
     // The allowlist decision runs on the final URL, after configuration, so a
     // mutated setting cannot reach an unapproved host. Redirects stay errors.
     const endpoint = assertEgress(settings.base + '/chat/completions', 'ollama.chat', { allowLoopback: settings.transport === 'loopback' });
+    const remote = settings.transport === 'private';
+    const digest = process.env.AIGAS_MODEL_DIGEST;
+    if (remote && (!deploymentOrigins().includes(endpoint.origin) || !enrollmentApproved() ||
+        process.env.NODE_ENV !== 'production')) throw invalidConfig();
+    const auth = remote ? sign(payload, process.env.AIGAS_INFERENCE_KEY, digest) : {};
     const response = await fetch(endpoint.href, { method: 'POST', redirect: 'error',
-      signal: AbortSignal.any([signal, timeout]), headers: { 'Content-Type': 'application/json' }, body: payload });
+      signal: AbortSignal.any([signal, timeout]), headers: { 'Content-Type': 'application/json', ...auth }, body: payload });
+    if (remote && response.ok && (response.headers.get('x-aigas-model') !== digest ||
+        response.headers.get('x-aigas-id') !== auth['x-aigas-id'])) {
+      await response.body?.cancel();
+      throw invalidReply();
+    }
     if (!response.ok) {
       await response.body?.cancel();
       throw new KernelError(502, 'PROVIDER_UNAVAILABLE', 'تعذر تشغيل النموذج المحلي.');
@@ -213,7 +225,12 @@ async function postChat(settings, payload, signal) {
       chunks.push(chunk);
     }
     try {
-      return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      if (remote) {
+        if (parsed.model !== localModel.id) throw invalidReply();
+        parsed.gateway = { modelDigest: digest, gatewayRequestId: auth['x-aigas-id'] };
+      }
+      return parsed;
     } catch {
       throw invalidReply();
     }
@@ -239,7 +256,8 @@ function buildReceipt(model, settings, body, usage, extras, startedAt) {
   const served = typeof body?.model === 'string' && body.model.trim() ? body.model : null;
   return Object.freeze({
     provider: 'ollama', protocol: 'CHAT_COMPLETIONS_V1', requestedModel: model.id, servedModel: served,
-    transport: settings.transport, auth: 'none', latencyMs: Math.max(0, Date.now() - startedAt),
+    transport: settings.transport, auth: settings.transport === 'private' ? 'hmac-sha256' : 'none',
+    ...(settings.transport === 'private' ? body.gateway : {}), latencyMs: Math.max(0, Date.now() - startedAt),
     inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens,
     ...extras, receivedAt: new Date().toISOString(),
   });

@@ -1,0 +1,1190 @@
+[
+  {
+    "concurrency": 1,
+    "elapsedMs": 45247,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 9316,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 9225,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:00.775Z",
+          "inferenceId": "107cb006-d684-4c51-bcab-333241694c25",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 9674,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 9616,
+          "inputTokens": 122,
+          "outputTokens": 129,
+          "totalTokens": 251,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:10.476Z",
+          "inferenceId": "826b1adb-3b6a-4060-8510-de32d8fff980",
+          "tenantId": "synthetic-benchmark",
+          "product": "risk-engine",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-risk-advisory-v1",
+          "inputDigest": "8ca97c6c0aa899ac8725bf3ab8dc17a354dbd2fff56b2a7cec106fe72e7ebba3",
+          "outputDigest": "1f8c7d83cdb0348991f6b55c239694ee9d3f227013e2d8ba720e86961070b06a",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "risk-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "risk-engine",
+            "operation": "trial-explanation",
+            "parametersDigest": "9d3ce432264a04784a05fcea4afade52e26048054a96eca4c4be4c934bd84a53",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "risk-engine/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "human-gate",
+        "ms": 4145,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 4083,
+          "inputTokens": 119,
+          "outputTokens": 33,
+          "totalTokens": 152,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:14.638Z",
+          "inferenceId": "2a78ae5a-63e0-4a2c-ba23-4d62ac60271c",
+          "tenantId": "synthetic-benchmark",
+          "product": "human-gate",
+          "operation": "trial-advisory",
+          "promptVersion": "trial-human-gate-advisory-v1",
+          "inputDigest": "361e9ef607e72bdef6319e9a727e2c27b00da41cc85e0f866ff9fb30835352ab",
+          "outputDigest": "df0cf4d0fc51f0bd3f121f5f5a17fa3a7645cc390547a07c2325f9c612201aaa",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "human-gate-advisory-v1",
+            "scenarioVersion": 1,
+            "product": "human-gate",
+            "operation": "trial-advisory",
+            "parametersDigest": "b0590f92def13d4c058c296b4172fbc805314011ec21b9203446e7811606aa17",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "human-gate/trial-advisory"
+          }
+        }
+      },
+      {
+        "product": "ledger",
+        "ms": 8883,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8742,
+          "inputTokens": 102,
+          "outputTokens": 151,
+          "totalTokens": 253,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:23.461Z",
+          "inferenceId": "a8ca85e2-b46c-4ca7-ae6e-32f89b014d40",
+          "tenantId": "synthetic-benchmark",
+          "product": "ledger",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-ledger-explanation-v1",
+          "inputDigest": "208b63e4e00bb08416cac7f372075779c031b7d3e911a93f8c22d676499f393c",
+          "outputDigest": "efbe5d112ea522f06286a29eacf154637f009cef129b130db69ec16f55c17379",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "ledger-evidence-v1",
+            "scenarioVersion": 1,
+            "product": "ledger",
+            "operation": "trial-explanation",
+            "parametersDigest": "c324bd5d14ccddd445e9630b019c771e7aa7d2b3ca2efb3e6352efdd35407b87",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "ledger/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "secure-chat",
+        "ms": 13087,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 13006,
+          "inputTokens": 111,
+          "outputTokens": 183,
+          "totalTokens": 294,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:36.671Z",
+          "inferenceId": "c24b7fd2-c6a7-40f7-895f-df4599b4c26b",
+          "tenantId": "synthetic-benchmark",
+          "product": "secure-chat",
+          "operation": "trial-completion",
+          "promptVersion": "trial-live-chat-v2",
+          "inputDigest": "2225695d68539d4a0582e392ba4ce8eadb0a466537b872744a2e8743b60da456",
+          "outputDigest": "bb0be44d36652b4d54cb72171c136b25454cdebd6d49d0ba63549bf226b18e64",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "secure-chat-topics-v1",
+            "scenarioVersion": 1,
+            "product": "secure-chat",
+            "operation": "trial-completion",
+            "parametersDigest": "a3e3b2af43c3036f322aff5eefe3c27831bd03d63a84a0670eaf658ad65983d6",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "secure-chat/trial-completion"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "concurrency": 1,
+    "elapsedMs": 44355,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 7532,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 7476,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:44.220Z",
+          "inferenceId": "d0ad7625-91d9-4c79-b4a7-d42bd0a7486e",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 8823,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8731,
+          "inputTokens": 122,
+          "outputTokens": 129,
+          "totalTokens": 251,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:53.045Z",
+          "inferenceId": "fbe53cea-a27c-4096-9176-da17a6c0de98",
+          "tenantId": "synthetic-benchmark",
+          "product": "risk-engine",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-risk-advisory-v1",
+          "inputDigest": "8ca97c6c0aa899ac8725bf3ab8dc17a354dbd2fff56b2a7cec106fe72e7ebba3",
+          "outputDigest": "1f8c7d83cdb0348991f6b55c239694ee9d3f227013e2d8ba720e86961070b06a",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "risk-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "risk-engine",
+            "operation": "trial-explanation",
+            "parametersDigest": "9d3ce432264a04784a05fcea4afade52e26048054a96eca4c4be4c934bd84a53",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "risk-engine/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "human-gate",
+        "ms": 4900,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 4792,
+          "inputTokens": 119,
+          "outputTokens": 33,
+          "totalTokens": 152,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:21:57.936Z",
+          "inferenceId": "2abfcb06-470e-494b-b341-b4e4c1c61beb",
+          "tenantId": "synthetic-benchmark",
+          "product": "human-gate",
+          "operation": "trial-advisory",
+          "promptVersion": "trial-human-gate-advisory-v1",
+          "inputDigest": "361e9ef607e72bdef6319e9a727e2c27b00da41cc85e0f866ff9fb30835352ab",
+          "outputDigest": "df0cf4d0fc51f0bd3f121f5f5a17fa3a7645cc390547a07c2325f9c612201aaa",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "human-gate-advisory-v1",
+            "scenarioVersion": 1,
+            "product": "human-gate",
+            "operation": "trial-advisory",
+            "parametersDigest": "b0590f92def13d4c058c296b4172fbc805314011ec21b9203446e7811606aa17",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "human-gate/trial-advisory"
+          }
+        }
+      },
+      {
+        "product": "ledger",
+        "ms": 10122,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 10025,
+          "inputTokens": 102,
+          "outputTokens": 151,
+          "totalTokens": 253,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:08.068Z",
+          "inferenceId": "dc1fd119-30bc-48b0-9d41-1583cb48022f",
+          "tenantId": "synthetic-benchmark",
+          "product": "ledger",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-ledger-explanation-v1",
+          "inputDigest": "208b63e4e00bb08416cac7f372075779c031b7d3e911a93f8c22d676499f393c",
+          "outputDigest": "efbe5d112ea522f06286a29eacf154637f009cef129b130db69ec16f55c17379",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "ledger-evidence-v1",
+            "scenarioVersion": 1,
+            "product": "ledger",
+            "operation": "trial-explanation",
+            "parametersDigest": "c324bd5d14ccddd445e9630b019c771e7aa7d2b3ca2efb3e6352efdd35407b87",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "ledger/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "secure-chat",
+        "ms": 12864,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 12677,
+          "inputTokens": 111,
+          "outputTokens": 183,
+          "totalTokens": 294,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:20.897Z",
+          "inferenceId": "abe2f0ed-5db0-400a-a3e7-ef96eeff2d3f",
+          "tenantId": "synthetic-benchmark",
+          "product": "secure-chat",
+          "operation": "trial-completion",
+          "promptVersion": "trial-live-chat-v2",
+          "inputDigest": "2225695d68539d4a0582e392ba4ce8eadb0a466537b872744a2e8743b60da456",
+          "outputDigest": "bb0be44d36652b4d54cb72171c136b25454cdebd6d49d0ba63549bf226b18e64",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "secure-chat-topics-v1",
+            "scenarioVersion": 1,
+            "product": "secure-chat",
+            "operation": "trial-completion",
+            "parametersDigest": "a3e3b2af43c3036f322aff5eefe3c27831bd03d63a84a0670eaf658ad65983d6",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "secure-chat/trial-completion"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "concurrency": 1,
+    "elapsedMs": 42963,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 9417,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 9115,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:30.505Z",
+          "inferenceId": "66a3efe1-1562-48f1-8ecd-f91b0426b387",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 9770,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 9622,
+          "inputTokens": 122,
+          "outputTokens": 129,
+          "totalTokens": 251,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:40.295Z",
+          "inferenceId": "47e8458c-4d9d-403a-a34d-0686ce256b00",
+          "tenantId": "synthetic-benchmark",
+          "product": "risk-engine",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-risk-advisory-v1",
+          "inputDigest": "8ca97c6c0aa899ac8725bf3ab8dc17a354dbd2fff56b2a7cec106fe72e7ebba3",
+          "outputDigest": "1f8c7d83cdb0348991f6b55c239694ee9d3f227013e2d8ba720e86961070b06a",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "risk-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "risk-engine",
+            "operation": "trial-explanation",
+            "parametersDigest": "9d3ce432264a04784a05fcea4afade52e26048054a96eca4c4be4c934bd84a53",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "risk-engine/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "human-gate",
+        "ms": 4244,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 4024,
+          "inputTokens": 119,
+          "outputTokens": 33,
+          "totalTokens": 152,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:44.576Z",
+          "inferenceId": "66952982-9c25-4c9a-af11-202de71805c1",
+          "tenantId": "synthetic-benchmark",
+          "product": "human-gate",
+          "operation": "trial-advisory",
+          "promptVersion": "trial-human-gate-advisory-v1",
+          "inputDigest": "361e9ef607e72bdef6319e9a727e2c27b00da41cc85e0f866ff9fb30835352ab",
+          "outputDigest": "df0cf4d0fc51f0bd3f121f5f5a17fa3a7645cc390547a07c2325f9c612201aaa",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "human-gate-advisory-v1",
+            "scenarioVersion": 1,
+            "product": "human-gate",
+            "operation": "trial-advisory",
+            "parametersDigest": "b0590f92def13d4c058c296b4172fbc805314011ec21b9203446e7811606aa17",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "human-gate/trial-advisory"
+          }
+        }
+      },
+      {
+        "product": "ledger",
+        "ms": 8971,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8875,
+          "inputTokens": 102,
+          "outputTokens": 151,
+          "totalTokens": 253,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:22:53.542Z",
+          "inferenceId": "20f4d3e3-32b5-40ad-b896-1c915ffd071c",
+          "tenantId": "synthetic-benchmark",
+          "product": "ledger",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-ledger-explanation-v1",
+          "inputDigest": "208b63e4e00bb08416cac7f372075779c031b7d3e911a93f8c22d676499f393c",
+          "outputDigest": "efbe5d112ea522f06286a29eacf154637f009cef129b130db69ec16f55c17379",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "ledger-evidence-v1",
+            "scenarioVersion": 1,
+            "product": "ledger",
+            "operation": "trial-explanation",
+            "parametersDigest": "c324bd5d14ccddd445e9630b019c771e7aa7d2b3ca2efb3e6352efdd35407b87",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "ledger/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "secure-chat",
+        "ms": 10490,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 10372,
+          "inputTokens": 111,
+          "outputTokens": 183,
+          "totalTokens": 294,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:23:04.030Z",
+          "inferenceId": "77401b4d-c99a-4c07-89e6-f2d54aaf0e75",
+          "tenantId": "synthetic-benchmark",
+          "product": "secure-chat",
+          "operation": "trial-completion",
+          "promptVersion": "trial-live-chat-v2",
+          "inputDigest": "2225695d68539d4a0582e392ba4ce8eadb0a466537b872744a2e8743b60da456",
+          "outputDigest": "bb0be44d36652b4d54cb72171c136b25454cdebd6d49d0ba63549bf226b18e64",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "secure-chat-topics-v1",
+            "scenarioVersion": 1,
+            "product": "secure-chat",
+            "operation": "trial-completion",
+            "parametersDigest": "a3e3b2af43c3036f322aff5eefe3c27831bd03d63a84a0670eaf658ad65983d6",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "secure-chat/trial-completion"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "concurrency": 5,
+    "elapsedMs": 7669,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 7556,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 7462,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:23:11.974Z",
+          "inferenceId": "2ffc601e-5592-4be8-9d68-ea80c3bcc3ca",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 9,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 3,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 2,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 1,
+        "error": "PROVIDER_BUSY"
+      }
+    ]
+  },
+  {
+    "concurrency": 10,
+    "elapsedMs": 7317,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 7266,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 7187,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:23:19.317Z",
+          "inferenceId": "fb5c6d88-c608-4697-a239-71c1b8d8eb1f",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 178,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 178,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 33,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 30,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 29,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 27,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 21,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 13,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 13,
+        "error": "PROVIDER_BUSY"
+      }
+    ]
+  },
+  {
+    "concurrency": 20,
+    "elapsedMs": 8084,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 8077,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 7970,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:23:27.417Z",
+          "inferenceId": "46a5d761-11c9-4474-bedc-f8f7f2faaeac",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 122,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 116,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 114,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 113,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 113,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 113,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 113,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 112,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 112,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 107,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 107,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 104,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 104,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 104,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 104,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 104,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 101,
+        "error": "PROVIDER_BUSY"
+      }
+    ]
+  },
+  {
+    "concurrency": 50,
+    "elapsedMs": 8954,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 8939,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8759,
+          "inputTokens": 94,
+          "outputTokens": 110,
+          "totalTokens": 204,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:23:36.390Z",
+          "inferenceId": "239cb786-1823-4f6a-9a9e-83ab57197a2d",
+          "tenantId": "synthetic-benchmark",
+          "product": "firewall",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-firewall-advisory-v1",
+          "inputDigest": "93a7bc73a519924a0a1088c73d0cf8a12d1cc7a00a85e5d34a6f7e56b4ab43d2",
+          "outputDigest": "befeb168b184457309d5b0fb02436c0523aa856c6dc649a2cb05c463b197555c",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "firewall-explanation-v1",
+            "scenarioVersion": 1,
+            "product": "firewall",
+            "operation": "trial-explanation",
+            "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "firewall/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "risk-engine",
+        "ms": 380,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 369,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 365,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 361,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 356,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 356,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 196,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 190,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 190,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 183,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 183,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 178,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 178,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 172,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 166,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 158,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 158,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 151,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 151,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 148,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 143,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 137,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 134,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 131,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 128,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 128,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 127,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 127,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 123,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 123,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 111,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 103,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 103,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "firewall",
+        "ms": 103,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 102,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "human-gate",
+        "ms": 12,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "ledger",
+        "ms": 12,
+        "error": "PROVIDER_BUSY"
+      },
+      {
+        "product": "secure-chat",
+        "ms": 12,
+        "error": "PROVIDER_BUSY"
+      }
+    ]
+  }
+]

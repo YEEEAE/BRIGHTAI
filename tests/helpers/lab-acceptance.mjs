@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 export async function probe(page, db, slug, selector) {
   const fs = await import("node:fs");
-  const root = "Audit/R12.4/" + slug.toUpperCase() + "/";
+  const root = (process.env.R126_ACCEPTANCE === "1" ? "Audit/R12.6/screenshots/" : "Audit/R12.4/") + slug.toUpperCase() + "/";
   fs.mkdirSync(root, { recursive: true });
   const prefix = root + "after";
   const widths = [];

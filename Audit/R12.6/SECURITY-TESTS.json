@@ -1,0 +1,42 @@
+{
+  "scope": "local synthetic only",
+  "serialSuite": {
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "database": "isolated PostgreSQL 18",
+    "initialParallelFailures": "3 shared-role catalog races. Fresh serial fixture passed."
+  },
+  "tlsFixture": {
+    "upstream": "simulated",
+    "pass": [
+      "untrusted certificate rejected",
+      "missing signature",
+      "unapproved payload",
+      "oversize",
+      "digest mismatch",
+      "replay",
+      "wrong key",
+      "clock skew",
+      "lane saturation",
+      "valid signed request"
+    ]
+  },
+  "tests": [
+    "tests/inference-gateway.test.mjs",
+    "tests/ollama-t09-provider.test.mjs",
+    "tests/local-synthetic-policy.test.mjs",
+    "tests/security-t19-egress.test.mjs"
+  ],
+  "unverified": [
+    "jailbreak coverage",
+    "prompt extraction",
+    "PII leakage across all model responses",
+    "external firewall",
+    "expired certificate",
+    "host egress",
+    "production credentials",
+    "restart replay window",
+    "real GPU exhaustion"
+  ]
+}

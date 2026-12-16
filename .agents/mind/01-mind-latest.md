@@ -1,8 +1,9 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-16 R12.6 PARTIAL: Render Free Ohio + Neon aws-us-east-2. Saudi GPU not procured, private route and processing pending. No production dispatch. Audit/R12.6/
 - 2026-12-16 VERIFIED Render brightai-production autoDeployTrigger=commit on YEEEAE/BRIGHTAI main. Push to main triggers production deployment.
-- 2026-12-16 R12.5.3 supersedes R12.5 infrastructure counts below. Production Node srv-dcgqkp8n74is73flf1dg live 645adc82, extended saved, ready 200. Neon prod 76/152/18 FORCE, GUARD CHECK NOT VALID. Cloudflare apex/www proxied to brightai-production.onrender.com, Full (strict), both verified. Public CTA reaches Google (Chrome 1366/390). Staging 7386c821 reaches Google in Chrome. Audit/R12.5.3/
+- 2026-12-16 R12.5.3 supersedes R12.5 infrastructure counts below. Production Node srv-dcgqkp8n74is73flf1dg live a74f2d5f (Render + readyz R12.6), extended saved, ready 200. Neon prod 76/152/18 FORCE, GUARD CHECK NOT VALID. Cloudflare apex/www proxied to brightai-production.onrender.com, Full (strict), both verified. Public CTA reaches Google (Chrome 1366/390). Staging 7386c821 reaches Google in Chrome. Audit/R12.5.3/
 - 2026-12-16 MCP عالمي: `cloudflare-api` remote على `https://mcp.cloudflare.com/mcp` (OAuth افتراضي)؛ `opencode mcp list` = needs authentication حتى يكمل المستخدم التفويض؛ لا أدوات متاحة قبل المصادقة.
 - 2026-12-15 R12.5 LOCAL: D12 مغلق محليًا (`css-what@8.1.0` override، audit 0، build/typecheck PASS)؛ `/readyz/` يرفض نقص 0064–0066 (`SCHEMA_MISSING`)؛ حزمة 994 اختبارًا: 965 PASS/0 FAIL/29 SKIP؛ rehearsal PG18 76 جدولًا/0 RLS PASS؛ حيًا الإنتاج static 6ad2af2 و7 مسارات 404، staging 69e872cc 404 ومخطط 0062 بجدولين بلا RLS، production 31 جدولًا/بلا `aigas_runtime`/بلا snapshot، score إنتاجي 0/100؛ لا تنفيذ خارجي. `Audit/R12.5/`.
 - 2026-12-15 R12.4 VERIFIED Render static d5d86c69 via Cloudflare brightai-4x39. 7 lab routes, Google entry /auth/sign-in/ and readiness 404. Neon production 31 tables without runtime, staging two tables without RLS. NO-GO.
@@ -56,6 +57,12 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-16] — R12.6 نقل الاستدلال
+- **تم:** مرشح TLS/HMAC وsystemd محلي، وإعادة فحص جلسة الاستشارات قبل الحفظ.
+- **التحقق:** build/typecheck و77 اختبارًا تسلسليًا PASS. Ollama loopback آخر جولة 15/15، مهلتان في جولة أخرى. Chrome FAIL 504 ثم navigation timeout.
+- **الحالة:** PARTIAL — لا نشر أو شراء. لم يختبر Linux أو استدلال بعيد.
+- **ملفات:** `Audit/R12.6/FINAL-CLOSURE.md`، `infra/inference/`.
 ## [2026-12-16] — R12.5.3 نقل النطاقين
 - **تم:** ربط النطاقين بخدمة Node بعد موافقة المالك، مع إبقاء Static للتراجع.
 - **التحقق:** 96 GET PASS، بدء Google 200 ثم Google 200، الحساب الحقيقي معلّق. Audit/R12.5.3/CUTOVER-VERIFIED.json

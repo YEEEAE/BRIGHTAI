@@ -1,0 +1,31 @@
+[Unit]
+Description=BRIGHT AI authenticated inference
+After=network-online.target ollama.service
+Wants=ollama.service
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/brightai
+ExecStart=/usr/bin/node infra/inference/gateway.mjs
+LoadCredential=tls-key:/etc/brightai/tls-key
+LoadCredential=tls-cert:/etc/brightai/tls-cert
+LoadCredential=signing-key:/etc/brightai/signing-key
+LoadCredential=approval:/etc/brightai/approval.json
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitCORE=0
+MemoryMax=512M
+TasksMax=64
+UMask=0077
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+{
+  "product": "human-gate",
+  "operation": "trial-advisory",
+  "localAdapter": "PASS",
+  "schemaOnly": true,
+  "statsMs": {
+    "n": 3,
+    "p50": 4244,
+    "p95": 4900,
+    "p99": 4900,
+    "outputTokensPerWallSecond": 7.45
+  },
+  "inferenceIds": [
+    "2a78ae5a-63e0-4a2c-ba23-4d62ac60271c",
+    "2abfcb06-470e-494b-b341-b4e4c1c61beb",
+    "66952982-9c25-4c9a-af11-202de71805c1"
+  ],
+  "receipts": "MODEL-RECEIPTS/local.json",
+  "otherRun": [
+    "PASS"
+  ],
+  "localBrowser": "NOT TESTED",
+  "production": "BLOCKED",
+  "scope": "Registry fixture and Zod validation. Does not establish semantic accuracy, product output inspection, entitlement, evidence persistence or all requested use cases."
+}

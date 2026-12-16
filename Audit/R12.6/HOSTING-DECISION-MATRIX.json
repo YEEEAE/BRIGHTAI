@@ -1,0 +1,65 @@
+{
+  "dimensions": [
+    "residency",
+    "security",
+    "performance",
+    "cost",
+    "reliability",
+    "scale"
+  ],
+  "weightsPercent": [
+    25,
+    20,
+    20,
+    15,
+    10,
+    10
+  ],
+  "scale": "1 weak to 5 strong, judgment only. Unconfirmed GPU location capped at 3. No measured GPU throughput. Single node reliability capped at 3.",
+  "options": [
+    {
+      "option": "A",
+      "sku": "Skyline Riyadh 3",
+      "scores": [
+        4,
+        2,
+        1,
+        5,
+        2,
+        2
+      ],
+      "weighted": 55.0,
+      "approval": "BLOCKED"
+    },
+    {
+      "option": "B",
+      "sku": "OCI VM.GPU.A10.1",
+      "scores": [
+        3,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "weighted": 70.0,
+      "approval": "BLOCKED"
+    },
+    {
+      "option": "C",
+      "sku": "OCI VM.GPU.A10.2",
+      "scores": [
+        3,
+        4,
+        4,
+        1,
+        3,
+        5
+      ],
+      "weighted": 66.0,
+      "approval": "BLOCKED"
+    }
+  ],
+  "decision": "B for quotation and staged evaluation only",
+  "basis": "HOSTING-OPTIONS.md"
+}

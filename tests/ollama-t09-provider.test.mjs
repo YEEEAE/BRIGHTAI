@@ -189,8 +189,19 @@ test('production stays closed without enrollment and private connectivity', asyn
   await assert.rejects(complete(localModel, messages, signal), { code: 'NO_APPROVED_MODEL' });
 
   useEnv(t, { NODE_ENV: 'production', OLLAMA_BASE_URL: 'https://ollama.internal.example/v1' });
-  const upstream = t.mock.method(globalThis, 'fetch', () => served('OK'));
+  await assert.rejects(complete(localModel, messages, signal), { code: 'NO_APPROVED_MODEL' });
+  useEnv(t, { NODE_ENV: 'production', OLLAMA_BASE_URL: 'https://ollama.internal.example/v1',
+    AIGAS_EGRESS_ALLOW: 'https://ollama.internal.example', AIGAS_INFERENCE_KEY: 'ab'.repeat(32),
+    AIGAS_MODEL_DIGEST: 'cd'.repeat(32) });
+  const upstream = t.mock.method(globalThis, 'fetch', (_, init) => {
+    assert.match(init.headers['x-aigas-signature'], /^[a-f0-9]{64}$/);
+    const response = served('OK');
+    response.headers.set('x-aigas-id', init.headers['x-aigas-id']);
+    response.headers.set('x-aigas-model', 'cd'.repeat(32));
+    return response;
+  });
   const result = await complete(localModel, messages, signal);
+  assert.equal(result.receipt.auth, 'hmac-sha256');
   assert.equal(result.receipt.transport, 'private');
   assert.equal(upstream.mock.calls[0].arguments[0], 'https://ollama.internal.example/v1/chat/completions');
 

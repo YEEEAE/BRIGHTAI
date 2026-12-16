@@ -1,0 +1,135 @@
+[
+  {
+    "concurrency": 1,
+    "elapsedMs": 213441,
+    "rows": [
+      {
+        "product": "firewall",
+        "ms": 93573,
+        "error": "PROVIDER_TIMEOUT"
+      },
+      {
+        "product": "risk-engine",
+        "ms": 91086,
+        "error": "PROVIDER_TIMEOUT"
+      },
+      {
+        "product": "human-gate",
+        "ms": 8486,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8260,
+          "inputTokens": 119,
+          "outputTokens": 33,
+          "totalTokens": 152,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:18:37.190Z",
+          "inferenceId": "9e01ea0c-e787-48df-8dbd-ec280e5f738d",
+          "tenantId": "synthetic-benchmark",
+          "product": "human-gate",
+          "operation": "trial-advisory",
+          "promptVersion": "trial-human-gate-advisory-v1",
+          "inputDigest": "361e9ef607e72bdef6319e9a727e2c27b00da41cc85e0f866ff9fb30835352ab",
+          "outputDigest": "df0cf4d0fc51f0bd3f121f5f5a17fa3a7645cc390547a07c2325f9c612201aaa",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "human-gate-advisory-v1",
+            "scenarioVersion": 1,
+            "product": "human-gate",
+            "operation": "trial-advisory",
+            "parametersDigest": "b0590f92def13d4c058c296b4172fbc805314011ec21b9203446e7811606aa17",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "human-gate/trial-advisory"
+          }
+        }
+      },
+      {
+        "product": "ledger",
+        "ms": 8681,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 8628,
+          "inputTokens": 102,
+          "outputTokens": 151,
+          "totalTokens": 253,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:18:46.010Z",
+          "inferenceId": "0b5b937c-a2db-4b97-90da-be35f33e0504",
+          "tenantId": "synthetic-benchmark",
+          "product": "ledger",
+          "operation": "trial-explanation",
+          "promptVersion": "trial-ledger-explanation-v1",
+          "inputDigest": "208b63e4e00bb08416cac7f372075779c031b7d3e911a93f8c22d676499f393c",
+          "outputDigest": "efbe5d112ea522f06286a29eacf154637f009cef129b130db69ec16f55c17379",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "ledger-evidence-v1",
+            "scenarioVersion": 1,
+            "product": "ledger",
+            "operation": "trial-explanation",
+            "parametersDigest": "c324bd5d14ccddd445e9630b019c771e7aa7d2b3ca2efb3e6352efdd35407b87",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "ledger/trial-explanation"
+          }
+        }
+      },
+      {
+        "product": "secure-chat",
+        "ms": 10337,
+        "receipt": {
+          "provider": "ollama",
+          "protocol": "CHAT_COMPLETIONS_V1",
+          "requestedModel": "qwen3.5:4b",
+          "servedModel": "qwen3.5:4b",
+          "transport": "loopback",
+          "auth": "none",
+          "latencyMs": 10274,
+          "inputTokens": 111,
+          "outputTokens": 183,
+          "totalTokens": 294,
+          "toolCalls": 0,
+          "structured": true,
+          "attempts": 1,
+          "receivedAt": "2026-12-15T23:18:56.316Z",
+          "inferenceId": "403085b6-7692-4a75-bd50-f703bf6a5a0e",
+          "tenantId": "synthetic-benchmark",
+          "product": "secure-chat",
+          "operation": "trial-completion",
+          "promptVersion": "trial-live-chat-v2",
+          "inputDigest": "2225695d68539d4a0582e392ba4ce8eadb0a466537b872744a2e8743b60da456",
+          "outputDigest": "bb0be44d36652b4d54cb72171c136b25454cdebd6d49d0ba63549bf226b18e64",
+          "validation": "PASSED",
+          "decisionEffect": "NONE",
+          "synthetic": {
+            "registryVersion": "synthetic-registry-v1",
+            "scenarioId": "secure-chat-topics-v1",
+            "scenarioVersion": 1,
+            "product": "secure-chat",
+            "operation": "trial-completion",
+            "parametersDigest": "a3e3b2af43c3036f322aff5eefe3c27831bd03d63a84a0670eaf658ad65983d6",
+            "dataClass": "LOCAL_SYNTHETIC_INFERENCE",
+            "scope": "secure-chat/trial-completion"
+          }
+        }
+      }
+    ]
+  }
+]

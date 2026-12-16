@@ -48,7 +48,8 @@ const readTrialResource: TrialResource = async (identity, workspace, _body, requ
 };
 
 const writeTrialResource: TrialResource = async (identity, workspace, body, request) => {
-  const session = await touchSessionForRequest(identity, request);
+  const inference = /\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/advisory|secure-chat)\/?$/.test(new URL(request.url).pathname);
+  const session = await touchSessionForRequest(identity, request, inference);
   return writeResource(identity, workspace, body, request, session);
 };
 
@@ -82,9 +83,13 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   if (resource === '/assets') return addAsset(identity, workspace, body);
   if (resource === '/assessments') return addAssessment(identity, workspace, body);
   if (resource === '/firewall-checks') return addCheck(identity, workspace, body);
-  if (resource === '/ledger/advisory') return explainTrialLedger(identity, workspace, body as { event_id: string }, request.signal);
-  if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal);
-  if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal);
+  const recheckSession = async () => {
+    const current = await touchSessionForRequest(identity, request, true);
+    if (!session || current !== session) throw new KernelError(401, 'SESSION_REQUIRED', 'تغيّرت جلسة الدخول أثناء المعالجة.');
+  };
+  if (resource === '/ledger/advisory') return explainTrialLedger(identity, workspace, body as { event_id: string }, request.signal, recheckSession);
+  if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal, recheckSession);
+  if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal, recheckSession);
   if (resource === '/approvals') return addApproval(identity, workspace, body);
   const decision = /^\/approvals\/([^/]+)\/decision$/.exec(resource);
   if (decision) {
@@ -94,11 +99,10 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   const advisory = /^\/approvals\/([^/]+)\/advisory$/.exec(resource);
   if (advisory) {
     if (!uuid(advisory[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
-    return explainTrialApproval(identity, workspace, advisory[1], request.signal);
+    return explainTrialApproval(identity, workspace, advisory[1], request.signal, recheckSession);
   }
   if (resource === '/secure-chat') {
-    return completeTrialChat(identity, workspace, body, request.signal, session,
-      () => touchSessionForRequest(identity, request));
+    return completeTrialChat(identity, workspace, body, request.signal, session, recheckSession);
   }
   if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace, request);
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');

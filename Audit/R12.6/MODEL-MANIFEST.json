@@ -1,0 +1,27 @@
+{
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "local": {
+    "version": "0.40.18",
+    "runner": "mlx",
+    "digestSource": "/api/tags",
+    "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+    "sizeBytes": 3973305013,
+    "quantization": "nvfp4",
+    "reportedParameters": "4.5B",
+    "contextMax": 262144,
+    "activeContext": 4096,
+    "ps": "100% GPU placement, 4.0 GB (not utilization)",
+    "tools": "advertised, disabled for trial",
+    "validation": "Arabic synthetic scenarios, adapter schema validation, not native schema guarantee"
+  },
+  "license": "Upstream Apache-2.0 permits commercial use subject to license obligations including notice and redistribution conditions. Verify distributed artifacts independently.",
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-4B/tree/main",
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://ollama.com/library/qwen3.5:4b"
+  ],
+  "linuxDigest": null,
+  "productionVersion": null,
+  "productionCompatibility": "NOT TESTED"
+}

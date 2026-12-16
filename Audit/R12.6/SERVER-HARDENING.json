@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED",
+  "prepared": [
+    "systemd isolation",
+    "loopback only",
+    "memory and task caps",
+    "systemd credentials",
+    "TCP connection rate limit",
+    "health.sh"
+  ],
+  "hostVerified": [],
+  "pending": [
+    "SSH hardening",
+    "firewall",
+    "patching",
+    "disk encryption",
+    "NTP",
+    "journald retention",
+    "binary and driver checks",
+    "vulnerability scan",
+    "backup restore",
+    "BPF enforcement",
+    "health scheduling and alert routing"
+  ]
+}

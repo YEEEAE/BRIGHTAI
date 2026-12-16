@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "existingDeploy": "dep-dcgsb9mk1f9s73b5kbeg",
+  "existingSHA": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
+  "autoDeploy": "main commit",
+  "r126Deployment": false,
+  "resourcesPurchased": 0,
+  "productionInferenceTested": false,
+  "required": "REMAINING-BLOCKERS.md"
+}

@@ -1,0 +1,104 @@
+{
+  "scope": "Local MLX 8 GiB, adapter calls, non-streaming, nearest rank ms. Tiny samples; p95/p99 equal max. Includes retries. No production SLO.",
+  "serial": {
+    "n": 15,
+    "p50": 9316,
+    "p95": 13087,
+    "p99": 13087,
+    "outputTokensPerWallSecond": 13.75
+  },
+  "products": {
+    "firewall": {
+      "n": 3,
+      "p50": 9316,
+      "p95": 9417,
+      "p99": 9417,
+      "outputTokensPerWallSecond": 12.56
+    },
+    "human-gate": {
+      "n": 3,
+      "p50": 4244,
+      "p95": 4900,
+      "p99": 4900,
+      "outputTokensPerWallSecond": 7.45
+    },
+    "ledger": {
+      "n": 3,
+      "p50": 8971,
+      "p95": 10122,
+      "p99": 10122,
+      "outputTokensPerWallSecond": 16.19
+    },
+    "risk-engine": {
+      "n": 3,
+      "p50": 9674,
+      "p95": 9770,
+      "p99": 9770,
+      "outputTokensPerWallSecond": 13.69
+    },
+    "secure-chat": {
+      "n": 3,
+      "p50": 12864,
+      "p95": 13087,
+      "p99": 13087,
+      "outputTokensPerWallSecond": 15.07
+    }
+  },
+  "requestsPerSecond": 0.113,
+  "historicalR88ProviderMs": {
+    "secure-chat": 7540,
+    "firewall": 3880,
+    "risk-engine": 4893,
+    "human-gate": 4943,
+    "ledger": 4586
+  },
+  "comparable": false,
+  "failedRound": {
+    "file": "MODEL-RECEIPTS/timeouts.json",
+    "timeouts": 2,
+    "requests": 5,
+    "cause": "undetermined"
+  },
+  "finalSerialTimeoutRate": 0,
+  "allRetainedSerialTimeoutRate": 0.1,
+  "bursts": [
+    {
+      "concurrency": 5,
+      "elapsedMs": 7669,
+      "success": 1,
+      "busy": 4,
+      "rejectionRate": 0.8
+    },
+    {
+      "concurrency": 10,
+      "elapsedMs": 7317,
+      "success": 1,
+      "busy": 9,
+      "rejectionRate": 0.9
+    },
+    {
+      "concurrency": 20,
+      "elapsedMs": 8084,
+      "success": 1,
+      "busy": 19,
+      "rejectionRate": 0.95
+    },
+    {
+      "concurrency": 50,
+      "elapsedMs": 8954,
+      "success": 1,
+      "busy": 49,
+      "rejectionRate": 0.98
+    }
+  ],
+  "limits": "Single model slot. Mixed bursts admit firewall first. No real parallel GPU load or per-product saturation test.",
+  "notMeasured": [
+    "TTFT",
+    "decode-only tokens/s",
+    "CPU/RAM/VRAM peaks",
+    "GPU utilization",
+    "queue delay",
+    "sustainable concurrency",
+    "production SLO"
+  ]
+}

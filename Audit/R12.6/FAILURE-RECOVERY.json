@@ -1,0 +1,21 @@
+{
+  "local": {
+    "timeout": "FAIL",
+    "browserFirewall504ms": 92120,
+    "timeoutsFile": "MODEL-RECEIPTS/timeouts.json",
+    "busyRejected": 81,
+    "staleModel": "PASS in TLS fixture",
+    "wrongKey": "PASS",
+    "untrustedCert": "PASS"
+  },
+  "pending": [
+    "live key rotation",
+    "host outage",
+    "GPU OOM",
+    "expired certificate",
+    "midflight revocation and expiry",
+    "disaster recovery",
+    "alert delivery"
+  ],
+  "runbook": "../../infra/inference/README.md"
+}

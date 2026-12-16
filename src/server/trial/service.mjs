@@ -338,6 +338,10 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId) {
     model: receipt.servedModel,
     provider: receipt.provider,
     latency_ms: receipt.latencyMs,
+    input_tokens: receipt.inputTokens,
+    output_tokens: receipt.outputTokens,
+    attempts: receipt.attempts,
+    ...(receipt.gatewayRequestId ? { gateway_id: receipt.gatewayRequestId, model_digest: receipt.modelDigest } : {}),
     schema: receipt.validation,
     decision_effect: receipt.decisionEffect,
   };
@@ -756,7 +760,7 @@ export async function addCheck(identity, requestedTenant, body) {
   }, { product: 'firewall' });
 }
 
-export async function explainTrialFirewall(identity, requestedTenant, body, signal) {
+export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace }) => {
     const check = (await db.query(
@@ -785,6 +789,8 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     },
   });
   signal?.throwIfAborted();
+  await recheckSession();
+  signal?.throwIfAborted();
   return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
     if (!access.can_write) {
@@ -801,7 +807,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
 }
 
 
-export async function explainTrialRisk(identity, requestedTenant, body, signal) {
+export async function explainTrialRisk(identity, requestedTenant, body, signal, recheckSession) {
   const { assessment_id: assessmentId } = body;
   if (!checkRequestId.safeParse(assessmentId).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.');
   const authorize = async (db, { workspace, role, state, access }) => {
@@ -837,6 +843,8 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal) 
       return value;
     },
   });
+  signal?.throwIfAborted();
+  await recheckSession();
   signal?.throwIfAborted();
   return withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
@@ -1063,7 +1071,7 @@ export async function listApprovals(identity, requestedTenant) {
 }
 
 
-export async function explainTrialApproval(identity, requestedTenant, approvalId, signal) {
+export async function explainTrialApproval(identity, requestedTenant, approvalId, signal, recheckSession) {
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
@@ -1108,6 +1116,8 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     },
   });
   signal?.throwIfAborted();
+  await recheckSession();
+  signal?.throwIfAborted();
   return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
     if (!access.can_write) {
@@ -1143,7 +1153,7 @@ export async function listLedger(identity, requestedTenant) {
 
 const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger']);
 
-export async function explainTrialLedger(identity, requestedTenant, { event_id }, signal) {
+export async function explainTrialLedger(identity, requestedTenant, { event_id }, signal, recheckSession) {
   async function authorize(db, { workspace }) {
     const event = (await db.query(
       'SELECT event_type FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2',
@@ -1172,6 +1182,8 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
       return value;
     },
   });
+  signal?.throwIfAborted();
+  await recheckSession();
   signal?.throwIfAborted();
   const evidence = await withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
@@ -1450,16 +1462,17 @@ export async function lifecycle(identity, requestedTenant) {
 // Enforces idle and absolute limits before the feature operation. The provider
 // still verifies the token; this table adds the trial-specific window and
 // supports logout-everywhere.
-export async function touchSessionForRequest(identity, request) {
+export async function touchSessionForRequest(identity, request, requireProvider = false) {
   try {
     return await transaction(async db => {
       await setActorScope(db, identity.userId);
       const workspace = await workspaceForOwner(db, identity.userId);
-      if (!workspace) return;
-      await setTenantScope(db, workspace.tenant_id, identity.userId);
-      const now = await serverNow(db);
+      if (!workspace && !requireProvider) return;
       const provider = await verifiedLabSession(request, identity.userId);
       if (!provider) throw trialError('SESSION_REQUIRED', 'سجّل الدخول لمتابعة استخدام مساحة التجربة.', 401);
+      if (!workspace) return provider.session.id;
+      await setTenantScope(db, workspace.tenant_id, identity.userId);
+      const now = await serverNow(db);
       await touchSession(db, identity, provider.session, workspace, now);
       return provider.session.id;
     });

@@ -1,0 +1,19 @@
+{
+  "local": "PASS",
+  "scope": "fresh synthetic PG18 only",
+  "tests": [
+    "trial-tenancy-db",
+    "trial-entitlement-db",
+    "unified-trial-db",
+    "auth-revocation-db",
+    "exploration-db",
+    "local-synthetic-policy"
+  ],
+  "pending": [
+    "inflight session revocation at commit",
+    "remote conversation context",
+    "per-subscription inference cap",
+    "live tenant separation"
+  ],
+  "production": "NOT TESTED"
+}

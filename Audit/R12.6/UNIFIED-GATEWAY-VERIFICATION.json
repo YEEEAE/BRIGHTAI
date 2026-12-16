@@ -1,0 +1,27 @@
+{
+  "local": {
+    "schemaValidatedSerial": 15,
+    "additionalBurstSuccess": 4,
+    "burstRejections": 81,
+    "previousRoundTimeouts": 2,
+    "authenticatedTLS": "PASS with simulated upstream only",
+    "realOllama": "loopback only",
+    "browser": [
+      "FAIL Firewall 504 after 92120 ms",
+      "FAIL page.goto timeout 45000 ms after successful 6055 ms warm-up"
+    ],
+    "browserEvidence": "MODEL-RECEIPTS/browser-timeout.json",
+    "typecheck": "0 errors, 12 hints",
+    "build": "PASS",
+    "sessionRecheck": "implemented, no successful browser post-inference evidence"
+  },
+  "staging": "BLOCKED",
+  "production": "BLOCKED",
+  "missing": [
+    "private path",
+    "signed processing authority",
+    "remote approved payload hashes",
+    "Linux digest",
+    "live model and Ledger correlation"
+  ]
+}

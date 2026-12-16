@@ -1,0 +1,49 @@
+{
+  "weights": {
+    "hosting": 15,
+    "network": 15,
+    "governance": 15,
+    "gateway": 15,
+    "products": 20,
+    "performance": 10,
+    "reliability": 10
+  },
+  "method": "All criteria in a category must pass for credit. No partial credit. Local governance only tests existing local synthetic scope. No transfer of credit between environments.",
+  "local": {
+    "score": 15,
+    "status": {
+      "hosting": "BLOCKED",
+      "network": "BLOCKED",
+      "governance": "PASS",
+      "gateway": "BLOCKED",
+      "products": "FAIL",
+      "performance": "FAIL",
+      "reliability": "FAIL"
+    }
+  },
+  "staging": {
+    "score": 0,
+    "status": {
+      "hosting": "NOT TESTED",
+      "network": "NOT TESTED",
+      "governance": "NOT TESTED",
+      "gateway": "NOT TESTED",
+      "products": "NOT TESTED",
+      "performance": "NOT TESTED",
+      "reliability": "NOT TESTED"
+    }
+  },
+  "production": {
+    "score": 0,
+    "status": {
+      "hosting": "BLOCKED",
+      "network": "BLOCKED",
+      "governance": "BLOCKED",
+      "gateway": "BLOCKED",
+      "products": "BLOCKED",
+      "performance": "BLOCKED",
+      "reliability": "BLOCKED"
+    }
+  },
+  "release": "NO-GO"
+}

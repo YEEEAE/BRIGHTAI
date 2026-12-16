@@ -1,0 +1,25 @@
+{
+  "product": "firewall",
+  "operation": "trial-explanation",
+  "localAdapter": "PASS",
+  "schemaOnly": true,
+  "statsMs": {
+    "n": 3,
+    "p50": 9316,
+    "p95": 9417,
+    "p99": 9417,
+    "outputTokensPerWallSecond": 12.56
+  },
+  "inferenceIds": [
+    "107cb006-d684-4c51-bcab-333241694c25",
+    "d0ad7625-91d9-4c79-b4a7-d42bd0a7486e",
+    "66a3efe1-1562-48f1-8ecd-f91b0426b387"
+  ],
+  "receipts": "MODEL-RECEIPTS/local.json",
+  "otherRun": [
+    "PROVIDER_TIMEOUT"
+  ],
+  "localBrowser": "FAIL",
+  "production": "BLOCKED",
+  "scope": "Registry fixture and Zod validation. Does not establish semantic accuracy, product output inspection, entitlement, evidence persistence or all requested use cases."
+}

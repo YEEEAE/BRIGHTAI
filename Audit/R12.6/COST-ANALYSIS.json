@@ -1,0 +1,63 @@
+{
+  "currency": "SAR",
+  "scope": "Incremental monthly inference only. No supplier quote or capacity commitment.",
+  "assumptions": {
+    "hours": 730,
+    "requests": 10000,
+    "trialWorkspaces": 100,
+    "activeCustomers": 20,
+    "VATscenario": 0.15,
+    "OCIblockGB": 100,
+    "VPUperGB": 10,
+    "networkReserve": 100,
+    "backupReserve": 100,
+    "monitoringReserve": 100,
+    "reserves": "Planning assumptions in SAR per month each, not supplier rates. 10,000 successful requests, alternative denominators, no double billing."
+  },
+  "options": [
+    {
+      "option": "A",
+      "computeSAR": 379,
+      "storageSAR": 0,
+      "baseIncludingAssumedVAT": 435.85,
+      "budgetIncludingVAT": 780.85,
+      "perRequest": 0.07808,
+      "per1000": 78.08,
+      "perTrialIfAllTrial": 7.81,
+      "perCustomerIfAllPaid": 39.04
+    },
+    {
+      "option": "B",
+      "computeSAR": 5475.584,
+      "storageSAR": 15.939,
+      "baseIncludingAssumedVAT": 6296.92,
+      "budgetIncludingVAT": 6660.25,
+      "perRequest": 0.66603,
+      "per1000": 666.03,
+      "perTrialIfAllTrial": 66.6,
+      "perCustomerIfAllPaid": 333.01
+    },
+    {
+      "option": "C",
+      "computeSAR": 10951.168,
+      "storageSAR": 15.939,
+      "baseIncludingAssumedVAT": 12593.84,
+      "budgetIncludingVAT": 12957.17,
+      "perRequest": 1.29572,
+      "per1000": 1295.72,
+      "perTrialIfAllTrial": 129.57,
+      "perCustomerIfAllPaid": 647.86
+    }
+  ],
+  "unknown": [
+    "actual egress including Render",
+    "private connectivity",
+    "tax treatment",
+    "support",
+    "operations labor",
+    "backup region",
+    "Linux performance",
+    "sustainable concurrency"
+  ],
+  "quota": "48h trial and workspace_write 120/minute existing. Exploration has separate grant units. No approved subscription-specific token allocation. Do not activate until atomic inference quota and retry accounting proven."
+}

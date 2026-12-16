@@ -558,6 +558,24 @@ try {
     assert.equal(followResponse.status(), 200, await followResponse.text());
     await page.waitForFunction(() => document.querySelectorAll('#chatMessages .assistant-block').length >= 2);
     assert.equal(await page.locator('#chatMessages .assistant-block').count(), 2);
+    if (process.env.R126_ACCEPTANCE === '1') {
+      const { writeFile } = await import('node:fs/promises');
+      const turns = [];
+      for (const response of [chatPayload, await followResponse.json()]) {
+        const {rows} = await db.query(
+          `SELECT hash, payload->>'model' model, payload->>'schema' validation,
+            payload->>'inference_id' inference, payload->>'total_tokens' tokens
+           FROM aigas_trial_ledger WHERE hash=$1 AND event_type='secure_chat.completion'`,
+          [response.evidence_hash]);
+        assert.equal(rows.length, 1);
+        assert.equal(rows[0].model, 'qwen3.5:4b');
+        assert.equal(rows[0].validation, 'PASSED');
+        assert.ok(Number(rows[0].tokens) > 0);
+        turns.push(rows[0]);
+      }
+      assert.notEqual(turns[0].inference, turns[1].inference);
+      await writeFile('Audit/R12.6/MODEL-RECEIPTS/chat.json', JSON.stringify(turns, null, 2));
+    }
   } else {
     // No approved provider in this local fixture: the UI must show the refusal
     // and must never fabricate an assistant response.

@@ -1,0 +1,25 @@
+{
+  "product": "secure-chat",
+  "operation": "trial-completion",
+  "localAdapter": "PASS",
+  "schemaOnly": true,
+  "statsMs": {
+    "n": 3,
+    "p50": 12864,
+    "p95": 13087,
+    "p99": 13087,
+    "outputTokensPerWallSecond": 15.07
+  },
+  "inferenceIds": [
+    "c24b7fd2-c6a7-40f7-895f-df4599b4c26b",
+    "abe2f0ed-5db0-400a-a3e7-ef96eeff2d3f",
+    "77401b4d-c99a-4c07-89e6-f2d54aaf0e75"
+  ],
+  "receipts": "MODEL-RECEIPTS/local.json",
+  "otherRun": [
+    "PASS"
+  ],
+  "localBrowser": "NOT TESTED",
+  "production": "BLOCKED",
+  "scope": "Registry fixture and Zod validation. Does not establish semantic accuracy, product output inspection, entitlement, evidence persistence or all requested use cases."
+}
