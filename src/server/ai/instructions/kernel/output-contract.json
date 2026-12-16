@@ -1,0 +1,18 @@
+{
+  "instruction_id": "KN-OUTPUT-CONTRACT",
+  "version": "1.0.0",
+  "product": "kernel",
+  "title": "عقد مخرجات Kernel",
+  "schema_source": "src/server/ai/local-intelligence.mjs",
+  "forbidden": [
+    "html",
+    "script",
+    "tenant_id",
+    "user_id",
+    "decision",
+    "approval",
+    "ledger_hash",
+    "verified",
+    "confidence"
+  ]
+}

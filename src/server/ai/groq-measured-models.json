@@ -9,11 +9,15 @@
       "region": "groq-eu-fra-observed (retention: us-gcp)",
       "contextWindow": 131072,
       "maxCompletionTokens": 16384,
-      "supportedFeatures": ["tools", "json_mode", "reasoning"],
-      "promptUsdPerToken": 0.0000008,
-      "completionUsdPerToken": 0.000004,
+      "supportedFeatures": [
+        "tools",
+        "json_mode",
+        "reasoning"
+      ],
+      "promptUsdPerToken": 8e-07,
+      "completionUsdPerToken": 4e-06,
       "maxRequestTokens": 16384,
-      "maxOutputTokens": 4096,
+      "maxOutputTokens": 768,
       "inputOverheadTokens": 512,
       "maxInputBytes": 16384,
       "timeoutMs": 30000

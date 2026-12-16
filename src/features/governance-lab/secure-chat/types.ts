@@ -1,7 +1,7 @@
 export type Turn = { role: 'user' | 'assistant'; content: string };
 export type ChatResult = {
   decision: 'ALLOW' | 'REDACT' | 'BLOCK';
-  mode: 'PREFLIGHT' | 'GOVERNANCE_BLOCKED' | 'OLLAMA';
+  mode: 'PREFLIGHT' | 'GOVERNANCE_BLOCKED' | 'OLLAMA' | 'GROQ' | 'PROVIDER';
   reply: string;
   correlation_id: string;
   evidence_hash: string;
@@ -15,6 +15,9 @@ export type ChatResult = {
   approval_status?: string;
   model?: string;
   context_receipt?: string;
+  workflow_id?: string;
+  workflow_state?: string;
+  intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput; inference?: { provider?: string; model?: string } };
 };
 
 export type Conversation = {

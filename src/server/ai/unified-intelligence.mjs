@@ -23,6 +23,7 @@ import { modelApprovalState } from '../secure-chat/models.mjs';
 import { localIntelligenceOperations } from './local-intelligence.mjs';
 import { assertNoAuthorityFields } from './output-contract.mjs';
 import { approvedModelsFor, resolveGroqModel } from './provider-config.mjs';
+import { composeInstructionSystem } from './prompt-registry.mjs';
 import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -69,6 +70,10 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
   const contract = intelligenceOperations[product + '/' + operation];
   const inferenceId = randomUUID();
   const cancellation = signal ?? new AbortController().signal;
+  // `now` may be injected as a clock function or a timestamp; the production
+  // processing guard needs a numeric timestamp, not the clock reference.
+  const clock = typeof now === 'function' ? now : () => now;
+  const startedAt = clock();
   let provenance;
   // The production guard is never injected. A test may inject one to prove the
   // transport, and the receipt then records that provenance so an audit can tell
@@ -76,12 +81,19 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
   const guard = typeof processingGuard === 'function'
     ? processingGuard
     : () => {
-      const decision = assertRemoteSyntheticProcessing({ product, operation, model, messages, scenario, contextScope, contextReceipt, now });
+      const decision = assertRemoteSyntheticProcessing({ product, operation, model, messages, scenario, contextScope, contextReceipt, now: clock() });
       provenance = decision.provenance;
       return decision;
     };
   const wire = contract.schema ? structuredWire(messages, contract.schema) : messages;
-  const startedAt = now();
+  // R12.7: the first system message must be the server instruction library
+  // rendering for this exact operation. A caller cannot swap in arbitrary
+  // system instructions; missing/divergent instructions fail closed.
+  const instruction = composeInstructionSystem({ product, operation });
+  if (messages?.[0]?.role !== 'system' || typeof messages[0].content !== 'string'
+      || !messages[0].content.startsWith(instruction.system)) {
+    throw new KernelError(422, 'PROMPT_PROVENANCE_MISMATCH', 'تعليمات العملية لا تطابق مكتبة التعليمات الخادمية.');
+  }
   let last;
   // One corrective retry covers JSON drift without widening the contract: the
   // schema is re-validated on both attempts and a second failure is terminal.
@@ -103,7 +115,7 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
           protocol: model.protocol,
           requestedModel: model.id,
           servedModel: result.receipt.servedModel,
-          latencyMs: Math.max(0, now() - startedAt),
+          latencyMs: Math.max(0, clock() - startedAt),
           inputTokens: result.usage.inputTokens,
           outputTokens: result.usage.outputTokens,
           totalTokens: result.usage.totalTokens,
@@ -113,6 +125,10 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
           product,
           operation,
           promptVersion: contract.promptVersion,
+          promptId: instruction.promptId,
+          promptLibraryVersion: instruction.version,
+          promptDigest: instruction.digest,
+          systemDigest: digest([messages[0]]),
           inputDigest: digest(messages),
           outputDigest: digest(value),
           validation: 'PASSED',

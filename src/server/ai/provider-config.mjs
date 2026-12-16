@@ -10,8 +10,8 @@
 // records file only validates bounds/pricing of the model named by GROQ_MODEL;
 // an unknown GROQ_MODEL resolves to null and fails closed before any payload.
 
-import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { MEASURED_GROQ_DATA } from './groq-measured-models.mjs';
 
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 export const GROQ_CHAT_ENDPOINT = `${GROQ_BASE_URL}/chat/completions`;
@@ -26,7 +26,7 @@ export const GROQ_PILOT_WINDOW = Object.freeze({
   expiresAt: '2027-03-31T00:00:00Z',
 });
 
-const measured = JSON.parse(readFileSync(new URL('./groq-measured-models.json', import.meta.url), 'utf8'));
+const measured = MEASURED_GROQ_DATA;
 
 // Build one frozen descriptor per measured record. Objects are created once so
 // Object identity checks (`registry.includes(model)`) stay meaningful.

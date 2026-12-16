@@ -45,23 +45,25 @@ test('trial inference attempts are counted atomically and failed attempts consum
       AIGAS_REQUIRE_RLS: 'true',
       AIGAS_ENVIRONMENT: 'local',
       NODE_ENV: 'test',
-      AIGAS_SC_PROVIDER: 'ollama',
-      OLLAMA_MODEL: 'qwen3.5:4b',
-      // The local synthetic policy pins this exact loopback endpoint. A 1s
-      // deadline makes the provider call fail after the quota charge whether or
-      // not a model happens to be listening: the failed-attempt case.
-      OLLAMA_BASE_URL: 'http://127.0.0.1:11434/v1',
-      OLLAMA_TIMEOUT_MS: '1000',
+      AIGAS_SC_PROVIDER: 'groq',
+      GROQ_MODEL: 'qwen/qwen3.8-27b',
+      // R12.7: Ollama is dormant. The provider call is deliberately left
+      // unconfigured (no processing switch / budget), so it fails AFTER the
+      // atomic quota charge: the failed-attempt case.
       AIGAS_TRIAL_INFERENCE_LIMIT: '1',
     });
     delete process.env.AIGAS_LOCAL_SYNTHETIC_REVOKED;
+    delete process.env.AIGAS_SC_GROQ_PROCESSING;
+    delete process.env.AIGAS_GROQ_BUDGET_FILE;
+    delete process.env.GROQ_API_KEY;
+    delete process.env.AIGAS_SC_GROQ_API_KEY;
     const { explainTrialFirewall } = await import('../src/server/trial/service.mjs');
     const identity = { userId };
     const call = () => explainTrialFirewall(identity, null,
       { operation_id: checkId, scenario_id: 'firewall-explanation-v1' },
       new AbortController().signal, async () => {});
 
-    await assert.rejects(call(), error => error?.status === 502 || error?.status === 504);
+    await assert.rejects(call(), error => typeof error?.status === 'number' && error.status >= 400 && error.status !== 429);
     const countAttempts = async () => (await owner.query(
       `SELECT count(*)::int AS n FROM public.aigas_trial_ledger
         WHERE tenant_id=$1 AND event_type='inference.attempted' AND payload->>'product'='firewall'`,

@@ -364,6 +364,7 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId, workflo
     requested_model: receipt.requestedModel,
     model: receipt.servedModel,
     provider: receipt.provider,
+    ...(receipt.promptId ? { prompt_id: receipt.promptId, prompt_library_version: receipt.promptLibraryVersion, prompt_digest: receipt.promptDigest, system_digest: receipt.systemDigest } : {}),
     latency_ms: receipt.latencyMs,
     input_tokens: receipt.inputTokens,
     output_tokens: receipt.outputTokens,
@@ -931,12 +932,12 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
     return { tenantId: workspace.tenant_id, action: check.action };
   }, { product: 'firewall' });
-  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'firewall', operation: 'trial-explanation',
     scenarioId: body.scenario_id, parameters: { action: context.action },
@@ -1006,12 +1007,12 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
   const model = resolveIntelligenceModel();
   const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
       product: 'risk-engine', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
     return authorized;
   }, { product: 'risk-engine' });
-  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const firewall = assessment.details?.firewall ?? null;
   const scenarioId = body.scenario_id ?? (firewall?.action ? 'risk-firewall-context-v1' : undefined);
   const parameters = {
@@ -1316,13 +1317,13 @@ export async function listApprovals(identity, requestedTenant) {
 }
 
 
-export async function explainTrialApproval(identity, requestedTenant, approvalId, signal, recheckSession) {
+export async function explainTrialApproval(identity, requestedTenant, approvalId, body = {}, signal, recheckSession) {
+  const workflowId = optionalWorkflowId(body?.workflow_id);
   const model = resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
-    const workflowId = optionalWorkflowId(body.workflow_id);
     const approval = (await db.query(
       'SELECT id, tenant_id, asset_id, assessment_id, status, seeded, expires_at FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
       [workspace.tenant_id, approvalId],
@@ -1339,12 +1340,12 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
       throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
     }
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'human-gate', operation: 'trial-advisory', enforce: mode === 'TRIAL' && !access.commercial });
     return { tenantId: workspace.tenant_id, approval, assessment, now };
   }, { product: 'human-gate' });
-  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'human-gate', operation: 'trial-advisory',
     parameters: {
@@ -1436,12 +1437,12 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
       product: 'ledger', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
     return authorized;
   }, { product: 'ledger' });
-  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'ledger', operation: 'trial-explanation',
     parameters: { category },
@@ -1935,7 +1936,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       evidenceReferences: [evidence.hash],
     });
     return {
-      ...context.metadata, decision, mode: 'OLLAMA', evidence_hash: evidence.hash, model: receipt.servedModel,
+      ...context.metadata, decision, mode: receipt.provider === 'groq' ? 'GROQ' : 'PROVIDER', evidence_hash: evidence.hash, model: receipt.servedModel,
       reply: output.text ?? 'حجبت سياسة الحماية استجابة النموذج.', output_decision: output.decision,
       ...(workflowState ? { workflow_state: workflowState } : {}),
       ...(nextReceipt ? { context_receipt: nextReceipt } : {}),

@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-16T16:37:20.536Z",
+  "contract": "aigas-r12.7-workflow-groq-verification-v1",
+  "tenantId": "3c0b2b16-498b-465b-8397-7ddb32dffb84",
+  "workflowId": "b9ff133e-5d95-4703-a951-d8e0da0ab063",
+  "correlationId": "1a75a005-f13c-4694-85b5-7eab188feb32",
+  "approvalId": "c9383246-02f1-45b1-9d60-0c7ec1854059",
+  "model": {
+    "requested": "qwen/qwen3.8-27b",
+    "served": "qwen/qwen3.8-27b",
+    "provider": "groq"
+  },
+  "prompt": {
+    "promptId": "see-ledger"
+  },
+  "decision": "ALLOW",
+  "mode": "GROQ",
+  "workflowStates": {
+    "afterPreflight": "WAITING_FOR_APPROVAL",
+    "afterApproval": "AUTHORIZED",
+    "final": "COMPLETED",
+    "terminal": true,
+    "steps": [
+      "INSPECTING",
+      "ASSESSING_RISK",
+      "WAITING_FOR_APPROVAL",
+      "AUTHORIZED",
+      "INFERENCING",
+      "VALIDATING_OUTPUT",
+      "RECORDING_EVIDENCE",
+      "COMPLETED"
+    ]
+  },
+  "approval": {
+    "status": "APPROVED",
+    "decidedBy": "442f08dd-8196-451c-8257-03654ea59794",
+    "decision": "APPROVE"
+  },
+  "intelligence": {
+    "schemaVersion": "1.0",
+    "richOutputTitle": "استجابة المحادثة المحكومة",
+    "richBlockTypes": [
+      "summary",
+      "key_values",
+      "evidence",
+      "limitations"
+    ],
+    "verification": "PASSED",
+    "inferenceId": "a7850099-9600-4b09-8139-08144072a89d",
+    "tokens": {
+      "input": 1716,
+      "output": 103
+    },
+    "latencyMs": 566
+  },
+  "evidence": {
+    "completionHash": "2d8a44571f12e2e212b9a675af674c4ade2124b1c8f459f3adc42e6238c56a97",
+    "ledgerVerified": {
+      "state": "VERIFIED",
+      "reason": "CHAIN_MATCH",
+      "head": "3130523e67b2d24e2d873d87db33e5424137df46c5760dea8271bab791d25580",
+      "checked": 20
+    },
+    "ledgerEvents": 20,
+    "workflowEventTypes": [
+      "kernel.workflow.started",
+      "approval.requested",
+      "secure_chat.preflight",
+      "kernel.workflow.step",
+      "kernel.workflow.step",
+      "kernel.workflow.step",
+      "approval.advisory.completed",
+      "kernel.workflow.step",
+      "kernel.workflow.step",
+      "secure_chat.dispatched",
+      "secure_chat.completion",
+      "kernel.workflow.step",
+      "kernel.workflow.step",
+      "kernel.workflow.completed"
+    ],
+    "workflowStateSequence": [
+      "CREATED",
+      "INSPECTING",
+      "ASSESSING_RISK",
+      "WAITING_FOR_APPROVAL",
+      "AUTHORIZED",
+      "INFERENCING",
+      "VALIDATING_OUTPUT",
+      "RECORDING_EVIDENCE",
+      "COMPLETED"
+    ]
+  },
+  "wallMs": 600,
+  "outputDigest": "2d8a44571f12e2e212b9a675af674c4ade2124b1c8f459f3adc42e6238c56a97",
+  "replyLength": 306,
+  "budgetLedger": {
+    "days": {
+      "2026-12-16": 0.0038952
+    },
+    "months": {
+      "2026-12": 0.0038952
+    },
+    "active": 0,
+    "failures": 0,
+    "openUntil": 0
+  }
+}

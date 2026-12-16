@@ -40,7 +40,8 @@
     "design:check": "node scripts/tryjuice-guard.mjs --check Design",
     "design:sanitize": "node scripts/tryjuice-guard.mjs --fix",
     "design:unpushed": "node scripts/tryjuice-guard.mjs --check --unpushed",
-    "test:tryjuice": "node --test tests/tryjuice-guard.test.mjs"
+    "test:tryjuice": "node --test tests/tryjuice-guard.test.mjs",
+    "sync:ai-assets": "node scripts/sync-ai-assets.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

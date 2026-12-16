@@ -1,0 +1,38 @@
+---
+// R12.7 — Server-rendered wrapper for validated rich output. Mirrors the
+// client-safe renderer; never uses set:html, so every value is escaped.
+import type { RichOutput } from '../../scripts/ai-response-renderer';
+interface Props { rich: RichOutput; }
+const { rich } = Astro.props;
+const block = rich.blocks;
+---
+<section class="ai-rich ai-rich-root" data-schema-version={rich.schema_version} aria-label={rich.title}>
+  <header class="ai-rich-header">
+    <strong class="ai-rich-title">{rich.title}</strong>
+    <span class="ai-rich-badge">مخرج استدلال محكوم</span>
+  </header>
+  {block.map(item => {
+    if (item.type === 'summary') return <p class="ai-rich-summary">{item.text}</p>;
+    if (item.type === 'finding') return (
+      <article class="ai-rich-finding" data-severity={item.severity}>
+        <strong class="ai-rich-finding-title">{item.title}</strong>
+        <p class="ai-rich-finding-desc">{item.description}</p>
+        <span class="ai-rich-severity">{item.severity === 'high' ? 'خطورة مرتفعة' : item.severity === 'medium' ? 'خطورة متوسطة' : 'خطورة منخفضة'}</span>
+        {item.evidence_refs.length > 0 && <div class="ai-rich-refs">{item.evidence_refs.map(ref => <code class="ai-rich-ref">{ref}</code>)}</div>}
+      </article>
+    );
+    if (item.type === 'table') return (
+      <div class="ai-rich-table-wrap">
+        <table class="ai-rich-table"><thead><tr>{item.columns.map(column => <th>{column}</th>)}</tr></thead>
+          <tbody>{item.rows.map(row => <tr>{item.columns.map((_, index) => <td>{row[index] ?? '—'}</td>)}</tr>)}</tbody></table>
+      </div>
+    );
+    if (item.type === 'recommendations') return <ul class="ai-rich-recommendations">{item.items.map(entry => <li>{entry}</li>)}</ul>;
+    if (item.type === 'checklist') return <ul class="ai-rich-checklist">{item.items.map(entry => <li>{entry}</li>)}</ul>;
+    if (item.type === 'key_values') return <dl class="ai-rich-kv">{item.items.map(entry => <div class="ai-rich-kv-row"><dt>{entry.label}</dt><dd>{entry.value}</dd></div>)}</dl>;
+    if (item.type === 'timeline') return <ol class="ai-rich-timeline">{item.items.map(entry => <li><strong>{entry.label}</strong>{entry.detail && <span class="ai-rich-timeline-detail">{entry.detail}</span>}</li>)}</ol>;
+    if (item.type === 'evidence') return <ul class="ai-rich-evidence">{item.references.map(ref => <li><code class="ai-rich-ref">{ref}</code></li>)}</ul>;
+    if (item.type === 'limitations') return <section class="ai-rich-limitations"><strong>الحدود</strong><ul>{item.items.map(entry => <li>{entry}</li>)}</ul></section>;
+    return null;
+  })}
+</section>

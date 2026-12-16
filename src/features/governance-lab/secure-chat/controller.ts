@@ -1,3 +1,4 @@
+import { renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
 import type { ChatResult, Conversation, Turn } from './types';
 
@@ -256,7 +257,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
       ['Firewall', result.rule ?? 'تم الفحص'],
       ['Risk Engine', result.risk_level ?? 'تم التقييم'],
       ['Human Gate', result.approval_status ?? 'غير مطلوب'],
-      ['Ollama', result.model ?? 'لم يُستدعَ في هذه النتيجة'],
+      [result.intelligence?.inference?.provider === 'groq' ? 'Groq' : 'المزوّد', result.model ?? 'لم يُستدعَ في هذه النتيجة'],
       ['فحص المخرجات', result.output_decision ?? 'لا توجد مخرجات'],
       ['Ledger', 'سُجّل دليل العملية'],
     ];
@@ -292,7 +293,13 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
           }, 'msg-action-btn'));
         }
         actions.append(button('عرض دليل العملية', () => showDrawer(evidence), 'msg-action-btn'));
-        block.append(identity, trace(evidence), renderMarkdown(turn.content), actions);
+        block.append(identity, trace(evidence), renderMarkdown(turn.content));
+        if (evidence.intelligence?.rich_output) {
+          const richHost = node('div');
+          renderRichResponse(richHost, evidence.intelligence.rich_output);
+          block.append(richHost);
+        }
+        block.append(actions);
         row.append(block);
       }
       return row;
@@ -399,7 +406,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
       }, request.signal);
       if (request.signal.aborted || epoch !== sequence) return;
       lastEvidence = operation.result = result;
-      if (result.mode !== 'OLLAMA') {
+      if (['GOVERNANCE_BLOCKED', 'PREFLIGHT'].includes(result.mode)) {
         if (result.mode === 'GOVERNANCE_BLOCKED' && !result.approval_id) input.value = '';
         showReview(result, text);
       } else {
@@ -410,7 +417,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
         conversation.history = result.context_receipt ? [prompt, reply] : [];
         conversation.receipt = result.context_receipt;
         conversation.draft = input.value = '';
-        if (result.model === 'qwen3.5:4b') modelStatus('النموذج المحلي متصل', true);
+        if (result.model) modelStatus('النموذج متصل', true);
         clearReview();
         renderMessages();
         renderFollowUps();

@@ -12,6 +12,7 @@
 
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
+import { buildRichOutput, richOutputSchema } from './rich-output.mjs';
 
 export const INTELLIGENCE_CONTRACT_VERSION = '1.0';
 
@@ -60,6 +61,7 @@ export const intelligenceOutputContractSchema = z.strictObject({
   status: z.enum(['COMPLETED', 'BLOCKED', 'FAILED', 'PENDING_REVIEW']),
   deterministic_result: z.record(z.string(), z.unknown()),
   ai_output: aiOutputSchema,
+  rich_output: richOutputSchema,
   policy: z.strictObject({
     decision: z.string().trim().min(1).max(120),
     policy_version: z.string().trim().min(1).max(160),
@@ -172,6 +174,9 @@ export function buildIntelligenceContract({
 } = {}) {
   const receipt = inference ?? {};
   const ledgerReference = evidence?.hash ?? evidence?.ledger_reference;
+  const mapped = aiOutputSchema.parse(aiOutput ?? {});
+  const deterministic = deterministicResult && typeof deterministicResult === 'object' && !Array.isArray(deterministicResult)
+    ? deterministicResult : {};
   const contract = {
     schema_version: INTELLIGENCE_CONTRACT_VERSION,
     operation_id: operationId,
@@ -180,9 +185,9 @@ export function buildIntelligenceContract({
     product,
     operation,
     status,
-    deterministic_result: deterministicResult && typeof deterministicResult === 'object' && !Array.isArray(deterministicResult)
-      ? deterministicResult : {},
-    ai_output: aiOutputSchema.parse(aiOutput ?? {}),
+    deterministic_result: deterministic,
+    ai_output: mapped,
+    rich_output: buildRichOutput({ product, operation, status, aiOutput: mapped, deterministicResult: deterministic }),
     policy: {
       decision: String(policy?.decision ?? 'UNKNOWN').slice(0, 120),
       policy_version: String(policy?.policy_version ?? 'unmanaged').slice(0, 160),

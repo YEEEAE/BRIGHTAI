@@ -273,7 +273,7 @@ export const responseSchemas = {
   }),
   'GET /app/api/trial/workspace/report': z.strictObject({ report: record, digest: z.string().regex(/^[0-9a-f]{64}$/) }),
   'POST /app/api/trial/workspace/secure-chat': z.strictObject({
-    decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.enum(['OLLAMA','GOVERNANCE_BLOCKED','PREFLIGHT']),
+    decision: z.enum(['ALLOW','REDACT','BLOCK']), mode: z.enum(['GROQ','OLLAMA','PROVIDER','GOVERNANCE_BLOCKED','PREFLIGHT']),
     reply: z.string(), correlation_id: id, evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
     safe_text: z.string().optional(), rule: z.string().optional(), risk_level: z.string().optional(),
     risk_score: z.number().int().optional(), assessment_id: id.optional(),

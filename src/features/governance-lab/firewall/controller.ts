@@ -1,4 +1,5 @@
 import { scenarios } from './types';
+import { renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Advisory, FirewallAction, Inspection, LedgerEntry, Scenario, Span, WorkspaceServices } from './types';
 
 const decisions = {
@@ -83,7 +84,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     get('modelStatusBanner').classList.toggle('connected', verified);
     get('headerModelDot').classList.toggle('disconnected', !verified);
     get('headerModelDot').classList.toggle('verified', verified);
-    write('headerModelText', model ? 'النموذج المحلي: ' + model : 'النموذج المحلي: ' + (code ? message : 'لم يُختبر'));
+    write('headerModelText', model ? 'النموذج: ' + model : 'النموذج: ' + (code ? message : 'لم يُختبر'));
     write('modelStatusCode', code);
     write('modelStatusMsg', message);
     write('localAnalysisStatus', verified ? 'استجابة موثّقة' : (code ? 'لا توجد استجابة موثّقة' : 'بانتظار الطلب'));
@@ -275,11 +276,18 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     try {
       const result = await services.post<Advisory>('firewall-advisory', { operation_id: current.result.operation_id });
       if (current !== comparison) return;
-      setModel('OLLAMA', 'استُلم شرح استشاري من النموذج المحلي.', result.model);
+      const provider = result.intelligence?.inference?.provider ?? 'groq';
+      setModel(provider.toUpperCase(), 'استُلم شرح استشاري من النموذج.', result.model);
       write('localInferenceRef', result.inference_id);
       const link = node('a', 'عرض دليل التحليل في Ledger');
       evidenceLink(link, result.evidence_hash);
-      get('localExplanation').replaceChildren(node('p', result.explanation), node('p', result.recommendation), link);
+      const target = get('localExplanation');
+      if (result.intelligence?.rich_output) {
+        renderRichResponse(target, result.intelligence.rich_output);
+        target.append(link);
+      } else {
+        target.replaceChildren(node('p', result.explanation), node('p', result.recommendation), link);
+      }
       await services.refresh();
     } catch (error) {
       if (current !== comparison) return;

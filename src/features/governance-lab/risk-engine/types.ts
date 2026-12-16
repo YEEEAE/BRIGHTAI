@@ -25,7 +25,9 @@ export type Assessment = RiskScore & {
 };
 
 export type Asset = { id: string; name: string; purpose: string; data_class: string; version: number };
+import type { RichOutput } from '../../../scripts/ai-response-renderer';
 export type Advisory = { explanation: string; controls: string; treatment: string };
+export type AdvisoryResponse = { advisory: Advisory; inference_id?: string; model?: string; evidence_hash?: string; workflow_id?: string; intelligence?: { rich_output?: RichOutput } };
 export type WorkspaceServices = {
   post: <T>(path: string, body: object) => Promise<T>;
   refresh: () => Promise<void>;

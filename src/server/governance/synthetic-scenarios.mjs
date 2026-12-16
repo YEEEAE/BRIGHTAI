@@ -10,6 +10,7 @@
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
+import { composeInstructionSystem } from '../ai/prompt-registry.mjs';
 
 export const SYNTHETIC_REGISTRY_VERSION = 'synthetic-registry-v1';
 
@@ -30,11 +31,21 @@ const sorted = value => Array.isArray(value)
     ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])]))
     : value;
 
-const scenario = definition => Object.freeze({
-  version: 1,
-  followUps: Object.freeze([]),
-  ...definition,
-});
+const scenario = definition => {
+  const composed = composeInstructionSystem({ product: definition.product, operation: definition.operation });
+  const task = definition.system;
+  return Object.freeze({
+    version: 1,
+    followUps: Object.freeze([]),
+    ...definition,
+    task,
+    // The system message is the operation-specific composed instruction from
+    // the server instruction library plus the bounded scenario task. Exact
+    // provenance verification compares against this deterministic rendering.
+    system: `${composed.system}\n\n## Scenario task\n${task}`,
+    instruction: Object.freeze({ promptId: composed.promptId, version: composed.version, digest: composed.digest }),
+  });
+};
 
 // Every entry names one product operation and one bounded parameter contract.
 // Multiple scenarios per product are authorised, so a caller can switch the
@@ -253,6 +264,10 @@ export function buildSyntheticRequest({ product, operation, scenarioId, paramete
       parametersDigest: parameterDigest(parsed.data),
       dataClass: 'LOCAL_SYNTHETIC_INFERENCE',
       scope: `${product}/${operation}`,
+      promptId: entry.instruction.promptId,
+      promptVersion: entry.instruction.version,
+      promptDigest: entry.instruction.digest,
+      systemDigest: createHash('sha256').update(messages[0].content, 'utf8').digest('hex'),
     }),
   });
 }

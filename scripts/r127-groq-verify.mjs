@@ -71,56 +71,73 @@ const cases = [
 
 const results = [];
 const startedAt = new Date().toISOString();
-for (const item of cases) {
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Let any residual token window from a prior run expire before the first call.
+await sleep(24000);
+for (const [index, item] of cases.entries()) {
+  if (index > 0) await sleep(24000); // provider limit is 8000 tokens/minute and output tokens/minute 1000
   const synthetic = buildSyntheticRequest(item);
   const started = Date.now();
-  try {
-    const result = await runIntelligenceAdvisory({
-      tenantId: 'aigas-trial-workspace',
-      product: item.product,
-      operation: item.operation,
-      model,
-      signal: new AbortController().signal,
-      scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-      messages: synthetic.messages,
-      validate: value => value,
-    });
-    const receipt = result.receipt;
-    results.push({
-      product: item.product,
-      operation: item.operation,
-      scenarioId: item.scenarioId,
-      status: 'PASS',
-      provider: receipt.provider,
-      requestedModel: receipt.requestedModel,
-      servedModel: receipt.servedModel,
-      requestedEqualsConfigured: receipt.requestedModel === groqModel,
-      servedEqualsRequested: receipt.servedModel === receipt.requestedModel,
-      inferenceId: receipt.inferenceId,
-      latencyMs: receipt.latencyMs,
-      wallMs: Date.now() - started,
-      inputTokens: receipt.inputTokens,
-      outputTokens: receipt.outputTokens,
-      totalTokens: receipt.totalTokens,
-      attempts: receipt.attempts,
-      promptVersion: receipt.promptVersion,
-      validation: receipt.validation,
-      decisionEffect: receipt.decisionEffect,
-      outputDigest: receipt.outputDigest,
-      synthetic: receipt.synthetic ?? null,
-      guardInjected: receipt.guardInjected === true,
-      outputKeys: Object.keys(result.value ?? {}),
-    });
-  } catch (error) {
-    results.push({
-      product: item.product,
-      operation: item.operation,
-      scenarioId: item.scenarioId,
-      status: 'FAIL',
-      code: error?.code ?? 'ERROR',
-      statusCode: error?.status ?? null,
-      message: String(error?.message ?? error).slice(0, 200),
-    });
+  let attempt = 0;
+  for (;;) {
+    attempt += 1;
+    try {
+      const result = await runIntelligenceAdvisory({
+        tenantId: 'aigas-trial-workspace',
+        product: item.product,
+        operation: item.operation,
+        model,
+        signal: new AbortController().signal,
+        scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+        messages: synthetic.messages,
+        validate: value => value,
+      });
+      const receipt = result.receipt;
+      results.push({
+        product: item.product,
+        operation: item.operation,
+        scenarioId: item.scenarioId,
+        status: 'PASS',
+        transportAttempts: attempt,
+        provider: receipt.provider,
+        requestedModel: receipt.requestedModel,
+        servedModel: receipt.servedModel,
+        requestedEqualsConfigured: receipt.requestedModel === groqModel,
+        servedEqualsRequested: receipt.servedModel === receipt.requestedModel,
+        inferenceId: receipt.inferenceId,
+        latencyMs: receipt.latencyMs,
+        wallMs: Date.now() - started,
+        inputTokens: receipt.inputTokens,
+        outputTokens: receipt.outputTokens,
+        totalTokens: receipt.totalTokens,
+        attempts: receipt.attempts,
+        promptVersion: receipt.promptVersion,
+        promptId: receipt.promptId,
+        promptLibraryVersion: receipt.promptLibraryVersion,
+        promptDigest: receipt.promptDigest,
+        systemDigest: receipt.systemDigest,
+        validation: receipt.validation,
+        decisionEffect: receipt.decisionEffect,
+        outputDigest: receipt.outputDigest,
+        synthetic: receipt.synthetic ?? null,
+        guardInjected: receipt.guardInjected === true,
+        outputKeys: Object.keys(result.value ?? {}),
+      });
+      break;
+    } catch (error) {
+      if (error?.code === 'GROQ_RATE_LIMIT' && attempt <= 2) { await sleep(40000); continue; }
+      results.push({
+        product: item.product,
+        operation: item.operation,
+        scenarioId: item.scenarioId,
+        status: 'FAIL',
+        transportAttempts: attempt,
+        code: error?.code ?? 'ERROR',
+        statusCode: error?.status ?? null,
+        message: String(error?.message ?? error).slice(0, 200),
+      });
+      break;
+    }
   }
 }
 

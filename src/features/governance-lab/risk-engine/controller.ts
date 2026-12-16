@@ -1,4 +1,5 @@
 import { riskLabels, scenarios } from './types';
+import { renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Advisory, Assessment, Asset, RiskScore, WorkspaceServices } from './types';
 
 const scoreText = (score: RiskScore) => `${riskLabels[score.risk_level]} · ${score.score}/9`;
@@ -188,9 +189,15 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     syncControls();
     write('risk-advisory-result', 'جارٍ طلب التوصيات…');
     try {
-      const { advisory: result } = await services.post<{ advisory: Advisory }>('risk-advisory', { assessment_id: id });
+      const response = await services.post<{ advisory: Advisory; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput } }>('risk-advisory', { assessment_id: id });
+      const result = response.advisory;
       if (current?.id === id) {
-        write('risk-advisory-result', `توصيات استشارية من النموذج · ${result.explanation} · الضوابط: ${result.controls} · المعالجة: ${result.treatment}`);
+        const target = get('risk-advisory-result');
+        if (response.intelligence?.rich_output) {
+          renderRichResponse(target, response.intelligence.rich_output);
+        } else {
+          write('risk-advisory-result', `توصيات استشارية من النموذج · ${result.explanation} · الضوابط: ${result.controls} · المعالجة: ${result.treatment}`);
+        }
       }
       await services.refresh();
     } catch (cause) {

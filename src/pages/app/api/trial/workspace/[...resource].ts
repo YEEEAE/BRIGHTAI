@@ -106,7 +106,7 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   const advisory = /^\/approvals\/([^/]+)\/advisory$/.exec(resource);
   if (advisory) {
     if (!uuid(advisory[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
-    return explainTrialApproval(identity, workspace, advisory[1], request.signal, recheckSession);
+    return explainTrialApproval(identity, workspace, advisory[1], body, request.signal, recheckSession);
   }
   if (resource === '/secure-chat') {
     return completeTrialChat(identity, workspace, body, request.signal, session, recheckSession);

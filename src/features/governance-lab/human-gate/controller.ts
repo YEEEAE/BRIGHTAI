@@ -1,3 +1,4 @@
+import { renderRichResponse } from '../../../scripts/ai-response-renderer';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -450,19 +451,24 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     if (!approval || asking) return;
     asking = true;
     syncControls();
-    advisoryResult.textContent = 'جارٍ طلب التوصية من النموذج المحلي…';
+    advisoryResult.textContent = 'جارٍ طلب التوصية من النموذج…';
     try {
       const result = await services.post<{
         advisory: { recommendation: string; considerations: string };
         inference_id: string; model: string; evidence_hash: string; authority: 'ADVISORY_ONLY';
+        intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput };
       }>(`approvals/${approval.id}/advisory`, {});
-      advisoryResult.textContent = [
-        `توصية استشارية (لا تمنح قرارًا): ${result.advisory.recommendation}`,
-        `اعتبارات: ${result.advisory.considerations}`,
-        `النموذج ${result.model} · المرجع ${result.inference_id}`,
-        `البصمة ${result.evidence_hash}`,
-        `السلطة ${result.authority}`,
-      ].join('\n');
+      if (result.intelligence?.rich_output) {
+        renderRichResponse(advisoryResult, result.intelligence.rich_output);
+      } else {
+        advisoryResult.textContent = [
+          `توصية استشارية (لا تمنح قرارًا): ${result.advisory.recommendation}`,
+          `اعتبارات: ${result.advisory.considerations}`,
+          `النموذج ${result.model} · المرجع ${result.inference_id}`,
+          `البصمة ${result.evidence_hash}`,
+          `السلطة ${result.authority}`,
+        ].join('\n');
+      }
       await services.refresh();
     } catch (cause) {
       advisoryResult.textContent = (cause as Error).message;

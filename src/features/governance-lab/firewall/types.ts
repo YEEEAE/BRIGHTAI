@@ -64,12 +64,15 @@ export interface Inspection {
   evidence_hash: string;
 }
 
+import type { RichOutput } from '../../../scripts/ai-response-renderer';
 export interface Advisory {
   explanation: string;
   recommendation: string;
   inference_id: string;
   model: string;
   evidence_hash: string;
+  workflow_id?: string;
+  intelligence?: { rich_output?: RichOutput; inference?: { provider?: string; model?: string } };
 }
 
 export interface LedgerEntry {
