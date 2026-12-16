@@ -27,11 +27,13 @@ test('incident switch stops requests before provider contact or budget reservati
   assert.equal(calls, 0);
   assert.deepEqual(JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE)), emptyLedger());
 });
-test('conflicting credentials block before provider call or budget reservation', async t => {
-  const gateway = fixture(t, async () => assert.fail('Unexpected provider call'));
+test('differing canonical and alias credentials resolve by explicit precedence', t => {
+  const calls = { count: 0 };
+  const gateway = fixture(t, async () => { calls.count++; return ok(); });
   process.env.GROQ_API_KEY = 'synthetic-different-key';
-  await assert.rejects(gateway({ model, messages: [] }), { code: 'PROVIDER_NOT_CONFIGURED' });
-  assert.deepEqual(JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE)), emptyLedger());
+  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-different-key');
+  assert.equal(providerCredentialStatus().differ, true);
+  return gateway({ model, messages: [] }).then(() => assert.equal(calls.count, 1));
 });
 test('public provider alias blocks resolution and egress before budget reservation', async t => {
   let calls = 0;

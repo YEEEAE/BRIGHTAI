@@ -229,23 +229,32 @@ export const responseSchemas = {
   'GET /app/api/trial/workspace/assessments': z.strictObject({ assessments: rows }),
   'POST /app/api/trial/workspace/assessments': z.strictObject({ assessment: record }),
   'GET /app/api/trial/workspace/firewall-checks': z.strictObject({ checks: rows }),
+  'GET /app/api/trial/workspace/workflows': z.strictObject({ workflows: rows }),
+  'POST /app/api/trial/workspace/workflows': z.strictObject({ workflow: record }),
+  'GET /app/api/trial/workspace/workflows/[workflowId]': z.strictObject({ workflow: record, approvals: rows, assessments: rows }),
+  'POST /app/api/trial/workspace/workflows/[workflowId]/cancel': z.strictObject({ workflow: record }),
   'POST /app/api/trial/workspace/firewall-checks': z.strictObject({
     check: record, redacted_text: z.string().nullable(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
-    operation_id: id, checked_at: z.iso.datetime(),
+    operation_id: id, checked_at: z.iso.datetime(), workflow_id: id.optional(), workflow_state: z.string().optional(),
     findings: z.array(z.strictObject({
       name: z.string(), rule_id: z.string(), rule_version: z.number().int(),
       severity: z.enum(['high', 'med', 'low']),
       spans: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().positive()])),
     })),
   }),
-  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ explanation: z.string(), authority: z.literal('ADVISORY_ONLY') }),
+  'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({
+    explanation: z.string(), authority: z.literal('ADVISORY_ONLY'),
+    inference_id: id.optional(), model: z.string().optional(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+    workflow_id: id.optional(), intelligence: record.optional(),
+  }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({
     advisory: z.strictObject({ explanation: z.string(), controls: z.string(), treatment: z.string() }),
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    workflow_id: id.optional(), intelligence: record.optional(),
   }),
   'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({
     explanation: z.string(), recommendation: z.string(), inference_id: id, model: z.string(),
-    evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
+    evidence_hash: z.string().regex(/^[0-9a-f]{64}$/), workflow_id: id.optional(), intelligence: record.optional(),
   }),
   'GET /app/api/trial/workspace/approvals': z.strictObject({
     approvals: rows, lifecycle: record, server_time: instant,
@@ -255,7 +264,7 @@ export const responseSchemas = {
   'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': z.strictObject({
     advisory: z.strictObject({ recommendation: z.string(), considerations: z.string() }),
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
-    authority: z.literal('ADVISORY_ONLY'),
+    authority: z.literal('ADVISORY_ONLY'), workflow_id: id.optional(), intelligence: record.optional(),
   }),
   'GET /app/api/trial/workspace/ledger': z.strictObject({ entries: rows }),
   'GET /app/api/trial/workspace/ledger/verify': z.strictObject({
@@ -271,6 +280,7 @@ export const responseSchemas = {
     output_decision: z.enum(['ALLOW','REDACT','BLOCK']).optional(),
     approval_id: id.optional(), approval_status: z.string().optional(),
     model: z.string().optional(), context_receipt: z.string().optional(),
+    workflow_id: id.optional(), workflow_state: z.string().optional(), intelligence: record.optional(),
   }),
   'POST /app/api/trial/workspace/sessions/revoke-all': z.strictObject({ revoked: z.number().int().min(0) }),
 };

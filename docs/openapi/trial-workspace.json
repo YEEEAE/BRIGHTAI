@@ -228,6 +228,74 @@
         "responses": { "200": { "description": "Number revoked" } }
       }
     },
+    "/app/api/trial/workspace/workflows": {
+      "get": {
+        "summary": "List workflows projected from the tenant ledger",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "responses": {
+          "200": { "description": "Workflow summaries" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      },
+      "post": {
+        "summary": "Start a durable governed workflow",
+        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["kind"],
+                "properties": {
+                  "kind": { "type": "string", "enum": ["governed-chat", "firewall-risk-review", "risk-approval", "ledger-investigation"] },
+                  "assessment_id": { "type": "string", "format": "uuid" },
+                  "correlation_id": { "type": "string", "format": "uuid" },
+                  "title": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Created workflow" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "422": { "description": "Invalid workflow kind or assessment" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/workflows/{workflowId}": {
+      "get": {
+        "summary": "Workflow state projection with linked approvals, assessments and evidence events",
+        "parameters": [
+          { "$ref": "#/components/parameters/workspace" },
+          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": { "description": "Workflow detail" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "description": "Not found in this tenant" }
+        }
+      }
+    },
+    "/app/api/trial/workspace/workflows/{workflowId}/cancel": {
+      "post": {
+        "summary": "Cancel a non-terminal workflow",
+        "parameters": [
+          { "$ref": "#/components/parameters/workspace" },
+          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": { "description": "Cancelled or already terminal" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "description": "Terminal workflow" }
+        }
+      }
+    },
     "/auth/trial/api/request": {
       "post": {
         "summary": "Request a one-time code for a work email",

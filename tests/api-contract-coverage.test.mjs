@@ -82,14 +82,14 @@ async function reachesAuthorization(relative, depth, seen = new Set()) {
   return false;
 }
 
-test('registry, published catalog and coverage register agree on 99 paths / 163 methods / 123 operations', () => {
+test('registry, published catalog and coverage register agree on 102 paths / 169 methods / 127 operations', () => {
   const summary = coverageSummary();
-  assert.equal(summary.registry.paths, 99);
-  assert.equal(summary.registry.methods, 163);
-  assert.equal(summary.published.operations, 123);
-  assert.equal(summary.published.paths, 99);
-  assert.equal(summary.register.length, 163);
-  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 163);
+  assert.equal(summary.registry.paths, 102);
+  assert.equal(summary.registry.methods, 169);
+  assert.equal(summary.published.operations, 127);
+  assert.equal(summary.published.paths, 102);
+  assert.equal(summary.register.length, 169);
+  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 169);
 
   const published = contractCatalog.operations.map(operation => `${operation.method} ${operation.path}`).sort();
   const nonHead = summary.register.filter(entry => entry.method !== 'HEAD').map(entry => `${entry.method} ${entry.path}`).sort();
@@ -261,10 +261,10 @@ test('409 and 422 are published for writes and produced by a real source path', 
 test('the published OpenAPI document carries the registry coverage block', async () => {
   const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
   const coverage = buildOpenApi()['x-aigas-coverage'];
-  assert.equal(coverage.registryPaths, 99);
-  assert.equal(coverage.methodBehaviours, 163);
-  assert.equal(coverage.publishedOperations, 123);
-  assert.equal(coverage.headProjections, 40);
+  assert.equal(coverage.registryPaths, 102);
+  assert.equal(coverage.methodBehaviours, 169);
+  assert.equal(coverage.publishedOperations, 127);
+  assert.equal(coverage.headProjections, 42);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/auth/trial/api/request', '/auth/trial/api/verify', '/docs/openapi.json']);
   assert.ok(coverage.outsideScope.every(item => item.reason && item.verification));

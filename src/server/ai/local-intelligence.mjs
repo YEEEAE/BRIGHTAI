@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
 import { localCompletion, localEnabled, localModel, localStructured } from '../secure-chat/ollama.mjs';
 import { assertLocalSyntheticProcessing } from '../governance/local-synthetic-policy.mjs';
+import { assertNoAuthorityFields } from './output-contract.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -59,6 +60,7 @@ export async function runLocalAdvisory({ tenantId, product, operation, model, me
   if (result.receipt.servedModel !== model.id) {
     throw new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر التحقق من هوية النموذج المحلي.');
   }
+  if (schema) assertNoAuthorityFields(result.value);
   const value = validate(schema ? result.value : result.reply);
   cancellation.throwIfAborted();
   return {

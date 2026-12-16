@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-16T15:03:58.920Z",
+  "startedAt": "2026-12-16T15:03:58.915Z",
+  "contract": "aigas-r12.7-unified-model-verification-v1",
+  "provider": "groq",
+  "configuredModel": "qwen/qwen3.8-27b",
+  "providerState": "READY",
+  "keyProbe": [
+    {
+      "candidate": 1,
+      "status": 200,
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "status": 401,
+      "selected": false
+    }
+  ],
+  "config": {
+    "provider": "groq",
+    "modelConfigured": true,
+    "credentialSource": "GROQ_API_KEY",
+    "bothCredentialsConfigured": false,
+    "credentialsDiffer": false,
+    "processingSwitchEnabled": true,
+    "budgetConfigured": {
+      "dailyConfigured": true,
+      "monthlyConfigured": true,
+      "ledgerPathConfigured": true
+    }
+  },
+  "results": [
+    {
+      "product": "firewall",
+      "operation": "trial-explanation",
+      "scenarioId": "firewall-explanation-v1",
+      "status": "FAIL",
+      "code": "PROCESSING_ENVELOPE_NOT_APPROVED",
+      "statusCode": 403,
+      "message": "لا توجد موافقة معالجة سارية للاستدلال الاصطناعي عبر مزوّد خارجي."
+    },
+    {
+      "product": "risk-engine",
+      "operation": "trial-explanation",
+      "scenarioId": "risk-explanation-v1",
+      "status": "FAIL",
+      "code": "PROCESSING_ENVELOPE_NOT_APPROVED",
+      "statusCode": 403,
+      "message": "لا توجد موافقة معالجة سارية للاستدلال الاصطناعي عبر مزوّد خارجي."
+    },
+    {
+      "product": "human-gate",
+      "operation": "trial-advisory",
+      "scenarioId": "human-gate-advisory-v1",
+      "status": "FAIL",
+      "code": "PROCESSING_ENVELOPE_NOT_APPROVED",
+      "statusCode": 403,
+      "message": "لا توجد موافقة معالجة سارية للاستدلال الاصطناعي عبر مزوّد خارجي."
+    },
+    {
+      "product": "ledger",
+      "operation": "trial-explanation",
+      "scenarioId": "ledger-explanation-v1",
+      "status": "FAIL",
+      "code": "PROCESSING_ENVELOPE_NOT_APPROVED",
+      "statusCode": 403,
+      "message": "لا توجد موافقة معالجة سارية للاستدلال الاصطناعي عبر مزوّد خارجي."
+    },
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "scenarioId": "secure-chat-topics-v1",
+      "status": "FAIL",
+      "code": "PROCESSING_ENVELOPE_NOT_APPROVED",
+      "statusCode": 403,
+      "message": "لا توجد موافقة معالجة سارية للاستدلال الاصطناعي عبر مزوّد خارجي."
+    }
+  ],
+  "passed": false,
+  "budgetLedger": {
+    "days": {},
+    "months": {},
+    "active": 0,
+    "failures": 0
+  },
+  "measuredSpendUsd": 0
+}

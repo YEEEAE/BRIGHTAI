@@ -102,14 +102,42 @@ export const ENVELOPE = Object.freeze({
       noTraining: Object.freeze({ required: true, state: 'NOT_APPROVED', evidenceRef: null }),
       custody: Object.freeze({ required: 'KMS_OR_HSM', state: 'NOT_APPROVED', evidenceRef: null }),
     }),
-  // R12.6.1 — narrowly scoped remote synthetic class. It exists so a remote
-  // provider can be evaluated on registry-rendered synthetic scenarios without
-  // reusing the customer-payload approval, which stays NOT_APPROVED. The class
-  // remains NOT_APPROVED until an owner decision and a specialist sign-off are
-  // recorded in the approval register; a configured provider or API key cannot
-  // flip it.
+  // R12.7 — narrowly scoped remote synthetic class. It exists so the active
+  // Groq provider can run registry-rendered synthetic scenarios without reusing
+  // the customer-payload class, which stays NOT_APPROVED. The owner directive
+  // dated 2026-12-16 authorizes synthetic-only Groq processing under the
+  // APPROVED_OWNER_DIRECTIVE state; the missing specialist sign-off for remote
+  // transfer is recorded as a control gap, never hidden. Customer payload
+  // cannot use this class, and no credential or configuration value can open
+  // PROVIDER_PROMPT_PAYLOAD.
   SYNTHETIC_REMOTE_INFERENCE: define('SYNTHETIC_REMOTE_INFERENCE', 'استدلال اصطناعي خارجي', 'تشغيل سيناريو اصطناعي من السجل على مزوّد خارجي معتمد', 'SYNTHETIC_CONTENT', 'groq',
-    ['scenarioId', 'product', 'operation', 'promptVersion', 'messages', 'model', 'correlationId', 'inferenceId']),
+    ['scenarioId', 'product', 'operation', 'promptVersion', 'messages', 'model', 'correlationId', 'inferenceId'],
+    {
+      approval: Object.freeze({
+        state: 'APPROVED_OWNER_DIRECTIVE',
+        ownerDecisionRef: 'BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16',
+        specialistSignoffRef: null,
+        specialistSignoffStatus: 'NOT_RECORDED_FOR_REMOTE_TRANSFER',
+        approvedAt: '2026-12-16',
+        reviewDue: '2027-03-31T00:00:00Z',
+        revokedAt: null,
+      }),
+      retention: Object.freeze({
+        periodDays: 30,
+        basis: 'PROVIDER_SERVICES_AGREEMENT',
+        deletion: 'PROVIDER_ACCOUNT_RETENTION',
+        evidenceRef: 'https://console.groq.com/docs/your-data',
+      }),
+      noTraining: Object.freeze({
+        required: true, state: 'APPROVED',
+        evidenceRef: 'https://console.groq.com/docs/legal/services-agreement#4.2',
+      }),
+      transfer: Object.freeze({
+        outsideProjectDefault: true,
+        mechanism: 'TLS_SYNTHETIC_ONLY',
+        approvalRef: 'BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16',
+      }),
+    }),
   BACKUP_SNAPSHOT: define('BACKUP_SNAPSHOT', 'نسخة احتياطية', 'استعادة الكوارث', 'PERSONAL_DATA', 'neon-backup',
     ['snapshotId', 'tenantScope', 'createdAt'],
     {
@@ -136,11 +164,15 @@ const reason = code => code;
 export function evaluateEnvelopeEntry(entry, { now = Date.now(), operation = 'PROCESS' } = {}) {
   const approval = entry?.approval ?? {};
   const reasons = [];
-  if (approval.state !== 'APPROVED') reasons.push('ENVELOPE_NOT_APPROVED');
+  const controlGaps = [];
+  const ownerDirective = approval.state === 'APPROVED_OWNER_DIRECTIVE' && entry?.category === 'SYNTHETIC_CONTENT';
+  if (approval.state !== 'APPROVED' && !ownerDirective) reasons.push('ENVELOPE_NOT_APPROVED');
   if (approval.state === 'REVOKED') reasons.push('ENVELOPE_REVOKED');
-  if (approval.state === 'APPROVED' && !approval.ownerDecisionRef) reasons.push('OWNER_DECISION_REF_MISSING');
+  if ((approval.state === 'APPROVED' || ownerDirective) && !approval.ownerDecisionRef) reasons.push('OWNER_DECISION_REF_MISSING');
   if (approval.state === 'APPROVED' && !approval.specialistSignoffRef) reasons.push('SPECIALIST_SIGNOFF_MISSING');
-  if (approval.state === 'APPROVED') {
+  if (ownerDirective && !approval.specialistSignoffRef) controlGaps.push('SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER');
+  if (approval.state === 'APPROVED_OWNER_DIRECTIVE' && !ownerDirective) reasons.push('ENVELOPE_NOT_APPROVED');
+  if (approval.state === 'APPROVED' || ownerDirective) {
     const due = Date.parse(approval.reviewDue ?? '');
     if (!Number.isFinite(due)) reasons.push('REVIEW_DUE_MISSING');
     else if (due <= now) reasons.push('REVIEW_OVERDUE');
@@ -153,7 +185,13 @@ export function evaluateEnvelopeEntry(entry, { now = Date.now(), operation = 'PR
   if (training.required && !(training.state === 'APPROVED' && training.evidenceRef)) reasons.push('NO_TRAINING_EVIDENCE_MISSING');
   const custody = entry?.custody ?? {};
   if (custody.required !== 'NONE' && !(custody.state === 'APPROVED' && custody.evidenceRef)) reasons.push('KEY_CUSTODY_EVIDENCE_MISSING');
-  return Object.freeze({ allowed: reasons.length === 0, reasons: Object.freeze(reasons), operation, entryVersion: entry?.version ?? null });
+  return Object.freeze({
+    allowed: reasons.length === 0,
+    reasons: Object.freeze(reasons),
+    controlGaps: Object.freeze(controlGaps),
+    operation,
+    entryVersion: entry?.version ?? null,
+  });
 }
 
 // A single deterministic decision for one operation on one data class. The
@@ -169,6 +207,7 @@ export function evaluateEnvelope({ dataClass, operation = 'PROCESS', now = Date.
     operation,
     allowed: decision.allowed,
     reasons: decision.reasons,
+    controlGaps: decision.controlGaps ?? Object.freeze([]),
     version: ENVELOPE_VERSION,
     document: ENVELOPE_DOCUMENT,
     signoffDocument: ENVELOPE_SIGNOFF_DOCUMENT,

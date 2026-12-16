@@ -1,64 +1,23 @@
 import { localEnabled, localModel } from './ollama.mjs';
-// Source-controlled entries require account-specific evidence approved by the owner.
-// An environment variable or API key can never enroll a model on its own.
+import {
+  GROQ_CHAT_ENDPOINT, MEASURED_GROQ_MODELS,
+  approvedModelsFor, resolveGroqModel,
+} from '../ai/provider-config.mjs';
+// Source-controlled measured records require account-specific evidence approved
+// by the owner. An environment variable or API key can never enroll a model on
+// its own, and no model id is hardcoded as a default: GROQ_MODEL selects the
+// active model and an unmeasured value resolves to null (fail-closed).
 //
-// R12.6.1 — Groq primary model. Every number below was read from this account,
-// not from public documentation:
-//   GET https://api.groq.com/openai/v1/models → qwen/qwen3.8-27b,
-//   context_window 131072, max_completion_tokens 16384,
-//   supported_features ["tools","json_mode","reasoning"],
-//   pricing.prompt 0.0000008/token, pricing.completion 0.000004/token.
-// Probe evidence: Audit/R12.6.1/raw/groq-probe.json.
-//
-// The server bounds are deliberately tighter than the model limits: 16k request
-// tokens and 4k output tokens keep one reservation small enough for a trial
-// workspace budget while staying inside the provider limit.
-//
-// Approval window is a temporary pilot window, not a residency or compliance
-// claim. The no-training evidence is contractual (Groq Services Agreement §4.2:
-// "Groq is not permitted to use Inputs or Outputs for training or fine-tuning").
-// Retention is 30 days because Zero Data Retention is available in the Groq
-// console but has not been enabled for this account; enabling ZDR is a separate
-// operator action recorded in the approval register.
-export const groqPrimaryModel = Object.freeze({
-  id: 'qwen3.8-27b',
-  providerModel: 'qwen/qwen3.8-27b',
-  label: 'Qwen3.8 27B · Groq',
-  provider: 'groq',
-  protocol: 'CHAT_COMPLETIONS_V1',
-  endpoint: 'https://api.groq.com/openai/v1/chat/completions',
-  apiKeyEnv: 'GROQ_API_KEY',
-  region: 'groq-eu-fra-observed (retention: us-gcp)',
-  priceReference: 'https://console.groq.com/docs/models',
-  timeoutMs: 30000,
-  maxRequestTokens: 16384,
-  maxOutputTokens: 4096,
-  inputOverheadTokens: 512,
-  maxInputBytes: 16384,
-  inputUsdPerMillion: 0.8,
-  outputUsdPerMillion: 4,
-  features: Object.freeze({ jsonMode: true, tools: true, reasoning: true, streaming: true }),
-  capabilities: Object.freeze({ contextWindow: 131072, maxCompletionTokens: 16384 }),
-  tenantIds: Object.freeze(['aigas-trial-workspace']),
-  retention: Object.freeze({
-    maxContentDays: 30,
-    contractReference: 'https://console.groq.com/docs/your-data',
-    operationalReference: null,
-  }),
-  approval: Object.freeze({
-    reference: 'Audit/R12.6.1/APPROVAL-REGISTER.md#M-01',
-    providerReference: 'https://console.groq.com/docs/legal/services-agreement',
-    regionReference: 'https://console.groq.com/docs/your-data#data-location',
-    noTrainingReference: 'https://console.groq.com/docs/legal/services-agreement',
-    noTraining: true,
-    startsAt: '2026-12-16T00:00:00Z',
-    expiresAt: '2027-03-31T00:00:00Z',
-  }),
-});
+// R12.7 — the measured registry lives in src/server/ai/groq-measured-models.json
+// (probe evidence: Audit/R12.6.1/raw/groq-probe.json). Approval window is a
+// temporary pilot window, not a residency or compliance claim.
 
-export const APPROVED_MODELS = Object.freeze([groqPrimaryModel]);
+export { GROQ_CHAT_ENDPOINT, MEASURED_GROQ_MODELS, approvedModelsFor, resolveGroqModel };
 
-export const GROQ_CHAT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+// Kept as the measured registry for listings and legacy exports. Request paths
+// resolve through GROQ_MODEL (`approvedModelsFor`), never through this array's
+// first element.
+export const APPROVED_MODELS = MEASURED_GROQ_MODELS;
 
 // Server-owned allowlist of tool capabilities a chat model may be enrolled for.
 // A provider metadata list can never extend it.
@@ -73,6 +32,8 @@ const instant = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:
 // retention entry needs both contract and operational evidence. No UI claim
 // is derived from this registry.
 export function modelApprovalState(model, now = Date.now()) {
+  // R12.7: Ollama is dormant. It can only satisfy its own isolated transport
+  // tests when explicitly configured; no active resolution path returns it.
   if (model === localModel) return localEnabled() ? 'APPROVED' : 'NOT_APPROVED';
   const approval = model?.approval;
   const starts = instant(approval?.startsAt);
@@ -137,15 +98,22 @@ export function modelEnrollment(model, now = Date.now()) {
   return Object.freeze({ state, approved: state === 'APPROVED', complete: gaps.length === 0, gaps, tools });
 }
 
-export function tenantModels(tenantId, registry = APPROVED_MODELS) {
+export function tenantModels(tenantId, registry = null) {
   if (!nonempty(tenantId)) return [];
-  if (registry === APPROVED_MODELS && process.env.AIGAS_SC_PROVIDER === 'ollama') return localEnabled() ? [localModel] : [];
-  return registry.filter(model => Array.isArray(model?.tenantIds) && model.tenantIds.includes(tenantId));
+  const source = registry == null ? approvedModelsFor() : registry.filter(model => model !== localModel);
+  return source.filter(model => Array.isArray(model?.tenantIds) && model.tenantIds.includes(tenantId));
 }
 
-export function listApprovedModels(tenantId, registry = APPROVED_MODELS, now = Date.now()) {
-  return tenantModels(tenantId, registry).filter(model =>
-    (model === localModel || registry.filter(entry => entry?.id === model.id).length === 1) && modelApprovalState(model, now) === 'APPROVED');
+export function listApprovedModels(tenantId, registry = null, now = Date.now()) {
+  const source = registry == null ? approvedModelsFor() : registry;
+  return tenantModels(tenantId, source).filter(model =>
+    model !== localModel && source.filter(entry => entry?.id === model.id).length === 1 && modelApprovalState(model, now) === 'APPROVED');
+}
+
+// Dormant Ollama transport still needs an explicit registry in its own tests:
+// callers passing [localModel] get the local approval state.
+export function listDormantLocalModels(tenantId, registry, now = Date.now()) {
+  return tenantModels(tenantId, registry).filter(model => model === localModel && localEnabled() && modelApprovalState(model, now) === 'APPROVED');
 }
 
 export function findApprovedModel(modelId, tenantId) {

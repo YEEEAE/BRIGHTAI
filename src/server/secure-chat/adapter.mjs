@@ -109,7 +109,9 @@ export function providerMode(model) {
 }
 
 export function providerConfiguration(model) {
-  if (model === localModel && localEnabled()) {
+  // R12.7: Ollama is dormant — only its isolated transport tests reach it by
+  // passing localModel directly; no product resolver returns it.
+  if (model === localModel && localEnabled() && modelApprovalState(model) === 'APPROVED') {
     requireLocalReadiness(model);
     return { complete: localCompletion, completeStructured: localStructured };
   }

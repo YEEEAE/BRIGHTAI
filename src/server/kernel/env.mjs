@@ -15,27 +15,35 @@ export const isPortalEnabled = () => {
   return process.env.NODE_ENV === 'development';
 };
 
+// The old conflict guard blocked a deployment where both credential names held
+// different keys. R12.7 defines explicit precedence instead: canonical
+// GROQ_API_KEY wins, AIGAS_SC_GROQ_API_KEY is a fallback, and the two are never
+// assumed identical. Public aliases are still refused before resolution.
 export function resolveProviderSecret(apiKeyEnv) {
   if (apiKeyEnv !== 'GROQ_API_KEY') throw new Error('INVALID_SECRET_NAME');
   if (hasPublicProviderVariable(process.env)) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
   const canonical = process.env.GROQ_API_KEY;
   const alias = process.env.AIGAS_SC_GROQ_API_KEY;
-  if (canonical && alias && canonical !== alias) throw new Error('PROVIDER_SECRET_CONFLICT');
-  const key = canonical || alias;
-  if (!key?.trim() || /[\r\n]/.test(key)) throw new Error('PROVIDER_SECRET_UNAVAILABLE');
-  return key;
+  for (const value of [canonical, alias]) {
+    if (value === undefined) continue;
+    if (/[\r\n]/.test(value)) throw new Error('PROVIDER_SECRET_UNAVAILABLE');
+    if (value.trim()) return value;
+  }
+  throw new Error('PROVIDER_SECRET_UNAVAILABLE');
 }
 
 // Sanitized credential status for readiness and operator tooling. It never
-// returns, hashes or truncates the secret value; only which single server-side
-// name is in use and whether the environment is ambiguous.
+// returns, hashes or truncates the secret value; only which server-side name is
+// selected and whether a public variable leaked.
 export function providerCredentialStatus() {
   const canonical = process.env.GROQ_API_KEY?.trim();
   const alias = process.env.AIGAS_SC_GROQ_API_KEY?.trim();
   return Object.freeze({
     configured: Boolean(canonical || alias),
     source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
-    conflict: Boolean(canonical && alias && canonical !== alias),
+    bothConfigured: Boolean(canonical && alias),
+    differ: Boolean(canonical && alias && canonical !== alias),
+    conflict: false,
     publicLeak: hasPublicProviderVariable(process.env),
   });
 }

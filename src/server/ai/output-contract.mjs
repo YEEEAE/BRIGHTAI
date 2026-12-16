@@ -1,0 +1,210 @@
+// R12.7 — Unified Intelligence Output Contract v1.
+//
+// Every AI-assisted response from the five products is wrapped in one
+// server-owned envelope. The model never owns identifiers, authorization,
+// token/latency measurements, ledger hashes or evidence authenticity: those
+// fields are copied from the validated inference receipt and the ledger row
+// that was actually appended by the server.
+//
+// The model output itself is untrusted data. This module maps per-operation
+// validated fields into the `ai_output` allowlist and rejects any nested key
+// that would let a provider claim authority or invent measurements.
+
+import { z } from 'zod';
+import { KernelError } from '../kernel/core.mjs';
+
+export const INTELLIGENCE_CONTRACT_VERSION = '1.0';
+
+const uuid = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+
+// Keys (normalized: lowercase, alphanumerics only) a model-provided value must
+// never carry. Schema validation already rejects unknown keys for structured
+// operations; this guard is defense in depth for any future operation or free
+// text JSON drift.
+export const FORBIDDEN_AUTHORITY_KEYS = Object.freeze([
+  'tenantid', 'workspaceid', 'userid', 'actorid', 'sessionid',
+  'permissions', 'permission', 'role', 'authorization', 'authorized', 'authorize',
+  'decision', 'finaldecision', 'policydecision', 'approvalstatus', 'approved', 'rejected',
+  'workflowid', 'workflowstate', 'status',
+  'ledgerhash', 'previoushash', 'hash', 'verified', 'verificationresult', 'integrityverified',
+  'evidenceauthenticity', 'evidenceauthoritative', 'receiptid', 'ledgerreference',
+  'tokenusage', 'inputtokens', 'outputtokens', 'totaltokens', 'latencyms',
+  'confidence', 'confidencescore', 'confidencelevel', 'probability', 'probabilityscore',
+]);
+
+const normalizeKey = key => String(key).toLowerCase().replace(/[^a-z0-9]/g, '');
+const forbidden = new Set(FORBIDDEN_AUTHORITY_KEYS);
+const allowedReasonCode = /^[A-Z][A-Z0-9_.:-]{1,60}$/;
+
+const stringList = (maxItems, maxLength) => z.array(z.string().trim().min(1).max(maxLength)).max(maxItems);
+
+export const aiOutputSchema = z.strictObject({
+  summary_ar: z.string().trim().min(1).max(1200),
+  findings: stringList(20, 500),
+  reason_codes: z.array(z.string().regex(allowedReasonCode)).max(20),
+  recommendations: stringList(10, 600),
+  limitations: stringList(10, 400),
+  evidence_references: z.array(z.string().trim().min(1).max(200)).max(20),
+});
+
+const nullableString = value => typeof value === 'string' && value.trim().length > 0;
+const nullableMeasure = value => Number.isSafeInteger(value) && value >= 0;
+
+export const intelligenceOutputContractSchema = z.strictObject({
+  schema_version: z.literal(INTELLIGENCE_CONTRACT_VERSION),
+  operation_id: uuid,
+  correlation_id: uuid,
+  workflow_id: uuid.nullable(),
+  product: z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']),
+  operation: z.string().trim().min(1).max(120),
+  status: z.enum(['COMPLETED', 'BLOCKED', 'FAILED', 'PENDING_REVIEW']),
+  deterministic_result: z.record(z.string(), z.unknown()),
+  ai_output: aiOutputSchema,
+  policy: z.strictObject({
+    decision: z.string().trim().min(1).max(120),
+    policy_version: z.string().trim().min(1).max(160),
+    requires_human_review: z.boolean(),
+  }),
+  inference: z.strictObject({
+    provider: z.string().trim().min(1).max(60),
+    model: z.string().trim().min(1).max(160),
+    inference_id: uuid,
+    latency_ms: z.number().int().nonnegative().nullable(),
+    input_tokens: z.number().int().nonnegative().nullable(),
+    output_tokens: z.number().int().nonnegative().nullable(),
+    validation_status: z.enum(['PASSED', 'FAILED']),
+  }),
+  evidence: z.strictObject({
+    receipt_id: z.string().trim().min(1).max(120),
+    ledger_reference: z.string().regex(/^[0-9a-f]{64}$/),
+  }),
+});
+
+// Recursive guard for untrusted model values. A model that emits an authority
+// field is refused (not silently stripped) so the caller cannot build a success
+// path from a tampered payload.
+export function assertNoAuthorityFields(value, path = 'ai_output') {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertNoAuthorityFields(item, `${path}[${index}]`));
+    return value;
+  }
+  for (const [key, item] of Object.entries(value)) {
+    if (forbidden.has(normalizeKey(key))) {
+      throw new KernelError(422, 'MODEL_AUTHORITY_FIELD_FORBIDDEN', 'أعاد النموذج حقلًا محفوظًا للخادم؛ رُفض المخرج.');
+    }
+    assertNoAuthorityFields(item, `${path}.${key}`);
+  }
+  return value;
+}
+
+const SERVER_LIMITATIONS = Object.freeze({
+  'firewall': 'مخرج استشاري فقط؛ قرار الحجب أو السماح حتمي من محرك السياسة.',
+  'risk-engine': 'لا يغيّر التقييم الحتمي أو يقبل الخطر المتبقي؛ القرار لمنهجية المخاطر والإنسان.',
+  'human-gate': 'توصية استشارية لا تعتمد أو ترفض نيابة عن المراجع البشري.',
+  'ledger': 'لا يثبت سلامة السلسلة؛ التحقق التشفيري يتم مستقلاً عبر verifyLedgerChain.',
+  'secure-chat': 'لا يُعرض الرد قبل فحص المخرجات وفق سياسة الحماية.',
+});
+
+// Maps one validated product operation output to the allowlisted ai_output
+// block. Only the fields named here are copied; any other value is ignored
+// because the operation schema already returned a strict object.
+export function mapAiOutput({ product, operation, value, evidenceReferences = [] } = {}) {
+  const list = [];
+  let summary = null;
+  let reasonCodes = [];
+  if (product === 'firewall' && operation === 'trial-explanation') {
+    summary = value?.explanation;
+    if (nullableString(value?.recommendation)) list.push(value.recommendation);
+  } else if (product === 'risk-engine' && operation === 'trial-explanation') {
+    summary = value?.explanation;
+    if (nullableString(value?.controls)) list.push(value.controls);
+    if (nullableString(value?.treatment)) list.push(value.treatment);
+  } else if (product === 'human-gate' && operation === 'trial-advisory') {
+    summary = value?.recommendation;
+    if (nullableString(value?.considerations)) list.push(value.considerations);
+  } else if (product === 'ledger' && operation === 'trial-explanation') {
+    summary = value?.explanation;
+  } else if (product === 'secure-chat' && operation === 'trial-completion') {
+    // The caller hands over the output-inspection result, not the raw model
+    // reply, so a blocked reply can never be copied into the evidence summary.
+    const decision = value?.decision;
+    summary = decision === 'BLOCK' || !nullableString(value?.text)
+      ? 'حجبت سياسة الحماية استجابة النموذج.'
+      : value.text;
+    if (decision === 'BLOCK') reasonCodes = ['OUTPUT_BLOCKED'];
+    else if (decision === 'REDACT') reasonCodes = ['OUTPUT_REDACTED'];
+    else reasonCodes = ['OUTPUT_ALLOWED'];
+  } else if (product === 'risk-engine' && operation === 'assist') {
+    const draft = value?.draft ?? value ?? {};
+    const scenarios = Array.isArray(draft.scenarios) ? draft.scenarios : [];
+    const controls = Array.isArray(draft.suggestedControls) ? draft.suggestedControls : [];
+    const questions = Array.isArray(draft.reviewQuestions) ? draft.reviewQuestions : [];
+    summary = scenarios.join(' — ');
+    list.push(...controls, ...questions);
+    reasonCodes = ['ASSIST_DRAFT'];
+  }
+  if (!nullableString(summary)) summary = 'لم يتوفر ملخص نصي؛ راجع البيانات الحتمية والأدلة.';
+  const references = Array.isArray(evidenceReferences)
+    ? evidenceReferences.filter(ref => typeof ref === 'string' && ref.trim().length > 0).slice(0, 20)
+    : [];
+  const output = {
+    summary_ar: summary.trim().slice(0, 1200),
+    findings: [],
+    reason_codes: reasonCodes,
+    recommendations: list.slice(0, 10).map(item => item.trim().slice(0, 600)),
+    limitations: [SERVER_LIMITATIONS[product]].filter(Boolean),
+    evidence_references: references,
+  };
+  const parsed = aiOutputSchema.safeParse(output);
+  if (!parsed.success) {
+    throw new KernelError(422, 'INVALID_AI_OUTPUT_CONTRACT', 'مخرج الاستدلال لا يطابق عقد المخرجات الموحد.');
+  }
+  return parsed.data;
+}
+
+// Builds the public contract from server-owned values only. `inference` is the
+// receipt returned by the gateway; `evidence` is the ledger row actually
+// appended inside the same tenant transaction.
+export function buildIntelligenceContract({
+  operationId, correlationId, workflowId = null, product, operation, status = 'COMPLETED',
+  deterministicResult = {}, aiOutput, policy, inference, evidence,
+} = {}) {
+  const receipt = inference ?? {};
+  const ledgerReference = evidence?.hash ?? evidence?.ledger_reference;
+  const contract = {
+    schema_version: INTELLIGENCE_CONTRACT_VERSION,
+    operation_id: operationId,
+    correlation_id: correlationId,
+    workflow_id: workflowId ?? null,
+    product,
+    operation,
+    status,
+    deterministic_result: deterministicResult && typeof deterministicResult === 'object' && !Array.isArray(deterministicResult)
+      ? deterministicResult : {},
+    ai_output: aiOutputSchema.parse(aiOutput ?? {}),
+    policy: {
+      decision: String(policy?.decision ?? 'UNKNOWN').slice(0, 120),
+      policy_version: String(policy?.policy_version ?? 'unmanaged').slice(0, 160),
+      requires_human_review: policy?.requires_human_review === true,
+    },
+    inference: {
+      provider: String(receipt.provider ?? ''),
+      model: String(receipt.servedModel ?? receipt.requestedModel ?? ''),
+      inference_id: String(receipt.inferenceId ?? ''),
+      latency_ms: nullableMeasure(receipt.latencyMs) ? receipt.latencyMs : null,
+      input_tokens: nullableMeasure(receipt.inputTokens) ? receipt.inputTokens : null,
+      output_tokens: nullableMeasure(receipt.outputTokens) ? receipt.outputTokens : null,
+      validation_status: receipt.validation === 'FAILED' ? 'FAILED' : 'PASSED',
+    },
+    evidence: {
+      receipt_id: String(receipt.inferenceId ?? ''),
+      ledger_reference: String(ledgerReference ?? ''),
+    },
+  };
+  const parsed = intelligenceOutputContractSchema.safeParse(contract);
+  if (!parsed.success) {
+    throw new KernelError(500, 'INVALID_INTELLIGENCE_CONTRACT', 'تعذر بناء عقد المخرجات الموحد من بيانات الخادم.');
+  }
+  return parsed.data;
+}

@@ -19,8 +19,10 @@ import { createHash, randomUUID } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
 import { localModel } from '../secure-chat/ollama.mjs';
 import { complete, completeStructured, providerState } from '../secure-chat/adapter.mjs';
-import { modelApprovalState, groqPrimaryModel } from '../secure-chat/models.mjs';
-import { localIntelligenceOperations, runLocalAdvisory } from './local-intelligence.mjs';
+import { modelApprovalState } from '../secure-chat/models.mjs';
+import { localIntelligenceOperations } from './local-intelligence.mjs';
+import { assertNoAuthorityFields } from './output-contract.mjs';
+import { approvedModelsFor, resolveGroqModel } from './provider-config.mjs';
 import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -45,19 +47,18 @@ function structuredWire(messages, schema) {
   return [{ role: 'system', content: instruction }, ...messages];
 }
 
-// Provider selection is server-owned. `AIGAS_SC_PROVIDER` names one provider;
-// anything else resolves to null so the caller refuses instead of guessing.
+// Provider selection is server-owned. R12.7 directive: Groq is the only active
+// provider, and GROQ_MODEL selects the single model used by every product.
+// Ollama is kept as dormant code for a future self-hosted deployment and is
+// never returned here. Anything unknown resolves to null and fails closed.
 export function resolveIntelligenceModel({ env = process.env, now = Date.now() } = {}) {
-  const provider = env.AIGAS_SC_PROVIDER;
-  if (provider === 'ollama') {
-    return modelApprovalState(localModel, now) === 'APPROVED' ? localModel : null;
-  }
-  if (provider === 'groq') {
-    if (env.GROQ_MODEL !== groqPrimaryModel.providerModel) return null;
-    if (env.AIGAS_SC_GROQ_ENROLLMENT !== 'approved') return null;
-    return modelApprovalState(groqPrimaryModel, now) === 'APPROVED' ? groqPrimaryModel : null;
-  }
-  return null;
+  const provider = typeof env.AIGAS_SC_PROVIDER === 'string' && env.AIGAS_SC_PROVIDER.trim()
+    ? env.AIGAS_SC_PROVIDER.trim()
+    : 'groq';
+  if (provider !== 'groq') return null;
+  const model = resolveGroqModel({ env });
+  if (!model) return null;
+  return modelApprovalState(model, now) === 'APPROVED' ? model : null;
 }
 
 export function intelligenceProviderState(model) {
@@ -90,6 +91,9 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
     last = { result, attempt };
     const parsed = contract.schema.safeParse(result.value);
     if (parsed.success) {
+      // The provider value is untrusted until the authority guard and the
+      // product validator both accept it; a model can never set server fields.
+      assertNoAuthorityFields(parsed.data);
       const value = validate(parsed.data);
       cancellation.throwIfAborted();
       return {
@@ -137,9 +141,9 @@ export async function runIntelligenceAdvisory({
     throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'عملية الاستدلال غير مصرح بها.');
   }
   if (model === localModel) {
-    return runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario });
+    throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'مزوّد Ollama غير مفعّل في R12.7؛ جميع الاستدلالات تمر عبر Groq.');
   }
-  if (model === groqPrimaryModel) {
+  if (model && model.provider === 'groq' && approvedModelsFor().includes(model)) {
     const at = now();
     if (modelApprovalState(model, at) !== 'APPROVED') {
       throw new KernelError(503, 'NO_APPROVED_MODEL', 'لا يوجد نموذج معتمد ومهيأ لهذا الطلب؛ لم يُرسل المحتوى.');
@@ -152,6 +156,14 @@ export async function runIntelligenceAdvisory({
       const cancellation = signal ?? new AbortController().signal;
       const startedAt = now();
       const result = await complete(model, messages, cancellation);
+      if (typeof result.reply === 'string') {
+        const text = result.reply.trim();
+        if (text.startsWith('{')) {
+          try { assertNoAuthorityFields(JSON.parse(text)); } catch (error) {
+            if (error?.code === 'MODEL_AUTHORITY_FIELD_FORBIDDEN') throw error;
+          }
+        }
+      }
       const value = validate(result.reply);
       cancellation.throwIfAborted();
       return {

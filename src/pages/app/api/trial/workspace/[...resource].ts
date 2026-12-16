@@ -9,18 +9,22 @@ import {
   addAssessment,
   addAsset,
   addCheck,
+  cancelWorkflow,
+  createWorkflow,
   decideApproval,
   explainTrialApproval,
   explainTrialFirewall,
   explainTrialLedger,
   explainTrialRisk,
   completeTrialChat,
+  getWorkflow,
   lifecycle,
   listApprovals,
   listAssets,
   listAssessments,
   listChecks,
   listLedger,
+  listWorkflows,
   provisioning,
   report,
   revokeSessions,
@@ -69,6 +73,9 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   if (resource === '/approvals') return listApprovals(identity, workspace);
   if (resource === '/ledger') return listLedger(identity, workspace);
   if (resource === '/ledger/verify') return verify(identity, workspace);
+  if (resource === '/workflows') return listWorkflows(identity, workspace);
+  const workflow = /^\/workflows\/([^/]+)$/.exec(resource);
+  if (workflow) return getWorkflow(identity, workspace, workflow[1]);
   if (resource === '/report') return report(identity, workspace);
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
@@ -104,6 +111,9 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   if (resource === '/secure-chat') {
     return completeTrialChat(identity, workspace, body, request.signal, session, recheckSession);
   }
+  if (resource === '/workflows') return createWorkflow(identity, workspace, body);
+  const cancel = /^\/workflows\/([^/]+)\/cancel$/.exec(resource);
+  if (cancel) return cancelWorkflow(identity, workspace, cancel[1]);
   if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace, request);
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }

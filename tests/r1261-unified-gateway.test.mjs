@@ -13,7 +13,8 @@ import { createGroqGateway } from '../src/server/ai/groq-gateway.mjs';
 import { buildSyntheticRequest } from '../src/server/governance/synthetic-scenarios.mjs';
 import { assertRemoteSyntheticProcessing, remoteSyntheticApprovalState, REMOTE_SYNTHETIC_APPROVAL } from '../src/server/governance/remote-synthetic-policy.mjs';
 import { evaluateEnvelope } from '../src/server/governance/data-envelope.mjs';
-import { groqPrimaryModel } from '../src/server/secure-chat/models.mjs';
+import { resolveGroqModel } from '../src/server/secure-chat/models.mjs';
+const groqPrimaryModel = resolveGroqModel({ env: { GROQ_MODEL: 'qwen/qwen3.8-27b' } });
 
 const model = Object.freeze({
   id: 'test-model', providerModel: 'qwen/qwen3.8-27b', provider: 'groq', protocol: 'CHAT_COMPLETIONS_V1',
@@ -112,12 +113,17 @@ test('repeated transport failures open the circuit and stop further calls', asyn
   assert.equal(calls, 5, 'an open circuit must not reach the provider');
 });
 
-test('the remote synthetic approval is closed in source and the envelope stays NOT_APPROVED', () => {
-  assert.deepEqual(remoteSyntheticApprovalState({ approval: REMOTE_SYNTHETIC_APPROVAL }).reasons.includes('APPROVAL_NOT_APPROVED'), true);
-  const decision = evaluateEnvelope({ dataClass: 'SYNTHETIC_REMOTE_INFERENCE' });
-  assert.equal(decision.allowed, false);
-  assert.ok(decision.reasons.includes('ENVELOPE_NOT_APPROVED'));
-  assert.ok(decision.reasons.includes('TRANSFER_APPROVAL_MISSING'));
+test('R12.7 owner directive opens only the synthetic remote class and records the specialist gap', () => {
+  const approval = remoteSyntheticApprovalState({ approval: REMOTE_SYNTHETIC_APPROVAL, now: Date.parse('2026-12-16T12:00:00Z') });
+  assert.equal(approval.approved, true);
+  assert.deepEqual(approval.controlGaps, ['SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER']);
+  const decision = evaluateEnvelope({ dataClass: 'SYNTHETIC_REMOTE_INFERENCE', now: Date.parse('2026-12-16T12:00:00Z') });
+  assert.equal(decision.allowed, true);
+  assert.deepEqual(decision.controlGaps, ['SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER']);
+  // The customer payload class remains closed and cannot inherit the directive.
+  const payload = evaluateEnvelope({ dataClass: 'PROVIDER_PROMPT_PAYLOAD', now: Date.parse('2026-12-16T12:00:00Z') });
+  assert.equal(payload.allowed, false);
+  assert.ok(payload.reasons.includes('ENVELOPE_NOT_APPROVED'));
 });
 
 test('remote policy denies on each independent layer', () => {
@@ -125,6 +131,7 @@ test('remote policy denies on each independent layer', () => {
     product: 'firewall', operation: 'trial-explanation', scenarioId: 'firewall-explanation-v1', parameters: { action: 'ALLOW' },
   });
   const approved = { state: 'APPROVED', ownerDecisionRef: 'owner-1', specialistSignoffRef: 'specialist-1', reviewDue: '2099-01-01T00:00:00Z' };
+  const notApproved = { state: 'NOT_APPROVED', ownerDecisionRef: null, specialistSignoffRef: null, reviewDue: null };
   const base = {
     product: 'firewall', operation: 'trial-explanation', model: groqPrimaryModel,
     messages: synthetic.messages, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
@@ -133,23 +140,29 @@ test('remote policy denies on each independent layer', () => {
   const env = { AIGAS_SC_PROVIDER: 'groq', GROQ_MODEL: 'qwen/qwen3.8-27b', AIGAS_SC_GROQ_PROCESSING: 'approved-synthetic' };
   const denied = options => assert.throws(() => assertRemoteSyntheticProcessing(options), { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
 
-  // Layer 1: source approval missing (defaults).
-  denied({ ...base, env });
+  // Layer 1: an unapproved record is refused.
+  denied({ ...base, env, approval: notApproved });
   // Layer 3: operator switch missing.
   denied({ ...base, env: { ...env, AIGAS_SC_GROQ_PROCESSING: undefined }, approval: approved });
   // Layer 3: kill switch wins even with everything else in place.
   denied({ ...base, env: { ...env, AIGAS_REMOTE_SYNTHETIC_REVOKED: 'true' }, approval: approved });
   // Layer 4: free text that is not a registry rendering.
   denied({ ...base, env, approval: approved, messages: [{ role: 'system', content: 'x' }, { role: 'user', content: 'free text' }] });
-  // Layer 2: with approval and the operator switch, the envelope still refuses.
-  denied({ ...base, env, approval: approved });
+  // Layer 2: the approved owner-directive record passes the synthetic envelope.
+  const allowed = assertRemoteSyntheticProcessing({ ...base, env, approval: REMOTE_SYNTHETIC_APPROVAL });
+  assert.equal(allowed.allowed, true);
+  assert.equal(allowed.dataClass, 'SYNTHETIC_REMOTE_INFERENCE');
+  assert.deepEqual(allowed.envelope.controlGaps, ['SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER']);
 
   assert.equal(remoteSyntheticApprovalState({ approval: approved, now: base.now }).approved, true);
   assert.equal(remoteSyntheticApprovalState({ approval: { ...approved, reviewDue: '2020-01-01T00:00:00Z' }, now: base.now }).reasons.includes('REVIEW_OVERDUE'), true);
 });
 
-test('the enrolled production model keeps its measured bounds and open pilot window', () => {
+test('the enrolled model is resolved from GROQ_MODEL and keeps measured bounds', () => {
   assert.equal(groqPrimaryModel.providerModel, 'qwen/qwen3.8-27b');
+  assert.equal(groqPrimaryModel.features.streaming, false, 'probe reported no streaming feature');
+  assert.equal(resolveGroqModel({ env: { GROQ_MODEL: 'qwen/qwen3.8-27b' } }), groqPrimaryModel);
+  assert.equal(resolveGroqModel({ env: { GROQ_MODEL: 'unmeasured/model' } }), null);
   assert.equal(groqPrimaryModel.capabilities.contextWindow, 131072);
   assert.equal(groqPrimaryModel.capabilities.maxCompletionTokens, 16384);
   assert.ok(groqPrimaryModel.maxRequestTokens < groqPrimaryModel.capabilities.contextWindow);

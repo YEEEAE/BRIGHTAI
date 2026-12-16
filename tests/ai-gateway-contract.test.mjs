@@ -121,9 +121,11 @@ test('disabled, conflicting, expired and aborted requests never reach the provid
   delete process.env.AIGAS_GROQ_DISABLED;
 
   process.env.AIGAS_SC_GROQ_API_KEY = 'synthetic-conflicting-secret';
-  assert.equal(providerCredentialStatus().conflict, true);
-  assert.throws(() => resolveProviderSecret('GROQ_API_KEY'), /PROVIDER_SECRET_CONFLICT/);
-  await assert.rejects(gateway({ model, messages: [] }), { code: 'PROVIDER_NOT_CONFIGURED' });
+  assert.equal(providerCredentialStatus().differ, true);
+  assert.equal(providerCredentialStatus().conflict, false);
+  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-contract-secret');
+  await gateway({ model, messages: [{ role: 'user', content: 'synthetic' }], tools, toolPolicy: policy });
+  assert.equal(calls, 1);
   delete process.env.AIGAS_SC_GROQ_API_KEY;
 
   await assert.rejects(gateway({ model: { ...model, approval: { ...model.approval, expiresAt: '2000-01-01T00:00:00Z' } }, messages: [] }),
@@ -136,8 +138,11 @@ test('disabled, conflicting, expired and aborted requests never reach the provid
   controller.abort();
   await assert.rejects(gateway({ model, messages: [], signal: controller.signal }), error => error?.name === 'AbortError');
 
-  assert.equal(calls, 0);
-  assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), emptyLedger());
+  assert.equal(calls, 1, 'only the differing-key canonical request reached the provider');
+  const ledger = JSON.parse(readFileSync(path, 'utf8'));
+  assert.equal(ledger.active, 0);
+  assert.equal(ledger.failures, 0);
+  assert.ok(Object.values(ledger.days)[0] > 0, 'the allowed canonical-key call settled measured cost');
 });
 
 test('readiness is non-networking and fails closed without a ledger or with no capacity', t => {

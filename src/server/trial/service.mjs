@@ -3,6 +3,12 @@ import { createHmac, randomUUID } from 'node:crypto';
 import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs';
 import { z } from 'zod';
 import { intelligenceOperations, resolveIntelligenceModel, runIntelligenceAdvisory } from '../ai/unified-intelligence.mjs';
+import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
+import { ledgerAppend } from './ledger-store.mjs';
+import {
+  cancelWorkflowRecord, getWorkflowRecord, listWorkflowRecords, projectWorkflow,
+  recordWorkflowTransition, startWorkflowRecord, workflowIdForApproval,
+} from '../workflow/service.mjs';
 import { buildSyntheticRequest } from '../governance/synthetic-scenarios.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
@@ -327,10 +333,31 @@ export async function touchSession(db, identity, session, workspace, now) {
   if (!result.rowCount) throw trialError('SESSION_TIMEOUT', 'انتهت جلسة التجربة. سجّل الدخول مرة ثانية.', 401);
 }
 
-function inferenceEvidence(receipt, correlationId = receipt.inferenceId) {
+const WORKFLOW_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function optionalWorkflowId(value) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string' || !WORKFLOW_UUID.test(value)) {
+    throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
+  }
+  return value;
+}
+
+async function requireWorkflowProjection(db, tenantId, workflowId, { allowTerminal = false, kind = null } = {}) {
+  const projection = await projectWorkflow(db, tenantId, workflowId);
+  if (!projection.exists) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+  if (kind && projection.kind !== kind) throw trialError('WORKFLOW_KIND_MISMATCH', 'نوع مسار العمل لا يطابق العملية.', 422);
+  if (!allowTerminal && projection.terminal) {
+    throw trialError('WORKFLOW_TERMINAL', 'انتهى مسار العمل ولا يقبل خطوة جديدة.', 409);
+  }
+  return projection;
+}
+
+function inferenceEvidence(receipt, correlationId = receipt.inferenceId, workflowId = null) {
   return {
     inference_id: receipt.inferenceId,
     correlation_id: correlationId,
+    ...(workflowId ? { workflow_id: workflowId } : {}),
     product: receipt.product,
     operation: receipt.operation,
     prompt_version: receipt.promptVersion,
@@ -345,6 +372,25 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId) {
     schema: receipt.validation,
     decision_effect: receipt.decisionEffect,
   };
+}
+
+// Server-owned contract builder shared by the five product operations. Only
+// values copied from the deterministic result, inference receipt and appended
+// ledger row are accepted; the model output passes through mapAiOutput first.
+function intelligenceContract({ receipt, evidence, operationId, correlationId, workflowId = null, product, operation, status = 'COMPLETED', deterministicResult = {}, aiValue, policy, evidenceReferences = [] }) {
+  return buildIntelligenceContract({
+    operationId,
+    correlationId,
+    workflowId,
+    product,
+    operation,
+    status,
+    deterministicResult,
+    aiOutput: mapAiOutput({ product, operation, value: aiValue, evidenceReferences: [evidence.hash, ...evidenceReferences] }),
+    policy,
+    inference: receipt,
+    evidence,
+  });
 }
 
 // Per-workspace, per-product inference quota for self-service trial workspaces.
@@ -396,27 +442,9 @@ export async function consumeInferenceAttempt(db, { tenantId, userId, now, produ
   return { limit, used: used + 1 };
 }
 
-async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
-  const last = (await db.query(
-    'SELECT sequence_no, hash FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no DESC LIMIT 1',
-    [tenantId],
-  )).rows[0];
-  const entry = appendLedgerEntry({
-    tenant_id: tenantId,
-    sequence_no: (last?.sequence_no ?? 0) + 1,
-    previous_hash: last?.hash ?? null,
-    event_type: eventType,
-    payload,
-    created_at: new Date(now).toISOString(),
-    created_by: userId,
-  });
-  await db.query(
-    `INSERT INTO public.aigas_trial_ledger(id,tenant_id,sequence_no,event_type,payload,previous_hash,hash,hash_profile,created_by,created_at)
-     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-    [randomUUID(), tenantId, entry.sequence_no, entry.event_type, entry.payload, entry.previous_hash, entry.hash, entry.hash_profile, entry.created_by, entry.created_at],
-  );
-  return entry;
-}
+// R12.7: ledgerAppend moved to ./ledger-store.mjs so the workflow service and
+// this module share one append path with the server-owned event envelope.
+export { ledgerAppend };
 
 export async function summary(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access, products: productMap }) => {
@@ -652,9 +680,12 @@ export async function addAsset(identity, requestedTenant, body) {
     const purpose = assertText(body.purpose, { min: 2, max: 600, field: 'الغرض' });
     const dataClass = body.data_class ?? 'SYNTHETIC';
     if (dataClass !== 'SYNTHETIC') throw trialError('INVALID_CLASS', 'مساحة التجربة تقبل أصولًا اصطناعية فقط.');
+    const workflowId = optionalWorkflowId(body.workflow_id);
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId, { kind: 'firewall-risk-review' });
     const check = firewallCheckValue(`${name}\n${purpose}`);
     await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id } });
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.checked',
+      payload: { action: check.action, rule_id: check.rule_id, ...(workflowId ? { workflow_id: workflowId } : {}) } });
     if (['BLOCK', 'REDACT'].includes(check.action)) {
       return { blocked: true, check, asset: null };
     }
@@ -674,8 +705,36 @@ export async function addAssessment(identity, requestedTenant, body) {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإضافة تقييم.', 403);
     const assetId = body.asset_id;
     if (typeof assetId !== 'string') throw trialError('INVALID_ASSET', 'اختر أصلًا.');
+    const workflowId = optionalWorkflowId(body.workflow_id);
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     const asset = (await db.query('SELECT id, version FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, assetId])).rows[0];
     if (!asset) throw trialError('ASSET_NOT_FOUND', 'الأصل غير موجود في مساحة التجربة.', 404);
+    // R12.7 cross-product link: a firewall check in the same tenant can be
+    // cited by the assessment. Only server-verified fields are copied; the
+    // caller cannot supply the action or rule version.
+    let firewall = null;
+    if (body.firewall_check_id != null) {
+      if (typeof body.firewall_check_id !== 'string' || !WORKFLOW_UUID.test(body.firewall_check_id)) {
+        throw trialError('INVALID_ID', 'معرّف فحص جدار الحماية غير صالح.', 400);
+      }
+      const checkRow = (await db.query(
+        `SELECT id, action, rule_id, rule_version, reason
+           FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2`,
+        [workspace.tenant_id, body.firewall_check_id],
+      )).rows[0];
+      if (!checkRow) throw trialError('CHECK_NOT_FOUND', 'فحص جدار الحماية غير موجود في مساحة التجربة.', 404);
+      const checkEvent = (await db.query(
+        `SELECT hash, payload FROM public.aigas_trial_ledger
+          WHERE tenant_id=$1 AND event_type='firewall.checked' AND payload->>'operation_id'=$2
+          ORDER BY sequence_no DESC LIMIT 1`,
+        [workspace.tenant_id, checkRow.id],
+      )).rows[0];
+      if (!checkEvent) throw trialError('CHECK_EVIDENCE_MISSING', 'لا يوجد دليل فحص مرتبط بهذا المعرّف.', 409);
+      firewall = {
+        check_id: checkRow.id, action: checkRow.action, rule_id: checkRow.rule_id,
+        rule_version: checkRow.rule_version, reason: checkRow.reason, evidence_hash: checkEvent.hash,
+      };
+    }
     const risk = evaluateRisk({ likelihood: body.likelihood, impact: body.impact });
     let details = null;
     if (body.details) {
@@ -699,6 +758,11 @@ export async function addAssessment(identity, requestedTenant, body) {
         residual,
       };
     }
+    if (firewall) {
+      details = details
+        ? { ...details, firewall }
+        : { description: null, controls: null, effectiveness: null, treatment: null, residual: null, firewall };
+    }
     const id = randomUUID();
     await db.query(
       `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
@@ -707,8 +771,18 @@ export async function addAssessment(identity, requestedTenant, body) {
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'assessment.created',
       payload: { assessment_id: id, risk_level: risk.risk_level, score: risk.score,
-        method_version: risk.method_version, residual_level: details?.residual?.risk_level ?? null } });
-    return { assessment: { id, asset_id: assetId, asset_version: asset.version, ...risk, details, created_at: now } };
+        method_version: risk.method_version, residual_level: details?.residual?.risk_level ?? null,
+        ...(firewall ? { firewall_check_id: firewall.check_id, firewall_action: firewall.action, firewall_evidence_hash: firewall.evidence_hash } : {}),
+        ...(workflowId ? { workflow_id: workflowId } : {}) } });
+    if (workflowId) {
+      await recordWorkflowTransition(db, {
+        tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId,
+        nextState: 'ASSESSING_RISK', step: 'risk_assessment', product: 'risk-engine',
+        operationId: id, idempotencyKey: `workflow.assessing_risk:${workflowId}:${id}`,
+        extra: { assessment_id: id, ...(firewall ? { check_id: firewall.check_id } : {}), risk_level: risk.risk_level },
+      });
+    }
+    return { assessment: { id, asset_id: assetId, asset_version: asset.version, ...risk, details, created_at: now, ...(workflowId ? { workflow_id: workflowId } : {}) } };
   }, { product: 'risk-engine' });
 }
 
@@ -780,6 +854,14 @@ export async function addCheck(identity, requestedTenant, body) {
     const requestId = body.request_id ?? randomUUID();
     if (!checkRequestId.safeParse(requestId).success) throw trialError('INVALID_ID', 'معرّف الطلب غير صالح.');
     const requestDigest = sha256Hex(text);
+    const workflowId = optionalWorkflowId(body.workflow_id);
+    let workflow = null;
+    if (workflowId) {
+      workflow = await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
+      if (!['governed-chat', 'firewall-risk-review', 'ledger-investigation'].includes(workflow.kind)) {
+        throw trialError('WORKFLOW_KIND_MISMATCH', 'نوع مسار العمل لا يقبل فحص جدار الحماية.', 422);
+      }
+    }
     const prior = (await db.query(
       `SELECT hash, created_at, payload FROM public.aigas_trial_ledger
        WHERE tenant_id=$1 AND created_by=$2 AND event_type='firewall.checked' AND payload->>'request_id'=$3`,
@@ -795,7 +877,21 @@ export async function addCheck(identity, requestedTenant, body) {
         || prior.payload.rule_version !== check.rule_version) {
         throw trialError('POLICY_CHANGED', 'تغيّرت سياسة الفحص. ابدأ فحصًا جديدًا.', 409);
       }
-      return { ...result, operation_id: prior.payload.operation_id, checked_at: new Date(prior.created_at).toISOString(), evidence_hash: prior.hash };
+      if (workflowId && (prior.payload.workflow_id ?? null) !== workflowId) {
+        throw trialError('WORKFLOW_MISMATCH', 'الفحص المسجل مرتبط بمسار عمل مختلف.', 409);
+      }
+      if (workflowId) {
+        await recordWorkflowTransition(db, {
+          tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId,
+          nextState: check.action === 'BLOCK' ? 'BLOCKED' : 'INSPECTING', step: 'input_firewall', product: 'firewall',
+          operationId: prior.payload.operation_id, correlationId: requestId,
+          idempotencyKey: `workflow.inspecting:${workflowId}:${prior.payload.operation_id}`,
+          ...(check.action === 'BLOCK' ? { reasonCode: 'INPUT_BLOCKED' } : {}),
+          extra: { check_id: prior.payload.operation_id, rule: check.rule_id, decision: check.action },
+        });
+      }
+      return { ...result, operation_id: prior.payload.operation_id, checked_at: new Date(prior.created_at).toISOString(), evidence_hash: prior.hash,
+        ...(workflowId ? { workflow_id: workflowId } : {}) };
     }
     const operationId = randomUUID();
     const safeScenario = ['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review'].includes(body.scenario)
@@ -803,13 +899,30 @@ export async function addCheck(identity, requestedTenant, body) {
     await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check, id: operationId });
     const evidence = await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id, rule_version: check.rule_version,
-        operation_id: operationId, request_id: requestId, request_digest: requestDigest, scenario: safeScenario } });
-    return { ...result, operation_id: operationId, checked_at: evidence.created_at, evidence_hash: evidence.hash };
+        operation_id: operationId, request_id: requestId, request_digest: requestDigest, scenario: safeScenario,
+        ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: `firewall:${check.rule_id}@${check.rule_version}`, correlationId: requestId,
+        ...(workflowId ? { workflowId } : {}), idempotencyKey: `firewall.checked:${operationId}` } });
+    let workflowState = null;
+    if (workflowId) {
+      const transition = await recordWorkflowTransition(db, {
+        tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId,
+        nextState: check.action === 'BLOCK' ? 'BLOCKED' : 'INSPECTING', step: 'input_firewall', product: 'firewall',
+        operationId, correlationId: requestId,
+        idempotencyKey: `workflow.inspecting:${workflowId}:${operationId}`,
+        ...(check.action === 'BLOCK' ? { reasonCode: 'INPUT_BLOCKED' } : {}),
+        extra: { check_id: operationId, rule: check.rule_id, decision: check.action },
+      });
+      workflowState = transition.state;
+    }
+    return { ...result, operation_id: operationId, checked_at: evidence.created_at, evidence_hash: evidence.hash,
+      ...(workflowId ? { workflow_id: workflowId, workflow_state: workflowState } : {}) };
   }, { product: 'firewall' });
 }
 
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
+  const workflowId = optionalWorkflowId(body.workflow_id);
   const model = resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
@@ -817,6 +930,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
       [workspace.tenant_id, body.operation_id, identity.userId],
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
@@ -847,13 +961,28 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId, { allowTerminal: true });
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.advisory.completed',
-      payload: { operation_id: body.operation_id, ...inferenceEvidence(receipt, body.operation_id),
-        output_digest: receipt.outputDigest },
+      payload: { operation_id: body.operation_id, ...inferenceEvidence(receipt, body.operation_id, workflowId),
+        output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: receipt.promptVersion, correlationId: body.operation_id,
+        ...(workflowId ? { workflowId } : {}), idempotencyKey: `firewall.advisory:${receipt.inferenceId}` },
     });
-    return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
+    const intelligence = intelligenceContract({
+      receipt, evidence, operationId: body.operation_id, correlationId: body.operation_id, workflowId,
+      product: 'firewall', operation: 'trial-explanation', status: 'COMPLETED',
+      deterministicResult: { action: context.action },
+      aiValue: result.value,
+      policy: {
+        decision: context.action, policy_version: receipt.promptVersion,
+        requires_human_review: ['ESCALATE', 'BLOCK'].includes(context.action),
+      },
+      evidenceReferences: [evidence.hash],
+    });
+    return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
   }, { product: 'firewall' });
 }
 
@@ -861,6 +990,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
 export async function explainTrialRisk(identity, requestedTenant, body, signal, recheckSession) {
   const { assessment_id: assessmentId } = body;
   if (!checkRequestId.safeParse(assessmentId).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.');
+  const workflowId = optionalWorkflowId(body.workflow_id);
   const authorize = async (db, { workspace, role, state, access }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'اقتراحات المخاطر تتطلب مساحة قابلة للكتابة.', 403);
@@ -870,6 +1000,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
       [workspace.tenant_id, assessmentId, identity.userId],
     )).rows[0];
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     return { tenantId: workspace.tenant_id, assessment };
   };
   const model = resolveIntelligenceModel();
@@ -881,13 +1012,16 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     return authorized;
   }, { product: 'risk-engine' });
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+  const firewall = assessment.details?.firewall ?? null;
+  const scenarioId = body.scenario_id ?? (firewall?.action ? 'risk-firewall-context-v1' : undefined);
+  const parameters = {
+    likelihood: assessment.likelihood, impact: assessment.impact,
+    inherent_level: assessment.risk_level, residual_level: assessment.details?.residual?.risk_level ?? null,
+    ...(scenarioId === 'risk-firewall-context-v1' ? { firewall_action: firewall?.action ?? 'ALLOW' } : {}),
+  };
   const synthetic = buildSyntheticRequest({
     product: 'risk-engine', operation: 'trial-explanation',
-    scenarioId: body.scenario_id,
-    parameters: {
-      likelihood: assessment.likelihood, impact: assessment.impact,
-      inherent_level: assessment.risk_level, residual_level: assessment.details?.residual?.risk_level ?? null,
-    },
+    scenarioId, parameters,
   });
   const result = await runIntelligenceAdvisory({
     tenantId, product: 'risk-engine', operation: 'trial-explanation',
@@ -909,10 +1043,29 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId, userId: identity.userId, now: scope.now, eventType: 'assessment.advisory.completed',
-      payload: { assessment_id: assessmentId, ...inferenceEvidence(receipt),
-        output_digest: receipt.outputDigest },
+      payload: { assessment_id: assessmentId, ...inferenceEvidence(receipt, assessmentId, workflowId),
+        output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: receipt.promptVersion, correlationId: assessmentId,
+        ...(workflowId ? { workflowId } : {}), idempotencyKey: `assessment.advisory:${receipt.inferenceId}` },
     });
-    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash };
+    const residualLevel = assessment.details?.residual?.risk_level ?? null;
+    const intelligence = intelligenceContract({
+      receipt, evidence, operationId: assessmentId, correlationId: assessmentId, workflowId,
+      product: 'risk-engine', operation: 'trial-explanation', status: 'COMPLETED',
+      deterministicResult: {
+        likelihood: assessment.likelihood, impact: assessment.impact, risk_level: assessment.risk_level,
+        residual_level: residualLevel,
+        ...(firewall?.check_id ? { firewall_check_id: firewall.check_id, firewall_action: firewall.action } : {}),
+      },
+      aiValue: result.value,
+      policy: {
+        decision: assessment.risk_level, policy_version: 'draft-likelihood-impact-v1',
+        requires_human_review: assessment.risk_level === 'HIGH' || residualLevel === 'HIGH',
+      },
+      evidenceReferences: [evidence.hash, ...(firewall?.evidence_hash ? [firewall.evidence_hash] : [])],
+    });
+    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
   }, { product: 'risk-engine' });
 }
 
@@ -938,14 +1091,27 @@ export async function addApproval(identity, requestedTenant, body) {
       assetId = assessment.asset_id;
       assessmentId = assessment.id;
     }
+    const workflowId = optionalWorkflowId(body.workflow_id);
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     const id = randomUUID();
     await db.query(
       `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,description,status,requested_by,seeded,created_at,expires_at)
        VALUES($1,$2,$3,$4,$5,$6,'PENDING',$7,false,$8,$9)`,
       [id, workspace.tenant_id, assetId, assessmentId, title, description, identity.userId, now, workspace.expires_at],
     );
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested', payload: { approval_id: id, assessment_id: assessmentId } });
-    return { approval: { id, title, description, status: 'PENDING', requested_by: identity.userId, created_at: now, expires_at: workspace.expires_at } };
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.requested',
+      payload: { approval_id: id, assessment_id: assessmentId, ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: 'human-gate-v1', correlationId: id, ...(workflowId ? { workflowId } : {}), idempotencyKey: `approval.requested:${id}` } });
+    if (workflowId) {
+      await recordWorkflowTransition(db, {
+        tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId,
+        nextState: 'WAITING_FOR_APPROVAL', step: 'approval_requested', product: 'human-gate',
+        operationId: id, correlationId: id, idempotencyKey: `workflow.waiting_approval:${workflowId}:${id}`,
+        extra: { approval_id: id, ...(assessmentId ? { assessment_id: assessmentId } : {}) },
+      });
+    }
+    return { approval: { id, title, description, status: 'PENDING', requested_by: identity.userId, created_at: now, expires_at: workspace.expires_at,
+      ...(workflowId ? { workflow_id: workflowId } : {}) } };
   }, { product: 'human-gate' });
 }
 
@@ -1005,7 +1171,29 @@ export async function decideApproval(identity, requestedTenant, approvalId, body
       [workspace.tenant_id, approvalId, decision.status, decision.decision, identity.userId, decision.reason, decision.decided_at],
     )).rows[0];
     if (!saved) throw trialError('STATE_CONFLICT', 'تغيرت حالة الطلب أو انتهت مهلته أثناء الحفظ؛ حدّث الصفحة.', 409);
-    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided', payload: { approval_id: approvalId, decision: decision.decision, status: decision.status } });
+    await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.decided',
+      payload: { approval_id: approvalId, decision: decision.decision, status: decision.status },
+      event: { policyVersion: 'human-gate-v1', correlationId: approvalId, idempotencyKey: `approval.decided:${approvalId}` } });
+    // R12.7: a decision on an approval linked to a workflow advances that
+    // workflow (approval pause and resume or rejection). The decision itself
+    // remains the human reviewer's; the workflow only records the transition.
+    const linkedWorkflowId = await workflowIdForApproval(db, workspace.tenant_id, approvalId);
+    if (linkedWorkflowId) {
+      const projection = await projectWorkflow(db, workspace.tenant_id, linkedWorkflowId);
+      if (projection.exists && !projection.terminal) {
+        if (projection.state === 'WAITING_FOR_APPROVAL') {
+          await recordWorkflowTransition(db, {
+            tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId: linkedWorkflowId,
+            nextState: decision.status === 'APPROVED' ? 'AUTHORIZED' : 'REJECTED',
+            step: decision.status === 'APPROVED' ? 'approval_approved' : 'approval_rejected',
+            product: 'human-gate', operationId: approvalId, correlationId: approvalId,
+            ...(decision.status === 'REJECTED' ? { reasonCode: 'APPROVAL_REJECTED' } : {}),
+            idempotencyKey: `workflow.approval_decision:${approvalId}`,
+            extra: { approval_id: approvalId, decision: decision.decision },
+          });
+        }
+      }
+    }
     // Only the versioned seeded scenario has a fixed, trusted input. Ordinary
     // user-created approval titles never become model input.
     const requestEvent = approval.seeded && (await db.query(
@@ -1134,6 +1322,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
+    const workflowId = optionalWorkflowId(body.workflow_id);
     const approval = (await db.query(
       'SELECT id, tenant_id, asset_id, assessment_id, status, seeded, expires_at FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
       [workspace.tenant_id, approvalId],
@@ -1143,6 +1332,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.expires_at && new Date(approval.expires_at).getTime() <= new Date(now).getTime()) {
       throw trialError('REQUEST_EXPIRED', 'انتهت مهلة الطلب.', 410);
     }
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     const assessment = approval.assessment_id
       ? (await db.query('SELECT asset_id, risk_level, score, details FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, approval.assessment_id])).rows[0]
       : null;
@@ -1197,10 +1387,26 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.advisory.completed',
-      payload: { approval_id: approvalId, ...inferenceEvidence(receipt),
-        output_digest: receipt.outputDigest },
+      payload: { approval_id: approvalId, ...inferenceEvidence(receipt, approvalId, workflowId),
+        output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: receipt.promptVersion, correlationId: approvalId,
+        ...(workflowId ? { workflowId } : {}), idempotencyKey: `approval.advisory:${receipt.inferenceId}` },
     });
-    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash, authority: 'ADVISORY_ONLY' };
+    const intelligence = intelligenceContract({
+      receipt, evidence, operationId: approvalId, correlationId: approvalId, workflowId,
+      product: 'human-gate', operation: 'trial-advisory', status: 'COMPLETED',
+      deterministicResult: {
+        status: context.approval.status,
+        risk_level: context.assessment?.risk_level ?? null,
+        score: context.assessment?.score ?? null,
+        residual_level: context.assessment?.details?.residual?.risk_level ?? null,
+      },
+      aiValue: result.value,
+      policy: { decision: 'ADVISORY_ONLY', policy_version: 'human-gate-v1', requires_human_review: true },
+      evidenceReferences: [evidence.hash],
+    });
+    return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
+      authority: 'ADVISORY_ONLY', ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
   }, { product: 'human-gate' });
 }
 
@@ -1213,7 +1419,8 @@ export async function listLedger(identity, requestedTenant) {
 
 const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger']);
 
-export async function explainTrialLedger(identity, requestedTenant, { event_id }, signal, recheckSession) {
+export async function explainTrialLedger(identity, requestedTenant, body, signal, recheckSession) {
+  const { event_id } = body;
   async function authorize(db, { workspace }) {
     const event = (await db.query(
       'SELECT event_type FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2',
@@ -1225,8 +1432,10 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
   }
 
   const model = resolveIntelligenceModel();
+  const workflowId = optionalWorkflowId(body.workflow_id);
   const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
+    if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
       product: 'ledger', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
@@ -1259,11 +1468,23 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     await authorize(db, scope);
     return ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
       eventType: 'ledger.advisory.completed',
-      payload: { event_id, ...inferenceEvidence(result.receipt) },
+      payload: { event_id, ...inferenceEvidence(result.receipt, event_id, workflowId),
+        output_digest: result.receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: result.receipt.promptVersion, correlationId: event_id,
+        ...(workflowId ? { workflowId } : {}), idempotencyKey: `ledger.advisory:${result.receipt.inferenceId}` },
     });
   }, { product: 'ledger' });
+  const intelligence = intelligenceContract({
+    receipt: result.receipt, evidence: { hash: evidence.hash }, operationId: event_id, correlationId: event_id, workflowId,
+    product: 'ledger', operation: 'trial-explanation', status: 'COMPLETED',
+    deterministicResult: { category, event_id },
+    aiValue: result.value,
+    policy: { decision: 'READ_ONLY', policy_version: result.receipt.promptVersion, requires_human_review: false },
+    evidenceReferences: [evidence.hash],
+  });
   return { ...result.value, authority: 'ADVISORY_ONLY', inference_id: result.receipt.inferenceId,
-    model: result.receipt.servedModel, evidence_hash: evidence.hash };
+    model: result.receipt.servedModel, evidence_hash: evidence.hash,
+    ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
 }
 
 export async function verify(identity, requestedTenant) {
@@ -1333,9 +1554,71 @@ function chatSyntheticRequest(body) {
   });
 }
 
+// R12.7 — workflow endpoints (durable state projected from the tenant ledger).
+const WORKFLOW_KIND_LIST = ['governed-chat', 'firewall-risk-review', 'risk-approval', 'ledger-investigation'];
+
+export async function createWorkflow(identity, requestedTenant, body = {}) {
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإنشاء مسار عمل.', 403);
+    const kind = body?.kind;
+    if (!WORKFLOW_KIND_LIST.includes(kind)) throw trialError('INVALID_WORKFLOW_KIND', 'نوع مسار العمل غير مدعوم.', 422);
+    let assessmentId = null;
+    if (body.assessment_id != null) {
+      if (!checkRequestId.safeParse(body.assessment_id).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.', 400);
+      const assessment = (await db.query(
+        'SELECT id FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+        [workspace.tenant_id, body.assessment_id, identity.userId],
+      )).rows[0];
+      if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود في مساحة التجربة.', 404);
+      assessmentId = assessment.id;
+    }
+    if (body.correlation_id != null && !checkRequestId.safeParse(body.correlation_id).success) {
+      throw trialError('INVALID_ID', 'معرّف الارتباط غير صالح.', 400);
+    }
+    const title = body.title == null ? null : assertText(body.title, { min: 2, max: 200, field: 'عنوان مسار العمل' });
+    const started = await startWorkflowRecord(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now, kind,
+      correlationId: body.correlation_id ?? null, assessmentId, title,
+      entryProduct: kind === 'governed-chat' ? 'secure-chat' : kind === 'firewall-risk-review' ? 'firewall' : 'kernel',
+    });
+    return {
+      workflow: {
+        id: started.workflow_id, kind, state: started.state, terminal: false,
+        correlation_id: started.correlation_id, assessment_id: assessmentId,
+        created_at: new Date(now).toISOString(),
+      },
+    };
+  });
+}
+
+export async function listWorkflows(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    return listWorkflowRecords(db, { tenantId: workspace.tenant_id });
+  });
+}
+
+export async function getWorkflow(identity, requestedTenant, workflowId) {
+  if (!WORKFLOW_UUID.test(String(workflowId ?? ''))) throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const record = await getWorkflowRecord(db, { tenantId: workspace.tenant_id, workflowId });
+    if (!record) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+    return { workflow: record.workflow, approvals: record.approvals, assessments: record.assessments };
+  });
+}
+
+export async function cancelWorkflow(identity, requestedTenant, workflowId) {
+  if (!WORKFLOW_UUID.test(String(workflowId ?? ''))) throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
+    if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإلغاء مسار العمل.', 403);
+    const result = await cancelWorkflowRecord(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId });
+    return { workflow: { id: workflowId, state: result.state, terminal: true } };
+  });
+}
+
 export async function completeTrialChat(identity, requestedTenant, body, signal, session, recheckSession) {
   const correlationId = body.operation_id;
   const review = body.phase === 'review';
+  const workflowId = optionalWorkflowId(body.workflow_id);
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now }) => {
     const tenantId = workspace.tenant_id;
     const text = assertText(body?.text, { min: 1, max: 2000 });
@@ -1350,6 +1633,13 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     )).rows[0];
     if (!assessment) throw trialError('ASSESSMENT_REQUIRED', 'اختر تقييم مخاطر محفوظًا في مساحة التجربة.', 422);
     const risk = evaluateRisk(assessment);
+    let workflow = null;
+    if (workflowId) {
+      workflow = await requireWorkflowProjection(db, tenantId, workflowId, { kind: 'governed-chat' });
+      if (workflow.links.assessment_ids.length && !workflow.links.assessment_ids.includes(assessment.id)) {
+        throw trialError('WORKFLOW_CONTEXT_MISMATCH', 'التقييم لا يطابق تقييم مسار العمل المحدد.', 422);
+      }
+    }
     const contextScope = {
       tenantId, userId: identity.userId,
       sessionId: session && body.conversation_id ? session + ':' + body.conversation_id : null,
@@ -1363,6 +1653,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     const binding = createHmac('sha256', key).update(stableStringify({
       domain: chatPolicyVersion, tenantId, userId: identity.userId, session, correlationId,
       assessment, text, history, conversation: body.conversation_id ?? null, rule: check.rule, decision: check.decision,
+      workflow: workflowId,
     })).digest('hex');
     const prior = (await db.query(
       `SELECT event_type, hash, payload, created_at FROM public.aigas_trial_ledger
@@ -1373,6 +1664,9 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     const preflight = prior.find(event => event.event_type === 'secure_chat.preflight');
     if (prior.some(event => event.event_type === 'secure_chat.dispatched')) {
       throw trialError('CHAT_ALREADY_DISPATCHED', 'سبق إرسال العملية. اعرض سجل الأدلة قبل إنشاء طلب جديد.', 409);
+    }
+    if (preflight && workflowId && (preflight.payload.workflow_id ?? null) !== workflowId) {
+      throw trialError('WORKFLOW_MISMATCH', 'المعالجة المسجلة مرتبطة بمسار عمل مختلف.', 409);
     }
     if ((body.phase === 'send' && !preflight) || (preflight && (
       preflight.payload.binding !== binding || Date.parse(now) - Date.parse(preflight.created_at) > 15 * 60_000
@@ -1389,7 +1683,10 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
           new Date(Math.min(Date.parse(workspace.expires_at), Date.parse(now) + 15 * 60_000)).toISOString()],
       );
       await ledgerAppend(db, { tenantId, userId: identity.userId, now, eventType: 'approval.requested',
-        payload: { approval_id: approvalId, assessment_id: assessment.id, correlation_id: correlationId } });
+        payload: { approval_id: approvalId, assessment_id: assessment.id, correlation_id: correlationId,
+          ...(workflowId ? { workflow_id: workflowId } : {}) },
+        event: { policyVersion: 'human-gate-v1', correlationId, ...(workflowId ? { workflowId } : {}),
+          idempotencyKey: `approval.requested:${approvalId}` } });
     }
     const approval = approvalId && (await db.query(
       `SELECT status, decided_by, expires_at FROM public.aigas_trial_approvals
@@ -1403,21 +1700,76 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       tenantId, userId: identity.userId, now, eventType: 'secure_chat.preflight',
       payload: { correlation_id: correlationId, assessment_id: assessment.id, policy: chatPolicyVersion,
         binding, ...(approvalId ? { approval_id: approvalId } : {}), rule: check.rule,
-        risk_level: risk.risk_level, decision: blocked ? 'BLOCK' : check.decision },
+        risk_level: risk.risk_level, decision: blocked ? 'BLOCK' : check.decision,
+        ...(workflowId ? { workflow_id: workflowId } : {}) },
+      event: { policyVersion: chatPolicyVersion, correlationId, ...(workflowId ? { workflowId } : {}),
+        idempotencyKey: `secure_chat.preflight:${correlationId}` },
     });
+    // R12.7 workflow transitions for the first preflight of this correlation.
+    // Repeated review/send calls reuse the stored preflight and never replay
+    // transitions (idempotency keys are also enforced by the workflow service).
+    if (!preflight && workflowId) {
+      await recordWorkflowTransition(db, {
+        tenantId, userId: identity.userId, now, workflowId, nextState: 'INSPECTING',
+        step: 'input_firewall', product: 'firewall', operationId: correlationId, correlationId,
+        policyVersion: chatPolicyVersion, idempotencyKey: `chat.inspect:${workflowId}:${correlationId}`,
+        extra: { check_id: null, rule: check.rule, decision: check.decision, assessment_id: assessment.id },
+      });
+      if (check.decision === 'BLOCK') {
+        await recordWorkflowTransition(db, {
+          tenantId, userId: identity.userId, now, workflowId, nextState: 'BLOCKED',
+          step: 'input_blocked', product: 'firewall', operationId: correlationId, correlationId,
+          policyVersion: chatPolicyVersion, reasonCode: 'INPUT_BLOCKED',
+          idempotencyKey: `chat.blocked:${workflowId}:${correlationId}`,
+          extra: { rule: check.rule, assessment_id: assessment.id },
+        });
+      } else {
+        await recordWorkflowTransition(db, {
+          tenantId, userId: identity.userId, now, workflowId, nextState: 'ASSESSING_RISK',
+          step: 'risk_evaluation', product: 'risk-engine', operationId: correlationId, correlationId,
+          policyVersion: 'draft-likelihood-impact-v1',
+          idempotencyKey: `chat.risk:${workflowId}:${correlationId}`,
+          extra: { assessment_id: assessment.id, risk_level: risk.risk_level, score: risk.score },
+        });
+        if (risk.requires_human_review && !approved) {
+          await recordWorkflowTransition(db, {
+            tenantId, userId: identity.userId, now, workflowId, nextState: 'WAITING_FOR_APPROVAL',
+            step: 'waiting_approval', product: 'human-gate', operationId: correlationId, correlationId,
+            policyVersion: 'human-gate-v1',
+            idempotencyKey: `chat.waiting_approval:${workflowId}:${correlationId}`,
+            extra: { approval_id: approvalId ?? null, assessment_id: assessment.id },
+          });
+          const approvalExpired = approval?.status === 'PENDING' && approval?.expires_at &&
+            Date.parse(approval.expires_at) <= Date.parse(now);
+          if (approvalExpired) {
+            await recordWorkflowTransition(db, {
+              tenantId, userId: identity.userId, now, workflowId, nextState: 'EXPIRED',
+              step: 'approval_expired', product: 'human-gate', operationId: correlationId, correlationId,
+              policyVersion: 'human-gate-v1', reasonCode: 'APPROVAL_EXPIRED',
+              idempotencyKey: `chat.expired:${workflowId}:${correlationId}`,
+              extra: { approval_id: approvalId ?? null },
+            });
+          }
+        }
+      }
+    }
     const metadata = { correlation_id: correlationId, evidence_hash: event.hash, rule: check.rule,
       risk_level: risk.risk_level, risk_score: risk.score, assessment_id: assessment.id,
+      ...(workflowId ? { workflow_id: workflowId } : {}),
       ...(approvalId ? { approval_id: approvalId, approval_status: approval?.status === 'PENDING' &&
         Date.parse(approval.expires_at) <= Date.parse(now) ? 'EXPIRED' : approval?.status ?? 'UNAVAILABLE' } : {}) };
     if (review || blocked) {
+      const workflowState = workflowId
+        ? (await projectWorkflow(db, tenantId, workflowId)).state : null;
       return { response: {
         ...metadata, decision: blocked ? 'BLOCK' : check.decision, mode: blocked ? 'GOVERNANCE_BLOCKED' : 'PREFLIGHT',
         reply: check.decision === 'BLOCK' ? 'حجبت سياسة الحماية الرسالة.'
           : blocked ? 'الإرسال بانتظار قرار مراجعة مستقل مرتبط بالعملية.' : '',
         ...(check.decision === 'REDACT' && !blocked ? { safe_text: check.text } : {}),
+        ...(workflowState ? { workflow_state: workflowState } : {}),
       } };
     }
-    return { tenantId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
+    return { tenantId, workflowId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
   });
   if (context.response) return context.response;
   const model = resolveIntelligenceModel();
@@ -1428,6 +1780,9 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     signal?.throwIfAborted();
     if (context.approvalExpiresAt && Date.parse(context.approvalExpiresAt) <= Date.parse(now)) {
       throw trialError('CHAT_REVIEW_REQUIRED', 'انتهت صلاحية الموافقة قبل الإرسال.', 409);
+    }
+    if (context.workflowId) {
+      await requireWorkflowProjection(db, context.tenantId, context.workflowId, { kind: 'governed-chat' });
     }
     const duplicate = await db.query(
       `SELECT 1 FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND created_by=$2
@@ -1450,20 +1805,64 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     }
     await consumeInferenceAttempt(db, { tenantId: context.tenantId, userId: identity.userId, now,
       product: 'secure-chat', operation: 'trial-completion', enforce: mode === 'TRIAL' && !access.commercial });
+    if (context.workflowId) {
+      await recordWorkflowTransition(db, {
+        tenantId: context.tenantId, userId: identity.userId, now, workflowId: context.workflowId,
+        nextState: 'AUTHORIZED', step: 'authorized', product: 'kernel', operationId: correlationId, correlationId,
+        policyVersion: chatPolicyVersion, idempotencyKey: `chat.authorized:${context.workflowId}:${correlationId}`,
+        extra: { assessment_id: context.metadata.assessment_id },
+      });
+      await recordWorkflowTransition(db, {
+        tenantId: context.tenantId, userId: identity.userId, now, workflowId: context.workflowId,
+        nextState: 'INFERENCING', step: 'inference_dispatched', product: 'inference', operationId: correlationId, correlationId,
+        policyVersion: chatPolicyVersion, idempotencyKey: `chat.dispatched:${context.workflowId}:${correlationId}`,
+        extra: { model: model.id, assessment_id: context.metadata.assessment_id },
+      });
+    }
     await ledgerAppend(db, { tenantId: context.tenantId, userId: identity.userId, now,
-      eventType: 'secure_chat.dispatched', payload: { correlation_id: correlationId, model: model.id } });
+      eventType: 'secure_chat.dispatched', payload: { correlation_id: correlationId, model: model.id,
+        ...(context.workflowId ? { workflow_id: context.workflowId } : {}) },
+      event: { policyVersion: chatPolicyVersion, correlationId,
+        ...(context.workflowId ? { workflowId: context.workflowId } : {}),
+        idempotencyKey: `secure_chat.dispatched:${correlationId}` } });
   });
   const instruction = context.synthetic.messages[0];
   const userTurn = { role: 'user', content: context.check.text };
-  const result = await runIntelligenceAdvisory({
-    tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
-    model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
-    scenario: { id: context.synthetic.scenarioId, parameters: context.synthetic.parameters },
-    messages: [instruction, ...context.history, userTurn],
-    validate: value => inspectChatText(value.reply),
-  });
-  signal?.throwIfAborted();
-  await recheckSession?.();
+  let result;
+  try {
+    result = await runIntelligenceAdvisory({
+      tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
+      model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
+      scenario: { id: context.synthetic.scenarioId, parameters: context.synthetic.parameters },
+      messages: [instruction, ...context.history, userTurn],
+      validate: value => inspectChatText(value.reply),
+    });
+    signal?.throwIfAborted();
+    await recheckSession?.();
+  } catch (error) {
+    // Durable failure record: the workflow reaches a terminal FAILED state
+    // instead of staying indefinitely in INFERENCING. The original error is
+    // rethrown unchanged; nothing is delivered to the user.
+    if (context.workflowId) {
+      try {
+        const reasonCode = ['SESSION_REQUIRED', 'SESSION_TIMEOUT'].includes(error?.code) ? 'SESSION_REVOKED'
+          : error?.code === 'INFERENCE_QUOTA_EXCEEDED' ? 'QUOTA_EXCEEDED' : 'PROVIDER_FAILED';
+        await withTrial(identity, context.tenantId, 'read', async (db, { now }) => {
+          const current = await requireWorkflowProjection(db, context.tenantId, context.workflowId, { allowTerminal: true });
+          if (!current.terminal) {
+            await recordWorkflowTransition(db, {
+              tenantId: context.tenantId, userId: identity.userId, now, workflowId: context.workflowId,
+              nextState: 'FAILED', step: 'inference_failed', product: 'inference', operationId: correlationId, correlationId,
+              policyVersion: chatPolicyVersion, reasonCode,
+              idempotencyKey: `chat.failed:${context.workflowId}:${correlationId}`,
+              extra: { error_category: reasonCode },
+            });
+          }
+        }, { product: 'secure-chat' });
+      } catch { /* best-effort failure record; original error wins */ }
+    }
+    throw error;
+  }
   return withTrial(identity, context.tenantId, 'read', async (db, { workspace, role, now, state, access }) => {
     signal?.throwIfAborted();
     if (!access.can_write) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
@@ -1476,14 +1875,71 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     const receipt = result.receipt;
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'secure_chat.completion',
-      payload: { ...inferenceEvidence(receipt, correlationId), total_tokens: receipt.totalTokens,
-        decision, policy: chatPolicyVersion },
+      payload: { ...inferenceEvidence(receipt, correlationId, context.workflowId), total_tokens: receipt.totalTokens,
+        decision, policy: chatPolicyVersion, ...(context.workflowId ? { workflow_id: context.workflowId } : {}) },
+      event: { policyVersion: chatPolicyVersion, correlationId,
+        ...(context.workflowId ? { workflowId: context.workflowId } : {}),
+        idempotencyKey: `secure_chat.completion:${receipt.inferenceId}` },
     });
+    let workflowState = null;
+    if (context.workflowId) {
+      const base = {
+        tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId: context.workflowId,
+        product: 'secure-chat', operationId: correlationId, correlationId, policyVersion: chatPolicyVersion,
+      };
+      await recordWorkflowTransition(db, {
+        ...base, nextState: 'VALIDATING_OUTPUT', step: 'output_firewall',
+        idempotencyKey: `chat.validating_output:${context.workflowId}:${correlationId}`,
+        extra: { output_decision: output.decision, decision },
+      });
+      if (output.decision === 'BLOCK') {
+        const terminal = await recordWorkflowTransition(db, {
+          ...base, nextState: 'BLOCKED', step: 'output_blocked', product: 'firewall',
+          reasonCode: 'OUTPUT_BLOCKED', idempotencyKey: `chat.output_blocked:${context.workflowId}:${correlationId}`,
+          extra: { output_decision: output.decision, evidence_hash: evidence.hash },
+        });
+        workflowState = terminal.state;
+      } else {
+        await recordWorkflowTransition(db, {
+          ...base, nextState: 'RECORDING_EVIDENCE', step: 'evidence_recorded',
+          idempotencyKey: `chat.recording_evidence:${context.workflowId}:${correlationId}`,
+          extra: { evidence_hash: evidence.hash, inference_id: receipt.inferenceId },
+        });
+        const terminal = await recordWorkflowTransition(db, {
+          ...base, nextState: 'COMPLETED', step: 'completed',
+          idempotencyKey: `chat.completed:${context.workflowId}:${correlationId}`,
+          extra: { evidence_hash: evidence.hash, inference_id: receipt.inferenceId },
+        });
+        workflowState = terminal.state;
+      }
+    }
     const nextReceipt = output.text && contextReceipt(context.contextScope, [userTurn, { role: 'assistant', content: output.text }]);
+    const intelligence = intelligenceContract({
+      receipt, evidence, operationId: correlationId, correlationId, workflowId: context.workflowId,
+      product: 'secure-chat', operation: 'trial-completion',
+      status: output.decision === 'BLOCK' ? 'BLOCKED' : 'COMPLETED',
+      deterministicResult: {
+        assessment_id: context.metadata.assessment_id,
+        risk_level: context.metadata.risk_level,
+        risk_score: context.metadata.risk_score,
+        input_decision: context.check.decision,
+        output_decision: output.decision,
+        decision,
+        ...(context.metadata.approval_id ? { approval_id: context.metadata.approval_id } : {}),
+      },
+      aiValue: output,
+      policy: {
+        decision, policy_version: chatPolicyVersion,
+        requires_human_review: context.metadata.risk_level === 'HIGH',
+      },
+      evidenceReferences: [evidence.hash],
+    });
     return {
       ...context.metadata, decision, mode: 'OLLAMA', evidence_hash: evidence.hash, model: receipt.servedModel,
       reply: output.text ?? 'حجبت سياسة الحماية استجابة النموذج.', output_decision: output.decision,
+      ...(workflowState ? { workflow_state: workflowState } : {}),
       ...(nextReceipt ? { context_receipt: nextReceipt } : {}),
+      intelligence,
     };
   }, { product: 'secure-chat' });
 }

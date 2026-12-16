@@ -86,6 +86,23 @@ const registry = Object.freeze([
     }),
   }),
   scenario({
+    id: 'risk-firewall-context-v1', product: 'risk-engine', operation: 'trial-explanation',
+    label: 'شرح المخاطر مع نتيجة جدار الحماية',
+    parameters: z.strictObject({
+      likelihood: z.number().int().min(1).max(3),
+      impact: z.number().int().min(1).max(3),
+      inherent_level: z.enum(levels),
+      residual_level: z.enum(levels).nullable(),
+      firewall_action: z.enum(actions),
+    }),
+    system: 'Explain this deterministic risk classification in Arabic together with the supplied firewall policy action. Suggest generic controls and treatment. Return explanation, controls and treatment as strings. Do not invent facts, assign a score, change the firewall decision, or authorize acceptance or execution.',
+    user: parameters => JSON.stringify({
+      likelihood: parameters.likelihood, impact: parameters.impact,
+      inherent_level: parameters.inherent_level, residual_level: parameters.residual_level,
+      firewall_action: parameters.firewall_action, focus: 'FIREWALL_CONTEXT',
+    }),
+  }),
+  scenario({
     id: 'human-gate-advisory-v1', product: 'human-gate', operation: 'trial-advisory',
     label: 'توصية مراجع بشري',
     parameters: z.strictObject({
