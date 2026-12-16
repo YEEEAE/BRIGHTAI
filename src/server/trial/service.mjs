@@ -347,6 +347,55 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId) {
   };
 }
 
+// Per-workspace, per-product inference quota for self-service trial workspaces.
+// The limit is never silently unlimited: production requires an explicit,
+// owner-approved value, and trial/development fall back to the conservative
+// planning value from Audit/R12.6/COST-ANALYSIS.json (20 per product, 100 per
+// workspace). A licensed workspace is metered by its subscription contract.
+export const DEFAULT_TRIAL_INFERENCE_LIMIT = 20;
+export const MAX_TRIAL_INFERENCE_LIMIT = 100;
+
+export function trialInferenceLimit() {
+  const raw = process.env.AIGAS_TRIAL_INFERENCE_LIMIT;
+  if (raw == null || raw.trim() === '') {
+    if (process.env.NODE_ENV === 'production') {
+      throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حصة الاستدلال للتجربة غير معتمدة في هذه البيئة.', 503);
+    }
+    return DEFAULT_TRIAL_INFERENCE_LIMIT;
+  }
+  const value = Number(raw.trim());
+  if (!/^\d+$/.test(raw.trim()) || !Number.isSafeInteger(value) ||
+      value < 1 || value > MAX_TRIAL_INFERENCE_LIMIT) {
+    throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حد حصة الاستدلال خارج النطاق المعتمد.', 503);
+  }
+  return value;
+}
+
+// Runs inside the workspace transaction (withTrial), which holds the tenant
+// advisory lock, so counting and recording the attempt is atomic across tabs and
+// processes. The attempt is committed before any provider call: a failed,
+// timed-out or cancelled request still consumes one unit (conservative meter)
+// and the caller cannot bypass the quota by retrying failures.
+export async function consumeInferenceAttempt(db, { tenantId, userId, now, product, operation, enforce }) {
+  if (!enforce) return null;
+  const limit = trialInferenceLimit();
+  const row = (await db.query(
+    `SELECT count(*)::int AS used FROM public.aigas_trial_ledger
+      WHERE tenant_id=$1 AND event_type='inference.attempted' AND payload->>'product'=$2`,
+    [tenantId, product],
+  )).rows[0];
+  const used = Number(row?.used);
+  if (!Number.isSafeInteger(used)) {
+    throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'تعذر تأكيد عدّاد الاستدلال.', 503);
+  }
+  if (used >= limit) {
+    throw trialError('INFERENCE_QUOTA_EXCEEDED', 'انتهت حصة الاستدلال المصرح بها لهذا المنتج خلال التجربة.', 429);
+  }
+  await ledgerAppend(db, { tenantId, userId, now, eventType: 'inference.attempted',
+    payload: { product, operation, synthetic: true } });
+  return { limit, used: used + 1 };
+}
+
 async function ledgerAppend(db, { tenantId, userId, now, eventType, payload }) {
   const last = (await db.query(
     'SELECT sequence_no, hash FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no DESC LIMIT 1',
@@ -762,15 +811,18 @@ export async function addCheck(identity, requestedTenant, body) {
 
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
-  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace }) => {
+  const model = resolveLocalIntelligenceModel();
+  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
       'SELECT action FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
       [workspace.tenant_id, body.operation_id, identity.userId],
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
+      product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
     return { tenantId: workspace.tenant_id, action: check.action };
   }, { product: 'firewall' });
-  const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'firewall', operation: 'trial-explanation',
@@ -821,8 +873,14 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', authorize, { product: 'risk-engine' });
   const model = resolveLocalIntelligenceModel();
+  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
+    const authorized = await authorize(db, scope);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'risk-engine', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
+    return authorized;
+  }, { product: 'risk-engine' });
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'risk-engine', operation: 'trial-explanation',
@@ -1072,7 +1130,8 @@ export async function listApprovals(identity, requestedTenant) {
 
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, signal, recheckSession) {
-  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access }) => {
+  const model = resolveLocalIntelligenceModel();
+  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
@@ -1091,9 +1150,11 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
       throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
     }
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
+      product: 'human-gate', operation: 'trial-advisory', enforce: mode === 'TRIAL' && !access.commercial });
     return { tenantId: workspace.tenant_id, approval, assessment, now };
   }, { product: 'human-gate' });
-  const model = resolveLocalIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'human-gate', operation: 'trial-advisory',
@@ -1164,8 +1225,14 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     return { tenantId: workspace.tenant_id, category: evidenceCategories.has(category) ? category : 'other' };
   }
 
-  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', authorize, { product: 'ledger' });
   const model = resolveLocalIntelligenceModel();
+  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
+    const authorized = await authorize(db, scope);
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
+    await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'ledger', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
+    return authorized;
+  }, { product: 'ledger' });
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'ledger', operation: 'trial-explanation',
@@ -1358,7 +1425,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير متاح في إعداد الخادم.', 503);
   await recheckSession?.();
   // The trial lock serializes reservation across tabs and server processes.
-  await withTrial(identity, context.tenantId, 'write', async (db, { now }) => {
+  await withTrial(identity, context.tenantId, 'write', async (db, { now, mode, access }) => {
     signal?.throwIfAborted();
     if (context.approvalExpiresAt && Date.parse(context.approvalExpiresAt) <= Date.parse(now)) {
       throw trialError('CHAT_REVIEW_REQUIRED', 'انتهت صلاحية الموافقة قبل الإرسال.', 409);
@@ -1382,6 +1449,8 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     if (context.check.decision !== 'ALLOW') {
       throw trialError('SENSITIVE_CONTENT_BLOCKED', 'حُجب نص السيناريو الاصطناعي قبل المعالجة.', 422);
     }
+    await consumeInferenceAttempt(db, { tenantId: context.tenantId, userId: identity.userId, now,
+      product: 'secure-chat', operation: 'trial-completion', enforce: mode === 'TRIAL' && !access.commercial });
     await ledgerAppend(db, { tenantId: context.tenantId, userId: identity.userId, now,
       eventType: 'secure_chat.dispatched', payload: { correlation_id: correlationId, model: model.id } });
   });
