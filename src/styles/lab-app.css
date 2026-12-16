@@ -1,9 +1,12 @@
 /* Unified lab application shell. Visual tokens come from trial-lab.css; this
    file only adds the fixed frame, sidebar and status surfaces. */
 .lab-app-theme.ds-theme {
+  margin: 0;
   min-block-size: 100vh;
   color-scheme: light;
 }
+
+.lab-app, .lab-app *, .lab-app *::before, .lab-app *::after { box-sizing: border-box; }
 
 .lab-app {
   display: grid;
@@ -32,7 +35,7 @@
   min-block-size: 48px;
   text-decoration: none;
 }
-.lab-app-sidebar .lab-app-brand img { inline-size: 68px; block-size: 46px; }
+.lab-app-sidebar .lab-app-brand img { inline-size: 46px; block-size: 46px; object-fit: contain; }
 .lab-app-brand-copy { display: grid; line-height: 1.2; font-size: 11px; color: var(--workbench-muted); }
 .lab-app-brand-copy bdi { color: var(--workbench-text); font-size: 12px; letter-spacing: .08em; }
 

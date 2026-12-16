@@ -267,6 +267,23 @@ function start(root: HTMLElement) {
     }
   }
 
+  // Include session restoration and response parsing in the deadline.
+  async function loadSummary() {
+    const controller = new AbortController();
+    let timer: number | undefined;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = window.setTimeout(() => {
+        reject(new LabRequestError('استغرق تحميل المساحة وقتًا أطول من المتوقع.', undefined, 'TIMEOUT'));
+        controller.abort();
+      }, 20000);
+    });
+    try {
+      return await Promise.race([call<Summary>('summary', { signal: controller.signal }), deadline]);
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
   async function load() {
     const version = ++requestVersion;
     retry.hidden = true;
@@ -275,7 +292,7 @@ function start(root: HTMLElement) {
     setConnection('جارٍ التحقق من الاتصال', 'online');
     clearInterval(tick);
     try {
-      const summary = await call<Summary>('summary');
+      const summary = await loadSummary();
       if (version !== requestVersion) return;
       expiredHandled = false;
       setConnection('متصل بالخادم');
@@ -383,6 +400,12 @@ function start(root: HTMLElement) {
       if (error instanceof LabRequestError && error.status === 401) {
         setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
         setTimeout(() => location.assign(signIn), 900);
+        return;
+      }
+      if (error instanceof LabRequestError && error.code === 'TIMEOUT') {
+        sideState.textContent = 'تعذر تحميل الحالة';
+        setStatus(error.message, 'error');
+        showError('أعد المحاولة. إذا استمرت المشكلة، أعد تحميل الصفحة.');
         return;
       }
       if (error instanceof LabRequestError && error.code === 'NETWORK') {

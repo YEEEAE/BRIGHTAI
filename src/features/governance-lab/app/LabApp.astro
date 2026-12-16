@@ -8,7 +8,7 @@ import "../../../styles/ai-response.css";
 // verified the session before this component renders, so it never branches to
 // a public or introductory variant.
 import BrandIcons from '../../../components/BrandIcons.astro';
-import BrandLogo from '../../../components/BrandLogo.astro';
+import { brand } from '../../../data/brand';
 import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
 import Consent from '../../trial/onboarding/Consent.astro';
 import { CONSENT_VERSION } from '../../../server/trial/policy.mjs';
@@ -64,7 +64,7 @@ const icons: Record<string, string> = {
   <aside id="lab-navigation" class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
     <button type="button" class="lab-close" hidden>إغلاق القائمة ×</button>
     <a class="lab-app-brand" href={labOverviewPath} aria-label="مساحة عمل BRIGHTAI">
-      <BrandLogo />
+      <img src={brand.displayLogo} alt={brand.alt} width="46" height="46" />
       <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
     </a>
     <nav aria-label="تنقل مساحة العمل">
@@ -120,7 +120,7 @@ const icons: Record<string, string> = {
         </div>
       </header>
 
-      <p class="lab-app-status" data-lab-status role="status" aria-live="polite" tabindex="-1">جارٍ تحميل مساحة العمل من الخادم…</p>
+      <p class="lab-app-status" data-lab-status role="status" aria-live="polite" tabindex="-1">جارٍ فتح مساحة العمل… <a href={Astro.url.pathname + Astro.url.search}>إعادة تحميل الصفحة</a></p>
       <button type="button" class="lab-app-retry" data-lab-retry hidden>أعد تحميل بيانات المساحة</button>
 
       <section class="lab-app-consent" data-lab-consent hidden aria-labelledby="lab-consent-title">
