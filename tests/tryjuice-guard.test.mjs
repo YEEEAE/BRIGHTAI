@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -63,6 +63,95 @@ test('still flags remote database URLs and literal credentials', () => {
   const localRealPassword = ['postgres', '//u:not-a-fixture-password@localhost:5432/app'].join(':');
   assert.deepEqual(scanText(localRealPassword).map((item) => item.rule), ['database-url']);
   assert.deepEqual(scanText(`PASSWORD: '${['super', 'secret', 'value'].join('')}'`).map((item) => item.rule), ['embedded-credential']);
+});
+
+test('does not flag env references, schema builders, code expressions or synthetic fixtures', () => {
+  for (const text of [
+    'process.env.GROQ_API_KEY = workingKey;',
+    "const canonical = typeof env.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY : undefined;",
+    "errors.push('DATABASE_URL: required when portal is enabled');",
+    'const password = z.string().min(1).max(256);',
+    "password: z.string().min(8).max(128)",
+    "GROQ_API_KEY: 'synthetic-contract-secret'",
+    "PASSWORD: 'synthetic-secret-value'",
+  ]) assert.deepEqual(scanText(text), [], text);
+});
+
+test('still detects provider-shaped credential literals without using real keys', () => {
+  const groq = ['gsk', 'A1b2C3d4E5f6G7h8I9j0K1l2'].join('_');
+  assert.deepEqual(scanText(`token=${groq}`).map((item) => item.rule), ['groq-api-key']);
+  const neon = ['napi', 'abcdef0123456789abcdef'].join('_');
+  assert.deepEqual(scanText(`token=${neon}`).map((item) => item.rule), ['neon-api-key']);
+  const github = ['ghp', 'a'.repeat(24)].join('_');
+  assert.deepEqual(scanText(`token=${github}`).map((item) => item.rule), ['github-token']);
+});
+
+test('empty scan path fails closed instead of reporting success', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tryjuice-empty-'));
+  try {
+    const result = spawnSync(process.execPath, [script, '--check', dir], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /No files scanned/u);
+    assert.doesNotMatch(result.stdout, /OK: scanned 0 file/u);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('staged scan covers non-Juice paths under src/server and tests', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tryjuice-staged-'));
+  try {
+    assert.equal(spawnSync('git', ['init', '-q'], { cwd: dir }).status, 0);
+    mkdirSync(join(dir, 'src/server'), { recursive: true });
+    const file = join(dir, 'src/server/provider.mjs');
+    writeFileSync(file, `export const key = '${stripeFixture}';\n`);
+    assert.equal(spawnSync('git', ['add', 'src/server/provider.mjs'], { cwd: dir }).status, 0);
+    const blocked = spawnSync(process.execPath, [script, '--check', '--staged'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(blocked.status, 1);
+    assert.match(blocked.stderr, /src\/server\/provider\.mjs/u);
+    assert.match(blocked.stderr, /stripe-secret-live/u);
+    assert.ok(!`${blocked.stdout}${blocked.stderr}`.includes(stripeFixture));
+
+    writeFileSync(file, 'export const key = process.env.GROQ_API_KEY;\n');
+    assert.equal(spawnSync('git', ['add', 'src/server/provider.mjs'], { cwd: dir }).status, 0);
+    const passed = spawnSync(process.execPath, [script, '--check', '--staged'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(passed.status, 0, passed.stderr);
+    assert.match(passed.stdout, /OK: scanned 1 file\(s\)/u);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('unpushed scan checks outgoing commits and fails closed without a base ref', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tryjuice-unpushed-'));
+  try {
+    const env = { ...process.env, GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.test', GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.test' };
+    assert.equal(spawnSync('git', ['init', '-q', '-b', 'main'], { cwd: dir, env }).status, 0);
+    writeFileSync(join(dir, 'README.md'), 'base\n');
+    assert.equal(spawnSync('git', ['add', 'README.md'], { cwd: dir, env }).status, 0);
+    assert.equal(spawnSync('git', ['commit', '-q', '-m', 'base'], { cwd: dir, env }).status, 0);
+    const base = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: dir, env, encoding: 'utf8' }).stdout.trim();
+    assert.equal(spawnSync('git', ['update-ref', 'refs/remotes/origin/main', base], { cwd: dir, env }).status, 0);
+
+    mkdirSync(join(dir, 'tests'), { recursive: true });
+    writeFileSync(join(dir, 'tests/fixture.mjs'), `export const key = '${stripeFixture}';\n`);
+    assert.equal(spawnSync('git', ['add', 'tests/fixture.mjs'], { cwd: dir, env }).status, 0);
+    assert.equal(spawnSync('git', ['commit', '-q', '-m', 'outgoing'], { cwd: dir, env }).status, 0);
+    const blocked = spawnSync(process.execPath, [script, '--check', '--unpushed'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(blocked.status, 1);
+    assert.match(blocked.stderr, /tests\/fixture\.mjs/u);
+    assert.match(blocked.stderr, /stripe-secret-live/u);
+
+    assert.equal(spawnSync('git', ['update-ref', '-d', 'refs/remotes/origin/main'], { cwd: dir, env }).status, 0);
+    writeFileSync(join(dir, 'README.md'), 'base2\n');
+    assert.equal(spawnSync('git', ['add', 'README.md'], { cwd: dir, env }).status, 0);
+    assert.equal(spawnSync('git', ['commit', '-q', '-m', 'second'], { cwd: dir, env }).status, 0);
+    const noBase = spawnSync(process.execPath, [script, '--check', '--unpushed'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(noBase.status, 1);
+    assert.match(noBase.stderr, /cannot determine unpushed commits/u);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('CLI fails on a secret without printing its value, then passes after sanitize', () => {

@@ -22,7 +22,7 @@ function isSafePlaceholder(value) {
   if (/^<(?:[^>]*)>$/u.test(value)) return true;
   if (/^\$\{[A-Za-z_$][A-Za-z0-9_.$]*\}/u.test(value)) return true;
   if (/^\$\{?[A-Z][A-Z0-9_]*\}?$/u.test(value)) return true;
-  if (/^(?:REDACTED|PLACEHOLDER|EXAMPLE|SAMPLE|CHANGEME)(?:[_-].*)?$/iu.test(value)) return true;
+  if (/^(?:REDACTED|PLACEHOLDER|EXAMPLE|SAMPLE|CHANGEME|SYNTHETIC)(?:[_-].*)?$/iu.test(value)) return true;
   return false;
 }
 
@@ -41,6 +41,18 @@ function isCodeReferenceValue(value) {
   // Member expressions such as appUrl.href or process.env.API_KEY are code
   // references, not embedded credential literals.
   return /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/u.test(value);
+}
+
+function isSafeEmbeddedCredential(value, matchText) {
+  if (isCodeReferenceValue(value)) return true;
+  // Quoted right-hand sides are literal candidates; keep scanning them.
+  if (/[:=]\s*['"]/u.test(matchText)) return false;
+  // Unquoted bare identifiers, keywords, schema builders and calls are code
+  // references (env names, property names, `undefined`, `z.string(`), not
+  // credential literals.
+  if (/^[A-Za-z_$][\w$]*$/u.test(value)) return true;
+  if (/[([{]/u.test(value)) return true;
+  return false;
 }
 
 export const SECRET_RULES = Object.freeze([
@@ -62,7 +74,7 @@ export const SECRET_RULES = Object.freeze([
   { id: 'database-url', re: /\bpostgres(?:ql)?:\/\/[^\s'"<>]+/giu, allow: isPlaceholderDatabaseUrl },
   { id: 'cloudflare-token', re: /\b(?:CLOUDFLARE_API_TOKEN|CF_API_TOKEN)\b\s*[:=]\s*['"]?([A-Za-z0-9_-]{30,})/giu, valueGroup: 1 },
   { id: 'juice-session', re: /\b(?:tryjuice|juice)_(?:session(?:id)?|token|api[_-]?key|cookie)\b\s*[:=]\s*['"]?([^\s'";,<>]{8,})/giu, valueGroup: 1 },
-  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b\s*[:=]\s*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1, allow: isCodeReferenceValue },
+  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b\s*[:=]\s*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1, allow: isSafeEmbeddedCredential },
 ]);
 
 function lineNumberAt(text, index) {
@@ -80,7 +92,7 @@ export function scanText(text) {
       if (match[0].length === 0) re.lastIndex += 1;
       const value = rule.valueGroup ? match[rule.valueGroup] : match[0];
       if (!value) continue;
-      if (isSafePlaceholder(value) || (rule.allow && rule.allow(value))) continue;
+      if (isSafePlaceholder(value) || (rule.allow && rule.allow(value, match[0]))) continue;
       const start = match.index + (rule.valueGroup ? match[0].indexOf(value) : 0);
       const end = start + value.length;
       if (findings.some((item) => start < item.end && end > item.start)) continue;
@@ -110,7 +122,7 @@ export function sanitizeText(text) {
     next = next.replace(re, (...args) => {
       const match = args[0];
       const value = rule.valueGroup ? args[rule.valueGroup] : match;
-      if (!value || isSafePlaceholder(value) || (rule.allow && rule.allow(value))) return match;
+      if (!value || isSafePlaceholder(value) || (rule.allow && rule.allow(value, match))) return match;
       const placeholder = makePlaceholder(value.length);
       replaced += 1;
       if (!rule.valueGroup) return placeholder;
@@ -162,11 +174,6 @@ function normalize(path) {
   return path.split('\\').join('/');
 }
 
-function isTryJuiceScope(path) {
-  const normalized = normalize(path);
-  return normalized.startsWith('Design/') || /(?:^|\/)[^/]*juice[^/]*$/iu.test(normalized);
-}
-
 function walk(target) {
   const abs = resolve(target);
   if (!existsSync(abs)) throw new Error(`Path not found: ${target}`);
@@ -190,8 +197,8 @@ function git(args, options = {}) {
 }
 
 function readStagedPaths() {
-  const raw = execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z'], { maxBuffer: 64 * 1024 * 1024 });
-  return raw.toString('utf8').split('\0').filter(Boolean).filter(isTryJuiceScope);
+  const raw = execFileSync('git', ['diff', '--cached', '--name-only', '--no-renames', '--diff-filter=ACMRT', '-z'], { maxBuffer: 64 * 1024 * 1024 });
+  return raw.toString('utf8').split('\0').filter(Boolean);
 }
 
 function resolveUnpushedBase() {
@@ -243,10 +250,7 @@ function collectStagedEntries() {
 
 function collectUnpushedEntries() {
   const base = resolveUnpushedBase();
-  if (!base) {
-    console.log('No upstream or origin/main found; unpushed commit scan skipped.');
-    return [];
-  }
+  if (!base) throw new Error('No upstream or origin/main found; cannot determine unpushed commits to scan.');
   const commits = git(['rev-list', '--reverse', `${base}..HEAD`]).trim().split('\n').filter(Boolean);
   if (!commits.length) {
     console.log(`No unpushed commits in ${base}..HEAD.`);
@@ -254,7 +258,7 @@ function collectUnpushedEntries() {
   }
   const entries = [];
   for (const commit of commits) {
-    const files = git(['diff-tree', '--root', '--no-commit-id', '--name-only', '-r', '--diff-filter=ACMR', '-z', commit]).split('\0').filter(Boolean);
+    const files = git(['diff-tree', '--root', '--no-commit-id', '--no-renames', '--name-only', '-r', '--diff-filter=ACMRT', '-z', commit]).split('\0').filter(Boolean);
     for (const file of files) {
       const buffer = execFileSync('git', ['show', `${commit}:${file}`], { maxBuffer: 512 * 1024 * 1024 });
       entries.push({ label: `${commit.slice(0, 8)}:${file}`, buffer });
@@ -346,13 +350,19 @@ function main() {
     const commits = git(['rev-list', '--reverse', range]).trim().split('\n').filter(Boolean);
     entries = [];
     for (const commit of commits) {
-      const files = git(['diff-tree', '--root', '--no-commit-id', '--name-only', '-r', '--diff-filter=ACMR', '-z', commit]).split('\0').filter(Boolean);
+      const files = git(['diff-tree', '--root', '--no-commit-id', '--no-renames', '--name-only', '-r', '--diff-filter=ACMRT', '-z', commit]).split('\0').filter(Boolean);
       for (const file of files) {
         entries.push({ label: `${commit.slice(0, 8)}:${file}`, buffer: execFileSync('git', ['show', `${commit}:${file}`], { maxBuffer: 512 * 1024 * 1024 }) });
       }
     }
   } else {
     entries = collectPathEntries(paths.length ? paths : ['Design']);
+  }
+
+  if (!entries.length) {
+    console.error('No files scanned; refusing to report success (empty scan).');
+    process.exitCode = 1;
+    return;
   }
 
   const findings = checkFiles(entries);
