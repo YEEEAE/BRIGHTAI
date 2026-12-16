@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرك المخاطر — BRIGHT AI / AIGAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #fcfcfc;
+    --bg-grid: #f1f1f1;
+    --bg-surface: #ffffff;
+    --bg-well: #f5f5f5;
+    --bg-hover: #f6f6f6;
+
+    --ink-primary: #080808;
+    --ink-strong: #111111;
+    --ink-meta: #555555;
+    --ink-caption: #666666;
+    --ink-muted: #777777;
+    --ink-subtle: #888888;
+    --ink-placeholder: #aaaaaa;
+
+    --border-light: #eeeeee;
+    --border-panel: #e8e8e8;
+    --border-strong: #dddddd;
+    --border-matrix: #e4e4e4;
+
+    --btn-primary-bg: #050505;
+    --btn-primary-hover: #1a1a1a;
+    --btn-primary-ink: #ffffff;
+    --btn-secondary-bg: #fafafa;
+    --btn-secondary-hover: #f1f1f1;
+
+    --state-saved-ink: #168a4e;
+    --state-saved-dot: #22c55e;
+    --state-draft-ink: #d97706;
+    --state-draft-dot: #f59e0b;
+
+    --risk-low-ink: #166534;
+    --risk-low-bg: #dcfce7;
+    --risk-low-bg-hover: #bbf7d0;
+    --risk-low-dot: #22c55e;
+
+    --risk-med-ink: #b45309;
+    --risk-med-bg: #fef3c7;
+    --risk-med-bg-hover: #fde68a;
+    --risk-med-dot: #f59e0b;
+
+    --risk-high-ink: #b91c1c;
+    --risk-high-bg: #fee2e2;
+    --risk-high-bg-hover: #fecaca;
+    --risk-high-dot: #ef4444;
+
+    --radius-panel: 10px;
+    --radius-control: 6px;
+    --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.03);
+
+    --font-sans: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+      linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus accessibility */
+  :focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+
+  /* Sticky Workspace Top Bar */
+  .workspace-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .workspace-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    background: var(--btn-primary-bg);
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .bar-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border-light);
+  }
+
+  .workspace-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--ink-strong);
+  }
+
+  .demo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-meta);
+    background: var(--bg-well);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .workspace-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .state-picker-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-caption);
+  }
+
+  /* Native Controls */
+  select, input[type="text"], textarea {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-panel);
+    border-radius: var(--radius-control);
+    padding: 8px 10px;
+    transition: border-color 150ms ease, background-color 150ms ease;
+    width: 100%;
+  }
+
+  select:hover, input[type="text"]:hover, textarea:hover {
+    border-color: var(--border-strong);
+  }
+
+  select:disabled, input:disabled, textarea:disabled {
+    background: var(--bg-well);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+
+  .select-compact {
+    width: auto;
+    font-size: 12px;
+    padding: 6px 10px;
+    background: var(--btn-secondary-bg);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.5;
+  }
+
+  /* Buttons */
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-panel);
+    background: var(--btn-secondary-bg);
+    color: var(--ink-primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--btn-secondary-hover);
+    border-color: var(--border-strong);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: var(--btn-primary-ink);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+  }
+
+  /* Main Workspace Container */
+  .workspace-main {
+    max-width: 1408px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* System State Banner */
+  .state-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-panel);
+    font-size: 14px;
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .state-banner.visible {
+    display: flex;
+  }
+
+  .state-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .state-banner-icon {
+    flex-shrink: 0;
+    color: var(--ink-primary);
+  }
+
+  /* Two-Column Analytical Grid */
+  .workbench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Panel Chrome */
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-panel);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+    padding: 20px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-strong);
+    letter-spacing: -0.2px;
+  }
+
+  .panel-subtitle {
+    font-size: 13px;
+    color: var(--ink-caption);
+    margin-top: 2px;
+  }
+
+  /* Status Chips */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-light);
+    background: var(--bg-surface);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-saved { color: var(--state-saved-ink); }
+  .status-saved .status-dot { background: var(--state-saved-dot); }
+
+  .status-draft { color: var(--state-draft-ink); }
+  .status-draft .status-dot { background: var(--state-draft-dot); }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Risk Badges (Color ONLY for risk levels) */
+  .risk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    white-space: nowrap;
+  }
+
+  .risk-low {
+    color: var(--risk-low-ink);
+    background: var(--risk-low-bg);
+  }
+  .risk-low .status-dot { background: var(--risk-low-dot); }
+
+  .risk-med {
+    color: var(--risk-med-ink);
+    background: var(--risk-med-bg);
+  }
+  .risk-med .status-dot { background: var(--risk-med-dot); }
+
+  .risk-high {
+    color: var(--risk-high-ink);
+    background: var(--risk-high-bg);
+  }
+  .risk-high .status-dot { background: var(--risk-high-dot); }
+
+  /* 3x3 Interactive Risk Matrix */
+  .matrix-frame {
+    display: grid;
+    grid-template-columns: 44px repeat(3, 1fr);
+    grid-template-rows: 36px repeat(3, 132px);
+    border: 1px solid var(--border-matrix);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-surface);
+  }
+
+  .matrix-axis-corner {
+    background: var(--bg-well);
+    border-left: 1px solid var(--border-matrix);
+    border-bottom: 1px solid var(--border-matrix);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .matrix-col-header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-matrix);
+    border-left: 1px solid var(--border-matrix);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .matrix-col-header:last-of-type {
+    border-left: none;
+  }
+
+  .matrix-row-header {
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border-matrix);
+    border-bottom: 1px solid var(--border-matrix);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .matrix-cell {
+    position: relative;
+    border: none;
+    border-left: 1px solid var(--border-matrix);
+    border-bottom: 1px solid var(--border-matrix);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: right;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease;
+    width: 100%;
+    height: 100%;
+  }
+
+  .matrix-cell:nth-child(4n) {
+    border-left: none;
+  }
+
+  .matrix-cell[data-level="low"] { background: var(--risk-low-bg); color: var(--risk-low-ink); }
+  .matrix-cell[data-level="low"]:hover:not(:disabled) { background: var(--risk-low-bg-hover); }
+
+  .matrix-cell[data-level="med"] { background: var(--risk-med-bg); color: var(--risk-med-ink); }
+  .matrix-cell[data-level="med"]:hover:not(:disabled) { background: var(--risk-med-bg-hover); }
+
+  .matrix-cell[data-level="high"] { background: var(--risk-high-bg); color: var(--risk-high-ink); }
+  .matrix-cell[data-level="high"]:hover:not(:disabled) { background: var(--risk-high-bg-hover); }
+
+  .matrix-cell:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .cell-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .cell-score {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .cell-coord {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  .cell-label {
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cell-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .matrix-cell[data-level="low"] .cell-dot { background: var(--risk-low-dot); }
+  .matrix-cell[data-level="med"] .cell-dot { background: var(--risk-med-dot); }
+  .matrix-cell[data-level="high"] .cell-dot { background: var(--risk-high-dot); }
+
+  /* Animated Position Markers */
+  .matrix-marker {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: 8px;
+    transition: top 260ms cubic-bezier(0.2, 0.8, 0.2, 1), left 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
+  }
+
+  .marker-inherent {
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+  }
+
+  .marker-inherent::after {
+    content: "أصلي";
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .marker-residual {
+    border: 2px dashed var(--ink-primary);
+    display: none;
+  }
+
+  .marker-residual.active {
+    display: block;
+  }
+
+  .marker-residual::after {
+    content: "متبقي";
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--ink-primary);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .matrix-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ink-caption);
+    flex-wrap: wrap;
+  }
+
+  .matrix-axis-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Deterministic Live Calculation Strip */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .calc-box {
+    background: var(--bg-well);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .calc-label {
+    font-size: 12px;
+    color: var(--ink-caption);
+  }
+
+  .calc-value {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-strong);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Human Review Required Alert */
+  .human-review-alert {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-control);
+    background: var(--risk-high-bg);
+    color: var(--risk-high-ink);
+    font-size: 13px;
+    font-weight: 600;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .human-review-alert.visible {
+    display: flex;
+  }
+
+  /* Form Layout */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .form-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .char-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Scenario Pills */
+  .scenario-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .scenario-pill {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-panel);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .scenario-pill:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+  }
+
+  .scenario-pill.active {
+    border-color: var(--ink-primary);
+    background: var(--ink-primary);
+    color: #ffffff;
+  }
+
+  .scenario-pill.active .mono {
+    color: #dddddd;
+  }
+
+  /* Residual Section */
+  .residual-box {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    background: var(--bg-well);
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .residual-fields {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-panel);
+  }
+
+  .residual-fields.open {
+    display: block;
+  }
+
+  /* Tabs for Progressive Disclosure (History / Evidence / Advisory) */
+  .tabs-nav {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-caption);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink-primary);
+    background: var(--bg-well);
+  }
+
+  .tab-btn.active {
+    color: var(--ink-primary);
+    background: var(--bg-well);
+    border-color: var(--border-panel);
+  }
+
+  .tab-pane {
+    display: none;
+  }
+
+  .tab-pane.active {
+    display: block;
+  }
+
+  /* Delta & History Rows */
+  .delta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg-well);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    font-size: 13px;
+  }
+
+  .history-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .history-sub {
+    font-size: 12px;
+    color: var(--ink-caption);
+  }
+
+  /* Advisory Panel */
+  .advisory-locked {
+    padding: 20px;
+    text-align: center;
+    background: var(--bg-well);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-control);
+    color: var(--ink-caption);
+    font-size: 13px;
+  }
+
+  .advisory-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .advisory-disclaimer {
+    font-size: 12px;
+    color: var(--ink-meta);
+    background: var(--bg-well);
+    border: 1px solid var(--border-light);
+    padding: 8px 10px;
+    border-radius: var(--radius-control);
+  }
+
+  .advisory-block {
+    padding: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-control);
+    font-size: 13.5px;
+  }
+
+  .advisory-block h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink-strong);
+  }
+
+  /* Skeleton Loading */
+  .is-loading .panel {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .matrix-marker, .btn, .matrix-cell, .scenario-pill {
+      transition: none !important;
+    }
+  }
+
+  /* Responsive: Tablet (768px) */
+  @media (max-width: 1024px) {
+    .workbench-grid {
+      grid-template-columns: 1fr;
+    }
+    .matrix-frame {
+      grid-template-rows: 36px repeat(3, 118px);
+    }
+  }
+
+  /* Responsive: Mobile (390px) */
+  @media (max-width: 640px) {
+    .workspace-bar {
+      padding: 10px 12px;
+    }
+    .workspace-title {
+      font-size: 22px;
+    }
+    .workspace-main {
+      padding: 12px;
+    }
+    .panel {
+      padding: 14px;
+    }
+    .matrix-frame {
+      grid-template-columns: 34px repeat(3, 1fr);
+      grid-template-rows: 32px repeat(3, 98px);
+    }
+    .matrix-cell {
+      padding: 8px;
+    }
+    .cell-score {
+      font-size: 18px;
+    }
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sticky Workspace Header -->
+  <header class="workspace-bar" role="banner">
+    <div class="workspace-bar-right">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+        </span>
+        <span>BRIGHT AI / AIGAS</span>
+      </div>
+      <span class="bar-divider" aria-hidden="true"></span>
+      <h1 class="workspace-title">محرك المخاطر</h1>
+      <span class="demo-chip" id="demo-disclaimer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        عرض محلي اصطناعي · لا توجد عمليات فعلية
+      </span>
+    </div>
+
+    <div class="workspace-bar-left">
+      <div class="state-picker-wrap">
+        <label for="state-picker">الحالة:</label>
+        <select id="state-picker" class="select-compact" aria-label="اختيار حالة الواجهة">
+          <option value="ready">جاهز (افتراضي)</option>
+          <option value="loading">جاري التحميل</option>
+          <option value="empty">فارغ</option>
+          <option value="saving">جاري الحفظ</option>
+          <option value="saved">تم الحفظ</option>
+          <option value="save-failure">فشل الحفظ</option>
+          <option value="read-only">للقراءة فقط</option>
+          <option value="forbidden">غير مصرح (403)</option>
+          <option value="provider-unavailable">المزود غير متاح</option>
+          <option value="advisory-pending">الاستشارة قيد الانتظار</option>
+          <option value="quota">تجاوز الحصة</option>
+          <option value="comparison">مقارنة الإصدارات</option>
+        </select>
+      </div>
+      <button type="button" class="btn" id="btn-reset">إعادة التعيين</button>
+      <button type="button" class="btn btn-primary" id="btn-save">حفظ التقييم</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace-main" id="workspace-root">
+
+    <!-- Dynamic State Banner -->
+    <div class="state-banner" id="state-banner" role="status" aria-live="polite">
+      <div class="state-banner-content">
+        <svg class="state-banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="state-banner-text"></span>
+      </div>
+      <button type="button" class="btn" id="btn-dismiss-banner" style="padding: 4px 10px; font-size: 12px;">إغلاق</button>
+    </div>
+
+    <!-- Cohesive Two-Column Analytical Tool -->
+    <div class="workbench-grid" id="workbench-grid">
+
+      <!-- RIGHT COLUMN: Prominent Interactive 3x3 Matrix + Live Deterministic Calculation -->
+      <section class="col-stack" aria-label="المصفوفة التفاعلية والحساب الحتمي">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">المصفوفة التفاعلية (3×3)</h2>
+              <p class="panel-subtitle">الاحتمالية أفقياً (1 إلى 3 من اليمين) × الأثر عمودياً (3 أعلى إلى 1 أسفل)</p>
+            </div>
+            <span class="status-pill status-draft" id="assessment-status-pill">
+              <span class="status-dot"></span>
+              <span id="assessment-status-text">معاينة غير محفوظة · مسودة غير معايرة</span>
+            </span>
+          </div>
+
+          <!-- 3x3 Matrix Grid -->
+          <div class="matrix-frame" id="risk-matrix" role="grid" aria-label="مصفوفة المخاطر 3 في 3">
+            <div class="matrix-axis-corner" title="الأثر × الاحتمالية">أ×ح</div>
+            <div class="matrix-col-header">1 <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">منخفضة</span></div>
+            <div class="matrix-col-header">2 <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">متوسطة</span></div>
+            <div class="matrix-col-header">3 <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">مرتفعة</span></div>
+
+            <!-- Row 3 (Impact = 3, Top) -->
+            <div class="matrix-row-header">3</div>
+            <button type="button" class="matrix-cell" id="cell-1-3" data-l="1" data-i="3" data-score="3" data-level="med" aria-label="احتمالية 1، أثر 3، الدرجة 3، متوسط">
+              <div class="cell-top"><span class="cell-score">3</span><span class="cell-coord">1×3</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>متوسط</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-2-3" data-l="2" data-i="3" data-score="6" data-level="high" aria-label="احتمالية 2، أثر 3، الدرجة 6، مرتفع">
+              <div class="cell-top"><span class="cell-score">6</span><span class="cell-coord">2×3</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>مرتفع</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-3-3" data-l="3" data-i="3" data-score="9" data-level="high" aria-label="احتمالية 3، أثر 3، الدرجة 9، مرتفع">
+              <div class="cell-top"><span class="cell-score">9</span><span class="cell-coord">3×3</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>مرتفع</span>
+            </button>
+
+            <!-- Row 2 (Impact = 2, Middle) -->
+            <div class="matrix-row-header">2</div>
+            <button type="button" class="matrix-cell" id="cell-1-2" data-l="1" data-i="2" data-score="2" data-level="low" aria-label="احتمالية 1، أثر 2، الدرجة 2، منخفض">
+              <div class="cell-top"><span class="cell-score">2</span><span class="cell-coord">1×2</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>منخفض</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-2-2" data-l="2" data-i="2" data-score="4" data-level="med" aria-label="احتمالية 2، أثر 2، الدرجة 4، متوسط">
+              <div class="cell-top"><span class="cell-score">4</span><span class="cell-coord">2×2</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>متوسط</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-3-2" data-l="3" data-i="2" data-score="6" data-level="high" aria-label="احتمالية 3، أثر 2، الدرجة 6، مرتفع">
+              <div class="cell-top"><span class="cell-score">6</span><span class="cell-coord">3×2</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>مرتفع</span>
+            </button>
+
+            <!-- Row 1 (Impact = 1, Bottom) -->
+            <div class="matrix-row-header">1</div>
+            <button type="button" class="matrix-cell" id="cell-1-1" data-l="1" data-i="1" data-score="1" data-level="low" aria-label="احتمالية 1، أثر 1، الدرجة 1، منخفض">
+              <div class="cell-top"><span class="cell-score">1</span><span class="cell-coord">1×1</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>منخفض</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-2-1" data-l="2" data-i="1" data-score="2" data-level="low" aria-label="احتمالية 2، أثر 1، الدرجة 2، منخفض">
+              <div class="cell-top"><span class="cell-score">2</span><span class="cell-coord">2×1</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>منخفض</span>
+            </button>
+            <button type="button" class="matrix-cell" id="cell-3-1" data-l="3" data-i="1" data-score="3" data-level="med" aria-label="احتمالية 3، أثر 1، الدرجة 3، متوسط">
+              <div class="cell-top"><span class="cell-score">3</span><span class="cell-coord">3×1</span></div>
+              <span class="cell-label"><span class="cell-dot"></span>متوسط</span>
+            </button>
+
+            <!-- Animated Position Markers -->
+            <div class="matrix-marker marker-inherent" id="marker-inherent" aria-hidden="true"></div>
+            <div class="matrix-marker marker-residual" id="marker-residual" aria-hidden="true"></div>
+          </div>
+
+          <div class="matrix-legend">
+            <div class="matrix-axis-note">
+              <span>منخفض: <strong class="mono">1, 2</strong></span>
+              <span>متوسط: <strong class="mono">3, 4</strong></span>
+              <span>مرتفع: <strong class="mono">6, 9</strong></span>
+            </div>
+            <span class="mono" id="matrix-formula-readout">2 × 3 = 6</span>
+          </div>
+
+          <!-- Deterministic Live Calculation -->
+          <div class="calc-grid" aria-label="الحساب الحتمي المباشر">
+            <div class="calc-box">
+              <span class="calc-label">الخطر الأصلي (الاحتمالية × الأثر)</span>
+              <div class="calc-value">
+                <span id="calc-inherent-score">6</span>
+                <span class="risk-badge risk-high" id="calc-inherent-badge"><span class="status-dot"></span>مرتفع</span>
+              </div>
+            </div>
+            <div class="calc-box">
+              <span class="calc-label">الخطر المتبقي (إدخال يدوي مستقل)</span>
+              <div class="calc-value" id="calc-residual-wrap">
+                <span id="calc-residual-score">—</span>
+                <span class="risk-badge" id="calc-residual-badge" style="display:none;"></span>
+              </div>
+            </div>
+            <div class="calc-box">
+              <span class="calc-label">التغير عن آخر نسخة محفوظة</span>
+              <div class="calc-value">
+                <span id="calc-delta-value">0</span>
+                <span style="font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--ink-caption);" id="calc-delta-label">مطابق</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Human Review Alert when High -->
+          <div class="human-review-alert visible" id="human-review-alert" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>يتطلب مراجعة بشرية إلزامية — درجة الخطر مرتفعة (6 أو 9).</span>
+          </div>
+        </div>
+
+        <!-- Secondary Analytical Panel: History / Comparison / Evidence / Advisory -->
+        <div class="panel">
+          <div class="tabs-nav" role="tablist" aria-label="تفاصيل التقييم">
+            <button type="button" class="tab-btn active" id="tab-btn-history" role="tab" aria-selected="true" aria-controls="tab-history">السجل والمقارنة</button>
+            <button type="button" class="tab-btn" id="tab-btn-evidence" role="tab" aria-selected="false" aria-controls="tab-evidence">الأدلة والمرفقات</button>
+            <button type="button" class="tab-btn" id="tab-btn-advisory" role="tab" aria-selected="false" aria-controls="tab-advisory">الاستشارة الآلية (بعد الحفظ)</button>
+          </div>
+
+          <!-- Tab 1: History & Delta -->
+          <div class="tab-pane active" id="tab-history" role="tabpanel">
+            <div class="delta-bar" id="comparison-summary">
+              <span>مقارنة آخر تقييم محفوظ بالأسبق لنفس الأصل:</span>
+              <strong class="mono" id="saved-vs-prior-delta">6 ← 4 (+2)</strong>
+            </div>
+            <div class="history-list" id="history-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab 2: Evidence -->
+          <div class="tab-pane" id="tab-evidence" role="tabpanel">
+            <div class="form-group">
+              <label for="evidence-input">إضافة مرجع دليل (وثيقة أو سجل تدقيق)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="evidence-input" placeholder="مثال: تقرير فحص الضوابط #AUD-2026-04">
+                <button type="button" class="btn" id="btn-add-evidence">إضافة</button>
+              </div>
+            </div>
+            <div class="history-list" id="evidence-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab 3: Advisory (Unlocked ONLY after saving) -->
+          <div class="tab-pane" id="tab-advisory" role="tabpanel">
+            <div class="advisory-locked" id="advisory-locked">
+              تتوفر الاستشارة الآلية (التفسير، الضوابط المقترحة، وخطة المعالجة) فقط بعد حفظ التقييم الحالي.
+            </div>
+            <div class="advisory-content" id="advisory-content" style="display:none;">
+              <div class="advisory-disclaimer">
+                <strong>تنبيه:</strong> نموذج غير مُتحقَّق منه · المخرجات استرشادية فقط ولا تُعد قراراً تشغيلياً.
+              </div>
+              <div class="advisory-block">
+                <h4>التفسير التحليلي</h4>
+                <p id="adv-explanation"></p>
+              </div>
+              <div class="advisory-block">
+                <h4>ضوابط مقترحة</h4>
+                <p id="adv-controls"></p>
+              </div>
+              <div class="advisory-block">
+                <h4>توصية المعالجة</h4>
+                <p id="adv-treatment"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEFT COLUMN: Asset & Scenario Editor, Residual Risk, Controls & Treatment -->
+      <section class="col-stack" aria-label="محرر التقييم والضوابط">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">مدخلات التقييم</h2>
+              <p class="panel-subtitle">اختر الأصل الاصطناعي والسيناريو لتحديث المصفوفة مباشرة</p>
+            </div>
+            <span class="mono" id="asset-version-stamp" style="color:var(--ink-meta);">v2.4</span>
+          </div>
+
+          <div class="form-group">
+            <label for="asset-select">الأصل المستهدف (بيانات اصطناعية)</label>
+            <select id="asset-select">
+              <option value="vaults">خزائن النقد — إدارة الأصول النقدية (USD)</option>
+              <option value="shipping">بوابة الشحن الذكية — العمليات اللوجستية</option>
+              <option value="crm">نظام بيانات العملاء — السجل الموحد</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>السيناريوهات السريعة</label>
+            <div class="scenario-pills" role="group" aria-label="قوالب السيناريوهات">
+              <button type="button" class="scenario-pill active" id="scenario-pill-1" data-l="2" data-i="3" data-desc="إلغاء شحنة تلقائياً نتيجة خطأ في قواعد التحقق دون تأكيد بشري.">
+                <span>إلغاء شحنة تلقائياً</span>
+                <span class="mono">2×3</span>
+              </button>
+              <button type="button" class="scenario-pill" id="scenario-pill-2" data-l="3" data-i="3" data-desc="مشاركة بيانات عميل حساسة مع طرف ثالث غير مخوّل عبر واجهة الربط.">
+                <span>مشاركة بيانات عميل</span>
+                <span class="mono">3×3</span>
+              </button>
+              <button type="button" class="scenario-pill" id="scenario-pill-3" data-l="1" data-i="2" data-desc="تعديل عنوان التسليم بعد اعتماد الطلب دون إشعار المستفيد.">
+                <span>تعديل عنوان التسليم</span>
+                <span class="mono">1×2</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="risk-description">وصف الخطر</label>
+              <span class="char-count" id="desc-counter">64 / 300</span>
+            </div>
+            <textarea id="risk-description" maxlength="300" placeholder="اكتب وصفاً مختصراً للسيناريو وأثره المحتمل..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="inherent-likelihood">الاحتمالية الأصلية (1–3)</label>
+              <select id="inherent-likelihood">
+                <option value="1">1 — منخفضة</option>
+                <option value="2" selected>2 — متوسطة</option>
+                <option value="3">3 — مرتفعة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inherent-impact">الأثر الأصلي (1–3)</label>
+              <select id="inherent-impact">
+                <option value="1">1 — محدود</option>
+                <option value="2">2 — متوسط</option>
+                <option value="3" selected>3 — جسيم</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Optional Independent Residual Risk (No auto-reduction) -->
+          <div class="residual-box">
+            <label class="checkbox-row" for="enable-residual">
+              <input type="checkbox" id="enable-residual">
+              <span>تفعيل الخطر المتبقي (زوج مستقل يُدخل يدوياً — دون خفض تلقائي)</span>
+            </label>
+
+            <div class="residual-fields" id="residual-fields">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="residual-likelihood">الاحتمالية المتبقية</label>
+                  <select id="residual-likelihood">
+                    <option value="1" selected>1 — منخفضة</option>
+                    <option value="2">2 — متوسطة</option>
+                    <option value="3">3 — مرتفعة</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="residual-impact">الأثر المتبقي</label>
+                  <select id="residual-impact">
+                    <option value="1">1 — محدود</option>
+                    <option value="2" selected>2 — متوسط</option>
+                    <option value="3">3 — جسيم</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:10px;">
+                <label for="residual-justification">مبرر الخطر المتبقي (إلزامي عند التفعيل)</label>
+                <textarea id="residual-justification" maxlength="300" placeholder="اذكر السبب الموضوعي لاختيار قيم الخطر المتبقي..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls & Treatment Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">الضوابط وخطة المعالجة</h2>
+              <p class="panel-subtitle">توثيق الضوابط القائمة وفعاليتها وإجراءات المعالجة</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="existing-controls">الضوابط القائمة</label>
+            <textarea id="existing-controls" placeholder="مثال: مصادقة ثنائية، سجل تدقيق غير قابل للتعديل، تنبيه فوري..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="control-effectiveness">فعالية الضوابط</label>
+              <select id="control-effectiveness">
+                <option value="effective">فعّالة</option>
+                <option value="partial" selected>فعّالة جزئياً</option>
+                <option value="ineffective">غير فعّالة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="treatment-strategy">خيار المعالجة</label>
+              <select id="treatment-strategy">
+                <option value="mitigate" selected>تخفيف (Mitigate)</option>
+                <option value="accept">قبول (Accept)</option>
+                <option value="transfer">نقل (Transfer)</option>
+                <option value="avoid">تجنب (Avoid)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label for="treatment-plan">تفاصيل خطة المعالجة</label>
+            <textarea id="treatment-plan" placeholder="حدد الخطوات التنفيذية والمسؤول والجدول الزمني..."></textarea>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+(function() {
+  // Synthetic local data
+  const ASSETS = {
+    vaults: {
+      name: 'خزائن النقد',
+      version: 'v2.4',
+      history: [
+        { version: 'v2.4', date: '2026-04-12', scenario: 'إلغاء شحنة تلقائياً', l: 2, i: 3, score: 6 },
+        { version: 'v2.3', date: '2026-03-28', scenario: 'تقييم دوري للخزائن', l: 2, i: 2, score: 4 }
+      ],
+      evidence: [
+        { id: 'EV-101', title: 'محضر مطابقة الخزائن Q1-2026', date: '2026-04-10' }
+      ]
+    },
+    shipping: {
+      name: 'بوابة الشحن الذكية',
+      version: 'v1.2',
+      history: [
+        { version: 'v1.2', date: '2026-04-08', scenario: 'تعديل عنوان التسليم', l: 1, i: 2, score: 2 },
+        { version: 'v1.1', date: '2026-03-15', scenario: 'إلغاء شحنة تلقائياً', l: 2, i: 3, score: 6 }
+      ],
+      evidence: [
+        { id: 'EV-204', title: 'سجل أخطاء بوابة الشحن الآلي', date: '2026-04-07' }
+      ]
+    },
+    crm: {
+      name: 'نظام بيانات العملاء',
+      version: 'v3.0',
+      history: [
+        { version: 'v3.0', date: '2026-04-14', scenario: 'مشاركة بيانات عميل', l: 3, i: 3, score: 9 },
+        { version: 'v2.9', date: '2026-02-20', scenario: 'مراجعة صلاحيات الوصول', l: 2, i: 3, score: 6 }
+      ],
+      evidence: [
+        { id: 'EV-309', title: 'تقرير اختبار اختراق واجهات API', date: '2026-04-11' }
+      ]
+    }
+  };
+
+  // Application State
+  let state = {
+    assetId: 'vaults',
+    l: 2,
+    i: 3,
+    description: 'إلغاء شحنة تلقائياً نتيجة خطأ في قواعد التحقق دون تأكيد بشري.',
+    residualEnabled: false,
+    resL: 1,
+    resI: 2,
+    resJustification: '',
+    controls: 'تنبيه تلقائي لفريق العمليات عند تجاوز حد الإلغاء اليومي.',
+    effectiveness: 'partial',
+    strategy: 'mitigate',
+    treatment: 'إضافة خطوة موافقة بشرية قبل تنفيذ الإلغاء التلقائي.',
+    isSaved: false,
+    uiMode: 'ready'
+  };
+
+  // DOM References
+  const el = {
+    root: document.getElementById('workspace-root'),
+    statePicker: document.getElementById('state-picker'),
+    stateBanner: document.getElementById('state-banner'),
+    stateBannerText: document.getElementById('state-banner-text'),
+    btnDismissBanner: document.getElementById('btn-dismiss-banner'),
+    btnSave: document.getElementById('btn-save'),
+    btnReset: document.getElementById('btn-reset'),
+    assetSelect: document.getElementById('asset-select'),
+    assetVersion: document.getElementById('asset-version-stamp'),
+    descInput: document.getElementById('risk-description'),
+    descCounter: document.getElementById('desc-counter'),
+    inherentL: document.getElementById('inherent-likelihood'),
+    inherentI: document.getElementById('inherent-impact'),
+    enableResidual: document.getElementById('enable-residual'),
+    residualFields: document.getElementById('residual-fields'),
+    resL: document.getElementById('residual-likelihood'),
+    resI: document.getElementById('residual-impact'),
+    resJust: document.getElementById('residual-justification'),
+    controls: document.getElementById('existing-controls'),
+    effectiveness: document.getElementById('control-effectiveness'),
+    strategy: document.getElementById('treatment-strategy'),
+    treatment: document.getElementById('treatment-plan'),
+    statusPill: document.getElementById('assessment-status-pill'),
+    statusText: document.getElementById('assessment-status-text'),
+    matrix: document.getElementById('risk-matrix'),
+    markerInherent: document.getElementById('marker-inherent'),
+    markerResidual: document.getElementById('marker-residual'),
+    formulaReadout: document.getElementById('matrix-formula-readout'),
+    calcInhScore: document.getElementById('calc-inherent-score'),
+    calcInhBadge: document.getElementById('calc-inherent-badge'),
+    calcResScore: document.getElementById('calc-residual-score'),
+    calcResBadge: document.getElementById('calc-residual-badge'),
+    calcDeltaVal: document.getElementById('calc-delta-value'),
+    calcDeltaLabel: document.getElementById('calc-delta-label'),
+    humanReview: document.getElementById('human-review-alert'),
+    savedVsPrior: document.getElementById('saved-vs-prior-delta'),
+    historyList: document.getElementById('history-list'),
+    evidenceInput: document.getElementById('evidence-input'),
+    btnAddEvidence: document.getElementById('btn-add-evidence'),
+    evidenceList: document.getElementById('evidence-list'),
+    advisoryLocked: document.getElementById('advisory-locked'),
+    advisoryContent: document.getElementById('advisory-content'),
+    advExplanation: document.getElementById('adv-explanation'),
+    advControls: document.getElementById('adv-controls'),
+    advTreatment: document.getElementById('adv-treatment'),
+    scenarioPills: document.querySelectorAll('.scenario-pill'),
+    matrixCells: document.querySelectorAll('.matrix-cell'),
+    tabBtns: document.querySelectorAll('.tab-btn'),
+    tabPanes: document.querySelectorAll('.tab-pane')
+  };
+
+  function getRiskMeta(score) {
+    if (score <= 2) return { level: 'low', label: 'منخفض', cls: 'risk-low' };
+    if (score <= 4) return { level: 'med', label: 'متوسط', cls: 'risk-med' };
+    return { level: 'high', label: 'مرتفع', cls: 'risk-high' };
+  }
+
+  function positionMarker(markerEl, l, i) {
+    const cell = document.getElementById(`cell-${l}-${i}`);
+    if (!cell) return;
+    markerEl.style.top = (cell.offsetTop + 3) + 'px';
+    markerEl.style.left = (cell.offsetLeft + 3) + 'px';
+    markerEl.style.width = (cell.offsetWidth - 6) + 'px';
+    markerEl.style.height = (cell.offsetHeight - 6) + 'px';
+  }
+
+  function render() {
+    const asset = ASSETS[state.assetId];
+    const score = state.l * state.i;
+    const meta = getRiskMeta(score);
+
+    // Sync inputs
+    el.assetVersion.textContent = asset.version;
+    el.descInput.value = state.description;
+    el.descCounter.textContent = `${state.description.length} / 300`;
+    el.inherentL.value = String(state.l);
+    el.inherentI.value = String(state.i);
+    el.enableResidual.checked = state.residualEnabled;
+    el.residualFields.classList.toggle('open', state.residualEnabled);
+    el.resL.value = String(state.resL);
+    el.resI.value = String(state.resI);
+    el.resJust.value = state.resJustification;
+    el.controls.value = state.controls;
+    el.effectiveness.value = state.effectiveness;
+    el.strategy.value = state.strategy;
+    el.treatment.value = state.treatment;
+
+    // Matrix markers
+    positionMarker(el.markerInherent, state.l, state.i);
+    if (state.residualEnabled) {
+      el.markerResidual.classList.add('active');
+      positionMarker(el.markerResidual, state.resL, state.resI);
+    } else {
+      el.markerResidual.classList.remove('active');
+    }
+
+    // Deterministic Calculation
+    el.formulaReadout.textContent = `${state.l} × ${state.i} = ${score}`;
+    el.calcInhScore.textContent = score;
+    el.calcInhBadge.className = `risk-badge ${meta.cls}`;
+    el.calcInhBadge.innerHTML = `<span class="status-dot"></span>${meta.label}`;
+
+    if (state.residualEnabled) {
+      const rScore = state.resL * state.resI;
+      const rMeta = getRiskMeta(rScore);
+      el.calcResScore.textContent = rScore;
+      el.calcResBadge.style.display = 'inline-flex';
+      el.calcResBadge.className = `risk-badge ${rMeta.cls}`;
+      el.calcResBadge.innerHTML = `<span class="status-dot"></span>${rMeta.label}`;
+    } else {
+      el.calcResScore.textContent = '—';
+      el.calcResBadge.style.display = 'none';
+    }
+
+    // Delta vs latest saved
+    const latest = asset.history[0];
+    const prior = asset.history[1];
+    const liveDelta = latest ? score - latest.score : 0;
+    el.calcDeltaVal.textContent = liveDelta > 0 ? `+${liveDelta}` : String(liveDelta);
+    el.calcDeltaLabel.textContent = liveDelta === 0 ? 'مطابق' : (liveDelta > 0 ? 'ارتفاع' : 'انخفاض');
+
+    if (latest && prior) {
+      const d = latest.score - prior.score;
+      const sign = d > 0 ? `+${d}` : String(d);
+      el.savedVsPrior.textContent = `${latest.score} ← ${prior.score} (${sign})`;
+    } else {
+      el.savedVsPrior.textContent = 'لا توجد نسخة سابقة';
+    }
+
+    // Human Review required if High (6 or 9)
+    el.humanReview.classList.toggle('visible', score >= 6);
+
+    // Saved vs Unsaved status pill
+    if (state.isSaved) {
+      el.statusPill.className = 'status-pill status-saved';
+      el.statusText.textContent = `تقييم محفوظ · ${asset.version}`;
+    } else {
+      el.statusPill.className = 'status-pill status-draft';
+      el.statusText.textContent = 'معاينة غير محفوظة · مسودة غير معايرة';
+    }
+
+    // History list
+    el.historyList.innerHTML = asset.history.map(item => {
+      const m = getRiskMeta(item.score);
+      return `
+        <div class="history-item">
+          <div class="history-meta">
+            <strong>${item.scenario}</strong>
+            <span class="history-sub mono">${item.version} · ${item.date} · (${item.l}×${item.i})</span>
+          </div>
+          <span class="risk-badge ${m.cls}"><span class="status-dot"></span>${item.score} ${m.label}</span>
+        </div>
+      `;
+    }).join('');
+
+    // Evidence list
+    el.evidenceList.innerHTML = asset.evidence.map(ev => `
+      <div class="history-item">
+        <div class="history-meta">
+          <strong>${ev.title}</strong>
+          <span class="history-sub mono">${ev.id} · ${ev.date}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // Advisory (Only after saving)
+    if (state.isSaved && state.uiMode !== 'advisory-pending') {
+      el.advisoryLocked.style.display = 'none';
+      el.advisoryContent.style.display = 'flex';
+      el.advExplanation.textContent = `بناءً على الاحتمالية (${state.l}) والأثر (${state.i}) للأصل "${asset.name}"، تُصنف الدرجة (${score}) ضمن المستوى ${meta.label}.`;
+      el.advControls.textContent = score >= 6
+        ? 'تطبيق فصل الصلاحيات، تفعيل بوابة موافقة بشرية مزدوجة، ومراقبة السجلات لحظياً.'
+        : 'مراجعة دورية ربع سنوية للضوابط القائمة والتحقق من سجلات التنبيه.';
+      el.advTreatment.textContent = `خطة المعالجة المختارة (${el.strategy.options[el.strategy.selectedIndex].text}) تتسق مع مستوى الخطر وتستلزم توثيق الأدلة قبل الإغلاق.`;
+    } else if (state.uiMode === 'advisory-pending') {
+      el.advisoryLocked.style.display = 'block';
+      el.advisoryLocked.textContent = 'الاستشارة الآلية قيد الانتظار — جاري توليد التفسير التحليلي...';
+      el.advisoryContent.style.display = 'none';
+    } else {
+      el.advisoryLocked.style.display = 'block';
+      el.advisoryLocked.textContent = 'تتوفر الاستشارة الآلية (التفسير، الضوابط المقترحة، وخطة المعالجة) فقط بعد حفظ التقييم الحالي.';
+      el.advisoryContent.style.display = 'none';
+    }
+  }
+
+  function markDraft() {
+    state.isSaved = false;
+    render();
+  }
+
+  function setDisabledAll(disabled) {
+    const controls = document.querySelectorAll('#workbench-grid select, #workbench-grid textarea, #workbench-grid input, #workbench-grid button.matrix-cell, #workbench-grid button.scenario-pill, #btn-save, #btn-add-evidence');
+    controls.forEach(c => { c.disabled = disabled; });
+  }
+
+  function applyUiMode(mode) {
+    state.uiMode = mode;
+    el.root.classList.remove('is-loading');
+    setDisabledAll(false);
+    el.stateBanner.classList.remove('visible');
+
+    const messages = {
+      'loading': 'جاري تحميل بيانات الأصل وسجل التقييمات...',
+      'empty': 'لا توجد تقييمات محفوظة لهذا الأصل بعد. ابدأ باختيار خلية في المصفوفة.',
+      'saving': 'جاري حفظ نسخة التقييم الجديدة...',
+      'saved': 'تم حفظ التقييم بنجاح وتحديث سجل الإصدارات.',
+      'save-failure': 'تعذّر حفظ التقييم: خطأ محلي محاكى. حاول مرة أخرى.',
+      'read-only': 'وضع القراءة فقط — لا يمكن تعديل المدخلات في هذه الجلسة.',
+      'forbidden': 'غير مصرح (403) — لا تملك صلاحية تعديل تقييمات هذا الأصل.',
+      'provider-unavailable': 'المزود الاستشاري غير متاح حالياً. الحساب الحتمي للمصفوفة يعمل بشكل طبيعي.',
+      'advisory-pending': 'تم الحفظ. الاستشارة الآلية قيد الانتظار وسيتم عرضها فور الجاهزية.',
+      'quota': 'تم تجاوز الحصة اليومية للاستشارات الآلية. يمكنك متابعة التقييم اليدوي.',
+      'comparison': 'وضع مقارنة الإصدارات مفعّل — راجع التغير في تبويب السجل والمقارنة.'
+    };
+
+    if (mode !== 'ready' && messages[mode]) {
+      el.stateBannerText.textContent = messages[mode];
+      el.stateBanner.classList.add('visible');
+    }
+
+    if (mode === 'loading' || mode === 'saving') {
+      el.root.classList.add('is-loading');
+      setDisabledAll(true);
+    } else if (mode === 'read-only' || mode === 'forbidden') {
+      setDisabledAll(true);
+    } else if (mode === 'saved') {
+      state.isSaved = true;
+    } else if (mode === 'comparison') {
+      activateTab('tab-history', 'tab-btn-history');
+    } else if (mode === 'advisory-pending') {
+      state.isSaved = true;
+      activateTab('tab-advisory', 'tab-btn-advisory');
+    }
+
+    render();
+  }
+
+  function activateTab(paneId, btnId) {
+    el.tabBtns.forEach(b => {
+      const active = b.id === btnId;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    el.tabPanes.forEach(p => p.classList.toggle('active', p.id === paneId));
+  }
+
+  // Event Listeners
+  el.matrixCells.forEach(cell => {
+    cell.addEventListener('click', () => {
+      state.l = Number(cell.dataset.l);
+      state.i = Number(cell.dataset.i);
+      el.scenarioPills.forEach(p => p.classList.remove('active'));
+      markDraft();
+    });
+  });
+
+  el.scenarioPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      el.scenarioPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      state.l = Number(pill.dataset.l);
+      state.i = Number(pill.dataset.i);
+      state.description = pill.dataset.desc;
+      markDraft();
+    });
+  });
+
+  el.assetSelect.addEventListener('change', (e) => {
+    state.assetId = e.target.value;
+    markDraft();
+  });
+
+  el.descInput.addEventListener('input', (e) => {
+    state.description = e.target.value;
+    markDraft();
+  });
+
+  el.inherentL.addEventListener('change', (e) => { state.l = Number(e.target.value); markDraft(); });
+  el.inherentI.addEventListener('change', (e) => { state.i = Number(e.target.value); markDraft(); });
+
+  el.enableResidual.addEventListener('change', (e) => { state.residualEnabled = e.target.checked; markDraft(); });
+  el.resL.addEventListener('change', (e) => { state.resL = Number(e.target.value); markDraft(); });
+  el.resI.addEventListener('change', (e) => { state.resI = Number(e.target.value); markDraft(); });
+  el.resJust.addEventListener('input', (e) => { state.resJustification = e.target.value; markDraft(); });
+
+  el.controls.addEventListener('input', (e) => { state.controls = e.target.value; markDraft(); });
+  el.effectiveness.addEventListener('change', (e) => { state.effectiveness = e.target.value; markDraft(); });
+  el.strategy.addEventListener('change', (e) => { state.strategy = e.target.value; markDraft(); });
+  el.treatment.addEventListener('input', (e) => { state.treatment = e.target.value; markDraft(); });
+
+  el.btnSave.addEventListener('click', () => {
+    if (state.residualEnabled && !state.resJustification.trim()) {
+      el.stateBannerText.textContent = 'يرجى إدخال مبرر الخطر المتبقي قبل الحفظ.';
+      el.stateBanner.classList.add('visible');
+      el.resJust.focus();
+      return;
+    }
+    const asset = ASSETS[state.assetId];
+    const nextNum = (parseFloat(asset.version.replace('v', '')) + 0.1).toFixed(1);
+    asset.version = `v${nextNum}`;
+    asset.history.unshift({
+      version: asset.version,
+      date: '2026-04-15',
+      scenario: state.description.slice(0, 36) || 'تقييم مخصص',
+      l: state.l,
+      i: state.i,
+      score: state.l * state.i
+    });
+    state.isSaved = true;
+    el.statePicker.value = 'saved';
+    applyUiMode('saved');
+  });
+
+  el.btnReset.addEventListener('click', () => {
+    state = {
+      assetId: 'vaults',
+      l: 2,
+      i: 3,
+      description: 'إلغاء شحنة تلقائياً نتيجة خطأ في قواعد التحقق دون تأكيد بشري.',
+      residualEnabled: false,
+      resL: 1,
+      resI: 2,
+      resJustification: '',
+      controls: 'تنبيه تلقائي لفريق العمليات عند تجاوز حد الإلغاء اليومي.',
+      effectiveness: 'partial',
+      strategy: 'mitigate',
+      treatment: 'إضافة خطوة موافقة بشرية قبل تنفيذ الإلغاء التلقائي.',
+      isSaved: false,
+      uiMode: 'ready'
+    };
+    el.assetSelect.value = 'vaults';
+    el.statePicker.value = 'ready';
+    el.scenarioPills.forEach((p, idx) => p.classList.toggle('active', idx === 0));
+    applyUiMode('ready');
+  });
+
+  el.btnAddEvidence.addEventListener('click', () => {
+    const val = el.evidenceInput.value.trim();
+    if (!val) return;
+    ASSETS[state.assetId].evidence.unshift({
+      id: `EV-${Math.floor(400 + Math.random() * 500)}`,
+      title: val,
+      date: '2026-04-15'
+    });
+    el.evidenceInput.value = '';
+    render();
+  });
+
+  el.statePicker.addEventListener('change', (e) => applyUiMode(e.target.value));
+  el.btnDismissBanner.addEventListener('click', () => el.stateBanner.classList.remove('visible'));
+
+  el.tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.getAttribute('aria-controls'), btn.id));
+  });
+
+  window.addEventListener('resize', () => {
+    positionMarker(el.markerInherent, state.l, state.i);
+    if (state.residualEnabled) positionMarker(el.markerResidual, state.resL, state.resI);
+  });
+
+  // Initial render
+  render();
+})();
+</script>
+</body>
+</html>

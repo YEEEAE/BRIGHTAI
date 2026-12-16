@@ -36,7 +36,11 @@
     "db:migration:rehearsal": "node ./scripts/db-migration-rehearsal.mjs",
     "db:parity": "node ./scripts/db-parity-diff.mjs",
     "db:catalog": "node ./scripts/capture-catalog.mjs",
-    "db:fixtures": "node ./scripts/db-local-fixtures.mjs"
+    "db:fixtures": "node ./scripts/db-local-fixtures.mjs",
+    "design:check": "node scripts/tryjuice-guard.mjs --check Design",
+    "design:sanitize": "node scripts/tryjuice-guard.mjs --fix",
+    "design:unpushed": "node scripts/tryjuice-guard.mjs --check --unpushed",
+    "test:tryjuice": "node --test tests/tryjuice-guard.test.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

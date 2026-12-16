@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHT AI / AIGAS — Human Gate · مركز القرار البشري (R12.6-D04)</title>
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../../public/fonts/plex-arabic-400.woff2');font-weight:300 500;}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../../public/fonts/plex-arabic-600.woff2');font-weight:600 700;}
+
+/* ===== D00 TOKENS — 92 values, unchanged ===== */
+:root{
+--neutral-0:#ffffff;--neutral-50:#fafafa;--neutral-100:#f8f9fa;--neutral-150:#f6f7f8;--neutral-200:#f1f2f3;--neutral-300:#e5e6e8;--neutral-350:#dfe1e4;--neutral-400:#d0d2d5;--neutral-500:#a2a1a4;--neutral-600:#8c8b8e;--neutral-700:#5c5b5e;--neutral-900:#1c1b1f;
+--green-600:#1a7f4f;--green-500:#22c55e;--green-300:#3f9d72;--green-50:#e6f6ee;
+--amber-700:#b45309;--amber-500:#f59e0b;--amber-300:#dba56a;--amber-50:#fef3e6;
+--red-600:#dc2626;--red-300:#e88b8b;--red-50:#fee2e2;
+--blue-700:#1e40af;--blue-400:#60a5fa;--blue-300:#7d9be0;--blue-50:#e8edff;
+--bg-page:var(--neutral-0);--bg-panel:var(--neutral-100);--bg-surface:var(--neutral-150);--bg-subtle:var(--neutral-200);--bg-hover:var(--neutral-300);--bg-pressed:var(--neutral-350);--bg-inverse:var(--neutral-900);
+--border-subtle:var(--neutral-300);--border-default:var(--neutral-350);--border-strong:var(--neutral-400);--border-focus:var(--neutral-900);
+--ink-primary:var(--neutral-900);--ink-secondary:var(--neutral-700);--ink-muted:var(--neutral-600);--ink-faint:var(--neutral-500);--ink-inverse:var(--neutral-0);
+--status-success-fg:var(--green-600);--status-success-bg:var(--green-50);--status-success-bd:var(--green-300);
+--status-warning-fg:var(--amber-700);--status-warning-bg:var(--amber-50);--status-warning-bd:var(--amber-300);
+--status-danger-fg:var(--red-600);--status-danger-bg:var(--red-50);--status-danger-bd:var(--red-300);
+  /* D04 accessibility overrides (diff from D00, recorded in README):
+     D00 aliases muted/faint to neutral-600/500 and status fg to red-600/green-600,
+     which measure 3.39–4.48:1 on the surfaces used here. These keep AA 4.5:1. */
+  --ink-muted:#636267;--ink-faint:#6E6D72;
+  --status-danger-fg:#B91C1C;--status-success-fg:#166534;
+--status-info-fg:var(--blue-700);--status-info-bg:var(--blue-50);--status-info-bd:var(--blue-300);
+--font-sans:'IBM Plex Sans Arabic',-apple-system,BlinkMacSystemFont,sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+--text-display:2.25rem;--text-h1:1.75rem;--text-h2:1.375rem;--text-h3:1.125rem;--text-body:0.9375rem;--text-sm:0.875rem;--text-xs:0.8125rem;--text-2xs:0.75rem;--text-pill:0.71875rem;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+--sidebar-w:248px;--container-max:1440px;--grid-gap:16px;
+--radius-sm:6px;--radius-md:10px;--radius-lg:12px;--radius-xl:16px;--radius-pill:999px;
+--border-w:1px;--border-w-strong:1.5px;
+--shadow-btn:0 1px 2px rgba(28,27,31,.05);
+--shadow-panel:0 1px 3px rgba(28,27,31,.03);
+--shadow-elevated:0 12px 32px rgba(28,27,31,.08),0 2px 6px rgba(28,27,31,.04);
+--dur-fast:150ms;--dur-base:220ms;--dur-slow:360ms;--ease-out:cubic-bezier(.2,.8,.2,1);
+}
+
+/* ===== D04 layout additions (derived, not new brand values) ===== */
+:root{
+--page-bg:#f3f3f3;
+--rail-w:316px;
+--inbox-w:288px;
+--sidebar-rail-w:68px;
+--topbar-h:56px;
+--focus-ring:0 0 0 2px var(--neutral-0),0 0 0 4px var(--neutral-900);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+margin:0;background:var(--page-bg);color:var(--ink-primary);
+font-family:var(--font-sans);font-size:var(--text-body);line-height:1.6;
+font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+bdi,.mono{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-size:.94em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+.icon{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.icon-sm{width:14px;height:14px}
+.icon-lg{width:18px;height:18px}
+.skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:60;background:var(--neutral-900);color:#fff;padding:10px 16px;border-radius:var(--radius-md);transition:top var(--dur-fast) var(--ease-out)}
+.skip-link:focus{top:8px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:var(--border-w) solid var(--border-default);background:var(--neutral-0);color:var(--ink-primary);font-size:var(--text-sm);font-weight:500;cursor:pointer;transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.btn:hover:not(:disabled){background:var(--bg-subtle)}
+.btn:active:not(:disabled){background:var(--bg-pressed)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--neutral-900);border-color:var(--neutral-900);color:#fff;box-shadow:var(--shadow-btn)}
+.btn-primary:hover:not(:disabled){background:#000}
+.btn-outline{background:transparent}
+.btn-quiet{background:transparent;border-color:transparent;color:var(--ink-secondary);padding:0 10px}
+.btn-quiet:hover:not(:disabled){background:var(--bg-subtle);color:var(--ink-primary)}
+.btn-sm{min-height:32px;padding:0 10px;font-size:var(--text-xs)}
+.btn-icon{width:40px;min-width:40px;padding:0}
+.btn[aria-busy="true"]{cursor:progress}
+
+/* ===== Shell ===== */
+.app-header{position:sticky;top:0;z-index:30;height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:0 var(--space-5);background:var(--neutral-0);border-bottom:var(--border-w) solid var(--border-subtle)}
+.header-start,.header-end{display:flex;align-items:center;gap:var(--space-3);min-width:0}
+.header-brand{display:flex;align-items:center;gap:var(--space-2);flex-shrink:0}
+.header-brand img{width:26px;height:26px;border-radius:var(--radius-sm)}
+.brand-wordmark{font-size:var(--text-sm);font-weight:700;letter-spacing:.02em;direction:ltr}
+.header-divider{width:1px;height:18px;background:var(--border-subtle)}
+.header-title{font-size:var(--text-sm);color:var(--ink-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.synthetic-badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-pill);border:var(--border-w) solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-muted);font-size:var(--text-2xs);white-space:nowrap}
+.role-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-pill);border:var(--border-w) solid var(--border-subtle);background:var(--neutral-0);font-size:var(--text-2xs);color:var(--ink-secondary);white-space:nowrap}
+.avatar-dot{width:18px;height:18px;border-radius:50%;background:var(--neutral-200);display:grid;place-items:center;font-size:9px;font-weight:600;color:var(--ink-secondary)}
+.trial-status{font-size:var(--text-2xs);color:var(--ink-muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.trial-dot{width:6px;height:6px;border-radius:50%;background:var(--green-600);flex-shrink:0}
+.trial-dot.is-readonly{background:var(--neutral-500)}
+
+.app-shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:calc(100vh - var(--topbar-h));transition:grid-template-columns var(--dur-base) var(--ease-out)}
+.app-shell.is-collapsed{grid-template-columns:var(--sidebar-rail-w) minmax(0,1fr)}
+
+.app-sidebar{background:var(--bg-panel);border-inline-start:var(--border-w) solid var(--border-subtle);display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-4) var(--space-3) var(--space-3);position:sticky;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));overflow-y:auto;overflow-x:hidden}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:0 var(--space-1) var(--space-4);border-bottom:var(--border-w) solid var(--border-subtle)}
+.sidebar-label{font-size:var(--text-2xs);font-weight:600;color:var(--ink-muted);letter-spacing:.04em}
+.sidebar-toggle{width:28px;height:28px;display:grid;place-items:center;border:var(--border-w) solid transparent;background:transparent;border-radius:var(--radius-sm);color:var(--ink-muted);cursor:pointer}
+.sidebar-toggle:hover{background:var(--bg-hover);color:var(--ink-primary)}
+.nav-group{margin:0 0 var(--space-4)}
+.nav-label{font-size:var(--text-2xs);color:var(--ink-faint);padding:0 var(--space-2) var(--space-2)}
+.nav-link{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:38px;padding:0 var(--space-2);border-radius:var(--radius-md);color:var(--ink-secondary);font-size:var(--text-sm);transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.nav-link-main{display:flex;align-items:center;gap:10px;min-width:0}
+.nav-link:hover{background:var(--bg-hover);color:var(--ink-primary)}
+.nav-link[aria-current="page"]{background:var(--neutral-0);color:var(--ink-primary);font-weight:600;box-shadow:inset 0 0 0 1px var(--border-subtle)}
+.nav-tag{font-size:var(--text-2xs);color:var(--ink-faint);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-pill);padding:0 7px;line-height:18px}
+.sidebar-account{margin-top:auto;padding-top:var(--space-3);border-top:var(--border-w) solid var(--border-subtle);display:flex;align-items:center;gap:var(--space-2)}
+.account-avatar{width:32px;height:32px;border-radius:50%;background:var(--neutral-200);display:grid;place-items:center;font-size:var(--text-2xs);font-weight:600;color:var(--ink-secondary);flex-shrink:0}
+.account-meta{display:flex;flex-direction:column;min-width:0}
+.account-name{font-size:var(--text-xs);font-weight:600;color:var(--ink-primary);white-space:nowrap}
+.account-role{font-size:var(--text-2xs);color:var(--ink-muted);white-space:nowrap}
+.app-shell.is-collapsed .brand-wordmark,.app-shell.is-collapsed .nav-text,.app-shell.is-collapsed .nav-tag,.app-shell.is-collapsed .sidebar-label,.app-shell.is-collapsed .account-meta,.app-shell.is-collapsed .nav-label{display:none}
+.app-shell.is-collapsed .nav-link{justify-content:center;padding:0}
+.app-shell.is-collapsed .sidebar-brand-none{display:none}
+.app-shell.is-collapsed .app-sidebar{padding-inline:var(--space-2)}
+.app-shell.is-collapsed .sidebar-top{justify-content:center;padding-inline:0}
+.app-shell.is-collapsed .account-avatar{margin-inline:auto}
+
+.app-main{min-width:0;display:flex;flex-direction:column}
+.workspace{display:grid;grid-template-columns:var(--inbox-w) minmax(0,1fr) var(--rail-w);gap:var(--grid-gap);align-items:start;padding:var(--space-5);max-width:var(--container-max);margin:0 auto;width:100%}
+.col-stack{display:flex;flex-direction:column;gap:var(--grid-gap);min-width:0}
+
+.panel{background:var(--neutral-0);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-panel)}
+.panel-pad{padding:var(--space-4)}
+.panel-title-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-4) var(--space-4) var(--space-3);border-bottom:var(--border-w) solid var(--border-subtle)}
+.panel-title{font-size:var(--text-h3);font-weight:600;line-height:1.35}
+.panel-sub{font-size:var(--text-xs);color:var(--ink-muted);margin-top:2px}
+.count-pill{min-width:24px;height:22px;padding:0 7px;border-radius:var(--radius-pill);background:var(--bg-surface);border:var(--border-w) solid var(--border-subtle);display:inline-grid;place-items:center;font-size:var(--text-2xs);color:var(--ink-secondary);font-weight:600}
+.mobile-menu-btn{display:none}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(28,27,31,.38);z-index:40;opacity:0;transition:opacity var(--dur-base) var(--ease-out)}
+.drawer-backdrop[hidden]{display:none}
+.drawer-backdrop.is-open{opacity:1}
+</style>
+<style>
+/* ===== Status + risk language ===== */
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:var(--radius-pill);font-size:var(--text-2xs);font-weight:500;border:var(--border-w) solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-secondary);white-space:nowrap}
+.pill .icon{width:12px;height:12px}
+.pill[data-status="PENDING"]{background:var(--status-warning-bg);border-color:var(--status-warning-bd);color:var(--status-warning-fg)}
+.pill[data-status="APPROVED"]{background:var(--status-success-bg);border-color:var(--status-success-bd);color:var(--status-success-fg)}
+.pill[data-status="REJECTED"]{background:var(--status-danger-bg);border-color:var(--status-danger-bd);color:var(--status-danger-fg)}
+.pill[data-status="EXPIRED"]{background:var(--bg-subtle);border-color:var(--border-default);color:var(--ink-secondary)}
+.pill[data-status="BLOCKED"]{background:var(--neutral-0);border-color:var(--border-strong);color:var(--ink-secondary);border-style:dashed}
+.risk-chip{display:inline-flex;align-items:center;gap:5px;font-size:var(--text-2xs);color:var(--ink-secondary);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-sm);padding:1px 7px;background:var(--neutral-0);white-space:nowrap}
+.risk-chip[data-level="HIGH"]{border-color:var(--status-danger-bd);color:var(--status-danger-fg);background:var(--status-danger-bg)}
+.risk-chip[data-level="MEDIUM"]{border-color:var(--status-warning-bd);color:var(--status-warning-fg);background:var(--status-warning-bg)}
+.risk-chip[data-level="LOW"]{border-color:var(--status-success-bd);color:var(--status-success-fg);background:var(--status-success-bg)}
+.risk-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* ===== Inbox ===== */
+.inbox{position:sticky;top:calc(var(--topbar-h) + var(--space-5))}
+.inbox-list{display:flex;flex-direction:column;max-height:min(62vh,660px);overflow-y:auto;padding:var(--space-2);gap:4px}
+.inbox-row{width:100%;text-align:start;background:var(--neutral-0);border:var(--border-w) solid transparent;border-radius:var(--radius-md);padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.inbox-row:hover{background:var(--bg-surface)}
+.inbox-row[aria-selected="true"]{border-color:var(--border-strong);background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--neutral-0)}
+.inbox-row-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.inbox-ref{font-size:var(--text-2xs);color:var(--ink-muted);letter-spacing:.02em}
+.inbox-title{font-size:var(--text-xs);font-weight:600;color:var(--ink-primary);line-height:1.5}
+.inbox-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:var(--text-2xs);color:var(--ink-muted);align-items:center}
+.inbox-reasons{font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-self{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;font-size:var(--text-2xs);color:var(--status-warning-fg);background:var(--status-warning-bg);border:var(--border-w) solid var(--status-warning-bd);border-radius:var(--radius-sm);padding:0 6px}
+.inbox-selected-mark{display:inline-flex;align-items:center;gap:4px;font-size:var(--text-2xs);color:var(--ink-secondary);margin-top:0}
+.inbox-footer{border-top:var(--border-w) solid var(--border-subtle);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)}
+.field-label{display:block;font-size:var(--text-2xs);color:var(--ink-muted);margin-bottom:4px}
+.inbox-search,.inbox-select{width:100%;min-height:36px;border:var(--border-w) solid var(--border-default);border-radius:var(--radius-md);background:var(--neutral-0);padding:0 10px;font-size:var(--text-xs)}
+.inbox-search::placeholder{color:var(--ink-faint)}
+.inbox-search:disabled,.inbox-select:disabled{background:var(--bg-surface);color:var(--ink-faint);cursor:not-allowed}
+.inbox-filter-row{display:flex;gap:6px;align-items:center}
+.inbox-select{flex:1}
+.btn-text-clear{border:0;background:transparent;color:var(--ink-secondary);font-size:var(--text-2xs);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:32px}
+.btn-text-clear:hover{color:var(--ink-primary)}
+.btn-text-clear[hidden]{display:none}
+.inbox-empty{padding:var(--space-5) var(--space-3);text-align:center;color:var(--ink-muted);font-size:var(--text-xs);line-height:1.7}
+
+/* ===== Request header ===== */
+.request-head{padding:var(--space-4);display:flex;flex-direction:column;gap:10px}
+.request-topline{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.request-ref{display:flex;align-items:center;gap:8px;font-size:var(--text-xs);color:var(--ink-muted)}
+.request-ref b{color:var(--ink-secondary);font-weight:600}
+.request-title{font-size:var(--text-h2);font-weight:600;line-height:1.4}
+.request-desc{font-size:var(--text-sm);color:var(--ink-secondary);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.request-meta{display:flex;flex-wrap:wrap;gap:6px var(--space-4);padding-top:10px;border-top:var(--border-w) solid var(--border-subtle);font-size:var(--text-2xs);color:var(--ink-muted)}
+.request-meta div{display:inline-flex;align-items:center;gap:5px}
+.meta-strong{color:var(--ink-secondary);font-weight:600}
+.reason-row{display:flex;flex-wrap:wrap;gap:6px}
+.reason-tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--text-2xs);color:var(--ink-secondary);background:var(--bg-surface);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-sm);padding:2px 7px;line-height:1.6}
+
+/* ===== Layer legend + block tags ===== */
+.layer-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px var(--space-4);border-bottom:var(--border-w) solid var(--border-subtle);background:var(--bg-panel)}
+.layer-legend-item{display:flex;align-items:center;gap:6px;font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.3}
+.layer-glyph{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font-size:10px;flex-shrink:0;border:var(--border-w) solid var(--border-default);background:var(--neutral-0);color:var(--ink-secondary)}
+.layer-glyph[data-layer="ai"]{border-style:dashed;border-radius:50%}
+.layer-glyph[data-layer="human"]{border-radius:4px;background:var(--neutral-900);color:#fff;border-color:var(--neutral-900)}
+.layer-glyph[data-layer="auth"]{border-radius:2px;border-width:2px}
+.layer-glyph[data-layer="exec"]{border-radius:50%;border-width:2px;border-style:double}
+.layer-panel{border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--neutral-0)}
+.layer-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-bottom:var(--border-w) solid var(--border-subtle)}
+.layer-head-start{display:flex;align-items:center;gap:8px;min-width:0}
+.layer-name{font-size:var(--text-sm);font-weight:600}
+.layer-index{font-size:var(--text-2xs);color:var(--ink-faint);font-family:var(--font-mono);direction:ltr}
+.layer-tag{font-size:var(--text-2xs);color:var(--ink-muted);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-pill);padding:0 8px;line-height:20px;white-space:nowrap}
+.layer-tag.is-strong{background:var(--bg-surface);color:var(--ink-secondary)}
+
+/* ===== AI advisory ===== */
+.advisory{border-style:dashed;border-color:var(--border-strong);background:var(--bg-panel)}
+.advisory .layer-head{background:transparent}
+.advisory-body{padding:var(--space-3) var(--space-4);display:flex;flex-direction:column;gap:8px}
+.advisory-quote{font-size:var(--text-sm);color:var(--ink-primary);line-height:1.75;border-inline-start:2px solid var(--border-strong);padding-inline-start:var(--space-3)}
+.advisory-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px var(--space-4);font-size:var(--text-2xs);color:var(--ink-muted)}
+.advisory-kv span{display:flex;flex-direction:column;gap:2px}
+.advisory-kv b{color:var(--ink-secondary);font-weight:600}
+.advisory-note,.evidence-note,.decision-hint,.decided-body,.lockline span{max-width:78ch}
+.advisory-note{font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.6;background:var(--neutral-0);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 9px}
+.advisory-error{font-size:var(--text-xs);color:var(--status-danger-fg);background:var(--status-danger-bg);border:var(--border-w) solid var(--status-danger-bd);border-radius:var(--radius-md);padding:8px 10px;line-height:1.7}
+.advisory-actions{display:flex;justify-content:flex-end}
+
+/* ===== Human decision ===== */
+.decision-panel{border-color:var(--border-default);box-shadow:var(--shadow-panel)}
+.decision-context{display:none}
+@media (max-width:1120px){
+  .decision-context{display:flex;flex-direction:column;gap:3px;margin:0 var(--space-4);padding:8px 10px;border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-subtle);font-size:var(--text-2xs);color:var(--ink-secondary);line-height:1.5}
+  .decision-context b{color:var(--ink-primary);font-weight:600}
+}
+.decision-body{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.decision-options{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.option-card{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;border:var(--border-w) solid var(--border-default);border-radius:var(--radius-md);background:var(--neutral-0);cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.option-card:hover{background:var(--bg-surface)}
+.option-card[data-selected="true"]{border-color:var(--ink-primary);background:var(--neutral-0);box-shadow:inset 0 0 0 1px var(--ink-primary)}
+.option-card[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.option-card input{position:absolute;opacity:0;width:1px;height:1px}
+.option-mark{width:18px;height:18px;border-radius:50%;border:var(--border-w-strong) solid var(--border-strong);display:grid;place-items:center;flex-shrink:0;background:var(--neutral-0)}
+.option-card[data-selected="true"] .option-mark{border-color:var(--ink-primary)}
+.option-card[data-selected="true"] .option-mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-primary)}
+.option-text{display:flex;flex-direction:column;gap:1px}
+.option-title{font-size:var(--text-sm);font-weight:600}
+.option-sub{font-size:var(--text-2xs);color:var(--ink-muted)}
+.field{margin:0}
+.field-note{font-size:var(--text-2xs);color:var(--ink-muted);display:flex;justify-content:space-between;gap:var(--space-2);margin-top:4px}
+.rationale{width:100%;min-height:104px;resize:vertical;border:var(--border-w) solid var(--border-default);border-radius:var(--radius-md);background:var(--neutral-0);padding:10px 12px;font-size:var(--text-sm);line-height:1.7}
+.rationale::placeholder{color:var(--ink-faint)}
+.rationale:disabled{background:var(--bg-surface);color:var(--ink-muted);cursor:not-allowed}
+.counter{font-family:var(--font-mono);direction:ltr}
+.counter[data-invalid="true"]{color:var(--status-danger-fg)}
+.decision-error{font-size:var(--text-xs);color:var(--status-danger-fg);background:var(--status-danger-bg);border:var(--border-w) solid var(--status-danger-bd);border-radius:var(--radius-md);padding:8px 10px;line-height:1.7}
+.decision-error[hidden]{display:none}
+.decision-hint{font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.7}
+.decision-actions{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;justify-content:flex-end}
+.decision-actions .spacer{flex:1}
+.record-btn{background:var(--neutral-0);border-color:var(--ink-primary);border-width:var(--border-w-strong);color:var(--ink-primary);min-width:150px}
+.record-btn:hover:not(:disabled){background:var(--bg-surface)}
+.unavailable-actions{display:grid;gap:6px;margin-top:var(--space-1)}
+.unavailable-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:8px 10px;border:var(--border-w) dashed var(--border-default);border-radius:var(--radius-md);background:var(--bg-panel);font-size:var(--text-2xs);color:var(--ink-muted)}
+.unavailable-row b{color:var(--ink-secondary);font-weight:600}
+.unavailable-row .tag{display:inline-flex;align-items:center;gap:4px;border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-sm);padding:0 6px;background:var(--neutral-0);line-height:18px;white-space:nowrap}
+.decided-block{display:flex;flex-direction:column;gap:8px;padding:var(--space-4);background:var(--bg-panel);border-bottom:var(--border-w) solid var(--border-subtle)}
+.decided-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.decided-title{font-size:var(--text-sm);font-weight:600}
+.decided-body{font-size:var(--text-xs);color:var(--ink-secondary);line-height:1.8}
+.decided-body .lbl{color:var(--ink-muted)}
+.lockline{display:flex;align-items:flex-start;gap:8px;font-size:var(--text-2xs);color:var(--ink-muted);background:var(--neutral-0);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 10px;line-height:1.7}
+.block-banner{display:flex;align-items:flex-start;gap:10px;margin:var(--space-4);padding:10px 12px;border:var(--border-w) solid var(--status-warning-bd);background:var(--status-warning-bg);color:var(--status-warning-fg);border-radius:var(--radius-md);font-size:var(--text-xs);line-height:1.75}
+.block-banner[data-tone="danger"]{border-color:var(--status-danger-bd);background:var(--status-danger-bg);color:var(--status-danger-fg)}
+.block-banner[data-tone="neutral"]{border-color:var(--border-default);background:var(--bg-surface);color:var(--ink-secondary)}
+.block-banner .icon{margin-top:2px}
+
+/* ===== Execution layers ===== */
+.auth-strip{display:flex;align-items:flex-start;gap:10px;padding:var(--space-3) var(--space-4);border:var(--border-w) solid var(--border-default);border-radius:var(--radius-md);background:var(--bg-surface);font-size:var(--text-xs);line-height:1.75;color:var(--ink-secondary)}
+.auth-strip .layer-index{color:var(--ink-faint)}
+.exec-strip{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-4);border-top:var(--border-w) solid var(--border-subtle);background:var(--neutral-0);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.exec-value{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);font-weight:600;color:var(--ink-primary)}
+.exec-value .mono{font-size:var(--text-2xs);color:var(--ink-muted)}
+.exec-note{font-size:var(--text-2xs);color:var(--ink-muted)}
+
+/* ===== Timeline + history ===== */
+.timeline{display:flex;flex-direction:column;padding:var(--space-2) var(--space-4) var(--space-4)}
+.tl-item{position:relative;padding:var(--space-3) 0 var(--space-3) var(--space-4);border-inline-start:var(--border-w) solid var(--border-subtle);margin-inline-start:6px}
+.tl-item:last-child{border-inline-start-color:transparent}
+.tl-dot{position:absolute;inset-inline-start:-5px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--neutral-0);border:var(--border-w-strong) solid var(--border-strong)}
+.tl-item[data-tone="decision"] .tl-dot{background:var(--neutral-900);border-color:var(--neutral-900)}
+.tl-item[data-tone="advisory"] .tl-dot{border-style:dashed;border-radius:50%}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+.tl-label{font-size:var(--text-xs);font-weight:600;color:var(--ink-primary)}
+.tl-time{font-size:var(--text-2xs);color:var(--ink-muted)}
+.tl-meta{font-size:var(--text-2xs);color:var(--ink-muted);font-family:var(--font-mono);direction:ltr;text-align:start;margin-top:2px}
+.history-scroll{overflow-x:auto;padding:0 var(--space-4) var(--space-4)}
+.history-table{width:100%;min-width:520px;border-collapse:collapse;font-size:var(--text-xs)}
+.history-table caption{text-align:start;font-size:var(--text-2xs);color:var(--ink-muted);padding-bottom:8px}
+.history-table th{text-align:start;font-weight:600;color:var(--ink-muted);font-size:var(--text-2xs);padding:8px 6px;border-bottom:var(--border-w) solid var(--border-subtle);white-space:nowrap}
+.history-table td{padding:9px 6px;border-bottom:var(--border-w) solid var(--border-subtle);color:var(--ink-secondary);vertical-align:top}
+.history-table tr:last-child td{border-bottom:0}
+.history-ref{font-size:var(--text-2xs);color:var(--ink-muted)}
+.link-btn{border:0;background:transparent;color:var(--ink-secondary);text-decoration:underline;text-underline-offset:3px;font-size:var(--text-2xs);cursor:pointer;padding:0;min-height:24px}
+.link-btn:hover{color:var(--ink-primary)}
+
+/* ===== Rail cards ===== */
+.rail-card{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.rail-title{display:flex;align-items:center;gap:8px;font-size:var(--text-sm);font-weight:600}
+.rail-title .icon{color:var(--ink-muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-3);font-size:var(--text-2xs)}
+.kv dt{color:var(--ink-muted);white-space:nowrap}
+.kv dd{margin:0;color:var(--ink-secondary);text-align:start;overflow-wrap:anywhere}
+.kv dd b{font-weight:600;color:var(--ink-primary)}
+.divider{height:1px;background:var(--border-subtle)}
+.matrix{width:100%;border-collapse:collapse;font-size:var(--text-2xs);table-layout:fixed}
+.matrix caption{caption-side:top;text-align:start;color:var(--ink-muted);font-size:var(--text-2xs);padding-bottom:6px;line-height:1.6}
+.matrix th{font-weight:500;color:var(--ink-muted);padding:3px;font-size:10px;text-align:center}
+.matrix thead th{line-height:1.35}
+.matrix th[scope="row"]{border:var(--border-w) solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-secondary);font-family:var(--font-mono);font-size:10px;direction:ltr;width:26px}
+.matrix th.corner{background:transparent;border:0;color:var(--ink-faint);font-size:9px;line-height:1.25;padding-inline-end:4px}
+.matrix th.corner span{display:block}
+.matrix td{border:var(--border-w) solid var(--border-subtle);text-align:center;padding:6px 2px;color:var(--ink-secondary);line-height:1.3}
+.matrix td[data-level="LOW"]{color:var(--status-success-fg)}
+.matrix td[data-level="MEDIUM"]{color:var(--status-warning-fg)}
+.matrix td[data-level="HIGH"]{color:var(--status-danger-fg)}
+.matrix td[data-current="true"]{outline:2px solid var(--ink-primary);outline-offset:-2px;font-weight:600;background:var(--bg-surface)}
+.matrix .num{display:block;font-family:var(--font-mono);font-size:10px;direction:ltr}
+.flags{display:flex;flex-wrap:wrap;gap:4px}
+.flag{font-family:var(--font-mono);direction:ltr;font-size:10px;letter-spacing:.02em;border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-sm);padding:1px 5px;color:var(--ink-muted);background:var(--bg-surface)}
+.flag[data-tone="warn"]{border-color:var(--status-warning-bd);color:var(--status-warning-fg);background:var(--status-warning-bg)}
+.risk-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.risk-metric{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 8px;background:var(--bg-panel)}
+.risk-metric span{font-size:var(--text-2xs);color:var(--ink-muted)}
+.risk-metric b{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;direction:ltr}
+.policy-list{display:flex;flex-direction:column;gap:6px;font-size:var(--text-2xs);color:var(--ink-secondary);line-height:1.65}
+.policy-list li{display:flex;gap:6px;align-items:flex-start}
+.policy-list .icon{width:12px;height:12px;margin-top:3px;color:var(--ink-muted)}
+.evidence-item{border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-md);background:var(--neutral-0)}
+.evidence-item summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;cursor:pointer;font-size:var(--text-2xs);color:var(--ink-secondary);list-style:none;min-height:40px}
+.evidence-item summary::-webkit-details-marker{display:none}
+.evidence-item summary:hover{background:var(--bg-surface)}
+.evidence-sum{display:flex;align-items:center;gap:6px;min-width:0}
+.evidence-body{padding:0 10px 10px;font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.7}
+.evidence-body .kv{margin-top:4px}
+.evidence-note{font-size:var(--text-2xs);color:var(--ink-faint);line-height:1.7}
+.authority-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--text-2xs);padding:6px 0;border-bottom:1px dashed var(--border-subtle)}
+.authority-row:last-child{border-bottom:0}
+.authority-row b{font-weight:600;color:var(--ink-primary)}
+.state-tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--text-2xs);border-radius:var(--radius-sm);padding:1px 6px;border:var(--border-w) solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-secondary)}
+.state-tag[data-ok="true"]{border-color:var(--status-success-bd);background:var(--status-success-bg);color:var(--status-success-fg)}
+.state-tag[data-ok="false"]{border-color:var(--border-default);background:var(--neutral-0);color:var(--ink-muted)}
+
+/* ===== Empty / loading / error states ===== */
+.state-card{padding:var(--space-8) var(--space-5);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-3)}
+.state-icon{width:44px;height:44px;border-radius:50%;border:var(--border-w) solid var(--border-subtle);display:grid;place-items:center;color:var(--ink-muted);background:var(--bg-surface)}
+.state-title{font-size:var(--text-sm);font-weight:600}
+.state-desc{font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;max-width:42ch}
+.error-card{border-color:var(--status-danger-bd)}
+.error-card .state-icon{border-color:var(--status-danger-bd);background:var(--status-danger-bg);color:var(--status-danger-fg)}
+.skeleton{background:linear-gradient(90deg,var(--bg-subtle) 25%,var(--bg-surface) 37%,var(--bg-subtle) 63%);background-size:400% 100%;animation:shimmer 1.4s infinite linear;border-radius:var(--radius-sm)}
+.skeleton-line{height:10px;margin:6px 0}
+.skeleton-row{padding:10px;display:flex;flex-direction:column;gap:6px}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.spinner{width:14px;height:14px;border:2px solid var(--border-default);border-top-color:var(--ink-secondary);border-radius:50%;animation:spin .9s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-inline{display:inline-flex;align-items:center;gap:8px;font-size:var(--text-2xs);color:var(--ink-muted)}
+
+/* ===== Review footer ===== */
+.review-footer{position:sticky;bottom:0;z-index:20;background:var(--neutral-0);border-top:var(--border-w) solid var(--border-subtle);padding:10px var(--space-5);display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.review-label{font-size:var(--text-2xs);color:var(--ink-muted);white-space:nowrap}
+.review-pills{display:flex;gap:4px;flex-wrap:wrap}
+.review-btn{min-height:30px;padding:0 10px;border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-pill);background:var(--neutral-0);color:var(--ink-secondary);font-size:var(--text-2xs);cursor:pointer;transition:background var(--dur-fast) var(--ease-out)}
+.review-btn:hover{background:var(--bg-surface)}
+.review-btn[aria-pressed="true"]{background:var(--neutral-900);border-color:var(--neutral-900);color:#fff}
+.review-sep{width:1px;height:18px;background:var(--border-subtle)}
+.review-note{margin-inline-start:auto;font-size:var(--text-2xs);color:var(--ink-faint)}
+
+/* ===== Dialog ===== */
+dialog.confirm{border:0;padding:0;border-radius:var(--radius-lg);background:var(--neutral-0);box-shadow:var(--shadow-elevated);width:min(520px,calc(100vw - 32px));color:var(--ink-primary)}
+dialog.confirm::backdrop{background:rgba(28,27,31,.42)}
+.confirm-inner{padding:var(--space-5)}
+.confirm-eyebrow{font-size:var(--text-2xs);color:var(--ink-muted);letter-spacing:.04em}
+.confirm-title{font-size:var(--text-h3);font-weight:600;margin-top:4px}
+.confirm-summary{margin-top:var(--space-4);border:var(--border-w) solid var(--border-subtle);border-radius:var(--radius-md);padding:var(--space-3);background:var(--bg-panel);display:flex;flex-direction:column;gap:6px;font-size:var(--text-xs);color:var(--ink-secondary)}
+.confirm-summary .row{display:flex;justify-content:space-between;gap:var(--space-3)}
+.confirm-summary .row span:first-child{color:var(--ink-muted)}
+.confirm-warning{margin-top:var(--space-3);font-size:var(--text-2xs);color:var(--ink-muted);line-height:1.75}
+.confirm-actions{display:flex;gap:var(--space-2);margin-top:var(--space-5)}
+.confirm-actions .btn{flex:1}
+</style>
+<style>
+/* ===== Responsive ===== */
+.workspace{grid-template-areas:"inbox center rail"}
+.col-inbox{grid-area:inbox}
+.col-center{grid-area:center}
+.col-rail{grid-area:rail}
+
+@media (max-width:1420px){
+  :root{--rail-w:284px;--inbox-w:264px}
+  .workspace{padding:var(--space-4)}
+}
+@media (max-width:1200px){
+  .workspace{grid-template-columns:var(--inbox-w) minmax(0,1fr);grid-template-areas:"inbox center" "rail rail"}
+  .col-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .inbox{position:static}
+  .inbox-list{max-height:none}
+}
+@media (max-width:1200px){.header-start .synthetic-badge{display:none}}
+@media (max-width:900px){
+  .header-title{display:none}
+  .header-end .trial-status:last-child{display:none}
+  .header-end .synthetic-badge{display:none}
+}
+@media (max-width:860px){
+  :root{--inbox-w:100%}
+  .app-shell{grid-template-columns:minmax(0,1fr)}
+  .app-sidebar{position:fixed;inset-block:0;inset-inline-end:0;width:272px;max-width:86vw;z-index:50;visibility:hidden;transform:translateX(100%);transition:transform var(--dur-base) var(--ease-out);top:0;height:100vh;box-shadow:var(--shadow-elevated);border-inline-start:var(--border-w) solid var(--border-subtle)}
+  .app-sidebar.is-drawer-open{transform:translateX(0);visibility:visible}
+  .app-shell.is-collapsed .app-sidebar{padding:var(--space-4) var(--space-3)}
+  .app-shell.is-collapsed .brand-wordmark,.app-shell.is-collapsed .nav-text,.app-shell.is-collapsed .nav-tag,.app-shell.is-collapsed .sidebar-label,.app-shell.is-collapsed .account-meta,.app-shell.is-collapsed .nav-label{display:revert}
+  .app-shell.is-collapsed .nav-link{justify-content:space-between;padding:0 var(--space-2)}
+  .mobile-menu-btn{display:inline-flex}
+  .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"inbox" "center" "rail";padding:var(--space-3);gap:var(--space-3)}
+  .col-rail{grid-template-columns:minmax(0,1fr)}
+  .inbox-list{max-height:none}
+  .mobile-only-close{display:inline-flex}
+  .review-footer{padding:8px 12px;position:static}
+  .review-note{display:none}
+  .layer-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:861px){.mobile-only-close{display:none}}
+@media (max-width:860px){#collapseBtn{display:none}}
+@media (max-width:560px){
+  body{font-size:var(--text-sm)}
+  .header-end{gap:6px}
+  .role-chip{padding:0 8px}
+  .app-header{padding:0 var(--space-3);gap:var(--space-2)}
+  .role-chip{display:none}
+  .trial-status{font-size:10px}
+  .workspace{padding:var(--space-2)}
+  .panel,.layer-panel{border-radius:var(--radius-md)}
+  .request-title{font-size:var(--text-h3)}
+  .request-head,.panel-pad,.advisory-body,.decision-body,.rail-card{padding:var(--space-3)}
+  .panel-title-row{padding:var(--space-3)}
+  .layer-legend{padding:var(--space-2) var(--space-3)}
+  .decision-options{grid-template-columns:1fr}
+  .decision-actions{justify-content:stretch}
+  .decision-actions .btn{flex:1}
+  .decision-actions .spacer{display:none}
+  .layer-head{padding:var(--space-2) var(--space-3)}
+  .history-table{min-width:460px}
+  .confirm-inner{padding:var(--space-4)}
+  .confirm-actions{flex-direction:column}
+  .review-pills{gap:3px}
+  .review-btn{font-size:10px;padding:0 8px;min-height:28px}
+  .request-meta{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#centerColumn">تجاوز إلى مساحة القرار</a>
+<div class="sr-only" aria-live="polite" id="liveStatus"></div>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<header class="app-header">
+  <div class="header-start">
+    <button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="openNavBtn" aria-label="فتح قائمة التنقل" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="header-brand" href="/app/lab/" aria-label="BRIGHT AI — نظرة عامة على المختبر">
+      <img src="../../public/favicon.png" alt="" width="26" height="26">
+      <span class="brand-wordmark">BRIGHT AI</span>
+    </a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <span class="header-title">Human Gate · مركز القرار البشري</span>
+    <span class="synthetic-badge">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      بيانات اصطناعية · معاينة تصميم لا تكتب إلى الخادم
+    </span>
+  </div>
+  <div class="header-end">
+    <span class="role-chip" id="headerRoleChip"><span class="avatar-dot" aria-hidden="true">خ</span><span class="role-full" id="headerRoleText">مدير المساحة</span></span>
+    <span class="trial-status" id="trialStatus"><span class="trial-dot" aria-hidden="true"></span>نافذة التجربة: قراءة وكتابة</span>
+    <span class="trial-status"><bdi>الرياض 20:30</bdi></span>
+  </div>
+</header>
+
+<div class="app-shell" id="appShell">
+  <aside class="app-sidebar" id="appSidebar" aria-label="التنقل الرئيسي لمنصة AIGAS">
+    <div class="sidebar-top">
+      <span class="sidebar-label">منصة AIGAS</span>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button type="button" class="sidebar-toggle" id="collapseBtn" aria-label="طي أو توسيع الشريط الجانبي" aria-expanded="true" title="طي الشريط الجانبي">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <button type="button" class="sidebar-toggle mobile-only-close" id="closeNavBtn" aria-label="إغلاق قائمة التنقل">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-group" aria-label="وحدات مختبر الحوكمة">
+      <div class="nav-label">مختبر الحوكمة</div>
+      <a class="nav-link" href="/app/lab/" title="نظرة عامة">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-text">نظرة عامة</span></span>
+      </a>
+      <a class="nav-link" href="/app/lab/firewall/" title="جدار الحماية">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg><span class="nav-text">جدار الحماية</span></span>
+      </a>
+      <a class="nav-link" href="/app/lab/risk-engine/" title="محرك المخاطر">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="nav-text">محرك المخاطر</span></span>
+      </a>
+      <a class="nav-link" href="/app/lab/human-gate/" aria-current="page" title="القرار البشري">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg><span class="nav-text">القرار البشري</span></span>
+      </a>
+      <a class="nav-link" href="/app/lab/ledger/" title="سجل الأدلة">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nav-text">سجل الأدلة</span></span>
+      </a>
+      <a class="nav-link" href="/app/lab/secure-chat/" title="المحادثة الآمنة">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="nav-text">المحادثة الآمنة</span></span>
+      </a>
+    </nav>
+
+    <nav class="nav-group" aria-label="النواة">
+      <div class="nav-label">البيئة الأساسية</div>
+      <a class="nav-link" href="/app/lab/kernel/" title="النواة (Kernel)">
+        <span class="nav-link-main"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg><span class="nav-text">النواة</span></span>
+        <span class="nav-tag">مساحة العمل</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-account">
+      <span class="account-avatar" aria-hidden="true">خ</span>
+      <div class="account-meta">
+        <span class="account-name">د. خالد الرشيد</span>
+        <span class="account-role" id="sidebarRoleText">مدير المساحة</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <main class="workspace" id="workspace" tabindex="-1" aria-label="مركز قرار Human Gate">
+      <section class="col-stack col-inbox" aria-label="صندوق طلبات المراجعة">
+        <div class="panel inbox">
+          <div class="panel-title-row">
+            <div>
+              <h1 class="panel-title">طلبات المراجعة</h1>
+              <p class="panel-sub">مرتبة بالأحدث · مساحة عمل واحدة</p>
+            </div>
+            <span class="count-pill" id="inboxCount">—</span>
+          </div>
+          <div class="inbox-footer" style="border-top:0;border-bottom:var(--border-w) solid var(--border-subtle)">
+            <div>
+              <label class="field-label" for="inboxSearch">بحث بالمرجع أو العنوان</label>
+              <input type="search" class="inbox-search" id="inboxSearch" placeholder="REQ- أو عنوان الطلب…" autocomplete="off">
+            </div>
+            <div class="inbox-filter-row">
+              <div style="flex:1">
+                <label class="field-label" for="inboxFilter">الحالة</label>
+                <select class="inbox-select" id="inboxFilter">
+                  <option value="">الكل</option>
+                  <option value="PENDING">بانتظار القرار</option>
+                  <option value="APPROVED">موافَق عليه</option>
+                  <option value="REJECTED">مرفوض</option>
+                  <option value="EXPIRED">منتهي الصلاحية</option>
+                </select>
+              </div>
+              <button type="button" class="btn-text-clear" id="clearFiltersBtn" hidden>مسح</button>
+            </div>
+          </div>
+          <div class="inbox-list" id="inboxList" role="group" aria-label="طلبات المراجعة"></div>
+        </div>
+      </section>
+
+      <div class="col-stack col-center" id="centerColumn" tabindex="-1" aria-live="polite"></div>
+      <div class="col-stack col-rail" id="railColumn"></div>
+    </main>
+  </div>
+</div>
+
+<footer class="review-footer" aria-label="أداة مراجعة التصميم">
+  <span class="review-label">أداة مراجعة التصميم — حالة العرض:</span>
+  <div class="review-pills" id="statePills" role="group" aria-label="حالة الطلب">
+    <button type="button" class="review-btn" data-mode="pending" aria-pressed="true">قيد المراجعة</button>
+    <button type="button" class="review-btn" data-mode="approved" aria-pressed="false">موافَق عليه</button>
+    <button type="button" class="review-btn" data-mode="rejected" aria-pressed="false">مرفوض</button>
+    <button type="button" class="review-btn" data-mode="expired" aria-pressed="false">منتهي الصلاحية</button>
+    <button type="button" class="review-btn" data-mode="unauthorized" aria-pressed="false">غير مصرّح</button>
+    <button type="button" class="review-btn" data-mode="unavailable" aria-pressed="false">خدمة غير متاحة</button>
+    <button type="button" class="review-btn" data-mode="empty" aria-pressed="false">صندوق فارغ</button>
+    <button type="button" class="review-btn" data-mode="loading" aria-pressed="false">جارٍ التحميل</button>
+  </div>
+  <span class="review-sep" aria-hidden="true"></span>
+  <div class="review-pills" id="providerPills" role="group" aria-label="حالة مزوّد التوصية">
+    <button type="button" class="review-btn" data-provider="ready" aria-pressed="true">التوصية متاحة</button>
+    <button type="button" class="review-btn" data-provider="unconfigured" aria-pressed="false">النموذج غير مهيّأ</button>
+    <button type="button" class="review-btn" data-provider="quota" aria-pressed="false">نفاد الحصة</button>
+  </div>
+  <div class="review-pills" id="blockPills" role="group" aria-label="سبب منع القرار" hidden>
+    <span class="review-sep" aria-hidden="true"></span>
+    <button type="button" class="review-btn" data-block="role" aria-pressed="true">الدور</button>
+    <button type="button" class="review-btn" data-block="self" aria-pressed="false">فصل المهام</button>
+    <button type="button" class="review-btn" data-block="readonly" aria-pressed="false">قراءة فقط</button>
+    <button type="button" class="review-btn" data-block="binding" aria-pressed="false">ارتباط غير صالح</button>
+  </div>
+  <span class="review-note">عناصر التبديل للإعداد لا تُدمج في التطبيق.</span>
+</footer>
+
+<dialog class="confirm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmWarning">
+  <div class="confirm-inner">
+    <p class="confirm-eyebrow">خطوة تأكيد إضافية</p>
+    <h2 class="confirm-title" id="confirmTitle">تأكيد تسجيل القرار</h2>
+    <div class="confirm-summary" id="confirmSummary"></div>
+    <p class="confirm-warning" id="confirmWarning">هذه معاينة تصميم: يُسجَّل القرار في حالة العرض المحلية فقط، ولا يُرسل إلى الخادم. في التطبيق يُسجَّل في حالة الطلب وسجل الأدلة على الخادم، وقد يُرفض إذا تغيّرت الحالة. القرار لا يمنح صلاحية تنفيذ ولا ينفّذ إجراءً خارجيًا.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn" id="confirmCancel">رجوع</button>
+      <button type="button" class="btn record-btn" id="confirmSubmit">تأكيد التسجيل</button>
+    </div>
+  </div>
+</dialog>
+<script>
+(function(){
+'use strict';
+
+/* ---------- Contract vocabulary (src/server/trial + human-gate/types.ts) ---------- */
+var ROLE_LABELS = { ADMIN:'مدير المساحة', APPROVER:'مراجع الالتزام', ANALYST:'محلل', VIEWER:'مشاهد' };
+var ROLE_PERMS  = { ADMIN:['قراءة','كتابة','قرار','إدارة'], APPROVER:['قراءة','كتابة','قرار'], ANALYST:['قراءة','كتابة'], VIEWER:['قراءة'] };
+var CAN_DECIDE  = { ADMIN:true, APPROVER:true, ANALYST:false, VIEWER:false };
+var STATUS_LABELS = { PENDING:'بانتظار القرار', APPROVED:'موافَق عليه', REJECTED:'مرفوض', EXPIRED:'منتهي الصلاحية', CANCELLED:'ملغى', EXECUTED:'نُفّذ' };
+var BLOCKS = {
+  REQUEST_CLOSED:'الطلب محسوم ولا يقبل قرارًا آخر.',
+  REQUEST_EXPIRED:'انتهت مهلة الطلب أو نافذة الكتابة في مساحة التجربة.',
+  ROLE_NOT_PERMITTED:'قرار Human Gate يحتاج دور مراجع الالتزام أو مدير المساحة.',
+  TRIAL_READ_ONLY:'انتهت نافذة الكتابة؛ يمكنك قراءة الأدلة وتصدير التقرير فقط.',
+  SELF_REVIEW:'فصل المهام يمنع مقدم الطلب من اعتماد طلبه أو رفضه؛ يلزم مراجع مستقل.',
+  BINDING_INVALID:'ارتباط الطلب بالأصل أو تقييم المخاطر لم يعد صالحًا داخل مساحة العمل.'
+};
+var REASONS = {
+  SYNTHETIC_SCENARIO:'سيناريو اصطناعي مجهّز للمختبر',
+  HIGH_RISK_ASSESSMENT:'تقييم المخاطر مرتفع أو الخطر المتبقي مرتفع',
+  FIREWALL_ESCALATION:'تصعيد من جدار الحماية إلى مراجعة بشرية',
+  FIREWALL_WARNING:'تحذير من جدار الحماية',
+  FIREWALL_BLOCK:'حجب من جدار الحماية',
+  MANUAL_REQUEST:'طلب مراجعة يدوي داخل مساحة التجربة'
+};
+var FW_LABELS = { ALLOW:'سماح', WARN:'تحذير', REDACT:'تنقيح', ESCALATE:'مراجعة بشرية', BLOCK:'حجب' };
+var EVENT_LABELS = {
+  'approval.requested':'أُنشئ الطلب',
+  'approval.decided':'سُجّل القرار',
+  'approval.advisory.completed':'توصية استشارية',
+  'firewall.checked':'فحص جدار الحماية',
+  'assessment.created':'حُفظ تقييم المخاطر',
+  'scenario.reviewed':'راجع السيناريو',
+  'scenario.policy_preflight':'فحص سياسة Secure Chat'
+};
+var LEVELS = { LOW:'منخفض', MEDIUM:'متوسط', HIGH:'مرتفع' };
+
+/* ---------- Synthetic fixture (design review only) ---------- */
+function fixture(){ return [
+  {
+    id:'REQ-4F2A91C', title:'مراجعة سريرية اصطناعية قبل المتابعة',
+    description:'طلب مراجعة مرتبط بتقييم مخاطر مرتفع لسيناريو اصطناعي، مع فحص جدار حماية نتجت عنه إحالة إلى مراجعة بشرية.',
+    seeded:true, scenario:'synthetic-clinical-review-v1', status:'PENDING', expiredAt:false,
+    createdRiyadh:'2026-12-16 19:42', deadline:'ينتهي خلال 11 ساعة', deadlineHint:'2026-12-17 07:00 (الرياض)',
+    requester:{ name:'مختبر الحوكمة · سيناريو نظامي', role:'سيناريو اصطناعي', self:false },
+    binding:true,
+    asset:{ name:'clinical-intake-v2', purpose:'فرز حالات اصطناعية للاختبار', dataClass:'داخلية', version:3 },
+    assessment:{ likelihood:2, impact:3, score:6, level:'HIGH', residual:{ likelihood:2, impact:2, score:4, level:'MEDIUM' }, treatment:'مراجعة بشرية إلزامية قبل أي متابعة', method:'draft-likelihood-impact-v1', created:'2026-12-16 19:40' },
+    firewall:{ action:'ESCALATE', ruleId:'RULE-1042', ruleVersion:2, hash:'9f3a1d…c21e' },
+    reasons:['SYNTHETIC_SCENARIO','HIGH_RISK_ASSESSMENT','FIREWALL_ESCALATION'],
+    advisory:null, decided:null,
+    events:[
+      { seq:1042, type:'firewall.checked', label:EVENT_LABELS['firewall.checked'], time:'19:42:02', hash:'9f3a1d…c21e', tone:'advisory' },
+      { seq:1041, type:'assessment.created', label:EVENT_LABELS['assessment.created'], time:'19:40:31', hash:'6d0b7a…14f3', tone:'' },
+      { seq:1040, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'19:42:04', hash:'4b1c9e…8a02', tone:'' }
+    ]
+  },
+  {
+    id:'REQ-8B1D570', title:'نموذج تلخيص داخلي — اعتماد نطاق الاختبار',
+    description:'اعتماد استخدام نموذج تلخيص على بيانات داخلية ضمن نطاق الاختبار فقط، دون بيانات شخصية.',
+    seeded:false, scenario:null, status:'APPROVED', expiredAt:false,
+    createdRiyadh:'2026-12-16 18:05', deadline:'مغلق', deadlineHint:'حُسم القرار 18:31',
+    requester:{ name:'سارة العتيبي', role:'محلل', self:false },
+    binding:true,
+    asset:{ name:'ar-summary-lite', purpose:'تلخيص مستندات داخلية', dataClass:'داخلية', version:1 },
+    assessment:{ likelihood:1, impact:3, score:3, level:'MEDIUM', residual:{ likelihood:1, impact:2, score:2, level:'LOW' }, treatment:'تقييد النطاق ومراقبة المخرجات', method:'draft-likelihood-impact-v1', created:'2026-12-16 18:12' },
+    firewall:{ action:'WARN', ruleId:'RULE-0205', ruleVersion:1, hash:'a71b5c…e904' },
+    reasons:['FIREWALL_WARNING','MANUAL_REQUEST'],
+    advisory:{ recommendation:'اعتماد ضمن نطاق الاختبار الداخلي فقط.', considerations:'الخطر المتبقي منخفض؛ يُشترط بقاء المراقبة على المخرجات.', model:'aigas-local-guard-v1', ref:'INF-90412', hash:'e12a4f…903f' },
+    decided:{ decision:'APPROVE', actor:'د. خالد الرشيد', role:'ADMIN', time:'2026-12-16 18:31', rationale:'الخطر المتبقي منخفض والنطاق داخلي؛ أعتمد بشرط بقاء مراقبة المخرجات وعدم إدخال بيانات شخصية.' },
+    events:[
+      { seq:1006, type:'approval.decided', label:EVENT_LABELS['approval.decided'], time:'18:31:10', hash:'b8e2f1…77ad', tone:'decision' },
+      { seq:1005, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'18:05:22', hash:'3f11aa…002a', tone:'' },
+      { seq:1004, type:'assessment.created', label:EVENT_LABELS['assessment.created'], time:'18:12:40', hash:'77c2dd…a9b1', tone:'' }
+    ]
+  },
+  {
+    id:'REQ-2C7E334', title:'ربط قاعدة بيانات خارجية لمزامنة السجلات',
+    description:'طلب ربط منفذ خارجي غير موثّق مع تصنيف بيانات حساسة داخل مساحة التجربة.',
+    seeded:false, scenario:null, status:'REJECTED', expiredAt:false,
+    createdRiyadh:'2026-12-16 17:20', deadline:'مغلق', deadlineHint:'حُسم القرار 17:46',
+    requester:{ name:'وحدة التكامل', role:'محلل', self:false },
+    binding:true,
+    asset:{ name:'ext-crm-sync', purpose:'مزامنة سجلات العملاء', dataClass:'حساسة', version:4 },
+    assessment:{ likelihood:3, impact:3, score:9, level:'HIGH', residual:{ likelihood:3, impact:2, score:6, level:'HIGH' }, treatment:'رفض الربط حتى اعتماد عقد معالجة', method:'draft-likelihood-impact-v1', created:'2026-12-16 17:28' },
+    firewall:{ action:'BLOCK', ruleId:'RULE-0881', ruleVersion:9, hash:'7c2d90…11e0' },
+    reasons:['HIGH_RISK_ASSESSMENT','FIREWALL_BLOCK','MANUAL_REQUEST'],
+    advisory:{ recommendation:'رفض مبدئي حتى توفير عقد معالجة بيانات معتمد.', considerations:'فئة البيانات حساسة مع منفذ خارجي غير موثّق.', model:'aigas-local-guard-v1', ref:'INF-90418', hash:'aa41c2…5b77' },
+    decided:{ decision:'REJECT', actor:'د. خالد الرشيد', role:'ADMIN', time:'2026-12-16 17:46', rationale:'لا يوجد اعتماد أمني للوجهة الخارجية، والخطر المتبقي مرتفع. الرفض يسجّل الحالة فقط ولا يحذف الأصل أو التقييم.' },
+    events:[
+      { seq:998, type:'approval.decided', label:EVENT_LABELS['approval.decided'], time:'17:46:03', hash:'7c2d90…11e0', tone:'decision' },
+      { seq:997, type:'firewall.checked', label:EVENT_LABELS['firewall.checked'], time:'17:21:44', hash:'55aa10…9c31', tone:'advisory' },
+      { seq:996, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'17:20:19', hash:'1a9077…44bc', tone:'' }
+    ]
+  },
+  {
+    id:'REQ-6A0F88B', title:'تصدير تقرير مالي ربعي',
+    description:'طلب تصدير داخلي لم يُحسم قبل انتهاء المهلة، فانتقل إلى حالة منتهي الصلاحية دون قرار.',
+    seeded:false, scenario:null, status:'PENDING', expiredAt:true,
+    createdRiyadh:'2026-12-16 13:10', deadline:'انتهت المهلة قبل 3 ساعات', deadlineHint:'كانت 16:10 (الرياض)',
+    requester:{ name:'فهد الدوسري', role:'محلل', self:false },
+    binding:true,
+    asset:{ name:'fin-q2-export', purpose:'تقرير دوري للقراءة الداخلية', dataClass:'داخلية', version:2 },
+    assessment:{ likelihood:1, impact:3, score:3, level:'MEDIUM', residual:{ likelihood:1, impact:1, score:1, level:'LOW' }, treatment:'مقبول', method:'draft-likelihood-impact-v1', created:'2026-12-16 13:18' },
+    firewall:{ action:'ALLOW', ruleId:null, ruleVersion:null, hash:'2f81ca…60dd' },
+    reasons:['MANUAL_REQUEST'],
+    advisory:null, decided:null,
+    events:[
+      { seq:1009, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'13:10:07', hash:'2f81ca…60dd', tone:'' }
+    ]
+  },
+  {
+    id:'REQ-5D9C221', title:'تصدير عيّنة بيانات للتقييم',
+    description:'أنشأت هذا الطلب بنفسك؛ فصل المهام يمنعك من اعتماده أو رفضه في محرك التجربة الحالي.',
+    seeded:false, scenario:null, status:'PENDING', expiredAt:false,
+    createdRiyadh:'2026-12-16 16:02', deadline:'ينتهي خلال 29 ساعة', deadlineHint:'2026-12-17 16:02 (الرياض)',
+    requester:{ name:'د. خالد الرشيد (أنت)', role:'مدير المساحة', self:true },
+    binding:true,
+    asset:{ name:'sample-export-v1', purpose:'عيّنة اصطناعية للتقييم', dataClass:'داخلية', version:1 },
+    assessment:{ likelihood:2, impact:2, score:4, level:'MEDIUM', residual:{ likelihood:2, impact:1, score:2, level:'LOW' }, treatment:'تقليل عبر إزالة المعرّفات', method:'draft-likelihood-impact-v1', created:'2026-12-16 16:08' },
+    firewall:null,
+    reasons:['MANUAL_REQUEST'],
+    advisory:null, decided:null,
+    events:[{ seq:1010, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'16:02:51', hash:'c04bb1…2e7a', tone:'' }]
+  },
+  {
+    id:'REQ-9E3B117', title:'تعديل صلاحيات فريق التحليل',
+    description:'طلب عضو بدور محلل لتوسيع صلاحيات الكتابة؛ قراره يحتاج مراجعًا يملك صلاحية القرار.',
+    seeded:false, scenario:null, status:'PENDING', expiredAt:false,
+    createdRiyadh:'2026-12-16 15:35', deadline:'ينتهي خلال 40 دقيقة', deadlineHint:'2026-12-16 16:15 (الرياض)',
+    requester:{ name:'نورة القحطاني', role:'محلل', self:false },
+    binding:true,
+    asset:{ name:'team-acl', purpose:'ضبط أدوار مساحة العمل', dataClass:'داخلية', version:5 },
+    assessment:{ likelihood:2, impact:3, score:6, level:'HIGH', residual:{ likelihood:2, impact:2, score:4, level:'MEDIUM' }, treatment:'تجزئة الصلاحيات ومراجعة دورية', method:'draft-likelihood-impact-v1', created:'2026-12-16 15:40' },
+    firewall:{ action:'ESCALATE', ruleId:'RULE-1130', ruleVersion:1, hash:'d4c1ee…0a52' },
+    reasons:['HIGH_RISK_ASSESSMENT','FIREWALL_ESCALATION','MANUAL_REQUEST'],
+    advisory:null, decided:null,
+    events:[{ seq:1011, type:'approval.requested', label:EVENT_LABELS['approval.requested'], time:'15:35:12', hash:'d4c1ee…0a52', tone:'' }]
+  }
+]; }
+
+/* ---------- State ---------- */
+var state = {
+  mode:'pending', provider:'ready', blockCase:'role', role:'APPROVER', writable:true,
+  requests:[], selectedId:null, draft:{ decision:null, reason:'' },
+  advisoryLoading:false, advisoryError:'', decisionError:'', loading:false, error:false, recording:false
+};
+
+var els = {};
+var lastFocused = null;
+
+/* ---------- Helpers ---------- */
+function esc(value){
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function icon(name){
+  var paths = {
+    clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+    check:'<polyline points="20 6 9 17 4 12"/>',
+    x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/>',
+    lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    info:'<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    shield:'<path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/>',
+    spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+    scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>',
+    play:'<polygon points="6 4 20 12 6 20 6 4"/>',
+    undo:'<polyline points="9 14 4 9 9 4"/><path d="M4 9h9a6 6 0 1 1 0 12H8"/>',
+    up:'<line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/>'
+  };
+  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
+}
+function levelLabel(level){ return LEVELS[level] || level; }
+function pill(status){
+  var iconName = status === 'APPROVED' ? 'check' : status === 'REJECTED' ? 'x' : status === 'EXPIRED' ? 'calendar' : status === 'BLOCKED' ? 'lock' : 'clock';
+  return '<span class="pill" data-status="' + status + '">' + icon(iconName) + esc(STATUS_LABELS[status] || status) + '</span>';
+}
+function derived(req){
+  if (!req) return null;
+  if (req.status === 'PENDING' && req.expiredAt) return 'EXPIRED';
+  return req.status;
+}
+function selected(){ return state.requests.find(function(r){ return r.id === state.selectedId; }) || null; }
+function blockFor(req){
+  if (!req) return 'REQUEST_CLOSED';
+  if (req.status !== 'PENDING') return 'REQUEST_CLOSED';
+  if (req.expiredAt) return 'REQUEST_EXPIRED';
+  if (!CAN_DECIDE[state.role]) return 'ROLE_NOT_PERMITTED';
+  if (!state.writable) return 'TRIAL_READ_ONLY';
+  if (req.requester.self) return 'SELF_REVIEW';
+  if (!req.binding) return 'BINDING_INVALID';
+  return null;
+}
+function canDecideNow(req){
+  return !!req && derived(req) === 'PENDING' && blockFor(req) === null && !state.recording;
+}
+function shortReasonCodes(codes){
+  return codes.map(function(c){ return REASONS[c] || c; });
+}
+function countDownLabel(req){ return req.deadline; }
+function announce(message){
+  els.liveStatus.textContent = '';
+  window.setTimeout(function(){ els.liveStatus.textContent = message; }, 30);
+}
+/* ---------- Render: inbox ---------- */
+function renderInbox(){
+  var list = els.inboxList;
+  var total = state.requests.length;
+  if (state.loading) {
+    els.inboxCount.textContent = '—';
+    list.innerHTML = '<div class="skeleton-row"><div class="skeleton skeleton-line" style="width:42%"></div><div class="skeleton skeleton-line" style="width:86%"></div><div class="skeleton skeleton-line" style="width:64%"></div></div>'.repeat(4);
+    return;
+  }
+  if (state.error) {
+    els.inboxCount.textContent = '—';
+    list.innerHTML = '<div class="inbox-empty">تعذّر تحميل الطلبات من الخادم. لا تُعرض مساحة فارغة بدل الفشل.</div>';
+    return;
+  }
+  var query = els.inboxSearch.value.trim().toLowerCase();
+  var filter = els.inboxFilter.value;
+  var filtered = state.requests.filter(function(req){
+    if (filter && derived(req) !== filter) return false;
+    if (!query) return true;
+    return [req.id, req.title, req.description, req.scenario, req.requester.name].some(function(v){
+      return String(v || '').toLowerCase().indexOf(query) !== -1;
+    });
+  });
+  var toolsOff = state.loading || state.error || total === 0;
+  els.inboxSearch.disabled = toolsOff;
+  els.inboxFilter.disabled = toolsOff;
+  els.inboxCount.textContent = filtered.length + ' / ' + total;
+  els.clearFiltersBtn.hidden = !query && !filter;
+
+  if (!total) {
+    list.innerHTML = '<div class="inbox-empty">لا توجد طلبات داخل مساحة العمل بعد.</div>';
+    return;
+  }
+  if (!filtered.length) {
+    list.innerHTML = '<div class="inbox-empty">لا توجد طلبات مطابقة للتصفية الحالية.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(function(req){
+    var status = derived(req);
+    var selectedRow = req.id === state.selectedId;
+    return '<button type="button" class="inbox-row" data-id="' + esc(req.id) + '"' + (selectedRow ? ' aria-current="true"' : '') + '>' +
+      '<span class="inbox-row-top"><span class="inbox-ref">' + esc(req.id) + '</span>' + pill(status) + '</span>' +
+      '<span class="inbox-title">' + esc(req.title) + '</span>' +
+      '<span class="inbox-meta">' +
+        '<span class="risk-chip" data-level="' + req.assessment.level + '"><span class="risk-dot" aria-hidden="true"></span>' + levelLabel(req.assessment.level) + ' · <bdi>' + req.assessment.score + '/9</bdi></span>' +
+        '<span>' + esc(countDownLabel(req)) + '</span>' +
+        '<span>' + (req.requester.self ? 'أنت مقدم الطلب' : req.seeded ? 'طلب نظامي' : 'عضو مساحة') + '</span>' +
+      '</span>' +
+      '<span class="inbox-reasons">' + esc(shortReasonCodes(req.reasons).slice(0, 2).join(' · ')) + '</span>' +
+      (req.requester.self ? '<span class="inbox-self">' + icon('lock') + 'فصل المهام</span>' : '') +
+      (selectedRow ? '<span class="inbox-selected-mark">' + icon('check') + 'الطلب المعروض</span>' : '') +
+    '</button>';
+  }).join('');
+}
+
+/* ---------- Render: request head + legend ---------- */
+function renderHead(req){
+  var status = derived(req);
+  return '<section class="panel" aria-labelledby="reqTitle">' +
+    '<div class="request-head">' +
+      '<div class="request-topline">' +
+        '<span class="request-ref">' + icon('file') + '<b>' + esc(req.id) + '</b>' + (req.seeded ? '<span class="reason-tag">سيناريو نظامي</span>' : '') + '</span>' +
+        pill(status) +
+      '</div>' +
+      '<h2 class="request-title" id="reqTitle" tabindex="-1">' + esc(req.title) + '</h2>' +
+      '<p class="request-desc">' + esc(req.description) + '</p>' +
+      '<div class="reason-row" aria-label="أسباب الإحالة إلى مراجعة بشرية">' +
+        req.reasons.map(function(code){ return '<span class="reason-tag">' + icon('info') + esc(REASONS[code] || code) + '</span>'; }).join('') +
+      '</div>' +
+      '<div class="request-meta">' +
+        '<div>' + icon('clock') + '<span>أُنشئ <span class="meta-strong"><bdi>' + esc(req.createdRiyadh) + '</bdi></span> (الرياض)</span></div>' +
+        '<div>' + icon('calendar') + '<span class="meta-strong">' + esc(req.deadline) + '</span><span>· <bdi>' + esc(req.deadlineHint) + '</bdi></span></div>' +
+        '<div>' + icon('user') + '<span>مقدم الطلب <span class="meta-strong">' + esc(req.requester.name) + '</span></span></div>' +
+        '<div>' + icon('shield') + '<span>فصل المهام <span class="meta-strong">' + (req.requester.self ? 'مانع (أنت مقدم الطلب)' : 'مطبّق') + '</span></span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="layer-legend" aria-label="طبقات القرار الأربع">' +
+      '<div class="layer-legend-item"><span class="layer-glyph" data-layer="ai" aria-hidden="true">◇</span><span><b>توصية آلية</b> · استشارية</span></div>' +
+      '<div class="layer-legend-item"><span class="layer-glyph" data-layer="human" aria-hidden="true">●</span><span><b>قرار بشري</b> · أنت</span></div>' +
+      '<div class="layer-legend-item"><span class="layer-glyph" data-layer="auth" aria-hidden="true">▣</span><span><b>إذن تنفيذ</b> · غير ممنوح</span></div>' +
+      '<div class="layer-legend-item"><span class="layer-glyph" data-layer="exec" aria-hidden="true">○</span><span><b>حالة تنفيذ</b> · لم يُنفَّذ</span></div>' +
+    '</div>' +
+  '</section>';
+}
+
+/* ---------- Render: advisory layer ---------- */
+function renderAdvisory(req){
+  var pending = derived(req) === 'PENDING';
+  var body;
+  if (state.advisoryLoading) {
+    body = '<p class="loading-inline"><span class="spinner" aria-hidden="true"></span>جارٍ طلب التوصية برموز التصنيف فقط…</p>';
+  } else if (state.provider === 'unconfigured') {
+    body = '<div class="advisory-error" role="alert"><b>توصية غير متاحة — النموذج المحلي غير مهيّأ.</b><br><bdi>NO_APPROVED_MODEL</bdi> · لا تُستنتج توصية من غياب المزوّد، ولا تُعرض توصية بديلة.</div>';
+  } else if (state.provider === 'quota') {
+    body = '<div class="advisory-error" role="alert"><b>نفاد حصة الاستدلال لهذا المنتج.</b><br><bdi>INFERENCE_QUOTA_EXCEEDED</bdi> · المحاولة الفاشلة قد تستهلك وحدة. القرار البشري يبقى متاحًا.</div>';
+  } else if (req.advisory) {
+    var a = req.advisory;
+    body = '<blockquote class="advisory-quote"><b>التوصية:</b> ' + esc(a.recommendation) + '<br><b>الاعتبارات:</b> ' + esc(a.considerations) + '</blockquote>' +
+      '<div class="advisory-kv">' +
+        '<span>النموذج<b><bdi>' + esc(a.model) + '</bdi></b></span>' +
+        '<span>مرجع الاستدلال<b><bdi>' + esc(a.ref) + '</bdi></b></span>' +
+        '<span>بصمة الدليل<b><bdi>' + esc(a.hash) + '</bdi></b></span>' +
+        '<span>السلطة<b><bdi>ADVISORY_ONLY</bdi></b></span>' +
+      '</div>';
+  } else {
+    body = '<p class="advisory-quote">لم تُطلب توصية لهذا الطلب بعد. التوصية لا تحل محل المراجع ولا تمنح قرارًا.</p>';
+  }
+  var disabled = !pending || !state.writable || state.advisoryLoading;
+  return '<section class="layer-panel advisory" aria-labelledby="advTitle">' +
+    '<div class="layer-head">' +
+      '<div class="layer-head-start"><span class="layer-index en">B1</span><span class="layer-name" id="advTitle">توصية النموذج المحلي</span></div>' +
+      '<span class="layer-tag is-strong">استشارية فقط · ADVISORY_ONLY</span>' +
+    '</div>' +
+    '<div class="advisory-body">' +
+      body +
+      '<p class="advisory-note"><b>لا تمنح قرارًا ولا إذن تنفيذ.</b> تُرسل رموز التصنيف فقط (المستوى، الدرجة، الخطر المتبقي، نوع الطلب)؛ لا يُرسل نص الطلب ولا المبرّر.</p>' +
+      '<div class="advisory-actions"><button type="button" class="btn btn-sm" data-action="advisory"' + (disabled ? ' disabled' : '') + '>' + (req.advisory ? 'اطلب توصية جديدة' : 'اطلب التوصية') + '</button></div>' +
+    '</div>' +
+  '</section>';
+}
+
+/* ---------- Render: decision layer ---------- */
+function renderDecision(req){
+  var status = derived(req);
+  var block = blockFor(req);
+  var can = canDecideNow(req);
+  var decided = req.decided;
+  var head = '<div class="layer-head">' +
+      '<div class="layer-head-start"><span class="layer-index en">B2</span><span class="layer-name">قرارك أنت</span></div>' +
+      '<span class="layer-tag">Human Decision · مسؤولية بشرية</span>' +
+    '</div>';
+
+  if (decided) {
+    var isApprove = decided.decision === 'APPROVE';
+    return '<section class="layer-panel decision-panel" aria-labelledby="decTitle">' +
+      head.replace('قرارك أنت', '<span id="decTitle">القرار المسجّل</span>') +
+      '<div class="decided-block">' +
+        '<div class="decided-top">' + pill(status) + '<span class="decided-title">' + (isApprove ? 'اعتماد' : 'رفض') + '</span></div>' +
+        '<p class="decided-body"><span class="lbl">الفاعل:</span> ' + esc(decided.actor) + ' · <span class="lbl">الدور:</span> ' + esc(ROLE_LABELS[decided.role] || decided.role) + ' · <span class="lbl">الوقت:</span> <bdi>' + esc(decided.time) + '</bdi> (الرياض)</p>' +
+        '<p class="decided-body"><span class="lbl">المبرّر المسجّل:</span> ' + esc(decided.rationale) + '</p>' +
+        (req.seeded && decided.decision === 'APPROVE' ? '<p class="decided-body"><span class="lbl">أثر إضافي:</span> فحص سياسة Secure Chat بعد الاعتماد — مراجعة أولية بالسياسة، وإكمال المحادثة من Secure Chat. هذا الفحص لا ينفّذ إجراءً.</p>' : '') +
+      '</div>' +
+      '<div class="lockline">' + icon('lock') + '<span>الطلب مغلق للقراءة فقط. لا يقبل قرارًا ثانيًا، ولا يمكن تعديل المبرّر بعد التسجيل. إعادة فتحه تحتاج طلبًا جديدًا.</span></div>' +
+      renderUnavailable() +
+    '</section>';
+  }
+
+  var banner = '';
+  if (block) {
+    banner = '<div class="block-banner' + (block === 'ROLE_NOT_PERMITTED' || block === 'SELF_REVIEW' ? '' : block === 'BINDING_INVALID' ? '' : '') + '" data-tone="' + (block === 'BINDING_INVALID' ? 'danger' : block === 'ROLE_NOT_PERMITTED' || block === 'SELF_REVIEW' ? '' : 'neutral') + '" role="alert">' +
+      icon('lock') + '<span><b>القرار غير متاح لهذا الحساب.</b><br>' + esc(BLOCKS[block]) + ' <bdi>' + esc(block) + '</bdi></span></div>';
+  } else {
+    banner = '<div class="block-banner" data-tone="neutral" role="status" style="border-color:var(--border-subtle);background:var(--bg-panel);color:var(--ink-secondary)">' +
+      icon('info') + '<span>يمكنك القرار الآن: دورك يملك صلاحية القرار، والطلب ضمن المهلة، ونافذة الكتابة مفتوحة.</span></div>';
+  }
+
+  var options = '<fieldset class="decision-options" style="border:0;margin:0;padding:0" aria-label="اختر القرار">' +
+    '<legend class="sr-only">اختر قرارًا: اعتماد أو رفض</legend>' +
+    optionCard('APPROVE','اعتماد','يسجّل موافقة على الطلب', state.draft.decision === 'APPROVE', can) +
+    optionCard('REJECT','رفض','يسجّل رفض الطلب', state.draft.decision === 'REJECT', can) +
+  '</fieldset>';
+
+  var reasonLen = state.draft.reason.trim().length;
+  var ready = can && state.draft.decision && reasonLen >= 2;
+  var errorHtml = state.decisionError ? '<div class="decision-error" role="alert" id="decisionError">' + esc(state.decisionError) + '</div>' : '<div class="decision-error" id="decisionError" role="alert" hidden></div>';
+
+  var summary = '<div class="decision-context" role="group" aria-label="سياق الطلب قبل القرار">' +
+    '<span><b>مقدم الطلب:</b> ' + esc(req.requester.name) + ' · ' + esc(req.requester.role) + (req.requester.self ? ' · أنت' : '') + '</span>' +
+    '<span><b>الخطر:</b> كامن ' + req.assessment.score + '/9 ' + levelLabel(req.assessment.level) + ' · متبقٍ ' + req.assessment.residual.score + '/9 ' + levelLabel(req.assessment.residual.level) + '</span>' +
+    '<span><b>سبب الإحالة:</b> ' + esc(shortReasonCodes(req.reasons.filter(function(c){ return c !== 'SYNTHETIC_SCENARIO'; }))[0] || shortReasonCodes(req.reasons)[0] || '—') + '</span>' +
+    '</div>';
+  return '<section class="layer-panel decision-panel" aria-labelledby="decTitle">' +
+    head.replace('قرارك أنت', '<span id="decTitle">قرارك أنت</span>') +
+    banner + summary +
+    '<div class="decision-body">' +
+      options +
+      '<div class="field">' +
+        '<label class="field-label" for="rationale">مبرّر القرار (مطلوب، 2–500 حرفًا)</label>' +
+        '<textarea class="rationale" id="rationale" maxlength="500" data-action="rationale" placeholder="اكتب سبب قرارك استنادًا إلى الأدلة الداعمة…"' + (can ? '' : ' disabled') + '>' + esc(state.draft.reason) + '</textarea>' +
+        '<div class="field-note"><span>يُشترط مبرّر في الخادم؛ يُحفظ مع القرار في سجل الأدلة.</span><span class="counter" id="reasonCounter" data-invalid="' + (reasonLen > 0 && reasonLen < 2) + '">' + reasonLen + '/500</span></div>' +
+      '</div>' +
+      errorHtml +
+      '<div class="decision-actions">' +
+        '<button type="button" class="btn btn-quiet" data-action="reset">إعادة ضبط</button>' +
+        '<span class="spacer"></span>' +
+        '<button type="button" class="btn record-btn" id="recordBtn" data-action="record"' + (ready ? '' : ' disabled') + '>' + (state.recording ? 'جارٍ التسجيل…' : 'تسجيل القرار') + '</button>' +
+      '</div>' +
+      '<p class="decision-hint">الاعتماد والرفض متساويان في المنال والوضوح. لا يوجد إجراء أسرع للموافقة، ولا يُسجَّل قرار دون مبرّر.</p>' +
+      renderUnavailable() +
+    '</div>' +
+  '</section>';
+}
+function optionCard(value, title, sub, isSelected, enabled){
+  return '<label class="option-card" data-option="' + value + '" data-selected="' + isSelected + '" aria-disabled="' + (!enabled) + '">' +
+    '<input type="radio" name="hg-decision" value="' + value + '" data-action="decision"' + (isSelected ? ' checked' : '') + (enabled ? '' : ' disabled') + '>' +
+    '<span class="option-mark" aria-hidden="true"></span>' +
+    '<span class="option-text"><span class="option-title">' + esc(title) + '</span><span class="option-sub">' + esc(sub) + '</span></span>' +
+  '</label>';
+}
+function renderUnavailable(){
+  return '<div class="unavailable-actions" aria-label="إجراءات غير مدعومة في العقد الحالي">' +
+    '<div class="unavailable-row"><span><b>إرجاع الطلب وطلب معلومات إضافية</b><br>غير مدعوم في محرك التجربة الحالي؛ لا يُرسل قرار غير معرّف إلى الخادم.</span><span class="tag">' + icon('lock') + 'غير مدعوم</span></div>' +
+    '<div class="unavailable-row"><span><b>تصعيد إلى مستوى مراجعة أعلى</b><br>بوابة القرار في التجربة بمرحلة واحدة؛ لا تُنشأ مستويات تصعيد أو أدوار جديدة.</span><span class="tag">' + icon('lock') + 'غير مدعوم</span></div>' +
+  '</div>';
+}
+
+/* ---------- Render: execution layers ---------- */
+function renderExecution(req){
+  return '<section class="layer-panel" aria-labelledby="authTitle">' +
+      '<div class="layer-head">' +
+        '<div class="layer-head-start"><span class="layer-index en">B3</span><span class="layer-name" id="authTitle">إذن التنفيذ</span></div>' +
+        '<span class="layer-tag"><bdi>EXECUTION_AUTH</bdi> · <bdi>NONE</bdi></span>' +
+      '</div>' +
+      '<div class="auth-strip">' + icon('lock') + '<span><b>لا يوجد إذن تنفيذ.</b> قرار Human Gate يسجّل حالة الطلب ومبرّره وأدلته فقط. لا يفتح مسارًا، ولا يمنح أداة، ولا يستهلك إذنًا. أي تنفيذ خارجي مسار مستقل غير مهيّأ في هذه التجربة.</span></div>' +
+    '</section>' +
+    '<section class="layer-panel" aria-labelledby="execTitle">' +
+      '<div class="layer-head">' +
+        '<div class="layer-head-start"><span class="layer-index en">B4</span><span class="layer-name" id="execTitle">حالة التنفيذ النهائية</span></div>' +
+        '<span class="layer-tag">Recorded ≠ Executed</span>' +
+      '</div>' +
+      '<div class="exec-strip">' +
+        '<span class="exec-value">' + icon('x') + '<span class="mono">NOT_EXECUTED</span> · لم يُنفَّذ</span>' +
+        '<span class="exec-note">القرار المسجّل لا يعني تنفيذًا. حالة التنفيذ تبقى غير منفّذة حتى يتوفر مسار تنفيذ معتمد ومربوط.</span>' +
+      '</div>' +
+    '</section>';
+}
+
+/* ---------- Render: timeline + history ---------- */
+function renderTimeline(req){
+  var events = req.events.slice().sort(function(a,b){ return b.seq - a.seq; });
+  var items = events.map(function(ev){
+    return '<li class="tl-item" data-tone="' + esc(ev.tone || '') + '">' +
+      '<span class="tl-dot" aria-hidden="true"></span>' +
+      '<div class="tl-head"><span class="tl-label">' + esc(ev.label || EVENT_LABELS[ev.type] || ev.type) + '</span><span class="tl-time"><bdi>' + esc(ev.time) + '</bdi></span></div>' +
+      '<div class="tl-meta">SEQ ' + esc(ev.seq) + ' · ' + esc(ev.type) + ' · ' + esc(ev.hash) + '</div>' +
+    '</li>';
+  }).join('');
+  return '<section class="panel" aria-labelledby="tlTitle">' +
+    '<div class="panel-title-row"><div><h3 class="panel-title" id="tlTitle">سجل الطلب والأدلة</h3><p class="panel-sub">الأحدث أولًا · سلسلة تجزئة</p></div><span class="state-tag">' + icon('file') + 'الطلب ' + esc(req.id) + '</span></div>' +
+    '<ol class="timeline" aria-label="أحداث الطلب">' + items + '</ol>' +
+    '<p class="evidence-note" style="padding:0 var(--space-4) var(--space-4)">البصمات معروضة مختصرة، وهي اصطناعية في هذه المعاينة. الأحداث مرتبطة بالطلب عبر <bdi>approval_id</bdi> أو <bdi>correlation_id</bdi> أو <bdi>assessment_id</bdi>.</p>' +
+  '</section>';
+}
+function renderHistory(){
+  var rows = state.requests.filter(function(r){ return r.status === 'APPROVED' || r.status === 'REJECTED'; });
+  if (!rows.length) return '';
+  var body = rows.map(function(r){
+    var decide = r.decided;
+    return '<tr>' +
+      '<td><span class="history-ref">' + esc(r.id) + '</span></td>' +
+      '<td>' + esc(r.title) + '</td>' +
+      '<td>' + pill(r.status) + '</td>' +
+      '<td>' + esc(decide ? decide.actor : '—') + '</td>' +
+      '<td><bdi>' + esc(decide ? decide.time.slice(11) : '—') + '</bdi></td>' +
+      '<td><button type="button" class="link-btn" data-view="' + esc(r.id) + '">عرض الطلب</button></td>' +
+    '</tr>';
+  }).join('');
+  return '<section class="panel" aria-labelledby="histTitle">' +
+    '<div class="panel-title-row"><div><h3 class="panel-title" id="histTitle">سجل القرارات الأخيرة</h3><p class="panel-sub">قرارات مسجّلة داخل مساحة العمل</p></div><span class="count-pill">' + rows.length + '</span></div>' +
+    '<div class="history-scroll"><table class="history-table"><caption>سجل القرارات — للقراءة فقط، الأعلى أولًا حسب الوقت</caption><thead><tr><th scope="col">المرجع</th><th scope="col">الطلب</th><th scope="col">القرار</th><th scope="col">المراجع</th><th scope="col">الوقت</th><th scope="col">الدليل</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+  '</section>';
+}
+
+/* ---------- Render: center ---------- */
+function renderCenter(){
+  var html = '';
+  if (state.loading) {
+    html = '<section class="panel"><div class="skeleton-row" style="padding:20px">' +
+      '<div class="skeleton skeleton-line" style="width:30%;height:12px"></div>' +
+      '<div class="skeleton skeleton-line" style="width:70%;height:22px"></div>' +
+      '<div class="skeleton skeleton-line" style="width:95%"></div>' +
+      '<div class="skeleton skeleton-line" style="width:88%"></div>' +
+      '<div class="skeleton skeleton-line" style="width:100%;height:96px;margin-top:16px"></div>' +
+      '</div><p class="loading-inline" style="padding:0 20px 20px"><span class="spinner" aria-hidden="true"></span>جارٍ تحميل الطلبات من الخادم…</p></section>';
+    els.center.innerHTML = html;
+    return;
+  }
+  if (state.error) {
+    els.center.innerHTML = '<section class="panel error-card"><div class="state-card">' +
+      '<span class="state-icon">' + icon('alert') + '</span>' +
+      '<h2 class="state-title">تعذّر تحميل مساحة العمل</h2>' +
+      '<p class="state-desc">فشل الطلب إلى الخادم. لا تُعرض مساحة فارغة ولا تُنسب هذه الحالة إلى عدم وجود طلبات. قد تكون الخدمة غير متاحة مؤقتًا.</p>' +
+      '<p class="flags"><span class="flag" data-tone="warn">workspace_unavailable</span><span class="flag">لا قرار محلي</span></p>' +
+      '<button type="button" class="btn" data-action="retry">إعادة المحاولة</button>' +
+    '</div></section>';
+    return;
+  }
+  var req = selected();
+  if (!req) {
+    els.center.innerHTML = '<section class="panel"><div class="state-card">' +
+      '<span class="state-icon">' + icon('user') + '</span>' +
+      '<h2 class="state-title">اختر طلبًا للمراجعة</h2>' +
+      '<p class="state-desc">تظهر تفاصيل الطلب والأدلة والتوصية الاستشارية بعد الاختيار. لا يُسجَّل أي قرار من دون طلب محدد.</p>' +
+    '</div></section>';
+    return;
+  }
+  html = renderHead(req) + renderAdvisory(req) + renderDecision(req) + renderExecution(req) + renderTimeline(req) + renderHistory();
+  els.center.innerHTML = html;
+  syncDecisionDom();
+}
+function syncDecisionDom(){
+  var req = selected();
+  var can = canDecideNow(req);
+  var len = state.draft.reason.trim().length;
+  var counter = document.getElementById('reasonCounter');
+  if (counter) {
+    counter.textContent = len + '/500';
+    counter.setAttribute('data-invalid', String(len > 0 && len < 2));
+  }
+  var record = document.getElementById('recordBtn');
+  if (record) record.disabled = !(can && state.draft.decision && len >= 2);
+  var options = document.querySelectorAll('.option-card');
+  for (var i = 0; i < options.length; i++) {
+    var card = options[i];
+    var input = card.querySelector('input');
+    var on = state.draft.decision === card.getAttribute('data-option');
+    card.setAttribute('data-selected', String(on));
+    if (input) input.checked = on;
+  }
+}
+/* ---------- Render: rail ---------- */
+function renderRail(){
+  var req = selected();
+  if (state.loading) {
+    els.rail.innerHTML = '<section class="panel rail-card"><div class="skeleton skeleton-line" style="width:50%"></div><div class="skeleton skeleton-line" style="width:90%"></div><div class="skeleton skeleton-line" style="width:70%"></div></section>';
+    return;
+  }
+  if (state.error) {
+    els.rail.innerHTML = '<section class="panel rail-card"><p class="rail-title">' + icon('alert') + 'السياق غير متاح</p><p class="state-desc" style="font-size:var(--text-xs);text-align:start">لا تُعرض بيانات بديلة عند فشل التحميل. أعد المحاولة من العمود الرئيسي.</p></section>';
+    return;
+  }
+  if (!req) {
+    els.rail.innerHTML = '<section class="panel rail-card"><p class="rail-title">' + icon('info') + 'لا سياق معروض</p><p class="state-desc" style="font-size:var(--text-xs);text-align:start">يظهر سياق الطلب ومقدمه وصلاحية المراجع بعد اختيار طلب.</p></section>';
+    return;
+  }
+  var block = blockFor(req);
+  var can = canDecideNow(req);
+  els.rail.innerHTML = railRequester(req) + railContext(req) + railRisk(req) + railPolicy(req) + railEvidence(req) + railAuthority(req, block, can);
+}
+function railRequester(req){
+  return '<section class="panel rail-card" aria-labelledby="reqWho">' +
+    '<p class="rail-title" id="reqWho">' + icon('user') + 'مقدم الطلب</p>' +
+    '<dl class="kv">' +
+      '<dt>الهوية</dt><dd><b>' + esc(req.requester.name) + '</b>' + (req.requester.self ? ' <span class="state-tag" data-ok="false">أنت</span>' : '') + '</dd>' +
+      '<dt>الدور</dt><dd>' + esc(req.requester.role) + '</dd>' +
+      '<dt>نوع الطلب</dt><dd>' + (req.seeded ? 'سيناريو نظامي اصطناعي' : 'طلب عضو داخل مساحة العمل') + '</dd>' +
+      '<dt>أُنشئ</dt><dd><bdi>' + esc(req.createdRiyadh) + '</bdi></dd>' +
+    '</dl>' +
+    '<p class="evidence-note">' + (req.requester.self
+      ? 'أنت مقدم الطلب: قرار Human Gate محجوب عنك في هذا الطلب وفق فصل المهام.'
+      : 'مقدم الطلب لا يعتمد طلبه؛ يلزم مراجع مستقل يملك صلاحية القرار.') + '</p>' +
+  '</section>';
+}
+function railContext(req){
+  return '<section class="panel rail-card" aria-labelledby="reqCtx">' +
+    '<p class="rail-title" id="reqCtx">' + icon('file') + 'السياق المرتبط</p>' +
+    '<dl class="kv">' +
+      '<dt>الأصل</dt><dd><b><bdi>' + esc(req.asset.name) + '</bdi></b></dd>' +
+      '<dt>الغرض</dt><dd>' + esc(req.asset.purpose) + '</dd>' +
+      '<dt>تصنيف البيانات</dt><dd>' + esc(req.asset.dataClass) + '</dd>' +
+      '<dt>إصدار الأصل</dt><dd><bdi>v' + esc(req.asset.version) + '</bdi></dd>' +
+    '</dl>' +
+    '<p class="evidence-note">الطلب مرتبط بأصل وإصدار محددين؛ أي تغيير في الأصل يستدعي مراجعة جديدة.</p>' +
+  '</section>';
+}
+function renderMatrix(a){
+  var cells = [];
+  for (var impact = 3; impact >= 1; impact--) {
+    var row = '<tr><th scope="row">' + impact + '</th>';
+    for (var likelihood = 1; likelihood <= 3; likelihood++) {
+      var score = impact * likelihood;
+      var level = score <= 2 ? 'LOW' : score <= 4 ? 'MEDIUM' : 'HIGH';
+      var current = (impact === a.impact && likelihood === a.likelihood) ? ' data-current="true"' : '';
+      row += '<td data-level="' + level + '"' + current + '><span class="num">' + score + '</span>' + levelLabel(level) + '</td>';
+    }
+    cells.push(row + '</tr>');
+  }
+  return '<table class="matrix"><caption>الاحتمال (أعمدة) × الأثر (صفوف). الخلية المؤطرة هي المدخلان الحاليان.</caption>' +
+    '<thead><tr><th scope="col" class="corner"><span>الأثر</span><span>الاحتمال</span></th><th scope="col">1 غير مرجح</th><th scope="col">2 ممكن</th><th scope="col">3 مرجح</th></tr></thead>' +
+    '<tbody>' + cells.join('') + '</tbody></table>';
+}
+function railRisk(req){
+  var a = req.assessment;
+  return '<section class="panel rail-card" aria-labelledby="reqRisk">' +
+    '<p class="rail-title" id="reqRisk">' + icon('shield') + 'مؤشرات المخاطر</p>' +
+    '<div class="risk-metrics">' +
+      '<div class="risk-metric"><span>الاحتمالية</span><b>' + a.likelihood + '/3</b></div>' +
+      '<div class="risk-metric"><span>الأثر</span><b>' + a.impact + '/3</b></div>' +
+    '</div>' +
+    '<div class="flags"><span class="risk-chip" data-level="' + a.level + '"><span class="risk-dot" aria-hidden="true"></span>كامن ' + a.score + '/9 · ' + levelLabel(a.level) + '</span><span class="risk-chip" data-level="' + a.residual.level + '"><span class="risk-dot" aria-hidden="true"></span>متبقٍ ' + a.residual.score + '/9 · ' + levelLabel(a.residual.level) + '</span></div>' +
+    renderMatrix(a) +
+    '<dl class="kv" style="margin-top:6px"><dt>المعالجة</dt><dd>' + esc(a.treatment) + '</dd></dl>' +
+    '<div class="flags"><span class="flag">' + esc(a.method) + '</span><span class="flag" data-tone="warn">DRAFT_NOT_APPROVED</span><span class="flag" data-tone="warn">NOT_CALIBRATED</span></div>' +
+    '<p class="evidence-note">' + (a.level === 'HIGH' || a.residual.level === 'HIGH'
+      ? 'وجود مستوى مرتفع يستدعي مراجعة بشرية قبل أي متابعة.'
+      : 'المستوى منخفض أو متوسط؛ يبقى القرار للمراجع.') + ' المنهجية مسودة غير معتمدة وغير معايَرة؛ لا تُعرض كاحتمال إحصائي ولا كاعتماد تنظيمي. غياب التقدير مختلف عن الصفر.</p>' +
+  '</section>';
+}
+function railPolicy(req){
+  var items = [
+    'مبرّر القرار مطلوب: 2–500 حرفًا بعد التشذيب، ويُحفظ في سجل الأدلة.',
+    'فصل المهام: مقدم الطلب لا يعتمد طلبه ولا يرفضه.',
+    'الطلب المغلق نهائي: لا يقبل قرارًا ثانيًا ولا تعديل مبرّر.',
+    'نافذة الكتابة قد تنتهي فتصبح المساحة للقراءة والتصدير فقط.',
+    'حالة الطلب النهائية تُحدَّد على الخادم، لا من حالة هذه الواجهة.'
+  ];
+  return '<section class="panel rail-card" aria-labelledby="reqPolicy">' +
+    '<p class="rail-title" id="reqPolicy">' + icon('file') + 'متطلبات السياسة</p>' +
+    '<ul class="policy-list">' + items.map(function(t){ return '<li>' + icon('check') + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
+    '<p class="flags"><span class="flag">approval-transition: PENDING→APPROVED|REJECTED</span></p>' +
+  '</section>';
+}
+function railEvidence(req){
+  var fw = req.firewall;
+  var fwBody = fw
+    ? '<details class="evidence-item"><summary><span class="evidence-sum">' + icon('shield') + '<span>فحص جدار الحماية</span></span><span class="state-tag">' + esc(FW_LABELS[fw.action] || fw.action) + '</span></summary>' +
+        '<div class="evidence-body"><dl class="kv">' +
+          '<dt>الإجراء</dt><dd><bdi>' + esc(fw.action) + '</bdi> · ' + esc(FW_LABELS[fw.action] || fw.action) + '</dd>' +
+          '<dt>القاعدة</dt><dd>' + (fw.ruleId ? '<bdi>' + esc(fw.ruleId) + '</bdi> · الإصدار <bdi>' + esc(fw.ruleVersion) + '</bdi>' : 'لا قاعدة مطابقة (ALLOW لا يثبت سلامة النص)') + '</dd>' +
+          '<dt>بصمة الدليل</dt><dd><bdi>' + esc(fw.hash) + '</bdi></dd>' +
+        '</dl><p class="evidence-note">الإحالة إلى مراجعة بشرية لا تنشئ قرارًا ولا تنفّذ إجراءً.</p></div></details>'
+    : '<div class="unavailable-row"><span><b>لا فحص جدار حماية مربوط</b><br>لا يُستنتج سماح من غياب الفحص.</span><span class="tag">' + icon('info') + 'غير مربوط</span></div>';
+  var assessmentEvidence = '<details class="evidence-item"><summary><span class="evidence-sum">' + icon('scan') + '<span>تقييم المخاطر المرتبط</span></span><span class="state-tag">' + icon('check') + 'مربوط</span></summary>' +
+    '<div class="evidence-body"><dl class="kv">' +
+      '<dt>المنهجية</dt><dd><bdi>' + esc(req.assessment.method) + '</bdi></dd>' +
+      '<dt>الحفظ</dt><dd><bdi>' + esc(req.assessment.created) + '</bdi></dd>' +
+      '<dt>النتيجة</dt><dd><bdi>' + req.assessment.score + '/9</bdi> · ' + levelLabel(req.assessment.level) + '</dd>' +
+    '</dl><p class="evidence-note">المنهجية مسودة غير معتمدة؛ لا تُقرأ كتقدير إحصائي.</p></div></details>';
+  return '<section class="panel rail-card" aria-labelledby="reqEvidence">' +
+    '<p class="rail-title" id="reqEvidence">' + icon('scan') + 'الأدلة الداعمة</p>' +
+    fwBody + assessmentEvidence +
+    '<div class="unavailable-row"><span><b>' + req.events.length + ' حدثًا في سجل الطلب</b><br>مرتبط بالطلب عبر المعرّفات، ومتاح في تبويب سجل الأدلة.</span><button type="button" class="link-btn" data-action="focus-timeline">عرض الأحداث</button></div>' +
+    '<p class="evidence-note">البصمات مختصرة واصطناعية في هذه المعاينة؛ لا تُعد إثباتًا لتجزئة إنتاجية.</p>' +
+  '</section>';
+}
+function railAuthority(req, block, can){
+  var rows = [
+    ['الدور الحالي', ROLE_LABELS[state.role] + ' · ' + ROLE_PERMS[state.role].join('، ')],
+    ['صلاحية القرار', CAN_DECIDE[state.role] ? 'نعم' : 'لا (يحتاج مراجع الالتزام أو مدير المساحة)'],
+    ['فصل المهام', req.requester.self ? 'مانع: أنت مقدم الطلب' : 'لا تعارض'],
+    ['ارتباط الأدلة', req.binding ? 'صالح داخل مساحة العمل' : 'غير صالح — يلزم طلب جديد'],
+    ['المهلة', derived(req) === 'EXPIRED' ? 'منتهية' : 'سارية'],
+    ['نافذة الكتابة', state.writable ? 'مفتوحة' : 'منتهية (قراءة فقط)']
+  ];
+  return '<section class="panel rail-card" aria-labelledby="reqAuth">' +
+    '<p class="rail-title" id="reqAuth">' + icon('lock') + 'صلاحية المراجع</p>' +
+    rows.map(function(r){ return '<div class="authority-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') +
+    '<p style="margin-top:6px"><span class="state-tag" data-ok="' + can + '">' + (can ? icon('check') + 'يمكنك تسجيل القرار الآن' : icon('lock') + 'القرار غير متاح') + '</span></p>' +
+    (block ? '<p class="block-banner" style="margin:0;font-size:var(--text-2xs);padding:8px 10px;border-color:var(--border-default);background:var(--bg-surface);color:var(--ink-secondary)">' + icon('lock') + '<span>' + esc(BLOCKS[block]) + '</span></p>' : '') +
+    '<p class="evidence-note">يعيد الخادم التحقق ذريًا عند التسجيل: الحالة، المهلة، الربط، الدور، فصل المهام، ونافذة الكتابة. العرض المحلي لا يمنح صلاحية.</p>' +
+  '</section>';
+}
+
+/* ---------- Chrome ---------- */
+function renderChrome(){
+  els.headerRoleText.textContent = ROLE_LABELS[state.role];
+  els.sidebarRoleText.textContent = ROLE_LABELS[state.role];
+  if (state.writable) {
+    els.trialStatus.innerHTML = '<span class="trial-dot" aria-hidden="true"></span>نافذة التجربة: قراءة وكتابة';
+  } else {
+    els.trialStatus.innerHTML = '<span class="trial-dot is-readonly" aria-hidden="true"></span>نافذة التجربة: قراءة وتصدير فقط';
+  }
+}
+function renderAll(){ renderChrome(); renderInbox(); renderCenter(); renderRail(); }
+
+/* ---------- Modes ---------- */
+function clone(value){ return JSON.parse(JSON.stringify(value)); }
+function applyMode(mode){
+  state.mode = mode;
+  state.loading = false;
+  state.error = false;
+  state.recording = false;
+  state.advisoryLoading = false;
+  state.decisionError = '';
+  state.draft = { decision:null, reason:'' };
+  state.role = 'APPROVER';
+  state.writable = true;
+  state.blockCase = 'role';
+  state.requests = clone(fixture());
+  state.selectedId = null;
+
+  if (mode === 'pending') state.selectedId = 'REQ-4F2A91C';
+  if (mode === 'approved') state.selectedId = 'REQ-8B1D570';
+  if (mode === 'rejected') state.selectedId = 'REQ-2C7E334';
+  if (mode === 'expired') state.selectedId = 'REQ-6A0F88B';
+  if (mode === 'unauthorized') { state.role = 'ANALYST'; state.selectedId = 'REQ-9E3B117'; applyBlockCase('role'); return; }
+  if (mode === 'unavailable') { state.error = true; state.requests = []; }
+  if (mode === 'empty') state.requests = [];
+  if (mode === 'loading') { state.loading = true; state.requests = []; }
+
+  for (var i = 0; i < els.statePills.children.length; i++) {
+    var b = els.statePills.children[i];
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
+  }
+  els.blockPills.hidden = true;
+  renderAll();
+}
+function applyBlockCase(blockCase){
+  state.blockCase = blockCase;
+  state.role = 'APPROVER';
+  state.writable = true;
+  state.draft = { decision:null, reason:'' };
+  state.decisionError = '';
+  state.requests = clone(fixture());
+  if (blockCase === 'role') { state.role = 'ANALYST'; state.selectedId = 'REQ-9E3B117'; }
+  if (blockCase === 'self') { state.selectedId = 'REQ-5D9C221'; }
+  if (blockCase === 'readonly') { state.writable = false; state.selectedId = 'REQ-4F2A91C'; }
+  if (blockCase === 'binding') {
+    state.selectedId = 'REQ-9E3B117';
+    state.requests.forEach(function(r){ if (r.id === 'REQ-9E3B117') r.binding = false; });
+  }
+  els.blockPills.hidden = false;
+  for (var s = 0; s < els.statePills.children.length; s++) {
+    var sp = els.statePills.children[s];
+    sp.setAttribute('aria-pressed', String(sp.getAttribute('data-mode') === 'unauthorized'));
+  }
+  for (var i = 0; i < els.blockPills.querySelectorAll('[data-block]').length; i++) {
+    var b = els.blockPills.querySelectorAll('[data-block]')[i];
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-block') === blockCase));
+  }
+  renderAll();
+}
+
+/* ---------- Interaction ---------- */
+function selectRequest(id){
+  if (!state.requests.some(function(r){ return r.id === id; })) return;
+  state.selectedId = id;
+  state.draft = { decision:null, reason:'' };
+  state.decisionError = '';
+  state.advisoryLoading = false;
+  renderAll();
+  var title = document.getElementById('reqTitle');
+  if (title) title.focus({ preventScroll:false });
+}
+function openConfirm(){
+  var req = selected();
+  if (!req || !state.draft.decision) return;
+  var len = state.draft.reason.trim().length;
+  if (len < 2) {
+    state.decisionError = 'اكتب مبرّر القرار قبل التسجيل (2–500 حرفًا).';
+    renderCenter();
+    var box = document.getElementById('rationale');
+    if (box) box.focus();
+    return;
+  }
+  state.decisionError = '';
+  lastFocused = document.activeElement;
+  var decisionLabel = state.draft.decision === 'APPROVE' ? 'اعتماد' : 'رفض';
+  els.confirmSummary.innerHTML =
+    '<div class="row"><span>الطلب</span><span><bdi>' + esc(req.id) + '</bdi></span></div>' +
+    '<div class="row"><span>القرار</span><span><b>' + decisionLabel + '</b></span></div>' +
+    '<div class="row"><span>مبرّر القرار</span><span>' + len + ' حرفًا</span></div>' +
+    '<div class="row"><span>المراجع</span><span>' + esc(ROLE_LABELS[state.role]) + '</span></div>' +
+    '<div class="row"><span>ما سيُسجَّل</span><span><bdi>approval.decided</bdi> + حالة الطلب (محليًا)</span></div>' +
+    '<div class="row"><span>التنفيذ</span><span>لا شيء — <bdi>NOT_EXECUTED</bdi></span></div>';
+  els.confirmDialog.showModal();
+  els.confirmSubmit.focus();
+}
+function closeConfirm(returnFocus){
+  if (els.confirmDialog.open) els.confirmDialog.close();
+  if (returnFocus) {
+    var target = lastFocused && document.contains(lastFocused) ? lastFocused : document.getElementById('recordBtn');
+    if (target) target.focus();
+  }
+}
+function recordDecision(){
+  var req = selected();
+  if (!req || !canDecideNow(req)) return;
+  if (!state.draft.decision) return;
+  state.recording = true;
+  els.confirmSubmit.disabled = true;
+  els.confirmSubmit.setAttribute('aria-busy', 'true');
+  renderCenter();
+  window.setTimeout(function(){
+    var decision = state.draft.decision;
+    var rationale = state.draft.reason.trim();
+    var now = riyadhNow();
+    var seq = req.events.reduce(function(max, ev){ return Math.max(max, ev.seq); }, 0) + 1;
+    req.status = decision === 'APPROVE' ? 'APPROVED' : 'REJECTED';
+    req.decided = { decision:decision, actor:'د. خالد الرشيد', role:state.role, time:now, rationale:rationale };
+    req.events.push({ seq:seq, type:'approval.decided', label:EVENT_LABELS['approval.decided'], time:now.slice(11), hash:'a1d4' + seq + '…7c0e', tone:'decision' });
+    if (req.seeded) {
+      req.events.push({ seq:seq + 1, type:'scenario.reviewed', label:EVENT_LABELS['scenario.reviewed'], time:now.slice(11), hash:'c81b' + seq + '…5a2f', tone:'advisory' });
+      if (decision === 'APPROVE') {
+        req.events.push({ seq:seq + 2, type:'scenario.policy_preflight', label:EVENT_LABELS['scenario.policy_preflight'], time:now.slice(11), hash:'77fa' + seq + '…09d1', tone:'advisory' });
+      }
+    }
+    state.recording = false;
+    state.draft = { decision:null, reason:'' };
+    els.confirmSubmit.disabled = false;
+    els.confirmSubmit.removeAttribute('aria-busy');
+    closeConfirm(false);
+    renderAll();
+    announce('سُجّل القرار محليًا في المعاينة: ' + (decision === 'APPROVE' ? 'اعتماد' : 'رفض') + '. الطلب الآن للقراءة فقط، ولم يُنفَّذ أي إجراء.');
+    var title = document.getElementById('reqTitle');
+    if (title) title.focus();
+  }, 600);
+}
+function riyadhNow(){
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Riyadh', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date()).replace(',', '');
+  } catch (e) { return '2026-12-16 20:44'; }
+}
+function requestAdvisory(){
+  var req = selected();
+  if (!req || derived(req) !== 'PENDING' || !state.writable || state.advisoryLoading) return;
+  state.advisoryLoading = true;
+  renderCenter();
+  window.setTimeout(function(){
+    state.advisoryLoading = false;
+    if (state.provider === 'ready') {
+      var seq = req.events.reduce(function(max, ev){ return Math.max(max, ev.seq); }, 0) + 1;
+      req.advisory = {
+        recommendation:'راجع الأدلة قبل القرار؛ المستوى المرتفع يستدعي ضوابط إضافية.',
+        considerations:'القرار يبقى بشريًا. لا تُستخدم التوصية كإذن تنفيذ.',
+        model:'aigas-local-guard-v1', ref:'INF-' + seq, hash:'d0' + seq + '…e41c'
+      };
+      req.events.push({ seq:seq, type:'approval.advisory.completed', label:EVENT_LABELS['approval.advisory.completed'], time:riyadhNow().slice(11), hash:'d0' + seq + '…e41c', tone:'advisory' });
+      announce('وصلت توصية استشارية؛ لا تمنح قرارًا ولا إذن تنفيذ.');
+    } else {
+      announce('لم تُنتج توصية: حالة المزوّد تمنع الاستدلال.');
+    }
+    renderAll();
+  }, 520);
+}
+
+/* ---------- Wire up ---------- */
+function bind(){
+  els.liveStatus = document.getElementById('liveStatus');
+  els.inboxList = document.getElementById('inboxList');
+  els.inboxCount = document.getElementById('inboxCount');
+  els.inboxSearch = document.getElementById('inboxSearch');
+  els.inboxFilter = document.getElementById('inboxFilter');
+  els.clearFiltersBtn = document.getElementById('clearFiltersBtn');
+  els.center = document.getElementById('centerColumn');
+  els.rail = document.getElementById('railColumn');
+  els.headerRoleText = document.getElementById('headerRoleText');
+  els.sidebarRoleText = document.getElementById('sidebarRoleText');
+  els.trialStatus = document.getElementById('trialStatus');
+  els.statePills = document.getElementById('statePills');
+  els.providerPills = document.getElementById('providerPills');
+  els.blockPills = document.getElementById('blockPills');
+  els.confirmDialog = document.getElementById('confirmDialog');
+  els.confirmSummary = document.getElementById('confirmSummary');
+  els.confirmSubmit = document.getElementById('confirmSubmit');
+  els.confirmCancel = document.getElementById('confirmCancel');
+  els.appShell = document.getElementById('appShell');
+  els.appSidebar = document.getElementById('appSidebar');
+  els.drawerBackdrop = document.getElementById('drawerBackdrop');
+  els.openNavBtn = document.getElementById('openNavBtn');
+  els.closeNavBtn = document.getElementById('closeNavBtn');
+  els.collapseBtn = document.getElementById('collapseBtn');
+
+  els.inboxList.addEventListener('click', function(event){
+    var row = event.target.closest('[data-id]');
+    if (row) selectRequest(row.getAttribute('data-id'));
+  });
+  els.inboxSearch.addEventListener('input', renderInbox);
+  els.inboxFilter.addEventListener('change', renderInbox);
+  els.clearFiltersBtn.addEventListener('click', function(){
+    els.inboxSearch.value = '';
+    els.inboxFilter.value = '';
+    renderInbox();
+    els.inboxSearch.focus();
+  });
+
+  els.center.addEventListener('click', function(event){
+    var actionEl = event.target.closest('[data-action]');
+    var viewEl = event.target.closest('[data-view]');
+    if (viewEl) { selectRequest(viewEl.getAttribute('data-view')); return; }
+    if (!actionEl) return;
+    var action = actionEl.getAttribute('data-action');
+    if (action === 'advisory') requestAdvisory();
+    if (action === 'record') openConfirm();
+    if (action === 'reset') {
+      var req = selected();
+      if (req) {
+        var fresh = fixture().find(function(r){ return r.id === req.id; });
+        state.requests = state.requests.map(function(r){ return r.id === req.id ? fresh : r; });
+        state.draft = { decision:null, reason:'' };
+        state.decisionError = '';
+        renderAll();
+        announce('أُعيد ضبط الطلب إلى حالته المسجّلة.');
+      }
+    }
+    if (action === 'retry') {
+      state.error = false; state.loading = true; renderAll();
+      window.setTimeout(function(){ state.loading = false; renderAll(); announce('أُعيد تحميل مساحة العمل.'); }, 600);
+    }
+    if (action === 'focus-timeline') {
+      var tl = document.getElementById('tlTitle');
+      if (tl) { tl.scrollIntoView({ behavior:'smooth', block:'center' }); tl.setAttribute('tabindex','-1'); tl.focus({ preventScroll:true }); }
+    }
+  });
+  document.addEventListener('change', function(event){
+    if (event.target.matches('[data-action="decision"]')) {
+      state.draft.decision = event.target.value;
+      syncDecisionDom();
+    }
+  });
+  document.addEventListener('input', function(event){
+    if (event.target.id === 'rationale') {
+      state.draft.reason = event.target.value;
+      syncDecisionDom();
+    }
+  });
+
+  for (var i = 0; i < els.statePills.children.length; i++) {
+    els.statePills.children[i].addEventListener('click', function(event){
+      applyMode(event.currentTarget.getAttribute('data-mode'));
+    });
+  }
+  for (var j = 0; j < els.providerPills.children.length; j++) {
+    els.providerPills.children[j].addEventListener('click', function(event){
+      state.provider = event.currentTarget.getAttribute('data-provider');
+      for (var k = 0; k < els.providerPills.children.length; k++) {
+        els.providerPills.children[k].setAttribute('aria-pressed', String(els.providerPills.children[k] === event.currentTarget));
+      }
+      renderAll();
+    });
+  }
+  els.blockPills.addEventListener('click', function(event){
+    var b = event.target.closest('[data-block]');
+    if (b) applyBlockCase(b.getAttribute('data-block'));
+  });
+
+  els.confirmCancel.addEventListener('click', function(){ closeConfirm(true); });
+  els.confirmSubmit.addEventListener('click', recordDecision);
+  els.confirmDialog.addEventListener('cancel', function(event){ event.preventDefault(); closeConfirm(true); });
+  els.confirmDialog.addEventListener('close', function(){ els.confirmSubmit.disabled = false; els.confirmSubmit.removeAttribute('aria-busy'); });
+
+  els.collapseBtn.addEventListener('click', function(){
+    var collapsed = els.appShell.classList.toggle('is-collapsed');
+    els.collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    els.collapseBtn.setAttribute('aria-label', collapsed ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي');
+  });
+  function openDrawer(){
+    els.appSidebar.classList.add('is-drawer-open');
+    els.drawerBackdrop.hidden = false;
+    requestAnimationFrame(function(){ els.drawerBackdrop.classList.add('is-open'); });
+    els.openNavBtn.setAttribute('aria-expanded','true');
+    els.closeNavBtn.focus();
+  }
+  function closeDrawer(){
+    els.appSidebar.classList.remove('is-drawer-open');
+    els.drawerBackdrop.classList.remove('is-open');
+    els.openNavBtn.setAttribute('aria-expanded','false');
+    window.setTimeout(function(){ els.drawerBackdrop.hidden = true; }, 220);
+    els.openNavBtn.focus();
+  }
+  els.openNavBtn.addEventListener('click', openDrawer);
+  els.closeNavBtn.addEventListener('click', closeDrawer);
+  els.drawerBackdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(event){
+  if (els.confirmDialog && els.confirmDialog.open && event.key === 'Tab') {
+    var f = els.confirmDialog.querySelectorAll('button:not([disabled])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !els.confirmDialog.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !els.confirmDialog.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+    return;
+  }
+    if (event.key === 'Escape' && els.appSidebar.classList.contains('is-drawer-open')) closeDrawer();
+  });
+
+  document.title = 'BRIGHT AI / AIGAS — Human Gate · مركز القرار البشري (R12.6-D04)';
+  var clock = document.querySelector('.header-end .trial-status:last-child bdi');
+  if (clock) clock.textContent = 'الرياض ' + riyadhNow().slice(11);
+  applyMode('pending');
+}
+
+bind();
+})();
+</script>
+</body>
+</html>
