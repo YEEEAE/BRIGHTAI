@@ -8,7 +8,8 @@
 import BrandIcons from '../../../components/BrandIcons.astro';
 import BrandLogo from '../../../components/BrandLogo.astro';
 import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
-import { CONSENT_TEXT, CONSENT_VERSION } from '../../../server/trial/policy.mjs';
+import Consent from '../../trial/onboarding/Consent.astro';
+import { CONSENT_VERSION } from '../../../server/trial/policy.mjs';
 import { labOverviewPath, labProductForSlug, labProducts, labRouteForSlug, safeLabReturnTo } from '../../../shared/lab-routes.mjs';
 import FirewallWorkspace from '../firewall/Workspace.astro';
 import RiskWorkspace from '../risk-engine/Workspace.astro';
@@ -119,17 +120,7 @@ const icons: Record<string, string> = {
       <button type="button" class="lab-app-retry" data-lab-retry hidden>أعد تحميل بيانات المساحة</button>
 
       <section class="lab-app-consent" data-lab-consent hidden aria-labelledby="lab-consent-title">
-        <p class="overline">الموافقة والتهيئة</p>
-        <h2 id="lab-consent-title">{CONSENT_TEXT.title}</h2>
-        <p class="lab-app-consent-version">نسخة {CONSENT_VERSION}</p>
-        <ul>{CONSENT_TEXT.body.map(line => <li>{line}</li>)}</ul>
-        <p>تُحفظ نسخة النص ووقت الموافقة وبصمة IP مفتاحية. لا يُحفظ عنوان IP الخام.</p>
-        <label class="lab-app-consent-check"><input type="checkbox" data-lab-consent-check /> قرأت النص وأوافق، وأتعهد بعدم رفع بيانات حقيقية.</label>
-        <div class="lab-app-consent-actions">
-          <button type="button" class="ds-button" data-lab-consent-accept disabled>أوافق وأبدأ التجربة</button>
-          <a href="/data-handling/">سياسة معالجة البيانات</a>
-          <a href="/terms/">الشروط</a>
-        </div>
+        <Consent lab />
       </section>
 
       <section class="lab-app-blocked" data-lab-blocked hidden aria-labelledby="lab-blocked-title">

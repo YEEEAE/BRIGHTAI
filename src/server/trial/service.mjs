@@ -464,11 +464,10 @@ export async function summary(identity, requestedTenant) {
 
 // The onboarding screen may only announce "ready" from server facts. Every step
 // below is read from the database or the verified provider session; nothing is
-// inferred from the browser, a timer, or a previous response. The five products
-// are enabled by the trial workspace itself, so no per-product approval exists.
+// inferred from the browser. Product grants must match the lab summary.
 export async function provisioning(identity, requestedTenant, request) {
   const provider = request ? await verifiedLabSession(request, identity.userId) : null;
-  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access, products }) => {
     const consent = workspace
       ? (await db.query(
         'SELECT text_version, accepted_at FROM public.aigas_trial_consents WHERE tenant_id=$1 AND user_id=$2 AND text_version=$3',
@@ -480,7 +479,7 @@ export async function provisioning(identity, requestedTenant, request) {
     const enterprise = workspace ? access.mode === 'ENTERPRISE' : false;
     const productList = productNavigation.map(item => ({
       slug: item.slug, name: item.name, benefit: item.summary,
-      href: `/app/lab/${item.slug}/`, enabled: readable,
+      href: `/app/lab/${item.slug}/`, enabled: readable && products?.[item.slug]?.enabled === true,
     }));
     const step = (id, title, status, detail) => ({ id, title, status, detail });
     const steps = [
@@ -496,7 +495,7 @@ export async function provisioning(identity, requestedTenant, request) {
         membershipRole ? 'المساحة معزولة وعضويتك سارية.' : 'لم تُنشأ مساحة بعد.'),
       step('products', 'تحميل المنتجات المتاحة',
         readable ? 'done' : 'pending',
-        readable ? 'خمسة منتجات مفعّلة داخل مساحة العمل.' : 'تظهر بعد تجهيز المساحة.'),
+        readable ? 'تم التحقق من صلاحيات المنتجات.' : 'تظهر بعد تجهيز المساحة.'),
       step('ready', 'مساحة العمل جاهزة',
         readable && membershipRole ? 'done' : 'pending',
         readable && membershipRole ? 'تحقّق الخادم من اكتمال التهيئة.' : 'لا يُعرض النجاح قبل تحقق الخادم.'),
@@ -516,7 +515,7 @@ export async function provisioning(identity, requestedTenant, request) {
       products: productList,
       limits: DEFAULT_TRIAL_CONFIG,
     };
-  }, { allowMissing: true, allowPurged: true });
+  }, { allowMissing: true, allowPurged: true, withProducts: true });
 }
 
 // Three independent, system-authored review scenarios. The account is the

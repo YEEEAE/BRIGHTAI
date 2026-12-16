@@ -277,11 +277,14 @@ function start(root: HTMLElement) {
       expiredHandled = false;
       setConnection('متصل بالخادم');
       void loadProvider();
-      if (summary.state === 'pending_consent' || !summary.tenant_id) {
+      if (summary.state === 'pending_consent') {
         workspace.hidden = true;
         blocked.hidden = true;
         errorPanel.hidden = true;
         consent.hidden = false;
+        consentCheck.checked = false;
+        consentAccept.disabled = true;
+        consent.querySelector<HTMLElement>('#lab-consent-title')?.focus();
         consentAccept.dataset.version = consentVersion;
         setStatus('راجع الموافقة ثم ابدأ مساحة التجربة.');
         return;
@@ -324,6 +327,7 @@ function start(root: HTMLElement) {
       renderClock(summary);
       renderCounts(summary);
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.');
+      if (consentCheck.disabled) status.focus();
       mountProduct();
       if (chat) chat.setAccess(summary.tenant_id, lifecycle.can_write, trialStateLabel(summary.state, summary.purge_confirmed));
       if (firewall) firewall.setWritable(lifecycle.can_write);
@@ -384,7 +388,10 @@ function start(root: HTMLElement) {
 
   consentCheck.addEventListener('change', () => { consentAccept.disabled = !consentCheck.checked; });
   consentAccept.addEventListener('click', async () => {
-    if (!consentCheck.checked) return;
+    if (!consentCheck.checked || consentCheck.disabled) return;
+    consentCheck.disabled = true;
+    const feedback = consent.querySelector<HTMLElement>('[data-review-status]')!;
+    feedback.textContent = 'جارٍ حفظ الموافقة وتجهيز المساحة…';
     consentAccept.disabled = true;
     setStatus('جارٍ حفظ الموافقة وبدء مساحة التجربة…', 'pending');
     try {
@@ -393,7 +400,11 @@ function start(root: HTMLElement) {
       await load();
     } catch (error) {
       setStatus((error as Error).message, 'error');
-      consentAccept.disabled = false;
+      showError('لم نتأكد من تفعيل المساحة. أعد تحميل الحالة قبل تقديم طلب آخر.');
+      errorRetry.focus();
+    } finally {
+      feedback.textContent = '';
+      consentCheck.disabled = false;
     }
   });
   retry.addEventListener('click', () => { void load(); });

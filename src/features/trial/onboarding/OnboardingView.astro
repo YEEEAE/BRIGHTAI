@@ -2,43 +2,37 @@
 import BrandIcons from '../../../components/BrandIcons.astro';
 import { productNavigation } from '../../../shared/product-navigation.mjs';
 import TopBar from './components/TopBar.astro';
-import Stepper from './components/Stepper.astro';
-import WindowHeader from './components/WindowHeader.astro';
 import Products from './components/Products.astro';
-import StatusBanner from './components/StatusBanner.astro';
+import Consent from './Consent.astro';
 import './styles.css';
-const { portalEnabled, googleEnabled, googleStart, destination, trialHours, consentText } = Astro.props;
+const { portalEnabled, googleEnabled, googleStart, destination, consentText } = Astro.props;
 const products = productNavigation.map(item => ({ slug: item.slug, name: item.name, benefit: item.summary, href: `/app/lab/${item.slug}/`, enabled: false }));
 ---
 <!doctype html>
 <html lang="ar-SA" dir="rtl">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><meta name="referrer" content="no-referrer" /><BrandIcons /><title>بدء تجربة الحوكمة | BRIGHTAI</title></head>
-<body class="ob" data-auth-configured={googleEnabled} data-destination={destination.path} data-selected-product={destination.product?.slug}>
+<body class="ob" data-version={consentText.version} data-auth-configured={portalEnabled} data-destination={destination.path} data-selected-product={destination.product?.slug}>
 <a class="ob-skip" href="#main">انتقل للمحتوى</a><TopBar />
 <main id="main" class="ob-stage">
-  <Stepper />
-  <div class="ob-screens">
-    <section class="ob-screen" data-screen="entry" aria-labelledby="trial-auth-title">
-      <div class="ob-window ob-entry-grid">
-        <div class="ob-entry-main">
-          <p class="ob-entry-kicker">مختبر حوكمة الذكاء الاصطناعي</p>
-          <h1 class="ob-entry-heading" id="trial-auth-title">ابدأ تجربة مساحة الحوكمة</h1>
-          <p class="ob-entry-desc">سجّل الدخول لتجربة الحوكمة لمدة {trialHours} ساعة باستخدام بيانات اصطناعية.</p>
-          {portalEnabled && googleEnabled
-            ? <button type="button" class="ob-entry-btn" data-google-start data-google-destination={googleStart} data-google-target={destination.path}>المتابعة باستخدام Google</button>
-            : <p>خدمة التجربة غير متاحة حاليًا. <a href="/app/lab/">افتح المختبر العام</a>.</p>}
-          <p class="ob-entry-footer">بيئة اختبار ببيانات اصطناعية فقط</p>
-          <noscript>فعّل JavaScript لإكمال خطوات التجربة.</noscript>
-        </div>
-        <aside class="ob-entry-visual"><div class="ob-entry-visual-inner"><img class="ob-door trial-door" src="/images/trial-onboarding/door.webp" width="970" height="1019" alt="" decoding="async" /><div class="ob-padlock-wrap"><img class="ob-padlock" src="/images/trial-onboarding/lock.webp" width="1416" height="1034" alt="" decoding="async" /><p class="ob-notice"><strong>بيئة اختبار مؤقتة</strong>اقرأ حدود الاستخدام ووافق عليها قبل تفعيل مساحة العمل.</p></div></div></aside>
-      </div>
-    </section>
-    <section class="ob-screen" data-screen="consent" aria-labelledby="consent-title" hidden><div class="ob-window ob-window--narrow"><WindowHeader /><div class="ob-consent-panel"><h1 id="consent-title" class="ob-consent-heading">{consentText.title}</h1><p class="ob-consent-version" data-consent-version></p><ul class="ob-consent-terms">{consentText.body.map((line: string) => <li>{line}</li>)}</ul><p class="ob-consent-note"><a href="/data-handling/">سياسة معالجة البيانات</a></p></div><div class="ob-consent-footer"><label class="ob-check"><input type="checkbox" data-consent-check /><span class="ob-check-label">قرأت الشروط وأوافق عليها.</span></label><div class="ob-action-bar"><a class="ob-bar-cancel" href="/app/lab/">إلغاء</a><button type="button" class="ob-bar-accept" data-consent-accept disabled>أوافق وأفتح المختبر</button></div></div></div></section>
-    <section class="ob-screen" data-screen="provisioning" aria-labelledby="provision-title" hidden><div class="ob-window ob-window--narrow"><WindowHeader /><div class="ob-window-body"><h1 class="ob-screen-title" id="provision-title">تهيئة مساحة العمل</h1><p class="ob-screen-sub">نؤكد كل مرحلة من الخادم قبل فتح المختبر.</p><ol class="ob-prov-list" data-provision-steps></ol><div class="ob-actions-row"><button type="button" class="ob-btn ob-btn--secondary" data-retry>تحديث الحالة</button><button type="button" class="ob-btn" data-welcome disabled>متابعة</button></div></div></div></section>
-    <section class="ob-screen" data-screen="welcome" aria-labelledby="welcome-title" hidden><div class="ob-window ob-window--wide"><div class="ob-welcome-header"><div><h1 class="ob-screen-title" id="welcome-title">مرحبًا بك في مختبر الحوكمة</h1><p class="ob-welcome-sub" data-welcome-state></p></div><span class="ob-meta-tag">بيانات اصطناعية فقط</span></div><div class="ob-window-body"><Products {products} interactive /><div class="ob-welcome-footer"><p class="ob-fine" data-lifecycle></p><a class="ob-btn" href={destination.path}>فتح مختبر الحوكمة</a></div></div></div></section>
-  </div>
-  <StatusBanner id="trial-auth-status" role="status" tone="warn" hidden><span></span></StatusBanner>
+  <p id="trial-auth-status" role="status">جارٍ التحقق من الجلسة وأهلية الحساب…</p>
+  <noscript>فعّل JavaScript للمتابعة.</noscript>
+  <section data-screen="entry" hidden>
+    <h1>تعذّرت متابعة التجربة</h1>
+    {googleEnabled && <a class="ob-btn" href={`/auth/sign-in/?${googleStart}`}>تسجيل الدخول باستخدام Google</a>}
+    <button data-reload>إعادة المحاولة</button>
+  </section>
+  <section data-screen="consent" hidden><Consent /></section>
+  <section data-screen="provisioning" hidden>
+    <h1>حالة تهيئة مساحة العمل</h1>
+    <ol data-provision-steps></ol>
+    <button data-retry>تحديث الحالة</button>
+  </section>
+  <section data-screen="welcome" hidden>
+    <h1>مرحبًا بك في مختبر الحوكمة</h1>
+    <p data-welcome-state></p><p data-lifecycle></p>
+    <Products {products} interactive />
+    <a class="ob-btn" href="/app/lab/">فتح مختبر الحوكمة</a>
+  </section>
 </main>
 </body></html>
 <script>import './controller';</script>
-<style is:global>.ob{margin:0}.ob-trap{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}.ob-skip{position:absolute;inset-block-start:0;inset-inline-start:0;z-index:10;background:white;padding:8px}.ob-skip:not(:focus){clip-path:inset(50%)}.ob-bar-cancel{display:inline-flex;align-items:center;text-decoration:none}.ob-stage>#trial-auth-status{margin-top:20px;max-width:680px;width:100%}</style>

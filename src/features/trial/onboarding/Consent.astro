@@ -1,0 +1,50 @@
+---
+import { DEFAULT_TRIAL_CONFIG as limits } from '../../../server/trial/lifecycle.mjs';
+import { CONSENT_TEXT as terms } from '../../../server/trial/policy.mjs';
+import { productNavigation } from '../../../shared/product-navigation.mjs';
+const { lab = false } = Astro.props;
+const Heading = lab ? 'h2' : 'h1';
+---
+<div class="trial-review">
+  <p class="verified">تم التحقق من الحساب</p>
+  <Heading id={lab ? 'lab-consent-title' : 'consent-title'} tabindex="-1">{terms.title}</Heading>
+  <p>راجع حدود معالجة البيانات قبل أن ننشئ مساحة مرتبطة بحسابك. استخدم أمثلة اصطناعية فقط.</p>
+  <div class="duration">
+    <div><strong>{limits.activeHours} ساعة للتجربة</strong>تبدأ عند تفعيل المساحة، وتستمر بعد تسجيل الخروج.</div>
+    <div><strong>{limits.readOnlyDays} أيام للقراءة والتصدير</strong>بعد انتهاء الكتابة، ثم تنتهي إتاحة المحتوى.</div>
+  </div>
+  <details>
+    <summary>المنتجات وحدود الاستخدام</summary>
+    <p>{productNavigation.map(product => product.name).join('، ')}.</p>
+    <p>يعتمد تشغيل النموذج على توفر الخدمة وصلاحيات المساحة. لكل منتج حصة مستقلة، وقد تُحتسب المحاولة حتى عند فشلها.</p>
+  </details>
+  <details open>
+    <summary>معالجة البيانات وشروط التجربة</summary>
+    <ul>{terms.body.map(line => <li>{line}</li>)}</ul>
+    <p>نسجّل إصدار الشروط <bdi>{terms.version}</bdi> ووقت الموافقة وبصمة عنوان الشبكة مع حسابك.</p>
+    <a href="/data-handling/">سياسة معالجة البيانات</a> · <a href="/terms/">الشروط</a>
+  </details>
+  <label><input type="checkbox" {...lab ? {'data-lab-consent-check': ''} : {'data-consent-check': ''}} /> قرأت الشروط وأوافق على استخدام بيانات اصطناعية فقط.</label>
+  <button type="button" disabled {...lab ? {'data-lab-consent-accept': ''} : {'data-consent-accept': ''}}>أوافق وأبدأ التجربة</button>
+  <p role="status" data-review-status></p>
+</div>
+<style>
+.trial-review{font:400 1rem/1.75 'IBM Plex Sans Arabic',sans-serif;color:#1c1b1f;overflow-wrap:anywhere}
+.trial-review :is(h1,h2){font:600 clamp(1.35rem,3vw,1.8rem)/1.45 'IBM Plex Sans Arabic',sans-serif;margin:0}
+.trial-review p,.trial-review ul{margin:8px 0 14px;color:#5c5b5e;font-size:.94rem;line-height:1.8}
+.trial-review .verified{font-weight:600;margin:0 0 6px}
+.duration{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;background:#f6f7f8;padding:16px;border-radius:12px;font-size:.92rem;margin-bottom:12px}
+strong{display:block;font-size:1.05rem}
+details{border-bottom:1px solid #dfe1e4;padding-block:4px}
+summary,label,a{cursor:pointer;color:inherit;min-height:44px;line-height:1.6;padding-block:10px;font-weight:600}
+ul{padding-inline-start:20px}
+li+li{margin-top:8px}
+label{display:flex;align-items:start;gap:10px;margin:10px 0}
+input{accent-color:#1c1b1f;flex:none;width:21px;height:21px;margin:3px 0}
+button{background:#1c1b1f;color:white;border:none;border-radius:10px;padding:12px 24px;min-height:48px;font:inherit;font-weight:600;cursor:pointer;width:100%;transition:background .16s}
+button:disabled{background:#e5e6e8;color:#5c5b5e;cursor:default;opacity:1}
+:focus-visible{outline:3px solid #1c1b1f;outline-offset:3px}
+p:empty{display:none}
+@media(prefers-reduced-motion:no-preference){.trial-review,details[open] ul{animation:appear .18s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>

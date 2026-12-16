@@ -1,0 +1,22 @@
+[
+  {
+    "name": "lab",
+    "issues": []
+  },
+  {
+    "name": "consent",
+    "issues": []
+  },
+  {
+    "name": "failure",
+    "issues": []
+  },
+  {
+    "name": "welcome",
+    "issues": []
+  },
+  {
+    "name": "expired",
+    "issues": []
+  }
+]
