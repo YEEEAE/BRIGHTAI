@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-12-16T06:55:03.758Z",
+  "provider": "groq",
+  "requestedModel": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "probes": {
+    "models": {
+      "pass": true,
+      "status": 200,
+      "inventoryCount": 11,
+      "model": {
+        "id": "qwen/qwen3.8-27b",
+        "object": "model",
+        "created": 1786984846,
+        "owned_by": "Alibaba Cloud",
+        "active": true,
+        "context_window": 131072,
+        "public_apps": null,
+        "max_completion_tokens": 16384,
+        "name": "Qwen/Qwen3.8-27B",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_length": 131072,
+        "max_output_length": 16384,
+        "pricing": {
+          "prompt": "0.0000008",
+          "completion": "0.000004",
+          "image": "0",
+          "request": "0",
+          "input_cache_read": "0.0000004"
+        },
+        "supported_sampling_parameters": [
+          "temperature",
+          "top_p",
+          "stop",
+          "seed",
+          "max_tokens"
+        ],
+        "supported_features": [
+          "tools",
+          "json_mode",
+          "reasoning"
+        ]
+      }
+    },
+    "completion": {
+      "pass": true,
+      "rounds": [
+        {
+          "round": 0,
+          "status": 200,
+          "ms": 325,
+          "servedModel": "qwen/qwen3.8-27b",
+          "usage": {
+            "queue_time": 0.023422407,
+            "prompt_tokens": 50,
+            "prompt_time": 0.001714074,
+            "completion_tokens": 41,
+            "completion_time": 0.168639744,
+            "total_tokens": 91,
+            "total_time": 0.170353818
+          },
+          "finish": "stop"
+        },
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 294,
+          "servedModel": "qwen/qwen3.8-27b",
+          "usage": {
+            "queue_time": 0.028366434,
+            "prompt_tokens": 50,
+            "prompt_time": 0.000064669,
+            "completion_tokens": 39,
+            "completion_time": 0.125487947,
+            "total_tokens": 89,
+            "total_time": 0.125552616
+          },
+          "finish": "stop"
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 241,
+          "servedModel": "qwen/qwen3.8-27b",
+          "usage": {
+            "queue_time": 0.01725492,
+            "prompt_tokens": 50,
+            "prompt_time": 0.0036433,
+            "completion_tokens": 49,
+            "completion_time": 0.093398071,
+            "total_tokens": 99,
+            "total_time": 0.097041371
+          },
+          "finish": "stop"
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 307,
+          "servedModel": "qwen/qwen3.8-27b",
+          "usage": {
+            "queue_time": 0.0280535,
+            "prompt_tokens": 50,
+            "prompt_time": 0.00005434,
+            "completion_tokens": 49,
+            "completion_time": 0.155781285,
+            "total_tokens": 99,
+            "total_time": 0.155835625
+          },
+          "finish": "stop"
+        },
+        {
+          "round": 4,
+          "status": 200,
+          "ms": 399,
+          "servedModel": "qwen/qwen3.8-27b",
+          "usage": {
+            "queue_time": 0.028348522,
+            "prompt_tokens": 50,
+            "prompt_time": 0.000058439,
+            "completion_tokens": 39,
+            "completion_time": 0.250213475,
+            "total_tokens": 89,
+            "total_time": 0.250271914
+          },
+          "finish": "stop"
+        }
+      ],
+      "latencyMs": {
+        "n": 5,
+        "min": 241,
+        "p50": 307,
+        "p95": 399,
+        "p99": 399,
+        "max": 399,
+        "mean": 313
+      },
+      "servedModels": [
+        "qwen/qwen3.8-27b"
+      ],
+      "usage": [
+        {
+          "queue_time": 0.023422407,
+          "prompt_tokens": 50,
+          "prompt_time": 0.001714074,
+          "completion_tokens": 41,
+          "completion_time": 0.168639744,
+          "total_tokens": 91,
+          "total_time": 0.170353818
+        },
+        {
+          "queue_time": 0.028366434,
+          "prompt_tokens": 50,
+          "prompt_time": 0.000064669,
+          "completion_tokens": 39,
+          "completion_time": 0.125487947,
+          "total_tokens": 89,
+          "total_time": 0.125552616
+        },
+        {
+          "queue_time": 0.01725492,
+          "prompt_tokens": 50,
+          "prompt_time": 0.0036433,
+          "completion_tokens": 49,
+          "completion_time": 0.093398071,
+          "total_tokens": 99,
+          "total_time": 0.097041371
+        },
+        {
+          "queue_time": 0.0280535,
+          "prompt_tokens": 50,
+          "prompt_time": 0.00005434,
+          "completion_tokens": 49,
+          "completion_time": 0.155781285,
+          "total_tokens": 99,
+          "total_time": 0.155835625
+        },
+        {
+          "queue_time": 0.028348522,
+          "prompt_tokens": 50,
+          "prompt_time": 0.000058439,
+          "completion_tokens": 39,
+          "completion_time": 0.250213475,
+          "total_tokens": 89,
+          "total_time": 0.250271914
+        }
+      ],
+      "billedUsd": 0.001068
+    },
+    "streaming": {
+      "pass": true,
+      "rounds": [
+        {
+          "round": 0,
+          "firstTokenMs": 144,
+          "totalMs": 235,
+          "chunks": 47,
+          "chars": 142
+        },
+        {
+          "round": 1,
+          "firstTokenMs": 1219,
+          "totalMs": 1371,
+          "chunks": 54,
+          "chars": 163
+        },
+        {
+          "round": 2,
+          "firstTokenMs": 190,
+          "totalMs": 290,
+          "chunks": 39,
+          "chars": 112
+        }
+      ],
+      "ttftMs": {
+        "n": 3,
+        "min": 144,
+        "p50": 190,
+        "p95": 1219,
+        "p99": 1219,
+        "max": 1219,
+        "mean": 517
+      },
+      "outputCharsPerSecond": [
+        604.26,
+        118.89,
+        386.21
+      ]
+    },
+    "jsonMode": {
+      "pass": true,
+      "status": 200,
+      "ms": 420,
+      "parseError": null,
+      "keys": [
+        "explanation",
+        "recommendation"
+      ],
+      "usage": {
+        "queue_time": 0.016389909,
+        "prompt_tokens": 55,
+        "prompt_time": 0.003729229,
+        "completion_tokens": 136,
+        "completion_time": 0.265411978,
+        "total_tokens": 191,
+        "total_time": 0.269141207
+      }
+    },
+    "tools": {
+      "pass": true,
+      "status": 200,
+      "ms": 266,
+      "finishReason": "tool_calls",
+      "toolNames": [
+        "policy_check"
+      ]
+    },
+    "concurrency": {
+      "requested": 3,
+      "wallMs": 270,
+      "pass": false,
+      "results": [
+        {
+          "status": 429,
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "90",
+            "retry-after": "6",
+            "x-request-id": "req_01m9yt4a18eb5t9v85efr981ew",
+            "x-groq-region": "fra"
+          },
+          "body": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01jyrma22ye14bhym4c5d00bgy` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste",
+          "ms": 121
+        },
+        {
+          "status": 429,
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "90",
+            "retry-after": "6",
+            "x-request-id": "req_01m9yt4a1ketstcvm7a8w6n63q",
+            "x-groq-region": "fra"
+          },
+          "body": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01jyrma22ye14bhym4c5d00bgy` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste",
+          "ms": 129
+        },
+        {
+          "status": 429,
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "90",
+            "retry-after": "6",
+            "x-request-id": "req_01m9yt4a5yefvsxzsqdr4mgp8w",
+            "x-groq-region": "fra"
+          },
+          "body": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01jyrma22ye14bhym4c5d00bgy` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste",
+          "ms": 269
+        }
+      ]
+    }
+  },
+  "limits": {
+    "models": {
+      "x-request-id": "req_01m9yt45rzesaamk4pdgswr571",
+      "x-groq-region": "dls"
+    },
+    "lastSuccessful": {
+      "x-ratelimit-limit-requests": "100",
+      "x-ratelimit-remaining-requests": "95",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7593",
+      "x-request-id": "req_01m9yt4749e0ctafh08c66hx4g",
+      "x-groq-region": "fra"
+    }
+  },
+  "errors": {
+    "modelUnavailable": {
+      "status": 404,
+      "body": "{\"error\":{\"message\":\"The model `aigas/nonexistent-model-0` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    "invalidKey": {
+      "status": 401
+    },
+    "outputLimitExceeded": {
+      "status": 400,
+      "body": "{\"error\":{\"message\":\"`max_tokens` must be less than or equal to `16384`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"ma"
+    }
+  }
+}

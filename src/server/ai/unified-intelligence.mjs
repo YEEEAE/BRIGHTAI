@@ -1,0 +1,172 @@
+// R12.6.1 — Unified intelligence gateway.
+//
+// One provider-agnostic entry point for every AI operation in the five products.
+// Products never choose a provider, never hold a credential and never call a
+// transport directly. This module resolves the enrolled model, selects exactly
+// one policy guard, and delegates to the adapter boundary:
+//
+//   product service → runIntelligenceAdvisory
+//                        ├─ resolveIntelligenceModel  (AIGAS_SC_PROVIDER, fail-closed)
+//                        ├─ guard: local synthetic   (loopback Ollama)
+//                        │        or remote synthetic (external Groq, four layers)
+//                        └─ adapter → gateway → provider
+//
+// There is no silent fallback: if the selected provider is not ready the call is
+// refused, and the deterministic products keep working without it.
+
+import { z } from 'zod';
+import { createHash, randomUUID } from 'node:crypto';
+import { KernelError } from '../kernel/core.mjs';
+import { localModel } from '../secure-chat/ollama.mjs';
+import { complete, completeStructured, providerState } from '../secure-chat/adapter.mjs';
+import { modelApprovalState, groqPrimaryModel } from '../secure-chat/models.mjs';
+import { localIntelligenceOperations, runLocalAdvisory } from './local-intelligence.mjs';
+import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
+
+const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+// The operation contract is provider-agnostic: the same prompt version and the
+// same server-owned schema bound every provider, so a provider change cannot
+// change the output shape a product validates.
+export const intelligenceOperations = localIntelligenceOperations;
+
+const STRUCTURED_INSTRUCTION = 'Return only one JSON object that matches this JSON Schema. No prose, no code fences: ';
+
+function structuredWire(messages, schema) {
+  let jsonSchema;
+  try {
+    jsonSchema = z.toJSONSchema(schema, { target: 'draft-7', unrepresentable: 'throw' });
+  } catch {
+    throw new KernelError(422, 'INVALID_STRUCTURED_REQUEST', 'عقد المخرجات المنظمة غير صالح.');
+  }
+  delete jsonSchema.$schema;
+  if (jsonSchema?.type !== 'object') throw new KernelError(422, 'INVALID_STRUCTURED_REQUEST', 'عقد المخرجات المنظمة غير صالح.');
+  const instruction = STRUCTURED_INSTRUCTION + JSON.stringify(jsonSchema);
+  return [{ role: 'system', content: instruction }, ...messages];
+}
+
+// Provider selection is server-owned. `AIGAS_SC_PROVIDER` names one provider;
+// anything else resolves to null so the caller refuses instead of guessing.
+export function resolveIntelligenceModel({ env = process.env, now = Date.now() } = {}) {
+  const provider = env.AIGAS_SC_PROVIDER;
+  if (provider === 'ollama') {
+    return modelApprovalState(localModel, now) === 'APPROVED' ? localModel : null;
+  }
+  if (provider === 'groq') {
+    if (env.GROQ_MODEL !== groqPrimaryModel.providerModel) return null;
+    if (env.AIGAS_SC_GROQ_ENROLLMENT !== 'approved') return null;
+    return modelApprovalState(groqPrimaryModel, now) === 'APPROVED' ? groqPrimaryModel : null;
+  }
+  return null;
+}
+
+export function intelligenceProviderState(model) {
+  return providerState(model);
+}
+
+async function groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now }) {
+  const contract = intelligenceOperations[product + '/' + operation];
+  const inferenceId = randomUUID();
+  const cancellation = signal ?? new AbortController().signal;
+  let provenance;
+  // The production guard is never injected. A test may inject one to prove the
+  // transport, and the receipt then records that provenance so an audit can tell
+  // the difference between an approved decision and a transport fixture.
+  const guard = typeof processingGuard === 'function'
+    ? processingGuard
+    : () => {
+      const decision = assertRemoteSyntheticProcessing({ product, operation, model, messages, scenario, contextScope, contextReceipt, now });
+      provenance = decision.provenance;
+      return decision;
+    };
+  const wire = contract.schema ? structuredWire(messages, contract.schema) : messages;
+  const startedAt = now();
+  let last;
+  // One corrective retry covers JSON drift without widening the contract: the
+  // schema is re-validated on both attempts and a second failure is terminal.
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    cancellation.throwIfAborted();
+    const result = await completeStructured(model, wire, cancellation, contract.schema, undefined, guard);
+    last = { result, attempt };
+    const parsed = contract.schema.safeParse(result.value);
+    if (parsed.success) {
+      const value = validate(parsed.data);
+      cancellation.throwIfAborted();
+      return {
+        value,
+        receipt: Object.freeze({
+          provider: model.provider,
+          protocol: model.protocol,
+          requestedModel: model.id,
+          servedModel: result.receipt.servedModel,
+          latencyMs: Math.max(0, now() - startedAt),
+          inputTokens: result.usage.inputTokens,
+          outputTokens: result.usage.outputTokens,
+          totalTokens: result.usage.totalTokens,
+          attempts: attempt,
+          inferenceId,
+          tenantId,
+          product,
+          operation,
+          promptVersion: contract.promptVersion,
+          inputDigest: digest(messages),
+          outputDigest: digest(value),
+          validation: 'PASSED',
+          decisionEffect: 'NONE',
+          ...(provenance ? { synthetic: provenance } : {}),
+          ...(processingGuard ? { guardInjected: true } : {}),
+        }),
+      };
+    }
+    if (attempt === 2) {
+      throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج مخرجات مطابقة للمخطط.');
+    }
+  }
+  throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', last ? 'لم يعد النموذج مخرجات مطابقة للمخطط.' : 'تعذر إكمال الاستدلال.');
+}
+
+// Single entry point. Local requests keep the loopback policy and the existing
+// transport; remote requests take the governed path above. The provider is never
+// substituted after a failure.
+export async function runIntelligenceAdvisory({
+  tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now = Date.now,
+}) {
+  const contract = intelligenceOperations[product + '/' + operation];
+  if (!contract || typeof tenantId !== 'string' || !tenantId || typeof validate !== 'function' ||
+      (contextScope && contextScope.tenantId !== tenantId)) {
+    throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'عملية الاستدلال غير مصرح بها.');
+  }
+  if (model === localModel) {
+    return runLocalAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario });
+  }
+  if (model === groqPrimaryModel) {
+    const at = now();
+    if (modelApprovalState(model, at) !== 'APPROVED') {
+      throw new KernelError(503, 'NO_APPROVED_MODEL', 'لا يوجد نموذج معتمد ومهيأ لهذا الطلب؛ لم يُرسل المحتوى.');
+    }
+    // Operations without a server-owned schema are not synthetic scenarios.
+    // They stay on the customer-payload envelope, which the remote synthetic
+    // approval never widens, so the transport refuses before framing.
+    if (!contract.schema) {
+      const inferenceId = randomUUID();
+      const cancellation = signal ?? new AbortController().signal;
+      const startedAt = now();
+      const result = await complete(model, messages, cancellation);
+      const value = validate(result.reply);
+      cancellation.throwIfAborted();
+      return {
+        value,
+        receipt: Object.freeze({
+          provider: model.provider, protocol: model.protocol, requestedModel: model.id,
+          servedModel: result.receipt.servedModel, latencyMs: Math.max(0, now() - startedAt),
+          inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens,
+          totalTokens: result.usage.totalTokens, attempts: 1, inferenceId, tenantId, product, operation,
+          promptVersion: contract.promptVersion, inputDigest: digest(messages), outputDigest: digest(value),
+          validation: 'PASSED', decisionEffect: 'NONE',
+        }),
+      };
+    }
+    return groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now });
+  }
+  throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'عملية الاستدلال غير مصرح بها.');
+}

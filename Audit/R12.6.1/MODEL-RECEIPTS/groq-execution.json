@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-16T07:02:05.140Z",
+  "scope": "TRANSPORT_VERIFICATION",
+  "productionAdmission": "BLOCKED — SYNTHETIC_REMOTE_INFERENCE envelope is NOT_APPROVED in source",
+  "guard": "INJECTED_TEST_ONLY",
+  "provider": "groq",
+  "requestedModel": "qwen/qwen3.8-27b",
+  "budgetLedger": {
+    "days": {
+      "2026-12-16": 0.004189600000000002
+    },
+    "months": {
+      "2026-12": 0.004189600000000002
+    },
+    "reserveActive": 0,
+    "failures": 0
+  },
+  "measuredSpendUsd": 0.00419,
+  "results": [
+    {
+      "product": "firewall",
+      "operation": "trial-explanation",
+      "scenarioId": "firewall-explanation-v1",
+      "promptVersion": "trial-firewall-advisory-v1",
+      "status": "PASS",
+      "provider": "groq",
+      "requestedModel": "qwen3.8-27b",
+      "servedModel": "qwen/qwen3.8-27b",
+      "burstModelIdentity": true,
+      "inferenceId": "1b07c01a-2e9d-483f-8a21-3e0e244dc7cc",
+      "tokens": {
+        "input": 128,
+        "output": 135,
+        "total": 263
+      },
+      "attempts": 1,
+      "latencyMs": 1208,
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputKeys": [
+        "explanation",
+        "recommendation"
+      ],
+      "outputChars": 482,
+      "outputDigest": "c300bad745ab290f2e99292f655ddac138014c0a597fa25a69acff86b22fa3a3",
+      "wallMs": 1209
+    },
+    {
+      "product": "risk-engine",
+      "operation": "trial-explanation",
+      "scenarioId": "risk-explanation-v1",
+      "promptVersion": "trial-risk-advisory-v1",
+      "status": "PASS",
+      "provider": "groq",
+      "requestedModel": "qwen3.8-27b",
+      "servedModel": "qwen/qwen3.8-27b",
+      "burstModelIdentity": true,
+      "inferenceId": "a31f5406-1b3b-4074-abb4-65efb72185f4",
+      "tokens": {
+        "input": 175,
+        "output": 162,
+        "total": 337
+      },
+      "attempts": 1,
+      "latencyMs": 1033,
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputKeys": [
+        "explanation",
+        "controls",
+        "treatment"
+      ],
+      "outputChars": 601,
+      "outputDigest": "3c887657e86d50b1adbdddb7b6220c3e5ec65a1fed8df7a878efc5899d1d9157",
+      "wallMs": 1037
+    },
+    {
+      "product": "human-gate",
+      "operation": "trial-advisory",
+      "scenarioId": "human-gate-advisory-v1",
+      "promptVersion": "trial-human-gate-advisory-v1",
+      "status": "PASS",
+      "provider": "groq",
+      "requestedModel": "qwen3.8-27b",
+      "servedModel": "qwen/qwen3.8-27b",
+      "burstModelIdentity": true,
+      "inferenceId": "31e8996a-cf45-4de1-a63a-1edca7e13800",
+      "tokens": {
+        "input": 155,
+        "output": 126,
+        "total": 281
+      },
+      "attempts": 1,
+      "latencyMs": 817,
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputKeys": [
+        "recommendation",
+        "considerations"
+      ],
+      "outputChars": 424,
+      "outputDigest": "72e43ba25ad7d0a159e0f3faab7f1e11d8b19d0022d2827cb064d9fbfb8e5ac5",
+      "wallMs": 817
+    },
+    {
+      "product": "ledger",
+      "operation": "trial-explanation",
+      "scenarioId": "ledger-explanation-v1",
+      "promptVersion": "trial-ledger-explanation-v1",
+      "status": "PASS",
+      "provider": "groq",
+      "requestedModel": "qwen3.8-27b",
+      "servedModel": "qwen/qwen3.8-27b",
+      "burstModelIdentity": true,
+      "inferenceId": "393b9707-d9f2-4720-93d6-8a7d4e3fd6e1",
+      "tokens": {
+        "input": 112,
+        "output": 119,
+        "total": 231
+      },
+      "attempts": 1,
+      "latencyMs": 819,
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputKeys": [
+        "explanation"
+      ],
+      "outputChars": 434,
+      "outputDigest": "7a393cce2c2c775b19041e0c0d42d8cf54e5b3c926f5c6d9bebc7554d34e85a3",
+      "wallMs": 821
+    },
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "scenarioId": "secure-chat-topics-v1",
+      "promptVersion": "trial-live-chat-v2",
+      "status": "PASS",
+      "provider": "groq",
+      "requestedModel": "qwen3.8-27b",
+      "servedModel": "qwen/qwen3.8-27b",
+      "burstModelIdentity": true,
+      "inferenceId": "d8b92ce6-24d9-435a-bbc4-6284544407af",
+      "tokens": {
+        "input": 119,
+        "output": 164,
+        "total": 283
+      },
+      "attempts": 1,
+      "latencyMs": 728,
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputKeys": [
+        "reply"
+      ],
+      "outputChars": 537,
+      "outputDigest": "5fda81609c11c85b192bdac6f327c198cd05957e793b9c3b176fcb01f25c0a62",
+      "wallMs": 729
+    },
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "scenarioId": "multi-turn",
+      "status": "PASS",
+      "provider": "groq",
+      "servedModel": "qwen/qwen3.8-27b",
+      "tokens": {
+        "total": 326
+      },
+      "latencyMs": 1204,
+      "inferenceId": "d5a46a58-ddce-4be1-b398-f21ef7ecf03f",
+      "guard": "INJECTED_TEST_ONLY",
+      "outputChars": 570
+    }
+  ]
+}

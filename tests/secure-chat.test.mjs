@@ -5,10 +5,17 @@ import { configuredMessageLimit, errorResponse, HARD_MAX_MESSAGE_LENGTH, require
 import { syntheticChatModel } from './helpers/secure-chat-model.mjs';
 import { approvedEgress, protectText, usagePolicy } from '../src/server/secure-chat/policy.mjs';
 
-test('Secure Chat remains fail-closed while no provider approval exists', () => {
-  assert.deepEqual(APPROVED_MODELS, []);
+test('Secure Chat exposes no approved model to an arbitrary tenant', async () => {
+  const { modelApprovalState } = await import('../src/server/secure-chat/models.mjs');
+  // Enrollment exists in source (R12.6.1), but it is scoped to the trial
+  // workspace token and never resolves for a caller-supplied tenant or model id.
+  assert.equal(APPROVED_MODELS.length, 1);
+  assert.equal(APPROVED_MODELS[0].tenantIds.includes('arbitrary-tenant'), false);
+  assert.equal(modelApprovalState(APPROVED_MODELS[0], Date.parse('2027-04-01T00:00:00Z')), 'EXPIRED');
   assert.deepEqual(listApprovedModels(), []);
-  assert.equal(findApprovedModel('arbitrary-client-model'), null);
+  assert.deepEqual(listApprovedModels('arbitrary-tenant'), []);
+  assert.equal(findApprovedModel('arbitrary-client-model', 'arbitrary-tenant'), null);
+  assert.equal(findApprovedModel(APPROVED_MODELS[0].id, 'arbitrary-tenant'), null);
 });
 
 test('missing Kernel and Firewall integration refuses dispatch with a server error', () => {

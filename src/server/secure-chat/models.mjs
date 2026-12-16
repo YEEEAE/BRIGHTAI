@@ -1,7 +1,62 @@
 import { localEnabled, localModel } from './ollama.mjs';
 // Source-controlled entries require account-specific evidence approved by the owner.
-// Empty by default: an environment variable or API key cannot enroll a model.
-export const APPROVED_MODELS = Object.freeze([]);
+// An environment variable or API key can never enroll a model on its own.
+//
+// R12.6.1 — Groq primary model. Every number below was read from this account,
+// not from public documentation:
+//   GET https://api.groq.com/openai/v1/models → qwen/qwen3.8-27b,
+//   context_window 131072, max_completion_tokens 16384,
+//   supported_features ["tools","json_mode","reasoning"],
+//   pricing.prompt 0.0000008/token, pricing.completion 0.000004/token.
+// Probe evidence: Audit/R12.6.1/raw/groq-probe.json.
+//
+// The server bounds are deliberately tighter than the model limits: 16k request
+// tokens and 4k output tokens keep one reservation small enough for a trial
+// workspace budget while staying inside the provider limit.
+//
+// Approval window is a temporary pilot window, not a residency or compliance
+// claim. The no-training evidence is contractual (Groq Services Agreement §4.2:
+// "Groq is not permitted to use Inputs or Outputs for training or fine-tuning").
+// Retention is 30 days because Zero Data Retention is available in the Groq
+// console but has not been enabled for this account; enabling ZDR is a separate
+// operator action recorded in the approval register.
+export const groqPrimaryModel = Object.freeze({
+  id: 'qwen3.8-27b',
+  providerModel: 'qwen/qwen3.8-27b',
+  label: 'Qwen3.8 27B · Groq',
+  provider: 'groq',
+  protocol: 'CHAT_COMPLETIONS_V1',
+  endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+  apiKeyEnv: 'GROQ_API_KEY',
+  region: 'groq-eu-fra-observed (retention: us-gcp)',
+  priceReference: 'https://console.groq.com/docs/models',
+  timeoutMs: 30000,
+  maxRequestTokens: 16384,
+  maxOutputTokens: 4096,
+  inputOverheadTokens: 512,
+  maxInputBytes: 16384,
+  inputUsdPerMillion: 0.8,
+  outputUsdPerMillion: 4,
+  features: Object.freeze({ jsonMode: true, tools: true, reasoning: true, streaming: true }),
+  capabilities: Object.freeze({ contextWindow: 131072, maxCompletionTokens: 16384 }),
+  tenantIds: Object.freeze(['aigas-trial-workspace']),
+  retention: Object.freeze({
+    maxContentDays: 30,
+    contractReference: 'https://console.groq.com/docs/your-data',
+    operationalReference: null,
+  }),
+  approval: Object.freeze({
+    reference: 'Audit/R12.6.1/APPROVAL-REGISTER.md#M-01',
+    providerReference: 'https://console.groq.com/docs/legal/services-agreement',
+    regionReference: 'https://console.groq.com/docs/your-data#data-location',
+    noTrainingReference: 'https://console.groq.com/docs/legal/services-agreement',
+    noTraining: true,
+    startsAt: '2026-12-16T00:00:00Z',
+    expiresAt: '2027-03-31T00:00:00Z',
+  }),
+});
+
+export const APPROVED_MODELS = Object.freeze([groqPrimaryModel]);
 
 export const GROQ_CHAT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 

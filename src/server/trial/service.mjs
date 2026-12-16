@@ -2,7 +2,7 @@ import { decideMatches, normalizeText, scanAll, scanEncoded, scanTyped } from '.
 import { createHmac, randomUUID } from 'node:crypto';
 import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs';
 import { z } from 'zod';
-import { localIntelligenceOperations, resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
+import { intelligenceOperations, resolveIntelligenceModel, runIntelligenceAdvisory } from '../ai/unified-intelligence.mjs';
 import { buildSyntheticRequest } from '../governance/synthetic-scenarios.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
@@ -811,7 +811,7 @@ export async function addCheck(identity, requestedTenant, body) {
 
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
-  const model = resolveLocalIntelligenceModel();
+  const model = resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
       'SELECT action FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
@@ -828,7 +828,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     product: 'firewall', operation: 'trial-explanation',
     scenarioId: body.scenario_id, parameters: { action: context.action },
   });
-  const result = await runLocalAdvisory({
+  const result = await runIntelligenceAdvisory({
     tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
     model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
     messages: synthetic.messages,
@@ -873,7 +873,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const model = resolveLocalIntelligenceModel();
+  const model = resolveIntelligenceModel();
   const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
@@ -890,7 +890,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
       inherent_level: assessment.risk_level, residual_level: assessment.details?.residual?.risk_level ?? null,
     },
   });
-  const result = await runLocalAdvisory({
+  const result = await runIntelligenceAdvisory({
     tenantId, product: 'risk-engine', operation: 'trial-explanation',
     model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
     messages: synthetic.messages,
@@ -1130,7 +1130,7 @@ export async function listApprovals(identity, requestedTenant) {
 
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, signal, recheckSession) {
-  const model = resolveLocalIntelligenceModel();
+  const model = resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
@@ -1165,7 +1165,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
       seeded: context.approval.seeded === true,
     },
   });
-  const result = await runLocalAdvisory({
+  const result = await runIntelligenceAdvisory({
     tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
     model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
     messages: synthetic.messages,
@@ -1225,7 +1225,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     return { tenantId: workspace.tenant_id, category: evidenceCategories.has(category) ? category : 'other' };
   }
 
-  const model = resolveLocalIntelligenceModel();
+  const model = resolveIntelligenceModel();
   const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير مهيأ.', 503);
@@ -1238,7 +1238,7 @@ export async function explainTrialLedger(identity, requestedTenant, { event_id }
     product: 'ledger', operation: 'trial-explanation',
     parameters: { category },
   });
-  const result = await runLocalAdvisory({
+  const result = await runIntelligenceAdvisory({
     tenantId, product: 'ledger', operation: 'trial-explanation',
     model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
     messages: synthetic.messages,
@@ -1300,7 +1300,7 @@ function scenarioPolicyPreflight(text) {
   return { decision, mode: 'POLICY_PREFLIGHT', rule: firewall.rule_id ?? null };
 }
 
-const chatPolicyVersion = localIntelligenceOperations['secure-chat/trial-completion'].promptVersion;
+const chatPolicyVersion = intelligenceOperations['secure-chat/trial-completion'].promptVersion;
 
 function inspectChatText(text) {
   const check = firewallCheckValue(text);
@@ -1421,7 +1421,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     return { tenantId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
   });
   if (context.response) return context.response;
-  const model = resolveLocalIntelligenceModel();
+  const model = resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير متاح في إعداد الخادم.', 503);
   await recheckSession?.();
   // The trial lock serializes reservation across tabs and server processes.
@@ -1456,7 +1456,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   });
   const instruction = context.synthetic.messages[0];
   const userTurn = { role: 'user', content: context.check.text };
-  const result = await runLocalAdvisory({
+  const result = await runIntelligenceAdvisory({
     tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
     model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
     scenario: { id: context.synthetic.scenarioId, parameters: context.synthetic.parameters },

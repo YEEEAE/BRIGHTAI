@@ -16,6 +16,26 @@ import { prepareTools, parseToolReply } from '../ai/tool-contract.mjs';
 
 const invalidReply = () => new KernelError(502, 'INVALID_PROVIDER_REPLY', 'تعذر قبول صيغة رد النموذج.');
 
+// Accept only a complete JSON object. A fenced block or surrounding prose is
+// tolerated because providers drift, but fields are never repaired: the caller's
+// schema remains authoritative.
+function parseJsonObject(reply) {
+  const text = reply.trim();
+  const candidates = [text];
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(text);
+  if (fenced) candidates.push(fenced[1].trim());
+  const first = text.indexOf('{');
+  const last = text.lastIndexOf('}');
+  if (first >= 0 && last > first) candidates.push(text.slice(first, last + 1));
+  for (const candidate of candidates) {
+    try {
+      const parsed = JSON.parse(candidate);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    } catch { /* try next shape */ }
+  }
+  return undefined;
+}
+
 // Adapter boundary validation. The gateway already checks these numbers for the
 // live provider; re-checking here keeps every adapter result on one shape and
 // prevents a malformed upstream body from reaching quota settlement.
@@ -43,8 +63,8 @@ function providerReceipt(model, body) {
 const groqAdapter = Object.freeze({
   requireReady: requireGroqReadiness,
   configured: model => model.providerModel === process.env.GROQ_MODEL,
-  async complete(model, messages, signal) {
-    const body = await groqRequest({ model, messages, signal, retryRateLimit: false });
+  async complete(model, messages, signal, processingGuard) {
+    const body = await groqRequest({ model, messages, signal, retryRateLimit: false, processingGuard });
     const choice = body?.choices?.[0];
     if (body?.choices?.length !== 1 || choice?.finish_reason !== 'stop' || choice.message?.role !== 'assistant' ||
         choice.message.tool_calls || choice.message.function_call || typeof choice.message.content !== 'string' ||
@@ -64,6 +84,19 @@ const groqAdapter = Object.freeze({
     if (choice.finish_reason !== 'stop' || choice.message.tool_calls || choice.message.function_call ||
         typeof reply !== 'string' || !reply.trim() || Array.from(reply).length > 16000) throw invalidReply();
     return { type: 'text', reply, usage, receipt };
+  },
+  // Groq exposes json_mode, not a JSON Schema contract. The adapter asks for one
+  // JSON object and returns the parsed value; the caller still validates it
+  // against the server-owned schema and decides whether to retry.
+  async completeStructured(model, messages, signal, schema, policy, processingGuard) {
+    const body = await groqRequest({ model, messages, signal, structured: true, retryRateLimit: false, processingGuard });
+    const choice = body?.choices?.[0];
+    if (body?.choices?.length !== 1 || choice?.finish_reason !== 'stop' || choice.message?.role !== 'assistant' ||
+        choice.message.tool_calls || choice.message.function_call || typeof choice.message.content !== 'string' ||
+        !choice.message.content.trim()) throw invalidReply();
+    const value = parseJsonObject(choice.message.content);
+    if (value === undefined) throw new KernelError(422, 'INVALID_STRUCTURED_OUTPUT', 'لم يعد النموذج كائن JSON صالحًا.');
+    return { type: 'structured', value, usage: readUsage(body.usage, model), receipt: providerReceipt(model, body) };
   },
 });
 const adapters = new Map([['groq', groqAdapter]]);
@@ -108,16 +141,17 @@ export function providerReady(model) {
 export async function complete(model, messages, signal, processingGuard) {
   signal.throwIfAborted();
   if (model === localModel) return localCompletion(model, messages, signal, undefined, undefined, processingGuard);
-  return providerConfiguration(model).complete(model, messages, signal);
+  return providerConfiguration(model).complete(model, messages, signal, processingGuard);
 }
 
-// Structured output is adapter-enforced for the local provider: the reply is
-// parsed as JSON and validated against the server-owned Zod schema. Never routed
-// to Groq when the local provider is unavailable.
+// Structured output is adapter-enforced: the local provider parses and repairs
+// nothing, and the enrolled Groq model is asked for one JSON object in json_mode.
+// The server-owned schema still validates the value, so neither provider can
+// widen the contract.
 export async function completeStructured(model, messages, signal, schema, policy, processingGuard) {
   signal.throwIfAborted();
   const adapter = providerConfiguration(model);
-  if (model !== localModel || !adapter.completeStructured) {
+  if (!adapter.completeStructured) {
     throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'المخرجات المنظمة غير مهيأة لهذا المزود.');
   }
   return adapter.completeStructured(model, messages, signal, schema, policy, processingGuard);

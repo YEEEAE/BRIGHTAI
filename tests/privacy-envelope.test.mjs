@@ -30,7 +30,9 @@ const approvedEntry = (overrides = {}) => ({
 });
 
 test('the registry covers every declared class and fails closed by default', () => {
-  assert.equal(DATA_CLASSES.length, 10);
+  // 11 classes: the R12.6.1 remote synthetic class was added so external
+  // provider evaluation never reuses the customer-payload approval.
+  assert.equal(DATA_CLASSES.length, 11);
   assert.equal(new Set(DATA_CLASSES).size, DATA_CLASSES.length);
   for (const key of DATA_CLASSES) {
     const entry = envelopeFor(key);

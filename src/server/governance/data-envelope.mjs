@@ -102,6 +102,14 @@ export const ENVELOPE = Object.freeze({
       noTraining: Object.freeze({ required: true, state: 'NOT_APPROVED', evidenceRef: null }),
       custody: Object.freeze({ required: 'KMS_OR_HSM', state: 'NOT_APPROVED', evidenceRef: null }),
     }),
+  // R12.6.1 — narrowly scoped remote synthetic class. It exists so a remote
+  // provider can be evaluated on registry-rendered synthetic scenarios without
+  // reusing the customer-payload approval, which stays NOT_APPROVED. The class
+  // remains NOT_APPROVED until an owner decision and a specialist sign-off are
+  // recorded in the approval register; a configured provider or API key cannot
+  // flip it.
+  SYNTHETIC_REMOTE_INFERENCE: define('SYNTHETIC_REMOTE_INFERENCE', 'استدلال اصطناعي خارجي', 'تشغيل سيناريو اصطناعي من السجل على مزوّد خارجي معتمد', 'SYNTHETIC_CONTENT', 'groq',
+    ['scenarioId', 'product', 'operation', 'promptVersion', 'messages', 'model', 'correlationId', 'inferenceId']),
   BACKUP_SNAPSHOT: define('BACKUP_SNAPSHOT', 'نسخة احتياطية', 'استعادة الكوارث', 'PERSONAL_DATA', 'neon-backup',
     ['snapshotId', 'tenantScope', 'createdAt'],
     {

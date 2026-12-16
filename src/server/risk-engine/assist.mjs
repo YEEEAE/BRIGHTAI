@@ -9,7 +9,7 @@ import { tenantGuard } from '../kernel/service.mjs';
 import { requireProductAccess } from '../kernel/access.mjs';
 import { contractHeaders, errorBody } from '../kernel/contracts.mjs';
 import { protectText } from '../secure-chat/policy.mjs';
-import { resolveLocalIntelligenceModel, runLocalAdvisory } from '../ai/local-intelligence.mjs';
+import { resolveIntelligenceModel, runIntelligenceAdvisory } from '../ai/unified-intelligence.mjs';
 import { exact, text, classifications, uuid, version } from './core.mjs';
 import { readRiskSnapshot, runRiskTools } from './risk-agent.mjs';
 import { readBody } from './http.mjs';
@@ -50,7 +50,7 @@ export async function reserveRiskAssist(identity, tenantId, key, fingerprint, tr
   });
 }
 
-export function createRiskAssist({transact=transaction, guard=tenantGuard, access=requireProductAccess, resolveModel=resolveLocalIntelligenceModel, request, reserve=reserveRiskAssist}={}) {
+export function createRiskAssist({transact=transaction, guard=tenantGuard, access=requireProductAccess, resolveModel=resolveIntelligenceModel, request, reserve=reserveRiskAssist}={}) {
   return async(identity, workspace, body, signal, key = null)=>{
     checkIdempotencyKey(key);
     exact(body,['purpose','data_classification','synthetic','asset_id','asset_version']);
@@ -97,7 +97,7 @@ export function createRiskAssist({transact=transaction, guard=tenantGuard, acces
       const reply = await request({ model, signal, internalAdvisory: true, messages });
       result = { value: validate(reply?.choices?.[0]?.message?.content) };
     } else {
-      result = await runLocalAdvisory({
+      result = await runIntelligenceAdvisory({
         tenantId, product: 'risk-engine', operation: 'assist',
         model, messages, signal, validate,
       });

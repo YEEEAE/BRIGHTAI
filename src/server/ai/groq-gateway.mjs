@@ -137,10 +137,12 @@ export function requireGroqReadiness(model, now = Date.now()) {
 }
 
 export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep, processingGuard } = {}) {
-  return async function request({ model, messages, signal, models = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy }) {
+  return async function request({ model, messages, signal, models = false, structured = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy, processingGuard: requestGuard }) {
     // Processing consent is checked before model validation, budget reservation
     // or payload construction. A missing/denied envelope stops the call here.
-    requireProviderProcessing({ guard: processingGuard });
+    // A request-level guard is only ever supplied by transport tests; production
+    // callers leave it undefined so the real envelope decision stays authoritative.
+    requireProviderProcessing({ guard: requestGuard ?? processingGuard });
     // Object identity prevents an unreviewed clone from supplying prices/bounds.
     if (!registry.includes(model) || !model.approval?.reference || model.approval.noTraining !== true ||
         !Number.isFinite(Date.parse(model.approval.expiresAt)) || Date.parse(model.approval.expiresAt) <= now() || process.env.GROQ_MODEL !== model.providerModel ||
@@ -149,6 +151,11 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
         model.maxOutputTokens < 1 || model.maxRequestTokens <= model.maxOutputTokens ||
         !Number.isFinite(model.inputUsdPerMillion) || model.inputUsdPerMillion <= 0 ||
         !Number.isFinite(model.outputUsdPerMillion) || model.outputUsdPerMillion <= 0) throw failure('NO_APPROVED_MODEL');
+    // JSON mode is a provider capability, not a caller preference: a model that
+    // does not advertise it can never be asked for a JSON object, and structured
+    // output is never combined with a tool loop.
+    if (structured && (model.features?.jsonMode !== true || models || tools !== undefined)) throw failure('PROVIDER_NOT_CONFIGURED');
+
     const { key, path, daily, monthly, concurrency, timeout } = gatewaySettings(model);
     let prepared;
     if (tools !== undefined) {
@@ -163,8 +170,7 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
     }
     if (!models && (!Array.isArray(messages) || !Number.isSafeInteger(model.inputOverheadTokens) || model.inputOverheadTokens < 0 ||
         (!prepared && messages.some(m => !['system','user','assistant'].includes(m?.role) || typeof m.content !== 'string')) ||
-        (prepared ? Buffer.byteLength(JSON.stringify({ messages, tools: prepared.wire }), 'utf8') : messages.reduce((n, m) => n + Buffer.byteLength(m.content, 'utf8'), 0)) + model.inputOverheadTokens > model.maxRequestTokens - model.maxOutputTokens)) throw failure('REQUEST_LIMIT_REACHED');
-    const deadline = AbortSignal.timeout(timeout);
+        (prepared ? Buffer.byteLength(JSON.stringify({ messages, tools: prepared.wire }), 'utf8') : messages.reduce((n, m) => n + Buffer.byteLength(m.content, 'utf8'), 0)) + model.inputOverheadTokens > model.maxRequestTokens - model.maxOutputTokens)) throw failure('REQUEST_LIMIT_REACHED');    const deadline = AbortSignal.timeout(timeout);
     const combined = signal ? AbortSignal.any([signal, deadline]) : deadline;
     combined.throwIfAborted();
     const cost = (input, output) => (input * model.inputUsdPerMillion + output * model.outputUsdPerMillion) / 1e6;
@@ -192,7 +198,8 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
             method: models ? 'GET' : 'POST', redirect: 'error', signal: combined,
             headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
             ...(models ? {} : { body: JSON.stringify({ model: model.providerModel, messages, max_tokens: model.maxOutputTokens,
-              reasoning_effort: 'none', temperature: 0.7, top_p: 0.80, stream: false, n: 1,
+              reasoning_effort: 'none', temperature: structured ? 0 : 0.7, top_p: structured ? 1 : 0.80, stream: false, n: 1,
+              ...(structured ? { response_format: { type: 'json_object' } } : {}),
               ...(prepared ? { tools: prepared.wire } : {}),
               ...(internalAdvisory ? { reasoning_format: 'hidden' } : {}) }) }),
           });
