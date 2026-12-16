@@ -29,8 +29,18 @@ function isSafePlaceholder(value) {
 function isPlaceholderDatabaseUrl(value) {
   if (/(?:DEMO_|REDACTED|placeholder|example|changeme)/iu.test(value)) return true;
   // Local development fixtures such as postgres://user:pass@localhost:5432/db
-  if (/@(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/iu.test(value) && /:\/{2}[^:@/]+:(?:pass|password|postgres|user|dev)@/iu.test(value)) return true;
+  // or passwordless fixtures such as postgres://postgres@127.0.0.1:55444/db.
+  if (
+    /@(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/iu.test(value)
+    && /:\/{2}[^:@/]+(?::(?:pass|password|postgres|user|dev))?@/iu.test(value)
+  ) return true;
   return false;
+}
+
+function isCodeReferenceValue(value) {
+  // Member expressions such as appUrl.href or process.env.API_KEY are code
+  // references, not embedded credential literals.
+  return /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/u.test(value);
 }
 
 export const SECRET_RULES = Object.freeze([
@@ -52,7 +62,7 @@ export const SECRET_RULES = Object.freeze([
   { id: 'database-url', re: /\bpostgres(?:ql)?:\/\/[^\s'"<>]+/giu, allow: isPlaceholderDatabaseUrl },
   { id: 'cloudflare-token', re: /\b(?:CLOUDFLARE_API_TOKEN|CF_API_TOKEN)\b\s*[:=]\s*['"]?([A-Za-z0-9_-]{30,})/giu, valueGroup: 1 },
   { id: 'juice-session', re: /\b(?:tryjuice|juice)_(?:session(?:id)?|token|api[_-]?key|cookie)\b\s*[:=]\s*['"]?([^\s'";,<>]{8,})/giu, valueGroup: 1 },
-  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b\s*[:=]\s*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1 },
+  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b\s*[:=]\s*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1, allow: isCodeReferenceValue },
 ]);
 
 function lineNumberAt(text, index) {

@@ -48,6 +48,23 @@ test('sanitizes Juice HTML metadata and external scripts without touching layout
   assert.ok(result.removedBlocks >= 3);
 });
 
+test('ignores code references and passwordless local database fixtures', () => {
+  assert.equal(scanText('DATABASE_URL: appUrl.href').length, 0);
+  assert.equal(scanText('DATABASE_URL: appDbUrl.href, AIGAS_DB_RUNTIME_ROLE: aigas_runtime').length, 0);
+  const localNoPass = ['postgres', '//postgres@127.0.0.1:55444/google_auth_e2e'].join(':');
+  assert.equal(scanText(`KERNEL_AUTH_E2E_DATABASE_URL=${localNoPass}`).length, 0);
+  const localPlaceholder = ['postgres', '//user:pass@localhost:5432/dev'].join(':');
+  assert.equal(scanText(localPlaceholder).length, 0);
+});
+
+test('still flags remote database URLs and literal credentials', () => {
+  const remote = ['postgres', '//u:realsecret@db.internal:5432/app'].join(':');
+  assert.deepEqual(scanText(remote).map((item) => item.rule), ['database-url']);
+  const localRealPassword = ['postgres', '//u:not-a-fixture-password@localhost:5432/app'].join(':');
+  assert.deepEqual(scanText(localRealPassword).map((item) => item.rule), ['database-url']);
+  assert.deepEqual(scanText(`PASSWORD: '${['super', 'secret', 'value'].join('')}'`).map((item) => item.rule), ['embedded-credential']);
+});
+
 test('CLI fails on a secret without printing its value, then passes after sanitize', () => {
   const dir = mkdtempSync(join(tmpdir(), 'tryjuice-guard-'));
   const file = join(dir, 'juice.html');
