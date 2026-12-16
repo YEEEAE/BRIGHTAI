@@ -22,16 +22,6 @@ const prompts = [
             </svg>
           </button>
 
-          <div class="brand">
-            <!-- BRIGHT AI Emblem -->
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="6" y="4" width="10" height="10" rx="1.5" transform="rotate(45 11 9)" stroke="#555555" stroke-width="1.6" />
-              <rect x="8" y="8" width="10" height="10" rx="1.5" transform="rotate(45 13 13)" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
-            </svg>
-            <span class="brand-wordmark">BRIGHT AI</span>
-            <span class="brand-divider"></span>
-            <span class="product-title">Secure Chat</span>
-          </div>
         </div>
 
         <div class="status-strip">
@@ -136,7 +126,7 @@ const prompts = [
             <div class="composer-box" id="composerBox">
               <textarea
                 id="composerInput"
-                class="composer-input"
+                class="composer-input" dir="auto"
                 rows="1" maxlength="2000" required spellcheck="false"
                 placeholder="اكتب رسالتك هنا..."
                 aria-label="اكتب رسالتك هنا"
@@ -174,8 +164,7 @@ const prompts = [
         </div>
 
         <!-- 3. On-Demand Governance & Evidence Drawer (Ledger) -->
-        <div class="drawer-backdrop" id="drawerBackdrop"></div>
-        <aside class="evidence-drawer" id="evidenceDrawer" inert aria-label="سجل الأدلة والحوكمة">
+        <dialog class="evidence-drawer" id="evidenceDrawer" aria-label="سجل الأدلة والحوكمة">
           <div class="drawer-header">
             <div class="drawer-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -194,7 +183,7 @@ const prompts = [
             </button>
           </div>
           <div class="drawer-body" id="drawerBody"></div>
-        </aside>
+        </dialog>
       </div>
     </div>
   </div>

@@ -1,5 +1,7 @@
+import { restoreWorkspacePreferences } from '../../../scripts/workspace-preferences';
 import { appFetch, createWorkspaceAuth } from '../../../scripts/workspace-context';
 
+restoreWorkspacePreferences();
 const shell = document.querySelector<HTMLElement>('[data-lab-navigation]');
 if (shell) {
   const sidebar = shell.querySelector<HTMLElement>('.lab-sidebar')!;
@@ -15,23 +17,37 @@ if (shell) {
   let requestVersion = 0;
   const body = document.body;
   try { body.classList.toggle('lab-nav-collapsed', localStorage.getItem('aigas-sidebar-collapsed') === '1'); } catch {}
+  const page = document.querySelector<HTMLElement>('.account-shell, .lab-shell');
+  function syncCollapseLabel() {
+    const collapsed = body.classList.contains('lab-nav-collapsed');
+    collapse.setAttribute('aria-label', collapsed ? 'توسيع القائمة' : 'طي القائمة');
+    collapse.title = collapsed ? 'توسيع القائمة' : 'طي القائمة';
+    collapse.setAttribute('aria-expanded', String(!collapsed));
+  }
+  syncCollapseLabel();
   function closeDrawer(restore = true) {
     if (!body.classList.contains('lab-nav-open')) return;
     body.classList.remove('lab-nav-open'); backdrop.hidden = true; open.setAttribute('aria-expanded', 'false');
+    if (page) page.inert = false;
+    sidebar.removeAttribute('role');
+    sidebar.removeAttribute('aria-modal');
     if (restore) previousFocus?.focus();
   }
-  open.addEventListener('click', () => { previousFocus = document.activeElement as HTMLElement; body.classList.add('lab-nav-open'); backdrop.hidden = false; open.setAttribute('aria-expanded', 'true'); close.focus(); });
+  open.addEventListener('click', () => { previousFocus = document.activeElement as HTMLElement; body.classList.add('lab-nav-open'); backdrop.hidden = false; open.setAttribute('aria-expanded', 'true');
+    if (page) page.inert = true;
+    sidebar.setAttribute('role', 'dialog');
+    sidebar.setAttribute('aria-modal', 'true');
+    close.focus(); });
   close.addEventListener('click', () => closeDrawer());
   backdrop.addEventListener('click', () => closeDrawer());
   media.addEventListener('change', () => closeDrawer(false));
   collapse.addEventListener('click', () => {
     const collapsed = body.classList.toggle('lab-nav-collapsed');
-    collapse.setAttribute('aria-label', collapsed ? 'توسيع القائمة' : 'طي القائمة');
-    collapse.title = collapsed ? 'توسيع القائمة' : 'طي القائمة';
+    syncCollapseLabel();
     try { localStorage.setItem('aigas-sidebar-collapsed', collapsed ? '1' : '0'); } catch {}
   });
   document.addEventListener('keydown', event => {
-    if (!body.classList.contains('lab-nav-open') || document.querySelector('dialog[open]')) return;
+    if (event.defaultPrevented || !body.classList.contains('lab-nav-open') || document.querySelector('dialog[open]')) return;
     if (event.key === 'Escape') { event.preventDefault(); closeDrawer(); return; }
     if (event.key !== 'Tab') return;
     const items = Array.from(sidebar.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary')).filter(el => el.getClientRects().length > 0);
@@ -52,7 +68,7 @@ if (shell) {
   }
   window.addEventListener('hashchange', active); active();
   function show() { shell!.hidden = false; body.classList.add('lab-nav-active'); }
-  function hide() { requestVersion++; shell!.hidden = true; kernel.hidden = true; body.classList.remove('lab-nav-active'); closeDrawer(false); }
+  function hide() { requestVersion++; shell!.hidden = true; kernel.href = '/app/lab/kernel/'; body.classList.remove('lab-nav-active'); closeDrawer(false); }
   async function load() {
     const version = ++requestVersion;
     try {

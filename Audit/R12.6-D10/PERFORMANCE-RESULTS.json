@@ -1,0 +1,19 @@
+{
+  "method": "single local navigation duration in ms, same navigation reused for intra-page states, not field Web Vitals",
+  "ms": {
+    "consent": 144.7999999988824,
+    "home": 144.7999999988824,
+    "firewall-redact": 71.80000000074506,
+    "firewall": 71.80000000074506,
+    "risk-engine": 52.59999999962747,
+    "human-gate": 76.59999999962747,
+    "human-approved": 76.59999999962747,
+    "ledger": 80.5,
+    "ledger-verified": 80.5,
+    "secure-chat": 64,
+    "chat-result": 64,
+    "kernel": 77.30000000074506,
+    "profile": 41.40000000037253,
+    "settings": 50.40000000037253
+  }
+}

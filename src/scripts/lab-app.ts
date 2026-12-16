@@ -1,3 +1,5 @@
+import { restoreWorkspacePreferences } from './workspace-preferences';
+import { labRouteForSlug } from '../shared/lab-routes.mjs';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { mountHumanGate } from '../features/governance-lab/human-gate/controller';
 import { mountLedger } from '../features/governance-lab/ledger/controller';
@@ -27,6 +29,7 @@ type Summary = {
 
 type Models = { available: boolean; mode: string | null; availabilityCode: string | null; dependencyStatus: string };
 
+restoreWorkspacePreferences();
 const root = document.querySelector<HTMLElement>('[data-lab-app]');
 if (root) start(root);
 
@@ -310,11 +313,17 @@ function start(root: HTMLElement) {
       // A workspace is not a product grant. The server decides each product; the
       // shell only reflects that decision and never opens an unentitled panel.
       const productMap = summary.products ?? {};
+      for (const label of root.querySelectorAll<HTMLElement>('[data-product-state]')) {
+        const enabled = productMap[label.dataset.productState ?? '']?.enabled;
+        label.textContent = enabled === true ? 'متاح · فتح ←' : enabled === false ? 'غير متاح' : 'فتح ←';
+        label.dataset.enabled = String(enabled);
+      }
       for (const link of root.querySelectorAll<HTMLElement>('[data-lab-nav]')) {
         const slug = link.dataset.labNav ?? '';
         const decision = productMap[slug];
         const locked = decision ? decision.enabled === false : false;
-        link.toggleAttribute('aria-disabled', locked);
+        link.setAttribute('aria-disabled', String(locked));
+        if (!locked) link.removeAttribute('title');
         link.classList.toggle('is-locked', locked);
         if (locked) link.setAttribute('title', 'هذا المنتج غير مستحق لهذه المساحة');
       }
@@ -341,6 +350,7 @@ function start(root: HTMLElement) {
         call<{ entries: LedgerEntry[] }>('ledger'),
       ]);
       if (version !== requestVersion) return;
+      if (!section) renderActivity(root, ledgerEntries.entries, approvals.approvals);
       if (risk) risk.update(assets.assets, assessments.assessments);
       if (humanGate) humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
       if (ledger) {
@@ -440,4 +450,70 @@ function start(root: HTMLElement) {
   });
 
   void load();
+}
+
+// Keep a single navigation tree so live entitlements survive viewport changes.
+function mountNavigation(shell: HTMLElement) {
+  const rail = shell.querySelector<HTMLElement>('#lab-navigation')!;
+  const toggle = shell.querySelector<HTMLButtonElement>('.lab-toggle')!;
+  const drawer = shell.querySelector<HTMLDialogElement>('#lab-drawer')!;
+  const close = rail.querySelector<HTMLButtonElement>('.lab-close')!;
+  const compact = matchMedia('(max-width: 999px)');
+  let collapsed = false;
+  function sync() {
+    const mobile = compact.matches;
+    if (!mobile && drawer.open) drawer.close();
+    if (mobile) drawer.append(rail);
+    else drawer.after(rail);
+    rail.hidden = !mobile && collapsed;
+    shell.classList.toggle('rail-closed', rail.hidden);
+    close.hidden = !mobile;
+    toggle.hidden = false;
+    toggle.setAttribute('aria-expanded', String(mobile ? drawer.open : !collapsed));
+    toggle.setAttribute('aria-controls', mobile ? drawer.id : rail.id);
+  }
+  toggle.onclick = () => {
+    if (compact.matches) {
+      drawer.showModal();
+      toggle.setAttribute('aria-expanded', 'true');
+    } else {
+      collapsed = !collapsed;
+      sync();
+    }
+  };
+  close.onclick = () => drawer.close();
+  drawer.onclose = () => {
+    if (compact.matches) toggle.setAttribute('aria-expanded', 'false');
+  };
+  compact.addEventListener('change', sync);
+  sync();
+}
+if (root) mountNavigation(root);
+
+function renderActivity(shell: HTMLElement, entries: LedgerEntry[], approvals: Approval[]) {
+  const events = shell.querySelector<HTMLElement>('[data-recent-events]')!;
+  const reviews = shell.querySelector<HTMLElement>('[data-pending-reviews]')!;
+  events.replaceChildren();
+  reviews.replaceChildren();
+  const appendText = (list: HTMLElement, text: string) => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    list.append(item);
+  };
+  for (const entry of [...entries].sort((a,b) => b.sequence_no - a.sequence_no).slice(0,5)) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = labRouteForSlug('ledger') + '?event=' + encodeURIComponent(entry.id);
+    link.dir = 'ltr';
+    link.textContent = '#' + entry.sequence_no + ' · ' + entry.event_type;
+    const time = document.createElement('time');
+    time.dateTime = entry.created_at;
+    time.textContent = trialDate(entry.created_at);
+    item.append(link,time);
+    events.append(item);
+  }
+  if (!events.childElementCount) appendText(events,'لا توجد أدلة مسجّلة بعد.');
+  const pending = approvals.filter(item => item.derived_status === 'PENDING');
+  for (const request of pending.slice(0,5)) appendText(reviews,request.title);
+  if (!pending.length) appendText(reviews,'لا توجد طلبات بانتظار المراجعة.');
 }

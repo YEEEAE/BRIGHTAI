@@ -1,0 +1,43 @@
+{
+  "head": "b316a216ad8567f881038af77125d30771c7a1d4",
+  "local": true,
+  "branch": "main",
+  "designGitHubBlobMatches": {
+    "Design/R12.6-D00/index.html": true,
+    "Design/R12.6-D01/index.html": true,
+    "Design/R12.6-D02/index.html": true,
+    "Design/R12.6-D03/index.html": true,
+    "Design/R12.6-D04/index.html": true,
+    "Design/R12.6-D05/index.html": true,
+    "Design/R12.6-D06/index.html": true,
+    "Design/R12.6-D07/index.html": true,
+    "Design/R12.6-D08/index.html": true,
+    "Design/R12.6-D00/DESIGN-TOKENS.json": true,
+    "Audit/R12.6-D09/RESPONSIVE-RESULTS.json": "unverified"
+  },
+  "architecture": "docs/PLATFORM-ARCHITECTURE.md",
+  "D09": "No Design index. Used local audit screenshots and measurement files.",
+  "sourceSha256": {
+    "src/features/account/profile/ProfileView.astro": "ad2dc0b5f92d52c2b998b887412b8dbf244edc8bcdb17613e15a57460632713c",
+    "src/features/account/profile/styles.css": "673a4ed0bcecc89ea5d7798e7487105bed7538e33c3ff8730fcc5f0d820e69b5",
+    "src/features/account/settings/SettingsView.astro": "34ec66970d62a0f33bed06060c7769da1ba938a041d3045699399a747ada10b1",
+    "src/features/governance-lab/app/LabApp.astro": "95274866932bcef0ed0f90286ccd5b71c042ca6444350169d754b838cfe1f201",
+    "src/features/governance-lab/firewall/Workspace.astro": "1169bede8d6e14e62209d587bb3097b7412313f2b31258e934ce0fa39e997799",
+    "src/features/governance-lab/human-gate/Workspace.astro": "2d15fad70a2b6f03ba70fbef5f2234fc5dada956cfb80599ac4de20f53af73a6",
+    "src/features/governance-lab/ledger/Chain.astro": "5d9b075c838bf05c147a44a4e21b9fcc283cd9b6e59e2ce88ba7a7f37e062967",
+    "src/features/governance-lab/ledger/Workspace.astro": "8e27e7ca2c3bf43d3ac9caaa59680276f06f0433fbc09c7470f14edddda09d24",
+    "src/features/governance-lab/risk-engine/Workspace.astro": "58c1286c2176362e79f93068180553d6567c0d12220116f2893275e1444aecf1",
+    "src/features/governance-lab/secure-chat/Workspace.astro": "fa30d3b0a329b3c668fa33f9ece1e90cabc800391c2bb06eeee6fb652f33bab0",
+    "src/features/governance-lab/workspace/KernelWorkspace.astro": "2264addb2eb21cf77ca9adf35871397918ea74ddf5ba4825b0f884cde04e99f8",
+    "src/features/trial/onboarding/OnboardingView.astro": "fcf9729a6789478eae772f753d3f4003332aedb7c8bb0568493bab64d9e44607",
+    "src/layouts/AppLayout.astro": "c119f6b49c292b2b98502e7a3cd2c6e11dda30d2f459845509625f4f904cc511",
+    "src/scripts/lab-app.ts": "1a898ff0a9f562b36de280a577bac273746d36f9814ed4b0386b1e81a25eeb64",
+    "src/scripts/settings.ts": "834925266c7985810d951b718758ff9db140e039d3b5af118c0e7227674e201f",
+    "src/styles/lab-app.css": "8880351e16990a01d31df0f2fd6f8823c3e262dd3ca95222a7e3c6aa84649609",
+    "tests/google-direct-auth.e2e.mjs": "111a9e3804d2603f659507eaeb03c42f44fb7f63fe59be2cef6e2ad018f835cd",
+    "tests/profile-settings.e2e.mjs": "d640c3ab4061701b40510ef6e9eaf4b33a90b683eee1b7736675d3ca6b00080a",
+    "tests/trial-workspace.e2e.mjs": "48b50d89cc73b0cf2ea64a4eedbe9b8bd80f36a738a8c479a3d2dc9994ca81c0",
+    "src/styles/workspace.css": "fc5c97ae3f16fb5e0d5eff2b2df38df88f1270da1c479246d9eb46ffcf18ac97",
+    "tests/helpers/workspace-visual.mjs": "23aa809eb624d4db11ecfe2d54a39acde0109577c1c4b9cb27889135cbfac528"
+  }
+}

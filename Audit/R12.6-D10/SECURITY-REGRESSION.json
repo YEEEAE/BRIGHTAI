@@ -1,0 +1,34 @@
+{
+  "referenceScan": "Static regex key/token/script checks and image metadata. No raw HTML imports. Not proof of absence.",
+  "flags": {
+    "Design/TRYJUICE-SAFE-EXPORT.md": [
+      "auth"
+    ]
+  },
+  "npmOnline": "BLOCKED by automatic review of dependency disclosure",
+  "offline": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 275,
+        "dev": 67,
+        "optional": 138,
+        "peer": 1,
+        "peerOptional": 0,
+        "total": 480
+      }
+    }
+  },
+  "freshAdvisories": false,
+  "chat": "refusal, no assistant response and retained draft",
+  "production": "untouched"
+}

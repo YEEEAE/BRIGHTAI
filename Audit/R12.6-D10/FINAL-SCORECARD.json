@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "release": "NO-GO",
+  "browserStates": 14,
+  "overflowChecks": 126,
+  "axeRuns": 28,
+  "fullInteractionCoverage": false,
+  "visualParity": "partial",
+  "P0P1Clearance": "not established",
+  "onlineAudit": "BLOCKED",
+  "D11": "not started"
+}

@@ -1,0 +1,66 @@
+{
+  "build": "PASS",
+  "typecheck": "0 errors, 0 warnings, 12 hints",
+  "withPG18BeforeFinalLayout": {
+    "counts": {
+      "tests": "1011",
+      "pass": "1004",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "7"
+    },
+    "skips": [
+      "ok 479 - atomic metadata review is visible, independent, revocable and rolls back with decision # SKIP",
+      "ok 572 - T10 registry lifecycle, policy publish/rollback/revoke and stale/revoked denial on PG18 # SKIP",
+      "ok 599 - a ready database and configured auth answer 200 # SKIP HEALTHZ_READY_DATABASE_URL not set",
+      "ok 678 - Postgres dump/restore: restored events and operator checkpoints still verify offline # SKIP",
+      "ok 697 - live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable",
+      "ok 711 - a deployed target answers the same contract # SKIP",
+      "ok 875 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model"
+    ]
+  },
+  "finalNode": {
+    "counts": {
+      "tests": "1011",
+      "pass": "981",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "30"
+    },
+    "skips": [
+      "ok 46 - P20-DB memory ACL, RLS and deletion receipts across two tenants # SKIP",
+      "ok 60 - outbox uniqueness, tenant RLS, expiry and an exclusive dispatch lease # SKIP",
+      "ok 401 - workspace creation replay is atomic, payload-bound and isolated by actor # SKIP",
+      "ok 404 - durable cutoffs are actor-scoped and an older sign-out cannot clear a newer pending cutoff # SKIP",
+      "ok 427 - product entitlements: independent lifecycle, RLS isolation and no Kernel row # SKIP",
+      "ok 431 - operator bootstrap and bounded exploration across five products # SKIP",
+      "ok 446 - Postgres: policy CRUD, priority, tenant isolation, permissions, metadata privacy and fail-closed log # SKIP",
+      "ok 479 - atomic metadata review is visible, independent, revocable and rolls back with decision # SKIP",
+      "ok 569 - registry isolates tenants, revisions and independent expiring decisions # SKIP",
+      "ok 572 - T10 registry lifecycle, policy publish/rollback/revoke and stale/revoked denial on PG18 # SKIP",
+      "ok 599 - a ready database and configured auth answer 200 # SKIP HEALTHZ_READY_DATABASE_URL not set",
+      "ok 628 - Human Gate: durable decisions, independent reviewer, isolation, concurrency, enforced effect, audit rollback # SKIP",
+      "ok 634 - AU04 invitation: identity binding, provider acceptance, replay, expiry, cancellation and revoked inviter # SKIP",
+      "ok 635 - AU02/AU05/AU06/AU07 runtime: identity-scoped memberships, member races and policy lifecycle # SKIP",
+      "ok 653 - Kernel DB: real product state, tenant-scoped totals, activity and member roles # SKIP",
+      "ok 677 - Postgres: operator checkpoint, append concurrency, rotation, revocation and offline verification # SKIP",
+      "ok 678 - Postgres dump/restore: restored events and operator checkpoints still verify offline # SKIP",
+      "ok 679 - Postgres + HTTP: durable event, readback, integrity/tamper, tenant isolation, roles, privacy, paging and rollback # SKIP",
+      "ok 697 - live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable",
+      "ok 711 - a deployed target answers the same contract # SKIP",
+      "ok 842 - Risk Engine DB: persistence, version history, tenant/role rejection, races and atomic audit # SKIP",
+      "ok 843 - Risk Engine: residual decisions and export persist with tenant and version guards # SKIP",
+      "ok 866 - Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime # SKIP",
+      "ok 874 - concurrent reservations are atomic per tenant # SKIP CHAT_T16_TEST_DATABASE_URL is not configured",
+      "ok 875 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model",
+      "ok 979 - P06-A runtime: request, review, operator channel, closed activation, quotas and expiry # SKIP",
+      "ok 980 - entitlement matrix: trial, paid, enterprise, limited role and isolation # SKIP",
+      "ok 981 - trial inference attempts are counted atomically and failed attempts consume quota # SKIP",
+      "ok 999 - tenant A cannot read or write tenant B trial content # SKIP TRIAL_TEST_DATABASE_URL is not set",
+      "ok 1007 - legacy consent reuses the tenant and clock under concurrent requests # SKIP"
+    ]
+  },
+  "chrome": "PASS local Google fixture + real PG18. Previous run interrupted by missing dist chunks, rebuilt and rerun.",
+  "command": "D10_VISUAL=1 KERNEL_AUTH_E2E_DATABASE_URL=<fresh-local-pg18> node tests/google-direct-auth.e2e.mjs",
+  "devtools": "unconfigured gateway only"
+}

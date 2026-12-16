@@ -263,7 +263,13 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true });
   const acceptance = process.env.R124_ACCEPTANCE === '1';
-  if (acceptance) await context.addInitScript({path:"node_modules/axe-core/axe.min.js"});
+  const visual = process.env.D10_VISUAL === "1" ? (await import("./helpers/workspace-visual.mjs")).capture : null;
+  const capture = visual && (async (page, name) => {
+    await visual(page, name);
+    const {exerciseControls} = await import('./helpers/workspace-interactions.mjs');
+    await exerciseControls(page, name, visual);
+  });
+  if (acceptance || capture) await context.addInitScript({path:"node_modules/axe-core/axe.min.js"});
   context.setDefaultTimeout(45000);
   const page = await context.newPage();
   const notFound = [];
@@ -364,6 +370,7 @@ try {
   for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
     assert.equal(pendingSummary.body.products[slug].enabled, false, `no product before consent: ${slug}`);
   }
+  await capture?.(page, 'consent');
   await expectNoOverflow(page, 'consent');
   const consentResponsePromise = page.waitForResponse(response =>
     new URL(response.url()).pathname === '/app/api/trial/workspace/consent/' && response.request().method() === 'POST');
@@ -373,6 +380,8 @@ try {
   assert.equal(consentResponse.status(), 200, await consentResponse.text());
   await page.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
   await page.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
+  if (capture) await page.locator('[data-recent-events] a').first().waitFor();
+  await capture?.(page, 'home');
   await expectNoOverflow(page, 'workspace');
   const labHeaders = await context.request.get(`${appOrigin}/app/lab/`, { maxRedirects: 0 });
   assert.equal(labHeaders.status(), 200);
@@ -410,6 +419,7 @@ try {
   assert.equal(desktopTrial.role, 'ADMIN');
 
   const probe = async (slug, selector) => {
+    await capture?.(page, slug);
     if (!acceptance) return;
     const { probe: check } = await import('./helpers/lab-acceptance.mjs');
     await check(page, db, slug, selector);
@@ -423,6 +433,13 @@ try {
 
   // 3b. Exercise all five product interfaces through the browser, not only
   //     backend calls: Firewall, Risk Engine, Human Gate, Ledger, Secure Chat.
+  if (capture) {
+    const recent = page.locator('[data-recent-events] a').first();
+    const id = new URL(await recent.getAttribute('href'), appOrigin).searchParams.get('event');
+    await recent.click();
+    await page.locator('[data-ledger-list] li').first().waitFor();
+    assert.equal(await page.locator('#ledger-search').inputValue(),id);
+  }
   await openProduct('firewall');
   await page.locator('#inspectBtn:enabled').waitFor();
   await page.locator('#check-text').fill('راسل العنوان الاصطناعي demo@example.test.');
@@ -434,6 +451,7 @@ try {
   assert.match(await page.locator('[data-firewall-redacted-text]').innerText(), /بيانات منقحة/);
   assert.doesNotMatch(await page.locator('[data-firewall-redacted-text]').innerText(), /demo@example.test/);
   await page.locator('#decisionTitle').filter({ hasText: 'REDACT' }).waitFor();
+  await capture?.(page,'firewall-redact');
   await page.locator('[data-scenario="credentials"]').click();
   const firewallBlock = page.waitForResponse(response =>
     response.url().includes('/trial/workspace/firewall-checks/') && response.request().method() === 'POST');
@@ -486,6 +504,7 @@ try {
   // Requester separation of duties: the creator cannot decide their own request.
   assert.equal(await page.locator('#hg-submit').isDisabled(), true);
   await page.locator('#hg-form-error').filter({ hasText: /فصل المهام/ }).waitFor();
+  await capture?.(page,'human-self-review');
   await page.locator('[data-hg-scenario="high-risk-review-v1"]').click();
   await page.locator('#hg-req-title').filter({ hasText: 'اعتماد ملخص دوائي' }).waitFor();
   await probe('human-gate',page.locator('[data-hg-advisory]'));
@@ -497,6 +516,7 @@ try {
   await page.locator('#hg-submit').click();
   assert.equal((await approvalDecision).status(), 200);
   await page.locator('#hg-state-tag').filter({ hasText: 'مسجّل: اعتماد' }).waitFor();
+  await capture?.(page,'human-approved');
   assert.match(await page.locator('[data-hg-outcome]').innerText(), /اعتماد/);
 
   await openProduct('ledger');
@@ -510,9 +530,12 @@ try {
   await page.locator('[data-verify-chain]').click();
   assert.equal((await verifyChainWrite).status(), 200);
   await page.locator('[data-chain-result]').filter({ hasText: 'CHAIN_MATCH' }).waitFor();
+  await capture?.(page,'ledger-verified');
   await page.locator('#ledger-search').fill('');
   const reportDownload = page.waitForEvent('download');
   await page.locator('[data-export-report]').click();
+  await capture?.(page,'ledger-export');
+  await page.locator('[data-export-confirm]').click();
   assert.equal((await reportDownload).suggestedFilename(), 'brightai-trial-report.json');
 
   await openProduct('secure-chat');
@@ -529,6 +552,7 @@ try {
   await page.locator('#chatReview').waitFor({ state: 'visible' });
   const confirmSend = page.getByRole('button', { name: 'إرسال بعد المراجعة' });
   await confirmSend.waitFor();
+  await capture?.(page, 'chat-review');
   const chatCompletion = page.waitForResponse(response =>
     response.url().includes('/trial/workspace/secure-chat/') && response.request().method() === 'POST'
     && response.request().postDataJSON()?.phase === 'send', { timeout: 120000 });
@@ -586,6 +610,7 @@ try {
     assert.match(await page.locator('#modelStatusPill').getAttribute('class'), /is-disconnected/);
   }
 
+  await capture?.(page, "chat-result");
   for (const slug of ['firewall', 'ledger', 'human-gate', 'risk-engine', 'secure-chat']) {
     await openProduct(slug);
   }
@@ -696,6 +721,15 @@ try {
   await page.locator('[data-lab-workspace]').waitFor({ state: 'visible' });
   await page.locator('#ledger').waitFor({ state: 'visible' });
   await page.locator('[data-lab-status]').filter({ hasText: 'مساحة العمل جاهزة' }).waitFor();
+
+  if (capture) {
+    await db.query(`UPDATE aigas_trial_workspaces SET state='active', started_at=now()-interval '60 hours',
+      expires_at=now()-interval '12 hours', expiring_at=now()-interval '18 hours',
+      read_only_until=now()+interval '6 days' WHERE tenant_id=$1`, [desktopTrial.tenant_id]);
+    await page.reload();
+    await page.locator('[data-lab-status]').filter({hasText:'القراءة والتصدير'}).waitFor();
+    await capture(page,'ledger-readonly');
+  }
 
   // 7. Expired session: invalidate the provider session; the protected API
   //    refuses it and the lab requires authentication, not workspace data.

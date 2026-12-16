@@ -1,0 +1,8 @@
+{
+  "backendDiff": [],
+  "runner": "tests/google-direct-auth.e2e.mjs",
+  "database": "local PostgreSQL 18",
+  "auth": "local HTTPS fixtures",
+  "provider": "FAIL_CLOSED",
+  "production": "NOT RUN"
+}

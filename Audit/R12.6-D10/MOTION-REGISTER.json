@@ -1,0 +1,22 @@
+{
+  "css": "src/styles/workspace.css",
+  "enter": "dialog, details, workspace panel",
+  "busy": "aria-busy",
+  "risk": "selected cell shadow",
+  "runningAt320Reduced": {
+    "consent": 0,
+    "home": 0,
+    "firewall-redact": 0,
+    "firewall": 0,
+    "risk-engine": 0,
+    "human-gate": 0,
+    "human-approved": 0,
+    "ledger": 0,
+    "ledger-verified": 0,
+    "secure-chat": 0,
+    "chat-result": 0,
+    "kernel": 0,
+    "profile": 0,
+    "settings": 0
+  }
+}

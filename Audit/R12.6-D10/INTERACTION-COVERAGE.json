@@ -1,0 +1,25 @@
+{
+  "inventory": "browser.json → each state.controls",
+  "columns": [
+    "tag",
+    "id/name/class",
+    "data attributes",
+    "type",
+    "layout box",
+    "disabled"
+  ],
+  "exercised": [
+    "Google fixture and consent",
+    "drawer and collapse",
+    "event filter deep link",
+    "redact/block",
+    "risk save, compare, reload",
+    "create, review and approve",
+    "ledger filter, chain verification, report download",
+    "chat refusal and draft retention",
+    "profile load",
+    "deletion confirmation gating and Escape",
+    "sign-out and session reuse/expiry"
+  ],
+  "unknown": "Unlisted interactions and dynamically created states not exhaustively exercised. No deletion request sent."
+}

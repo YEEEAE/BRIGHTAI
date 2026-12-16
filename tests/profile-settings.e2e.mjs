@@ -161,6 +161,7 @@ try {
       await check('deletion enable, request and cancel', async () => {
         const form = page.locator('[data-delete-form]');
         await page.locator('[data-deletion-status]').filter({ hasText: 'لا يوجد طلب حذف' }).waitFor({ timeout: 5000 });
+        await page.locator('[data-open-deletion]').click();
         const submit = form.locator('button');
         assert.equal(await submit.isDisabled(), true);
         await form.locator('[name=confirmation]').fill('حذف');
@@ -174,7 +175,9 @@ try {
         page.once('dialog', dialog => dialog.accept());
         await page.locator('[data-cancel-deletion]').click();
         await page.locator('[data-deletion-status]').filter({ hasText: 'ملغى' }).waitFor({ timeout: 5000 });
+        await page.locator('[data-open-deletion]').click();
         assert.equal(await form.isVisible(), true);
+        await page.keyboard.press('Escape');
         assert.deepEqual(writes.filter(item => item.path === '/app/api/account/deletion/').map(item => item.body), [{ operation: 'request', confirmation: 'DELETE' }, { operation: 'cancel' }]);
       });
       await check('Google-only account hides the password form', async () => {

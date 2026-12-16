@@ -2,6 +2,7 @@
 import Button from '../../../components/design-system/Button.astro';
 ---
 <h2 id="ledger-live-title">سجل الأدلة المحفوظة</h2>
+  <nav aria-label="تسلسل أحداث الصفحة" class="event-track" data-event-track></nav>
   <div class="lab-split">
     <section class="lab-panel" aria-label="أحداث الجلسة">
       <div class="trial-form">
@@ -12,7 +13,7 @@ import Button from '../../../components/design-system/Button.astro';
         <select id="ledger-type" data-ledger-type><option value="">كل الأحداث</option></select>
       </div>
       <p data-ledger-page role="status"></p>
-      <ol class="trial-list" data-ledger-list></ol>
+      <ol class="trial-list" aria-label="التسلسل الزمني للأدلة" data-ledger-list></ol>
       <div class="trial-actions">
         <Button type="button" variant="secondary" data-ledger-prev>السابق</Button>
         <Button type="button" variant="secondary" data-ledger-next>التالي</Button>
@@ -21,8 +22,16 @@ import Button from '../../../components/design-system/Button.astro';
     <section class="lab-panel" aria-label="التحقق والتصدير">
       <div class="trial-actions">
         <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
-        <Button type="button" data-export-report variant="secondary">نزّل تقرير الجلسة</Button>
+        <Button type="button" data-export-report aria-haspopup="dialog" variant="secondary">تصدير تقرير الجلسة</Button>
       </div>
+      <dialog data-export-dialog aria-labelledby="ledger-export-title">
+        <h3 id="ledger-export-title">تصدير تقرير الجلسة</h3>
+        <p>يشمل ملف JSON بيانات التجربة وأحداثها. احفظه في مكان آمن. التقرير ليس شهادة تدقيق موقّعة.</p>
+        <div class="trial-actions">
+          <button type="button" class="ds-button" data-export-cancel autofocus>إلغاء</button>
+          <button type="button" class="ds-button" data-export-confirm>تنزيل JSON</button>
+        </div>
+      </dialog>
       <p class="trial-result" data-chain-result role="status">لم تُفحص السلسلة بعد.</p>
     </section>
   </div>

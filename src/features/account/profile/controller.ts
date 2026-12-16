@@ -168,6 +168,22 @@ async function loadTrial(version: number, refreshOnExpiry = true) {
     const canRead = lifecycle?.can_read === true;
     trial.className = `pill ${canWrite ? 'pill-active' : canRead ? 'pill-neutral' : 'pill-expired'}`;
     trialProducts.hidden = continueTrial.hidden = !canRead;
+    const activity: Record<string,[string,string]> = {
+      firewall:['checks','فحوص'], ledger:['ledger','أحداث'],
+      'risk-engine':['assessments','تقييمات'], 'human-gate':['approvals','طلبات'],
+    };
+    for (const link of trialProducts.querySelectorAll<HTMLAnchorElement>('[data-product]')) {
+      const slug = link.dataset.product!;
+      const enabled = workspace.products?.[slug]?.enabled;
+      const metric = activity[slug];
+      const count = metric && workspace.counts?.[metric[0]];
+      link.querySelector('[data-product-access]')!.textContent =
+        enabled === true ? 'متاح' : enabled === false ? 'غير متاح' : 'غير متحقق';
+      link.querySelector('[data-product-count]')!.textContent =
+        metric && typeof count === 'number' ? metric[1] + ' · ' + count : '—';
+      if (enabled === false) link.removeAttribute('href');
+      else link.href = '/app/lab/' + slug + '/';
+    }
     continueTrial.textContent = canWrite ? 'متابعة التجربة' : 'فتح المختبر للقراءة';
     const start = formatDate(lifecycle?.started_at);
     const end = formatDate(lifecycle?.expires_at);

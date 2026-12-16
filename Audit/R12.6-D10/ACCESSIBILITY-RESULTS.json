@@ -1,0 +1,66 @@
+{
+  "axe": {
+    "consent": {
+      "390": [],
+      "1440": []
+    },
+    "home": {
+      "390": [],
+      "1440": []
+    },
+    "firewall-redact": {
+      "390": [],
+      "1440": []
+    },
+    "firewall": {
+      "390": [],
+      "1440": []
+    },
+    "risk-engine": {
+      "390": [],
+      "1440": []
+    },
+    "human-gate": {
+      "390": [],
+      "1440": []
+    },
+    "human-approved": {
+      "390": [],
+      "1440": []
+    },
+    "ledger": {
+      "390": [],
+      "1440": []
+    },
+    "ledger-verified": {
+      "390": [],
+      "1440": []
+    },
+    "secure-chat": {
+      "390": [],
+      "1440": []
+    },
+    "chat-result": {
+      "390": [],
+      "1440": []
+    },
+    "kernel": {
+      "390": [],
+      "1440": []
+    },
+    "profile": {
+      "390": [],
+      "1440": []
+    },
+    "settings": {
+      "390": [],
+      "1440": []
+    }
+  },
+  "keyboard": [
+    "Enter on menu",
+    "Escape and focus return on mobile drawer",
+    "Escape on settings dialogs"
+  ],
+  "limitations": "No full manual keyboard, assistive technology or WCAG certification"
+}

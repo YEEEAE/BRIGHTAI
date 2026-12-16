@@ -1,4 +1,5 @@
 ---
+import "../../../styles/workspace.css";
 // Unified application shell for the one authenticated AIGAS lab.
 //
 // Every product route shares this frame: navigation, workspace identity, trial
@@ -58,7 +59,9 @@ const icons: Record<string, string> = {
   data-asset-id={assetId ?? ''}
   data-sign-in={signIn}
   data-consent-version={CONSENT_VERSION}>
-  <aside class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
+  <dialog id="lab-drawer" aria-label="التنقل في المختبر"></dialog>
+  <aside id="lab-navigation" class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
+    <button type="button" class="lab-close" hidden>إغلاق القائمة ×</button>
     <a class="lab-app-brand" href={labOverviewPath} aria-label="مساحة عمل BRIGHTAI">
       <BrandLogo />
       <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
@@ -96,6 +99,7 @@ const icons: Record<string, string> = {
 
   <div class="lab-app-body">
     <header class="lab-app-top">
+      <button hidden type="button" class="lab-toggle" aria-controls="lab-navigation" aria-expanded="true">☰ القائمة</button>
       <p class="lab-app-breadcrumb"><a href={labOverviewPath}>مساحة العمل</a><span aria-hidden="true">/</span><b>{current?.name ?? 'نظرة عامة'}</b></p>
       <div class="lab-app-top-actions">
         <span class="lab-app-chip" data-lab-connection>جارٍ التحقق من الاتصال</span>
@@ -106,7 +110,6 @@ const icons: Record<string, string> = {
 
     <main id="main" class="lab-app-main" tabindex="-1">
       <header class="lab-app-heading">
-        <p class="overline">AIGAS / <bdi dir="ltr">{current?.name ?? 'WORKSPACE'}</bdi></p>
         <h1>{heading}</h1>
         <p class="lab-app-intro">{description}</p>
         <div class="lab-app-heading-meta">
@@ -141,7 +144,9 @@ const icons: Record<string, string> = {
       </section>
 
       <div class="lab-app-workspace" data-lab-workspace hidden>
-        <div class="lab-app-lifecycle" aria-label="دورة حياة التجربة">
+        <details class="lab-period-details" open={!section}>
+          <summary>تفاصيل إتاحة المساحة</summary>
+          <div class="lab-app-lifecycle" aria-label="دورة حياة التجربة">
           <div>
             <strong data-lab-state>—</strong>
             <span data-lab-period></span>
@@ -152,7 +157,7 @@ const icons: Record<string, string> = {
             <progress max="100" value="0" aria-label="الوقت المنقضي من التجربة" data-lab-progress></progress>
           </div>
         </div>
-
+        </details>
         {section === 'firewall' && <FirewallWorkspace />}
         {section === 'risk-engine' && <RiskWorkspace />}
         {section === 'human-gate' && <HumanGateWorkspace />}
@@ -161,6 +166,18 @@ const icons: Record<string, string> = {
         {section === 'kernel' && <KernelWorkspace embedded />}
         {!section && (
           <section class="lab-overview" aria-label="نظرة عامة على مساحة العمل">
+            <h2>وحدات الحوكمة</h2>
+            <div class="lab-overview-grid">
+              {productNav.map(product => (
+                <a class="lab-overview-card" href={labRouteForSlug(product.slug)}>
+                  <span class="lab-app-nav-icon" set:html={icons[product.slug]}></span>
+                  <bdi dir="ltr">{product.name}</bdi>
+                  <p>{product.description}</p>
+                  <span class="lab-product-state" data-product-state={product.slug}>فتح ←</span>
+                </a>
+              ))}
+            </div>
+            <h2>نشاط الحوكمة</h2>
             <div class="lab-overview-counts" aria-label="أعداد مساحة العمل">
               <article><strong data-lab-count="assets">—</strong><span>أصول اصطناعية</span></article>
               <article><strong data-lab-count="assessments">—</strong><span>تقييمات مخاطر</span></article>
@@ -168,18 +185,19 @@ const icons: Record<string, string> = {
               <article><strong data-lab-count="approvals">—</strong><span>طلبات Human Gate</span></article>
               <article><strong data-lab-count="ledger">—</strong><span>أحداث Ledger</span></article>
             </div>
-            <h2>المنتجات الخمسة على نواة واحدة</h2>
-            <div class="lab-overview-grid">
-              {productNav.map(product => (
-                <a class="lab-overview-card" href={labRouteForSlug(product.slug)}>
-                  <span class="lab-app-nav-icon" set:html={icons[product.slug]}></span>
-                  <bdi dir="ltr">{product.name}</bdi>
-                  <p>{product.description}</p>
-                  <span aria-hidden="true">فتح ←</span>
-                </a>
-              ))}
+            <div class="lab-activity">
+              <section aria-labelledby="recent-title">
+                <h3 id="recent-title">أحدث الأدلة</h3>
+                <ol data-recent-events></ol>
+                <a href={labRouteForSlug('ledger')}>استكشف السجل ←</a>
+              </section>
+              <section aria-labelledby="pending-title">
+                <h3 id="pending-title">بانتظار المراجعة</h3>
+                <ul data-pending-reviews></ul>
+                <a href={labRouteForSlug('human-gate')}>افتح بوابة القرار ←</a>
+              </section>
             </div>
-            <p class="lab-overview-note">حالة كل منتج ونتائجه تُقرأ من خدمات الخادم الحقيقية داخل مساحة العمل. لا تُعرض نتائج وهمية عند تعطل أي خدمة.</p>
+            <p class="lab-overview-note">اختر وحدة لبدء العمل، أو افتح <a href={labRouteForSlug('kernel')}>نواة الحوكمة</a> لمراجعة الترابط بين المنتجات.</p>
           </section>
         )}
 

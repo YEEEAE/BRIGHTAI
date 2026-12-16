@@ -118,7 +118,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
   const messages = get('chatMessages');
   const empty = get('chatEmpty');
   const nav = get('navSidebar');
-  const drawer = get('evidenceDrawer');
+  const drawer = get<HTMLDialogElement>('evidenceDrawer');
   const search = get<HTMLInputElement>('convSearchInput');
   const sendButton = get<HTMLButtonElement>('sendBtn');
   const retry = get<HTMLButtonElement>('retryBtn');
@@ -228,22 +228,24 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
       openEvidence(result.correlation_id);
     }));
     else body.append(node('p', '', 'تظهر تفاصيل العملية بعد فحص رسالة.'));
-    drawer.inert = false;
-    root.querySelector<HTMLElement>('.chat-main')!.inert = true;
-    drawer.classList.add('is-open');
-    get('drawerBackdrop').classList.add('is-open');
+    drawer.showModal();
     get('toggleEvidenceBtn').setAttribute('aria-expanded', 'true');
     get('closeDrawerBtn').focus();
   }
 
   function closeDrawer() {
-    drawer.classList.remove('is-open');
-    get('drawerBackdrop').classList.remove('is-open');
-    get('toggleEvidenceBtn').setAttribute('aria-expanded', 'false');
-    root.querySelector<HTMLElement>('.chat-main')!.inert = false;
-    drawerTrigger?.focus();
-    drawer.inert = true;
+    drawer.close();
   }
+
+  drawer.addEventListener('close', () => {
+    get('toggleEvidenceBtn').setAttribute('aria-expanded', 'false');
+    if (!drawerTrigger?.isConnected) get('toggleEvidenceBtn').focus();
+  });
+  drawer.addEventListener('click', event => {
+    if (event.target !== drawer) return;
+    const bounds = drawer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right) closeDrawer();
+  });
 
   function trace(result: ChatResult) {
     const details = node('details', 'gov-trace');
@@ -451,7 +453,7 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
     lastEvidence = undefined;
     conversations.length = 0;
     input.value = search.value = '';
-    if (!drawer.inert) closeDrawer();
+    if (drawer.open) closeDrawer();
     get('drawerBody').replaceChildren();
     get('toast').textContent = '';
     modelStatus('اتصال النموذج غير متحقق');
@@ -474,23 +476,15 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
   const narrow = matchMedia('(max-width: 960px)');
   showNav(!narrow.matches);
   narrow.addEventListener('change', event => showNav(!event.matches));
-  get('toggleNavBtn').addEventListener('click', () => showNav(nav.inert));
+  get('toggleNavBtn').addEventListener('click', () => {
+    showNav(nav.inert);
+    if (!nav.inert && narrow.matches) search.focus();
+  });
   get('collapseNavInnerBtn').addEventListener('click', () => showNav(false));
-  get('toggleEvidenceBtn').addEventListener('click', () => drawer.inert ? showDrawer() : closeDrawer());
+  get('toggleEvidenceBtn').addEventListener('click', () => drawer.open ? closeDrawer() : showDrawer());
   get('closeDrawerBtn').addEventListener('click', closeDrawer);
-  get('drawerBackdrop').addEventListener('click', closeDrawer);
   root.addEventListener('keydown', event => {
-    if (event.key === 'Tab' && !drawer.inert) {
-      const stops = drawer.querySelectorAll<HTMLElement>('button, a[href]');
-      const target = event.shiftKey ? stops[0] : stops[stops.length - 1];
-      if (document.activeElement === target) {
-        event.preventDefault();
-        (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
-      }
-    }
-    if (event.key !== 'Escape') return;
-    if (!drawer.inert) closeDrawer();
-    else if (!nav.inert && matchMedia('(max-width: 960px)').matches) showNav(false);
+    if (event.key === 'Escape' && !drawer.open && !nav.inert && narrow.matches) showNav(false);
   });
   get('newChatBtn').addEventListener('click', () => {
     startConversation();

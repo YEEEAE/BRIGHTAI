@@ -1,0 +1,93 @@
+---
+import { productNavigation } from '../../../shared/product-navigation.mjs';
+const paths = [
+  ['firewall','جدار الحماية','فحص المحتوى','قرار السياسة','تسجيل الحدث'],
+  ['risk-engine','محرك المخاطر','تحديد الاحتمالية والأثر','تقدير المخاطر','حفظ التقييم'],
+  ['human-gate','القرار البشري','فحص أهلية المراجع','اختيار القرار','تسجيل المبرّر'],
+  ['ledger','سجل الأدلة','تحديد الحدث','قراءة البصمة','التحقق من التسلسل'],
+  ['secure-chat','المحادثة الآمنة','فحص المدخلات','التحقق من الإذن','مراجعة الاستجابة'],
+].map(([slug,label,...steps]) => ({
+  ...productNavigation.find(item => item.slug === slug)!,label,steps
+}));
+---
+<section class="kernel-map" aria-labelledby="kernel-map-title" data-kernel-map>
+  <header>
+    <h2 id="kernel-map-title">المخطط المعماري التفاعلي</h2>
+    <span>العلاقات توضيحية ولا تعبّر عن اتصال حي</span>
+  </header>
+  <div class="map-stage" role="group" aria-label="اختر منتجًا لعرض مسار الحوكمة">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {['50 15','81 40','81 80','19 80','19 40'].map((point,i) =>
+        <path d={'M50 50L'+point} class:list={{selected:i===0}} vector-effect="non-scaling-stroke" />)}
+    </svg>
+    <strong><bdi>AIGAS Kernel</bdi><small>الهوية · الصلاحيات · السياسات</small></strong>
+    {paths.map((p,i) => (
+      <button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'relation-'+p.slug}>
+        {p.label} <bdi>{p.name}</bdi>
+      </button>
+    ))}
+  </div>
+  <div class="map-info" aria-live="polite" aria-atomic="true">
+    {paths.map((p,i) => (
+      <div id={'relation-'+p.slug} hidden={i!==0}>
+        <a href={p.workspacePath}>فتح {p.label} ←</a>
+        <p>{p.scope}</p>
+        <ol>{p.steps.map(step=><li>{step}</li>)}</ol>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>('[data-kernel-map]')) {
+    const buttons = [...map.querySelectorAll('button')];
+    const lines = map.querySelectorAll('path');
+    const panels = map.querySelectorAll<HTMLElement>('.map-info > div');
+    const select = (index:number) => {
+      buttons.forEach((button,i)=>{
+        button.setAttribute('aria-pressed',String(index===i));
+        lines[i].classList.toggle('selected',index===i);
+        panels[i].hidden=index!==i;
+      });
+    };
+    buttons.forEach((button,i)=>{
+      button.addEventListener('click',()=>select(i));
+      button.addEventListener('keydown',event=>{
+        const next = {ArrowLeft:i+1,ArrowDown:i+1,ArrowRight:i-1,ArrowUp:i-1,Home:0,End:buttons.length-1}[event.key];
+        if(next===undefined) return;
+        event.preventDefault();
+        const index=(next+buttons.length)%buttons.length;
+        buttons[index].focus();
+        select(index);
+      });
+    });
+  }
+</script>
+<style>
+  .kernel-map { container-type:inline-size; background:white; border:1px solid var(--border-default); border-radius:var(--radius-md); }
+  .kernel-map header,.map-info { padding:var(--space-4); font-size:var(--text-sm); }
+  .kernel-map header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+  .kernel-map h2 { font-size:var(--text-h3); margin:0; }
+  .map-stage { position:relative; display:grid; gap:12px; padding:16px; background:linear-gradient(90deg,#eef0f2 1px,transparent 1px),linear-gradient(#eef0f2 1px,transparent 1px); background-size:32px 32px; }
+  .map-stage svg { display:none; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .map-stage path { stroke:var(--neutral-400); stroke-dasharray:4 3; }
+  .map-stage path.selected { stroke:var(--green-600); stroke-width:2; }
+  .map-stage strong,.map-stage button { z-index:1; padding:10px; min-height:44px; border-radius:var(--radius-sm); text-align:center; }
+  .map-stage strong { color:white; background:var(--bg-inverse); }
+  .map-stage small { display:block; }
+  .map-stage button { background:white; border:1px solid var(--border-default); color:var(--ink-primary); cursor:pointer; font-size:var(--text-sm); }
+  .map-stage button[aria-pressed=true] { border:2px solid var(--green-600); background:var(--green-50); font-weight:bold; }
+  .map-stage button[aria-pressed=true]::before { content:'✓ '; }
+  .map-info { background:var(--bg-panel); }
+  .map-info a { display:inline-flex; align-items:center; min-height:44px; color:var(--blue-700); }
+  .map-info ol { display:flex; flex-wrap:wrap; gap:8px 32px; list-style:decimal inside; padding:0; }
+  @container (min-width:680px) {
+    .map-stage { grid-template-columns:32% 36% 32%; grid-template-rows:30% 40% 30%; gap:0; min-height:360px; align-items:center; justify-items:center; }
+    .map-stage svg { display:block; }
+    .map-stage strong { grid-area:2/2; }
+    button:nth-of-type(1) { grid-area:1/2; }
+    button:nth-of-type(2) { grid-area:2/1; }
+    button:nth-of-type(3) { grid-area:3/1; }
+    button:nth-of-type(4) { grid-area:3/3; }
+    button:nth-of-type(5) { grid-area:2/3; }
+  }
+</style>

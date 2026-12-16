@@ -12,9 +12,6 @@
   --border-hairline: #eeeeee;
   --track-bg: #dddddd;
 
-  --strip-identity: #1578f2;
-  --strip-trial: #f8613f;
-  --strip-membership: #9082f2;
 
   --state-active-bg: #d8eee4;
   --state-active-ink: #216548;
@@ -23,7 +20,7 @@
   --state-neutral-bg: #eeeeee;
   --state-neutral-ink: #555555;
 
-  --radius-window: 28px;
+  --radius-window: var(--radius-md);
   --radius-panel: 18px;
   --radius-control: 12px;
   --radius-tag: 10px;
@@ -47,7 +44,7 @@
   /* Main Grid */
   .account-grid {
     display: grid;
-    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
@@ -61,6 +58,7 @@
 
   /* Card Base */
   .card {
+    border-block-start: 1px solid var(--border-subtle);
     border-radius: var(--radius-window);
     overflow: hidden;
     position: relative;
@@ -76,23 +74,7 @@
   }
 
   .card-panel {
-    background-color: var(--surface-panel);
-  }
-
-  .card-strip {
-    height: 10px;
-    width: 100%;
-    transform-origin: right center;
-    animation: stripDraw 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .strip-identity { background-color: var(--strip-identity); animation-delay: 160ms; }
-  .strip-trial { background-color: var(--strip-trial); animation-delay: 60ms; }
-  .strip-membership { background-color: var(--strip-membership); animation-delay: 110ms; }
-
-  @keyframes stripDraw {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    background-color: var(--bg-panel);
   }
 
   .card-body {
@@ -161,7 +143,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: var(--strip-trial);
+    background-color: var(--amber-700);
     border: 3px solid var(--surface-main);
     color: var(--surface-main);
     display: flex;
@@ -626,7 +608,7 @@
 
   .skeleton-grid.active {
     display: grid;
-    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -775,7 +757,7 @@
   [hidden] { display: none !important; }
 }
 
-html[data-motion='reduce'] .profile :is(.card-strip, .skel-line, .skel-circle) { animation: none; }
+html[data-motion='reduce'] .profile :is(.skel-line, .skel-circle) { animation: none; }
 html[data-motion='reduce'] .profile :is(.card, .btn, .action-tile, .expand-btn, .expand-btn svg, progress) { transition: none; }
 
 .account-page .profile-top .account-top-inner {
@@ -846,3 +828,31 @@ html[data-motion='reduce'] .profile-progress::-webkit-progress-value { transitio
 .profile [data-profile-memberships] { list-style: none; margin: 0; padding: 0; }
 .profile :is(dl, dd) { margin-inline: 0; }
 .profile .tile-desc { display: block; }
+
+.profile .product-list { display: grid; inline-size:100%; gap:0; }
+.profile .product-list .product-item {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  gap:10px;
+  align-items:center;
+  border:0;
+  border-block-end:1px solid var(--border-subtle);
+  border-radius:0;
+  background:white;
+  padding:8px 0;
+  font-size:var(--text-xs);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.profile [data-product-access] { color:var(--ink-secondary); }
+.profile .product-item[href] [data-product-access] { color:var(--green-600); }
+.profile .product-item bdi { text-align:right; }
+.profile .identity-hero { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; text-align:start; }
+.profile .identity-hero .avatar-wrap { grid-row:span 2; margin:0; }
+.profile .identity-hero .avatar-circle { width:52px; height:52px; font-size:22px; }
+.profile .identity-email-row { justify-content:flex-start; min-inline-size:0; }
+@media(min-width: 960px) {
+  .profile .account-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .profile .account-grid .left-column { display:contents; }
+  .profile .card-panel { grid-column:1/-1; }
+}

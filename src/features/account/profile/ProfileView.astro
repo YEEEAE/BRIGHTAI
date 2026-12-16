@@ -10,7 +10,7 @@ const accountLinks = [
   { href: '/app/lab/', label: 'مساحة العمل', description: 'المدة والمنتجات', icon: 'trial' },
 ];
 ---
-<section class="profile page-shell" data-profile aria-label="الملف الشخصي">
+<section class="profile page-shell" data-profile aria-label="بيانات الحساب والتجربة">
   <p data-profile-status role="status" aria-live="polite" class="profile-feedback">جارٍ التحقق من حسابك…</p>
   <div class="skeleton-grid active" data-profile-loading aria-hidden="true">
     <div class="skel-card"><div class="skel-circle"></div><div class="skel-line skel-medium"></div><div class="skel-line"></div></div>
@@ -29,7 +29,6 @@ const accountLinks = [
   <div data-profile-details hidden>
     <div class="account-grid">
       <section class="card card-white" aria-labelledby="identity-heading">
-        <div class="card-strip strip-identity" aria-hidden="true"></div>
         <div class="card-body">
           <div class="card-header">
             <h1 class="card-title" id="identity-heading">الملف الشخصي</h1>
@@ -69,7 +68,6 @@ const accountLinks = [
 
       <div class="left-column">
         <section class="card card-secondary" aria-labelledby="trial-heading">
-          <div class="card-strip strip-trial" aria-hidden="true"></div>
           <div class="card-body">
             <div class="card-header"><h2 class="card-title" id="trial-heading">نظرة عامة على التجربة</h2></div>
             <div class="trial-status-row">
@@ -89,10 +87,10 @@ const accountLinks = [
               </dl>
             </div>
             <nav class="trial-products" aria-label="منتجات مساحة التجربة" data-profile-products hidden>
-              <span class="trial-products-label">المنتجات المتاحة</span>
+              <span class="trial-products-label">المنتجات ونشاط المساحة</span>
               <div class="product-list">
                 {productNavigation.map(({ slug, name }) => (
-                  <a class="product-item" href={`/app/lab/${slug}/`}><bdi dir="ltr">{slug === 'firewall' ? 'AI Firewall' : name}</bdi></a>
+                  <a class="product-item" data-product={slug} href={`/app/lab/${slug}/`}><bdi dir="ltr">{slug === 'firewall' ? 'AI Firewall' : name}</bdi><span data-product-access></span><span data-product-count></span></a>
                 ))}
               </div>
             </nav>
@@ -103,7 +101,6 @@ const accountLinks = [
           </div>
         </section>
         <section class="card card-panel" aria-labelledby="membership-heading">
-          <div class="card-strip strip-membership" aria-hidden="true"></div>
           <div class="card-body">
             <div class="card-header">
               <h2 class="card-title" id="membership-heading">العضويات والأدوار</h2>

@@ -7,6 +7,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
 }) {
   mountExercise(root);
   const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
+  const track = root.querySelector<HTMLElement>('[data-event-track]')!;
   const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
   const setResult = (element: HTMLElement, value: string) => { element.textContent = value; };
 
@@ -56,12 +57,29 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     ledgerPrev.disabled = ledgerPageIndex === 0;
     ledgerNext.disabled = ledgerPageIndex >= pages - 1;
     ledgerPage.textContent = entries.length ? `${ledgerPageIndex + 1} / ${pages} · ${entries.length} حدث` : 'لا توجد أحداث مطابقة.';
-    ledgerList.replaceChildren(...entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize).map(entry => {
+    const visible = entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize);
+    track.replaceChildren();
+    track.hidden = !visible.length;
+    ledgerList.replaceChildren(...visible.map(entry => {
       const row = item(`#${entry.sequence_no} · ${entry.event_type}`,
         new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
       const details = document.createElement('details');
       const title = document.createElement('summary');
       title.textContent = 'تفاصيل الدليل';
+      title.setAttribute('aria-label', 'تفاصيل الدليل رقم ' + entry.sequence_no);
+      details.id = 'event-' + entry.sequence_no;
+      const step = document.createElement('button');
+      step.type = 'button';
+      step.textContent = '#' + entry.sequence_no + ' · ' + entry.event_type;
+      step.dir = 'ltr';
+      step.setAttribute('aria-controls', details.id);
+      step.setAttribute('aria-expanded','false');
+      details.addEventListener('toggle',()=>step.setAttribute('aria-expanded',String(details.open)));
+      step.addEventListener('click',()=>{
+        details.open = !details.open;
+        if (details.open) title.focus();
+      });
+      track.prepend(step);
       details.append(title);
       const fields = document.createElement('dl');
       for (const [key, value] of Object.entries({
@@ -161,7 +179,12 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     return `${result.state} · ${result.reason} · عدد الإيصالات المفحوصة ${result.checked}${failure}`;
   });
 
-  action('[data-export-report]', 'جارٍ تجهيز التقرير…', async () => {
+  const exportDialog = root.querySelector<HTMLDialogElement>('[data-export-dialog]')!;
+  const exportButton = root.querySelector<HTMLButtonElement>('[data-export-report]')!;
+  root.querySelector('[data-export-cancel]')!.addEventListener('click',()=>exportDialog.close());
+  exportButton.addEventListener('click',()=>exportDialog.showModal());
+  root.querySelector('[data-export-confirm]')!.addEventListener('click',()=>exportDialog.close());
+  action('[data-export-confirm]', 'جارٍ تجهيز التقرير…', async () => {
     const result = await call<{ report: unknown; digest: string }>('report');
     const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);

@@ -21,7 +21,7 @@ const path = Astro.url.pathname;
       <p class="lab-nav-heading">المنتجات</p>
       <a href={labOverviewPath} data-nav-overview title="نظرة عامة" aria-current={path === labOverviewPath ? 'page' : undefined}><span aria-hidden="true">⌂</span><span class="lab-nav-label">نظرة عامة</span></a>
       {products.map(([slug, label, d]) => <a href={labRouteForSlug(slug)} data-lab-product={slug} title={label} aria-current={path === labRouteForSlug(slug) ? 'page' : undefined}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={d}/></svg><span class="lab-nav-label" dir="ltr">{label}</span></a>)}
-      <a href={labRouteForSlug('kernel')} title="Kernel" aria-current={path === labRouteForSlug('kernel') ? 'page' : undefined}><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel</span></a>
+      <a data-nav-kernel href={labRouteForSlug('kernel')} title="Kernel" aria-current={path === labRouteForSlug('kernel') ? 'page' : undefined}><span aria-hidden="true">▦</span><span class="lab-nav-label" dir="ltr">Kernel</span></a>
       <p class="lab-nav-heading">الحساب</p>
       <a href="/app/profile/" data-nav-profile title="الملف الشخصي"><span aria-hidden="true">♙</span><span class="lab-nav-label">الملف الشخصي</span></a>
       <a href="/app/settings/" data-nav-settings title="الإعدادات"><span aria-hidden="true">⚙</span><span class="lab-nav-label">الإعدادات</span></a>

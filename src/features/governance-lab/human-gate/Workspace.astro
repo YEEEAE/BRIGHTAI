@@ -6,21 +6,39 @@ import './styles.css';
 <section id="human-gate" class="lab-product hg-panel" data-lab-panel tabindex="-1" aria-labelledby="human-gate-title" hidden>
   <div class="hg-shell">
     <header class="topbar">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-          <rect width="38" height="38" rx="4" fill="#111111"></rect>
-          <path d="M9 29L29 9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square"></path>
-        </svg>
-        <span class="brand-name en" dir="ltr">BRIGHT AI</span>
-      </div>
       <div class="lab-badge" role="status">
         <span class="lab-badge-dot" aria-hidden="true"></span>
         <span>بيانات اصطناعية · قرارات مسجّلة على الخادم</span>
       </div>
     </header>
 
-    <div class="lab-window hg-window">
       <h2 id="human-gate-title" class="hg-visually-hidden">القرار البشري Human Gate</h2>
+    <div class="hg-review">
+      <section class="hg-panel-card" aria-labelledby="hg-queue-title">
+        <div class="section-heading">
+          <div><h3 id="hg-queue-title">طلبات المراجعة</h3></div>
+          <span data-hg-count class="hg-count">—</span>
+        </div>
+        <div class="hg-filters">
+          <label class="hg-filter" for="hg-search">بحث في الطلبات
+            <input id="hg-search" type="search" maxlength="128" data-hg-search />
+          </label>
+          <label class="hg-filter" for="hg-status-filter">الحالة
+            <select id="hg-status-filter" data-hg-status-filter>
+              <option value="">الكل</option>
+              <option value="PENDING">بانتظار القرار</option>
+              <option value="APPROVED">موافَق عليه</option>
+              <option value="REJECTED">مرفوض</option>
+              <option value="EXPIRED">منتهي الصلاحية</option>
+            </select>
+          </label>
+          <button type="button" class="btn-secondary" data-hg-clear hidden>امسح التصفية</button>
+        </div>
+        <p class="hg-empty" data-hg-empty hidden>لا توجد طلبات مطابقة داخل مساحة العمل.</p>
+        <ul aria-labelledby="hg-queue-title" class="hg-queue" data-approvals></ul>
+      </section>
+
+    <div class="lab-window hg-window">
 
       <div class="control-strip">
         <span class="strip-meta">راجع الطلب الاصطناعي، افتح الأدلة الداعمة، ثم سجّل قرارك ومبرّرك</span>
@@ -129,31 +147,8 @@ import './styles.css';
       </section>
     </div>
 
+    </div>
     <div class="hg-supplement">
-      <section class="hg-panel-card" aria-labelledby="hg-queue-title">
-        <div class="section-heading">
-          <div><h3 id="hg-queue-title">طلبات المراجعة</h3></div>
-          <span data-hg-count class="hg-count">—</span>
-        </div>
-        <div class="hg-filters">
-          <label class="hg-filter" for="hg-search">بحث في الطلبات
-            <input id="hg-search" type="search" maxlength="128" data-hg-search />
-          </label>
-          <label class="hg-filter" for="hg-status-filter">الحالة
-            <select id="hg-status-filter" data-hg-status-filter>
-              <option value="">الكل</option>
-              <option value="PENDING">بانتظار القرار</option>
-              <option value="APPROVED">موافَق عليه</option>
-              <option value="REJECTED">مرفوض</option>
-              <option value="EXPIRED">منتهي الصلاحية</option>
-            </select>
-          </label>
-          <button type="button" class="btn-secondary" data-hg-clear hidden>امسح التصفية</button>
-        </div>
-        <p class="hg-empty" data-hg-empty hidden>لا توجد طلبات مطابقة داخل مساحة العمل.</p>
-        <ul class="hg-queue" data-approvals></ul>
-      </section>
-
       <section class="hg-panel-card" aria-labelledby="hg-create-title">
         <div class="section-heading">
           <div><h3 id="hg-create-title">طلب مراجعة جديد</h3></div>

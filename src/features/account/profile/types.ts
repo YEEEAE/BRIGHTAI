@@ -5,6 +5,8 @@ export interface TrialSummary {
   state: string;
   purge_confirmed?: boolean;
   lifecycle?: TrialLifecycle;
+  products?: Record<string, {enabled:boolean}>;
+  counts?: Record<string, number>;
 }
 
 export interface LegacyTrialSummary {

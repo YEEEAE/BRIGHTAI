@@ -10,11 +10,21 @@
       <section id="workspace" aria-labelledby="workspace-heading"><h2 id="workspace-heading" tabindex="-1">مساحة العمل</h2><label>المؤسسة <select data-workspace><option value="">جارٍ التحميل…</option></select></label><p data-workspace-detail></p><a data-manage-members href="/app/lab/kernel/#members-title" hidden>إدارة الأعضاء</a><p data-workspace-status role="status"></p></section>
       <section id="appearance" aria-labelledby="appearance-heading"><h2 id="appearance-heading" tabindex="-1">المظهر</h2><p>تُحفظ هذه التفضيلات في هذا المتصفح فقط.</p><form data-prefs><fieldset><legend>الكثافة</legend><label><input type="radio" name="density" value="comfortable" checked /> مريحة</label><label><input type="radio" name="density" value="compact" /> مضغوطة</label></fieldset><fieldset><legend>الحركة</legend><label><input type="radio" name="motion" value="system" checked /> حسب الجهاز</label><label><input type="radio" name="motion" value="reduce" /> تقليل الحركة</label></fieldset><label>حجم النص <select name="scale"><option value="100">١٠٠٪</option><option value="112">١١٢٪</option><option value="125">١٢٥٪</option></select></label><button type="button" data-reset-prefs>استعادة الافتراضي</button></form><p data-prefs-status role="status"></p></section>
       <section id="data" aria-labelledby="data-heading"><h2 id="data-heading" tabindex="-1">البيانات</h2><p>نزّل نسخة JSON من بيانات حسابك المتاحة، بما فيها حالة تجربة الحوكمة وموافقتها.</p><p><a href="/privacy/">سياسة الخصوصية</a> · <a href="/trust/">مركز الثقة</a> · <a href="/app/lab/">مساحة عمل الحوكمة</a></p><button type="button" data-export>تنزيل البيانات</button><p data-export-status role="status"></p></section>
-      <section id="danger" aria-labelledby="danger-heading"><h2 id="danger-heading" tabindex="-1">حذف الحساب</h2><p>هذا طلب للمراجعة، ولا يُنفّذ حذف الحساب تلقائيًا عند إرساله.</p><p data-deletion-status id="deletion-status" role="status">جارٍ التحقق من حالة الطلب…</p><button type="button" data-cancel-deletion hidden>إلغاء طلب الحذف</button><form data-delete-form><label>سبب الطلب (اختياري) <textarea name="reason" maxlength="500" aria-describedby="reason-error"></textarea></label><p id="reason-error" role="alert"></p><label>اكتب «حذف» للتأكيد <input name="confirmation" autocomplete="off" spellcheck="false" required /></label><label><input type="checkbox" name="acknowledge" required /> أؤكد رغبتي في طلب حذف الحساب.</label><button disabled>طلب حذف الحساب</button></form></section>
+      <section id="danger" aria-labelledby="danger-heading"><h2 id="danger-heading" tabindex="-1">حذف الحساب</h2><p>هذا طلب للمراجعة، ولا يُنفّذ حذف الحساب تلقائيًا عند إرساله.</p><p data-deletion-status id="deletion-status" role="status">جارٍ التحقق من حالة الطلب…</p><button type="button" data-cancel-deletion hidden>إلغاء طلب الحذف</button><button type="button" data-open-deletion aria-haspopup="dialog" hidden>طلب حذف الحساب</button>
+        <dialog data-deletion-dialog aria-labelledby="deletion-title">
+          <h3 id="deletion-title">طلب حذف الحساب</h3>
+          <p>سيرسل الطلب للمراجعة. لن يُحذف الحساب فورًا.</p>
+          <p role="status" data-deletion-feedback></p>
+          <form data-delete-form hidden><label>سبب الطلب (اختياري) <textarea name="reason" maxlength="500" aria-describedby="reason-error"></textarea></label><p id="reason-error" role="alert"></p><label>اكتب «حذف» للتأكيد <input name="confirmation" autocomplete="off" spellcheck="false" required /></label><label><input type="checkbox" name="acknowledge" required /> أؤكد رغبتي في طلب حذف الحساب.</label><button disabled>طلب حذف الحساب</button></form>
+          <button type="button" data-close-deletion autofocus>إلغاء</button>
+        </dialog>
+      </section>
     </div></div></div>
   </div>
 <script>import '../../../scripts/settings';</script>
 <style>
+dialog { inline-size:min(92vw,28rem); padding:var(--space-6); }
+dialog button { margin-block-start:var(--space-3); }
 .settings { max-width: 76rem; margin-inline:auto; min-width:0; padding: clamp(16px, 3vw, 36px); }
 .settings header { margin-block-end: 1.25rem; }
 .settings header p { color: #4c4c4c; }
@@ -23,7 +33,7 @@
 .settings-nav a { display:inline-flex; align-items:center; flex:none; min-height:44px; padding:.65rem .85rem; border:1px solid var(--border-subtle); border-radius:12px; background:#fff; }
 .settings-nav a[aria-current] { font-weight:700; background:#111; color:#fff; }
 #danger { border-block-start: 5px solid #a02f3d; }
-section { min-width:0; overflow-wrap:anywhere; scroll-margin-top:1rem; border:1px solid var(--border-subtle); border-radius:24px; background:#fff; padding:clamp(1rem,3vw,2rem); margin-block:1rem; }
+section { min-width:0; overflow-wrap:anywhere; scroll-margin-top:1rem; border:0; border-block-end:1px solid var(--border-subtle); border-radius:0; background:#fff; padding:clamp(1rem,3vw,2rem); margin-block:1rem; }
 h2 { scroll-margin-top:1rem; }
 form { display:grid; gap:.8rem; max-width:35rem; margin-block:1rem; }
 label { display:grid; gap:.35rem; } label:has(input[type=checkbox]), label:has(input[type=radio]) { display:flex; align-items:center; min-height:44px; gap:.5rem; }

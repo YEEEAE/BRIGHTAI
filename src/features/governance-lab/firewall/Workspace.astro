@@ -5,15 +5,6 @@ import "./styles.css";
 <div class="shell">
     <!-- Minimal BRIGHT AI Header -->
     <header class="app-header">
-      <div class="brand-group">
-        <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="24" height="24" rx="6" stroke="#0a0a0a" stroke-width="2.5"/>
-          <rect x="8" y="8" width="12" height="12" rx="2" fill="#0a0a0a"/>
-        </svg>
-        <span class="brand-wordmark ltr">BRIGHT AI</span>
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="product-tag ltr">AI Firewall Workbench</span>
-      </div>
       <div class="header-status">
         <span class="status-pill">
           <span class="status-dot synthetic" aria-hidden="true"></span>
@@ -28,17 +19,10 @@ import "./styles.css";
 
     <!-- Main White Application Window -->
     <div class="workbench-window">
-      <!-- 1. Product Title & Concise Description -->
       <div class="window-top">
-        <div class="window-title-group">
-          <h2 id="firewall-title">منصة فحص أمان الذكاء الاصطناعي</h2>
-          <p>فحص المدخلات قبل إرسالها إلى النماذج اللغوية، كشف البيانات الحساسة ومحاولات حقن التعليمات، وتطبيق سياسات الحجب أو التنقيح.</p>
-        </div>
-        <div class="env-sim-control">
-          <span>حالة النظام</span> <strong id="systemState">جارٍ التحقق</strong>
-        </div>
+        <h2 id="firewall-title">سيناريوهات الفحص الجاهزة</h2>
+        <strong id="systemState" role="status">جارٍ التحقق</strong>
       </div>
-
       <!-- 2. Horizontal Scenario Selection Chips -->
       <div class="scenario-bar" role="group" aria-label="سيناريوهات الفحص">
         <button class="scenario-chip active" data-scenario="normal" type="button" aria-pressed="true">طلب طبيعي</button>
@@ -50,48 +34,7 @@ import "./styles.css";
         <button class="scenario-chip" data-scenario="review" type="button" aria-pressed="false">يتطلب مراجعة بشرية</button>
       </div>
 
-      <!-- 3. Contextual Control Strip -->
-      <div class="control-strip">
-        <div class="control-group">
-          <div class="select-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
-            <label for="policySelect">السياسة:</label>
-            <select id="policySelect" disabled><option>سياسة مساحة التجربة</option></select>
-          </div>
-
-          <div class="select-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-            <label for="contextSelect">السياق:</label>
-            <select id="contextSelect" disabled><option>مساحة التجربة</option></select>
-          </div>
-        </div>
-
-        <div class="action-group">
-          <button type="button" class="btn btn-secondary" id="resetBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-            </svg>
-            <span>إعادة تعيين</span>
-          </button>
-          <button type="button" class="btn btn-primary" id="inspectBtn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-            <span>فحص المحتوى</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 4. Two-column Inspection Workspace -->
+      <p class="policy-note">تُطبّق سياسة مساحة التجربة على النص الاصطناعي.</p>
       <div class="workspace-grid">
         <!-- Right Panel (RTL): Inspection Input -->
         <section class="panel-card" id="inputPanelCard" aria-label="مدخلات الفحص">
@@ -114,7 +57,7 @@ import "./styles.css";
           <div class="editor-area-wrap">
             <textarea
               id="check-text" name="text" aria-label="محرر المحتوى"
-              class="content-editor"
+              class="content-editor" dir="auto"
               maxlength="1000"
               placeholder="أدخل النص أو اختر سيناريو من الأعلى لبدء الفحص..."
             ></textarea>
@@ -122,11 +65,25 @@ import "./styles.css";
 
           <div class="editor-footer">
             <span id="editorStateLabel">الحالة: جاهز للتحرير</span>
-            <span class="ltr mono">UTF-8 • Synthetic Fixture</span>
+        <div class="action-group">
+          <button type="button" class="btn btn-secondary" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            <span>إعادة تعيين</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="inspectBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <span>فحص المحتوى</span>
+          </button>
+        </div>
           </div>
         </section>
 
-        <!-- Left Panel (RTL): Inspection Outcome -->
+
         <section class="outcome-panel" id="outcomePanel" aria-label="نتائج الفحص">
           <!-- Level 1: Governance Decision -->
           <div class="decision-card state-neutral" id="decisionCard" role="status" aria-live="polite" data-check-result>

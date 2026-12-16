@@ -435,6 +435,7 @@ try {
   const accountExport = JSON.parse(await readFile(await exportFile.path(), 'utf8'));
   assert.ok(accountExport.trialWorkspace.tenantId);
   await settingsPage.locator('[data-deletion-status]').filter({ hasText: 'لا يوجد طلب حذف' }).waitFor();
+  await settingsPage.locator('[data-open-deletion]').click();
   const deleteForm = settingsPage.locator('[data-delete-form]');
   assert.equal(await deleteForm.locator('button').isDisabled(), true);
   await deleteForm.locator('[name=confirmation]').fill('حذف');
@@ -903,6 +904,7 @@ try {
   await exercise.locator('[data-chain-result]').filter({ hasText: 'CHAIN_MATCH' }).waitFor();
   const download = browserPage.waitForEvent('download');
   await exercise.locator('[data-export-report]').click();
+  await exercise.locator('[data-export-confirm]').click();
   assert.equal((await download).suggestedFilename(), 'brightai-trial-report.json');
   console.log('PASS Ledger: two receipts, verify every receipt, detect upstream tampering, restore, exact original DB equality, network failure/recovery, report download');
 

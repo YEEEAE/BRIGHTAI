@@ -19,13 +19,9 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
       <div class="split-grid">
         <div>
           <div class="col-heading">
-            <h2 id="risk-engine-title">1. وصف الحالة ومصفوفة المخاطر</h2>
+            <h2 id="risk-engine-title">مصفوفة المخاطر</h2>
             <span>إدخال قابل للتعديل</span>
           </div>
-
-          <form id="risk-assess-form" class="message-box" data-assess-form>
-            <label class="field-label" for="use-case-input">وصف حالة الاستخدام الاصطناعية</label>
-            <textarea id="use-case-input" class="text-area" name="description" required minlength="2" maxlength="300">{scenarios[0].description}</textarea>
 
             <div class="matrix-section" role="group" aria-labelledby="risk-matrix-label">
               <span class="field-label" id="risk-matrix-label">اختر الاحتمالية والأثر على المصفوفة</span>
@@ -37,12 +33,56 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
                   {axes.map(likelihood => {
                     const cell = evaluateRisk({ likelihood: likelihood.value, impact: impact.value });
                     const selected = likelihood.value === 2 && impact.value === 3;
-                    return <button type="button" class={selected ? 'matrix-cell selected' : 'matrix-cell'} data-risk-choice={`${likelihood.value}-${impact.value}`} aria-pressed={selected ? 'true' : 'false'} aria-label={`الاحتمال ${likelihood.value}، الأثر ${impact.value}، ${cell.risk_label}، الدرجة ${cell.score}`}>{cell.score} · {cell.risk_label}</button>;
+                    return <button type="button" class={selected ? 'matrix-cell selected' : 'matrix-cell'} data-tier={cell.risk_level} data-risk-choice={`${likelihood.value}-${impact.value}`} aria-pressed={selected ? 'true' : 'false'} aria-label={`الاحتمال ${likelihood.value}، الأثر ${impact.value}، ${cell.risk_label}، الدرجة ${cell.score}`}>{cell.score} · {cell.risk_label}</button>;
                   })}
                 </>)}
               </div>
             </div>
 
+        </div>
+        <div>
+          <form id="risk-assess-form" class="message-box" data-assess-form>
+            <label class="field-label" for="use-case-input">وصف حالة الاستخدام الاصطناعية</label>
+            <textarea id="use-case-input" class="text-area" name="description" required minlength="2" maxlength="300">{scenarios[0].description}</textarea>
+
+        <section aria-labelledby="risk-input-details">
+          <h3 id="risk-input-details">بيانات التقييم</h3>
+          <div class="risk-field">
+            <label class="field-label" for="assess-asset">الأصل</label>
+            <select id="assess-asset" name="asset_id" required></select>
+            <small id="risk-asset-meta"></small>
+          </div>
+
+          <details class="risk-details">
+            <summary>اختيار الاحتمالية والأثر</summary>
+            <div class="risk-fields risk-field">
+              <label for="assess-likelihood">الاحتمالية
+                <select id="assess-likelihood" name="likelihood">{axes.map(axis => <option value={axis.value} selected={axis.value === 2}>{axis.label} ({axis.value})</option>)}</select>
+              </label>
+              <label for="assess-impact">الأثر
+                <select id="assess-impact" name="impact">{axes.map(axis => <option value={axis.value} selected={axis.value === 3}>{axis.label} ({axis.value})</option>)}</select>
+              </label>
+            </div>
+          </details>
+
+          <details class="risk-details">
+            <summary>الضوابط والخطر المتبقي والمعالجة</summary>
+            <label class="field-label" for="risk-controls">الضوابط الحالية</label>
+            <textarea id="risk-controls" name="controls" class="text-area" maxlength="300"></textarea>
+            <label class="field-label" for="risk-effectiveness">تقدير فاعلية الضوابط ومبرراته</label>
+            <textarea id="risk-effectiveness" name="effectiveness" class="text-area" maxlength="300"></textarea>
+            <div class="risk-fields risk-field">
+              <label for="risk-residual-likelihood">الاحتمالية المتبقية
+                <select id="risk-residual-likelihood" name="residual_likelihood"><option value="">بدون تقدير</option>{axes.map(axis => <option value={axis.value}>{axis.label} ({axis.value})</option>)}</select>
+              </label>
+              <label for="risk-residual-impact">الأثر المتبقي
+                <select id="risk-residual-impact" name="residual_impact"><option value="">بدون تقدير</option>{axes.map(axis => <option value={axis.value}>{axis.label} ({axis.value})</option>)}</select>
+              </label>
+            </div>
+            <label class="field-label" for="risk-treatment">خطة المعالجة</label>
+            <textarea id="risk-treatment" name="treatment" class="text-area" maxlength="300"></textarea>
+          </details>
+        </section>
             <p id="risk-error" class="inline-error visible" role="alert" hidden></p>
             <div class="action-row">
               <button class="btn-primary" type="submit">احسب واحفظ التقييم</button>
@@ -53,7 +93,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
 
         <div>
           <div class="col-heading">
-            <span>2. نتيجة التقييم والمقارنة</span>
+            <span>نتيجة التقييم والمقارنة</span>
             <span id="risk-status" role="status">جارٍ تحميل التقييمات…</span>
           </div>
           <div class="outcome-card">
@@ -77,45 +117,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
           </div>
         </div>
       </div>
-      <div class="split-grid risk-supplement">
-        <section class="message-box" aria-labelledby="risk-input-details">
-          <h3 id="risk-input-details">بيانات التقييم</h3>
-          <div class="risk-field">
-            <label class="field-label" for="assess-asset">الأصل</label>
-            <select form="risk-assess-form" id="assess-asset" name="asset_id" required></select>
-            <small id="risk-asset-meta"></small>
-          </div>
 
-          <details class="risk-details">
-            <summary>اختيار الاحتمالية والأثر</summary>
-            <div class="risk-fields risk-field">
-              <label for="assess-likelihood">الاحتمالية
-                <select form="risk-assess-form" id="assess-likelihood" name="likelihood">{axes.map(axis => <option value={axis.value} selected={axis.value === 2}>{axis.label} ({axis.value})</option>)}</select>
-              </label>
-              <label for="assess-impact">الأثر
-                <select form="risk-assess-form" id="assess-impact" name="impact">{axes.map(axis => <option value={axis.value} selected={axis.value === 3}>{axis.label} ({axis.value})</option>)}</select>
-              </label>
-            </div>
-          </details>
-
-          <details class="risk-details">
-            <summary>الضوابط والخطر المتبقي والمعالجة</summary>
-            <label class="field-label" for="risk-controls">الضوابط الحالية</label>
-            <textarea form="risk-assess-form" id="risk-controls" name="controls" class="text-area" maxlength="300"></textarea>
-            <label class="field-label" for="risk-effectiveness">تقدير فاعلية الضوابط ومبرراته</label>
-            <textarea form="risk-assess-form" id="risk-effectiveness" name="effectiveness" class="text-area" maxlength="300"></textarea>
-            <div class="risk-fields risk-field">
-              <label for="risk-residual-likelihood">الاحتمالية المتبقية
-                <select form="risk-assess-form" id="risk-residual-likelihood" name="residual_likelihood"><option value="">بدون تقدير</option>{axes.map(axis => <option value={axis.value}>{axis.label} ({axis.value})</option>)}</select>
-              </label>
-              <label for="risk-residual-impact">الأثر المتبقي
-                <select form="risk-assess-form" id="risk-residual-impact" name="residual_impact"><option value="">بدون تقدير</option>{axes.map(axis => <option value={axis.value}>{axis.label} ({axis.value})</option>)}</select>
-              </label>
-            </div>
-            <label class="field-label" for="risk-treatment">خطة المعالجة</label>
-            <textarea form="risk-assess-form" id="risk-treatment" name="treatment" class="text-area" maxlength="300"></textarea>
-          </details>
-        </section>
         <section class="outcome-card" id="risk-result-tools" aria-labelledby="risk-result-details" hidden>
           <h3 id="risk-result-details">متابعة التقييم</h3>
           <ul id="risk-factors" class="risk-details"></ul>

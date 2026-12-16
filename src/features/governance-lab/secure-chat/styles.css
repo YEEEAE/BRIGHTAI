@@ -1222,40 +1222,20 @@
     }
 
     /* 3. On-Demand Governance & Evidence Drawer */
-    .drawer-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.14);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--t-med);
-      z-index: 30;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .evidence-drawer {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 360px;
-      max-width: 92%;
+    #evidenceDrawer {
+      position: fixed;
+      margin: 0;
+      margin-inline-start: auto;
+      padding: 0;
+      inline-size: min(92vw, 380px);
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      border-radius: 0;
       background: var(--bg-window);
-      border-right: 1px solid var(--border-thin);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(-100%);
-      transition: transform var(--t-slow);
-      z-index: 35;
+      color: inherit;
     }
-
-    .evidence-drawer.is-open {
-      transform: translateX(0);
-    }
+    #evidenceDrawer[open] { display: flex; flex-direction: column; }
+    #evidenceDrawer:not([open]) { display: none; }
 
     .drawer-header {
       height: 56px;

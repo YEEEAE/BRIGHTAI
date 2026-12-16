@@ -7,16 +7,10 @@ import Comparison from "./Comparison.astro";
 ---
 <section id="ledger" class="lab-product" data-lab-panel tabindex="-1" aria-label="مختبر سجل الأدلة" hidden>
 
+  <section class="ledger-live" aria-labelledby="ledger-live-title"><Chain /></section>
   <div class="app-shell">
     
     <header class="topbar">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-          <rect width="38" height="38" rx="4" fill="#111111"/>
-          <path d="M9 29L29 9" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square"/>
-        </svg>
-        <span class="brand-name">BRIGHT AI</span>
-      </div>
       <div class="lab-badge" role="status">
         <span class="lab-badge-dot" aria-hidden="true"></span>
         <span>تمرين ببيانات اصطناعية · سلسلة بصمات <span class="en">SHA-256</span></span>
@@ -111,7 +105,7 @@ import Comparison from "./Comparison.astro";
           <div>
             <div class="col-heading">
               <span>الإيصالات والروابط المحلية</span>
-              <span id="receipts-status-label">بانتظار تسجيل الحدث الأول</span>
+              <span role="status" id="receipts-status-label">بانتظار تسجيل الحدث الأول</span>
             </div>
             <div class="outcome-card" aria-live="polite">
               <Receipts />
@@ -154,7 +148,7 @@ import Comparison from "./Comparison.astro";
           <div>
             <div class="col-heading">
               <span>نتيجة التحقق</span>
-              <span id="verify-status-label">لم يُنفّذ التحقق بعد</span>
+              <span role="status" id="verify-status-label">لم يُنفّذ التحقق بعد</span>
             </div>
             <div class="outcome-card" aria-live="polite">
               <Verification />
@@ -208,7 +202,7 @@ import Comparison from "./Comparison.astro";
           <div>
             <div class="col-heading">
               <span>مقارنة النسخة المنفصلة بالأصل</span>
-              <span id="tamper-status-label">لم يُفحص الفرق بعد</span>
+              <span role="status" id="tamper-status-label">لم يُفحص الفرق بعد</span>
             </div>
             <div class="outcome-card" aria-live="polite">
               <Comparison />
@@ -220,5 +214,5 @@ import Comparison from "./Comparison.astro";
   </div>
 
   
-  <section class="ledger-live" aria-labelledby="ledger-live-title"><Chain /></section>
+
 </section>

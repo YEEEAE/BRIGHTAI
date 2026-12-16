@@ -32,7 +32,7 @@
   min-block-size: 48px;
   text-decoration: none;
 }
-.lab-app-brand :global(.brand-logo img) { inline-size: 84px; block-size: auto; }
+.lab-app-sidebar .lab-app-brand img { inline-size: 68px; block-size: 46px; }
 .lab-app-brand-copy { display: grid; line-height: 1.2; font-size: 11px; color: var(--workbench-muted); }
 .lab-app-brand-copy bdi { color: var(--workbench-text); font-size: 12px; letter-spacing: .08em; }
 
@@ -63,7 +63,7 @@
   font-weight: 600;
 }
 .lab-app-nav-icon { display: inline-grid; place-content: center; inline-size: 18px; block-size: 18px; flex: none; }
-.lab-app-nav-icon :global(svg) { inline-size: 18px; block-size: 18px; }
+.lab-app-nav-icon svg { inline-size: 18px; block-size: 18px; }
 
 .lab-app-sidebar-foot {
   display: grid;
@@ -234,7 +234,7 @@
 .lab-app-footer a { display: inline-flex; align-items: center; min-block-size: 40px; }
 
 /* Account details inherit the workbench palette. */
-.lab-app :global(.workspace-account summary) {
+.lab-app .workspace-account summary {
   background: var(--workbench-card);
   border-color: var(--workbench-panel-line);
   color: var(--workbench-text);
