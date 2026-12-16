@@ -5,9 +5,11 @@ import { productNavigation } from '../shared/product-navigation.mjs';
 export const prerender = true;
 const journeys = productNavigation.map(product => ({ ...product, stages: productJourney(product.slug, { track: 'production' }) }));
 ---
-<PageShell title="طلب تجربة مؤسسية | BRIGHTAI" description="استفسر عن تجربة مؤسسية أو تقييم جاهزية الذكاء الاصطناعي." crumbs={[{ name: 'طلب تجربة مؤسسية' }]} robots="noindex, follow">
+<PageShell title="طلب تجربة مؤسسية | BRIGHTAI" description="جرّب منتجات AIGAS الآن لمدة 48 ساعة أو اطلب تقييمًا مؤسسيًا." crumbs={[{ name: 'طلب تجربة مؤسسية' }]} robots="noindex, follow">
   <h1>طلب تجربة مؤسسية</h1>
-  <p class="lead">صف الهدف الذي تريد اختباره، وراسل الفريق عبر القناة المعتمدة لمراجعة النطاق. يمكنك الاستفسار بدون حساب، ولا نطلب بيانات لا يحتاجها الرد.</p>
+  <p class="lead">التجربة متاحة الآن لمدة 48 ساعة ببيانات اصطناعية. اختر منتجًا وسجّل الدخول لتفعيل تجربتك.</p>
+  <p><a class="button" href="/app/lab/">افتح مختبر الحوكمة</a></p>
+  <p>للتقييم المؤسسي، صف الهدف الذي تريد اختباره، وراسل الفريق عبر القناة المعتمدة لمراجعة النطاق. يمكنك الاستفسار بدون حساب، ولا نطلب بيانات لا يحتاجها الرد.</p>
   <p><a class="button" id="enterprise-contact" href="/contact/?access=production#contact">جهّز طلب التواصل</a></p>
 
   <section class="block" aria-labelledby="journey-title">
@@ -34,11 +36,10 @@ const journeys = productNavigation.map(product => ({ ...product, stages: product
     <h2>تقييم جاهزية الذكاء الاصطناعي</h2>
     <p>نراجع حالة استخدام واحدة مع فريقك، ونحدد متطلبات البيانات والحوكمة والتشغيل. التسليم المقترح تقرير مكتوب بالفجوات ذات الأولوية وخطوات المعالجة، مع جلسة لمراجعة النتائج. يحدد مالك العرض السعر وموعد التسليم في عرض مكتوب بعد مراجعة النطاق.</p>
     <p>إذا رغبت في مشاركة نتيجة من المختبر، اختر ملخصًا ببيانات اصطناعية وراجعه وأضفه بنفسك إلى رسالة التواصل.</p>
-    <a href="/app/lab/">افتح مختبر الحوكمة</a>
   </section>
   <section class="block">
-    <h2>تجربة الحساب المحدودة</h2>
-    <p>تظهر تجربة الـ48 ساعة عند إتاحة بوابة الحساب. تبدأ المدة عند التفعيل داخل مساحة عمل اصطناعية للقراءة فقط، وتنتهي بدون دفع تلقائي.</p>
+    <h2>متى تبدأ مدة التجربة؟</h2>
+    <p>تبدأ الـ48 ساعة عند تفعيل مساحة التجربة وتنتهي دون دفع تلقائي.</p>
     <p id="trial-option" hidden><a id="trial-account" href="/auth/sign-in/?trial=48h">تابع إلى تجربة 48 ساعة</a></p>
   </section>
 </PageShell>

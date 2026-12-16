@@ -33,7 +33,7 @@ export const claimRegister = Object.freeze([
 
 export const launchStages = Object.freeze(['demo', 'pilot', 'production']);
 const stageCopy = {
-  demo: ['مختبر بحساب', 'تجربة ببيانات اصطناعية بعد تسجيل الدخول.', 'لا يوجد مختبر موثق.'],
+  demo: ['مختبر بحساب', 'التجربة متاحة الآن ببيانات اصطناعية بعد تسجيل الدخول.', 'لا يوجد مختبر موثق.'],
   pilot: ['تقييم مؤسسي محدود', 'متاح ضمن النطاق المعتمد.', 'الإتاحة غير مثبتة.'],
   production: ['تشغيل إنتاجي', 'متاح ضمن النطاق المعتمد.', 'الجاهزية التشغيلية غير مثبتة.'],
 };
@@ -75,7 +75,7 @@ export function publicLaunchDescription() {
   const demo = rows.some(row => row.stage === 'demo' && row.current);
   const institutional = rows.some(row => row.stage !== 'demo' && row.current);
   return [
-    demo ? 'بيانات المنتجات التجريبية تُعرض داخل تطبيق AIGAS بعد تسجيل الدخول.' : 'إتاحة المنتجات التجريبية غير مثبتة.',
+    demo ? 'تجربة منتجات AIGAS متاحة الآن ببيانات اصطناعية بعد تسجيل الدخول.' : 'إتاحة المنتجات التجريبية غير مثبتة.',
     institutional ? 'راجع نطاق الإتاحة لكل منتج.' : 'إتاحة التقييم المؤسسي والجاهزية الإنتاجية غير مثبتتين.',
   ].join(' ');
 }

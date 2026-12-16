@@ -38,19 +38,19 @@ const sectors = [
       <div class="pillars">{pillars.map((p, i) => <article class="pillar"><div class="pillar-symbol" aria-hidden="true"><span class="latin">{p.number}</span><svg width="72" height="72" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">{p.icon === 'shield' ? <><path d="m24 5 15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-12"/></> : p.icon === 'eye' ? <><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24Z"/><circle cx="24" cy="24" r="6"/></> : <><rect x="10" y="20" width="28" height="23" rx="4"/><path d="M16 20v-7a8 8 0 0 1 16 0v7m-8 9v6"/></>}</svg></div><div class="pillar-copy"><h3>{p.title}</h3><p>{p.text}</p><span class="pillar-note">{p.note}</span><a class="ghost" href={`/pillars/${pillarPaths[i]}/`}>اكتشف هذا الركن <span aria-hidden="true">←</span></a></div></article>)}</div>
     </section>
     <section class="section wrap workflow" id="how-it-works" aria-labelledby="workflow-title">
-      <div class="workflow-intro"><p class="eyebrow">03 / من الطلب إلى الرد</p><h2 id="workflow-title">حوكمة واضحة.<br />من تحديد الاستخدام<br /><span class="muted">حتى المراجعة.</span></h2><p class="muted">مراحل مقترحة للتصميم؛<br />وليست دليلاً على تشغيل منتج.</p>
+      <div class="workflow-intro"><p class="eyebrow">03 / من الطلب إلى الرد</p><h2 id="workflow-title">حوكمة واضحة.<br />من تحديد الاستخدام<br /><span class="muted">حتى المراجعة.</span></h2><p class="muted">استكشف مراحل الحوكمة في المختبر ببيانات اصطناعية.</p>
         <p>عند بدء حوكمة الذكاء الاصطناعي في منشأتك، سجّل الغرض ومالك الاستخدام ومتى يُعاد تقييمه. مثلًا، إذا توسّع مساعد داخلي من تلخيص المستندات إلى إرسال ردود للعملاء، أعِد مراجعة الصلاحيات والأثر.</p></div>
       <ol class="steps">{steps.map((step, i) => <li><span class="step-number" aria-hidden="true">{['١', '٢', '٣', '٤'][i]}</span><h3>{step}</h3>{i < 3 && <span class="step-arrow" aria-hidden="true">↓</span>}</li>)}</ol>
     </section>
     <section class="section wrap" aria-labelledby="products-title">
-      <p class="eyebrow">04 / التصور المستهدف</p><h2 id="products-title">خمسة منتجات مستقلة.<br /><span class="muted">وKernel أساس مشترك.</span></h2>
-      <p class="note">الإتاحة التشغيلية للمنتجات غير متحققة. القائمة تصف نطاق الـBlueprint ولا تعني توفر خدمات حالياً.</p>
+      <p class="eyebrow">04 / منتجات متاحة للتجربة</p><h2 id="products-title">خمسة منتجات مستقلة.<br /><span class="muted">وKernel أساس مشترك.</span></h2>
+      <p class="note">تجربة منتجات AIGAS متاحة الآن لمدة 48 ساعة. <a href="/app/lab/">اختر منتجًا وابدأ التجربة</a> ببيانات اصطناعية.</p>
       <div class="sectors home-products">
-        <a class="sector" href="/products/firewall/"><h3>AIGAS Firewall</h3><p>تصور لفحص المدخلات والمخرجات وفق سياسة الجهة.</p></a>
-        <a class="sector" href="/products/risk-engine/"><h3>AIGAS Risk Engine</h3><p>تصور لتقييم مخاطر حالات الاستخدام وربطها بالضوابط.</p></a>
-        <a class="sector" href="/products/human-gate/"><h3>AIGAS Human Gate</h3><p>تصور لمسارات المراجعة البشرية والاعتماد.</p></a>
-        <a class="sector" href="/products/ledger/"><h3>AIGAS Ledger</h3><p>تصور لحوكمة الأدلة التشغيلية والوصول إليها.</p></a>
-        <a class="sector" href="/products/secure-chat/"><h3>AIGAS Secure Chat</h3><p>تصور لواجهة مؤسسية لمساعدات الذكاء الاصطناعي.</p></a>
+        <a class="sector" href="/products/firewall/"><h3>AIGAS Firewall</h3><p>فحص المدخلات والمخرجات وفق سياسة الجهة.</p></a>
+        <a class="sector" href="/products/risk-engine/"><h3>AIGAS Risk Engine</h3><p>تقييم مخاطر حالات الاستخدام وربطها بالضوابط.</p></a>
+        <a class="sector" href="/products/human-gate/"><h3>AIGAS Human Gate</h3><p>مسارات المراجعة البشرية والاعتماد.</p></a>
+        <a class="sector" href="/products/ledger/"><h3>AIGAS Ledger</h3><p>حوكمة الأدلة التشغيلية والوصول إليها.</p></a>
+        <a class="sector" href="/products/secure-chat/"><h3>AIGAS Secure Chat</h3><p>واجهة مؤسسية لمساعدات الذكاء الاصطناعي.</p></a>
       </div>
       <a class="ghost" href="/products/">تفاصيل المنتجات وحالتها <span aria-hidden="true">←</span></a>
     </section>
