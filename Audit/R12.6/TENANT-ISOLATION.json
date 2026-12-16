@@ -12,8 +12,9 @@
   "pending": [
     "inflight session revocation at commit",
     "remote conversation context",
-    "per-subscription inference cap",
+    "licensed per-subscription inference cap and token budget",
     "live tenant separation"
   ],
-  "production": "NOT TESTED"
+  "production": "NOT TESTED",
+  "trialInferenceQuota": "per-workspace per-product attempt cap atomic under tenant advisory lock; local DB test PASS; production value not approved"
 }

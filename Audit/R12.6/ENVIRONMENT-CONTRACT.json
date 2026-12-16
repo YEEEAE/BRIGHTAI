@@ -15,7 +15,8 @@
     "AIGAS_SC_OLLAMA_ENROLLMENT": "approved",
     "AIGAS_SC_OLLAMA_CONNECTIVITY": "approved-private",
     "AIGAS_INFERENCE_KEY": "secret manager, 32 random bytes lowercase hex",
-    "AIGAS_MODEL_DIGEST": "reviewed Linux digest without prefix, 64 lowercase hex"
+    "AIGAS_MODEL_DIGEST": "reviewed Linux digest without prefix, 64 lowercase hex",
+    "AIGAS_TRIAL_INFERENCE_LIMIT": "owner-approved integer 1..100 per product; absent in production fails closed (503 INFERENCE_QUOTA_NOT_APPROVED)"
   },
   "limits": {
     "OLLAMA_TIMEOUT_MS": 90000,
@@ -23,7 +24,12 @@
     "OLLAMA_MAX_OUTPUT_TOKENS": 512,
     "OLLAMA_MAX_CONCURRENCY": 1,
     "OLLAMA_CIRCUIT_FAILURES": 5,
-    "OLLAMA_CIRCUIT_COOLDOWN_MS": 60000
+    "OLLAMA_CIRCUIT_COOLDOWN_MS": 60000,
+    "AIGAS_TRIAL_INFERENCE_LIMIT": {
+      "defaultNonProduction": 20,
+      "max": 100,
+      "unit": "provider attempts per product per workspace"
+    }
   },
   "approval": "Configuration cannot grant production processing. Local policy rejects remote destinations.",
   "rotation": "infra/inference/README.md"

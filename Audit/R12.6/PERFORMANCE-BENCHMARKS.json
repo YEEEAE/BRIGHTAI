@@ -100,5 +100,12 @@
     "queue delay",
     "sustainable concurrency",
     "production SLO"
-  ]
+  ],
+  "localBrowserSingleSampleMs": {
+    "firewall": 11386,
+    "risk-engine": 24292,
+    "human-gate": 12519,
+    "ledger": 12352,
+    "note": "single browser sample per product; includes UI and advisory; not a benchmark or SLO; secure-chat receipts in MODEL-RECEIPTS/chat.json"
+  }
 }

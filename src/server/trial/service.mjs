@@ -359,14 +359,14 @@ export function trialInferenceLimit() {
   const raw = process.env.AIGAS_TRIAL_INFERENCE_LIMIT;
   if (raw == null || raw.trim() === '') {
     if (process.env.NODE_ENV === 'production') {
-      throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حصة الاستدلال للتجربة غير معتمدة في هذه البيئة.', 503);
+      throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حصة الاستدلال للتجربة غير مفعّلة في هذه البيئة.', 503);
     }
     return DEFAULT_TRIAL_INFERENCE_LIMIT;
   }
   const value = Number(raw.trim());
   if (!/^\d+$/.test(raw.trim()) || !Number.isSafeInteger(value) ||
       value < 1 || value > MAX_TRIAL_INFERENCE_LIMIT) {
-    throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حد حصة الاستدلال خارج النطاق المعتمد.', 503);
+    throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حد حصة الاستدلال خارج النطاق المسموح.', 503);
   }
   return value;
 }

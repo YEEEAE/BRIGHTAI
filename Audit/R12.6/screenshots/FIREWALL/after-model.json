@@ -1,1 +1,1 @@
-{"time":"2026-12-15T23:31:10.475Z","ms":92120,"http":504}
+{"time":"2026-12-16T02:06:56.222Z","ms":11386,"http":200,"model":"qwen3.5:4b","evidence":"779eff33674e7353b47c064a62353031ae6f09c515e73cdfd7e8fbfa22bd48e4","inference":"1ede4cbf-8539-440e-9246-a3f89ad47d60","ledger":{"event_type":"firewall.advisory.completed","model":"qwen3.5:4b","latency":"9874","validation":"PASSED"}}

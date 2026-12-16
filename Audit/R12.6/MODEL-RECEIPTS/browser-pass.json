@@ -1,0 +1,112 @@
+{
+  "scope": "local synthetic only; loopback Ollama qwen3.5:4b on macOS MLX; not production",
+  "command": "R123_E2E_NODE_ENV=test R123_LIVE_OLLAMA=1 R124_ACCEPTANCE=1 R126_ACCEPTANCE=1 node scripts/verify-google-direct-local.mjs",
+  "result": "PASS",
+  "date": "2026-12-16 Asia/Riyadh",
+  "observedWindowUtc": "2026-12-16T02:06:56Z to 2026-12-16T02:10:31Z",
+  "products": {
+    "firewall": {
+      "file": "screenshots/FIREWALL/after-model.json",
+      "time": "2026-12-16T02:06:56.222Z",
+      "ms": 11386,
+      "http": 200,
+      "model": "qwen3.5:4b",
+      "evidence": "779eff33674e7353b47c064a62353031ae6f09c515e73cdfd7e8fbfa22bd48e4",
+      "inference": "1ede4cbf-8539-440e-9246-a3f89ad47d60",
+      "ledger": {
+        "event_type": "firewall.advisory.completed",
+        "latency": 9874,
+        "validation": "PASSED"
+      }
+    },
+    "risk-engine": {
+      "file": "screenshots/RISK-ENGINE/after-model.json",
+      "time": "2026-12-16T02:07:30.778Z",
+      "ms": 24292,
+      "http": 200,
+      "model": "qwen3.5:4b",
+      "evidence": "5d9794739f21f76a191f313db07540169734bccda985f2d2319b4fa083b304c0",
+      "inference": "5eec9f7a-6c89-4881-a75d-38f05dfe0403",
+      "ledger": {
+        "event_type": "assessment.advisory.completed",
+        "latency": 21977,
+        "validation": "PASSED"
+      }
+    },
+    "human-gate": {
+      "file": "screenshots/HUMAN-GATE/after-model.json",
+      "time": "2026-12-16T02:07:51.266Z",
+      "ms": 12519,
+      "http": 200,
+      "model": "qwen3.5:4b",
+      "evidence": "7daf7a555494e74be25b1b1e5a707c3d2dcf6becab95855bf13dc3ff8f2ace5d",
+      "inference": "f6afcadb-350f-45f6-a14e-55e0db6bf37d",
+      "authority": "ADVISORY_ONLY",
+      "ledger": {
+        "event_type": "approval.advisory.completed",
+        "latency": 9866,
+        "validation": "PASSED"
+      }
+    },
+    "ledger": {
+      "file": "screenshots/LEDGER/after-model.json",
+      "time": "2026-12-16T02:08:25.123Z",
+      "ms": 12352,
+      "http": 200,
+      "model": "qwen3.5:4b",
+      "evidence": "04cd96d613c131dff641169d2325b2224314b1301065bf8392d80df141bb4044",
+      "inference": "9273521a-8c45-4aa4-8464-cdec19354256",
+      "authority": "ADVISORY_ONLY",
+      "ledger": {
+        "event_type": "ledger.advisory.completed",
+        "latency": 9782,
+        "validation": "PASSED"
+      }
+    },
+    "secure-chat": {
+      "file": "MODEL-RECEIPTS/chat.json",
+      "entries": [
+        {
+          "hash": "709ca31b984aeba21686bb544ffcffeb023cba8dbb80a0167fc437d1c8917cdf",
+          "model": "qwen3.5:4b",
+          "validation": "PASSED",
+          "inference": "e57afc79-6318-4e4d-ac67-78ab61322537",
+          "tokens": "197"
+        },
+        {
+          "hash": "57c570ac6cd061066307f77427e62bace4286a7e22514a26492623979ad46bd0",
+          "model": "qwen3.5:4b",
+          "validation": "PASSED",
+          "inference": "a917f222-3d08-4088-b23c-b3b29261bc4c",
+          "tokens": "287"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "screenshots/FIREWALL/after1440.png",
+    "screenshots/FIREWALL/after375.png",
+    "screenshots/RISK-ENGINE/after1440.png",
+    "screenshots/RISK-ENGINE/after375.png",
+    "screenshots/HUMAN-GATE/after1440.png",
+    "screenshots/HUMAN-GATE/after375.png",
+    "screenshots/LEDGER/after1440.png",
+    "screenshots/LEDGER/after375.png",
+    "screenshots/SECURE-CHAT/after1440.png",
+    "screenshots/SECURE-CHAT/after375.png",
+    "screenshots/KERNEL/after1440.png",
+    "screenshots/KERNEL/after375.png",
+    "screenshots/PROFILE/after1440.png",
+    "screenshots/PROFILE/after375.png",
+    "screenshots/SETTINGS/after1440.png",
+    "screenshots/SETTINGS/after375.png"
+  ],
+  "notes": [
+    "The passing run printed result PASS with all five products, kernel, profile and settings checked; its stdout was not saved as a log file.",
+    "Receipts above are the files written by that run.",
+    "A later log-only rerun failed before any product check at Playwright Chromium launch (Timeout 180000ms) under host load; it is not a product result and produced no log.",
+    "No staging or production evidence exists."
+  ],
+  "database": "disposable local PG18 created by scripts/verify-google-direct-local.mjs; no Neon or production data",
+  "identity": "local test identity provider; no real customer account"
+}

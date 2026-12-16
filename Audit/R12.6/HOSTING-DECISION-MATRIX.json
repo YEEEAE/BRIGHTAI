@@ -61,5 +61,18 @@
     }
   ],
   "decision": "B for quotation and staged evaluation only",
-  "basis": "HOSTING-OPTIONS.md"
+  "basis": "HOSTING-OPTIONS.md",
+  "verification": {
+    "date": "2026-12-16",
+    "verified": [
+      "OCI region identifiers me-riyadh-1 and me-jeddah-1 in the official Oracle regions page"
+    ],
+    "notReverified": [
+      "prices",
+      "GPU stock",
+      "SLA/DPA/support",
+      "Skyline/Alibaba/SCCC/stc/center3/DCP/Exa terms"
+    ],
+    "webSearch": "HTTP 402; no new supplier quote or capacity confirmation obtained"
+  }
 }

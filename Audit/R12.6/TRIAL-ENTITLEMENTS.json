@@ -1,0 +1,39 @@
+{
+  "scope": "local synthetic only",
+  "trialWorkspace": {
+    "window": "48h lifecycle existing",
+    "writeRateLimitPerMinute": 120,
+    "explorationGrantUnits": 100,
+    "inferenceAttemptLimitPerProductDefault": 20,
+    "inferenceAttemptLimitPerProductMax": 100,
+    "products": ["firewall", "risk-engine", "human-gate", "ledger", "secure-chat"],
+    "unit": "one provider attempt per product. The attempt event is committed before the provider call, so a failed, timed-out or cancelled call still consumes one unit.",
+    "notConsumedBeforeReservation": [
+      "not found or unauthorized request",
+      "policy/sensitive-content rejection before reservation",
+      "provider not configured (NO_APPROVED_MODEL)"
+    ],
+    "atomicity": "count of inference.attempted ledger events plus append happen inside the withTrial transaction that holds pg_advisory_xact_lock(tenant_id), serializing tabs and server processes.",
+    "failClosed": {
+      "productionMissingOrInvalid": "503 INFERENCE_QUOTA_NOT_APPROVED",
+      "exceeded": "429 INFERENCE_QUOTA_EXCEEDED"
+    },
+    "env": "AIGAS_TRIAL_INFERENCE_LIMIT (integer 1..100; absent outside production defaults to 20; absent in production fails closed)",
+    "ledgerEvent": "inference.attempted { product, operation, synthetic: true }",
+    "licensedWorkspace": "not capped by the trial quota; must be metered by the subscription contract",
+    "notImplemented": [
+      "per-token budget enforcement",
+      "per-subscription allowance beyond the trial attempt cap",
+      "mid-flight abort refund policy",
+      "multi-region or external quota store"
+    ]
+  },
+  "verification": {
+    "unit": "tests/trial-inference-quota.test.mjs 2/2 PASS (default, env override, production fail-closed, out-of-range)",
+    "db": "tests/trial-inference-quota-db.test.mjs PASS on disposable PG18: failed provider attempt charged once; next call rejected 429 without another provider call or event",
+    "trialUnit": "25/25 PASS",
+    "trialDbRelated": "trial-tenancy-db, trial-entitlement-db, unified-trial-db PASS on fresh PG18",
+    "browser": "local synthetic browser E2E PASS after quota change (MODEL-RECEIPTS/browser-pass.json)"
+  },
+  "production": "BLOCKED — production limit value, token budget and per-subscription contract not approved"
+}

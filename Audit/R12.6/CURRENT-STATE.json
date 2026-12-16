@@ -1,10 +1,10 @@
 {
   "date": "2026-12-16 Asia/Riyadh",
-  "localBase": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
-  "githubHEAD": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
-  "renderLive": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
-  "readyz": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
-  "readyAt": "2026-12-15T23:05:38.115Z",
+  "localBase": "8bf60ff54f3b5dfb194bc9e2152afddf48e7d50e",
+  "githubHEAD": "8bf60ff54f3b5dfb194bc9e2152afddf48e7d50e",
+  "renderLive": "0abee874dc547b502a1a558bd5ca3e34a8fd6d1a",
+  "readyz": "0abee874dc547b502a1a558bd5ca3e34a8fd6d1a",
+  "readyAt": "2026-12-16T03:22:12.041Z",
   "service": "srv-dcgqkp8n74is73flf1dg",
   "plan": "free",
   "region": "ohio",
@@ -17,5 +17,6 @@
     "Audit/R9.1",
     "separately identified founding reference"
   ],
-  "localChangesDeployed": false
+  "localChangesDeployed": false,
+  "note": "Local HEAD includes quota change and message wording fix; live remains 0abee874 verified by readyz."
 }

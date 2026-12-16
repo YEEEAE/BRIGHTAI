@@ -1,0 +1,16 @@
+[
+  {
+    "hash": "709ca31b984aeba21686bb544ffcffeb023cba8dbb80a0167fc437d1c8917cdf",
+    "model": "qwen3.5:4b",
+    "validation": "PASSED",
+    "inference": "e57afc79-6318-4e4d-ac67-78ab61322537",
+    "tokens": "197"
+  },
+  {
+    "hash": "57c570ac6cd061066307f77427e62bace4286a7e22514a26492623979ad46bd0",
+    "model": "qwen3.5:4b",
+    "validation": "PASSED",
+    "inference": "a917f222-3d08-4088-b23c-b3b29261bc4c",
+    "tokens": "287"
+  }
+]

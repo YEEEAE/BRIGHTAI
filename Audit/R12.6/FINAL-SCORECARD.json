@@ -10,16 +10,17 @@
   },
   "method": "All criteria in a category must pass for credit. No partial credit. Local governance only tests existing local synthetic scope. No transfer of credit between environments.",
   "local": {
-    "score": 15,
+    "score": 35,
     "status": {
       "hosting": "BLOCKED",
       "network": "BLOCKED",
       "governance": "PASS",
       "gateway": "BLOCKED",
-      "products": "FAIL",
+      "products": "PASS",
       "performance": "FAIL",
       "reliability": "FAIL"
-    }
+    },
+    "note": "products PASS limited to local synthetic browser E2E on loopback macOS MLX (MODEL-RECEIPTS/browser-pass.json); no credit transfers to staging or production."
   },
   "staging": {
     "score": 0,

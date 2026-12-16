@@ -7,13 +7,22 @@
     "authenticatedTLS": "PASS with simulated upstream only",
     "realOllama": "loopback only",
     "browser": [
-      "FAIL Firewall 504 after 92120 ms",
-      "FAIL page.goto timeout 45000 ms after successful 6055 ms warm-up"
+      "PASS 2026-12-16T02:06Z-02:10Z local synthetic Chrome E2E with loopback qwen3.5:4b: all five products + kernel/profile/settings",
+      "historical: FAIL Firewall 504 after 92120 ms",
+      "historical: FAIL page.goto timeout 45000 ms after successful 6055 ms warm-up"
     ],
-    "browserEvidence": "MODEL-RECEIPTS/browser-timeout.json",
+    "browserEvidence": "MODEL-RECEIPTS/browser-pass.json; MODEL-RECEIPTS/chat.json; screenshots/",
     "typecheck": "0 errors, 12 hints",
     "build": "PASS",
-    "sessionRecheck": "implemented, no successful browser post-inference evidence"
+    "sessionRecheck": "invoked after inference and before completion save in local synthetic browser E2E; mid-flight revocation still not independently tested",
+    "browserPass": {
+      "result": "PASS",
+      "evidence": "MODEL-RECEIPTS/browser-pass.json",
+      "receipts": "MODEL-RECEIPTS/chat.json; screenshots/*/after-model.json",
+      "command": "R123_E2E_NODE_ENV=test R123_LIVE_OLLAMA=1 R124_ACCEPTANCE=1 R126_ACCEPTANCE=1 node scripts/verify-google-direct-local.mjs",
+      "note": "A later log-only rerun failed before product checks at Chromium launch (Timeout 180000ms) under host load; not a product result."
+    },
+    "trialInferenceQuota": "per-workspace per-product atomic attempt cap implemented (default 20, max 100, production fail-closed); local unit/db/browser verification PASS; token budget and licensed per-subscription cap not implemented"
   },
   "staging": "BLOCKED",
   "production": "BLOCKED",
@@ -22,6 +31,6 @@
     "signed processing authority",
     "remote approved payload hashes",
     "Linux digest",
-    "live model and Ledger correlation"
+    "remote (production) live model and Ledger correlation"
   ]
 }

@@ -26,7 +26,9 @@
     "tests/inference-gateway.test.mjs",
     "tests/ollama-t09-provider.test.mjs",
     "tests/local-synthetic-policy.test.mjs",
-    "tests/security-t19-egress.test.mjs"
+    "tests/security-t19-egress.test.mjs",
+    "tests/trial-inference-quota.test.mjs",
+    "tests/trial-inference-quota-db.test.mjs"
   ],
   "unverified": [
     "jailbreak coverage",
@@ -38,5 +40,16 @@
     "production credentials",
     "restart replay window",
     "real GPU exhaustion"
-  ]
+  ],
+  "postQuotaVerification": {
+    "date": "2026-12-16",
+    "focusedUnit": "39 PASS (inference gateway, local intelligence, synthetic policy, model enrollment, ollama provider, privacy envelope, trial inference quota)",
+    "trialUnit": "25 PASS",
+    "trialDb": "4 PASS on fresh PG18 (trial-inference-quota-db, trial-tenancy-db, trial-entitlement-db, unified-trial-db)",
+    "trialQuotaDb": "1 PASS after message wording fix",
+    "typecheck": "0 errors, 12 hints",
+    "build": "PASS after quota commit (astro build 68 pages, version 8bf60ff5)",
+    "browser": "local synthetic Chrome E2E PASS (MODEL-RECEIPTS/browser-pass.json)",
+    "note": "The earlier 77 serial suite was not rerun wholesale after the quota change; the tests above are the fresh post-change evidence."
+  }
 }

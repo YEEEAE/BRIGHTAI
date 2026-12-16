@@ -1,7 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
-- 2026-12-16 R12.6 PARTIAL: Render Free Ohio + Neon aws-us-east-2. Saudi GPU not procured, private route and processing pending. No production dispatch. Audit/R12.6/
+- 2026-12-16 R12.6 PARTIAL: live 0abee874 (Render Free Ohio + Neon aws-us-east-2)، محلي 8bf60ff5 على origin/main. حصة محاولات استدلال/منتج ذرية (20/100، fail-closed إنتاجيًا) وChrome محلي كامل على qwen3.5:4b PASS؛ لا GPU سعودي/مسار خاص/اعتماد معالجة/نشر. Audit/R12.6/
 - 2026-12-16 VERIFIED Render brightai-production autoDeployTrigger=commit on YEEEAE/BRIGHTAI main. Push to main triggers production deployment.
 - 2026-12-16 R12.5.3 supersedes R12.5 infrastructure counts below. Production Node srv-dcgqkp8n74is73flf1dg live a74f2d5f (Render + readyz R12.6), extended saved, ready 200. Neon prod 76/152/18 FORCE, GUARD CHECK NOT VALID. Cloudflare apex/www proxied to brightai-production.onrender.com, Full (strict), both verified. Public CTA reaches Google (Chrome 1366/390). Staging 7386c821 reaches Google in Chrome. Audit/R12.5.3/
 - 2026-12-16 MCP عالمي: `cloudflare-api` remote على `https://mcp.cloudflare.com/mcp` (OAuth افتراضي)؛ `opencode mcp list` = needs authentication حتى يكمل المستخدم التفويض؛ لا أدوات متاحة قبل المصادقة.
@@ -58,11 +58,11 @@
 
 ## Ledger (الأحدث أولًا)
 
-## [2026-12-16] — R12.6 نقل الاستدلال
-- **تم:** مرشح TLS/HMAC وsystemd محلي، وإعادة فحص جلسة الاستشارات قبل الحفظ.
-- **التحقق:** build/typecheck و77 اختبارًا تسلسليًا PASS. Ollama loopback آخر جولة 15/15، مهلتان في جولة أخرى. Chrome FAIL 504 ثم navigation timeout.
-- **الحالة:** PARTIAL — لا نشر أو شراء. لم يختبر Linux أو استدلال بعيد.
-- **ملفات:** `Audit/R12.6/FINAL-CLOSURE.md`، `infra/inference/`.
+## [2026-12-16] — R12.6 حصة الاستدلال وقبول محلي
+- **تم:** حصة محاولات استدلال/منتج ذرية قبل نداء المزود عبر Ledger وقفل المستأجر؛ fail-closed إنتاجيًا بلا `AIGAS_TRIAL_INFERENCE_LIMIT`؛ لا ترحيل.
+- **التحقق:** build/typecheck PASS، 39 استدلال/سياسة/حصة + 25 تجربة + 4 DB (PG18) PASS، Chrome محلي كامل للمنتجات الخمسة PASS بعد التغيير.
+- **الحالة:** PARTIAL — NO-GO؛ لا GPU/مسار خاص/اعتماد معالجة/نشر. ميزانية الرموز لكل اشتراك مفتوحة.
+- **ملفات:** `Audit/R12.6/TRIAL-ENTITLEMENTS.json`، `Audit/R12.6/MODEL-RECEIPTS/browser-pass.json`.
 ## [2026-12-16] — R12.5.3 نقل النطاقين
 - **تم:** ربط النطاقين بخدمة Node بعد موافقة المالك، مع إبقاء Static للتراجع.
 - **التحقق:** 96 GET PASS، بدء Google 200 ثم Google 200، الحساب الحقيقي معلّق. Audit/R12.5.3/CUTOVER-VERIFIED.json

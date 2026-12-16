@@ -1,10 +1,12 @@
 {
   "status": "BLOCKED",
   "existingDeploy": "dep-dcgsb9mk1f9s73b5kbeg",
-  "existingSHA": "a74f2d5f398245ccb5130eea5aa42581c2b5c419",
+  "existingSHA": "0abee874dc547b502a1a558bd5ca3e34a8fd6d1a",
   "autoDeploy": "main commit",
   "r126Deployment": false,
   "resourcesPurchased": 0,
   "productionInferenceTested": false,
-  "required": "REMAINING-BLOCKERS.md"
+  "required": "REMAINING-BLOCKERS.md",
+  "liveReadyz": "2026-12-16T03:22:12.041Z",
+  "localAhead": "8bf60ff54f3b5dfb194bc9e2152afddf48e7d50e (not deployed)"
 }

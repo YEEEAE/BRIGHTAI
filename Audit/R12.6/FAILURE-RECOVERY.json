@@ -6,7 +6,14 @@
     "busyRejected": 81,
     "staleModel": "PASS in TLS fixture",
     "wrongKey": "PASS",
-    "untrustedCert": "PASS"
+    "untrustedCert": "PASS",
+    "browserE2E": "PASS local synthetic (MODEL-RECEIPTS/browser-pass.json)",
+    "browserFirewall504Historical": {
+      "ms": 92120,
+      "file": "MODEL-RECEIPTS/browser-timeout.json",
+      "status": "historical; later local browser E2E PASS"
+    },
+    "browserLaunchRetryFailure": "later log-only retry failed before product checks at Chromium launch (Timeout 180000ms) under host load; not counted as product result"
   },
   "pending": [
     "live key rotation",

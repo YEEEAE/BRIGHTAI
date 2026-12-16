@@ -19,7 +19,8 @@
   "otherRun": [
     "PROVIDER_TIMEOUT"
   ],
-  "localBrowser": "NOT TESTED",
+  "localBrowser": "PASS",
   "production": "BLOCKED",
-  "scope": "Registry fixture and Zod validation. Does not establish semantic accuracy, product output inspection, entitlement, evidence persistence or all requested use cases."
+  "scope": "Local synthetic browser E2E PASS with loopback qwen3.5:4b (MODEL-RECEIPTS/browser-pass.json). Adapter stats are schema-validation benchmarks. Does not establish semantic accuracy or staging/production behavior; production BLOCKED.",
+  "localBrowserEvidence": "MODEL-RECEIPTS/browser-pass.json; screenshots/RISK-ENGINE/after-model.json"
 }
