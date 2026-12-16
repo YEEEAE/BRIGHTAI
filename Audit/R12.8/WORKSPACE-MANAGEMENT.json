@@ -1,0 +1,14 @@
+{
+  "source": "src/server/trial/service.mjs#withTrial",
+  "verified": [
+    "explicit selector limited to memberships",
+    "switch trial to separate enterprise as ANALYST and back",
+    "trial owner and invited member roles",
+    "account clock reuse"
+  ],
+  "evidence": "tests/trial-entitlement-db.test.mjs and tests/unified-trial-db.test.mjs",
+  "missing": [
+    "organization hierarchy",
+    "browser switching across multiple enterprise accounts"
+  ]
+}

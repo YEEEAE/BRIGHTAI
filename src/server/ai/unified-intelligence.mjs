@@ -105,7 +105,7 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
   // schema is re-validated on both attempts and a second failure is terminal.
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     cancellation.throwIfAborted();
-    const result = await completeStructured(model, wire, cancellation, contract.schema, undefined, guard);
+    const result = await completeStructured(model, wire, cancellation, contract.schema, undefined, guard, { tenantId, product, operation, inferenceId });
     last = { result, attempt };
     const parsed = contract.schema.safeParse(result.value);
     if (parsed.success) {

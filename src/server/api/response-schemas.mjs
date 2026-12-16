@@ -159,6 +159,10 @@ export const responseSchemas = {
   'POST /app/api/kernel/trials': trial,
   'POST /app/api/kernel/trials/[trialId]/submit': trial,
   'POST /app/api/kernel/trials/[trialId]/cancel': trial,
+  'POST /app/api/operator/contracts': z.strictObject({
+    eventId: z.uuid(), duplicate: z.boolean(),
+    lines: z.array(z.strictObject({ product: z.string(), state: z.enum(['ACTIVE','SUSPENDED','REVOKED','EXPIRED']), version })).min(1).max(5),
+  }),
   'GET /app/api/operator/trials': page.extend({ operator: z.literal(true), activation: z.string(), trials: rows.max(100) }),
   'POST /app/api/operator/trials/[trialId]/activate': trial,
   'POST /app/api/operator/trials/[trialId]/close': trial,

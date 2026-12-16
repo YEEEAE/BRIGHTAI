@@ -1,0 +1,19 @@
+{
+  "head": "7483f4133814d88a0f7b9a749c9206a7593fbd38",
+  "initialTree": "clean main",
+  "render": "brightai-production",
+  "liveDeploy": "dep-dchctg7b9u1s7380b440",
+  "liveMatchesHead": true,
+  "localChangesDeployed": false,
+  "savedWithDeployFalse": [
+    "GROQ_MODEL",
+    "GROQ_API_KEY",
+    "AIGAS_SC_GROQ_API_KEY"
+  ],
+  "renderReadback": "names only",
+  "sourceIndex": "EVIDENCE/source-index.json (pre-change machine inventory, not full manual review)",
+  "missing": [
+    "Audit/R12.7.1 separate directory",
+    "D11 implementation"
+  ]
+}

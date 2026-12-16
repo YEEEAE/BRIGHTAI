@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "scenario": "تسجيل مستخدم جديد عبر Google.",
+    "local": "PARTIAL",
+    "coverage": "Google fixture only",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 2,
+    "scenario": "إنشاء تجربة 48 ساعة.",
+    "local": "PARTIAL",
+    "coverage": "48h fixture",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 3,
+    "scenario": "الوصول إلى المنتجات الخمسة.",
+    "local": "PARTIAL",
+    "coverage": "five product UI, no live Groq in browser",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 4,
+    "scenario": "استئناف التجربة دون إعادة ضبطها.",
+    "local": "PARTIAL",
+    "coverage": "session reuse",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 5,
+    "scenario": "انتهاء التجربة.",
+    "local": "PARTIAL",
+    "coverage": "read-only DB test",
+    "evidence": "tests/trial-entitlement-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 6,
+    "scenario": "إنشاء مؤسسة مصرح بها.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 7,
+    "scenario": "دعوة مستخدم جديد.",
+    "local": "PARTIAL",
+    "coverage": "invitation DB",
+    "evidence": "tests/identity-invitation-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 8,
+    "scenario": "قبول الدعوة.",
+    "local": "PARTIAL",
+    "coverage": "provider acceptance fixture",
+    "evidence": "tests/identity-invitation-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 9,
+    "scenario": "رفض دعوة منتهية.",
+    "local": "PARTIAL",
+    "coverage": "invitation expiry DB",
+    "evidence": "tests/identity-invitation-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 10,
+    "scenario": "تعيين دور.",
+    "local": "PARTIAL",
+    "coverage": "role assignment DB",
+    "evidence": "tests/identity-runtime-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 11,
+    "scenario": "تغيير دور.",
+    "local": "PARTIAL",
+    "coverage": "role change DB",
+    "evidence": "tests/identity-runtime-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 12,
+    "scenario": "إلغاء عضوية.",
+    "local": "PARTIAL",
+    "coverage": "membership DB",
+    "evidence": "tests/identity-runtime-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 13,
+    "scenario": "إلغاء جلسة.",
+    "local": "PARTIAL",
+    "coverage": "session cutoff DB",
+    "evidence": "tests/auth-revocation-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 14,
+    "scenario": "تبديل مؤسسة.",
+    "local": "PARTIAL",
+    "coverage": "membership selector DB",
+    "evidence": "tests/trial-entitlement-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 15,
+    "scenario": "محاولة وصول بين مؤسستين.",
+    "local": "PARTIAL",
+    "coverage": "cross-tenant refusal DB",
+    "evidence": "tests/trial-tenancy-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 16,
+    "scenario": "محاولة تصعيد صلاحيات.",
+    "local": "PARTIAL",
+    "coverage": "owner restrictions DB",
+    "evidence": "tests/identity-runtime-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 17,
+    "scenario": "تفعيل ترخيص منتج منفرد.",
+    "local": "PARTIAL",
+    "coverage": "one-line contract DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 18,
+    "scenario": "تفعيل ترخيص المنتجات الخمسة.",
+    "local": "PARTIAL",
+    "coverage": "five lines DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 19,
+    "scenario": "محاولة استخدام منتج غير مرخص.",
+    "local": "PARTIAL",
+    "coverage": "Risk Engine blocked DB",
+    "evidence": "tests/trial-entitlement-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 20,
+    "scenario": "تحويل تجربة إلى اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "same workspace conversion DB",
+    "evidence": "tests/trial-entitlement-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 21,
+    "scenario": "ترقية اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "additional product DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 22,
+    "scenario": "تخفيض اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "product revocation DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 23,
+    "scenario": "انتهاء اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "expiry DB",
+    "evidence": "tests/entitlement-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 24,
+    "scenario": "تعليق اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "suspension DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 25,
+    "scenario": "إنشاء API key.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 26,
+    "scenario": "تدوير API key.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 27,
+    "scenario": "إلغاء API key.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 28,
+    "scenario": "تجاوز حصة API.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 29,
+    "scenario": "تجاوز ميزانية AI.",
+    "local": "PARTIAL",
+    "coverage": "account budget gateway DB",
+    "evidence": "tests/r128-budget-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 30,
+    "scenario": "تنفيذ Workflow متكامل.",
+    "local": "PARTIAL",
+    "coverage": "workflow projection and browser paths separate",
+    "evidence": "tests/r127-workflow-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 31,
+    "scenario": "إلغاء تفويض أثناء Workflow.",
+    "local": "NOT TESTED",
+    "coverage": null,
+    "evidence": null,
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 32,
+    "scenario": "فشل مزود الذكاء الاصطناعي.",
+    "local": "PARTIAL",
+    "coverage": "synthetic transport failure",
+    "evidence": "tests/r128-budget-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 33,
+    "scenario": "طلب تصدير بيانات.",
+    "local": "PARTIAL",
+    "coverage": "trial JSON download",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 34,
+    "scenario": "طلب حذف بيانات.",
+    "local": "PARTIAL",
+    "coverage": "deletion confirmation UI only",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 35,
+    "scenario": "محاولة تعديل Ledger.",
+    "local": "PARTIAL",
+    "coverage": "isolated chain mismatch",
+    "evidence": "tests/ledger-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 36,
+    "scenario": "إنشاء تقرير Proof of Value.",
+    "local": "PARTIAL",
+    "coverage": "trial report download only",
+    "evidence": "tests/google-direct-auth.e2e.mjs + browser.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 37,
+    "scenario": "فشل تفعيل اشتراك.",
+    "local": "PARTIAL",
+    "coverage": "invalid bundle rollback DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 38,
+    "scenario": "تكرار حدث تجاري.",
+    "local": "PARTIAL",
+    "coverage": "parallel replay DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 39,
+    "scenario": "محاولة تجاوز الدفع أو الترخيص.",
+    "local": "PARTIAL",
+    "coverage": "operator denial DB",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  },
+  {
+    "id": 40,
+    "scenario": "استعادة حالة النظام بعد إعادة تشغيل الخدمة.",
+    "local": "PARTIAL",
+    "coverage": "restore check only",
+    "evidence": "DATABASE-MIGRATION-RESULTS.json",
+    "staging": "NOT TESTED",
+    "production": "NOT TESTED"
+  }
+]

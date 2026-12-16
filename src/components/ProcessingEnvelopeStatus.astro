@@ -17,13 +17,13 @@ const approvalLabel = (state: string) => state === 'APPROVED' ? 'معتمد' : s
           <td><bdi>{row.provider}</bdi><br /><span class="note">{row.observedRegion}</span></td>
           <td>{row.retentionLabel}</td>
           <td>{row.noTraining}</td>
-          <td>{approvalLabel(row.approval)}</td>
+          <td>{row.syntheticOnly ? 'سيناريوهات اصطناعية فقط. بيانات العملاء غير معتمدة.' : approvalLabel(row.approval)}</td>
         </tr>
       ))}
     </tbody>
   </table>
   <p class="note">
-    {unapproved}/{rows.length} فئة غير معتمدة للمعالجة الآن. مرجع السجل: <code>{ENVELOPE_DOCUMENT}</code> ({ENVELOPE_VERSION})، وسجل التوقيع المنفصل: <code>{ENVELOPE_SIGNOFF_DOCUMENT}</code>.
+    {unapproved}/{rows.length} فئة غير معتمدة لمعالجة بيانات العملاء. مرجع السجل: <code>{ENVELOPE_DOCUMENT}</code> ({ENVELOPE_VERSION})، وسجل التوقيع المنفصل: <code>{ENVELOPE_SIGNOFF_DOCUMENT}</code>.
     الإقامة الافتراضية المعلنة للمشروع داخل المملكة، لكن المنطقة المرصودة للتشغيل هي Ohio؛ الفرق فجوة نقل تحتاج قرار مالك ومختصًا ولا يُعالج بوسم صفحة.
   </p>
 </section>

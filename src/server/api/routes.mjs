@@ -43,6 +43,7 @@ const endpoints = {
   '/app/api/ledger/events/[eventId]': 'GET',
   '/app/api/ledger/events/[eventId]/export': 'GET',
   '/app/api/ledger/events/[eventId]/verify': 'POST',
+  '/app/api/operator/contracts': 'POST',
   '/app/api/operator/trials': 'GET',
   '/app/api/operator/trials/[trialId]/activate': 'POST',
   '/app/api/operator/trials/[trialId]/close': 'POST',
@@ -112,7 +113,7 @@ export function isApiSurface(path) {
 
 export function queryShape(path, method, params) {
   if (method === 'HEAD') method = 'GET';
-  if (path.startsWith('/app/api/account/')) return {};
+  if (path.startsWith('/app/api/account/') || path === '/app/api/operator/contracts') return {};
   if (path === '/auth/api/organization/list-invitations') return { organizationId: z.string().min(1).max(128) };
   if (path === '/auth/api/list-sessions') return { view: z.literal('count') };
   if (path === '/auth/api/get-session') return { disableCookieCache: z.enum(['true', 'false']), disableRefresh: z.enum(['true', 'false']) };

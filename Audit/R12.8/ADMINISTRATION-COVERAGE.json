@@ -1,0 +1,20 @@
+{
+  "customer": [
+    "Kernel product access and licence projection",
+    "health refresh",
+    "member and invitation services",
+    "profile and settings"
+  ],
+  "platform": [
+    "billing mandate with expiry and revocation",
+    "operator API contract issuance"
+  ],
+  "tested": "interaction-checks.json and EVIDENCE/more.json",
+  "gaps": [
+    "customer API keys",
+    "custom roles",
+    "internal support delegation",
+    "billing operator UI",
+    "commercial retention editor"
+  ]
+}

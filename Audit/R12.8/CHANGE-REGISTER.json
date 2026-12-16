@@ -1,0 +1,32 @@
+{
+  "local": {
+    ".agents/mind/01-mind-latest.md": "ca7563fa27c4e3ef72b358b22c9aef8c992e167a85a2cd733a60c9ab7b1d658e",
+    "docs/DATA-PROCESSING-ENVELOPE.md": "7c999c3da1f4f5df278430964148d7f617597b93c2aa8480c0f9593f806a6ada",
+    "migrations/0067_aigas_contract_events.sql": "bdf9ba93d168121c152e04569a46bd3f9499b7e3e8f2f30615cef4ac3fbc865d",
+    "migrations/0068_aigas_groq_budget.sql": "981454a1963c5720d7924ef9b3ffd3dd4a1c92f7eb59d1dcb373fa8d9c905319",
+    "scripts/r127-groq-verify.mjs": "e4a6e09299b89dd58f0e5dc774159ad0013705236a2d42b3f6041830c0c15c04",
+    "src/components/ProcessingEnvelopeStatus.astro": "6b6e4f12b7c3635033a2721cb5491be1945e64af3a2f4d7b99096f9c7f21e2ec",
+    "src/features/governance-lab/workspace/KernelWorkspace.astro": "ce9db66af4fd26b2480c441238b9dba342aa201a273aae75cb6fc1a31b1755f4",
+    "src/pages/app/api/operator/contracts.ts": "999e824cfeed9f5ec4c8423aeaa2209c68fd0bddca8153f22bcde392794b3304",
+    "src/scripts/kernel.ts": "9a9ee84a2f5d909e1601135862156ba0cd07e34bd637708536cc48204e4c0232",
+    "src/server/ai/groq-gateway.mjs": "c778750a5cf980f2454e7f1488d4231813b3e180ce07ed3c7b9c95f9e219b4c3",
+    "src/server/ai/unified-intelligence.mjs": "b28f8b47599a5513356a374e1cda5eb10ca19e4e3bdb2cf3025fd1759926dc8d",
+    "src/server/api/contract-catalog.mjs": "e625f4603c5a0ad08b9bac599156c00545826df5cad5176802059f17f83bab14",
+    "src/server/api/request-schemas.mjs": "6573688009da1a80db286fb38ea3bf41541cb4a077270abd4a9c4d4759eff5af",
+    "src/server/api/response-schemas.mjs": "eb79c8be1c3bb4a2c386c64e41174d7508a2fa76951ee091cb25b5c80eb27981",
+    "src/server/api/routes.mjs": "2ef405b7ff7d9d48244c138f3f50029e041a1857bce07d93663c3fec9ea38a7b",
+    "src/server/governance/data-envelope.mjs": "c3df6c170bd3a936027a3750b7575ff5d9bb70aaa3328640e68878168768f158",
+    "src/server/kernel/commercial.mjs": "d24aafca8a77493c9440e85fd9ddd1d61e3aa9dba995aa39838b94a1d88d4c2f",
+    "src/server/kernel/service.mjs": "ff4a38d788c00187a4d9e6213efd9abc0e6c107987aa480ce859e0ed5f26c6de",
+    "src/server/secure-chat/adapter.mjs": "c7001cb7139714e73238d14d2656a17e83ea0508bca16246fb7b0b6b4a5dc3f7",
+    "src/server/trial/service.mjs": "1f9f0a671b4e1ac59587291c0485fe480b87d00aa705109896399ef45765b9ca",
+    "tests/api-contract-coverage.test.mjs": "8971957ae87b30d55f86722543526526a2e48f2775c544c629195d1949abdee3",
+    "tests/helpers/workspace-interactions.mjs": "00796a53db18069580edff7c784e11efcbba54a9767b3ace63605d8859775838",
+    "tests/helpers/workspace-visual.mjs": "b75f4007439ae0f443a5eb514aa409bf99e65b0a1e558e50440ac4b9f31a74fc",
+    "tests/privacy-envelope.test.mjs": "50b5f3df687e78debd8ee604a38e145d5fb85d18df78c0a68fa2f808b1ce088e",
+    "tests/r128-budget-db.test.mjs": "a450492f3d2d1754de44fb6d007c0bfc6b28066e2e9d117ae45b0867be69bdbb",
+    "tests/r128-contract-db.test.mjs": "64ef2698dd768d829e8978ae5c8fcfbe0b08e26d9c942334080bb7059357542d",
+    "tests/trial-entitlement-db.test.mjs": "7e21da5cf7f8519aa13a8b53c10ccc7858d4da123584c444ecab7e27787573b4"
+  },
+  "remote": "Render merged three existing Groq variables, deploy=false. No migrations or push."
+}

@@ -1,0 +1,35 @@
+{
+  "environment": "local, PG18, synthetic",
+  "build": "PASS",
+  "typecheck": "0 errors, 0 warnings, 13 hints",
+  "suites": {
+    "EVIDENCE/final.json": 400,
+    "EVIDENCE/more.json": 74,
+    "EVIDENCE/privacy.json": 52
+  },
+  "skipped": 0,
+  "priorGate": "35 included in more",
+  "browser": {
+    "auth": "EVIDENCE/google-fixture.json",
+    "states": 23,
+    "widths": [
+      "320",
+      "375",
+      "390",
+      "430",
+      "768",
+      "1024",
+      "1280",
+      "1440",
+      "1920"
+    ],
+    "axeWidths": [
+      "390",
+      "1440"
+    ],
+    "findings": 0,
+    "limitations": "Google and Neon Auth fixtures. Secure Chat fail-closed. No live AI UI proof."
+  },
+  "legacy": "FAIL trial-workspace.e2e.mjs:236 .lab-public-primary timed out before obsolete OTP path",
+  "npmAudit": "EVIDENCE/npm-production.json"
+}

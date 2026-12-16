@@ -223,3 +223,15 @@ test('public pages and the sign-off record consume the registry, not free-text c
   assert.match(record, /ohio/);
   assert.doesNotMatch(record, /شهادة ISO\/IEC 42001 مثبتة|امتثال كامل/);
 });
+
+test('synthetic authorization has a start, expiry and revocation and grants no customer claims', () => {
+  const entry = envelopeFor('SYNTHETIC_REMOTE_INFERENCE');
+  const start = Date.parse(entry.approval.approvedAt);
+  assert.equal(evaluateEnvelopeEntry(entry,{now:start-1}).allowed,false);
+  assert.equal(evaluateEnvelopeEntry(entry,{now:start}).allowed,true);
+  assert.equal(evaluateEnvelopeEntry(entry,{now:Date.parse(entry.approval.reviewDue)}).allowed,false);
+  assert.equal(evaluateEnvelopeEntry({...entry,approval:{...entry.approval,revokedAt:entry.approval.approvedAt}},{now:start}).allowed,false);
+  const row = publicEnvelopeClaims().find(item=>item.dataClass==='SYNTHETIC_REMOTE_INFERENCE');
+  assert.equal(row.retention,null);
+  assert.equal(row.approval,'NOT_APPROVED');
+});

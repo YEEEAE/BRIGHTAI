@@ -1,0 +1,19 @@
+{
+  "passed": [
+    "absent account blocks egress",
+    "concurrent slot refused",
+    "failed attempt retained",
+    "daily cap refusal",
+    "trial attempt charged on failure"
+  ],
+  "tests": [
+    "tests/r128-budget-db.test.mjs",
+    "tests/trial-inference-quota-db.test.mjs"
+  ],
+  "notTested": [
+    "monthly rollover",
+    "worker crash",
+    "multi-region deployment",
+    "API keys"
+  ]
+}

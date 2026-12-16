@@ -1,0 +1,12 @@
+{
+  "real": "five synthetic model receipts, file ledger",
+  "isolated": "tests/r128-budget-db.test.mjs, real PG with synthetic provider",
+  "evidence": "EVIDENCE/final.json #359",
+  "account": "single Groq account per DB",
+  "actualInvoice": false,
+  "missing": [
+    "workflow id",
+    "per-tenant financial caps",
+    "multi-instance deployment"
+  ]
+}

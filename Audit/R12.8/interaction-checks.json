@@ -1,0 +1,46 @@
+{
+  "consent": [],
+  "home": [
+    "management toggle and summary refresh",
+    "account Escape restores focus"
+  ],
+  "firewall-redact": [
+    "both redaction views"
+  ],
+  "firewall": [
+    "metadata, history controls, scenario selection and reset"
+  ],
+  "risk-engine": [
+    "matrix and two selectors synchronized",
+    "residual validation, controls, save and score"
+  ],
+  "human-self-review": [],
+  "human-gate": [],
+  "human-approved": [
+    "empty queue, status filter, clear and evidence expansion"
+  ],
+  "ledger": [],
+  "ledger-verified": [
+    "pagination",
+    "ledger filters, details and RTL tab navigation",
+    "local receipts, verify, isolated copy mismatch, restore, reset"
+  ],
+  "ledger-export": [],
+  "secure-chat": [],
+  "chat-review": [],
+  "chat-result": [
+    "chat evidence and focus return",
+    "mobile search, collapse and new chat"
+  ],
+  "kernel": [
+    "refresh kernel health and five destinations"
+  ],
+  "profile": [
+    "account mobile drawer and desktop collapse"
+  ],
+  "settings": [
+    "settings navigation focus",
+    "preferences persist across routes and reset"
+  ],
+  "ledger-readonly": []
+}

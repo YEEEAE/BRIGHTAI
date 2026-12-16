@@ -152,6 +152,7 @@ function successFor(path, method) {
 }
 
 function idempotencyFor(path, method) {
+  if (path === '/app/api/operator/contracts') return 'معرّف eventId داخل العقد. التكرار المطابق يعيد الإيصال، والتعارض مرفوض.';
   if (KEYED_CREATES.has(path) && method === 'POST') return 'يقبل Idempotency-Key [A-Za-z0-9_.:-]{1,128}.';
   if (path === '/app/api/ledger/events' && method === 'POST') return 'idempotency_key داخل العقد.';
   if (path === '/app/api/secure-chat/messages') return 'requestId داخل العقد؛ الإلغاء عبر DELETE.';

@@ -1,0 +1,38 @@
+[
+  {
+    "risk": "BOLA",
+    "control": "membership and server resolved contract tenant",
+    "evidence": "tests/trial-entitlement-db.test.mjs",
+    "scope": "local partial"
+  },
+  {
+    "risk": "privilege escalation",
+    "control": "independent operator roster with expiration",
+    "evidence": "tests/r128-contract-db.test.mjs",
+    "scope": "local partial"
+  },
+  {
+    "risk": "replay",
+    "control": "tenant event key, actor and JSONB comparison",
+    "evidence": "migrations/0067_aigas_contract_events.sql",
+    "scope": "local partial"
+  },
+  {
+    "risk": "spending race",
+    "control": "account row lock and durable reservation",
+    "evidence": "tests/r128-budget-db.test.mjs",
+    "scope": "local partial"
+  },
+  {
+    "risk": "AI authority",
+    "control": "registry and typed output validation",
+    "evidence": "tests/r127-intelligence-contract.test.mjs",
+    "scope": "local partial"
+  },
+  {
+    "risk": "provider disclosure",
+    "control": "class-specific decision and time window",
+    "evidence": "tests/privacy-envelope.test.mjs",
+    "scope": "local partial"
+  }
+]

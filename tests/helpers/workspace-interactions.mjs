@@ -194,5 +194,5 @@ export async function exerciseControls(page, name, capture) {
     await wait('html[data-density=comfortable][data-motion=system][data-text-scale="100"]');
     done('preferences persist across routes and reset');
   }
-  await writeFile('Audit/R12.6-D10/interaction-checks.json',JSON.stringify(evidence,null,2));
+  await writeFile(process.env.R128_VISUAL === '1' ? 'Audit/R12.8/interaction-checks.json' : 'Audit/R12.6-D10/interaction-checks.json',JSON.stringify(evidence,null,2));
 }

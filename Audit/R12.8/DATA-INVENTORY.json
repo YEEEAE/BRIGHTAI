@@ -1,0 +1,629 @@
+{
+  "source": "src/server/governance/data-envelope.mjs",
+  "scope": "registry plus commercial additions, actual provider settings unverified",
+  "classes": {
+    "SITE_INQUIRY": {
+      "key": "SITE_INQUIRY",
+      "label": "استفسار الموقع",
+      "purpose": "الرد على استفسار عام دون تخزين في التطبيق",
+      "category": "PERSONAL_DATA",
+      "provider": "operator-channel",
+      "allowedFields": [
+        "replyChannel",
+        "draft",
+        "productInterest"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "ANALYTICS_EVENTS": {
+      "key": "ANALYTICS_EVENTS",
+      "label": "أحداث القياس",
+      "purpose": "قياس استخدام الصفحات العامة",
+      "category": "PSEUDONYMOUS_TELEMETRY",
+      "provider": "google-analytics",
+      "allowedFields": [
+        "eventName",
+        "pagePath",
+        "elementType",
+        "section",
+        "linkCategory",
+        "utmSource",
+        "utmMedium",
+        "utmCampaign",
+        "utmContent"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "OBSERVABILITY_SIGNALS": {
+      "key": "OBSERVABILITY_SIGNALS",
+      "label": "إشارات المراقبة",
+      "purpose": "رصد أخطاء التشغيل دون محتوى",
+      "category": "OPERATIONAL_METADATA",
+      "provider": "sentry-posthog",
+      "allowedFields": [
+        "signalType",
+        "section",
+        "statusCode",
+        "errorCode",
+        "environment",
+        "release",
+        "randomEventId"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "ACCOUNT_IDENTITY": {
+      "key": "ACCOUNT_IDENTITY",
+      "label": "هوية الحساب",
+      "purpose": "مصادقة المستخدم وعضوية المساحة",
+      "category": "PERSONAL_DATA",
+      "provider": "neon-auth",
+      "allowedFields": [
+        "userId",
+        "tenantId",
+        "role",
+        "sessionId"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "TENANT_OPERATIONAL_METADATA": {
+      "key": "TENANT_OPERATIONAL_METADATA",
+      "label": "بيانات تشغيل الوكلاء",
+      "purpose": "تشغيل الخطوات والأدوات والموافقات",
+      "category": "OPERATIONAL_METADATA",
+      "provider": "neon-postgres",
+      "allowedFields": [
+        "tenantId",
+        "runId",
+        "agentKey",
+        "step",
+        "status",
+        "model",
+        "tokens",
+        "latencyMs",
+        "correlationId"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "AGENT_MEMORY": {
+      "key": "AGENT_MEMORY",
+      "label": "ذاكرة الوكلاء",
+      "purpose": "سياق دائم موافق عليه ومنقح",
+      "category": "PERSONAL_DATA",
+      "provider": "neon-postgres",
+      "allowedFields": [
+        "tenantId",
+        "userId",
+        "agentKey",
+        "scope",
+        "memoryKey",
+        "digest",
+        "version",
+        "expiresAt",
+        "source"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "LEDGER_METADATA": {
+      "key": "LEDGER_METADATA",
+      "label": "بيانات سجل الأدلة",
+      "purpose": "سلسلة أدلة قابلة للتحقق",
+      "category": "OPERATIONAL_METADATA",
+      "provider": "neon-postgres",
+      "allowedFields": [
+        "tenantId",
+        "eventId",
+        "action",
+        "actorId",
+        "digest",
+        "previousDigest",
+        "createdAt"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "SECURE_CHAT_TRANSIENT": {
+      "key": "SECURE_CHAT_TRANSIENT",
+      "label": "محادثة مؤقتة",
+      "purpose": "معالجة رسالة دون حفظ متن",
+      "category": "CONTENT",
+      "provider": "in-process",
+      "allowedFields": [
+        "correlationId",
+        "mode",
+        "model",
+        "inputTokens",
+        "outputTokens",
+        "totalTokens"
+      ],
+      "retention": {
+        "periodDays": 0,
+        "basis": "PROCESS_MEMORY_ONLY",
+        "deletion": "PROCESS_EXIT",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "PROVIDER_PROMPT_PAYLOAD": {
+      "key": "PROVIDER_PROMPT_PAYLOAD",
+      "label": "حمولة مزوّد الذكاء الاصطناعي",
+      "purpose": "إرسال محتوى منقح إلى مزوّد معتمد",
+      "category": "CONTENT",
+      "provider": "groq",
+      "allowedFields": [
+        "messages",
+        "model",
+        "maxOutputTokens",
+        "correlationId"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": true,
+        "state": "NOT_APPROVED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "KMS_OR_HSM",
+        "state": "NOT_APPROVED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "SYNTHETIC_REMOTE_INFERENCE": {
+      "key": "SYNTHETIC_REMOTE_INFERENCE",
+      "label": "استدلال اصطناعي خارجي",
+      "purpose": "تشغيل سيناريو اصطناعي من السجل على مزوّد خارجي معتمد",
+      "category": "SYNTHETIC_CONTENT",
+      "provider": "groq",
+      "allowedFields": [
+        "scenarioId",
+        "product",
+        "operation",
+        "promptVersion",
+        "messages",
+        "model",
+        "correlationId",
+        "inferenceId"
+      ],
+      "retention": {
+        "periodDays": 30,
+        "basis": "PROVIDER_SERVICES_AGREEMENT",
+        "deletion": "PROVIDER_ACCOUNT_RETENTION",
+        "evidenceRef": "https://console.groq.com/docs/your-data"
+      },
+      "noTraining": {
+        "required": true,
+        "state": "APPROVED",
+        "evidenceRef": "https://console.groq.com/docs/legal/services-agreement#4.2"
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": "TLS_SYNTHETIC_ONLY",
+        "approvalRef": "BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16"
+      },
+      "approval": {
+        "state": "APPROVED_OWNER_DIRECTIVE",
+        "ownerDecisionRef": "BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16",
+        "specialistSignoffRef": null,
+        "specialistSignoffStatus": "NOT_RECORDED_FOR_REMOTE_TRANSFER",
+        "approvedAt": "2026-12-16",
+        "reviewDue": "2027-03-31T00:00:00Z",
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": true,
+        "delete": true
+      }
+    },
+    "BACKUP_SNAPSHOT": {
+      "key": "BACKUP_SNAPSHOT",
+      "label": "نسخة احتياطية",
+      "purpose": "استعادة الكوارث",
+      "category": "PERSONAL_DATA",
+      "provider": "neon-backup",
+      "allowedFields": [
+        "snapshotId",
+        "tenantScope",
+        "createdAt"
+      ],
+      "retention": {
+        "periodDays": null,
+        "basis": "PENDING_APPROVAL",
+        "deletion": "NO_MECHANISM",
+        "evidenceRef": null
+      },
+      "noTraining": {
+        "required": false,
+        "state": "NOT_CLAIMED",
+        "evidenceRef": null
+      },
+      "custody": {
+        "required": "NONE",
+        "state": "NOT_REQUIRED",
+        "evidenceRef": null
+      },
+      "transfer": {
+        "outsideProjectDefault": true,
+        "mechanism": null,
+        "approvalRef": null
+      },
+      "approval": {
+        "state": "NOT_APPROVED",
+        "ownerDecisionRef": null,
+        "specialistSignoffRef": null,
+        "approvedAt": null,
+        "reviewDue": null,
+        "revokedAt": null
+      },
+      "dsr": {
+        "export": false,
+        "exportReason": "BACKUP_EXPORT_REQUIRES_OPERATOR_RUNBOOK",
+        "delete": false,
+        "deleteReason": "BACKUP_RETENTION_UNTIL_EXPIRY"
+      }
+    }
+  },
+  "providers": {
+    "operator-channel": {
+      "role": "CONTACT_CHANNEL",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "google-analytics": {
+      "role": "ANALYTICS_PROCESSOR",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "sentry-posthog": {
+      "role": "OBSERVABILITY_PROCESSOR",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "neon-auth": {
+      "role": "IDENTITY_PROCESSOR",
+      "region": "ohio (aws-us-east-2)",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "neon-postgres": {
+      "role": "DATA_PROCESSOR",
+      "region": "ohio (aws-us-east-2)",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "neon-backup": {
+      "role": "BACKUP_PROCESSOR",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "render": {
+      "role": "HOSTING_PROCESSOR",
+      "region": "ohio",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "cloudflare": {
+      "role": "EDGE_PROCESSOR",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "groq": {
+      "role": "AI_PROCESSOR",
+      "region": "NOT_VERIFIED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "ollama-operator": {
+      "role": "AI_PROCESSOR_SELF_HOSTED",
+      "region": "OPERATOR_DECLARED",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_VERIFIED"
+    },
+    "in-process": {
+      "role": "NONE",
+      "region": "process-memory",
+      "subprocessors": [],
+      "subprocessorsStatus": "NOT_APPLICABLE"
+    }
+  },
+  "additional": {
+    "contracts": {
+      "purpose": "Authorize and deduplicate product grants",
+      "fields": "tenant, operator, decision and contract references, line items, event receipt",
+      "storage": "PostgreSQL",
+      "access": "no direct runtime access, scoped operator function"
+    },
+    "usage": {
+      "purpose": "Reserve spend and reconcile provider usage",
+      "fields": "model, correlation, operation, tenant, token counts, estimated charge, status",
+      "storage": "PostgreSQL when selected",
+      "access": "definer functions, no direct runtime access"
+    }
+  },
+  "unresolved": [
+    "lawful basis by processing purpose",
+    "deletion and backup expiry for contract and usage rows",
+    "key custody",
+    "subprocessor list",
+    "export eligibility"
+  ]
+}

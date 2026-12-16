@@ -19,6 +19,9 @@ const envValues = (name) => envText.split(/\r?\n/)
   .map(line => line.slice(name.length + 1).trim().replace(/^['"]|['"]$/g, ''))
   .filter(Boolean);
 
+if (process.env.AIGAS_GROQ_DISABLED === 'true' || envValues('AIGAS_GROQ_DISABLED').includes('true') ||
+    envValues('AIGAS_REMOTE_SYNTHETIC_REVOKED').some(value => value !== 'false') ||
+    (process.env.AIGAS_REMOTE_SYNTHETIC_REVOKED ?? 'false') !== 'false') throw new Error('Synthetic verification disabled');
 const groqModel = envValues('GROQ_MODEL')[0];
 if (!groqModel) throw new Error('GROQ_MODEL missing from .env');
 
@@ -29,7 +32,7 @@ let workingKey = null;
 const keyProbe = [];
 for (const candidate of candidates) {
   const response = await fetch('https://api.groq.com/openai/v1/models', {
-    headers: { Authorization: `Bearer ${candidate}` }, signal: AbortSignal.timeout(20000),
+    headers: { Authorization: `Bearer ${candidate}` }, redirect: 'error', signal: AbortSignal.timeout(20000),
   }).catch(() => null);
   keyProbe.push({ status: response?.status ?? 0 });
   if (response?.status === 200 && !workingKey) workingKey = candidate;
@@ -43,7 +46,7 @@ writeFileSync(budgetFile, JSON.stringify({ days: {}, months: {}, active: 0, fail
 process.env.NODE_ENV = 'test';
 process.env.AIGAS_SC_PROVIDER = 'groq';
 process.env.AIGAS_SC_GROQ_PROCESSING = 'approved-synthetic';
-delete process.env.AIGAS_REMOTE_SYNTHETIC_REVOKED;
+
 process.env.GROQ_API_KEY = workingKey;
 process.env.GROQ_MODEL = groqModel;
 process.env.AIGAS_GROQ_DAILY_BUDGET_USD = process.env.AIGAS_GROQ_DAILY_BUDGET_USD || '5';
@@ -51,7 +54,7 @@ process.env.AIGAS_GROQ_MONTHLY_BUDGET_USD = process.env.AIGAS_GROQ_MONTHLY_BUDGE
 process.env.AIGAS_GROQ_BUDGET_FILE = budgetFile;
 process.env.AIGAS_GROQ_TIMEOUT_MS = '30000';
 process.env.AIGAS_GROQ_MAX_CONCURRENCY = '1';
-delete process.env.AIGAS_GROQ_DISABLED;
+
 
 const { resolveIntelligenceModel, intelligenceProviderState, runIntelligenceAdvisory } = await import('../src/server/ai/unified-intelligence.mjs');
 const { buildSyntheticRequest } = await import('../src/server/governance/synthetic-scenarios.mjs');
@@ -134,7 +137,7 @@ for (const [index, item] of cases.entries()) {
         transportAttempts: attempt,
         code: error?.code ?? 'ERROR',
         statusCode: error?.status ?? null,
-        message: String(error?.message ?? error).slice(0, 200),
+
       });
       break;
     }
@@ -150,7 +153,7 @@ const payload = {
   provider: 'groq',
   configuredModel: groqModel,
   providerState,
-  keyProbe: keyProbe.map((probe, index) => ({ candidate: index + 1, status: probe.status, selected: false })),
+  keyProbe: keyProbe.map((probe, index) => ({ candidate: index + 1, status: probe.status, selected: candidates[index] === workingKey })),
   config: {
     provider: config.provider,
     modelConfigured: config.modelConfigured,
@@ -166,7 +169,7 @@ const payload = {
   measuredSpendUsd: Object.values(ledger.days).reduce((sum, value) => sum + value, 0),
 };
 
-const outDir = join(root, 'Audit/R12.7/MODEL-RECEIPTS');
+const outDir = join(root, process.argv.includes('--r128') ? 'Audit/R12.8/EVIDENCE' : 'Audit/R12.7/MODEL-RECEIPTS');
 writeFileSync(join(outDir, 'groq-unified-products.json'), JSON.stringify(payload, null, 2));
 console.log(JSON.stringify({ passed: payload.passed, providerState, model: groqModel, results: results.map(r => ({ product: r.product, status: r.status, servedModel: r.servedModel, tokens: r.totalTokens, latencyMs: r.latencyMs, code: r.code })) }, null, 2));
 if (!payload.passed) process.exit(1);

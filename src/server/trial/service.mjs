@@ -15,7 +15,7 @@ import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
 import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
 import { env } from '../kernel/env.mjs';
-import { KernelError } from '../kernel/core.mjs';
+import { KernelError, isUuid } from '../kernel/core.mjs';
 import { transaction, setActorScope, setTenantScope } from '../kernel/db.mjs';
 import {
   EngineError,
@@ -31,9 +31,10 @@ import {
 import { productNavigation } from '../../shared/product-navigation.mjs';
 import { CONSENT_TEXT, CONSENT_VERSION, can, classifyEmail, freeMailEnabled } from './policy.mjs';
 import { DEFAULT_TRIAL_CONFIG, advance, canWrite, describe } from './lifecycle.mjs';
-import { effectiveAccess, entitlementGrantsAccess, labRoleForKernelRole, licensedLifecycle, LAB_PRODUCTS, productAccessMap, productEntitled } from './access.mjs';
+import { effectiveAccess, labRoleForKernelRole, licensedLifecycle, LAB_PRODUCTS, productAccessMap, productEntitled } from './access.mjs';
 import { productGrants, resolveProductAccess } from '../kernel/access.mjs';
-import { productEntitlements } from '../kernel/entitlements.mjs';
+import { enforceWorkspaceSso } from '../kernel/service.mjs';
+import { productEntitlements, entitlementGrantsProduct } from '../kernel/entitlements.mjs';
 import { trialProductAccess } from '../kernel/trial.mjs';
 import {
   approvalAccess,
@@ -96,7 +97,7 @@ async function workspaceForOwner(db, userId) {
 // Inviting a member means sharing the workspace, not starting a second trial.
 // The membership list is read from the actor's own rows; the trial row itself
 // becomes readable only after the tenant scope is set for that exact member.
-async function trialWorkspaceForMember(db, userId) {
+async function trialWorkspaceForMember(db, userId, requested = null) {
   const ready = (await db.query("SELECT to_regprocedure('public.aigas_is_trial_workspace(uuid)') IS NOT NULL AS ready")).rows[0]?.ready;
   if (!ready) return null;
   const memberships = (await db.query(
@@ -104,6 +105,7 @@ async function trialWorkspaceForMember(db, userId) {
     [userId],
   )).rows;
   for (const { tenant_id } of memberships) {
+    if (requested && tenant_id !== requested) continue;
     const isTrial = (await db.query('SELECT public.aigas_is_trial_workspace($1) AS trial', [tenant_id])).rows[0]?.trial;
     if (isTrial !== true) continue;
     await setTenantScope(db, tenant_id, userId);
@@ -122,43 +124,22 @@ async function trialWorkspaceForMember(db, userId) {
   return null;
 }
 
-// A paying workspace is entitled even when its trial window has closed. The
-// probe is schema-guarded: an older database without the entitlement table is
-// reported as "no licence", never as an active one.
-async function commercialFor(db, tenantId) {
-  try {
-    const ready = (await db.query("SELECT to_regclass('public.aigas_product_entitlements') IS NOT NULL AS ready")).rows[0]?.ready;
-    if (!ready) return false;
-    const rows = (await db.query(
-      `SELECT tenant_id, product_slug, entitlement_kind, state, starts_at, ends_at, revoked_at
-         FROM public.aigas_product_entitlements WHERE tenant_id=$1 AND state='ACTIVE'`,
-      [tenantId],
-    )).rows;
-    const now = Date.now();
-    return rows.some(row => entitlementGrantsAccess(row, now));
-  } catch (error) {
-    // A denied read is not a licence. The trial rules stay in force.
-    if (['42P01', '42703', '42501'].includes(error?.code)) return false;
-    throw error;
-  }
-}
-
 // Enterprise membership for an account that does not own a trial workspace.
 // Trial workspaces are excluded so an invited trial member is still resolved by
 // the trial path, with its lifecycle and its own role. An owner's own trial
 // workspace is never treated as an enterprise workspace.
-async function enterpriseMembership(db, userId) {
+async function enterpriseMembership(db, userId, requested = null) {
   const rows = (await db.query(
     `SELECT m.tenant_id, m.role, t.name AS tenant_name, t.created_at
        FROM public.aigas_memberships m
        JOIN public.aigas_tenants t ON t.id = m.tenant_id
-      WHERE m.user_id = $1
+      WHERE m.user_id = $1 AND ($2::uuid IS NULL OR m.tenant_id=$2)
       ORDER BY CASE m.role WHEN 'OWNER' THEN 0 WHEN 'ADMIN' THEN 1 ELSE 2 END, t.created_at, m.tenant_id`,
-    [userId],
+    [userId, requested],
   )).rows;
   if (!rows.length) return null;
   const ready = (await db.query("SELECT to_regprocedure('public.aigas_is_trial_workspace(uuid)') IS NOT NULL AS ready")).rows[0]?.ready;
-  if (!ready) return rows[0];
+  if (!ready) return null;
   const trials = new Set((await db.query(
     'SELECT tenant_id FROM unnest($1::uuid[]) AS scope(tenant_id) WHERE public.aigas_is_trial_workspace(tenant_id)',
     [rows.map(row => row.tenant_id)],
@@ -217,13 +198,14 @@ async function productDecisions(db, tenantId) {
 // customer: the trial window no longer restricts read/write. A workspace query
 // value can narrow the selection; it can never grant it.
 export async function withTrial(identity, requestedTenant, operation, work, { allowMissing = false, allowPurged = false, product = null, withProducts = false } = {}) {
-  if (requestedTenant != null && !/^[0-9a-f-]{36}$/i.test(requestedTenant)) {
+  if (requestedTenant != null && !isUuid(requestedTenant)) {
     throw trialError('INVALID_WORKSPACE', 'مساحة التجربة غير صالحة.', 400);
   }
   try {
     return await transaction(async db => {
       await setActorScope(db, identity.userId);
       let workspace = await workspaceForOwner(db, identity.userId);
+      if (requestedTenant && workspace?.tenant_id !== requestedTenant) workspace = null;
       if (workspace) {
         await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [workspace.tenant_id]);
         workspace = await workspaceForOwner(db, identity.userId);
@@ -231,7 +213,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       let mode = workspace ? 'TRIAL' : 'NONE';
       if (!workspace) {
         // Invited trial members share the owner's workspace.
-        const shared = await trialWorkspaceForMember(db, identity.userId);
+        const shared = await trialWorkspaceForMember(db, identity.userId, requestedTenant);
         if (shared) {
           await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [shared.tenant_id]);
           workspace = shared;
@@ -239,7 +221,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
         }
       }
       if (!workspace) {
-        const membership = await enterpriseMembership(db, identity.userId);
+        const membership = await enterpriseMembership(db, identity.userId, requestedTenant);
         if (membership) {
           await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 72))', [membership.tenant_id]);
           workspace = {
@@ -264,7 +246,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       if (requestedTenant != null && requestedTenant !== workspace.tenant_id) {
         throw trialError('WORKSPACE_FORBIDDEN', 'مساحة التجربة المحددة لا تخص هذا الحساب.', 403);
       }
-      await setTenantScope(db, workspace.tenant_id, identity.userId);
+      await enforceWorkspaceSso(db, identity, workspace.tenant_id);
       const membershipRole = await roleFor(db, workspace.tenant_id, identity.userId);
       // Kernel roles map to the lab's least-privilege roles: OWNER/ADMIN manage,
       // a plain MEMBER is an ANALYST and never inherits ADMIN authority.
@@ -273,11 +255,25 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       if (!can(role, permissionFor(operation))) {
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
       }
-      // A workspace is not a product grant. An enterprise workspace must hold an
-      // independent decision for the product this operation belongs to; a trial
-      // workspace carries all five by its approved scope.
+      const now = await serverNow(db);
+      const at = new Date(now).getTime();
+      const state = mode === 'TRIAL' ? advance(workspace, at, DEFAULT_TRIAL_CONFIG).state : 'licensed';
+      // Preserve the original evaluation window. After it ends, a licence
+      // releases only its own product, never the full trial bundle.
+      const paid = mode === 'TRIAL' && !canWrite(state) && state !== 'purged'
+        ? (await productEntitlements(db, workspace.tenant_id)).filter(row => entitlementGrantsProduct(row, at))
+        : [];
+      const commercial = paid.length > 0;
+      // A retention extension is not an extension of trial read access.
+      if (!commercial && workspace.original_read_only_until && at >= new Date(workspace.original_read_only_until).getTime()
+          && workspace.state !== 'purged') {
+        throw trialError('TRIAL_NOT_READABLE', 'انتهت مدة الوصول إلى بيانات التجربة.', 403);
+      }
+      const paidDecisions = Object.fromEntries(paid.map(row => [row.product_slug,
+        { state: 'ENABLED', source: row.entitlement_kind, reason: 'ENTITLED' }]));
       const products = product || withProducts
-        ? productAccessMap({ mode, decisions: mode === 'TRIAL' ? {} : await productDecisions(db, workspace.tenant_id) })
+        ? productAccessMap({ mode: commercial ? 'ENTERPRISE' : mode,
+          decisions: mode === 'ENTERPRISE' ? await productDecisions(db, workspace.tenant_id) : paidDecisions })
         : null;
       if (product) {
         if (!LAB_PRODUCTS.includes(product)) throw trialError('PRODUCT_NOT_FOUND', 'المنتج غير موجود.', 404);
@@ -285,11 +281,6 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
           throw trialError('PRODUCT_NOT_ENABLED', 'هذا المنتج غير مستحق لهذه المؤسسة؛ راجع استحقاقات الترخيص.', 403);
         }
       }
-      const now = await serverNow(db);
-      const commercial = mode === 'ENTERPRISE' ? false : await commercialFor(db, workspace.tenant_id);
-      const state = mode === 'TRIAL'
-        ? advance(workspace, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG).state
-        : 'licensed';
       const access = effectiveAccess({ mode, role, state, commercial });
       if (state === 'purged' && !access.commercial && !allowPurged) {
         throw trialError('TRIAL_PURGED', 'حُذفت محتويات مساحة التجربة.', 410);
@@ -297,6 +288,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       if (['write', 'decide'].includes(operation) && !access.can_write) {
         throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.', 403);
       }
+      if (operation === 'export' && !access.can_export) throw trialError('EXPORT_DENIED', 'التصدير غير متاح لهذه المساحة.', 403);
       if (operation === 'read' && !access.can_read && !access.commercial && !allowPurged) {
         throw trialError('TRIAL_NOT_READABLE', 'مساحة التجربة غير متاحة للقراءة.', 403);
       }
@@ -1575,7 +1567,12 @@ export async function verify(identity, requestedTenant) {
 }
 
 export async function report(identity, requestedTenant) {
-  return withTrial(identity, requestedTenant, 'export', async (db, { workspace, now }) => {
+  return withTrial(identity, requestedTenant, 'export', async (db, { workspace, now, products, access }) => {
+    // This export includes all product payloads and the complete hash chain.
+    // A partial commercial licence cannot authorize a workspace-wide export.
+    if (access.commercial && !LAB_PRODUCTS.every(slug => productEntitled(products,slug))) {
+      throw trialError('EXPORT_DENIED', 'يتضمن التقرير بيانات منتجات خارج نطاق الترخيص.', 403);
+    }
     // A single pg client serializes queries; run them in order rather than
     // queueing five concurrent statements on the same connection.
     const assets = await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id]);
@@ -1588,7 +1585,7 @@ export async function report(identity, requestedTenant) {
       assets: assets.rows, assessments: assessments.rows, checks: checks.rows,
       approvals: approvals.rows, ledger: ledger.rows, generated_at: new Date(now).toISOString(),
     });
-  });
+  }, { withProducts: true });
 }
 
 // The approved scenario never fabricates a model reply. Only the real firewall
@@ -1864,7 +1861,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       } };
     }
     return { tenantId, workflowId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
-  });
+  }, { product: 'secure-chat' });
   if (context.response) return context.response;
   const model = resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير متاح في إعداد الخادم.', 503);
@@ -1919,7 +1916,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       event: { policyVersion: chatPolicyVersion, correlationId,
         ...(context.workflowId ? { workflowId: context.workflowId } : {}),
         idempotencyKey: `secure_chat.dispatched:${correlationId}` } });
-  });
+  }, { product: 'secure-chat' });
   const instruction = context.synthetic.messages[0];
   const userTurn = { role: 'user', content: context.check.text };
   let result;

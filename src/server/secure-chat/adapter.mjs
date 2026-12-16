@@ -88,8 +88,8 @@ const groqAdapter = Object.freeze({
   // Groq exposes json_mode, not a JSON Schema contract. The adapter asks for one
   // JSON object and returns the parsed value; the caller still validates it
   // against the server-owned schema and decides whether to retry.
-  async completeStructured(model, messages, signal, schema, policy, processingGuard) {
-    const body = await groqRequest({ model, messages, signal, structured: true, retryRateLimit: false, processingGuard });
+  async completeStructured(model, messages, signal, schema, policy, processingGuard, accounting) {
+    const body = await groqRequest({ model, messages, signal, structured: true, retryRateLimit: false, processingGuard, accounting });
     const choice = body?.choices?.[0];
     if (body?.choices?.length !== 1 || choice?.finish_reason !== 'stop' || choice.message?.role !== 'assistant' ||
         choice.message.tool_calls || choice.message.function_call || typeof choice.message.content !== 'string' ||
@@ -150,13 +150,13 @@ export async function complete(model, messages, signal, processingGuard) {
 // nothing, and the enrolled Groq model is asked for one JSON object in json_mode.
 // The server-owned schema still validates the value, so neither provider can
 // widen the contract.
-export async function completeStructured(model, messages, signal, schema, policy, processingGuard) {
+export async function completeStructured(model, messages, signal, schema, policy, processingGuard, accounting) {
   signal.throwIfAborted();
   const adapter = providerConfiguration(model);
   if (!adapter.completeStructured) {
     throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'المخرجات المنظمة غير مهيأة لهذا المزود.');
   }
-  return adapter.completeStructured(model, messages, signal, schema, policy, processingGuard);
+  return adapter.completeStructured(model, messages, signal, schema, policy, processingGuard, accounting);
 }
 
 // Internal only: tools, schemas and policy callbacks must be supplied by trusted

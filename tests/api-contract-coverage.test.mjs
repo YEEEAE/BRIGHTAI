@@ -82,14 +82,14 @@ async function reachesAuthorization(relative, depth, seen = new Set()) {
   return false;
 }
 
-test('registry, published catalog and coverage register agree on 102 paths / 169 methods / 127 operations', () => {
+test('registry, published catalog and coverage register agree on 103 paths / 170 methods / 128 operations', () => {
   const summary = coverageSummary();
-  assert.equal(summary.registry.paths, 102);
-  assert.equal(summary.registry.methods, 169);
-  assert.equal(summary.published.operations, 127);
-  assert.equal(summary.published.paths, 102);
-  assert.equal(summary.register.length, 169);
-  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 169);
+  assert.equal(summary.registry.paths, 103);
+  assert.equal(summary.registry.methods, 170);
+  assert.equal(summary.published.operations, 128);
+  assert.equal(summary.published.paths, 103);
+  assert.equal(summary.register.length, 170);
+  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 170);
 
   const published = contractCatalog.operations.map(operation => `${operation.method} ${operation.path}`).sort();
   const nonHead = summary.register.filter(entry => entry.method !== 'HEAD').map(entry => `${entry.method} ${entry.path}`).sort();
@@ -213,7 +213,7 @@ test('browser authentication and the prerendered OpenAPI document are covered ou
   assert.match(openapi, /export const prerender = true/);
 });
 
-test('all 67 TS wrappers are claimed once by the register or the outside-scope list', async () => {
+test('all 68 TS wrappers are claimed once by the register or the outside-scope list', async () => {
   const claimed = new Set();
   for (const entry of buildMethodRegister()) {
     for (const candidate of entry.handlerCandidates) if (await exists(candidate)) claimed.add(candidate);
@@ -229,7 +229,7 @@ test('all 67 TS wrappers are claimed once by the register or the outside-scope l
     if (!/^(?:app\/api|api|auth|docs)\//.test(path) && !/^(?:healthz|readyz)\.ts$/.test(path)) continue;
     wrappers.push(`src/pages/${path}`);
   }
-  assert.equal(wrappers.length, 67, `expected 67 TS wrappers, found ${wrappers.length}`);
+  assert.equal(wrappers.length, 68, `expected 68 TS wrappers, found ${wrappers.length}`);
   assert.deepEqual(wrappers.sort(), [...claimed].sort(), 'every wrapper must be claimed exactly once');
 });
 
@@ -261,9 +261,9 @@ test('409 and 422 are published for writes and produced by a real source path', 
 test('the published OpenAPI document carries the registry coverage block', async () => {
   const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
   const coverage = buildOpenApi()['x-aigas-coverage'];
-  assert.equal(coverage.registryPaths, 102);
-  assert.equal(coverage.methodBehaviours, 169);
-  assert.equal(coverage.publishedOperations, 127);
+  assert.equal(coverage.registryPaths, 103);
+  assert.equal(coverage.methodBehaviours, 170);
+  assert.equal(coverage.publishedOperations, 128);
   assert.equal(coverage.headProjections, 42);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/auth/trial/api/request', '/auth/trial/api/verify', '/docs/openapi.json']);

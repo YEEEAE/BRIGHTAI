@@ -167,7 +167,11 @@ export function evaluateEnvelopeEntry(entry, { now = Date.now(), operation = 'PR
   const controlGaps = [];
   const ownerDirective = approval.state === 'APPROVED_OWNER_DIRECTIVE' && entry?.category === 'SYNTHETIC_CONTENT';
   if (approval.state !== 'APPROVED' && !ownerDirective) reasons.push('ENVELOPE_NOT_APPROVED');
-  if (approval.state === 'REVOKED') reasons.push('ENVELOPE_REVOKED');
+  if (approval.state === 'REVOKED' || approval.revokedAt != null) reasons.push('ENVELOPE_REVOKED');
+  if (approval.state === 'APPROVED' || ownerDirective) {
+    const start = Date.parse(approval.approvedAt ?? '');
+    if (!Number.isFinite(now) || !Number.isFinite(start) || now < start) reasons.push('ENVELOPE_NOT_APPROVED');
+  }
   if ((approval.state === 'APPROVED' || ownerDirective) && !approval.ownerDecisionRef) reasons.push('OWNER_DECISION_REF_MISSING');
   if (approval.state === 'APPROVED' && !approval.specialistSignoffRef) reasons.push('SPECIALIST_SIGNOFF_MISSING');
   if (ownerDirective && !approval.specialistSignoffRef) controlGaps.push('SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER');
@@ -291,6 +295,9 @@ export function publicEnvelopeClaims() {
     const entry = ENVELOPE[dataClass];
     const residency = residencyDecision(dataClass);
     const training = noTrainingDecision(dataClass);
+    // A synthetic directive is not a signed customer processing decision.
+    const approved = entry.approval.state === 'APPROVED' && evaluateEnvelope({dataClass}).allowed;
+    const retention = approved && Number.isSafeInteger(entry.retention.periodDays) ? entry.retention.periodDays : null;
     return Object.freeze({
       dataClass,
       label: entry.label,
@@ -298,12 +305,13 @@ export function publicEnvelopeClaims() {
       provider: entry.provider,
       observedRegion: residency.observedRegion,
       subprocessorsStatus: PROVIDERS[entry.provider]?.subprocessorsStatus ?? 'NOT_VERIFIED',
-      retention: Number.isSafeInteger(entry.retention.periodDays) ? entry.retention.periodDays : null,
-      retentionLabel: Number.isSafeInteger(entry.retention.periodDays) ? `${entry.retention.periodDays} يومًا` : 'غير معتمد',
+      retention,
+      retentionLabel: retention !== null ? `${entry.retention.periodDays} يومًا` : 'غير معتمد',
       deletion: entry.retention.deletion,
-      noTraining: training.publicClaim ?? 'غير مثبت',
-      residency: residency.publicClaim ?? 'غير مثبت',
-      approval: entry.approval.state,
+      noTraining: (approved && training.publicClaim) || 'غير مثبت',
+      residency: (approved && residency.publicClaim) || 'غير مثبت',
+      approval: approved ? 'APPROVED' : entry.approval.state === 'REVOKED' || entry.approval.revokedAt ? 'REVOKED' : 'NOT_APPROVED',
+      syntheticOnly: entry.approval.state === 'APPROVED_OWNER_DIRECTIVE' && evaluateEnvelope({dataClass}).allowed,
     });
   }));
 }

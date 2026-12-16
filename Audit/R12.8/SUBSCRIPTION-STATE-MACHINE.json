@@ -1,0 +1,15 @@
+{
+  "source": "migrations/0067_aigas_contract_events.sql",
+  "ACTIVATE": "new, expired or revoked line; valid instant and end required except perpetual",
+  "SUSPEND": "ACTIVE to SUSPENDED",
+  "RESUME": "SUSPENDED to ACTIVE within window",
+  "RENEW": "ACTIVE or EXPIRED to ACTIVE with longer term",
+  "REVOKE": "existing non-revoked to REVOKED",
+  "EXPIRE": "due active or suspended term to EXPIRED",
+  "gaps": [
+    "grace",
+    "past due",
+    "invoice reconciliation",
+    "automatic renewal"
+  ]
+}

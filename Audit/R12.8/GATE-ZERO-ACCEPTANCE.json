@@ -1,0 +1,23 @@
+{
+  "local": "PARTIAL",
+  "staging": "NOT TESTED",
+  "production": "BLOCKED",
+  "tests": "EVIDENCE/gate.json",
+  "realGroq": "EVIDENCE/groq-unified-products.json",
+  "model": "qwen/qwen3.8-27b",
+  "passed": [
+    "firewall",
+    "risk-engine",
+    "human-gate",
+    "ledger",
+    "secure-chat"
+  ],
+  "scope": "synthetic only, file budget before adding optional PostgreSQL backend",
+  "unverified": [
+    "20 prior scenarios",
+    "real Groq through authenticated UI",
+    "external transfer specialist review",
+    "account-specific retention",
+    "staging and production"
+  ]
+}

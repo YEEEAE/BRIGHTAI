@@ -1,0 +1,25 @@
+{
+  "suites": [
+    "EVIDENCE/final.json",
+    "EVIDENCE/more.json",
+    "EVIDENCE/privacy.json"
+  ],
+  "tested": [
+    "API contracts and access refusal",
+    "trusted origin",
+    "egress allowlist",
+    "tenant separation",
+    "last owner",
+    "operator replay and conflict",
+    "approval start and expiry",
+    "concurrent budgets",
+    "ledger tamper detection"
+  ],
+  "unverified": [
+    "complete ASVS review",
+    "webhook signature verification",
+    "penetration test",
+    "customer API credentials",
+    "all workflow and report paths"
+  ]
+}

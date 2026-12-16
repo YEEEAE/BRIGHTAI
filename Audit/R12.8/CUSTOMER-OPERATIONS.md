@@ -1,0 +1,3 @@
+# Operating procedure
+
+Verify account and membership before opening a request. Record only a correlation ID, product and time. For a licence dispute compare the contract event, product version, window and current membership. Never request a key, prompt or session token. Route suspected disclosure to security and preserve minimized evidence. Revoke access through the existing session or membership channel. Route export or deletion through authenticated account controls and reconcile retained backups. Support impersonation, ticket routing, notification delivery and SLA commitments remain unverified.

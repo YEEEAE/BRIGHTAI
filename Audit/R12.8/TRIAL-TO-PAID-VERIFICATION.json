@@ -1,0 +1,19 @@
+{
+  "local": "PARTIAL",
+  "passed": [
+    "missing retention mandate refused",
+    "same tenant and trial timestamps",
+    "same initial record counts",
+    "single Firewall licence refused Risk Engine",
+    "Risk Engine activation allowed write",
+    "suspension refused read",
+    "partial licence export refused",
+    "workspace switch limited to membership"
+  ],
+  "evidence": "EVIDENCE/more.json #57",
+  "missing": [
+    "checkout",
+    "real session through conversion",
+    "long-term purge rehearsal"
+  ]
+}

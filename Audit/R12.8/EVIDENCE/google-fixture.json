@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "products": [
+    "firewall",
+    "ledger",
+    "human-gate",
+    "risk-engine",
+    "secure-chat"
+  ],
+  "productsUi": true,
+  "kernelPolicyRespected": true,
+  "consentEnforced": true,
+  "sessionReuse": true,
+  "mobileAndDesktop": true,
+  "reLoginPreservedTrialWindow": true,
+  "expiredSessionRejected": true,
+  "no404": true
+}

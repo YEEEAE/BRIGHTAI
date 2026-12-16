@@ -1,0 +1,166 @@
+[
+  {
+    "dataClass": "SITE_INQUIRY",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "ANALYTICS_EVENTS",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "OBSERVABILITY_SIGNALS",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "ACCOUNT_IDENTITY",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "TENANT_OPERATIONAL_METADATA",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "AGENT_MEMORY",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "LEDGER_METADATA",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "SECURE_CHAT_TRANSIENT",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "PROVIDER_PROMPT_PAYLOAD",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING",
+      "NO_TRAINING_EVIDENCE_MISSING",
+      "KEY_CUSTODY_EVIDENCE_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  },
+  {
+    "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+    "operation": "PROCESS",
+    "allowed": true,
+    "reasons": [],
+    "controlGaps": [
+      "SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER"
+    ],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "APPROVED_OWNER_DIRECTIVE"
+  },
+  {
+    "dataClass": "BACKUP_SNAPSHOT",
+    "operation": "PROCESS",
+    "allowed": false,
+    "reasons": [
+      "ENVELOPE_NOT_APPROVED",
+      "RETENTION_NOT_APPROVED",
+      "TRANSFER_APPROVAL_MISSING"
+    ],
+    "controlGaps": [],
+    "version": "aigas-processing-envelope-v1",
+    "document": "docs/DATA-PROCESSING-ENVELOPE.md",
+    "signoffDocument": "docs/DATA-ENVELOPE-SIGNOFF.md",
+    "approvalState": "NOT_APPROVED"
+  }
+]

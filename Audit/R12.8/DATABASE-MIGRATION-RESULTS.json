@@ -1,0 +1,14 @@
+{
+  "environment": "isolated PostgreSQL 18",
+  "fresh": "through 0068",
+  "upgrade": "0066 to 0067 and replay, r128-contract-db",
+  "restore": "pg_dump and pg_restore budget6 to restored128, 2 usage rows on both, equal ordered JSONB md5 02dc96c57251cd8217011737a319ee89",
+  "replay": "0068 on restored128 committed",
+  "rollback": "disable new endpoint and budget traffic first, retain accounting data and reconcile outstanding reservations before reverting clients",
+  "unverified": [
+    "managed Neon defaults",
+    "production upgrade",
+    "full recovery of every table"
+  ],
+  "failureRecovery": "0068 injected failure before COMMIT in a fresh PG18 database. Usage table absent after disconnect, clean replay committed."
+}

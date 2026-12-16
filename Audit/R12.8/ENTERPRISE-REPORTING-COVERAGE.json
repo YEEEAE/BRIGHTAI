@@ -1,0 +1,13 @@
+{
+  "verified": "local trial JSON download, chain check, modified copy detection",
+  "evidence": [
+    "tests/google-direct-auth.e2e.mjs:531-539",
+    "interaction-checks.json",
+    "tests/trial-entitlement-db.test.mjs"
+  ],
+  "limits": [
+    "full report denied on partial commercial licence",
+    "no executive or invoice report acceptance",
+    "no financial benefit calculation"
+  ]
+}

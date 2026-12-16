@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "Firewall licence opened Risk Engine on expired trial",
+    "state": "fixed locally",
+    "proof": "EVIDENCE/more.json #57"
+  },
+  {
+    "issue": "Kernel health contrast",
+    "state": "fixed locally",
+    "proof": "browser.json kernel"
+  },
+  {
+    "issue": "Synthetic approval valid before start",
+    "state": "fixed locally",
+    "proof": "EVIDENCE/privacy.json"
+  },
+  {
+    "issue": "Groq duplicate local definitions, alias rejected",
+    "state": "open locally; working primary saved to Render",
+    "proof": "EVIDENCE/groq-unified-products.json"
+  },
+  {
+    "issue": "Legacy browser flow waits for .lab-public-primary",
+    "state": "open",
+    "proof": "tests/trial-workspace.e2e.mjs:236"
+  },
+  {
+    "issue": "Full production billing, quotas and provider acceptance",
+    "state": "release blocker",
+    "proof": "GATE-ZERO-ACCEPTANCE.json"
+  }
+]

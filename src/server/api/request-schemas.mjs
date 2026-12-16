@@ -1,3 +1,4 @@
+import { contractEvent } from '../kernel/commercial.mjs';
 import { z } from 'zod';
 import { routeIdSchema } from './schemas.mjs';
 import { actions, templates, MAX_TEXT_LENGTH } from '../firewall/core.mjs';
@@ -199,6 +200,7 @@ const methodSchemas = {
   }),
   'POST /app/api/kernel/trials/[trialId]/submit': empty,
   'POST /app/api/kernel/trials/[trialId]/cancel': z.strictObject({ reason }),
+  'POST /app/api/operator/contracts': contractEvent,
   'POST /app/api/operator/trials/[trialId]/activate': z.strictObject({ customerAcknowledged: z.boolean().optional() }),
   'POST /app/api/operator/trials/[trialId]/close': z.strictObject({ reason: reason.nullish() }),
   'POST /app/api/operator/trials/[trialId]/decide': z.discriminatedUnion('decision', [

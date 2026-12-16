@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+import { transaction } from '../kernel/db.mjs';
 import { readFileSync, writeFileSync, renameSync, openSync, closeSync, unlinkSync, fsyncSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -102,7 +104,10 @@ function gatewaySettings(model) {
   if (process.env.AIGAS_GROQ_DISABLED === 'true') throw failure('PROVIDER_NOT_CONFIGURED');
   let key;
   try { key = resolveProviderSecret(model.apiKeyEnv); } catch { throw failure('PROVIDER_NOT_CONFIGURED'); }
-  const path = process.env.AIGAS_GROQ_BUDGET_FILE;
+  const store = process.env.AIGAS_GROQ_BUDGET_STORE;
+  if (store && store !== 'postgres') throw failure('GROQ_CONFIG_INVALID');
+  const path = store === 'postgres' ? null : process.env.AIGAS_GROQ_BUDGET_FILE;
+  if (path === null && !process.env.DATABASE_URL) throw failure('BUDGET_STORE_UNAVAILABLE');
   const daily = positive(process.env.AIGAS_GROQ_DAILY_BUDGET_USD);
   const monthly = positive(process.env.AIGAS_GROQ_MONTHLY_BUDGET_USD);
   const concurrency = positive(process.env.AIGAS_GROQ_MAX_CONCURRENCY, 5);
@@ -127,6 +132,7 @@ function maxCost(model) {
 
 export function requireGroqReadiness(model, now = Date.now()) {
   const { path, daily, monthly, concurrency } = gatewaySettings(model);
+  if (path === null) return; // Configuration only. DB capacity is acquired before egress.
   let state;
   try {
     if (!path || !isAbsolute(path)) throw failure('BUDGET_STORE_UNAVAILABLE');
@@ -136,8 +142,16 @@ export function requireGroqReadiness(model, now = Date.now()) {
   requireCapacity(state, now, daily, monthly, concurrency, maxCost(model));
 }
 
+async function budgetQuery(sql, args) {
+  try {
+    return await transaction(async db => (await db.query(sql, args)).rows[0].result);
+  } catch {
+    throw failure('BUDGET_STORE_UNAVAILABLE');
+  }
+}
+
 export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep, processingGuard } = {}) {
-  return async function request({ model, messages, signal, models = false, structured = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy, processingGuard: requestGuard }) {
+  return async function request({ model, messages, signal, models = false, structured = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy, accounting, processingGuard: requestGuard }) {
     // Processing consent is checked before model validation, budget reservation
     // or payload construction. A missing/denied envelope stops the call here.
     // A request-level guard is only ever supplied by transport tests; production
@@ -176,7 +190,18 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
     const cost = (input, output) => (input * model.inputUsdPerMillion + output * model.outputUsdPerMillion) / 1e6;
     const reserve = models ? 0 : maxCost(model);
     const reservedAt = now();
-    const { day, month } = transact(path, state => {
+    const reservation = randomUUID();
+    let inputTokens = null, outputTokens = null;
+    if (path === null) {
+      const metadata = { provider: 'groq', model: model.providerModel,
+        pricingVersion: [model.inputUsdPerMillion, model.outputUsdPerMillion].join('/'),
+        tenantId: accounting?.tenantId, product: accounting?.product, operation: accounting?.operation,
+        correlationId: accounting?.inferenceId ?? reservation };
+      const status = await budgetQuery('SELECT public.aigas_groq_reserve($1,$2,$3,$4,$5,$6) AS result',
+        [reservation, reserve, daily, monthly, concurrency, metadata]);
+      if (status !== 'OK') throw failure(status);
+    }
+    const { day, month } = path === null ? {} : transact(path, state => {
       const { day, month } = requireCapacity(state, reservedAt, daily, monthly, concurrency, reserve);
       state.days[day] = (state.days[day] ?? 0) + reserve;
       state.months[month] = (state.months[month] ?? 0) + reserve;
@@ -226,7 +251,9 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
           if (!u || !['prompt_tokens','completion_tokens','total_tokens'].every(k => Number.isSafeInteger(u[k]) && u[k] >= 0) ||
               u.total_tokens !== u.prompt_tokens + u.completion_tokens || u.prompt_tokens > model.maxRequestTokens - model.maxOutputTokens ||
               u.completion_tokens > model.maxOutputTokens) throw failure('INVALID_PROVIDER_USAGE', 502);
-          actual = cost(u.prompt_tokens, u.completion_tokens);
+          inputTokens = u.prompt_tokens;
+          outputTokens = u.completion_tokens;
+          actual = cost(inputTokens, outputTokens);
         }
         if (prepared) {
           const message = body?.choices?.[0]?.message;
@@ -248,7 +275,11 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
       if (error instanceof KernelError) throw error;
       throw deadline.aborted ? failure('PROVIDER_TIMEOUT', 504) : failure('PROVIDER_UNAVAILABLE', 502);
     } finally {
-      transact(path, state => {
+      if (path === null) {
+        const settled = await budgetQuery('SELECT public.aigas_groq_finish($1,$2,$3,$4,$5,$6) AS result',
+          [reservation, actual, inputTokens, outputTokens, success, networkFailure]);
+        if (!settled) throw failure('BUDGET_STORE_UNAVAILABLE');
+      } else transact(path, state => {
         state.active--;
         state.days[day] = Math.max(0, state.days[day] - reserve + actual);
         state.months[month] = Math.max(0, state.months[month] - reserve + actual);

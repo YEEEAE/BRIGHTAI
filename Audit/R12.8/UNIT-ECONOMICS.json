@@ -1,0 +1,58 @@
+{
+  "source": "EVIDENCE/groq-unified-products.json + src/server/ai/groq-measured-models.json",
+  "samples": [
+    {
+      "product": "firewall",
+      "input": 2398,
+      "output": 141,
+      "latencyMs": 740,
+      "estimatedUSD": 0.0024824
+    },
+    {
+      "product": "risk-engine",
+      "input": 2437,
+      "output": 281,
+      "latencyMs": 1269,
+      "estimatedUSD": 0.0030736
+    },
+    {
+      "product": "human-gate",
+      "input": 2424,
+      "output": 155,
+      "latencyMs": 733,
+      "estimatedUSD": 0.0025592
+    },
+    {
+      "product": "ledger",
+      "input": 2329,
+      "output": 113,
+      "latencyMs": 1308,
+      "estimatedUSD": 0.0023152
+    },
+    {
+      "product": "secure-chat",
+      "input": 2528,
+      "output": 420,
+      "latencyMs": 2589,
+      "estimatedUSD": 0.0037024
+    }
+  ],
+  "oneEachUSD": 0.014132800000000001,
+  "tokenTotal": 13226,
+  "exampleFiveProductCyclesUSD": {
+    "1": 0.0141328,
+    "10": 0.141328,
+    "100": 1.41328
+  },
+  "unknown": [
+    "provider invoice",
+    "p95",
+    "support",
+    "hosting",
+    "storage",
+    "DB",
+    "typical trial",
+    "integrated workflow"
+  ],
+  "assumption": "one observed operation per product per cycle; linear repetition, no retries"
+}

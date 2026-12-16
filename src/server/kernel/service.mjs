@@ -9,6 +9,7 @@ import { database, transaction, setActorScope, setTenantScope, connectionPrivile
 import { env } from './env.mjs';
 import { authConfig } from './auth.mjs';
 import { productGrants, resolveProductAccess } from './access.mjs';
+import { catalog } from './commercial.mjs';
 import { productEntitlements } from './entitlements.mjs';
 import { trialLifecycle, trialAccessFor, buildPovReport } from './trial.mjs';
 import { KernelError, products, productStates, selectMembership, workspaceName, roleLabel, auditActionLabel, requireRole, isUuid } from './core.mjs';
@@ -99,7 +100,7 @@ export async function dashboard(identity, requested) {
       states.push({ ...p, exploration: explorationGrant ? { ...explorationGrant, capabilities: explorationOperations(p.slug), readiness: 'NOT_ASSERTED' } : null, state: explorationActive ? 'EXPLORATION' : decision.state, configuredStatus: p.storedState, grantState: decision.administrative.state, enabled, href: enabled && ready ? `/app/lab/${p.slug}/` : null, version: access.find(a => a.product_slug === p.slug)?.version ?? null,
         canEnable: decision.grantsProduct, canManage: adminReady && scope.tenant.role === 'OWNER', readiness: ready ? 'CONFIGURED' : 'SETUP_REQUIRED',
         operationalReadiness: { schema: ready ? 'PRESENT' : 'MISSING', verifiedOperational: false },
-        commercial: { kernelIncluded: true, independentProduct: true, separateKernelLicense: false, automaticConversion: false, automaticCharge: false, automaticRenewal: false },
+        commercial: catalog.find(item => item.slug === p.slug),
         setupMessage: explorationActive ? (p.slug === 'secure-chat' ? 'تصفح المساحة وإعدادات الخصوصية متاح؛ الإرسال يتطلب نموذجًا معتمدًا وتكامل سياسات Kernel وFirewall.' : 'تصفح السجلات والتصفية متاح ضمن حصة الاستكشاف؛ العمليات الأخرى تتطلب قرار إتاحة مستقل.') : p.slug === 'secure-chat' ? !ready ? 'يلزم ترحيل Secure Chat المعتمد قبل الإرسال.' : listApprovedModels(tenantId).some(providerReady) ? 'موصل معتمد مهيأ؛ التشغيل والنشر يحتاجان اعتمادًا مستقلًا.' : 'لا يوجد نموذج أو مزود معتمد ومهيأ؛ الإرسال غير متاح.' : ready ? 'مخطط المنتج موجود؛ جاهزيته التشغيلية تحتاج اعتمادًا مستقلًا.' : 'يلزم تطبيق ترحيل المنتج على بيئة معتمدة.',
         accessKind: grant?.access_kind ?? null, approvedAt: grant?.approved_at ?? null, expiresAt: grant?.expires_at ?? null,
         // The effective source is explicit and is never inferred from a product
@@ -108,7 +109,7 @@ export async function dashboard(identity, requested) {
         // Access sources stay separate. A missing issuer is NOT_CONFIGURED and is
         // never converted into a price, an SLA, or an active trial.
         accessSources: { administrative: decision.administrative, trial: decision.trial, license: decision.license },
-        subscription: 'NOT_CONFIGURED', license: decision.license.state, trial: trialAccess.state,
+        subscription: decision.license.entitlementKind === 'SUBSCRIPTION' ? decision.license.state : 'NOT_CONFIGURED', license: decision.license.state, trial: trialAccess.state,
         trialDetails: { status: trialAccess.state, lifecycleState: trial?.state ?? 'NOT_CONFIGURED', productIncluded: trialIncluded,
           decided_at: trialIncluded ? trial?.decidedAt ?? null : null, decision_source: trialIncluded ? trial?.decisionSource ?? null : null,
           activated_at: trialIncluded ? trial?.activatedAt ?? null : null, expires_at: trialIncluded ? trial?.expiresAt ?? null : null,

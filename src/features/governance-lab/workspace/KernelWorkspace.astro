@@ -132,7 +132,10 @@ const frameProps = embedded ? { class: 'kernel-embedded' } : { title: 'نواة 
   .kernel :global(.member-list time),
   .kernel :global(.activity time) { color: #484848; }
   .kernel :global(.health-state.warn) { color: #ffdda5; }
-  .kernel :global(.health-summary) { color: #185443; }
+  .kernel .health-list :global(li.health-summary) { color: var(--state-success-text); }
+  .kernel .health-list :global(li.health-summary.warn) { color: var(--state-warning-text); }
+  .kernel .health-list :global(li.health-summary.bad) { color: var(--state-error-text); }
+  .kernel .health-list :global(li.health-summary.muted) { color: #484848; }
   .kernel :global(.metric strong) { color: #43580d; }
   .kernel :global(.count) { color: #714607; }
   .kernel :global([data-members-state]:not(:empty)),

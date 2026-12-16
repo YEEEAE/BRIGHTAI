@@ -133,14 +133,19 @@ function renderProductTerms(card: HTMLElement, product: any) {
   appendRecordedTime(terms, 'نهاية الإتاحة الإدارية (بتوقيت الرياض)', product.expiresAt);
   // The effective source is server data. It is shown as one of three distinct
   // sources; the UI never converts a grant into a trial or a trial into a licence.
-  const sourceLabels: Record<string, string> = { ADMIN_NON_BILLED: 'منحة إدارية غير مفوترة', TRIAL_48H: 'استحقاق تجربة 48 ساعة', LICENSE: 'ترخيص مدفوع' };
+  const sourceLabels: Record<string, string> = { ADMIN_NON_BILLED: 'منحة إدارية غير مفوترة', TRIAL_48H: 'استحقاق تجربة 48 ساعة', LICENSE: 'ترخيص', SUBSCRIPTION: 'اشتراك', PERPETUAL: 'ترخيص دائم', ON_PREMISE: 'ترخيص محلي' };
   const sourceLine = document.createElement('span');
   sourceLine.textContent = ` · المصدر الساري: ${product.accessSource ? sourceLabels[product.accessSource] ?? 'غير معروف' : 'لا مصدر إتاحة ساري'}${product.accessSources?.administrative?.evidence === 'MISSING_APPROVAL_REFERENCE' ? ' · مرجع اعتماد المنحة غير مسجل' : ''}`;
   terms.append(sourceLine);
   const commercial = card.querySelector('[data-product-commercial]')!;
   const details = product.trialDetails ?? {};
   const trialLabel = trialStateLabels[details.status] ?? 'غير مهيأة';
-  commercial.textContent = `التجربة: ${trialLabel} · الاشتراك: غير مهيأ · الترخيص المحلي: غير مهيأ. لا تحويل تلقائي ولا خصم ولا تجديد.`;
+  const license = product.accessSources?.license;
+  const states: Record<string, string> = { ACTIVE: 'ساري', SUSPENDED: 'معلّق', EXPIRED: 'منتهي', REVOKED: 'ملغى', PENDING: 'بانتظار التفعيل', NOT_CONFIGURED: 'غير مهيأ' };
+  const kind = sourceLabels[license?.entitlementKind] ?? 'الترخيص';
+  commercial.textContent = `التجربة: ${trialLabel} · ${kind}: ${states[license?.state] ?? 'غير متاح'}. لا تحويل أو خصم أو تجديد تلقائي.`;
+  appendRecordedTime(commercial, 'بداية الترخيص', license?.startsAt);
+  appendRecordedTime(commercial, 'نهاية الترخيص', license?.endsAt);
   appendRecordedTime(commercial, 'قرار الأهلية', details.decided_at);
   appendRecordedTime(commercial, 'بداية التجربة من وقت التفعيل', details.activated_at);
   appendRecordedTime(commercial, 'نهاية التجربة', details.expires_at);

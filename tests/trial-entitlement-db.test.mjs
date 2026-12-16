@@ -155,18 +155,47 @@ test('entitlement matrix: trial, paid, enterprise, limited role and isolation', 
     assert.equal(await statusOf(svc.addAsset({ userId: ids.trialOwner }, null, { name: 'Late asset', purpose: 'Synthetic late purpose' })), 'TRIAL_READ_ONLY');
 
     // 6. A paying customer is not forced onto the expired trial window.
-    await owner.query(
-      `INSERT INTO aigas_product_entitlements(tenant_id,product_slug,entitlement_kind,state,starts_at,ends_at,owner_decision_reference)
-       VALUES($1,'firewall','SUBSCRIPTION','ACTIVE',now()-interval '1 day',now()+interval '30 days','OWNER-DECISION-SYNTHETIC')`,
-      [trial],
-    );
+    const { applyContract } = await import('../src/server/kernel/commercial.mjs');
+    const operator = randomUUID();
+    await owner.query('INSERT INTO neon_auth."user"(id) VALUES ($1)', [operator]);
+    await owner.query("INSERT INTO aigas_trial_operators(user_id,status,approval_reference) VALUES ($1,'ACTIVE','TEST-OP')", [operator]);
+    await owner.query(`INSERT INTO aigas_billing_operators(contract_ref,tenant_id,user_id,approval_reference,expires_at)
+      VALUES ('TEST-CONVERSION',$1,$2,'TEST-APPROVAL',now()+interval '1 day')`, [trial,operator]);
+    const issue = line => applyContract({userId:operator},null,{contract:'TEST-CONVERSION',decision:'TEST-1',
+      eventId:randomUUID(),lines:[line]});
+    const activate = product => issue({product,version:0,action:'ACTIVATE',kind:'SUBSCRIPTION',
+      startsAt:new Date(Date.now()-60000).toISOString(),endsAt:new Date(Date.now()+86400000).toISOString()});
+    await assert.rejects(activate('firewall'),{status:409});
+    const clock = async () => (await owner.query('SELECT started_at,expires_at,read_only_until FROM aigas_trial_workspaces WHERE tenant_id=$1',[trial])).rows[0];
+    const before = await clock();
+    await owner.query("UPDATE aigas_billing_operators SET retention_reference='TEST-RETENTION', retain_until=now()+interval '31 days' WHERE contract_ref='TEST-CONVERSION'");
+    await activate('firewall');
+    const after = await clock();
+    assert.deepEqual(after.started_at,before.started_at);
+    assert.deepEqual(after.expires_at,before.expires_at);
+    assert.ok(after.read_only_until>before.read_only_until);
     const paid = await svc.summary({ userId: ids.trialOwner }, null);
     assert.equal(paid.state, 'licensed');
     assert.equal(paid.access.mode, 'ENTERPRISE');
     assert.equal(paid.access.source, 'LICENSE');
     assert.equal(paid.access.can_write, true);
+    assert.equal(paid.tenant_id,trial);
+    assert.deepEqual(paid.counts,expired.counts);
+    assert.equal(paid.products.firewall.enabled,true);
+    assert.equal(paid.products['risk-engine'].enabled,false);
+    assert.equal(await statusOf(svc.addAsset({userId:ids.trialOwner},null,{name:'Paid asset',purpose:'Synthetic paid purpose'})), 'PRODUCT_NOT_ENABLED');
+    assert.equal(await statusOf(svc.report({userId:ids.trialOwner},null)), 'EXPORT_DENIED');
+    await activate('risk-engine');
     const paidWrite = await svc.addAsset({ userId: ids.trialOwner }, null, { name: 'Paid asset', purpose: 'Synthetic paid purpose' });
     assert.equal(paidWrite.blocked, false);
+
+    await issue({action:'SUSPEND',product:'risk-engine',version:1});
+    assert.equal(await statusOf(svc.listAssets({userId:ids.trialOwner},null)), 'PRODUCT_NOT_ENABLED');
+    await owner.query("INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES ($1,$2,'MEMBER')",[enterprise,ids.trialOwner]);
+    const switched = await svc.summary({userId:ids.trialOwner},enterprise);
+    assert.equal(switched.tenant_id,enterprise);
+    assert.equal(switched.role,'ANALYST');
+    assert.equal((await svc.summary({userId:ids.trialOwner},trial)).tenant_id,trial);
 
     // 7. A workspace id never grants scope.
     assert.equal(

@@ -1,0 +1,12 @@
+{
+  "source": "src/server/kernel/service.mjs and administration.mjs",
+  "tested": "identity scoped tenant lookup, membership change, last-owner controls",
+  "evidence": "EVIDENCE/more.json #3,10",
+  "unverified": [
+    "creation cap",
+    "suspend",
+    "reactivate",
+    "archive",
+    "close"
+  ]
+}

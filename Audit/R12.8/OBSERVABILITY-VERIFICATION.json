@@ -1,0 +1,18 @@
+{
+  "implemented": {
+    "contract": "eventId + actor + per-line entitlement event",
+    "groq": "reservation UUID + inference correlation, metadata only for structured gateway",
+    "kernel": "captureServerFailure in kernel/http.mjs"
+  },
+  "evidence": [
+    "tests/r128-budget-db.test.mjs",
+    "tests/r128-contract-db.test.mjs"
+  ],
+  "unverified": [
+    "Sentry",
+    "PostHog",
+    "GA4 production payloads",
+    "alert delivery",
+    "workflow correlation across retries"
+  ]
+}

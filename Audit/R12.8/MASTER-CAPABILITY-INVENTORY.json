@@ -1,0 +1,898 @@
+[
+  {
+    "method": "GET",
+    "path": "/healthz",
+    "family": "system",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/readyz",
+    "family": "system",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/enterprise-inquiry",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/api/enterprise-inquiry",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/trial-availability",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/measurement-status",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/api/observability",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/api/public-demo/groq-sandbox",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/api/security/csp-report",
+    "family": "public",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/update-user",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/change-password",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/list-sessions",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/list-accounts",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/revoke-session",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/revoke-other-sessions",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/get-session",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/token",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/organization/list",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/auth/api/organization/list-invitations",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/sign-up/email",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/sign-in/email",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/sign-in/email-otp",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/sign-out",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/email-otp/send-verification-otp",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/email-otp/verify-email",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/email-otp/request-password-reset",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/email-otp/reset-password",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/organization/accept-invitation",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/organization/cancel-invitation",
+    "family": "auth",
+    "auth": "public",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/organization/invite-member",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/api/organization/create",
+    "family": "auth",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/account/export",
+    "family": "kernel",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/account/deletion",
+    "family": "kernel",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/account/deletion",
+    "family": "kernel",
+    "auth": "session",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/health",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/invitations",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/pilot-report",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/members",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/members",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/policies",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/policies",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/registry",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/registry",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "PATCH",
+    "path": "/app/api/kernel/products",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/kernel/trials",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/trials",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/trials/[trialId]/cancel",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/kernel/trials/[trialId]/submit",
+    "family": "kernel",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/firewall/evaluate",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/firewall/agent",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/firewall/guarded-executions",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/firewall/rules",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/firewall/rules",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "PATCH",
+    "path": "/app/api/firewall/rules",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "DELETE",
+    "path": "/app/api/firewall/rules",
+    "family": "firewall",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/actions",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/assets",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/risk-engine/assets",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "PATCH",
+    "path": "/app/api/risk-engine/assets/[assetId]",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "DELETE",
+    "path": "/app/api/risk-engine/assets/[assetId]",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/risk-engine/assets/[assetId]/assessments",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/assets/[assetId]/revisions",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "PATCH",
+    "path": "/app/api/risk-engine/assets/[assetId]/treatments",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/risk-engine/assist",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/risk-engine/export",
+    "family": "risk-engine",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/human-gate/delegations",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/delegations",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/delegations/[delegationId]/revoke",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/policy",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/human-gate/requests",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/requests",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/requests/[requestId]/cancel",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/requests/[requestId]/decide",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/human-gate/requests/[requestId]/execute",
+    "family": "human-gate",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/ledger/events",
+    "family": "ledger",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/ledger/events",
+    "family": "ledger",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/ledger/events/[eventId]",
+    "family": "ledger",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/ledger/events/[eventId]/export",
+    "family": "ledger",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/ledger/events/[eventId]/verify",
+    "family": "ledger",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/secure-chat/messages",
+    "family": "secure-chat",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "DELETE",
+    "path": "/app/api/secure-chat/messages",
+    "family": "secure-chat",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/secure-chat/models",
+    "family": "secure-chat",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/orchestrations",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/runs",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/agents/runs/[runId]",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/runs/[runId]/cancel",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/runs/[runId]/resume",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/runs/[runId]/retry",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/agents/runs/[runId]/step",
+    "family": "agents",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/operator/contracts",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/operator/trials",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/operator/trials/[trialId]/activate",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/operator/trials/[trialId]/close",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/operator/trials/[trialId]/decide",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/operator/trials/[trialId]/expire",
+    "family": "operator",
+    "auth": "operator",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/summary",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/provisioning",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/lifecycle",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/consent",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/assets",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/assets",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/assessments",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/assessments",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/firewall-checks",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/firewall-checks",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/ledger/advisory",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/risk-advisory",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/firewall-advisory",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/approvals",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/approvals",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/approvals/[approvalId]/decision",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/approvals/[approvalId]/advisory",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/ledger",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/ledger/verify",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/report",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/secure-chat",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/workflows",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/workflows",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "GET",
+    "path": "/app/api/trial/workspace/workflows/[workflowId]",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/workflows/[workflowId]/cancel",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  },
+  {
+    "method": "POST",
+    "path": "/app/api/trial/workspace/sessions/revoke-all",
+    "family": "trial",
+    "auth": "workspace",
+    "evidence": "HTTP contract only"
+  }
+]

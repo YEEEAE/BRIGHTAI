@@ -1,6 +1,6 @@
 import {writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const output='Audit/R12.6-D10/';
+const output=process.env.R128_VISUAL === '1' ? 'Audit/R12.8/' : 'Audit/R12.6-D10/';
 const results={};
 export async function capture(page,name) {
   await mkdir(output+'screenshots',{recursive:true});

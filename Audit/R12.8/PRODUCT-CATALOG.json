@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "firewall",
+    "name": "Firewall",
+    "scope": "فحص نص اصطناعي ومراجعة القرار ومراجعه.",
+    "licensing": [
+      "SUBSCRIPTION",
+      "PERPETUAL",
+      "ON_PREMISE"
+    ],
+    "kernelIncluded": true,
+    "availability": "CONTRACT_REQUIRED",
+    "automaticRenewal": false,
+    "automaticConversion": false,
+    "automaticCharge": false,
+    "independentProduct": true,
+    "separateKernelLicense": false
+  },
+  {
+    "slug": "ledger",
+    "name": "Ledger",
+    "scope": "تسجيل حدث اصطناعي وقراءة دليله والتحقق منه.",
+    "licensing": [
+      "SUBSCRIPTION",
+      "PERPETUAL",
+      "ON_PREMISE"
+    ],
+    "kernelIncluded": true,
+    "availability": "CONTRACT_REQUIRED",
+    "automaticRenewal": false,
+    "automaticConversion": false,
+    "automaticCharge": false,
+    "independentProduct": true,
+    "separateKernelLicense": false
+  },
+  {
+    "slug": "human-gate",
+    "name": "Human Gate",
+    "scope": "طلب مراجعة وقرار من مراجع مخول وأثر داخلي محدود.",
+    "licensing": [
+      "SUBSCRIPTION",
+      "PERPETUAL",
+      "ON_PREMISE"
+    ],
+    "kernelIncluded": true,
+    "availability": "CONTRACT_REQUIRED",
+    "automaticRenewal": false,
+    "automaticConversion": false,
+    "automaticCharge": false,
+    "independentProduct": true,
+    "separateKernelLicense": false
+  },
+  {
+    "slug": "risk-engine",
+    "name": "Risk Engine",
+    "scope": "أصل اصطناعي وتقييم مخاطر ومعالجة وقراءة النتائج.",
+    "licensing": [
+      "SUBSCRIPTION",
+      "PERPETUAL",
+      "ON_PREMISE"
+    ],
+    "kernelIncluded": true,
+    "availability": "CONTRACT_REQUIRED",
+    "automaticRenewal": false,
+    "automaticConversion": false,
+    "automaticCharge": false,
+    "independentProduct": true,
+    "separateKernelLicense": false
+  },
+  {
+    "slug": "secure-chat",
+    "name": "Secure Chat",
+    "scope": "محادثة اصطناعية ضمن سياسة المؤسسة ونماذجها المعتمدة.",
+    "licensing": [
+      "SUBSCRIPTION",
+      "PERPETUAL",
+      "ON_PREMISE"
+    ],
+    "kernelIncluded": true,
+    "availability": "CONTRACT_REQUIRED",
+    "automaticRenewal": false,
+    "automaticConversion": false,
+    "automaticCharge": false,
+    "independentProduct": true,
+    "separateKernelLicense": false
+  }
+]

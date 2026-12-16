@@ -1,0 +1,66 @@
+{
+  "weights": {
+    "identity": 10,
+    "tenancy": 15,
+    "licensing": 15,
+    "conversion": 10,
+    "administration": 10,
+    "finops": 10,
+    "security": 15,
+    "privacy": 10,
+    "operations": 5
+  },
+  "method": "Full-category evidence only. Partial categories receive zero acceptance credit. This is a lower bound, not an implementation percentage.",
+  "threshold": 95,
+  "environments": {
+    "local": {
+      "points": 0,
+      "possible": 100,
+      "dimensions": {
+        "identity": "PARTIAL",
+        "tenancy": "PARTIAL",
+        "licensing": "PARTIAL",
+        "conversion": "PARTIAL",
+        "administration": "PARTIAL",
+        "finops": "PARTIAL",
+        "security": "PARTIAL",
+        "privacy": "PARTIAL",
+        "operations": "PARTIAL"
+      },
+      "release": "NO-GO"
+    },
+    "staging": {
+      "points": 0,
+      "possible": 100,
+      "dimensions": {
+        "identity": "NOT TESTED",
+        "tenancy": "NOT TESTED",
+        "licensing": "NOT TESTED",
+        "conversion": "NOT TESTED",
+        "administration": "NOT TESTED",
+        "finops": "NOT TESTED",
+        "security": "NOT TESTED",
+        "privacy": "NOT TESTED",
+        "operations": "NOT TESTED"
+      },
+      "release": "NO-GO"
+    },
+    "production": {
+      "points": 0,
+      "possible": 100,
+      "dimensions": {
+        "identity": "BLOCKED",
+        "tenancy": "BLOCKED",
+        "licensing": "BLOCKED",
+        "conversion": "BLOCKED",
+        "administration": "BLOCKED",
+        "finops": "BLOCKED",
+        "security": "BLOCKED",
+        "privacy": "BLOCKED",
+        "operations": "BLOCKED"
+      },
+      "release": "NO-GO"
+    }
+  },
+  "externalReviewer": "not performed"
+}

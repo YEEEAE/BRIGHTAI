@@ -1,0 +1,19 @@
+{
+  "scope": "local",
+  "sources": [
+    "administrative grant",
+    "48h trial",
+    "independent product licence"
+  ],
+  "enterprise": "enabled toggle plus commercial source",
+  "converted": "after evaluation only active product licences; partial licence refused full export",
+  "evidence": [
+    "tests/trial-entitlement-db.test.mjs",
+    "tests/entitlement-db.test.mjs"
+  ],
+  "unverified": [
+    "all workflow projections",
+    "seat limits",
+    "paid quotas"
+  ]
+}

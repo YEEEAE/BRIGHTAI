@@ -1,0 +1,44 @@
+{
+  "trial": {
+    "ADMIN": [
+      "read",
+      "write",
+      "decide",
+      "manage"
+    ],
+    "APPROVER": [
+      "read",
+      "write",
+      "decide"
+    ],
+    "ANALYST": [
+      "read",
+      "write"
+    ],
+    "VIEWER": [
+      "read"
+    ]
+  },
+  "kernelToLab": {
+    "OWNER": "ADMIN",
+    "ADMIN": "ADMIN",
+    "MEMBER": "ANALYST"
+  },
+  "contract": [
+    "authenticated",
+    "trusted origin",
+    "active operator",
+    "unbanned",
+    "active billing mandate for contract",
+    "expected product version",
+    "trial retention decision if converting"
+  ],
+  "gaps": [
+    "Custom roles",
+    "Enterprise IdP and MFA acceptance"
+  ],
+  "source": [
+    "src/server/trial/access.mjs",
+    "migrations/0067_aigas_contract_events.sql"
+  ]
+}

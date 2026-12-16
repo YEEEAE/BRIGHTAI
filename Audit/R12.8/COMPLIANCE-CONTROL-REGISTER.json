@@ -1,0 +1,86 @@
+[
+  {
+    "localId": "R128-01",
+    "source": "ISO/IEC 42001",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Review AI changes",
+    "implementation": "Prompt registry",
+    "proposedOwner": "AI governance",
+    "test": "r1271-prompt-registry",
+    "evidence": "EVIDENCE/more.json",
+    "status": "PARTIAL",
+    "gap": "management system audit"
+  },
+  {
+    "localId": "R128-02",
+    "source": "ISO/IEC 23894",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Assess AI risk",
+    "implementation": "Risk and human approval workflow",
+    "proposedOwner": "Risk lead",
+    "test": "r127-workflow-db",
+    "evidence": "EVIDENCE/more.json",
+    "status": "PARTIAL",
+    "gap": "organization risk acceptance"
+  },
+  {
+    "localId": "R128-03",
+    "source": "ISO/IEC 27001",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Restrict access",
+    "implementation": "tenant guard and RLS",
+    "proposedOwner": "Security lead",
+    "test": "identity-runtime-db",
+    "evidence": "EVIDENCE/more.json",
+    "status": "PARTIAL",
+    "gap": "ISMS scope and independent audit"
+  },
+  {
+    "localId": "R128-04",
+    "source": "NIST AI RMF",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Measure model behavior",
+    "implementation": "typed advisory contracts",
+    "proposedOwner": "AI governance",
+    "test": "r127-intelligence-contract",
+    "evidence": "EVIDENCE/more.json",
+    "status": "PARTIAL",
+    "gap": "ongoing monitoring"
+  },
+  {
+    "localId": "R128-05",
+    "source": "Saudi PDPL and transfer regulations",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Control external processing",
+    "implementation": "deny customer provider payload",
+    "proposedOwner": "Privacy lead",
+    "test": "privacy-envelope",
+    "evidence": "EVIDENCE/privacy.json",
+    "status": "PARTIAL",
+    "gap": "transfer basis and processor contracts"
+  },
+  {
+    "localId": "R128-06",
+    "source": "SDAIA AI Ethics",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Preserve human oversight",
+    "implementation": "human gate separation",
+    "proposedOwner": "Governance lead",
+    "test": "r127-workflow-db",
+    "evidence": "EVIDENCE/more.json",
+    "status": "PARTIAL",
+    "gap": "formal ethics review"
+  },
+  {
+    "localId": "R128-07",
+    "source": "NCA ECC",
+    "applicability": "candidate mapping pending specialist assessment",
+    "objective": "Restrict privileged access",
+    "implementation": "dedicated billing mandate",
+    "proposedOwner": "Security lead",
+    "test": "r128-contract-db",
+    "evidence": "EVIDENCE/final.json",
+    "status": "PARTIAL",
+    "gap": "applicability and operating effectiveness"
+  }
+]

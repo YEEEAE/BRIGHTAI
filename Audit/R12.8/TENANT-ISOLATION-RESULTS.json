@@ -1,0 +1,34 @@
+{
+  "environment": "disposable PG18",
+  "tables": 80,
+  "rls": 80,
+  "force": 18,
+  "definers": 31,
+  "roles": [
+    {
+      "name": "aigas_app_login",
+      "bypass": false,
+      "inherit": false,
+      "superuser": false
+    },
+    {
+      "name": "aigas_trial_lifecycle",
+      "bypass": false,
+      "inherit": true,
+      "superuser": false
+    },
+    {
+      "name": "aigas_runtime",
+      "bypass": false,
+      "inherit": false,
+      "superuser": false
+    }
+  ],
+  "evidence": [
+    "EVIDENCE/pg-catalog.json",
+    "EVIDENCE/more.json #3,10,32,57,73",
+    "EVIDENCE/final.json #318,360"
+  ],
+  "status": "PARTIAL",
+  "gap": "No exhaustive per-query, cache, job or deployed-role assessment. RLS enabled does not establish policy correctness."
+}

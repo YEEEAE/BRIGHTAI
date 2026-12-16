@@ -1,8 +1,9 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-16 R12.8 PARTIAL / NO-GO: Render live 7483f413، حُفظت متغيرات Groq الثلاثة دون نشر. المفتاح الأساسي المحلي مكرر والبديل مرفوض؛ لا تفعّل معالجة العملاء. 0067/0068 محليان فقط.
 - D10 LOCAL PARTIAL على b316a216a + working tree، نظام عرض مشترك للمختبر والحساب. D09 صور Audit فقط. D11 لم يبدأ.
-- 2026-12-16 R12.6 PARTIAL: live 0abee874 (Render Free Ohio + Neon aws-us-east-2)، محلي 8bf60ff5 على origin/main. حصة محاولات استدلال/منتج ذرية (20/100، fail-closed إنتاجيًا) وChrome محلي كامل على qwen3.5:4b PASS؛ لا GPU سعودي/مسار خاص/اعتماد معالجة/نشر. Audit/R12.6/
+- 2026-12-16 R12.6 HISTORICAL: live 0abee874 (Render Free Ohio + Neon aws-us-east-2)، محلي 8bf60ff5 على origin/main. حصة محاولات استدلال/منتج ذرية (20/100، fail-closed إنتاجيًا) وChrome محلي كامل على qwen3.5:4b PASS؛ لا GPU سعودي/مسار خاص/اعتماد معالجة/نشر. Audit/R12.6/
 - 2026-12-16 VERIFIED Render brightai-production autoDeployTrigger=commit on YEEEAE/BRIGHTAI main. Push to main triggers production deployment.
 - 2026-12-16 R12.5.3 supersedes R12.5 infrastructure counts below. Production Node srv-dcgqkp8n74is73flf1dg live a74f2d5f (Render + readyz R12.6), extended saved, ready 200. Neon prod 76/152/18 FORCE, GUARD CHECK NOT VALID. Cloudflare apex/www proxied to brightai-production.onrender.com, Full (strict), both verified. Public CTA reaches Google (Chrome 1366/390). Staging 7386c821 reaches Google in Chrome. Audit/R12.5.3/
 - 2026-12-16 MCP عالمي: `cloudflare-api` remote على `https://mcp.cloudflare.com/mcp` (OAuth افتراضي)؛ `opencode mcp list` = needs authentication حتى يكمل المستخدم التفويض؛ لا أدوات متاحة قبل المصادقة.
@@ -58,6 +59,11 @@
 - 2026-11-30 PARTIAL استحقاقات/تجاري: 0053 يضيف تراخيص منتجات مستقلة (SUBSCRIPTION/PERPETUAL/ON_PREMISE) بدورة PENDING/ACTIVE/SUSPENDED/EXPIRED/REVOKED عبر مشغّل معتمد، وKernel بلا صف/رسم؛ `resolveProductAccess` يدمج الترخيص كمصدر منفصل ولا يتجاوز BLOCK. قناة الاستقبال لا تفتح إلا TEST_INBOX مصرّحًا مع idempotency وrate limit وإيصال حقيقي؛ الأسعار/SLA غير معتمدة وتُعرض حالة NOT_APPROVED صراحة. unit 230/230 وDB P
 
 ## Ledger (الأحدث أولًا)
+
+## [2026-12-16] — R12.8 PARTIAL
+- **تم:** عقود مشغّل ذرية، فصل تراخيص ما بعد التجربة، ميزانية PostgreSQL اختيارية، حصر قرار Groq الاصطناعي زمنيًا.
+- **التحقق:** 526 PASS محليًا، Chrome بهوية اصطناعية وaxe، Groq مباشر اصطناعي 5/5 منفصل، مسار OTP القديم FAIL.
+- **مفتوح:** Gate Zero، مفاتيح API، الدفع، استكمال دورة المؤسسة، المعالجة والنشر والقبول. راجع `Audit/R12.8/FINAL-CLOSURE.md`.
 
 ## [2026-12-16] — D10 دمج المختبر
 - **تم:** تنقل متجاوب ونشاط من السجل وتنسيق المنتجات والحساب والموافقة. اختبار اختياري D10_VISUAL=1 في google-direct-auth.
