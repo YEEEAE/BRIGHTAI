@@ -3,7 +3,7 @@ id: FW-PROMPT-INJECTION
 version: 1.0.0
 product: firewall
 operation: all
-activation: active
+activation: future
 role: AI Security Analyst
 ---
 # FW-PROMPT-INJECTION

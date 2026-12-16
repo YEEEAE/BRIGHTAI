@@ -23,7 +23,7 @@ import { modelApprovalState } from '../secure-chat/models.mjs';
 import { localIntelligenceOperations } from './local-intelligence.mjs';
 import { assertNoAuthorityFields } from './output-contract.mjs';
 import { approvedModelsFor, resolveGroqModel } from './provider-config.mjs';
-import { composeInstructionSystem } from './prompt-registry.mjs';
+import { assertRequestTokenBudget, composeInstructionSystem, promptRegistry } from './prompt-registry.mjs';
 import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -94,6 +94,12 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
       || !messages[0].content.startsWith(instruction.system)) {
     throw new KernelError(422, 'PROMPT_PROVENANCE_MISMATCH', 'تعليمات العملية لا تطابق مكتبة التعليمات الخادمية.');
   }
+  // Full request budget: composed instructions + schema framing + user message
+  // + reserved output tokens must fit the enrolled model request limit.
+  const budget = assertRequestTokenBudget({
+    product, operation, messages: wire,
+    maxOutputTokens: model.maxOutputTokens, modelMaxRequestTokens: model.maxRequestTokens,
+  });
   let last;
   // One corrective retry covers JSON drift without widening the contract: the
   // schema is re-validated on both attempts and a second failure is terminal.
@@ -129,6 +135,7 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
           promptLibraryVersion: instruction.version,
           promptDigest: instruction.digest,
           systemDigest: digest([messages[0]]),
+          requestBudget: { inputTokens: budget.inputTokens, maxOutputTokens: budget.maxOutputTokens, total: budget.total, limit: budget.limit },
           inputDigest: digest(messages),
           outputDigest: digest(value),
           validation: 'PASSED',

@@ -3,7 +3,7 @@ id: LD-ANOMALY
 version: 1.0.0
 product: ledger
 operation: all
-activation: active
+activation: future
 role: AI Governance Evidence and Audit Analyst
 ---
 # LD-ANOMALY

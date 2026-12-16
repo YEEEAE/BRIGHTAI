@@ -23,10 +23,10 @@ const base = {
   aiOutput: mapAiOutput({
     product: 'firewall', operation: 'trial-explanation',
     value: { explanation: 'شرح اصطناعي لقرار التنقيح.', recommendation: 'راجع النص قبل الإرسال.' },
-    evidenceReferences: [hash],
+    evidenceReferences: [hash], verifiedEvidenceRefs: [hash],
   }),
   policy: { decision: 'REDACT', policy_version: 'trial-firewall-advisory-v1', requires_human_review: false },
-  inference: receipt, evidence,
+  inference: receipt, evidence, verifiedEvidenceRefs: [hash],
 };
 
 test('the contract is built from server receipt and ledger evidence only', () => {
@@ -64,7 +64,7 @@ test('a blocked chat reply never copies model text into the evidence summary', (
   const blocked = mapAiOutput({
     product: 'secure-chat', operation: 'trial-completion',
     value: { decision: 'BLOCK', rule: 'sc-baseline-v1', text: 'SECRET-MODEL-TEXT' },
-    evidenceReferences: [hash],
+    evidenceReferences: [hash], verifiedEvidenceRefs: [hash],
   });
   assert.equal(blocked.summary_ar, 'حجبت سياسة الحماية استجابة النموذج.');
   assert.equal(JSON.stringify(blocked).includes('SECRET-MODEL-TEXT'), false);
@@ -74,7 +74,7 @@ test('a blocked chat reply never copies model text into the evidence summary', (
 
 test('each product maps its validated output without widening the allowlist', () => {
   const risk = mapAiOutput({ product: 'risk-engine', operation: 'trial-explanation',
-    value: { explanation: 'شرح', controls: 'ضوابط', treatment: 'معالجة', injected: 'ignored' }, evidenceReferences: [hash] });
+    value: { explanation: 'شرح', controls: 'ضوابط', treatment: 'معالجة', injected: 'ignored' }, evidenceReferences: [hash], verifiedEvidenceRefs: [hash] });
   assert.equal(risk.summary_ar, 'شرح');
   assert.deepEqual(risk.recommendations, ['ضوابط', 'معالجة']);
   assert.equal(Object.hasOwn(risk, 'injected'), false);

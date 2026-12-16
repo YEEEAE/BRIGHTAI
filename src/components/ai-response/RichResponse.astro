@@ -1,38 +1,175 @@
 ---
-// R12.7 — Server-rendered wrapper for validated rich output. Mirrors the
+// R12.7.1 — Server-rendered wrapper for validated rich output v2. Mirrors the
 // client-safe renderer; never uses set:html, so every value is escaped.
-import type { RichOutput } from '../../scripts/ai-response-renderer';
+import type { RichBlock, RichOutput } from '../../scripts/ai-response-renderer';
 interface Props { rich: RichOutput; }
 const { rich } = Astro.props;
-const block = rich.blocks;
+const blocks = rich.blocks;
+const severityLabel = (value: string) => value === 'critical' ? 'خطورة حرجة' : value === 'high' ? 'خطورة مرتفعة' : value === 'medium' ? 'خطورة متوسطة' : 'خطورة منخفضة';
 ---
 <section class="ai-rich ai-rich-root" data-schema-version={rich.schema_version} aria-label={rich.title}>
   <header class="ai-rich-header">
     <strong class="ai-rich-title">{rich.title}</strong>
     <span class="ai-rich-badge">مخرج استدلال محكوم</span>
   </header>
-  {block.map(item => {
+  {blocks.map(item => {
     if (item.type === 'summary') return <p class="ai-rich-summary">{item.text}</p>;
-    if (item.type === 'finding') return (
+    if (item.type === 'finding' || item.type === 'threat_finding') return (
       <article class="ai-rich-finding" data-severity={item.severity}>
         <strong class="ai-rich-finding-title">{item.title}</strong>
         <p class="ai-rich-finding-desc">{item.description}</p>
-        <span class="ai-rich-severity">{item.severity === 'high' ? 'خطورة مرتفعة' : item.severity === 'medium' ? 'خطورة متوسطة' : 'خطورة منخفضة'}</span>
+        <span class="ai-rich-severity">{severityLabel(item.severity)}</span>
+        {item.type === 'threat_finding' && item.rule_id && <span class="ai-rich-chip">{item.rule_id}{item.rule_version ? `@${item.rule_version}` : ''}</span>}
+        {item.type === 'threat_finding' && item.explanation && <p class="ai-rich-threat-explanation">{item.explanation}</p>}
+        {item.type === 'threat_finding' && item.remediation && <p class="ai-rich-threat-remediation">المعالجة: {item.remediation}</p>}
         {item.evidence_refs.length > 0 && <div class="ai-rich-refs">{item.evidence_refs.map(ref => <code class="ai-rich-ref">{ref}</code>)}</div>}
       </article>
     );
-    if (item.type === 'table') return (
+    if (item.type === 'table' || item.type === 'comparison_table') return (
       <div class="ai-rich-table-wrap">
-        <table class="ai-rich-table"><thead><tr>{item.columns.map(column => <th>{column}</th>)}</tr></thead>
-          <tbody>{item.rows.map(row => <tr>{item.columns.map((_, index) => <td>{row[index] ?? '—'}</td>)}</tr>)}</tbody></table>
+        <table class="ai-rich-table">
+          {item.type === 'comparison_table' && item.caption && <caption class="ai-rich-caption">{item.caption}</caption>}
+          <thead><tr>{item.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>{item.rows.map((row, rowIndex) => <tr class={item.type === 'comparison_table' && item.highlight_row === rowIndex ? 'is-highlight' : ''}>{item.columns.map((_, index) => <td>{row[index] ?? '—'}</td>)}</tr>)}</tbody>
+        </table>
       </div>
     );
     if (item.type === 'recommendations') return <ul class="ai-rich-recommendations">{item.items.map(entry => <li>{entry}</li>)}</ul>;
     if (item.type === 'checklist') return <ul class="ai-rich-checklist">{item.items.map(entry => <li>{entry}</li>)}</ul>;
     if (item.type === 'key_values') return <dl class="ai-rich-kv">{item.items.map(entry => <div class="ai-rich-kv-row"><dt>{entry.label}</dt><dd>{entry.value}</dd></div>)}</dl>;
-    if (item.type === 'timeline') return <ol class="ai-rich-timeline">{item.items.map(entry => <li><strong>{entry.label}</strong>{entry.detail && <span class="ai-rich-timeline-detail">{entry.detail}</span>}</li>)}</ol>;
+    if (item.type === 'timeline') return <ol class="ai-rich-timeline">{item.items.map(entry => <li><strong>{entry.label}</strong>{entry.timestamp && <span class="ai-rich-timeline-time">{entry.timestamp}</span>}{entry.detail && <span class="ai-rich-timeline-detail">{entry.detail}</span>}</li>)}</ol>;
+    if (item.type === 'event_timeline') return (
+      <section class="ai-rich-event-timeline">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <ol class="ai-rich-timeline">{item.events.map(event => <li class="ai-rich-event"><strong>{event.sequence ?? '—'} · {event.label}</strong>{event.timestamp && <span class="ai-rich-timeline-time">{event.timestamp}</span>}{event.detail && <span class="ai-rich-timeline-detail">{event.detail}</span>}{event.hash && <code class="ai-rich-ref">{event.hash}</code>}</li>)}</ol>
+      </section>
+    );
     if (item.type === 'evidence') return <ul class="ai-rich-evidence">{item.references.map(ref => <li><code class="ai-rich-ref">{ref}</code></li>)}</ul>;
-    if (item.type === 'limitations') return <section class="ai-rich-limitations"><strong>الحدود</strong><ul>{item.items.map(entry => <li>{entry}</li>)}</ul></section>;
+    if (item.type === 'limitations') return <section class="ai-rich-limitations"><strong>الحدود</strong><ul class="ai-rich-limitations-list">{item.items.map(entry => <li>{entry}</li>)}</ul></section>;
+    if (item.type === 'markdown_section') return (
+      <section class="ai-rich-section">
+        {item.level === 3 ? <h4 class="ai-rich-section-title">{item.heading}</h4> : <h3 class="ai-rich-section-title">{item.heading}</h3>}
+        {item.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {item.bullets?.length ? <ul class="ai-rich-bullets">{item.bullets.map(entry => <li>{entry}</li>)}</ul> : null}
+      </section>
+    );
+    if (item.type === 'code_block') return <figure class="ai-rich-code">{item.caption && <figcaption class="ai-rich-caption">{item.caption} · {item.language}</figcaption>}<pre dir="ltr"><code class={`language-${item.language}`}>{item.code}</code></pre></figure>;
+    if (item.type === 'math_expression') return <figure class="ai-rich-math"><code class="ai-rich-math-expr">{item.expression}</code>{item.description && <figcaption class="ai-rich-caption">{item.description}</figcaption>}</figure>;
+    if (item.type === 'metric_group') return (
+      <section class="ai-rich-metrics">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <div class="ai-rich-metric-grid">{item.metrics.map(metric => <div class="ai-rich-metric"><span class="ai-rich-metric-label">{metric.label}</span><strong class="ai-rich-metric-value">{metric.value}{metric.unit ? ` ${metric.unit}` : ''}</strong>{metric.delta && <span class={`ai-rich-metric-delta is-${metric.trend ?? 'flat'}`}>{metric.delta}</span>}{metric.note && <span class="ai-rich-metric-note">{metric.note}</span>}</div>)}</div>
+      </section>
+    );
+    if (item.type === 'bar_chart' || item.type === 'line_chart') return (
+      <figure class="ai-rich-chart" data-chart={item.type}>
+        {item.title && <strong class="ai-rich-chart-title">{item.title}</strong>}
+        {item.type === 'bar_chart' ? (
+          <div class="ai-rich-bars">{item.categories.map((category, index) => <div class="ai-rich-bar-group">{item.series.map(entry => <div class="ai-rich-bar" aria-label={`${category} ${entry.name} ${entry.values[index] ?? 0}${item.unit ?? ''}`} />)}<span class="ai-rich-bar-label">{category}</span></div>)}</div>
+        ) : (
+          <svg class="ai-rich-line-svg" viewBox="0 0 300 120" role="img" aria-label={item.title ?? 'مخطط خطي'}>
+            {item.series.map(entry => <polyline class="ai-rich-line" fill="none" stroke-width="2" points={entry.values.map((value, index) => { const max = Math.max(1, ...item.series.flatMap(s => s.values.map(Math.abs))); const x = 10 + (index / Math.max(1, entry.values.length - 1)) * 280; const y = 110 - ((value + max) / (2 * max)) * 100; return `${x.toFixed(1)},${y.toFixed(1)}`; }).join(' ')} />)}
+          </svg>
+        )}
+        <figcaption class="ai-rich-chart-legend">{item.series.map(entry => entry.name).join(' · ')}{item.unit ? ` (${item.unit})` : ''}{item.source ? ` — ${item.source}` : ''}</figcaption>
+        <details class="ai-rich-chart-data"><summary>بيانات المخطط</summary><table class="ai-rich-table"><thead><tr><th>الفئة</th>{item.series.map(entry => <th>{entry.name}</th>)}</tr></thead><tbody>{item.categories.map((category, index) => <tr><td>{category}</td>{item.series.map(entry => <td>{entry.values[index] ?? 0}</td>)}</tr>)}</tbody></table></details>
+      </figure>
+    );
+    if (item.type === 'risk_matrix') return (
+      <section class="ai-rich-matrix">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <div class="ai-rich-matrix-grid" style={`grid-template-columns: repeat(${item.scale}, minmax(0, 1fr))`}>
+          {Array.from({ length: item.scale }, (_, row) => item.scale - row).map(likelihood => Array.from({ length: item.scale }, (_, col) => col + 1).map(impact => {
+            const points = item.points.filter(point => point.likelihood === likelihood && point.impact === impact);
+            return <div class="ai-rich-matrix-cell" data-level={points[0]?.level}>{points.map(point => <span class="ai-rich-matrix-point">{point.label}</span>)}</div>;
+          }))}
+        </div>
+        <ul class="ai-rich-matrix-legend">{item.points.map(point => <li>{point.label}: احتمال {point.likelihood} × أثر {point.impact} = {point.level} ({point.kind})</li>)}</ul>
+      </section>
+    );
+    if (item.type === 'risk_comparison') return (
+      <section class="ai-rich-risk-comparison">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <div class="ai-rich-table-wrap"><table class="ai-rich-table"><thead><tr><th>الخطر</th><th>الكامن</th><th>المتبقي</th><th>احتمالية × أثر</th><th>الدرجة</th></tr></thead><tbody>{item.rows.map(row => <tr><td>{row.risk}</td><td>{row.inherent_level}</td><td>{row.residual_level ?? '—'}</td><td>{row.likelihood}×{row.impact}{row.residual_likelihood != null ? ` → ${row.residual_likelihood}×${row.residual_impact ?? row.impact}` : ''}</td><td>{row.score ?? '—'}</td></tr>)}</tbody></table></div>
+      </section>
+    );
+    if (item.type === 'redaction_comparison') return (
+      <section class="ai-rich-redaction">
+        <strong class="ai-rich-subtitle">مقارنة التنقيح</strong><span class="ai-rich-chip">{item.action}</span>
+        {item.redactions.length > 0 && <div class="ai-rich-table-wrap"><table class="ai-rich-table"><thead><tr><th>النوع</th><th>العدد</th></tr></thead><tbody>{item.redactions.map(entry => <tr><td>{entry.kind}</td><td>{entry.count}</td></tr>)}</tbody></table></div>}
+        {item.safe_excerpt && <pre class="ai-rich-redacted-preview" dir="auto">{item.safe_excerpt}</pre>}
+        {item.note && <p class="ai-rich-note">{item.note}</p>}
+      </section>
+    );
+    if (item.type === 'decision_comparison') return (
+      <section class="ai-rich-decision">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <p class="ai-rich-authority">{item.authority_note}</p>
+        <div class="ai-rich-decision-grid">{item.options.map(option => <article class="ai-rich-decision-card" data-option={option.option}><strong class="ai-rich-decision-title">{option.label ?? option.option}</strong>{option.arguments_for.length > 0 && <><span class="ai-rich-arg-title">مؤيد</span><ul class="ai-rich-arg-for">{option.arguments_for.map(entry => <li>{entry}</li>)}</ul></>}{option.arguments_against.length > 0 && <><span class="ai-rich-arg-title">معارض</span><ul class="ai-rich-arg-against">{option.arguments_against.map(entry => <li>{entry}</li>)}</ul></>}{option.conditions?.length ? <><span class="ai-rich-arg-title">شروط</span><ul class="ai-rich-conditions">{option.conditions.map(entry => <li>{entry}</li>)}</ul></> : null}</article>)}</div>
+      </section>
+    );
+    if (item.type === 'evidence_graph' || item.type === 'flow_diagram' || item.type === 'architecture_diagram') return (
+      <section class="ai-rich-graph">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        {item.type === 'evidence_graph' && <>
+          <ul class="ai-rich-graph-nodes">{item.nodes.map(node => <li class="ai-rich-graph-node" data-kind={node.kind}><strong>{node.label}</strong><span class="ai-rich-graph-kind">{node.kind}</span>{node.hash && <code class="ai-rich-ref">{node.hash}</code>}{node.verified && <span class="ai-rich-verified">متحقق</span>}</li>)}</ul>
+          <ul class="ai-rich-graph-edges">{item.edges.map(edge => <li>{edge.from} → {edge.to} ({edge.relation})</li>)}</ul>
+        </>}
+        {item.type === 'flow_diagram' && <>
+          <ol class="ai-rich-flow">{item.steps.map(step => <li class="ai-rich-flow-step" data-status={step.status ?? 'pending'}><strong>{step.label}</strong>{step.status && <span class="ai-rich-chip">{step.status}</span>}{step.detail && <span class="ai-rich-flow-detail">{step.detail}</span>}</li>)}</ol>
+          {item.edges.length > 0 && <ul class="ai-rich-graph-edges">{item.edges.map(edge => <li>{edge.from} → {edge.to}{edge.label ? ` (${edge.label})` : ''}</li>)}</ul>}
+        </>}
+        {item.type === 'architecture_diagram' && <>
+          {item.layers.map(layer => <div class="ai-rich-layer"><strong class="ai-rich-layer-name">{layer.name}</strong><div class="ai-rich-chips">{layer.components.map(component => <span class="ai-rich-chip">{component.label}</span>)}</div></div>)}
+          {item.connections.length > 0 && <ul class="ai-rich-graph-edges">{item.connections.map(edge => <li>{edge.from} → {edge.to}{edge.label ? ` (${edge.label})` : ''}</li>)}</ul>}
+        </>}
+      </section>
+    );
+    if (item.type === 'prioritized_recommendations') return (
+      <section class="ai-rich-prioritized">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <ol class="ai-rich-rec-list">{item.items.map(entry => <li class="ai-rich-rec-item" data-priority={entry.priority}><span class="ai-rich-chip">{entry.priority}</span><strong>{entry.title}</strong><p>{entry.action}</p>{entry.rationale && <span class="ai-rich-note">{entry.rationale}</span>}</li>)}</ol>
+      </section>
+    );
+    if (item.type === 'mitigation_plan') return (
+      <section class="ai-rich-plan">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <ol class="ai-rich-plan-list">{item.steps.map(step => <li class="ai-rich-plan-step">{step.priority && <span class="ai-rich-chip">{step.priority}</span>}{step.status && <span class="ai-rich-chip">{step.status}</span>}<strong>{step.title}</strong><p>{step.detail}</p>{step.verification && <span class="ai-rich-note">التحقق: {step.verification}</span>}</li>)}</ol>
+      </section>
+    );
+    if (item.type === 'expandable_details') return (
+      <details class="ai-rich-details" open={item.default_open === true}>
+        <summary>{item.title}</summary>
+        {(item.paragraphs ?? []).map(paragraph => <p>{paragraph}</p>)}
+        {item.bullets?.length ? <ul class="ai-rich-bullets">{item.bullets.map(entry => <li>{entry}</li>)}</ul> : null}
+        {item.code && <pre dir="ltr"><code class={`language-${item.code.language}`}>{item.code.code}</code></pre>}
+      </details>
+    );
+    if (item.type === 'evidence_citations') return (
+      <ul class="ai-rich-evidence">{item.citations.map(citation => <li><code class="ai-rich-ref">{citation.reference}</code>{citation.label && <span class="ai-rich-note">{citation.label}</span>}{citation.verification && <span class={`ai-rich-verified is-${citation.verification.toLowerCase()}`}>{citation.verification}</span>}</li>)}</ul>
+    );
+    if (item.type === 'related_operations') return (
+      <ul class="ai-rich-related">{item.items.map(entry => <li><span class="ai-rich-chip">{entry.product}</span><strong>{entry.label}</strong><span class="ai-rich-note">{entry.operation}</span>{entry.workflow_id && <code class="ai-rich-ref">{entry.workflow_id}</code>}{entry.correlation_id && <code class="ai-rich-ref">{entry.correlation_id}</code>}</li>)}</ul>
+    );
+    if (item.type === 'control_cards') return (
+      <section class="ai-rich-controls">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <div class="ai-rich-control-grid">{item.items.map(entry => <article class="ai-rich-control-card" data-kind={entry.kind}><strong>{entry.title}</strong><p>{entry.detail}</p><span class="ai-rich-chip">{entry.kind}</span>{entry.effectiveness && <span class="ai-rich-note">{entry.effectiveness}</span>}</article>)}</div>
+      </section>
+    );
+    if (item.type === 'evidence_gap') return (
+      <section class="ai-rich-gaps">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <span class="ai-rich-arg-title">فجوات</span><ul class="ai-rich-arg-against">{item.gaps.map(entry => <li>{entry}</li>)}</ul>
+        {item.present_evidence?.length ? <><span class="ai-rich-arg-title">أدلة حاضرة</span><ul class="ai-rich-evidence">{item.present_evidence.map(entry => <li><code class="ai-rich-ref">{entry}</code></li>)}</ul></> : null}
+      </section>
+    );
+    if (item.type === 'review_questions') return (
+      <section class="ai-rich-questions">
+        {item.title && <strong class="ai-rich-subtitle">{item.title}</strong>}
+        <ul class="ai-rich-checklist">{item.questions.map(entry => <li>{entry}</li>)}</ul>
+      </section>
+    );
     return null;
   })}
 </section>

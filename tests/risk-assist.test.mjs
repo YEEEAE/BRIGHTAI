@@ -109,6 +109,6 @@ test('default Ollama path denies processing before any network request', async t
   guard: async () => ({ tenant: { tenant_id: 'tenant-a' } }),
   access: async () => ({ role: 'OWNER' }),
  });
- await assert.rejects(assist({}, 'tenant-a', body), { code: 'PROCESSING_ENVELOPE_NOT_APPROVED' });
+ await assert.rejects(assist({}, 'tenant-a', body), { code: 'NO_APPROVED_MODEL' });
  assert.equal(fetch.mock.callCount(), 0);
 });

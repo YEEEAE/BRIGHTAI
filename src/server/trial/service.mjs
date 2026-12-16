@@ -4,6 +4,7 @@ import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs'
 import { z } from 'zod';
 import { intelligenceOperations, resolveIntelligenceModel, runIntelligenceAdvisory } from '../ai/unified-intelligence.mjs';
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
+import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
 import { ledgerAppend } from './ledger-store.mjs';
 import {
   cancelWorkflowRecord, getWorkflowRecord, listWorkflowRecords, projectWorkflow,
@@ -375,10 +376,28 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId, workflo
   };
 }
 
+// Verifies evidence references against real tenant-scoped ledger rows inside the
+// caller's transaction. A 64-hex string is not accepted on shape alone: it must
+// exist in this tenant's ledger, and the caller already passed withTrial's
+// access/permission check. Returns the verified subset only.
+async function verifiedEvidenceReferences(db, tenantId, references = []) {
+  const candidates = [...new Set(references.filter(ref => typeof ref === 'string' && /^[0-9a-f]{64}$/.test(ref)))].slice(0, 20);
+  if (!candidates.length) return new Set();
+  const rows = (await db.query(
+    'SELECT hash FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND hash = ANY($2::text[])',
+    [tenantId, candidates],
+  )).rows;
+  return new Set(rows.map(row => row.hash));
+}
+
 // Server-owned contract builder shared by the five product operations. Only
 // values copied from the deterministic result, inference receipt and appended
 // ledger row are accepted; the model output passes through mapAiOutput first.
-function intelligenceContract({ receipt, evidence, operationId, correlationId, workflowId = null, product, operation, status = 'COMPLETED', deterministicResult = {}, aiValue, policy, evidenceReferences = [] }) {
+// Evidence references are verified against tenant-scoped ledger rows before
+// any rich output or public contract is constructed.
+async function intelligenceContract({ db, tenantId, receipt, evidence, operationId, correlationId, workflowId = null, product, operation, status, deterministicResult = {}, aiValue, policy, evidenceReferences = [] }) {
+  const candidateRefs = [evidence.hash, ...evidenceReferences].filter(ref => typeof ref === 'string' && ref);
+  const verifiedEvidenceRefs = await verifiedEvidenceReferences(db, tenantId, candidateRefs);
   return buildIntelligenceContract({
     operationId,
     correlationId,
@@ -387,10 +406,15 @@ function intelligenceContract({ receipt, evidence, operationId, correlationId, w
     operation,
     status,
     deterministicResult,
-    aiOutput: mapAiOutput({ product, operation, value: aiValue, evidenceReferences: [evidence.hash, ...evidenceReferences] }),
+    aiOutput: mapAiOutput({
+      product, operation, value: aiValue,
+      evidenceReferences: candidateRefs,
+      verifiedEvidenceRefs,
+    }),
     policy,
     inference: receipt,
     evidence,
+    verifiedEvidenceRefs,
   });
 }
 
@@ -898,9 +922,14 @@ export async function addCheck(identity, requestedTenant, body) {
     const safeScenario = ['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review'].includes(body.scenario)
       ? body.scenario : null;
     await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check, id: operationId });
+    const safeFindings = result.findings.slice(0, 12).map(finding => ({
+      name: finding.name, rule_id: finding.rule_id, rule_version: finding.rule_version,
+      severity: finding.severity, spans: Array.isArray(finding.spans) ? finding.spans.slice(0, 20) : [],
+    }));
     const evidence = await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       eventType: 'firewall.checked', payload: { action: check.action, rule_id: check.rule_id, rule_version: check.rule_version,
         operation_id: operationId, request_id: requestId, request_digest: requestDigest, scenario: safeScenario,
+        rule_reason: check.reason ?? null, findings: safeFindings,
         ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: `firewall:${check.rule_id}@${check.rule_version}`, correlationId: requestId,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `firewall.checked:${operationId}` } });
@@ -927,7 +956,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
   const model = resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
-      'SELECT action FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+      'SELECT action, rule_id, rule_version, reason FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
       [workspace.tenant_id, body.operation_id, identity.userId],
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
@@ -935,12 +964,18 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
-    return { tenantId: workspace.tenant_id, action: check.action };
+    const event = (await db.query(
+      `SELECT hash, payload FROM public.aigas_trial_ledger
+        WHERE tenant_id=$1 AND event_type='firewall.checked' AND payload->>'operation_id'=$2
+        ORDER BY sequence_no DESC LIMIT 1`,
+      [workspace.tenant_id, body.operation_id],
+    )).rows[0];
+    return { tenantId: workspace.tenant_id, check, findings: Array.isArray(event?.payload?.findings) ? event.payload.findings : [], evidenceHash: event?.hash ?? null };
   }, { product: 'firewall' });
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'firewall', operation: 'trial-explanation',
-    scenarioId: body.scenario_id, parameters: { action: context.action },
+    scenarioId: body.scenario_id, parameters: { action: context.check.action },
   });
   const result = await runIntelligenceAdvisory({
     tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
@@ -971,16 +1006,21 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
       event: { policyVersion: receipt.promptVersion, correlationId: body.operation_id,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `firewall.advisory:${receipt.inferenceId}` },
     });
-    const intelligence = intelligenceContract({
+    const intelligence = await intelligenceContract({
+      db, tenantId: workspace.tenant_id,
       receipt, evidence, operationId: body.operation_id, correlationId: body.operation_id, workflowId,
       product: 'firewall', operation: 'trial-explanation', status: 'COMPLETED',
-      deterministicResult: { action: context.action },
+      deterministicResult: {
+        action: context.check.action, rule_id: context.check.rule_id,
+        rule_version: context.check.rule_version, reason: context.check.reason ?? null,
+        findings: context.findings, evidence_hash: context.evidenceHash,
+      },
       aiValue: result.value,
       policy: {
-        decision: context.action, policy_version: receipt.promptVersion,
-        requires_human_review: ['ESCALATE', 'BLOCK'].includes(context.action),
+        decision: context.check.action, policy_version: receipt.promptVersion,
+        requires_human_review: ['ESCALATE', 'BLOCK'].includes(context.check.action),
       },
-      evidenceReferences: [evidence.hash],
+      evidenceReferences: [evidence.hash, ...(context.evidenceHash ? [context.evidenceHash] : [])],
     });
     return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
       ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
@@ -997,7 +1037,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
       throw trialError('TRIAL_READ_ONLY', 'اقتراحات المخاطر تتطلب مساحة قابلة للكتابة.', 403);
     }
     const assessment = (await db.query(
-      'SELECT likelihood, impact, risk_level, details FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+      'SELECT likelihood, impact, score, risk_level, method_version, details FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
       [workspace.tenant_id, assessmentId, identity.userId],
     )).rows[0];
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
@@ -1050,13 +1090,28 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `assessment.advisory:${receipt.inferenceId}` },
     });
     const residualLevel = assessment.details?.residual?.risk_level ?? null;
-    const intelligence = intelligenceContract({
+    const intelligence = await intelligenceContract({
+      db, tenantId,
       receipt, evidence, operationId: assessmentId, correlationId: assessmentId, workflowId,
       product: 'risk-engine', operation: 'trial-explanation', status: 'COMPLETED',
       deterministicResult: {
-        likelihood: assessment.likelihood, impact: assessment.impact, risk_level: assessment.risk_level,
+        likelihood: assessment.likelihood, impact: assessment.impact, score: assessment.score,
+        risk_level: assessment.risk_level, method_version: assessment.method_version,
         residual_level: residualLevel,
-        ...(firewall?.check_id ? { firewall_check_id: firewall.check_id, firewall_action: firewall.action } : {}),
+        residual_likelihood: assessment.details?.residual?.likelihood ?? null,
+        residual_impact: assessment.details?.residual?.impact ?? null,
+        controls: assessment.details?.controls ?? null,
+        effectiveness: assessment.details?.effectiveness ?? null,
+        treatment: assessment.details?.treatment ?? null,
+        factors: [
+          `الاحتمالية الحتمية ${assessment.likelihood} من 3 والأثر الحتمي ${assessment.impact} من 3.`,
+          `الدرجة الحتمية ${assessment.score} ومستوى الخطر ${assessment.risk_level}.`,
+          assessment.details?.residual
+            ? `الخطر المتبقي المسجل: ${assessment.details.residual.risk_level}.`
+            : 'لا يوجد تقييم خطر متبقٍ مسجل.',
+        ],
+        ...(firewall?.check_id ? { firewall_check_id: firewall.check_id, firewall_action: firewall.action, firewall_evidence_hash: firewall.evidence_hash } : {}),
+        evidence_hash: firewall?.evidence_hash ?? null,
       },
       aiValue: result.value,
       policy: {
@@ -1393,7 +1448,8 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
       event: { policyVersion: receipt.promptVersion, correlationId: approvalId,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `approval.advisory:${receipt.inferenceId}` },
     });
-    const intelligence = intelligenceContract({
+    const intelligence = await intelligenceContract({
+      db, tenantId: workspace.tenant_id,
       receipt, evidence, operationId: approvalId, correlationId: approvalId, workflowId,
       product: 'human-gate', operation: 'trial-advisory', status: 'COMPLETED',
       deterministicResult: {
@@ -1401,10 +1457,15 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
         risk_level: context.assessment?.risk_level ?? null,
         score: context.assessment?.score ?? null,
         residual_level: context.assessment?.details?.residual?.risk_level ?? null,
+        controls: context.assessment?.details?.controls ?? null,
+        effectiveness: context.assessment?.details?.effectiveness ?? null,
+        treatment: context.assessment?.details?.treatment ?? null,
+        firewall_action: context.assessment?.details?.firewall?.action ?? null,
+        evidence_hash: context.assessment?.details?.firewall?.evidence_hash ?? null,
       },
       aiValue: result.value,
       policy: { decision: 'ADVISORY_ONLY', policy_version: 'human-gate-v1', requires_human_review: true },
-      evidenceReferences: [evidence.hash],
+      evidenceReferences: [evidence.hash, ...(context.assessment?.details?.firewall?.evidence_hash ? [context.assessment.details.firewall.evidence_hash] : [])],
     });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
       authority: 'ADVISORY_ONLY', ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
@@ -1424,17 +1485,34 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   const { event_id } = body;
   async function authorize(db, { workspace }) {
     const event = (await db.query(
-      'SELECT event_type FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2',
+      `SELECT id, sequence_no, event_type, payload, hash, created_at
+         FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2`,
       [workspace.tenant_id, event_id],
     )).rows[0];
     if (!event) throw trialError('EVIDENCE_NOT_FOUND', 'الدليل غير موجود.', 404);
     const category = event.event_type.split('.')[0];
-    return { tenantId: workspace.tenant_id, category: evidenceCategories.has(category) ? category : 'other' };
+    const rows = (await db.query(
+      'SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no',
+      [workspace.tenant_id],
+    )).rows;
+    const integrity = verifyLedgerChain(rows);
+    const payload = event.payload ?? {};
+    const related = [];
+    if (payload.assessment_id) related.push({ product: 'risk-engine', operation: 'trial-explanation', label: 'تقييم المخاطر المرتبط', correlation_id: payload.assessment_id });
+    if (payload.approval_id) related.push({ product: 'human-gate', operation: 'trial-advisory', label: 'طلب المراجعة المرتبط', correlation_id: payload.approval_id });
+    if (payload.workflow_id) related.push({ product: 'kernel', operation: 'workflow', label: 'مسار العمل المرتبط', workflow_id: payload.workflow_id });
+    return {
+      tenantId: workspace.tenant_id,
+      category: evidenceCategories.has(category) ? category : 'other',
+      event: { ...event, payload: payload.event ? { ...payload, event: undefined } : payload },
+      integrity,
+      related,
+    };
   }
 
   const model = resolveIntelligenceModel();
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const { tenantId, category } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
+  const { tenantId, category, event: authorizedEvent, integrity, related } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
@@ -1461,28 +1539,29 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
-  const evidence = await withTrial(identity, tenantId, 'read', async (db, scope) => {
+  const { evidence, intelligence } = await withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     }
     await authorize(db, scope);
-    return ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
+    const appended = await ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
       eventType: 'ledger.advisory.completed',
       payload: { event_id, ...inferenceEvidence(result.receipt, event_id, workflowId),
         output_digest: result.receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: result.receipt.promptVersion, correlationId: event_id,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `ledger.advisory:${result.receipt.inferenceId}` },
     });
+    const contract = await intelligenceContract({
+      db, tenantId, receipt: result.receipt, evidence: appended, operationId: event_id, correlationId: event_id, workflowId,
+      product: 'ledger', operation: 'trial-explanation', status: 'COMPLETED',
+      deterministicResult: { category, event_id, event: authorizedEvent, integrity, related, evidence_hash: authorizedEvent?.hash ?? null },
+      aiValue: result.value,
+      policy: { decision: 'READ_ONLY', policy_version: result.receipt.promptVersion, requires_human_review: false },
+      evidenceReferences: [appended.hash, ...(authorizedEvent?.hash ? [authorizedEvent.hash] : [])],
+    });
+    return { evidence: appended, intelligence: contract };
   }, { product: 'ledger' });
-  const intelligence = intelligenceContract({
-    receipt: result.receipt, evidence: { hash: evidence.hash }, operationId: event_id, correlationId: event_id, workflowId,
-    product: 'ledger', operation: 'trial-explanation', status: 'COMPLETED',
-    deterministicResult: { category, event_id },
-    aiValue: result.value,
-    policy: { decision: 'READ_ONLY', policy_version: result.receipt.promptVersion, requires_human_review: false },
-    evidenceReferences: [evidence.hash],
-  });
   return { ...result.value, authority: 'ADVISORY_ONLY', inference_id: result.receipt.inferenceId,
     model: result.receipt.servedModel, evidence_hash: evidence.hash,
     ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
@@ -1545,6 +1624,20 @@ function inspectChatText(text) {
 }
 
 const CHAT_SCENARIO_DEFAULTS = Object.freeze({ topic: 'governance', detail: 'standard' });
+
+function parseChatBlocks(value) {
+  if (value?.blocks === undefined) return undefined;
+  if (!Array.isArray(value.blocks) || value.blocks.length > 8) {
+    throw trialError('INVALID_PROVIDER_REPLY', 'كتل العرض من النموذج تتجاوز المخطط.', 502);
+  }
+  return value.blocks.map(candidate => {
+    const parsed = richBlockSchema.safeParse(candidate);
+    if (!parsed.success || !SECURE_CHAT_MODEL_BLOCKS.includes(parsed.data.type)) {
+      throw trialError('INVALID_PROVIDER_REPLY', 'كتلة عرض من النموذج لا تطابق الأنواع المسموحة.', 502);
+    }
+    return parsed.data;
+  });
+}
 
 function chatSyntheticRequest(body) {
   const choice = body?.synthetic ?? {};
@@ -1836,7 +1929,12 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
       scenario: { id: context.synthetic.scenarioId, parameters: context.synthetic.parameters },
       messages: [instruction, ...context.history, userTurn],
-      validate: value => inspectChatText(value.reply),
+      validate: value => {
+        const inspection = inspectChatText(value.reply);
+        if (inspection.decision === 'BLOCK') return inspection;
+        const blocks = parseChatBlocks(value);
+        return blocks ? { ...inspection, blocks } : inspection;
+      },
     });
     signal?.throwIfAborted();
     await recheckSession?.();
@@ -1877,10 +1975,28 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'secure_chat.completion',
       payload: { ...inferenceEvidence(receipt, correlationId, context.workflowId), total_tokens: receipt.totalTokens,
-        decision, policy: chatPolicyVersion, ...(context.workflowId ? { workflow_id: context.workflowId } : {}) },
+        decision, policy: chatPolicyVersion, output_decision: output.decision, output_rule: output.rule ?? null,
+        ...(context.workflowId ? { workflow_id: context.workflowId } : {}) },
       event: { policyVersion: chatPolicyVersion, correlationId,
         ...(context.workflowId ? { workflowId: context.workflowId } : {}),
         idempotencyKey: `secure_chat.completion:${receipt.inferenceId}` },
+    });
+    // Cross-product evidence: the output inspection performed by the Firewall
+    // policy is appended as its own event so Ledger shows Secure Chat → Firewall.
+    const outputFirewall = await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.output_checked',
+      payload: {
+        correlation_id: correlationId, operation_id: correlationId,
+        decision: output.decision, rule: output.rule ?? null, source: 'secure-chat',
+        completion_evidence_hash: evidence.hash, inference_id: receipt.inferenceId,
+        ...(context.workflowId ? { workflow_id: context.workflowId } : {}),
+      },
+      event: {
+        productOrigin: 'firewall', policyVersion: `firewall:${output.rule ?? 'output'}@1`,
+        correlationId, dataClass: 'SECURITY_EVENT',
+        ...(context.workflowId ? { workflowId: context.workflowId } : {}),
+        idempotencyKey: `firewall.output_checked:${receipt.inferenceId}`,
+      },
     });
     let workflowState = null;
     if (context.workflowId) {
@@ -1915,7 +2031,8 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       }
     }
     const nextReceipt = output.text && contextReceipt(context.contextScope, [userTurn, { role: 'assistant', content: output.text }]);
-    const intelligence = intelligenceContract({
+    const intelligence = await intelligenceContract({
+      db, tenantId: workspace.tenant_id,
       receipt, evidence, operationId: correlationId, correlationId, workflowId: context.workflowId,
       product: 'secure-chat', operation: 'trial-completion',
       status: output.decision === 'BLOCK' ? 'BLOCKED' : 'COMPLETED',
@@ -1925,15 +2042,22 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
         risk_score: context.metadata.risk_score,
         input_decision: context.check.decision,
         output_decision: output.decision,
+        output_rule: output.rule ?? null,
+        firewall_output_evidence_hash: outputFirewall.hash,
         decision,
         ...(context.metadata.approval_id ? { approval_id: context.metadata.approval_id } : {}),
+        related: [{
+          product: 'firewall', operation: 'output-inspection',
+          label: 'فحص مخرجات المحادثة', correlation_id: correlationId,
+          ...(outputFirewall.hash ? { evidence_ref: outputFirewall.hash } : {}),
+        }],
       },
       aiValue: output,
       policy: {
         decision, policy_version: chatPolicyVersion,
         requires_human_review: context.metadata.risk_level === 'HIGH',
       },
-      evidenceReferences: [evidence.hash],
+      evidenceReferences: [evidence.hash, outputFirewall.hash],
     });
     return {
       ...context.metadata, decision, mode: receipt.provider === 'groq' ? 'GROQ' : 'PROVIDER', evidence_hash: evidence.hash, model: receipt.servedModel,

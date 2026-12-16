@@ -1,4 +1,4 @@
-// R12.7 — Safe client renderer for validated rich AI outputs.
+// R12.7.1 — Safe client renderer for validated rich AI outputs v2.
 //
 // Accepts only the server-validated rich-output contract; creates DOM nodes and
 // text via textContent. No innerHTML, no eval, no model-controlled event
@@ -6,29 +6,64 @@
 
 export const ALLOWED_RENDERER_ACTIONS = Object.freeze(['copy_text']);
 
+type Severity = 'low' | 'medium' | 'high' | 'critical';
+type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
 export type RichBlock =
   | { type: 'summary'; text: string }
-  | { type: 'finding'; title: string; description: string; severity: 'low' | 'medium' | 'high'; evidence_refs: string[] }
+  | { type: 'finding'; title: string; description: string; severity: Severity; evidence_refs: string[] }
   | { type: 'table'; columns: string[]; rows: string[][] }
   | { type: 'recommendations'; items: string[] }
   | { type: 'checklist'; items: string[] }
   | { type: 'key_values'; items: { label: string; value: string }[] }
-  | { type: 'timeline'; items: { label: string; detail: string | null }[] }
+  | { type: 'timeline'; items: { label: string; detail: string | null; timestamp?: string | null }[] }
   | { type: 'evidence'; references: string[] }
-  | { type: 'limitations'; items: string[] };
+  | { type: 'limitations'; items: string[] }
+  | { type: 'markdown_section'; heading: string; level?: 2 | 3; paragraphs: string[]; bullets?: string[] }
+  | { type: 'code_block'; language: string; code: string; caption?: string }
+  | { type: 'math_expression'; expression: string; description?: string }
+  | { type: 'comparison_table'; caption?: string; columns: string[]; rows: string[][]; highlight_row?: number | null }
+  | { type: 'metric_group'; title?: string; metrics: { label: string; value: string; unit?: string; delta?: string; trend?: 'up' | 'down' | 'flat' | null; note?: string }[] }
+  | { type: 'bar_chart'; title?: string; unit?: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
+  | { type: 'line_chart'; title?: string; unit?: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
+  | { type: 'risk_matrix'; title?: string; scale: 3 | 5; points: { id: string; label: string; likelihood: number; impact: number; level: RiskLevel; kind: 'inherent' | 'residual' | 'control' }[] }
+  | { type: 'risk_comparison'; title?: string; rows: { risk: string; inherent_level: RiskLevel; residual_level: RiskLevel | null; likelihood: number; impact: number; score?: number | null; residual_likelihood?: number | null; residual_impact?: number | null }[] }
+  | { type: 'threat_finding'; id?: string; title: string; description: string; severity: Severity; rule_id?: string; rule_version?: string; evidence_refs: string[]; explanation?: string; remediation?: string }
+  | { type: 'redaction_comparison'; action: string; before_label?: string; after_label?: string; redactions: { kind: string; count: number }[]; safe_excerpt?: string | null; note?: string }
+  | { type: 'decision_comparison'; title?: string; authority_note: string; recommended?: string | null; options: { option: string; label?: string; arguments_for: string[]; arguments_against: string[]; conditions?: string[]; risk_impact?: string }[] }
+  | { type: 'evidence_graph'; title?: string; nodes: { id: string; label: string; kind: string; hash?: string | null; verified?: boolean }[]; edges: { from: string; to: string; relation: string }[] }
+  | { type: 'flow_diagram'; title?: string; steps: { id: string; label: string; status?: string; detail?: string }[]; edges: { from: string; to: string; label?: string }[] }
+  | { type: 'architecture_diagram'; title?: string; layers: { name: string; components: { id: string; label: string; kind?: string }[] }[]; connections: { from: string; to: string; label?: string }[] }
+  | { type: 'event_timeline'; title?: string; events: { sequence?: number | null; timestamp?: string | null; event_type?: string; label: string; detail?: string | null; hash?: string | null; product?: string }[] }
+  | { type: 'prioritized_recommendations'; title?: string; items: { priority: string; title: string; action: string; rationale?: string; impact?: string; effort?: string; evidence_refs?: string[]; owner_role?: string }[] }
+  | { type: 'mitigation_plan'; title?: string; steps: { title: string; detail: string; priority?: string; status?: string; owner?: string; verification?: string; phase?: string }[] }
+  | { type: 'expandable_details'; title: string; paragraphs?: string[]; bullets?: string[]; code?: { language: string; code: string }; default_open?: boolean }
+  | { type: 'evidence_citations'; citations: { reference: string; label?: string; verification?: string; event_type?: string; sequence?: number | null }[] }
+  | { type: 'related_operations'; items: { product: string; operation: string; label: string; workflow_id?: string | null; correlation_id?: string | null; evidence_ref?: string | null }[] }
+  | { type: 'control_cards'; title?: string; items: { title: string; detail: string; kind: string; effectiveness?: string; status?: string }[] }
+  | { type: 'evidence_gap'; title?: string; gaps: string[]; present_evidence?: string[] }
+  | { type: 'review_questions'; title?: string; questions: string[] };
 
 export type RichOutput = {
-  schema_version: '1.0';
+  schema_version: string;
   title: string;
   summary: string;
   blocks: RichBlock[];
   limitations: string[];
 };
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function svg(tag: string, attrs: Record<string, string | number> = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
   return node;
 }
 
@@ -46,6 +81,181 @@ function copyButton(label: string, value: string) {
   return button;
 }
 
+function heading(text: string, className: string, tag: 'strong' | 'h3' | 'h4' = 'strong') {
+  return element(tag, className, text);
+}
+
+function bulletList(items: string[] | undefined, className: string) {
+  const list = element('ul', className);
+  for (const item of items ?? []) list.append(element('li', '', item));
+  return list;
+}
+
+function severityLabel(value: Severity) {
+  return value === 'critical' ? 'خطورة حرجة' : value === 'high' ? 'خطورة مرتفعة'
+    : value === 'medium' ? 'خطورة متوسطة' : 'خطورة منخفضة';
+}
+
+function refsNode(refs: string[]) {
+  const wrap = element('div', 'ai-rich-refs');
+  for (const ref of refs) wrap.append(element('code', 'ai-rich-ref', ref));
+  return wrap;
+}
+
+function tableNode(columns: string[], rows: string[][], caption?: string, highlightRow?: number | null) {
+  const wrapper = element('div', 'ai-rich-table-wrap');
+  const table = element('table', 'ai-rich-table');
+  if (caption) {
+    const cap = element('caption', 'ai-rich-caption', caption);
+    table.append(cap);
+  }
+  const head = element('thead');
+  const headRow = element('tr');
+  for (const column of columns) {
+    const th = element('th', '', column);
+    th.scope = 'col';
+    headRow.append(th);
+  }
+  head.append(headRow);
+  const body = element('tbody');
+  rows.forEach((row, rowIndex) => {
+    const tr = element('tr');
+    if (highlightRow === rowIndex) tr.className = 'is-highlight';
+    for (let i = 0; i < columns.length; i += 1) tr.append(element('td', '', row[i] ?? '—'));
+    body.append(tr);
+  });
+  table.append(head, body);
+  wrapper.append(table);
+  return wrapper;
+}
+
+function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>) {
+  const section = element('figure', 'ai-rich-chart');
+  section.dataset.chart = block.type;
+  if (block.title) section.append(heading(block.title, 'ai-rich-chart-title'));
+  const all = block.series.flatMap(entry => entry.values);
+  const max = Math.max(1, ...all.map(Math.abs));
+  if (block.type === 'bar_chart') {
+    const plot = element('div', 'ai-rich-bars');
+    block.categories.forEach((category, index) => {
+      const group = element('div', 'ai-rich-bar-group');
+      for (const entry of block.series) {
+        const bar = element('div', 'ai-rich-bar');
+        const value = entry.values[index] ?? 0;
+        bar.style.height = `${Math.max(2, (Math.abs(value) / max) * 100)}%`;
+        bar.title = `${entry.name}: ${value}${block.unit ?? ''}`;
+        bar.setAttribute('aria-label', `${category} ${entry.name} ${value}${block.unit ?? ''}`);
+        group.append(bar);
+      }
+      const label = element('span', 'ai-rich-bar-label', category);
+      group.append(label);
+      plot.append(group);
+    });
+    section.append(plot);
+  } else {
+    const width = 300, height = 120, pad = 10;
+    const canvas = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': block.title ?? 'مخطط خطي' });
+    canvas.classList.add('ai-rich-line-svg');
+    block.series.forEach((entry, seriesIndex) => {
+      const points = entry.values.map((value, index) => {
+        const x = pad + (index / Math.max(1, entry.values.length - 1)) * (width - pad * 2);
+        const y = height - pad - ((value + max) / (2 * max)) * (height - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      canvas.append(svg('polyline', {
+        points, fill: 'none', 'stroke-width': 2,
+        'data-series': seriesIndex, class: 'ai-rich-line',
+      }));
+    });
+    section.append(canvas);
+  }
+  const legend = element('figcaption', 'ai-rich-chart-legend');
+  legend.textContent = `${block.series.map(entry => entry.name).join(' · ')}${block.unit ? ` (${block.unit})` : ''}${block.source ? ` — ${block.source}` : ''}`;
+  section.append(legend);
+  const details = element('details', 'ai-rich-chart-data');
+  details.append(element('summary', '', 'بيانات المخطط'));
+  details.append(tableNode(['الفئة', ...block.series.map(entry => entry.name)],
+    block.categories.map((category, index) => [category, ...block.series.map(entry => String(entry.values[index] ?? 0))])));
+  section.append(details);
+  return section;
+}
+
+function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
+  const section = element('section', 'ai-rich-matrix');
+  if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+  const grid = element('div', 'ai-rich-matrix-grid');
+  grid.style.gridTemplateColumns = `repeat(${block.scale}, minmax(0, 1fr))`;
+  for (let likelihood = block.scale; likelihood >= 1; likelihood -= 1) {
+    for (let impact = 1; impact <= block.scale; impact += 1) {
+      const cell = element('div', 'ai-rich-matrix-cell');
+      const points = block.points.filter(point => point.likelihood === likelihood && point.impact === impact);
+      if (points.length) {
+        cell.dataset.level = points[0].level;
+        for (const point of points) cell.append(element('span', 'ai-rich-matrix-point', point.label));
+      }
+      cell.setAttribute('aria-label', `احتمالية ${likelihood} أثر ${impact}${points.length ? `: ${points.map(p => `${p.label} (${p.level})`).join(', ')}` : ''}`);
+      grid.append(cell);
+    }
+  }
+  section.append(grid);
+  const list = element('ul', 'ai-rich-matrix-legend');
+  for (const point of block.points) {
+    list.append(element('li', '', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact} = ${point.level} (${point.kind})`));
+  }
+  section.append(list);
+  return section;
+}
+
+function graphNode(block: Extract<RichBlock, { type: 'evidence_graph' | 'flow_diagram' | 'architecture_diagram' }>) {
+  const section = element('section', 'ai-rich-graph');
+  if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+  if (block.type === 'evidence_graph') {
+    const nodes = element('ul', 'ai-rich-graph-nodes');
+    for (const node of block.nodes) {
+      const item = element('li', 'ai-rich-graph-node');
+      item.dataset.kind = node.kind;
+      item.append(element('strong', '', node.label), element('span', 'ai-rich-graph-kind', node.kind));
+      if (node.hash) item.append(element('code', 'ai-rich-ref', node.hash));
+      if (node.verified) item.append(element('span', 'ai-rich-verified', 'متحقق'));
+      nodes.append(item);
+    }
+    const edges = element('ul', 'ai-rich-graph-edges');
+    for (const edge of block.edges) edges.append(element('li', '', `${edge.from} → ${edge.to} (${edge.relation})`));
+    section.append(nodes, edges);
+  } else if (block.type === 'flow_diagram') {
+    const list = element('ol', 'ai-rich-flow');
+    for (const step of block.steps) {
+      const item = element('li', 'ai-rich-flow-step');
+      item.dataset.status = step.status ?? 'pending';
+      item.append(element('strong', '', step.label));
+      if (step.status) item.append(element('span', 'ai-rich-chip', step.status));
+      if (step.detail) item.append(element('span', 'ai-rich-flow-detail', step.detail));
+      list.append(item);
+    }
+    section.append(list);
+    if (block.edges.length) {
+      const edges = element('ul', 'ai-rich-graph-edges');
+      for (const edge of block.edges) edges.append(element('li', '', `${edge.from} → ${edge.to}${edge.label ? ` (${edge.label})` : ''}`));
+      section.append(edges);
+    }
+  } else {
+    for (const layer of block.layers) {
+      const row = element('div', 'ai-rich-layer');
+      row.append(heading(layer.name, 'ai-rich-layer-name'));
+      const chips = element('div', 'ai-rich-chips');
+      for (const component of layer.components) chips.append(element('span', 'ai-rich-chip', component.label));
+      row.append(chips);
+      section.append(row);
+    }
+    if (block.connections.length) {
+      const edges = element('ul', 'ai-rich-graph-edges');
+      for (const edge of block.connections) edges.append(element('li', '', `${edge.from} → ${edge.to}${edge.label ? ` (${edge.label})` : ''}`));
+      section.append(edges);
+    }
+  }
+  return section;
+}
+
 function renderBlock(block: RichBlock): HTMLElement {
   switch (block.type) {
     case 'summary':
@@ -54,34 +264,17 @@ function renderBlock(block: RichBlock): HTMLElement {
       const article = element('article', 'ai-rich-finding');
       article.dataset.severity = block.severity;
       article.append(
-        element('strong', 'ai-rich-finding-title', block.title),
+        heading(block.title, 'ai-rich-finding-title'),
         element('p', 'ai-rich-finding-desc', block.description),
-        element('span', 'ai-rich-severity', block.severity === 'high' ? 'خطورة مرتفعة' : block.severity === 'medium' ? 'خطورة متوسطة' : 'خطورة منخفضة'),
+        element('span', 'ai-rich-severity', severityLabel(block.severity)),
       );
-      if (block.evidence_refs.length) {
-        const refs = element('div', 'ai-rich-refs');
-        for (const ref of block.evidence_refs) refs.append(element('code', 'ai-rich-ref', ref));
-        article.append(refs);
-      }
+      if (block.evidence_refs.length) article.append(refsNode(block.evidence_refs));
       return article;
     }
-    case 'table': {
-      const wrapper = element('div', 'ai-rich-table-wrap');
-      const table = element('table', 'ai-rich-table');
-      const head = element('thead');
-      const headRow = element('tr');
-      for (const column of block.columns) headRow.append(element('th', '', column));
-      head.append(headRow);
-      const body = element('tbody');
-      for (const row of block.rows) {
-        const tr = element('tr');
-        for (let i = 0; i < block.columns.length; i += 1) tr.append(element('td', '', row[i] ?? '—'));
-        body.append(tr);
-      }
-      table.append(head, body);
-      wrapper.append(table);
-      return wrapper;
-    }
+    case 'table':
+      return tableNode(block.columns, block.rows);
+    case 'comparison_table':
+      return tableNode(block.columns, block.rows, block.caption, block.highlight_row);
     case 'recommendations': {
       const list = element('ul', 'ai-rich-recommendations');
       for (const item of block.items) list.append(element('li', '', item));
@@ -105,11 +298,27 @@ function renderBlock(block: RichBlock): HTMLElement {
       const list = element('ol', 'ai-rich-timeline');
       for (const item of block.items) {
         const li = element('li');
-        li.append(element('strong', '', item.label));
+        li.append(heading(item.label, ''));
+        if (item.timestamp) li.append(element('span', 'ai-rich-timeline-time', item.timestamp));
         if (item.detail) li.append(element('span', 'ai-rich-timeline-detail', item.detail));
         list.append(li);
       }
       return list;
+    }
+    case 'event_timeline': {
+      const section = element('section', 'ai-rich-event-timeline');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const list = element('ol', 'ai-rich-timeline');
+      for (const event of block.events) {
+        const li = element('li', 'ai-rich-event');
+        li.append(heading(`${event.sequence ?? '—'} · ${event.label}`, ''));
+        if (event.timestamp || event.event_type) li.append(element('span', 'ai-rich-timeline-time', [event.timestamp, event.event_type, event.product].filter(Boolean).join(' · ')));
+        if (event.detail) li.append(element('span', 'ai-rich-timeline-detail', event.detail));
+        if (event.hash) li.append(element('code', 'ai-rich-ref', event.hash));
+        list.append(li);
+      }
+      section.append(list);
+      return section;
     }
     case 'evidence': {
       const list = element('ul', 'ai-rich-evidence');
@@ -122,9 +331,217 @@ function renderBlock(block: RichBlock): HTMLElement {
     }
     case 'limitations': {
       const section = element('section', 'ai-rich-limitations');
-      section.append(element('strong', '', 'الحدود'));
-      const list = element('ul');
-      for (const item of block.items) list.append(element('li', '', item));
+      section.append(heading('الحدود', ''), bulletList(block.items, 'ai-rich-limitations-list'));
+      return section;
+    }
+    case 'markdown_section': {
+      const section = element('section', 'ai-rich-section');
+      section.append(heading(block.heading, 'ai-rich-section-title', block.level === 3 ? 'h4' : 'h3'));
+      for (const paragraph of block.paragraphs) section.append(element('p', '', paragraph));
+      if (block.bullets?.length) section.append(bulletList(block.bullets, 'ai-rich-bullets'));
+      return section;
+    }
+    case 'code_block': {
+      const figure = element('figure', 'ai-rich-code');
+      if (block.caption) figure.append(element('figcaption', 'ai-rich-caption', `${block.caption} · ${block.language}`));
+      const pre = element('pre');
+      pre.dir = 'ltr';
+      pre.append(element('code', `language-${block.language}`, block.code));
+      figure.append(pre);
+      return figure;
+    }
+    case 'math_expression': {
+      const figure = element('figure', 'ai-rich-math');
+      figure.append(element('code', 'ai-rich-math-expr', block.expression));
+      if (block.description) figure.append(element('figcaption', 'ai-rich-caption', block.description));
+      return figure;
+    }
+    case 'metric_group': {
+      const section = element('section', 'ai-rich-metrics');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const grid = element('div', 'ai-rich-metric-grid');
+      for (const metric of block.metrics) {
+        const card = element('div', 'ai-rich-metric');
+        card.append(element('span', 'ai-rich-metric-label', metric.label),
+          element('strong', 'ai-rich-metric-value', `${metric.value}${metric.unit ? ` ${metric.unit}` : ''}`));
+        if (metric.delta) card.append(element('span', `ai-rich-metric-delta is-${metric.trend ?? 'flat'}`, metric.delta));
+        if (metric.note) card.append(element('span', 'ai-rich-metric-note', metric.note));
+        grid.append(card);
+      }
+      section.append(grid);
+      return section;
+    }
+    case 'bar_chart':
+    case 'line_chart':
+      return chartNode(block);
+    case 'risk_matrix':
+      return riskMatrixNode(block);
+    case 'risk_comparison': {
+      const section = element('section', 'ai-rich-risk-comparison');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      section.append(tableNode(['الخطر', 'الكامن', 'المتبقي', 'احتمالية × أثر', 'الدرجة'],
+        block.rows.map(row => [row.risk, row.inherent_level, row.residual_level ?? '—',
+          `${row.likelihood}×${row.impact}${row.residual_likelihood != null ? ` → ${row.residual_likelihood}×${row.residual_impact ?? row.impact}` : ''}`,
+          row.score != null ? String(row.score) : '—'])));
+      return section;
+    }
+    case 'threat_finding': {
+      const article = element('article', 'ai-rich-finding ai-rich-threat');
+      article.dataset.severity = block.severity;
+      article.append(heading(block.title, 'ai-rich-finding-title'), element('p', 'ai-rich-finding-desc', block.description),
+        element('span', 'ai-rich-severity', severityLabel(block.severity)));
+      if (block.rule_id) article.append(element('span', 'ai-rich-chip', `${block.rule_id}${block.rule_version ? `@${block.rule_version}` : ''}`));
+      if (block.explanation) article.append(element('p', 'ai-rich-threat-explanation', block.explanation));
+      if (block.remediation) article.append(element('p', 'ai-rich-threat-remediation', `المعالجة: ${block.remediation}`));
+      if (block.evidence_refs.length) article.append(refsNode(block.evidence_refs));
+      return article;
+    }
+    case 'redaction_comparison': {
+      const section = element('section', 'ai-rich-redaction');
+      section.append(heading('مقارنة التنقيح', 'ai-rich-subtitle'), element('span', 'ai-rich-chip', block.action));
+      if (block.redactions.length) {
+        section.append(tableNode(['النوع', 'العدد'], block.redactions.map(item => [item.kind, String(item.count)]), block.before_label ? `${block.before_label} → ${block.after_label ?? ''}` : undefined));
+      }
+      if (block.safe_excerpt) {
+        const pre = element('pre', 'ai-rich-redacted-preview');
+        pre.dir = 'auto';
+        pre.textContent = block.safe_excerpt;
+        section.append(pre);
+      }
+      if (block.note) section.append(element('p', 'ai-rich-note', block.note));
+      return section;
+    }
+    case 'decision_comparison': {
+      const section = element('section', 'ai-rich-decision');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      section.append(element('p', 'ai-rich-authority', block.authority_note));
+      const grid = element('div', 'ai-rich-decision-grid');
+      for (const option of block.options) {
+        const card = element('article', 'ai-rich-decision-card');
+        card.dataset.option = option.option;
+        card.append(heading(option.label ?? option.option, 'ai-rich-decision-title'));
+        if (option.arguments_for.length) {
+          card.append(heading('مؤيد', 'ai-rich-arg-title'), bulletList(option.arguments_for, 'ai-rich-arg-for'));
+        }
+        if (option.arguments_against.length) {
+          card.append(heading('معارض', 'ai-rich-arg-title'), bulletList(option.arguments_against, 'ai-rich-arg-against'));
+        }
+        if (option.conditions?.length) {
+          card.append(heading('شروط', 'ai-rich-arg-title'), bulletList(option.conditions, 'ai-rich-conditions'));
+        }
+        grid.append(card);
+      }
+      section.append(grid);
+      return section;
+    }
+    case 'evidence_graph':
+    case 'flow_diagram':
+    case 'architecture_diagram':
+      return graphNode(block);
+    case 'prioritized_recommendations': {
+      const section = element('section', 'ai-rich-prioritized');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const list = element('ol', 'ai-rich-rec-list');
+      for (const item of block.items) {
+        const li = element('li', 'ai-rich-rec-item');
+        li.dataset.priority = item.priority;
+        li.append(element('span', 'ai-rich-chip', item.priority), heading(item.title, ''),
+          element('p', '', item.action));
+        if (item.rationale) li.append(element('span', 'ai-rich-note', item.rationale));
+        if (item.evidence_refs?.length) li.append(refsNode(item.evidence_refs));
+        list.append(li);
+      }
+      section.append(list);
+      return section;
+    }
+    case 'mitigation_plan': {
+      const section = element('section', 'ai-rich-plan');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const list = element('ol', 'ai-rich-plan-list');
+      for (const step of block.steps) {
+        const li = element('li', 'ai-rich-plan-step');
+        if (step.priority) li.append(element('span', 'ai-rich-chip', step.priority));
+        if (step.status) li.append(element('span', 'ai-rich-chip', step.status));
+        li.append(heading(step.title, ''), element('p', '', step.detail));
+        if (step.verification) li.append(element('span', 'ai-rich-note', `التحقق: ${step.verification}`));
+        list.append(li);
+      }
+      section.append(list);
+      return section;
+    }
+    case 'expandable_details': {
+      const details = element('details', 'ai-rich-details');
+      if (block.default_open) details.open = true;
+      details.append(element('summary', '', block.title));
+      for (const paragraph of block.paragraphs ?? []) details.append(element('p', '', paragraph));
+      if (block.bullets?.length) details.append(bulletList(block.bullets, 'ai-rich-bullets'));
+      if (block.code) {
+        const pre = element('pre');
+        pre.dir = 'ltr';
+        pre.append(element('code', `language-${block.code.language}`, block.code.code));
+        details.append(pre);
+      }
+      return details;
+    }
+    case 'evidence_citations': {
+      const list = element('ul', 'ai-rich-evidence');
+      for (const citation of block.citations) {
+        const li = element('li');
+        li.append(element('code', 'ai-rich-ref', citation.reference));
+        if (citation.label) li.append(element('span', 'ai-rich-note', citation.label));
+        if (citation.verification) li.append(element('span', `ai-rich-verified is-${citation.verification.toLowerCase()}`, citation.verification));
+        li.append(copyButton('نسخ البصمة', citation.reference));
+        list.append(li);
+      }
+      return list;
+    }
+    case 'related_operations': {
+      const list = element('ul', 'ai-rich-related');
+      for (const item of block.items) {
+        const li = element('li');
+        li.append(element('span', 'ai-rich-chip', item.product), heading(item.label, ''),
+          element('span', 'ai-rich-note', item.operation));
+        if (item.workflow_id) li.append(element('code', 'ai-rich-ref', item.workflow_id));
+        if (item.correlation_id) li.append(element('code', 'ai-rich-ref', item.correlation_id));
+        list.append(li);
+      }
+      return list;
+    }
+    case 'control_cards': {
+      const section = element('section', 'ai-rich-controls');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const grid = element('div', 'ai-rich-control-grid');
+      for (const item of block.items) {
+        const card = element('article', 'ai-rich-control-card');
+        card.dataset.kind = item.kind;
+        card.append(heading(item.title, ''), element('p', '', item.detail), element('span', 'ai-rich-chip', item.kind));
+        if (item.effectiveness) card.append(element('span', 'ai-rich-note', item.effectiveness));
+        grid.append(card);
+      }
+      section.append(grid);
+      return section;
+    }
+    case 'evidence_gap': {
+      const section = element('section', 'ai-rich-gaps');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      section.append(heading('فجوات', 'ai-rich-arg-title'), bulletList(block.gaps, 'ai-rich-arg-against'));
+      if (block.present_evidence?.length) {
+        section.append(heading('أدلة حاضرة', 'ai-rich-arg-title'));
+        const list = element('ul', 'ai-rich-evidence');
+        for (const ref of block.present_evidence) {
+          const li = element('li');
+          li.append(element('code', 'ai-rich-ref', ref));
+          list.append(li);
+        }
+        section.append(list);
+      }
+      return section;
+    }
+    case 'review_questions': {
+      const section = element('section', 'ai-rich-questions');
+      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const list = element('ul', 'ai-rich-checklist');
+      for (const question of block.questions) list.append(element('li', '', question));
       section.append(list);
       return section;
     }
@@ -137,7 +554,7 @@ export function renderRichResponse(target: HTMLElement, rich: RichOutput): void 
   const root = element('div', 'ai-rich-root');
   root.dataset.schemaVersion = rich.schema_version;
   const header = element('header', 'ai-rich-header');
-  header.append(element('strong', 'ai-rich-title', rich.title), element('span', 'ai-rich-badge', 'مخرج استدلال محكوم'));
+  header.append(heading(rich.title, 'ai-rich-title'), element('span', 'ai-rich-badge', 'مخرج استدلال محكوم'));
   root.append(header);
   for (const block of rich.blocks) root.append(renderBlock(block));
   target.replaceChildren(root);

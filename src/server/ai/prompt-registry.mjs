@@ -9,10 +9,14 @@
 // receipts and audit artifacts.
 
 import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { INSTRUCTION_FILES } from './instructions-data.mjs';
 
-export const PROMPT_REGISTRY_VERSION = 'aigas-prompt-registry-v1';
+export const PROMPT_REGISTRY_VERSION = 'aigas-prompt-registry-v2';
 
 const REQUIRED_HEADINGS = Object.freeze([
   'Objective', 'Domain scope', 'Input requirements', 'Analysis methodology',
@@ -26,39 +30,73 @@ const SHARED = Object.freeze({
   arabic: 'SHARED-ARABIC', evidence: 'SHARED-EVIDENCE', format: 'SHARED-FORMAT', cross: 'SHARED-CROSS-PRODUCT',
 });
 const SHARED_ALL = Object.values(SHARED);
-const SHARED_ANALYSIS = [SHARED.identity, SHARED.governance, SHARED.security, SHARED.arabic, SHARED.evidence, SHARED.format];
 
-// Operation → ordered instruction IDs. Only relevant instructions are composed
-// into each call; the full library is never sent.
+const SHARED_CORE = [SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence];
+const SHARED_FULL = [...SHARED_CORE, SHARED.format];
+const SHARED_GOV = [...SHARED_CORE, SHARED.governance];
+
+// Operation → ordered instruction IDs. Only operation-relevant instructions are
+// composed into each call; the full library is never sent. Every active
+// instruction is referenced by at least one operation (checked at load time).
+// Instructions that exceed the measured per-request envelope are explicitly
+// classified `activation: future` in their frontmatter and are never composed.
 export const OPERATION_INSTRUCTIONS = Object.freeze({
   'firewall/trial-explanation': [
-    SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence,
-    'FW-SYSTEM', 'FW-POLICY-EXPLANATION', 'FW-SECURITY-SUMMARY',
+    ...SHARED_FULL,
+    'FW-SYSTEM', 'FW-POLICY-EXPLANATION', 'FW-SECURITY-SUMMARY', 'FW-THREAT-ANALYSIS', 'FW-REMEDIATION',
   ],
   'risk-engine/trial-explanation': [
-    SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence,
-    'RE-SYSTEM', 'RE-RISK-ANALYSIS', 'RE-CONTROLS',
+    ...SHARED_FULL,
+    'RE-SYSTEM', 'RE-RISK-ANALYSIS', 'RE-CONTROLS', 'RE-TREATMENT', 'RE-RESIDUAL',
   ],
   'risk-engine/assist': [
-    SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence,
+    ...SHARED_CORE,
     'RE-SYSTEM', 'RE-CONTROLS',
   ],
   'human-gate/trial-advisory': [
-    SHARED.identity, SHARED.governance, SHARED.security, SHARED.arabic, SHARED.evidence,
-    'HG-SYSTEM', 'HG-DECISION-SUPPORT', 'HG-APPROVAL-ADVISORY',
+    ...SHARED_GOV,
+    'HG-SYSTEM', 'HG-DECISION-SUPPORT', 'HG-APPROVAL-ADVISORY', 'HG-COMPARISON', 'HG-EVIDENCE-REVIEW',
   ],
   'ledger/trial-explanation': [
-    SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence,
-    'LD-SYSTEM', 'LD-EVIDENCE-ANALYSIS', 'LD-INTEGRITY',
+    ...SHARED_FULL,
+    'LD-SYSTEM', 'LD-EVIDENCE-ANALYSIS', 'LD-INTEGRITY', 'LD-AUDIT-SUMMARY', 'LD-GAPS',
   ],
   'secure-chat/trial-completion': [
-    SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence,
-    'SC-SYSTEM', 'SC-CONVERSATION', 'SC-RICH',
+    ...SHARED_FULL,
+    'SC-SYSTEM', 'SC-CONVERSATION', 'SC-RICH', 'SC-STRUCTURED', 'SC-TECHNICAL',
   ],
   'kernel/workflow-summary': [
-    SHARED.identity, SHARED.governance, SHARED.security, SHARED.arabic,
-    'KN-SYSTEM', 'KN-ORCHESTRATION',
+    SHARED.identity, SHARED.governance, SHARED.security, SHARED.arabic, SHARED.cross,
+    'KN-SYSTEM', 'KN-ORCHESTRATION', 'KN-WORKFLOW',
   ],
+});
+
+const actionEnum = z.enum(['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK']);
+const levelEnum = z.enum(['LOW', 'MEDIUM', 'HIGH']);
+
+// Context schemas are validated before composition; a wrong type fails as
+// surely as a missing field.
+export const OPERATION_CONTEXT_SCHEMAS = Object.freeze({
+  'firewall/trial-explanation': z.strictObject({ action: actionEnum }),
+  'risk-engine/trial-explanation': z.strictObject({
+    likelihood: z.number().int().min(1).max(3), impact: z.number().int().min(1).max(3),
+    inherent_level: levelEnum, residual_level: levelEnum.nullable().optional(),
+  }),
+  'risk-engine/assist': z.strictObject({
+    purpose: z.string().trim().min(1).max(600), data_classification: z.string().trim().min(1).max(120),
+  }),
+  'human-gate/trial-advisory': z.strictObject({
+    risk_level: levelEnum.nullable(), score: z.number().int().min(1).max(9).nullable(),
+    residual_level: levelEnum.nullable().optional(), seeded: z.boolean().optional(),
+  }),
+  'ledger/trial-explanation': z.strictObject({
+    category: z.enum(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger', 'other']),
+  }),
+  'secure-chat/trial-completion': z.strictObject({
+    topic: z.enum(['governance', 'privacy', 'human-review', 'controls']),
+    detail: z.enum(['brief', 'standard', 'detailed']),
+  }),
+  'kernel/workflow-summary': z.strictObject({ workflow_state: z.string().trim().min(1).max(120) }),
 });
 
 const REQUIRED_OPERATION_FIELDS = Object.freeze({
@@ -69,6 +107,18 @@ const REQUIRED_OPERATION_FIELDS = Object.freeze({
   'ledger/trial-explanation': ['category'],
   'secure-chat/trial-completion': ['topic', 'detail'],
   'kernel/workflow-summary': ['workflow_state'],
+});
+
+// Surface mapping used by the R12.7.1 coverage matrix. Kept beside the prompt
+// registry so operation registration, API route and UI surface cannot drift.
+export const OPERATION_SURFACES = Object.freeze({
+  'firewall/trial-explanation': { api: 'POST /app/api/trial/workspace/firewall/advisory', ui: 'firewall', test: 'tests/r1271-rich-output.test.mjs' },
+  'risk-engine/trial-explanation': { api: 'POST /app/api/trial/workspace/risk-advisory', ui: 'risk-engine', test: 'tests/r1271-rich-output.test.mjs' },
+  'risk-engine/assist': { api: 'POST /app/api/risk-engine/assist', ui: 'risk-engine', test: 'tests/r1271-output-maturity.test.mjs' },
+  'human-gate/trial-advisory': { api: 'POST /app/api/trial/workspace/approvals/[approvalId]/advisory', ui: 'human-gate', test: 'tests/r1271-rich-output.test.mjs' },
+  'ledger/trial-explanation': { api: 'POST /app/api/trial/workspace/ledger/advisory', ui: 'ledger', test: 'tests/r1271-rich-output.test.mjs' },
+  'secure-chat/trial-completion': { api: 'POST /app/api/trial/workspace/chat', ui: 'secure-chat', test: 'tests/r1271-rich-output.test.mjs' },
+  'kernel/workflow-summary': { api: 'GET /app/api/trial/workspace/workflows/[workflowId]', ui: 'lab-overview', test: 'tests/r1271-prompt-registry.test.mjs' },
 });
 
 const sha256 = text => createHash('sha256').update(text, 'utf8').digest('hex');
@@ -87,13 +137,16 @@ function parseInstructionFile(file, raw) {
   const body = match[2].trim();
   const missing = ['id', 'version', 'product', 'operation', 'activation', 'role'].filter(key => !meta[key]);
   if (missing.length) throw new KernelError(500, 'PROMPT_METADATA_INVALID', `حقول تعليمات ناقصة (${missing.join(',')}): ${file}`);
-  if (meta.activation !== 'active') throw new KernelError(500, 'PROMPT_INACTIVE', `تعليمات غير مفعّلة: ${meta.id}`);
-  const missingHeadings = REQUIRED_HEADINGS.filter(heading => !new RegExp(`^## ${heading}\\s*$`, 'm').test(body));
-  if (missingHeadings.length) throw new KernelError(500, 'PROMPT_SECTION_MISSING', `أقسام ناقصة (${missingHeadings.join(',')}): ${meta.id}`);
-  if (body.length < 120) throw new KernelError(500, 'PROMPT_INSTRUCTION_TOO_SHORT', `تعليمات فارغة: ${meta.id}`);
+  if (!/^\d+\.\d+\.\d+$/.test(meta.version)) throw new KernelError(500, 'PROMPT_VERSION_INVALID', `إصدار تعليمات غير صالح: ${meta.id}`);
+  if (!['active', 'future'].includes(meta.activation)) throw new KernelError(500, 'PROMPT_ACTIVATION_INVALID', `تفعيل تعليمات غير صالح: ${meta.id}`);
+  if (meta.activation === 'active') {
+    const missingHeadings = REQUIRED_HEADINGS.filter(heading => !new RegExp(`^## ${heading}\\s*$`, 'm').test(body));
+    if (missingHeadings.length) throw new KernelError(500, 'PROMPT_SECTION_MISSING', `أقسام ناقصة (${missingHeadings.join(',')}): ${meta.id}`);
+    if (body.length < 120) throw new KernelError(500, 'PROMPT_INSTRUCTION_TOO_SHORT', `تعليمات فارغة: ${meta.id}`);
+  }
   return Object.freeze({
     id: meta.id, version: meta.version, product: meta.product, operation: meta.operation,
-    activation: meta.activation, role: meta.role, dir: file.split('/')[0],
+    activation: meta.activation, role: meta.role, dir: file.split('/')[0], file,
     digest: sha256(raw), body, bodyDigest: sha256(body), bytes: Buffer.byteLength(raw, 'utf8'),
     tokenEstimate: tokenEstimate(body),
   });
@@ -122,14 +175,13 @@ function buildRegistry() {
     const resolved = ids.map(id => {
       const instruction = instructions.get(id);
       if (!instruction) throw new KernelError(500, 'PROMPT_INSTRUCTION_MISSING', `تعليمات مفقودة: ${id}`);
+      if (instruction.activation !== 'active') throw new KernelError(500, 'PROMPT_INACTIVE', `تعليمات غير مفعّلة: ${id}`);
       if (instruction.product !== 'shared' && instruction.product !== product) {
         throw new KernelError(500, 'PROMPT_SCOPE_MISMATCH', `تعليمات خارج نطاق المنتج: ${id}`);
       }
       return instruction;
     });
-    const productContract = contracts.get(`${product.toUpperCase().slice(0, 2) === 'RI' ? 'RE' : product.toUpperCase().slice(0, 2)}-OUTPUT-CONTRACT`)
-      ?? [...contracts.values()].find(contract => contract.product === product)
-      ?? null;
+    const productContract = [...contracts.values()].find(contract => contract.product === product) ?? null;
     const compositionDigest = sha256(resolved.map(instruction => `${instruction.id}@${instruction.version}:${instruction.digest}`).join('\n'));
     const tokenTotal = resolved.reduce((sum, instruction) => sum + instruction.tokenEstimate, 0);
     operations[key] = Object.freeze({
@@ -150,6 +202,17 @@ function buildRegistry() {
     if (!operations[key].outputContract) throw new KernelError(500, 'PROMPT_OUTPUT_CONTRACT_MISSING', `عقد مخرجات مفقود: ${key}`);
     if (tokenTotal > operations[key].tokenLimit) throw new KernelError(500, 'PROMPT_TOKEN_BUDGET_EXCEEDED', `تجاوز ميزانية رموز التعليمات: ${key}`);
   }
+  // Every active instruction must be used by at least one operation; a future
+  // instruction must not be composed. This prevents silent instruction drift.
+  const usedIds = new Set(Object.values(operations).flatMap(entry => entry.instructionIds));
+  for (const instruction of instructions.values()) {
+    if (instruction.activation === 'active' && !usedIds.has(instruction.id)) {
+      throw new KernelError(500, 'PROMPT_INSTRUCTION_UNUSED', `تعليمات نشطة غير مرتبطة بعملية: ${instruction.id}`);
+    }
+    if (instruction.activation === 'future' && usedIds.has(instruction.id)) {
+      throw new KernelError(500, 'PROMPT_INSTRUCTION_FUTURE_USED', `تعليمات مستقبلية مستخدمة في عملية: ${instruction.id}`);
+    }
+  }
   return Object.freeze({ instructions, contracts, operations });
 }
 
@@ -168,9 +231,18 @@ export const promptRegistry = cachedRegistry;
 export const promptRegistryLoadError = () => loadError;
 
 export function instructionInventory() {
+  const usage = new Map();
+  for (const [key, entry] of Object.entries(promptRegistry.operations)) {
+    for (const id of entry.instructionIds) {
+      if (!usage.has(id)) usage.set(id, []);
+      usage.get(id).push(key);
+    }
+  }
   return Object.freeze([...promptRegistry.instructions.values()].map(item => Object.freeze({
     id: item.id, version: item.version, product: item.product, operation: item.operation,
-    activation: item.activation, role: item.role, digest: item.digest, bytes: item.bytes, tokenEstimate: item.tokenEstimate,
+    activation: item.activation, role: item.role, file: item.file, digest: item.digest,
+    bytes: item.bytes, tokenEstimate: item.tokenEstimate,
+    usedBy: Object.freeze(usage.get(item.id) ?? []),
   })).sort((a, b) => a.id.localeCompare(b.id)));
 }
 
@@ -178,6 +250,8 @@ export function instructionManifest() {
   return Object.freeze({
     contract: PROMPT_REGISTRY_VERSION,
     instructionCount: promptRegistry.instructions.size,
+    activeCount: [...promptRegistry.instructions.values()].filter(item => item.activation === 'active').length,
+    futureCount: [...promptRegistry.instructions.values()].filter(item => item.activation === 'future').length,
     operations: Object.freeze(Object.fromEntries(Object.entries(promptRegistry.operations).map(([key, entry]) => [key, Object.freeze({
       promptId: entry.promptId, version: entry.version, digest: entry.digest,
       schemaVersion: entry.schemaVersion, instructionIds: entry.instructionIds,
@@ -188,8 +262,48 @@ export function instructionManifest() {
   });
 }
 
-export function verifyPromptRegistry() {
-  // Re-verify the on-disk digests against what was loaded; any drift fails.
+function collectDiskInstructionFiles(dir) {
+  const root = typeof dir === 'string' ? dir : fileURLToPath(dir);
+  const files = {};
+  if (!existsSync(root) || !statSync(root).isDirectory()) return null;
+  (function walk(directory) {
+    for (const entry of readdirSync(directory)) {
+      const full = join(directory, entry);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (entry.endsWith('.md') || entry === 'output-contract.json') {
+        files[join(full).slice(root.length + 1).replaceAll('\\', '/')] = readFileSync(full, 'utf8');
+      }
+    }
+  })(root);
+  return files;
+}
+
+// Compares disk Markdown/contract files with the embedded build asset. In a
+// source checkout this is the real drift check; in a bundled dist output the
+// source directory is absent and the embedded digest is the only available
+// source, reported explicitly as `embedded-only`.
+export function verifyInstructionDrift({ instructionsDir = new URL('./instructions', import.meta.url) } = {}) {
+  const disk = collectDiskInstructionFiles(instructionsDir);
+  if (disk === null) {
+    return Object.freeze({ mode: 'embedded-only', verified: true, diskFiles: 0, embeddedFiles: Object.keys(INSTRUCTION_FILES).length, drifted: [] });
+  }
+  const diskKeys = Object.keys(disk).sort();
+  const embeddedKeys = Object.keys(INSTRUCTION_FILES).sort();
+  const drifted = [];
+  for (const key of new Set([...diskKeys, ...embeddedKeys])) {
+    if (!(key in disk)) drifted.push({ file: key, reason: 'missing_on_disk' });
+    else if (!(key in INSTRUCTION_FILES)) drifted.push({ file: key, reason: 'not_embedded' });
+    else if (disk[key] !== INSTRUCTION_FILES[key]) drifted.push({ file: key, reason: 'content_mismatch' });
+  }
+  if (drifted.length) {
+    throw new KernelError(503, 'PROMPT_DISK_DRIFT', `انحراف تعليمات محمّلة عن ملفات المصدر: ${drifted.map(item => item.file).join(', ')}`);
+  }
+  return Object.freeze({ mode: 'disk+embedded', verified: true, diskFiles: diskKeys.length, embeddedFiles: embeddedKeys.length, drifted: [] });
+}
+
+export function verifyPromptRegistry({ checkDisk = true, instructionsDir } = {}) {
+  // Re-verify the loaded digests and, when running from a source checkout,
+  // compare the embedded asset against the on-disk instruction files.
   for (const entry of Object.values(promptRegistry.operations)) {
     if (entry.activation !== 'active') throw new KernelError(503, 'PROMPT_NOT_ACTIVE', `تعليمات غير مفعّلة: ${entry.promptId}`);
     for (const ref of entry.instructionDigests) {
@@ -197,7 +311,42 @@ export function verifyPromptRegistry() {
       if (!current || current.digest !== ref.digest) throw new KernelError(503, 'PROMPT_DIGEST_MISMATCH', `تغيّر تعليمات محمّل: ${ref.id}`);
     }
   }
+  if (checkDisk) verifyInstructionDrift(instructionsDir ? { instructionsDir } : {});
   return true;
+}
+
+export function promptRegistryVerification(options = {}) {
+  verifyPromptRegistry(options);
+  const drift = options.checkDisk === false
+    ? { mode: 'skipped' }
+    : verifyInstructionDrift(options.instructionsDir ? { instructionsDir: options.instructionsDir } : {});
+  return Object.freeze({
+    contract: PROMPT_REGISTRY_VERSION,
+    verified: true,
+    drift,
+    activeInstructions: instructionInventory().filter(item => item.activation === 'active').length,
+    futureInstructions: instructionInventory().filter(item => item.activation === 'future').length,
+    operations: Object.keys(promptRegistry.operations).length,
+  });
+}
+
+// Full request token budget: composed instructions + JSON schema framing + user
+// messages + expected output must fit the enrolled model request budget.
+export function estimateTokens(text) {
+  return tokenEstimate(String(text ?? ''));
+}
+
+export function assertRequestTokenBudget({ product, operation, messages = [], maxOutputTokens = 0, modelMaxRequestTokens = 16384 } = {}) {
+  const key = `${product}/${operation}`;
+  const entry = promptRegistry.operations[key];
+  if (!entry) throw new KernelError(503, 'PROMPT_NOT_REGISTERED', `لا توجد تعليمات مسجلة للعملية: ${key}`);
+  const inputTokens = messages.reduce((sum, message) => sum + estimateTokens(message?.content ?? ''), 0);
+  const total = inputTokens + Math.max(0, Number(maxOutputTokens) || 0);
+  const limit = Number(modelMaxRequestTokens) || 16384;
+  if (total > limit) {
+    throw new KernelError(422, 'PROMPT_REQUEST_BUDGET_EXCEEDED', 'تقدير رموز الطلب الكامل يتجاوز ميزانية النموذج.');
+  }
+  return { promptId: entry.promptId, inputTokens, maxOutputTokens: Number(maxOutputTokens) || 0, total, limit };
 }
 
 // Composes the trusted system instruction from selected instructions only.
@@ -235,6 +384,13 @@ export function composeInstructionPrompt({ product, operation, context = {} } = 
   for (const field of entry.requiredContext) {
     if (context[field] === undefined) {
       throw new KernelError(422, 'PROMPT_CONTEXT_INCOMPLETE', `سياق مطلوب ناقص للتعليمات: ${field}`);
+    }
+  }
+  const schema = OPERATION_CONTEXT_SCHEMAS[key];
+  if (schema) {
+    const parsed = schema.safeParse(context);
+    if (!parsed.success) {
+      throw new KernelError(422, 'PROMPT_CONTEXT_INVALID', `سياق التعليمات لا يطابق مخطط العملية: ${key}`);
     }
   }
   return composeInstructionSystem({ product, operation });

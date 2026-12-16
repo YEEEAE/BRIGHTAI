@@ -19,9 +19,16 @@ test('the registry loads shared and product-specific instructions and fails clos
   for (const prefix of ['FW-', 'RE-', 'HG-', 'LD-', 'SC-', 'KN-']) {
     assert.ok(inventory.filter(item => item.id.startsWith(prefix)).length >= 4, prefix);
   }
-  assert.ok(inventory.every(item => item.activation === 'active' && /^[0-9a-f]{64}$/.test(item.digest) && item.bytes > 300));
+  assert.ok(inventory.every(item => ['active', 'future'].includes(item.activation) && /^[0-9a-f]{64}$/.test(item.digest) && item.bytes > 300));
+  const active = inventory.filter(item => item.activation === 'active');
+  const future = inventory.filter(item => item.activation === 'future');
+  assert.equal(active.length + future.length, inventory.length);
+  assert.ok(active.every(item => item.usedBy.length > 0), 'every active instruction must map to an operation');
+  assert.ok(future.every(item => item.usedBy.length === 0), 'future instructions are never composed');
   const manifest = instructionManifest();
-  assert.equal(manifest.contract, 'aigas-prompt-registry-v1');
+  assert.equal(manifest.contract, 'aigas-prompt-registry-v2');
+  assert.equal(manifest.activeCount, active.length);
+  assert.equal(manifest.futureCount, future.length);
   assert.ok(Object.keys(manifest.operations).length >= 6);
   for (const entry of Object.values(manifest.operations)) {
     assert.match(entry.promptId, /^PROMPT-/);
@@ -75,7 +82,7 @@ test('every synthetic scenario system prompt is the composed instruction plus bo
 
 test('rich output is built from server data, sanitized and schema-valid', () => {
   const firewall = buildRichOutput({
-    product: 'firewall', operation: 'trial-explanation',
+    product: 'firewall', operation: 'trial-explanation', status: 'COMPLETED',
     aiOutput: {
       summary_ar: 'ملخص <script>alert(1)</script> آمن', findings: [], reason_codes: [],
       recommendations: ['راجع النص'], limitations: ['حد'], evidence_references: ['a'.repeat(64)],
@@ -90,13 +97,15 @@ test('rich output is built from server data, sanitized and schema-valid', () => 
   assert.equal(JSON.stringify(firewall).includes('javascript:'), false);
 
   const risk = buildRichOutput({
-    product: 'risk-engine', operation: 'trial-explanation',
+    product: 'risk-engine', operation: 'trial-explanation', status: 'COMPLETED',
     aiOutput: { summary_ar: 'شرح', findings: [], reason_codes: [], recommendations: ['ضابط'], limitations: [], evidence_references: [] },
     deterministicResult: { likelihood: 2, impact: 3, risk_level: 'HIGH', score: 6 },
   });
-  const kv = risk.blocks.find(block => block.type === 'key_values');
-  assert.ok(kv.items.some(item => item.label === 'likelihood' && item.value === '2'));
-  assert.ok(kv.items.some(item => item.label === 'risk_level' && item.value === 'HIGH'));
+  const metrics = risk.blocks.find(block => block.type === 'metric_group');
+  assert.ok(metrics.metrics.some(item => item.label === 'الاحتمالية' && item.value === '2'));
+  assert.ok(metrics.metrics.some(item => item.label === 'مستوى الخطر الكامن' && item.value === 'HIGH'));
+  assert.ok(risk.blocks.some(block => block.type === 'risk_matrix'));
+  assert.ok(risk.blocks.some(block => block.type === 'control_cards'));
 });
 
 test('the unified contract carries the validated rich presentation and the renderer is safe', () => {
@@ -106,6 +115,7 @@ test('the unified contract carries the validated rich presentation and the rende
   const aiOutput = mapAiOutput({
     product: 'human-gate', operation: 'trial-advisory',
     value: { recommendation: 'توصية', considerations: 'اعتبار' }, evidenceReferences: [hash],
+    verifiedEvidenceRefs: [hash],
   });
   const contract = buildIntelligenceContract({
     operationId: uuid, correlationId: uuid, workflowId: null,
@@ -115,8 +125,11 @@ test('the unified contract carries the validated rich presentation and the rende
     policy: { decision: 'ADVISORY_ONLY', policy_version: 'human-gate-v1', requires_human_review: true },
     inference: { provider: 'groq', requestedModel: 'qwen/qwen3.8-27b', servedModel: 'qwen/qwen3.8-27b', inferenceId, latencyMs: 500, inputTokens: 100, outputTokens: 50, validation: 'PASSED' },
     evidence: { hash },
+    verifiedEvidenceRefs: [hash],
   });
-  assert.equal(contract.rich_output.schema_version, '1.0');
-  assert.ok(contract.rich_output.blocks.some(block => block.type === 'checklist'));
+  assert.equal(contract.rich_output.schema_version, '2.0');
+  assert.ok(contract.rich_output.blocks.some(block => block.type === 'decision_comparison'));
+  assert.ok(contract.rich_output.blocks.some(block => block.type === 'review_questions'));
+  assert.ok(!contract.rich_output.blocks.some(block => block.type === 'checklist'), 'static generic checklist is replaced by case-specific output');
   assert.deepEqual(ALLOWED_RENDERER_ACTIONS, ['copy_text']);
 });

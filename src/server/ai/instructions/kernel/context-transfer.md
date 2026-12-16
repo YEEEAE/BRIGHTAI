@@ -3,7 +3,7 @@ id: KN-CONTEXT-TRANSFER
 version: 1.0.0
 product: kernel
 operation: all
-activation: active
+activation: future
 role: AIGAS Kernel Orchestration Assistant
 ---
 # KN-CONTEXT-TRANSFER

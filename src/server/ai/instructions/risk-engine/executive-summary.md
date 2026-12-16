@@ -3,7 +3,7 @@ id: RE-EXECUTIVE
 version: 1.0.0
 product: risk-engine
 operation: all
-activation: active
+activation: future
 role: AI Risk Management Analyst
 ---
 # RE-EXECUTIVE

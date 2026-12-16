@@ -3,7 +3,7 @@ id: SC-ANALYSIS
 version: 1.0.0
 product: secure-chat
 operation: all
-activation: active
+activation: future
 role: Enterprise AI Governance Assistant
 ---
 # SC-ANALYSIS

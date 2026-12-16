@@ -25,7 +25,10 @@ export const localIntelligenceOperations = Object.freeze({
   considerations: z.string().trim().min(2).max(700),
 })),
   'ledger/trial-explanation': operationContract('trial-ledger-explanation-v1', z.strictObject({ explanation: z.string().trim().min(1).max(700) })),
-  'secure-chat/trial-completion': operationContract('trial-live-chat-v2', z.strictObject({ reply: z.string().trim().min(1).max(1200) })),
+  'secure-chat/trial-completion': operationContract('trial-live-chat-v2', z.strictObject({
+  reply: z.string().trim().min(1).max(1200),
+  blocks: z.array(z.unknown()).max(8).optional(),
+})),
   'risk-engine/assist': operationContract('risk-assist-v1', null, 'PROCESSING_ENVELOPE'),
 });
 

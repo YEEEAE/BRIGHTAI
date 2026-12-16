@@ -12,7 +12,7 @@
 
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
-import { buildRichOutput, richOutputSchema } from './rich-output.mjs';
+import { buildRichOutput, richBlockSchema, richOutputSchema, RICH_STATUSES } from './rich-output.mjs';
 
 export const INTELLIGENCE_CONTRACT_VERSION = '1.0';
 
@@ -46,6 +46,7 @@ export const aiOutputSchema = z.strictObject({
   recommendations: stringList(10, 600),
   limitations: stringList(10, 400),
   evidence_references: z.array(z.string().trim().min(1).max(200)).max(20),
+  rich_blocks: z.array(richBlockSchema).max(10).optional(),
 });
 
 const nullableString = value => typeof value === 'string' && value.trim().length > 0;
@@ -111,10 +112,14 @@ const SERVER_LIMITATIONS = Object.freeze({
 // Maps one validated product operation output to the allowlisted ai_output
 // block. Only the fields named here are copied; any other value is ignored
 // because the operation schema already returned a strict object.
-export function mapAiOutput({ product, operation, value, evidenceReferences = [] } = {}) {
+export function mapAiOutput({ product, operation, value, evidenceReferences = [], verifiedEvidenceRefs } = {}) {
+  const verified = verifiedEvidenceRefs instanceof Set
+    ? verifiedEvidenceRefs
+    : new Set(Array.isArray(verifiedEvidenceRefs) ? verifiedEvidenceRefs : []);
   const list = [];
   let summary = null;
   let reasonCodes = [];
+  let richBlocks;
   if (product === 'firewall' && operation === 'trial-explanation') {
     summary = value?.explanation;
     if (nullableString(value?.recommendation)) list.push(value.recommendation);
@@ -137,6 +142,17 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
     if (decision === 'BLOCK') reasonCodes = ['OUTPUT_BLOCKED'];
     else if (decision === 'REDACT') reasonCodes = ['OUTPUT_REDACTED'];
     else reasonCodes = ['OUTPUT_ALLOWED'];
+    if (decision !== 'BLOCK' && Array.isArray(value?.blocks) && value.blocks.length) {
+      const parsed = [];
+      for (const candidate of value.blocks) {
+        const block = richBlockSchema.safeParse(candidate);
+        if (!block.success) {
+          throw new KernelError(422, 'INVALID_AI_OUTPUT_CONTRACT', 'كتلة عرض من النموذج لا تطابق العقد المنظم.');
+        }
+        parsed.push(block.data);
+      }
+      richBlocks = parsed.slice(0, 10);
+    }
   } else if (product === 'risk-engine' && operation === 'assist') {
     const draft = value?.draft ?? value ?? {};
     const scenarios = Array.isArray(draft.scenarios) ? draft.scenarios : [];
@@ -147,8 +163,10 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
     reasonCodes = ['ASSIST_DRAFT'];
   }
   if (!nullableString(summary)) summary = 'لم يتوفر ملخص نصي؛ راجع البيانات الحتمية والأدلة.';
+  // Only references verified by the server against tenant-scoped evidence
+  // exist here. Anything else (including a model-proposed hash) is dropped.
   const references = Array.isArray(evidenceReferences)
-    ? evidenceReferences.filter(ref => typeof ref === 'string' && ref.trim().length > 0).slice(0, 20)
+    ? [...new Set(evidenceReferences.filter(ref => typeof ref === 'string' && verified.has(ref.trim())))].slice(0, 20)
     : [];
   const output = {
     summary_ar: summary.trim().slice(0, 1200),
@@ -157,6 +175,7 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
     recommendations: list.slice(0, 10).map(item => item.trim().slice(0, 600)),
     limitations: [SERVER_LIMITATIONS[product]].filter(Boolean),
     evidence_references: references,
+    ...(richBlocks ? { rich_blocks: richBlocks } : {}),
   };
   const parsed = aiOutputSchema.safeParse(output);
   if (!parsed.success) {
@@ -165,16 +184,50 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
   return parsed.data;
 }
 
+function assertVerifiedReferences(aiOutput, verified) {
+  const refs = [];
+  const collect = block => {
+    if (!block || typeof block !== 'object') return;
+    if (Array.isArray(block.evidence_refs)) refs.push(...block.evidence_refs);
+    if (Array.isArray(block.references)) refs.push(...block.references);
+    if (Array.isArray(block.citations)) refs.push(...block.citations.map(item => item.reference));
+    if (Array.isArray(block.items)) {
+      for (const item of block.items) {
+        if (item && typeof item.evidence_ref === 'string') refs.push(item.evidence_ref);
+        if (item && Array.isArray(item.evidence_refs)) refs.push(...item.evidence_refs);
+      }
+    }
+  };
+  refs.push(...(aiOutput.evidence_references ?? []));
+  for (const block of aiOutput.rich_blocks ?? []) collect(block);
+  for (const ref of refs) {
+    if (!verified.has(ref)) {
+      throw new KernelError(422, 'EVIDENCE_REFERENCE_UNVERIFIED', 'مرجع دليل غير مثبت في نطاق المستأجر والمستخدم.');
+    }
+  }
+}
+
 // Builds the public contract from server-owned values only. `inference` is the
 // receipt returned by the gateway; `evidence` is the ledger row actually
-// appended inside the same tenant transaction.
+// appended inside the same tenant transaction. `status` is mandatory: there is
+// no default that could display success when the server has no reliable result.
 export function buildIntelligenceContract({
-  operationId, correlationId, workflowId = null, product, operation, status = 'COMPLETED',
-  deterministicResult = {}, aiOutput, policy, inference, evidence,
+  operationId, correlationId, workflowId = null, product, operation, status,
+  deterministicResult = {}, aiOutput, policy, inference, evidence, verifiedEvidenceRefs,
 } = {}) {
+  if (!RICH_STATUSES.includes(status)) {
+    throw new KernelError(422, 'INVALID_INTELLIGENCE_CONTRACT', 'حالة عقد المخرجات غير موثوقة.');
+  }
+  if (!['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].includes(product)) {
+    throw new KernelError(422, 'INVALID_INTELLIGENCE_CONTRACT', 'منتج عقد المخرجات غير معروف.');
+  }
+  const verified = verifiedEvidenceRefs instanceof Set
+    ? verifiedEvidenceRefs
+    : new Set(Array.isArray(verifiedEvidenceRefs) ? verifiedEvidenceRefs : []);
   const receipt = inference ?? {};
   const ledgerReference = evidence?.hash ?? evidence?.ledger_reference;
   const mapped = aiOutputSchema.parse(aiOutput ?? {});
+  assertVerifiedReferences(mapped, verified);
   const deterministic = deterministicResult && typeof deterministicResult === 'object' && !Array.isArray(deterministicResult)
     ? deterministicResult : {};
   const contract = {
@@ -187,7 +240,7 @@ export function buildIntelligenceContract({
     status,
     deterministic_result: deterministic,
     ai_output: mapped,
-    rich_output: buildRichOutput({ product, operation, status, aiOutput: mapped, deterministicResult: deterministic }),
+    rich_output: buildRichOutput({ product, operation, status, aiOutput: mapped, deterministicResult: deterministic, verifiedEvidenceRefs: verified }),
     policy: {
       decision: String(policy?.decision ?? 'UNKNOWN').slice(0, 120),
       policy_version: String(policy?.policy_version ?? 'unmanaged').slice(0, 160),

@@ -43,10 +43,34 @@ function isCodeReferenceValue(value) {
   return /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/u.test(value);
 }
 
-function isSafeEmbeddedCredential(value, matchText) {
-  if (isCodeReferenceValue(value)) return true;
+// Extensions that are literal/config content by default. A bare unquoted value
+// in these files is a literal secret candidate, not a JavaScript expression.
+const CONFIG_EXTENSIONS = new Set([
+  '.env', '.json', '.yaml', '.yml', '.toml', '.ini', '.cfg', '.conf', '.properties',
+  '.sh', '.bash', '.sql', '.xml', '.csv', '.txt',
+]);
+const CODE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.astro', '.svelte', '.vue']);
+
+export function isCodeLikeFile(file) {
+  const name = String(file ?? '').toLowerCase().split('/').pop() ?? '';
+  if (name === '.env' || name.startsWith('.env.')) return false;
+  const lower = '.' + name.split('.').pop();
+  if (CONFIG_EXTENSIONS.has(lower)) return false;
+  if (CODE_EXTENSIONS.has(lower)) return true;
+  // Unknown text (Markdown, HTML, Design exports) can contain code snippets;
+  // provider-shaped secrets and quoted literals are still caught, while code
+  // expressions remain recognized.
+  return true;
+}
+
+function isSafeEmbeddedCredential(value, matchText, context = {}) {
+  const codeLike = context.codeLike !== false;
+  if (codeLike && isCodeReferenceValue(value)) return true;
   // Quoted right-hand sides are literal candidates; keep scanning them.
   if (/[:=]\s*['"]/u.test(matchText)) return false;
+  // In config/literal files an unquoted bare token is a literal secret, not a
+  // code reference.
+  if (!codeLike) return false;
   // Unquoted bare identifiers, keywords, schema builders and calls are code
   // references (env names, property names, `undefined`, `z.string(`), not
   // credential literals.
@@ -83,7 +107,7 @@ function lineNumberAt(text, index) {
   return line;
 }
 
-export function scanText(text) {
+export function scanText(text, options = {}) {
   const findings = [];
   for (const rule of SECRET_RULES) {
     const re = new RegExp(rule.re.source, rule.re.flags);
@@ -92,7 +116,7 @@ export function scanText(text) {
       if (match[0].length === 0) re.lastIndex += 1;
       const value = rule.valueGroup ? match[rule.valueGroup] : match[0];
       if (!value) continue;
-      if (isSafePlaceholder(value) || (rule.allow && rule.allow(value, match[0]))) continue;
+      if (isSafePlaceholder(value) || (rule.allow && rule.allow(value, match[0], options))) continue;
       const start = match.index + (rule.valueGroup ? match[0].indexOf(value) : 0);
       const end = start + value.length;
       if (findings.some((item) => start < item.end && end > item.start)) continue;
@@ -114,7 +138,7 @@ function makePlaceholder(length) {
   return (prefix + '0'.repeat(length)).slice(0, length);
 }
 
-export function sanitizeText(text) {
+export function sanitizeText(text, options = {}) {
   let next = text;
   let replaced = 0;
   for (const rule of SECRET_RULES) {
@@ -122,7 +146,7 @@ export function sanitizeText(text) {
     next = next.replace(re, (...args) => {
       const match = args[0];
       const value = rule.valueGroup ? args[rule.valueGroup] : match;
-      if (!value || isSafePlaceholder(value) || (rule.allow && rule.allow(value, match))) return match;
+      if (!value || isSafePlaceholder(value) || (rule.allow && rule.allow(value, match, options))) return match;
       const placeholder = makePlaceholder(value.length);
       replaced += 1;
       if (!rule.valueGroup) return placeholder;
@@ -163,11 +187,12 @@ function isBinary(file, buffer) {
 }
 
 export function scanBuffer(file, buffer) {
+  const options = { codeLike: isCodeLikeFile(file), file };
   if (isBinary(file, buffer)) {
     const printable = buffer.toString('latin1').replace(/[^\x20-\x7e\n\r\t]/g, '\n');
-    return scanText(printable).map((finding) => ({ ...finding, line: 0, binary: true }));
+    return scanText(printable, options).map((finding) => ({ ...finding, line: 0, binary: true }));
   }
-  return scanText(buffer.toString('utf8'));
+  return scanText(buffer.toString('utf8'), options);
 }
 
 function normalize(path) {
@@ -283,7 +308,8 @@ function sanitizeFiles(targets) {
     const label = normalize(relative(process.cwd(), file)) || basename(file);
     const original = readFileSync(file, 'utf8');
     const isHtml = /\.html?$/iu.test(file);
-    const result = isHtml ? sanitizeTryJuiceHtml(original) : sanitizeText(original);
+    const options = { codeLike: isCodeLikeFile(label), file: label };
+    const result = isHtml ? sanitizeTryJuiceHtml(original) : sanitizeText(original, options);
     if (result.text !== original) {
       writeFileSync(file, result.text);
       console.log(`sanitized ${label} (secrets=${result.replaced}, metadataOrScripts=${result.removedBlocks ?? 0})`);

@@ -18,7 +18,13 @@ export const GROQ_CHAT_ENDPOINT = `${GROQ_BASE_URL}/chat/completions`;
 export const GROQ_MODELS_ENDPOINT = `${GROQ_BASE_URL}/models`;
 
 export const GROQ_PILOT_WINDOW = Object.freeze({
-  reference: 'Audit/R12.7/APPROVAL-REGISTER.md#M-01',
+  // The previously referenced Audit/R12.7/APPROVAL-REGISTER.md#M-01 does not
+  // exist in the repository. The only real source record is the owner directive
+  // encoded in remote-synthetic-policy.mjs; it is synthetic-only and records the
+  // missing specialist sign-off as a control gap. No approval is invented here.
+  reference: 'src/server/governance/remote-synthetic-policy.mjs#REMOTE_SYNTHETIC_APPROVAL',
+  ownerDecisionRef: 'BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16',
+  specialistSignoffStatus: 'NOT_RECORDED_FOR_REMOTE_TRANSFER',
   providerReference: 'https://console.groq.com/docs/legal/services-agreement',
   regionReference: 'https://console.groq.com/docs/your-data#data-location',
   noTrainingReference: 'https://console.groq.com/docs/legal/services-agreement',
@@ -71,6 +77,8 @@ const MODELS_BY_ID = new Map(measured.models.map(record => {
     }),
     approval: Object.freeze({
       reference: GROQ_PILOT_WINDOW.reference,
+      ownerDecisionRef: GROQ_PILOT_WINDOW.ownerDecisionRef,
+      specialistSignoffStatus: GROQ_PILOT_WINDOW.specialistSignoffStatus,
       providerReference: GROQ_PILOT_WINDOW.providerReference,
       regionReference: GROQ_PILOT_WINDOW.regionReference,
       noTrainingReference: GROQ_PILOT_WINDOW.noTrainingReference,
