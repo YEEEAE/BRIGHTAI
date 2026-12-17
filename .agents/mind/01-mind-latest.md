@@ -1,6 +1,7 @@
  # Project Mind — BRIGHTAI / AIGAS
 
 ## Current State
+- 2026-12-17 R12.8.2-B DONE محليًا / CONDITIONAL GO: 0069 يثبّت `aigas_client_deny` على 80 جدولًا ويسحب EXECUTE من trigger الدفتر؛ `requireRlsPosture` fail-closed إنتاجيًا؛ إصلاح ترتيب الحصة في 4 مسارات AI؛ `AIGAS-SECURITY-ISOLATION-E2E-001` 15/15 على PG18 بدور `aigas_runtime`، RLS 90/90، rehearsal 80 جدولًا، typecheck/build وحدات 1045 PASS/33 SKIP وDB 26/26 PASS؛ لا نشر/إنتاج. `Audit/R12.8.2-B/`.
 - 2026-12-17 R12.8.2-A.1 DONE: تكامل Kernel AI عبر `POST /app/api/trial/workspace/workflows/[workflowId]/summary` وواجهة `/app/lab/kernel/`؛ سياق مسار موثّق، مخرجات عربية منظمة، ذاكرة مؤقتة بإصدار، وLedger بلا نص. تحقق: 58/58 وحدة/عقود، 296/296 HTTP، build/typecheck PASS، KERNEL-INTELLIGENCE-E2E-001 محلي PASS واستدلال Groq حي واحد PASS ثم cache؛ لا نشر/دفع/إنتاج. `Audit/R12.8.2-A.1/`.
 - 2026-12-16 R12.8 PARTIAL / NO-GO: Render live 7483f413، حُفظت متغيرات Groq الثلاثة دون نشر. المفتاح الأساسي المحلي مكرر والبديل مرفوض؛ لا تفعّل معالجة العملاء. 0067/0068 محليان فقط.
 - D10 LOCAL PARTIAL على b316a216a + working tree، نظام عرض مشترك للمختبر والحساب. D09 صور Audit فقط. D11 لم يبدأ.

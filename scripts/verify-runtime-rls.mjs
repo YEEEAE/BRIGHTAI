@@ -272,9 +272,16 @@ async function structural() {
     record('DB04', 'rls-enabled-all', 'RLS enabled on every AIGAS table',
       { tables: rls.length, missing: rls.filter(r => !r.relrowsecurity).map(r => r.relname) },
       rls.length > 0 && rls.every(r => r.relrowsecurity));
-    record('DB04', 'force-only-content', 'FORCE RLS exactly on the two Secure Chat content tables',
-      rls.filter(r => r.relforcerowsecurity).map(r => r.relname),
-      rls.filter(r => r.relforcerowsecurity).map(r => r.relname).sort().join(',') === 'aigas_sc_conversations,aigas_sc_messages');
+    // R12.8.2-B: later migrations deliberately added FORCE RLS to more tables
+    // (auth revocations, ledger anchors, memory ACL, agent runtime). The two
+    // Secure Chat content tables remain the minimum mandate; FORCE is never
+    // removed anywhere.
+    {
+      const forced = rls.filter(r => r.relforcerowsecurity).map(r => r.relname).sort();
+      record('DB04', 'force-only-content', 'FORCE RLS is set on both Secure Chat content tables (later migrations may add more)',
+        forced,
+        ['aigas_sc_conversations', 'aigas_sc_messages'].every(name => forced.includes(name)));
+    }
     record('DB04', 'runtime-not-owner-means-rls-applies',
       'runtime is not the owner, so ENABLE (not FORCE) is enough to bind it',
       { owner: owners[0]?.owner, runtimeTables: ownedByRuntime[0].n },
@@ -366,22 +373,30 @@ async function structural() {
       FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
       WHERE n.nspname='public' AND c.relkind='r' AND c.relname LIKE 'aigas\\_%' ORDER BY 1`);
     sections.policyCoverage = coverage;
-    const definerOnly = ['aigas_trial_quota_usage','aigas_trial_quota_reservations'];
+    const definerOnly = ['aigas_trial_quota_usage','aigas_trial_quota_reservations','aigas_billing_operators','aigas_contract_events','aigas_groq_account','aigas_groq_usage','aigas_trial_rate_limits'];
     const uncovered = coverage.filter(r => r.has_tenant && r.permissive === 0 && !['aigas_sc_conversations', 'aigas_sc_messages', ...definerOnly].includes(r.relname));
     record('DB05', 'permissive-policy-per-tenant-table', 'tenant tables have a permissive policy unless explicitly definer-only; quota tables remain deny-all',
       uncovered.map(r => r.relname), uncovered.length === 0);
 
     // Exact verb matrix that 0025 §3 promises, compared against the catalog.
-    const readOnly = ['aigas_exploration_grants','aigas_self_service_trials','aigas_trial_operators','aigas_release_readiness','aigas_product_grants','aigas_ld_evidence_requirements','aigas_trial_requests'];
+    const readOnly = ['aigas_exploration_grants','aigas_self_service_trials','aigas_trial_operators','aigas_release_readiness','aigas_product_grants','aigas_ld_evidence_requirements','aigas_trial_requests',
+      'aigas_account_deletion_requests','aigas_product_entitlement_events','aigas_product_entitlements','aigas_trial_consents','aigas_trial_deletions','aigas_trial_workspaces','aigas_workspace_sso_requirements'];
     const appendOnly = ['aigas_audit_events','aigas_ld_events','aigas_kernel_policy_decisions','aigas_fw_decisions',
       'aigas_hg_decisions','aigas_hg_events','aigas_department_events','aigas_policy_approvals',
-      'aigas_re_asset_revisions','aigas_re_treatment_revisions','aigas_sc_cancellations','aigas_trial_events'];
+      'aigas_re_asset_revisions','aigas_re_treatment_revisions','aigas_sc_cancellations','aigas_trial_events',
+      'aigas_auth_revocation_attempts','aigas_command_idempotency','aigas_ld_anchors','aigas_ld_event_signatures',
+      'aigas_memory_deletions','aigas_registry_decisions','aigas_registry_entries','aigas_risk_assist_attempts',
+      'aigas_trial_assessments','aigas_trial_firewall_checks','aigas_trial_ledger','aigas_workspace_idempotency'];
+    const insertOnly = ['aigas_trial_auth_events'];
     const selectInsert = ['aigas_auth_organizations'];
     const selectInsertUpdate = ['aigas_sc_requests','aigas_hg_requests','aigas_re_assets','aigas_policies',
-      'aigas_policy_versions','aigas_policy_delegations','aigas_departments','aigas_product_access','aigas_member_invitations'];
+      'aigas_policy_versions','aigas_policy_delegations','aigas_departments','aigas_product_access','aigas_member_invitations',
+      'aigas_agent_runs','aigas_agent_steps','aigas_auth_revocations','aigas_budget_reservations','aigas_checkpoints',
+      'aigas_provider_attempts','aigas_tool_invocations','aigas_trial_approvals','aigas_trial_sessions'];
     const contentTables = ['aigas_sc_conversations','aigas_sc_messages'];
     const expected = (table) => {
       if (contentTables.includes(table) || ['aigas_trial_quota_limits', ...definerOnly].includes(table)) return [];
+      if (insertOnly.includes(table)) return ['INSERT'];
       if (table === 'aigas_trial_entitlements') return ['SELECT','INSERT'];
       if (readOnly.includes(table)) return ['SELECT'];
       if (appendOnly.includes(table)) return ['SELECT','INSERT'];
@@ -415,6 +430,11 @@ async function structural() {
       ...['id','tenant_id','requested_by','requested_products','deployment_mode','data_mode','business_goal','state'].map(c => `aigas_trial_requests.${c}.INSERT`),
       ...['state','decision_source','decided_by','decided_at','activated_at','expires_at','closed_at','reason','version'].map(c => `aigas_trial_requests.${c}.UPDATE`),
       'aigas_trial_entitlements.status.UPDATE',
+      ...['user_id','reason'].map(c => `aigas_account_deletion_requests.${c}.INSERT`),
+      ...['status','cancelled_at'].map(c => `aigas_account_deletion_requests.${c}.UPDATE`),
+      'aigas_auth_revocation_attempts.resolution.UPDATE',
+      'aigas_auth_revocation_attempts.resolved_at.UPDATE',
+      ...['tenant_id','product_slug','units','allowed','created_at'].map(c => `aigas_trial_quota_reservations.${c}.SELECT`),
     ].sort();
     sections.runtimeColumnGrants = columnGrants;
     record('DB06','runtime-column-grants-exact','0030 column grants match exactly; no broad request UPDATE/INSERT',columnGrants,

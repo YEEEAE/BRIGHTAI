@@ -945,7 +945,6 @@ export async function addCheck(identity, requestedTenant, body) {
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const model = await resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
       'SELECT action, rule_id, rule_version, reason FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
@@ -953,7 +952,6 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
     const event = (await db.query(
@@ -964,6 +962,11 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     )).rows[0];
     return { tenantId: workspace.tenant_id, check, findings: Array.isArray(event?.payload?.findings) ? event.payload.findings : [], evidenceHash: event?.hash ?? null };
   }, { product: 'firewall' });
+  // Provider configuration is resolved only after the tenant, access and
+  // resource boundary succeeded and the atomic quota charge committed. An
+  // unauthorized caller can never observe provider state, and a failed attempt
+  // is still metered.
+  const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'firewall', operation: 'trial-explanation',
@@ -1036,14 +1039,13 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const model = await resolveIntelligenceModel();
   const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
       product: 'risk-engine', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
     return authorized;
   }, { product: 'risk-engine' });
+  const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const firewall = assessment.details?.firewall ?? null;
   const scenarioId = body.scenario_id ?? (firewall?.action ? 'risk-firewall-context-v1' : undefined);
@@ -1366,7 +1368,6 @@ export async function listApprovals(identity, requestedTenant) {
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, body = {}, signal, recheckSession) {
   const workflowId = optionalWorkflowId(body?.workflow_id);
-  const model = await resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
@@ -1387,11 +1388,11 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
       throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
     }
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
       product: 'human-gate', operation: 'trial-advisory', enforce: mode === 'TRIAL' && !access.commercial });
     return { tenantId: workspace.tenant_id, approval, assessment, now };
   }, { product: 'human-gate' });
+  const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'human-gate', operation: 'trial-advisory',
@@ -1502,16 +1503,15 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     };
   }
 
-  const model = await resolveIntelligenceModel();
   const workflowId = optionalWorkflowId(body.workflow_id);
   const { tenantId, category, event: authorizedEvent, integrity, related } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
-    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
     await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
       product: 'ledger', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
     return authorized;
   }, { product: 'ledger' });
+  const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'ledger', operation: 'trial-explanation',

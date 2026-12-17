@@ -181,9 +181,12 @@ export async function currentTenantRole(db, tenantId) {
   const row = (await db.query('SELECT public.aigas_actor_role($1) AS role', [tenantId])).rows[0] ?? {};
   return typeof row.role === 'string' ? row.role : null;
 }
-// When configured, refuse transactions on roles that bypass RLS.
+// When configured, refuse transactions on roles that bypass RLS. Production is
+// fail-closed: the flag is required there regardless of whether it was set, so a
+// deployment that forgot AIGAS_REQUIRE_RLS cannot silently run as the table owner.
 export async function requireRlsPosture(db = database()) {
-  if (env('AIGAS_REQUIRE_RLS') !== 'true') return;
+  const production = env('NODE_ENV') === 'production';
+  if (env('AIGAS_REQUIRE_RLS') !== 'true' && !production) return;
   const posture = await connectionPrivilege(db);
   if (!posture.rlsEnforced) throw new KernelError(503, 'RLS_NOT_ENFORCED', 'اتصال قاعدة البيانات يتجاوز RLS؛ لم تُنفذ العملية.');
 }

@@ -1,4 +1,9 @@
 # BRIGHT AI
+حساب neon : zezo--270@hotmail.com
+حساب render : 
+yazeaqssffy@gmail.com
+
+حساب cloudflare : yazeedaiai0@gmail.com
 
 ## Current Architecture — الوضع المعماري الحالي (موثّق 2026-11-26)
 
