@@ -28,6 +28,7 @@ import {
   provisioning,
   report,
   revokeSessions,
+  summarizeWorkflow,
   summary,
   touchSessionForRequest,
   verify,
@@ -52,7 +53,7 @@ const readTrialResource: TrialResource = async (identity, workspace, _body, requ
 };
 
 const writeTrialResource: TrialResource = async (identity, workspace, body, request) => {
-  const inference = /\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/advisory|secure-chat)\/?$/.test(new URL(request.url).pathname);
+  const inference = /\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/advisory|secure-chat|workflows\/[^/]+\/summary)\/?$/.test(new URL(request.url).pathname);
   const session = await touchSessionForRequest(identity, request, inference);
   return writeResource(identity, workspace, body, request, session);
 };
@@ -112,6 +113,8 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
     return completeTrialChat(identity, workspace, body, request.signal, session, recheckSession);
   }
   if (resource === '/workflows') return createWorkflow(identity, workspace, body);
+  const workflowSummary = /^\/workflows\/([^/]+)\/summary$/.exec(resource);
+  if (workflowSummary) return summarizeWorkflow(identity, workspace, workflowSummary[1], body, request.signal, recheckSession);
   const cancel = /^\/workflows\/([^/]+)\/cancel$/.exec(resource);
   if (cancel) return cancelWorkflow(identity, workspace, cancel[1]);
   if (resource === '/sessions/revoke-all') return revokeSessions(identity, workspace, request);

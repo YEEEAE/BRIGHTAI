@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { INSTRUCTION_FILES } from './instructions-data.mjs';
+import { WORKFLOW_KINDS, WORKFLOW_STATES, TERMINAL_REASON_CODES } from '../workflow/contracts.mjs';
 
 export const PROMPT_REGISTRY_VERSION = 'aigas-prompt-registry-v2';
 
@@ -96,7 +97,30 @@ export const OPERATION_CONTEXT_SCHEMAS = Object.freeze({
     topic: z.enum(['governance', 'privacy', 'human-review', 'controls']),
     detail: z.enum(['brief', 'standard', 'detailed']),
   }),
-  'kernel/workflow-summary': z.strictObject({ workflow_state: z.string().trim().min(1).max(120) }),
+  'kernel/workflow-summary': z.strictObject({
+    workflow_state: z.enum(WORKFLOW_STATES),
+    workflow_kind: z.enum(WORKFLOW_KINDS).nullable().optional(),
+    step_count: z.number().int().min(0).max(1000).optional(),
+    transitions: z.array(z.strictObject({
+      from: z.enum(WORKFLOW_STATES).nullable(),
+      to: z.enum(WORKFLOW_STATES),
+      product: z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel', 'inference']).nullable(),
+    })).max(24).optional(),
+    product_origins: z.array(z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel', 'inference'])).max(7).optional(),
+    ledger_event_count: z.number().int().min(0).max(10000).optional(),
+    reason_codes: z.array(z.enum(TERMINAL_REASON_CODES)).max(10).optional(),
+    firewall_actions: z.array(actionEnum).max(5).optional(),
+    assessment_count: z.number().int().min(0).max(100).optional(),
+    highest_risk_level: levelEnum.nullable().optional(),
+    highest_risk_score: z.number().int().min(1).max(9).nullable().optional(),
+    residual_risk_level: levelEnum.nullable().optional(),
+    approval_count: z.number().int().min(0).max(100).optional(),
+    pending_approval_count: z.number().int().min(0).max(100).optional(),
+    approval_statuses: z.array(z.enum(['PENDING', 'APPROVED', 'REJECTED', 'EXPIRED', 'CANCELLED', 'EXECUTED'])).max(6).optional(),
+    latest_approval_status: z.enum(['PENDING', 'APPROVED', 'REJECTED', 'EXPIRED', 'CANCELLED', 'EXECUTED']).nullable().optional(),
+    chat_decisions: z.array(z.enum(['ALLOW', 'REDACT', 'BLOCK'])).max(5).optional(),
+    inference_event_count: z.number().int().min(0).max(100).optional(),
+  }),
 });
 
 const REQUIRED_OPERATION_FIELDS = Object.freeze({
@@ -118,7 +142,7 @@ export const OPERATION_SURFACES = Object.freeze({
   'human-gate/trial-advisory': { api: 'POST /app/api/trial/workspace/approvals/[approvalId]/advisory', ui: 'human-gate', test: 'tests/r1271-rich-output.test.mjs' },
   'ledger/trial-explanation': { api: 'POST /app/api/trial/workspace/ledger/advisory', ui: 'ledger', test: 'tests/r1271-rich-output.test.mjs' },
   'secure-chat/trial-completion': { api: 'POST /app/api/trial/workspace/chat', ui: 'secure-chat', test: 'tests/r1271-rich-output.test.mjs' },
-  'kernel/workflow-summary': { api: 'GET /app/api/trial/workspace/workflows/[workflowId]', ui: 'lab-overview', test: 'tests/r1271-prompt-registry.test.mjs' },
+  'kernel/workflow-summary': { api: 'POST /app/api/trial/workspace/workflows/[workflowId]/summary', ui: 'kernel', test: 'tests/kernel-intelligence.e2e.mjs' },
 });
 
 const sha256 = text => createHash('sha256').update(text, 'utf8').digest('hex');

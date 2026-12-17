@@ -1,0 +1,161 @@
+{
+  "contract": "aigas-r12.8.2-a.1-kernel-acceptance-v1",
+  "scenarioId": "KERNEL-INTELLIGENCE-E2E-001",
+  "generatedAt": "2026-12-17T19:21:46.000Z",
+  "status": "DONE",
+  "verdict": "KERNEL_PRODUCT_INTEGRATION_VERIFIED_LOCAL_AND_SINGLE_LIVE_INFERENCE",
+  "scope": {
+    "workspace": "Kernel product experience in /app/lab/kernel/",
+    "operation": "kernel/workflow-summary",
+    "endpoint": "POST /app/api/trial/workspace/workflows/[workflowId]/summary",
+    "explicitAction": "تحليل مسار العمل بالذكاء الاصطناعي",
+    "provider": "groq",
+    "configuredModelSource": "GROQ_MODEL runtime environment (openai/gpt-oss-120b in the live run)",
+    "credentialSource": "GROQ_API_KEY canonical runtime environment; no credential is printed or stored",
+    "processingPolicy": "SYNTHETIC_REMOTE_INFERENCE via the existing remote synthetic policy and registry-rendered scenario",
+    "authority": "ADVISORY_ONLY; workflow state, decisions, approvals, Quota and Ledger evidence remain server-owned"
+  },
+  "implementation": {
+    "reusedRuntime": [
+      "src/server/ai/unified-intelligence.mjs",
+      "src/server/ai/provider-config.mjs",
+      "src/server/governance/remote-synthetic-policy.mjs",
+      "src/server/governance/synthetic-scenarios.mjs",
+      "src/server/trial/ledger-store.mjs",
+      "src/server/ai/output-contract.mjs",
+      "src/server/ai/rich-output.mjs"
+    ],
+    "addedProductIntegration": [
+      "src/server/workflow/service.mjs:getWorkflowSummaryContext",
+      "src/server/trial/service.mjs:summarizeWorkflow",
+      "src/pages/app/api/trial/workspace/[...resource].ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/workspace/KernelWorkflows.astro",
+      "src/scripts/lab-app.ts",
+      "src/features/governance-lab/workspace/KernelWorkspace.astro"
+    ],
+    "deterministicAuthority": {
+      "modelInput": "bounded classifications, states, counts, transitions and product indicators only; no titles, descriptions, free text or personal data",
+      "outputSchema": "strict single-field summary schema plus nested authority-field guard",
+      "evidenceGuard": "model-proposed 64-hex references are rejected unless present in the tenant-verified workflow ledger set",
+      "serverDerivedFields": "workflow state/kind, revision, transitions, firewall actions, risk levels, approval counters, chat decisions, related operations, evidence references and quota receipt"
+    },
+    "caching": {
+      "scope": "tenant + workflow",
+      "revision": "SHA-256 over workflow ledger evidence excluding prior summary events",
+      "duplicatePrevention": "in-flight coalescing plus revision-aware in-memory cache; HTTP repeat returns cached=true without provider call or quota charge",
+      "invalidation": "any new workflow ledger row changes the revision and forces a new explicit inference"
+    },
+    "ledgerMetadata": {
+      "eventType": "kernel.workflow_summary.completed",
+      "dataClass": "OPERATIONAL_METADATA",
+      "stored": [
+        "workflow_id",
+        "workflow_state",
+        "workflow_kind",
+        "workflow_revision",
+        "scenario_id",
+        "context_event_count",
+        "provider/model/prompt/token/latency/attempt metadata",
+        "output_digest",
+        "server-owned event envelope with deterministic idempotency key"
+      ],
+      "notStored": [
+        "prompt text",
+        "model summary text",
+        "private reasoning",
+        "credentials",
+        "customer content"
+      ]
+    },
+    "uiStates": [
+      "loading",
+      "success",
+      "unavailable",
+      "blocked",
+      "error"
+    ]
+  },
+  "verification": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "detail": "0 errors, 0 warnings, 13 existing hints across 287 files"
+    },
+    "build": {
+      "command": "npm run build",
+      "status": "PASS"
+    },
+    "focusedContractsAndUnit": {
+      "status": "PASS",
+      "detail": "58/58 tests passed across prompt registry, rich output, intelligence contract, workflow contracts, trial OpenAPI, API catalog/coverage, runtime model and unified gateway"
+    },
+    "apiContractHttp": {
+      "status": "PASS",
+      "detail": "296/296 HTTP contract/status tests passed, including the new workflow summary route"
+    },
+    "workflowDb": {
+      "status": "PASS",
+      "detail": "tests/r127-workflow-db.test.mjs 1/1 on disposable PostgreSQL 18 with aigas_runtime"
+    },
+    "kernelE2eLocal": {
+      "scenario": "KERNEL-INTELLIGENCE-E2E-001",
+      "status": "PASS",
+      "providerMode": "local deterministic Groq transport stand-in",
+      "evidence": "evidence/kernel-intelligence-e2e.json",
+      "uiEvidence": "evidence/kernel-intelligence-ui.png"
+    },
+    "kernelE2eLive": {
+      "scenario": "KERNEL-INTELLIGENCE-E2E-001",
+      "status": "PASS",
+      "providerMode": "one authorized live Groq inference through the real server, gateway, config and budget path",
+      "evidence": "evidence/kernel-inference-receipt.json"
+    }
+  },
+  "acceptanceEvidence": {
+    "liveInference": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "inferenceId": "27955437-5414-484d-a4ce-c709690b2fa2",
+      "evidenceHash": "e0101f59535a18377c9f6fd7ba73c0ebdac9b960baf6088c9b91a35f91826c2f",
+      "workflowState": "WAITING_FOR_APPROVAL",
+      "authority": "ADVISORY_ONLY",
+      "cachedRepeatServed": true,
+      "inputTokens": 2197,
+      "outputTokens": 185,
+      "latencyMs": 1426,
+      "schema": "PASSED",
+      "decisionEffect": "NONE",
+      "kernelAttempts": 1
+    },
+    "localScenarioCoverage": {
+      "explicitActionOnly": true,
+      "noInferenceDuringLoadOrGet": true,
+      "cachedRepeatNoProviderCall": true,
+      "revisionInvalidation": true,
+      "tenantIsolation": true,
+      "fabricatedEvidenceReferenceRejected": true,
+      "authorityFieldRejected": true,
+      "crossProductContextVerified": true,
+      "richOutputBlocksVerified": true,
+      "uiBlockedUnavailableErrorStatesVerified": true
+    }
+  },
+  "constraintsObserved": {
+    "noPush": true,
+    "noDeploy": true,
+    "noProductionMutation": true,
+    "noEnvFileModified": true,
+    "noSecretsExposed": true,
+    "noProvidersAdded": true,
+    "noCustomerDataSent": true,
+    "noR1282BStarted": true
+  },
+  "gaps": [
+    "The revision-aware cache and in-flight coalescing are process-local in this implementation; multi-replica shared cache behavior was not verified.",
+    "Live acceptance used one authorized inference over synthetic bounded workflow metadata only; broader live volume was not run.",
+    "The R12.8.2-A specialist sign-off control gap for remote synthetic transfer is unchanged and was not weakened or reclassified by this work.",
+    "Staging/production deployment and production runtime verification were not performed and remain out of scope."
+  ],
+  "unrelatedObservation": "tests/trial-inference-quota-db.test.mjs does not reach its quota-charge assertion in its credential-less fixture because resolveIntelligenceModel fails before the workspace transaction; that file and provider fixture were not modified in this task."
+}

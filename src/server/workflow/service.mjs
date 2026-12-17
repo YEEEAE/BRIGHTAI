@@ -6,12 +6,12 @@
 // new table or migration. Idempotency is enforced by the server-generated
 // idempotency key stored in the event envelope.
 
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
-import { ledgerAppend } from '../trial/ledger-store.mjs';
+import { ledgerAppend, originForEventType } from '../trial/ledger-store.mjs';
 import {
-  WORKFLOW_KINDS, WORKFLOW_STATES, assertWorkflowTransition, deriveWorkflow,
-  isTerminalWorkflowState, workflowEventTypeForState,
+  TERMINAL_REASON_CODES, WORKFLOW_KINDS, WORKFLOW_STATES, assertWorkflowTransition,
+  deriveWorkflow, isTerminalWorkflowState, workflowEventTypeForState,
 } from './contracts.mjs';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -184,3 +184,233 @@ export async function workflowIdForApproval(db, tenantId, approvalId) {
 }
 
 export { isTerminalWorkflowState };
+
+const SUMMARY_EVENT_TYPES = new Set(['kernel.workflow_summary.completed']);
+const SUMMARY_PRODUCTS = Object.freeze([
+  'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel', 'inference',
+]);
+const RISK_RANK = Object.freeze({ LOW: 1, MEDIUM: 2, HIGH: 3 });
+const FIREWALL_ACTIONS = new Set(['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK']);
+const APPROVAL_STATUSES = new Set(['PENDING', 'APPROVED', 'REJECTED', 'EXPIRED', 'CANCELLED', 'EXECUTED']);
+const CHAT_DECISIONS = new Set(['ALLOW', 'REDACT', 'BLOCK']);
+
+const summaryProduct = value => (SUMMARY_PRODUCTS.includes(value) ? value : null);
+const summaryState = value => (WORKFLOW_STATES.includes(value) ? value : null);
+const summaryKind = value => (WORKFLOW_KINDS.includes(value) ? value : null);
+const summaryUuid = value => (UUID_RE.test(String(value ?? '')) ? value : null);
+const summaryIso = value => {
+  if (value == null) return null;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : null;
+};
+const uniqueValues = values => [...new Set(values.filter(value => typeof value === 'string' && value))];
+
+// Verified, bounded workflow context for the Kernel advisory summary. Only
+// server-derived classifications, counts, timestamps and tenant-scoped ledger
+// references are returned; no titles, descriptions, free text or secrets are
+// exposed to the model. The revision digest covers workflow evidence excluding
+// prior summary events, so repeated summaries for the same workflow history
+// reuse the same revision while any new workflow evidence invalidates it.
+export async function getWorkflowSummaryContext(db, { tenantId, workflowId }) {
+  if (!UUID_RE.test(String(workflowId ?? ''))) {
+    throw new KernelError(400, 'INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.');
+  }
+  const rows = await workflowRows(db, tenantId, workflowId);
+  const projection = deriveWorkflow({ workflowId, rows });
+  if (!projection.exists) return null;
+  const sourceRows = rows.filter(row => !SUMMARY_EVENT_TYPES.has(row.event_type));
+  const revision = createHash('sha256')
+    .update(sourceRows.map(row => `${row.sequence_no}:${row.id}:${row.event_type}:${row.hash}`).join('\n'))
+    .digest('hex');
+
+  const assessmentIds = projection.links.assessment_ids;
+  const approvalIds = projection.links.approval_ids;
+  const checkIds = projection.links.check_ids;
+  const assessments = assessmentIds.length
+    ? (await db.query(
+      `SELECT id, likelihood, impact, score, risk_level, details, created_at
+         FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id = ANY($2::uuid[]) ORDER BY created_at, id`,
+      [tenantId, assessmentIds],
+    )).rows
+    : [];
+  const approvals = approvalIds.length
+    ? (await db.query(
+      `SELECT id, status, decision, assessment_id, expires_at, decided_at, created_at
+         FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id = ANY($2::uuid[]) ORDER BY created_at, id`,
+      [tenantId, approvalIds],
+    )).rows
+    : [];
+  const checks = checkIds.length
+    ? (await db.query(
+      `SELECT id, action, rule_id, rule_version, created_at
+         FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id = ANY($2::uuid[]) ORDER BY created_at, id`,
+      [tenantId, checkIds],
+    )).rows
+    : [];
+
+  const productSet = new Set();
+  const reasonCodes = new Set();
+  const firewallActions = [];
+  const chatDecisions = [];
+  let inferenceEventCount = 0;
+  for (const row of sourceRows) {
+    const payload = row.payload ?? {};
+    const origin = summaryProduct(payload.event?.product_origin)
+      ?? summaryProduct(originForEventType(row.event_type)) ?? 'kernel';
+    productSet.add(origin);
+    if (typeof payload.reason_code === 'string' && TERMINAL_REASON_CODES.includes(payload.reason_code)) {
+      reasonCodes.add(payload.reason_code);
+    }
+    if (row.event_type === 'inference.attempted'
+      || row.event_type === 'secure_chat.completion'
+      || String(row.event_type).endsWith('.advisory.completed')) {
+      inferenceEventCount += 1;
+    }
+    if (row.event_type === 'firewall.checked' && FIREWALL_ACTIONS.has(payload.action)) {
+      firewallActions.push(payload.action);
+    }
+    if (row.event_type === 'secure_chat.completion' && CHAT_DECISIONS.has(payload.decision)) {
+      chatDecisions.push(payload.decision);
+    }
+  }
+  for (const check of checks) if (FIREWALL_ACTIONS.has(check.action)) firewallActions.push(check.action);
+
+  let highestRiskLevel = null;
+  let highestRiskScore = null;
+  let residualRiskLevel = null;
+  for (const assessment of assessments) {
+    const level = RISK_RANK[assessment.risk_level] ? assessment.risk_level : null;
+    const score = Number.isSafeInteger(assessment.score) ? assessment.score : null;
+    if (level && (!highestRiskLevel
+      || RISK_RANK[level] > RISK_RANK[highestRiskLevel]
+      || (RISK_RANK[level] === RISK_RANK[highestRiskLevel] && (score ?? 0) > (highestRiskScore ?? 0)))) {
+      highestRiskLevel = level;
+      highestRiskScore = score;
+    }
+    const residual = assessment.details?.residual?.risk_level;
+    if (RISK_RANK[residual] && (!residualRiskLevel || RISK_RANK[residual] > RISK_RANK[residualRiskLevel])) {
+      residualRiskLevel = residual;
+    }
+    const firewallAction = assessment.details?.firewall?.action;
+    if (FIREWALL_ACTIONS.has(firewallAction)) firewallActions.push(firewallAction);
+  }
+
+  const approvalStatuses = uniqueValues(approvals.map(row => (APPROVAL_STATUSES.has(row.status) ? row.status : null))).sort();
+  const pendingApprovalCount = approvals.filter(row => row.status === 'PENDING').length;
+  const latestApprovalStatus = approvals.length && APPROVAL_STATUSES.has(approvals.at(-1).status)
+    ? approvals.at(-1).status : null;
+
+  const transitions = projection.steps.slice(-24).map(step => ({
+    from: summaryState(step.from),
+    to: summaryState(step.state),
+    product: summaryProduct(step.product),
+  })).filter(step => step.to);
+  const events = sourceRows.slice(-20).map(row => {
+    const payload = row.payload ?? {};
+    const isWorkflow = row.event_type.startsWith('kernel.workflow.');
+    const from = isWorkflow ? summaryState(payload.from) : null;
+    const state = isWorkflow ? summaryState(payload.state) : null;
+    return {
+      sequence_no: Number.isSafeInteger(row.sequence_no) ? row.sequence_no : null,
+      event_type: row.event_type,
+      hash: row.hash,
+      created_at: summaryIso(row.created_at),
+      product: summaryProduct(payload.event?.product_origin) ?? summaryProduct(originForEventType(row.event_type)) ?? 'kernel',
+      state,
+      from,
+      step: isWorkflow && typeof payload.step === 'string' ? payload.step.slice(0, 80) : null,
+      reason_code: typeof payload.reason_code === 'string' && TERMINAL_REASON_CODES.includes(payload.reason_code)
+        ? payload.reason_code : null,
+      label: isWorkflow ? `${from ?? '—'} → ${state ?? '—'}` : row.event_type,
+    };
+  });
+  const productOrigins = SUMMARY_PRODUCTS.filter(product => productSet.has(product));
+  const uniqueFirewallActions = uniqueValues(firewallActions).slice(0, 5);
+  const uniqueChatDecisions = uniqueValues(chatDecisions).slice(-5);
+  const evidenceHashes = sourceRows.map(row => row.hash).filter(hash => typeof hash === 'string');
+
+  const related = [];
+  const relatedLabels = Object.freeze({
+    firewall: ['inspection', 'فحص جدار الحماية'],
+    'risk-engine': ['risk-assessment', 'تقييم المخاطر'],
+    'human-gate': ['approval-review', 'مراجعة بشرية'],
+    'secure-chat': ['governed-chat', 'محادثة محكومة'],
+    ledger: ['evidence', 'دليل سجل التدقيق'],
+    kernel: ['workflow', 'حالة مسار العمل'],
+  });
+  for (const product of ['firewall', 'risk-engine', 'human-gate', 'secure-chat', 'ledger', 'kernel']) {
+    const latest = [...sourceRows].reverse().find(row => {
+      const payload = row.payload ?? {};
+      return (summaryProduct(payload.event?.product_origin) ?? summaryProduct(originForEventType(row.event_type)) ?? 'kernel') === product;
+    });
+    if (!latest) continue;
+    const [operation, label] = relatedLabels[product];
+    related.push({
+      product, operation, label, workflow_id: workflowId,
+      correlation_id: summaryUuid(latest.payload?.correlation_id),
+      evidence_ref: latest.hash,
+    });
+  }
+
+  const workflowState = summaryState(projection.state);
+  const workflowKind = summaryKind(projection.kind);
+  const stepCount = projection.steps.length;
+  const ledgerEventCount = sourceRows.length;
+  const parameters = {
+    workflow_state: workflowState,
+    workflow_kind: workflowKind,
+    step_count: stepCount,
+    transitions,
+    product_origins: productOrigins,
+    ledger_event_count: ledgerEventCount,
+    reason_codes: [...reasonCodes],
+    firewall_actions: uniqueFirewallActions,
+    assessment_count: assessments.length,
+    highest_risk_level: highestRiskLevel,
+    highest_risk_score: highestRiskScore,
+    residual_risk_level: residualRiskLevel,
+    approval_count: approvals.length,
+    pending_approval_count: pendingApprovalCount,
+    approval_statuses: approvalStatuses,
+    latest_approval_status: latestApprovalStatus,
+    chat_decisions: uniqueChatDecisions,
+    inference_event_count: inferenceEventCount,
+  };
+  if (!workflowState || !workflowKind) {
+    throw new KernelError(409, 'WORKFLOW_CONTEXT_INVALID', 'مخطط مسار العمل غير مكتمل؛ تعذر التحقق من السياق.');
+  }
+  return Object.freeze({
+    workflow: projection,
+    revision,
+    parameters,
+    evidenceHashes,
+    deterministicResult: {
+      workflow_id: workflowId,
+      workflow_kind: workflowKind,
+      workflow_state: workflowState,
+      terminal: projection.terminal === true,
+      created_at: summaryIso(projection.created_at),
+      updated_at: summaryIso(projection.updated_at),
+      step_count: stepCount,
+      ledger_event_count: ledgerEventCount,
+      product_origins: productOrigins,
+      reason_codes: [...reasonCodes],
+      transitions,
+      events,
+      firewall_actions: uniqueFirewallActions,
+      assessment_count: assessments.length,
+      highest_risk_level: highestRiskLevel,
+      highest_risk_score: highestRiskScore,
+      residual_risk_level: residualRiskLevel,
+      approval_count: approvals.length,
+      pending_approval_count: pendingApprovalCount,
+      approval_statuses: approvalStatuses,
+      latest_approval_status: latestApprovalStatus,
+      chat_decisions: uniqueChatDecisions,
+      latest_chat_decision: uniqueChatDecisions.at(-1) ?? null,
+      inference_event_count: inferenceEventCount,
+      evidence_hash: sourceRows.at(-1)?.hash ?? null,
+      related,
+    },
+  });
+}

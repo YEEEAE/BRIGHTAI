@@ -80,6 +80,7 @@ const endpoints = {
   '/app/api/trial/workspace/workflows': 'GET POST',
   '/app/api/trial/workspace/workflows/[workflowId]': 'GET',
   '/app/api/trial/workspace/workflows/[workflowId]/cancel': 'POST',
+  '/app/api/trial/workspace/workflows/[workflowId]/summary': 'POST',
   '/app/api/trial/workspace/sessions/revoke-all': 'POST',
   '/healthz': 'GET HEAD',
   '/readyz': 'GET HEAD',

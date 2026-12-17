@@ -296,6 +296,38 @@
         }
       }
     },
+    "/app/api/trial/workspace/workflows/{workflowId}/summary": {
+      "post": {
+        "summary": "Generate an advisory summary for one workflow revision from verified tenant-scoped workflow context",
+        "parameters": [
+          { "$ref": "#/components/parameters/workspace" },
+          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scenario_id": { "type": "string", "pattern": "^[a-z0-9-]{3,60}$" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Validated advisory summary, rich output and Ledger evidence metadata" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "description": "Not found in this tenant" },
+          "409": { "description": "Workflow changed during generation" },
+          "429": { "description": "Inference quota exceeded" },
+          "503": { "description": "Model or processing policy unavailable" }
+        }
+      }
+    },
     "/auth/trial/api/request": {
       "post": {
         "summary": "Request a one-time code for a work email",

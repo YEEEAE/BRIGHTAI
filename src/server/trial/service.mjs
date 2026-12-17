@@ -7,8 +7,8 @@ import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mj
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
 import { ledgerAppend } from './ledger-store.mjs';
 import {
-  cancelWorkflowRecord, getWorkflowRecord, listWorkflowRecords, projectWorkflow,
-  recordWorkflowTransition, startWorkflowRecord, workflowIdForApproval,
+  cancelWorkflowRecord, getWorkflowRecord, getWorkflowSummaryContext, listWorkflowRecords,
+  projectWorkflow, recordWorkflowTransition, startWorkflowRecord, workflowIdForApproval,
 } from '../workflow/service.mjs';
 import { buildSyntheticRequest } from '../governance/synthetic-scenarios.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
@@ -1704,6 +1704,179 @@ export async function cancelWorkflow(identity, requestedTenant, workflowId) {
     const result = await cancelWorkflowRecord(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, workflowId });
     return { workflow: { id: workflowId, state: result.state, terminal: true } };
   });
+}
+
+const WORKFLOW_SUMMARY_CACHE_LIMIT = 256;
+const workflowSummaryCache = new Map();
+const workflowSummaryInflight = new Map();
+
+function workflowSummaryCacheKey(tenantId, workflowId) {
+  return `${tenantId}:${workflowId}`;
+}
+
+function readCachedWorkflowSummary(tenantId, workflowId, revision) {
+  const key = workflowSummaryCacheKey(tenantId, workflowId);
+  const entry = workflowSummaryCache.get(key);
+  if (!entry) return null;
+  if (entry.tenantId !== tenantId || entry.workflowId !== workflowId || entry.revision !== revision) {
+    workflowSummaryCache.delete(key);
+    return null;
+  }
+  workflowSummaryCache.delete(key);
+  workflowSummaryCache.set(key, entry);
+  return entry.response;
+}
+
+function writeCachedWorkflowSummary(tenantId, workflowId, revision, response) {
+  const key = workflowSummaryCacheKey(tenantId, workflowId);
+  workflowSummaryCache.delete(key);
+  workflowSummaryCache.set(key, { tenantId, workflowId, revision, response });
+  while (workflowSummaryCache.size > WORKFLOW_SUMMARY_CACHE_LIMIT) {
+    const oldest = workflowSummaryCache.keys().next().value;
+    if (oldest === undefined) break;
+    workflowSummaryCache.delete(oldest);
+  }
+}
+
+// Explicit, authenticated Kernel summary generation. The operation is advisory
+// only: it never changes workflow state or decisions. Results are cached in
+// memory per tenant/workflow and keyed by the verified workflow revision, so a
+// repeated request for unchanged evidence does not call the provider again,
+// while new workflow evidence invalidates the cached result automatically.
+export async function summarizeWorkflow(identity, requestedTenant, workflowId, body = {}, signal, recheckSession) {
+  if (!WORKFLOW_UUID.test(String(workflowId ?? ''))) {
+    throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
+  }
+  const scenarioId = typeof body?.scenario_id === 'string' ? body.scenario_id : undefined;
+  const loadContext = async (tenantScope = requestedTenant) => withTrial(identity, tenantScope, 'write', async (db, scope) => {
+    const context = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
+    if (!context) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+    return { tenantId: scope.workspace.tenant_id, context };
+  });
+  const buildSynthetic = context => buildSyntheticRequest({
+    product: 'kernel', operation: 'workflow-summary', scenarioId, parameters: context.parameters,
+  });
+
+  const initial = await loadContext();
+  const { tenantId, context } = initial;
+  const cached = readCachedWorkflowSummary(tenantId, workflowId, context.revision);
+  if (cached) return { ...cached, cached: true };
+  buildSynthetic(context);
+
+  const inflightKey = `${tenantId}:${workflowId}:${context.revision}`;
+  if (workflowSummaryInflight.has(inflightKey)) {
+    const shared = await workflowSummaryInflight.get(inflightKey);
+    return { ...shared, cached: true };
+  }
+
+  const pending = (async () => {
+    const model = await resolveIntelligenceModel();
+    if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
+    const operationId = randomUUID();
+    const claimed = await withTrial(identity, tenantId, 'write', async (db, scope) => {
+      const current = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
+      if (!current) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+      if (current.revision !== context.revision) {
+        throw trialError('WORKFLOW_CHANGED', 'تغير مسار العمل قبل بدء التحليل؛ أعد المحاولة.', 409);
+      }
+      const synthetic = buildSynthetic(current);
+      await consumeInferenceAttempt(db, {
+        tenantId, userId: identity.userId, now: scope.now,
+        product: 'kernel', operation: 'workflow-summary',
+        enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
+      });
+      return { context: current, synthetic };
+    });
+    const { context: verifiedContext, synthetic } = claimed;
+    const verifiedHashes = new Set(verifiedContext.evidenceHashes);
+    const result = await runIntelligenceAdvisory({
+      tenantId, product: 'kernel', operation: 'workflow-summary', model, signal,
+      scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      messages: synthetic.messages,
+      validate: value => {
+        if (inspectChatText(value.summary).decision !== 'ALLOW' || scanAll(value.summary).length > 0) {
+          throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز ملخص مسار العمل فحص المخرجات.', 502);
+        }
+        const references = value.summary.match(/[0-9a-f]{64}/gi) ?? [];
+        for (const reference of references) {
+          if (!verifiedHashes.has(reference.toLowerCase())) {
+            throw trialError('EVIDENCE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع دليل غير مثبت.', 422);
+          }
+        }
+        return value;
+      },
+    });
+    signal?.throwIfAborted();
+    await recheckSession?.();
+    signal?.throwIfAborted();
+    const response = await withTrial(identity, tenantId, 'read', async (db, scope) => {
+      signal?.throwIfAborted();
+      if (!scope.access.can_write) {
+        throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء التحليل.', 403);
+      }
+      const current = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
+      if (!current) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+      if (current.revision !== verifiedContext.revision) {
+        throw trialError('WORKFLOW_CHANGED', 'تغير مسار العمل أثناء التحليل؛ أعد المحاولة.', 409);
+      }
+      const receipt = result.receipt;
+      const evidence = await ledgerAppend(db, {
+        tenantId, userId: identity.userId, now: scope.now,
+        eventType: 'kernel.workflow_summary.completed',
+        payload: {
+          workflow_id: workflowId,
+          workflow_state: current.deterministicResult.workflow_state,
+          workflow_kind: current.deterministicResult.workflow_kind,
+          workflow_revision: current.revision,
+          scenario_id: synthetic.scenarioId,
+          context_event_count: current.deterministicResult.ledger_event_count,
+          ...inferenceEvidence(receipt, operationId, workflowId),
+          output_digest: receipt.outputDigest,
+        },
+        event: {
+          policyVersion: receipt.promptVersion,
+          correlationId: operationId,
+          workflowId,
+          dataClass: 'OPERATIONAL_METADATA',
+          idempotencyKey: `kernel.workflow_summary:${workflowId}:${current.revision}`,
+        },
+      });
+      const relatedRefs = Array.isArray(current.deterministicResult.related)
+        ? current.deterministicResult.related.map(item => item.evidence_ref) : [];
+      const intelligence = await intelligenceContract({
+        db, tenantId,
+        receipt, evidence, operationId, correlationId: operationId, workflowId,
+        product: 'kernel', operation: 'workflow-summary', status: 'COMPLETED',
+        deterministicResult: current.deterministicResult,
+        aiValue: result.value,
+        policy: {
+          decision: 'ADVISORY_ONLY',
+          policy_version: receipt.promptVersion,
+          requires_human_review: current.deterministicResult.workflow_state === 'WAITING_FOR_APPROVAL',
+        },
+        evidenceReferences: [evidence.hash, ...relatedRefs, ...current.evidenceHashes],
+      });
+      return {
+        summary: result.value.summary,
+        authority: 'ADVISORY_ONLY',
+        workflow_id: workflowId,
+        workflow_state: current.deterministicResult.workflow_state,
+        workflow_kind: current.deterministicResult.workflow_kind,
+        workflow_revision: current.revision,
+        cached: false,
+        inference_id: receipt.inferenceId,
+        model: receipt.servedModel,
+        evidence_hash: evidence.hash,
+        intelligence,
+      };
+    });
+    writeCachedWorkflowSummary(tenantId, workflowId, verifiedContext.revision, response);
+    return response;
+  })().finally(() => {
+    workflowSummaryInflight.delete(inflightKey);
+  });
+  workflowSummaryInflight.set(inflightKey, pending);
+  return pending;
 }
 
 export async function completeTrialChat(identity, requestedTenant, body, signal, session, recheckSession) {

@@ -57,7 +57,7 @@ export const intelligenceOutputContractSchema = z.strictObject({
   operation_id: uuid,
   correlation_id: uuid,
   workflow_id: uuid.nullable(),
-  product: z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']),
+  product: z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']),
   operation: z.string().trim().min(1).max(120),
   status: z.enum(['COMPLETED', 'BLOCKED', 'FAILED', 'PENDING_REVIEW']),
   deterministic_result: z.record(z.string(), z.unknown()),
@@ -107,6 +107,7 @@ const SERVER_LIMITATIONS = Object.freeze({
   'human-gate': 'توصية استشارية لا تعتمد أو ترفض نيابة عن المراجع البشري.',
   'ledger': 'لا يثبت سلامة السلسلة؛ التحقق التشفيري يتم مستقلاً عبر verifyLedgerChain.',
   'secure-chat': 'لا يُعرض الرد قبل فحص المخرجات وفق سياسة الحماية.',
+  'kernel': 'ملخص استشاري فقط؛ حالة مسار العمل والخطوات والقرارات والأدلة حتمية من الخادم ولا يغيّرها النموذج.',
 });
 
 // Maps one validated product operation output to the allowlisted ai_output
@@ -132,6 +133,8 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
     if (nullableString(value?.considerations)) list.push(value.considerations);
   } else if (product === 'ledger' && operation === 'trial-explanation') {
     summary = value?.explanation;
+  } else if (product === 'kernel' && operation === 'workflow-summary') {
+    summary = value?.summary;
   } else if (product === 'secure-chat' && operation === 'trial-completion') {
     // The caller hands over the output-inspection result, not the raw model
     // reply, so a blocked reply can never be copied into the evidence summary.
@@ -218,7 +221,7 @@ export function buildIntelligenceContract({
   if (!RICH_STATUSES.includes(status)) {
     throw new KernelError(422, 'INVALID_INTELLIGENCE_CONTRACT', 'حالة عقد المخرجات غير موثوقة.');
   }
-  if (!['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].includes(product)) {
+  if (!['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel'].includes(product)) {
     throw new KernelError(422, 'INVALID_INTELLIGENCE_CONTRACT', 'منتج عقد المخرجات غير معروف.');
   }
   const verified = verifiedEvidenceRefs instanceof Set

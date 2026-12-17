@@ -2,6 +2,7 @@ import { restoreWorkspacePreferences } from './workspace-preferences';
 import { labRouteForSlug } from '../shared/lab-routes.mjs';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { mountHumanGate } from '../features/governance-lab/human-gate/controller';
+import { mountKernel } from '../features/governance-lab/kernel/controller';
 import { mountLedger } from '../features/governance-lab/ledger/controller';
 import type { LedgerEntry } from '../features/governance-lab/ledger/types';
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
@@ -151,6 +152,7 @@ function start(root: HTMLElement) {
   let humanGate: ReturnType<typeof mountHumanGate> | null = null;
   let risk: ReturnType<typeof mountRisk> | null = null;
   let chat: ReturnType<typeof mountSecureChat> | null = null;
+  let kernel: ReturnType<typeof mountKernel> | null = null;
   let mounted = false;
 
   function openEvidence(reference: string) {
@@ -186,6 +188,9 @@ function start(root: HTMLElement) {
     } else if (section === 'secure-chat') {
       const element = root.querySelector<HTMLElement>('[data-chat-workspace]');
       if (element) chat = mountSecureChat(element, { post, openEvidence });
+    } else if (section === 'kernel') {
+      const element = root.querySelector<HTMLElement>('[data-kernel-workflows]');
+      if (element) kernel = mountKernel(element, { call, post, openEvidence, refresh: load });
     }
   }
 
@@ -359,6 +364,7 @@ function start(root: HTMLElement) {
       if (firewall) firewall.setWritable(lifecycle.can_write);
       if (risk) risk.setWritable(lifecycle.can_write);
       if (humanGate) humanGate.setWritable(lifecycle.can_write);
+      if (kernel) kernel.setWritable(lifecycle.can_write);
 
       const [assets, assessments, approvals, ledgerEntries] = await Promise.all([
         call<{ assets: Asset[] }>('assets'),

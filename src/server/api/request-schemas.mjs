@@ -244,6 +244,9 @@ const methodSchemas = {
     assessment_id: id.optional(), correlation_id: id.optional(), title: text(2, 200).optional(),
   }),
   'POST /app/api/trial/workspace/workflows/[workflowId]/cancel': empty,
+  'POST /app/api/trial/workspace/workflows/[workflowId]/summary': z.strictObject({
+    scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional(),
+  }),
   'POST /app/api/trial/workspace/secure-chat': z.strictObject({
     text: z.string().trim().min(1).max(2000), mode: z.literal('live'), assessment_id: id,
     phase: z.enum(['review', 'send']), operation_id: id, conversation_id: id, workflow_id: id.optional(),

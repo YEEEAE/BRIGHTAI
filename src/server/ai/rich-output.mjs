@@ -311,6 +311,7 @@ const PRODUCT_TITLES = Object.freeze({
   'human-gate': 'دعم قرار المراجعة البشرية',
   ledger: 'تفسير دليل التدقيق',
   'secure-chat': 'استجابة المحادثة المحكومة',
+  kernel: 'تحليل مسار العمل',
 });
 
 // Model-proposed blocks are only allowed for Secure Chat and only from this
@@ -670,6 +671,102 @@ function ledgerBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   return blocks;
 }
 
+function kernelBlocks({ aiOutput, deterministicResult, verified, blocked }) {
+  const blocks = [];
+  const state = textOr(deterministicResult.workflow_state, 'UNKNOWN');
+  const kind = textOr(deterministicResult.workflow_kind, 'UNKNOWN');
+  const refs = filterReferences([
+    ...(aiOutput?.evidence_references ?? []),
+    deterministicResult.evidence_hash,
+    ...(Array.isArray(deterministicResult.events) ? deterministicResult.events.map(event => event?.hash) : []),
+  ], verified);
+  const metrics = [
+    { label: 'حالة مسار العمل', value: state },
+    { label: 'نوع مسار العمل', value: kind },
+    { label: 'نهائي', value: deterministicResult.terminal === true ? 'نعم' : 'لا' },
+    { label: 'عدد الخطوات', value: String(Number.isSafeInteger(deterministicResult.step_count) ? deterministicResult.step_count : 0) },
+  ];
+  if (Array.isArray(deterministicResult.product_origins) && deterministicResult.product_origins.length) {
+    metrics.push({ label: 'المنتجات المرتبطة', value: deterministicResult.product_origins.join(' · ') });
+  }
+  if (Array.isArray(deterministicResult.firewall_actions) && deterministicResult.firewall_actions.length) {
+    metrics.push({ label: 'إجراءات جدار الحماية', value: deterministicResult.firewall_actions.join(' · ') });
+  }
+  if (Number.isSafeInteger(deterministicResult.assessment_count)) {
+    metrics.push({ label: 'تقييمات المخاطر', value: String(deterministicResult.assessment_count) });
+  }
+  if (deterministicResult.highest_risk_level) {
+    metrics.push({
+      label: 'أعلى مستوى خطر',
+      value: `${deterministicResult.highest_risk_level}${deterministicResult.highest_risk_score != null ? ` · ${deterministicResult.highest_risk_score}/9` : ''}`,
+    });
+  }
+  if (Number.isSafeInteger(deterministicResult.approval_count)) {
+    metrics.push({
+      label: 'طلبات المراجعة',
+      value: `${deterministicResult.approval_count} (قيد الانتظار: ${Number.isSafeInteger(deterministicResult.pending_approval_count) ? deterministicResult.pending_approval_count : 0})`,
+    });
+  }
+  if (deterministicResult.latest_chat_decision) {
+    metrics.push({ label: 'قرار المحادثة المرتبط', value: String(deterministicResult.latest_chat_decision) });
+  }
+  if (Number.isSafeInteger(deterministicResult.ledger_event_count)) {
+    metrics.push({ label: 'أحداث الدليل', value: String(deterministicResult.ledger_event_count) });
+  }
+  blocks.push({ type: 'metric_group', title: 'البيانات الحتمية لمسار العمل', metrics: metrics.slice(0, 12) });
+
+  const events = Array.isArray(deterministicResult.events) ? deterministicResult.events : [];
+  if (events.length) {
+    blocks.push({
+      type: 'event_timeline',
+      title: 'مسار الحالات والأدلة المسجلة',
+      events: events.slice(-20).map(event => ({
+        sequence: Number.isInteger(event?.sequence_no) ? event.sequence_no : null,
+        timestamp: typeof event?.created_at === 'string' ? event.created_at : null,
+        event_type: textOr(event?.event_type, 'kernel.workflow'),
+        label: textOr(event?.label, `${textOr(event?.from, '—')} → ${textOr(event?.state, '—')}`),
+        detail: [event?.product, event?.step, event?.reason_code].filter(value => typeof value === 'string' && value).join(' · ') || null,
+        hash: typeof event?.hash === 'string' && verified.has(event.hash) ? event.hash : null,
+        product: typeof event?.product === 'string' ? event.product : null,
+      })),
+    });
+  }
+  if (!blocked && aiOutput?.summary_ar) {
+    blocks.push({
+      type: 'markdown_section', heading: 'الملخص الاستشاري لمسار العمل', level: 2,
+      paragraphs: [aiOutput.summary_ar],
+    });
+  }
+  const related = Array.isArray(deterministicResult.related)
+    ? deterministicResult.related.filter(item => item && item.product && typeof item.evidence_ref === 'string' && verified.has(item.evidence_ref))
+    : [];
+  if (related.length) {
+    blocks.push({
+      type: 'related_operations',
+      items: related.slice(0, 10).map(item => ({
+        product: item.product,
+        operation: textOr(item.operation, 'workflow'),
+        label: textOr(item.label, 'دليل مرتبط'),
+        workflow_id: item.workflow_id ?? null,
+        correlation_id: item.correlation_id ?? null,
+        evidence_ref: item.evidence_ref,
+      })),
+    });
+  }
+  blocks.push({
+    type: 'expandable_details',
+    title: 'حدود التحليل الاستشاري',
+    bullets: [
+      'حالة مسار العمل والخطوات والعدّادات والأدلة مشتقة حتميًا من مساحة العمل والسجل.',
+      'الملخص الاستشاري لا يغيّر حالة مسار العمل ولا القرارات ولا الموافقات ولا التحقق التشفيري.',
+      'لم تُرسل نصوص حرة أو بيانات شخصية إلى النموذج؛ استخدمت معلمات تصنيف محدودة فقط.',
+    ],
+    default_open: false,
+  });
+  if (refs.length) blocks.push({ type: 'evidence_citations', citations: refs.map(reference => ({ reference, verification: 'VERIFIED' })) });
+  return blocks;
+}
+
 function secureChatBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   const blocks = [];
   const decision = ['ALLOW', 'REDACT', 'BLOCK'].includes(deterministicResult.decision) ? deterministicResult.decision : 'UNKNOWN';
@@ -744,6 +841,7 @@ export function buildRichOutput({
   else if (!blocked && product === 'risk-engine') blocks.push(...riskBlocks({ aiOutput, deterministicResult, verified, blocked }));
   else if (!blocked && product === 'human-gate') blocks.push(...humanGateBlocks({ aiOutput, deterministicResult, verified, blocked }));
   else if (!blocked && product === 'ledger') blocks.push(...ledgerBlocks({ aiOutput, deterministicResult, verified, blocked }));
+  else if (!blocked && product === 'kernel') blocks.push(...kernelBlocks({ aiOutput, deterministicResult, verified, blocked }));
   else if (product === 'secure-chat') blocks.push(...secureChatBlocks({ aiOutput, deterministicResult, verified, blocked }));
   if (limitations.length) blocks.push({ type: 'limitations', items: limitations.slice(0, 8) });
   const output = {

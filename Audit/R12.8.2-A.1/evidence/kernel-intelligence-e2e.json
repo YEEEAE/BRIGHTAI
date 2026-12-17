@@ -1,0 +1,57 @@
+{
+  "scenario": "KERNEL-INTELLIGENCE-E2E-001",
+  "generatedAt": "2026-12-17T19:19:49.994Z",
+  "mode": "LOCAL_DETERMINISTIC_PROVIDER",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "workflowId": "e08c7ce6-89e7-4e22-9e42-657c60faf929",
+  "workflowKind": "firewall-risk-review",
+  "workflowState": "WAITING_FOR_APPROVAL",
+  "workflowRevision": "13ccffc27ceb9c0e49fba8b742644a5f7f6a399be6e90add7e0a083c2671a077",
+  "authority": "ADVISORY_ONLY",
+  "inferenceId": "371b6c27-5a86-4764-bad1-d6f836f4c588",
+  "evidenceHash": "683bdfac735e2a9494a5c77d3601908a7720cb26fd7a9a693fdb0c4d46487688",
+  "cachedRepeatServed": true,
+  "summaryChars": 156,
+  "deterministicResult": {
+    "workflowState": "WAITING_FOR_APPROVAL",
+    "workflowKind": "firewall-risk-review",
+    "firewallActions": [
+      "ALLOW"
+    ],
+    "highestRiskLevel": "HIGH",
+    "highestRiskScore": 9,
+    "approvalCount": 1,
+    "pendingApprovalCount": 1,
+    "ledgerEventCount": 7
+  },
+  "richBlockTypes": [
+    "summary",
+    "metric_group",
+    "event_timeline",
+    "markdown_section",
+    "related_operations",
+    "expandable_details",
+    "evidence_citations",
+    "limitations"
+  ],
+  "ledger": {
+    "eventType": "kernel.workflow_summary.completed",
+    "dataClass": "OPERATIONAL_METADATA",
+    "idempotencyKey": "kernel.workflow_summary:e08c7ce6-89e7-4e22-9e42-657c60faf929:13ccffc27ceb9c0e49fba8b742644a5f7f6a399be6e90add7e0a083c2671a077",
+    "inputTokens": 120,
+    "outputTokens": 40,
+    "latencyMs": 12,
+    "schema": "PASSED",
+    "decisionEffect": "NONE",
+    "outputDigest": "72c93d1f02b931191734dc337e55277b42999258b72cfcd11681e6cdf407d6b6",
+    "metadataOnlyNoSummaryText": true
+  },
+  "quota": {
+    "kernelAttempts": 4,
+    "cacheHits": 1,
+    "revisionInvalidations": 1
+  },
+  "providerCallsInLocalMode": 5,
+  "uiEvidence": "kernel-intelligence-ui.png"
+}
