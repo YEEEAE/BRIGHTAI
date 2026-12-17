@@ -1,21 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APPROVED_MODELS, findApprovedModel, listApprovedModels } from '../src/server/secure-chat/models.mjs';
+import { findApprovedModel, listApprovedModels } from '../src/server/secure-chat/models.mjs';
 import { configuredMessageLimit, errorResponse, HARD_MAX_MESSAGE_LENGTH, requireChatPolicyIntegration, validateMessages } from '../src/server/secure-chat/service.mjs';
 import { syntheticChatModel } from './helpers/secure-chat-model.mjs';
 import { approvedEgress, protectText, usagePolicy } from '../src/server/secure-chat/policy.mjs';
 
 test('Secure Chat exposes no approved model to an arbitrary tenant', async () => {
   const { modelApprovalState } = await import('../src/server/secure-chat/models.mjs');
-  // Enrollment exists in source (R12.6.1), but it is scoped to the trial
-  // workspace token and never resolves for a caller-supplied tenant or model id.
-  assert.equal(APPROVED_MODELS.length, 1);
-  assert.equal(APPROVED_MODELS[0].tenantIds.includes('arbitrary-tenant'), false);
-  assert.equal(modelApprovalState(APPROVED_MODELS[0], Date.parse('2027-04-01T00:00:00Z')), 'EXPIRED');
-  assert.deepEqual(listApprovedModels(), []);
-  assert.deepEqual(listApprovedModels('arbitrary-tenant'), []);
+  // Enrollment is scoped to the trial workspace token and never resolves for a
+  // caller-supplied tenant or arbitrary model id.
+  const model = syntheticChatModel();
+  assert.equal(model.tenantIds.includes('arbitrary-tenant'), false);
+  assert.equal(modelApprovalState(model, Date.parse('2026-12-17T00:00:00Z')), 'APPROVED');
+  assert.equal(modelApprovalState(model, Date.parse('2100-01-01T00:00:00Z')), 'EXPIRED');
+  assert.deepEqual(listApprovedModels(undefined, [model]), []);
+  assert.deepEqual(listApprovedModels('arbitrary-tenant', [model]), []);
   assert.equal(findApprovedModel('arbitrary-client-model', 'arbitrary-tenant'), null);
-  assert.equal(findApprovedModel(APPROVED_MODELS[0].id, 'arbitrary-tenant'), null);
+  assert.equal(findApprovedModel(model.id, 'arbitrary-tenant'), null);
 });
 
 test('missing Kernel and Firewall integration refuses dispatch with a server error', () => {

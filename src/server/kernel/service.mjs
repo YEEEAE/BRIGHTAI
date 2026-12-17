@@ -2,7 +2,7 @@ import { requireWorkspaceSso } from './sso.mjs';
 import { checkIdempotencyKey } from '../api/idempotency.mjs';
 import { workspaceGuidance } from './guidance.mjs';
 import { explorationGrants, explorationOperations, selfServiceAccessState } from './exploration.mjs';
-import { listApprovedModels } from '../secure-chat/models.mjs';
+import { listApprovedModels, ensureGroqModel } from '../secure-chat/models.mjs';
 import { providerReady } from '../secure-chat/adapter.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { database, transaction, setActorScope, setTenantScope, connectionPrivilege } from './db.mjs';
@@ -64,6 +64,9 @@ export async function dashboard(identity, requested) {
     if (!scope.tenant) return { ...scope, nextStep: workspaceGuidance(null), products: productStates([]).map(p => ({ ...p, href: null, enabled: false })), connection: 'CONNECTED', system, summary: null, activity: [], canManageMembers: false, canManageProducts: false, policyEngine:{state:'NOT_CONFIGURED',publishedPolicies:0,departments:0} };
     scope.tenant = await lockMember(db, identity, scope.tenant);
     const tenantId = scope.tenant.tenant_id;
+    // Dashboard readiness reflects only a runtime-validated GROQ_MODEL. A probe
+    // failure leaves the registry empty rather than inventing readiness.
+    await ensureGroqModel();
     const policySchema = (await db.query("SELECT bool_and(to_regclass('public.' || name) IS NOT NULL) AS ready FROM unnest(ARRAY['aigas_departments','aigas_department_memberships','aigas_department_events','aigas_policy_delegations','aigas_policies','aigas_policy_versions','aigas_policy_approvals','aigas_kernel_policy_decisions']::text[]) AS t(name)")).rows[0].ready;
     const policyCounts = policySchema ? (await db.query("SELECT (SELECT count(*)::int FROM public.aigas_policy_versions v JOIN public.aigas_policies p ON p.tenant_id=v.tenant_id AND p.id=v.policy_id AND p.current_version=v.version WHERE p.tenant_id=$1 AND v.status='PUBLISHED' AND (v.effective_from IS NULL OR v.effective_from<=now()) AND (v.expires_at IS NULL OR v.expires_at>now())) AS published, (SELECT count(*)::int FROM public.aigas_departments WHERE tenant_id=$1 AND status='ACTIVE') AS departments",[tenantId])).rows[0] : {published:0,departments:0};
     const reviewRequirements = policySchema ? (await db.query("SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='aigas_policy_versions' AND column_name='required_approvals'")).rowCount > 0 : false;

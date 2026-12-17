@@ -5,7 +5,7 @@ import { isAbsolute } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { KernelError } from '../kernel/core.mjs';
 import { resolveProviderSecret } from '../kernel/env.mjs';
-import { APPROVED_MODELS, GROQ_CHAT_ENDPOINT } from '../secure-chat/models.mjs';
+import { GROQ_CHAT_ENDPOINT, approvedModelsFor, configuredGroqModelId } from './provider-config.mjs';
 import { prepareTools, validateToolMessages, parseToolReply } from './tool-contract.mjs';
 import { assertEgress } from '../security/egress.mjs';
 import { requireProviderProcessing } from '../governance/provider-gate.mjs';
@@ -101,7 +101,9 @@ async function json(response) {
 }
 
 function gatewaySettings(model) {
-  if (process.env.AIGAS_GROQ_DISABLED === 'true') throw failure('PROVIDER_NOT_CONFIGURED');
+  const disabled = typeof process.env.AIGAS_GROQ_DISABLED === 'string'
+    ? process.env.AIGAS_GROQ_DISABLED.trim().toLowerCase() : '';
+  if (disabled === 'true') throw failure('PROVIDER_NOT_CONFIGURED');
   let key;
   try { key = resolveProviderSecret(model.apiKeyEnv); } catch { throw failure('PROVIDER_NOT_CONFIGURED'); }
   const store = process.env.AIGAS_GROQ_BUDGET_STORE;
@@ -130,6 +132,19 @@ function maxCost(model) {
     model.maxOutputTokens * model.outputUsdPerMillion) / 1e6;
 }
 
+const REASONING_EFFORTS = new Set(['low', 'medium', 'high']);
+
+// Groq reasoning models (including the configured GPT-OSS model) reject
+// reasoning_effort=none. The server selects a bounded operator-configured or
+// low default effort and hides reasoning from the product-visible content.
+function reasoningPayload(model) {
+  const raw = typeof process.env.AIGAS_GROQ_REASONING_EFFORT === 'string'
+    ? process.env.AIGAS_GROQ_REASONING_EFFORT.trim().toLowerCase() : '';
+  if (raw && !REASONING_EFFORTS.has(raw)) throw failure('GROQ_CONFIG_INVALID');
+  if (model.features?.reasoning !== true) return {};
+  return { reasoning_effort: raw || 'low', reasoning_format: 'hidden' };
+}
+
 export function requireGroqReadiness(model, now = Date.now()) {
   const { path, daily, monthly, concurrency } = gatewaySettings(model);
   if (path === null) return; // Configuration only. DB capacity is acquired before egress.
@@ -150,16 +165,20 @@ async function budgetQuery(sql, args) {
   }
 }
 
-export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep, processingGuard } = {}) {
-  return async function request({ model, messages, signal, models = false, structured = false, internalAdvisory = false, retryRateLimit = true, tools, toolPolicy, accounting, processingGuard: requestGuard }) {
+export function createGroqGateway({ registry = null, fetchImpl = (...args) => fetch(...args), now = Date.now, wait = sleep, processingGuard } = {}) {
+  return async function request({ model, messages, signal, models = false, structured = false, retryRateLimit = true, tools, toolPolicy, accounting, processingGuard: requestGuard }) {
     // Processing consent is checked before model validation, budget reservation
     // or payload construction. A missing/denied envelope stops the call here.
     // A request-level guard is only ever supplied by transport tests; production
     // callers leave it undefined so the real envelope decision stays authoritative.
     requireProviderProcessing({ guard: requestGuard ?? processingGuard });
-    // Object identity prevents an unreviewed clone from supplying prices/bounds.
-    if (!registry.includes(model) || !model.approval?.reference || model.approval.noTraining !== true ||
-        !Number.isFinite(Date.parse(model.approval.expiresAt)) || Date.parse(model.approval.expiresAt) <= now() || process.env.GROQ_MODEL !== model.providerModel ||
+    // With no injected registry, the active registry is the runtime-validated
+    // GROQ_MODEL descriptor. Object identity prevents an unreviewed clone from
+    // supplying prices/bounds.
+    const activeRegistry = registry ?? approvedModelsFor();
+    if (!activeRegistry.includes(model) || !model.approval?.reference || model.approval.noTraining !== true ||
+        !Number.isFinite(Date.parse(model.approval.expiresAt)) || Date.parse(model.approval.expiresAt) <= now() ||
+        configuredGroqModelId(process.env) !== model.providerModel ||
         model.apiKeyEnv !== 'GROQ_API_KEY' || model.endpoint !== GROQ_CHAT_ENDPOINT ||
         !Number.isSafeInteger(model.maxRequestTokens) || !Number.isSafeInteger(model.maxOutputTokens) ||
         model.maxOutputTokens < 1 || model.maxRequestTokens <= model.maxOutputTokens ||
@@ -171,6 +190,7 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
     if (structured && (model.features?.jsonMode !== true || models || tools !== undefined)) throw failure('PROVIDER_NOT_CONFIGURED');
 
     const { key, path, daily, monthly, concurrency, timeout } = gatewaySettings(model);
+    const reasoning = reasoningPayload(model);
     let prepared;
     if (tools !== undefined) {
       if (models || !toolPolicy || typeof toolPolicy.pre !== 'function' || typeof toolPolicy.post !== 'function') throw failure('POLICY_UNAVAILABLE');
@@ -223,10 +243,9 @@ export function createGroqGateway({ registry = APPROVED_MODELS, fetchImpl = (...
             method: models ? 'GET' : 'POST', redirect: 'error', signal: combined,
             headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
             ...(models ? {} : { body: JSON.stringify({ model: model.providerModel, messages, max_tokens: model.maxOutputTokens,
-              reasoning_effort: 'none', temperature: structured ? 0 : 0.7, top_p: structured ? 1 : 0.80, stream: false, n: 1,
+              ...reasoning, temperature: structured ? 0 : 0.7, top_p: structured ? 1 : 0.80, stream: false, n: 1,
               ...(structured ? { response_format: { type: 'json_object' } } : {}),
-              ...(prepared ? { tools: prepared.wire } : {}),
-              ...(internalAdvisory ? { reasoning_format: 'hidden' } : {}) }) }),
+              ...(prepared ? { tools: prepared.wire } : {}) }) }),
           });
         } catch { networkFailure = !signal?.aborted; throw failure(deadline.aborted ? 'PROVIDER_TIMEOUT' : 'PROVIDER_UNAVAILABLE', deadline.aborted ? 504 : 502); }
         if (response.status === 429) {

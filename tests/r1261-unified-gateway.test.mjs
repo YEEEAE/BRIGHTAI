@@ -10,11 +10,24 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createGroqGateway } from '../src/server/ai/groq-gateway.mjs';
+import {
+  buildGroqRuntimeDescriptor, loadGroqRuntimeModel, resolveGroqModel,
+} from '../src/server/ai/provider-config.mjs';
 import { buildSyntheticRequest } from '../src/server/governance/synthetic-scenarios.mjs';
 import { assertRemoteSyntheticProcessing, remoteSyntheticApprovalState, REMOTE_SYNTHETIC_APPROVAL } from '../src/server/governance/remote-synthetic-policy.mjs';
 import { evaluateEnvelope } from '../src/server/governance/data-envelope.mjs';
-import { resolveGroqModel } from '../src/server/secure-chat/models.mjs';
-const groqPrimaryModel = resolveGroqModel({ env: { GROQ_MODEL: 'qwen/qwen3.8-27b' } });
+
+const fixtureMetadata = Object.freeze({
+  id: 'qwen/qwen3.8-27b', object: 'model', active: true, name: 'Fixture Model',
+  context_window: 131072, max_completion_tokens: 16384,
+  input_modalities: ['text'], output_modalities: ['text'],
+  supported_sampling_parameters: ['temperature', 'top_p', 'stop', 'seed', 'max_tokens'],
+  supported_features: ['tools', 'json_mode', 'structured_outputs', 'reasoning'],
+  pricing: { prompt: '0.0000008', completion: '0.000004' },
+});
+const groqPrimaryModel = buildGroqRuntimeDescriptor({
+  modelId: fixtureMetadata.id, metadata: fixtureMetadata, observedAt: '2026-12-17T00:00:00.000Z',
+});
 
 const model = Object.freeze({
   id: 'test-model', providerModel: 'qwen/qwen3.8-27b', provider: 'groq', protocol: 'CHAT_COMPLETIONS_V1',
@@ -158,15 +171,21 @@ test('remote policy denies on each independent layer', () => {
   assert.equal(remoteSyntheticApprovalState({ approval: { ...approved, reviewDue: '2020-01-01T00:00:00Z' }, now: base.now }).reasons.includes('REVIEW_OVERDUE'), true);
 });
 
-test('the enrolled model is resolved from GROQ_MODEL and keeps measured bounds', () => {
-  assert.equal(groqPrimaryModel.providerModel, 'qwen/qwen3.8-27b');
-  assert.equal(groqPrimaryModel.features.streaming, false, 'probe reported no streaming feature');
-  assert.equal(resolveGroqModel({ env: { GROQ_MODEL: 'qwen/qwen3.8-27b' } }), groqPrimaryModel);
-  assert.equal(resolveGroqModel({ env: { GROQ_MODEL: 'unmeasured/model' } }), null);
-  assert.equal(groqPrimaryModel.capabilities.contextWindow, 131072);
-  assert.equal(groqPrimaryModel.capabilities.maxCompletionTokens, 16384);
-  assert.ok(groqPrimaryModel.maxRequestTokens < groqPrimaryModel.capabilities.contextWindow);
-  assert.ok(groqPrimaryModel.maxRequestTokens > groqPrimaryModel.maxOutputTokens);
-  assert.equal(groqPrimaryModel.approval.noTraining, true);
-  assert.ok(groqPrimaryModel.retention.maxContentDays > 0, 'retention must not claim zero without ZDR evidence');
+test('the enrolled model is validated from GROQ_MODEL and provider metadata', async () => {
+  const env = { GROQ_MODEL: 'qwen/qwen3.8-27b', GROQ_API_KEY: 'synthetic-runtime-key' };
+  const result = await loadGroqRuntimeModel({
+    env, fetchImpl: async () => Response.json({ data: [fixtureMetadata] }), now: Date.parse('2026-12-17T00:00:00Z'),
+  });
+  assert.equal(result.error, null);
+  const model = result.model;
+  assert.equal(model.providerModel, 'qwen/qwen3.8-27b');
+  assert.equal(model.features.streaming, false, 'governed replies are never streamed');
+  assert.equal(resolveGroqModel({ env }), model);
+  assert.equal(resolveGroqModel({ env: { ...env, GROQ_MODEL: 'unavailable/model' } }), null);
+  assert.equal(model.capabilities.contextWindow, 131072);
+  assert.equal(model.capabilities.maxCompletionTokens, 16384);
+  assert.ok(model.maxRequestTokens < model.capabilities.contextWindow);
+  assert.ok(model.maxRequestTokens > model.maxOutputTokens);
+  assert.equal(model.approval.noTraining, true);
+  assert.ok(model.retention.maxContentDays > 0, 'retention must not claim zero without ZDR evidence');
 });

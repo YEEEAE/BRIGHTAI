@@ -9,7 +9,7 @@
 
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
-import { listApprovedModels } from '../secure-chat/models.mjs';
+import { listApprovedModels, ensureGroqModel } from '../secure-chat/models.mjs';
 
 const ledgerArguments = z.strictObject({ eventId: z.uuid() });
 const humanGateArguments = z.strictObject({ requestId: z.uuid() });
@@ -83,6 +83,7 @@ async function riskAssist({ tx, tenantId }, { assetId, assetVersion }) {
 }
 
 async function secureChatReady({ tenantId }) {
+  await ensureGroqModel();
   const models = listApprovedModels(tenantId);
   return Object.freeze({ ready: models.length > 0, approved_models: models.length });
 }

@@ -22,7 +22,7 @@ import { complete, completeStructured, providerState } from '../secure-chat/adap
 import { modelApprovalState } from '../secure-chat/models.mjs';
 import { localIntelligenceOperations } from './local-intelligence.mjs';
 import { assertNoAuthorityFields } from './output-contract.mjs';
-import { approvedModelsFor, resolveGroqModel } from './provider-config.mjs';
+import { loadGroqRuntimeModel, approvedModelsFor, providerSelection } from './provider-config.mjs';
 import { assertRequestTokenBudget, composeInstructionSystem, promptRegistry } from './prompt-registry.mjs';
 import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
 
@@ -52,14 +52,26 @@ function structuredWire(messages, schema) {
 // provider, and GROQ_MODEL selects the single model used by every product.
 // Ollama is kept as dormant code for a future self-hosted deployment and is
 // never returned here. Anything unknown resolves to null and fails closed.
-export function resolveIntelligenceModel({ env = process.env, now = Date.now() } = {}) {
-  const provider = typeof env.AIGAS_SC_PROVIDER === 'string' && env.AIGAS_SC_PROVIDER.trim()
-    ? env.AIGAS_SC_PROVIDER.trim()
-    : 'groq';
-  if (provider !== 'groq') return null;
-  const model = resolveGroqModel({ env });
-  if (!model) return null;
-  return modelApprovalState(model, now) === 'APPROVED' ? model : null;
+export async function resolveIntelligenceModel({ env = process.env, now = Date.now(), fetchImpl, refresh = false } = {}) {
+  const selection = providerSelection({ env });
+  if (!selection.valid) {
+    throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'إعداد المزوّد غير متوافق مع وضع Groq الحصري؛ لم يُرسل المحتوى.');
+  }
+  const { model, error } = await loadGroqRuntimeModel({ env, now, fetchImpl, refresh });
+  if (!model) {
+    if (error === 'PROVIDER_SECRET_UNAVAILABLE' || error === 'PUBLIC_PROVIDER_SECRET_FORBIDDEN') {
+      throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'مفتاح مزوّد Groq غير مهيأ على الخادم؛ لم يُرسل المحتوى.');
+    }
+    if (error === 'GROQ_MODEL_NOT_CONFIGURED' || error === 'GROQ_MODEL_INVALID') {
+      throw new KernelError(503, 'NO_APPROVED_MODEL', 'إعداد GROQ_MODEL مفقود أو غير صالح؛ لم يُرسل المحتوى.');
+    }
+    throw new KernelError(503, 'NO_APPROVED_MODEL', 'النموذج المحدد في GROQ_MODEL غير متاح أو غير متوافق لدى المزوّد؛ لم يُرسل المحتوى.');
+  }
+  const timestamp = typeof now === 'function' ? now() : Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  if (modelApprovalState(model, timestamp) !== 'APPROVED') {
+    throw new KernelError(503, 'NO_APPROVED_MODEL', 'لا يوجد نموذج معتمد ومهيأ لهذا الطلب؛ لم يُرسل المحتوى.');
+  }
+  return model;
 }
 
 export function intelligenceProviderState(model) {

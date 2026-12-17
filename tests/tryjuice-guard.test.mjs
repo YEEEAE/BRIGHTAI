@@ -77,6 +77,22 @@ test('does not flag env references, schema builders, code expressions or synthet
   ]) assert.deepEqual(scanText(text), [], text);
 });
 
+test('empty assignments in env templates do not match the next line', () => {
+  const envExample = [
+    'DATABASE_URL=',
+    'DATABASE_URL_UNPOOLED=',
+    'GROQ_API_KEY=',
+    'GROQ_MODEL=',
+  ].join('\n');
+  assert.deepEqual(scanText(envExample, { codeLike: false, file: '.env.example' }), []);
+  const secret = ['real', 'secret', 'value'].join('');
+  assert.deepEqual(
+    scanText(['DATABASE_URL=', `DATABASE_URL=${secret}`].join('\n'), { codeLike: false, file: '.env.example' })
+      .map((item) => item.rule),
+    ['embedded-credential'],
+  );
+});
+
 test('still detects provider-shaped credential literals without using real keys', () => {
   const groq = ['gsk', 'A1b2C3d4E5f6G7h8I9j0K1l2'].join('_');
   assert.deepEqual(scanText(`token=${groq}`).map((item) => item.rule), ['groq-api-key']);

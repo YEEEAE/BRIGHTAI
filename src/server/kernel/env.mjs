@@ -1,51 +1,36 @@
 // Server modules read runtime configuration only; never bake it into the build.
 export const env = name => process.env[name];
-const hasPublicProviderVariable = config => Object.keys(config).some(name =>
-  name.startsWith('PUBLIC_GROQ') || name.startsWith('PUBLIC_AIGAS_SC_GROQ'));
+import {
+  GROQ_MODEL_ID_PATTERN, groqCredentialStatusFromEnv, hasPublicProviderVariable,
+  normalizeBooleanFlag, normalizeConfigValue, resolveGroqCredentialSelection,
+} from '../ai/groq-environment.mjs';
 
 // The portal is closed unless it is explicitly opened.
 // - AIGAS_APP_ENABLED=false always wins, even in local development.
 // - AIGAS_APP_ENABLED=true is the only way to open a non-development runtime.
 // - With no flag, only `astro dev` (NODE_ENV=development) stays open so local
 //   work is possible without shipping an open portal by accident.
+// Surrounding whitespace/quotes from env loaders are ignored.
 export const isPortalEnabled = () => {
-  const flag = process.env.AIGAS_APP_ENABLED;
+  const flag = normalizeBooleanFlag(process.env.AIGAS_APP_ENABLED);
   if (flag === 'true') return true;
   if (flag === 'false') return false;
-  return process.env.NODE_ENV === 'development';
+  return normalizeBooleanFlag(process.env.NODE_ENV) === 'development';
 };
 
-// The old conflict guard blocked a deployment where both credential names held
-// different keys. R12.7 defines explicit precedence instead: canonical
-// GROQ_API_KEY wins, AIGAS_SC_GROQ_API_KEY is a fallback, and the two are never
-// assumed identical. Public aliases are still refused before resolution.
+// Canonical GROQ_API_KEY wins; the legacy AIGAS_SC_GROQ_API_KEY alias is only
+// used when the canonical name is empty. A differing pair is reported through
+// non-secret status fields; no alternate provider key is ever substituted.
 export function resolveProviderSecret(apiKeyEnv) {
   if (apiKeyEnv !== 'GROQ_API_KEY') throw new Error('INVALID_SECRET_NAME');
-  if (hasPublicProviderVariable(process.env)) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
-  const canonical = process.env.GROQ_API_KEY;
-  const alias = process.env.AIGAS_SC_GROQ_API_KEY;
-  for (const value of [canonical, alias]) {
-    if (value === undefined) continue;
-    if (/[\r\n]/.test(value)) throw new Error('PROVIDER_SECRET_UNAVAILABLE');
-    if (value.trim()) return value;
-  }
-  throw new Error('PROVIDER_SECRET_UNAVAILABLE');
+  return resolveGroqCredentialSelection(process.env).key;
 }
 
 // Sanitized credential status for readiness and operator tooling. It never
 // returns, hashes or truncates the secret value; only which server-side name is
 // selected and whether a public variable leaked.
 export function providerCredentialStatus() {
-  const canonical = process.env.GROQ_API_KEY?.trim();
-  const alias = process.env.AIGAS_SC_GROQ_API_KEY?.trim();
-  return Object.freeze({
-    configured: Boolean(canonical || alias),
-    source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
-    bothConfigured: Boolean(canonical && alias),
-    differ: Boolean(canonical && alias && canonical !== alias),
-    conflict: false,
-    publicLeak: hasPublicProviderVariable(process.env),
-  });
+  return groqCredentialStatusFromEnv(process.env);
 }
 
 const ENVELOPE_DOCUMENT = 'docs/DATA-PROCESSING-ENVELOPE.md';
@@ -63,8 +48,8 @@ function validatePrivacyClaims(config) {
   if (config.AIGAS_DATA_ENVELOPE_REF && config.AIGAS_DATA_ENVELOPE_REF !== ENVELOPE_DOCUMENT) {
     errors.push(`AIGAS_DATA_ENVELOPE_REF: expected ${ENVELOPE_DOCUMENT}`);
   }
-  if (config.AIGAS_RESIDENCY_CLAIM === 'true') {
-    if (!/^sa-/.test(config.AIGAS_DATA_REGION ?? '')) {
+  if (normalizeBooleanFlag(config.AIGAS_RESIDENCY_CLAIM) === 'true') {
+    if (!/^sa-/.test(normalizeConfigValue(config.AIGAS_DATA_REGION))) {
       errors.push('AIGAS_DATA_REGION: a KSA region is required when AIGAS_RESIDENCY_CLAIM is true');
     }
     if (config.AIGAS_DATA_ENVELOPE_REF !== ENVELOPE_DOCUMENT) {
@@ -77,7 +62,7 @@ function validatePrivacyClaims(config) {
       errors.push('AIGAS_DATA_ENVELOPE_STATE: residency claim needs an APPROVED envelope');
     }
   }
-  if (config.AIGAS_NO_TRAINING_CLAIM === 'true' && !config.AIGAS_NO_TRAINING_EVIDENCE_REF?.trim()) {
+  if (normalizeBooleanFlag(config.AIGAS_NO_TRAINING_CLAIM) === 'true' && !config.AIGAS_NO_TRAINING_EVIDENCE_REF?.trim()) {
     errors.push('AIGAS_NO_TRAINING_EVIDENCE_REF: required when AIGAS_NO_TRAINING_CLAIM is true');
   }
   return errors;
@@ -87,14 +72,18 @@ function validatePrivacyClaims(config) {
 // authorization, schema parity, provider approval or customer isolation.
 export function validateRuntimeConfig(config) {
   const errors = [];
-  for (const name of ['AIGAS_APP_ENABLED', 'AIGAS_GOOGLE_OAUTH_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
-    'AIGAS_REQUIRE_CANONICAL_ORIGIN', 'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM']) {
-    if (config[name] && !['true', 'false'].includes(config[name])) errors.push(`${name}: expected true or false`);
+  const flags = ['AIGAS_APP_ENABLED', 'AIGAS_GOOGLE_OAUTH_ENABLED', 'AIGAS_REQUIRE_RLS', 'AIGAS_HEALTH_AUTH_PROBE',
+    'AIGAS_REQUIRE_CANONICAL_ORIGIN', 'AIGAS_RESIDENCY_CLAIM', 'AIGAS_NO_TRAINING_CLAIM'];
+  const normalized = Object.fromEntries(flags.map(name => [name, normalizeBooleanFlag(config[name])]));
+  for (const name of flags) {
+    if (config[name] !== undefined && !['true', 'false'].includes(normalized[name])) {
+      errors.push(`${name}: expected true or false`);
+    }
   }
-  if (config.PORT && (!/^\d+$/.test(config.PORT) || Number(config.PORT) < 1 || Number(config.PORT) > 65535)) errors.push('PORT: expected 1–65535');
+  if (config.PORT && (!/^\d+$/.test(String(config.PORT).trim()) || Number(config.PORT) < 1 || Number(config.PORT) > 65535)) errors.push('PORT: expected 1–65535');
   if (Boolean(config.SERVER_CERT_PATH) !== Boolean(config.SERVER_KEY_PATH)) errors.push('SERVER_CERT_PATH and SERVER_KEY_PATH must be supplied together');
-  if (config.AIGAS_APP_ENABLED === 'true') {
-    if (config.AIGAS_REQUIRE_RLS !== 'true') errors.push('AIGAS_REQUIRE_RLS: must be true when portal is enabled');
+  if (normalized.AIGAS_APP_ENABLED === 'true') {
+    if (normalized.AIGAS_REQUIRE_RLS !== 'true') errors.push('AIGAS_REQUIRE_RLS: must be true when portal is enabled');
     if (!config.DATABASE_URL?.trim()) errors.push('DATABASE_URL: required when portal is enabled');
     for (const [canonical, alias] of [['NEON_AUTH_BASE_URL', 'NEON_AUTH_URL'], ['NEON_AUTH_JWKS_URL', 'NEON_JWKS_URL']]) {
       const value = config[canonical] || config[alias];
@@ -103,7 +92,17 @@ export function validateRuntimeConfig(config) {
     }
   }
   if (hasPublicProviderVariable(config)) errors.push('PUBLIC_GROQ* / PUBLIC_AIGAS_SC_GROQ*: forbidden');
-  if (config.GROQ_API_KEY && config.AIGAS_SC_GROQ_API_KEY && config.GROQ_API_KEY !== config.AIGAS_SC_GROQ_API_KEY) errors.push('Provider credentials conflict');
+  for (const name of ['GROQ_API_KEY', 'AIGAS_SC_GROQ_API_KEY']) {
+    if (typeof config[name] === 'string' && /[\r\n]/.test(config[name])) errors.push(`${name}: invalid value`);
+  }
+  // Canonical GROQ_API_KEY takes precedence; a differing legacy alias is a
+  // hygiene signal reported by status tooling, not a configuration failure.
+  if (Object.prototype.hasOwnProperty.call(config, 'GROQ_MODEL') && config.GROQ_MODEL !== undefined) {
+    const modelId = normalizeConfigValue(config.GROQ_MODEL);
+    if (!modelId || !GROQ_MODEL_ID_PATTERN.test(modelId)) {
+      errors.push('GROQ_MODEL: expected a provider model identifier');
+    }
+  }
   errors.push(...validateOllamaConfig(config));
   errors.push(...validatePrivacyClaims(config));
   return errors;
@@ -117,8 +116,9 @@ const OLLAMA_LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
 function validateOllamaConfig(config) {
   const errors = [];
   if ((config.OLLAMA_API_KEY ?? '') !== '') errors.push('OLLAMA_API_KEY: not an authentication mechanism; remove it');
-  if (config.AIGAS_SC_PROVIDER && !['ollama', 'groq'].includes(config.AIGAS_SC_PROVIDER)) errors.push('AIGAS_SC_PROVIDER: expected ollama or groq');
-  if (config.OLLAMA_MODEL && !OLLAMA_MODELS.has(config.OLLAMA_MODEL)) errors.push('OLLAMA_MODEL: expected qwen3.5:4b');
+  const provider = normalizeConfigValue(config.AIGAS_SC_PROVIDER).toLowerCase();
+  if (provider && !['ollama', 'groq'].includes(provider)) errors.push('AIGAS_SC_PROVIDER: expected ollama or groq');
+  if (config.OLLAMA_MODEL && !OLLAMA_MODELS.has(normalizeConfigValue(config.OLLAMA_MODEL))) errors.push('OLLAMA_MODEL: expected qwen3.5:4b');
   if (config.AIGAS_SC_OLLAMA_ENROLLMENT && config.AIGAS_SC_OLLAMA_ENROLLMENT !== 'approved') errors.push('AIGAS_SC_OLLAMA_ENROLLMENT: expected approved');
   if (config.AIGAS_SC_OLLAMA_CONNECTIVITY && config.AIGAS_SC_OLLAMA_CONNECTIVITY !== 'approved-private') errors.push('AIGAS_SC_OLLAMA_CONNECTIVITY: expected approved-private');
   if (config.OLLAMA_BASE_URL) {
@@ -137,7 +137,7 @@ function validateOllamaConfig(config) {
       }
     }
   }
-  if (config.AIGAS_SC_PROVIDER === 'ollama' && config.NODE_ENV === 'production' &&
+  if (provider === 'ollama' && normalizeConfigValue(config.NODE_ENV) === 'production' &&
       (config.AIGAS_SC_OLLAMA_ENROLLMENT !== 'approved' || config.AIGAS_SC_OLLAMA_CONNECTIVITY !== 'approved-private')) {
     errors.push('OLLAMA: production requires AIGAS_SC_OLLAMA_ENROLLMENT=approved and AIGAS_SC_OLLAMA_CONNECTIVITY=approved-private');
   }

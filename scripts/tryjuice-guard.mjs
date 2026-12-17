@@ -98,7 +98,7 @@ export const SECRET_RULES = Object.freeze([
   { id: 'database-url', re: /\bpostgres(?:ql)?:\/\/[^\s'"<>]+/giu, allow: isPlaceholderDatabaseUrl },
   { id: 'cloudflare-token', re: /\b(?:CLOUDFLARE_API_TOKEN|CF_API_TOKEN)\b\s*[:=]\s*['"]?([A-Za-z0-9_-]{30,})/giu, valueGroup: 1 },
   { id: 'juice-session', re: /\b(?:tryjuice|juice)_(?:session(?:id)?|token|api[_-]?key|cookie)\b\s*[:=]\s*['"]?([^\s'";,<>]{8,})/giu, valueGroup: 1 },
-  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b\s*[:=]\s*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1, allow: isSafeEmbeddedCredential },
+  { id: 'embedded-credential', re: /\b(?:SECRET(?:_KEY)?|API_KEY|APIKEY|ACCESS_TOKEN|AUTH_TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|DATABASE_URL|CONNECTION_STRING|SESSION_TOKEN|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RENDER_API_KEY|NEON_API_KEY|GROQ_API_KEY|OPENAI_API_KEY)\b[ \t]*[:=][ \t]*['"]?([^\s'"<>;,)]{8,})/giu, valueGroup: 1, allow: isSafeEmbeddedCredential },
 ]);
 
 function lineNumberAt(text, index) {

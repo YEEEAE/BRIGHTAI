@@ -2,6 +2,7 @@ import { localCompletion, localEnabled, localModel, localStructured, requireLoca
 import { KernelError } from '../kernel/core.mjs';
 import { groqRequest, requireGroqReadiness } from '../ai/groq-gateway.mjs';
 import { modelApprovalState } from './models.mjs';
+import { configuredGroqModelId } from '../ai/provider-config.mjs';
 import { prepareTools, parseToolReply } from '../ai/tool-contract.mjs';
 
 /**
@@ -54,15 +55,19 @@ function servedModel(model, body) {
 }
 
 function providerReceipt(model, body) {
+  const served = servedModel(model, body);
+  // A reply that does not attest the configured model is never accepted: this
+  // closes provider-side substitution as well as malformed upstream bodies.
+  if (!served) throw invalidReply();
   return Object.freeze({
-    provider: model.provider, protocol: 'CHAT_COMPLETIONS_V1', requestedModel: model.id, servedModel: servedModel(model, body),
+    provider: model.provider, protocol: 'CHAT_COMPLETIONS_V1', requestedModel: model.id, servedModel: served,
   });
 }
 
 /** @type {ProviderAdapter} */
 const groqAdapter = Object.freeze({
   requireReady: requireGroqReadiness,
-  configured: model => model.providerModel === process.env.GROQ_MODEL,
+  configured: model => configuredGroqModelId(process.env) === model.providerModel,
   async complete(model, messages, signal, processingGuard) {
     const body = await groqRequest({ model, messages, signal, retryRateLimit: false, processingGuard });
     const choice = body?.choices?.[0];

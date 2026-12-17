@@ -10,6 +10,14 @@ test('open portal rejects unsafe and incomplete configuration without exposing v
   assert.ok(errors.some(x => x.startsWith('PORT')));
   assert.ok(!errors.join(' ').includes('secret'));
 });
-test('detects ambiguous secrets and partial TLS', () => {
-  assert.equal(validateRuntimeConfig({ GROQ_API_KEY: 'a', AIGAS_SC_GROQ_API_KEY: 'b', SERVER_CERT_PATH: 'cert' }).length, 2);
+test('canonical credential precedence is accepted and partial TLS is rejected', () => {
+  const errors = validateRuntimeConfig({ GROQ_API_KEY: 'synthetic-canonical', AIGAS_SC_GROQ_API_KEY: 'synthetic-alias', SERVER_CERT_PATH: 'cert' });
+  assert.equal(errors.length, 1);
+  assert.ok(errors[0].startsWith('SERVER_CERT_PATH'));
+  assert.ok(!errors.join(' ').includes('synthetic-canonical'));
+  assert.ok(!errors.join(' ').includes('synthetic-alias'));
+});
+test('portal flag trims loader whitespace and invalid model identifiers fail preflight', () => {
+  const errors = validateRuntimeConfig({ AIGAS_APP_ENABLED: 'false ', GROQ_MODEL: 'invalid model with spaces' });
+  assert.deepEqual(errors, ['GROQ_MODEL: expected a provider model identifier']);
 });

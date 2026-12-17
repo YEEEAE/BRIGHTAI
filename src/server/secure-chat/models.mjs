@@ -1,23 +1,25 @@
 import { localEnabled, localModel } from './ollama.mjs';
 import {
-  GROQ_CHAT_ENDPOINT, MEASURED_GROQ_MODELS,
-  approvedModelsFor, resolveGroqModel,
+  GROQ_CHAT_ENDPOINT, approvedModelsFor, configuredGroqModelId, ensureGroqModel,
+  loadGroqRuntimeModel, resolveGroqModel,
 } from '../ai/provider-config.mjs';
-// Source-controlled measured records require account-specific evidence approved
-// by the owner. An environment variable or API key can never enroll a model on
-// its own, and no model id is hardcoded as a default: GROQ_MODEL selects the
-// active model and an unmeasured value resolves to null (fail-closed).
+// Source-controlled static model records are gone in R12.8.2-A. GROQ_MODEL
+// selects the active model from the runtime environment; its provider metadata
+// is validated against Groq's own /models endpoint before use. A missing,
+// invalid, unavailable or incompatible value fails closed (resolveIntelligenceModel
+// returns a controlled error and request paths see an empty registry).
 //
-// R12.7 — the measured registry lives in src/server/ai/groq-measured-models.json
-// (probe evidence: Audit/R12.6.1/raw/groq-probe.json). Approval window is a
-// temporary pilot window, not a residency or compliance claim.
+// R12.8.2-A — approval window is a temporary pilot window, not a residency or
+// compliance claim.
 
-export { GROQ_CHAT_ENDPOINT, MEASURED_GROQ_MODELS, approvedModelsFor, resolveGroqModel };
+export {
+  GROQ_CHAT_ENDPOINT, approvedModelsFor, configuredGroqModelId, ensureGroqModel,
+  loadGroqRuntimeModel, resolveGroqModel,
+};
 
-// Kept as the measured registry for listings and legacy exports. Request paths
-// resolve through GROQ_MODEL (`approvedModelsFor`), never through this array's
-// first element.
-export const APPROVED_MODELS = MEASURED_GROQ_MODELS;
+// Kept as an empty compatibility export for tests/modules that override the
+// registry. Active request paths resolve through GROQ_MODEL (`approvedModelsFor`).
+export const APPROVED_MODELS = Object.freeze([]);
 
 // Server-owned allowlist of tool capabilities a chat model may be enrolled for.
 // A provider metadata list can never extend it.

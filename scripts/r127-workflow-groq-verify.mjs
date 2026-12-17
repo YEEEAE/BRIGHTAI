@@ -86,7 +86,7 @@ try {
   const service = await import('../src/server/trial/service.mjs');
   const { buildSyntheticRequest } = await import('../src/server/governance/synthetic-scenarios.mjs');
   const { resolveIntelligenceModel } = await import('../src/server/ai/unified-intelligence.mjs');
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   if (!model) throw new Error('No approved intelligence model');
 
   const ownerIdentity = { userId: ownerId };

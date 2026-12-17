@@ -8,7 +8,7 @@ import { KernelError, dependencyStatusForError, workspaceSelector } from '../ker
 import { contractHeaders, errorBody, HTTP_CONTRACT_VERSION } from '../kernel/contracts.mjs';
 import { env } from '../kernel/env.mjs';
 import { captureProductEvent, captureServerFailure } from '../observability/index.mjs';
-import { modelApprovalState, tenantModels, listApprovedModels } from './models.mjs';
+import { modelApprovalState, tenantModels, listApprovedModels, ensureGroqModel } from './models.mjs';
 import { secureChatAgent } from '../agents/instance.mjs';
 import { providerConfiguration, providerMode, providerState } from './adapter.mjs';
 import { INPUT_POLICY, protectText, usagePolicy, usagePolicyStatus } from './policy.mjs';
@@ -119,6 +119,9 @@ async function auditBlocked(identity, tenantId, action, requestId) {
 
 export async function listModels(request) {
   const { identity, tenant } = await accessContext(request, 'browse');
+  // Resolve the environment-selected Groq model against provider metadata
+  // before listing; failure leaves the registry empty (fail-closed).
+  await ensureGroqModel();
   const approvedModels = listApprovedModels(tenant.tenant_id);
   const states = tenantModels(tenant.tenant_id).map(model => {
     const approval = modelApprovalState(model);
@@ -251,6 +254,7 @@ export async function sendMessage(request, body) {
   const requestId = uuid(body.requestId);
   if (body.syntheticAcknowledged !== true) throw new KernelError(400,'SYNTHETIC_DATA_REQUIRED','أكد أن النص اصطناعي ولا يتضمن بيانات عميل حقيقية.');
   if (typeof body.modelId !== 'string' || body.modelId.length > 120) throw new KernelError(400,'INVALID_MODEL','اختيار النموذج غير صالح.');
+  await ensureGroqModel();
   const model = listApprovedModels(tenant.tenant_id).find(entry => entry.id === body.modelId);
   if (!model) {
     await auditBlocked(identity,tenant.tenant_id,'secure_chat.blocked_no_approved_model',requestId);

@@ -1,17 +1,27 @@
-// R12.7 — Shared Provider Configuration Resolver (Groq).
+// R12.8.2-A — Shared Provider Configuration Resolver (Groq-only active runtime).
 //
 // Single source of truth for:
-//   * provider selection  (AIGAS_SC_PROVIDER, default "groq" per R12.7 directive)
-//   * model selection     (GROQ_MODEL only — no default, no fallback, no hardcoded selection)
-//   * Groq credential     (GROQ_API_KEY primary, AIGAS_SC_GROQ_API_KEY fallback;
-//                          the two are allowed to differ and are never assumed equal)
+//   * provider selection  (Groq is the only active inference provider)
+//   * model selection     (GROQ_MODEL only — no default, no fallback, no hardcoded model)
+//   * Groq credential     (GROQ_API_KEY canonical; legacy AIGAS_SC_GROQ_API_KEY alias only when canonical is empty)
+//   * model validation    (runtime metadata from the provider /models endpoint:
+//                          availability, required capabilities, context and pricing)
 //
-// No secret is ever returned in logs, receipts, status or errors. The measured
-// records file only validates bounds/pricing of the model named by GROQ_MODEL;
-// an unknown GROQ_MODEL resolves to null and fails closed before any payload.
+// The provider metadata is cached in-process and keyed by the configured model
+// id and credential digest. A future compatible Groq model can therefore be
+// selected by changing the runtime environment and restarting/reloading the
+// process; no source edit or rebuild is required. Missing, invalid, unavailable
+// or incompatible configuration resolves to null/error and fails closed before
+// any payload is built. No secret is ever returned in logs, receipts, status or
+// errors.
 
-import { createHash } from 'node:crypto';
-import { MEASURED_GROQ_DATA } from './groq-measured-models.mjs';
+import { assertEgress } from '../security/egress.mjs';
+import {
+  configuredGroqModelId, groqCredentialStatusFromEnv, normalizeConfigValue,
+  providerSelection, resolveGroqCredentialSelection,
+} from './groq-environment.mjs';
+
+export { configuredGroqModelId, providerSelection };
 
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 export const GROQ_CHAT_ENDPOINT = `${GROQ_BASE_URL}/chat/completions`;
@@ -32,42 +42,112 @@ export const GROQ_PILOT_WINDOW = Object.freeze({
   expiresAt: '2027-03-31T00:00:00Z',
 });
 
-const measured = MEASURED_GROQ_DATA;
+// Server-owned request bounds. These are policy limits, not model identifiers:
+// every model descriptor derives its effective bounds from live provider
+// metadata capped by these values.
+export const GROQ_RUNTIME_POLICY = Object.freeze({
+  maxRequestTokensCap: 16384,
+  maxOutputTokensCap: 2048,
+  minMaxOutputTokens: 256,
+  minInputBudget: 4096,
+  inputOverheadTokens: 512,
+  maxInputBytes: 16384,
+  timeoutMs: 30000,
+  metadataTimeoutMs: 15000,
+  metadataTtlMs: 300000,
+});
 
-// Build one frozen descriptor per measured record. Objects are created once so
-// Object identity checks (`registry.includes(model)`) stay meaningful.
-const MODELS_BY_ID = new Map(measured.models.map(record => {
-  const inputUsdPerMillion = record.promptUsdPerToken * 1e6;
-  const outputUsdPerMillion = record.completionUsdPerToken * 1e6;
-  const features = new Set(record.supportedFeatures ?? []);
-  const model = Object.freeze({
-    id: record.providerModel,
-    providerModel: record.providerModel,
-    label: record.label,
+const REQUIRED_FEATURES = Object.freeze(['json_mode', 'tools']);
+const REQUIRED_SAMPLING_PARAMETERS = Object.freeze(['temperature', 'top_p', 'max_tokens']);
+const REGION_HEADER = /^[a-z0-9-]{1,24}$/i;
+
+const incompatible = () => {
+  const error = new Error('GROQ_MODEL_INCOMPATIBLE');
+  error.code = 'GROQ_MODEL_INCOMPATIBLE';
+  return error;
+};
+
+const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
+const positivePrice = value => Number.isFinite(value) && value > 0;
+const sanitizeRegion = value => typeof value === 'string' && REGION_HEADER.test(value) ? value : null;
+
+const descriptorLabel = (metadata, modelId) => {
+  const name = typeof metadata?.name === 'string' ? metadata.name.trim() : '';
+  return name ? `${name} · Groq` : `${modelId} · Groq`;
+};
+
+// Validates live provider metadata and returns the frozen descriptor used by
+// the gateway, adapter and approval checks. Unknown keys in the upstream body
+// are ignored; every field that affects bounds, pricing or capability is
+// required and strictly typed.
+export function buildGroqRuntimeDescriptor({
+  modelId, metadata, credentialSource = 'GROQ_API_KEY',
+  observedAt = new Date().toISOString(), observedRegion = null,
+}) {
+  if (typeof modelId !== 'string' || !modelId || metadata?.id !== modelId || metadata?.active !== true) {
+    throw incompatible();
+  }
+  const outputModalities = Array.isArray(metadata.output_modalities) ? metadata.output_modalities : [];
+  if (!outputModalities.includes('text')) throw incompatible();
+  const features = new Set(Array.isArray(metadata.supported_features) ? metadata.supported_features : []);
+  if (!REQUIRED_FEATURES.every(feature => features.has(feature))) throw incompatible();
+  const sampling = new Set(Array.isArray(metadata.supported_sampling_parameters) ? metadata.supported_sampling_parameters : []);
+  if (!REQUIRED_SAMPLING_PARAMETERS.every(parameter => sampling.has(parameter))) throw incompatible();
+
+  const contextWindow = Number.isSafeInteger(metadata.context_window) ? metadata.context_window
+    : Number.isSafeInteger(metadata.context_length) ? metadata.context_length : 0;
+  const maxCompletionTokens = Number.isSafeInteger(metadata.max_completion_tokens) ? metadata.max_completion_tokens
+    : Number.isSafeInteger(metadata.max_output_length) ? metadata.max_output_length : 0;
+  if (!positiveInteger(contextWindow) || !positiveInteger(maxCompletionTokens)) throw incompatible();
+
+  const promptUsdPerToken = Number(metadata.pricing?.prompt);
+  const completionUsdPerToken = Number(metadata.pricing?.completion);
+  if (!positivePrice(promptUsdPerToken) || !positivePrice(completionUsdPerToken)) throw incompatible();
+
+  const maxRequestTokens = Math.min(contextWindow, GROQ_RUNTIME_POLICY.maxRequestTokensCap);
+  const maxOutputTokens = Math.min(maxCompletionTokens, GROQ_RUNTIME_POLICY.maxOutputTokensCap);
+  const inputOverheadTokens = GROQ_RUNTIME_POLICY.inputOverheadTokens;
+  if (maxOutputTokens < GROQ_RUNTIME_POLICY.minMaxOutputTokens ||
+      maxRequestTokens - maxOutputTokens - inputOverheadTokens < GROQ_RUNTIME_POLICY.minInputBudget) {
+    throw incompatible();
+  }
+
+  const inputUsdPerMillion = promptUsdPerToken * 1e6;
+  const outputUsdPerMillion = completionUsdPerToken * 1e6;
+  if (!positivePrice(inputUsdPerMillion) || !positivePrice(outputUsdPerMillion)) throw incompatible();
+
+  const reasoning = features.has('reasoning');
+  return Object.freeze({
+    id: modelId,
+    providerModel: modelId,
+    label: descriptorLabel(metadata, modelId),
     provider: 'groq',
     protocol: 'CHAT_COMPLETIONS_V1',
     endpoint: GROQ_CHAT_ENDPOINT,
     apiKeyEnv: 'GROQ_API_KEY',
-    region: record.region,
+    // No residency is inferred from a model listing or a region header.
+    region: 'NO_RESIDENCY_CLAIM',
     priceReference: 'https://console.groq.com/docs/models',
-    timeoutMs: record.timeoutMs,
-    maxRequestTokens: record.maxRequestTokens,
-    maxOutputTokens: record.maxOutputTokens,
-    inputOverheadTokens: record.inputOverheadTokens,
-    maxInputBytes: record.maxInputBytes,
+    timeoutMs: GROQ_RUNTIME_POLICY.timeoutMs,
+    maxRequestTokens,
+    maxOutputTokens,
+    inputOverheadTokens,
+    maxInputBytes: GROQ_RUNTIME_POLICY.maxInputBytes,
     inputUsdPerMillion,
     outputUsdPerMillion,
     features: Object.freeze({
       jsonMode: features.has('json_mode'),
       tools: features.has('tools'),
-      reasoning: features.has('reasoning'),
-      // The probe reported no streaming feature; governed output is checked
-      // before disclosure and never streamed.
+      structuredOutputs: features.has('structured_outputs'),
+      reasoning,
+      // Governed product output is validated before disclosure and never streamed.
       streaming: false,
     }),
     capabilities: Object.freeze({
-      contextWindow: record.contextWindow,
-      maxCompletionTokens: record.maxCompletionTokens,
+      contextWindow,
+      maxCompletionTokens,
+      supportedSamplingParameters: Object.freeze([...sampling]),
+      supportedFeatures: Object.freeze([...features]),
     }),
     tenantIds: Object.freeze(['aigas-trial-workspace']),
     retention: Object.freeze({
@@ -86,19 +166,123 @@ const MODELS_BY_ID = new Map(measured.models.map(record => {
       startsAt: GROQ_PILOT_WINDOW.startsAt,
       expiresAt: GROQ_PILOT_WINDOW.expiresAt,
     }),
-    measured: Object.freeze({ source: measured.source, contract: measured.contract }),
+    measured: Object.freeze({
+      source: 'groq-models-api',
+      sourceEndpoint: GROQ_MODELS_ENDPOINT,
+      contract: 'aigas-groq-runtime-model-v1',
+      observedAt,
+      observedRegion: sanitizeRegion(observedRegion),
+      credentialSource,
+    }),
   });
-  return [record.providerModel, model];
-}));
+}
 
-// All measured model descriptors (for registry listing and tests). This is not
-// a default selection: request paths resolve via GROQ_MODEL below.
-export const MEASURED_GROQ_MODELS = Object.freeze([...MODELS_BY_ID.values()]);
+// Process-local cache populated only by a successful provider metadata probe.
+const runtimeCache = new Map();
+const inflight = new Map();
 
+const clockOf = now => {
+  if (typeof now === 'function') return now;
+  const value = Number(now);
+  return Number.isFinite(value) ? () => value : Date.now;
+};
+
+// Asynchronous resolution: validate configuration, then confirm the configured
+// model against the provider's own metadata endpoint. Returns a safe result
+// object; expected configuration/provider failures never throw.
+export async function loadGroqRuntimeModel({
+  env = process.env, fetchImpl = (...args) => fetch(...args), now = Date.now, refresh = false,
+} = {}) {
+  const clock = clockOf(now);
+  const selection = providerSelection({ env });
+  if (!selection.valid) return Object.freeze({ model: null, error: 'PROVIDER_SELECTION_INVALID' });
+
+  const rawModel = typeof env.GROQ_MODEL === 'string' ? normalizeConfigValue(env.GROQ_MODEL) : '';
+  if (!rawModel) return Object.freeze({ model: null, error: 'GROQ_MODEL_NOT_CONFIGURED' });
+  const modelId = configuredGroqModelId(env);
+  if (!modelId) return Object.freeze({ model: null, error: 'GROQ_MODEL_INVALID' });
+
+  let credential;
+  try {
+    credential = resolveGroqCredentialSelection(env);
+  } catch (error) {
+    const code = error?.message === 'PUBLIC_PROVIDER_SECRET_FORBIDDEN'
+      ? 'PUBLIC_PROVIDER_SECRET_FORBIDDEN' : 'PROVIDER_SECRET_UNAVAILABLE';
+    return Object.freeze({ model: null, error: code });
+  }
+
+  const cacheKey = `${modelId}:${credential.keyDigest}`;
+  const cached = runtimeCache.get(cacheKey);
+  if (cached && !refresh && clock() - cached.fetchedAt < GROQ_RUNTIME_POLICY.metadataTtlMs) {
+    return Object.freeze({ model: cached.model, error: null });
+  }
+  if (inflight.has(cacheKey)) return inflight.get(cacheKey);
+
+  const pending = (async () => {
+    try {
+      const endpoint = assertEgress(GROQ_MODELS_ENDPOINT, 'groq.chat');
+      const response = await fetchImpl(endpoint.href, {
+        method: 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(GROQ_RUNTIME_POLICY.metadataTimeoutMs),
+        headers: { Authorization: `Bearer ${credential.key}`, 'Content-Type': 'application/json' },
+      });
+      if (!response?.ok) {
+        await response?.body?.cancel?.().catch?.(() => {});
+        return Object.freeze({ model: null, error: 'GROQ_MODEL_UNAVAILABLE' });
+      }
+      let body;
+      try { body = await response.json(); } catch {
+        return Object.freeze({ model: null, error: 'GROQ_MODEL_UNAVAILABLE' });
+      }
+      const items = Array.isArray(body?.data) ? body.data : [];
+      const metadata = items.find(item => item?.id === modelId);
+      if (!metadata) return Object.freeze({ model: null, error: 'GROQ_MODEL_UNAVAILABLE' });
+      let model;
+      try {
+        model = buildGroqRuntimeDescriptor({
+          modelId,
+          metadata,
+          credentialSource: credential.source,
+          observedAt: new Date(clock()).toISOString(),
+          observedRegion: response.headers?.get?.('x-groq-region') ?? null,
+        });
+      } catch {
+        return Object.freeze({ model: null, error: 'GROQ_MODEL_INCOMPATIBLE' });
+      }
+      const fetchedAt = clock();
+      runtimeCache.set(cacheKey, Object.freeze({ model, fetchedAt }));
+      // Replace any older descriptor for the same model selected with a
+      // previous credential so retired entries do not linger.
+      for (const key of runtimeCache.keys()) {
+        if (key !== cacheKey && key.startsWith(`${modelId}:`)) runtimeCache.delete(key);
+      }
+      return Object.freeze({ model, error: null });
+    } catch {
+      return Object.freeze({ model: null, error: 'GROQ_MODEL_UNAVAILABLE' });
+    } finally {
+      inflight.delete(cacheKey);
+    }
+  })();
+
+  inflight.set(cacheKey, pending);
+  return pending;
+}
+
+export async function ensureGroqModel(options = {}) {
+  const result = await loadGroqRuntimeModel(options);
+  return result.model ?? null;
+}
+
+// Synchronous view of the last validated descriptor. Before the async
+// validation succeeds, request paths fail closed (null).
 export function resolveGroqModel({ env = process.env } = {}) {
-  const modelId = typeof env.GROQ_MODEL === 'string' ? env.GROQ_MODEL.trim() : '';
+  if (!providerSelection({ env }).valid) return null;
+  const modelId = configuredGroqModelId(env);
   if (!modelId) return null;
-  return MODELS_BY_ID.get(modelId) ?? null;
+  let credential;
+  try { credential = resolveGroqCredentialSelection(env); } catch { return null; }
+  return runtimeCache.get(`${modelId}:${credential.keyDigest}`)?.model ?? null;
 }
 
 export function approvedModelsFor({ env = process.env } = {}) {
@@ -106,76 +290,44 @@ export function approvedModelsFor({ env = process.env } = {}) {
   return model ? Object.freeze([model]) : Object.freeze([]);
 }
 
-// Provider selection: R12.7 directive makes Groq the active provider. Local
-// Ollama remains supported only when explicitly selected.
+// Provider selection: Groq is the only active inference provider. The legacy
+// AIGAS_SC_PROVIDER=ollama value is dormant and never selects an active path.
 export function activeProvider({ env = process.env } = {}) {
-  const value = typeof env.AIGAS_SC_PROVIDER === 'string' ? env.AIGAS_SC_PROVIDER.trim() : '';
-  return value || 'groq';
+  const selection = providerSelection({ env });
+  return selection.valid ? selection.provider : 'invalid';
 }
 
 export function hasPublicProviderVariable(env = process.env) {
   return Object.keys(env).some(name => name.startsWith('PUBLIC_GROQ') || name.startsWith('PUBLIC_AIGAS_SC_GROQ'));
 }
 
-// Credential resolution. Both names are server-side only. Canonical
-// GROQ_API_KEY wins when present; AIGAS_SC_GROQ_API_KEY is a fallback when the
-// canonical name is absent. They are not assumed identical and are never both
-// sent anywhere; only the selected key is returned to the gateway.
+// Credential resolution wrapper kept for compatibility with existing callers.
 export function resolveGroqCredential({ env = process.env } = {}) {
-  if (hasPublicProviderVariable(env)) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
-  const canonical = typeof env.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY : undefined;
-  const alias = typeof env.AIGAS_SC_GROQ_API_KEY === 'string' ? env.AIGAS_SC_GROQ_API_KEY : undefined;
-  const bothConfigured = Boolean(canonical?.trim() && alias?.trim());
-  const differ = Boolean(bothConfigured && canonical.trim() !== alias.trim());
-  const candidates = [[canonical, 'GROQ_API_KEY'], [alias, 'AIGAS_SC_GROQ_API_KEY']];
-  for (const [value, source] of candidates) {
-    if (typeof value !== 'string') continue;
-    const key = value.trim();
-    if (!key) continue;
-    if (/[\r\n]/.test(value)) throw new Error('PROVIDER_SECRET_UNAVAILABLE');
-    return Object.freeze({
-      key: value,
-      source,
-      bothConfigured,
-      differ,
-      keyDigest: createHash('sha256').update(key, 'utf8').digest('hex').slice(0, 12),
-    });
-  }
-  throw new Error('PROVIDER_SECRET_UNAVAILABLE');
+  return resolveGroqCredentialSelection(env);
 }
 
 export function groqCredentialStatus({ env = process.env } = {}) {
-  const canonical = typeof env.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY.trim() : '';
-  const alias = typeof env.AIGAS_SC_GROQ_API_KEY === 'string' ? env.AIGAS_SC_GROQ_API_KEY.trim() : '';
-  return Object.freeze({
-    configured: Boolean(canonical || alias),
-    source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
-    bothConfigured: Boolean(canonical && alias),
-    differ: Boolean(canonical && alias && canonical !== alias),
-    // Kept for existing readiness/status consumers: differing keys are no
-    // longer a blocking conflict because canonical precedence is explicit.
-    conflict: false,
-    publicLeak: hasPublicProviderVariable(env),
-  });
+  return groqCredentialStatusFromEnv(env);
 }
 
 // Unified provider configuration view used by the gateway and diagnostics.
 export function resolveGroqProviderConfig({ env = process.env } = {}) {
-  const provider = activeProvider({ env });
+  const selection = providerSelection({ env });
   const model = resolveGroqModel({ env });
   let credential = null;
   let credentialError = null;
   try { credential = resolveGroqCredential({ env }); } catch (error) { credentialError = error.message; }
   return Object.freeze({
-    provider,
+    provider: selection.valid ? selection.provider : 'invalid',
+    providerSelection: selection,
     model: model ? { id: model.id, providerModel: model.providerModel, features: model.features } : null,
     modelConfigured: Boolean(model),
     credential: credential
       ? { present: true, source: credential.source, bothConfigured: credential.bothConfigured, differ: credential.differ, keyDigest: credential.keyDigest }
       : { present: false, source: 'none', error: credentialError },
     processing: {
-      switchEnabled: env.AIGAS_SC_GROQ_PROCESSING === 'approved-synthetic',
-      revoked: env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== undefined && env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== 'false',
+      switchEnabled: normalizeConfigValue(env.AIGAS_SC_GROQ_PROCESSING) === 'approved-synthetic',
+      revoked: env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== undefined && normalizeConfigValue(env.AIGAS_REMOTE_SYNTHETIC_REVOKED) !== 'false',
     },
     budget: {
       dailyConfigured: Number(env.AIGAS_GROQ_DAILY_BUDGET_USD) > 0,

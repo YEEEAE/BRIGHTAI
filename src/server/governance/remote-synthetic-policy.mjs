@@ -21,6 +21,7 @@ import { requireOwnedContext } from '../secure-chat/context.mjs';
 import { evaluateEnvelope } from './data-envelope.mjs';
 import { verifySyntheticMessages } from './synthetic-scenarios.mjs';
 import { activeProvider } from '../ai/provider-config.mjs';
+import { normalizeConfigValue } from '../ai/groq-environment.mjs';
 
 export const REMOTE_SYNTHETIC_DATA_CLASS = 'SYNTHETIC_REMOTE_INFERENCE';
 
@@ -73,9 +74,9 @@ export function assertRemoteSyntheticProcessing({
 } = {}) {
   const timestamp = Number(now);
   if (!Number.isFinite(timestamp) || !remoteSyntheticApprovalState({ now: timestamp, approval }).approved ||
-      env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== undefined && env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== 'false' ||
-      activeProvider({ env }) !== 'groq' || env.AIGAS_SC_GROQ_PROCESSING !== 'approved-synthetic' ||
-      env.GROQ_MODEL !== model?.providerModel || model?.provider !== 'groq') throw denied();
+      env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== undefined && normalizeConfigValue(env.AIGAS_REMOTE_SYNTHETIC_REVOKED) !== 'false' ||
+      activeProvider({ env }) !== 'groq' || normalizeConfigValue(env.AIGAS_SC_GROQ_PROCESSING) !== 'approved-synthetic' ||
+      normalizeConfigValue(env.GROQ_MODEL) !== model?.providerModel || model?.provider !== 'groq') throw denied();
   // The envelope is the second, independent decision. It must agree before any
   // payload is framed; a missing retention or transfer approval stops the call.
   const envelope = evaluateEnvelope({ dataClass: REMOTE_SYNTHETIC_DATA_CLASS, operation: 'PROCESS', now: timestamp });

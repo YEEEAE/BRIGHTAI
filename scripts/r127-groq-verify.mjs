@@ -60,7 +60,7 @@ const { resolveIntelligenceModel, intelligenceProviderState, runIntelligenceAdvi
 const { buildSyntheticRequest } = await import('../src/server/governance/synthetic-scenarios.mjs');
 const { resolveGroqProviderConfig } = await import('../src/server/ai/provider-config.mjs');
 
-const model = resolveIntelligenceModel({ env: process.env, now: Date.now() });
+const model = await resolveIntelligenceModel({ env: process.env, now: Date.now() });
 if (!model) throw new Error('resolveIntelligenceModel returned null; model/approval unavailable');
 const providerState = intelligenceProviderState(model);
 

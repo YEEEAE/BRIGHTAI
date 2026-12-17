@@ -945,7 +945,7 @@ export async function addCheck(identity, requestedTenant, body) {
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
     const check = (await db.query(
       'SELECT action, rule_id, rule_version, reason FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
@@ -1036,7 +1036,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
     if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
@@ -1366,7 +1366,7 @@ export async function listApprovals(identity, requestedTenant) {
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, body = {}, signal, recheckSession) {
   const workflowId = optionalWorkflowId(body?.workflow_id);
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
@@ -1502,7 +1502,7 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     };
   }
 
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   const workflowId = optionalWorkflowId(body.workflow_id);
   const { tenantId, category, event: authorizedEvent, integrity, related } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
     const authorized = await authorize(db, scope);
@@ -1863,7 +1863,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     return { tenantId, workflowId, check, history, text, contextScope, metadata, synthetic, approvalExpiresAt: approval?.expires_at };
   }, { product: 'secure-chat' });
   if (context.response) return context.response;
-  const model = resolveIntelligenceModel();
+  const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير متاح في إعداد الخادم.', 503);
   await recheckSession?.();
   // The trial lock serializes reservation across tabs and server processes.

@@ -63,7 +63,7 @@ delete process.env.AIGAS_SC_GROQ_API_KEY; // the alias conflicts with the canoni
 const { buildSyntheticRequest } = await import('../src/server/governance/synthetic-scenarios.mjs');
 const { runIntelligenceAdvisory, resolveIntelligenceModel, intelligenceOperations } = await import('../src/server/ai/unified-intelligence.mjs');
 
-const model = resolveIntelligenceModel();
+const model = await resolveIntelligenceModel();
 if (!model) { console.error('FAIL: no model resolved'); process.exit(2); }
 
 // Test-only guard. Production callers never pass this; the real guard is

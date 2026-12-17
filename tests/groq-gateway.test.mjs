@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { createGroqGateway } from '../src/server/ai/groq-gateway.mjs';
 import { allowSyntheticProcessing } from './helpers/synthetic-processing.mjs';
 import { resolveProviderSecret, providerCredentialStatus, validateRuntimeConfig } from '../src/server/kernel/env.mjs';
-const model = Object.freeze({ approval:{reference:'synthetic-only',noTraining:true,expiresAt:'2099-01-01'}, providerModel:'qwen/qwen3.8-27b', apiKeyEnv:'GROQ_API_KEY', endpoint:'https://api.groq.com/openai/v1/chat/completions', inputOverheadTokens:0, maxRequestTokens:100, maxOutputTokens:20, inputUsdPerMillion:0.80, outputUsdPerMillion:4 });
+const model = Object.freeze({ approval:{reference:'synthetic-only',noTraining:true,expiresAt:'2099-01-01'}, providerModel:'qwen/qwen3.8-27b', apiKeyEnv:'GROQ_API_KEY', endpoint:'https://api.groq.com/openai/v1/chat/completions', features: Object.freeze({ jsonMode: true, tools: true, reasoning: true }), inputOverheadTokens:0, maxRequestTokens:100, maxOutputTokens:20, inputUsdPerMillion:0.80, outputUsdPerMillion:4 });
 const ok = () => Response.json({ choices:[{finish_reason:'stop',message:{role:'assistant',content:'ok'}}], usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12} });
 const emptyLedger = () => ({ days: {}, months: {}, active: 0, failures: 0, openUntil: 0 });
 function fixture(t, fetchImpl, extra={}) {
@@ -55,7 +55,7 @@ test('canonical key and temporary alias resolve consistently', t => {
   assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-secret');
 });
 test('200 governed body and actual cost persisted across gateway instances',async t=>{
-  const gateway=fixture(t,async(url,init)=>{const b=JSON.parse(init.body);assert.equal(b.reasoning_effort,'none');assert.equal(b.temperature,0.7);assert.equal(b.top_p,0.8);assert.equal(b.stream,false);assert.equal(b.n,1);assert.equal(b.reasoning_format,undefined);return ok();});
+  const gateway=fixture(t,async(url,init)=>{const b=JSON.parse(init.body);assert.equal(b.reasoning_effort,'low');assert.equal(b.reasoning_format,'hidden');assert.equal(b.temperature,0.7);assert.equal(b.top_p,0.8);assert.equal(b.stream,false);assert.equal(b.n,1);return ok();});
   await gateway({model,messages:[]});
   const state=JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE));
   assert.equal(state.active,0); assert.ok(Math.abs(Object.values(state.days)[0]-0.000016)<1e-12);

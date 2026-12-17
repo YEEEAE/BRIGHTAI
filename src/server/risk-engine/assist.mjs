@@ -67,7 +67,7 @@ export function createRiskAssist({transact=transaction, guard=tenantGuard, acces
       const tenantId=scope.tenant.tenant_id;
       const member=await access(db,identity,tenantId,'risk-engine','assist');
       requireRole(member,['OWNER','ADMIN']);
-      const model = resolveModel(tenantId);
+      const model = await resolveModel(tenantId);
       if(!model) throw new KernelError(503,'NO_APPROVED_MODEL','لا يوجد نموذج معتمد للمؤسسة؛ الصياغة اليدوية متاحة.');
       return { tenantId, model };
     };
