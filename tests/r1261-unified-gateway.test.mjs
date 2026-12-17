@@ -165,6 +165,7 @@ test('remote policy denies on each independent layer', () => {
   const allowed = assertRemoteSyntheticProcessing({ ...base, env, approval: REMOTE_SYNTHETIC_APPROVAL });
   assert.equal(allowed.allowed, true);
   assert.equal(allowed.dataClass, 'SYNTHETIC_REMOTE_INFERENCE');
+  assert.equal(allowed.provenance.dataClass, 'SYNTHETIC_REMOTE_INFERENCE');
   assert.deepEqual(allowed.envelope.controlGaps, ['SPECIALIST_SIGNOFF_NOT_RECORDED_FOR_REMOTE_TRANSFER']);
 
   assert.equal(remoteSyntheticApprovalState({ approval: approved, now: base.now }).approved, true);

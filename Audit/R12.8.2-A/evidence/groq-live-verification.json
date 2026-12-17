@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-17T18:10:45.662Z",
+  "startedAt": "2026-12-17T18:08:29.301Z",
+  "contract": "aigas-r12.8.2-a-live-verification-v1",
+  "provider": {
+    "provider": "groq",
+    "mode": "GROQ_ONLY",
+    "legacySelection": null,
+    "valid": true
+  },
+  "providerState": "READY",
+  "configuredModel": "openai/gpt-oss-120b",
+  "modelDescriptor": {
+    "id": "openai/gpt-oss-120b",
+    "maxRequestTokens": 16384,
+    "maxOutputTokens": 2048,
+    "inputUsdPerMillion": 0.33,
+    "outputUsdPerMillion": 0.71,
+    "features": {
+      "jsonMode": true,
+      "tools": true,
+      "structuredOutputs": true,
+      "reasoning": true,
+      "streaming": false
+    },
+    "capabilities": {
+      "contextWindow": 131072,
+      "maxCompletionTokens": 65536,
+      "supportedSamplingParameters": [
+        "temperature",
+        "top_p",
+        "stop",
+        "seed",
+        "max_tokens"
+      ],
+      "supportedFeatures": [
+        "tools",
+        "json_mode",
+        "structured_outputs",
+        "reasoning"
+      ]
+    },
+    "measured": {
+      "source": "groq-models-api",
+      "sourceEndpoint": "https://api.groq.com/openai/v1/models",
+      "contract": "aigas-groq-runtime-model-v1",
+      "observedAt": "2026-12-17T18:08:29.302Z",
+      "observedRegion": "dls",
+      "credentialSource": "GROQ_API_KEY"
+    }
+  },
+  "config": {
+    "provider": "groq",
+    "providerSelection": {
+      "provider": "groq",
+      "mode": "GROQ_ONLY",
+      "legacySelection": null,
+      "valid": true
+    },
+    "modelConfigured": true,
+    "credential": {
+      "present": true,
+      "source": "GROQ_API_KEY",
+      "bothConfigured": true,
+      "differ": true,
+      "keyDigest": "d30fb99df6a3"
+    },
+    "processing": {
+      "switchEnabled": true,
+      "revoked": false
+    },
+    "budget": {
+      "dailyConfigured": true,
+      "monthlyConfigured": true,
+      "ledgerPathConfigured": true
+    },
+    "configBeforeProbe": {
+      "modelConfigured": false
+    }
+  },
+  "results": [
+    {
+      "product": "firewall",
+      "operation": "trial-explanation",
+      "scenarioId": "firewall-explanation-v1",
+      "promptVersion": "trial-firewall-advisory-v1",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 897,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "cd072d11-762d-4855-8c9a-a50230b013b3",
+      "latencyMs": 896,
+      "inputTokens": 2386,
+      "outputTokens": 150,
+      "totalTokens": 2536,
+      "attempts": 1,
+      "promptId": "PROMPT-FIREWALL-TRIAL-EXPLANATION-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "0fd21ec3a69f1669a13c25204acbf1b102b187a0d1f5670a48d59e0445f1654a",
+      "systemDigest": "8621760a2fb29fa755f2a3f8cec314d91eb70eadfdf3649bd460ab251009fa95",
+      "requestBudget": {
+        "inputTokens": 2684,
+        "maxOutputTokens": 2048,
+        "total": 4732,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "8f422a727a4b47a36965649fac92bc616bc8c608a7ad6f0dee7b0c1a4efbfe78",
+      "outputKeys": [
+        "explanation",
+        "recommendation"
+      ],
+      "outputChars": 343,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "firewall-explanation-v1",
+        "scenarioVersion": 1,
+        "product": "firewall",
+        "operation": "trial-explanation",
+        "parametersDigest": "a6cbffe731803829c18241f668c8026915adc499795e8f4b63bd1bd7fab9ccb3",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "firewall/trial-explanation",
+        "promptId": "PROMPT-FIREWALL-TRIAL-EXPLANATION-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "0fd21ec3a69f1669a13c25204acbf1b102b187a0d1f5670a48d59e0445f1654a",
+        "systemDigest": "eddcb8d4542bc8ecce17784d4689e8a2ac51f7de7405e9326440a960aa5fc886"
+      },
+      "guardInjected": false
+    },
+    {
+      "product": "risk-engine",
+      "operation": "trial-explanation",
+      "scenarioId": "risk-explanation-v1",
+      "promptVersion": "trial-risk-advisory-v1",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 1319,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "4eedb91f-3609-42d7-999c-df8bc912149d",
+      "latencyMs": 1318,
+      "inputTokens": 2411,
+      "outputTokens": 211,
+      "totalTokens": 2622,
+      "attempts": 1,
+      "promptId": "PROMPT-RISK-ENGINE-TRIAL-EXPLANATION-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "8628939f18a1eef9e61fe7efc408253d99ff6b268aaed3890565ed1a8792ac7e",
+      "systemDigest": "34269b1adf236e1ccbdacd3f2b32f880c58c097fe10b0c510eb22c54d8e1e10f",
+      "requestBudget": {
+        "inputTokens": 2719,
+        "maxOutputTokens": 2048,
+        "total": 4767,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "325f3f3b6270aa72a19ca937ffcb18a1ed5353ea052b2a6325d1eb79de0b8c4b",
+      "outputKeys": [
+        "explanation",
+        "controls",
+        "treatment"
+      ],
+      "outputChars": 608,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "risk-explanation-v1",
+        "scenarioVersion": 1,
+        "product": "risk-engine",
+        "operation": "trial-explanation",
+        "parametersDigest": "79695e3b31fa6c3acb4e31c323ed69e20b3fa4bba62d9b2ad37d025c6ccc047e",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "risk-engine/trial-explanation",
+        "promptId": "PROMPT-RISK-ENGINE-TRIAL-EXPLANATION-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "8628939f18a1eef9e61fe7efc408253d99ff6b268aaed3890565ed1a8792ac7e",
+        "systemDigest": "09c11958499986550aff5a1d3db32a12b583537bd16aff634392b11ba48aa35c"
+      },
+      "guardInjected": false
+    },
+    {
+      "product": "human-gate",
+      "operation": "trial-advisory",
+      "scenarioId": "human-gate-advisory-v1",
+      "promptVersion": "trial-human-gate-advisory-v1",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 3114,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "11d9ece8-c7dd-4ca2-a78d-7a0252590eb4",
+      "latencyMs": 3114,
+      "inputTokens": 2394,
+      "outputTokens": 109,
+      "totalTokens": 2503,
+      "attempts": 1,
+      "promptId": "PROMPT-HUMAN-GATE-TRIAL-ADVISORY-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "77b818640845a46fb5f62a702fc0d1fc643e2587b346c7965a7f9a83a9f00791",
+      "systemDigest": "c1bf4f8fd5588bd3996bdddeefc0f3758a01e3feadfda9ffc6fb150a4f79c3e2",
+      "requestBudget": {
+        "inputTokens": 2698,
+        "maxOutputTokens": 2048,
+        "total": 4746,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "858f59755b224a91aec7d19458de474759e8d5347be3b876255762b25301cfb1",
+      "outputKeys": [
+        "recommendation",
+        "considerations"
+      ],
+      "outputChars": 315,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "human-gate-advisory-v1",
+        "scenarioVersion": 1,
+        "product": "human-gate",
+        "operation": "trial-advisory",
+        "parametersDigest": "73f5b48dc2d56bbea67c7e9cd588d3482f36e2048192b73267a12c86fc8dbba4",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "human-gate/trial-advisory",
+        "promptId": "PROMPT-HUMAN-GATE-TRIAL-ADVISORY-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "77b818640845a46fb5f62a702fc0d1fc643e2587b346c7965a7f9a83a9f00791",
+        "systemDigest": "22d8715251013bf8db91995d95f1c1f932938a67531e787ecdd05eb51cb89b69"
+      },
+      "guardInjected": false
+    },
+    {
+      "product": "ledger",
+      "operation": "trial-explanation",
+      "scenarioId": "ledger-explanation-v1",
+      "promptVersion": "trial-ledger-explanation-v1",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 985,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "9cf1fcc9-078a-4234-87b0-dcf1e65919ee",
+      "latencyMs": 984,
+      "inputTokens": 4620,
+      "outputTokens": 93,
+      "totalTokens": 4713,
+      "attempts": 1,
+      "promptId": "PROMPT-LEDGER-TRIAL-EXPLANATION-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "deb595200dc3b4f385116543e1da3c6bf82a9c181763abdd7c045e6a4fd7ea1b",
+      "systemDigest": "8760f9ec11c419e6e77e73698e208a07a09fdd9541eb120873704353b5b99143",
+      "requestBudget": {
+        "inputTokens": 2612,
+        "maxOutputTokens": 2048,
+        "total": 4660,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "dfdf2566b4ec70fb1787efc03f9e27dbf930c540500ce888022bdd4cc1e458f0",
+      "outputKeys": [
+        "explanation"
+      ],
+      "outputChars": 233,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "ledger-explanation-v1",
+        "scenarioVersion": 1,
+        "product": "ledger",
+        "operation": "trial-explanation",
+        "parametersDigest": "c324bd5d14ccddd445e9630b019c771e7aa7d2b3ca2efb3e6352efdd35407b87",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "ledger/trial-explanation",
+        "promptId": "PROMPT-LEDGER-TRIAL-EXPLANATION-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "deb595200dc3b4f385116543e1da3c6bf82a9c181763abdd7c045e6a4fd7ea1b",
+        "systemDigest": "bb478a9fc2ac72bf71e9a1f73c5f9df416cbbdd5c12e31037692e95a82bac6f4"
+      },
+      "guardInjected": false
+    },
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "scenarioId": "secure-chat-topics-v1",
+      "promptVersion": "trial-live-chat-v2",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 2329,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "093aec6e-9c6b-4197-8ec2-bd2ecfae2a6f",
+      "latencyMs": 2329,
+      "inputTokens": 2513,
+      "outputTokens": 275,
+      "totalTokens": 2788,
+      "attempts": 1,
+      "promptId": "PROMPT-SECURE-CHAT-TRIAL-COMPLETION-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "a6813cfcb049d446f04bb1167d06e33f147acd5b6e814c21f2946b225182b98d",
+      "systemDigest": "dbe1b2b37a170d38b682e9a6bf1cdd1f544e6f06f04da934e7e6d6a623525972",
+      "requestBudget": {
+        "inputTokens": 2853,
+        "maxOutputTokens": 2048,
+        "total": 4901,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "9a222b1d0ad7342063a863f265d875bf39c5bf230d0e928875041369a50dcc7a",
+      "outputKeys": [
+        "reply",
+        "blocks"
+      ],
+      "outputChars": 706,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "secure-chat-topics-v1",
+        "scenarioVersion": 1,
+        "product": "secure-chat",
+        "operation": "trial-completion",
+        "parametersDigest": "799b1414221a399e0c183326e4588c7858fc665c73f13717ba7c674b88ea48cf",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "secure-chat/trial-completion",
+        "promptId": "PROMPT-SECURE-CHAT-TRIAL-COMPLETION-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "a6813cfcb049d446f04bb1167d06e33f147acd5b6e814c21f2946b225182b98d",
+        "systemDigest": "748e2446aff61235cf769a61fd3d4590e46b2065194344cb33380348ea65b173"
+      },
+      "guardInjected": false
+    },
+    {
+      "product": "kernel",
+      "operation": "workflow-summary",
+      "scenarioId": "kernel-workflow-summary-v1",
+      "promptVersion": "workflow-summary-v1",
+      "status": "PASS",
+      "transportAttempts": 1,
+      "wallMs": 1962,
+      "provider": "groq",
+      "protocol": "CHAT_COMPLETIONS_V1",
+      "requestedModel": "openai/gpt-oss-120b",
+      "servedModel": "openai/gpt-oss-120b",
+      "requestedEqualsConfigured": true,
+      "servedEqualsRequested": true,
+      "inferenceId": "6549e6e2-2578-4d07-b12e-b10f85f10a32",
+      "latencyMs": 1962,
+      "inputTokens": 1885,
+      "outputTokens": 48,
+      "totalTokens": 1933,
+      "attempts": 1,
+      "promptId": "PROMPT-KERNEL-WORKFLOW-SUMMARY-V1",
+      "promptLibraryVersion": "1.0.0",
+      "promptDigest": "eb812688a22431415e99a6132ace841628b171ff4dddeb16139da48cca32c0dd",
+      "systemDigest": "77479dee33b8de2b1c4daf598c6c03f9837a0951fb6df5d4e0dd27dcbd154ef7",
+      "requestBudget": {
+        "inputTokens": 2138,
+        "maxOutputTokens": 2048,
+        "total": 4186,
+        "limit": 16384
+      },
+      "validation": "PASSED",
+      "decisionEffect": "NONE",
+      "outputDigest": "321ddd35feedd31725a4ae01a7d4fae8051f046b373bd59f8195adc0041a93b2",
+      "outputKeys": [
+        "summary"
+      ],
+      "outputChars": 70,
+      "arabicOutput": true,
+      "structuredOutput": true,
+      "streamed": false,
+      "synthetic": {
+        "registryVersion": "synthetic-registry-v1",
+        "scenarioId": "kernel-workflow-summary-v1",
+        "scenarioVersion": 1,
+        "product": "kernel",
+        "operation": "workflow-summary",
+        "parametersDigest": "e73635cbbc402cda6c73b93dbec45eff2f9cb756d038a008cf843fd06fc1f052",
+        "dataClass": "SYNTHETIC_REMOTE_INFERENCE",
+        "scope": "kernel/workflow-summary",
+        "promptId": "PROMPT-KERNEL-WORKFLOW-SUMMARY-V1",
+        "promptVersion": "1.0.0",
+        "promptDigest": "eb812688a22431415e99a6132ace841628b171ff4dddeb16139da48cca32c0dd",
+        "systemDigest": "a1be82be501bc8680afca8a15e0361687bb2c9411ec7a0a7b8ddab9801f5237c"
+      },
+      "guardInjected": false
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "missing_model",
+      "status": "PASS",
+      "expected": "NO_APPROVED_MODEL",
+      "actual": "NO_APPROVED_MODEL",
+      "httpStatus": 503
+    },
+    {
+      "id": "invalid_model",
+      "status": "PASS",
+      "expected": "NO_APPROVED_MODEL",
+      "actual": "NO_APPROVED_MODEL",
+      "httpStatus": 503
+    },
+    {
+      "id": "missing_key",
+      "status": "PASS",
+      "expected": "PROVIDER_NOT_CONFIGURED",
+      "actual": "PROVIDER_NOT_CONFIGURED",
+      "httpStatus": 503
+    },
+    {
+      "id": "invalid_provider_selection",
+      "status": "PASS",
+      "expected": "PROVIDER_NOT_CONFIGURED",
+      "actual": "PROVIDER_NOT_CONFIGURED",
+      "httpStatus": 503
+    },
+    {
+      "id": "unavailable_model",
+      "status": "PASS",
+      "expected": "NO_APPROVED_MODEL",
+      "actual": "NO_APPROVED_MODEL"
+    }
+  ],
+  "budgetLedger": {
+    "days": {
+      "2026-12-17": 0.011176570000000005
+    },
+    "months": {
+      "2026-12": 0.011176570000000005
+    },
+    "active": 0,
+    "failures": 0,
+    "openUntil": 0,
+    "measuredSpendUsd": 0.011176570000000005
+  },
+  "passed": true
+}

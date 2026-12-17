@@ -96,6 +96,6 @@ export function assertRemoteSyntheticProcessing({
     dataClass: REMOTE_SYNTHETIC_DATA_CLASS,
     operation: `${product}/${operation}`,
     envelope: Object.freeze({ version: envelope.version, reasons: envelope.reasons, controlGaps: envelope.controlGaps ?? [] }),
-    provenance: request.provenance,
+    provenance: Object.freeze({ ...request.provenance, dataClass: REMOTE_SYNTHETIC_DATA_CLASS }),
   });
 }

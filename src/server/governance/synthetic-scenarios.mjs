@@ -158,6 +158,19 @@ const registry = Object.freeze([
     user: ({ category }) => JSON.stringify({ category, focus: 'EVIDENCE_LIMITS' }),
   }),
   scenario({
+    id: 'kernel-workflow-summary-v1', product: 'kernel', operation: 'workflow-summary',
+    label: 'ملخص حالة مسار العمل',
+    parameters: z.strictObject({
+      workflow_state: z.enum([
+        'CREATED', 'VALIDATING', 'INSPECTING', 'ASSESSING_RISK', 'WAITING_FOR_APPROVAL',
+        'AUTHORIZED', 'INFERENCING', 'VALIDATING_OUTPUT', 'RECORDING_EVIDENCE', 'COMPLETED',
+        'BLOCKED', 'REJECTED', 'EXPIRED', 'FAILED', 'CANCELLED',
+      ]),
+    }),
+    system: 'In Arabic, summarize the supplied workflow state in one short advisory paragraph. Never change state, approve, execute, or claim ledger integrity. Return only a summary string.',
+    user: ({ workflow_state }) => JSON.stringify({ workflow_state }),
+  }),
+  scenario({
     id: 'secure-chat-topics-v1', product: 'secure-chat', operation: 'trial-completion',
     label: 'محادثة اصطناعية حول موضوع محدد',
     parameters: z.strictObject({ topic: z.enum(topics), detail: z.enum(details) }),
