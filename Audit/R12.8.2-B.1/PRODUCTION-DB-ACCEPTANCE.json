@@ -1,0 +1,201 @@
+{
+  "contract": "aigas-r12.8.2-b.1-production-db-acceptance-v1",
+  "scenarioId": "AIGAS-PRODUCTION-DB-SECURITY-E2E-001",
+  "generatedAt": "2026-12-17T22:02:44.352Z",
+  "repositoryCommit": "d8ac9ecc899511a7f61a8a7ec6ec1ccd64990cf0",
+  "approvalReference": "owner-message:نفذ الخطة (after R12.8.2-B.1 approval request)",
+  "productionTarget": {
+    "orgId": "org-weathered-leaf-02280732",
+    "projectId": "young-frog-60183055",
+    "projectName": "AIGAS Kernel",
+    "branchId": "br-young-bird-b43proeb",
+    "branchName": "production",
+    "database": "neondb",
+    "postgresVersion": "18.7",
+    "computeEndpoint": "ep-quiet-resonance-b4ad4356",
+    "renderServiceId": "srv-dcgqkp8n74is73flf1dg",
+    "renderServiceName": "brightai-production"
+  },
+  "migrationStatus": {
+    "before": {
+      "ledgerRows": 52,
+      "lastMigration": "0066_aigas_abuse_table_rls.sql",
+      "aggregateMd5": "bc3c1e488fd90b87f91ab8ed22027ec8",
+      "missing": [
+        "0067_aigas_contract_events.sql",
+        "0068_aigas_groq_budget.sql",
+        "0069_aigas_security_hardening.sql"
+      ]
+    },
+    "applied": [
+      {
+        "filename": "0067_aigas_contract_events.sql",
+        "sha256": "bdf9ba93d168121c152e04569a46bd3f9499b7e3e8f2f30615cef4ac3fbc865d",
+        "status": "APPLIED",
+        "appliedAt": "2026-12-17T21:44:53.599Z"
+      },
+      {
+        "filename": "0068_aigas_groq_budget.sql",
+        "sha256": "981454a1963c5720d7924ef9b3ffd3dd4a1c92f7eb59d1dcb373fa8d9c905319",
+        "status": "APPLIED",
+        "appliedAt": "2026-12-17T21:45:58.099Z"
+      },
+      {
+        "filename": "0069_aigas_security_hardening.sql",
+        "sha256": "55a4b8c1ce7bd25611dadd8eb03f303e7d2d3e0165e7ac6cea6d273e6779b721",
+        "status": "APPLIED",
+        "appliedAt": "2026-12-17T21:46:57.777Z"
+      }
+    ],
+    "after": {
+      "ledgerRows": 55,
+      "failed": 0
+    }
+  },
+  "runtimeLoginRoleVerification": {
+    "role": "aigas_app_login",
+    "login": true,
+    "inherit": false,
+    "superuser": false,
+    "bypassRls": false,
+    "createDb": false,
+    "createRole": false,
+    "replication": false,
+    "memberOf": [
+      {
+        "role": "aigas_runtime",
+        "setOption": true,
+        "inheritOption": false,
+        "adminOption": false
+      }
+    ],
+    "memberOfOwner": false,
+    "directAigasTableGrants": 0,
+    "status": "VERIFIED"
+  },
+  "effectiveRuntimeRoleVerification": {
+    "role": "aigas_runtime",
+    "login": false,
+    "inherit": false,
+    "superuser": false,
+    "bypassRls": false,
+    "createDb": false,
+    "createRole": false,
+    "replication": false,
+    "ownedAigasTables": 0,
+    "transactionLocalActivation": "SET LOCAL ROLE aigas_runtime inside BEGIN...COMMIT",
+    "status": "VERIFIED"
+  },
+  "rlsVerification": {
+    "scan": "READ_ONLY_CATALOG_QUERY",
+    "aigasTables": 80,
+    "rlsEnabled": 80,
+    "rlsDisabled": 0,
+    "forceRlsTables": 18,
+    "restrictiveClientDenyPolicies": 80,
+    "clientDenyNonConforming": 0,
+    "status": "PASS"
+  },
+  "clientPrivilegeVerification": {
+    "authenticatedTableGrantsOnAigas": 0,
+    "anonymousTableGrantsOnAigas": 0,
+    "authenticatorTableGrantsOnAigas": 0,
+    "triggerFunctionClientExecute": {
+      "authenticated": false,
+      "anonymous": false,
+      "authenticator": false
+    },
+    "runtimeNewTableDirectAccess": false,
+    "status": "PASS"
+  },
+  "ledgerProtectionVerification": {
+    "triggerFunction": "aigas_trial_ledger_reject_mutation()",
+    "clientExecute": false,
+    "appendOnlyTrigger": "aigas_trial_ledger_append_only",
+    "trialLedgerRowsPreserved": 81,
+    "contractEventsRows": 0,
+    "status": "PASS"
+  },
+  "readinessVerification": {
+    "endpoint": "https://brightai.live/readyz/",
+    "httpStatus": 200,
+    "commit": "d8ac9ecc899511a7f61a8a7ec6ec1ccd64990cf0",
+    "status": "ready",
+    "state": "ready",
+    "dependencies": {
+      "database": "READY",
+      "auth": "READY",
+      "authProbe": "ACTIVE",
+      "portal": "ENABLED"
+    },
+    "releaseConsistent": true,
+    "checkedAt": "2026-12-17T22:00:25.654Z",
+    "gateVerifiesRuntimeRole": true,
+    "gateVerifies0069Posture": true,
+    "statusOverall": "PASS"
+  },
+  "operationalVerification": {
+    "healthz": {
+      "endpoint": "https://brightai.live/healthz/",
+      "httpStatus": 200,
+      "commit": "d8ac9ecc899511a7f61a8a7ec6ec1ccd64990cf0"
+    },
+    "home": {
+      "httpStatus": 200
+    },
+    "productsFirewall": {
+      "httpStatus": 200
+    },
+    "dataPreserved": {
+      "tenants": 3,
+      "authUsers": 3,
+      "memberships": 3,
+      "trialWorkspaces": 3,
+      "trialSessions": 4,
+      "trialLedgerEvents": 81,
+      "beforeEqualsAfter": true
+    },
+    "status": "PASS"
+  },
+  "recoveryStatus": {
+    "snapshotAttempt": "REFUSED_BY_NEON_SNAPSHOT_LIMIT",
+    "recoveryBranch": {
+      "id": "br-morning-voice-b42a3zmr",
+      "name": "r12.8.2-b.1-pre-0067",
+      "parentId": "br-young-bird-b43proeb",
+      "parentLsn": "0/3B9DD30",
+      "parentTimestamp": "2026-12-17T21:42:20Z",
+      "state": "ready",
+      "noCompute": true
+    },
+    "existingManualSnapshot": {
+      "id": "snap-misty-block-b4wxsmb8",
+      "name": "r12.5.1-production-pre-migration",
+      "timestamp": "2026-12-15T20:21:21Z"
+    },
+    "pitrHistoryRetentionSeconds": 21600,
+    "rollback": "transaction rollback on failure; pre-0067 recovery branch for selective recovery; PITR within 6h window; no raw production overwrite plan",
+    "status": "VERIFIED_LIMITED"
+  },
+  "approval": {
+    "ownerApproval": "صريح عبر رسالة المالك: نفذ الخطة",
+    "approvedOperations": [
+      "recovery branch/snapshot preparation",
+      "apply 0067, 0068, 0069 atomically with migration ledger receipts",
+      "verify production catalog and readiness",
+      "commit/push readiness gate correction and observe Render production deployment"
+    ],
+    "noOtherChanges": true
+  },
+  "closure": {
+    "B-01": "CLOSED",
+    "B-02": "CLOSED"
+  },
+  "remainingBlockers": [],
+  "remainingRisks": [
+    "Render MCP is unauthorized; dashboard environment values were not directly read, relying on render.yaml, production readiness contract and database catalog verification.",
+    "Specialist sign-off for external AI processing remains outside R12.8.2-B.1 and must not be fabricated; customer payload class remains NOT_APPROVED.",
+    "Recovery relies on the pre-0067 branch and 6h PITR because Neon snapshot limit blocked an additional snapshot."
+  ],
+  "finalAcceptanceStatus": "GO_PHASE_R12_8_2_B_1_DB_SECURITY_CLOSED"
+}

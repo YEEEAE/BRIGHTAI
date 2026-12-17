@@ -260,5 +260,26 @@
   "decision": {
     "localSource": "PASS",
     "production": "CONDITIONAL_GO_PENDING_OWNER_APPLICATION_AND_SIGNOFF"
+  },
+  "productionClosure": {
+    "phase": "R12.8.2-B.1",
+    "closedAt": "2026-12-17T22:02:44.352Z",
+    "repositoryCommit": "d8ac9ecc899511a7f61a8a7ec6ec1ccd64990cf0",
+    "B01": "CLOSED",
+    "B02": "CLOSED",
+    "productionMigrationsApplied": [
+      "0067",
+      "0068",
+      "0069"
+    ],
+    "productionTableCount": 80,
+    "productionRlsDisabled": 0,
+    "productionClientDenyMissing": 0,
+    "productionReadiness": "ready (commit d8ac9ecc8)",
+    "evidence": [
+      "Audit/R12.8.2-B.1/PRODUCTION-DB-CLOSURE.md",
+      "Audit/R12.8.2-B.1/PRODUCTION-DB-ACCEPTANCE.json"
+    ],
+    "note": "Historical local acceptance evidence above is preserved unchanged."
   }
 }
