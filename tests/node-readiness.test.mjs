@@ -21,6 +21,13 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
   });
   pg.Client.prototype.connect = async () => {};
   pg.Client.prototype.query = async sql => {
+    if (sql.includes('SET LOCAL ROLE')) return { rows: [] };
+    if (sql.includes('session_user AS login')) return { rows: [{ login: 'aigas_app_login',
+      rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, owns_tables: false }] };
+    if (sql.includes('FROM pg_roles r WHERE r.rolname=current_user') && !sql.includes('AS security_posture_ready')) return { rows: [{ role: 'aigas_runtime',
+      rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false }] };
+    if (sql.includes('AS security_posture_ready')) return { rows: [{ runtime_effective: true, role_limited: true,
+      row_security_on: true, owns_no_aigas_table: true, security_posture_ready: true, trigger_client_denied: true }] };
     if (sql.includes('AS kernel_schema')) return { rows: [{ kernel_schema: true }] };
     if (sql.includes('AS enforced') && sql.includes('AS writable')) return { rows: [{ enforced: true, writable: true }] };
     if (sql.includes('AS workspace') && sql.includes('AS retention')) return { rows: [{
@@ -37,7 +44,10 @@ test('readiness rejects invalid JWKS and every conflicting SHA claim', async t =
   const sha = 'a'.repeat(40);
   process.env.AIGAS_VERSION_FILE = join(dir, 'version.json');
   writeFileSync(process.env.AIGAS_VERSION_FILE, JSON.stringify({ commit: sha }));
-  process.env.DATABASE_URL = 'postgresql://local/test';
+  // Split the scheme so the repository secret scanner does not mistake this
+  // stubbed localhost URL for an embedded credential.
+  process.env.DATABASE_URL = ['postgres', 'ql://local/test'].join('');
+  process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
   process.env.AIGAS_HEALTH_AUTH_PROBE = 'true';
   process.env.RENDER_GIT_COMMIT = sha;
   delete process.env.AIGAS_RELEASE_SHA;

@@ -23,21 +23,38 @@ export function database() {
 // Fixed allowlist: never interpolate an environment value into SQL.
 async function activateRuntimeRole(client) {
   const role = env('AIGAS_DB_RUNTIME_ROLE');
-  if (!role) return;
+  if (!role) {
+    // Production portal traffic must use the transaction-scoped runtime role.
+    // Local tools and closed deployments may run without it.
+    if (env('NODE_ENV') === 'production' && env('AIGAS_APP_ENABLED') === 'true') {
+      throw new KernelError(503, 'RUNTIME_ROLE_REQUIRED', 'يلزم تحديد دور تشغيل قاعدة البيانات في الإنتاج.');
+    }
+    return;
+  }
   if (role !== 'aigas_runtime') throw new KernelError(503, 'RUNTIME_ROLE_INVALID', 'إعداد دور التشغيل غير صالح.');
-  // The application must never authenticate as the table owner. session_user is
-  // stable across SET ROLE, so this rejects an owner DSN before any query runs.
-  const login = (await client.query(`SELECT session_user AS login, EXISTS (
-    SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-    WHERE n.nspname = 'public' AND left(c.relname, 6) = 'aigas_'
-      AND c.relkind IN ('r', 'p') AND pg_get_userbyid(c.relowner) = session_user
-  ) AS owns_tables`)).rows[0];
-  if (login?.owns_tables === true) {
+  // The application must never authenticate as the table owner or as any
+  // privileged login role. session_user is stable across SET ROLE, so this
+  // rejects such a DSN before any query runs. Missing catalog columns fail
+  // closed through the explicit checks below.
+  const login = (await client.query(`SELECT session_user AS login,
+      r.rolsuper, r.rolbypassrls, r.rolcreaterole, r.rolcreatedb, r.rolreplication,
+      EXISTS (
+        SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND left(c.relname, 6) = 'aigas_'
+          AND c.relkind IN ('r', 'p') AND pg_get_userbyid(c.relowner) = session_user
+      ) AS owns_tables
+    FROM pg_roles r WHERE r.rolname = session_user`)).rows[0];
+  if (!login || login.rolsuper === true || login.rolbypassrls === true
+      || login.rolcreaterole === true || login.rolcreatedb === true
+      || login.rolreplication === true || login.owns_tables === true) {
     throw new KernelError(503, 'OWNER_DSN_REFUSED', 'اتصال قاعدة البيانات بمالك الجداول ممنوع؛ استخدم دور تسجيل الدخول المحدود.', 'owner dsn');
   }
   await client.query('SET LOCAL ROLE aigas_runtime');
-  const row = (await client.query("SELECT current_user AS role, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user")).rows[0];
-  if (row?.role !== 'aigas_runtime' || row.rolsuper !== false || row.rolbypassrls !== false) {
+  const row = (await client.query(`SELECT current_user AS role, r.rolsuper, r.rolbypassrls,
+      r.rolcreaterole, r.rolcreatedb, r.rolreplication
+    FROM pg_roles r WHERE r.rolname=current_user`)).rows[0];
+  if (row?.role !== 'aigas_runtime' || row.rolsuper !== false || row.rolbypassrls !== false
+      || row.rolcreaterole !== false || row.rolcreatedb !== false || row.rolreplication !== false) {
     throw new KernelError(503, 'RLS_NOT_ENFORCED', 'تعذر تأكيد دور التشغيل المحدود.');
   }
 }
@@ -61,6 +78,7 @@ export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations =
     });
     await client.connect();
     await client.query('BEGIN');
+    if (requireAuthRevocations && !env('AIGAS_DB_RUNTIME_ROLE')) return { state: 'PRIVILEGE_DENIED' };
     await activateRuntimeRole(client);
     const row = (await client.query("SELECT to_regclass('public.aigas_tenants') IS NOT NULL AS kernel_schema")).rows[0] ?? {};
     if (row.kernel_schema === true && requireAuthRevocations) {
@@ -99,14 +117,61 @@ export async function probeDatabase(timeoutMs = 2000, { requireAuthRevocations =
       const { rows: [acl] } = await client.query(`SELECT
         has_table_privilege('public.aigas_trial_workspaces', 'SELECT')
           AND has_column_privilege('public.aigas_auth_revocation_attempts', 'resolved_at', 'UPDATE')
+          AND has_function_privilege(current_user, 'public.aigas_sc_usage_window_v2(uuid,uuid)', 'EXECUTE')
+          AND has_function_privilege(current_user, 'public.aigas_is_trial_workspace(uuid)', 'EXECUTE')
           AND NOT has_function_privilege(current_user, 'public.aigas_purge_trial_workspace(uuid)', 'EXECUTE')
           AND NOT has_function_privilege(current_user, 'public.aigas_run_trial_retention(boolean)', 'EXECUTE') AS ready`);
       if (!acl.ready) return { state: 'PRIVILEGE_DENIED' };
+      // Readiness must also fail closed for the least-privilege runtime posture
+      // and migration 0069: a privileged/bypassing role, an owner-capable role,
+      // missing RLS/client-deny policies, or a trigger function executable by a
+      // client role cannot answer READY. This is one bounded catalog query, not
+      // a row scan.
+      const { rows: [posture] } = await client.query(`SELECT
+        current_user = 'aigas_runtime' AS runtime_effective,
+        NOT r.rolsuper AND NOT r.rolbypassrls AND NOT r.rolcreaterole AND NOT r.rolcreatedb AND NOT r.rolreplication AS role_limited,
+        current_setting('row_security') = 'on' AS row_security_on,
+        NOT EXISTS (
+          SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+          WHERE n.nspname='public' AND left(c.relname,6)='aigas_' AND c.relkind IN ('r','p')
+            AND pg_has_role(r.oid, c.relowner, 'USAGE')
+        ) AS owns_no_aigas_table,
+        NOT EXISTS (
+          SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+          WHERE n.nspname='public' AND left(c.relname,6)='aigas_' AND c.relkind IN ('r','p')
+            AND (
+              c.relrowsecurity IS NOT TRUE OR NOT EXISTS (
+                SELECT 1 FROM pg_policy p
+                WHERE p.polrelid=c.oid AND p.polname='aigas_client_deny'
+                  AND p.polpermissive=false AND p.polcmd='*'
+                  AND 0 = ANY(p.polroles)
+                  AND pg_get_expr(p.polqual,p.polrelid) LIKE '%CURRENT_USER%'
+                  AND pg_get_expr(p.polqual,p.polrelid) LIKE '%authenticated%'
+                  AND pg_get_expr(p.polqual,p.polrelid) LIKE '%anonymous%'
+                  AND pg_get_expr(p.polqual,p.polrelid) LIKE '%authenticator%'
+                  AND pg_get_expr(p.polwithcheck,p.polrelid) LIKE '%CURRENT_USER%'
+                  AND pg_get_expr(p.polwithcheck,p.polrelid) LIKE '%authenticated%'
+                  AND pg_get_expr(p.polwithcheck,p.polrelid) LIKE '%anonymous%'
+                  AND pg_get_expr(p.polwithcheck,p.polrelid) LIKE '%authenticator%'
+              )
+            )
+        ) AS security_posture_ready,
+        NOT (
+          has_function_privilege('authenticated','public.aigas_trial_ledger_reject_mutation()','EXECUTE')
+          OR has_function_privilege('anonymous','public.aigas_trial_ledger_reject_mutation()','EXECUTE')
+          OR has_function_privilege('authenticator','public.aigas_trial_ledger_reject_mutation()','EXECUTE')
+        ) AS trigger_client_denied
+        FROM pg_roles r WHERE r.rolname=current_user`);
+      if (!posture || !posture.runtime_effective || !posture.role_limited
+          || !posture.row_security_on || !posture.owns_no_aigas_table) return { state: 'PRIVILEGE_DENIED' };
+      if (!posture.security_posture_ready) return { state: 'SCHEMA_MISSING' };
+      if (!posture.trigger_client_denied) return { state: 'PRIVILEGE_DENIED' };
     }
     await client.query('COMMIT');
     return { state: row.kernel_schema === true ? 'READY' : 'SCHEMA_MISSING' };
   } catch (error) {
-    return { state: error?.code === '42501' ? 'PRIVILEGE_DENIED' : 'UNAVAILABLE' };
+    const denied = ['42501', 'RUNTIME_ROLE_REQUIRED', 'RUNTIME_ROLE_INVALID', 'OWNER_DSN_REFUSED', 'RLS_NOT_ENFORCED'].includes(error?.code);
+    return { state: denied ? 'PRIVILEGE_DENIED' : 'UNAVAILABLE' };
   } finally {
     if (client) {
       try { await client.end(); } catch {}

@@ -17,6 +17,7 @@ const ENV_KEYS = [
   'RENDER_GIT_COMMIT', 'AIGAS_VERSION_FILE', 'RENDER_SERVICE_ID', 'RENDER_SERVICE_NAME',
 ];
 const FORBIDDEN = [/postgres(ql)?:\/\//i, /aigas_runtime/i, /password/i, /db\.internal/i, /PGPASSWORD/i, /permission denied/i];
+const TEST_DB_URL = 'postgresql://runtime:DEMO_REDACTED@db.internal:5432/aigas';
 
 function prepare(t) {
   t.after(() => {
@@ -43,18 +44,31 @@ function stubPostgres({ rows = [{ kernel_schema: true }], queryError, connectErr
   pg.Client.prototype.query = async sql => {
     if (queryError) throw queryError;
     if (/SET LOCAL ROLE/.test(sql)) return { rows: [] };
-    if (/pg_roles/.test(sql)) return { rows: [{ role: 'aigas_runtime', rolsuper: false, rolbypassrls: false }] };
+    if (/session_user AS login/.test(sql)) {
+      return { rows: [{ login: 'aigas_app_login', rolsuper: false, rolbypassrls: false,
+        rolcreaterole: false, rolcreatedb: false, rolreplication: false, owns_tables: false }] };
+    }
+    if (/pg_roles/.test(sql)) {
+      return { rows: [{ role: 'aigas_runtime', rolsuper: false, rolbypassrls: false,
+        rolcreaterole: false, rolcreatedb: false, rolreplication: false }] };
+    }
     return { rows };
   };
 }
 
-function stubPortalPostgres(trial = {}) {
+function stubPortalPostgres(trial = {}, posture = {}) {
   pg.Client.prototype.connect = async () => {};
   pg.Client.prototype.end = async () => {};
   pg.Client.prototype.query = async sql => {
     if (/SET LOCAL ROLE/.test(sql)) return { rows: [] };
-    if (/pg_roles/.test(sql)) return { rows: [{ role: 'aigas_runtime', rolsuper: false, rolbypassrls: false }] };
-    if (/session_user AS login/.test(sql)) return { rows: [{ login: 'aigas_app_login', owns_tables: false }] };
+    if (/session_user AS login/.test(sql)) {
+      return { rows: [{ login: 'aigas_app_login', rolsuper: false, rolbypassrls: false,
+        rolcreaterole: false, rolcreatedb: false, rolreplication: false, owns_tables: false }] };
+    }
+    if (/pg_roles/.test(sql) && !/AS security_posture_ready/.test(sql)) {
+      return { rows: [{ role: 'aigas_runtime', rolsuper: false, rolbypassrls: false,
+        rolcreaterole: false, rolcreatedb: false, rolreplication: false }] };
+    }
     if (/relforcerowsecurity AS enforced/.test(sql)) return { rows: [{ enforced: true, writable: true }] };
     if (/AS risk_details/.test(sql)) {
       return {
@@ -68,6 +82,15 @@ function stubPortalPostgres(trial = {}) {
       };
     }
     if (/AS ready/.test(sql)) return { rows: [{ ready: true }] };
+    if (/AS security_posture_ready/.test(sql)) {
+      return {
+        rows: [{
+          runtime_effective: true, role_limited: true, row_security_on: true,
+          owns_no_aigas_table: true, security_posture_ready: true,
+          trigger_client_denied: true, ...posture,
+        }],
+      };
+    }
     return { rows: [{ kernel_schema: true }] };
   };
 }
@@ -85,7 +108,7 @@ function assertNoDisclosure(text) {
 
 test('ready dependencies answer 200 with the fixed schema', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   configureAuth();
   stubPostgres();
 
@@ -120,9 +143,9 @@ test('missing configuration answers 503, never a 200', async t => {
 
 test('unreachable database answers 503 and never echoes the driver message', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:SYNTHETIC_SECRET@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   configureAuth();
-  const driver = Object.assign(new Error('connect failed for postgresql://runtime:SYNTHETIC_SECRET@db.internal/aigas role=aigas_runtime'), { code: 'ECONNREFUSED' });
+  const driver = Object.assign(new Error('connect failed for postgresql://runtime:DEMO_REDACTED@db.internal/aigas role=aigas_runtime'), { code: 'ECONNREFUSED' });
   stubPostgres({ connectError: driver });
 
   const response = await readyResponse('GET');
@@ -132,12 +155,12 @@ test('unreachable database answers 503 and never echoes the driver message', asy
   assert.equal(body.state, 'unavailable');
   assert.equal(body.dependencies.database, 'UNAVAILABLE');
   assertNoDisclosure(JSON.stringify(body));
-  assert(!JSON.stringify(body).includes('SYNTHETIC_SECRET'));
+  assert(!JSON.stringify(body).includes('DEMO_REDACTED'));
 });
 
 test('a 42501 privilege error is reported as blocked without naming the role', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
   configureAuth();
   const denied = Object.assign(new Error('permission denied for table aigas_tenants while acting as aigas_runtime'), { code: '42501' });
@@ -154,7 +177,7 @@ test('a 42501 privilege error is reported as blocked without naming the role', a
 
 test('a missing kernel schema answers 503 blocked', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   configureAuth();
   stubPostgres({ rows: [{ kernel_schema: false }] });
 
@@ -168,7 +191,7 @@ test('a missing kernel schema answers 503 blocked', async t => {
 test('portal readiness fails closed when trial schema markers (0064-0066) are missing', async t => {
   prepare(t);
   process.env.AIGAS_APP_ENABLED = 'true';
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
   configureAuth();
   for (const missing of [
@@ -193,7 +216,7 @@ test('portal readiness fails closed when trial schema markers (0064-0066) are mi
 test('portal readiness answers 200 only when every required schema marker is present', async t => {
   prepare(t);
   process.env.AIGAS_APP_ENABLED = 'true';
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
   configureAuth();
   stubPortalPostgres();
@@ -210,9 +233,55 @@ test('portal readiness answers 200 only when every required schema marker is pre
   assertNoDisclosure(JSON.stringify(body));
 });
 
+test('portal readiness fails closed when 0069 client-deny posture or trigger revocation is missing', async t => {
+  prepare(t);
+  process.env.AIGAS_APP_ENABLED = 'true';
+  process.env.DATABASE_URL = TEST_DB_URL;
+  process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
+  configureAuth();
+
+  stubPortalPostgres({}, { security_posture_ready: false });
+  let response = await readyResponse('GET');
+  assert.equal(response.status, 503);
+  let body = await response.json();
+  assertFixedEnvelope(body);
+  assert.equal(body.state, 'blocked');
+  assert.equal(body.dependencies.database, 'SCHEMA_MISSING');
+
+  stubPortalPostgres({}, { trigger_client_denied: false });
+  response = await readyResponse('GET');
+  assert.equal(response.status, 503);
+  body = await response.json();
+  assert.equal(body.state, 'blocked');
+  assert.equal(body.dependencies.database, 'PRIVILEGE_DENIED');
+
+  stubPortalPostgres({}, { role_limited: false });
+  response = await readyResponse('GET');
+  assert.equal(response.status, 503);
+  body = await response.json();
+  assert.equal(body.state, 'blocked');
+  assert.equal(body.dependencies.database, 'PRIVILEGE_DENIED');
+});
+
+test('portal readiness refuses a production portal without AIGAS_DB_RUNTIME_ROLE', async t => {
+  prepare(t);
+  process.env.AIGAS_APP_ENABLED = 'true';
+  process.env.DATABASE_URL = TEST_DB_URL;
+  configureAuth();
+  stubPortalPostgres();
+
+  const response = await readyResponse('GET');
+  assert.equal(response.status, 503);
+  const body = await response.json();
+  assertFixedEnvelope(body);
+  assert.equal(body.state, 'blocked');
+  assert.equal(body.dependencies.database, 'PRIVILEGE_DENIED');
+  assertNoDisclosure(JSON.stringify(body));
+});
+
 test('a configured runtime role is used but never returned', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';
   configureAuth();
   stubPostgres();
@@ -225,7 +294,7 @@ test('a configured runtime role is used but never returned', async t => {
 test('a thrown readiness check keeps the fixed schema and a bounded code', async t => {
   prepare(t);
   const response = await readyResponse('GET', {
-    check: async () => { throw new Error('postgresql://runtime:secret@db.internal/aigas'); },
+    check: async () => { throw new Error('postgresql://runtime:DEMO_REDACTED@db.internal/aigas'); },
   });
   assert.equal(response.status, 503);
   const body = await response.json();
@@ -258,7 +327,7 @@ test('200 requires both status=ready and state=ready', async t => {
 
 test('HEAD carries the JSON headers and no body', async t => {
   prepare(t);
-  process.env.DATABASE_URL = 'postgresql://runtime:secret@db.internal:5432/aigas';
+  process.env.DATABASE_URL = TEST_DB_URL;
   configureAuth();
   stubPostgres();
 
