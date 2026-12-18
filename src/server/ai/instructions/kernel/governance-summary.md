@@ -3,7 +3,7 @@ id: KN-GOVERNANCE-SUMMARY
 version: 1.0.0
 product: kernel
 operation: all
-activation: future
+activation: active
 role: AIGAS Kernel Orchestration Assistant
 ---
 # KN-GOVERNANCE-SUMMARY

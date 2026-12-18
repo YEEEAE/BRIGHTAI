@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
 import { composeInstructionSystem } from '../ai/prompt-registry.mjs';
 import { buildOperationContext } from '../ai/context-engine.mjs';
+import { CAPABILITY_OPERATIONS, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
 import { WORKFLOW_KINDS, WORKFLOW_STATES, TERMINAL_REASON_CODES } from '../workflow/contracts.mjs';
 
 export const SYNTHETIC_REGISTRY_VERSION = 'synthetic-registry-v1';
@@ -81,7 +82,7 @@ const scenario = definition => {
 // Every entry names one product operation and one bounded parameter contract.
 // Multiple scenarios per product are authorised, so a caller can switch the
 // advisory framing without ever supplying free text.
-const registry = Object.freeze([
+const legacyScenarios = Object.freeze([
   scenario({
     id: 'firewall-explanation-v1', product: 'firewall', operation: 'trial-explanation',
     label: 'شرح قرار جدار الحماية',
@@ -261,6 +262,21 @@ const registry = Object.freeze([
     ]),
   }),
 ]);
+
+// R12.8.2-E.1 — bounded capability scenarios derived from the catalog.
+// Parameters are enums/small integers/booleans only; tenant text never enters
+// the synthetic envelope.
+const capabilityScenarios = Object.freeze(CAPABILITY_OPERATIONS.map(op => scenario({
+  id: capabilityScenarioIdForOperation(op.product, op.operation),
+  product: op.product,
+  operation: op.operation,
+  label: `${op.capabilityId} — ${op.role === 'PLAN' ? 'خطة' : 'قدرة'}`,
+  parameters: op.params,
+  system: op.task,
+  user: parameters => JSON.stringify(parameters),
+})));
+
+const registry = Object.freeze([...legacyScenarios, ...capabilityScenarios]);
 
 export const SYNTHETIC_CHAT_TOPICS = Object.freeze([
   Object.freeze({ id: 'governance', label: 'حوكمة الذكاء الاصطناعي' }),

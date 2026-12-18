@@ -27,13 +27,17 @@ import {
   listWorkflows,
   provisioning,
   report,
+  requestApprovalInformation,
+  respondApprovalInformation,
   revokeSessions,
+  runTrialCapability,
   searchLedger,
   summarizeWorkflow,
   summary,
   touchSessionForRequest,
   verify,
 } from '../../../../../server/trial/service.mjs';
+import { capabilityCatalog } from '../../../../../server/ai/capability-catalog.mjs';
 
 export const prerender = false;
 
@@ -54,7 +58,7 @@ const readTrialResource: TrialResource = async (identity, workspace, _body, requ
 };
 
 const writeTrialResource: TrialResource = async (identity, workspace, body, request) => {
-  const inference = /\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/advisory|secure-chat|workflows\/[^/]+\/summary)\/?$/.test(new URL(request.url).pathname);
+  const inference = /\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/advisory|approvals\/[^/]+\/information-requests|secure-chat|workflows\/[^/]+\/summary|capabilities)\/?$/.test(new URL(request.url).pathname);
   const session = await touchSessionForRequest(identity, request, inference);
   return writeResource(identity, workspace, body, request, session);
 };
@@ -79,6 +83,7 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   const workflow = /^\/workflows\/([^/]+)$/.exec(resource);
   if (workflow) return getWorkflow(identity, workspace, workflow[1]);
   if (resource === '/report') return report(identity, workspace);
+  if (resource === '/capabilities') return { capabilities: capabilityCatalog() };
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 
@@ -101,6 +106,17 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal, recheckSession);
   if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal, recheckSession);
   if (resource === '/approvals') return addApproval(identity, workspace, body);
+  if (resource === '/capabilities') return runTrialCapability(identity, workspace, body, request.signal, recheckSession);
+  const infoRequest = /^\/approvals\/([^/]+)\/information-requests$/.exec(resource);
+  if (infoRequest) {
+    if (!uuid(infoRequest[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
+    return requestApprovalInformation(identity, workspace, infoRequest[1], body);
+  }
+  const infoResponse = /^\/approvals\/([^/]+)\/information-requests\/([^/]+)\/response$/.exec(resource);
+  if (infoResponse) {
+    if (!uuid(infoResponse[1]) || !uuid(infoResponse[2])) throw new KernelError(400, 'INVALID_ID', 'معرّف غير صالح.');
+    return respondApprovalInformation(identity, workspace, infoResponse[1], infoResponse[2], body);
+  }
   const decision = /^\/approvals\/([^/]+)\/decision$/.exec(resource);
   if (decision) {
     if (!uuid(decision[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');

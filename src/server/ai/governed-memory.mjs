@@ -70,6 +70,33 @@ const AGENT_BY_PRODUCT = Object.freeze({
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+// R12.8.2-E.1 (E-11) — real content-integrity verification. A correctly formed
+// SHA-256 string is not proof: the stored digest must equal the digest of the
+// canonical stored content. Timestamps may arrive as pg Date instances and are
+// never rejected for that representation.
+export function canonicalMemoryDigest(row) {
+  const content = typeof row?.value_text === 'string' ? row.value_text
+    : typeof row?.content === 'string' ? row.content
+      : typeof row?.summary === 'string' ? row.summary : null;
+  if (content === null) return null;
+  return createHash('sha256').update(content, 'utf8').digest('hex');
+}
+
+export function memoryIntegrityValid(row) {
+  const expected = typeof row?.content_digest === 'string' && /^[0-9a-f]{64}$/.test(row.content_digest)
+    ? row.content_digest : null;
+  if (!expected) return false;
+  const actual = canonicalMemoryDigest(row);
+  return actual !== null && actual === expected;
+}
+
+function memoryTime(value) {
+  if (value instanceof Date) return value.getTime();
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return Date.parse(value);
+  return NaN;
+}
+
 export function memoryClassDefinition(memoryClass) {
   const definition = MEMORY_CLASSES[memoryClass];
   if (!definition) throw new KernelError(400, 'INVALID_MEMORY_CLASS', 'فئة الذاكرة غير معروفة.');
@@ -201,11 +228,12 @@ export function buildGovernedMemoryContext({
     if (typeof row.id !== 'string' || !row.id.trim()) { excluded += 1; continue; }
     if (typeof row.memory_key !== 'string' || !row.memory_key.trim()) { excluded += 1; continue; }
     if (!Number.isSafeInteger(row.version) || row.version < 1) { excluded += 1; continue; }
-    if (typeof row.content_digest !== 'string' || !hexDigest.test(row.content_digest)) { excluded += 1; continue; }
+    if (!memoryIntegrityValid(row)) { excluded += 1; continue; }
     if (definition.consentRequired && row.consent !== true) { excluded += 1; continue; }
     if (row.deleted_at || row.revoked_at || row.superseded_by) { excluded += 1; continue; }
-    if (typeof row.expires_at !== 'string' || !Number.isFinite(Date.parse(row.expires_at))) { excluded += 1; continue; }
-    if (Date.parse(row.expires_at) <= at) { excluded += 1; continue; }
+    const expiresAt = memoryTime(row.expires_at);
+    if (!Number.isFinite(expiresAt)) { excluded += 1; continue; }
+    if (expiresAt <= at) { excluded += 1; continue; }
     if (row.scope !== definition.scope) { excluded += 1; continue; }
     if (typeof row.source !== 'string' || !definition.allowedSources.includes(row.source)) { excluded += 1; continue; }
     if (definition.scope !== 'TENANT') {

@@ -3,7 +3,7 @@ id: RE-RISK-IDENTIFICATION
 version: 1.0.0
 product: risk-engine
 operation: all
-activation: future
+activation: active
 role: AI Risk Management Analyst
 ---
 # RE-RISK-IDENTIFICATION

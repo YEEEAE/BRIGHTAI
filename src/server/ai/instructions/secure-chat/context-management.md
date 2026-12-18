@@ -3,7 +3,7 @@ id: SC-CONTEXT
 version: 1.0.0
 product: secure-chat
 operation: all
-activation: future
+activation: active
 role: Enterprise AI Governance Assistant
 ---
 # SC-CONTEXT

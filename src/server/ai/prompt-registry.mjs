@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { KernelError } from '../kernel/core.mjs';
 import { INSTRUCTION_FILES } from './instructions-data.mjs';
+import { CAPABILITY_OPERATIONS } from './capability-catalog.mjs';
 import { WORKFLOW_KINDS, WORKFLOW_STATES, TERMINAL_REASON_CODES } from '../workflow/contracts.mjs';
 
 export const PROMPT_REGISTRY_VERSION = 'aigas-prompt-registry-v2';
@@ -48,7 +49,7 @@ const SHARED_TOOLED = [...SHARED_CORE, SHARED.governance];
 // instruction is referenced by at least one operation (checked at load time).
 // Instructions that exceed the measured per-request envelope are explicitly
 // classified `activation: future` in their frontmatter and are never composed.
-export const OPERATION_INSTRUCTIONS = Object.freeze({
+export const LEGACY_OPERATION_INSTRUCTIONS = Object.freeze({
   'firewall/trial-explanation': [
     ...SHARED_FULL,
     'FW-SYSTEM', 'FW-SECURITY-SUMMARY', 'FW-THREAT-ANALYSIS', 'FW-REMEDIATION',
@@ -77,6 +78,33 @@ export const OPERATION_INSTRUCTIONS = Object.freeze({
     SHARED.identity, SHARED.security, SHARED.arabic, SHARED.cross, SHARED.evidence,
     'KN-SYSTEM', 'KN-ORCHESTRATION', 'KN-WORKFLOW',
   ],
+});
+
+// R12.8.2-E.1 — capability operations compose the same shared platform
+// instructions plus their capability-specific product instructions.
+const CAPABILITY_SHARED = [SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence, SHARED.format];
+const CAPABILITY_GOV = [SHARED.identity, SHARED.security, SHARED.arabic, SHARED.evidence, SHARED.governance];
+
+export const CAPABILITY_OPERATION_INSTRUCTIONS = Object.freeze(Object.fromEntries(
+  CAPABILITY_OPERATIONS.map(op => [
+    `${op.product}/${op.operation}`,
+    Object.freeze([
+      ...(op.product === 'human-gate' || op.product === 'kernel' ? CAPABILITY_GOV : CAPABILITY_SHARED),
+      ...op.instructions,
+    ]),
+  ]),
+));
+
+export const CAPABILITY_OPERATION_SURFACES = Object.freeze(Object.fromEntries(
+  CAPABILITY_OPERATIONS.map(op => [
+    `${op.product}/${op.operation}`,
+    Object.freeze({ api: op.surface.api, ui: op.surface.ui, test: op.surface.test }),
+  ]),
+));
+
+export const OPERATION_INSTRUCTIONS = Object.freeze({
+  ...LEGACY_OPERATION_INSTRUCTIONS,
+  ...CAPABILITY_OPERATION_INSTRUCTIONS,
 });
 
 const actionEnum = z.enum(['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK']);
@@ -150,6 +178,7 @@ export const OPERATION_SURFACES = Object.freeze({
   'ledger/trial-explanation': { api: 'POST /app/api/trial/workspace/ledger/advisory', ui: 'ledger', test: 'tests/r1271-rich-output.test.mjs' },
   'secure-chat/trial-completion': { api: 'POST /app/api/trial/workspace/chat', ui: 'secure-chat', test: 'tests/r1271-rich-output.test.mjs' },
   'kernel/workflow-summary': { api: 'POST /app/api/trial/workspace/workflows/[workflowId]/summary', ui: 'kernel', test: 'tests/kernel-intelligence.e2e.mjs' },
+  ...CAPABILITY_OPERATION_SURFACES,
 });
 
 const sha256 = text => createHash('sha256').update(text, 'utf8').digest('hex');

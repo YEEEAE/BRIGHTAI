@@ -3,7 +3,7 @@ id: RE-RESIDUAL
 version: 1.1.0
 product: risk-engine
 operation: all
-activation: future
+activation: active
 role: AI Risk Management Analyst
 ---
 # RE-RESIDUAL

@@ -12,12 +12,15 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { parseEvidenceQuery, buildEvidenceSearchSql, evidenceQueryManifest } from '../src/server/ai/evidence-query.mjs';
 import { planOperationTool, toolPlanManifest, toolRoleForTrialRole, OPERATION_TOOL_PLAN } from '../src/server/ai/tool-planning.mjs';
 import { buildGovernedMemoryContext, sanitizeGovernedMemory } from '../src/server/ai/governed-memory.mjs';
 import { knowledgeManifest } from '../src/server/ai/knowledge-registry.mjs';
 import { assertClaimSupport } from '../src/server/ai/governed-retrieval.mjs';
+import { CAPABILITIES, CAPABILITY_OPERATIONS, capabilityCatalog, capabilityScenarioIdForOperation } from '../src/server/ai/capability-catalog.mjs';
+import { listSyntheticScenarios, buildSyntheticRequest } from '../src/server/governance/synthetic-scenarios.mjs';
+import { informationRequestAllowed } from '../src/server/trial/information-requests.mjs';
 import { localDatabaseUrl } from './helpers/database.mjs';
 
 const TEST_ID = 'AIGAS-AI-NATIVE-EVOLUTION-E2E-001';
@@ -112,7 +115,7 @@ try {
   const base = {
     id: randomUUID(), tenant_id: tenantId, user_id: randomUUID(), scope: 'SESSION', session_id: sessionId,
     memory_key: 'k', value_text: 'سياق مصرح', version: 1, source: 'USER_INPUT', actor_role: 'OWNER',
-    acl_roles: ['OWNER'], consent: true, content_digest: 'c'.repeat(64),
+    acl_roles: ['OWNER'], consent: true, content_digest: createHash('sha256').update('سياق مصرح', 'utf8').digest('hex'),
     expires_at: new Date(Date.now() + 60_000).toISOString(),
   };
   const scope = { tenantId: base.tenant_id, userId: base.user_id, role: 'OWNER', sessionId };
@@ -147,6 +150,27 @@ try {
     references: ['SA-SDAIA-PDPL'],
   }));
 
+  // 5. Phase E.1 capability framework: one source of truth for 35 capability
+  // identifiers, registered capability scenarios with bounded parameters, and a
+  // human-gate information-request state machine that never mutates approvals.
+  assert.equal(capabilityCatalog().length, 35);
+  assert.equal(CAPABILITIES.filter(capability => capability.mode === 'AI').length, 30);
+  assert.equal(CAPABILITY_OPERATIONS.length, 32);
+  const scenarioIds = new Set(listSyntheticScenarios().map(scenario => scenario.id));
+  for (const capability of CAPABILITIES.filter(item => item.mode === 'AI')) {
+    const scenarioId = capabilityScenarioIdForOperation(capability.product, capability.operation);
+    assert.equal(scenarioIds.has(scenarioId), true, `${capability.id} scenario ${scenarioId}`);
+  }
+  const probe = buildSyntheticRequest({
+    product: 'firewall', operation: 'safe-rewrite', scenarioId: 'cap-e-fw-03-v1',
+    parameters: { action: 'ALLOW', categories: ['none'], restriction_reason: 'none' },
+  });
+  assert.equal(probe.messages.length >= 2, true);
+  assert.equal(JSON.stringify(probe.messages).includes('"action":"ALLOW"'), true);
+  assert.equal(probe.messages[1].content.includes('نص حر'), false, 'no tenant free text is sent to the model');
+  assert.equal(informationRequestAllowed({ approvalState: 'PENDING', expired: false, hasOpen: false, role: 'REVIEWER', selfReview: false }), true);
+  assert.equal(informationRequestAllowed({ approvalState: 'PENDING', expired: true, hasOpen: false, role: 'REVIEWER', selfReview: false }), false);
+
   summary.scenario = TEST_ID;
   summary.mode = 'LOCAL_DETERMINISTIC_PROVIDER';
   summary.inheritedScenario = {
@@ -167,6 +191,12 @@ try {
       partialSources: knowledge.partialSources, pendingSources: knowledge.pendingSources,
       claimSupportEnforced: true,
     },
+  };
+  summary.phaseE1 = {
+    capabilities: { status: 'PASS', catalog: 35, advisory: 30, deterministic: 4, workflow: 1, operations: 32 },
+    scenariosRegistered: scenarioIds.size,
+    deterministicAuthority: 'PASS',
+    informationRequestWorkflow: { status: 'UNIT_PASS', approvalStateMutated: false },
   };
   summary.boundaries = {
     tenantIsolation: 'PASS', processingAuthorization: 'PASS', deterministicAuthority: 'PASS',

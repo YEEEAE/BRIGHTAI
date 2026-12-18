@@ -19,6 +19,7 @@ import HumanGateWorkspace from '../human-gate/Workspace.astro';
 import LedgerWorkspace from '../ledger/Workspace.astro';
 import SecureChatWorkspace from '../secure-chat/Workspace.astro';
 import KernelWorkspace from '../workspace/KernelWorkspace.astro';
+import CapabilityPanel from '../capabilities/CapabilityPanel.astro';
 import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
 import '../../../styles/trial-lab.css';
@@ -165,6 +166,7 @@ const icons: Record<string, string> = {
         {section === 'ledger' && <LedgerWorkspace />}
         {section === 'secure-chat' && <SecureChatWorkspace />}
         {section === 'kernel' && <KernelWorkspace embedded />}
+        {section && <CapabilityPanel section={section} />}
         {!section && (
           <section class="lab-overview" aria-label="نظرة عامة على مساحة العمل">
             <h2>وحدات الحوكمة</h2>

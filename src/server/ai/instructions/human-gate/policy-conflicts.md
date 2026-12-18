@@ -3,7 +3,7 @@ id: HG-POLICY-CONFLICTS
 version: 1.0.0
 product: human-gate
 operation: all
-activation: future
+activation: active
 role: Governance Decision Support Analyst
 ---
 # HG-POLICY-CONFLICTS

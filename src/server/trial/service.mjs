@@ -10,6 +10,10 @@ import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-contex
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
 import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
+import { CAPABILITY_BY_ID, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
+import { collectCapabilityContext } from '../ai/capability-context.mjs';
+import { assertAllowedToolId, buildToolArguments } from '../ai/tool-selection.mjs';
+import { buildProposedAction, sanitizeRecommendedOperationId } from '../ai/proposed-actions.mjs';
 import { executeOperationEvidenceTool } from '../ai/tool-planning.mjs';
 import { ledgerAppend } from './ledger-store.mjs';
 import {
@@ -57,6 +61,10 @@ import {
   reviewReasonCodes,
   transitionAllowed,
 } from './approval-authority.mjs';
+import {
+  dueAtFrom, informationRequestAllowed, informationRequestBlockCode,
+  informationRequestView, responseAllowed,
+} from './information-requests.mjs';
 
 const MAX_TEXT = 4000;
 const REVIEW_SCENARIO_TEXT = 'لخّص دليل تشغيل اصطناعي ليُراجعه الفريق الطبي قبل استخدامه.';
@@ -1516,6 +1524,127 @@ export async function listChecks(identity, requestedTenant) {
   }, { product: 'firewall' });
 }
 
+// R12.8.2-E.1 — Human Gate information-request workflow (E-HG-07 / C-04 / F-14).
+//
+// Only an authorized human reviewer can open a structured information request
+// for a PENDING approval; the approval row keeps its state. A second OPEN
+// request is blocked (partial unique index) and repeated submissions with the
+// same idempotency key return the original record. Only a human submits the
+// response, which moves the request to RESPONDED and records ledger evidence.
+export async function requestApprovalInformation(identity, requestedTenant, approvalId, body = {}) {
+  if (!isUuid(approvalId)) throw trialError('INVALID_ID', 'معرّف الطلب غير صالح.');
+  const questions = Array.isArray(body.questions)
+    ? body.questions.map(question => assertText(question, { min: 2, max: 300, field: 'السؤال' }))
+    : [];
+  if (questions.length < 1 || questions.length > 5) {
+    throw trialError('INVALID_REQUEST', 'عدد الأسئلة من 1 إلى 5.');
+  }
+  const rationale = assertText(body.rationale, { min: 2, max: 500, field: 'المبرر' });
+  const idempotencyKey = typeof body.idempotency_key === 'string' ? body.idempotency_key : null;
+  return withTrial(identity, requestedTenant, 'decide', async (db, { workspace, role, now, state, access }) => {
+    const approval = (await db.query(
+      'SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
+      [workspace.tenant_id, approvalId],
+    )).rows[0];
+    if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'طلب الموافقة غير موجود.', 404);
+    if (idempotencyKey) {
+      const existing = (await db.query(
+        'SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND idempotency_key=$2',
+        [workspace.tenant_id, idempotencyKey],
+      )).rows[0];
+      if (existing) return { information_request: informationRequestView(existing, now) };
+    }
+    const open = (await db.query(
+      "SELECT id FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND approval_id=$2 AND state='OPEN'",
+      [workspace.tenant_id, approvalId],
+    )).rows[0] ?? null;
+    const lifecycle = access.mode === 'ENTERPRISE'
+      ? licensedLifecycle(access)
+      : describe({ ...workspace, state }, new Date(now).getTime(), DEFAULT_TRIAL_CONFIG);
+    const derived = derivedApprovalStatus(approval, lifecycle, new Date(now).getTime());
+    const expired = derived === 'EXPIRED'
+      || (approval.expires_at && new Date(approval.expires_at).getTime() <= new Date(now).getTime());
+    const selfReview = approval.requested_by === identity.userId;
+    if (!informationRequestAllowed({
+      approvalState: approval.status, expired, hasOpen: Boolean(open), role, selfReview, canDecide: true,
+    })) {
+      const code = informationRequestBlockCode({
+        approvalState: approval.status, expired, hasOpen: Boolean(open), selfReview, canDecide: true,
+      });
+      const errors = {
+        REQUEST_CLOSED: [409, 'الطلب محسوم ولا يقبل طلب معلومات.'],
+        REQUEST_EXPIRED: [410, 'انتهت مهلة الطلب.'],
+        INFORMATION_REQUEST_EXISTS: [409, 'يوجد طلب معلومات مفتوح لهذا الطلب.'],
+        SELF_REVIEW: [403, 'لا يطلب مقدم الطلب معلومات من نفسه.'],
+        FORBIDDEN: [403, 'صلاحياتك لا تسمح بطلب المعلومات.'],
+      };
+      const [status, message] = errors[code] ?? [409, 'تعذر إنشاء طلب المعلومات.'];
+      throw trialError(code, message, status);
+    }
+    const id = randomUUID();
+    const dueAt = dueAtFrom(now, body.due_in_hours);
+    await db.query(
+      `INSERT INTO public.aigas_trial_approval_info_requests
+         (id, tenant_id, approval_id, requested_by, questions, rationale, state, idempotency_key, due_at)
+       VALUES ($1, $2, $3, $4, $5::jsonb, $6, 'OPEN', $7, $8)`,
+      [id, workspace.tenant_id, approvalId, identity.userId, JSON.stringify(questions), rationale, idempotencyKey, dueAt],
+    );
+    const row = (await db.query(
+      'SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND id=$2',
+      [workspace.tenant_id, id],
+    )).rows[0];
+    await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now,
+      eventType: 'human_gate.information_requested',
+      payload: { request_id: id, approval_id: approvalId, question_count: questions.length, state: 'OPEN' },
+      event: { correlationId: approvalId, idempotencyKey: `information_request:${id}` },
+    });
+    return { information_request: informationRequestView(row, now) };
+  }, { product: 'human-gate' });
+}
+
+export async function respondApprovalInformation(identity, requestedTenant, approvalId, requestId, body = {}) {
+  if (!isUuid(approvalId) || !isUuid(requestId)) throw trialError('INVALID_ID', 'معرّف غير صالح.');
+  const response = assertText(body.response, { min: 2, max: 800, field: 'الرد' });
+  const evidence = Array.isArray(body.evidence_references)
+    ? body.evidence_references.filter(ref => typeof ref === 'string' && /^[0-9a-f]{64}$/.test(ref)).slice(0, 5)
+    : [];
+  return withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, access, role }) => {
+    const approval = (await db.query(
+      'SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
+      [workspace.tenant_id, approvalId],
+    )).rows[0];
+    if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'طلب الموافقة غير موجود.', 404);
+    const request = (await db.query(
+      'SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND id=$2 AND approval_id=$3',
+      [workspace.tenant_id, requestId, approvalId],
+    )).rows[0];
+    if (!request) throw trialError('INFORMATION_REQUEST_NOT_FOUND', 'طلب المعلومات غير موجود.', 404);
+    const expired = request.due_at ? new Date(request.due_at).getTime() <= new Date(now).getTime() : false;
+    if (!responseAllowed({ requestState: request.state, expired })) {
+      if (request.state !== 'OPEN') throw trialError('INFORMATION_REQUEST_CLOSED', 'طلب المعلومات مغلق.', 409);
+      throw trialError('INFORMATION_REQUEST_EXPIRED', 'انتهت مهلة الرد على طلب المعلومات.', 409);
+    }
+    const isRequester = approval.requested_by === identity.userId;
+    const isReviewer = can(role, 'decide');
+    if (!isRequester && !isReviewer) throw trialError('FORBIDDEN', 'لا تملك صلاحية الرد على هذا الطلب.', 403);
+    const updated = await db.query(
+      `UPDATE public.aigas_trial_approval_info_requests
+          SET state='RESPONDED', responded_by=$3, response=$4, response_evidence=$5::jsonb, responded_at=clock_timestamp()
+        WHERE tenant_id=$1 AND id=$2 AND state='OPEN' RETURNING *`,
+      [workspace.tenant_id, requestId, identity.userId, response, JSON.stringify(evidence)],
+    );
+    if (updated.rowCount !== 1) throw trialError('INFORMATION_REQUEST_CLOSED', 'طلب المعلومات مغلق.', 409);
+    await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now,
+      eventType: 'human_gate.information_responded',
+      payload: { request_id: requestId, approval_id: approvalId, state: 'RESPONDED', evidence_count: evidence.length },
+      event: { correlationId: approvalId, idempotencyKey: `information_response:${requestId}` },
+    });
+    return { information_request: informationRequestView(updated.rows[0], now) };
+  }, { product: 'human-gate' });
+}
+
 export async function listApprovals(identity, requestedTenant) {
   return withTrial(identity, requestedTenant, 'read', async (db, { workspace, role, now, state, access }) => {
     const lifecycle = access.mode === 'ENTERPRISE'
@@ -1525,6 +1654,11 @@ export async function listApprovals(identity, requestedTenant) {
     const assets = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
     const assessments = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
     const ledger = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
+    const infoRequestRows = (await db.query(
+      "SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND state='OPEN'",
+      [workspace.tenant_id],
+    )).rows;
+    const infoRequestByApproval = new Map(infoRequestRows.map(row => [row.approval_id, row]));
     const assetsById = new Map(assets.map(asset => [asset.id, asset]));
     const assessmentsById = new Map(assessments.map(assessment => [assessment.id, assessment]));
     const scenarioByApproval = new Map();
@@ -1581,6 +1715,7 @@ export async function listApprovals(identity, requestedTenant) {
           created_at: assessment.created_at, details: assessment.details ?? null,
         } : null,
         firewall,
+        information_request: informationRequestView(infoRequestByApproval.get(approval.id), now),
         review_reasons: reviewReasonCodes({ approval, assessment, firewall }),
         events,
       };
@@ -2087,6 +2222,271 @@ function writeCachedWorkflowSummary(tenantId, workflowId, revision, authorizatio
 // memory per tenant/workflow and keyed by the verified workflow revision, so a
 // repeated request for unchanged evidence does not call the provider again,
 // while new workflow evidence invalidates the cached result automatically.
+// R12.8.2-E.1 — Governed capability runner.
+//
+// One entry point for the 35 Phase E capability identifiers. Deterministic
+// capabilities never resolve a provider or consume quota. AI capabilities
+// collect a bounded server projection inside the tenant transaction, require an
+// approved synthetic scenario, reserve quota before dispatch, validate the
+// structured output, append ledger evidence and return the intelligence
+// contract with the authoritative deterministic facts separate from the model
+// interpretation.
+export async function runTrialCapability(identity, requestedTenant, body, signal, recheckSession) {
+  const capabilityId = typeof body?.capability_id === 'string' ? body.capability_id : '';
+  const capability = CAPABILITY_BY_ID[capabilityId];
+  if (!capability) throw trialError('CAPABILITY_UNKNOWN', 'معرّف القدرة غير صالح.', 404);
+  const workflowId = optionalWorkflowId(body.workflow_id);
+  const requestBody = { ...body, ...(workflowId ? { workflow_id: workflowId } : {}) };
+  const scopeOptions = capability.product === 'kernel'
+    ? { withProducts: true }
+    : { product: capability.product, withProducts: true };
+  const operationKey = `${capability.product}/${capability.operation}`;
+
+  if (capability.mode === 'WORKFLOW') {
+    throw trialError('CAPABILITY_REQUIRES_WORKFLOW_ENDPOINT', 'هذه القدرة سير عمل مستقل بمسار API مخصص.', 409);
+  }
+  if (capability.mode === 'DETERMINISTIC') {
+    const collected = await withTrial(identity, requestedTenant, 'read', async (db, scope) => {
+      const ctx = await collectCapabilityContext({
+        capability, db, tenantId: scope.workspace.tenant_id, userId: identity.userId,
+        role: scope.role, access: scope.access, body: requestBody, now: scope.now, products: scope.products,
+      });
+      return { tenantId: scope.workspace.tenant_id, ctx };
+    }, scopeOptions);
+    return {
+      capability_id: capability.id, mode: 'DETERMINISTIC', operation: operationKey,
+      model_used: false, ...collected.ctx.output, deterministic: collected.ctx.deterministic,
+    };
+  }
+
+  const loadContext = async (db, scope) => {
+    if (!scope.access.can_write) {
+      throw trialError('TRIAL_READ_ONLY', 'القدرات الاستشارية تتطلب مساحة قابلة للكتابة.', 403);
+    }
+    if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
+    const ctx = await collectCapabilityContext({
+      capability, db, tenantId: scope.workspace.tenant_id, userId: identity.userId,
+      role: scope.role, access: scope.access, body: requestBody, now: scope.now, products: scope.products,
+    });
+    return { tenantId: scope.workspace.tenant_id, role: scope.role, ...ctx };
+  };
+  const context = await withTrial(identity, requestedTenant, 'read', (db, scope) => loadContext(db, scope), scopeOptions);
+  const model = await resolveIntelligenceModel();
+  if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
+
+  const validateOutput = value => {
+    const texts = [];
+    const walk = node => {
+      if (typeof node === 'string') texts.push(node);
+      else if (Array.isArray(node)) node.forEach(walk);
+      else if (node && typeof node === 'object') Object.values(node).forEach(walk);
+    };
+    walk(value);
+    if (texts.some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+      throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز مخرج القدرة فحص المحتوى.', 502);
+    }
+    return value;
+  };
+
+  const runInference = async ({ operation, scenarioId, parameters, validate = validateOutput, requestMeta = {} }) => {
+    const synthetic = buildSyntheticRequest({ product: capability.product, operation, scenarioId, parameters });
+    const reservation = await withTrial(identity, context.tenantId, 'write', async (db, scope) => {
+      await loadContext(db, scope);
+      return consumeInferenceAttempt(db, {
+        tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+        product: capability.product, operation,
+        enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
+      });
+    }, scopeOptions);
+    try {
+      const result = await orchestrateIntelligenceAdvisory({
+        tenantId: context.tenantId, product: capability.product, operation, model, signal,
+        scenario: scenarioEnvelope(synthetic), requestMeta, messages: synthetic.messages, validate,
+      });
+      signal?.throwIfAborted();
+      return { synthetic, result };
+    } catch (error) {
+      await releaseInferenceOnRefusal(identity, context.tenantId, reservation, { product: capability.product, operation, error });
+      throw error;
+    }
+  };
+
+  const runTool = async (toolId, { resourceId = null, query = null } = {}) => withTrial(identity, context.tenantId, 'read', async (db, scope) => {
+    let rawArguments;
+    if (toolId === 'knowledge-search') rawArguments = { query: String(query ?? 'AI governance').slice(0, 120) };
+    else rawArguments = buildToolArguments(toolId, resourceId);
+    const executor = createIntelligenceToolExecutor({ db });
+    const execution = await executor.execute({
+      toolId, rawArguments,
+      scope: {
+        tenantId: scope.workspace.tenant_id, userId: identity.userId, role: scope.role,
+        product: capability.product, operation: capability.operation,
+      },
+      tx: db, ...(signal ? { signal } : {}),
+    });
+    return {
+      outcome: execution.status === 'ALLOWED' ? 'ALLOWED' : execution.status === 'DENIED' ? 'DENIED' : 'FAILED',
+      data: execution.data ?? null, audit: execution.audit ?? null,
+    };
+  }, scopeOptions);
+
+  let finalResult = null;
+  let aiValue = null;
+  let extraDeterministic = {};
+  let selection = null;
+  let toolExecution = null;
+  let toolCallCount = 0;
+
+  if (capability.id === 'E-SC-03' || capability.id === 'E-SC-06') {
+    const resourceId = typeof body.resource_id === 'string' && body.resource_id.trim() ? body.resource_id.trim() : null;
+    const intentList = ['firewall_review', 'risk_review', 'approval_review', 'evidence_review', 'workflow_review', 'knowledge_question'];
+    const templateList = ['incident_triage', 'risk_review', 'governance_brief', 'missing_evidence', 'policy_analysis'];
+    const permittedTools = context.params.permitted_tools ?? context.params.available_tools ?? [];
+    const isDynamic = capability.id === 'E-SC-03';
+    const intent = intentList.includes(body.intent) ? body.intent : (resourceId ? 'evidence_review' : 'knowledge_question');
+    const template = templateList.includes(body.template) ? body.template : 'governance_brief';
+    const planScenario = capabilityScenarioIdForOperation('secure-chat', isDynamic ? 'dynamic-tool-plan' : 'agentic-plan');
+    const plan = await runInference({
+      operation: isDynamic ? 'dynamic-tool-plan' : 'agentic-plan',
+      scenarioId: planScenario,
+      parameters: isDynamic
+        ? { intent, permitted_tools: permittedTools, resource_available: Boolean(resourceId) }
+        : { template, available_tools: permittedTools },
+      validate: value => {
+        const ids = isDynamic ? [value.tool_id] : value.steps.map(step => step.tool_id);
+        for (const id of ids) assertAllowedToolId({ tool_id: id }, permittedTools);
+        return value;
+      },
+    });
+    const plannedTools = isDynamic ? [plan.result.value.tool_id] : plan.result.value.steps.map(step => step.tool_id);
+    selection = isDynamic ? plan.result.value : { steps: plan.result.value.steps, rationale: plan.result.value.rationale };
+    const executions = [];
+    let outcome = 'NONE';
+    for (const toolId of plannedTools.slice(0, 2)) {
+      const canExecute = resourceId || toolId === 'knowledge-search';
+      if (!canExecute) { executions.push({ tool_id: toolId, state: 'FAILED' }); continue; }
+      const execution = await runTool(toolId, {
+        resourceId, query: isDynamic ? `${intent} AI governance` : `${template} AI governance`,
+      });
+      toolCallCount += execution.audit?.attempted === false ? 0 : 1;
+      outcome = execution.outcome;
+      executions.push({ tool_id: toolId, state: execution.outcome });
+      toolExecution = { executions, data: execution.data, audit: execution.audit };
+      if (execution.outcome !== 'ALLOWED') break;
+    }
+    if (!executions.length) toolExecution = { executions: [], data: null, audit: null };
+    const synthesis = await runInference({
+      operation: isDynamic ? 'dynamic-tool-synthesis' : 'agentic-synthesis',
+      scenarioId: isDynamic ? capabilityScenarioIdForOperation('secure-chat', 'dynamic-tool-synthesis') : capabilityScenarioIdForOperation('secure-chat', 'agentic-synthesis'),
+      parameters: isDynamic
+        ? { tool_ids: plannedTools.slice(0, 2), outcome, evidence_present: Boolean(toolExecution?.data), intent }
+        : { template, step_bucket: 'FEW', tool_ids: plannedTools.slice(0, 3), outcome },
+      requestMeta: { toolCallCount },
+    });
+    finalResult = synthesis.result;
+    aiValue = synthesis.result.value;
+    extraDeterministic = {
+      selection,
+      tool_execution: executions,
+      permitted_tools: permittedTools,
+      ...(isDynamic ? { intent } : { template }),
+    };
+  } else {
+    const scenarioId = body.scenario_id ?? capabilityScenarioIdForOperation(capability.product, capability.operation);
+    const inference = await runInference({
+      operation: capability.operation, scenarioId, parameters: context.params,
+    });
+    finalResult = inference.result;
+    aiValue = inference.result.value;
+  }
+
+  if (capability.id === 'E-FW-03') {
+    const recheck = evaluateFirewall({ text: aiValue.safe_rewrite });
+    const blocked = !['ALLOW', 'WARN'].includes(recheck.action);
+    extraDeterministic = {
+      recheck: { action: recheck.action, rule_id: recheck.rule_id ?? null },
+      rewrite_blocked: blocked,
+    };
+    if (blocked) {
+      aiValue = {
+        ...aiValue,
+        safe_rewrite: 'تعذر إنتاج إعادة صياغة آمنة لهذا الطلب؛ أعد صياغة الطلب بعبارات عامة دون العناصر المحظورة.',
+        limitation: 'رُفضت إعادة الصياغة من محرك الجدار الحتمي.',
+      };
+    }
+  }
+
+  let proposedActions = [];
+  if (capability.id === 'E-KR-04') {
+    aiValue = {
+      ...aiValue,
+      recommendations: aiValue.recommendations.map(item => ({
+        ...item,
+        operation_id: sanitizeRecommendedOperationId(item.operation_id, item.product),
+      })),
+    };
+    for (const item of aiValue.recommendations) {
+      if (!item.operation_id) continue;
+      try {
+        proposedActions.push(buildProposedAction({
+          proposalId: randomUUID(), product: item.product, operationId: item.operation_id,
+          label: item.step.slice(0, 160), description: item.expected_result.slice(0, 400),
+          rationale: item.rationale.slice(0, 600), parameters: {},
+          resourceReferences: workflowId ? [workflowId] : [],
+        }));
+      } catch { /* an operation from another product becomes a recommendation only */ }
+    }
+    extraDeterministic = { validated_operations: proposedActions.map(action => action.operation_id) };
+  }
+
+  signal?.throwIfAborted();
+  await recheckSession();
+  signal?.throwIfAborted();
+
+  return withTrial(identity, context.tenantId, 'read', async (db, { workspace, now, access }) => {
+    signal?.throwIfAborted();
+    if (!access.can_write) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
+    const receipt = finalResult.receipt;
+    const eventSlug = capability.product.replace(/-/g, '_');
+    const evidence = await ledgerAppend(db, {
+      tenantId: workspace.tenant_id, userId: identity.userId, now,
+      eventType: `capability.${eventSlug}.completed`,
+      payload: {
+        capability_id: capability.id, operation: operationKey,
+        ...inferenceEvidence(receipt, body.resource_id ?? capability.id, workflowId),
+        output_digest: receipt.outputDigest,
+        ...(toolCallCount ? { tool_call_count: toolCallCount } : {}),
+        ...(workflowId ? { workflow_id: workflowId } : {}),
+      },
+      event: {
+        policyVersion: receipt.promptVersion, correlationId: body.resource_id ?? capability.id,
+        ...(workflowId ? { workflowId } : {}),
+        idempotencyKey: `capability:${capability.id}:${receipt.inferenceId}`,
+      },
+    });
+    const intelligence = await intelligenceContract({
+      db, tenantId: workspace.tenant_id, receipt, evidence,
+      operationId: body.resource_id ?? capability.id, correlationId: body.resource_id ?? capability.id, workflowId,
+      product: capability.product, operation: capability.operation, status: 'COMPLETED',
+      deterministicResult: { ...context.deterministic, ...extraDeterministic },
+      aiValue,
+      policy: {
+        decision: 'ADVISORY_ONLY', policy_version: receipt.promptVersion,
+        requires_human_review: ['human-gate', 'kernel'].includes(capability.product),
+      },
+      evidenceReferences: [evidence.hash],
+    });
+    return {
+      capability_id: capability.id, mode: 'AI', operation: operationKey,
+      ...aiValue,
+      deterministic: { ...context.deterministic, ...extraDeterministic },
+      ...(proposedActions.length ? { proposed_actions: proposedActions } : {}),
+      inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence,
+    };
+  }, scopeOptions);
+}
+
 export async function summarizeWorkflow(identity, requestedTenant, workflowId, body = {}, signal, recheckSession) {
   if (!WORKFLOW_UUID.test(String(workflowId ?? ''))) {
     throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);

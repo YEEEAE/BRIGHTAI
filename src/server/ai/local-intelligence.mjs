@@ -4,6 +4,7 @@ import { KernelError } from '../kernel/core.mjs';
 import { localCompletion, localEnabled, localModel, localStructured } from '../secure-chat/ollama.mjs';
 import { assertLocalSyntheticProcessing } from '../governance/local-synthetic-policy.mjs';
 import { assertNoAuthorityFields } from './output-contract.mjs';
+import { capabilityOperations } from './capability-contracts.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -57,6 +58,7 @@ export const localIntelligenceOperations = Object.freeze({
     ...extensions,
   }), 'PROCESSING_ENVELOPE'),
   'risk-engine/assist': operationContract('risk-assist-v1', null, 'PROCESSING_ENVELOPE'),
+  ...capabilityOperations,
 });
 
 export function resolveLocalIntelligenceModel() {

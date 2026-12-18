@@ -463,19 +463,35 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["query"],
+                "required": [
+                  "query"
+                ],
                 "properties": {
-                  "query": { "type": "string", "minLength": 2, "maxLength": 300 },
-                  "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 300
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Tenant-scoped parameterized results; modelUsed is false" },
-          "400": { "description": "Unrecognized or invalid evidence query" },
-          "403": { "description": "Trial read access denied" }
+          "200": {
+            "description": "Tenant-scoped parameterized results; modelUsed is false"
+          },
+          "400": {
+            "description": "Unrecognized or invalid evidence query"
+          },
+          "403": {
+            "description": "Trial read access denied"
+          }
         }
       }
     },
@@ -906,6 +922,342 @@
           }
         }
       }
+    },
+    "/app/api/trial/workspace/capabilities": {
+      "get": {
+        "summary": "List the governed Phase E capability catalog for the trial workspace",
+        "responses": {
+          "200": {
+            "description": "Capability identifiers, products, operations and resource requirements"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "503": {
+            "description": "Workspace unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Run one governed capability (AI advisory or deterministic) against authorized synthetic data",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "capability_id"
+                ],
+                "properties": {
+                  "capability_id": {
+                    "type": "string",
+                    "pattern": "^E-(FW|RE|HG|LG|SC|KR)-\\d{2}$"
+                  },
+                  "resource_id": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "workflow_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{3,60}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "strictness": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "MEDIUM",
+                      "HIGH"
+                    ]
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "AVOID",
+                        "MITIGATE",
+                        "TRANSFER",
+                        "ACCEPT"
+                      ]
+                    },
+                    "maxItems": 4
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "depth": {
+                    "type": "string",
+                    "enum": [
+                      "brief",
+                      "standard",
+                      "detailed"
+                    ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "enum": [
+                      "brief",
+                      "standard",
+                      "detailed"
+                    ]
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "template": {
+                    "type": "string"
+                  },
+                  "report_type": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string",
+                    "enum": [
+                      "HOURS",
+                      "DAYS",
+                      "WEEKS"
+                    ]
+                  },
+                  "proposed_likelihood": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  },
+                  "proposed_impact": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  },
+                  "control_effectiveness": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "LOW",
+                      "MEDIUM",
+                      "HIGH"
+                    ]
+                  },
+                  "draft_policy": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "effect": {
+                        "type": "string",
+                        "enum": [
+                          "ALLOW",
+                          "WARN",
+                          "REDACT",
+                          "ESCALATE",
+                          "BLOCK"
+                        ]
+                      },
+                      "match_terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "maxItems": 5
+                      }
+                    }
+                  },
+                  "document": {
+                    "type": "object",
+                    "properties": {
+                      "filename": {
+                        "type": "string"
+                      },
+                      "mime": {
+                        "type": "string"
+                      },
+                      "content_base64": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Capability output with deterministic facts separated from advisory interpretation"
+          },
+          "400": {
+            "description": "Invalid capability input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Trial write access, product entitlement or processing envelope denied"
+          },
+          "404": {
+            "description": "Capability or referenced resource not found"
+          },
+          "422": {
+            "description": "Validation or claim-support failure"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          },
+          "503": {
+            "description": "Local model unavailable"
+          }
+        }
+      }
+    },
+    "/app/api/trial/workspace/approvals/{approvalId}/information-requests": {
+      "post": {
+        "summary": "Open a structured information request for a PENDING approval (reviewer only)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/approvalId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "questions",
+                  "rationale"
+                ],
+                "properties": {
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 300
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 500
+                  },
+                  "due_in_hours": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 72
+                  },
+                  "idempotency_key": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{8,64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created or idempotently replayed information request"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Reviewer role required or self-review blocked"
+          },
+          "404": {
+            "description": "Approval not found"
+          },
+          "409": {
+            "description": "Approval closed or an OPEN request already exists"
+          },
+          "410": {
+            "description": "Approval expired"
+          },
+          "422": {
+            "description": "Validation failure"
+          }
+        }
+      }
+    },
+    "/app/api/trial/workspace/approvals/{approvalId}/information-requests/{requestId}/response": {
+      "post": {
+        "summary": "Submit a human response to an OPEN information request",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/approvalId"
+          },
+          {
+            "$ref": "#/components/parameters/requestId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "response"
+                ],
+                "properties": {
+                  "response": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 800
+                  },
+                  "evidence_references": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "maxItems": 5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Information request marked RESPONDED with ledger evidence"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Requester or reviewer role required"
+          },
+          "404": {
+            "description": "Approval or information request not found"
+          },
+          "409": {
+            "description": "Request closed or expired"
+          },
+          "422": {
+            "description": "Validation failure"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -929,6 +1281,15 @@
       },
       "approvalId": {
         "name": "approvalId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "requestId": {
+        "name": "requestId",
         "in": "path",
         "required": true,
         "schema": {

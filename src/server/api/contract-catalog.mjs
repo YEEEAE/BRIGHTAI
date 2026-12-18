@@ -51,6 +51,7 @@ const NO_CONTENT = new Set(['POST /api/observability', 'POST /api/security/csp-r
 
 const DEFAULT_TEXT = 'نص اصطناعي للاختبار فقط';
 const PATTERN_SAMPLES = [
+  'E-FW-01',
   '11111111-1111-4111-8111-111111111111',
   'synthetic@example.test',
   'synthetic-key',

@@ -3,7 +3,7 @@ id: HG-COMPARISON
 version: 1.1.0
 product: human-gate
 operation: all
-activation: future
+activation: active
 role: Governance Decision Support Analyst
 ---
 # HG-COMPARISON

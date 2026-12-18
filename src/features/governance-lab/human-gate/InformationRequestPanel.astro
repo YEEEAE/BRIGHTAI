@@ -1,0 +1,29 @@
+<section class="hg-panel-card" data-info-request-panel aria-label="طلب معلومات إضافية">
+  <div class="section-heading">
+    <div><h3>طلب معلومات إضافية (E-HG-07)</h3></div>
+    <span class="decision-time" data-info-request-state>جارٍ التحميل…</span>
+  </div>
+  <p class="hg-advisory-note">
+    يفتح المراجع المخوّل طلب معلومات منظّمًا على طلب معلّق دون تغيير حالته؛ لا يُسجَّل الرد إلا من إنسان.
+  </p>
+  <div class="message-box">
+    <label for="info-request-approval">طلب الموافقة المعلّق</label>
+    <select id="info-request-approval" data-info-request-approval></select>
+    <label for="info-request-questions">الأسئلة (سطر لكل سؤال، حتى 5)</label>
+    <textarea id="info-request-questions" maxlength="1500" rows="2" dir="auto" data-info-request-questions></textarea>
+    <label for="info-request-rationale">المبرر</label>
+    <input id="info-request-rationale" maxlength="500" dir="auto" data-info-request-rationale />
+    <div class="action-group">
+      <button type="button" class="btn-primary" data-info-request-submit>إرسال طلب المعلومات</button>
+    </div>
+    <div class="error-note" role="alert" data-info-request-error></div>
+  </div>
+  <div class="message-box" data-info-request-open hidden>
+    <p><strong>طلب مفتوح:</strong> <span data-info-request-questions-view dir="auto"></span></p>
+    <label for="info-request-response">الرد على طلب المعلومات</label>
+    <textarea id="info-request-response" maxlength="800" rows="2" dir="auto" data-info-request-response></textarea>
+    <div class="action-group">
+      <button type="button" class="btn-secondary" data-info-request-respond>إرسال الرد</button>
+    </div>
+  </div>
+</section>

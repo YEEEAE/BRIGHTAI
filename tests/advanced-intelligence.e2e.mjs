@@ -11,7 +11,7 @@
 // configured single model.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -497,12 +497,12 @@ try {
   )).rows[0].n, kernelAttemptsBefore, 'unapproved processing consumes no quota');
 
   // 15. Governed memory policy (deterministic, no tenant data leak).
-  const memoryDigest = 'b'.repeat(64);
+  const memDiag = text => createHash('sha256').update(text, 'utf8').digest('hex');
   const memorySessionId = randomUUID();
   const memoryContext = buildGovernedMemoryContext({
     rows: [
-      { id: randomUUID(), tenant_id: tenantA, user_id: userA, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'سياق مصرح', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: new Date(Date.now() + 60000).toISOString() },
-      { id: randomUUID(), tenant_id: tenantB, user_id: userB, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'ذاكرة سرية لمستأجر آخر', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: new Date(Date.now() + 60000).toISOString() },
+      { id: randomUUID(), tenant_id: tenantA, user_id: userA, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'سياق مصرح', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memDiag('سياق مصرح'), expires_at: new Date(Date.now() + 60000).toISOString() },
+      { id: randomUUID(), tenant_id: tenantB, user_id: userB, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'ذاكرة سرية لمستأجر آخر', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memDiag('ذاكرة سرية لمستأجر آخر'), expires_at: new Date(Date.now() + 60000).toISOString() },
     ],
     scope: { tenantId: tenantA, userId: userA, role: 'OWNER', sessionId: memorySessionId }, memoryClass: 'CONVERSATION',
   });

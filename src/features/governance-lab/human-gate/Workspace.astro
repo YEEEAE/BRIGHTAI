@@ -1,5 +1,6 @@
 ---
 import { scenarioPresets } from './types';
+import InformationRequestPanel from './InformationRequestPanel.astro';
 import './styles.css';
 ---
 
@@ -114,6 +115,8 @@ import './styles.css';
               <p class="hg-advisory-note">استشارية فقط؛ لا تمنح قرارًا ولا إذن تنفيذ. تُرسل رموز تصنيف محدودة عبر بوابة المعالجة المشتركة.</p>
               <div class="hg-advisory-result" data-hg-advisory-result role="status">لم تُطلب توصية بعد.</div>
             </div>
+
+            <InformationRequestPanel />
           </div>
 
           <div>

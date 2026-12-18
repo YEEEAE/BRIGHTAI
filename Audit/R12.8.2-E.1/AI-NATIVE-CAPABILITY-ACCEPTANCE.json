@@ -1,0 +1,134 @@
+{
+  "contract": "aigas-phase-e1-acceptance-v1",
+  "phase": "R12.8.2-E.1",
+  "title": "AI-Native Capability Completion & Operational Closure",
+  "generatedAt": "2026-12-18T07:49:29Z",
+  "repository": {
+    "revision": "958b85ac6e6f7d2f0b238c28628094c89aec3a86",
+    "branch": "main",
+    "workingTree": "MODIFIED_NOT_COMMITTED",
+    "pushAuthorized": false,
+    "deploymentPerformed": false,
+    "productionMigrationsApplied": false
+  },
+  "modelConfiguration": {
+    "provider": "groq",
+    "mode": "GROQ_ONLY",
+    "configuredModelEnv": "GROQ_MODEL",
+    "configuredModel": "openai/gpt-oss-120b",
+    "additionalProvidersOrModels": false,
+    "liveGroqVerification": "NOT RUN"
+  },
+  "capabilityFramework": {
+    "version": "aigas-capability-framework-v1",
+    "catalogModule": "src/server/ai/capability-catalog.mjs",
+    "capabilities": 35,
+    "advisory": 30,
+    "deterministic": 4,
+    "workflow": 1,
+    "registeredOperations": 32,
+    "capabilityScenarios": 32,
+    "authority": "ADVISORY_ONLY",
+    "decisionEffect": "NONE",
+    "deterministicEnginesCallModel": false,
+    "authorityFieldsRejected": 422
+  },
+  "instructionRegistry": {
+    "verified": true,
+    "instructionFiles": 83,
+    "inventoryIds": 77,
+    "activeCount": 77,
+    "futureCount": 0,
+    "syncCheck": { "ok": true }
+  },
+  "apiSurface": {
+    "paths": 108,
+    "methods": 177,
+    "publishedOperations": 134,
+    "registerEntries": 177,
+    "headProjections": 43,
+    "newEndpoints": [
+      "GET /app/api/trial/workspace/capabilities",
+      "POST /app/api/trial/workspace/capabilities",
+      "POST /app/api/trial/workspace/approvals/[approvalId]/information-requests",
+      "POST /app/api/trial/workspace/approvals/[approvalId]/information-requests/[requestId]/response"
+    ],
+    "trialOpenapiPaths": 28
+  },
+  "ui": {
+    "capabilityPanel": "src/features/governance-lab/capabilities/CapabilityPanel.astro",
+    "capabilityController": "src/features/governance-lab/capabilities/controller.ts",
+    "informationRequestPanel": "src/features/governance-lab/human-gate/InformationRequestPanel.astro",
+    "informationRequestController": "src/features/governance-lab/human-gate/information-request.ts",
+    "catalogLoadUsesModel": false
+  },
+  "migration": {
+    "file": "migrations/0070_aigas_trial_approval_info_requests.sql",
+    "scope": "LOCAL_SOURCE_ONLY",
+    "appliedToProduction": false,
+    "table": "aigas_trial_approval_info_requests",
+    "rls": true,
+    "restrictiveClientDeny": true,
+    "approvalRowMutated": false,
+    "idempotencyKeyBound": true,
+    "singleOpenRequestPerApproval": true
+  },
+  "security": {
+    "deterministicAuthority": "PASS",
+    "tenantScopedCollectors": "PASS",
+    "syntheticProcessingEnvelope": "PASS",
+    "authorityFieldRejection": "PASS",
+    "singleGroqModelUnchanged": "PASS",
+    "noSecretsInReport": true
+  },
+  "verificationRuns": {
+    "typecheck": { "command": "npm run typecheck", "result": "PASS", "errors": 0 },
+    "build": { "command": "npm run build", "result": "PASS" },
+    "unitCapabilities": { "command": "node --test tests/r1282e1-capabilities.test.mjs", "result": "PASS", "tests": 12, "failed": 0 },
+    "targetedRegression": {
+      "command": "node --test tests/r1271-prompt-registry.test.mjs tests/r1282d-intelligence.test.mjs tests/api-contract-coverage.test.mjs tests/api-contract-catalog.test.mjs tests/trial-openapi.test.mjs tests/migration-order.test.mjs tests/r1282e1-capabilities.test.mjs",
+      "result": "PASS",
+      "failed": 0
+    },
+    "fullUnitSuite": {
+      "command": "node --test tests/*.test.mjs",
+      "tests": 1114,
+      "pass": 1080,
+      "fail": 1,
+      "skipped": 33,
+      "failure": "tests/api-contract-status.test.mjs real-429 case is rate-limit-order dependent when run in parallel; passes 10/10 when run alone"
+    },
+    "databaseE2E": { "command": "node tests/ai-native-evolution.e2e.mjs", "result": "SKIP", "reason": "AI_NATIVE_EVOLUTION_TEST_DATABASE_URL not set" },
+    "liveGroq": "NOT RUN"
+  },
+  "capabilityCoverage": {
+    "previouslyImplemented": 1,
+    "implementedInThisPhase": 35,
+    "fullyImplementedTotal": 36,
+    "l5OperationallyVerified": 0,
+    "operationallyVerifiedNote": "No database-backed end-to-end run and no live provider verification were executed in this environment."
+  },
+  "remainingBlockers": [
+    "Database-backed end-to-end verification not run (no local test database URL configured).",
+    "Migration 0070 is local source only; not applied to Neon/Production.",
+    "Live Groq verification NOT RUN.",
+    "8 knowledge sources remain pending verification.",
+    "UI behavior not exercised in a real browser (no running app/DB session)."
+  ],
+  "phaseFHandoff": {
+    "capabilityCatalogIsSingleSourceOfTruth": true,
+    "advisoryVsDeterministicSeparated": true,
+    "proposedActionsServerOwned": true,
+    "generativeUiReady": false,
+    "generativeUiPhase": "R12.8.2-F"
+  },
+  "ownerDecisionsRequired": [
+    "Approve applying migration 0070 to staging/production when database access is authorized.",
+    "Authorize a database-backed E2E run and a live Groq verification run.",
+    "Decide whether pending knowledge sources are approved before Phase F."
+  ],
+  "finalDecision": "CONDITIONAL GO",
+  "finalDecisionDetail": "Local engineering for Phase E.1 is complete and verified by typecheck, build, unit and contract tests; production, database-backed E2E, live provider verification and L5 operational verification remain gated on owner authorization.",
+  "noPushNoDeploy": true,
+  "noSecretsInReport": true
+}

@@ -17,7 +17,7 @@ test('every active instruction maps to a real operation and future ones are expl
   const active = inventory.filter(item => item.activation === 'active');
   const future = inventory.filter(item => item.activation === 'future');
   assert.ok(active.length > 0);
-  assert.ok(future.length > 0);
+  assert.equal(future.length, 0, 'R12.8.2-E.1 activated every future instruction against a real runtime operation');
   for (const item of active) assert.ok(item.usedBy.length > 0, item.id);
   for (const item of future) assert.equal(item.usedBy.length, 0, item.id);
   const operations = Object.keys(promptRegistry.operations);

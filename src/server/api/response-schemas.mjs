@@ -287,6 +287,10 @@ export const responseSchemas = {
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
     authority: z.literal('ADVISORY_ONLY'), workflow_id: id.optional(), intelligence: record.optional(),
   }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/information-requests': z.strictObject({ information_request: record }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/information-requests/[requestId]/response': z.strictObject({ information_request: record }),
+  'GET /app/api/trial/workspace/capabilities': z.strictObject({ capabilities: rows }),
+  'POST /app/api/trial/workspace/capabilities': z.record(z.string(), z.json()),
   'GET /app/api/trial/workspace/ledger': z.strictObject({ entries: rows }),
   'GET /app/api/trial/workspace/ledger/verify': z.strictObject({
     state: z.enum(['VERIFIED', 'BLOCKED', 'UNVERIFIED']), reason: z.string(), checked: z.number().int(),

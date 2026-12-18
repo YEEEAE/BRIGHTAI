@@ -15,6 +15,7 @@ import {
   resolveKnowledgeCitation, sourceIsVerified, verificationTier, knowledgeTrustClass,
   isAuthoritativeRegulatoryEvidence,
 } from './knowledge-registry.mjs';
+import { CAPABILITY_OPERATION_BY_KEY } from './capability-catalog.mjs';
 
 export const RETRIEVAL_CONTRACT_VERSION = 'aigas-governed-retrieval-v1';
 
@@ -400,8 +401,11 @@ export function knowledgeQueryForOperation({ product, operation, parameters = {}
       }[topic] ?? 'AI governance security privacy controls';
     case 'kernel/workflow-summary':
       return `AIGAS workflow governance NIST AI RMF ISO 42001 ISO 23894 ${parameters.workflow_state ?? ''} ${(parameters.product_origins ?? []).join(' ')}`;
-    default:
+    default: {
+      const capabilityQuery = CAPABILITY_OPERATION_BY_KEY[`${product}/${operation}`]?.knowledgeQuery;
+      if (capabilityQuery) return capabilityQuery;
       return `${product} ${operation} AI governance`;
+    }
   }
 }
 
@@ -419,13 +423,31 @@ export function retrieveKnowledgeForOperation({ product, operation, parameters =
   });
 }
 
+const ARABIC_INDIC = /[\u0660-\u0669\u06F0-\u06F9]/g;
+export function normalizeIndicDigits(value) {
+  return String(value ?? '').replace(ARABIC_INDIC, digit => {
+    const code = digit.charCodeAt(0);
+    return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
+  });
+}
+
+// An unsupported absolute compliance conclusion is never acceptable without a
+// verified source: a mapping or a policy reference is not proof of compliance.
+const UNSUPPORTED_COMPLIANCE = /(?:ملتزم(?:ة|ون)?\s*(?:بالكامل|كليً?ا|تمامً?ا)|امتثال\s*(?:كامل|تام)|مطابق\s*(?:بالكامل|تمامً?ا)|fully\s+compliant|100%\s*compliant|certified\s+compliant)/i;
+
 // Checks that a model answer's explicit article/clause and named framework
 // claims are actually present in the chunks of the sources it cites. A source
 // identifier alone is never treated as proof that an arbitrary statement came
 // from that source.
 export function assertClaimSupport({ text = '', references = [], retrieval = null } = {}) {
   const cited = new Set(Array.isArray(references) ? references : []);
-  if (cited.size === 0) return Object.freeze({ ok: true, checked: 0 });
+  const claimText = normalizeIndicDigits(String(text ?? ''));
+  if (cited.size === 0) {
+    if (UNSUPPORTED_COMPLIANCE.test(claimText)) {
+      throw new KernelError(422, 'KNOWLEDGE_CLAIM_UNSUPPORTED', 'ادعاء امتثال مطلق بلا مرجع متحقق غير مدعوم.');
+    }
+    return Object.freeze({ ok: true, checked: 0 });
+  }
   const allowed = retrieval ? new Set(Array.isArray(retrieval?.citedSourceIds) ? retrieval.citedSourceIds : []) : null;
   for (const id of cited) {
     if (allowed && !allowed.has(id)) {
@@ -446,17 +468,18 @@ export function assertClaimSupport({ text = '', references = [], retrieval = nul
     .filter(item => cited.has(item.sourceId))
     .map(item => `${item.text}\n${item.clauseRef ?? ''}\n${getKnowledgeSource(item.sourceId)?.keyPoints?.join('\n') ?? ''}`)
     .join('\n');
-  const normalized = normalizeKnowledgeText(citedText);
-  const claims = [...String(text).matchAll(/(?:المادة|Article)\s*(\d+)/gi)].map(match => Number(match[1]));
+  const normalized = normalizeKnowledgeText(normalizeIndicDigits(citedText));
+  const claims = [...claimText.matchAll(/(?:المادة|الماده|البند|Article)\s*\(?\s*(\d+)\s*\)?/gi)]
+    .map(match => Number(match[1]));
   const unsupported = [];
   for (const article of new Set(claims)) {
-    const pattern = new RegExp(`(?:المادة|article)\\s*${article}(?:\\D|$)`);
+    const pattern = new RegExp(`(?:المادة|الماده|البند|article)\\s*\\(?\\s*${article}\\s*\\)?(?:\\D|$)`);
     if (!pattern.test(normalized)) unsupported.push(`ARTICLE_${article}`);
   }
   if (unsupported.length) {
     throw new KernelError(422, 'KNOWLEDGE_CLAIM_UNSUPPORTED', 'احتوى المخرج على إحالة مادة لا يدعمها النص المسترجع.');
   }
-  const frameworkIds = [...String(text).matchAll(/\b(?:LLM\d{2}|ASI\d{2}|ISO(?:\/IEC)?\s*\d{4,5})\b/gi)].map(match => normalizeKnowledgeText(match[0]));
+  const frameworkIds = [...claimText.matchAll(/\b(?:LLM\d{2}|ASI\d{2}|ISO(?:\/IEC)?\s*\d{4,5})\b/gi)].map(match => normalizeKnowledgeText(match[0]));
   for (const claim of new Set(frameworkIds)) {
     if (!normalized.includes(claim)) unsupported.push(claim.toUpperCase());
   }

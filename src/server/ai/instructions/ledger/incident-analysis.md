@@ -3,7 +3,7 @@ id: LD-INCIDENT
 version: 1.0.0
 product: ledger
 operation: all
-activation: future
+activation: active
 role: AI Governance Evidence and Audit Analyst
 ---
 # LD-INCIDENT

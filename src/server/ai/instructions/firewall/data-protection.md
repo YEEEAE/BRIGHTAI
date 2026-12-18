@@ -3,7 +3,7 @@ id: FW-DATA-PROTECTION
 version: 1.0.0
 product: firewall
 operation: all
-activation: future
+activation: active
 role: AI Security Analyst
 ---
 # FW-DATA-PROTECTION

@@ -3,7 +3,7 @@ id: FW-POLICY-EXPLANATION
 version: 1.1.0
 product: firewall
 operation: all
-activation: future
+activation: active
 role: AI Security Analyst
 ---
 # FW-POLICY-EXPLANATION

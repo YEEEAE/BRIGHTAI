@@ -3,7 +3,7 @@ id: LD-GAPS
 version: 1.1.0
 product: ledger
 operation: all
-activation: future
+activation: active
 role: Audit Evidence Analyst
 ---
 # LD-GAPS

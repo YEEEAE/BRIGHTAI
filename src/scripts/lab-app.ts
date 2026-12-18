@@ -3,6 +3,8 @@ import { labRouteForSlug } from '../shared/lab-routes.mjs';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { mountHumanGate } from '../features/governance-lab/human-gate/controller';
 import { mountKernel } from '../features/governance-lab/kernel/controller';
+import { mountCapabilities } from '../features/governance-lab/capabilities/controller';
+import { mountInformationRequest } from '../features/governance-lab/human-gate/information-request';
 import { mountLedger } from '../features/governance-lab/ledger/controller';
 import type { LedgerEntry } from '../features/governance-lab/ledger/types';
 import { ledgerEventDisplay } from '../features/governance-lab/ledger/event-labels';
@@ -195,6 +197,10 @@ function start(root: HTMLElement) {
       const element = root.querySelector<HTMLElement>('[data-kernel-workflows]');
       if (element) kernel = mountKernel(element, { call, post, openEvidence, refresh: load });
     }
+    const capabilityPanel = root.querySelector<HTMLElement>('[data-capability-panel]');
+    if (capabilityPanel) mountCapabilities(capabilityPanel, { call, post });
+    const infoRequestPanel = root.querySelector<HTMLElement>('[data-info-request-panel]');
+    if (infoRequestPanel) mountInformationRequest(infoRequestPanel, { call, post, refresh: load });
   }
 
   function renderClock(summary: Summary) {
