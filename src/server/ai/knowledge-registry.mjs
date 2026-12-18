@@ -150,6 +150,30 @@ export function sourceIsVerified(source) {
   return source?.verification?.verified === true && verificationTier(source) === 'VERIFIED';
 }
 
+// Separates the kinds of evidence a client is allowed to rely on. This is a
+// property of the registry record, never of a model-generated citation.
+export const KNOWLEDGE_TRUST_CLASSES = Object.freeze([
+  'VERIFIED_AUTHORITATIVE', 'VERIFIED_GUIDANCE', 'VERIFIED_INTERNAL',
+  'PARTIAL_REFERENCE', 'PENDING_METADATA', 'SUPERSEDED',
+]);
+
+export function knowledgeTrustClass(source) {
+  if (!source) return 'PENDING_METADATA';
+  if (source.superseded) return 'SUPERSEDED';
+  const tier = verificationTier(source);
+  if (tier === 'PENDING') return 'PENDING_METADATA';
+  if (tier === 'PARTIAL') return 'PARTIAL_REFERENCE';
+  if (source.visibility === 'INTERNAL_PRODUCT') return 'VERIFIED_INTERNAL';
+  if (['BINDING_LEGISLATION', 'REGULATORY_REQUIREMENT', 'MANDATORY_ORGANIZATIONAL_POLICY'].includes(source.bindingStatus)) {
+    return 'VERIFIED_AUTHORITATIVE';
+  }
+  return 'VERIFIED_GUIDANCE';
+}
+
+export function isAuthoritativeRegulatoryEvidence(source) {
+  return knowledgeTrustClass(source) === 'VERIFIED_AUTHORITATIVE';
+}
+
 // Authorization-aware source access. A retrieval scope never grants access to
 // another tenant's documents, another user's documents, or synthetic demo
 // knowledge unless the scope explicitly runs synthetic processing.
@@ -174,9 +198,10 @@ export function isAuthorizedSource(source, scope = {}) {
 }
 
 export function listKnowledgeSources({ scope = {}, filters = {} } = {}) {
-  const { jurisdiction, category, bindingStatus, minAuthority, requireVerified, includePending, includeSuperseded } = filters;
+  const { jurisdiction, category, bindingStatus, minAuthority, requireVerified, includePending, includeSuperseded, product } = filters;
+  const effectiveScope = product ? { ...scope, product } : scope;
   return knowledgeRegistry.sources.filter(source => {
-    if (!isAuthorizedSource(source, scope)) return false;
+    if (!isAuthorizedSource(source, effectiveScope)) return false;
     if (jurisdiction && source.jurisdiction !== jurisdiction) return false;
     if (category && source.category !== category) return false;
     if (bindingStatus && source.bindingStatus !== bindingStatus) return false;
@@ -188,7 +213,7 @@ export function listKnowledgeSources({ scope = {}, filters = {} } = {}) {
   });
 }
 
-export function resolveKnowledgeCitation(id, scope = {}, { allowedSourceIds, requireVerified = false } = {}) {
+export function resolveKnowledgeCitation(id, scope = {}, { allowedSourceIds, requireVerified = true } = {}) {
   if (typeof id !== 'string' || !id.trim()) {
     throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'مرجع معرفة غير صالح.');
   }
@@ -219,6 +244,8 @@ export function resolveKnowledgeCitation(id, scope = {}, { allowedSourceIds, req
     verificationTier: verificationTier(source),
     verified: sourceIsVerified(source),
     verifiedAt: source.verification.lastVerifiedAt,
+    trustClass: knowledgeTrustClass(source),
+    authoritativeAsRegulatoryEvidence: isAuthoritativeRegulatoryEvidence(source),
     licensingStatus: source.licensing.status,
     limitations: [source.applicability.limitations, source.verification.note],
   });
@@ -239,7 +266,11 @@ export function knowledgeManifest() {
     byJurisdiction: countBy('jurisdiction'),
     byVisibility: countBy('visibility'),
     byVerification: countBy('verification'),
+    byTrustClass: Object.freeze(Object.fromEntries(
+      [...new Set(sources.map(knowledgeTrustClass))].sort().map(value => [value, sources.filter(source => knowledgeTrustClass(source) === value).length]),
+    )),
     verifiedSources: sources.filter(sourceIsVerified).length,
+    verifiedAuthoritativeSources: sources.filter(isAuthoritativeRegulatoryEvidence).length,
     partialSources: sources.filter(source => verificationTier(source) === 'PARTIAL').length,
     pendingSources: sources.filter(source => verificationTier(source) === 'PENDING').length,
     restrictedLicensing: sources.filter(source => source.licensing.status === 'COPYRIGHT_RESTRICTED').length,

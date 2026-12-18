@@ -1,0 +1,305 @@
+{
+  "contract": "aigas-phase-e-acceptance-v1",
+  "phase": "R12.8.2-E",
+  "generatedAt": "2026-12-18T04:34:10Z",
+  "repository": {
+    "revision": "99212d8bd7a4649a89ed00ac92c8010ad723e2d9",
+    "branch": "main",
+    "workingTree": "MODIFIED_NOT_COMMITTED",
+    "pushAuthorized": false,
+    "deploymentPerformed": false
+  },
+  "modelConfiguration": {
+    "provider": "groq",
+    "mode": "GROQ_ONLY",
+    "configuredModelEnv": "GROQ_MODEL",
+    "configuredModel": "openai/gpt-oss-120b",
+    "hardcodedRuntimeDefault": false,
+    "additionalProvidersOrModels": false,
+    "liveGroqVerification": "NOT RUN"
+  },
+  "instructionStatus": {
+    "registryVersion": "aigas-prompt-registry-v2",
+    "verified": true,
+    "instructionCount": 54,
+    "activeCount": 30,
+    "futureCount": 24,
+    "operationCount": 7,
+    "missing": [],
+    "conflicting": [],
+    "outdated": [],
+    "unusedActive": [],
+    "kernelOutputContract": "workflow-summary-v2",
+    "newActiveInstructions": 0
+  },
+  "capabilityInventory": [
+    {
+      "product": "firewall",
+      "operation": "trial-explanation",
+      "entryPoint": "POST /app/api/trial/workspace/firewall-advisory",
+      "ui": "src/features/governance-lab/firewall",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": "firewall-findings",
+      "toolSelection": "SERVER_DETERMINISTIC",
+      "notes": "Existing advisory path; Phase E adds bounded read-only tool audit and deterministic mismatch rejection. Full E-FW-01..05 product evolution not implemented."
+    },
+    {
+      "product": "risk-engine",
+      "operation": "trial-explanation",
+      "entryPoint": "POST /app/api/trial/workspace/risk-advisory",
+      "ui": "src/features/governance-lab/risk-engine",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": "risk-assessment",
+      "toolSelection": "SERVER_DETERMINISTIC",
+      "notes": "Existing advisory path; Phase E connects risk-assessment tool. E-RE-01/03/04/06 not implemented."
+    },
+    {
+      "product": "human-gate",
+      "operation": "trial-advisory",
+      "entryPoint": "POST /app/api/trial/workspace/approvals/[approvalId]/advisory",
+      "ui": "src/features/governance-lab/human-gate",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": "approval-state",
+      "toolSelection": "SERVER_DETERMINISTIC",
+      "notes": "Human decision remains PENDING; E-HG-07 request-information workflow not implemented."
+    },
+    {
+      "product": "ledger",
+      "operation": "trial-explanation",
+      "entryPoint": "POST /app/api/trial/workspace/ledger/advisory",
+      "ui": "src/features/governance-lab/ledger",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": "ledger-evidence",
+      "toolSelection": "SERVER_DETERMINISTIC",
+      "notes": "Existing evidence category explanation; chain verification remains deterministic."
+    },
+    {
+      "product": "ledger",
+      "operation": "evidence-search",
+      "entryPoint": "POST /app/api/trial/workspace/ledger/search",
+      "ui": "src/features/governance-lab/ledger (search submit + status)",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": null,
+      "toolSelection": "NO_MODEL_DETERMINISTIC_ALLOWLIST",
+      "modelUsed": false,
+      "contract": "aigas-evidence-query-v1",
+      "filters": ["products", "eventTypes", "decisions", "workflowId", "referenceId", "correlationId", "from", "to"],
+      "sql": "PARAMETERIZED_ONLY",
+      "tenantScoped": true
+    },
+    {
+      "product": "secure-chat",
+      "operation": "trial-completion",
+      "entryPoint": "POST /app/api/trial/workspace/secure-chat",
+      "ui": "src/features/governance-lab/secure-chat",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": null,
+      "toolSelection": "NO_MODEL_TOOL_CALLING",
+      "notes": "Synthetic-only processing preserved; deterministic local provider used for acceptance. E-SC-02/03/06/07 not implemented."
+    },
+    {
+      "product": "kernel",
+      "operation": "workflow-summary",
+      "entryPoint": "POST /app/api/trial/workspace/workflows/[workflowId]/summary",
+      "ui": "src/features/governance-lab/kernel",
+      "status": "L4_LOCAL_VERIFIED",
+      "deterministicAuthority": true,
+      "toolConnected": "workflow-state",
+      "toolSelection": "SERVER_DETERMINISTIC",
+      "outputContract": "workflow-summary-v2",
+      "requiredOutputFields": ["summary", "recommendations"],
+      "notes": "Cross-product context and cache authorization signature retained; recommendations mapped to ai_output.recommendations."
+    }
+  ],
+  "maturityLevels": {
+    "scale": ["L0_MISSING", "L1_REGISTERED", "L2_BACKEND_IMPLEMENTED", "L3_UI_INTEGRATED", "L4_GOVERNANCE_EVIDENCE_OPERATIONAL_INTEGRATION", "L5_OPERATIONALLY_VERIFIED"],
+    "operations": {
+      "firewall/trial-explanation": "L4",
+      "risk-engine/trial-explanation": "L4",
+      "human-gate/trial-advisory": "L4",
+      "ledger/trial-explanation": "L4",
+      "ledger/evidence-search": "L4",
+      "secure-chat/trial-completion": "L4",
+      "kernel/workflow-summary": "L4"
+    },
+    "highestLevelClaimed": "L4",
+    "operationalL5Count": 0,
+    "l5BlockedBy": "live Groq verification NOT RUN; no production operation verification"
+  },
+  "runtimeOperationIds": [
+    "firewall/trial-explanation",
+    "risk-engine/trial-explanation",
+    "human-gate/trial-advisory",
+    "ledger/trial-explanation",
+    "ledger/evidence-search",
+    "secure-chat/trial-completion",
+    "kernel/workflow-summary"
+  ],
+  "interfaceAvailability": {
+    "ledgerSearch": {
+      "status": "AVAILABLE_LOCAL",
+      "api": "POST /app/api/trial/workspace/ledger/search",
+      "ui": "mountLedger search button + Enter + server-result status",
+      "openapi": "docs/openapi/trial-workspace.json",
+      "requestSchema": "src/server/api/request-schemas.mjs",
+      "responseSchema": "src/server/api/response-schemas.mjs",
+      "routeRegistry": "src/server/api/routes.mjs"
+    },
+    "otherProductAdvisories": "Existing Phase A.1/D entry points retained; no generic chat panel added",
+    "proposedActions": "NOT IMPLEMENTED"
+  },
+  "toolIntegration": {
+    "registeredTools": 7,
+    "writeToolsEnabled": false,
+    "prohibitedCapabilities": ["SQL_EXECUTION", "SHELL_EXECUTION", "FILESYSTEM_ACCESS", "ARBITRARY_HTTP", "PRODUCTION_ADMINISTRATION", "CREDENTIAL_ACCESS", "SECRET_MANAGEMENT", "DATABASE_WRITE"],
+    "runtimeConnectedTools": [
+      {"toolId": "firewall-findings", "operation": "firewall/trial-explanation"},
+      {"toolId": "risk-assessment", "operation": "risk-engine/trial-explanation"},
+      {"toolId": "approval-state", "operation": "human-gate/trial-advisory"},
+      {"toolId": "ledger-evidence", "operation": "ledger/trial-explanation"},
+      {"toolId": "workflow-state", "operation": "kernel/workflow-summary"}
+    ],
+    "registeredNotRuntimeConnected": ["knowledge-search", "workspace-metadata"],
+    "modelSelectableTools": 0,
+    "selectionMode": "SERVER_DETERMINISTIC",
+    "boundedBudget": {"maxToolCallsPerOperation": 1, "unlimitedLoops": false},
+    "toolAuditRecordedInLedger": true,
+    "toolEvidenceMismatchRejected": true
+  },
+  "knowledgeVerification": {
+    "sourceCount": 23,
+    "chunkCount": 27,
+    "verifiedSources": 14,
+    "verifiedAuthoritativeSources": 3,
+    "partialSources": 1,
+    "pendingSources": 8,
+    "restrictedLicensing": 6,
+    "fullTextIncluded": false,
+    "byTrustClass": {
+      "VERIFIED_AUTHORITATIVE": 3,
+      "VERIFIED_GUIDANCE": 10,
+      "VERIFIED_INTERNAL": 1,
+      "PARTIAL_REFERENCE": 1,
+      "PENDING_METADATA": 8
+    },
+    "contextRejectsUnverified": true,
+    "claimSupportEnforced": true,
+    "claimSupportErrorCode": "KNOWLEDGE_CLAIM_UNSUPPORTED",
+    "fabricatedCitationRejected": true,
+    "noEmbeddingOrRerankModels": true
+  },
+  "securityFindings": [
+    {"id": "E-SEC-01", "status": "PASS", "finding": "Evidence search uses allowlisted filters and bound parameters only; raw query text is never interpolated and modelUsed is false."},
+    {"id": "E-SEC-02", "status": "PASS", "finding": "All five connected evidence tools are read-only, tenant-scoped, role-authorized, bounded to one call, and recorded as safe audit metadata."},
+    {"id": "E-SEC-03", "status": "PASS", "finding": "Governed memory context fails closed on missing tenant, user, role, session/run, ACL, consent, digest, expiry, revocation or cross-tenant row."},
+    {"id": "E-SEC-04", "status": "PASS", "finding": "Unverified/pending knowledge is rejected at context assembly, and cited clause/framework claims must be present in the cited retrieved text."},
+    {"id": "E-SEC-05", "status": "PASS", "finding": "Synthetic-only processing restriction remains enforced; no customer content sent to any provider; live Groq not called."},
+    {"id": "E-SEC-06", "status": "PASS", "finding": "Deterministic product authority unchanged: firewall action/rule, risk score/level, approval PENDING, ledger hash chain VERIFIED, workflow state unchanged."},
+    {"id": "E-SEC-07", "status": "PASS", "finding": "Single configured Groq model resolution verified in-process; every simulated provider call used openai/gpt-oss-120b."}
+  ],
+  "inheritedGaps": [
+    {"id": "D-01", "status": "PARTIAL", "note": "23 sources/27 chunks; 14 verified including 3 authoritative; 1 partial; 8 pending. No clause text reproduction."},
+    {"id": "D-02", "status": "PASS_LOCAL", "note": "Verified-source gate + claim support; fabricated source and fabricated article rejected."},
+    {"id": "D-03", "status": "PASS_LOCAL", "note": "Strict memory ownership/session/consent/expiry/revocation enforcement."},
+    {"id": "D-04", "status": "PRESERVED", "note": "Historical Phase D NOT RUN preserved; inherited journey rerun under Phase E local scenario."},
+    {"id": "D-05", "status": "NOT_RUN", "note": "Live Groq verification not performed."},
+    {"id": "D-06", "status": "PARTIAL", "note": "Knowledge coverage remains limited and 8 sources pending."},
+    {"id": "D-07", "status": "PASS_LOCAL", "note": "5 of 7 registered tools runtime-connected to authorized operations."},
+    {"id": "D-08", "status": "NOT_IMPLEMENTED", "note": "No model-assisted tool selection; deterministic bounded server selection."},
+    {"id": "D-09", "status": "PRESERVED", "note": "Synthetic-only remote processing restriction unchanged."},
+    {"id": "D-10", "status": "PASS_LOCAL", "note": "Final build/typecheck/unit/E2E run on final working tree; no production claim."},
+    {"id": "C-01", "status": "PASS_LOCAL_VIA_PHASE_E_SCENARIO", "note": "Inherited scenario PASS with local deterministic provider."},
+    {"id": "C-02", "status": "NOT_RUN", "note": "Fresh live Secure Chat inference not verified."},
+    {"id": "C-03", "status": "PRESERVED", "note": "Restricted free-text processing remains blocked."},
+    {"id": "C-04", "status": "OPEN", "note": "Human Gate request-information workflow not implemented."},
+    {"id": "C-05", "status": "PRESERVED", "note": "Legacy seeded provenance path retained without expansion."},
+    {"id": "C-06", "status": "UNCHANGED", "note": "No commercial quota or purchase change."},
+    {"id": "C-07", "status": "ADDRESSED_IN_NEW_SCENARIO", "note": "Evidence directory created on demand when configured."},
+    {"id": "B-03", "status": "OPEN", "note": "Specialist processing authorization remains an external governance dependency."},
+    {"id": "B-07", "status": "PARTIAL", "note": "Relevant regression subset rerun; not a full historical suite rerun."},
+    {"id": "B-08", "status": "NOT_RUN", "note": "Production OAuth not verified."},
+    {"id": "B-10", "status": "OPEN", "note": "Data residency review remains unchanged."},
+    {"id": "B-11", "status": "OPEN", "note": "Recovery and resilience limitations remain unchanged."}
+  ],
+  "acceptance": {
+    "identifier": "AIGAS-AI-NATIVE-EVOLUTION-E2E-001",
+    "status": "PASS_LOCAL_DETERMINISTIC_PROVIDER_ONLY",
+    "mode": "LOCAL_DETERMINISTIC_PROVIDER",
+    "liveGroq": "NOT RUN",
+    "inheritedScenario": "AIGAS-ADVANCED-INTELLIGENCE-E2E-001",
+    "inheritedScenarioStatus": "PASS",
+    "providerCallsSimulated": 6,
+    "providerCallModels": ["openai/gpt-oss-120b"],
+    "productsVerified": ["firewall", "risk-engine", "human-gate", "ledger", "secure-chat", "kernel"],
+    "phaseEChecks": ["deterministic evidence search", "parameterized SQL", "allowlisted filters", "tenant isolation", "operation tool planning", "tool audit recording", "strict memory isolation", "verified knowledge separation", "claim support rejection"],
+    "boundaries": {
+      "tenantIsolation": "PASS",
+      "toolAuthorization": "PASS",
+      "memoryScope": "PASS",
+      "verifiedKnowledgeUsage": "PASS",
+      "syntheticProvenance": "PASS",
+      "processingAuthorization": "PASS",
+      "deterministicAuthority": "PASS",
+      "singleConfiguredModel": "PASS",
+      "quotaAccounting": "PASS",
+      "evidenceIntegrity": "PASS"
+    },
+    "evidenceArtifact": "Audit/R12.8.2-E/evidence/ai-native-evolution-e2e.json"
+  },
+  "verificationRuns": [
+    {"command": "npm run build", "status": "PASS", "scope": "final working tree"},
+    {"command": "npm run typecheck", "status": "PASS", "scope": "288 files, 0 errors, 13 hints"},
+    {"command": "node --test tests/r1282d-intelligence.test.mjs tests/trial-openapi.test.mjs", "status": "PASS 12/12", "scope": "final working tree"},
+    {"command": "node tests/ai-native-evolution.e2e.mjs", "status": "PASS", "scope": "fresh disposable local PostgreSQL 18.6, local deterministic Groq transport"},
+    {"command": "git diff --check", "status": "PASS", "scope": "final working tree"}
+  ],
+  "capabilityCoverage": {
+    "requestedProductCapabilityIds": 36,
+    "fullyImplemented": 1,
+    "partiallyCovered": 15,
+    "notImplemented": 20,
+    "completeIds": ["E-LG-01"],
+    "partialIds": ["E-FW-01", "E-FW-04", "E-RE-02", "E-RE-05", "E-HG-01", "E-HG-02", "E-LG-02", "E-SC-01", "E-SC-04", "E-SC-05", "E-KR-01", "E-KR-02", "E-KR-03", "E-KR-04", "E-KR-05"],
+    "weightedReadinessTarget": "NOT_CLAIMED_BELOW_95_PERCENT",
+    "method": "Explicit inventory of named baseline capability IDs; no fabricated percentage."
+  },
+  "additionalInnovations": [
+    {"name": "Deterministic natural-language evidence search", "reason": "Converts Arabic/English operational queries into allowlisted parameterized filters without model risk.", "status": "IMPLEMENTED_AND_LOCAL_VERIFIED"},
+    {"name": "Operation-scoped evidence tool planning", "reason": "Connects existing read-only tools to product operations with deterministic selection, tenant scope and tamper checks.", "status": "IMPLEMENTED_AND_LOCAL_VERIFIED"},
+    {"name": "Kernel next-step recommendations", "reason": "Makes workflow summary actionable through structured recommendations while retaining advisory-only status.", "status": "IMPLEMENTED_AND_LOCAL_VERIFIED"}
+  ],
+  "remainingBlockers": [
+    "Live Groq inference not authorized/performed; all acceptance uses local deterministic transport.",
+    "8 knowledge sources pending and 1 partial; no full-text verification for all official references.",
+    "Model-assisted bounded tool selection (D-08) not implemented; only deterministic server selection.",
+    "Human Gate request-information workflow (E-HG-07 / C-04 / F-14) not implemented.",
+    "Secure Chat document intelligence, dynamic tools and agentic workflows not implemented.",
+    "Most Firewall, Risk Engine, Human Gate, Ledger and Kernel evolution capability IDs remain partial or missing (20 missing, 15 partial of 36).",
+    "Production OAuth, data residency, recovery/resilience, specialist processing authorization and commercial quota decisions remain external."
+  ],
+  "phaseFHandoff": {
+    "status": "READY_FOR_SCOPED_HANDOFF",
+    "validatedOutputContracts": ["firewall/trial-explanation", "risk-engine/trial-explanation", "human-gate/trial-advisory", "ledger/trial-explanation", "ledger/evidence-search", "secure-chat/trial-completion", "kernel/workflow-summary"],
+    "richOutputEngine": "src/server/ai/rich-output.mjs",
+    "evidenceReferences": "hash-verified and knowledge-registry-verified only",
+    "numericAuthority": "deterministic services only",
+    "proposedActionContract": "NOT IMPLEMENTED — do not invent",
+    "unverifiedOutputPaths": ["all live Groq responses", "unimplemented capability IDs", "new UI surfaces outside Ledger search", "model-selectable tools"]
+  },
+  "ownerDecisionsRequired": [
+    "Approve scope-limited Phase F handoff or extend Phase E for remaining capability IDs.",
+    "Authorize bounded live Groq verification of the single acceptance scenario when required.",
+    "Decide E-HG-07 request-information contract and migration.",
+    "Authorize any future commit/push; none performed here."
+  ],
+  "finalDecision": "CONDITIONAL GO",
+  "finalDecisionDetail": "Scoped CONDITIONAL GO for Phase F on validated contracts only; Phase E is NOT complete (below 95% verified capability coverage).",
+  "noPushNoDeploy": true,
+  "noSecretsInReport": true
+}

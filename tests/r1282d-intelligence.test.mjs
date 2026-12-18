@@ -210,20 +210,30 @@ test('governed memory: class policy, sanitisation, isolation, expiry/revocation 
   assert.equal(writeInput.agentKey, 'secure-chat-agent');
 
   const now = Date.parse('2026-12-18T10:00:00Z');
+  const memoryDigest = 'a'.repeat(64);
+  const sessionId = 'session-a';
   const rows = [
-    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', memory_key: 'k1', value_text: 'سياق مصادق', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER', 'ADMIN'], expires_at: '2026-12-18T12:00:00Z' },
-    { id: uuid, tenant_id: 'tenant-b', user_id: 'user-b', scope: 'SESSION', memory_key: 'k2', value_text: 'ذاكرة مستأجر آخر', version: 1, source: 'USER_INPUT', expires_at: '2026-12-18T12:00:00Z' },
-    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', memory_key: 'k3', value_text: 'منتهية', version: 1, source: 'USER_INPUT', expires_at: '2026-12-17T00:00:00Z' },
-    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', memory_key: 'k4', value_text: 'مسحوبة', revoked_at: '2026-12-18T09:00:00Z', version: 1, source: 'USER_INPUT' },
+    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', session_id: sessionId, memory_key: 'k1', value_text: 'سياق مصادق', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER', 'ADMIN'], consent: true, content_digest: memoryDigest, expires_at: '2026-12-18T12:00:00Z' },
+    { id: uuid, tenant_id: 'tenant-b', user_id: 'user-b', scope: 'SESSION', session_id: sessionId, memory_key: 'k2', value_text: 'ذاكرة مستأجر آخر', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: '2026-12-18T12:00:00Z' },
+    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', session_id: sessionId, memory_key: 'k3', value_text: 'منتهية', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: '2026-12-17T00:00:00Z' },
+    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', session_id: sessionId, memory_key: 'k4', value_text: 'مسحوبة', revoked_at: '2026-12-18T09:00:00Z', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: '2026-12-18T12:00:00Z' },
+    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', session_id: 'session-b', memory_key: 'k5', value_text: 'جلسة أخرى', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: '2026-12-18T12:00:00Z' },
+    { id: uuid, tenant_id: 'tenant-a', user_id: 'user-a', scope: 'SESSION', session_id: sessionId, memory_key: 'k6', value_text: 'بلا موافقة', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], content_digest: memoryDigest, expires_at: '2026-12-18T12:00:00Z' },
   ];
   const included = buildGovernedMemoryContext({
-    rows, scope: { tenantId: 'tenant-a', userId: 'user-a', role: 'OWNER' }, memoryClass: 'CONVERSATION', now,
+    rows, scope: { tenantId: 'tenant-a', userId: 'user-a', role: 'OWNER', sessionId }, memoryClass: 'CONVERSATION', now,
   });
   assert.equal(included.count, 1);
   assert.equal(included.entries[0].text, 'سياق مصادق');
   assert.equal(included.entries[0].authoritative, false);
-  assert.equal(included.excluded, 3);
+  assert.equal(included.excluded, 5);
   assert.ok(!JSON.stringify(included).includes('ذاكرة مستأجر آخر'));
+  assert.throws(() => buildGovernedMemoryContext({
+    rows, scope: { tenantId: 'tenant-a', userId: 'user-a', role: 'OWNER' }, memoryClass: 'CONVERSATION', now,
+  }), { code: 'MEMORY_SESSION_SCOPE_REQUIRED' });
+  assert.throws(() => buildGovernedMemoryContext({
+    rows, scope: { tenantId: 'tenant-a', role: 'OWNER', sessionId }, memoryClass: 'CONVERSATION', now,
+  }), { code: 'MEMORY_SCOPE_REQUIRED' });
   const session = createSessionMemory({ sessionId: 's1' });
   assert.equal(session.persisted, false);
   session.add('سياق مؤقت');

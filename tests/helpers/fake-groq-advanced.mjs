@@ -86,6 +86,7 @@ globalThis.fetch = async (input, init = {}) => {
     } else if (operation === 'kernel/workflow-summary') {
       content = JSON.stringify({
         summary: `المسار ${user.workflow_state} من نوع ${user.workflow_kind ?? 'غير محدد'} يتضمن ${user.step_count ?? 0} خطوات و${user.ledger_event_count ?? 0} أحداث دليل. هذه خلاصة استشارية للمراجعة البشرية ولا تغيّر الحالة أو القرارات.`,
+        recommendations: ['راجع طلبات الموافقة المعلقة والأدلة المرتبطة قبل انتقال الحالة التالي.'],
         ...extra,
       });
     } else if (operation === 'secure-chat/trial-completion') {

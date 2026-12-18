@@ -147,7 +147,7 @@ export async function orchestrateIntelligenceAdvisory({
     outputTokens: result.receipt?.outputTokens,
     validationResult: result.receipt?.validation,
     attempts: result.receipt?.attempts,
-    toolCallCount: toolAudits.length,
+    toolCallCount: effectiveMeta.toolCallCount,
     observationClass: trigger ?? 'ORCHESTRATED_ADVISORY',
   });
   const orchestration = Object.freeze({

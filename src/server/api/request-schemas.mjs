@@ -231,6 +231,9 @@ const methodSchemas = {
     scenario: z.enum(['normal', 'pii', 'sensitive', 'credentials', 'injection', 'policy', 'review']).optional(),
   }),
   'POST /app/api/trial/workspace/ledger/advisory': z.strictObject({ event_id: id, workflow_id: id.optional(), scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
+  'POST /app/api/trial/workspace/ledger/search': z.strictObject({
+    query: text(2, 300), limit: z.number().int().min(1).max(100).optional(),
+  }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({ assessment_id: id, workflow_id: id.optional(), scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
   'POST /app/api/trial/workspace/firewall-advisory': z.strictObject({ operation_id: id, workflow_id: id.optional(), scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
   'POST /app/api/trial/workspace/approvals': z.strictObject({

@@ -453,6 +453,32 @@
         }
       }
     },
+    "/app/api/trial/workspace/ledger/search": {
+      "post": {
+        "summary": "Deterministic natural-language evidence search over allowlisted Ledger filters",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["query"],
+                "properties": {
+                  "query": { "type": "string", "minLength": 2, "maxLength": 300 },
+                  "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Tenant-scoped parameterized results; modelUsed is false" },
+          "400": { "description": "Unrecognized or invalid evidence query" },
+          "403": { "description": "Trial read access denied" }
+        }
+      }
+    },
     "/app/api/trial/workspace/ledger/advisory": {
       "post": {
         "summary": "Explain a stored evidence category via the local model",

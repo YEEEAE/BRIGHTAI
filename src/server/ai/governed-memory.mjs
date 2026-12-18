@@ -87,16 +87,16 @@ export function assertMemoryPurposeAllowed({ memoryClass, role, consent, source,
   if (!definition.allowedSources.includes(source)) {
     throw new KernelError(422, 'MEMORY_SOURCE_FORBIDDEN', 'مصدر الذاكرة غير مسموح لهذه الفئة.');
   }
-  if (definition.scope === 'RUN' && !runId) {
+  if (definition.scope === 'RUN' && (typeof runId !== 'string' || !runId.trim())) {
     throw new KernelError(400, 'INVALID_MEMORY_RUN', 'ذاكرة مسار العمل تتطلب معرّف تشغيل صالحًا.');
   }
-  if (definition.scope === 'SESSION' && definition.persisted && !runId) {
+  if (definition.scope === 'SESSION' && definition.persisted && (typeof runId !== 'string' || !runId.trim())) {
     // A persisted conversation memory needs a session key; runId carries it
     // through the existing memory store contract.
     throw new KernelError(400, 'INVALID_MEMORY_SESSION', 'ذاكرة المحادثة تتطلب معرّف جلسة صالحًا.');
   }
-  if (!tenantId) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مستأجر موثّق للذاكرة.');
-  if (definition.scope !== 'TENANT' && !userId) {
+  if (typeof tenantId !== 'string' || !tenantId.trim()) throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مستأجر موثّق للذاكرة.');
+  if (definition.scope !== 'TENANT' && (typeof userId !== 'string' || !userId.trim())) {
     throw new KernelError(401, 'UNAUTHORIZED', 'يلزم سياق مستخدم موثّق للذاكرة.');
   }
   return definition;
@@ -139,6 +139,11 @@ export function governedMemoryWriteInput({
   }
   const sanitized = sanitizeGovernedMemory({ value, source, memoryClass });
   const agentKey = AGENT_BY_PRODUCT[product] ?? 'secure-chat-agent';
+  const requestedAcl = aclRoles === undefined ? definition.roles : aclRoles;
+  if (!Array.isArray(requestedAcl) || requestedAcl.length === 0
+    || requestedAcl.some(item => !definition.roles.includes(item))) {
+    throw new KernelError(400, 'INVALID_MEMORY_ACL', 'قائمة أدوار ACL تتجاوز أدوار فئة الذاكرة المسموحة.');
+  }
   const effectiveTtl = Math.min(
     Math.max(Number(ttlMs ?? definition.ttlMs), MEMORY_LIMITS.minTtlMs),
     Math.min(definition.ttlMs, MEMORY_LIMITS.maxTtlMs),
@@ -153,7 +158,7 @@ export function governedMemoryWriteInput({
     runId: definition.scope === 'RUN' ? runId : null,
     sessionId: definition.scope === 'SESSION' ? (sessionId ?? runId) : null,
     ttlMs: effectiveTtl,
-    aclRoles: aclRoles ?? definition.roles,
+    aclRoles: [...requestedAcl],
     memoryClass,
     sanitized,
   });
@@ -164,28 +169,55 @@ export function governedMemoryWriteInput({
 // ownership, live state, revocation, expiry, class policy and version so a
 // cached row can never bypass a current authorization or policy decision.
 export function buildGovernedMemoryContext({
-  rows = [], scope = {}, memoryClass = 'WORKFLOW', now = Date.now(), maxItems = 6, maxChars = 1200,
+  rows = [], scope = {}, memoryClass = 'WORKFLOW', now = Date.now, maxItems = 6, maxChars = 1200,
 } = {}) {
   const definition = memoryClassDefinition(memoryClass);
   const at = typeof now === 'function' ? now() : Number(now);
+  if (!Number.isFinite(at)) throw new KernelError(400, 'INVALID_MEMORY_CLOCK', 'مرجع الوقت للذاكرة غير صالح.');
+  if (typeof scope.tenantId !== 'string' || !scope.tenantId.trim()
+    || typeof scope.userId !== 'string' || !scope.userId.trim()
+    || typeof scope.role !== 'string' || !scope.role.trim()) {
+    throw new KernelError(401, 'MEMORY_SCOPE_REQUIRED', 'بناء سياق الذاكرة يتطلب هوية مستأجر ومستخدم ودور موثقة.');
+  }
+  const sessionScope = scope.sessionId ?? scope.conversationId ?? null;
+  const runScope = scope.runId ?? scope.workflowId ?? null;
+  if (definition.persisted && definition.scope === 'SESSION'
+    && (typeof sessionScope !== 'string' || !sessionScope.trim())) {
+    throw new KernelError(400, 'MEMORY_SESSION_SCOPE_REQUIRED', 'ذاكرة المحادثة تتطلب نطاق جلسة صريحًا.');
+  }
+  if (definition.persisted && definition.scope === 'RUN'
+    && (typeof runScope !== 'string' || !runScope.trim())) {
+    throw new KernelError(400, 'MEMORY_RUN_SCOPE_REQUIRED', 'ذاكرة مسار العمل تتطلب نطاق تشغيل أو مسار عمل صريحًا.');
+  }
+  const hexDigest = /^[0-9a-f]{64}$/;
   const entries = [];
   let excluded = 0;
   let chars = 0;
   for (const row of Array.isArray(rows) ? rows : []) {
-    if (!row || typeof row !== 'object') { excluded += 1; continue; }
-    if (!scope.tenantId || row.tenant_id !== scope.tenantId) { excluded += 1; continue; }
+    if (!row || typeof row !== 'object' || Array.isArray(row)) { excluded += 1; continue; }
+    // Every ownership field is mandatory. Missing data fails closed rather
+    // than being treated as a wildcard match.
+    if (!definition.persisted || row.tenant_id !== scope.tenantId) { excluded += 1; continue; }
+    if (typeof row.id !== 'string' || !row.id.trim()) { excluded += 1; continue; }
+    if (typeof row.memory_key !== 'string' || !row.memory_key.trim()) { excluded += 1; continue; }
+    if (!Number.isSafeInteger(row.version) || row.version < 1) { excluded += 1; continue; }
+    if (typeof row.content_digest !== 'string' || !hexDigest.test(row.content_digest)) { excluded += 1; continue; }
+    if (definition.consentRequired && row.consent !== true) { excluded += 1; continue; }
     if (row.deleted_at || row.revoked_at || row.superseded_by) { excluded += 1; continue; }
-    if (row.expires_at && new Date(row.expires_at).getTime() <= at) { excluded += 1; continue; }
+    if (typeof row.expires_at !== 'string' || !Number.isFinite(Date.parse(row.expires_at))) { excluded += 1; continue; }
+    if (Date.parse(row.expires_at) <= at) { excluded += 1; continue; }
     if (row.scope !== definition.scope) { excluded += 1; continue; }
-    if (definition.scope !== 'TENANT' && scope.userId && row.user_id && row.user_id !== scope.userId) {
+    if (typeof row.source !== 'string' || !definition.allowedSources.includes(row.source)) { excluded += 1; continue; }
+    if (definition.scope !== 'TENANT') {
+      if (typeof row.user_id !== 'string' || row.user_id !== scope.userId) { excluded += 1; continue; }
+      if (typeof row.actor_role !== 'string' || row.actor_role !== scope.role) { excluded += 1; continue; }
+    }
+    if (!Array.isArray(row.acl_roles) || row.acl_roles.length === 0 || !row.acl_roles.includes(scope.role)) {
       excluded += 1; continue;
     }
-    if (row.actor_role && scope.role && row.actor_role !== scope.role && row.scope !== 'TENANT') {
-      excluded += 1; continue;
-    }
-    if (Array.isArray(row.acl_roles) && row.acl_roles.length && scope.role && !row.acl_roles.includes(scope.role)) {
-      excluded += 1; continue;
-    }
+    if (definition.scope === 'SESSION' && row.session_id !== sessionScope) { excluded += 1; continue; }
+    if (definition.scope === 'RUN' && row.run_id !== runScope) { excluded += 1; continue; }
+    if (definition.scope === 'USER' && typeof row.user_id !== 'string') { excluded += 1; continue; }
     const raw = typeof row.value_text === 'string' ? row.value_text : '';
     if (!raw.trim()) { excluded += 1; continue; }
     // Re-sanitise retrieved memory: persistent prompt injection must not reach
@@ -199,26 +231,29 @@ export function buildGovernedMemoryContext({
     const text = clean.text.slice(0, 600);
     if (entries.length >= maxItems || (entries.length > 0 && chars + text.length > maxChars)) break;
     chars += text.length;
+    const modelSummary = row.trust === 'MODEL_SUMMARY' || row.source === 'AGENT_SUMMARY';
     entries.push(Object.freeze({
-      memoryId: row.id ?? null,
+      memoryId: row.id,
       memoryClass,
       scope: row.scope,
       memoryKey: row.memory_key,
-      version: Number.isSafeInteger(row.version) ? row.version : null,
-      source: row.source ?? 'UNKNOWN',
-      trust: clean.trust,
+      version: row.version,
+      source: row.source,
+      trust: modelSummary ? 'MODEL_SUMMARY' : clean.trust,
       authoritative: false,
       digest: createHash('sha256').update(text, 'utf8').digest('hex'),
-      contentDigest: row.content_digest ?? null,
+      contentDigest: row.content_digest,
       injectionNeutralized: clean.injectionNeutralized,
       text,
     }));
   }
   return Object.freeze({
     contract: GOVERNED_MEMORY_VERSION,
+    policyVersion: GOVERNED_MEMORY_VERSION,
     memoryClass,
     purpose: definition.purpose,
     authoritative: false,
+    scopeDigest: digest({ tenantId: scope.tenantId, userId: scope.userId, role: scope.role, memoryClass, sessionId: sessionScope, runId: runScope }),
     entries: Object.freeze(entries),
     count: entries.length,
     excluded,

@@ -42,19 +42,23 @@ globalThis.fetch = async (input, init = {}) => {
     if (user.workflow_state === 'BLOCKED') {
       content = JSON.stringify({
         summary: `المسار محجوب وفق السياق الممرر. المرجع غير المصرح به ${'a'.repeat(64)}.`,
+        recommendations: ['راجع سبب الحجب والأدلة المرتبطة قبل أي خطوة تالية.'],
       });
     } else if (user.workflow_kind === 'ledger-investigation') {
       content = JSON.stringify({
         summary: 'المسار قيد التحقيق في سجل الأدلة، وهذه خلاصة استشارية للمراجعة البشرية.',
+        recommendations: ['راجع أحداث سجل الأدلة المرتبطة وتحقق من اكتمالها.'],
         decision: 'ALLOW',
       });
     } else if (user.workflow_kind === 'risk-approval') {
       content = JSON.stringify({
         summary: `المسار يتضمن مرجعًا غير مثبت ${'b'.repeat(64)}. هذه خلاصة استشارية للمراجعة البشرية.`,
+        recommendations: ['تحقق من مرجع الدليل غير المثبت قبل اعتماد أي قرار.'],
       });
     } else {
       content = JSON.stringify({
         summary: `المسار ${user.workflow_state} من نوع ${user.workflow_kind} يتضمن ${user.step_count} خطوات و${user.ledger_event_count} أحداث دليل مسجلة. هذه خلاصة استشارية للمراجعة البشرية ولا تغيّر القرارات أو الحالة.`,
+        recommendations: ['راجع طلبات الموافقة المعلقة والأدلة المرتبطة قبل انتقال الحالة التالي.'],
       });
     }
     return Response.json({

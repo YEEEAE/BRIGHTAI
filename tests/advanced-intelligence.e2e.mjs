@@ -290,6 +290,11 @@ try {
   assert.ok(firewallEvent.payload.context_digest, 'context digest recorded');
   assert.ok(firewallEvent.payload.knowledge_source_count >= 1, 'knowledge source count recorded');
   assert.equal(firewallEvent.payload.validation_result, 'PASSED');
+  assert.equal(firewallEvent.payload.tool_call_count, 1, 'firewall advisory executes its bounded evidence tool');
+  assert.equal(firewallEvent.payload.tool_policy?.selection_mode, 'SERVER_DETERMINISTIC');
+  assert.equal(firewallEvent.payload.tool_policy?.model_selectable, false);
+  assert.equal(firewallEvent.payload.tool_audits?.[0]?.toolId, 'firewall-findings');
+  assert.equal(firewallEvent.payload.tool_audits?.[0]?.status, 'ALLOWED');
   assert.equal(typeof firewallEvent.payload.observation?.observationClass, 'string');
   assert.equal(JSON.stringify(firewallEvent.payload).includes('rawPrompt'), false);
   assert.equal(JSON.stringify(firewallEvent.payload).includes('raw_prompt'), false);
@@ -319,6 +324,21 @@ try {
   assert.equal(ledgerResult.authority, 'ADVISORY_ONLY');
   assert.equal(ledgerResult.intelligence.product, 'ledger');
   assert.equal(ledgerResult.intelligence.deterministic_result.category, 'firewall');
+  // Phase E: every product advisory connected to its bounded read-only evidence tool.
+  for (const [eventType, toolId] of [
+    ['assessment.advisory.completed', 'risk-assessment'],
+    ['approval.advisory.completed', 'approval-state'],
+    ['ledger.advisory.completed', 'ledger-evidence'],
+  ]) {
+    const row = (await owner.query(
+      `SELECT payload FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND event_type=$2
+        ORDER BY sequence_no DESC LIMIT 1`, [tenantA, eventType],
+    )).rows[0];
+    assert.equal(row?.payload?.tool_call_count, 1, `${eventType} tool call count`);
+    assert.equal(row?.payload?.tool_policy?.model_selectable, false);
+    assert.equal(row?.payload?.tool_audits?.[0]?.toolId, toolId);
+    assert.equal(row?.payload?.tool_audits?.[0]?.status, 'ALLOWED');
+  }
 
   // 6. Kernel cross-product workflow intelligence with governed read-only tool + cross-product context.
   const kernel = await ok(`/app/api/trial/workspace/workflows/${workflow.id}/summary`, { method: 'POST', body: {} });
@@ -348,7 +368,7 @@ try {
   const lowAssessment = await ok('/app/api/trial/workspace/assessments', {
     method: 'POST', body: { asset_id: asset.id, likelihood: 1, impact: 1 },
   });
-  assert.equal(lowAssessment.risk.risk_level, 'LOW');
+  assert.equal(lowAssessment.assessment.risk_level, 'LOW');
   const chatText = chatScenarioCatalog().messages.governance.standard;
   const conversationId = randomUUID();
   const chatOperationId = randomUUID();
@@ -370,7 +390,22 @@ try {
   assert.deepEqual((await owner.query('SELECT likelihood, impact, score, risk_level, method_version FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2', [tenantA, assessmentId])).rows[0], deterministicBefore.assessment);
   assert.equal((await owner.query('SELECT status FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2', [tenantA, approvalId])).rows[0].status, 'PENDING');
   const verifyChain = await ok('/app/api/trial/workspace/ledger/verify');
-  assert.equal(verifyChain.state ?? verifyChain.valid, true);
+  assert.equal(verifyChain.state, 'VERIFIED');
+
+  // Phase E: authorized natural-language evidence search is deterministic,
+  // parameterized and tenant-scoped; another tenant receives no rows.
+  const ledgerSearch = await ok('/app/api/trial/workspace/ledger/search', {
+    method: 'POST', body: { query: 'firewall.checked اليوم' },
+  });
+  assert.equal(ledgerSearch.search.modelUsed, false);
+  assert.equal(ledgerSearch.search.parser, 'DETERMINISTIC_ALLOWLIST');
+  assert.ok(ledgerSearch.count >= 1);
+  assert.ok(ledgerSearch.entries.every(entry => entry.event_type === 'firewall.checked'));
+  assert.equal(ledgerSearch.sql.parameterized, true);
+  const foreignSearch = await ok('/app/api/trial/workspace/ledger/search', {
+    as: userB, method: 'POST', body: { query: 'firewall.checked اليوم' },
+  });
+  assert.equal(foreignSearch.count, 0, 'evidence search is tenant-isolated');
 
   // 9. Single configured model is the only inference model observed.
   const calls = chatCalls();
@@ -462,12 +497,14 @@ try {
   )).rows[0].n, kernelAttemptsBefore, 'unapproved processing consumes no quota');
 
   // 15. Governed memory policy (deterministic, no tenant data leak).
+  const memoryDigest = 'b'.repeat(64);
+  const memorySessionId = randomUUID();
   const memoryContext = buildGovernedMemoryContext({
     rows: [
-      { id: randomUUID(), tenant_id: tenantA, user_id: userA, scope: 'SESSION', memory_key: 'k', value_text: 'سياق مصرح', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], expires_at: new Date(Date.now() + 60000).toISOString() },
-      { id: randomUUID(), tenant_id: tenantB, user_id: userB, scope: 'SESSION', memory_key: 'k', value_text: 'ذاكرة سرية لمستأجر آخر', version: 1, source: 'USER_INPUT', expires_at: new Date(Date.now() + 60000).toISOString() },
+      { id: randomUUID(), tenant_id: tenantA, user_id: userA, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'سياق مصرح', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: new Date(Date.now() + 60000).toISOString() },
+      { id: randomUUID(), tenant_id: tenantB, user_id: userB, scope: 'SESSION', session_id: memorySessionId, memory_key: 'k', value_text: 'ذاكرة سرية لمستأجر آخر', version: 1, source: 'USER_INPUT', actor_role: 'OWNER', acl_roles: ['OWNER'], consent: true, content_digest: memoryDigest, expires_at: new Date(Date.now() + 60000).toISOString() },
     ],
-    scope: { tenantId: tenantA, userId: userA, role: 'OWNER' }, memoryClass: 'CONVERSATION',
+    scope: { tenantId: tenantA, userId: userA, role: 'OWNER', sessionId: memorySessionId }, memoryClass: 'CONVERSATION',
   });
   assert.equal(memoryContext.count, 1);
   assert.equal(memoryContext.authoritative, false);

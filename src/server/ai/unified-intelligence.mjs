@@ -25,6 +25,8 @@ import { assertNoAuthorityFields } from './output-contract.mjs';
 import { loadGroqRuntimeModel, approvedModelsFor, providerSelection } from './provider-config.mjs';
 import { assertRequestTokenBudget, composeInstructionSystem, promptRegistry } from './prompt-registry.mjs';
 import { assertRemoteSyntheticProcessing } from '../governance/remote-synthetic-policy.mjs';
+import { getKnowledgeSource, sourceIsVerified } from './knowledge-registry.mjs';
+import { assertClaimSupport } from './governed-retrieval.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -104,7 +106,18 @@ function assertKnowledgeCitations(value, allowed) {
     if (typeof reference !== 'string' || !KNOWLEDGE_ID.test(reference.trim()) || !allowedSet.has(reference.trim())) {
       throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع معرفة غير مصرح به أو غير مثبت.');
     }
+    const source = getKnowledgeSource(reference.trim());
+    if (!source || !sourceIsVerified(source)) {
+      throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع معرفة غير متحقق الصلاحية.');
+    }
   }
+  const collectText = input => {
+    if (typeof input === 'string') return input;
+    if (Array.isArray(input)) return input.map(collectText).join(' ');
+    if (input && typeof input === 'object') return Object.values(input).map(collectText).join(' ');
+    return '';
+  };
+  assertClaimSupport({ text: collectText(value), references: [...new Set(references.map(reference => reference.trim()))] });
 }
 
 function safeRequestMeta(meta) {

@@ -359,9 +359,13 @@ const textOr = (value, fallback) => (typeof value === 'string' && value.trim() ?
 
 function chronoEvent(entity, fallbackLabel) {
   const payload = entity?.payload ?? {};
+  const created = entity?.created_at ?? null;
+  const timestamp = typeof created === 'string' ? created
+    : created instanceof Date && Number.isFinite(created.getTime()) ? created.toISOString()
+      : created && Number.isFinite(Date.parse(created)) ? new Date(created).toISOString() : null;
   return {
     sequence: Number.isInteger(entity?.sequence_no) ? entity.sequence_no : null,
-    timestamp: entity?.created_at ?? null,
+    timestamp: timestamp ? timestamp.slice(0, 40) : null,
     event_type: entity?.event_type ?? null,
     label: fallbackLabel,
     detail: null,

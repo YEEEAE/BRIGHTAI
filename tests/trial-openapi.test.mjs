@@ -23,6 +23,7 @@ test('the trial contract is OpenAPI 3.1 and covers every Phase B resource', () =
     '/app/api/trial/workspace/ledger',
     '/app/api/trial/workspace/ledger/verify',
     '/app/api/trial/workspace/ledger/advisory',
+    '/app/api/trial/workspace/ledger/search',
     '/app/api/trial/workspace/report',
     '/app/api/trial/workspace/secure-chat',
     '/app/api/trial/workspace/workflows',

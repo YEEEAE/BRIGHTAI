@@ -9,6 +9,8 @@ import { errorCategoryFor } from '../ai/intelligence-observability.mjs';
 import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-context.mjs';
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
+import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
+import { executeOperationEvidenceTool } from '../ai/tool-planning.mjs';
 import { ledgerAppend } from './ledger-store.mjs';
 import {
   cancelWorkflowRecord, getWorkflowRecord, getWorkflowSummaryContext, listWorkflowRecords,
@@ -1097,7 +1099,7 @@ export async function addCheck(identity, requestedTenant, body) {
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const loadInTransaction = async (db, scope) => {
+  const loadInTransaction = async (db, scope, { verifyTool = false } = {}) => {
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'شرح جدار الحماية يتطلب مساحة قابلة للكتابة.', 403);
     }
@@ -1119,14 +1121,24 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     if (!event || !hasSeededSyntheticProvenance(event.payload)) {
       throw syntheticProvenanceError('فحص جدار الحماية هذا غير نشأ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
     }
+    let toolEvidence = null;
+    if (verifyTool) {
+      toolEvidence = await executeOperationEvidenceTool({
+        db, tenantId: workspace.tenant_id, userId: identity.userId, trialRole: scope.role,
+        product: 'firewall', operation: 'trial-explanation', resourceId: body.operation_id,
+      });
+      if (toolEvidence.data.action !== check.action || toolEvidence.data.ruleId !== check.rule_id) {
+        throw trialError('TOOL_EVIDENCE_MISMATCH', 'نتيجة الأداة لا تطابق فحص جدار الحماية المسجل.', 409);
+      }
+    }
     return {
-      tenantId: workspace.tenant_id, check,
+      tenantId: workspace.tenant_id, check, role: scope.role, toolEvidence,
       findings: Array.isArray(event.payload.findings) ? event.payload.findings : [],
       evidenceHash: event.hash ?? null,
     };
   };
   const context = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
-    loadInTransaction(db, scope), { product: 'firewall' });
+    loadInTransaction(db, scope, { verifyTool: true }), { product: 'firewall' });
   // Provider configuration is resolved only after authorization, provenance
   // verification and local request construction succeeded. An unauthorized
   // caller never observes provider state, and a local refusal consumes no quota.
@@ -1146,6 +1158,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     result = await orchestrateIntelligenceAdvisory({
       tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
       model, signal, scenario: scenarioEnvelope(synthetic),
+      requestMeta: { toolCallCount: context.toolEvidence ? 1 : 0 },
       messages: synthetic.messages,
       validate: value => {
         if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW'
@@ -1174,6 +1187,7 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'firewall.advisory.completed',
       payload: { operation_id: body.operation_id, ...inferenceEvidence(receipt, body.operation_id, workflowId),
+        ...(context.toolEvidence ? { tool_policy: { selection_mode: 'SERVER_DETERMINISTIC', model_selectable: false }, tool_audits: [context.toolEvidence.audit] } : {}),
         output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: receipt.promptVersion, correlationId: body.operation_id,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `firewall.advisory:${receipt.inferenceId}` },
@@ -1204,7 +1218,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
   const { assessment_id: assessmentId } = body;
   if (!checkRequestId.safeParse(assessmentId).success) throw trialError('INVALID_ID', 'معرّف التقييم غير صالح.');
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const authorize = async (db, { workspace, role, state, access }) => {
+  const authorize = async (db, { workspace, role, state, access }, { verifyTool = false } = {}) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'اقتراحات المخاطر تتطلب مساحة قابلة للكتابة.', 403);
     }
@@ -1223,10 +1237,20 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     if (!event || !hasSeededSyntheticProvenance(event.payload)) {
       throw syntheticProvenanceError('تقييم المخاطر هذا غير نشأ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
     }
-    return { tenantId: workspace.tenant_id, assessment };
+    let toolEvidence = null;
+    if (verifyTool) {
+      toolEvidence = await executeOperationEvidenceTool({
+        db, tenantId: workspace.tenant_id, userId: identity.userId, trialRole: role,
+        product: 'risk-engine', operation: 'trial-explanation', resourceId: assessmentId,
+      });
+      if (toolEvidence.data.score !== assessment.score || toolEvidence.data.riskLevel !== assessment.risk_level) {
+        throw trialError('TOOL_EVIDENCE_MISMATCH', 'نتيجة الأداة لا تطابق تقييم المخاطر المسجل.', 409);
+      }
+    }
+    return { tenantId: workspace.tenant_id, assessment, role, toolEvidence };
   };
-  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
-    authorize(db, scope), { product: 'risk-engine' });
+  const { tenantId, assessment, toolEvidence } = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
+    authorize(db, scope, { verifyTool: true }), { product: 'risk-engine' });
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const firewall = assessment.details?.firewall ?? null;
@@ -1253,6 +1277,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     result = await orchestrateIntelligenceAdvisory({
       tenantId, product: 'risk-engine', operation: 'trial-explanation',
       model, signal, scenario: scenarioEnvelope(synthetic),
+      requestMeta: { toolCallCount: toolEvidence ? 1 : 0 },
       messages: synthetic.messages,
       validate: value => {
         if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
@@ -1277,6 +1302,7 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     const evidence = await ledgerAppend(db, {
       tenantId, userId: identity.userId, now: scope.now, eventType: 'assessment.advisory.completed',
       payload: { assessment_id: assessmentId, ...inferenceEvidence(receipt, assessmentId, workflowId),
+        ...(toolEvidence ? { tool_policy: { selection_mode: 'SERVER_DETERMINISTIC', model_selectable: false }, tool_audits: [toolEvidence.audit] } : {}),
         output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: receipt.promptVersion, correlationId: assessmentId,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `assessment.advisory:${receipt.inferenceId}` },
@@ -1566,7 +1592,7 @@ export async function listApprovals(identity, requestedTenant) {
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, body = {}, signal, recheckSession) {
   const workflowId = optionalWorkflowId(body?.workflow_id);
-  const authorize = async (db, { workspace, now, access }) => {
+  const authorize = async (db, { workspace, role, now, access }, { verifyTool = false } = {}) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
@@ -1596,10 +1622,20 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.seeded !== true || !requestEvent || !hasSeededSyntheticProvenance(requestEvent.payload)) {
       throw syntheticProvenanceError('طلب المراجعة هذا غير ناشئ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
     }
-    return { tenantId: workspace.tenant_id, approval, assessment, now };
+    let toolEvidence = null;
+    if (verifyTool) {
+      toolEvidence = await executeOperationEvidenceTool({
+        db, tenantId: workspace.tenant_id, userId: identity.userId, trialRole: role,
+        product: 'human-gate', operation: 'trial-advisory', resourceId: approvalId,
+      });
+      if (toolEvidence.data.status !== approval.status) {
+        throw trialError('TOOL_EVIDENCE_MISMATCH', 'نتيجة الأداة لا تطابق حالة طلب المراجعة المسجلة.', 409);
+      }
+    }
+    return { tenantId: workspace.tenant_id, approval, assessment, now, role, toolEvidence };
   };
   const context = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
-    authorize(db, scope), { product: 'human-gate' });
+    authorize(db, scope, { verifyTool: true }), { product: 'human-gate' });
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -1624,6 +1660,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     result = await orchestrateIntelligenceAdvisory({
       tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
       model, signal, scenario: scenarioEnvelope(synthetic),
+      requestMeta: { toolCallCount: context.toolEvidence ? 1 : 0 },
       messages: synthetic.messages,
       validate: value => {
         if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
@@ -1661,6 +1698,7 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'approval.advisory.completed',
       payload: { approval_id: approvalId, ...inferenceEvidence(receipt, approvalId, workflowId),
+        ...(context.toolEvidence ? { tool_policy: { selection_mode: 'SERVER_DETERMINISTIC', model_selectable: false }, tool_audits: [context.toolEvidence.audit] } : {}),
         output_digest: receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: receipt.promptVersion, correlationId: approvalId,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `approval.advisory:${receipt.inferenceId}` },
@@ -1696,11 +1734,32 @@ export async function listLedger(identity, requestedTenant) {
   }, { product: 'ledger' });
 }
 
+// R12.8.2-E (E-LG-01) — Authorized natural-language evidence search. The
+// query is converted by a deterministic allowlist parser into validated
+// filters; the database executes parameterized SQL only. No outer join,
+// arbitrary SQL, model interpretation or cross-tenant row is possible.
+export async function searchLedger(identity, requestedTenant, body = {}) {
+  const query = typeof body?.query === 'string' ? body.query : '';
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, now }) => {
+    const plan = parseEvidenceQuery(query, { now: Date.parse(now), limit: body?.limit });
+    const statement = buildEvidenceSearchSql({ tenantId: workspace.tenant_id, plan });
+    const rows = (await db.query(statement.sql, [...statement.params])).rows;
+    return {
+      query: plan.normalizedQuery,
+      search: { contract: plan.contract, filters: plan.filters, limit: plan.limit, parser: plan.parser, modelUsed: false },
+      entries: rows,
+      count: rows.length,
+      truncated: rows.length >= plan.limit,
+      sql: { parameterized: true, parameterCount: statement.params.length },
+    };
+  }, { product: 'ledger' });
+}
+
 const evidenceCategories = new Set(['firewall', 'assessment', 'asset', 'approval', 'secure_chat', 'trial', 'scenario', 'kernel', 'ledger']);
 
 export async function explainTrialLedger(identity, requestedTenant, body, signal, recheckSession) {
   const { event_id } = body;
-  async function authorize(db, { workspace }) {
+  async function authorize(db, { workspace, role }, { verifyTool = false } = {}) {
     const event = (await db.query(
       `SELECT id, sequence_no, event_type, payload, hash, created_at
          FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND id=$2`,
@@ -1721,12 +1780,23 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     if (payload.assessment_id) related.push({ product: 'risk-engine', operation: 'trial-explanation', label: 'تقييم المخاطر المرتبط', correlation_id: payload.assessment_id });
     if (payload.approval_id) related.push({ product: 'human-gate', operation: 'trial-advisory', label: 'طلب المراجعة المرتبط', correlation_id: payload.approval_id });
     if (payload.workflow_id) related.push({ product: 'kernel', operation: 'workflow', label: 'مسار العمل المرتبط', workflow_id: payload.workflow_id });
+    let toolEvidence = null;
+    if (verifyTool) {
+      toolEvidence = await executeOperationEvidenceTool({
+        db, tenantId: workspace.tenant_id, userId: identity.userId, trialRole: role,
+        product: 'ledger', operation: 'trial-explanation', resourceId: event_id,
+      });
+      if (toolEvidence.data.hash !== event.hash || toolEvidence.data.sequenceNo !== event.sequence_no) {
+        throw trialError('TOOL_EVIDENCE_MISMATCH', 'نتيجة الأداة لا تطابق حدث سجل الأدلة المسجل.', 409);
+      }
+    }
     return {
       tenantId: workspace.tenant_id,
       category: evidenceCategories.has(category) ? category : 'other',
       event: { ...event, payload: payload.event ? { ...payload, event: undefined } : payload },
       integrity,
       related,
+      toolEvidence,
     };
   }
 
@@ -1735,11 +1805,11 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'شرح الدليل يتطلب مساحة قابلة للكتابة.', 403);
     }
-    const result = await authorize(db, scope);
+    const result = await authorize(db, scope, { verifyTool: true });
     if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
     return result;
   }, { product: 'ledger' });
-  const { tenantId, category, event: authorizedEvent, integrity, related } = authorized;
+  const { tenantId, category, event: authorizedEvent, integrity, related, toolEvidence } = authorized;
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -1759,6 +1829,7 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     result = await orchestrateIntelligenceAdvisory({
       tenantId, product: 'ledger', operation: 'trial-explanation',
       model, signal, scenario: scenarioEnvelope(synthetic),
+      requestMeta: { toolCallCount: toolEvidence ? 1 : 0 },
       messages: synthetic.messages,
       validate: value => {
         if (inspectChatText(value.explanation).decision !== 'ALLOW' || scanAll(value.explanation).length > 0) {
@@ -1785,6 +1856,7 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
     const appended = await ledgerAppend(db, { tenantId, userId: identity.userId, now: scope.now,
       eventType: 'ledger.advisory.completed',
       payload: { event_id, ...inferenceEvidence(result.receipt, event_id, workflowId),
+        ...(toolEvidence ? { tool_policy: { selection_mode: 'SERVER_DETERMINISTIC', model_selectable: false }, tool_audits: [toolEvidence.audit] } : {}),
         output_digest: result.receipt.outputDigest, ...(workflowId ? { workflow_id: workflowId } : {}) },
       event: { policyVersion: result.receipt.promptVersion, correlationId: event_id,
         ...(workflowId ? { workflowId } : {}), idempotencyKey: `ledger.advisory:${result.receipt.inferenceId}` },

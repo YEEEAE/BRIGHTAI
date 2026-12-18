@@ -436,6 +436,9 @@ export function buildOperationContext({
     retrieval = retrieveKnowledgeForOperation({
       product, operation, parameters, scope, limit: knowledgeLimit, maxTokens: knowledgeMaxTokens, now,
     });
+    if (retrieval.results.some(item => item.verified !== true)) {
+      throw new KernelError(422, 'KNOWLEDGE_TRUST_REQUIRED', 'سياق الاستدلال لا يقبل مصادر معرفة غير متحققة.');
+    }
     knowledgeBlock = formatKnowledgeBlock(retrieval);
   }
   const context = assembleIntelligenceContext({

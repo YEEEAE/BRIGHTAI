@@ -28,6 +28,7 @@ import {
   provisioning,
   report,
   revokeSessions,
+  searchLedger,
   summarizeWorkflow,
   summary,
   touchSessionForRequest,
@@ -95,6 +96,7 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
     const current = await touchSessionForRequest(identity, request, true);
     if (!session || current !== session) throw new KernelError(401, 'SESSION_REQUIRED', 'تغيّرت جلسة الدخول أثناء المعالجة.');
   };
+  if (resource === '/ledger/search') return searchLedger(identity, workspace, body);
   if (resource === '/ledger/advisory') return explainTrialLedger(identity, workspace, body as { event_id: string }, request.signal, recheckSession);
   if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal, recheckSession);
   if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal, recheckSession);

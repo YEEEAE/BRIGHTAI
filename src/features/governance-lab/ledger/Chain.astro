@@ -7,11 +7,13 @@ import Button from '../../../components/design-system/Button.astro';
     <section class="lab-panel" aria-label="أحداث الجلسة">
       <div class="trial-form">
         <label for="ledger-search">بحث في سجل الجلسة</label>
-        <input id="ledger-search" type="search" data-ledger-search maxlength="128" />
+        <input id="ledger-search" type="search" data-ledger-search maxlength="128" placeholder="مثال: موافقة مرفوضة اليوم أو firewall.checked" />
+        <button type="button" class="ds-button" data-variant="secondary" data-ledger-search-submit>بحث في السجل</button>
         <button type="button" class="ds-button" data-variant="quiet" data-ledger-clear hidden>امسح البحث والتصفية</button>
         <label for="ledger-type">نوع الحدث</label>
         <select id="ledger-type" data-ledger-type><option value="">كل الأحداث</option></select>
       </div>
+      <p data-ledger-search-status role="status"></p>
       <p data-ledger-page role="status"></p>
       <ol class="trial-list" aria-label="التسلسل الزمني للأدلة" data-ledger-list></ol>
       <div class="trial-actions">

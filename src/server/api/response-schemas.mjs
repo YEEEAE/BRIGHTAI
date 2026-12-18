@@ -264,6 +264,10 @@ export const responseSchemas = {
     inference_id: id.optional(), model: z.string().optional(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
     workflow_id: id.optional(), intelligence: record.optional(),
   }),
+  'POST /app/api/trial/workspace/ledger/search': z.strictObject({
+    query: z.string(), search: record, entries: rows, count: z.number().int().min(0),
+    truncated: z.boolean(), sql: record,
+  }),
   'POST /app/api/trial/workspace/risk-advisory': z.strictObject({
     advisory: z.strictObject({ explanation: z.string(), controls: z.string(), treatment: z.string() }),
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),

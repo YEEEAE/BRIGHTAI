@@ -160,6 +160,8 @@ export function mapAiOutput({
     summary = value?.explanation;
   } else if (product === 'kernel' && operation === 'workflow-summary') {
     summary = value?.summary;
+    if (Array.isArray(value?.recommendations)) list.push(...value.recommendations);
+    else if (nullableString(value?.recommendations)) list.push(value.recommendations);
   } else if (product === 'secure-chat' && operation === 'trial-completion') {
     // The caller hands over the output-inspection result, not the raw model
     // reply, so a blocked reply can never be copied into the evidence summary.

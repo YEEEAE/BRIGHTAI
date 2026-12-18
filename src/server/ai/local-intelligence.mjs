@@ -51,8 +51,9 @@ export const localIntelligenceOperations = Object.freeze({
   blocks: z.array(z.unknown()).max(8).optional(),
   ...extensions,
 })),
-  'kernel/workflow-summary': operationContract('workflow-summary-v1', z.strictObject({
+  'kernel/workflow-summary': operationContract('workflow-summary-v2', z.strictObject({
     summary: z.string().trim().min(2).max(900),
+    recommendations: z.array(z.string().trim().min(4).max(320)).min(1).max(5),
     ...extensions,
   }), 'PROCESSING_ENVELOPE'),
   'risk-engine/assist': operationContract('risk-assist-v1', null, 'PROCESSING_ENVELOPE'),

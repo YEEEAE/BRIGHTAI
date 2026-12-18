@@ -25,12 +25,16 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   }
 
   const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
+  const ledgerSearchSubmit = root.querySelector<HTMLButtonElement>('[data-ledger-search-submit]');
+  const ledgerSearchStatus = root.querySelector<HTMLElement>('[data-ledger-search-status]');
   const ledgerType = root.querySelector<HTMLSelectElement>('[data-ledger-type]');
   const ledgerClear = root.querySelector<HTMLButtonElement>('[data-ledger-clear]')!;
   const ledgerPage = root.querySelector<HTMLElement>('[data-ledger-page]');
   const ledgerPrev = root.querySelector<HTMLButtonElement>('[data-ledger-prev]');
   const ledgerNext = root.querySelector<HTMLButtonElement>('[data-ledger-next]');
   let ledgerEntries: LedgerEntry[] = [];
+  let baseEntries: LedgerEntry[] = [];
+  let serverSearchActive = false;
   let ledgerPageIndex = 0;
   let writable = false;
 
@@ -153,10 +157,36 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
   function filterLedger(reference: string) {
     if (!ledgerSearch || !ledgerType) return;
+    if (serverSearchActive) {
+      serverSearchActive = false;
+      if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
+      renderLedger(baseEntries);
+    }
     ledgerSearch.value = reference;
     ledgerType.value = '';
     resetLedgerPage();
   }
+  async function runServerSearch() {
+    if (!ledgerSearch || !ledgerSearchStatus) return;
+    const query = ledgerSearch.value.trim();
+    if (!query) { filterLedger(''); return; }
+    ledgerSearchSubmit && (ledgerSearchSubmit.disabled = true);
+    ledgerSearchStatus.textContent = 'جارٍ البحث في سجل الأدلة المحفوظة…';
+    try {
+      const result = await post<{ entries: LedgerEntry[]; count: number; search?: { filters?: Record<string, unknown> } }>('ledger/search', { query });
+      serverSearchActive = true;
+      ledgerSearchStatus.textContent = `نتائج بحث الخادم: ${result.count} حدث مطابق. البحث حتمي بمرشحات مصرح بها ولا يستخدم نموذجًا.`;
+      renderLedger(result.entries);
+    } catch (error) {
+      ledgerSearchStatus.textContent = (error as Error).message;
+    } finally {
+      if (ledgerSearchSubmit) ledgerSearchSubmit.disabled = false;
+    }
+  }
+  ledgerSearchSubmit?.addEventListener('click', () => { void runServerSearch(); });
+  ledgerSearch?.addEventListener('keydown', event => {
+    if (event.key === 'Enter') { event.preventDefault(); void runServerSearch(); }
+  });
   ledgerClear.addEventListener('click', () => {
     filterLedger('');
     ledgerSearch?.focus();
@@ -206,6 +236,9 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   return {
     update(entries: LedgerEntry[], canWrite: boolean) {
       writable = canWrite;
+      baseEntries = entries;
+      serverSearchActive = false;
+      if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
       renderLedger(entries);
     },
     filter: filterLedger,
