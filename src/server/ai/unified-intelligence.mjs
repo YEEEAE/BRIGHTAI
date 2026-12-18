@@ -59,7 +59,13 @@ export async function resolveIntelligenceModel({ env = process.env, now = Date.n
   }
   const { model, error } = await loadGroqRuntimeModel({ env, now, fetchImpl, refresh });
   if (!model) {
-    if (error === 'PROVIDER_SECRET_UNAVAILABLE' || error === 'PUBLIC_PROVIDER_SECRET_FORBIDDEN') {
+    if (error === 'PUBLIC_PROVIDER_SECRET_FORBIDDEN') {
+      throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'مفتاح مزوّد Groq القانوني GROQ_API_KEY غير مهيأ على الخادم؛ لم يُرسل المحتوى.');
+    }
+    if (error === 'PROVIDER_SECRET_LEGACY_ONLY') {
+      throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'مفتاح Groq القانوني GROQ_API_KEY غير مهيأ؛ المفتاح القديم AIGAS_SC_GROQ_API_KEY لا يُستخدم كبديل نشط. لم يُرسل المحتوى.');
+    }
+    if (error === 'PROVIDER_SECRET_UNAVAILABLE') {
       throw new KernelError(503, 'PROVIDER_NOT_CONFIGURED', 'مفتاح مزوّد Groq غير مهيأ على الخادم؛ لم يُرسل المحتوى.');
     }
     if (error === 'GROQ_MODEL_NOT_CONFIGURED' || error === 'GROQ_MODEL_INVALID') {

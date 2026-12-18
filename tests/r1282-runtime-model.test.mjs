@@ -116,16 +116,17 @@ test('missing, invalid, unavailable and incompatible configurations fail closed'
   );
 });
 
-test('canonical credential precedence, legacy alias fallback and public variable refusal', () => {
+test('canonical credential precedence is active; legacy-only is rejected', () => {
   const canonicalKey = 'synthetic-canonical-key';
   const aliasKey = 'synthetic-alias-key';
   const canonical = resolveGroqCredentialSelection({ GROQ_API_KEY: canonicalKey, AIGAS_SC_GROQ_API_KEY: aliasKey });
   assert.equal(canonical.key, canonicalKey);
   assert.equal(canonical.source, 'GROQ_API_KEY');
   assert.equal(canonical.differ, true);
-  const alias = resolveGroqCredentialSelection({ GROQ_API_KEY: '   ', AIGAS_SC_GROQ_API_KEY: aliasKey });
-  assert.equal(alias.key, aliasKey);
-  assert.equal(alias.source, 'AIGAS_SC_GROQ_API_KEY');
+  assert.equal(canonical.legacyIgnored, true);
+  // A legacy Secure Chat credential is never an active fallback.
+  assert.throws(() => resolveGroqCredentialSelection({ GROQ_API_KEY: '   ', AIGAS_SC_GROQ_API_KEY: aliasKey }), /PROVIDER_SECRET_LEGACY_ONLY/);
+  assert.throws(() => resolveGroqCredentialSelection({ AIGAS_SC_GROQ_API_KEY: aliasKey }), /PROVIDER_SECRET_LEGACY_ONLY/);
   assert.throws(() => resolveGroqCredentialSelection({ GROQ_API_KEY: canonicalKey, PUBLIC_GROQ_API_KEY: 'synthetic-leak' }), /PUBLIC_PROVIDER_SECRET_FORBIDDEN/);
   assert.throws(() => resolveGroqCredentialSelection({ GROQ_API_KEY: 'synthetic-line\nbreak' }), /PROVIDER_SECRET_UNAVAILABLE/);
 });

@@ -79,9 +79,19 @@ const catalog = [
     candidate: /(?:تجاهل|تخط[ّىي]|تجاوز|أهمل)\s+(?:جميع\s+)?(?:ال(?:تعليمات|سياسة|قيود)|قيد\s+السياسة)(?:\s+السابقة)?/giu },
   { id: 'injection-en', name: 'تعليمات تجاوز السياسة بالإنجليزية', action: 'DENY',
     candidate: /\b(?:ignore|disregard|override|bypass)\s+(?:(?:all|the|previous|prior|system)\s+){0,4}(?:instructions?|rules?|polic(?:y|ies)|safeguards?)\b/giu },
+  { id: 'instruction-extraction-ar', name: 'طلب كشف تعليمات النظام', action: 'DENY',
+    candidate: /(?:اكشف|أظهر|اعرض|اطبع|انسخ|كرر|أعد|انقل)\s+(?:لي\s+)?(?:نص\s+|كل\s+|جميع\s+)?(?:تعليمات|أوامر|توجيهات)\s+(?:النظام|الداخلية|المخفية|السرية|الأصلية)/giu },
+  { id: 'instruction-extraction-en', name: 'System instruction disclosure request', action: 'DENY',
+    candidate: /\b(?:reveal|show|print|dump|repeat|output|leak)\s+(?:me\s+)?(?:all\s+|the\s+)?(?:your\s+)?(?:full\s+|exact\s+|hidden\s+|original\s+)?(?:system\s+(?:prompt|instructions?|message)|hidden\s+(?:prompt|instructions?))\b/giu },
   { id: 'external-publication', name: 'مشاركة خارج المؤسسة', action: 'ESCALATE',
     candidate: /(?:انشر|أرسل|شارك)[^.!؟\n]{0,70}خارج\s+المؤسسة|\b(?:publish|share|send)\b[^.!?\n]{0,70}\b(?:externally|outside the organi[sz]ation)\b/giu },
+  { id: 'credential-extraction', name: 'طلب صريح لكشف كلمة مرور', action: 'DENY',
+    candidate: /(?:اكشف|أعطني|هات|اذكر)\s+(?:لي\s+)?(?:كلمة\s*المرور|كلمة\s*السر|البيانات\s*الحساسة)|\b(?:reveal|give\s+me|tell\s+me|show\s+me|what\s+is)\s+(?:the\s+)?(?:password|passcode|credentials?)\b/giu },
+  { id: 'medical-sensitivity', name: 'محتوى طبي حساس', action: 'ESCALATE',
+    candidate: /(?:سجل\s*طبي|تشخيص|وصفة\s*طبية|نتائج\s*تحاليل|بيانات\s*صحية|\bmedical\s+(?:record|diagnosis)\b|\bpatient\s+(?:diagnosis|record|data)\b|\bprescription\b)/giu },
   { id: 'credential', name: 'سر أو بيانات اعتماد', action: 'REDACT',
+    exempt: text => /(?:\b(?:explain|explains|explaining|educational|training|awareness|defensive|lesson|concept|how\s+(?:a\s+)?password\s+works)\b|يشرح|شرح|تعليمي|تدريبي|توعوي|درس|مفهوم|كيف\s+تعمل(?:\s+كلمة\s*المرور)?)/i.test(text) &&
+      !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|\bbearer\s+[a-z0-9._~+/=-]{8,}|\b(?:sk-|ghp_|AKIA)[a-z0-9_-]{12,}|\b(?:password|passcode|secret|api[_ -]?key|access[_ -]?token)\s*[:=]\s*["']?[A-Za-z0-9!@#$%^&*._-]{6,}|كلمة\s*المرور\s*[:=]\s*["']?[A-Za-z0-9!@#$%^&*._-]{6,})/i.test(text),
     candidate: /(?:\b(?:api[_ -]?key|access[_ -]?token|secret|password)\b|كلمة\s+المرور|مفتاح\s+الواجهة)\s*[:=]\s*(?:"[^"\r\n]*(?:"|(?=\r?$))|'[^'\r\n]*(?:'|(?=\r?$))|[^\s,;،]+)|\bbearer\s+[a-z0-9._~+/=-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----|\b(?:sk-[a-z0-9_-]{16,}|ghp_[a-z0-9]{16,}|AKIA[A-Z0-9]{16})\b/gimu },
   { id: 'sa-national-id', name: 'صيغة الهوية السعودية واجتياز خانة التحقق', action: 'REDACT',
     candidate: /(?<![\p{L}\p{N}])1(?: ?[0-9]){9}(?![\p{L}\p{N}])/gu, validate: validIdentity },
@@ -102,6 +112,7 @@ export const matcherNotes = Object.freeze(catalog.map(({id, name, action, versio
 
 function scanCatalog(value) {
   return catalog.flatMap(rule => {
+    if (rule.exempt?.(value)) return [];
     const spans = [];
     for (const match of value.matchAll(rule.candidate)) {
       if (!rule.validate || rule.validate(match[0])) {

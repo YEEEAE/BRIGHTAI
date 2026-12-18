@@ -59,7 +59,7 @@ const faqPage = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer:
     <h2>الدليل وخيارات الوصول المؤسسي</h2>
     <ProductReadiness slug={slug} faq />
     <p><a class="ghost" href={accessPath(slug, 'production')}>اطلب مراجعة متطلبات التشغيل المؤسسي</a></p>
-    <p class="note">يصمم المنتج كوحدة مستقلة، مع <bdi dir="ltr">AIGAS Kernel</bdi> كأساس مشترك. حالة العرض التجاري: {offer.allowed ? 'معتمد' : 'غير معتمد — لا يُعرض سعر أو SLA قبل قرار المالك'}.</p>
+    <p class="note">يصمم المنتج كوحدة مستقلة، مع <bdi dir="ltr">AIGAS Kernel</bdi> كأساس مشترك. العرض التجاري: {offer.allowed ? 'معتمد' : 'قيد الاستكمال — تُعلن الأسعار وشروط الخدمة في عرض مكتوب'}.</p>
     <ul>
       <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
       {hub && <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>}

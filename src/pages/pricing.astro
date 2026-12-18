@@ -21,7 +21,7 @@ const faq = publicFaq('كم تبدأ أسعار منظومة AIGAS المتكا�
 
   <section class="block" aria-labelledby="offer-state">
     <h2 id="offer-state">أسعار المنتجات الفردية والتراخيص</h2>
-    <p class="offer-state">يوضح الجدول حالة السعر والترخيص لكل منتج مستقل. بعد مراجعة النطاق، تُحدَّد تفاصيل السعر النهائي والترخيص وشروط الخدمة في عرض مكتوب.</p>
+    <p class="note">يوضح الجدول حالة العرض لكل منتج مستقل؛ الأسعار الفردية لم تُثبت بعد وتُحدد في عرض مكتوب. سعر بداية المنظومة المتكاملة يظهر أدناه ونهائيته تعتمد على النطاق.</p>
     <div class="extension-scroll">
       <table>
         <caption>حالة العرض لكل منتج مستقل</caption>
@@ -30,9 +30,9 @@ const faq = publicFaq('كم تبدأ أسعار منظومة AIGAS المتكا�
           {offers.map(({ slug, name, offer }) => (
             <tr>
               <td><a href={`/products/${slug}/`}>{name}</a></td>
-              <td>{offer.allowed ? 'معتمد' : 'غير معتمد'}</td>
-              <td>{offer.allowed ? offer.model : 'غير معتمد للعرض'}</td>
-              <td>{offer.allowed ? `${offer.price} ${offer.currency} / ${offer.billingPeriod}` : 'لا يُعرض رقم قبل قرار المالك'}</td>
+              <td>{offer.allowed ? 'معتمد' : 'قيد الاستكمال'}</td>
+              <td>{offer.allowed ? offer.model : 'يُحدد في عرض مكتوب'}</td>
+              <td>{offer.allowed ? `${offer.price} ${offer.currency} / ${offer.billingPeriod}` : 'يُحدد في عرض مكتوب'}</td>
             </tr>
           ))}
         </tbody>

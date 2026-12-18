@@ -5,6 +5,7 @@ import { mountHumanGate } from '../features/governance-lab/human-gate/controller
 import { mountKernel } from '../features/governance-lab/kernel/controller';
 import { mountLedger } from '../features/governance-lab/ledger/controller';
 import type { LedgerEntry } from '../features/governance-lab/ledger/types';
+import { ledgerEventDisplay } from '../features/governance-lab/ledger/event-labels';
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
 import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
 import { mountSecureChat } from '../features/governance-lab/secure-chat/controller';
@@ -26,6 +27,7 @@ type Summary = {
   products?: Record<string, { state: string; source: string | null; reason: string | null; enabled: boolean }>;
   counts?: Record<string, number>;
   limits: { activeHours: number; expiringHours: number; readOnlyDays: number };
+  inference?: { approved?: boolean; perProductLimit?: number | null; code?: string };
 };
 
 type Models = { available: boolean; mode: string | null; availabilityCode: string | null; dependencyStatus: string };
@@ -53,6 +55,7 @@ function start(root: HTMLElement) {
   const connection = root.querySelector<HTMLElement>('[data-lab-connection]')!;
   const provider = root.querySelector<HTMLElement>('[data-lab-provider]')!;
   const providerManage = root.querySelector<HTMLElement>('[data-lab-manage-provider]')!;
+  const inferenceQuota = root.querySelector<HTMLElement>('[data-lab-inference]');
   const trialBadge = root.querySelector<HTMLElement>('[data-lab-trial-badge]')!;
   const roleBadge = root.querySelector<HTMLElement>('[data-lab-role-badge]')!;
   const workspaceBadge = root.querySelector<HTMLElement>('[data-lab-workspace-badge]')!;
@@ -219,6 +222,11 @@ function start(root: HTMLElement) {
     workspaceBadge.textContent = summary.tenant_name ?? '';
     tenantField.textContent = summary.tenant_name ?? '—';
     roleField.textContent = labels[summary.role ?? ''] ?? '—';
+    if (inferenceQuota) {
+      inferenceQuota.textContent = summary.inference?.approved === true && Number.isSafeInteger(summary.inference.perProductLimit)
+        ? `${summary.inference.perProductLimit} محاولة لكل منتج (سيناريوهات اصطناعية فقط)`
+        : 'غير مفعّلة — يلزم اعتماد حصة الاستدلال من المشغّل';
+    }
 
     function renderRemaining() {
       const remaining = left();
@@ -534,7 +542,7 @@ function renderActivity(shell: HTMLElement, entries: LedgerEntry[], approvals: A
     const link = document.createElement('a');
     link.href = labRouteForSlug('ledger') + '?event=' + encodeURIComponent(entry.id);
     link.dir = 'ltr';
-    link.textContent = '#' + entry.sequence_no + ' · ' + entry.event_type;
+    link.textContent = '#' + entry.sequence_no + ' · ' + ledgerEventDisplay(entry.event_type);
     const time = document.createElement('time');
     time.dateTime = entry.created_at;
     time.textContent = trialDate(entry.created_at);

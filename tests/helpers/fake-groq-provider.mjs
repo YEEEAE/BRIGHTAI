@@ -48,6 +48,10 @@ globalThis.fetch = async (input, init = {}) => {
         summary: 'المسار قيد التحقيق في سجل الأدلة، وهذه خلاصة استشارية للمراجعة البشرية.',
         decision: 'ALLOW',
       });
+    } else if (user.workflow_kind === 'risk-approval') {
+      content = JSON.stringify({
+        summary: `المسار يتضمن مرجعًا غير مثبت ${'b'.repeat(64)}. هذه خلاصة استشارية للمراجعة البشرية.`,
+      });
     } else {
       content = JSON.stringify({
         summary: `المسار ${user.workflow_state} من نوع ${user.workflow_kind} يتضمن ${user.step_count} خطوات و${user.ledger_event_count} أحداث دليل مسجلة. هذه خلاصة استشارية للمراجعة البشرية ولا تغيّر القرارات أو الحالة.`,

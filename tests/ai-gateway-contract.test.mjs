@@ -122,7 +122,8 @@ test('disabled, conflicting, expired and aborted requests never reach the provid
 
   process.env.AIGAS_SC_GROQ_API_KEY = 'synthetic-conflicting-secret';
   assert.equal(providerCredentialStatus().differ, true);
-  assert.equal(providerCredentialStatus().conflict, false);
+  assert.equal(providerCredentialStatus().conflict, true);
+  assert.equal(providerCredentialStatus().legacyIgnored, true);
   assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-contract-secret');
   await gateway({ model, messages: [{ role: 'user', content: 'synthetic' }], tools, toolPolicy: policy });
   assert.equal(calls, 1);

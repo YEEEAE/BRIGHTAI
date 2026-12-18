@@ -6,80 +6,269 @@
     "description": "Account-scoped, time-limited trial workspace for the four governance engines. tenant_id is derived from the verified session and never accepted from the client. All amounts and decisions are synthetic; this contract makes no external assurance claim."
   },
   "servers": [
-    { "url": "https://brightai.live", "description": "Production origin (only when the portal is enabled)" }
+    {
+      "url": "https://brightai.live",
+      "description": "Production origin (only when the portal is enabled)"
+    }
   ],
-  "security": [{ "bearerAuth": [] }],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
   "paths": {
     "/app/api/trial/workspace/summary": {
       "get": {
         "summary": "Workspace state, role, consent and counts",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
-          "200": { "$ref": "#/components/responses/Summary" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "200": {
+            "$ref": "#/components/responses/Summary"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
         }
       }
     },
     "/app/api/trial/workspace/provisioning": {
       "get": {
         "summary": "Server-confirmed onboarding and provisioning state for the authenticated account",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
-          "200": { "description": "Identity, consent, workspace, products and readiness facts", "content": { "application/json": { "schema": { "type": "object", "required": ["configured", "state", "role", "tenant_id", "consent", "lifecycle", "steps", "complete", "products", "limits"], "properties": { "configured": { "type": "boolean" }, "state": { "type": "string" }, "role": { "type": ["string", "null"] }, "tenant_id": { "type": ["string", "null"] }, "consent": { "type": "object" }, "lifecycle": { "type": ["object", "null"] }, "steps": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "object", "required": ["id", "title", "status", "detail"], "properties": { "id": { "enum": ["identity", "consent", "workspace", "products", "ready"] }, "title": { "type": "string" }, "status": { "enum": ["done", "pending"] }, "detail": { "type": "string" } } } }, "complete": { "type": "boolean" }, "products": { "type": "array", "items": { "type": "object" } }, "limits": { "type": "object" } } } } } },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "200": {
+            "description": "Identity, consent, workspace, products and readiness facts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "configured",
+                    "state",
+                    "role",
+                    "tenant_id",
+                    "consent",
+                    "lifecycle",
+                    "steps",
+                    "complete",
+                    "products",
+                    "limits"
+                  ],
+                  "properties": {
+                    "configured": {
+                      "type": "boolean"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tenant_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "consent": {
+                      "type": "object"
+                    },
+                    "lifecycle": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "steps": {
+                      "type": "array",
+                      "minItems": 5,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "status",
+                          "detail"
+                        ],
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "identity",
+                              "consent",
+                              "workspace",
+                              "products",
+                              "ready"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "done",
+                              "pending"
+                            ]
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "limits": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
         }
       }
     },
     "/app/api/trial/workspace/consent": {
       "post": {
         "summary": "Accept the versioned consent and create the workspace",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConsentInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentInput"
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Workspace created or consent recorded" },
-          "409": { "description": "Consent version changed" }
+          "200": {
+            "description": "Workspace created or consent recorded"
+          },
+          "409": {
+            "description": "Consent version changed"
+          }
         }
       }
     },
     "/app/api/trial/workspace/assets": {
-      "get": { "summary": "List trial assets", "responses": { "200": { "description": "Asset list" } } },
+      "get": {
+        "summary": "List trial assets",
+        "responses": {
+          "200": {
+            "description": "Asset list"
+          }
+        }
+      },
       "post": {
         "summary": "Add an asset after a Firewall scan",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AssetInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetInput"
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Asset added, or blocked by Firewall" },
-          "422": { "description": "Firewall blocked the asset" }
+          "200": {
+            "description": "Asset added, or blocked by Firewall"
+          },
+          "422": {
+            "description": "Firewall blocked the asset"
+          }
         }
       }
     },
     "/app/api/trial/workspace/assessments": {
-      "get": { "summary": "List the signed-in account’s risk assessments", "responses": { "200": { "description": "Assessment list" } } },
+      "get": {
+        "summary": "List the signed-in account’s risk assessments",
+        "responses": {
+          "200": {
+            "description": "Assessment list"
+          }
+        }
+      },
       "post": {
         "summary": "Create a deterministic likelihood × impact assessment",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AssessmentInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessmentInput"
+              }
+            }
+          }
         },
-        "responses": { "200": { "description": "Assessment created" } }
+        "responses": {
+          "200": {
+            "description": "Assessment created"
+          }
+        }
       }
     },
     "/app/api/trial/workspace/firewall-checks": {
-      "get": { "summary": "List Firewall checks", "responses": { "200": { "description": "Check list" } } },
+      "get": {
+        "summary": "List Firewall checks",
+        "responses": {
+          "200": {
+            "description": "Check list"
+          }
+        }
+      },
       "post": {
         "summary": "Scan synthetic text and link the decision to its Ledger evidence",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FirewallInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirewallInput"
+              }
+            }
+          }
         },
-        "responses": { "200": { "description": "Check result" } }
+        "responses": {
+          "200": {
+            "description": "Check result"
+          }
+        }
       }
     },
     "/app/api/trial/workspace/firewall-advisory": {
@@ -87,13 +276,36 @@
         "summary": "Request metadata-only advice for an owned Firewall operation",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "type": "object", "required": ["operation_id"], "properties": { "operation_id": { "type": "string", "format": "uuid" } } } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operation_id"
+                ],
+                "properties": {
+                  "operation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Advisory explanation, recommendation, inference reference and Ledger evidence hash" },
-          "403": { "description": "Processing or trial write access denied" },
-          "404": { "description": "Firewall operation unavailable to this account" },
-          "503": { "description": "Local model unavailable" }
+          "200": {
+            "description": "Advisory explanation, recommendation, inference reference and Ledger evidence hash"
+          },
+          "403": {
+            "description": "Processing or trial write access denied"
+          },
+          "404": {
+            "description": "Firewall operation unavailable to this account"
+          },
+          "503": {
+            "description": "Local model unavailable"
+          }
         }
       }
     },
@@ -102,75 +314,181 @@
         "summary": "Request metadata-only advice for an owned Risk Engine assessment",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "type": "object", "additionalProperties": false, "required": ["assessment_id"], "properties": { "assessment_id": { "type": "string", "format": "uuid" } } } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "assessment_id"
+                ],
+                "properties": {
+                  "assessment_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Advisory explanation, controls, treatment, inference reference and Ledger hash" },
-          "403": { "description": "Processing or trial write access denied" },
-          "404": { "description": "Assessment unavailable to this account" },
-          "502": { "description": "Model response rejected" },
-          "503": { "description": "Local model unavailable" }
+          "200": {
+            "description": "Advisory explanation, controls, treatment, inference reference and Ledger hash"
+          },
+          "403": {
+            "description": "Processing or trial write access denied"
+          },
+          "404": {
+            "description": "Assessment unavailable to this account"
+          },
+          "502": {
+            "description": "Model response rejected"
+          },
+          "503": {
+            "description": "Local model unavailable"
+          }
         }
       }
     },
     "/app/api/trial/workspace/approvals": {
-      "get": { "summary": "List Human Gate requests", "responses": { "200": { "description": "Approval list" } } },
+      "get": {
+        "summary": "List Human Gate requests",
+        "responses": {
+          "200": {
+            "description": "Approval list"
+          }
+        }
+      },
       "post": {
         "summary": "Request a human decision",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ApprovalInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalInput"
+              }
+            }
+          }
         },
-        "responses": { "200": { "description": "Approval created" }, "403": { "description": "Role cannot request" } }
+        "responses": {
+          "200": {
+            "description": "Approval created"
+          },
+          "403": {
+            "description": "Role cannot request"
+          }
+        }
       }
     },
     "/app/api/trial/workspace/approvals/{approvalId}/decision": {
       "post": {
         "summary": "Decide a Human Gate request; only ADMIN or APPROVER",
-        "parameters": [{ "$ref": "#/components/parameters/approvalId" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/approvalId"
+          }
+        ],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DecisionInput" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionInput"
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Decision recorded" },
-          "403": { "description": "Role or separation-of-duties violation" },
-          "409": { "description": "Request is not pending" }
+          "200": {
+            "description": "Decision recorded"
+          },
+          "403": {
+            "description": "Role or separation-of-duties violation"
+          },
+          "409": {
+            "description": "Request is not pending"
+          }
         }
       }
     },
     "/app/api/trial/workspace/approvals/{approvalId}/advisory": {
       "post": {
         "summary": "Request an advisory recommendation; it has no decision or execution authority",
-        "parameters": [{ "$ref": "#/components/parameters/approvalId" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/approvalId"
+          }
+        ],
         "responses": {
-          "200": { "description": "Advisory recommendation, considerations, inference reference and Ledger hash" },
-          "403": { "description": "Write window or processing approval refused" },
-          "404": { "description": "Approval unavailable to this account" },
-          "409": { "description": "Approval is already closed" },
-          "502": { "description": "Model response rejected" },
-          "503": { "description": "Local model unavailable" }
+          "200": {
+            "description": "Advisory recommendation, considerations, inference reference and Ledger hash"
+          },
+          "403": {
+            "description": "Write window or processing approval refused"
+          },
+          "404": {
+            "description": "Approval unavailable to this account"
+          },
+          "409": {
+            "description": "Approval is already closed"
+          },
+          "502": {
+            "description": "Model response rejected"
+          },
+          "503": {
+            "description": "Local model unavailable"
+          }
         }
       }
     },
     "/app/api/trial/workspace/ledger": {
-      "get": { "summary": "List append-only trial ledger entries", "responses": { "200": { "description": "Ledger entries" } } }
+      "get": {
+        "summary": "List append-only trial ledger entries",
+        "responses": {
+          "200": {
+            "description": "Ledger entries"
+          }
+        }
+      }
     },
     "/app/api/trial/workspace/ledger/advisory": {
       "post": {
         "summary": "Explain a stored evidence category via the local model",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": {
-            "type": "object", "additionalProperties": false, "required": ["event_id"],
-            "properties": { "event_id": { "type": "string", "format": "uuid" } }
-          } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_id"
+                ],
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Advisory explanation without verification authority" },
-          "403": { "description": "Processing policy or trial write access denied" },
-          "404": { "description": "Evidence unavailable in the current trial" },
-          "503": { "description": "Local model unavailable" }
+          "200": {
+            "description": "Advisory explanation without verification authority"
+          },
+          "403": {
+            "description": "Processing policy or trial write access denied"
+          },
+          "404": {
+            "description": "Evidence unavailable in the current trial"
+          },
+          "503": {
+            "description": "Local model unavailable"
+          }
         }
       }
     },
@@ -180,7 +498,13 @@
         "responses": {
           "200": {
             "description": "VERIFIED, BLOCKED or UNVERIFIED",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChainVerification" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainVerification"
+                }
+              }
+            }
           }
         }
       }
@@ -188,81 +512,193 @@
     "/app/api/trial/workspace/report": {
       "get": {
         "summary": "Export a deterministic report and digest",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
-          "200": { "description": "Report and digest" },
-          "403": { "description": "Workspace is not readable" }
+          "200": {
+            "description": "Report and digest"
+          },
+          "403": {
+            "description": "Workspace is not readable"
+          }
         }
       }
     },
     "/app/api/trial/workspace/lifecycle": {
-      "get": { "summary": "Current lifecycle state and remaining window", "responses": { "200": { "description": "Lifecycle state" } } }
+      "get": {
+        "summary": "Current lifecycle state and remaining window",
+        "responses": {
+          "200": {
+            "description": "Lifecycle state"
+          }
+        }
+      }
     },
     "/app/api/trial/workspace/secure-chat": {
       "post": {
         "summary": "Submit a governed synthetic chat exercise or a gated Ollama request",
-        "requestBody": { "required": true, "content": { "application/json": {
-          "schema": { "oneOf": [
-            { "type": "object", "additionalProperties": false, "required": ["text"], "properties": {
-              "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
-            } },
-            { "type": "object", "additionalProperties": false, "required": ["text", "mode", "assessment_id"], "properties": {
-              "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
-              "mode": { "const": "live" }, "assessment_id": { "type": "string", "format": "uuid" }
-            } }
-          ] }
-        } } },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "mode",
+                      "assessment_id"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "mode": {
+                        "const": "live"
+                      },
+                      "assessment_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
         "responses": {
-          "200": { "description": "Synthetic reply, or live-path disposition with mode, decision, correlation ID and ledger evidence hash" },
-          "403": { "description": "Workspace permission, write window or provider processing approval refused" },
-          "422": { "description": "Invalid input, missing assessment or invalid model output" },
-          "429": { "description": "Workspace write quota or model concurrency limit exhausted" },
-          "503": { "description": "Model configuration unavailable or circuit open" },
-          "504": { "description": "Model deadline exceeded" }
+          "200": {
+            "description": "Synthetic reply, or live-path disposition with mode, decision, correlation ID and ledger evidence hash"
+          },
+          "403": {
+            "description": "Workspace permission, write window or provider processing approval refused"
+          },
+          "422": {
+            "description": "Invalid input, missing assessment or invalid model output"
+          },
+          "429": {
+            "description": "Workspace write quota or model concurrency limit exhausted"
+          },
+          "503": {
+            "description": "Model configuration unavailable or circuit open"
+          },
+          "504": {
+            "description": "Model deadline exceeded"
+          }
         }
       }
     },
     "/app/api/trial/workspace/sessions/revoke-all": {
       "post": {
         "summary": "Revoke all recorded trial sessions for this account",
-        "responses": { "200": { "description": "Number revoked" } }
+        "responses": {
+          "200": {
+            "description": "Number revoked"
+          }
+        }
       }
     },
     "/app/api/trial/workspace/workflows": {
       "get": {
         "summary": "List workflows projected from the tenant ledger",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "responses": {
-          "200": { "description": "Workflow summaries" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" }
+          "200": {
+            "description": "Workflow summaries"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
         }
       },
       "post": {
         "summary": "Start a durable governed workflow",
-        "parameters": [{ "$ref": "#/components/parameters/workspace" }],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/workspace"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["kind"],
+                "required": [],
                 "properties": {
-                  "kind": { "type": "string", "enum": ["governed-chat", "firewall-risk-review", "risk-approval", "ledger-investigation"] },
-                  "assessment_id": { "type": "string", "format": "uuid" },
-                  "correlation_id": { "type": "string", "format": "uuid" },
-                  "title": { "type": "string" }
-                }
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "governed-chat",
+                      "firewall-risk-review",
+                      "risk-approval",
+                      "ledger-investigation"
+                    ]
+                  },
+                  "assessment_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "correlation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{3,60}$",
+                    "description": "Authorised server-owned synthetic scenario id. When supplied the server materialises a synthetic governed workflow linked to seeded scenario records (no caller-authored content)."
+                  }
+                },
+                "description": "Provide kind (and optional refs) for a user workflow, or scenario_id alone to materialise an authorised synthetic scenario workflow."
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Created workflow" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" },
-          "422": { "description": "Invalid workflow kind or assessment" }
+          "200": {
+            "description": "Created workflow"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "description": "Invalid workflow kind or assessment"
+          }
         }
       }
     },
@@ -270,14 +706,32 @@
       "get": {
         "summary": "Workflow state projection with linked approvals, assessments and evidence events",
         "parameters": [
-          { "$ref": "#/components/parameters/workspace" },
-          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+          {
+            "$ref": "#/components/parameters/workspace"
+          },
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Workflow detail" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "description": "Not found in this tenant" }
+          "200": {
+            "description": "Workflow detail"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not found in this tenant"
+          }
         }
       }
     },
@@ -285,14 +739,32 @@
       "post": {
         "summary": "Cancel a non-terminal workflow",
         "parameters": [
-          { "$ref": "#/components/parameters/workspace" },
-          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+          {
+            "$ref": "#/components/parameters/workspace"
+          },
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Cancelled or already terminal" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" },
-          "409": { "description": "Terminal workflow" }
+          "200": {
+            "description": "Cancelled or already terminal"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "Terminal workflow"
+          }
         }
       }
     },
@@ -300,8 +772,18 @@
       "post": {
         "summary": "Generate an advisory summary for one workflow revision from verified tenant-scoped workflow context",
         "parameters": [
-          { "$ref": "#/components/parameters/workspace" },
-          { "name": "workflowId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+          {
+            "$ref": "#/components/parameters/workspace"
+          },
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -311,20 +793,37 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "scenario_id": { "type": "string", "pattern": "^[a-z0-9-]{3,60}$" }
+                  "scenario_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{3,60}$"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Validated advisory summary, rich output and Ledger evidence metadata" },
-          "401": { "$ref": "#/components/responses/Unauthorized" },
-          "403": { "$ref": "#/components/responses/Forbidden" },
-          "404": { "description": "Not found in this tenant" },
-          "409": { "description": "Workflow changed during generation" },
-          "429": { "description": "Inference quota exceeded" },
-          "503": { "description": "Model or processing policy unavailable" }
+          "200": {
+            "description": "Validated advisory summary, rich output and Ledger evidence metadata"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not found in this tenant"
+          },
+          "409": {
+            "description": "Workflow changed during generation"
+          },
+          "429": {
+            "description": "Inference quota exceeded"
+          },
+          "503": {
+            "description": "Model or processing policy unavailable"
+          }
         }
       }
     },
@@ -334,12 +833,24 @@
         "security": [],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CodeRequest" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeRequest"
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Code sent (the response never confirms whether the account existed)" },
-          "400": { "description": "Invalid, disposable or free-mail domain, or bot/challenge failure" },
-          "429": { "description": "Rate limited" }
+          "200": {
+            "description": "Code sent (the response never confirms whether the account existed)"
+          },
+          "400": {
+            "description": "Invalid, disposable or free-mail domain, or bot/challenge failure"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
         }
       }
     },
@@ -349,122 +860,416 @@
         "security": [],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CodeVerify" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeVerify"
+              }
+            }
+          }
         },
         "responses": {
-          "200": { "description": "Verified; session cookie set" },
-          "400": { "description": "Code rejected or flow expired" },
-          "429": { "description": "Rate limited" }
+          "200": {
+            "description": "Verified; session cookie set"
+          },
+          "400": {
+            "description": "Code rejected or flow expired"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
         }
       }
     }
   },
   "components": {
     "securitySchemes": {
-      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
     },
     "parameters": {
       "workspace": {
         "name": "workspace",
         "in": "query",
         "required": false,
-        "schema": { "type": "string", "format": "uuid" },
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
         "description": "Optional selector. The server still requires ownership; it is never used as an authorization grant."
       },
-      "approvalId": { "name": "approvalId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+      "approvalId": {
+        "name": "approvalId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
     },
     "schemas": {
-      "ConsentInput": { "type": "object", "additionalProperties": false, "required": ["version"], "properties": { "version": { "type": "string", "example": "trial-consent-v1" } } },
-      "AssetInput": {
-        "type": "object", "additionalProperties": false, "required": ["name", "purpose"],
+      "ConsentInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 2, "maxLength": 160 },
-          "purpose": { "type": "string", "minLength": 2, "maxLength": 600 },
-          "data_class": { "type": "string", "enum": ["SYNTHETIC", "INTERNAL", "CONFIDENTIAL"], "default": "SYNTHETIC" }
+          "version": {
+            "type": "string",
+            "example": "trial-consent-v1"
+          }
+        }
+      },
+      "AssetInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "purpose"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 600
+          },
+          "data_class": {
+            "type": "string",
+            "enum": [
+              "SYNTHETIC",
+              "INTERNAL",
+              "CONFIDENTIAL"
+            ],
+            "default": "SYNTHETIC"
+          }
         }
       },
       "AssessmentInput": {
-        "type": "object", "additionalProperties": false, "required": ["asset_id", "likelihood", "impact"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "likelihood",
+          "impact"
+        ],
         "properties": {
-          "asset_id": { "type": "string", "format": "uuid" },
-          "likelihood": { "type": "integer", "minimum": 1, "maximum": 3 },
-          "impact": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "asset_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "likelihood": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "impact": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
           "details": {
-            "type": "object", "additionalProperties": false, "required": ["description"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description"
+            ],
             "properties": {
-              "description": { "type": "string", "minLength": 2, "maxLength": 300 },
-              "controls": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
-              "effectiveness": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
-              "treatment": { "type": ["string", "null"], "minLength": 2, "maxLength": 300 },
+              "description": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 300
+              },
+              "controls": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 2,
+                "maxLength": 300
+              },
+              "effectiveness": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 2,
+                "maxLength": 300
+              },
+              "treatment": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 2,
+                "maxLength": 300
+              },
               "residual": {
-                "type": ["object", "null"], "additionalProperties": false, "required": ["likelihood", "impact"],
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "likelihood",
+                  "impact"
+                ],
                 "properties": {
-                  "likelihood": { "type": "integer", "minimum": 1, "maximum": 3 },
-                  "impact": { "type": "integer", "minimum": 1, "maximum": 3 }
+                  "likelihood": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  },
+                  "impact": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  }
                 }
               }
             }
           }
         }
       },
-      "FirewallInput": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 1, "maxLength": 4000 }, "request_id": { "type": "string", "format": "uuid" }, "scenario": { "enum": ["normal", "pii", "sensitive", "credentials", "injection", "policy", "review"] } } },
-      "ApprovalInput": {
-        "type": "object", "additionalProperties": false, "required": ["title"],
+      "FirewallInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
         "properties": {
-          "title": { "type": "string", "minLength": 2, "maxLength": 200 },
-          "description": { "type": ["string", "null"], "minLength": 2, "maxLength": 500 },
-          "asset_id": { "type": ["string", "null"], "format": "uuid" },
-          "assessment_id": { "type": ["string", "null"], "format": "uuid" }
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scenario": {
+            "enum": [
+              "normal",
+              "pii",
+              "sensitive",
+              "credentials",
+              "injection",
+              "policy",
+              "review"
+            ]
+          }
+        }
+      },
+      "ApprovalInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "asset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "assessment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
         }
       },
       "DecisionInput": {
-        "type": "object", "additionalProperties": false, "required": ["decision", "reason"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision",
+          "reason"
+        ],
         "properties": {
-          "decision": { "type": "string", "enum": ["APPROVE", "REJECT"] },
-          "reason": { "type": "string", "minLength": 2, "maxLength": 500 }
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          }
         }
       },
       "CodeRequest": {
-        "type": "object", "additionalProperties": false, "required": ["email"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "email"
+        ],
         "properties": {
-          "email": { "type": "string", "format": "email", "maxLength": 254 },
-          "trap": { "type": "string", "maxLength": 200, "description": "Honeypot; must be empty" }
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "trap": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Honeypot; must be empty"
+          }
         }
       },
       "CodeVerify": {
-        "type": "object", "additionalProperties": false, "required": ["otp"],
-        "properties": { "otp": { "type": "string", "pattern": "^[0-9]{4,10}$" } }
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "otp"
+        ],
+        "properties": {
+          "otp": {
+            "type": "string",
+            "pattern": "^[0-9]{4,10}$"
+          }
+        }
       },
       "ChainVerification": {
         "type": "object",
-        "required": ["state", "reason", "checked"],
+        "required": [
+          "state",
+          "reason",
+          "checked"
+        ],
         "properties": {
-          "state": { "type": "string", "enum": ["VERIFIED", "BLOCKED", "UNVERIFIED"] },
-          "reason": { "type": "string" },
-          "checked": { "type": "integer" },
-          "index": { "type": "integer" },
-          "head": { "type": ["string", "null"] }
+          "state": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "BLOCKED",
+              "UNVERIFIED"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "checked": {
+            "type": "integer"
+          },
+          "index": {
+            "type": "integer"
+          },
+          "head": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       },
       "Summary": {
         "type": "object",
-        "required": ["configured", "state", "consent", "limits"],
+        "required": [
+          "configured",
+          "state",
+          "consent",
+          "limits"
+        ],
         "properties": {
-          "configured": { "type": "boolean" },
-          "state": { "type": "string", "enum": ["pending_consent", "pending_verification", "active", "expiring", "read_only_export", "purged"] },
-          "role": { "type": ["string", "null"], "enum": ["ADMIN", "APPROVER", "ANALYST", "VIEWER", null] },
-          "tenant_id": { "type": ["string", "null"], "format": "uuid" },
-          "consent": { "type": "object" },
-          "lifecycle": { "type": ["object", "null"] },
-          "counts": { "type": "object" },
-          "limits": { "type": "object" }
+          "configured": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending_consent",
+              "pending_verification",
+              "active",
+              "expiring",
+              "read_only_export",
+              "purged"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ADMIN",
+              "APPROVER",
+              "ANALYST",
+              "VIEWER",
+              null
+            ]
+          },
+          "tenant_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "consent": {
+            "type": "object"
+          },
+          "lifecycle": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "counts": {
+            "type": "object"
+          },
+          "limits": {
+            "type": "object"
+          }
         }
       }
     },
     "responses": {
-      "Summary": { "description": "Workspace summary", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Summary" } } } },
-      "Unauthorized": { "description": "No verified session" },
-      "Forbidden": { "description": "Role or ownership check failed" }
+      "Summary": {
+        "description": "Workspace summary",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Summary"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "No verified session"
+      },
+      "Forbidden": {
+        "description": "Role or ownership check failed"
+      }
     }
   }
 }

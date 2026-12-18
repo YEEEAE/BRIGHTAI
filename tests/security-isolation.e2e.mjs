@@ -602,16 +602,19 @@ try {
   let workflowSummaryText = null;
   await runCheck('kernel_workflow_summary_governed_positive_and_isolation', async () => {
     const createdWorkflow = await ok(`/app/api/trial/workspace/workflows?workspace=${tenantA}`, {
-      method: 'POST', body: { kind: 'firewall-risk-review', title: 'مسار عمل أمني اصطناعي' },
+      method: 'POST', body: {
+        kind: 'firewall-risk-review', title: 'مسار عمل أمني اصطناعي',
+        scenario_id: 'synthetic-clinical-review-v1',
+      },
     });
     workflowId = createdWorkflow.workflow.id;
     assert.ok(workflowId);
-    const check = await ok(`/app/api/trial/workspace/firewall-checks?workspace=${tenantA}`, {
-      method: 'POST',
-      body: { text: 'لخّص تقريرًا اصطناعيًا عن الحوكمة والأمن.', request_id: randomUUID(), workflow_id: workflowId },
-    });
-    assert.equal(check.check.action, 'ALLOW');
-    trialCheckId = check.operation_id;
+    assert.equal(createdWorkflow.workflow.kind, 'firewall-risk-review');
+    const detail = await ok(`/app/api/trial/workspace/workflows/${workflowId}?workspace=${tenantA}`);
+    assert.equal(detail.approvals.length, 1);
+    assert.equal(detail.assessments.length, 1);
+    trialCheckId = detail.workflow.links.check_ids[0];
+    assert.ok(trialCheckId, 'seeded workflow exposes its linked synthetic check');
     const beforeCalls = chatCalls();
     const summary = await ok(`/app/api/trial/workspace/workflows/${workflowId}/summary?workspace=${tenantA}`, {
       method: 'POST', body: {},
@@ -647,6 +650,8 @@ try {
 
   await runCheck('governed_ai_processing_blocks_unregistered_scenario_before_provider', async () => {
     const beforeCalls = chatCalls();
+    // A seeded synthetic check is eligible for provenance, but the requested
+    // scenario id is not registered for this operation: refused before provider.
     const blocked = await api(`/app/api/trial/workspace/firewall-advisory?workspace=${tenantA}`, {
       method: 'POST',
       body: { operation_id: trialCheckId, scenario_id: 'customer-data-free-text' },

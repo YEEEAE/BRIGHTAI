@@ -1,5 +1,6 @@
 import { renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { mountExercise } from './exercise';
+import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
 import type { LedgerEntry } from './types';
 
 export function mountLedger(root: HTMLElement, { call, post }: {
@@ -39,7 +40,8 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     if (!ledgerType) return;
     const type = ledgerType.value;
     const types = Array.from(new Set(entries.map(entry => entry.event_type))).sort();
-    ledgerType.replaceChildren(new Option('كل الأحداث', ''), ...types.map(value => new Option(value, value)));
+    ledgerType.replaceChildren(new Option('كل الأحداث', ''),
+      ...types.map(value => new Option(ledgerEventLabel(value), value)));
     if (types.includes(type)) ledgerType.value = type;
     refreshLedgerPage();
   }
@@ -62,7 +64,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     track.replaceChildren();
     track.hidden = !visible.length;
     ledgerList.replaceChildren(...visible.map(entry => {
-      const row = item(`#${entry.sequence_no} · ${entry.event_type}`,
+      const row = item(`#${entry.sequence_no} · ${ledgerEventDisplay(entry.event_type)}`,
         new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
       const details = document.createElement('details');
       const title = document.createElement('summary');
@@ -71,7 +73,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       details.id = 'event-' + entry.sequence_no;
       const step = document.createElement('button');
       step.type = 'button';
-      step.textContent = '#' + entry.sequence_no + ' · ' + entry.event_type;
+      step.textContent = '#' + entry.sequence_no + ' · ' + ledgerEventDisplay(entry.event_type);
       step.dir = 'ltr';
       step.setAttribute('aria-controls', details.id);
       step.setAttribute('aria-expanded','false');

@@ -45,11 +45,11 @@ function fixture(t, fetchImpl, extra = {}) {
   const prior = { ...process.env };
   const dir = mkdtempSync(join(tmpdir(), 'r1261-'));
   Object.assign(process.env, {
-    AIGAS_SC_GROQ_API_KEY: 'synthetic-secret', GROQ_MODEL: model.providerModel,
+    GROQ_API_KEY: 'synthetic-secret', GROQ_MODEL: model.providerModel,
     AIGAS_GROQ_DAILY_BUDGET_USD: '1', AIGAS_GROQ_MONTHLY_BUDGET_USD: '10',
     AIGAS_GROQ_BUDGET_FILE: join(dir, 'ledger'), AIGAS_GROQ_TIMEOUT_MS: '1000', AIGAS_GROQ_MAX_CONCURRENCY: '2',
   });
-  delete process.env.GROQ_API_KEY;
+  delete process.env.AIGAS_SC_GROQ_API_KEY;
   delete process.env.AIGAS_GROQ_DISABLED;
   writeFileSync(process.env.AIGAS_GROQ_BUDGET_FILE, JSON.stringify(emptyLedger()));
   t.after(() => {
@@ -87,10 +87,10 @@ test('a model without json_mode cannot be asked for structured output', async t 
   const prior = { ...process.env };
   const dir = mkdtempSync(join(tmpdir(), 'r1261-'));
   Object.assign(process.env, {
-    AIGAS_SC_GROQ_API_KEY: 's', GROQ_MODEL: noJson.providerModel, AIGAS_GROQ_DAILY_BUDGET_USD: '1',
+    GROQ_API_KEY: 's', GROQ_MODEL: noJson.providerModel, AIGAS_GROQ_DAILY_BUDGET_USD: '1',
     AIGAS_GROQ_MONTHLY_BUDGET_USD: '10', AIGAS_GROQ_BUDGET_FILE: join(dir, 'l'), AIGAS_GROQ_TIMEOUT_MS: '1000',
   });
-  delete process.env.GROQ_API_KEY;
+  delete process.env.AIGAS_SC_GROQ_API_KEY;
   writeFileSync(process.env.AIGAS_GROQ_BUDGET_FILE, JSON.stringify(emptyLedger()));
   t.after(() => { Object.assign(process.env, prior); rmSync(dir, { recursive: true, force: true }); });
   await assert.rejects(gateway({ model: noJson, messages: [], structured: true }), { code: 'PROVIDER_NOT_CONFIGURED' });

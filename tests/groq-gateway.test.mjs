@@ -13,8 +13,8 @@ const ok = () => Response.json({ choices:[{finish_reason:'stop',message:{role:'a
 const emptyLedger = () => ({ days: {}, months: {}, active: 0, failures: 0, openUntil: 0 });
 function fixture(t, fetchImpl, extra={}) {
   const prior={...process.env}, dir=mkdtempSync(join(tmpdir(),'groq-test-'));
-  Object.assign(process.env,{ AIGAS_SC_GROQ_API_KEY:'synthetic-secret', GROQ_MODEL:model.providerModel,AIGAS_GROQ_DAILY_BUDGET_USD:'1',AIGAS_GROQ_MONTHLY_BUDGET_USD:'10',AIGAS_GROQ_BUDGET_FILE:join(dir,'ledger'),AIGAS_GROQ_TIMEOUT_MS:'1000',AIGAS_GROQ_MAX_CONCURRENCY:'5' });
-  delete process.env.GROQ_API_KEY;
+  Object.assign(process.env,{ GROQ_API_KEY:'synthetic-secret', GROQ_MODEL:model.providerModel,AIGAS_GROQ_DAILY_BUDGET_USD:'1',AIGAS_GROQ_MONTHLY_BUDGET_USD:'10',AIGAS_GROQ_BUDGET_FILE:join(dir,'ledger'),AIGAS_GROQ_TIMEOUT_MS:'1000',AIGAS_GROQ_MAX_CONCURRENCY:'5' });
+  delete process.env.AIGAS_SC_GROQ_API_KEY;
   writeFileSync(process.env.AIGAS_GROQ_BUDGET_FILE, JSON.stringify(emptyLedger()));
   t.after(()=>{ for(const k of Object.keys(process.env)) if(!(k in prior)) delete process.env[k]; Object.assign(process.env,prior); rmSync(dir,{recursive:true,force:true}); });
   return createGroqGateway({registry:[model],fetchImpl,processingGuard:allowSyntheticProcessing,...extra});
@@ -27,12 +27,15 @@ test('incident switch stops requests before provider contact or budget reservati
   assert.equal(calls, 0);
   assert.deepEqual(JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE)), emptyLedger());
 });
-test('differing canonical and alias credentials resolve by explicit precedence', t => {
+test('differing canonical and legacy credentials resolve by explicit canonical precedence', t => {
   const calls = { count: 0 };
   const gateway = fixture(t, async () => { calls.count++; return ok(); });
-  process.env.GROQ_API_KEY = 'synthetic-different-key';
-  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-different-key');
+  process.env.AIGAS_SC_GROQ_API_KEY = 'synthetic-different-legacy-key';
+  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-secret');
   assert.equal(providerCredentialStatus().differ, true);
+  assert.equal(providerCredentialStatus().conflict, true);
+  assert.equal(providerCredentialStatus().legacyIgnored, true);
+  assert.equal(providerCredentialStatus().diagnostic, 'LEGACY_CONFLICT_CANONICAL_WINS');
   return gateway({ model, messages: [] }).then(() => assert.equal(calls.count, 1));
 });
 test('public provider alias blocks resolution and egress before budget reservation', async t => {
@@ -46,13 +49,16 @@ test('public provider alias blocks resolution and egress before budget reservati
   assert.equal(calls, 0);
   assert.deepEqual(JSON.parse(readFileSync(process.env.AIGAS_GROQ_BUDGET_FILE)), emptyLedger());
 });
-test('canonical key and temporary alias resolve consistently', t => {
+test('canonical key resolves and legacy-only fails closed without becoming active', t => {
   fixture(t, async () => ok());
   assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-secret');
-  process.env.GROQ_API_KEY = 'synthetic-secret';
-  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-secret');
-  delete process.env.AIGAS_SC_GROQ_API_KEY;
-  assert.equal(resolveProviderSecret('GROQ_API_KEY'), 'synthetic-secret');
+  delete process.env.GROQ_API_KEY;
+  process.env.AIGAS_SC_GROQ_API_KEY = 'synthetic-secret';
+  assert.throws(() => resolveProviderSecret('GROQ_API_KEY'), /PROVIDER_SECRET_LEGACY_ONLY/);
+  assert.equal(providerCredentialStatus().configured, false);
+  assert.equal(providerCredentialStatus().source, 'none');
+  assert.equal(providerCredentialStatus().legacyConfigured, true);
+  assert.equal(providerCredentialStatus().diagnostic, 'LEGACY_ONLY_IGNORED');
 });
 test('200 governed body and actual cost persisted across gateway instances',async t=>{
   const gateway=fixture(t,async(url,init)=>{const b=JSON.parse(init.body);assert.equal(b.reasoning_effort,'low');assert.equal(b.reasoning_format,'hidden');assert.equal(b.temperature,0.7);assert.equal(b.top_p,0.8);assert.equal(b.stream,false);assert.equal(b.n,1);return ok();});
@@ -91,10 +97,17 @@ test('concurrency slot includes GET models; no secret in returned metadata',asyn
   let release;const gateway=fixture(t,async(url,init)=>{assert.ok(url.endsWith('/models'));assert.equal(init.method,'GET');await new Promise(r=>release=r);return Response.json({data:[{id:model.providerModel,Authorization:'synthetic-secret'},{id:'synthetic-secret'}],Authorization:'synthetic-secret'});});
   process.env.AIGAS_GROQ_MAX_CONCURRENCY='1';const first=gateway({model,models:true});await assert.rejects(gateway({model,messages:[]}),{code:'GROQ_CONCURRENCY_LIMIT'});release();assert.deepEqual(await first,{data:[{id:model.providerModel,object:'model'}]});
 });
-test('invalid names, public variables and newline values rejected',t=>{
-  fixture(t,async()=>ok());
+test('invalid names, public variables, newline values and legacy-only fail closed', t => {
+  fixture(t, async () => ok());
   for(const name of ['AIGAS_SC_GROQ_API_KEY','PUBLIC_GROQ_API_KEY','AIGAS_SC_bad_API_KEY']) assert.throws(()=>resolveProviderSecret(name),/INVALID_SECRET_NAME/);
-  process.env.AIGAS_SC_GROQ_API_KEY='bad\nvalue';assert.throws(()=>resolveProviderSecret(model.apiKeyEnv),/PROVIDER_SECRET_UNAVAILABLE/);
+  const invalidNewline = ['legacy', 'value'].join(String.fromCharCode(10));
+  process.env.AIGAS_SC_GROQ_API_KEY = invalidNewline;
+  process.env.GROQ_API_KEY = invalidNewline;
+  assert.throws(()=>resolveProviderSecret(model.apiKeyEnv),/PROVIDER_SECRET_UNAVAILABLE/);
+  delete process.env.GROQ_API_KEY;
+  process.env.AIGAS_SC_GROQ_API_KEY='synthetic-legacy-secret';
+  assert.throws(()=>resolveProviderSecret(model.apiKeyEnv),/PROVIDER_SECRET_LEGACY_ONLY/);
+  process.env.GROQ_API_KEY='synthetic-secret';
   process.env.PUBLIC_GROQ_TEST='';assert.throws(()=>resolveProviderSecret(model.apiKeyEnv),/PUBLIC_PROVIDER_SECRET_FORBIDDEN/);
 });
 test('unapproved object, model mismatch, missing ledger and raw network error fail closed',async t=>{
@@ -179,7 +192,7 @@ function sharedBudget(t, { daily = '0.0002', monthly = '0.0002', concurrency = '
   function start(instant, mode = 'finish') {
     const child = fork(new URL('./helpers/groq-budget-worker.mjs', import.meta.url), [instant, mode], {
       env: {
-        GROQ_MODEL: 'synthetic-model', AIGAS_SC_GROQ_API_KEY: 'synthetic-test-only',
+        GROQ_MODEL: 'synthetic-model', GROQ_API_KEY: 'synthetic-test-only',
         AIGAS_GROQ_BUDGET_FILE: path, AIGAS_GROQ_DAILY_BUDGET_USD: daily,
         AIGAS_GROQ_MONTHLY_BUDGET_USD: monthly, AIGAS_GROQ_MAX_CONCURRENCY: concurrency,
       },

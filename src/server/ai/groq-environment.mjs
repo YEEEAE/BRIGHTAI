@@ -62,41 +62,74 @@ function secretValue(raw) {
   return text;
 }
 
-// Canonical GROQ_API_KEY wins. AIGAS_SC_GROQ_API_KEY is the legacy alias and is
-// consulted only when the canonical name is empty. A differing pair is not
-// silently merged: the canonical value is used and the difference is reported
-// through non-secret status fields.
+// R12.8.2-C (B-04) — Canonical GROQ_API_KEY is the only active credential.
+//
+// The legacy Secure Chat key AIGAS_SC_GROQ_API_KEY is never an active
+// fallback. It is detected for diagnostics/deprecation only:
+//   * legacy alone      -> PROVIDER_SECRET_LEGACY_ONLY (fail closed)
+//   * canonical present -> canonical is always used; a legacy key (equal or
+//                          different) is ignored and reported as deprecated
+// A differing legacy key is a redacted diagnostic (`conflict: true`), never an
+// alternate key. No secret value is ever returned by a status function.
 export function resolveGroqCredentialSelection(env = process.env) {
   if (hasPublicProviderVariable(env)) throw new Error('PUBLIC_PROVIDER_SECRET_FORBIDDEN');
   const canonical = secretValue(env.GROQ_API_KEY);
-  const alias = secretValue(env.AIGAS_SC_GROQ_API_KEY);
-  const bothConfigured = Boolean(canonical && alias);
-  const differ = Boolean(bothConfigured && canonical !== alias);
+  let legacy = '';
+  try {
+    legacy = secretValue(env.AIGAS_SC_GROQ_API_KEY);
+  } catch {
+    throw new Error('PROVIDER_SECRET_UNAVAILABLE');
+  }
+  const bothConfigured = Boolean(canonical && legacy);
+  const differ = Boolean(bothConfigured && canonical !== legacy);
   if (canonical) {
     return Object.freeze({
-      key: canonical, source: 'GROQ_API_KEY', bothConfigured, differ, keyDigest: credentialDigest(canonical),
+      key: canonical,
+      source: 'GROQ_API_KEY',
+      bothConfigured,
+      legacyPresent: Boolean(legacy),
+      legacyIgnored: Boolean(legacy),
+      differ,
+      keyDigest: credentialDigest(canonical),
     });
   }
-  if (alias) {
-    return Object.freeze({
-      key: alias, source: 'AIGAS_SC_GROQ_API_KEY', bothConfigured, differ, keyDigest: credentialDigest(alias),
-    });
-  }
+  if (legacy) throw new Error('PROVIDER_SECRET_LEGACY_ONLY');
   throw new Error('PROVIDER_SECRET_UNAVAILABLE');
 }
 
+function credentialDiagnostic({ canonical, legacy, publicLeak, invalidCanonical, invalidLegacy }) {
+  if (publicLeak) return 'PUBLIC_PROVIDER_LEAK';
+  if (invalidCanonical) return 'CANONICAL_CREDENTIAL_INVALID';
+  if (invalidLegacy) return 'LEGACY_CREDENTIAL_INVALID';
+  if (!canonical && legacy) return 'LEGACY_ONLY_IGNORED';
+  if (!canonical) return 'MISSING';
+  if (!legacy) return 'OK';
+  return canonical === legacy ? 'LEGACY_DUPLICATE_IGNORED' : 'LEGACY_CONFLICT_CANONICAL_WINS';
+}
+
 export function groqCredentialStatusFromEnv(env = process.env) {
-  const canonical = typeof env.GROQ_API_KEY === 'string' ? normalizeConfigValue(env.GROQ_API_KEY) : '';
-  const alias = typeof env.AIGAS_SC_GROQ_API_KEY === 'string' ? normalizeConfigValue(env.AIGAS_SC_GROQ_API_KEY) : '';
+  const rawCanonical = typeof env.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY : '';
+  const rawLegacy = typeof env.AIGAS_SC_GROQ_API_KEY === 'string' ? env.AIGAS_SC_GROQ_API_KEY : '';
+  const invalidCanonical = /[\r\n]/.test(rawCanonical);
+  const invalidLegacy = /[\r\n]/.test(rawLegacy);
+  const canonical = invalidCanonical ? '' : normalizeConfigValue(rawCanonical);
+  const legacy = invalidLegacy ? '' : normalizeConfigValue(rawLegacy);
   const publicLeak = hasPublicProviderVariable(env);
+  const bothConfigured = Boolean(canonical && legacy);
+  const differ = Boolean(bothConfigured && canonical !== legacy);
+  const diagnostic = credentialDiagnostic({ canonical, legacy, publicLeak, invalidCanonical, invalidLegacy });
   return Object.freeze({
-    configured: Boolean(canonical || alias),
-    source: canonical ? 'GROQ_API_KEY' : alias ? 'AIGAS_SC_GROQ_API_KEY' : 'none',
-    bothConfigured: Boolean(canonical && alias),
-    differ: Boolean(canonical && alias && canonical !== alias),
-    // Canonical precedence is deterministic; differing values are a hygiene
-    // signal, not an alternate-key fallback.
-    conflict: false,
+    // `configured` means an active credential exists; a legacy-only key is not
+    // active and never becomes one silently.
+    configured: Boolean(canonical),
+    source: canonical ? 'GROQ_API_KEY' : 'none',
+    bothConfigured,
+    legacyConfigured: Boolean(legacy || invalidLegacy),
+    legacyIgnored: Boolean(legacy || invalidLegacy),
+    differ,
+    conflict: differ,
+    diagnostic,
+    migrationRequired: Boolean(legacy || invalidLegacy),
     publicLeak,
   });
 }

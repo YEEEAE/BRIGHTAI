@@ -10,6 +10,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { KernelError } from '../kernel/core.mjs';
 import { ledgerAppend, originForEventType } from '../trial/ledger-store.mjs';
 import {
+  hasSeededSyntheticProvenance, syntheticProvenanceError,
+} from '../governance/synthetic-provenance.mjs';
+import {
   TERMINAL_REASON_CODES, WORKFLOW_KINDS, WORKFLOW_STATES, assertWorkflowTransition,
   deriveWorkflow, isTerminalWorkflowState, workflowEventTypeForState,
 } from './contracts.mjs';
@@ -37,6 +40,7 @@ export async function projectWorkflow(db, tenantId, workflowId) {
 export async function startWorkflowRecord(db, {
   tenantId, userId, now, kind, correlationId = null, assessmentId = null,
   title = null, entryProduct = 'kernel', policyVersion = 'aigas-workflow-v1',
+  provenance = null,
 }) {
   if (!WORKFLOW_KINDS.includes(kind)) {
     throw new KernelError(422, 'INVALID_WORKFLOW_KIND', 'نوع مسار العمل غير مدعوم.');
@@ -50,6 +54,10 @@ export async function startWorkflowRecord(db, {
     entry_product: entryProduct,
     ...(assessmentId ? { assessment_id: assessmentId } : {}),
     ...(title ? { title: String(title).slice(0, 200) } : {}),
+    // Only a server-owned synthetic scenario generator may pass provenance.
+    ...(provenance?.scenario ? {
+      synthetic: true, provenance: 'SEED_SCENARIO', scenario: provenance.scenario,
+    } : {}),
   };
   await ledgerAppend(db, {
     tenantId, userId, now, eventType: 'kernel.workflow.started', payload: business,
@@ -247,6 +255,42 @@ export async function getWorkflowSummaryContext(db, { tenantId, workflowId }) {
       [tenantId, checkIds],
     )).rows
     : [];
+
+  // R12.8.2-C (B-09): a workflow is eligible for external advisory dispatch only
+  // when it was started by the server seed generator and every linked product
+  // record originates from an authorised synthetic scenario definition.
+  const startPayload = sourceRows.find(row => row.event_type === 'kernel.workflow.started')?.payload ?? null;
+  if (!hasSeededSyntheticProvenance(startPayload)) {
+    throw syntheticProvenanceError('مسار العمل هذا غير نشأ من سيناريو اصطناعي معتمد؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+  }
+  const linkedProvenance = (await db.query(
+    `SELECT event_type, payload FROM public.aigas_trial_ledger
+      WHERE tenant_id=$1 AND (
+        (event_type='firewall.checked' AND (payload->>'check_id'=ANY($2::text[]) OR payload->>'operation_id'=ANY($2::text[])))
+        OR (event_type='assessment.created' AND payload->>'assessment_id'=ANY($3::text[]))
+        OR (event_type='approval.requested' AND (payload->>'approval_id'=ANY($4::text[]) OR payload->>'correlation_id'=ANY($4::text[])))
+      )`,
+    [tenantId, checkIds, assessmentIds, approvalIds],
+  )).rows;
+  const proven = { check: new Set(), assessment: new Set(), approval: new Set() };
+  for (const row of linkedProvenance) {
+    if (!hasSeededSyntheticProvenance(row.payload ?? {})) continue;
+    const payload = row.payload ?? {};
+    if (row.event_type === 'firewall.checked') {
+      if (payload.check_id) proven.check.add(payload.check_id);
+      if (payload.operation_id) proven.check.add(payload.operation_id);
+    } else if (row.event_type === 'assessment.created' && payload.assessment_id) {
+      proven.assessment.add(payload.assessment_id);
+    } else if (row.event_type === 'approval.requested') {
+      if (payload.approval_id) proven.approval.add(payload.approval_id);
+      if (payload.correlation_id) proven.approval.add(payload.correlation_id);
+    }
+  }
+  if (checkIds.some(id => !proven.check.has(id)) ||
+      assessmentIds.some(id => !proven.assessment.has(id)) ||
+      approvalIds.some(id => !proven.approval.has(id))) {
+    throw syntheticProvenanceError('مسار العمل يرتبط بسجلات غير مثبتة المصدر الاصطناعي؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+  }
 
   const productSet = new Set();
   const reasonCodes = new Set();

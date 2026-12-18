@@ -240,8 +240,9 @@ const methodSchemas = {
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ decision: z.enum(['APPROVE', 'REJECT']), reason: text(2, 500) }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': z.strictObject({ workflow_id: id.optional(), scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional() }),
   'POST /app/api/trial/workspace/workflows': z.strictObject({
-    kind: z.enum(['governed-chat', 'firewall-risk-review', 'risk-approval', 'ledger-investigation']),
+    kind: z.enum(['governed-chat', 'firewall-risk-review', 'risk-approval', 'ledger-investigation']).optional(),
     assessment_id: id.optional(), correlation_id: id.optional(), title: text(2, 200).optional(),
+    scenario_id: z.string().regex(/^[a-z0-9-]{3,60}$/).optional(),
   }),
   'POST /app/api/trial/workspace/workflows/[workflowId]/cancel': empty,
   'POST /app/api/trial/workspace/workflows/[workflowId]/summary': z.strictObject({

@@ -224,7 +224,7 @@ export function createRiskEngineService(transact=transaction, { methodology = ME
     return {treatment:{...treatment,residual_documentation_version:RESIDUAL_DOCUMENTATION.version},persisted:true,acceptance,acceptance_evidence:evidence,deployment_authorized:false,policy_override:false,assessment_status:'ASSESSED',methodology_review_required:false,treatment_review_required:false,record_state:recordState({asset,assessment:latestAssessment,treatment,treatmentReviewRequired:false,acceptanceReviewDue:t.status==='ACCEPTED'&&reviewDue(t.review_on),methodologyReviewRequired:false}),acceptance_policy:acceptancePolicy,residual_documentation:RESIDUAL_DOCUMENTATION};
    }
    if(operation==='assess'){
-    const a=assessmentInput(body,methodology);
+    const a=assessmentInput(body,methodology,asset);
     if(a.asset_version!==asset.version)throw new KernelError(409,'STALE_ASSET','تغيرت الحالة؛ حدّث بياناتها قبل التقييم.');
     const assetSnapshot=snapshot(asset);
     const assessment=(await db.query(`INSERT INTO public.aigas_re_assessments(id,tenant_id,asset_id,asset_version,asset_snapshot,likelihood,impact,likelihood_reason,impact_reason,controls_reason,risk_level,method_version,explanation,suggested_control,evaluator_id,method_name,evidence_references,previous_assessment_id,created_at)

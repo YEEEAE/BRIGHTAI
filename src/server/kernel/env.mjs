@@ -18,9 +18,9 @@ export const isPortalEnabled = () => {
   return normalizeBooleanFlag(process.env.NODE_ENV) === 'development';
 };
 
-// Canonical GROQ_API_KEY wins; the legacy AIGAS_SC_GROQ_API_KEY alias is only
-// used when the canonical name is empty. A differing pair is reported through
-// non-secret status fields; no alternate provider key is ever substituted.
+// Canonical GROQ_API_KEY is the only active credential. The legacy
+// AIGAS_SC_GROQ_API_KEY is rejected as an active fallback (fail closed) and is
+// reported only as a redacted migration diagnostic.
 export function resolveProviderSecret(apiKeyEnv) {
   if (apiKeyEnv !== 'GROQ_API_KEY') throw new Error('INVALID_SECRET_NAME');
   return resolveGroqCredentialSelection(process.env).key;
@@ -95,8 +95,8 @@ export function validateRuntimeConfig(config) {
   for (const name of ['GROQ_API_KEY', 'AIGAS_SC_GROQ_API_KEY']) {
     if (typeof config[name] === 'string' && /[\r\n]/.test(config[name])) errors.push(`${name}: invalid value`);
   }
-  // Canonical GROQ_API_KEY takes precedence; a differing legacy alias is a
-  // hygiene signal reported by status tooling, not a configuration failure.
+  // Canonical GROQ_API_KEY is the only active credential. A legacy key is a
+  // redacted migration diagnostic; it never resolves to an active credential.
   if (Object.prototype.hasOwnProperty.call(config, 'GROQ_MODEL') && config.GROQ_MODEL !== undefined) {
     const modelId = normalizeConfigValue(config.GROQ_MODEL);
     if (!modelId || !GROQ_MODEL_ID_PATTERN.test(modelId)) {

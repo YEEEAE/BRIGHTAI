@@ -11,8 +11,15 @@ import {
   projectWorkflow, recordWorkflowTransition, startWorkflowRecord, workflowIdForApproval,
 } from '../workflow/service.mjs';
 import { buildSyntheticRequest } from '../governance/synthetic-scenarios.mjs';
+import {
+  SEED_SCENARIO_IDS, hasSeededSyntheticProvenance, isSeedScenarioId, syntheticProvenanceError,
+} from '../governance/synthetic-provenance.mjs';
 import { INPUT_POLICY, protectText } from '../secure-chat/policy.mjs';
 import { consumeDatabaseRateLimit } from './rate-limit.mjs';
+import {
+  DEFAULT_TRIAL_INFERENCE_LIMIT, MAX_TRIAL_INFERENCE_LIMIT,
+  trialInferenceLimit as resolveTrialInferenceLimit, trialInferenceLimitStatus,
+} from './quota-config.mjs';
 import { proxyAuth, verifiedLabSession } from '../kernel/auth-proxy.mjs';
 import { env } from '../kernel/env.mjs';
 import { KernelError, isUuid } from '../kernel/core.mjs';
@@ -411,40 +418,39 @@ async function intelligenceContract({ db, tenantId, receipt, evidence, operation
 }
 
 // Per-workspace, per-product inference quota for self-service trial workspaces.
-// The limit is never silently unlimited: production requires an explicit,
-// owner-approved value, and trial/development fall back to the conservative
-// planning value from Audit/R12.6/COST-ANALYSIS.json (20 per product, 100 per
-// workspace). A licensed workspace is metered by its subscription contract.
-export const DEFAULT_TRIAL_INFERENCE_LIMIT = 20;
-export const MAX_TRIAL_INFERENCE_LIMIT = 100;
-
+// The policy implementation lives in ./quota-config.mjs so the Kernel dashboard
+// can disclose the same server-side value without a circular import.
+export { DEFAULT_TRIAL_INFERENCE_LIMIT, MAX_TRIAL_INFERENCE_LIMIT };
 export function trialInferenceLimit() {
-  const raw = process.env.AIGAS_TRIAL_INFERENCE_LIMIT;
-  if (raw == null || raw.trim() === '') {
-    if (process.env.NODE_ENV === 'production') {
-      throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حصة الاستدلال للتجربة غير مفعّلة في هذه البيئة.', 503);
-    }
-    return DEFAULT_TRIAL_INFERENCE_LIMIT;
+  try {
+    return resolveTrialInferenceLimit();
+  } catch (error) {
+    throw trialError(error.code, error.message, error.status ?? 503);
   }
-  const value = Number(raw.trim());
-  if (!/^\d+$/.test(raw.trim()) || !Number.isSafeInteger(value) ||
-      value < 1 || value > MAX_TRIAL_INFERENCE_LIMIT) {
-    throw trialError('INFERENCE_QUOTA_NOT_APPROVED', 'حد حصة الاستدلال خارج النطاق المسموح.', 503);
-  }
-  return value;
 }
 
-// Runs inside the workspace transaction (withTrial), which holds the tenant
-// advisory lock, so counting and recording the attempt is atomic across tabs and
-// processes. The attempt is committed before any provider call: a failed,
-// timed-out or cancelled request still consumes one unit (conservative meter)
-// and the caller cannot bypass the quota by retrying failures.
+// R12.8.2-C (B-06) — Two-phase trial inference accounting.
+//
+// `inference.attempted` is a RESERVATION written inside the tenant transaction
+// (which holds the workspace advisory lock) only after authorization, local
+// provider configuration and synthetic request validation succeeded. It is
+// released with `inference.released` when the request is refused before any
+// external dispatch (processing envelope, local budget/concurrency, request
+// bounds) so a misconfigured or locally blocked request never consumes the
+// customer trial quota. A request that may have reached the provider keeps the
+// reservation even on timeout/network failure; provider budget settlement in
+// 0068 records actual provider-reported usage independently.
 export async function consumeInferenceAttempt(db, { tenantId, userId, now, product, operation, enforce }) {
   if (!enforce) return null;
   const limit = trialInferenceLimit();
   const row = (await db.query(
-    `SELECT count(*)::int AS used FROM public.aigas_trial_ledger
-      WHERE tenant_id=$1 AND event_type='inference.attempted' AND payload->>'product'=$2`,
+    `SELECT count(*)::int AS used FROM public.aigas_trial_ledger a
+      WHERE a.tenant_id=$1 AND a.event_type='inference.attempted' AND a.payload->>'product'=$2
+        AND NOT EXISTS (
+          SELECT 1 FROM public.aigas_trial_ledger r
+           WHERE r.tenant_id=a.tenant_id AND r.event_type='inference.released'
+             AND r.payload->>'reservation_id'=a.payload->>'reservation_id'
+        )`,
     [tenantId, product],
   )).rows[0];
   const used = Number(row?.used);
@@ -454,9 +460,64 @@ export async function consumeInferenceAttempt(db, { tenantId, userId, now, produ
   if (used >= limit) {
     throw trialError('INFERENCE_QUOTA_EXCEEDED', 'انتهت حصة الاستدلال المصرح بها لهذا المنتج خلال التجربة.', 429);
   }
+  const reservationId = randomUUID();
   await ledgerAppend(db, { tenantId, userId, now, eventType: 'inference.attempted',
-    payload: { product, operation, synthetic: true } });
-  return { limit, used: used + 1 };
+    payload: { product, operation, synthetic: true, reservation_id: reservationId, stage: 'RESERVED' },
+    event: { policyVersion: 'trial-inference-quota-v1', idempotencyKey: `inference.attempted:${reservationId}` } });
+  return { limit, used: used + 1, reservationId };
+}
+
+// Refusals that are guaranteed to occur before an external provider request is
+// dispatched. A provider 429 (GROQ_RATE_LIMIT) is also treated as zero billable
+// usage because the gateway itself settles provider cost at 0. Anything that
+// could have consumed provider tokens (timeout, 5xx, invalid reply) keeps the
+// reservation conservatively.
+export const PRE_DISPATCH_INFERENCE_REFUSAL_CODES = Object.freeze([
+  'LOCAL_INFERENCE_NOT_AUTHORIZED',
+  'NO_APPROVED_MODEL',
+  'PROVIDER_NOT_CONFIGURED',
+  'PROCESSING_ENVELOPE_NOT_APPROVED',
+  'PROMPT_PROVENANCE_MISMATCH',
+  'INVALID_STRUCTURED_REQUEST',
+  'REQUEST_LIMIT_REACHED',
+  'GROQ_CONFIG_INVALID',
+  'BUDGET_STORE_UNAVAILABLE',
+  'BUDGET_CAP_REACHED',
+  'GROQ_CONCURRENCY_LIMIT',
+  'GROQ_CIRCUIT_OPEN',
+  'GROQ_RATE_LIMIT',
+]);
+
+export function isPreDispatchInferenceRefusal(error) {
+  return typeof error?.code === 'string' && PRE_DISPATCH_INFERENCE_REFUSAL_CODES.includes(error.code);
+}
+
+export async function releaseInferenceAttempt(db, { tenantId, userId, now, product, operation, reservationId, reasonCode }) {
+  if (!reservationId) return false;
+  await ledgerAppend(db, {
+    tenantId, userId, now, eventType: 'inference.released',
+    payload: {
+      product, operation, reservation_id: reservationId,
+      reason_code: reasonCode ?? 'PRE_DISPATCH_REFUSAL', synthetic: true,
+    },
+    event: { policyVersion: 'trial-inference-quota-v1', idempotencyKey: `inference.released:${reservationId}` },
+  });
+  return true;
+}
+
+async function releaseInferenceOnRefusal(identity, tenantId, reservation, { product, operation, error }) {
+  if (!reservation?.reservationId || !isPreDispatchInferenceRefusal(error)) return;
+  try {
+    await withTrial(identity, tenantId, 'read', async (db, { now }) => {
+      await releaseInferenceAttempt(db, {
+        tenantId, userId: identity.userId, now, product, operation,
+        reservationId: reservation.reservationId, reasonCode: error?.code,
+      });
+    });
+  } catch {
+    // The original refusal wins. An unreleased reservation stays conservatively
+    // metered instead of silently under-counting.
+  }
 }
 
 // R12.7: ledgerAppend moved to ./ledger-store.mjs so the workflow service and
@@ -473,6 +534,7 @@ export async function summary(identity, requestedTenant) {
         access: { mode: 'NONE', source: null, can_read: false, can_write: false, can_export: false },
         products: productMap ?? productAccessMap({ mode: 'NONE' }),
         limits: DEFAULT_TRIAL_CONFIG,
+        inference: trialInferenceLimitStatus(),
       };
     }
     const consent = (await db.query(
@@ -502,6 +564,7 @@ export async function summary(identity, requestedTenant) {
       access: { mode: access.mode, source: access.source, can_read: access.can_read, can_write: access.can_write, can_export: access.can_export },
       counts,
       limits: DEFAULT_TRIAL_CONFIG,
+      inference: trialInferenceLimitStatus(),
       products: productMap ?? productAccessMap({ mode: access.mode }),
     };
   }, { allowMissing: true, allowPurged: true, withProducts: true });
@@ -596,49 +659,91 @@ const SEED_SCENARIOS = Object.freeze([
 export async function seedTrialWorkspace(db, identity, tenantId, now) {
   const owner = identity.userId;
   const expiresAt = (await db.query('SELECT expires_at FROM public.aigas_trial_workspaces WHERE tenant_id=$1', [tenantId])).rows[0]?.expires_at ?? null;
-  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'trial.started', payload: { synthetic: true, consent_version: CONSENT_VERSION } });
+  await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'trial.started',
+    payload: { synthetic: true, provenance: 'SEED_SCENARIO', consent_version: CONSENT_VERSION } });
   for (const seed of SEED_SCENARIOS) {
-    const assetId = randomUUID();
-    const assessmentId = randomUUID();
-    const approvalId = randomUUID();
-    const risk = evaluateRisk(seed.assessment);
-    const check = firewallCheckValue(seed.checkText);
-    await db.query(
-      `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
-       VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6)`,
-      [assetId, tenantId, seed.asset.name, seed.asset.purpose, owner, now],
-    );
-    await ledgerAppend(db, { tenantId, userId: owner, now, eventType: 'asset.created', payload: { asset_id: assetId, synthetic: true } });
-    const checkId = randomUUID();
-    await storeCheck(db, { tenantId, userId: owner, now, check, id: checkId });
-    const correlation = { correlation_id: approvalId, scenario: seed.scenario };
-    await ledgerAppend(db, {
-      tenantId, userId: owner, now, eventType: 'firewall.checked',
-      payload: {
-        ...correlation, action: check.action, rule_id: check.rule_id,
-        rule_version: check.rule_version, reason: check.reason ?? null, check_id: checkId,
-      },
-    });
-    await db.query(
-      `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
-       VALUES($1,$2,$3,1,$4,$5,$6,$7,$8,$9,$10,$11)`,
-      [assessmentId, tenantId, assetId, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, owner, now,
-        { description: seed.description, controls: null, effectiveness: null, treatment: null, residual: null }],
-    );
-    await ledgerAppend(db, {
-      tenantId, userId: owner, now, eventType: 'assessment.created',
-      payload: { ...correlation, assessment_id: assessmentId, risk_level: risk.risk_level },
-    });
-    await db.query(
-      `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,description,status,requested_by,seeded,created_at,expires_at)
-       VALUES($1,$2,$3,$4,$5,$6,'PENDING',NULL,true,$7,$8)`,
-      [approvalId, tenantId, assetId, assessmentId, seed.title, seed.description, now, expiresAt],
-    );
-    await ledgerAppend(db, {
-      tenantId, userId: owner, now, eventType: 'approval.requested',
-      payload: { ...correlation, approval_id: approvalId, synthetic: true },
-    });
+    await materializeSyntheticScenario(db, { tenantId, userId: owner, now, seed, expiresAt });
   }
+}
+
+// Server-owned synthetic scenario generator. Used by the trial workspace seed
+// and by an explicit create-workflow request that names an authorised scenario
+// id; it never accepts caller-authored free text.
+async function materializeSyntheticScenario(db, { tenantId, userId, now, seed, expiresAt, kind = 'firewall-risk-review' }) {
+  const assetId = randomUUID();
+  const assessmentId = randomUUID();
+  const approvalId = randomUUID();
+  const checkId = randomUUID();
+  const risk = evaluateRisk(seed.assessment);
+  const check = firewallCheckValue(seed.checkText);
+  const provenance = { synthetic: true, provenance: 'SEED_SCENARIO', scenario: seed.scenario };
+  await db.query(
+    `INSERT INTO public.aigas_trial_assets(id,tenant_id,name,purpose,data_class,created_by,created_at)
+     VALUES($1,$2,$3,$4,'SYNTHETIC',$5,$6)`,
+    [assetId, tenantId, seed.asset.name, seed.asset.purpose, userId, now],
+  );
+  await ledgerAppend(db, { tenantId, userId, now, eventType: 'asset.created', payload: { asset_id: assetId, ...provenance } });
+  await storeCheck(db, { tenantId, userId, now, check, id: checkId });
+  const correlation = { correlation_id: approvalId, scenario: seed.scenario };
+  await ledgerAppend(db, {
+    tenantId, userId, now, eventType: 'firewall.checked',
+    payload: {
+      ...correlation, action: check.action, rule_id: check.rule_id,
+      rule_version: check.rule_version, reason: check.reason ?? null, check_id: checkId,
+      synthetic: true, provenance: 'SEED_SCENARIO',
+    },
+  });
+  await db.query(
+    `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
+     VALUES($1,$2,$3,1,$4,$5,$6,$7,$8,$9,$10,$11)`,
+    [assessmentId, tenantId, assetId, risk.likelihood, risk.impact, risk.score, risk.risk_level, risk.method_version, userId, now,
+      { description: seed.description, controls: null, effectiveness: null, treatment: null, residual: null }],
+  );
+  await ledgerAppend(db, {
+    tenantId, userId, now, eventType: 'assessment.created',
+    payload: { ...correlation, assessment_id: assessmentId, risk_level: risk.risk_level, ...provenance },
+  });
+  await db.query(
+    `INSERT INTO public.aigas_trial_approvals(id,tenant_id,asset_id,assessment_id,title,description,status,requested_by,seeded,created_at,expires_at)
+     VALUES($1,$2,$3,$4,$5,$6,'PENDING',NULL,true,$7,$8)`,
+    [approvalId, tenantId, assetId, assessmentId, seed.title, seed.description, now, expiresAt],
+  );
+  await ledgerAppend(db, {
+    tenantId, userId, now, eventType: 'approval.requested',
+    payload: { ...correlation, approval_id: approvalId, ...provenance },
+  });
+  // The seeded governed workflow links only the seeded synthetic records above,
+  // so Kernel workflow analysis has verifiable synthetic provenance.
+  const started = await startWorkflowRecord(db, {
+    tenantId, userId, now, kind,
+    correlationId: approvalId, assessmentId, title: seed.title,
+    entryProduct: 'firewall', provenance: { scenario: seed.scenario },
+  });
+  await recordWorkflowTransition(db, {
+    tenantId, userId, now, workflowId: started.workflow_id,
+    nextState: 'INSPECTING', step: 'input_firewall', product: 'firewall',
+    operationId: checkId, correlationId: approvalId,
+    idempotencyKey: `seed.inspecting:${started.workflow_id}`,
+    extra: { check_id: checkId, rule: check.rule_id, decision: check.action, ...provenance },
+  });
+  await recordWorkflowTransition(db, {
+    tenantId, userId, now, workflowId: started.workflow_id,
+    nextState: 'ASSESSING_RISK', step: 'risk_assessment', product: 'risk-engine',
+    operationId: assessmentId, correlationId: approvalId,
+    idempotencyKey: `seed.assessing_risk:${started.workflow_id}`,
+    extra: { assessment_id: assessmentId, check_id: checkId, risk_level: risk.risk_level, ...provenance },
+  });
+  const final = await recordWorkflowTransition(db, {
+    tenantId, userId, now, workflowId: started.workflow_id,
+    nextState: 'WAITING_FOR_APPROVAL', step: 'approval_requested', product: 'human-gate',
+    operationId: approvalId, correlationId: approvalId,
+    idempotencyKey: `seed.waiting_approval:${started.workflow_id}`,
+    extra: { approval_id: approvalId, assessment_id: assessmentId, ...provenance },
+  });
+  return {
+    workflowId: started.workflow_id, state: final.state, kind,
+    correlationId: approvalId, assetId, assessmentId, approvalId, checkId, scenario: seed.scenario,
+  };
 }
 
 export async function acceptConsent(identity, request, { version, ipHash } = {}) {
@@ -945,45 +1050,70 @@ export async function addCheck(identity, requestedTenant, body) {
 export async function explainTrialFirewall(identity, requestedTenant, body, signal, recheckSession) {
   if (!checkRequestId.safeParse(body.operation_id).success) throw trialError('INVALID_ID', 'معرّف العملية غير صالح.');
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, now, mode, access }) => {
+  const loadInTransaction = async (db, scope) => {
+    if (!scope.access.can_write) {
+      throw trialError('TRIAL_READ_ONLY', 'شرح جدار الحماية يتطلب مساحة قابلة للكتابة.', 403);
+    }
+    const workspace = scope.workspace;
     const check = (await db.query(
       'SELECT action, rule_id, rule_version, reason FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
       [workspace.tenant_id, body.operation_id, identity.userId],
     )).rows[0];
     if (!check) throw trialError('CHECK_NOT_FOUND', 'عملية الفحص غير موجودة.', 404);
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
-    await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
-      product: 'firewall', operation: 'trial-explanation', enforce: mode === 'TRIAL' && !access.commercial });
+    // Seeded checks store the id under check_id; user checks under operation_id.
     const event = (await db.query(
       `SELECT hash, payload FROM public.aigas_trial_ledger
-        WHERE tenant_id=$1 AND event_type='firewall.checked' AND payload->>'operation_id'=$2
+        WHERE tenant_id=$1 AND event_type='firewall.checked'
+          AND (payload->>'operation_id'=$2 OR payload->>'check_id'=$2)
         ORDER BY sequence_no DESC LIMIT 1`,
       [workspace.tenant_id, body.operation_id],
     )).rows[0];
-    return { tenantId: workspace.tenant_id, check, findings: Array.isArray(event?.payload?.findings) ? event.payload.findings : [], evidenceHash: event?.hash ?? null };
-  }, { product: 'firewall' });
-  // Provider configuration is resolved only after the tenant, access and
-  // resource boundary succeeded and the atomic quota charge committed. An
-  // unauthorized caller can never observe provider state, and a failed attempt
-  // is still metered.
+    if (!event || !hasSeededSyntheticProvenance(event.payload)) {
+      throw syntheticProvenanceError('فحص جدار الحماية هذا غير نشأ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+    }
+    return {
+      tenantId: workspace.tenant_id, check,
+      findings: Array.isArray(event.payload.findings) ? event.payload.findings : [],
+      evidenceHash: event.hash ?? null,
+    };
+  };
+  const context = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
+    loadInTransaction(db, scope), { product: 'firewall' });
+  // Provider configuration is resolved only after authorization, provenance
+  // verification and local request construction succeeded. An unauthorized
+  // caller never observes provider state, and a local refusal consumes no quota.
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'firewall', operation: 'trial-explanation',
     scenarioId: body.scenario_id, parameters: { action: context.check.action },
   });
-  const result = await runIntelligenceAdvisory({
-    tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
-    model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-    messages: synthetic.messages,
-    validate: value => {
-      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW'
-        || scanAll(text).length > 0)) {
-        throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
-      }
-      return value;
-    },
-  });
+  const reservation = await withTrial(identity, context.tenantId, 'write', async (db, scope) => {
+    await loadInTransaction(db, scope);
+    return consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'firewall', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
+  }, { product: 'firewall' });
+  let result;
+  try {
+    result = await runIntelligenceAdvisory({
+      tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
+      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      messages: synthetic.messages,
+      validate: value => {
+        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW'
+          || scanAll(text).length > 0)) {
+          throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
+        }
+        return value;
+      },
+    });
+  } catch (error) {
+    await releaseInferenceOnRefusal(identity, context.tenantId, reservation, {
+      product: 'firewall', operation: 'trial-explanation', error,
+    });
+    throw error;
+  }
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
@@ -1037,14 +1167,19 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     )).rows[0];
     if (!assessment) throw trialError('ASSESSMENT_NOT_FOUND', 'التقييم غير موجود.', 404);
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
+    const event = (await db.query(
+      `SELECT payload FROM public.aigas_trial_ledger
+        WHERE tenant_id=$1 AND event_type='assessment.created' AND payload->>'assessment_id'=$2
+        ORDER BY sequence_no DESC LIMIT 1`,
+      [workspace.tenant_id, assessmentId],
+    )).rows[0];
+    if (!event || !hasSeededSyntheticProvenance(event.payload)) {
+      throw syntheticProvenanceError('تقييم المخاطر هذا غير نشأ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+    }
     return { tenantId: workspace.tenant_id, assessment };
   };
-  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
-    const authorized = await authorize(db, scope);
-    await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
-      product: 'risk-engine', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
-    return authorized;
-  }, { product: 'risk-engine' });
+  const { tenantId, assessment } = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
+    authorize(db, scope), { product: 'risk-engine' });
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const firewall = assessment.details?.firewall ?? null;
@@ -1058,17 +1193,33 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
     product: 'risk-engine', operation: 'trial-explanation',
     scenarioId, parameters,
   });
-  const result = await runIntelligenceAdvisory({
-    tenantId, product: 'risk-engine', operation: 'trial-explanation',
-    model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-    messages: synthetic.messages,
-    validate: value => {
-      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
-        throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصيات النموذج فحص المخرجات.', 502);
-      }
-      return value;
-    },
-  });
+  const reservation = await withTrial(identity, tenantId, 'write', async (db, scope) => {
+    await authorize(db, scope);
+    return consumeInferenceAttempt(db, {
+      tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'risk-engine', operation: 'trial-explanation',
+      enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
+    });
+  }, { product: 'risk-engine' });
+  let result;
+  try {
+    result = await runIntelligenceAdvisory({
+      tenantId, product: 'risk-engine', operation: 'trial-explanation',
+      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      messages: synthetic.messages,
+      validate: value => {
+        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+          throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصيات النموذج فحص المخرجات.', 502);
+        }
+        return value;
+      },
+    });
+  } catch (error) {
+    await releaseInferenceOnRefusal(identity, tenantId, reservation, {
+      product: 'risk-engine', operation: 'trial-explanation', error,
+    });
+    throw error;
+  }
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
@@ -1368,7 +1519,7 @@ export async function listApprovals(identity, requestedTenant) {
 
 export async function explainTrialApproval(identity, requestedTenant, approvalId, body = {}, signal, recheckSession) {
   const workflowId = optionalWorkflowId(body?.workflow_id);
-  const context = await withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now, state, access, mode }) => {
+  const authorize = async (db, { workspace, now, access }) => {
     if (!access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة؛ لا يمكن طلب توصية.', 403);
     }
@@ -1388,10 +1539,20 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
     if (approval.assessment_id && (!assessment || assessment.asset_id !== approval.asset_id)) {
       throw trialError('BINDING_INVALID', 'ارتباط الطلب بالتقييم غير صالح.', 409);
     }
-    await consumeInferenceAttempt(db, { tenantId: workspace.tenant_id, userId: identity.userId, now,
-      product: 'human-gate', operation: 'trial-advisory', enforce: mode === 'TRIAL' && !access.commercial });
+    const requestEvent = (await db.query(
+      `SELECT payload FROM public.aigas_trial_ledger
+        WHERE tenant_id=$1 AND event_type='approval.requested'
+          AND (payload->>'approval_id'=$2 OR payload->>'correlation_id'=$2)
+        ORDER BY sequence_no DESC LIMIT 1`,
+      [workspace.tenant_id, approvalId],
+    )).rows[0];
+    if (approval.seeded !== true || !requestEvent || !hasSeededSyntheticProvenance(requestEvent.payload)) {
+      throw syntheticProvenanceError('طلب المراجعة هذا غير ناشئ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+    }
     return { tenantId: workspace.tenant_id, approval, assessment, now };
-  }, { product: 'human-gate' });
+  };
+  const context = await withTrial(identity, requestedTenant, 'read', async (db, scope) =>
+    authorize(db, scope), { product: 'human-gate' });
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
@@ -1403,17 +1564,33 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
       seeded: context.approval.seeded === true,
     },
   });
-  const result = await runIntelligenceAdvisory({
-    tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
-    model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-    messages: synthetic.messages,
-    validate: value => {
-      if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
-        throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصية النموذج فحص المخرجات.', 502);
-      }
-      return value;
-    },
-  });
+  const reservation = await withTrial(identity, context.tenantId, 'write', async (db, scope) => {
+    await authorize(db, scope);
+    return consumeInferenceAttempt(db, {
+      tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'human-gate', operation: 'trial-advisory',
+      enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
+    });
+  }, { product: 'human-gate' });
+  let result;
+  try {
+    result = await runIntelligenceAdvisory({
+      tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
+      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      messages: synthetic.messages,
+      validate: value => {
+        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+          throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصية النموذج فحص المخرجات.', 502);
+        }
+        return value;
+      },
+    });
+  } catch (error) {
+    await releaseInferenceOnRefusal(identity, context.tenantId, reservation, {
+      product: 'human-gate', operation: 'trial-advisory', error,
+    });
+    throw error;
+  }
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
@@ -1483,6 +1660,9 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
       [workspace.tenant_id, event_id],
     )).rows[0];
     if (!event) throw trialError('EVIDENCE_NOT_FOUND', 'الدليل غير موجود.', 404);
+    if (!hasSeededSyntheticProvenance(event.payload ?? {})) {
+      throw syntheticProvenanceError('حدث التدقيق هذا غير نشأ من سيناريو اصطناعي مصرح به؛ لم يُرسل أي محتوى إلى مزوّد خارجي.');
+    }
     const category = event.event_type.split('.')[0];
     const rows = (await db.query(
       'SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no',
@@ -1504,30 +1684,48 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   }
 
   const workflowId = optionalWorkflowId(body.workflow_id);
-  const { tenantId, category, event: authorizedEvent, integrity, related } = await withTrial(identity, requestedTenant, 'write', async (db, scope) => {
-    const authorized = await authorize(db, scope);
+  const authorized = await withTrial(identity, requestedTenant, 'read', async (db, scope) => {
+    if (!scope.access.can_write) {
+      throw trialError('TRIAL_READ_ONLY', 'شرح الدليل يتطلب مساحة قابلة للكتابة.', 403);
+    }
+    const result = await authorize(db, scope);
     if (workflowId) await requireWorkflowProjection(db, scope.workspace.tenant_id, workflowId);
-    await consumeInferenceAttempt(db, { tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
-      product: 'ledger', operation: 'trial-explanation', enforce: scope.mode === 'TRIAL' && !scope.access.commercial });
-    return authorized;
+    return result;
   }, { product: 'ledger' });
+  const { tenantId, category, event: authorizedEvent, integrity, related } = authorized;
   const model = await resolveIntelligenceModel();
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج غير مهيأ.', 503);
   const synthetic = buildSyntheticRequest({
     product: 'ledger', operation: 'trial-explanation',
     parameters: { category },
   });
-  const result = await runIntelligenceAdvisory({
-    tenantId, product: 'ledger', operation: 'trial-explanation',
-    model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-    messages: synthetic.messages,
-    validate: value => {
-      if (inspectChatText(value.explanation).decision !== 'ALLOW' || scanAll(value.explanation).length > 0) {
-        throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
-      }
-      return value;
-    },
-  });
+  const reservation = await withTrial(identity, tenantId, 'write', async (db, scope) => {
+    await authorize(db, scope);
+    return consumeInferenceAttempt(db, {
+      tenantId: scope.workspace.tenant_id, userId: identity.userId, now: scope.now,
+      product: 'ledger', operation: 'trial-explanation',
+      enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
+    });
+  }, { product: 'ledger' });
+  let result;
+  try {
+    result = await runIntelligenceAdvisory({
+      tenantId, product: 'ledger', operation: 'trial-explanation',
+      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      messages: synthetic.messages,
+      validate: value => {
+        if (inspectChatText(value.explanation).decision !== 'ALLOW' || scanAll(value.explanation).length > 0) {
+          throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
+        }
+        return value;
+      },
+    });
+  } catch (error) {
+    await releaseInferenceOnRefusal(identity, tenantId, reservation, {
+      product: 'ledger', operation: 'trial-explanation', error,
+    });
+    throw error;
+  }
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
@@ -1651,6 +1849,32 @@ const WORKFLOW_KIND_LIST = ['governed-chat', 'firewall-risk-review', 'risk-appro
 export async function createWorkflow(identity, requestedTenant, body = {}) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإنشاء مسار عمل.', 403);
+    if (body?.scenario_id !== undefined) {
+      if (!isSeedScenarioId(body.scenario_id)) {
+        throw trialError('INVALID_SYNTHETIC_SCENARIO', 'معرّف السيناريو الاصطناعي غير مصرح به.', 422);
+      }
+      if (body.assessment_id != null || body.correlation_id != null) {
+        throw trialError('INVALID_SYNTHETIC_SCENARIO', 'لا يمكن دمج سيناريو اصطناعي مع مراجع يدوية.', 422);
+      }
+      if (body.kind !== undefined && !WORKFLOW_KIND_LIST.includes(body.kind)) {
+        throw trialError('INVALID_WORKFLOW_KIND', 'نوع مسار العمل غير مدعوم.', 422);
+      }
+      const seed = SEED_SCENARIOS.find(entry => entry.scenario === body.scenario_id);
+      const expiresAt = (await db.query(
+        'SELECT expires_at FROM public.aigas_trial_workspaces WHERE tenant_id=$1', [workspace.tenant_id],
+      )).rows[0]?.expires_at ?? null;
+      const materialized = await materializeSyntheticScenario(db, {
+        tenantId: workspace.tenant_id, userId: identity.userId, now, seed, expiresAt,
+        kind: body.kind ?? 'firewall-risk-review',
+      });
+      return {
+        workflow: {
+          id: materialized.workflowId, kind: materialized.kind, state: materialized.state, terminal: false,
+          correlation_id: materialized.correlationId, assessment_id: materialized.assessmentId,
+          scenario_id: materialized.scenario, created_at: new Date(now).toISOString(),
+        },
+      };
+    }
     const kind = body?.kind;
     if (!WORKFLOW_KIND_LIST.includes(kind)) throw trialError('INVALID_WORKFLOW_KIND', 'نوع مسار العمل غير مدعوم.', 422);
     let assessmentId = null;
@@ -1748,7 +1972,7 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
     throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
   }
   const scenarioId = typeof body?.scenario_id === 'string' ? body.scenario_id : undefined;
-  const loadContext = async (tenantScope = requestedTenant) => withTrial(identity, tenantScope, 'write', async (db, scope) => {
+  const loadContext = async (tenantScope = requestedTenant) => withTrial(identity, tenantScope, 'read', async (db, scope) => {
     const context = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
     if (!context) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
     return { tenantId: scope.workspace.tenant_id, context };
@@ -1780,32 +2004,40 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         throw trialError('WORKFLOW_CHANGED', 'تغير مسار العمل قبل بدء التحليل؛ أعد المحاولة.', 409);
       }
       const synthetic = buildSynthetic(current);
-      await consumeInferenceAttempt(db, {
+      const reservation = await consumeInferenceAttempt(db, {
         tenantId, userId: identity.userId, now: scope.now,
         product: 'kernel', operation: 'workflow-summary',
         enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
       });
-      return { context: current, synthetic };
+      return { context: current, synthetic, reservation };
     });
-    const { context: verifiedContext, synthetic } = claimed;
+    const { context: verifiedContext, synthetic, reservation } = claimed;
     const verifiedHashes = new Set(verifiedContext.evidenceHashes);
-    const result = await runIntelligenceAdvisory({
-      tenantId, product: 'kernel', operation: 'workflow-summary', model, signal,
-      scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
-      messages: synthetic.messages,
-      validate: value => {
-        if (inspectChatText(value.summary).decision !== 'ALLOW' || scanAll(value.summary).length > 0) {
-          throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز ملخص مسار العمل فحص المخرجات.', 502);
-        }
-        const references = value.summary.match(/[0-9a-f]{64}/gi) ?? [];
-        for (const reference of references) {
-          if (!verifiedHashes.has(reference.toLowerCase())) {
-            throw trialError('EVIDENCE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع دليل غير مثبت.', 422);
+    let result;
+    try {
+      result = await runIntelligenceAdvisory({
+        tenantId, product: 'kernel', operation: 'workflow-summary', model, signal,
+        scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+        messages: synthetic.messages,
+        validate: value => {
+          if (inspectChatText(value.summary).decision !== 'ALLOW' || scanAll(value.summary).length > 0) {
+            throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز ملخص مسار العمل فحص المخرجات.', 502);
           }
-        }
-        return value;
-      },
-    });
+          const references = value.summary.match(/[0-9a-f]{64}/gi) ?? [];
+          for (const reference of references) {
+            if (!verifiedHashes.has(reference.toLowerCase())) {
+              throw trialError('EVIDENCE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع دليل غير مثبت.', 422);
+            }
+          }
+          return value;
+        },
+      });
+    } catch (error) {
+      await releaseInferenceOnRefusal(identity, tenantId, reservation, {
+        product: 'kernel', operation: 'workflow-summary', error,
+      });
+      throw error;
+    }
     signal?.throwIfAborted();
     await recheckSession?.();
     signal?.throwIfAborted();
@@ -2040,7 +2272,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   if (!model) throw trialError('NO_APPROVED_MODEL', 'النموذج المحلي غير متاح في إعداد الخادم.', 503);
   await recheckSession?.();
   // The trial lock serializes reservation across tabs and server processes.
-  await withTrial(identity, context.tenantId, 'write', async (db, { now, mode, access }) => {
+  const reservation = await withTrial(identity, context.tenantId, 'write', async (db, { now, mode, access }) => {
     signal?.throwIfAborted();
     if (context.approvalExpiresAt && Date.parse(context.approvalExpiresAt) <= Date.parse(now)) {
       throw trialError('CHAT_REVIEW_REQUIRED', 'انتهت صلاحية الموافقة قبل الإرسال.', 409);
@@ -2067,7 +2299,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     if (context.check.decision !== 'ALLOW') {
       throw trialError('SENSITIVE_CONTENT_BLOCKED', 'حُجب نص السيناريو الاصطناعي قبل المعالجة.', 422);
     }
-    await consumeInferenceAttempt(db, { tenantId: context.tenantId, userId: identity.userId, now,
+    const reserved = await consumeInferenceAttempt(db, { tenantId: context.tenantId, userId: identity.userId, now,
       product: 'secure-chat', operation: 'trial-completion', enforce: mode === 'TRIAL' && !access.commercial });
     if (context.workflowId) {
       await recordWorkflowTransition(db, {
@@ -2089,6 +2321,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       event: { policyVersion: chatPolicyVersion, correlationId,
         ...(context.workflowId ? { workflowId: context.workflowId } : {}),
         idempotencyKey: `secure_chat.dispatched:${correlationId}` } });
+    return reserved;
   }, { product: 'secure-chat' });
   const instruction = context.synthetic.messages[0];
   const userTurn = { role: 'user', content: context.check.text };
@@ -2109,6 +2342,9 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     signal?.throwIfAborted();
     await recheckSession?.();
   } catch (error) {
+    await releaseInferenceOnRefusal(identity, context.tenantId, reservation, {
+      product: 'secure-chat', operation: 'trial-completion', error,
+    });
     // Durable failure record: the workflow reaches a terminal FAILED state
     // instead of staying indefinitely in INFERENCING. The original error is
     // rethrown unchanged; nothing is delivered to the user.

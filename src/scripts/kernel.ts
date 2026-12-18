@@ -414,6 +414,7 @@ function render(data: any) {
     : 'اطلب الانضمام إلى مؤسسة من مسؤولها؛ إنشاء الحساب وحده لا يمنح وصولًا إلى المنتج.';
   dashboardError.hidden = true; dashboardErrorType.textContent = '';
   currentTenant = data.tenant;
+  const trialWorkspace = data.trialWorkspace ?? null;
   const nextStep = root.querySelector<HTMLElement>('[data-next-step]')!;
   nextStep.hidden = !data.nextStep?.message;
   root.querySelector('[data-next-step-message]')!.textContent = data.nextStep?.message ?? '';
@@ -424,14 +425,24 @@ function render(data: any) {
   if (nextDestination) {
     const link = document.createElement('a'); link.href = nextDestination;
     link.textContent = `فتح ${nextProduct.name}`; nextAction.append(link);
+  } else if (!data.tenant && trialWorkspace?.href) {
+    const link = document.createElement('a'); link.href = trialWorkspace.href;
+    link.textContent = 'فتح مختبر AIGAS'; nextAction.append(link);
   }
   if (data.tenant) setWorkspace(data.tenant.tenant_id);
   retry.hidden = true; logout.hidden = false; if (login) login.hidden = true;
-  title.textContent = data.tenant ? 'مساحة العمل متصلة' : 'أنشئ مساحة عملك الأولى';
-  status.textContent = data.tenant ? 'تم التحقق من الهوية والعضوية وتحميل بيانات المؤسسة.' : 'لا توجد عضويات لهذا الحساب. يمكنك إنشاء مؤسسة جديدة.';
+  title.textContent = data.tenant ? 'مساحة العمل متصلة'
+    : trialWorkspace ? 'مساحة تجربة 48 ساعة نشطة (مستقلة عن عضوية المؤسسة)'
+      : 'أنشئ مساحة عملك الأولى';
+  status.textContent = data.tenant ? 'تم التحقق من الهوية والعضوية وتحميل بيانات المؤسسة.'
+    : trialWorkspace ? 'تجربة AIGAS نشطة في مختبر المنتجات ولا تُحسب عضوية مؤسسة Kernel. افتح مختبر AIGAS لمتابعة العمل.'
+      : 'لا توجد عضويات لهذا الحساب. يمكنك إنشاء مؤسسة جديدة.';
   const policyState = data.policyEngine?.state ?? 'NOT_CONFIGURED';
   const policyLabels: Record<string,string> = { NOT_CONFIGURED:'غير مهيأ',NO_PUBLISHED_POLICIES:'لا توجد سياسات منشورة',CONFIGURED:'مخطط وسياسات منشورة' };
-  root.querySelector('[data-policy-state]')!.textContent=policyLabels[policyState] ?? 'حالة غير معروفة';
+  const policyStateNode = root.querySelector<HTMLElement>('[data-policy-state]')!;
+  policyStateNode.textContent = !data.tenant && trialWorkspace
+    ? 'سياسات المؤسسة لا تنطبق على مساحة التجربة'
+    : policyLabels[policyState] ?? 'حالة غير معروفة';
   root.querySelector('[data-policy-count]')!.textContent=`سياسات منشورة: ${data.policyEngine?.publishedPolicies ?? 0} · إدارات: ${data.policyEngine?.departments ?? 0}`;
   root.querySelector('[data-policy-detail]')!.textContent=policyState==='CONFIGURED'
     ? 'توجد نسخ منشورة ضمن المؤسسة؛ يمر مسار Firewall المحمي بتقييم Kernel الخادمي قبل أي تمرير. يظل التحقق من صلاحية المخطط وRLS والتشغيل الفعلي مطلوبًا.'
@@ -451,8 +462,18 @@ function render(data: any) {
   // selected tenant's members, roles, policies or access approvals.
   create.hidden = false;
   const tenantName = root.querySelector<HTMLElement>('[data-tenant-name]')!;
-  const tenantDisplay = document.createElement('bdi'); tenantDisplay.dir = 'auto'; tenantDisplay.textContent = data.tenant?.name ?? 'لا توجد مؤسسة بعد'; tenantName.replaceChildren(tenantDisplay);
-  root.querySelector('[data-tenant-detail]')!.textContent = data.tenant ? `العضوية موثقة · الدور: ${roleNames[data.tenant.role] ?? 'غير معروف'} · تاريخ الإنشاء: ${date(data.tenant.created_at)}` : 'لا توجد عضوية لهذه المؤسسة. إنشاء المساحة لا يفعّل المنتجات أو الاشتراك.';
+  const tenantDisplay = document.createElement('bdi'); tenantDisplay.dir = 'auto';
+  tenantDisplay.textContent = data.tenant?.name ?? trialWorkspace?.name ?? 'لا توجد مؤسسة بعد';
+  tenantName.replaceChildren(tenantDisplay);
+  const inferenceQuota = data.inferenceQuota ?? null;
+  const quotaText = inferenceQuota?.approved === true && Number.isSafeInteger(inferenceQuota.perProductLimit)
+    ? `حصة الاستدلال: ${inferenceQuota.perProductLimit} محاولة لكل منتج في مساحة التجربة (سيناريوهات اصطناعية فقط).`
+    : 'حصة الاستدلال للتجربة غير مفعّلة في هذه البيئة.';
+  root.querySelector('[data-tenant-detail]')!.textContent = data.tenant
+    ? `العضوية موثقة · الدور: ${roleNames[data.tenant.role] ?? 'غير معروف'} · تاريخ الإنشاء: ${date(data.tenant.created_at)}`
+    : trialWorkspace
+      ? `مساحة تجربة مستقلة عن عضوية المؤسسة · الحالة: ${trialStateLabels[trialWorkspace.state] ?? trialWorkspace.state} · ${quotaText}`
+      : `لا توجد عضوية لهذه المؤسسة. إنشاء المساحة لا يفعّل المنتجات أو الاشتراك. ${quotaText}`;
   selector.replaceChildren(...data.memberships.map((m: any) => { const option = document.createElement('option'); option.value = m.tenant_id; option.textContent = m.name; option.selected = m.tenant_id === data.tenant?.tenant_id; return option; }));
   (root.querySelector('[data-selector]') as HTMLElement).hidden = !data.memberships.length;
   root.querySelector('[data-selector-note]')!.textContent = data.memberships.length > 1 ? `لديك عضوية في ${data.memberships.length} مؤسسات؛ تُحمّل بيانات المؤسسة المختارة فقط.` : '';
@@ -470,6 +491,12 @@ function render(data: any) {
     appendRecordedTime(evidence, 'بداية نافذة PoV', pov?.activatedAt);
     appendRecordedTime(evidence, 'نهاية نافذة PoV', pov?.closedAt ?? pov?.expiresAt);
     renderTrialSummary(data.trialLifecycle);
+    const summaryNode = root.querySelector<HTMLElement>('[data-trial-summary]');
+    if (summaryNode) {
+      const quota = document.createElement('span');
+      quota.textContent = ` · ${quotaText}`;
+      summaryNode.append(quota);
+    }
   }
   for (const p of data.products) {
     const card = root.querySelector<HTMLElement>(`[data-product="${p.slug}"]`);

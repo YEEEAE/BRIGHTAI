@@ -207,7 +207,10 @@ export async function loadGroqRuntimeModel({
     credential = resolveGroqCredentialSelection(env);
   } catch (error) {
     const code = error?.message === 'PUBLIC_PROVIDER_SECRET_FORBIDDEN'
-      ? 'PUBLIC_PROVIDER_SECRET_FORBIDDEN' : 'PROVIDER_SECRET_UNAVAILABLE';
+      ? 'PUBLIC_PROVIDER_SECRET_FORBIDDEN'
+      : error?.message === 'PROVIDER_SECRET_LEGACY_ONLY'
+        ? 'PROVIDER_SECRET_LEGACY_ONLY'
+        : 'PROVIDER_SECRET_UNAVAILABLE';
     return Object.freeze({ model: null, error: code });
   }
 
@@ -317,14 +320,24 @@ export function resolveGroqProviderConfig({ env = process.env } = {}) {
   let credential = null;
   let credentialError = null;
   try { credential = resolveGroqCredential({ env }); } catch (error) { credentialError = error.message; }
+  const status = groqCredentialStatusFromEnv(env);
   return Object.freeze({
     provider: selection.valid ? selection.provider : 'invalid',
     providerSelection: selection,
     model: model ? { id: model.id, providerModel: model.providerModel, features: model.features } : null,
     modelConfigured: Boolean(model),
     credential: credential
-      ? { present: true, source: credential.source, bothConfigured: credential.bothConfigured, differ: credential.differ, keyDigest: credential.keyDigest }
-      : { present: false, source: 'none', error: credentialError },
+      ? {
+        present: true, source: credential.source, bothConfigured: credential.bothConfigured,
+        differ: credential.differ, legacyPresent: credential.legacyPresent,
+        legacyIgnored: credential.legacyIgnored, diagnostic: status.diagnostic,
+        keyDigest: credential.keyDigest,
+      }
+      : {
+        present: false, source: 'none', error: credentialError,
+        diagnostic: status.diagnostic, legacyConfigured: status.legacyConfigured,
+        migrationRequired: status.migrationRequired,
+      },
     processing: {
       switchEnabled: normalizeConfigValue(env.AIGAS_SC_GROQ_PROCESSING) === 'approved-synthetic',
       revoked: env.AIGAS_REMOTE_SYNTHETIC_REVOKED !== undefined && normalizeConfigValue(env.AIGAS_REMOTE_SYNTHETIC_REVOKED) !== 'false',

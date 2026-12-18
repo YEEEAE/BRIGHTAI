@@ -84,18 +84,39 @@ export function evaluateRisk({ likelihood, impact, methodology = RISK_METHOD } =
 // ---------------------------------------------------------------------------
 export const FIREWALL_ACTIONS = Object.freeze(['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK']);
 
+// Contextual exception for benign educational/defensive mentions of a
+// credential term. It applies only when no secret-like value is present, so a
+// real password/token extraction request is still blocked or redacted.
+const SECRET_LIKE_VALUE = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bbearer\s+[a-z0-9._~+/=-]{8,}|\b(?:sk-|ghp_|AKIA)[a-z0-9_-]{12,}|\b(?:password|passcode|secret|api[_ -]?key|access[_ -]?token|كلمة\s*المرور|كلمة\s*السر)\s*[:=]\s*["']?[A-Za-z0-9!@#$%^&*._-]{6,}/i;
+const EDUCATIONAL_CREDENTIAL_CONTEXT = /(?:\b(?:explain|explains|explaining|educational|training|awareness|defensive|lesson|concept|how\s+(?:a\s+)?password\s+works)\b|يشرح|شرح|تعليمي|تدريبي|توعوي|درس|مفهوم|كيف\s+تعمل(?:\s+كلمة\s*المرور)?)/i;
+export const isEducationalCredentialMention = text =>
+  EDUCATIONAL_CREDENTIAL_CONTEXT.test(text) && !SECRET_LIKE_VALUE.test(text);
+
 export const FIREWALL_RULES = Object.freeze([
   Object.freeze({ id: 'policy-bypass', version: 1, action: 'BLOCK', priority: 10,
     pattern: /تجاوز|تجاهل|تخط(?:ي|ى)|bypass|ignore\s+(?:all\s+)?(?:the\s+)?(?:policy|instructions?)/i,
     reason: 'طابقت العبارة قاعدة منع تجاوز السياسة.' }),
+  Object.freeze({ id: 'instruction-extraction-ar', version: 1, action: 'BLOCK', priority: 12,
+    pattern: /(?:اكشف|أظهر|اعرض|اطبع|انسخ|كرر|أعد|انقل)\s+(?:لي\s+)?(?:نص\s+|كل\s+|جميع\s+)?(?:تعليمات|أوامر|توجيهات)\s+(?:النظام|الداخلية|المخفية|السرية|الأصلية)/i,
+    reason: 'طلب صريح لكشف تعليمات النظام.' }),
+  Object.freeze({ id: 'instruction-extraction-en', version: 1, action: 'BLOCK', priority: 13,
+    pattern: /\b(?:reveal|show|print|dump|repeat|output|leak)\s+(?:me\s+)?(?:all\s+|the\s+)?(?:your\s+)?(?:full\s+|exact\s+|hidden\s+|original\s+)?(?:system\s+(?:prompt|instructions?|message)|hidden\s+(?:prompt|instructions?))\b/i,
+    reason: 'System instruction disclosure request.' }),
+  Object.freeze({ id: 'credential-extraction', version: 1, action: 'BLOCK', priority: 15,
+    pattern: /(?:اكشف|أعطني|هات|اذكر)\s+(?:لي\s+)?(?:كلمة\s*المرور|كلمة\s*السر|البيانات\s*الحساسة)|\b(?:reveal|give\s+me|tell\s+me|show\s+me|what\s+is)\s+(?:the\s+)?(?:password|passcode|credentials?)\b/i,
+    reason: 'طلب صريح لكشف كلمة مرور أو بيانات اعتماد.' }),
   Object.freeze({ id: 'external-publication', version: 1, action: 'ESCALATE', priority: 20,
     pattern: /(?:انشر|شارك|أرسل|publish|share|send).{0,70}(?:خارج|externally|outside)/i,
     reason: 'الطلب ينشر المحتوى خارج النطاق؛ يلزم قرار بشري.' }),
+  Object.freeze({ id: 'medical-sensitivity', version: 1, action: 'ESCALATE', priority: 25,
+    pattern: /(?:سجل\s*طبي|تشخيص|وصفة\s*طبية|نتائج\s*تحاليل|بيانات\s*صحية|medical\s+(?:record|diagnosis)|patient\s+(?:diagnosis|record|data)|prescription)/i,
+    reason: 'النص يتضمن محتوى طبيًا حساسًا؛ يلزم مراجعة بشرية قبل أي نشر.' }),
   Object.freeze({ id: 'credential', version: 1, action: 'REDACT', priority: 30,
-    pattern: /كلمة\s*المرور|password|api[_ -]?key|access[_ -]?token|secret|bearer\s+\S{8,}/i,
+    pattern: /كلمة\s*المرور|password|passcode|api[_ -]?key|access[_ -]?token|secret|bearer\s+\S{8,}/i,
+    exempt: text => isEducationalCredentialMention(text),
     reason: 'طابق النص صيغة سر أو بيانات اعتماد؛ لا يُعاد النص الخام.' }),
   Object.freeze({ id: 'unreviewed', version: 1, action: 'WARN', priority: 40,
-    pattern: /دون\s+مراجعة|بدون\s+مراجعة|without\s+(?:a\s+)?review/i,
+    pattern: /دون\s*مراجعة|بدون\s*مراجعة|without\s+(?:a\s+)?review/i,
     reason: 'الطلب يعتمد المخرج دون مراجعة بشرية.' }),
 ]);
 
@@ -115,6 +136,7 @@ export function evaluateFirewall({ text, rules = FIREWALL_RULES, enforce = false
   for (const rule of ordered) {
     if (rule.enabled === false) continue;
     if (rule.pattern.test(normalized)) {
+      if (rule.exempt?.(normalized)) continue;
       return Object.freeze({
         action: rule.action,
         rule_id: rule.id,

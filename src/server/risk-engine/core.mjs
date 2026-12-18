@@ -101,6 +101,31 @@ export const controls = {
  MEDIUM:'قلّل البيانات والصلاحيات، واختبر المخرجات قبل الاعتماد البشري.',
  HIGH:'اطلب مراجعة مختص للخصوصية والأمن والسلامة وحدّد ضوابط قبل أي قرار تشغيل.',
 };
+
+// Contextual control guidance derived deterministically from the asset description.
+// Scores never change; only the human-readable suggested control becomes specific
+// to the asset purpose/context (finding F-12).
+export function contextualControl(asset, riskLevel) {
+ const base = controls[riskLevel] ?? controls.HIGH;
+ const text = `${asset?.name ?? ''} ${asset?.purpose ?? ''} ${asset?.data_context ?? ''}`.toLowerCase();
+ const extras = [];
+ if(/طبي|صحي|سريري|دواء|صيدل|clinical|medical|patient|pharma/i.test(text)) {
+   extras.push('أضف مراجعة سريرية بشرية مستقلة قبل الاستخدام وقلّل البيانات الصحية إلى الحد اللازم.');
+ }
+ if(/نشر|خارج|خارجي|عام|publish|external|public/i.test(text)) {
+   extras.push('اشترط اعتمادًا بشريًا للاستخدام أو النشر الخارجي وسجّل مرجع الموافقة.');
+ }
+ if(/بيانات|شخصية|عملاء|عميل|pii|customer|personal|سجل/i.test(text)) {
+   extras.push('طبّق تقليل البيانات والتنقيح والتحكم في الوصول إلى السجلات.');
+ }
+ if(/محادثة|مساعد|شات|chat|assistant|prompt/i.test(text)) {
+   extras.push('أضف فحص حقن الأوامر وفحص المخرجات قبل إظهار أي رد.');
+ }
+ if(/سر|مفتاح|اعتماد|credential|secret|key|password/i.test(text)) {
+   extras.push('افصل الأسرار عن مسار النموذج واستخدم مدير أسرار وأدوارًا محدودة.');
+ }
+ return extras.length ? `${base} ${extras.join(' ')}` : base;
+}
 export function exact(value, fields) {
  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k=>!fields.includes(k))) throw new KernelError(400,'INVALID_BODY','حقول الطلب غير مسموحة.');
 }
@@ -140,10 +165,10 @@ export function dataClassRule(classification) {
 // The result always states that the methodology is non-operational and that
 // controls never subtract from the score, so a caller cannot read the draft as
 // an approved or calibrated risk decision.
-export function evaluate(likelihood, impact, {methodology=METHOD}={}) {
+export function evaluate(likelihood, impact, {methodology=METHOD, asset=null}={}) {
  if(![1,2,3].includes(likelihood)||![1,2,3].includes(impact))throw new KernelError(400,'INVALID_MATRIX','الاحتمال والأثر عددان صحيحان من 1 إلى 3.');
  const score=likelihood*impact,risk_level=score<=2?'LOW':score<=4?'MEDIUM':'HIGH';
- return {score,risk_level,requires_human_review:risk_level==='HIGH',method_version:methodology.id,methodology_state:methodology.state,methodology_operational:methodology.operational===true,calibration:methodology.calibration,controls_adjustment:'NONE',explanation:`الاحتمال ${likelihood} × الأثر ${impact} = ${score}؛ التصنيف ${risk_level} حسب ${methodology.operational===true?'المصفوفة المعتمدة':'مسودة المصفوفة'}. الضوابط لا تخفض الدرجة. ${risk_level==='HIGH'?'يلزم عرض النتيجة على مراجع بشري؛ هذا التقييم لا يجيز التشغيل بذاته.':''}`,suggested_control:controls[risk_level]};
+ return {score,risk_level,requires_human_review:risk_level==='HIGH',method_version:methodology.id,methodology_state:methodology.state,methodology_operational:methodology.operational===true,calibration:methodology.calibration,controls_adjustment:'NONE',explanation:`الاحتمال ${likelihood} × الأثر ${impact} = ${score}؛ التصنيف ${risk_level} حسب ${methodology.operational===true?'المصفوفة المعتمدة':'مسودة المصفوفة'}. الضوابط لا تخفض الدرجة. ${risk_level==='HIGH'?'يلزم عرض النتيجة على مراجع بشري؛ هذا التقييم لا يجيز التشغيل بذاته.':''}`,suggested_control:contextualControl(asset,risk_level)};
 }
 // Owner approval is an evidence record, not a flag. Without a complete, current
 // record the calibrated version stays non-operational and the draft remains the
@@ -240,8 +265,8 @@ export function recordState({asset,assessment,treatment,treatmentReviewRequired=
  if(treatment?.status==='ACCEPTED'&&acceptanceReviewDue)return 'ACCEPTANCE_REVIEW_DUE';
  return 'CURRENT';
 }
-export function assessmentInput(body, methodology = METHOD) {
- return {...evaluate(body.likelihood,body.impact,{methodology}),method_name:METHOD_NAME,likelihood:body.likelihood,impact:body.impact,likelihood_reason:text(body.likelihood_reason),impact_reason:text(body.impact_reason),controls_reason:text(body.controls_reason),evidence_references:body.evidence_references==null||body.evidence_references===''?'':text(body.evidence_references,1000),asset_version:version(body.asset_version)};
+export function assessmentInput(body, methodology = METHOD, asset = null) {
+ return {...evaluate(body.likelihood,body.impact,{methodology,asset}),method_name:METHOD_NAME,likelihood:body.likelihood,impact:body.impact,likelihood_reason:text(body.likelihood_reason),impact_reason:text(body.impact_reason),controls_reason:text(body.controls_reason),evidence_references:body.evidence_references==null||body.evidence_references===''?'':text(body.evidence_references,1000),asset_version:version(body.asset_version)};
 }
 export function treatmentInput(body) {
  if(!uuid(body.assessment_id)||!Number.isSafeInteger(body.treatment_version)||body.treatment_version<0)throw new KernelError(400,'INVALID_TREATMENT_VERSION','مرجع التقييم أو نسخة المعالجة غير صالحة.');

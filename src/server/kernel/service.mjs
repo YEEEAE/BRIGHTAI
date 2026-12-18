@@ -12,6 +12,7 @@ import { productGrants, resolveProductAccess } from './access.mjs';
 import { catalog } from './commercial.mjs';
 import { productEntitlements } from './entitlements.mjs';
 import { trialLifecycle, trialAccessFor, buildPovReport } from './trial.mjs';
+import { trialInferenceLimitStatus } from '../trial/quota-config.mjs';
 import { KernelError, products, productStates, selectMembership, workspaceName, roleLabel, auditActionLabel, requireRole, isUuid } from './core.mjs';
 import { HTTP_CONTRACT_VERSION } from './contracts.mjs';
 import { invitationState } from './invitations.mjs';
@@ -61,7 +62,32 @@ export async function dashboard(identity, requested) {
     const updatedAt = (await db.query('SELECT clock_timestamp() AS updated_at')).rows[0].updated_at;
     const system = { connection: 'CONNECTED', membership: scope.tenant ? 'VERIFIED' : 'NONE', updatedAt,
       rls: await connectionPrivilege(db).then(posture => posture.rlsEnforced ? 'ENFORCED' : 'BYPASSED').catch(() => 'NOT_CHECKED') };
-    if (!scope.tenant) return { ...scope, nextStep: workspaceGuidance(null), products: productStates([]).map(p => ({ ...p, href: null, enabled: false })), connection: 'CONNECTED', system, summary: null, activity: [], canManageMembers: false, canManageProducts: false, policyEngine:{state:'NOT_CONFIGURED',publishedPolicies:0,departments:0} };
+    if (!scope.tenant) {
+      // A self-service 48h trial workspace is intentionally excluded from
+      // enterprise memberships. Surface it explicitly so the screen does not
+      // read as "no workspace" while a trial is active.
+      const trialWorkspace = (await db.query(
+        `SELECT w.tenant_id, w.state, w.expires_at, w.read_only_until, t.name
+           FROM public.aigas_trial_workspaces w
+           JOIN public.aigas_tenants t ON t.id = w.tenant_id
+          WHERE w.owner_user_id = $1`,
+        [identity.userId],
+      )).rows[0] ?? null;
+      return {
+        ...scope,
+        trialWorkspace: trialWorkspace ? {
+          tenant_id: trialWorkspace.tenant_id, name: trialWorkspace.name, state: trialWorkspace.state,
+          expires_at: trialWorkspace.expires_at, read_only_until: trialWorkspace.read_only_until,
+          independentOfMembership: true, href: '/app/lab/',
+        } : null,
+        inferenceQuota: trialInferenceLimitStatus(),
+        nextStep: workspaceGuidance(null),
+        products: productStates([]).map(p => ({ ...p, href: null, enabled: false })),
+        connection: 'CONNECTED', system, summary: null, activity: [],
+        canManageMembers: false, canManageProducts: false,
+        policyEngine: { state: 'NOT_CONFIGURED', publishedPolicies: 0, departments: 0 },
+      };
+    }
     scope.tenant = await lockMember(db, identity, scope.tenant);
     const tenantId = scope.tenant.tenant_id;
     // Dashboard readiness reflects only a runtime-validated GROQ_MODEL. A probe
