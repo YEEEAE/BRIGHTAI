@@ -7,6 +7,21 @@ import { assertNoAuthorityFields } from './output-contract.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+// R12.8.2-D structured intelligence additions: every operation may return
+// optional, bounded evidence/knowledge/assumption fields. Authority and
+// decision-effect remain server-owned (never model fields).
+const knowledgeReferences = z.array(z.string().regex(/^[A-Z0-9][A-Z0-9.-]{2,80}$/)).max(10).optional();
+const assumptions = z.array(z.string().trim().min(2).max(300)).max(5).optional();
+const missingInformation = z.array(z.string().trim().min(2).max(300)).max(5).optional();
+const priority = z.enum(['LOW', 'MEDIUM', 'HIGH']).optional();
+const extensions = {
+  findings: z.array(z.string().trim().min(2).max(300)).max(20).optional(),
+  knowledge_references: knowledgeReferences,
+  assumptions,
+  missing_information: missingInformation,
+  priority,
+};
+
 const operationContract = (promptVersion, schema, processingPolicy = 'LOCAL_SYNTHETIC_INFERENCE') =>
   Object.freeze({ promptVersion, schema, processingPolicy, model: localModel.id });
 
@@ -14,23 +29,31 @@ export const localIntelligenceOperations = Object.freeze({
   'firewall/trial-explanation': operationContract('trial-firewall-advisory-v1', z.strictObject({
   explanation: z.string().trim().min(1).max(700),
   recommendation: z.string().trim().min(1).max(500),
+  ...extensions,
 })),
   'risk-engine/trial-explanation': operationContract('trial-risk-advisory-v1', z.strictObject({
   explanation: z.string().trim().min(2).max(450),
   controls: z.string().trim().min(2).max(450),
   treatment: z.string().trim().min(2).max(450),
+  ...extensions,
 })),
   'human-gate/trial-advisory': operationContract('trial-human-gate-advisory-v1', z.strictObject({
   recommendation: z.string().trim().min(2).max(500),
   considerations: z.string().trim().min(2).max(700),
+  ...extensions,
 })),
-  'ledger/trial-explanation': operationContract('trial-ledger-explanation-v1', z.strictObject({ explanation: z.string().trim().min(1).max(700) })),
+  'ledger/trial-explanation': operationContract('trial-ledger-explanation-v1', z.strictObject({
+    explanation: z.string().trim().min(1).max(700),
+    ...extensions,
+  })),
   'secure-chat/trial-completion': operationContract('trial-live-chat-v2', z.strictObject({
   reply: z.string().trim().min(1).max(1200),
   blocks: z.array(z.unknown()).max(8).optional(),
+  ...extensions,
 })),
   'kernel/workflow-summary': operationContract('workflow-summary-v1', z.strictObject({
     summary: z.string().trim().min(2).max(900),
+    ...extensions,
   }), 'PROCESSING_ENVELOPE'),
   'risk-engine/assist': operationContract('risk-assist-v1', null, 'PROCESSING_ENVELOPE'),
 });

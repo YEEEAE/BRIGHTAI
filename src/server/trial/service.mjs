@@ -1,8 +1,12 @@
 import { decideMatches, normalizeText, scanAll, scanEncoded, scanTyped } from '../../shared/firewall-policy.mjs';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs';
 import { z } from 'zod';
 import { intelligenceOperations, resolveIntelligenceModel, runIntelligenceAdvisory } from '../ai/unified-intelligence.mjs';
+import { orchestrateIntelligenceAdvisory } from '../ai/orchestration.mjs';
+import { createIntelligenceToolExecutor } from '../ai/tool-registry.mjs';
+import { errorCategoryFor } from '../ai/intelligence-observability.mjs';
+import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-context.mjs';
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
 import { ledgerAppend } from './ledger-store.mjs';
@@ -353,8 +357,42 @@ async function requireWorkflowProjection(db, tenantId, workflowId, { allowTermin
   return projection;
 }
 
+// Safe context metadata attached to the receipt/ledger for a synthetic request.
+// It contains digests, counts and public source identifiers only — never prompt
+// or retrieved text content.
+function advisoryMeta(synthetic) {
+  const context = synthetic?.context ?? null;
+  const provenance = synthetic?.provenance ?? {};
+  return {
+    contextDigest: context?.provenance?.digest ?? null,
+    contextTokens: context?.budget?.usedTokens ?? 0,
+    knowledgeSourceIds: Array.isArray(provenance.knowledgeSourceIds) ? provenance.knowledgeSourceIds : [],
+    knowledgeDigest: provenance.knowledgeBlockDigest ?? null,
+    retrievalDurationMs: Math.max(0, Number(context?.sections?.retrieved_knowledge?.retrievalDurationMs ?? 0)),
+  };
+}
+
+function scenarioEnvelope(synthetic) {
+  return {
+    id: synthetic.scenarioId,
+    parameters: synthetic.parameters,
+    knowledgeSourceIds: Array.isArray(synthetic.provenance?.knowledgeSourceIds) ? synthetic.provenance.knowledgeSourceIds : [],
+    contextMetadata: advisoryMeta(synthetic),
+  };
+}
+
 function inferenceEvidence(receipt, correlationId = receipt.inferenceId, workflowId = null) {
   return {
+    ...(receipt.observation ? {
+      observation: receipt.observation,
+      context_digest: receipt.observation.contextDigest ?? null,
+      context_tokens: receipt.observation.contextTokens ?? null,
+      knowledge_source_count: receipt.observation.knowledgeSourceCount ?? 0,
+      knowledge_digest: receipt.observation.knowledgeDigest ?? null,
+      retrieval_duration_ms: receipt.observation.retrievalDurationMs ?? null,
+      tool_call_count: receipt.observation.toolCallCount ?? 0,
+      validation_result: receipt.validation,
+    } : {}),
     inference_id: receipt.inferenceId,
     correlation_id: correlationId,
     ...(workflowId ? { workflow_id: workflowId } : {}),
@@ -394,9 +432,14 @@ async function verifiedEvidenceReferences(db, tenantId, references = []) {
 // ledger row are accepted; the model output passes through mapAiOutput first.
 // Evidence references are verified against tenant-scoped ledger rows before
 // any rich output or public contract is constructed.
-async function intelligenceContract({ db, tenantId, receipt, evidence, operationId, correlationId, workflowId = null, product, operation, status, deterministicResult = {}, aiValue, policy, evidenceReferences = [] }) {
+async function intelligenceContract({ db, tenantId, receipt, evidence, operationId, correlationId, workflowId = null, product, operation, status, deterministicResult = {}, aiValue, policy, evidenceReferences = [], verifiedKnowledgeRefs }) {
   const candidateRefs = [evidence.hash, ...evidenceReferences].filter(ref => typeof ref === 'string' && ref);
   const verifiedEvidenceRefs = await verifiedEvidenceReferences(db, tenantId, candidateRefs);
+  // Knowledge citations can only resolve to sources that were authorized and
+  // retrieved for this exact request; the server-owned observation carries the
+  // authoritative source-id set from the synthetic scenario provenance.
+  const knowledgeRefs = verifiedKnowledgeRefs
+    ?? (Array.isArray(receipt?.observation?.knowledgeSourceIds) ? receipt.observation.knowledgeSourceIds : []);
   return buildIntelligenceContract({
     operationId,
     correlationId,
@@ -409,11 +452,13 @@ async function intelligenceContract({ db, tenantId, receipt, evidence, operation
       product, operation, value: aiValue,
       evidenceReferences: candidateRefs,
       verifiedEvidenceRefs,
+      verifiedKnowledgeRefs: knowledgeRefs,
     }),
     policy,
     inference: receipt,
     evidence,
     verifiedEvidenceRefs,
+    verifiedKnowledgeRefs: knowledgeRefs,
   });
 }
 
@@ -492,13 +537,14 @@ export function isPreDispatchInferenceRefusal(error) {
   return typeof error?.code === 'string' && PRE_DISPATCH_INFERENCE_REFUSAL_CODES.includes(error.code);
 }
 
-export async function releaseInferenceAttempt(db, { tenantId, userId, now, product, operation, reservationId, reasonCode }) {
+export async function releaseInferenceAttempt(db, { tenantId, userId, now, product, operation, reservationId, reasonCode, errorCategory = null }) {
   if (!reservationId) return false;
   await ledgerAppend(db, {
     tenantId, userId, now, eventType: 'inference.released',
     payload: {
       product, operation, reservation_id: reservationId,
-      reason_code: reasonCode ?? 'PRE_DISPATCH_REFUSAL', synthetic: true,
+      reason_code: reasonCode ?? 'PRE_DISPATCH_REFUSAL',
+      ...(errorCategory ? { error_category: errorCategory } : {}), synthetic: true,
     },
     event: { policyVersion: 'trial-inference-quota-v1', idempotencyKey: `inference.released:${reservationId}` },
   });
@@ -512,6 +558,7 @@ async function releaseInferenceOnRefusal(identity, tenantId, reservation, { prod
       await releaseInferenceAttempt(db, {
         tenantId, userId: identity.userId, now, product, operation,
         reservationId: reservation.reservationId, reasonCode: error?.code,
+        errorCategory: errorCategoryFor(error),
       });
     });
   } catch {
@@ -1096,12 +1143,12 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
   }, { product: 'firewall' });
   let result;
   try {
-    result = await runIntelligenceAdvisory({
+    result = await orchestrateIntelligenceAdvisory({
       tenantId: context.tenantId, product: 'firewall', operation: 'trial-explanation',
-      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      model, signal, scenario: scenarioEnvelope(synthetic),
       messages: synthetic.messages,
       validate: value => {
-        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW'
+        if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW'
           || scanAll(text).length > 0)) {
           throw trialError('INVALID_PROVIDER_REPLY', 'لم يجتز شرح النموذج فحص المخرجات.', 502);
         }
@@ -1203,12 +1250,12 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
   }, { product: 'risk-engine' });
   let result;
   try {
-    result = await runIntelligenceAdvisory({
+    result = await orchestrateIntelligenceAdvisory({
       tenantId, product: 'risk-engine', operation: 'trial-explanation',
-      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      model, signal, scenario: scenarioEnvelope(synthetic),
       messages: synthetic.messages,
       validate: value => {
-        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+        if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
           throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصيات النموذج فحص المخرجات.', 502);
         }
         return value;
@@ -1574,12 +1621,12 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
   }, { product: 'human-gate' });
   let result;
   try {
-    result = await runIntelligenceAdvisory({
+    result = await orchestrateIntelligenceAdvisory({
       tenantId: context.tenantId, product: 'human-gate', operation: 'trial-advisory',
-      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      model, signal, scenario: scenarioEnvelope(synthetic),
       messages: synthetic.messages,
       validate: value => {
-        if (Object.values(value).some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
+        if (Object.values(value).filter(item => typeof item === 'string').some(text => inspectChatText(text).decision !== 'ALLOW' || scanAll(text).length > 0)) {
           throw trialError('INVALID_PROVIDER_REPLY', 'لم تجتز توصية النموذج فحص المخرجات.', 502);
         }
         return value;
@@ -1709,9 +1756,9 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   }, { product: 'ledger' });
   let result;
   try {
-    result = await runIntelligenceAdvisory({
+    result = await orchestrateIntelligenceAdvisory({
       tenantId, product: 'ledger', operation: 'trial-explanation',
-      model, signal, scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+      model, signal, scenario: scenarioEnvelope(synthetic),
       messages: synthetic.messages,
       validate: value => {
         if (inspectChatText(value.explanation).decision !== 'ALLOW' || scanAll(value.explanation).length > 0) {
@@ -1938,11 +1985,12 @@ function workflowSummaryCacheKey(tenantId, workflowId) {
   return `${tenantId}:${workflowId}`;
 }
 
-function readCachedWorkflowSummary(tenantId, workflowId, revision) {
+function readCachedWorkflowSummary(tenantId, workflowId, revision, authorizationSignature) {
   const key = workflowSummaryCacheKey(tenantId, workflowId);
   const entry = workflowSummaryCache.get(key);
   if (!entry) return null;
-  if (entry.tenantId !== tenantId || entry.workflowId !== workflowId || entry.revision !== revision) {
+  if (entry.tenantId !== tenantId || entry.workflowId !== workflowId || entry.revision !== revision
+      || entry.authorizationSignature !== authorizationSignature) {
     workflowSummaryCache.delete(key);
     return null;
   }
@@ -1951,10 +1999,10 @@ function readCachedWorkflowSummary(tenantId, workflowId, revision) {
   return entry.response;
 }
 
-function writeCachedWorkflowSummary(tenantId, workflowId, revision, response) {
+function writeCachedWorkflowSummary(tenantId, workflowId, revision, authorizationSignature, response) {
   const key = workflowSummaryCacheKey(tenantId, workflowId);
   workflowSummaryCache.delete(key);
-  workflowSummaryCache.set(key, { tenantId, workflowId, revision, response });
+  workflowSummaryCache.set(key, { tenantId, workflowId, revision, authorizationSignature, response });
   while (workflowSummaryCache.size > WORKFLOW_SUMMARY_CACHE_LIMIT) {
     const oldest = workflowSummaryCache.keys().next().value;
     if (oldest === undefined) break;
@@ -1972,22 +2020,36 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
     throw trialError('INVALID_WORKFLOW', 'معرّف مسار العمل غير صالح.', 400);
   }
   const scenarioId = typeof body?.scenario_id === 'string' ? body.scenario_id : undefined;
-  const loadContext = async (tenantScope = requestedTenant) => withTrial(identity, tenantScope, 'read', async (db, scope) => {
-    const context = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
-    if (!context) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
-    return { tenantId: scope.workspace.tenant_id, context };
-  });
   const buildSynthetic = context => buildSyntheticRequest({
     product: 'kernel', operation: 'workflow-summary', scenarioId, parameters: context.parameters,
   });
+  const loadContext = async (tenantScope = requestedTenant) => withTrial(identity, tenantScope, 'read', async (db, scope) => {
+    const context = await getWorkflowSummaryContext(db, { tenantId: scope.workspace.tenant_id, workflowId });
+    if (!context) throw trialError('WORKFLOW_NOT_FOUND', 'مسار العمل غير موجود.', 404);
+    // Authorization/policy signature: a cached advisory is served only when the
+    // current role, access mode, processing switch, configured model and
+    // instruction/knowledge provenance still match a fresh request.
+    const syntheticForSignature = buildSynthetic(context);
+    const authorizationSignature = createHash('sha256').update(JSON.stringify({
+      role: scope.role, mode: scope.mode, state: scope.state, access: scope.access,
+      processing: process.env.AIGAS_SC_GROQ_PROCESSING ?? null,
+      provider: process.env.AIGAS_SC_PROVIDER ?? null,
+      model: process.env.GROQ_MODEL ?? null,
+      revoked: process.env.AIGAS_REMOTE_SYNTHETIC_REVOKED ?? null,
+      promptDigest: syntheticForSignature.provenance.promptDigest,
+      contextPolicyDigest: syntheticForSignature.provenance.contextPolicyDigest,
+      knowledgeBlockDigest: syntheticForSignature.provenance.knowledgeBlockDigest,
+    })).digest('hex');
+    return { tenantId: scope.workspace.tenant_id, context, authorizationSignature };
+  });
 
   const initial = await loadContext();
-  const { tenantId, context } = initial;
-  const cached = readCachedWorkflowSummary(tenantId, workflowId, context.revision);
+  const { tenantId, context, authorizationSignature } = initial;
+  const cached = readCachedWorkflowSummary(tenantId, workflowId, context.revision, authorizationSignature);
   if (cached) return { ...cached, cached: true };
   buildSynthetic(context);
 
-  const inflightKey = `${tenantId}:${workflowId}:${context.revision}`;
+  const inflightKey = `${tenantId}:${workflowId}:${context.revision}:${authorizationSignature}`;
   if (workflowSummaryInflight.has(inflightKey)) {
     const shared = await workflowSummaryInflight.get(inflightKey);
     return { ...shared, cached: true };
@@ -2004,20 +2066,42 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         throw trialError('WORKFLOW_CHANGED', 'تغير مسار العمل قبل بدء التحليل؛ أعد المحاولة.', 409);
       }
       const synthetic = buildSynthetic(current);
+      // Governed read-only tool call through the centralized tool registry:
+      // proves the workflow state as a tenant-scoped tool result before any
+      // inference dispatch and records the safe audit metadata.
+      const toolExecutor = createIntelligenceToolExecutor({ db });
+      const stateTool = await toolExecutor.execute({
+        toolId: 'workflow-state',
+        rawArguments: { workflowId },
+        scope: {
+          tenantId: scope.workspace.tenant_id, userId: identity.userId, role: scope.role,
+          product: 'kernel', operation: 'workflow-summary',
+        },
+        tx: db,
+        ...(signal ? { signal } : {}),
+      });
+      if (stateTool.status !== 'ALLOWED' || !stateTool.data
+        || stateTool.data.state !== current.deterministicResult.workflow_state) {
+        throw trialError('WORKFLOW_TOOL_UNAVAILABLE', 'تعذر تأكيد حالة مسار العمل عبر الأداة المحكومة.', 503);
+      }
       const reservation = await consumeInferenceAttempt(db, {
         tenantId, userId: identity.userId, now: scope.now,
         product: 'kernel', operation: 'workflow-summary',
         enforce: scope.mode === 'TRIAL' && !scope.access.commercial,
       });
-      return { context: current, synthetic, reservation };
+      return { context: current, synthetic, reservation, toolAudit: stateTool.audit };
     });
-    const { context: verifiedContext, synthetic, reservation } = claimed;
+    const { context: verifiedContext, synthetic, reservation, toolAudit } = claimed;
     const verifiedHashes = new Set(verifiedContext.evidenceHashes);
     let result;
     try {
-      result = await runIntelligenceAdvisory({
+      result = await orchestrateIntelligenceAdvisory({
         tenantId, product: 'kernel', operation: 'workflow-summary', model, signal,
-        scenario: { id: synthetic.scenarioId, parameters: synthetic.parameters },
+        scenario: {
+          ...scenarioEnvelope(synthetic),
+          contextMetadata: { ...advisoryMeta(synthetic), toolCallCount: 1 },
+        },
+        requestMeta: { toolCallCount: 1 },
         messages: synthetic.messages,
         validate: value => {
           if (inspectChatText(value.summary).decision !== 'ALLOW' || scanAll(value.summary).length > 0) {
@@ -2062,6 +2146,8 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
           workflow_revision: current.revision,
           scenario_id: synthetic.scenarioId,
           context_event_count: current.deterministicResult.ledger_event_count,
+          cross_product_context: crossProductFactsFromWorkflowContext(current).facts,
+          tool_audits: [toolAudit],
           ...inferenceEvidence(receipt, operationId, workflowId),
           output_digest: receipt.outputDigest,
         },
@@ -2079,7 +2165,11 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         db, tenantId,
         receipt, evidence, operationId, correlationId: operationId, workflowId,
         product: 'kernel', operation: 'workflow-summary', status: 'COMPLETED',
-        deterministicResult: current.deterministicResult,
+        deterministicResult: {
+          ...current.deterministicResult,
+          cross_product_context: crossProductFactsFromWorkflowContext(current).facts,
+          tool_audit: toolAudit,
+        },
         aiValue: result.value,
         policy: {
           decision: 'ADVISORY_ONLY',
@@ -2102,7 +2192,7 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         intelligence,
       };
     });
-    writeCachedWorkflowSummary(tenantId, workflowId, verifiedContext.revision, response);
+    writeCachedWorkflowSummary(tenantId, workflowId, verifiedContext.revision, authorizationSignature, response);
     return response;
   })().finally(() => {
     workflowSummaryInflight.delete(inflightKey);
@@ -2327,16 +2417,22 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
   const userTurn = { role: 'user', content: context.check.text };
   let result;
   try {
-    result = await runIntelligenceAdvisory({
+    result = await orchestrateIntelligenceAdvisory({
       tenantId: context.tenantId, product: 'secure-chat', operation: 'trial-completion',
       model, signal, contextScope: context.contextScope, contextReceipt: body.context_receipt,
-      scenario: { id: context.synthetic.scenarioId, parameters: context.synthetic.parameters },
+      scenario: scenarioEnvelope(context.synthetic),
       messages: [instruction, ...context.history, userTurn],
       validate: value => {
         const inspection = inspectChatText(value.reply);
         if (inspection.decision === 'BLOCK') return inspection;
         const blocks = parseChatBlocks(value);
-        return blocks ? { ...inspection, blocks } : inspection;
+        // Preserve validated structured extensions (knowledge citations,
+        // findings, assumptions, missing information) for the output contract.
+        const extras = {};
+        for (const key of ['knowledge_references', 'findings', 'assumptions', 'missing_information', 'priority']) {
+          if (value[key] !== undefined) extras[key] = value[key];
+        }
+        return { ...inspection, ...extras, ...(blocks ? { blocks } : {}) };
       },
     });
     signal?.throwIfAborted();

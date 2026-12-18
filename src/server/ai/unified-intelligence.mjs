@@ -84,7 +84,46 @@ export function intelligenceProviderState(model) {
   return providerState(model);
 }
 
-async function groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now }) {
+const SAFE_META_KEYS = new Set([
+  'contextDigest', 'knowledgeDigest', 'contextTokens', 'knowledgeSourceIds',
+  'retrievalDurationMs', 'toolCallCount', 'cacheStatus', 'observationClass',
+]);
+const KNOWLEDGE_ID = /^[A-Z0-9][A-Z0-9.-]{2,80}$/;
+
+// Validates model-provided knowledge citations against the server-authorised
+// source set for this request. A fabricated identifier is refused, never
+// silently dropped, so the output contract can never contain invented sources.
+function assertKnowledgeCitations(value, allowed) {
+  if (!value || typeof value !== 'object' || value.knowledge_references === undefined) return;
+  const references = value.knowledge_references;
+  if (!Array.isArray(references) || references.length > 10) {
+    throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'مراجع المعرفة من النموذج غير صالحة.');
+  }
+  const allowedSet = allowed instanceof Set ? allowed : new Set(Array.isArray(allowed) ? allowed : []);
+  for (const reference of references) {
+    if (typeof reference !== 'string' || !KNOWLEDGE_ID.test(reference.trim()) || !allowedSet.has(reference.trim())) {
+      throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'احتوى المخرج على مرجع معرفة غير مصرح به أو غير مثبت.');
+    }
+  }
+}
+
+function safeRequestMeta(meta) {
+  if (!meta || typeof meta !== 'object') return {};
+  const out = {};
+  for (const [key, value] of Object.entries(meta)) {
+    if (!SAFE_META_KEYS.has(key)) continue;
+    if (['contextTokens', 'retrievalDurationMs', 'toolCallCount'].includes(key)) {
+      if (Number.isSafeInteger(value) && value >= 0) out[key] = value;
+    } else if (key === 'knowledgeSourceIds') {
+      if (Array.isArray(value)) out[key] = Object.freeze(value.filter(item => typeof item === 'string' && KNOWLEDGE_ID.test(item)).slice(0, 20));
+    } else if (typeof value === 'string' && value.length <= 160) {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+async function groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now, instructionContext, allowedKnowledgeReferences, requestMeta }) {
   const contract = intelligenceOperations[product + '/' + operation];
   const inferenceId = randomUUID();
   const cancellation = signal ?? new AbortController().signal;
@@ -106,8 +145,12 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
   const wire = contract.schema ? structuredWire(messages, contract.schema) : messages;
   // R12.7: the first system message must be the server instruction library
   // rendering for this exact operation. A caller cannot swap in arbitrary
-  // system instructions; missing/divergent instructions fail closed.
-  const instruction = composeInstructionSystem({ product, operation });
+  // system instructions; missing/divergent instructions fail closed. When a
+  // context policy is supplied, the composed contextual system is mandatory.
+  const instruction = composeInstructionSystem({
+    product, operation,
+    ...(instructionContext !== undefined ? { context: instructionContext } : {}),
+  });
   if (messages?.[0]?.role !== 'system' || typeof messages[0].content !== 'string'
       || !messages[0].content.startsWith(instruction.system)) {
     throw new KernelError(422, 'PROMPT_PROVENANCE_MISMATCH', 'تعليمات العملية لا تطابق مكتبة التعليمات الخادمية.');
@@ -127,9 +170,13 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
     last = { result, attempt };
     const parsed = contract.schema.safeParse(result.value);
     if (parsed.success) {
-      // The provider value is untrusted until the authority guard and the
-      // product validator both accept it; a model can never set server fields.
+      // The provider value is untrusted until the authority guard, the
+      // knowledge-citation guard and the product validator all accept it; a
+      // model can never set server fields or invent a source identifier.
+      const allowedKnowledge = allowedKnowledgeReferences
+        ?? (Array.isArray(scenario?.knowledgeSourceIds) ? scenario.knowledgeSourceIds : []);
       assertNoAuthorityFields(parsed.data);
+      assertKnowledgeCitations(parsed.data, allowedKnowledge);
       const value = validate(parsed.data);
       cancellation.throwIfAborted();
       return {
@@ -153,11 +200,13 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
           promptLibraryVersion: instruction.version,
           promptDigest: instruction.digest,
           systemDigest: digest([messages[0]]),
+          ...(instruction.contextPolicyDigest ? { contextPolicyDigest: instruction.contextPolicyDigest } : {}),
           requestBudget: { inputTokens: budget.inputTokens, maxOutputTokens: budget.maxOutputTokens, total: budget.total, limit: budget.limit },
           inputDigest: digest(messages),
           outputDigest: digest(value),
           validation: 'PASSED',
           decisionEffect: 'NONE',
+          observation: Object.freeze({ contract: 'aigas-intelligence-observation-v1', ...safeRequestMeta(requestMeta) }),
           ...(provenance ? { synthetic: provenance } : {}),
           ...(processingGuard ? { guardInjected: true } : {}),
         }),
@@ -175,6 +224,7 @@ async function groqAdvisory({ tenantId, product, operation, model, messages, sig
 // substituted after a failure.
 export async function runIntelligenceAdvisory({
   tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now = Date.now,
+  instructionContext, allowedKnowledgeReferences, requestMeta,
 }) {
   const contract = intelligenceOperations[product + '/' + operation];
   if (!contract || typeof tenantId !== 'string' || !tenantId || typeof validate !== 'function' ||
@@ -219,7 +269,7 @@ export async function runIntelligenceAdvisory({
         }),
       };
     }
-    return groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now });
+    return groqAdvisory({ tenantId, product, operation, model, messages, signal, validate, contextScope, contextReceipt, scenario, processingGuard, now, instructionContext, allowedKnowledgeReferences, requestMeta });
   }
   throw new KernelError(403, 'LOCAL_INFERENCE_NOT_AUTHORIZED', 'عملية الاستدلال غير مصرح بها.');
 }

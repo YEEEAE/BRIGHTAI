@@ -39,6 +39,9 @@ const allowedReasonCode = /^[A-Z][A-Z0-9_.:-]{1,60}$/;
 
 const stringList = (maxItems, maxLength) => z.array(z.string().trim().min(1).max(maxLength)).max(maxItems);
 
+const KNOWLEDGE_ID = /^[A-Z0-9][A-Z0-9.-]{2,80}$/;
+const PRODUCTS = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel'];
+
 export const aiOutputSchema = z.strictObject({
   summary_ar: z.string().trim().min(1).max(1200),
   findings: stringList(20, 500),
@@ -47,6 +50,18 @@ export const aiOutputSchema = z.strictObject({
   limitations: stringList(10, 400),
   evidence_references: z.array(z.string().trim().min(1).max(200)).max(20),
   rich_blocks: z.array(richBlockSchema).max(10).optional(),
+  // R12.8.2-D structured intelligence fields. Authority and decision effect are
+  // server-owned constants; the model never provides them.
+  authority: z.literal('ADVISORY_ONLY').optional(),
+  decision_effect: z.literal('NONE').optional(),
+  knowledge_references: z.array(z.string().regex(KNOWLEDGE_ID)).max(20).optional(),
+  missing_information: stringList(10, 400).optional(),
+  assumptions: stringList(10, 400).optional(),
+  priority: z.enum(['LOW', 'MEDIUM', 'HIGH']).optional(),
+  related_operations: z.array(z.strictObject({
+    product: z.enum(PRODUCTS),
+    operation: z.string().trim().min(1).max(120),
+  })).max(10).optional(),
 });
 
 const nullableString = value => typeof value === 'string' && value.trim().length > 0;
@@ -57,9 +72,11 @@ export const intelligenceOutputContractSchema = z.strictObject({
   operation_id: uuid,
   correlation_id: uuid,
   workflow_id: uuid.nullable(),
-  product: z.enum(['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat', 'kernel']),
+  product: z.enum(PRODUCTS),
   operation: z.string().trim().min(1).max(120),
   status: z.enum(['COMPLETED', 'BLOCKED', 'FAILED', 'PENDING_REVIEW']),
+  authority: z.literal('ADVISORY_ONLY'),
+  decision_effect: z.literal('NONE'),
   deterministic_result: z.record(z.string(), z.unknown()),
   ai_output: aiOutputSchema,
   rich_output: richOutputSchema,
@@ -113,14 +130,22 @@ const SERVER_LIMITATIONS = Object.freeze({
 // Maps one validated product operation output to the allowlisted ai_output
 // block. Only the fields named here are copied; any other value is ignored
 // because the operation schema already returned a strict object.
-export function mapAiOutput({ product, operation, value, evidenceReferences = [], verifiedEvidenceRefs } = {}) {
+export function mapAiOutput({
+  product, operation, value, evidenceReferences = [], verifiedEvidenceRefs, verifiedKnowledgeRefs,
+} = {}) {
   const verified = verifiedEvidenceRefs instanceof Set
     ? verifiedEvidenceRefs
     : new Set(Array.isArray(verifiedEvidenceRefs) ? verifiedEvidenceRefs : []);
+  const verifiedKnowledge = verifiedKnowledgeRefs instanceof Set
+    ? verifiedKnowledgeRefs
+    : new Set(Array.isArray(verifiedKnowledgeRefs) ? verifiedKnowledgeRefs : []);
   const list = [];
   let summary = null;
   let reasonCodes = [];
   let richBlocks;
+  const findings = Array.isArray(value?.findings)
+    ? value.findings.filter(item => typeof item === 'string' && item.trim()).slice(0, 20)
+    : [];
   if (product === 'firewall' && operation === 'trial-explanation') {
     summary = value?.explanation;
     if (nullableString(value?.recommendation)) list.push(value.recommendation);
@@ -171,13 +196,29 @@ export function mapAiOutput({ product, operation, value, evidenceReferences = []
   const references = Array.isArray(evidenceReferences)
     ? [...new Set(evidenceReferences.filter(ref => typeof ref === 'string' && verified.has(ref.trim())))].slice(0, 20)
     : [];
+  const knowledgeReferences = Array.isArray(value?.knowledge_references)
+    ? [...new Set(value.knowledge_references.filter(ref => typeof ref === 'string' && KNOWLEDGE_ID.test(ref.trim())
+      && verifiedKnowledge.has(ref.trim())))].slice(0, 20)
+    : [];
+  const assumptions = Array.isArray(value?.assumptions)
+    ? value.assumptions.filter(item => typeof item === 'string' && item.trim()).slice(0, 5)
+    : [];
+  const missingInformation = Array.isArray(value?.missing_information)
+    ? value.missing_information.filter(item => typeof item === 'string' && item.trim()).slice(0, 5)
+    : [];
   const output = {
     summary_ar: summary.trim().slice(0, 1200),
-    findings: [],
+    findings,
     reason_codes: reasonCodes,
     recommendations: list.slice(0, 10).map(item => item.trim().slice(0, 600)),
     limitations: [SERVER_LIMITATIONS[product]].filter(Boolean),
     evidence_references: references,
+    authority: 'ADVISORY_ONLY',
+    decision_effect: 'NONE',
+    ...(knowledgeReferences.length ? { knowledge_references: knowledgeReferences } : {}),
+    ...(assumptions.length ? { assumptions } : {}),
+    ...(missingInformation.length ? { missing_information: missingInformation } : {}),
+    ...(value?.priority ? { priority: value.priority } : {}),
     ...(richBlocks ? { rich_blocks: richBlocks } : {}),
   };
   const parsed = aiOutputSchema.safeParse(output);
@@ -210,13 +251,21 @@ function assertVerifiedReferences(aiOutput, verified) {
   }
 }
 
+function assertVerifiedKnowledge(aiOutput, verifiedKnowledge) {
+  for (const reference of aiOutput.knowledge_references ?? []) {
+    if (!verifiedKnowledge.has(reference)) {
+      throw new KernelError(422, 'KNOWLEDGE_REFERENCE_UNVERIFIED', 'مرجع معرفة غير مثبت أو غير مصرح به لهذا الطلب.');
+    }
+  }
+}
+
 // Builds the public contract from server-owned values only. `inference` is the
 // receipt returned by the gateway; `evidence` is the ledger row actually
 // appended inside the same tenant transaction. `status` is mandatory: there is
 // no default that could display success when the server has no reliable result.
 export function buildIntelligenceContract({
   operationId, correlationId, workflowId = null, product, operation, status,
-  deterministicResult = {}, aiOutput, policy, inference, evidence, verifiedEvidenceRefs,
+  deterministicResult = {}, aiOutput, policy, inference, evidence, verifiedEvidenceRefs, verifiedKnowledgeRefs,
 } = {}) {
   if (!RICH_STATUSES.includes(status)) {
     throw new KernelError(422, 'INVALID_INTELLIGENCE_CONTRACT', 'حالة عقد المخرجات غير موثوقة.');
@@ -227,10 +276,14 @@ export function buildIntelligenceContract({
   const verified = verifiedEvidenceRefs instanceof Set
     ? verifiedEvidenceRefs
     : new Set(Array.isArray(verifiedEvidenceRefs) ? verifiedEvidenceRefs : []);
+  const verifiedKnowledge = verifiedKnowledgeRefs instanceof Set
+    ? verifiedKnowledgeRefs
+    : new Set(Array.isArray(verifiedKnowledgeRefs) ? verifiedKnowledgeRefs : []);
   const receipt = inference ?? {};
   const ledgerReference = evidence?.hash ?? evidence?.ledger_reference;
   const mapped = aiOutputSchema.parse(aiOutput ?? {});
   assertVerifiedReferences(mapped, verified);
+  assertVerifiedKnowledge(mapped, verifiedKnowledge);
   const deterministic = deterministicResult && typeof deterministicResult === 'object' && !Array.isArray(deterministicResult)
     ? deterministicResult : {};
   const contract = {
@@ -241,6 +294,8 @@ export function buildIntelligenceContract({
     product,
     operation,
     status,
+    authority: 'ADVISORY_ONLY',
+    decision_effect: 'NONE',
     deterministic_result: deterministic,
     ai_output: mapped,
     rich_output: buildRichOutput({ product, operation, status, aiOutput: mapped, deterministicResult: deterministic, verifiedEvidenceRefs: verified }),

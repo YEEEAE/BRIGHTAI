@@ -400,11 +400,15 @@ export async function getWorkflowSummaryContext(db, { tenantId, workflowId }) {
   const workflowKind = summaryKind(projection.kind);
   const stepCount = projection.steps.length;
   const ledgerEventCount = sourceRows.length;
+  // Prompt context keeps only the most recent bounded transitions so the
+  // request stays inside the measured model byte budget; the deterministic
+  // result below retains the full bounded transition list for presentation.
+  const promptTransitions = transitions.slice(-8);
   const parameters = {
     workflow_state: workflowState,
     workflow_kind: workflowKind,
     step_count: stepCount,
-    transitions,
+    transitions: promptTransitions,
     product_origins: productOrigins,
     ledger_event_count: ledgerEventCount,
     reason_codes: [...reasonCodes],
