@@ -10,6 +10,7 @@ import {
   addAsset,
   addCheck,
   cancelWorkflow,
+  capabilityResourceOptions,
   createWorkflow,
   decideApproval,
   explainTrialApproval,
@@ -84,7 +85,30 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   const workflow = /^\/workflows\/([^/]+)$/.exec(resource);
   if (workflow) return getWorkflow(identity, workspace, workflow[1]);
   if (resource === '/report') return report(identity, workspace);
-  if (resource === '/capabilities') return { capabilities: capabilityCatalog(), forms: capabilityFormsManifest() };
+  if (resource === '/capabilities') {
+    const catalog = { capabilities: capabilityCatalog(), forms: capabilityFormsManifest() };
+    try {
+      const options = await capabilityResourceOptions(identity, workspace);
+      const forms: Record<string, unknown> = {};
+      for (const [id, form] of Object.entries(catalog.forms)) {
+        const resourceKind = (form as { resource?: string }).resource;
+        const list = resourceKind && Array.isArray((options as Record<string, unknown>)[resourceKind])
+          ? ((options as Record<string, { id: string; label: string }[]>)[resourceKind]).slice(0, 20)
+          : [];
+        if (!list.length) { forms[id] = form; continue; }
+        const labels = Object.fromEntries(list.map(item => [item.id, item.label || item.id]));
+        const fields = (form as { fields: { name: string }[] }).fields.map(field => (
+          field.name === 'resource_id'
+            ? { ...field, type: 'select', options: list.map(item => item.id), option_labels: labels, hint: 'اختر موردًا مصرّحًا به ضمن مساحتك الحالية.' }
+            : field
+        ));
+        forms[id] = { ...form, fields };
+      }
+      return { capabilities: catalog.capabilities, forms };
+    } catch {
+      return catalog;
+    }
+  }
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 

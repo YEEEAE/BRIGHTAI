@@ -9,7 +9,8 @@ import { errorCategoryFor } from '../ai/intelligence-observability.mjs';
 import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-context.mjs';
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS, buildRichOutput } from '../ai/rich-output.mjs';
-import { buildCapabilityGenerativeUI, augmentDeterministicRichOutput } from '../ai/generative-ui/engine.mjs';
+import { buildCapabilityGenerativeUI, buildOperationGenerativeUI, buildRestrictedGenerativeUI, augmentDeterministicRichOutput } from '../ai/generative-ui/engine.mjs';
+import { blockEvidenceHashes } from '../ai/generative-ui/contract.mjs';
 import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
 import { CAPABILITY_BY_ID, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
 import { collectCapabilityContext } from '../ai/capability-context.mjs';
@@ -429,13 +430,35 @@ function inferenceEvidence(receipt, correlationId = receipt.inferenceId, workflo
 // exist in this tenant's ledger, and the caller already passed withTrial's
 // access/permission check. Returns the verified subset only.
 async function verifiedEvidenceReferences(db, tenantId, references = []) {
-  const candidates = [...new Set(references.filter(ref => typeof ref === 'string' && /^[0-9a-f]{64}$/.test(ref)))].slice(0, 20);
+  const candidates = [...new Set(references.filter(ref => typeof ref === 'string' && /^[0-9a-f]{64}$/.test(ref)))].slice(0, 64);
   if (!candidates.length) return new Set();
   const rows = (await db.query(
     'SELECT hash FROM public.aigas_trial_ledger WHERE tenant_id=$1 AND hash = ANY($2::text[])',
     [tenantId, candidates],
   )).rows;
   return new Set(rows.map(row => row.hash));
+}
+
+// Builds the unified Generative UI contract for an advisory operation from its
+// already-validated rich output. If the verified contract cannot be composed
+// (binding failure, evidence mismatch) an honest RESTRICTED presentation is
+// returned instead of an unverified one — the advisory response itself is
+// never dropped.
+async function attachOperationGenerativeUI({ db, tenantId, product, operation, intelligence, deterministic = {}, resourceId = null }) {
+  if (!intelligence?.rich_output) return null;
+  try {
+    const hashes = blockEvidenceHashes(intelligence.rich_output.blocks);
+    const verified = await verifiedEvidenceReferences(db, tenantId, hashes);
+    return buildOperationGenerativeUI({
+      product, operation, richOutput: intelligence.rich_output,
+      deterministic, verifiedEvidenceRefs: verified, evidenceRefs: [...verified].slice(0, 64),
+      resourceId,
+    });
+  } catch (error) {
+    return buildRestrictedGenerativeUI({
+      product, operation, reasonCode: error?.code ?? 'PRESENTATION_UNAVAILABLE',
+    });
+  }
 }
 
 // Server-owned contract builder shared by the five product operations. Only
@@ -1217,8 +1240,12 @@ export async function explainTrialFirewall(identity, requestedTenant, body, sign
       },
       evidenceReferences: [evidence.hash, ...(context.evidenceHash ? [context.evidenceHash] : [])],
     });
+    const generativeUi = await attachOperationGenerativeUI({
+      db, tenantId: workspace.tenant_id, product: 'firewall', operation: 'trial-explanation',
+      intelligence, deterministic: intelligence.deterministic_result, resourceId: body.operation_id,
+    });
     return { ...result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
-      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: generativeUi };
   }, { product: 'firewall' });
 }
 
@@ -1347,8 +1374,12 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
       },
       evidenceReferences: [evidence.hash, ...(firewall?.evidence_hash ? [firewall.evidence_hash] : [])],
     });
+    const generativeUi = await attachOperationGenerativeUI({
+      db, tenantId, product: 'risk-engine', operation: 'trial-explanation',
+      intelligence, deterministic: intelligence.deterministic_result, resourceId: assessmentId,
+    });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
-      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: generativeUi };
   }, { product: 'risk-engine' });
 }
 
@@ -1523,6 +1554,46 @@ export async function listChecks(identity, requestedTenant) {
     const rows = (await db.query('SELECT * FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 ORDER BY created_at DESC, id', [workspace.tenant_id])).rows;
     return { checks: rows };
   }, { product: 'firewall' });
+}
+
+// R12.8.2-F.1 — contextual resource choices for capability forms. Only
+// tenant-scoped rows owned/visible inside the current workspace are offered so
+// users pick an authorized resource instead of typing a raw UUID.
+export async function capabilityResourceOptions(identity, requestedTenant) {
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace }) => {
+    const tenantId = workspace.tenant_id;
+    const [assessments, checks, approvals, events] = await Promise.all([
+      db.query(
+        `SELECT id, COALESCE(details->>'risk_title', details->>'title', 'تقييم مخاطر') AS label, risk_level, created_at
+           FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at DESC, id LIMIT 20`,
+        [tenantId],
+      ),
+      db.query(
+        `SELECT id, action || ' · ' || rule_id AS label, created_at
+           FROM public.aigas_trial_firewall_checks WHERE tenant_id=$1 ORDER BY created_at DESC, id LIMIT 20`,
+        [tenantId],
+      ),
+      db.query(
+        `SELECT id, title || ' · ' || status AS label, created_at
+           FROM public.aigas_trial_approvals WHERE tenant_id=$1 ORDER BY created_at DESC, id LIMIT 20`,
+        [tenantId],
+      ),
+      db.query(
+        `SELECT id, event_type || ' · ' || TO_CHAR(created_at, 'YYYY-MM-DD HH24:MI') AS label, created_at
+           FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no DESC LIMIT 20`,
+        [tenantId],
+      ),
+    ]);
+    const shape = rows => rows.map(row => ({
+      id: row.id, label: String(row.label ?? '').slice(0, 160), created_at: row.created_at,
+    }));
+    return {
+      assessment_id: shape(assessments.rows),
+      check_id: shape(checks.rows),
+      approval_id: shape(approvals.rows),
+      event_id: shape(events.rows),
+    };
+  });
 }
 
 // R12.8.2-E.1 — Human Gate information-request workflow (E-HG-07 / C-04 / F-14).
@@ -1858,8 +1929,12 @@ export async function explainTrialApproval(identity, requestedTenant, approvalId
       policy: { decision: 'ADVISORY_ONLY', policy_version: 'human-gate-v1', requires_human_review: true },
       evidenceReferences: [evidence.hash, ...(context.assessment?.details?.firewall?.evidence_hash ? [context.assessment.details.firewall.evidence_hash] : [])],
     });
+    const generativeUi = await attachOperationGenerativeUI({
+      db, tenantId: workspace.tenant_id, product: 'human-gate', operation: 'trial-advisory',
+      intelligence, deterministic: intelligence.deterministic_result, resourceId: approvalId,
+    });
     return { advisory: result.value, inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
-      authority: 'ADVISORY_ONLY', ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
+      authority: 'ADVISORY_ONLY', ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: generativeUi };
   }, { product: 'human-gate' });
 }
 
@@ -1983,7 +2058,7 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
   signal?.throwIfAborted();
   await recheckSession();
   signal?.throwIfAborted();
-  const { evidence, intelligence } = await withTrial(identity, tenantId, 'read', async (db, scope) => {
+  const { evidence, intelligence, generative_ui: ledgerGenerativeUi } = await withTrial(identity, tenantId, 'read', async (db, scope) => {
     signal?.throwIfAborted();
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
@@ -2005,11 +2080,15 @@ export async function explainTrialLedger(identity, requestedTenant, body, signal
       policy: { decision: 'READ_ONLY', policy_version: result.receipt.promptVersion, requires_human_review: false },
       evidenceReferences: [appended.hash, ...(authorizedEvent?.hash ? [authorizedEvent.hash] : [])],
     });
-    return { evidence: appended, intelligence: contract };
+    const generativeUi = await attachOperationGenerativeUI({
+      db, tenantId, product: 'ledger', operation: 'trial-explanation',
+      intelligence: contract, deterministic: contract.deterministic_result, resourceId: event_id,
+    });
+    return { evidence: appended, intelligence: contract, generative_ui: generativeUi };
   }, { product: 'ledger' });
   return { ...result.value, authority: 'ADVISORY_ONLY', inference_id: result.receipt.inferenceId,
     model: result.receipt.servedModel, evidence_hash: evidence.hash,
-    ...(workflowId ? { workflow_id: workflowId } : {}), intelligence };
+    ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: ledgerGenerativeUi };
 }
 
 export async function verify(identity, requestedTenant) {
@@ -2265,6 +2344,7 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
     });
     const generativeUi = buildCapabilityGenerativeUI({
       capabilityId: capability.id, status: 'COMPLETED', richOutput: deterministicRich,
+      deterministic: collected.ctx.deterministic, output: collected.ctx.output ?? null,
       permission: capability.permission, resourceId: typeof body?.resource_id === 'string' ? body.resource_id : null,
     });
     return {
@@ -2491,16 +2571,19 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
       },
       evidenceReferences: [evidence.hash],
     });
+    const capabilityDeterministic = { ...context.deterministic, ...extraDeterministic };
+    const verifiedRefs = await verifiedEvidenceReferences(db, workspace.tenant_id, [evidence.hash, ...blockEvidenceHashes(intelligence.rich_output.blocks)]);
     const generativeUi = buildCapabilityGenerativeUI({
       capabilityId: capability.id, status: 'COMPLETED', richOutput: intelligence.rich_output,
-      verifiedEvidenceRefs: [evidence.hash], evidenceRefs: [evidence.hash],
+      deterministic: capabilityDeterministic,
+      verifiedEvidenceRefs: verifiedRefs, evidenceRefs: [...verifiedRefs].slice(0, 64),
       permission: capability.permission,
       resourceId: typeof body.resource_id === 'string' && body.resource_id.trim() ? body.resource_id.trim() : null,
     });
     return {
       capability_id: capability.id, mode: 'AI', operation: operationKey,
       ...aiValue,
-      deterministic: { ...context.deterministic, ...extraDeterministic },
+      deterministic: capabilityDeterministic,
       ...(proposedActions.length ? { proposed_actions: proposedActions } : {}),
       inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
       ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: generativeUi,
@@ -2671,6 +2754,10 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         },
         evidenceReferences: [evidence.hash, ...relatedRefs, ...current.evidenceHashes],
       });
+      const generativeUi = await attachOperationGenerativeUI({
+        db, tenantId, product: 'kernel', operation: 'workflow-summary',
+        intelligence, deterministic: intelligence.deterministic_result, resourceId: workflowId,
+      });
       return {
         summary: result.value.summary,
         authority: 'ADVISORY_ONLY',
@@ -2683,6 +2770,7 @@ export async function summarizeWorkflow(identity, requestedTenant, workflowId, b
         model: receipt.servedModel,
         evidence_hash: evidence.hash,
         intelligence,
+        generative_ui: generativeUi,
       };
     });
     writeCachedWorkflowSummary(tenantId, workflowId, verifiedContext.revision, authorizationSignature, response);
@@ -3054,12 +3142,17 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       },
       evidenceReferences: [evidence.hash, outputFirewall.hash],
     });
+    const generativeUi = await attachOperationGenerativeUI({
+      db, tenantId: workspace.tenant_id, product: 'secure-chat', operation: 'trial-completion',
+      intelligence, deterministic: intelligence.deterministic_result, resourceId: correlationId,
+    });
     return {
       ...context.metadata, decision, mode: receipt.provider === 'groq' ? 'GROQ' : 'PROVIDER', evidence_hash: evidence.hash, model: receipt.servedModel,
       reply: output.text ?? 'حجبت سياسة الحماية استجابة النموذج.', output_decision: output.decision,
       ...(workflowState ? { workflow_state: workflowState } : {}),
       ...(nextReceipt ? { context_receipt: nextReceipt } : {}),
       intelligence,
+      generative_ui: generativeUi,
     };
   }, { product: 'secure-chat' });
 }

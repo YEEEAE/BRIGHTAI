@@ -1,4 +1,4 @@
-import { renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { mountExercise } from './exercise';
 import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
 import type { LedgerEntry } from './types';
@@ -137,8 +137,10 @@ export function mountLedger(root: HTMLElement, { call, post }: {
         explain.disabled = true;
         explanation.textContent = 'جارٍ طلب شرح فئة الدليل…';
         try {
-          const result = await post<{ explanation: string; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput } }>('ledger/advisory', { event_id: entry.id });
-          if (result.intelligence?.rich_output) {
+          const result = await post<{ explanation: string; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi }>('ledger/advisory', { event_id: entry.id });
+          if (result.generative_ui) {
+            renderGenerativeUI(explanation, result.generative_ui);
+          } else if (result.intelligence?.rich_output) {
             renderRichResponse(explanation, result.intelligence.rich_output);
           } else {
             explanation.textContent = 'شرح استشاري: ' + result.explanation;

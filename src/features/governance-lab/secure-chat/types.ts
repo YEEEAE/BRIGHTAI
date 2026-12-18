@@ -18,6 +18,7 @@ export type ChatResult = {
   workflow_id?: string;
   workflow_state?: string;
   intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput; inference?: { provider?: string; model?: string } };
+  generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
 };
 
 export type Conversation = {

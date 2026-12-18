@@ -73,6 +73,7 @@ export interface Advisory {
   evidence_hash: string;
   workflow_id?: string;
   intelligence?: { rich_output?: RichOutput; inference?: { provider?: string; model?: string } };
+  generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
 }
 
 export interface LedgerEntry {

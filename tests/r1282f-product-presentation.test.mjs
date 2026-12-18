@@ -91,9 +91,11 @@ test('every product capability produces a valid generative UI contract from real
     assert.equal(ui.rich_output.blocks[0].type, 'summary');
     assert.ok(ui.presentation.components.length > 0);
     const expectedPlan = PRESENTATION_MAP[sample.capabilityId];
-    assert.deepEqual(ui.presentation, {
-      intent: expectedPlan.intent, layout: expectedPlan.layout, components: [...expectedPlan.components],
-    });
+    assert.equal(ui.presentation.intent, expectedPlan.intent);
+    assert.equal(ui.presentation.components[0], 'summary');
+    for (const component of expectedPlan.components) {
+      assert.ok(ui.presentation.components.includes(component), `${sample.capabilityId}:${component}`);
+    }
     assert.ok(ui.data_refs.includes(`capability:${sample.capabilityId}`));
     for (const block of ui.rich_output.blocks) assert.ok(block.type !== 'unregistered_x');
   }
@@ -105,7 +107,8 @@ test('risk what-if carries authoritative risk_matrix and risk_comparison from se
     deterministicResult: { likelihood: 2, impact: 2, risk_level: 'MEDIUM', score: 4 },
     verifiedEvidenceRefs: new Set(),
   });
-  const ui = buildCapabilityGenerativeUI({ capabilityId: 'E-RE-03', richOutput: rich, permission: 'read', responseId: randomUUID() });
+  const deterministic = { likelihood: 2, impact: 2, risk_level: 'MEDIUM', score: 4 };
+  const ui = buildCapabilityGenerativeUI({ capabilityId: 'E-RE-03', richOutput: rich, deterministic, permission: 'read', responseId: randomUUID() });
   assert.ok(ui.rich_output.blocks.some(block => block.type === 'risk_matrix'));
   assert.ok(ui.rich_output.blocks.some(block => block.type === 'risk_comparison'));
   const matrix = ui.rich_output.blocks.find(block => block.type === 'risk_matrix');

@@ -1,4 +1,4 @@
-import { renderRichResponse, type RichOutput } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse, type RichOutput } from '../../../scripts/ai-response-renderer';
 
 type WorkflowSummary = {
   id: string;
@@ -50,6 +50,7 @@ type SummaryResult = {
     inference?: { provider?: string; model?: string };
     evidence?: { ledger_reference?: string };
   };
+  generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
 };
 
 type Services = {
@@ -380,7 +381,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderSuccess(result: SummaryResult) {
     summaryResult.replaceChildren();
     summaryResult.dataset.state = 'success';
-    if (result.intelligence?.rich_output) {
+    if (result.generative_ui) {
+      renderGenerativeUI(summaryResult, result.generative_ui);
+    } else if (result.intelligence?.rich_output) {
       renderRichResponse(summaryResult, result.intelligence.rich_output);
     } else {
       summaryResult.append(node('p', '', result.summary));

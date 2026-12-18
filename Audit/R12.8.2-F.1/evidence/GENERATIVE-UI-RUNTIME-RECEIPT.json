@@ -1,0 +1,40 @@
+{
+  "test_id": "AIGAS-GENERATIVE-UI-RUNTIME-CLOSURE-E2E-001",
+  "mode": "local-synthetic",
+  "provider": "deterministic-local-stand-in (advisory) + deterministic capabilities",
+  "model": "openai/gpt-oss-120b",
+  "executed_at": "2026-12-18T09:22:28.580Z",
+  "scenario": {
+    "contextualResourceSelect": {
+      "verified": true,
+      "optionCount": 1
+    },
+    "whatIf": {
+      "contract": "aigas-generative-ui-v1",
+      "layout": "grid",
+      "bindings": 20
+    },
+    "crossTenant": {
+      "rejected": true,
+      "status": 404
+    },
+    "advisoryGenerativeUi": {
+      "product": "firewall",
+      "capability": "E-FW-01",
+      "valid": true
+    },
+    "browser": {
+      "layout": "grid",
+      "matrixInteractive": true,
+      "confirmGate": true,
+      "staleProtected": true,
+      "accessibleValidation": true,
+      "rtl": true,
+      "screenshots": 1
+    }
+  },
+  "deterministic_authority_preserved": true,
+  "ledger_state": "VERIFIED",
+  "browser_verification": true,
+  "live_inference": false
+}

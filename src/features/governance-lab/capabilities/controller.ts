@@ -1,10 +1,13 @@
-// R12.8.2-F — capability panel controller with typed forms + Generative UI.
+// R12.8.2-F.1 — capability panel controller with typed forms, Generative UI.
 // Loads the server capability catalog and per-capability form descriptors (no
-// inference on load), renders typed controls, runs the selected capability
-// through the governed API and renders the returned Generative UI contract via
-// the shared safe renderer (textContent/DOM only, no innerHTML).
+// inference on load), renders typed controls with accessible validation, runs
+// the selected capability through the governed API and renders the returned
+// Generative UI contract via the shared layout-aware renderer (textContent/DOM
+// only, no innerHTML). Request identity, cancellation and stale-result
+// rejection keep results owned by the capability that requested them.
 
-import { renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
+import type { GenerativeUi, GenerativeUiAction, GenerativeUiActionOutcome, RichOutput } from '../../../scripts/ai-response-renderer';
 
 type Capability = {
   id: string;
@@ -21,6 +24,7 @@ type FormField = {
   type: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'date' | 'uuid';
   required: boolean;
   options?: string[];
+  option_labels?: Record<string, string>;
   default?: string | number | boolean;
   min?: number;
   max?: number;
@@ -34,14 +38,6 @@ type FormSpec = {
   fields: FormField[];
 };
 
-type GenerativeUi = {
-  schema_version: string;
-  presentation?: { intent?: string; layout?: string };
-  rich_output?: import('../../../scripts/ai-response-renderer').RichOutput;
-  actions?: { action_id: string; label: string; availability: string; requires_confirmation: boolean }[];
-  limitations?: string[];
-};
-
 type CapabilityServices = {
   call<T>(path: string, init?: RequestInit): Promise<T>;
   post<T>(path: string, body: object, signal?: AbortSignal): Promise<T>;
@@ -49,7 +45,7 @@ type CapabilityServices = {
 
 type CapabilityResult = Record<string, unknown> & {
   generative_ui?: GenerativeUi;
-  intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput };
+  intelligence?: { rich_output?: RichOutput };
 };
 
 const TEXT_FIELDS = [
@@ -58,6 +54,11 @@ const TEXT_FIELDS = [
   'cross_product_summary', 'finding_summary', 'request_understanding', 'state_interpretation',
   'evidence_inventory', 'safe_rewrite', 'message',
 ];
+
+const ACTION_TARGET_CAPABILITY: Record<string, string> = {
+  'firewall.policy-draft': 'E-FW-02',
+  'risk-engine.assess': 'E-RE-01',
+};
 
 function modeLabel(mode: string) {
   if (mode === 'AI') return 'استشاري';
@@ -79,10 +80,25 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
   let busy = false;
   let loaded = false;
   let forms: Record<string, FormSpec> = {};
+  const capabilities = new Map<string, Capability>();
+  let selectedId: string | null = null;
+  let generation = 0;
+  let controller: AbortController | null = null;
+  let submitButton: HTMLButtonElement | null = null;
 
   const setState = (text: string) => { stateNode.textContent = text; };
+  stateNode.setAttribute('aria-live', 'polite');
 
-  function fieldControl(field: FormField): { wrapper: HTMLElement; read: () => unknown } {
+  function errorMessage(error: unknown): string {
+    const status = (error as { status?: number }).status;
+    if (status === 401) return 'انتهت الجلسة. أعد تسجيل الدخول ثم حاول مرة أخرى.';
+    if (status === 403) return 'غير مصرّح أو المعالجة مقيّدة.';
+    if (status === 429) return 'تجاوزت حد الطلبات.';
+    if (status === 422) return 'مخرج غير صالح للتحقق.';
+    return error instanceof Error ? error.message : 'فشل التنفيذ';
+  }
+
+  function fieldControl(field: FormField): { wrapper: HTMLElement; read: () => unknown; setError: (text: string | null) => void } {
     const wrapper = document.createElement('div');
     wrapper.className = 'capability-field';
     const id = `cap-${field.name.replace(/[^a-z0-9]/gi, '-')}`;
@@ -103,7 +119,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       for (const option of field.options ?? []) {
         const node = document.createElement('option');
         node.value = option;
-        node.textContent = option;
+        node.textContent = field.option_labels?.[option] ?? option;
         if (field.default === option) node.selected = true;
         select.append(node);
       }
@@ -137,14 +153,38 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       (control as HTMLInputElement).value = String(field.default);
     }
     wrapper.append(control);
+    const describedBy: string[] = [];
     if (field.hint) {
       const hint = document.createElement('span');
       hint.className = 'capability-field-hint';
       hint.id = `${id}-hint`;
       hint.textContent = field.hint;
-      control.setAttribute('aria-describedby', hint.id);
+      describedBy.push(hint.id);
       wrapper.append(hint);
     }
+    const errorNode = document.createElement('span');
+    errorNode.className = 'capability-field-error';
+    errorNode.id = `${id}-error`;
+    errorNode.setAttribute('role', 'alert');
+    errorNode.hidden = true;
+    wrapper.append(errorNode);
+    describedBy.push(errorNode.id);
+    control.setAttribute('aria-describedby', describedBy.join(' '));
+    const setError = (text: string | null) => {
+      if (text) {
+        control.setAttribute('aria-invalid', 'true');
+        wrapper.classList.add('is-invalid');
+        errorNode.textContent = text;
+        errorNode.hidden = false;
+      } else {
+        control.removeAttribute('aria-invalid');
+        wrapper.classList.remove('is-invalid');
+        errorNode.textContent = '';
+        errorNode.hidden = true;
+      }
+    };
+    control.addEventListener('input', () => setError(null));
+    control.addEventListener('change', () => setError(null));
     return {
       wrapper,
       read: () => {
@@ -154,6 +194,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         if (control instanceof HTMLInputElement && control.type === 'number') return Number(raw);
         return raw;
       },
+      setError,
     };
   }
 
@@ -163,40 +204,79 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     inputsEl.hidden = false;
     const form = document.createElement('form');
     form.className = 'capability-form';
-    form.noValidate = true;
     const heading = document.createElement('p');
     heading.className = 'capability-form-title';
     heading.textContent = `مدخلات: ${capability.title}`;
     form.append(heading);
-    const readers: { field: FormField; read: () => unknown; wrapper: HTMLElement }[] = [];
+    const readers: { field: FormField; read: () => unknown; wrapper: HTMLElement; setError: (text: string | null) => void }[] = [];
     for (const field of spec.fields) {
-      const { wrapper, read } = fieldControl(field);
-      readers.push({ field, read, wrapper });
-      form.append(wrapper);
+      const control = fieldControl(field);
+      readers.push({ field, ...control });
+      form.append(control.wrapper);
     }
-    const submit = document.createElement('button');
-    submit.type = 'submit';
-    submit.className = 'btn btn-primary';
-    submit.textContent = 'تنفيذ القدرة';
-    form.append(submit);
+    submitButton = document.createElement('button');
+    submitButton.type = 'submit';
+    submitButton.className = 'btn btn-primary';
+    submitButton.textContent = 'تنفيذ القدرة';
+    submitButton.disabled = busy;
+    form.append(submitButton);
     form.addEventListener('submit', event => {
       event.preventDefault();
+      if (busy) return;
       const values: Record<string, unknown> = {};
-      let missing = false;
-      for (const { field, read, wrapper } of readers) {
+      let firstInvalid: HTMLElement | null = null;
+      for (const { field, read, wrapper, setError } of readers) {
         const value = read();
         const empty = value === undefined || value === '';
-        wrapper.classList.toggle('is-invalid', field.required && empty);
-        if (field.required && empty) missing = true;
-        if (value !== undefined) values[field.name] = value;
+        if (field.required && empty) {
+          setError('هذا الحقل مطلوب.');
+          firstInvalid ??= wrapper.querySelector<HTMLElement>('input, select, textarea');
+        }
+        if (!empty) values[field.name] = value;
       }
-      if (missing) {
-        setState('أكمل الحقول المطلوبة');
+      if (firstInvalid) {
+        setState('أكمل الحقول المطلوبة المميزة.');
+        firstInvalid.focus();
         return;
       }
       void run(capability, values);
     });
+    // Native constraint validation stays active; each invalid control gets an
+    // accessible Arabic message instead of a browser-language tooltip.
+    form.addEventListener('invalid', event => {
+      const target = event.target as HTMLInputElement | null;
+      if (!target) return;
+      const entry = readers.find(reader => reader.wrapper.contains(target));
+      if (!entry) return;
+      const empty = !String(target.value ?? '').trim();
+      entry.setError(empty ? 'هذا الحقل مطلوب.' : 'القيمة المدخلة غير مطابقة للنمط المطلوب.');
+      event.preventDefault();
+      setState('راجع الحقول غير الصالحة.');
+    }, true);
     inputsEl.append(form);
+  }
+
+  function selectCapability(capability: Capability, stateText = 'أدخل المدخلات ثم نفّذ') {
+    if (selectedId === capability.id && inputsEl.hidden === false) {
+      setState(stateText);
+      return;
+    }
+    selectedId = capability.id;
+    // Switching capability abandons the previous display request: its late
+    // response is discarded by generation identity and never shown under the
+    // newly selected capability. Server work already dispatched may still
+    // finish server-side; the UI never claims provider usage was refunded.
+    if (busy && controller) {
+      controller.abort();
+      controller = null;
+      busy = false;
+      setState('أُلغي انتظار الطلب السابق عند تغيير القدرة.');
+    }
+    generation += 1;
+    actionsEl.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.capabilityId === capability.id)));
+    if (submitButton) submitButton.disabled = false;
+    showForm(capability);
+    if (!busy) setState(stateText);
   }
 
   async function load() {
@@ -212,18 +292,14 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         return;
       }
       for (const capability of mine) {
+        capabilities.set(capability.id, capability);
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'btn btn-secondary';
         button.dataset.capabilityId = capability.id;
         button.setAttribute('aria-pressed', 'false');
         button.textContent = `${capability.title} — ${modeLabel(capability.mode)}`;
-        button.addEventListener('click', () => {
-          actionsEl.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed', 'false'));
-          button.setAttribute('aria-pressed', 'true');
-          showForm(capability);
-          setState('أدخل المدخلات ثم نفّذ');
-        });
+        button.addEventListener('click', () => selectCapability(capability));
         actionsEl.append(button);
       }
       setState('جاهز');
@@ -246,77 +322,113 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     return body;
   }
 
-  function renderActions(ui: GenerativeUi) {
-    if (!ui.actions?.length) return null;
-    const list = document.createElement('div');
-    list.className = 'capability-actions';
-    for (const action of ui.actions) {
-      const chip = document.createElement('span');
-      chip.className = `ai-rich-chip capability-action ${action.availability === 'EXECUTABLE' ? 'is-executable' : 'is-recommendation'}`;
-      chip.textContent = `${action.label} — ${action.availability === 'EXECUTABLE' ? 'قابل للتنفيذ بموافقة' : 'توصية فقط'}`;
-      list.append(chip);
+  // Executes a governed EXECUTABLE action through an existing authorized API
+  // path only. No model-supplied endpoint is ever used.
+  async function executeGovernedAction(action: GenerativeUiAction): Promise<GenerativeUiActionOutcome> {
+    const targetCapabilityId = ACTION_TARGET_CAPABILITY[action.action_id];
+    if (targetCapabilityId) {
+      const target = capabilities.get(targetCapabilityId);
+      if (!target) return { ok: false, message: 'القدرة الهدف غير متاحة في هذا المنتج.' };
+      selectCapability(target, 'جاهز: أكمل مدخلات القدرة المطلوبة ثم نفّذ.');
+      const focusTarget = inputsEl.querySelector<HTMLElement>('textarea, input, select');
+      focusTarget?.focus();
+      return { ok: true, message: `فُتحت «${target.title}» (${target.id}) لإكمال المدخلات.` };
     }
-    return list;
+    if (action.action_id === 'human-gate.request-information') {
+      const resourceId = typeof action.parameters?.resource_id === 'string' ? action.parameters.resource_id : '';
+      if (!resourceId) return { ok: false, message: 'لا يوجد طلب اعتماد مرتبط بهذا الإجراء.' };
+      const questions = Array.isArray(action.parameters?.questions)
+        ? action.parameters.questions.filter((item): item is string => typeof item === 'string').slice(0, 10)
+        : [];
+      if (!questions.length) return { ok: false, message: 'لا توجد أسئلة محددة لإرسالها ضمن طلب المعلومات.' };
+      try {
+        await services.post(`approvals/${encodeURIComponent(resourceId)}/information-requests`, {
+          questions, rationale: action.reason || 'طلب معلومات من مراجعة القدرة.',
+        });
+        return { ok: true, message: 'أُرسل طلب المعلومات وسُجّل في مسار الاعتماد.' };
+      } catch (error) {
+        return { ok: false, message: errorMessage(error) };
+      }
+    }
+    return { ok: false, message: 'لا يوجد مسار تنفيذ آمن مسجل لهذا الإجراء.' };
   }
 
   function render(capability: Capability, result: CapabilityResult) {
     const ui = result.generative_ui;
-    const rich = ui?.rich_output ?? result.intelligence?.rich_output;
-    if (rich) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'capability-result';
-      const title = document.createElement('h3');
-      title.textContent = capability.title;
-      const meta = document.createElement('p');
-      meta.dir = 'ltr';
-      meta.textContent = `${capability.id} · ${String(result.mode ?? '')}${result.model ? ` · ${String(result.model)}` : ''}`;
-      wrapper.append(title, meta);
-      const target = document.createElement('div');
-      renderRichResponse(target, rich);
-      wrapper.append(target);
-      const actionList = ui ? renderActions(ui) : null;
-      if (actionList) wrapper.append(actionList);
-      if (result.deterministic && typeof result.deterministic === 'object') {
-        const details = document.createElement('details');
-        const summary = document.createElement('summary');
-        summary.textContent = 'الحقائق الحتمية من الخادم (عرض تقني)';
-        const pre = document.createElement('pre');
-        pre.dir = 'ltr';
-        pre.textContent = JSON.stringify(result.deterministic, null, 2).slice(0, 2400);
-        details.append(summary, pre);
-        wrapper.append(details);
-      }
-      outputEl.replaceChildren(wrapper);
-      return;
-    }
-    // Honest fallback when a response carried no validated rich output.
     const wrapper = document.createElement('div');
+    wrapper.className = 'capability-result';
     const title = document.createElement('h3');
     title.textContent = capability.title;
-    wrapper.append(title);
-    for (const field of TEXT_FIELDS) {
-      const value = result[field];
-      if (typeof value === 'string' && value.trim()) {
-        const paragraph = document.createElement('p');
-        paragraph.dir = 'auto';
-        paragraph.textContent = value;
-        wrapper.append(paragraph);
+    const meta = document.createElement('p');
+    meta.dir = 'ltr';
+    meta.textContent = `${capability.id} · ${String(result.mode ?? '')}${result.model ? ` · ${String(result.model)}` : ''}`;
+    wrapper.append(title, meta);
+    const target = document.createElement('div');
+    if (ui) {
+      renderGenerativeUI(target, ui, {
+        executeAction: executeGovernedAction,
+        onActionComplete: (_action, outcome) => {
+          if (outcome.ok) setState(outcome.message);
+        },
+      });
+      wrapper.append(target);
+    } else {
+      const rich = result.intelligence?.rich_output;
+      if (rich) {
+        renderRichResponse(target, rich);
+        wrapper.append(target);
+      } else {
+        for (const field of TEXT_FIELDS) {
+          const value = result[field];
+          if (typeof value === 'string' && value.trim()) {
+            const paragraph = document.createElement('p');
+            paragraph.dir = 'auto';
+            paragraph.textContent = value;
+            target.append(paragraph);
+          }
+        }
+        wrapper.append(target);
       }
+      // Honest fallback marker when no validated Generative UI contract arrived.
+      if (!rich) {
+        const note = document.createElement('p');
+        note.className = 'ai-gu-state';
+        note.textContent = 'عرض نصي فقط: لم يصل عقد عرض توليدي موثّق لهذه النتيجة.';
+        wrapper.append(note);
+      }
+    }
+    if (result.deterministic && typeof result.deterministic === 'object') {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'الحقائق الحتمية من الخادم (عرض تقني)';
+      const pre = document.createElement('pre');
+      pre.dir = 'ltr';
+      pre.textContent = JSON.stringify(result.deterministic, null, 2).slice(0, 2400);
+      details.append(summary, pre);
+      wrapper.append(details);
     }
     outputEl.replaceChildren(wrapper);
   }
 
   async function run(capability: Capability, values: Record<string, unknown>) {
     if (busy) return;
+    const myGeneration = ++generation;
     busy = true;
+    if (submitButton) submitButton.disabled = true;
+    controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     outputEl.replaceChildren();
     setState('جارٍ التنفيذ…');
     try {
       const body: Record<string, unknown> = { capability_id: capability.id, ...nestValues(values) };
-      const result = await services.post<CapabilityResult>('capabilities', body);
+      const result = await services.post<CapabilityResult>('capabilities', body, controller?.signal);
+      // Stale results are discarded: the capability changed or a newer request
+      // started while this one was in flight.
+      if (myGeneration !== generation || selectedId !== capability.id) return;
       render(capability, result);
       setState('اكتمل');
     } catch (error) {
+      if ((error as { name?: string }).name === 'AbortError') return;
+      if (myGeneration !== generation) return;
       const status = (error as { status?: number }).status;
       if (status === 401) setState('انتهت الجلسة');
       else if (status === 403) setState('غير مصرّح أو المعالجة مقيدة');
@@ -324,7 +436,11 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       else if (status === 422) setState('مخرج غير صالح للتحقق');
       else setState(error instanceof Error ? error.message : 'فشل التنفيذ');
     } finally {
-      busy = false;
+      if (myGeneration === generation) {
+        busy = false;
+        controller = null;
+        if (submitButton && selectedId === capability.id) submitButton.disabled = false;
+      }
     }
   }
 

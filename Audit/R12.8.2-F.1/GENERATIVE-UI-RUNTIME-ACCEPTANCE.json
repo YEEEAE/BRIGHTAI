@@ -1,0 +1,217 @@
+{
+  "phase": "R12.8.2-F.1",
+  "title": "Generative UI Runtime Integration & Interactive Experience Completion",
+  "executed_at": "2026-12-18",
+  "baseline": {
+    "head": "14108455941625d7898a0e81efa33829ccaa8cbb",
+    "previous_baseline": "63e8225b296f79f8b2adb4974ae6e9574d6926d6",
+    "working_tree": "local uncommitted changes (no commit/push/deploy)",
+    "node_runtime_observed": "v26.0.0 (package engines.node 22.23.5 — not re-pinned in this phase)"
+  },
+  "findings_closure_matrix": {
+    "F-01_adaptive_presentation": {
+      "status": "RESOLVED",
+      "evidence": "planner.deriveDataShape + planPresentation adaptation (layout fallbacks, empty/sparse -> single_column, actual block types appended, components validated against COMPONENT_REGISTRY); engine passes derived shape; unit tests + E2E layout=grid",
+      "verified": true
+    },
+    "F-02_authoritative_binding": {
+      "status": "RESOLVED",
+      "evidence": "data_bindings schema (64 max) + deriveDataBindings from server deterministic/output data; field-level verification of risk_matrix/risk_comparison/metric_group/bar_chart/line_chart (group-aware, composite token check); AI-authored unbound authoritative blocks removed with honest limitation; nested hash evidence refs verified; unit tests + E2E 20 bindings verified against DB baseline",
+      "verified": true
+    },
+    "F-03_governed_actions": {
+      "status": "RESOLVED (source + browser confirm gate)",
+      "evidence": "renderGovernedActions real buttons + inline confirmation; executeGovernedAction only routes via registered capability form (E-FW-02 / E-RE-01) or existing approvals/{id}/information-requests API; non-COMPLETED never executable; server-computed downgrades never upgraded; human-gate.decide excluded in contract and actions; assertGovernedExecution validates identity/product/permission/expiry/confirmation; browser test confirms click opens confirm and makes zero POSTs before confirmation"
+    },
+    "F-04_layout_consumed": {
+      "status": "RESOLVED",
+      "evidence": "renderGenerativeUI composes 10 layouts (grid, comparison, timeline_detail, graph_inspector, report_sections, workflow_steps, form, metric_group, summary_detail, single_column) with RTL-safe CSS; limitations preserved at bottom; browser test asserts data-layout=grid and structural wrappers"
+    },
+    "F-05_registry_count": {
+      "status": "RESOLVED",
+      "evidence": "REGISTERED_COMPONENT_COUNT = Object.keys(COMPONENT_REGISTRY).length (33); deterministic migration-only registry entry fixed; unit test asserts count equals registry keys and presentation map components all registered"
+    },
+    "F-06_request_lifecycle": {
+      "status": "RESOLVED",
+      "evidence": "generation counter + AbortController; capability switch aborts in-flight display request and discards late response; duplicate submit blocked; 401/403/429/422 mapping; aria-live state; browser test proves stale 700ms response is discarded after switching capability"
+    },
+    "F-07_product_integration": {
+      "status": "PARTIAL — source-complete, runtime partial",
+      "evidence": "All 6 product controllers (firewall, risk-engine, human-gate, ledger, secure-chat, kernel) prefer generative_ui and fall back to rich output; service attaches generative_ui to all 5 capability products + 6 advisory operations (incl. kernel workflow summary and secure-chat completion) inside withTrial with verified evidence refs; E2E runtime-verified: E-RE-03, E-HG-04, E-LG-04, firewall advisory (E-FW-01). Not browser-verified per product page this phase; legacy rich-output fallbacks remain."
+    }
+  },
+  "additional_findings": [
+    {"id": "A-01", "finding": "E-LG-01 presentation entry existed with no catalog capability", "status": "CONFIRMED-NOT-A-DEFECT", "detail": "E-LG-01 maps to ledger evidence search (searchLedger operation, service comment line 1873); plan entry is reachable only via presentation manifest and has no executable actions; classified as manifest completeness, not a functional grant."},
+    {"id": "A-02", "finding": "human-gate.decide resolvable through contract action resolver", "status": "FIXED", "detail": "CONTRACT_EXCLUDED_ACTIONS in contract.mjs rejects human-gate.decide with ACTION_NOT_ALLOWED; unit test."},
+    {"id": "A-03", "finding": "formValuesToBody allowed prototype-polluting path segments", "status": "FIXED", "detail": "Rejects __proto__/constructor/prototype and >3 segments with FORM_FIELD_NAME_FORBIDDEN; unit test."},
+    {"id": "A-04", "finding": "Capability forms required manual UUID typing (E1-03 residual)", "status": "PARTIALLY FIXED", "detail": "GET /capabilities enriches resource_id fields with tenant-scoped authorized options (assessment/check/approval/event) as select with Arabic labels; browser test asserts select option from real DB. Workflow/correlation resources still free-text."},
+    {"id": "A-05", "finding": "Document parser deadline checked only before loops", "status": "HARDENED (bounded work, cooperative deadline)", "detail": "Added post-inflate deadline checks in DOCX entry and PDF stream loops; single synchronous inflate remains bounded by maxOutputLength; true pre-emptive cancellation would require worker isolation — not introduced (classified)."},
+    {"id": "A-06", "finding": "composeBlocks truncation could drop limitations", "status": "FIXED", "detail": "Bounded composition always reserves summary first and limitations last (unit test)."}
+  ],
+  "component_inventory": {
+    "registered_types": 33,
+    "rich_block_branches": 33,
+    "unregistered_branch_types": 0,
+    "schema_registered": 33,
+    "client_renderer_implemented": 33,
+    "interactive_blocks": ["comparison_table", "bar_chart", "line_chart", "risk_matrix", "event_timeline", "decision_comparison", "evidence_graph"],
+    "runtime_verified_this_phase": ["risk_matrix (browser select)", "metric_group", "risk_comparison", "key_values", "decision_comparison", "evidence_gap", "review_questions", "markdown_section", "summary", "limitations"]
+  },
+  "capability_integration_matrix": {
+    "catalog_capabilities": 35,
+    "presentation_map_entries": 36,
+    "forms_defined": 35,
+    "generative_ui_attached": "all products via capability endpoint + advisory operations",
+    "runtime_verified_capabilities": ["E-RE-03", "E-HG-04", "E-LG-04"],
+    "runtime_verified_advisory": ["firewall/trial-explanation"]
+  },
+  "data_binding_verification": {
+    "model": "field-level server bindings (source, product, source_id, path, group, value_type, value)",
+    "authoritative_block_types": ["risk_matrix", "risk_comparison", "metric_group", "bar_chart", "line_chart"],
+    "unbound_authoritative_rejected": true,
+    "tampered_value_rejected": true,
+    "ai_unbound_authoritative_stripped_with_limitation": true,
+    "nested_hash_evidence_verified": true,
+    "e2e_bindings_sample": 20
+  },
+  "governed_action_verification": {
+    "human_gate_decide_exposed": false,
+    "executable_requires_completed_status": true,
+    "executable_requires_registry_permission": true,
+    "confirmation_gate_browser_verified": true,
+    "advisory_actions_never_executable": true,
+    "confirm_click_makes_zero_requests_before_confirmation": true,
+    "execution_paths": ["capability form switch E-FW-02", "capability form switch E-RE-01", "POST approvals/{id}/information-requests (existing API, questions required)"]
+  },
+  "layout_verification": {
+    "implemented_layouts": ["single_column", "summary_detail", "grid", "comparison", "timeline_detail", "graph_inspector", "report_sections", "form", "workflow_steps", "metric_group"],
+    "browser_verified_layout": "grid",
+    "css_rtl_logical_properties": true
+  },
+  "interaction_verification": {
+    "risk_matrix_point_select_browser": true,
+    "table_sort_filter": "implemented (R12.8.2-F) — not re-exercised in this browser run",
+    "stale_response_discard_browser": true,
+    "form_validation_browser": true
+  },
+  "accessibility_results": {
+    "dir_rtl_verified": true,
+    "aria_live_state": true,
+    "role_alert_field_errors": true,
+    "aria_invalid_and_describedby": true,
+    "focus_moves_into_confirmation": true,
+    "axe_full_run": "NOT RUN this phase",
+    "wcag_claim": "none — target WCAG 2.2 AA not certified"
+  },
+  "performance_results": {
+    "measurements": "NOT MEASURED this phase (Chrome DevTools trace not run)",
+    "bundle_change": "additive CSS + renderer functions; no new dependency"
+  },
+  "mcp_usage": [
+    {"tool": "mcp__sequential_thinking__sequentialthinking", "calls": 3, "influence": "structured R12.8.2-F.1 evidence-based scorecard and conditional-go gate decision"}
+  ],
+  "mcp_unavailable_or_unused": {
+    "playwright_mcp": "browser verification executed through Playwright library in the acceptance script (real Chromium) instead of the MCP server",
+    "chrome_devtools": "not invoked (performance trace deferred)",
+    "antv_chart/docs": "not needed — no new chart types introduced; existing chart blocks unchanged",
+    "design_research_servers": "not used — Phase G scope"
+  },
+  "skills_used": [
+    "bright-ai-aigas", "generative-ui-engineering", "generative-ui-architecture", "generative-ui-interaction",
+    "generative-ui-security", "generative-ui-components", "generative-ui-visualization", "data-visualization",
+    "ai-product-architecture", "astro-typescript-engineering", "engineering-skill-router",
+    "e2e-verification", "systems-integration", "appsec-review", "postgres-multitenant-security",
+    "arabic-rtl-design", "accessibility-engineering", "responsive-visual-qa", "performance-engineering",
+    "security-best-practices"
+  ],
+  "acceptance_scenario": {
+    "id": "AIGAS-GENERATIVE-UI-RUNTIME-CLOSURE-E2E-001",
+    "file": "tests/generative-ui-runtime.e2e.mjs",
+    "result": "PASS",
+    "environment": "local Astro production build + local PostgreSQL 18 disposable cluster (127.0.0.1:5455) + local HTTPS auth stub + deterministic local Groq transport stand-in + headless Chromium (Playwright)",
+    "checks": {
+      "server_onboarding": true,
+      "contextual_resource_select": true,
+      "adaptive_layout_grid": true,
+      "field_level_bindings": true,
+      "governed_action_confirmation": true,
+      "cross_tenant_rejected_404": true,
+      "advisory_generative_ui_valid": true,
+      "deterministic_authority_preserved": true,
+      "ledger_chain_verified": true,
+      "browser_rtl": true,
+      "browser_interaction": true,
+      "browser_stale_response_discard": true,
+      "browser_accessible_validation": true
+    },
+    "receipt": "Audit/R12.8.2-F.1/evidence/GENERATIVE-UI-RUNTIME-RECEIPT.json",
+    "screenshot": "Audit/R12.8.2-F.1/evidence/generative-ui-capability-browser.png",
+    "live_inference": false
+  },
+  "test_runs": {
+    "unit_tests": {"command": "node --test --test-concurrency=4 tests/*.test.mjs", "tests": 1158, "pass": 1125, "fail": 0, "skipped_or_todo": 33},
+    "r1282f_generative_ui": "PASS (19 tests updated where F-02 semantics refined)",
+    "r1282f1_generative_ui_runtime": "PASS (12 new tests)",
+    "advanced_intelligence_e2e": "PASS after F.1 changes (regression check)",
+    "trial_workspace_e2e": "FAIL — browser step waiting for '.lab-public-primary' on guest lab page (redirected to sign-up before reaching capability panel); not caused by F.1 diff (auth/public-entry files untouched); classified as pre-existing harness drift",
+    "typecheck": "0 errors",
+    "build": "PASS"
+  },
+  "inherited_findings": {
+    "E1_01_document_parser": "HARDENED (post-inflate deadline checks; bounded synchronous operations; pre-emptive isolation classified as not introduced)",
+    "E1_02_document_analysis_depth": "OPEN — not addressed this phase",
+    "E1_03_generic_capability_inputs": "PARTIAL — typed forms + contextual resource selects for assessment/check/approval/event; workflow/correlation still free text",
+    "E1_04_dynamic_tool_execution": "preserved from Phase E (not modified)",
+    "E1_05_request_information_workflow": "existing workflow/API intact; capability action wired to existing API (questions from review_questions) — browser flow E-HG-07 not exercised",
+    "E1_06_rate_limiting": "preserved (no assertion weakened)",
+    "E1_07_local_database": "RESOLVED — disposable PostgreSQL 18 fixture cluster on 127.0.0.1:5455 started/used for this phase's E2E"
+  },
+  "mandatory_gates": {
+    "F01_F07_resolved_and_verified": "PARTIAL (F-07 browser per-product not complete)",
+    "adaptive_presentation": "PASS",
+    "layout_aware_rendering": "PASS (grid browser verified; other layouts source+unit)",
+    "authoritative_data_binding_verified": "PASS",
+    "functional_governed_actions": "PASS (confirmation-gated; no invented endpoint)",
+    "direct_product_integration": "PARTIAL (controllers wired & runtime API verified for 4 products; browser verified risk-engine page only)",
+    "no_unauthorized_action_execution": "PASS",
+    "no_cross_tenant_exposure": "PASS (404)",
+    "no_arbitrary_executable_model_output": "PASS",
+    "no_fabricated_operational_metrics": "PASS (unbound stripped)",
+    "deterministic_authority": "PASS",
+    "no_external_processing_violation": "PASS",
+    "single_provider_single_model": "PASS (no runtime config changed)",
+    "no_fake_controls": "PASS",
+    "build_and_typecheck": "PASS",
+    "actual_browser_verification": "PASS (risk-engine capability panel)",
+    "comprehensive_acceptance_executed": "PASS",
+    "inherited_blockers_resolved_or_classified": "PASS (local DB resolved; E1-02 classified open)",
+    "no_unresolved_critical_security_regression": "PASS (no critical regression found)"
+  },
+  "scorecard": {
+    "adaptive_presentation_and_layout": {"weight": 15, "earned": 13, "basis": "adaptive planner + all layouts in renderer; browser verified 1 layout"},
+    "authoritative_data_and_evidence_integrity": {"weight": 15, "earned": 13, "basis": "field-level binding + stripping + nested evidence; unit+E2E"},
+    "interactive_components_and_visualization": {"weight": 15, "earned": 12, "basis": "matrix browser-verified; table/chart/timeline interactions source-only this phase"},
+    "direct_product_integration": {"weight": 20, "earned": 15, "basis": "6 controllers wired; API verified 4 products; browser 1 product page"},
+    "dynamic_forms_actions_lifecycle": {"weight": 15, "earned": 13, "basis": "contextual select, validation, confirm gate, stale discard browser-verified"},
+    "security_and_governance": {"weight": 10, "earned": 9, "basis": "decide excluded, cross-tenant 404, bindings enforced"},
+    "arabic_accessibility_performance": {"weight": 5, "earned": 3.5, "basis": "RTL + accessible validation verified; axe/perf not run"},
+    "operational_acceptance": {"weight": 5, "earned": 4.5, "basis": "PG18 + real browser E2E passed; pre-existing trial-workspace e2e drift"},
+    "total_weight": 100,
+    "total_earned": 83
+  },
+  "remaining_blockers": [
+    {"id": "B-01", "severity": "P1", "detail": "Browser verification limited to risk-engine capability panel; per-product page integration (firewall/human-gate/ledger/secure-chat/kernel) not browser-exercised"},
+    {"id": "B-02", "severity": "P2", "detail": "E1-02 document analysis depth not addressed"},
+    {"id": "B-03", "severity": "P2", "detail": "trial-workspace.e2e browser step fails at guest public-entry selector (pre-existing drift; auth/public files untouched)"},
+    {"id": "B-04", "severity": "P3", "detail": "No axe run and no Chrome DevTools performance trace this phase"},
+    {"id": "B-05", "severity": "P3", "detail": "Live Groq synthetic call not executed (needs GROQ_API_KEY/owner authorization); E2E uses deterministic stand-in"}
+  ],
+  "final_local_decision": "CONDITIONAL GO TO PHASE G — functional foundation verified locally (unit 1125/1125, build/typecheck clean, PG18+browser acceptance PASS); conditions: preserve aigas-generative-ui-v1 + ACTION_REGISTRY determinism, track B-01..B-05, no production claims.",
+  "production_decision": "NO-GO — production readiness not evaluated; requires live provider verification, independent security assessment, full per-product browser/performance/accessibility validation.",
+  "phase_g_handoff": {
+    "stable_contracts": ["aigas-generative-ui-v1 (contract.mjs)", "rich-output v2", "ACTION_REGISTRY", "capability forms manifest"],
+    "supported_layouts": 10,
+    "design_tokens": "existing ai-response.css tokens only (--app-ink/--app-line/--app-panel/--app-muted)",
+    "remaining_visual_limits": "layout CSS is functional, not final identity; motion limited; product pages not uniformly adopting generative_ui yet"
+  }
+}

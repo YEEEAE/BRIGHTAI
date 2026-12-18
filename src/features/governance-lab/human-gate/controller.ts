@@ -1,4 +1,4 @@
-import { renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -457,8 +457,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         advisory: { recommendation: string; considerations: string };
         inference_id: string; model: string; evidence_hash: string; authority: 'ADVISORY_ONLY';
         intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput };
+        generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
       }>(`approvals/${approval.id}/advisory`, {});
-      if (result.intelligence?.rich_output) {
+      if (result.generative_ui) {
+        renderGenerativeUI(advisoryResult, result.generative_ui);
+      } else if (result.intelligence?.rich_output) {
         renderRichResponse(advisoryResult, result.intelligence.rich_output);
       } else {
         advisoryResult.textContent = [

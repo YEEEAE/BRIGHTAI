@@ -1,5 +1,5 @@
 import { scenarios } from './types';
-import { renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Advisory, FirewallAction, Inspection, LedgerEntry, Scenario, Span, WorkspaceServices } from './types';
 
 const decisions = {
@@ -282,7 +282,10 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       const link = node('a', 'عرض دليل التحليل في Ledger');
       evidenceLink(link, result.evidence_hash);
       const target = get('localExplanation');
-      if (result.intelligence?.rich_output) {
+      if (result.generative_ui) {
+        renderGenerativeUI(target, result.generative_ui);
+        target.append(link);
+      } else if (result.intelligence?.rich_output) {
         renderRichResponse(target, result.intelligence.rich_output);
         target.append(link);
       } else {

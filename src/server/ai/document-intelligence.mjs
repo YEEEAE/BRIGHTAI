@@ -124,6 +124,10 @@ export function readZipEntries(buffer, limits = DOCUMENT_LIMITS, deadline = null
     if (content.length > limits.maxEntryBytes) {
       throw fail('DOCUMENT_DECOMPRESSED_SIZE_LIMIT', 'حجم المدخل بعد فك الضغط يتجاوز الحد.');
     }
+    // The deadline is cooperative: decompression itself is synchronous and
+    // bounded by maxOutputLength, so it is re-checked immediately after each
+    // bounded operation before any further work is scheduled.
+    if (deadline && deadline() > limits.maxParseMs) throw fail('DOCUMENT_PARSE_TIMEOUT', 'استغرق تحليل المستند وقتًا طويلًا.');
     if (compressedSize > 0 && content.length / compressedSize > limits.maxCompressionRatio) {
       throw fail('DOCUMENT_COMPRESSION_RATIO_LIMIT', 'نسبة الضغط غير طبيعية.');
     }
@@ -182,6 +186,7 @@ export function extractPdfText(buffer, limits = DOCUMENT_LIMITS, deadline = null
     if (totalExpanded > limits.maxDecompressedBytes) {
       throw fail('DOCUMENT_PDF_EXPANSION_LIMIT', 'إجمالي حجم تيارات PDF يتجاوز الحد.');
     }
+    if (deadline && deadline() > limits.maxParseMs) throw fail('DOCUMENT_PARSE_TIMEOUT', 'استغرق تحليل المستند وقتًا طويلًا.');
     const text = content.toString('latin1');
     if (/BT[\s\S]*?ET/.test(text)) {
       const literal = /\((?:\\.|[^\\()])*\)\s*(?:Tj|')/g;

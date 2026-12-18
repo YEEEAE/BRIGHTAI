@@ -99,6 +99,7 @@ export function buildCapabilityForm(capabilityId) {
     product: capability.product,
     operation: capability.operation,
     mode: capability.mode,
+    resource: capability.resource ?? null,
     fields: Object.freeze(fields),
   });
 }
@@ -108,14 +109,29 @@ export function capabilityFormsManifest() {
 }
 
 // Converts flat form values ("document.filename") into nested body fields.
+// Prototype-polluting path segments are rejected; nesting is bounded to three
+// segments (form descriptors never use deeper paths).
+const FORBIDDEN_SEGMENTS = new Set(['__proto__', 'constructor', 'prototype']);
 export function formValuesToBody(values = {}) {
+  if (!values || typeof values !== 'object' || Array.isArray(values)) {
+    const error = new Error('FORM_VALUES_INVALID');
+    error.code = 'FORM_VALUES_INVALID';
+    throw error;
+  }
   const body = {};
   for (const [key, value] of Object.entries(values)) {
     if (value === undefined || value === null || value === '') continue;
-    const parts = key.split('.');
+    const parts = String(key).split('.');
+    if (parts.length === 0 || parts.length > 3 || parts.some(part => !part || FORBIDDEN_SEGMENTS.has(part))) {
+      const error = new Error(`FORM_FIELD_NAME_FORBIDDEN:${key}`);
+      error.code = 'FORM_FIELD_NAME_FORBIDDEN';
+      throw error;
+    }
     let target = body;
     for (let i = 0; i < parts.length - 1; i += 1) {
-      if (!target[parts[i]] || typeof target[parts[i]] !== 'object') target[parts[i]] = {};
+      if (!Object.prototype.hasOwnProperty.call(target, parts[i]) || !target[parts[i]] || typeof target[parts[i]] !== 'object') {
+        target[parts[i]] = {};
+      }
       target = target[parts[i]];
     }
     target[parts[parts.length - 1]] = value;

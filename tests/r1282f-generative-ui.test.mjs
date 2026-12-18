@@ -95,7 +95,7 @@ test('an action for another product is rejected', () => {
   );
 });
 
-test('authoritative visualization requires a bound data reference', () => {
+test('authoritative visualization requires field-level data bindings, not only a reference', () => {
   const rich = {
     ...baseRich,
     blocks: [
@@ -103,12 +103,28 @@ test('authoritative visualization requires a bound data reference', () => {
       { type: 'risk_matrix', title: 'مصفوفة', scale: 3, points: [{ id: 'p1', label: 'خطر', likelihood: 1, impact: 2, level: 'LOW', kind: 'inherent' }] },
     ],
   };
+  // References alone no longer satisfy the authoritative-data gate (F-02).
   assert.throws(
-    () => buildGenerativeUI({ responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich, dataRefs: [] }),
+    () => buildGenerativeUI({ responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich, dataRefs: ['capability:E-RE-03'] }),
     error => error.code === 'UNBOUND_AUTHORITATIVE_VALUE',
   );
-  const ok = buildGenerativeUI({ responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich, dataRefs: ['capability:E-RE-03'] });
-  assert.equal(ok.data_refs.length, 1);
+  const binding = (path, value, valueType, group = 'deterministic') => ({
+    ref: `binding:${path}`, source: 'deterministic', product: 'risk-engine', source_id: 'E-RE-03',
+    path, group, value_type: valueType, value,
+  });
+  // A tampered point value is rejected even when bindings exist.
+  assert.throws(
+    () => buildGenerativeUI({
+      responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich,
+      dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 3, 'number'), binding('risk_level', 'LOW', 'string')],
+    }),
+    error => error.code === 'AUTHORITATIVE_VALUE_UNVERIFIED',
+  );
+  const ok = buildGenerativeUI({
+    responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich,
+    dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 2, 'number'), binding('risk_level', 'LOW', 'string')],
+  });
+  assert.equal(ok.data_bindings.length, 3);
 });
 
 test('unverified evidence reference is rejected', () => {

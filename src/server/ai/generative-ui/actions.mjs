@@ -1,8 +1,11 @@
-// R12.8.2-F — Governance-aware action surface for Generative UI.
+// R12.8.2-F.1 — Governance-aware action surface for Generative UI.
 //
 // Actions exposed in an intelligence response come from the capability map and
 // the trusted ACTION_REGISTRY. The model never proposes an endpoint, and a plan
 // that only grants `read` can never surface an executable `decide` action.
+// A non-COMPLETED response never exposes executable actions. The server-side
+// execution gate re-validates the action identity, product, permission,
+// expiration and human confirmation before any handler runs.
 
 import { ACTION_REGISTRY, assertActionExecutable } from '../proposed-actions.mjs';
 
@@ -11,11 +14,13 @@ export const CAPABILITY_ACTIONS = Object.freeze({
   'E-FW-02': ['firewall.policy-draft'],
   'E-FW-03': ['firewall.policy-draft'],
   'E-FW-04': ['firewall.policy-draft'],
+  'E-FW-05': ['firewall.policy-draft'],
   'E-RE-01': ['risk-engine.assess'],
   'E-RE-02': ['risk-engine.assess'],
   'E-RE-03': ['risk-engine.assess'],
   'E-RE-04': ['risk-engine.assess'],
   'E-RE-05': ['risk-engine.assess'],
+  'E-RE-06': ['risk-engine.assess'],
   'E-HG-01': ['human-gate.review'],
   'E-HG-02': ['human-gate.review'],
   'E-HG-03': ['human-gate.review'],
@@ -23,6 +28,19 @@ export const CAPABILITY_ACTIONS = Object.freeze({
   'E-HG-05': ['human-gate.review'],
   'E-HG-06': ['human-gate.review'],
   'E-HG-07': ['human-gate.request-information'],
+  'E-LG-01': [],
+  'E-LG-02': [],
+  'E-LG-03': [],
+  'E-LG-04': [],
+  'E-LG-05': [],
+  'E-LG-06': [],
+  'E-SC-01': [],
+  'E-SC-02': [],
+  'E-SC-03': [],
+  'E-SC-04': [],
+  'E-SC-05': [],
+  'E-SC-06': [],
+  'E-SC-07': [],
   'E-KR-01': ['kernel.review-workflow'],
   'E-KR-02': ['kernel.review-workflow'],
   'E-KR-03': ['kernel.review-workflow'],
@@ -50,18 +68,24 @@ export function allowedActionsForCapability(capabilityId, product) {
   });
 }
 
-export function buildCapabilityActions({ capabilityId, product, permission = null, permissionForAction = null, resourceId = null } = {}) {
+export function buildCapabilityActions({
+  capabilityId, product, permission = null, permissionForAction = null,
+  resourceId = null, status = 'COMPLETED', parameters = null, allowExecution = true,
+} = {}) {
   return allowedActionsForCapability(capabilityId, product).map(actionId => {
     const entry = ACTION_REGISTRY[actionId];
     const required = entry.permission;
     const granted = typeof permissionForAction === 'function' ? permissionForAction(actionId) : permission;
     const canDecide = required !== 'decide' || granted === 'decide';
-    const executable = entry.executable === true && canDecide;
+    const executable = allowExecution && status === 'COMPLETED' && entry.executable === true && canDecide;
     return {
       action_id: actionId,
       label: ACTION_LABELS[actionId] ?? entry.label,
       reason: executable ? 'إجراء مسجل في السجل المعتمد.' : 'توصية غير قابلة للتنفيذ من هذا السياق.',
-      parameters: resourceId ? { resource_id: resourceId } : {},
+      parameters: {
+        ...(parameters ?? {}),
+        ...(resourceId ? { resource_id: resourceId } : {}),
+      },
       requires_confirmation: entry.confirmation === 'REQUIRED',
       executable,
       availability: executable ? 'EXECUTABLE' : 'RECOMMENDATION_ONLY',
@@ -69,8 +93,23 @@ export function buildCapabilityActions({ capabilityId, product, permission = nul
   });
 }
 
-// Server-side gate called by an action handler right before execution.
-export function assertGovernedExecution({ actionId, product, permission, action, now = Date.now() } = {}) {
+// Server-side gate called by an action handler right before execution. The
+// action identity carried by the validated object must match the action being
+// executed; permission, expiration and confirmation are re-checked here and
+// never trusted from the client or the model.
+export function assertGovernedExecution({
+  actionId, product, permission, action, now = Date.now(), confirmed = false,
+} = {}) {
+  if (!action || typeof action !== 'object') {
+    const error = new Error('ACTION_PAYLOAD_INVALID');
+    error.code = 'ACTION_PAYLOAD_INVALID';
+    throw error;
+  }
+  if (action.operation_id !== actionId) {
+    const error = new Error('ACTION_IDENTITY_MISMATCH');
+    error.code = 'ACTION_IDENTITY_MISMATCH';
+    throw error;
+  }
   const entry = assertActionExecutable(action, { permission, now });
   if (entry.product !== product) {
     const error = new Error('ACTION_PRODUCT_MISMATCH');
@@ -80,6 +119,11 @@ export function assertGovernedExecution({ actionId, product, permission, action,
   if (EXCLUDED_ACTIONS.includes(actionId)) {
     const error = new Error('ACTION_EXCLUDED');
     error.code = 'ACTION_EXCLUDED';
+    throw error;
+  }
+  if (entry.confirmation === 'REQUIRED' && confirmed !== true) {
+    const error = new Error('ACTION_CONFIRMATION_REQUIRED');
+    error.code = 'ACTION_CONFIRMATION_REQUIRED';
     throw error;
   }
   return entry;

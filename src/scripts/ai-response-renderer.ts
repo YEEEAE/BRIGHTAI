@@ -664,3 +664,308 @@ export function renderRichResponse(target: HTMLElement, rich: RichOutput): void 
   target.replaceChildren(root);
   target.classList.add('ai-rich');
 }
+
+// ── R12.8.2-F.1 Generative UI runtime renderer ──────────────────────────────
+// Consumes the server-validated `aigas-generative-ui-v1` contract: renders the
+// rich blocks through the same trusted block renderers, composes them according
+// to `presentation.layout`, shows truthful status/provenance and turns
+// EXECUTABLE governed actions into real controls backed by an authorization
+// callback (never a model-supplied endpoint).
+
+export type GenerativeUiAction = {
+  action_id: string;
+  label: string;
+  reason: string;
+  parameters?: Record<string, unknown>;
+  requires_confirmation: boolean;
+  executable: boolean;
+  availability: 'EXECUTABLE' | 'RECOMMENDATION_ONLY' | 'UNAVAILABLE';
+};
+
+export type GenerativeUi = {
+  schema_version: string;
+  contract?: string;
+  response_id?: string;
+  product?: string;
+  capability_id: string;
+  operation_id?: string;
+  status: string;
+  presentation: { intent: string; layout: string; components: string[] };
+  rich_output: RichOutput;
+  data_refs?: string[];
+  data_bindings?: { ref: string; path: string; value: string | number | boolean; value_type: string; group?: string }[];
+  evidence_refs?: string[];
+  actions?: GenerativeUiAction[];
+  limitations?: string[];
+};
+
+export type GenerativeUiActionOutcome = { ok: boolean; message: string };
+export type GenerativeUiRenderOptions = {
+  executeAction?: (action: GenerativeUiAction) => Promise<GenerativeUiActionOutcome>;
+  onActionComplete?: (action: GenerativeUiAction, outcome: GenerativeUiActionOutcome) => void;
+};
+
+const LAYOUT_LABELS: Record<string, string> = {
+  single_column: 'عرض مباشر',
+  summary_detail: 'ملخص وتفاصيل',
+  grid: 'شبكة تحليلية',
+  comparison: 'مقارنة',
+  timeline_detail: 'خط زمني وتفاصيل',
+  graph_inspector: 'مستكشف العلاقات',
+  report_sections: 'تقرير مقسم',
+  form: 'نموذج إدخال',
+  workflow_steps: 'خطوات سير العمل',
+  metric_group: 'لوحة مؤشرات',
+};
+const INTENT_LABELS: Record<string, string> = {
+  analyze: 'تحليل', investigate: 'تحقيق', compare: 'مقارنة', decide: 'دعم قرار',
+  simulate: 'محاكاة', report: 'تقرير', form: 'نموذج', explain: 'شرح', workflow: 'سير عمل',
+};
+const STATUS_LABELS: Record<string, string> = {
+  COMPLETED: 'مكتمل', BLOCKED: 'محجوب', FAILED: 'فشل', PENDING_REVIEW: 'بانتظار مراجعة',
+  RESTRICTED: 'مقيّد', EMPTY: 'فارغ', ERROR: 'خطأ',
+};
+const TIMELINE_TYPES = new Set(['event_timeline', 'timeline']);
+const GRAPH_TYPES = new Set(['evidence_graph', 'flow_diagram', 'architecture_diagram']);
+const FLOW_TYPES = new Set(['flow_diagram']);
+const COMPARE_TYPES = new Set(['comparison_table', 'decision_comparison', 'risk_comparison', 'table']);
+const METRIC_TYPES = new Set(['metric_group', 'key_values']);
+
+function wrapBlock(block: RichBlock, extraClass = ''): HTMLElement {
+  const wrap = element('div', `ai-gu-block${extraClass ? ` ${extraClass}` : ''}`);
+  wrap.dataset.blockType = block.type;
+  wrap.append(renderBlock(block));
+  return wrap;
+}
+
+function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOptions): HTMLElement | null {
+  const actions = Array.isArray(ui.actions) ? ui.actions : [];
+  if (!actions.length) return null;
+  const section = element('section', 'ai-gu-actions');
+  section.setAttribute('aria-label', 'إجراءات محكومة');
+  section.append(heading('إجراءات محكومة', 'ai-gu-subtitle'));
+  const executableAllowed = ui.status === 'COMPLETED';
+  for (const action of actions) {
+    const row = element('div', 'ai-gu-action');
+    row.dataset.actionId = action.action_id;
+    row.dataset.availability = action.availability;
+    const head = element('div', 'ai-gu-action-head');
+    head.append(
+      element('span', 'ai-gu-chip', action.availability === 'EXECUTABLE' && executableAllowed ? 'قابل للتنفيذ' : action.availability === 'UNAVAILABLE' ? 'غير متاح' : 'توصية'),
+      heading(action.label, 'ai-gu-action-label'),
+    );
+    row.append(head);
+    if (action.reason) row.append(element('span', 'ai-gu-action-reason', action.reason));
+    const canRun = executableAllowed && action.executable === true && action.availability === 'EXECUTABLE' && typeof options.executeAction === 'function';
+    if (!canRun) {
+      row.append(element('span', 'ai-gu-action-note', action.availability === 'UNAVAILABLE'
+        ? 'الإجراء غير متاح في هذه الحالة.'
+        : 'توصية فقط — لا يُنفّذ تلقائيًا ويتطلب إجراءً بشريًا مستقلًا.'));
+      section.append(row);
+      continue;
+    }
+    const result = element('span', 'ai-gu-action-result');
+    result.setAttribute('role', 'status');
+    let busy = false;
+    const run = async () => {
+      if (busy) return;
+      busy = true;
+      runButton.disabled = true;
+      confirmButton.disabled = true;
+      cancelButton.disabled = true;
+      runButton.textContent = 'جارٍ التنفيذ…';
+      try {
+        const outcome = await options.executeAction!(action);
+        result.textContent = outcome.message;
+        result.dataset.ok = String(outcome.ok);
+        options.onActionComplete?.(action, outcome);
+      } catch (error) {
+        result.textContent = error instanceof Error ? error.message : 'تعذر تنفيذ الإجراء.';
+        result.dataset.ok = 'false';
+      } finally {
+        busy = false;
+        runButton.disabled = false;
+        confirmButton.disabled = false;
+        cancelButton.disabled = false;
+        runButton.textContent = 'تنفيذ الإجراء';
+      }
+    };
+    const runButton = element('button', 'btn btn-secondary ai-gu-action-run', 'تنفيذ الإجراء');
+    runButton.type = 'button';
+    const confirmBox = element('div', 'ai-gu-action-confirm');
+    confirmBox.hidden = true;
+    confirmBox.setAttribute('role', 'group');
+    confirmBox.setAttribute('aria-label', 'تأكيد الإجراء');
+    confirmBox.append(element('span', 'ai-gu-confirm-text', 'يتطلب هذا الإجراء تأكيدًا صريحًا قبل التنفيذ. لا يُنفّذ أي إجراء تلقائيًا.'));
+    const confirmButton = element('button', 'btn btn-primary ai-gu-action-confirm-run', 'تأكيد التنفيذ');
+    confirmButton.type = 'button';
+    const cancelButton = element('button', 'btn btn-secondary ai-gu-action-cancel', 'إلغاء');
+    cancelButton.type = 'button';
+    confirmBox.append(confirmButton, cancelButton);
+    if (action.requires_confirmation) {
+      runButton.addEventListener('click', () => { confirmBox.hidden = false; confirmButton.focus(); });
+      cancelButton.addEventListener('click', () => { confirmBox.hidden = true; runButton.focus(); });
+      confirmButton.addEventListener('click', () => { void run(); });
+    } else {
+      runButton.addEventListener('click', () => { void run(); });
+      confirmBox.hidden = true;
+    }
+    const controls = element('div', 'ai-gu-action-controls');
+    controls.append(runButton, confirmBox);
+    row.append(controls, result);
+    section.append(row);
+  }
+  return section;
+}
+
+export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions = {}): void {
+  if (!ui || !ui.rich_output || !ui.presentation || !Array.isArray(ui.rich_output.blocks)) {
+    target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة: عقد العرض غير مكتمل.'));
+    return;
+  }
+  const layout = typeof ui.presentation.layout === 'string' ? ui.presentation.layout : 'single_column';
+  const intent = typeof ui.presentation.intent === 'string' ? ui.presentation.intent : 'analyze';
+  const root = element('div', 'ai-gu-root');
+  root.dataset.layout = layout;
+  root.dataset.intent = intent;
+  root.dataset.status = ui.status;
+  root.dataset.capability = ui.capability_id;
+
+  const header = element('header', 'ai-gu-header');
+  const titleRow = element('div', 'ai-gu-title-row');
+  titleRow.append(heading(ui.rich_output.title, 'ai-gu-title', 'h3'));
+  const badges = element('div', 'ai-gu-badges');
+  badges.append(
+    element('span', 'ai-gu-chip', INTENT_LABELS[intent] ?? intent),
+    element('span', 'ai-gu-chip', LAYOUT_LABELS[layout] ?? layout),
+    element('span', `ai-gu-chip ai-gu-status is-${ui.status.toLowerCase()}`, STATUS_LABELS[ui.status] ?? ui.status),
+  );
+  titleRow.append(badges);
+  header.append(titleRow);
+  const meta = element('p', 'ai-gu-meta');
+  meta.dir = 'ltr';
+  meta.textContent = `${ui.capability_id}${ui.operation_id ? ` · ${ui.operation_id}` : ''}`;
+  header.append(meta);
+  root.append(header);
+
+  const blocks = ui.rich_output.blocks;
+  const summaryBlocks = blocks.filter(block => block.type === 'summary');
+  const limitationBlocks = blocks.filter(block => block.type === 'limitations');
+  const rest = blocks.filter(block => block.type !== 'summary' && block.type !== 'limitations');
+
+  for (const block of summaryBlocks) root.append(renderBlock(block));
+
+  const body = element('div', 'ai-gu-body');
+  body.dataset.layout = layout;
+  if (!rest.length) {
+    if (ui.status === 'EMPTY' || ui.status === 'RESTRICTED') {
+      body.append(element('p', 'ai-gu-state', ui.status === 'RESTRICTED'
+        ? 'عرض مقيّد: لم تُعرض قيم غير متحققة.'
+        : 'لا توجد بيانات مصنفة لعرضها.'));
+    }
+  } else if (layout === 'summary_detail') {
+    const detail = element('div', 'ai-gu-detail');
+    for (const block of rest) detail.append(wrapBlock(block));
+    body.append(detail);
+  } else if (layout === 'grid') {
+    const grid = element('div', 'ai-gu-grid');
+    for (const block of rest) grid.append(wrapBlock(block, 'ai-gu-cell'));
+    body.append(grid);
+  } else if (layout === 'comparison') {
+    const compare = rest.filter(block => COMPARE_TYPES.has(block.type));
+    const others = rest.filter(block => !COMPARE_TYPES.has(block.type));
+    const compareWrap = element('div', 'ai-gu-compare');
+    const compareGrid = element('div', 'ai-gu-compare-grid');
+    for (const block of compare) compareGrid.append(wrapBlock(block));
+    compareWrap.append(compareGrid);
+    for (const block of others) compareWrap.append(wrapBlock(block, 'ai-gu-compare-notes'));
+    if (!compare.length) {
+      for (const block of others) compareWrap.append(wrapBlock(block));
+    }
+    body.append(compareWrap);
+  } else if (layout === 'timeline_detail') {
+    const timeline = rest.filter(block => TIMELINE_TYPES.has(block.type));
+    const detailBlocks = rest.filter(block => !TIMELINE_TYPES.has(block.type));
+    const timelineWrap = element('div', 'ai-gu-timeline');
+    for (const block of timeline) timelineWrap.append(wrapBlock(block));
+    const detail = element('aside', 'ai-gu-detail');
+    detail.setAttribute('aria-label', 'تفاصيل الحدث');
+    for (const block of detailBlocks) detail.append(wrapBlock(block));
+    body.append(timelineWrap, detail);
+  } else if (layout === 'graph_inspector') {
+    const graph = rest.filter(block => GRAPH_TYPES.has(block.type));
+    const inspectorBlocks = rest.filter(block => !GRAPH_TYPES.has(block.type));
+    const graphWrap = element('div', 'ai-gu-graph');
+    for (const block of graph) graphWrap.append(wrapBlock(block));
+    const inspector = element('aside', 'ai-gu-inspector');
+    inspector.setAttribute('aria-label', 'مفتش العقد');
+    for (const block of inspectorBlocks) inspector.append(wrapBlock(block));
+    body.append(graphWrap, inspector);
+  } else if (layout === 'report_sections') {
+    for (const block of rest) {
+      if (block.type === 'markdown_section') {
+        const article = wrapBlock(block, 'ai-gu-report-section');
+        article.setAttribute('role', 'article');
+        body.append(article);
+      } else {
+        body.append(wrapBlock(block, 'ai-gu-report-support'));
+      }
+    }
+  } else if (layout === 'workflow_steps') {
+    const flow = rest.filter(block => FLOW_TYPES.has(block.type));
+    const others = rest.filter(block => !FLOW_TYPES.has(block.type));
+    const steps = element('div', 'ai-gu-steps');
+    for (const block of flow) steps.append(wrapBlock(block));
+    for (const block of others) steps.append(wrapBlock(block, 'ai-gu-workflow-detail'));
+    body.append(steps);
+  } else if (layout === 'form') {
+    const form = element('div', 'ai-gu-form');
+    for (const block of rest) form.append(wrapBlock(block));
+    body.append(form);
+  } else if (layout === 'metric_group') {
+    const metrics = rest.filter(block => METRIC_TYPES.has(block.type));
+    const others = rest.filter(block => !METRIC_TYPES.has(block.type));
+    const metricWrap = element('div', 'ai-gu-metrics');
+    for (const block of metrics) metricWrap.append(wrapBlock(block));
+    const detail = element('div', 'ai-gu-metric-detail');
+    for (const block of others) detail.append(wrapBlock(block));
+    body.append(metricWrap, detail);
+  } else {
+    for (const block of rest) body.append(wrapBlock(block));
+  }
+  if (body.childNodes.length) root.append(body);
+
+  const limitationsList = Array.isArray(ui.limitations) ? ui.limitations : [];
+  if (limitationBlocks.length || limitationsList.length) {
+    const limitSection = element('section', 'ai-gu-limitations');
+    limitSection.append(heading('الحدود', 'ai-gu-subtitle'));
+    for (const block of limitationBlocks) limitSection.append(renderBlock(block));
+    if (limitationsList.length) {
+      const list = element('ul', 'ai-rich-limitations-list');
+      for (const item of limitationsList) list.append(element('li', '', item));
+      limitSection.append(list);
+    }
+    root.append(limitSection);
+  }
+
+  const bindings = Array.isArray(ui.data_bindings) ? ui.data_bindings : [];
+  if (bindings.length) {
+    const details = element('details', 'ai-gu-bindings');
+    details.append(element('summary', '', `مصادر القيم الموثّقة (${bindings.length})`));
+    const list = element('ul', 'ai-gu-bindings-list');
+    for (const binding of bindings.slice(0, 32)) {
+      const item = element('li');
+      item.dir = 'ltr';
+      item.append(element('code', 'ai-rich-ref', binding.path), element('span', 'ai-gu-binding-value', ` = ${String(binding.value).slice(0, 120)}`));
+      list.append(item);
+    }
+    details.append(list);
+    root.append(details);
+  }
+
+  const actionsSection = renderGovernedActions(ui, options);
+  if (actionsSection) root.append(actionsSection);
+
+  target.replaceChildren(root);
+  target.classList.add('ai-rich');
+}

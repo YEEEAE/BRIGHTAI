@@ -1,11 +1,13 @@
-// R12.8.2-F — Deterministic presentation planner.
+// R12.8.2-F.1 — Deterministic adaptive presentation planner.
 //
 // Selects intent, layout and component composition from the capability map and
-// the shape of the available data. No model call is made here: the same input
-// always produces the same presentation. Model-proposed layout is intentionally
-// not supported in v1 (the contract accepts only server-chosen layouts).
+// the actual shape of the available data. No model call is made here: the same
+// input always produces the same presentation. Static capability mappings are
+// kept as product-specific constraints and defaults; the planner then adapts
+// them to the verified blocks present in the response (never inventing blocks
+// that do not exist).
 
-import { PRESENTATION_INTENTS, PRESENTATION_LAYOUTS } from './contract.mjs';
+import { PRESENTATION_INTENTS, PRESENTATION_LAYOUTS, GENERATIVE_UI_LIMITS } from './contract.mjs';
 import { COMPONENT_REGISTRY, UNREGISTERED_BRANCH_TYPES } from './registry.mjs';
 
 export const PRESENTATION_MAP = Object.freeze({
@@ -55,6 +57,12 @@ export const PRESENTATION_MAP = Object.freeze({
 
 const CHART_BLOCKS = new Set(['bar_chart', 'line_chart']);
 const NON_SUCCESS = new Set(['BLOCKED', 'FAILED', 'RESTRICTED', 'ERROR', 'EMPTY']);
+const TIMELINE_BLOCKS = ['event_timeline', 'timeline'];
+const GRAPH_BLOCKS = ['evidence_graph', 'architecture_diagram'];
+const FLOW_BLOCKS = ['flow_diagram'];
+const COMPARISON_BLOCKS = ['comparison_table', 'decision_comparison', 'risk_comparison'];
+const METRIC_BLOCKS = ['metric_group', 'key_values'];
+const REPORT_BLOCKS = ['markdown_section'];
 
 function fail(code, message) {
   const error = new Error(`${code}:${message}`);
@@ -62,38 +70,119 @@ function fail(code, message) {
   return error;
 }
 
-// Current inventory of rich-output types, verified at plan time.
-export const REGISTERED_COMPONENT_COUNT = UNREGISTERED_BRANCH_TYPES.length;
+// Current inventory of rich-output types, derived from the trusted registry.
+export const REGISTERED_COMPONENT_COUNT = Object.keys(COMPONENT_REGISTRY).length;
 
-export function planPresentation({ capabilityId, product, status = 'COMPLETED', dataShape = {} } = {}) {
+// Derives the actual data shape from a validated rich output. Deterministic:
+// same blocks always produce the same shape.
+export function deriveDataShape(richOutput = {}) {
+  const blocks = Array.isArray(richOutput?.blocks) ? richOutput.blocks : [];
+  const blockTypes = blocks.map(block => block?.type).filter(type => typeof type === 'string');
+  const present = new Set(blockTypes);
+  const charts = blocks.filter(block => CHART_BLOCKS.has(block?.type));
+  const categories = charts.reduce((max, block) => Math.max(max, Array.isArray(block.categories) ? block.categories.length : 0), 0);
+  const rows = blocks.reduce((total, block) => {
+    if (Array.isArray(block?.rows)) return total + block.rows.length;
+    if (Array.isArray(block?.items)) return total + block.items.length;
+    if (Array.isArray(block?.metrics)) return total + block.metrics.length;
+    if (Array.isArray(block?.events)) return total + block.events.length;
+    return total;
+  }, 0);
+  const series = charts.reduce((total, block) => total + (Array.isArray(block.series) ? block.series.length : 0), 0);
+  const has = types => types.some(type => present.has(type));
+  return Object.freeze({
+    blockTypes: Object.freeze([...new Set(blockTypes)]),
+    blockCount: blockTypes.length,
+    categories,
+    rows,
+    series,
+    hasTimeline: has(TIMELINE_BLOCKS),
+    hasGraph: has(GRAPH_BLOCKS),
+    hasFlow: has(FLOW_BLOCKS),
+    hasComparison: has(COMPARISON_BLOCKS),
+    hasMetrics: has(METRIC_BLOCKS),
+    hasRiskMatrix: present.has('risk_matrix'),
+    hasChart: charts.length > 0,
+    hasReportSections: has(REPORT_BLOCKS),
+    empty: !present.has('summary') && blockTypes.length === 0 || blockTypes.every(type => type === 'summary' || type === 'limitations'),
+  });
+}
+
+function isRegisteredComponent(type) {
+  return Object.prototype.hasOwnProperty.call(COMPONENT_REGISTRY, type);
+}
+
+// Deterministic layout adaptation based on the data actually present. A layout
+// that requires data the response does not contain falls back to a truthful
+// summary/detail composition rather than rendering an empty shell.
+function adaptLayout(layout, shape) {
+  if (!shape || shape.blockTypes?.length === undefined) return layout;
+  if (shape.empty) return 'single_column';
+  if (layout === 'timeline_detail' && !shape.hasTimeline) return 'summary_detail';
+  if (layout === 'graph_inspector' && !shape.hasGraph) return 'summary_detail';
+  if (layout === 'comparison' && !shape.hasComparison) return 'summary_detail';
+  if (layout === 'workflow_steps' && !shape.hasFlow) return 'summary_detail';
+  if (layout === 'metric_group' && !shape.hasMetrics) return 'summary_detail';
+  if (layout === 'form' && !shape.hasReportSections && shape.blockCount > 0 && shape.rows === 0) {
+    // A form layout is valid only when the response carries structured input
+    // guidance (questions/metrics); otherwise summary/detail is honest.
+    const hasFormGuidance = shape.blockTypes?.some(type => type === 'review_questions' || type === 'key_values');
+    if (!hasFormGuidance) return 'summary_detail';
+  }
+  return layout;
+}
+
+export function planPresentation({ capabilityId, product, status = 'COMPLETED', dataShape = null, blocks = null } = {}) {
   const entry = PRESENTATION_MAP[capabilityId];
   if (!entry) throw fail('PRESENTATION_UNKNOWN_CAPABILITY', capabilityId);
   if (product && entry.product !== product) throw fail('PRESENTATION_PRODUCT_MISMATCH', capabilityId);
   if (NON_SUCCESS.has(status)) {
     return { intent: 'explain', layout: 'single_column', components: ['summary', 'limitations'] };
   }
+  const shape = dataShape ?? (Array.isArray(blocks) ? deriveDataShape({ blocks }) : null);
   let components = [...entry.components];
-  // A chart without at least two categories is noise; fall back to key values.
-  const categories = Number(dataShape.categories ?? 0);
-  if (categories > 0 && categories < 2) {
-    components = components.map(type => (CHART_BLOCKS.has(type) ? 'key_values' : type));
+  let layout = entry.layout;
+  let intent = entry.intent;
+
+  if (shape) {
+    // A chart without at least two categories is noise; fall back to key values.
+    const categories = Number(shape.categories ?? 0);
+    if (categories > 0 && categories < 2) {
+      components = components.map(type => (CHART_BLOCKS.has(type) ? 'key_values' : type));
+    }
+    if (shape.empty) {
+      components = ['summary', ...(components.includes('limitations') ? ['limitations'] : [])];
+      layout = 'single_column';
+      intent = 'explain';
+    } else {
+      layout = adaptLayout(layout, shape);
+      // Include the actual block types present so composition order reflects
+      // the response content; summary first, limitations last.
+      for (const type of shape.blockTypes ?? []) {
+        if (type === 'summary' || type === 'limitations') continue;
+        if (!components.includes(type) && isRegisteredComponent(type) && components.length < 12) components.push(type);
+      }
+    }
   }
+
   for (const type of components) {
-    if (UNREGISTERED_BRANCH_TYPES.includes(type)) throw fail('PRESENTATION_UNREGISTERED_COMPONENT', type);
+    if (!isRegisteredComponent(type)) throw fail('PRESENTATION_UNREGISTERED_COMPONENT', type);
   }
-  if (!PRESENTATION_INTENTS.includes(entry.intent)) throw fail('PRESENTATION_INTENT', entry.intent);
-  if (!PRESENTATION_LAYOUTS.includes(entry.layout)) throw fail('PRESENTATION_LAYOUT', entry.layout);
-  return { intent: entry.intent, layout: entry.layout, components };
+  if (!PRESENTATION_INTENTS.includes(intent)) throw fail('PRESENTATION_INTENT', intent);
+  if (!PRESENTATION_LAYOUTS.includes(layout)) throw fail('PRESENTATION_LAYOUT', layout);
+  return { intent, layout, components: components.slice(0, 12) };
 }
 
 // Keeps the summary first and limitations last; planned component types are
 // placed in plan order when present, and any additional server-generated block
-// is preserved (never dropped). Only unregistered types are excluded.
-export function composeBlocks({ components = [], blocks = [] } = {}) {
+// is preserved (never dropped). Only unregistered types are excluded. When the
+// block list exceeds the contract limit, summary and limitations are always
+// retained and middle blocks are truncated from the end.
+export function composeBlocks({ components = [], blocks = [], limit = GENERATIVE_UI_LIMITS.maxBlocks } = {}) {
   const known = block => Object.prototype.hasOwnProperty.call(COMPONENT_REGISTRY, block.type);
   const present = blocks.filter(known);
-  const summary = present.filter(block => block.type === 'summary');
-  const limitations = present.filter(block => block.type === 'limitations');
+  const summary = present.filter(block => block.type === 'summary').slice(0, 1);
+  const limitations = present.filter(block => block.type === 'limitations').slice(-1);
   const middle = present.filter(block => block.type !== 'summary' && block.type !== 'limitations');
   const ordered = [];
   for (const type of components) {
@@ -102,7 +191,9 @@ export function composeBlocks({ components = [], blocks = [] } = {}) {
     }
   }
   for (const block of middle) if (!ordered.includes(block)) ordered.push(block);
-  return [...summary, ...ordered, ...limitations];
+  const reserved = summary.length + limitations.length;
+  const budget = Math.max(0, limit - reserved);
+  return [...summary, ...ordered.slice(0, budget), ...limitations];
 }
 
 export function capabilityPresentationManifest() {
@@ -110,3 +201,5 @@ export function capabilityPresentationManifest() {
     Object.entries(PRESENTATION_MAP).map(([id, entry]) => [id, Object.freeze({ ...entry, components: Object.freeze([...entry.components]) })]),
   ));
 }
+
+export { UNREGISTERED_BRANCH_TYPES };

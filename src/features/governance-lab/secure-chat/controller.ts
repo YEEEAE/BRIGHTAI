@@ -1,4 +1,4 @@
-import { renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
 import type { ChatResult, Conversation, Turn } from './types';
 
@@ -294,7 +294,11 @@ export function mountSecureChat(root: HTMLElement, { post, openEvidence }: Optio
         }
         actions.append(button('عرض دليل العملية', () => showDrawer(evidence), 'msg-action-btn'));
         block.append(identity, trace(evidence), renderMarkdown(turn.content));
-        if (evidence.intelligence?.rich_output) {
+        if (evidence.generative_ui) {
+          const uiHost = node('div');
+          renderGenerativeUI(uiHost, evidence.generative_ui);
+          block.append(uiHost);
+        } else if (evidence.intelligence?.rich_output) {
           const richHost = node('div');
           renderRichResponse(richHost, evidence.intelligence.rich_output);
           block.append(richHost);
