@@ -10,7 +10,18 @@
 import { inflateRawSync, inflateSync } from 'node:zlib';
 import { KernelError } from '../kernel/core.mjs';
 
-export const DOCUMENT_LIMITS = Object.freeze({ maxBytes: 256 * 1024, maxTextChars: 200_000, maxSections: 500 });
+export const DOCUMENT_LIMITS = Object.freeze({
+  maxBytes: 256 * 1024,
+  maxTextChars: 200_000,
+  maxSections: 500,
+  maxZipEntries: 64,
+  maxEntryBytes: 8 * 1024 * 1024,
+  maxDecompressedBytes: 24 * 1024 * 1024,
+  maxCompressionRatio: 100,
+  maxPdfStreamBytes: 8 * 1024 * 1024,
+  maxPdfStreams: 256,
+  maxParseMs: 3000,
+});
 export const DOCUMENT_FORMATS = Object.freeze(['TXT', 'MARKDOWN', 'JSON', 'PDF_TEXT', 'DOCX']);
 
 const EXTENSION_FORMAT = Object.freeze({
@@ -54,33 +65,73 @@ function toBuffer(content) {
   throw fail('DOCUMENT_CONTENT_INVALID', 'محتوى المستند غير صالح.');
 }
 
-// Minimal ZIP central-directory reader for DOCX packages (stored + deflate).
-export function readZipEntries(buffer) {
+// Bounded ZIP central-directory reader for DOCX packages (stored + deflate).
+// Limits: entry count, per-entry decompressed bytes, total decompressed bytes,
+// compression ratio, valid signatures/offsets, supported methods and a parse
+// deadline. A malformed archive throws instead of silently yielding fewer
+// entries, and decompression never expands beyond the declared limits.
+export function readZipEntries(buffer, limits = DOCUMENT_LIMITS, deadline = null) {
   const eocd = buffer.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
   if (eocd < 0) return [];
+  if (eocd + 22 > buffer.length) throw fail('DOCUMENT_ARCHIVE_CORRUPT', 'مستند DOCX تالف.');
   const count = buffer.readUInt16LE(eocd + 10);
+  if (count > limits.maxZipEntries) {
+    throw fail('DOCUMENT_ARCHIVE_LIMIT', 'عدد مدخلات الأرشيف يتجاوز الحد المسموح.');
+  }
   let offset = buffer.readUInt32LE(eocd + 16);
   const entries = [];
+  let totalDecompressed = 0;
   for (let index = 0; index < count; index += 1) {
-    if (offset + 4 > buffer.length || buffer.readUInt32LE(offset) !== 0x02014b50) break;
+    if (deadline && deadline() > limits.maxParseMs) throw fail('DOCUMENT_PARSE_TIMEOUT', 'استغرق تحليل المستند وقتًا طويلًا.');
+    if (offset + 46 > buffer.length || buffer.readUInt32LE(offset) !== 0x02014b50) {
+      throw fail('DOCUMENT_ARCHIVE_CORRUPT', 'فهرس الأرشيف غير صالح.');
+    }
     const method = buffer.readUInt16LE(offset + 10);
+    if (method !== 0 && method !== 8) {
+      throw fail('DOCUMENT_ARCHIVE_UNSUPPORTED', 'طريقة ضغط غير مدعومة في الأرشيف.');
+    }
     const compressedSize = buffer.readUInt32LE(offset + 20);
+    const uncompressedSize = buffer.readUInt32LE(offset + 24);
     const nameLen = buffer.readUInt16LE(offset + 28);
     const extraLen = buffer.readUInt16LE(offset + 30);
     const commentLen = buffer.readUInt16LE(offset + 32);
     const localOffset = buffer.readUInt32LE(offset + 42);
-    const name = buffer.subarray(offset + 46, offset + 46 + nameLen).toString('utf8');
-    if (localOffset + 30 <= buffer.length) {
-      const localNameLen = buffer.readUInt16LE(localOffset + 26);
-      const localExtraLen = buffer.readUInt16LE(localOffset + 28);
-      const dataStart = localOffset + 30 + localNameLen + localExtraLen;
-      const data = buffer.subarray(dataStart, dataStart + compressedSize);
-      let content = null;
-      try {
-        content = method === 0 ? data : method === 8 ? inflateRawSync(data) : null;
-      } catch { content = null; }
-      entries.push({ name, content });
+    if (uncompressedSize > limits.maxEntryBytes || uncompressedSize > limits.maxDecompressedBytes) {
+      throw fail('DOCUMENT_DECOMPRESSED_SIZE_LIMIT', 'حجم المدخل بعد فك الضغط يتجاوز الحد.');
     }
+    const name = buffer.subarray(offset + 46, offset + 46 + nameLen).toString('utf8');
+    if (localOffset + 30 > buffer.length || buffer.readUInt32LE(localOffset) !== 0x04034b50) {
+      throw fail('DOCUMENT_ARCHIVE_CORRUPT', 'ترويسة مدخل الأرشيف غير صالحة.');
+    }
+    const localNameLen = buffer.readUInt16LE(localOffset + 26);
+    const localExtraLen = buffer.readUInt16LE(localOffset + 28);
+    const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+    if (dataStart > buffer.length || dataStart + compressedSize > buffer.length) {
+      throw fail('DOCUMENT_ARCHIVE_CORRUPT', 'بيانات مدخل الأرشيف مقتطعة.');
+    }
+    const data = buffer.subarray(dataStart, dataStart + compressedSize);
+    let content = null;
+    try {
+      content = method === 0
+        ? data
+        : inflateRawSync(data, { maxOutputLength: limits.maxEntryBytes });
+    } catch (error) {
+      if (error?.code === 'ERR_BUFFER_TOO_LARGE') {
+        throw fail('DOCUMENT_DECOMPRESSED_SIZE_LIMIT', 'حجم المدخل بعد فك الضغط يتجاوز الحد.');
+      }
+      throw fail('DOCUMENT_ARCHIVE_CORRUPT', 'تعذر فك ضغط مدخل الأرشيف.');
+    }
+    if (content.length > limits.maxEntryBytes) {
+      throw fail('DOCUMENT_DECOMPRESSED_SIZE_LIMIT', 'حجم المدخل بعد فك الضغط يتجاوز الحد.');
+    }
+    if (compressedSize > 0 && content.length / compressedSize > limits.maxCompressionRatio) {
+      throw fail('DOCUMENT_COMPRESSION_RATIO_LIMIT', 'نسبة الضغط غير طبيعية.');
+    }
+    totalDecompressed += content.length;
+    if (totalDecompressed > limits.maxDecompressedBytes) {
+      throw fail('DOCUMENT_DECOMPRESSED_SIZE_LIMIT', 'إجمالي الحجم بعد فك الضغط يتجاوز الحد.');
+    }
+    entries.push({ name, content });
     offset += 46 + nameLen + extraLen + commentLen;
   }
   return entries;
@@ -100,17 +151,36 @@ function unescapePdfString(value) {
     .replace(/\\n/g, '\n').replace(/\\r/g, '\r').replace(/\\t/g, '\t');
 }
 
-export function extractPdfText(buffer) {
+export function extractPdfText(buffer, limits = DOCUMENT_LIMITS, deadline = null) {
   const raw = buffer.toString('latin1');
   const chunks = [];
+  let streamCount = 0;
+  let totalExpanded = 0;
   const streamPattern = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
   let match = streamPattern.exec(raw);
   while (match) {
+    streamCount += 1;
+    if (streamCount > limits.maxPdfStreams) {
+      throw fail('DOCUMENT_PDF_STREAM_LIMIT', 'عدد تيارات PDF يتجاوز الحد.');
+    }
+    if (deadline && deadline() > limits.maxParseMs) throw fail('DOCUMENT_PARSE_TIMEOUT', 'استغرق تحليل المستند وقتًا طويلًا.');
     const headerStart = Math.max(0, match.index - 400);
     const dictionary = raw.slice(headerStart, match.index);
     let content = Buffer.from(match[1], 'latin1');
     if (/FlateDecode/.test(dictionary)) {
-      try { content = inflateSync(content); } catch { match = streamPattern.exec(raw); continue; }
+      try {
+        content = inflateSync(content, { maxOutputLength: limits.maxPdfStreamBytes });
+      } catch (error) {
+        if (error?.code === 'ERR_BUFFER_TOO_LARGE') {
+          throw fail('DOCUMENT_PDF_EXPANSION_LIMIT', 'تيار PDF المضغوط يتجاوز الحد بعد فك الضغط.');
+        }
+        match = streamPattern.exec(raw);
+        continue;
+      }
+    }
+    totalExpanded += content.length;
+    if (totalExpanded > limits.maxDecompressedBytes) {
+      throw fail('DOCUMENT_PDF_EXPANSION_LIMIT', 'إجمالي حجم تيارات PDF يتجاوز الحد.');
     }
     const text = content.toString('latin1');
     if (/BT[\s\S]*?ET/.test(text)) {
@@ -152,6 +222,8 @@ function extractHeadings(text) {
 }
 
 export function parseDocument({ filename, mime, content } = {}) {
+  const startedAt = Date.now();
+  const deadline = () => Date.now() - startedAt;
   const name = safeFilename(filename);
   const extension = extensionOf(name);
   const buffer = toBuffer(content);
@@ -172,13 +244,13 @@ export function parseDocument({ filename, mime, content } = {}) {
     text = JSON.stringify(parsed, null, 2);
     hasTables = Array.isArray(parsed) || (parsed && typeof parsed === 'object' && Object.values(parsed).some(Array.isArray));
   } else if (format === 'DOCX') {
-    const entries = readZipEntries(buffer);
+    const entries = readZipEntries(buffer, DOCUMENT_LIMITS, deadline);
     const documentEntry = entries.find(entry => entry.name === 'word/document.xml');
     if (!documentEntry?.content) throw fail('DOCUMENT_DOCX_INVALID', 'مستند DOCX غير صالح.');
     text = stripDocxXml(documentEntry.content.toString('utf8'));
     hasTables = /<w:tbl[\s>]/.test(documentEntry.content.toString('utf8'));
   } else if (format === 'PDF_TEXT') {
-    text = extractPdfText(buffer);
+    text = extractPdfText(buffer, DOCUMENT_LIMITS, deadline);
     if (!text || text.length < 8) {
       throw fail('DOCUMENT_PDF_NO_TEXT', 'ملف PDF بلا طبقة نصية؛ المستندات الممسوحة غير مدعومة.');
     }

@@ -104,6 +104,22 @@ function refsNode(refs: string[]) {
 
 function tableNode(columns: string[], rows: string[][], caption?: string, highlightRow?: number | null) {
   const wrapper = element('div', 'ai-rich-table-wrap');
+  const state: { sortColumn: number; direction: 'asc' | 'desc' | 'none'; query: string } = {
+    sortColumn: -1, direction: 'none', query: '',
+  };
+  if (rows.length > 10) {
+    const toolbar = element('div', 'ai-rich-table-toolbar');
+    const filter = element('input', 'ai-rich-table-filter');
+    filter.type = 'search';
+    filter.placeholder = 'تصفية الصفوف…';
+    filter.setAttribute('aria-label', 'تصفية صفوف الجدول');
+    filter.addEventListener('input', () => {
+      state.query = filter.value.trim();
+      rebuild();
+    });
+    toolbar.append(filter);
+    wrapper.append(toolbar);
+  }
   const table = element('table', 'ai-rich-table');
   if (caption) {
     const cap = element('caption', 'ai-rich-caption', caption);
@@ -111,21 +127,68 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
   }
   const head = element('thead');
   const headRow = element('tr');
-  for (const column of columns) {
-    const th = element('th', '', column);
+  columns.forEach((column, index) => {
+    const th = element('th');
     th.scope = 'col';
+    const button = element('button', 'ai-rich-sort', column);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (state.sortColumn === index) {
+        state.direction = state.direction === 'asc' ? 'desc' : state.direction === 'desc' ? 'none' : 'asc';
+      } else {
+        state.sortColumn = index;
+        state.direction = 'asc';
+      }
+      rebuild();
+    });
+    th.append(button);
     headRow.append(th);
-  }
+  });
   head.append(headRow);
   const body = element('tbody');
-  rows.forEach((row, rowIndex) => {
-    const tr = element('tr');
-    if (highlightRow === rowIndex) tr.className = 'is-highlight';
-    for (let i = 0; i < columns.length; i += 1) tr.append(element('td', '', row[i] ?? '—'));
-    body.append(tr);
-  });
   table.append(head, body);
   wrapper.append(table);
+
+  function rebuild() {
+    // Filtering is presentation-only over already-authorized rows.
+    const visible = rows
+      .map((row, originalIndex) => ({ row, originalIndex }))
+      .filter(({ row }) => (state.query
+        ? row.some(cell => String(cell ?? '').toLowerCase().includes(state.query.toLowerCase()))
+        : true));
+    if (state.sortColumn >= 0 && state.direction !== 'none') {
+      const index = state.sortColumn;
+      visible.sort((a, b) => {
+        const left = String(a.row[index] ?? '');
+        const right = String(b.row[index] ?? '');
+        const leftNumber = Number(left.replace(/[^\d.-]/g, ''));
+        const rightNumber = Number(right.replace(/[^\d.-]/g, ''));
+        const numeric = left.trim() !== '' && right.trim() !== '' && Number.isFinite(leftNumber) && Number.isFinite(rightNumber);
+        const compare = numeric ? leftNumber - rightNumber : left.localeCompare(right, 'ar');
+        return state.direction === 'asc' ? compare : -compare;
+      });
+    }
+    headRow.querySelectorAll('th').forEach((th, index) => {
+      const active = state.sortColumn === index && state.direction !== 'none';
+      th.setAttribute('aria-sort', active ? (state.direction === 'asc' ? 'ascending' : 'descending') : 'none');
+    });
+    body.replaceChildren();
+    if (!visible.length) {
+      const tr = element('tr', 'ai-rich-table-empty');
+      const td = element('td', '', 'لا توجد صفوف مطابقة.');
+      td.colSpan = columns.length;
+      tr.append(td);
+      body.append(tr);
+      return;
+    }
+    for (const { row, originalIndex } of visible) {
+      const tr = element('tr');
+      if (highlightRow === originalIndex) tr.className = 'is-highlight';
+      for (let i = 0; i < columns.length; i += 1) tr.append(element('td', '', row[i] ?? '—'));
+      body.append(tr);
+    }
+  }
+  rebuild();
   return wrapper;
 }
 
@@ -139,14 +202,15 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
     const plot = element('div', 'ai-rich-bars');
     block.categories.forEach((category, index) => {
       const group = element('div', 'ai-rich-bar-group');
-      for (const entry of block.series) {
+      block.series.forEach((entry, seriesIndex) => {
         const bar = element('div', 'ai-rich-bar');
         const value = entry.values[index] ?? 0;
         bar.style.height = `${Math.max(2, (Math.abs(value) / max) * 100)}%`;
         bar.title = `${entry.name}: ${value}${block.unit ?? ''}`;
+        bar.dataset.series = String(seriesIndex);
         bar.setAttribute('aria-label', `${category} ${entry.name} ${value}${block.unit ?? ''}`);
         group.append(bar);
-      }
+      });
       const label = element('span', 'ai-rich-bar-label', category);
       group.append(label);
       plot.append(group);
@@ -170,7 +234,25 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
     section.append(canvas);
   }
   const legend = element('figcaption', 'ai-rich-chart-legend');
-  legend.textContent = `${block.series.map(entry => entry.name).join(' · ')}${block.unit ? ` (${block.unit})` : ''}${block.source ? ` — ${block.source}` : ''}`;
+  if (block.series.length > 1) {
+    const toggles = element('div', 'ai-rich-chart-toggles');
+    block.series.forEach((entry, seriesIndex) => {
+      const toggle = element('button', 'ai-rich-chart-toggle', entry.name);
+      toggle.type = 'button';
+      toggle.setAttribute('aria-pressed', 'true');
+      toggle.addEventListener('click', () => {
+        const pressed = toggle.getAttribute('aria-pressed') === 'true';
+        toggle.setAttribute('aria-pressed', String(!pressed));
+        section.querySelectorAll(`[data-series="${seriesIndex}"]`).forEach(node => {
+          (node as HTMLElement).hidden = pressed;
+        });
+      });
+      toggles.append(toggle);
+    });
+    legend.append(toggles);
+  }
+  legend.append(element('span', 'ai-rich-chart-meta',
+    `${block.series.map(entry => entry.name).join(' · ')}${block.unit ? ` (${block.unit})` : ''}${block.source ? ` — ${block.source}` : ''}`));
   section.append(legend);
   const details = element('details', 'ai-rich-chart-data');
   details.append(element('summary', '', 'بيانات المخطط'));
@@ -183,6 +265,8 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
 function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
   const section = element('section', 'ai-rich-matrix');
   if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+  const detail = element('p', 'ai-rich-detail');
+  detail.setAttribute('aria-live', 'polite');
   const grid = element('div', 'ai-rich-matrix-grid');
   grid.style.gridTemplateColumns = `repeat(${block.scale}, minmax(0, 1fr))`;
   for (let likelihood = block.scale; likelihood >= 1; likelihood -= 1) {
@@ -191,13 +275,23 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
       const points = block.points.filter(point => point.likelihood === likelihood && point.impact === impact);
       if (points.length) {
         cell.dataset.level = points[0].level;
-        for (const point of points) cell.append(element('span', 'ai-rich-matrix-point', point.label));
+        for (const point of points) {
+          const button = element('button', 'ai-rich-matrix-point', point.label);
+          button.type = 'button';
+          button.setAttribute('aria-pressed', 'false');
+          button.addEventListener('click', () => {
+            grid.querySelectorAll('.ai-rich-matrix-point').forEach(node => node.setAttribute('aria-pressed', 'false'));
+            button.setAttribute('aria-pressed', 'true');
+            detail.textContent = `${point.label} — احتمال ${point.likelihood} × أثر ${point.impact} · المستوى ${point.level} · النوع ${point.kind}`;
+          });
+          cell.append(button);
+        }
       }
       cell.setAttribute('aria-label', `احتمالية ${likelihood} أثر ${impact}${points.length ? `: ${points.map(p => `${p.label} (${p.level})`).join(', ')}` : ''}`);
       grid.append(cell);
     }
   }
-  section.append(grid);
+  section.append(grid, detail);
   const list = element('ul', 'ai-rich-matrix-legend');
   for (const point of block.points) {
     list.append(element('li', '', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact} = ${point.level} (${point.kind})`));
@@ -308,16 +402,26 @@ function renderBlock(block: RichBlock): HTMLElement {
     case 'event_timeline': {
       const section = element('section', 'ai-rich-event-timeline');
       if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+      const detail = element('p', 'ai-rich-detail');
+      detail.setAttribute('aria-live', 'polite');
       const list = element('ol', 'ai-rich-timeline');
       for (const event of block.events) {
         const li = element('li', 'ai-rich-event');
-        li.append(heading(`${event.sequence ?? '—'} · ${event.label}`, ''));
+        const toggle = element('button', 'ai-rich-event-toggle', `${event.sequence ?? '—'} · ${event.label}`);
+        toggle.type = 'button';
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.addEventListener('click', () => {
+          list.querySelectorAll('.ai-rich-event-toggle').forEach(node => node.setAttribute('aria-pressed', 'false'));
+          toggle.setAttribute('aria-pressed', 'true');
+          detail.textContent = [event.timestamp, event.event_type, event.product, event.detail, event.hash].filter(Boolean).join(' · ') || event.label;
+        });
+        li.append(toggle);
         if (event.timestamp || event.event_type) li.append(element('span', 'ai-rich-timeline-time', [event.timestamp, event.event_type, event.product].filter(Boolean).join(' · ')));
         if (event.detail) li.append(element('span', 'ai-rich-timeline-detail', event.detail));
         if (event.hash) li.append(element('code', 'ai-rich-ref', event.hash));
         list.append(li);
       }
-      section.append(list);
+      section.append(list, detail);
       return section;
     }
     case 'evidence': {

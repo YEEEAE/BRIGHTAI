@@ -288,6 +288,8 @@ function blockIssues(block) {
   return issues;
 }
 
+export const RICH_BLOCK_BRANCHES = Object.freeze(blockBranches);
+
 export const richBlockSchema = z.discriminatedUnion('type', blockBranches).superRefine((block, ctx) => {
   for (const issue of blockIssues(block)) {
     ctx.addIssue({ code: 'custom', path: issue.path, message: issue.message });

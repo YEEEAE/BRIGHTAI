@@ -3,17 +3,13 @@ const { section } = Astro.props;
 ---
 <section class="section-box capability-panel" data-capability-panel data-capability-section={section} aria-label="قدرات الذكاء المحكوم">
   <div class="section-box-header">
-    <div class="section-box-title">قدرات AI-Native (R12.8.2-E.1)</div>
+    <div class="section-box-title">قدرات AI-Native (R12.8.2-F Generative UI)</div>
     <span class="decision-time" data-capability-state>جارٍ التحقق…</span>
   </div>
   <p class="decision-summary">
-    كل قدرة تُنفّذ داخل مساحة المستأجر الحالية. الحقائق الحتمية من الخادم تُعرض منفصلة عن تفسير النموذج الاستشاري.
+    اختر قدرة لعرض حقولها المخصصة، ثم نفّذها داخل مساحة المستأجر الحالية. تُعرض النتيجة بمكوّنات تفاعلية موثوقة مع فصل الحقائق الحتمية عن التفسير الاستشاري.
   </p>
   <div class="action-group" data-capability-actions></div>
-  <div class="section-box" data-capability-inputs hidden>
-    <label for="capabilityDescription">وصف اصطناعي قصير (يُصنّف حتميًا ولا يُرسل كنص للنموذج)</label>
-    <textarea id="capabilityDescription" maxlength="600" rows="2" dir="auto"
-      placeholder="مثال: نظام ذكاء اصطناعي يعالج بيانات شخصية دون مراجعة بشرية"></textarea>
-  </div>
+  <div class="section-box capability-inputs" data-capability-inputs aria-label="مدخلات القدرة" hidden></div>
   <div class="capability-output" data-capability-output aria-live="polite"></div>
 </section>

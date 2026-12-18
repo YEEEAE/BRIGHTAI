@@ -38,6 +38,7 @@ import {
   verify,
 } from '../../../../../server/trial/service.mjs';
 import { capabilityCatalog } from '../../../../../server/ai/capability-catalog.mjs';
+import { capabilityFormsManifest } from '../../../../../server/ai/generative-ui/capability-forms.mjs';
 
 export const prerender = false;
 
@@ -83,7 +84,7 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   const workflow = /^\/workflows\/([^/]+)$/.exec(resource);
   if (workflow) return getWorkflow(identity, workspace, workflow[1]);
   if (resource === '/report') return report(identity, workspace);
-  if (resource === '/capabilities') return { capabilities: capabilityCatalog() };
+  if (resource === '/capabilities') return { capabilities: capabilityCatalog(), forms: capabilityFormsManifest() };
   throw new KernelError(404, 'NOT_FOUND', 'المسار غير موجود.');
 }
 

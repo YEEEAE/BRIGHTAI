@@ -8,7 +8,8 @@ import { createIntelligenceToolExecutor } from '../ai/tool-registry.mjs';
 import { errorCategoryFor } from '../ai/intelligence-observability.mjs';
 import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-context.mjs';
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
-import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS } from '../ai/rich-output.mjs';
+import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS, buildRichOutput } from '../ai/rich-output.mjs';
+import { buildCapabilityGenerativeUI, augmentDeterministicRichOutput } from '../ai/generative-ui/engine.mjs';
 import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
 import { CAPABILITY_BY_ID, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
 import { collectCapabilityContext } from '../ai/capability-context.mjs';
@@ -2251,11 +2252,25 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
         capability, db, tenantId: scope.workspace.tenant_id, userId: identity.userId,
         role: scope.role, access: scope.access, body: requestBody, now: scope.now, products: scope.products,
       });
-      return { tenantId: scope.workspace.tenant_id, ctx };
+      return { tenantId: scope.workspace.tenant_id, ctx, role: scope.role };
     }, scopeOptions);
+    const deterministicRich = augmentDeterministicRichOutput({
+      rich: buildRichOutput({
+        product: capability.product, operation: capability.operation, status: 'COMPLETED',
+        aiOutput: collected.ctx.output ?? {},
+        deterministicResult: collected.ctx.deterministic,
+        verifiedEvidenceRefs: new Set(),
+      }),
+      output: collected.ctx.output,
+    });
+    const generativeUi = buildCapabilityGenerativeUI({
+      capabilityId: capability.id, status: 'COMPLETED', richOutput: deterministicRich,
+      permission: capability.permission, resourceId: typeof body?.resource_id === 'string' ? body.resource_id : null,
+    });
     return {
       capability_id: capability.id, mode: 'DETERMINISTIC', operation: operationKey,
       model_used: false, ...collected.ctx.output, deterministic: collected.ctx.deterministic,
+      generative_ui: generativeUi,
     };
   }
 
@@ -2476,13 +2491,19 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
       },
       evidenceReferences: [evidence.hash],
     });
+    const generativeUi = buildCapabilityGenerativeUI({
+      capabilityId: capability.id, status: 'COMPLETED', richOutput: intelligence.rich_output,
+      verifiedEvidenceRefs: [evidence.hash], evidenceRefs: [evidence.hash],
+      permission: capability.permission,
+      resourceId: typeof body.resource_id === 'string' && body.resource_id.trim() ? body.resource_id.trim() : null,
+    });
     return {
       capability_id: capability.id, mode: 'AI', operation: operationKey,
       ...aiValue,
       deterministic: { ...context.deterministic, ...extraDeterministic },
       ...(proposedActions.length ? { proposed_actions: proposedActions } : {}),
       inference_id: receipt.inferenceId, model: receipt.servedModel, evidence_hash: evidence.hash,
-      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence,
+      ...(workflowId ? { workflow_id: workflowId } : {}), intelligence, generative_ui: generativeUi,
     };
   }, scopeOptions);
 }

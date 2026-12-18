@@ -1,0 +1,129 @@
+{
+  "phase": "R12.8.2-F",
+  "baseline_revision": "63e8225b296f79f8b2adb4974ae6e9574d6926d6",
+  "working_tree_dirty": true,
+  "generated_at": "2026-12-18",
+  "architecture_version": "aigas-generative-ui-v1",
+  "ui_contract_version": "1.0",
+  "rich_output_version": "2.0",
+  "component_registry": {
+    "registered_types": 33,
+    "unregistered_branch_types": [],
+    "manifest_module": "src/server/ai/generative-ui/registry.mjs"
+  },
+  "capability_presentation_matrix": {
+    "catalog_capabilities": 35,
+    "presentation_map_entries": 36,
+    "extra_entry": "E-LG-01"
+  },
+  "data_binding_validation": {
+    "authoritative_block_types": ["risk_matrix", "risk_comparison", "metric_group", "bar_chart", "line_chart"],
+    "unbound_authoritative_value_rejected": true,
+    "verified_evidence_reference_required": true,
+    "limits": { "maxBlocks": 28, "maxDataRefs": 64, "maxEvidenceRefs": 64, "maxActions": 5, "maxDepth": 8 }
+  },
+  "interaction_registry": {
+    "table": ["sort", "filter"],
+    "charts": ["series_toggle"],
+    "risk_matrix": ["point_select"],
+    "event_timeline": ["event_select"],
+    "existing": ["copy"]
+  },
+  "action_validation": {
+    "excluded_actions": ["human-gate.decide"],
+    "registry_source": "aigas-proposed-action-v1",
+    "server_side_gate": "assertGovernedExecution",
+    "decide_requires_permission": true,
+    "recommendations_marked_non_executable": true
+  },
+  "product_integration": {
+    "firewall": "capability pipeline (E-FW-01..05)",
+    "risk_engine": "capability pipeline (E-RE-01..06)",
+    "human_gate": "capability pipeline (E-HG-01..07)",
+    "ledger": "capability pipeline (E-LG-01..06)",
+    "secure_chat": "capability pipeline (E-SC-01..07); existing rich_output rendering preserved",
+    "kernel": "capability pipeline (E-KR-01..05)",
+    "separate_product_controllers_wired_to_generative_ui": false
+  },
+  "dynamic_forms": {
+    "manifest_capabilities": 35,
+    "field_types": ["text", "textarea", "number", "select", "checkbox", "date", "uuid"],
+    "endpoint": "GET /app/api/trial/workspace/capabilities (capabilities + forms)"
+  },
+  "security_results": {
+    "unknown_component_rejected": true,
+    "prototype_pollution_rejected": true,
+    "unregistered_action_rejected": true,
+    "cross_product_action_rejected": true,
+    "expired_or_non_executable_action_rejected": true,
+    "arbitrary_html_js_from_model": "not accepted by rich-output schema; renderer uses textContent only",
+    "document_parser_limits": {
+      "maxZipEntries": 64, "maxEntryBytes": 8388608, "maxDecompressedBytes": 25165824,
+      "maxCompressionRatio": 100, "maxPdfStreamBytes": 8388608, "maxPdfStreams": 256, "maxParseMs": 3000
+    }
+  },
+  "browser_verification": "NOT RUN",
+  "accessibility_results": "NOT VERIFIED (no browser/axe run; manual keyboard review pending)",
+  "responsive_verification": "NOT RUN",
+  "performance_measurements": "NOT MEASURED",
+  "mcp_usage": [],
+  "skill_usage": ["generative-ui-architecture", "generative-ui-security", "astro-typescript-engineering", "bright-ai-aigas"],
+  "acceptance_scenario": {
+    "id": "AIGAS-GENERATIVE-UI-E2E-001",
+    "status": "NOT RUN",
+    "created": false,
+    "reason": "requires local test DB/browser session not provisioned in this run"
+  },
+  "live_groq_verification": "NOT RUN",
+  "unit_verification": {
+    "typecheck": "PASS (0 errors, 0 warnings, 13 hints)",
+    "build": "PASS",
+    "new_tests": { "files": 3, "count": 32, "status": "PASS" },
+    "full_suite": { "tests": 1146, "pass": 1113, "fail": 0, "skipped": 33, "exit_code": 0 }
+  },
+  "inherited_findings": {
+    "E1-01": "PARTIAL — source hardening + unit tests; no browser/DB verification",
+    "E1-02": "NOT ADDRESSED",
+    "E1-03": "PARTIAL — typed forms + rich rendering; browser verification NOT RUN",
+    "E1-04": "NOT RUN — requires local DB",
+    "E1-05": "NOT RUN — requires local DB/migration 0070",
+    "E1-06": "VERIFIED-CLOSED locally — 10/10 standalone and PASS in combined batch",
+    "E1-07": "BLOCKED — no local test database",
+    "E-04": "NOT RUN",
+    "B-03/B-07/B-08/B-10/B-11": "UNCHANGED"
+  },
+  "new_findings": [
+    "Rich-output inventory is 33 block types, not 28; reports/tests now assert the actual count.",
+    "Product-specific controllers (firewall/risk/human-gate/ledger/secure-chat) still render intelligence.rich_output directly and do not consume generative_ui yet."
+  ],
+  "remaining_blockers": [
+    "Browser/Playwright verification not executed",
+    "Comprehensive acceptance scenario not executed",
+    "Local test database unavailable",
+    "E1-02 semantic document analysis not addressed"
+  ],
+  "weighted_scorecard": {
+    "status": "NOT SCORED — browser/operational evidence missing; unit/source evidence only",
+    "mandatory_gates": {
+      "no_unresolved_critical_rendering_security_regression": "PASS (unit-level only)",
+      "no_arbitrary_executable_model_ui": "PASS (contract + renderer review)",
+      "no_unauthorized_action_execution": "PASS (unit-level gate)",
+      "no_cross_tenant_data_exposure": "NOT VERIFIED (no DB run)",
+      "no_fabricated_authoritative_metrics": "PASS (unit-level data binding check)",
+      "no_deterministic_authority_override": "PASS (bytecode/source review + unit checks)",
+      "no_unauthorized_external_processing": "PASS (no provider calls made)",
+      "no_additional_production_inference_model": "PASS (no model config changed)",
+      "no_additional_production_inference_provider": "PASS (none added)",
+      "no_fake_functional_controls": "PARTIAL — controls exist but browser interaction not exercised",
+      "no_misleading_live_verification_claims": "PASS (live Groq NOT RUN)"
+    }
+  },
+  "final_decision": "CONDITIONAL GO — local/source level only",
+  "production_decision": "NO-GO",
+  "authorization": {
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "production_migrations": false
+  }
+}
