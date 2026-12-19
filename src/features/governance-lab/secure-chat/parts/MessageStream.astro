@@ -1,0 +1,23 @@
+---
+import ConversationEmptyState from './ConversationEmptyState.astro';
+
+interface Props {
+  topics: Array<{ id: string; label: string }>;
+}
+const { topics } = Astro.props;
+---
+<div class="chat-scroll" id="chatScroll">
+  <div class="chat-column" id="chatColumn">
+    <ConversationEmptyState topics={topics} />
+    <div id="chatMessages" role="log" aria-label="الرسائل" aria-live="polite" aria-busy="false"></div>
+    <div id="chatProcessing" class="sc-processing" hidden role="status"></div>
+    <div id="chatReview" class="sc-review-host" hidden></div>
+  </div>
+</div>
+
+<button type="button" class="sc-jump" id="scJumpLatest" hidden>
+  <span>الانتقال إلى أحدث رسالة</span>
+  <span aria-hidden="true">↓</span>
+</button>
+
+<div class="chat-followups" id="chatFollowUps" role="group" aria-label="خيارات متابعة مصرح بها" hidden></div>

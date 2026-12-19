@@ -251,6 +251,37 @@ export function resolveKnowledgeCitation(id, scope = {}, { allowedSourceIds, req
   });
 }
 
+// Display projection for the Secure Chat Contextual Source Inspector. Every
+// field comes from the registered source and the same authorization check as
+// citation resolution; null registry fields stay null and are never invented.
+export function knowledgeSourceDisplay(id, scope = {}) {
+  const citation = resolveKnowledgeCitation(id, scope);
+  const source = getKnowledgeSource(citation.sourceId);
+  return Object.freeze({
+    source_id: citation.sourceId,
+    title: citation.titleAr,
+    official_title: citation.officialTitle,
+    organization: citation.issuingOrganization,
+    reference: citation.version,
+    jurisdiction: citation.jurisdiction,
+    category: citation.category,
+    binding_status: citation.bindingStatus,
+    publication_date: source?.publicationDate ?? null,
+    effective_date: source?.effectiveDate ?? null,
+    verification_status: citation.verificationStatus,
+    verification_tier: citation.verificationTier,
+    verified: citation.verified,
+    verified_at: citation.verifiedAt,
+    trust_class: citation.trustClass,
+    licensing_status: citation.licensingStatus,
+    limitations: citation.limitations,
+    official_url: citation.officialUrl,
+    chunks: (source?.chunks ?? []).map(chunk => ({
+      id: chunk.id, clause_ref: chunk.clauseRef ?? null, text: chunk.textAr,
+    })),
+  });
+}
+
 export function knowledgeManifest() {
   const sources = knowledgeRegistry.sources;
   const countBy = key => Object.freeze(Object.fromEntries(

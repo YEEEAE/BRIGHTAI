@@ -1,0 +1,75 @@
+---
+interface Props {
+  catalogJson: string;
+  topics: Array<{ id: string; label: string }>;
+  details: Array<{ id: string; label: string }>;
+}
+const { catalogJson, topics, details } = Astro.props;
+---
+<form class="composer-wrap sc-composer" id="chatComposer" method="post" autocomplete="off" data-chat-scenario-catalog={catalogJson}>
+  <div class="sc-composer__controls">
+    <label class="sc-field">
+      <span class="sc-field__label">تقييم المخاطر</span>
+      <select class="sc-select" id="chatAssessment" required></select>
+    </label>
+    <label class="sc-field">
+      <span class="sc-field__label">موضوع السيناريو</span>
+      <select class="sc-select" id="chatTopic" aria-label="موضوع السيناريو الاصطناعي">
+        {topics.map(topic => <option value={topic.id}>{topic.label}</option>)}
+      </select>
+    </label>
+    <label class="sc-field">
+      <span class="sc-field__label">مستوى التفصيل</span>
+      <select class="sc-select" id="chatDetail" aria-label="مستوى تفصيل السيناريو الاصطناعي">
+        {details.map(detail => <option value={detail.id}>{detail.label}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <div class="composer-box" id="composerBox">
+    <label class="sc-sr" for="composerInput">اكتب رسالتك هنا</label>
+    <textarea
+      id="composerInput"
+      class="composer-input"
+      dir="auto"
+      rows="1"
+      maxlength="2000"
+      required
+      spellcheck="false"
+      placeholder="اكتب رسالتك عن الحوكمة أو المخاطر أو السياسات…"
+      aria-describedby="composerContextNote"
+    ></textarea>
+
+    <div class="composer-footer">
+      <div class="composer-meta">
+        <span class="sc-meta__shield">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
+          </svg>
+          <span>فحص تلقائي قبل المعالجة</span>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span id="composerModelHint">النموذج غير متصل</span>
+        <span id="composerCount" class="sc-mono" aria-live="off">0 / 2000</span>
+        <span class="sc-hide-sm">Enter للإرسال · Shift+Enter سطر جديد</span>
+      </div>
+
+      <div class="composer-controls">
+        <button class="sc-btn sc-btn--quiet" id="retryBtn" type="button" hidden>إعادة المحاولة</button>
+        <button class="send-btn" id="sendBtn" type="submit" disabled aria-label="إرسال الرسالة" title="إرسال">
+          <svg id="sendIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+        <button class="send-btn is-stop" id="stopBtn" type="button" hidden aria-label="إلغاء انتظار الرد">
+          <svg id="stopIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="sc-composer__context" id="composerContextNote">بداية محادثة جديدة · سياق اصطناعي معتمد · لا يُحفظ المتن في التطبيق.</p>
+</form>

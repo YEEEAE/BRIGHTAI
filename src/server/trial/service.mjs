@@ -13,6 +13,7 @@ import { buildCapabilityGenerativeUI, buildOperationGenerativeUI, buildRestricte
 import { blockEvidenceHashes } from '../ai/generative-ui/contract.mjs';
 import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
 import { CAPABILITY_BY_ID, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
+import { knowledgeSourceDisplay } from '../ai/knowledge-registry.mjs';
 import { collectCapabilityContext } from '../ai/capability-context.mjs';
 import { assertAllowedToolId, buildToolArguments } from '../ai/tool-selection.mjs';
 import { buildProposedAction, sanitizeRecommendedOperationId } from '../ai/proposed-actions.mjs';
@@ -3160,6 +3161,16 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       db, tenantId: workspace.tenant_id, product: 'secure-chat', operation: 'trial-completion',
       intelligence, deterministic: intelligence.deterministic_result, resourceId: correlationId,
     });
+    // Verified source metadata for the Contextual Source Inspector. Only
+    // references already validated by the intelligence contract are resolved,
+    // through the same authorization check as citation resolution; a source
+    // that cannot resolve is omitted rather than approximated.
+    const knowledgeSources = (intelligence.ai_output?.knowledge_references ?? [])
+      .map(id => {
+        try { return knowledgeSourceDisplay(id, { product: 'secure-chat' }); }
+        catch { return null; }
+      })
+      .filter(Boolean);
     return {
       ...context.metadata, decision, mode: receipt.provider === 'groq' ? 'GROQ' : 'PROVIDER', evidence_hash: evidence.hash, model: receipt.servedModel,
       reply: output.text ?? 'حجبت سياسة الحماية استجابة النموذج.', output_decision: output.decision,
@@ -3167,6 +3178,7 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       ...(nextReceipt ? { context_receipt: nextReceipt } : {}),
       intelligence,
       generative_ui: generativeUi,
+      ...(knowledgeSources.length ? { knowledge_sources: knowledgeSources } : {}),
     };
   }, { product: 'secure-chat' });
 }

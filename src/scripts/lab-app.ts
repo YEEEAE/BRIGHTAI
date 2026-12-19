@@ -158,6 +158,7 @@ function start(root: HTMLElement) {
   let risk: ReturnType<typeof mountRisk> | null = null;
   let chat: ReturnType<typeof mountSecureChat> | null = null;
   let kernel: ReturnType<typeof mountKernel> | null = null;
+  let providerLabel = 'غير متحقق';
   let mounted = false;
 
   function openEvidence(reference: string) {
@@ -192,7 +193,7 @@ function start(root: HTMLElement) {
       if (element) ledger = mountLedger(element, { call, post });
     } else if (section === 'secure-chat') {
       const element = root.querySelector<HTMLElement>('[data-chat-workspace]');
-      if (element) chat = mountSecureChat(element, { post, openEvidence });
+      if (element) chat = mountSecureChat(element, { post, call, openEvidence });
     } else if (section === 'kernel') {
       const element = root.querySelector<HTMLElement>('[data-kernel]');
       if (element) kernel = mountKernel(element, { call, post, openEvidence, refresh: load });
@@ -281,6 +282,8 @@ function start(root: HTMLElement) {
       provider.hidden = false;
       provider.textContent = text;
       providerManage.textContent = text;
+      providerLabel = text;
+      chat?.setProvider(text);
     } catch {
       /* Provider state is advisory; the product call itself fails closed. */
     }
@@ -374,7 +377,15 @@ function start(root: HTMLElement) {
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.');
       if (consentCheck.disabled) status.focus();
       mountProduct();
-      if (chat) chat.setAccess(summary.tenant_id, lifecycle.can_write, trialStateLabel(summary.state, summary.purge_confirmed));
+      if (chat) {
+        chat.setAccess(summary.tenant_id, lifecycle.can_write, trialStateLabel(summary.state, summary.purge_confirmed));
+        chat.setProvider(providerLabel);
+        chat.setContext({
+          workspace: summary.tenant_name ?? null,
+          role: summary.role ?? null,
+          inference: summary.inference ?? null,
+        });
+      }
       if (firewall) firewall.setWritable(lifecycle.can_write);
       if (risk) risk.setWritable(lifecycle.can_write);
       if (humanGate) humanGate.setWritable(lifecycle.can_write);

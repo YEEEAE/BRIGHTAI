@@ -1,0 +1,33 @@
+---
+interface Props {
+  topics: Array<{ id: string; label: string }>;
+}
+const { topics } = Astro.props;
+---
+<section class="empty-state" id="chatEmpty" aria-label="بداية المحادثة">
+  <div class="sc-empty">
+    <div class="sc-empty__intro">
+      <p class="sc-empty__eyebrow">مساحة محادثة مؤسسية</p>
+      <h2 class="empty-title">اسأل عن الحوكمة أو المخاطر أو السياسات.</h2>
+      <p class="empty-subtitle">كل رسالة تمر بفحص حتمي قبل المعالجة. تصلك الإجابة مع قرار الحوكمة، والحدود، والمصادر المتحققة فقط عندما يربطها الخادم بمصدر مسجل.</p>
+    </div>
+
+    <div class="sc-empty__block">
+      <h3 class="sc-empty__label">مواضيع سيناريو اصطناعي معتمد</h3>
+      <div class="sc-empty__topics" role="group" aria-label="مواضيع السيناريو الاصطناعي">
+        {topics.map(topic => (
+          <button type="button" class="sc-topic" data-sc-scenario={topic.id} aria-pressed="false">{topic.label}</button>
+        ))}
+      </div>
+      <p class="sc-empty__hint">اختيار الموضوع يُعدّل النص الاصطناعي في صندوق الكتابة؛ راجعه وعدّله قبل الإرسال.</p>
+    </div>
+
+    <div class="sc-empty__block">
+      <h3 class="sc-empty__label">قدرات Secure Chat المسجلة</h3>
+      <div class="sc-empty__caps" data-sc-capabilities>
+        <p class="sc-empty__hint">تُحمَّل القدرات المسجلة لهذا المنتج من كتالوج القدرات.</p>
+      </div>
+      <p class="sc-empty__hint">كل قدرة تُنفَّذ من لوحة القدرات ضمن نطاقها وصلاحياتها.</p>
+    </div>
+  </div>
+</section>

@@ -306,6 +306,7 @@ export const responseSchemas = {
     approval_id: id.optional(), approval_status: z.string().optional(),
     model: z.string().optional(), context_receipt: z.string().optional(),
     workflow_id: id.optional(), workflow_state: z.string().optional(), intelligence: record.optional(),
+    generative_ui: record.optional(), knowledge_sources: z.array(record).optional(),
   }),
   'POST /app/api/trial/workspace/sessions/revoke-all': z.strictObject({ revoked: z.number().int().min(0) }),
 };

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   BRIGHT AI — Secure Chat · intelligent composer
+   ========================================================================== */
+
+#secure-chat .composer-wrap {
+  display: grid;
+  gap: 8px;
+  padding: 10px clamp(12px, 2vw, 24px) calc(12px + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--aigas-line);
+  background: var(--aigas-bg);
+}
+
+#secure-chat .sc-composer__controls {
+  inline-size: 100%;
+  max-inline-size: 880px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#secure-chat .sc-field { display: grid; gap: 3px; min-inline-size: 0; }
+#secure-chat .sc-field__label { font-size: 11px; color: var(--aigas-ink-subtle); }
+#secure-chat .sc-select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-surface);
+  color: var(--aigas-ink);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+#secure-chat .sc-select:disabled { opacity: var(--aigas-opacity-disabled); cursor: not-allowed; }
+
+#secure-chat .composer-box {
+  inline-size: 100%;
+  max-inline-size: 880px;
+  margin-inline: auto;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border: 1px solid var(--aigas-line-strong);
+  border-radius: var(--aigas-radius-md);
+  background: var(--aigas-surface);
+  transition: border-color var(--aigas-dur-state) var(--aigas-ease-state), box-shadow var(--aigas-dur-state) var(--aigas-ease-state);
+}
+#secure-chat .composer-box:focus-within {
+  border-color: var(--aigas-primary);
+  box-shadow: 0 0 0 1px var(--aigas-primary);
+}
+#secure-chat .composer-box.is-busy { opacity: 0.9; }
+
+#secure-chat .composer-input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  max-block-size: 168px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--aigas-ink);
+  font-size: var(--aigas-text-body-lg-size);
+  line-height: 1.75;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+}
+#secure-chat .composer-input::placeholder { color: var(--aigas-placeholder); }
+#secure-chat .composer-input:disabled { opacity: var(--aigas-opacity-disabled); cursor: not-allowed; }
+
+#secure-chat .composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#secure-chat .composer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  font-size: 11px;
+  color: var(--aigas-ink-subtle);
+}
+#secure-chat .sc-meta__shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--aigas-primary);
+}
+
+#secure-chat .composer-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+#secure-chat .send-btn {
+  inline-size: 40px;
+  block-size: 40px;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-primary);
+  color: var(--aigas-on-primary);
+  cursor: pointer;
+  transition: background var(--aigas-dur-state) var(--aigas-ease-state);
+}
+#secure-chat .send-btn:hover { background: var(--aigas-primary-hover); }
+#secure-chat .send-btn:disabled {
+  background: var(--aigas-disabled-bg);
+  color: var(--aigas-disabled-ink);
+  cursor: not-allowed;
+}
+#secure-chat .send-btn.is-stop { background: var(--aigas-danger); color: #fff; }
+#secure-chat .send-btn.is-stop:hover { background: var(--aigas-danger-hover); }
+
+#secure-chat .sc-composer__context {
+  inline-size: 100%;
+  max-inline-size: 880px;
+  margin: 0 auto;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--aigas-ink-subtle);
+}
+
+@media (max-width: 560px) {
+  #secure-chat .sc-composer__controls { gap: 6px; }
+  #secure-chat .sc-field__label { font-size: 10px; }
+  #secure-chat .sc-select { font-size: 11px; padding-inline: 6px; }
+}

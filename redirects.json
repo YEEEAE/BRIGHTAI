@@ -9,6 +9,14 @@
       "destination": "/about/"
     },
     {
+      "source": "/answer/ai-firewall-saudi-ar/",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/answer/pdpl-ai-compliance/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
       "source": "/app/lab",
       "destination": "/app/lab/"
     },
@@ -115,6 +123,34 @@
     {
       "source": "/authors/yazeed-alshareef/index.html",
       "destination": "/authors/yazeed-alshareef/"
+    },
+    {
+      "source": "/blog/ai-governance-framework-saudi-model/",
+      "destination": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "source": "/blog/ai-healthcare-saudi/",
+      "destination": "/knowledge/ai-governance-healthcare/"
+    },
+    {
+      "source": "/blog/ai-vision-2030-saudi/",
+      "destination": "/knowledge/sdaia-ai-adoption-framework/"
+    },
+    {
+      "source": "/blog/pdpl-audit/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/pdpl-data/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/sdaia-90-day-implementation-plan/",
+      "destination": "/knowledge/sdaia-ai-adoption-framework/"
+    },
+    {
+      "source": "/blog/sdaia-seven-principles-practical-guide/",
+      "destination": "/knowledge/saudi-ai-ethics-principles/"
     },
     {
       "source": "/compliance.html",
@@ -293,12 +329,20 @@
       "destination": "/knowledge/ai-governance-saudi/"
     },
     {
+      "source": "/docs/ai-risk-management/",
+      "destination": "/knowledge/ai-risk-assessment/"
+    },
+    {
       "source": "/docs/index.html",
       "destination": "/docs/"
     },
     {
       "source": "/docs/pdpl-ai-complete-guide",
       "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/docs/sdaia-ai-risk-management-framework/",
+      "destination": "/knowledge/sdaia-ai-adoption-framework/"
     },
     {
       "source": "/docs/topics/ai-data-security.html",
@@ -329,6 +373,14 @@
       "destination": "/knowledge/ai-governance-saudi/"
     },
     {
+      "source": "/en/",
+      "destination": "/"
+    },
+    {
+      "source": "/en/sales-deck/",
+      "destination": "/products/"
+    },
+    {
       "source": "/hub/ai-governance",
       "destination": "/docs/topics/ai-governance/"
     },
@@ -338,6 +390,14 @@
     },
     {
       "source": "/kernel.html",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/kernel/compliance/",
+      "destination": "/compliance/"
+    },
+    {
+      "source": "/kernel/connectors/",
       "destination": "/kernel/"
     },
     {
@@ -729,6 +789,14 @@
       "destination": "/app/lab/secure-chat/"
     },
     {
+      "source": "/lp/ecc/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/pdpl-statement/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
       "source": "/pillars/privacy.html",
       "destination": "/pillars/privacy/"
     },
@@ -905,6 +973,10 @@
       "destination": "/sitemap-index.xml"
     },
     {
+      "source": "/sitemap/",
+      "destination": "/docs/"
+    },
+    {
       "source": "/solutions.html",
       "destination": "/solutions/"
     },
@@ -1014,7 +1086,7 @@
     },
     {
       "source": "/solutions/manufacturing-ai-governance/",
-      "destination": "/solutions/enterprise/"
+      "destination": "/solutions/manufacturing/"
     },
     {
       "source": "/solutions/policy-to-control-mapping/",
@@ -1027,6 +1099,10 @@
     {
       "source": "/terms/index.html",
       "destination": "/terms/"
+    },
+    {
+      "source": "/tools/ai-risk-register/",
+      "destination": "/resources/ai-risk-register/"
     },
     {
       "source": "/trust.html",
