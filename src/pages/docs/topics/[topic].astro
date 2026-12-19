@@ -2,11 +2,32 @@
 import PageShell from '../../../components/PageShell.astro';
 import { knowledgeHubs, guidePath } from '../../../data/knowledge-hubs';
 
+interface DeepSection { title: string; paragraphs: string[]; links?: string[][] }
+interface HubChecklist { title: string; intro: string; items: string[] }
+interface HubFaq { question: string; answer: string }
+interface HubExtras { deepSections?: DeepSection[]; checklist?: HubChecklist; faqs?: HubFaq[] }
+
 export const prerender = true;
 export function getStaticPaths() {
   return knowledgeHubs.map(hub => ({ params: { topic: hub.slug }, props: { hub } }));
 }
 const { hub } = Astro.props;
+const extras = hub as unknown as HubExtras;
+const titles: Record<string, string> = {
+  'ai-governance': 'حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI',
+  'ai-risk': 'مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI',
+  'ai-data-security': 'أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI',
+};
+const sectorLinks: [string, string][] = [
+  ['/solutions/government/', 'حوكمة الذكاء الاصطناعي للحكومات'],
+  ['/solutions/finance/', 'حوكمة الذكاء الاصطناعي في المصارف'],
+  ['/solutions/healthcare/', 'حوكمة الذكاء الاصطناعي للرعاية الصحية'],
+  ['/solutions/enterprise/', 'حوكمة الذكاء الاصطناعي للشركات'],
+  ['/solutions/manufacturing/', 'حوكمة الذكاء الاصطناعي في التصنيع'],
+];
+const deepSections = extras.deepSections ?? [];
+const checklist = extras.checklist;
+const faqs = extras.faqs ?? [];
 const collection = {
   '@type': 'CollectionPage',
   mainEntity: {
@@ -19,21 +40,55 @@ const collection = {
     })),
   },
 };
+const faqSchema = faqs.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(item => ({
+    '@type': 'Question', name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+} : null;
 ---
-<PageShell title={`${hub.title} | BRIGHTAI`} description={hub.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: hub.title }]} structuredData={collection}>
+<PageShell title={titles[hub.slug] ?? `${hub.title} | BRIGHTAI`} description={hub.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: hub.title }]} structuredData={collection}>
   <header><h1>{hub.title}</h1><p class="lead">{hub.summary}</p></header>
+  {deepSections.map(section => (
+    <section class="block">
+      <h2>{section.title}</h2>
+      {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      {section.links && <ul class="list">{section.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>}
+    </section>
+  ))}
+  {checklist && (
+    <section class="block">
+      <h2>{checklist.title}</h2>
+      <p>{checklist.intro}</p>
+      <ol class="list">{checklist.items.map(item => <li>{item}</li>)}</ol>
+    </section>
+  )}
   <section class="block">
     <h2>أدلة عملية للبدء</h2>
     <p>{hub.guideIntro}</p>
-    <ul>{hub.guides.map(([slug, name]) => <li><a href={guidePath(slug)}>{name}</a></li>)}</ul>
+    <ul class="list">{hub.guides.map(([slug, name]) => <li><a href={guidePath(slug)}>{name}</a></li>)}</ul>
   </section>
   <section class="block">
     <h2>مختبرات تعليمية مرتبطة</h2>
     <p>{hub.labCheck}</p>
-    <ul>{hub.products.map(([slug, name]) => <li><a href={`/products/${slug}/`}>مختبر <bdi lang="en">{name}</bdi></a></li>)}</ul>
+    <ul class="list">{hub.products.map(([slug, name]) => <li><a href={`/products/${slug}/`}>مختبر <bdi lang="en">{name}</bdi></a></li>)}</ul>
+  </section>
+  <section class="block">
+    <h2>حوكمة الذكاء الاصطناعي حسب القطاع</h2>
+    <p>طبّق المسار نفسه على سياق قطاعك: البيانات والقرار والمراجعة المخولة والدليل المطلوب.</p>
+    <ul class="list">{sectorLinks.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
   </section>
   <section class="block">
     <h2>مرجع رسمي</h2>
     <p><a href={hub.source[1]} lang="en" dir="ltr">{hub.source[0]}</a></p>
   </section>
+  {faqs.length > 0 && (
+    <section class="block">
+      <h2>أسئلة شائعة</h2>
+      {faqs.map(item => <section><h3>{item.question}</h3><p>{item.answer}</p></section>)}
+    </section>
+  )}
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />}
 </PageShell>

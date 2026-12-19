@@ -6,12 +6,14 @@ const lines: Record<string,string[]> = {
   finance: ['M100 110H300','M300 110H500','M500 110V175'],
   healthcare: ['M100 110L300 55','M300 55L500 110','M100 110L300 165L500 110'],
   enterprise: ['M100 55L300 110','M100 110H300','M100 165L300 110'],
+  manufacturing: ['M100 145H300V55','M300 55L500 110','M300 110H500'],
 };
 const nodes: Record<string, Array<[number,number]>> = {
   government: [[100,145],[300,145],[500,145]],
   finance: [[100,110],[300,110],[500,110]],
   healthcare: [[100,110],[300,55],[500,110]],
   enterprise: [[100,55],[100,110],[100,165]],
+  manufacturing: [[100,145],[300,110],[500,110]],
 };
 ---
 <figure class={`sector-visual sector-diagram diagram-${kind}`}>

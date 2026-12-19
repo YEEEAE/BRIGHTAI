@@ -4,13 +4,14 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import { articleStructuredData } from '../../data/structured-data';
 export const prerender = true;
-const description = 'قائمة قرار عملية للموظفين قبل إدخال معلومات المنشأة في ChatGPT أو أي مساعد ذكاء اصطناعي خارجي.';
+const description = 'هل البيانات آمنة مع ChatGPT؟ قائمة قرار للموظف قبل إدخال معلومات المنشأة في أي مساعد ذكاء اصطناعي خارجي: تصنيف البيانات، الإعدادات، والتنقيح.';
 const article = articleStructuredData('حماية بيانات المنشأة عند استخدام ChatGPT', description, Astro.url.pathname);
 ---
-<PageShell title="حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI" description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'حماية بيانات المنشأة' }]} ogType="article" structuredData={article}>
+<PageShell title="هل البيانات آمنة مع ChatGPT؟ | BRIGHTAI" description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'حماية بيانات المنشأة' }]} ogType="article" structuredData={article}>
   <div class="reading-layout"><aside class="reading-nav" aria-label="في هذا الدليل"><h2>في هذا الدليل</h2><a href="#part-1">توقف واسأل هذه الأسئلة</a><a href="#part-2">مثال توضيحي</a><a href="#part-3">قاعدة مختصرة للفريق</a><a href="/docs/">← كل الأدلة</a></aside><article>
     <p class="eyebrow">قائمة قرار · 31 أكتوبر 2026</p><h1>حماية بيانات المنشأة عند استخدام ChatGPT</h1>
     <p class="lead">قبل لصق أي محتوى في أداة ذكاء اصطناعي، اسأل: هل أملك صلاحية مشاركة هذه البيانات مع هذه الخدمة لهذا الغرض؟ إذا لم تعرف الإجابة، لا تُدخلها حتى تتأكد من سياسة منشأتك وشروط الأداة.</p>
+        <p><strong>الإجابة المختصرة:</strong> لا تفترض أن بياناتك آمنة مع ChatGPT لمجرد استخدامه. الأمان يعتمد على نوع الحساب والإعدادات وشروط الخدمة ونوع البيانات التي تدخلها؛ المعلومات العامة قد تكون مناسبة وفق سياسة المنشأة، أما البيانات الداخلية والشخصية والسرية فلا تُدخل إلا عبر قناة معتمدة وبعد مراجعة مخولة.</p>
         <AnswerUnits slug="protect-company-data-chatgpt" />
     <section class="block" id="part-1"><h2>توقف واسأل هذه الأسئلة</h2>
       <p>لحماية بيانات الشركة عند استخدام ChatGPT، راجع سياسات منشأتك واحذف معرفات العملاء والمعلومات السرية من أي مثال غير معتمد. افحص نوع الحساب والإعدادات المتاحة قبل اتخاذ قرار مشاركة بيانات العمل.</p><ol class="list"><li><strong>هل تحتوي المادة بيانات شخصية أو صحية أو مالية أو بيانات عميل؟</strong> لا تشاركها قبل موافقة الجهة المختصة وتحديد أساس الاستخدام.</li><li><strong>هل هي سر تجاري أو اعتماد دخول أو كود داخلي؟</strong> استخدم بيئة معتمدة فقط، ولا تدخل كلمات مرور أو مفاتيح أو سجلات خام.</li><li><strong>هل وافق مالك البيانات؟</strong> امتلاك الملف لا يعني دائماً صلاحية إرساله إلى طرف خارجي.</li><li><strong>هل راجعت إعدادات الخدمة وشروطها؟</strong> تحقق من استخدام المدخلات، والاحتفاظ، وموقع المعالجة، والحساب المؤسسي المعتمد؛ تختلف التفاصيل حسب المنتج والعقد والإعداد.</li><li><strong>هل يمكن إنجاز المهمة بنص منقح؟</strong> أزل الأسماء والمعرفات والتفاصيل غير الضرورية، مع العلم أن التنقيح لا يضمن وحده إخفاء الهوية.</li></ol></section>

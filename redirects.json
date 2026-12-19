@@ -1089,6 +1089,14 @@
       "destination": "/solutions/manufacturing/"
     },
     {
+      "source": "/solutions/manufacturing.html",
+      "destination": "/solutions/manufacturing/"
+    },
+    {
+      "source": "/solutions/manufacturing/index.html",
+      "destination": "/solutions/manufacturing/"
+    },
+    {
       "source": "/solutions/policy-to-control-mapping/",
       "destination": "/kernel/"
     },

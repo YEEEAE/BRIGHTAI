@@ -25,7 +25,7 @@ const searchTopics: Record<string, string> = {
   firewall: 'جدار حماية الذكاء الاصطناعي',
   'risk-engine': 'تقييم مخاطر الذكاء الاصطناعي',
   'human-gate': 'الموافقات البشرية على قرارات AI',
-  ledger: 'سجل تدقيق الذكاء الاصطناعي',
+  ledger: 'سجل AI للذكاء الاصطناعي',
   'secure-chat': 'محادثة ذكاء اصطناعي مؤسسية',
 };
 const headings: Record<string, string> = {
@@ -34,6 +34,13 @@ const headings: Record<string, string> = {
   'human-gate': 'الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي',
   ledger: 'سجل تدقيق الذكاء الاصطناعي',
   'secure-chat': 'محادثة ذكاء اصطناعي مؤسسية آمنة',
+};
+const directAnswers: Record<string, string> = {
+  firewall: 'جدار حماية الذكاء الاصطناعي طبقة قرار بين تطبيق المنشأة والنموذج أو المورد: تفحص المدخلات والمخرجات وفق سياسة، ثم تسمح أو تنقح أو تطلب مراجعة أو تحظر. يختلف عن جدار حماية الشبكة لأنه يتعامل مع سياق الطلب والمحتوى، ويحتاج هوية وصلاحية وسجلًا.',
+  'risk-engine': 'تقييم مخاطر الذكاء الاصطناعي هو توثيق حالة استخدام وبياناتها والضرر المحتمل واحتماله وأثره، ثم ربط الخطر بضابط ومالك واختبار وقرار معالجة. لا يبدأ التقييم من اسم النموذج، بل من الغرض والمتأثرين والبيانات.',
+  'human-gate': 'الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي تعني وجود شخص مخول يراجع المخرج أو الإجراء قبل تنفيذه، مع صلاحية رفض واضحة. يُخزن القرار ويُربط بالمهمة والنسخة والمدة، ويرفض النظام التنفيذ عند غياب القرار أو انتهاء صلاحيته.',
+  ledger: 'سجل AI للذكاء الاصطناعي (AI Audit Trail) هو الحد الأدنى من الأدلة الذي يربط القرار بوقته وسياسة العمل والفاعل المخول. ليس نسخة كاملة من كل محادثة، ولا يثبت صحة القرار وحده؛ قيمته في قابلية الفحص والتصدير والتحقق من سلامة الدليل.',
+  'secure-chat': 'محادثة الذكاء الاصطناعي المؤسسية هي واجهة محكومة لاستخدام الموظف مع نموذج معتمد، ضمن بيانات وصلاحيات وقناة ومراجعة محددة. الأمان يأتي من السياسة والتحكم فيما يُرسل ومن يصل، لا من اسم المنتج.',
 };
 const description = `${searchTopics[slug]} للمنشآت السعودية: ${purpose}`;
 const [guideSlug, guideTitle] = productGuides[slug as keyof typeof productGuides];
@@ -49,7 +56,7 @@ const faqPage = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer:
 <PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} structuredData={faqPage} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
   <LabShell kind={slug} heading={headings[slug]}><p>تحتفظ مساحة الحساب بنتائج تجربتك ببيانات اصطناعية خلال نافذة التجربة.</p></LabShell>
   <section class="product-intro" id="product-details">
-    <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p><p>{labFocus}</p></div>
+    <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p><p>{directAnswers[slug]}</p><p>{labFocus}</p></div>
     <aside class="product-meta"><span class="product-mark"><ProductIcon kind={slug}/></span><div><p>منتج مستقل ضمن المنظومة</p><a class="ghost" href="/products/">كل المنتجات ←</a></div></aside>
   </section>
   <p class="note">استخدم بيانات اصطناعية في المختبر. راجع <a href="/trust/">حالة الأدلة التشغيلية</a> قبل مشاركة بيانات فعلية أو اعتماد المنتج.</p>

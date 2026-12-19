@@ -21,8 +21,23 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
 })) };
 const articleTitles = new Map(articles.map(item => [item.href.replace(/^\/knowledge\//, '').replace(/\/$/, ''), item.title]));
 const related = guide.related.map(slug => ({ slug, title: articleTitles.get(slug) })).filter(item => item.title);
+// SERP titles are trimmed to fit the result line; the H1 keeps the full guide title.
+const seoTitles: Record<string, string> = {
+  'ai-bias-fairness': 'التحيز والعدالة في أنظمة الذكاء الاصطناعي | BRIGHTAI',
+  'ai-contract-clauses': 'بنود عقود الذكاء الاصطناعي: قائمة مراجعة | BRIGHTAI',
+  'ai-cybersecurity-nca': 'حوكمة الذكاء الاصطناعي وضوابط NCA ECC | BRIGHTAI',
+  'ai-data-residency-saudi': 'إقامة بيانات الذكاء الاصطناعي في السعودية | BRIGHTAI',
+  'ai-employee-training': 'تدريب الموظفين على الذكاء الاصطناعي | BRIGHTAI',
+  'ai-governance-committee-raci': 'لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI | BRIGHTAI',
+  'ai-inventory-register': 'سجل جرد استخدامات الذكاء الاصطناعي | BRIGHTAI',
+  'data-governance-vs-ai-governance': 'حوكمة البيانات وحوكمة الذكاء الاصطناعي | BRIGHTAI',
+  'deepfake-policy-organizations': 'سياسة التزييف العميق للمنشآت | BRIGHTAI',
+  'saudi-ai-regulators-map': 'الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي | BRIGHTAI',
+  'shadow-ai-detection': 'اكتشاف Shadow AI: الاستخدامات غير المعتمدة | BRIGHTAI',
+};
+const pageTitle = seoTitles[guide.slug] ?? `${guide.title} | BRIGHTAI`;
 ---
-<PageShell title={`${guide.title} | BRIGHTAI`} description={guide.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: guide.title }]} ogType="article" structuredData={article} editorial={guide.editorial}>
+<PageShell title={pageTitle} description={guide.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: guide.title }]} ogType="article" structuredData={article} editorial={guide.editorial}>
   <article class="practical-guide">
     <header>
       <p class="eyebrow">{guide.tag}</p>
