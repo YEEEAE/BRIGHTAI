@@ -430,7 +430,7 @@ th[aria-sort="descending"] .ai-rich-sort::after { content: ' ↓'; }
 .ai-gu-action-confirm { border-color: var(--app-warning, #714607); background: color-mix(in srgb, var(--app-warning, #714607) 6%, transparent); }
 .capability-panel .capability-panel-title { margin: 0; font-size: 1.05rem; }
 .capability-action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; min-block-size: 40px; }
-.capability-action-mode { font-size: 0.68rem; font-weight: 600; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid currentColor; color: var(--workbench-muted, #565656); }
+.capability-action-mode { font-size: 0.68rem; font-weight: 600; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid currentColor; color: inherit; }
 .capability-action[aria-pressed="true"] { border-color: var(--workbench-action, #101010); box-shadow: inset 0 0 0 1px var(--workbench-action, #101010); }
 .ai-gu-bindings summary:focus-visible,
 .capability-action:focus-visible,

@@ -1,0 +1,66 @@
+---
+// R12.8.2-G-D02 — Operational overview. Every metric value is written by the
+// kernel controller from tenant-scoped API responses; unknown data is shown as
+// an explicit loading/unavailable/restricted state, never as zero.
+interface Props { locale?: string }
+const { locale } = Astro.props;
+---
+<section class="kops-panel kops-overview" aria-labelledby="kops-overview-title" data-ops-overview>
+  <header class="kops-panel__head">
+    <div class="kops-panel__intro">
+      <p class="kops-overline">OPERATIONAL OVERVIEW</p>
+      <h2 id="kops-overview-title" class="kops-title">نظرة تشغيلية على الحوكمة</h2>
+      <p class="kops-lede">مؤشرات مشتقة من استجابات الخادم الفعلية لمساحة العمل الحالية. القيمة غير المتاحة تظهر بوضوح ولا تُستبدل بصفر.</p>
+    </div>
+  </header>
+
+  <dl class="aigas-metrics kops-metrics">
+    <div class="aigas-metric kops-metric" data-ops-metric="active_workflows" data-state="loading">
+      <dt class="aigas-metric__label">مسارات عمل نشطة</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ تحميل مسارات العمل…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="pending_approvals" data-state="loading">
+      <dt class="aigas-metric__label">مراجعات بشرية معلقة</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ تحميل طلبات المراجعة…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="risk_exposure" data-state="loading">
+      <dt class="aigas-metric__label">أعلى تعرض للمخاطر</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ تحميل تقييمات المخاطر…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="security_findings" data-state="loading">
+      <dt class="aigas-metric__label">قرارات الجدار غير التمرير</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ قراءة فحوص جدار الحماية…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="evidence_integrity" data-state="loading">
+      <dt class="aigas-metric__label">سلامة سلسلة الأدلة</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ التحقق من سلسلة الأدلة…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="product_availability" data-state="loading">
+      <dt class="aigas-metric__label">المنتجات المفعّلة</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ تحميل حالة المنتجات…</span></dd>
+    </div>
+    <div class="aigas-metric kops-metric" data-ops-metric="usage_quota" data-state="loading">
+      <dt class="aigas-metric__label">حصة الاستدلال الاصطناعي</dt>
+      <dd><span class="aigas-metric__value" data-metric-value>…</span><span class="aigas-metric__note" data-metric-note>جارٍ تحميل حالة الحصة…</span></dd>
+    </div>
+  </dl>
+
+  <div class="kops-viz-grid" aria-label="توزيعات تشغيلية من البيانات الحقيقية">
+    <section class="kops-viz" data-ops-viz="workflow_states" data-state="loading" aria-labelledby="kops-viz-workflows">
+      <h3 id="kops-viz-workflows" class="kops-subhead">توزيع حالات مسارات العمل</h3>
+      <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <ul class="kops-bars" data-viz-list aria-label="عدد مسارات العمل لكل حالة"></ul>
+    </section>
+    <section class="kops-viz" data-ops-viz="risk_distribution" data-state="loading" aria-labelledby="kops-viz-risk">
+      <h3 id="kops-viz-risk" class="kops-subhead">توزيع مستويات المخاطر</h3>
+      <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <ul class="kops-bars" data-viz-list aria-label="عدد التقييمات لكل مستوى مخاطر"></ul>
+    </section>
+    <section class="kops-viz" data-ops-viz="approval_status" data-state="loading" aria-labelledby="kops-viz-approvals">
+      <h3 id="kops-viz-approvals" class="kops-subhead">توزيع طلبات المراجعة</h3>
+      <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <ul class="kops-bars" data-viz-list aria-label="عدد طلبات المراجعة لكل حالة"></ul>
+    </section>
+  </div>
+  {locale ? <p class="kops-sr-only" data-kops-locale>{locale}</p> : null}
+</section>

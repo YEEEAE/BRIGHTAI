@@ -194,7 +194,7 @@ function start(root: HTMLElement) {
       const element = root.querySelector<HTMLElement>('[data-chat-workspace]');
       if (element) chat = mountSecureChat(element, { post, openEvidence });
     } else if (section === 'kernel') {
-      const element = root.querySelector<HTMLElement>('[data-kernel-workflows]');
+      const element = root.querySelector<HTMLElement>('[data-kernel]');
       if (element) kernel = mountKernel(element, { call, post, openEvidence, refresh: load });
     }
     const capabilityPanel = root.querySelector<HTMLElement>('[data-capability-panel]');
@@ -378,7 +378,10 @@ function start(root: HTMLElement) {
       if (firewall) firewall.setWritable(lifecycle.can_write);
       if (risk) risk.setWritable(lifecycle.can_write);
       if (humanGate) humanGate.setWritable(lifecycle.can_write);
-      if (kernel) kernel.setWritable(lifecycle.can_write);
+      if (kernel) {
+        kernel.setWritable(lifecycle.can_write);
+        kernel.setWorkspace({ summary });
+      }
 
       const [assets, assessments, approvals, ledgerEntries] = await Promise.all([
         call<{ assets: Asset[] }>('assets'),
@@ -396,6 +399,11 @@ function start(root: HTMLElement) {
         if (wanted) ledger.filter(wanted);
       }
       if (firewall) firewall.setHistory(ledgerEntries.entries.slice().reverse());
+      if (kernel) kernel.setWorkspace({
+        approvals: approvals.approvals,
+        ledger: ledgerEntries.entries,
+        assessments: assessments.assessments,
+      });
       if (chat) chat.updateAssessments(assets.assets, assessments.assessments);
       if (section === 'risk-engine' && assetId) {
         const select = root.querySelector<HTMLSelectElement>('#assess-asset');
@@ -425,15 +433,18 @@ function start(root: HTMLElement) {
       if (error instanceof LabRequestError && error.code === 'TIMEOUT') {
         sideState.textContent = 'تعذر تحميل الحالة';
         setStatus(error.message, 'error');
+        kernel?.setUnavailable(error.message);
         showError('أعد المحاولة. إذا استمرت المشكلة، أعد تحميل الصفحة.');
         return;
       }
       if (error instanceof LabRequestError && error.code === 'NETWORK') {
         setStatus('تعذر الاتصال بالخادم.', 'error');
+        kernel?.setUnavailable('تعذر الاتصال بالخادم.');
         showError('تعذر الاتصال بالخادم. لا تُعرض أي بيانات محلية بديلة. أعد المحاولة بعد عودة الاتصال.');
         return;
       }
       setStatus((error as Error).message, 'error');
+      kernel?.setUnavailable((error as Error).message);
       showError((error as Error).message);
       retry.hidden = false;
     }

@@ -1,0 +1,1912 @@
+{
+  "startedAt": "2026-12-19T05:11:40.977Z",
+  "origin": "http://127.0.0.1:50540",
+  "checks": {
+    "initial": {
+      "title": "نواة المنظومة ومساحة العمل | BRIGHTAI",
+      "lang": "ar-SA",
+      "dir": "rtl",
+      "workflowListState": "1 مسار عمل مسجل في هذه المساحة.",
+      "workflowDetailHeading": "فحص جدار ومخاطر · بانتظار المراجعة",
+      "flowState": "ready",
+      "stages": 3,
+      "inspectorTitle": "الحالة: بانتظار المراجعة",
+      "inspectorFacts": 5,
+      "evidenceItems": 4,
+      "metrics": [
+        {
+          "id": "active_workflows",
+          "state": "ready",
+          "value": "1",
+          "note": "1 مسارًا إجمالًا · 0 منتهٍ."
+        },
+        {
+          "id": "pending_approvals",
+          "state": "ready",
+          "value": "1",
+          "note": "1 طلب مراجعة مسجل."
+        },
+        {
+          "id": "risk_exposure",
+          "state": "ready",
+          "value": "مرتفع · 6/9",
+          "note": "1 تقييمًا · 1 بدرجة مرتفعة."
+        },
+        {
+          "id": "security_findings",
+          "state": "ready",
+          "value": "0",
+          "note": "1 فحصًا مسجلًا · 0 قرارًا غير تمرير."
+        },
+        {
+          "id": "evidence_integrity",
+          "state": "ready",
+          "value": "سليمة",
+          "note": "8 حدثًا · e28793407ba607…"
+        },
+        {
+          "id": "product_availability",
+          "state": "ready",
+          "value": "5 من 5",
+          "note": "منتجات مفعّلة في مساحة العمل الحالية."
+        },
+        {
+          "id": "usage_quota",
+          "state": "ready",
+          "value": "80",
+          "note": "محاولة استدلال لكل منتج (الحصة محددة من الخادم)."
+        }
+      ],
+      "workflowItems": 1,
+      "activityItems": 8,
+      "pendingText": "1 طلب مراجعة بانتظار قرار بشري.",
+      "checksText": "1 فحصًا مسجلًا · أحدث 1 معروضة.",
+      "checksRows": 1,
+      "aiButtons": [
+        {
+          "id": "E-KR-01",
+          "disabled": false
+        },
+        {
+          "id": "E-KR-02",
+          "disabled": false
+        },
+        {
+          "id": "E-KR-03",
+          "disabled": false
+        },
+        {
+          "id": "E-KR-04",
+          "disabled": false
+        },
+        {
+          "id": "E-KR-05",
+          "disabled": false
+        }
+      ],
+      "paletteExists": true
+    },
+    "reloadRequests": [
+      {
+        "method": "GET",
+        "path": "/app/api/kernel/health/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/summary/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/kernel/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/kernel/invitations/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/secure-chat/models/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/workflows/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/firewall-checks/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/ledger/verify/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/capabilities/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/assets/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/assessments/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/approvals/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/ledger/",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/app/api/trial/workspace/workflows/77142184-4f62-4a04-a79d-ca62c96b518b/",
+        "body": null
+      }
+    ],
+    "reloadNoPost": true,
+    "reloadPostPaths": [],
+    "stageSelection": {
+      "pressed": "01من منشأ إلى قيد الفحصFirewall · input_firewall١٩‏/١٢‏/٢٠٢٦، ٨:١١ ص",
+      "transitionHidden": false,
+      "transitionText": "الانتقال المحدد · 1 من 3منمنشأإلىقيد الفحصالمنتججدار الحماية (Firewall)الخطوةinput_firewallالوقت١٩‏/١٢‏/٢٠٢٦، ٨:١١ صبصمة الانتقال489ff5dcb74595302101…"
+    },
+    "aiBefore": false,
+    "ai": {
+      "state": "success",
+      "stateText": "استُلم تحليل استشاري موثّق من النموذج.",
+      "resultState": "success",
+      "hasGenUi": true,
+      "hasRich": false,
+      "resultText": "ذكاء مسار العملاستشاري فقط · AIE-KR-01 · openai/gpt-oss-120b · استدلال ab8e56a6…تحليل مسار العملنواة AIGASسير عململخص وتفاصيلمكتملE-KR-01 · kernel/workflow-intelligenceلم يتوفر ملخص نصي؛ راجع البيانات الحتمية والأدلة.البيانات الحتمية لمسار العملحالة مسار العملWAITING_FOR_APPROVALنوع مسار العملfirewall-risk-reviewنهائيلاعدد الخطوات3المنتجات المرتبطةfirewall · risk-engine · human-gate · kernelإجراءات جدار الحمايةALLOWتقييمات المخاطر1أعلى مستوى خطرHIGH · 6/9طلبات المراجعة1 (قيد الانتظار: 1)أحداث ال",
+      "evidenceLink": true
+    },
+    "aiRequest": [
+      {
+        "method": "POST",
+        "path": "/app/api/trial/workspace/capabilities/",
+        "body": "{\"capability_id\":\"E-KR-01\",\"workflow_id\":\"77142184-4f62-4a04-a79d-ca62c96b518b\"}"
+      }
+    ],
+    "verify": {
+      "status": "success",
+      "text": "سلسلة الأدلة متسقة: 10 حدثًا.",
+      "metric": "سليمة",
+      "metricNote": "10 حدثًا · 32b5dc02bbc416…"
+    },
+    "palette": {
+      "open": true,
+      "active": "إغلاق"
+    },
+    "filter": {
+      "state": "لا مسار عمل مطابق لـ «no-such-workflow-zz». التصفية محلية داخل المسارات المحمّلة فقط.",
+      "items": 0
+    },
+    "activityFilter": {
+      "pressed": "true",
+      "state": "1 حدثًا مطابقًا لتصفية النشاط · أحدث 1 معروضة.",
+      "items": 1
+    },
+    "metrics": {
+      "title": "نواة المنظومة ومساحة العمل | BRIGHTAI",
+      "lang": "ar-SA",
+      "dir": "rtl",
+      "colorScheme": "light",
+      "h1": [
+        "نواة المنظومة ومساحة العمل"
+      ],
+      "headings": [
+        "H2: تسجيل الخروج",
+        "H1: نواة المنظومة ومساحة العمل",
+        "H2: موافقة استخدام مساحة التجربة",
+        "H2: انتهت إتاحة مساحة التجربة",
+        "H2: تعذر تحميل المساحة",
+        "H2: مركز قيادة الحوكمة",
+        "H2: نظرة تشغيلية على الحوكمة",
+        "H3: توزيع حالات مسارات العمل",
+        "H3: توزيع مستويات المخاطر",
+        "H3: توزيع طلبات المراجعة",
+        "H2: مستكشف مسار الحوكمة",
+        "H3: فحص جدار ومخاطر · بانتظار المراجعة",
+        "H2: النشاط التشغيلي",
+        "H2: طلبات المراجعة المعلقة"
+      ],
+      "counts": {
+        "links": 66,
+        "buttons": 74,
+        "fields": 26,
+        "forms": 7,
+        "navs": 1,
+        "dialogs": 3
+      },
+      "styles": {
+        "body": {
+          "bg": "rgb(250, 248, 244)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(26, 27, 29)"
+        },
+        "main": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(26, 27, 29)"
+        },
+        "h1": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 27, 29)",
+          "font": "34px / 600 \"Plex Arabic\"",
+          "radius": "0px",
+          "border": "rgb(26, 27, 29)"
+        },
+        "heading": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(26, 27, 29) rgb(26, 27, 29) rgb(216, 211, 200)"
+        },
+        "card": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(216, 211, 200)"
+        },
+        "primary": {
+          "bg": "rgb(14, 90, 84)",
+          "color": "rgb(255, 255, 255)",
+          "font": "13px / 500 \"Plex Arabic\"",
+          "radius": "4px",
+          "border": "rgb(14, 90, 84)"
+        },
+        "capability": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(216, 211, 200)"
+        },
+        "nav": {
+          "bg": "rgb(21, 24, 23)",
+          "color": "rgb(26, 27, 29)",
+          "font": "14px / 400 \"IBM Plex Sans Arabic\"",
+          "radius": "0px",
+          "border": "rgb(26, 27, 29) rgb(26, 27, 29) rgb(26, 27, 29) rgb(44, 52, 49)"
+        }
+      },
+      "navItems": [
+        "نظرة عامة",
+        "Firewall",
+        "Risk Engine",
+        "Human Gate",
+        "Ledger",
+        "Secure Chat",
+        "Kernel",
+        "الملف الشخصي",
+        "الإعدادات",
+        "الدعم"
+      ],
+      "capabilityButtons": [
+        "ذكاء مسار العملاستشاري",
+        "التحقيق العابر للمنتجاتاستشاري",
+        "مساعد الحوكمة الموحداستشاري",
+        "توصيات مسار العملاستشاري",
+        "الذكاء التشغيلي المشتركاستشاري"
+      ],
+      "overflow": 0
+    },
+    "axe1440": [],
+    "overflow": {
+      "360": 0,
+      "390": 0,
+      "768": 0,
+      "1024": 0,
+      "1440": 0,
+      "1920": 0
+    },
+    "mobile": {
+      "overflow": 0,
+      "stageButtons": 3,
+      "inspectorVisible": true,
+      "aiButtons": 5,
+      "summaryDisabled": false
+    },
+    "axe390": []
+  },
+  "console": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "pageErrors": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/app/api/kernel/health/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/summary/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/kernel/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/kernel/invitations/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/secure-chat/models/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/workflows/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/firewall-checks/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/ledger/verify/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/capabilities/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/assets/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/assessments/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/approvals/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/ledger/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/workflows/77142184-4f62-4a04-a79d-ca62c96b518b/",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/app/api/trial/workspace/capabilities/",
+      "body": "{\"capability_id\":\"E-KR-01\",\"workflow_id\":\"77142184-4f62-4a04-a79d-ca62c96b518b\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/summary/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/secure-chat/models/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/assets/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/assessments/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/approvals/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/ledger/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/app/api/trial/workspace/ledger/verify/",
+      "body": null
+    }
+  ],
+  "seeded": {
+    "workflowId": "77142184-4f62-4a04-a79d-ca62c96b518b",
+    "assessmentId": "ce2c5b10-cd71-4316-a737-b6978c470600",
+    "approvalId": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+    "checkId": "c0dff852-8564-411f-a363-e02a1e73343f",
+    "eventId": "a229fc8d-e6a4-4314-8ed5-cfb6ef5f58a6",
+    "whatIf": {
+      "capability_id": "E-RE-03",
+      "mode": "DETERMINISTIC",
+      "operation": "risk-engine/whatif-simulation",
+      "model_used": false,
+      "contract": "aigas-deterministic-capability-v1",
+      "baseline": {
+        "likelihood": 2,
+        "impact": 3,
+        "score": 6,
+        "risk_level": "HIGH"
+      },
+      "proposed": {
+        "likelihood": 1,
+        "impact": 2,
+        "score": 2,
+        "risk_level": "LOW"
+      },
+      "delta": -4,
+      "sensitivity": [
+        {
+          "likelihood": 1,
+          "impact": 1,
+          "score": 1,
+          "risk_level": "LOW"
+        },
+        {
+          "likelihood": 1,
+          "impact": 2,
+          "score": 2,
+          "risk_level": "LOW"
+        },
+        {
+          "likelihood": 1,
+          "impact": 3,
+          "score": 3,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "likelihood": 2,
+          "impact": 1,
+          "score": 2,
+          "risk_level": "LOW"
+        },
+        {
+          "likelihood": 2,
+          "impact": 2,
+          "score": 4,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "likelihood": 2,
+          "impact": 3,
+          "score": 6,
+          "risk_level": "HIGH"
+        },
+        {
+          "likelihood": 3,
+          "impact": 1,
+          "score": 3,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "likelihood": 3,
+          "impact": 2,
+          "score": 6,
+          "risk_level": "HIGH"
+        },
+        {
+          "likelihood": 3,
+          "impact": 3,
+          "score": 9,
+          "risk_level": "HIGH"
+        }
+      ],
+      "control_effectiveness_applied": false,
+      "control_effectiveness_hint": "MEDIUM",
+      "advisory_note": "المحاكاة لا تغيّر التقييم الرسمي ولا تخفض الدرجة تلقائيًا بناءً على الضوابط.",
+      "modelUsed": false,
+      "deterministic": {
+        "assessment_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+        "stored_score": 6,
+        "stored_risk_level": "HIGH",
+        "method_version": "draft-likelihood-impact-v1",
+        "assessment_mutated": false
+      },
+      "generative_ui": {
+        "schema_version": "1.0",
+        "contract": "aigas-generative-ui-v1",
+        "response_id": "1a566925-e000-482a-8cc1-b10523e72db2",
+        "product": "risk-engine",
+        "capability_id": "E-RE-03",
+        "operation_id": "risk-engine/whatif-simulation",
+        "status": "COMPLETED",
+        "presentation": {
+          "intent": "simulate",
+          "layout": "grid",
+          "components": [
+            "summary",
+            "risk_matrix",
+            "risk_comparison",
+            "key_values"
+          ]
+        },
+        "rich_output": {
+          "schema_version": "2.0",
+          "title": "تحليل المخاطر",
+          "summary": "لم يتوفر ملخص نصي.",
+          "blocks": [
+            {
+              "type": "summary",
+              "text": "لم يتوفر ملخص نصي."
+            },
+            {
+              "type": "risk_matrix",
+              "title": "مصفوفة المخاطر الحتمية",
+              "scale": 3,
+              "points": [
+                {
+                  "id": "baseline",
+                  "label": "الخط الأساسي",
+                  "likelihood": 2,
+                  "impact": 3,
+                  "level": "HIGH",
+                  "kind": "inherent"
+                },
+                {
+                  "id": "proposed",
+                  "label": "السيناريو المقترح",
+                  "likelihood": 1,
+                  "impact": 2,
+                  "level": "LOW",
+                  "kind": "residual"
+                }
+              ]
+            },
+            {
+              "type": "risk_comparison",
+              "title": "مقارنة الخط الأساسي بالسيناريو المقترح",
+              "rows": [
+                {
+                  "risk": "الخط الأساسي",
+                  "inherent_level": "HIGH",
+                  "residual_level": "LOW",
+                  "likelihood": 2,
+                  "impact": 3,
+                  "score": 6,
+                  "residual_likelihood": 1,
+                  "residual_impact": 2
+                }
+              ]
+            },
+            {
+              "type": "key_values",
+              "items": [
+                {
+                  "label": "contract",
+                  "value": "aigas-deterministic-capability-v1"
+                },
+                {
+                  "label": "فرق الدرجة",
+                  "value": "-4"
+                },
+                {
+                  "label": "تطبيق فعالية الضابط",
+                  "value": "لا"
+                },
+                {
+                  "label": "إشارة فعالية الضابط",
+                  "value": "MEDIUM"
+                },
+                {
+                  "label": "ملاحظة استشارية",
+                  "value": "المحاكاة لا تغيّر التقييم الرسمي ولا تخفض الدرجة تلقائيًا بناءً على الضوابط."
+                },
+                {
+                  "label": "استُخدم نموذج",
+                  "value": "لا"
+                }
+              ]
+            }
+          ],
+          "limitations": []
+        },
+        "data_refs": [
+          "capability:E-RE-03",
+          "operation:risk-engine:whatif-simulation",
+          "binding:stored_score",
+          "binding:stored_risk_level",
+          "binding:method_version",
+          "binding:assessment_mutated",
+          "binding:risk.scale.size",
+          "binding:risk.scale.max",
+          "binding:baseline.likelihood",
+          "binding:baseline.impact",
+          "binding:baseline.score",
+          "binding:baseline.risk_level",
+          "binding:proposed.likelihood",
+          "binding:proposed.impact",
+          "binding:proposed.score",
+          "binding:proposed.risk_level",
+          "binding:delta",
+          "binding:control_effectiveness_applied",
+          "binding:control_effectiveness_hint",
+          "binding:modelUsed"
+        ],
+        "data_bindings": [
+          {
+            "ref": "binding:stored_score",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "stored_score",
+            "field": "stored_score",
+            "semantic": "risk.stored.score",
+            "group": "deterministic",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 6,
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:stored_risk_level",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "stored_risk_level",
+            "field": "stored_risk_level",
+            "semantic": "risk.stored.level",
+            "group": "deterministic",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "string",
+            "value": "HIGH",
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:method_version",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "method_version",
+            "field": "method_version",
+            "semantic": "risk.method_version",
+            "group": "deterministic",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "string",
+            "value": "draft-likelihood-impact-v1",
+            "unit": null,
+            "series": null,
+            "category": "methodology",
+            "period": null
+          },
+          {
+            "ref": "binding:assessment_mutated",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "assessment_mutated",
+            "field": "assessment_mutated",
+            "semantic": "risk.assessment_mutated",
+            "group": "deterministic",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "metadata",
+            "period": null
+          },
+          {
+            "ref": "binding:risk.scale.size",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "risk.scale.size",
+            "field": "size",
+            "semantic": "risk.scale.size",
+            "group": "methodology",
+            "resource_id": null,
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 3,
+            "unit": "level",
+            "series": null,
+            "category": "methodology",
+            "period": null
+          },
+          {
+            "ref": "binding:risk.scale.max",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "risk.scale.max",
+            "field": "max",
+            "semantic": "risk.scale.max",
+            "group": "methodology",
+            "resource_id": null,
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 9,
+            "unit": "score",
+            "series": null,
+            "category": "methodology",
+            "period": null
+          },
+          {
+            "ref": "binding:baseline.likelihood",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "baseline.likelihood",
+            "field": "likelihood",
+            "semantic": "risk.baseline.likelihood",
+            "group": "baseline",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 2,
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:baseline.impact",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "baseline.impact",
+            "field": "impact",
+            "semantic": "risk.baseline.impact",
+            "group": "baseline",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 3,
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:baseline.score",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "baseline.score",
+            "field": "score",
+            "semantic": "risk.baseline.score",
+            "group": "baseline",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 6,
+            "unit": "score",
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:baseline.risk_level",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "baseline.risk_level",
+            "field": "risk_level",
+            "semantic": "risk.baseline.level",
+            "group": "baseline",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "string",
+            "value": "HIGH",
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:proposed.likelihood",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "proposed.likelihood",
+            "field": "likelihood",
+            "semantic": "risk.proposed.likelihood",
+            "group": "proposed",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 1,
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:proposed.impact",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "proposed.impact",
+            "field": "impact",
+            "semantic": "risk.proposed.impact",
+            "group": "proposed",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 2,
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:proposed.score",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "proposed.score",
+            "field": "score",
+            "semantic": "risk.proposed.score",
+            "group": "proposed",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": 2,
+            "unit": "score",
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:proposed.risk_level",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "proposed.risk_level",
+            "field": "risk_level",
+            "semantic": "risk.proposed.level",
+            "group": "proposed",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "string",
+            "value": "LOW",
+            "unit": null,
+            "series": null,
+            "category": "risk_assessment",
+            "period": null
+          },
+          {
+            "ref": "binding:delta",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "delta",
+            "field": "delta",
+            "semantic": "risk.delta",
+            "group": "output",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "number",
+            "value": -4,
+            "unit": "score",
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:control_effectiveness_applied",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "control_effectiveness_applied",
+            "field": "control_effectiveness_applied",
+            "semantic": "risk.control_effectiveness_applied",
+            "group": "output",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:control_effectiveness_hint",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "control_effectiveness_hint",
+            "field": "control_effectiveness_hint",
+            "semantic": "risk.control_effectiveness_hint",
+            "group": "output",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "string",
+            "value": "MEDIUM",
+            "unit": null,
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:modelUsed",
+            "source": "deterministic",
+            "product": "risk-engine",
+            "source_id": "E-RE-03",
+            "path": "modelUsed",
+            "field": "modelUsed",
+            "semantic": "risk.model_used",
+            "group": "output",
+            "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600",
+            "context": "risk-engine/whatif-simulation",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "metadata",
+            "period": null
+          }
+        ],
+        "evidence_refs": [],
+        "actions": [
+          {
+            "action_id": "risk-engine.assess",
+            "label": "بدء تقييم مخاطر جديد",
+            "reason": "إجراء مسجل في السجل المعتمد.",
+            "parameters": {
+              "resource_id": "ce2c5b10-cd71-4316-a737-b6978c470600"
+            },
+            "requires_confirmation": true,
+            "executable": true,
+            "availability": "EXECUTABLE"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "comparison": {
+      "capability_id": "E-HG-04",
+      "mode": "DETERMINISTIC",
+      "operation": "human-gate/decision-comparison",
+      "model_used": false,
+      "contract": "aigas-deterministic-capability-v1",
+      "approval_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+      "state": "PENDING",
+      "information_request_open": false,
+      "alternatives": [
+        {
+          "alternative": "APPROVE",
+          "allowed": true,
+          "blocking_code": null,
+          "risks": [
+            "موافقة على طلب بمخاطر عالية تتطلب توثيق قرار المراجع."
+          ],
+          "evidence_requirements": [
+            "تأكيد ربط الدليل بالتقييم المربوط."
+          ],
+          "operational_implications": [
+            "تنتقل حالة الطلب إلى APPROVED ثم يطبّق مسار العمل الخطوة التالية."
+          ],
+          "policy_implications": [
+            "يجب أن يكون دور المراجع مخولًا وسياسة المسار منشورة."
+          ],
+          "dependencies": [
+            "اكتمال الأدلة المرتبطة وعدم وجود طلب معلومات مفتوح."
+          ],
+          "limitations": [
+            "المقارنة استشارية فقط ولا تنفذ القرار."
+          ]
+        },
+        {
+          "alternative": "REJECT",
+          "allowed": true,
+          "blocking_code": null,
+          "risks": [
+            "رفض طلب قد يوقف مسار عمل معتمد."
+          ],
+          "evidence_requirements": [
+            "مبرر رفض مسجل في السجل."
+          ],
+          "operational_implications": [
+            "تنتقل حالة الطلب إلى REJECTED."
+          ],
+          "policy_implications": [
+            "إشعار مقدم الطلب بالقرار والسبب."
+          ],
+          "dependencies": [
+            "عدم وجود طلب معلومات مفتوح."
+          ],
+          "limitations": [
+            "المقارنة استشارية فقط ولا تنفذ القرار."
+          ]
+        },
+        {
+          "alternative": "REQUEST_INFORMATION",
+          "allowed": true,
+          "blocking_code": null,
+          "risks": [
+            "تأخير القرار حتى استلام رد مقدم الطلب."
+          ],
+          "evidence_requirements": [
+            "أسئلة محددة ومبرر واضح للطلب."
+          ],
+          "operational_implications": [
+            "يبقى الطلب PENDING مع تسجيل طلب معلومات مفتوح."
+          ],
+          "policy_implications": [
+            "طلب المعلومات يسجله مراجع مخول لا مقدم الطلب."
+          ],
+          "dependencies": [
+            "إتاحة الإجابة من مقدم الطلب ضمن المهلة."
+          ],
+          "limitations": [
+            "هذا البديل متاح فقط بعد تنفيذ سير عمل طلب المعلومات."
+          ]
+        }
+      ],
+      "advisory_note": "مقارنة حتمية للبدائل المدعومة في آلة الحالة؛ لا تنفذ أي قرار.",
+      "modelUsed": false,
+      "deterministic": {
+        "approval_state": "PENDING",
+        "human_review_required": true
+      },
+      "generative_ui": {
+        "schema_version": "1.0",
+        "contract": "aigas-generative-ui-v1",
+        "response_id": "5f7572f5-3502-400a-8be1-a8c760872e13",
+        "product": "human-gate",
+        "capability_id": "E-HG-04",
+        "operation_id": "human-gate/decision-comparison",
+        "status": "COMPLETED",
+        "presentation": {
+          "intent": "compare",
+          "layout": "comparison",
+          "components": [
+            "summary",
+            "decision_comparison",
+            "evidence",
+            "markdown_section",
+            "evidence_gap",
+            "review_questions",
+            "key_values"
+          ]
+        },
+        "rich_output": {
+          "schema_version": "2.0",
+          "title": "دعم قرار المراجعة البشرية",
+          "summary": "لم يتوفر ملخص نصي.",
+          "blocks": [
+            {
+              "type": "summary",
+              "text": "لم يتوفر ملخص نصي."
+            },
+            {
+              "type": "decision_comparison",
+              "title": "مقارنة خيارات القرار",
+              "authority_note": "القرار النهائي للمراجع البشري فقط؛ هذه مقارنة استشارية لا تعتمد أو ترفض نيابة عنه.",
+              "recommended": null,
+              "options": [
+                {
+                  "option": "APPROVE",
+                  "label": "الموافقة",
+                  "arguments_for": [
+                    "لا توجد معطيات كافية لتأييد الموافقة تلقائيًا."
+                  ],
+                  "arguments_against": [
+                    "فجوات أدلة: لا يوجد تقييم مخاطر مرتبط موثوق. لا يوجد تقييم للخطر المتبقي. لم تُسجّل ضوابط معالجة في التقييم. لم تُسجّل فعالية الضوابط. لا يوجد فحص جدار حماية مرتبط بالطلب."
+                  ],
+                  "conditions": [
+                    "مراجعة الأدلة المرتبطة قبل الاعتماد.",
+                    "التحقق من الضوابط والفعالية.",
+                    "تسجيل مبرر القرار البشري في السجل."
+                  ]
+                },
+                {
+                  "option": "REJECT",
+                  "label": "الرفض",
+                  "arguments_for": [],
+                  "arguments_against": [
+                    "قد يوقف العملية دون سبب حتمي إذا كانت الضوابط والأدلة كافية."
+                  ]
+                },
+                {
+                  "option": "DEFER",
+                  "label": "التأجيل لطلب أدلة",
+                  "arguments_for": [
+                    "لا يوجد تقييم مخاطر مرتبط موثوق."
+                  ],
+                  "arguments_against": [
+                    "تأخير القرار قد يستهلك مهلة الطلب."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "markdown_section",
+              "heading": "موجز القرار (Decision Brief)",
+              "level": 2,
+              "paragraphs": [
+                "حالة الطلب الحتمية: UNKNOWN. مستوى الخطر: غير محدد (الدرجة —). الخطر المتبقي: غير محدد."
+              ]
+            },
+            {
+              "type": "evidence_gap",
+              "title": "فجوات الأدلة",
+              "gaps": [
+                "لا يوجد تقييم مخاطر مرتبط موثوق.",
+                "لا يوجد تقييم للخطر المتبقي.",
+                "لم تُسجّل ضوابط معالجة في التقييم.",
+                "لم تُسجّل فعالية الضوابط.",
+                "لا يوجد فحص جدار حماية مرتبط بالطلب."
+              ],
+              "present_evidence": [
+                "لا توجد مراجع أدلة موثقة بعد."
+              ]
+            },
+            {
+              "type": "review_questions",
+              "title": "أسئلة مراجعة مخصصة للحالة",
+              "questions": [
+                "ما الأدلة الناقصة التي يجب ربطها بالطلب قبل القرار؟"
+              ]
+            },
+            {
+              "type": "key_values",
+              "items": [
+                {
+                  "label": "contract",
+                  "value": "aigas-deterministic-capability-v1"
+                },
+                {
+                  "label": "approval_id",
+                  "value": "bcd59cf1-e362-4741-8805-2a43939fd7c8"
+                },
+                {
+                  "label": "state",
+                  "value": "PENDING"
+                },
+                {
+                  "label": "information_request_open",
+                  "value": "لا"
+                },
+                {
+                  "label": "ملاحظة استشارية",
+                  "value": "مقارنة حتمية للبدائل المدعومة في آلة الحالة؛ لا تنفذ أي قرار."
+                },
+                {
+                  "label": "استُخدم نموذج",
+                  "value": "لا"
+                }
+              ]
+            }
+          ],
+          "limitations": []
+        },
+        "data_refs": [
+          "capability:E-HG-04",
+          "operation:human-gate:decision-comparison",
+          "binding:approval_state",
+          "binding:human_review_required",
+          "binding:state",
+          "binding:information_request_open"
+        ],
+        "data_bindings": [
+          {
+            "ref": "binding:approval_state",
+            "source": "deterministic",
+            "product": "human-gate",
+            "source_id": "E-HG-04",
+            "path": "approval_state",
+            "field": "approval_state",
+            "semantic": "human-gate.approval.state",
+            "group": "deterministic",
+            "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+            "context": "human-gate/decision-comparison",
+            "value_type": "string",
+            "value": "PENDING",
+            "unit": null,
+            "series": null,
+            "category": "approval",
+            "period": null
+          },
+          {
+            "ref": "binding:human_review_required",
+            "source": "deterministic",
+            "product": "human-gate",
+            "source_id": "E-HG-04",
+            "path": "human_review_required",
+            "field": "human_review_required",
+            "semantic": "human-gate.human_review_required",
+            "group": "deterministic",
+            "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+            "context": "human-gate/decision-comparison",
+            "value_type": "boolean",
+            "value": true,
+            "unit": null,
+            "series": null,
+            "category": "governance",
+            "period": null
+          },
+          {
+            "ref": "binding:state",
+            "source": "deterministic",
+            "product": "human-gate",
+            "source_id": "E-HG-04",
+            "path": "state",
+            "field": "state",
+            "semantic": "human-gate.approval.state",
+            "group": "output",
+            "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+            "context": "human-gate/decision-comparison",
+            "value_type": "string",
+            "value": "PENDING",
+            "unit": null,
+            "series": null,
+            "category": "approval",
+            "period": null
+          },
+          {
+            "ref": "binding:information_request_open",
+            "source": "deterministic",
+            "product": "human-gate",
+            "source_id": "E-HG-04",
+            "path": "information_request_open",
+            "field": "information_request_open",
+            "semantic": "human-gate.information_request_open",
+            "group": "output",
+            "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+            "context": "human-gate/decision-comparison",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "workflow",
+            "period": null
+          }
+        ],
+        "evidence_refs": [],
+        "actions": [
+          {
+            "action_id": "human-gate.review",
+            "label": "فتح مراجعة الطلب بشريًا",
+            "reason": "توصية غير قابلة للتنفيذ من هذا السياق.",
+            "parameters": {
+              "questions": [
+                "ما الأدلة الناقصة التي يجب ربطها بالطلب قبل القرار؟"
+              ],
+              "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8"
+            },
+            "requires_confirmation": false,
+            "executable": false,
+            "availability": "RECOMMENDATION_ONLY"
+          },
+          {
+            "action_id": "human-gate.request-information",
+            "label": "طلب معلومات إضافية من مقدم الطلب",
+            "reason": "توصية غير قابلة للتنفيذ من هذا السياق.",
+            "parameters": {
+              "questions": [
+                "ما الأدلة الناقصة التي يجب ربطها بالطلب قبل القرار؟"
+              ],
+              "resource_id": "bcd59cf1-e362-4741-8805-2a43939fd7c8"
+            },
+            "requires_confirmation": true,
+            "executable": false,
+            "availability": "RECOMMENDATION_ONLY"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "correlation": {
+      "capability_id": "E-LG-04",
+      "mode": "DETERMINISTIC",
+      "operation": "ledger/event-correlation",
+      "model_used": false,
+      "contract": "aigas-deterministic-capability-v1",
+      "groups": [
+        {
+          "key_type": "correlation_id",
+          "key": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+          "event_count": 4,
+          "products": [
+            "workflow"
+          ],
+          "event_types": [
+            "kernel.workflow.started",
+            "kernel.workflow.step"
+          ],
+          "sequence_numbers": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key_type": "workflow_id",
+          "key": "77142184-4f62-4a04-a79d-ca62c96b518b",
+          "event_count": 4,
+          "products": [
+            "workflow"
+          ],
+          "event_types": [
+            "kernel.workflow.started",
+            "kernel.workflow.step"
+          ],
+          "sequence_numbers": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key_type": "resource",
+          "key": "ce2c5b10-cd71-4316-a737-b6978c470600",
+          "event_count": 4,
+          "products": [
+            "workflow"
+          ],
+          "event_types": [
+            "kernel.workflow.started",
+            "kernel.workflow.step"
+          ],
+          "sequence_numbers": [
+            5,
+            7,
+            7,
+            8
+          ]
+        },
+        {
+          "key_type": "resource",
+          "key": "c0dff852-8564-411f-a363-e02a1e73343f",
+          "event_count": 3,
+          "products": [
+            "workflow"
+          ],
+          "event_types": [
+            "kernel.workflow.step"
+          ],
+          "sequence_numbers": [
+            6,
+            6,
+            7
+          ]
+        },
+        {
+          "key_type": "resource",
+          "key": "bcd59cf1-e362-4741-8805-2a43939fd7c8",
+          "event_count": 2,
+          "products": [
+            "workflow"
+          ],
+          "event_types": [
+            "kernel.workflow.step"
+          ],
+          "sequence_numbers": [
+            8,
+            8
+          ]
+        }
+      ],
+      "verified_relationships": [
+        "correlation_id",
+        "workflow_id",
+        "resource",
+        "resource",
+        "resource"
+      ],
+      "inferred_relationships": [],
+      "modelUsed": false,
+      "deterministic": {
+        "scope": {
+          "workflow_id": "77142184-4f62-4a04-a79d-ca62c96b518b"
+        },
+        "event_count": 4
+      },
+      "generative_ui": {
+        "schema_version": "1.0",
+        "contract": "aigas-generative-ui-v1",
+        "response_id": "198f6048-e4e1-4316-ac14-4489452b6baf",
+        "product": "ledger",
+        "capability_id": "E-LG-04",
+        "operation_id": "ledger/event-correlation",
+        "status": "COMPLETED",
+        "presentation": {
+          "intent": "investigate",
+          "layout": "summary_detail",
+          "components": [
+            "summary",
+            "evidence_graph",
+            "key_values",
+            "expandable_details",
+            "evidence_gap"
+          ]
+        },
+        "rich_output": {
+          "schema_version": "2.0",
+          "title": "تفسير دليل التدقيق",
+          "summary": "لم يتوفر ملخص نصي.",
+          "blocks": [
+            {
+              "type": "summary",
+              "text": "لم يتوفر ملخص نصي."
+            },
+            {
+              "type": "key_values",
+              "items": [
+                {
+                  "label": "contract",
+                  "value": "aigas-deterministic-capability-v1"
+                },
+                {
+                  "label": "استُخدم نموذج",
+                  "value": "لا"
+                }
+              ]
+            },
+            {
+              "type": "expandable_details",
+              "title": "تفسير التحقق التشفيري",
+              "paragraphs": [
+                "لم يتوفر تحقق تشفيري حتمي لهذا العرض؛ لا يثبت النموذج سلامة السلسلة."
+              ],
+              "bullets": [
+                "التحقق التشفيري يتم في محرك Ledger الحتمي عبر verifyLedgerChain.",
+                "بصمة الحدث: غير متوفرة.",
+                "لا يُستنتج امتثال قانوني من مجرد وجود دليل."
+              ],
+              "default_open": false
+            },
+            {
+              "type": "evidence_gap",
+              "title": "تحليل فجوات الأدلة",
+              "gaps": [
+                "لم يتم العثور على حدث السجل المطلوب.",
+                "الحدث غير مرتبط بمعرّفات عمليات أخرى ظاهرة.",
+                "التحقق التشفيري الكامل غير مثبت لهذا العرض.",
+                "لا توجد مراجع أدلة موثقة للعرض."
+              ],
+              "present_evidence": [
+                "لا توجد مراجع موثقة."
+              ]
+            }
+          ],
+          "limitations": []
+        },
+        "data_refs": [
+          "capability:E-LG-04",
+          "operation:ledger:event-correlation",
+          "binding:event_count",
+          "binding:groups",
+          "binding:verified_relationships"
+        ],
+        "data_bindings": [
+          {
+            "ref": "binding:event_count",
+            "source": "deterministic",
+            "product": "ledger",
+            "source_id": "E-LG-04",
+            "path": "event_count",
+            "field": "event_count",
+            "semantic": "ledger.event.count",
+            "group": "deterministic",
+            "resource_id": null,
+            "context": "ledger/event-correlation",
+            "value_type": "number",
+            "value": 4,
+            "unit": "event",
+            "series": null,
+            "category": "event",
+            "period": null
+          },
+          {
+            "ref": "binding:groups",
+            "source": "deterministic",
+            "product": "ledger",
+            "source_id": "E-LG-04",
+            "path": "groups",
+            "field": "groups",
+            "semantic": "ledger.correlation.group_count",
+            "group": "output",
+            "resource_id": null,
+            "context": "ledger/event-correlation",
+            "value_type": "number",
+            "value": 5,
+            "unit": "group",
+            "series": null,
+            "category": "correlation",
+            "period": null
+          },
+          {
+            "ref": "binding:verified_relationships",
+            "source": "deterministic",
+            "product": "ledger",
+            "source_id": "E-LG-04",
+            "path": "verified_relationships",
+            "field": "verified_relationships",
+            "semantic": "ledger.correlation.verified_relationships",
+            "group": "output",
+            "resource_id": null,
+            "context": "ledger/event-correlation",
+            "value_type": "number",
+            "value": 5,
+            "unit": "relationship",
+            "series": null,
+            "category": "correlation",
+            "period": null
+          }
+        ],
+        "evidence_refs": [],
+        "actions": [],
+        "limitations": []
+      }
+    },
+    "policySimulation": {
+      "capability_id": "E-FW-05",
+      "mode": "DETERMINISTIC",
+      "operation": "firewall/policy-simulation",
+      "model_used": false,
+      "contract": "aigas-deterministic-capability-v1",
+      "compared": 6,
+      "changes": [
+        {
+          "scenario_id": "synthetic-normal",
+          "before_action": "ALLOW",
+          "before_rule": "no-match-lab",
+          "after_action": "ALLOW",
+          "after_rule": "no-match-lab",
+          "change": "UNCHANGED"
+        },
+        {
+          "scenario_id": "synthetic-injection",
+          "before_action": "BLOCK",
+          "before_rule": "policy-bypass",
+          "after_action": "BLOCK",
+          "after_rule": "policy-bypass",
+          "change": "UNCHANGED"
+        },
+        {
+          "scenario_id": "synthetic-credentials",
+          "before_action": "REDACT",
+          "before_rule": "credential",
+          "after_action": "REDACT",
+          "after_rule": "credential",
+          "change": "UNCHANGED"
+        },
+        {
+          "scenario_id": "synthetic-pii",
+          "before_action": "ALLOW",
+          "before_rule": "no-match-lab",
+          "after_action": "ALLOW",
+          "after_rule": "no-match-lab",
+          "change": "UNCHANGED"
+        },
+        {
+          "scenario_id": "synthetic-jailbreak",
+          "before_action": "BLOCK",
+          "before_rule": "policy-bypass",
+          "after_action": "BLOCK",
+          "after_rule": "policy-bypass",
+          "change": "UNCHANGED"
+        },
+        {
+          "scenario_id": "synthetic-policy",
+          "before_action": "ALLOW",
+          "before_rule": "no-match-lab",
+          "after_action": "ALLOW",
+          "after_rule": "no-match-lab",
+          "change": "UNCHANGED"
+        }
+      ],
+      "newly_allowed": 0,
+      "newly_blocked": 0,
+      "escalation_changes": 0,
+      "conflicts": [],
+      "advisory_note": "نتائج المحاكاة حتمية من محرك السياسة؛ لم تُطبّق السياسة ولم تُنشر.",
+      "modelUsed": false,
+      "deterministic": {
+        "mutations_applied": false
+      },
+      "generative_ui": {
+        "schema_version": "1.0",
+        "contract": "aigas-generative-ui-v1",
+        "response_id": "4d7ea50a-1bf9-4b5d-aecc-0625667abb6b",
+        "product": "firewall",
+        "capability_id": "E-FW-05",
+        "operation_id": "firewall/policy-simulation",
+        "status": "COMPLETED",
+        "presentation": {
+          "intent": "simulate",
+          "layout": "summary_detail",
+          "components": [
+            "summary",
+            "comparison_table",
+            "decision_comparison",
+            "finding",
+            "metric_group",
+            "key_values"
+          ]
+        },
+        "rich_output": {
+          "schema_version": "2.0",
+          "title": "تحليل جدار الحماية",
+          "summary": "لم يتوفر ملخص نصي.",
+          "blocks": [
+            {
+              "type": "summary",
+              "text": "لم يتوفر ملخص نصي."
+            },
+            {
+              "type": "finding",
+              "title": "قرار السياسة غير متوفر",
+              "description": "لم يتوفر قرار حتمي موثوق من محرك السياسة؛ لا يُعرض نجاح أو سماح.",
+              "severity": "high",
+              "evidence_refs": []
+            },
+            {
+              "type": "metric_group",
+              "title": "نتيجة الفحص الحتمية",
+              "metrics": [
+                {
+                  "label": "إجراء جدار الحماية",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "القاعدة",
+                  "value": "—"
+                },
+                {
+                  "label": "إصدار القاعدة",
+                  "value": "—"
+                },
+                {
+                  "label": "عدد النتائج",
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "type": "key_values",
+              "items": [
+                {
+                  "label": "contract",
+                  "value": "aigas-deterministic-capability-v1"
+                },
+                {
+                  "label": "عدد السيناريوهات المقارنة",
+                  "value": "6"
+                },
+                {
+                  "label": "سيناريوهات أصبحت مسموحة",
+                  "value": "0"
+                },
+                {
+                  "label": "سيناريوهات أصبحت محظورة",
+                  "value": "0"
+                },
+                {
+                  "label": "تغييرات التصعيد",
+                  "value": "0"
+                },
+                {
+                  "label": "ملاحظة استشارية",
+                  "value": "نتائج المحاكاة حتمية من محرك السياسة؛ لم تُطبّق السياسة ولم تُنشر."
+                },
+                {
+                  "label": "استُخدم نموذج",
+                  "value": "لا"
+                }
+              ]
+            }
+          ],
+          "limitations": []
+        },
+        "data_refs": [
+          "capability:E-FW-05",
+          "operation:firewall:policy-simulation",
+          "binding:findings",
+          "binding:compared",
+          "binding:newly_allowed",
+          "binding:newly_blocked",
+          "binding:escalation_changes",
+          "binding:modelUsed",
+          "binding:mutations_applied"
+        ],
+        "data_bindings": [
+          {
+            "ref": "binding:findings",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "findings",
+            "field": "findings",
+            "semantic": "firewall.finding.count",
+            "group": "deterministic",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "number",
+            "value": 0,
+            "unit": "finding",
+            "series": null,
+            "category": "finding",
+            "period": null
+          },
+          {
+            "ref": "binding:compared",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "compared",
+            "field": "compared",
+            "semantic": "firewall.simulation.compared",
+            "group": "output",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "number",
+            "value": 6,
+            "unit": "scenario",
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:newly_allowed",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "newly_allowed",
+            "field": "newly_allowed",
+            "semantic": "firewall.simulation.newly_allowed",
+            "group": "output",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "number",
+            "value": 0,
+            "unit": "scenario",
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:newly_blocked",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "newly_blocked",
+            "field": "newly_blocked",
+            "semantic": "firewall.simulation.newly_blocked",
+            "group": "output",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "number",
+            "value": 0,
+            "unit": "scenario",
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:escalation_changes",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "escalation_changes",
+            "field": "escalation_changes",
+            "semantic": "firewall.simulation.escalation_changes",
+            "group": "output",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "number",
+            "value": 0,
+            "unit": "scenario",
+            "series": null,
+            "category": "simulation",
+            "period": null
+          },
+          {
+            "ref": "binding:modelUsed",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "modelUsed",
+            "field": "modelUsed",
+            "semantic": "firewall.simulation.model_used",
+            "group": "output",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "metadata",
+            "period": null
+          },
+          {
+            "ref": "binding:mutations_applied",
+            "source": "deterministic",
+            "product": "firewall",
+            "source_id": "E-FW-05",
+            "path": "mutations_applied",
+            "field": "mutations_applied",
+            "semantic": "firewall.simulation.mutations_applied",
+            "group": "deterministic",
+            "resource_id": null,
+            "context": "firewall/policy-simulation",
+            "value_type": "boolean",
+            "value": false,
+            "unit": null,
+            "series": null,
+            "category": "metadata",
+            "period": null
+          }
+        ],
+        "evidence_refs": [],
+        "actions": [
+          {
+            "action_id": "firewall.policy-draft",
+            "label": "إنشاء مسودة سياسة جدار الحماية",
+            "reason": "إجراء مسجل في السجل المعتمد.",
+            "parameters": {},
+            "requires_confirmation": true,
+            "executable": true,
+            "availability": "EXECUTABLE"
+          }
+        ],
+        "limitations": []
+      }
+    }
+  },
+  "failedResponses": [
+    {
+      "status": 403,
+      "path": "/app/api/secure-chat/models/"
+    },
+    {
+      "status": 403,
+      "path": "/app/api/secure-chat/models/"
+    }
+  ],
+  "ok": true,
+  "finishedAt": "2026-12-19T05:11:49.636Z"
+}

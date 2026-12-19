@@ -1,0 +1,67 @@
+---
+// R12.8.2-G-D02 — Contextual Intelligence Inspector + explicit AI copilot.
+// AI never runs on load/select/hover; every invocation is a visible button
+// bound through the controller to the existing governed capability endpoint.
+import { AI_ACTIONS } from '../kernel/model';
+---
+<aside class="kops-panel kops-inspector" data-kernel-inspector aria-labelledby="kops-inspector-title" tabindex="-1">
+  <header class="kops-inspector__head">
+    <p class="kops-overline">CONTEXTUAL INSPECTOR</p>
+    <h2 id="kops-inspector-title" class="kops-title" tabindex="-1" data-inspector-focus>الفاحص السياقي</h2>
+    <p class="kops-lede">تفاصيل العنصر المحدد من مسار العمل: حالته الحتمية، انتقاله المحدد، علاقاته بالأدلة، والتحليل الاستشاري عند الطلب.</p>
+  </header>
+
+  <div class="kops-empty kops-inspector__empty" data-inspector-empty>
+    <span class="kops-empty__mark" aria-hidden="true">◇</span>
+    <p>لم يُحدد عنصر بعد. اختر مسار عمل من المستكشف لعرض تفاصيله هنا دون مغادرة الصفحة.</p>
+  </div>
+
+  <div class="kops-inspector__body" data-inspector-body hidden>
+    <header class="kops-inspector__identity">
+      <div class="kops-inspector__badges">
+        <span class="aigas-badge" data-inspector-kind>مسار عمل</span>
+        <span class="aigas-badge" data-tone="info" data-inspector-state>استجابة الخادم</span>
+      </div>
+      <h3 class="kops-inspector__title" data-inspector-title>—</h3>
+      <code class="kops-inspector__id" dir="ltr" data-inspector-id>—</code>
+    </header>
+
+    <dl class="kops-facts" data-inspector-facts></dl>
+    <div class="kops-inspector__transition" data-inspector-transition hidden></div>
+
+    <section class="kops-inspector__section" aria-labelledby="kops-relations-title">
+      <h3 id="kops-relations-title" class="kops-subhead">خريطة الأدلة والعلاقات</h3>
+      <p class="kops-hint">روابط إلى موارد المنتجات المصرّح بها فقط؛ ما ليس مشمولًا يظهر بوسم صريح.</p>
+      <div data-inspector-relations></div>
+    </section>
+
+    <section class="kops-inspector__section" aria-labelledby="kops-evidence-title">
+      <h3 id="kops-evidence-title" class="kops-subhead">أحداث الدليل المرتبطة</h3>
+      <p class="kops-state" data-inspector-evidence-state data-state="idle" role="status" aria-live="polite">لا توجد أحداث دليل محمّلة.</p>
+      <ol class="aigas-timeline kops-evidence-timeline" data-inspector-evidence></ol>
+    </section>
+  </div>
+
+  <section class="kops-copilot" aria-labelledby="kops-copilot-title">
+    <header>
+      <p class="kops-overline">CONTEXTUAL AI COPILOT</p>
+      <h3 id="kops-copilot-title" class="kops-subhead">المساعد السياقي</h3>
+      <p class="kops-hint">لا يعمل تلقائيًا عند فتح الصفحة أو تحديد عنصر أو تمرير المؤشر. كل استدعاء يبدأ بطلبك، ويمر عبر بوابة الذكاء المركزية والنموذج المعتمد، ويُنفَّذ ضمن الحصة والموافقة على المعالجة.</p>
+    </header>
+    <div class="kops-copilot__actions" role="group" aria-label="قدرات Kernel الاستشارية">
+      {AI_ACTIONS.map(action => (
+        <button
+          type="button"
+          class="aigas-btn kops-copilot__action"
+          data-variant="secondary"
+          data-size="sm"
+          data-ai-capability={action.capability}
+          data-ai-needs-workflow={action.needsWorkflow ? 'true' : 'false'}
+          disabled
+        >{action.label}</button>
+      ))}
+    </div>
+    <p class="kops-state" data-kernel-ai-state data-state="idle" role="status" aria-live="polite">المساعد السياقي لا يعمل تلقائيًا. اختر إجراءً عند الحاجة.</p>
+    <div class="kops-ai-output" data-kernel-ai-result data-state="idle" aria-live="polite"></div>
+  </section>
+</aside>

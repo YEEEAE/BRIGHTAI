@@ -714,12 +714,16 @@ async function health() {
     healthErrorType.textContent = error instanceof TypeError ? 'NETWORK_ERROR' : 'HEALTH_RESPONSE_UNAVAILABLE';
   }
 }
+const adminOnly = (selector: string) => root.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>(selector);
+function setAdminDisabled(disabled: boolean) {
+  adminOnly('button,select,input').forEach(b => { if (!b.closest('.kops')) b.disabled = disabled; });
+}
 async function run(task: () => Promise<void>) {
   if (busy) return; busy = true; root.setAttribute('aria-busy', 'true');
-  root.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>('button,select,input').forEach(b => b.disabled = true);
+  setAdminDisabled(true);
   status.textContent = 'جارٍ تحميل المساحة…';
   try { await task(); } catch (error: any) { showError(error instanceof TypeError ? 'تعذر الاتصال بالخادم. افحص الشبكة ثم أعد المحاولة.' : error.message || 'تعذر تحميل مساحة العمل. أعد المحاولة.', !!error.unauthorized, error instanceof TypeError ? 'NETWORK_ERROR' : error.code ?? 'REQUEST_FAILED'); }
-  finally { busy = false; root.removeAttribute('aria-busy'); root.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>('button,select,input').forEach(b => b.disabled = false);
+  finally { busy = false; root.removeAttribute('aria-busy'); setAdminDisabled(false);
     root.querySelectorAll<HTMLButtonElement>('[data-product-action] button').forEach(b => b.disabled = true); }
 }
 async function endpoint(path: string, method = 'GET', body?: object, workspace?: string) {
@@ -742,7 +746,7 @@ const dependencyLabels: Record<string, string> = {
 async function adminRun(work: () => Promise<void>) {
   if (busy) return;
   busy = true; root.setAttribute('aria-busy','true');
-  root.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>('button,select,input').forEach(b => b.disabled = true);
+  setAdminDisabled(true);
   adminStatus.textContent = 'جارٍ تنفيذ العملية؛ انتظر نتيجة الخادم…';
   try { await work(); }
   catch (error: any) {
@@ -754,7 +758,7 @@ async function adminRun(work: () => Promise<void>) {
     adminStatus.textContent = `${error.message || 'تعذر إكمال العملية؛ لم يُؤكد الحفظ. حدّث البيانات قبل إعادة الإرسال.'} (${type})${dependency}`;
   } finally {
     busy = false; root.removeAttribute('aria-busy');
-    root.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>('button,select,input').forEach(b => b.disabled = false);
+    setAdminDisabled(false);
     root.querySelectorAll<HTMLButtonElement>('[data-product-action] button').forEach(b => b.disabled = true);
     registerInvite.hidden = !pendingInvitationId || !currentTenant;
   }

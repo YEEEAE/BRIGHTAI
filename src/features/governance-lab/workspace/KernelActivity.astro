@@ -1,0 +1,64 @@
+---
+// R12.8.2-G-D02 — Operational activity: tenant-scoped ledger timeline, pending
+// human-review queue, and recent firewall decisions. All lists are rendered by
+// the kernel controller from real responses; empty/error/restricted states are
+// explicit.
+---
+<div class="kops-stack">
+  <section class="kops-panel" aria-labelledby="kops-activity-title" data-ops-activity>
+    <header class="kops-panel__head">
+      <div class="kops-panel__intro">
+        <p class="kops-overline">OPERATIONAL ACTIVITY</p>
+        <h2 id="kops-activity-title" class="kops-title">النشاط التشغيلي</h2>
+        <p class="kops-lede">أحداث سجل الأدلة لهذه المساحة فقط، قابلة للتصفية محليًا داخل الأحداث المحمّلة.</p>
+      </div>
+    </header>
+    <div class="kops-filter-row" role="group" aria-label="تصفية النشاط التشغيلي">
+      <button type="button" class="aigas-chip kops-chip-btn" data-ops-activity-filter="ALL" aria-pressed="true">الكل</button>
+      <button type="button" class="aigas-chip kops-chip-btn" data-ops-activity-filter="security" aria-pressed="false">أمن</button>
+      <button type="button" class="aigas-chip kops-chip-btn" data-ops-activity-filter="approval" aria-pressed="false">مراجعات</button>
+      <button type="button" class="aigas-chip kops-chip-btn" data-ops-activity-filter="evidence" aria-pressed="false">أدلة ومخاطر</button>
+      <button type="button" class="aigas-chip kops-chip-btn" data-ops-activity-filter="workflow" aria-pressed="false">مسارات عمل</button>
+    </div>
+    <p class="kops-state" data-ops-activity-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل النشاط التشغيلي…</p>
+    <ol class="aigas-timeline kops-activity-list" data-ops-activity-list aria-label="أحداث النشاط التشغيلي"></ol>
+  </section>
+
+  <div class="kops-two-col">
+    <section class="kops-panel" aria-labelledby="kops-pending-title" data-ops-pending-panel>
+      <header class="kops-panel__head">
+        <div class="kops-panel__intro">
+          <p class="kops-overline">HUMAN GATE QUEUE</p>
+          <h2 id="kops-pending-title" class="kops-title">طلبات المراجعة المعلقة</h2>
+        </div>
+      </header>
+      <p class="kops-state" data-ops-pending-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل طلبات المراجعة…</p>
+      <ul class="kops-queue" data-ops-pending-list aria-label="طلبات المراجعة البشرية المعلقة"></ul>
+    </section>
+
+    <section class="kops-panel" aria-labelledby="kops-checks-title" data-ops-checks-panel>
+      <header class="kops-panel__head">
+        <div class="kops-panel__intro">
+          <p class="kops-overline">AI FIREWALL DECISIONS</p>
+          <h2 id="kops-checks-title" class="kops-title">أحدث قرارات جدار الحماية</h2>
+        </div>
+      </header>
+      <p class="kops-state" data-ops-checks-state data-state="loading" role="status" aria-live="polite">جارٍ قراءة فحوص جدار الحماية…</p>
+      <div class="aigas-table-wrap">
+        <table class="aigas-table kops-table">
+          <caption class="kops-sr-only">أحدث ستة قرارات مسجلة لجدار الحماية في هذه المساحة</caption>
+          <thead>
+            <tr>
+              <th scope="col">القرار</th>
+              <th scope="col">القاعدة</th>
+              <th scope="col">السبب</th>
+              <th scope="col">الوقت</th>
+              <th scope="col">المنتج</th>
+            </tr>
+          </thead>
+          <tbody data-ops-checks-list></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

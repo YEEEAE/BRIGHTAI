@@ -2575,7 +2575,7 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
     });
     const intelligence = await intelligenceContract({
       db, tenantId: workspace.tenant_id, receipt, evidence,
-      operationId: resourceRef ?? capability.id, correlationId: correlationRef, workflowId: workflowRef,
+      operationId: resourceRef ?? workflowRef ?? randomUUID(), correlationId: correlationRef, workflowId: workflowRef,
       product: capability.product, operation: capability.operation, status: 'COMPLETED',
       deterministicResult: { ...context.deterministic, ...extraDeterministic },
       aiValue,
