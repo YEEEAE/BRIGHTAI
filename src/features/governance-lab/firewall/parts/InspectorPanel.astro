@@ -1,0 +1,46 @@
+---
+// R12.8.2-G-D03 — Contextual Intelligence Inspector (Region C).
+// Facts and actions adapt to the selected event; AI never runs on its own.
+---
+<div class="fwi-inspector-slot" data-fwi-inspector-slot>
+  <aside class="fwi-inspector" data-fwi-inspector aria-labelledby="fwi-inspector-title" tabindex="-1">
+    <header class="fwi-inspector__head">
+      <p class="fwi-overline">CONTEXTUAL INTELLIGENCE INSPECTOR</p>
+      <h3 id="fwi-inspector-title" class="fwi-panel__title" tabindex="-1" data-fwi-inspector-focus>الذكاء السياقي للتحقيق</h3>
+      <p class="fwi-lede">لوحة سياقية تتكيّف مع الحدث المحدد: الحقائق من الخادم، الإجراءات المصرّح بها، وما لا يتوفر من معلومات.</p>
+      <div class="fwi-inspector__badges">
+        <code class="fwi-mono" data-fwi-inspector-event dir="ltr">—</code>
+        <button type="button" class="aigas-btn" data-variant="quiet" data-size="sm" data-fwi-inspector-close hidden aria-label="إغلاق الفاحص السياقي">إغلاق</button>
+      </div>
+    </header>
+
+    <section class="fwi-inspector__section" aria-labelledby="fwi-insp-facts-title">
+      <h4 id="fwi-insp-facts-title" class="fwi-subhead">الحقائق من الخادم</h4>
+      <dl class="fwi-facts" data-fwi-inspector-facts></dl>
+    </section>
+
+    <section class="fwi-inspector__section" aria-labelledby="fwi-insp-actions-title">
+      <h4 id="fwi-insp-actions-title" class="fwi-subhead">الإجراءات السياقية</h4>
+      <p class="fwi-hint">لا يعمل أي إجراء تلقائيًا. الاستشاري يُطلب صراحةً عبر القدرة المرتبطة، والحتمي لا يغيّر السياسة النشطة.</p>
+      <div class="fwi-inspector__actions" role="group" aria-label="إجراءات الحدث المحدد">
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="advisory" disabled>اشرح القرار الأمني <span class="fwi-action-btn__meta">استشاري</span></button>
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="E-FW-01" disabled>حلّل التهديد <span class="fwi-action-btn__meta">استشاري</span></button>
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="E-FW-04" disabled>استكشف الأدلة <span class="fwi-action-btn__meta">استشاري</span></button>
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="E-FW-03" disabled>اقترح صياغة آمنة <span class="fwi-action-btn__meta">استشاري</span></button>
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="policy-focus" disabled>اقترح مسودة قاعدة <span class="fwi-action-btn__meta">نموذج مسودة</span></button>
+        <button type="button" class="fwi-action-btn" data-fwi-inspector-action="simulation-focus" disabled>حاكِ أثر السياسة <span class="fwi-action-btn__meta">حتمي</span></button>
+      </div>
+      <p class="fwi-state" data-fwi-inspector-state data-state="idle" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="fwi-inspector__section" aria-labelledby="fwi-insp-gaps-title">
+      <h4 id="fwi-insp-gaps-title" class="fwi-subhead">معلومات غير متاحة</h4>
+      <ul class="fwi-inspector__gaps" data-fwi-inspector-gaps></ul>
+    </section>
+
+    <section class="fwi-inspector__section" aria-labelledby="fwi-insp-resources-title">
+      <h4 id="fwi-insp-resources-title" class="fwi-subhead">موارد مرتبطة</h4>
+      <div class="fwi-inspector__resources" data-fwi-inspector-resources></div>
+    </section>
+  </aside>
+</div>

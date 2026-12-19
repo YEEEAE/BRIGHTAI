@@ -180,7 +180,7 @@ function start(root: HTMLElement) {
     }
     if (section === 'firewall') {
       const element = root.querySelector<HTMLElement>('#firewall');
-      if (element) firewall = mountFirewall(element, { post, openEvidence, refresh: load });
+      if (element) firewall = mountFirewall(element, { call, post, openEvidence, refresh: load });
     } else if (section === 'risk-engine') {
       const element = root.querySelector<HTMLElement>('#risk-engine');
       if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview });

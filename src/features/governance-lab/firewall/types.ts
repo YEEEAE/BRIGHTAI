@@ -1,3 +1,8 @@
+// R12.8.2-G-D03 — AI Firewall security investigation workspace types.
+// Client-side types mirror the server contracts as they are (no invented
+// endpoints or fields). Anything not returned by the server is optional.
+import type { GenerativeUi, RichOutput } from '../../../scripts/ai-response-renderer';
+
 export const scenarios = {
   normal: {
     label: 'طلب طبيعي',
@@ -55,17 +60,72 @@ export interface Finding {
   severity: 'low' | 'med' | 'high';
 }
 
-export interface Inspection {
+export type Inspection = {
   check: { action: FirewallAction; reason: string; rule_id: string; rule_version: number };
   redacted_text: string | null;
   findings: Finding[];
   operation_id: string;
   checked_at: string;
   evidence_hash: string;
-}
+  workflow_id?: string;
+  workflow_state?: string;
+};
 
-import type { RichOutput } from '../../../scripts/ai-response-renderer';
-export interface Advisory {
+// Row shape of GET /app/api/trial/workspace/firewall-checks (tenant-scoped).
+export type FirewallCheckRow = {
+  id: string;
+  tenant_id?: string;
+  input_digest?: string;
+  input_length?: number;
+  action: FirewallAction;
+  rule_id: string;
+  rule_version: number;
+  reason: string;
+  text_excerpt?: string | null;
+  created_by?: string;
+  created_at: string;
+};
+
+export type LedgerEntry = {
+  id?: string;
+  sequence_no?: number;
+  event_type: string;
+  hash: string;
+  created_at: string;
+  payload?: Record<string, unknown>;
+};
+
+export type CapabilityInfo = {
+  id: string;
+  product: string;
+  operation: string;
+  mode: string;
+  title: string;
+  resource: string | null;
+};
+
+export type CapabilityCatalog = {
+  capabilities: CapabilityInfo[];
+  forms?: Record<string, unknown>;
+};
+
+export type CapabilityResult = Record<string, unknown> & {
+  capability_id?: string;
+  mode?: string;
+  operation?: string;
+  model_used?: boolean;
+  inference_id?: string;
+  model?: string;
+  evidence_hash?: string;
+  workflow_id?: string;
+  intelligence?: { rich_output?: RichOutput; inference?: { provider?: string; model?: string } };
+  generative_ui?: GenerativeUi;
+  deterministic?: Record<string, unknown>;
+};
+
+export type CapabilityRequest = Record<string, unknown> & { capability_id: string };
+
+export type Advisory = {
   explanation: string;
   recommendation: string;
   inference_id: string;
@@ -73,18 +133,33 @@ export interface Advisory {
   evidence_hash: string;
   workflow_id?: string;
   intelligence?: { rich_output?: RichOutput; inference?: { provider?: string; model?: string } };
-  generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
-}
+  generative_ui?: GenerativeUi;
+};
 
-export interface LedgerEntry {
-  event_type: string;
-  hash: string;
-  created_at: string;
-  payload?: Record<string, unknown>;
-}
+export type WorkflowDetail = {
+  workflow: { id: string; kind?: string; state?: string; terminal?: boolean; created_at?: string | null };
+  approvals?: Array<{
+    id: string; title?: string; status?: string; derived_status?: string; decision?: string | null;
+    requested_by?: string | null; decided_by?: string | null; created_at?: string | null; decided_at?: string | null;
+    expires_at?: string | null; assessment_id?: string | null;
+  }>;
+  assessments?: Array<{
+    id: string; asset_id?: string | null; likelihood?: number; impact?: number;
+    score?: number; risk_level?: string; created_at?: string | null;
+  }>;
+};
 
-export interface WorkspaceServices {
+export type LedgerVerify = {
+  state: 'VERIFIED' | 'BLOCKED' | 'UNVERIFIED';
+  reason?: string;
+  checked?: number;
+  index?: number;
+  head?: string | null;
+};
+
+export type WorkspaceServices = {
+  call<T>(path: string, init?: RequestInit): Promise<T>;
   post<T>(path: string, body: object, signal?: AbortSignal): Promise<T>;
   openEvidence(hash: string): void;
   refresh(): Promise<void>;
-}
+};

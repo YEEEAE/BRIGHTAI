@@ -1,0 +1,93 @@
+---
+// R12.8.2-G-D03 — Governed AI capabilities bound to real endpoints.
+// AI never runs on load/select. E-FW-05 is deterministic and model-free.
+---
+<section class="fwi-panel fwi-ai" aria-labelledby="fwi-ai-title" data-fwi-ai>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">GOVERNED AI CAPABILITIES</p>
+      <h3 id="fwi-ai-title" class="fwi-panel__title">الذكاء الاصطناعي السياقي المحكوم</h3>
+      <p class="fwi-lede">تحليلات استشارية لا تغيّر القرار الحتمي. لا يعمل أي استدعاء تلقائيًا؛ كل تشغيل يبدأ بضغطتك ويمر عبر بوابة الذكاء والحصة والصلاحيات.</p>
+    </div>
+    <span class="aigas-badge" data-tone="accent">استشاري — لا يغيّر القرار</span>
+  </header>
+
+  <div class="fwi-ai__actions" role="group" aria-label="إجراءات تحليل الحدث المحدد">
+    <button type="button" class="aigas-btn" data-variant="primary" data-size="sm" id="requestAdvisory" data-fwi-advisory disabled>اشرح القرار الأمني</button>
+    <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" data-fwi-capability="E-FW-01" disabled>حلّل التهديد</button>
+    <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" data-fwi-capability="E-FW-04" disabled>استكشف الأدلة</button>
+    <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" data-fwi-capability="E-FW-03" disabled>اقترح صياغة آمنة</button>
+  </div>
+
+  <div class="fwi-ai__state-row">
+    <p class="fwi-state" data-fwi-ai-state data-state="idle" role="status" aria-live="polite">لم يُطلب تحليل بعد.</p>
+    <span class="fwi-mono fwi-model-code" id="modelStatusCode" hidden></span>
+  </div>
+  <p class="fwi-hint" data-fwi-ai-limits></p>
+  <div class="fwi-ai__output" id="localExplanation" data-fwi-ai-output data-state="idle" aria-live="polite"></div>
+
+  <hr class="fwi-rule" />
+
+  <div class="fwi-ai__subgrid">
+    <section class="fwi-subpanel" aria-labelledby="fwi-policy-title">
+      <header class="fwi-subpanel__head">
+        <h4 id="fwi-policy-title" class="fwi-subhead">مسودة السياسة (E-FW-02)</h4>
+        <span class="fwi-hint">مسودة استشارية — لا تُنشر ولا تُفعّل من هذه المساحة.</span>
+      </header>
+      <form class="fwi-form" data-fwi-policy-form novalidate>
+        <label class="aigas-field">
+          <span class="aigas-field__label">متطلب السياسة (وصف اصطناعي)</span>
+          <textarea class="aigas-textarea" name="description" rows="2" maxlength="600" required placeholder="مثال: منع تمرير مفاتيح الربط في رسائل المحادثة."></textarea>
+        </label>
+        <label class="aigas-field">
+          <span class="aigas-field__label">مستوى الصرامة</span>
+          <select class="aigas-select" name="strictness">
+            <option value="LOW">منخفض</option>
+            <option value="MEDIUM" selected>متوسط</option>
+            <option value="HIGH">مرتفع</option>
+          </select>
+        </label>
+        <div class="fwi-form__actions">
+          <button type="submit" class="aigas-btn" data-variant="secondary" data-size="sm">اقترح مسودة (استشاري)</button>
+          <span class="fwi-state" data-fwi-policy-state role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="fwi-ai__output" data-fwi-policy-output aria-live="polite"></div>
+    </section>
+
+    <section class="fwi-subpanel" aria-labelledby="fwi-simulation-title">
+      <header class="fwi-subpanel__head">
+        <h4 id="fwi-simulation-title" class="fwi-subhead">محاكاة السياسة الحتمية (E-FW-05)</h4>
+        <span class="aigas-badge" data-tone="success">حتمي — دون نموذج</span>
+      </header>
+      <form class="fwi-form" data-fwi-simulation-form novalidate>
+        <label class="aigas-field">
+          <span class="aigas-field__label">اسم مسودة القاعدة</span>
+          <input class="aigas-input fwi-mono" name="name" dir="ltr" value="policy-draft-1" pattern="[a-z0-9][a-z0-9-]{2,59}" maxlength="60" required />
+          <span class="aigas-field__hint">أحرف لاتينية صغيرة وأرقام وشرطات (3–60). لا تُطبَّق أي سياسة فعليًا.</span>
+        </label>
+        <label class="aigas-field">
+          <span class="aigas-field__label">الأثر المقترح</span>
+          <select class="aigas-select" name="effect">
+            <option value="ALLOW">ALLOW — سماح</option>
+            <option value="WARN">WARN — تحذير</option>
+            <option value="REDACT">REDACT — تنقيح</option>
+            <option value="ESCALATE" selected>ESCALATE — تصعيد</option>
+            <option value="BLOCK">BLOCK — حجب</option>
+          </select>
+        </label>
+        <label class="aigas-field">
+          <span class="aigas-field__label">عبارات المطابقة (افصل بينها بفاصلة أو سطر)</span>
+          <textarea class="aigas-textarea" name="match_terms" rows="2" maxlength="300" required placeholder="مثال: مفاتيح الربط, كلمة المرور"></textarea>
+          <span class="aigas-field__hint">1–5 عبارات، كل عبارة بين 2 و60 حرفًا.</span>
+        </label>
+        <div class="fwi-form__actions">
+          <button type="submit" class="aigas-btn" data-variant="primary" data-size="sm">شغّل المحاكاة</button>
+          <span class="fwi-state" data-fwi-simulation-state role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <p class="fwi-hint">المحاكاة تعمل على سيناريوهات اصطناعية ثابتة في الخادم؛ لا تعدّل السياسة النشطة ولا تغيّر قرارًا تاريخيًا.</p>
+      <div class="fwi-ai__output" data-fwi-simulation-output aria-live="polite"></div>
+    </section>
+  </div>
+</section>

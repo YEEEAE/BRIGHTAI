@@ -128,5 +128,37 @@
     "contracts_to_preserve": ["aigas-generative-ui-v1", "rich-output v2", "ACTION_REGISTRY", "PERMISSION_RANK/permissionSatisfies semantics", "projective data_bindings (semantic/context/value_type/group/resource_id)", "capability forms manifest (incl. E-FW-05 draft policy fields)"],
     "design_direction": "Precision Workbench (light operations workspace) under dark public identity; shared lime accent, Arabic-first RTL, IBM Plex Arabic",
     "deferred_commercial": ["pricing/plans", "subscriptions/billing", "commercial onboarding", "public hero rework"]
+  },
+  "increments": {
+    "G-D01_design_system_foundation": {
+      "documented_from_repo_without_reimplementation": true,
+      "files": ["src/styles/aigas/tokens.css", "foundations.css", "components.css", "shell.css", "index.css", "src/components/design-system/**", "src/pages/docs/design-system/index.astro"],
+      "evidence": "Audit/R12.8.2-G/evidence/gd01/ (18 screenshots)"
+    },
+    "G-D02_kernel_experience": {
+      "documented_from_repo_without_reimplementation": true,
+      "files": ["src/features/governance-lab/workspace/Kernel{Workspace,Ops,Overview,Workflows,Activity,Inspector,Map}.astro", "src/features/governance-lab/kernel/{controller,model,visuals}.ts", "src/features/governance-lab/kernel/kernel-ops.css"],
+      "evidence": ["Audit/R12.8.2-G/evidence/gd02/verification-run.json (ok=true, 2026-12-19)", "gd02 screenshots 1440/390"]
+    },
+    "G-D03_ai_firewall_investigation": {
+      "executed_at": "2026-12-19",
+      "git_baseline": "d37403feadbf7c42c2db7f91731f9f6ce045c1b9",
+      "implementation": "COMPLETED (source, local uncommitted changes only — no commit/push/deploy)",
+      "tests": "NOT RUN — OWNER DIRECTIVE",
+      "operational_acceptance": "NOT VERIFIED",
+      "production_readiness": "NOT CERTIFIED",
+      "design": "Three-region investigation workspace inside the shared App Shell: unified nav (untouched) / investigation workspace (event queue, synthetic console, deterministic decision + request inspection + findings + comparison, governed AI capabilities E-FW-01..05, verified evidence inspector, cross-product governance context) / contextual intelligence inspector (dock ≥1240px, native <dialog> drawer below). Mobile ordering leads with console → decision → AI → queue → supporting panels.",
+      "files_modified": ["src/features/governance-lab/firewall/Workspace.astro", "src/features/governance-lab/firewall/controller.ts", "src/features/governance-lab/firewall/types.ts", "src/scripts/lab-app.ts"],
+      "files_new": ["src/features/governance-lab/firewall/api.ts", "model.ts", "dom.ts", "sections/queue.ts", "sections/decision.ts", "sections/capabilities.ts", "sections/evidence.ts", "sections/context.ts", "sections/inspector.ts", "parts/ConsolePanel.astro", "parts/QueuePanel.astro", "parts/DecisionPanel.astro", "parts/CapabilitiesPanel.astro", "parts/EvidencePanel.astro", "parts/ContextPanel.astro", "parts/InspectorPanel.astro", "styles/investigation.css"],
+      "evidence": ["Audit/R12.8.2-G/evidence/gd03/*.png (12 screenshots: 1440 initial/allow/redact/advisory/ai/context, 1280, 1024, 768, 390, 390 sheet, 320)"],
+      "reused_components": ["LabApp App Shell", "aigas-ds shared classes (btn/badge/chip/field/input/select/textarea/timeline/table)", "renderGenerativeUI + renderRichResponse (ai-response-renderer.ts)", "services.call/post/openEvidence/refresh"],
+      "api_mappings": ["GET/POST /app/api/trial/workspace/firewall-checks", "POST /app/api/trial/workspace/firewall-advisory", "GET/POST /app/api/trial/workspace/capabilities", "GET /app/api/trial/workspace/workflows/:workflowId", "GET /app/api/trial/workspace/ledger/verify", "openEvidence → /app/lab/ledger/?event=<hash>"],
+      "implemented_interactions": ["queue selection preserved across refresh", "local action filter + local search", "synthetic check with stable request_id retry", "deterministic decision card states ALLOW/WARN/REDACT/ESCALATE/BLOCK", "findings disclosure with server span highlighting", "before/after comparison side-by-side and unified modes", "technical comparison drawer", "explicit advisory + E-FW-01/03/04 via governed gateway", "E-FW-02 policy draft form", "E-FW-05 deterministic simulation form + table", "evidence disclosure + explicit ledger chain verification", "workflow/risk/human-gate/ledger context from recorded relations", "contextual inspector dock/drawer with focus management"],
+      "core_preview_observations": ["0 page errors", "ALLOW/REDACT/BLOCK checks succeed against real local server", "advisory blocked with PROCESSING_ENVELOPE_NOT_APPROVED (expected server state)", "E-FW-02 draft returned via local stand-in provider", "E-FW-05 simulation rendered 6 corpus rows", "ledger/verify returned VERIFIED (8 events)", "no horizontal overflow or clipped text at 320/375/390/430/768/1024/1280/1440/1920", "mobile dialog opens with inspector inside and restores it on close"],
+      "design_limitations": ["vision_analyze timed out — no automated/human visual sign-off; review used real-browser previews + DOM/layout measurements + saved screenshots", "queue filters by security action only (no threat-classification field in firewall-checks read)", "Secure Chat conversation linkage not available in contracts (listed as an explicit gap)", "original check text is not stored server-side for ledger-only events (comparison unavailable, stated in UI)", "synthetic scenario chips in the editor remain local seed inputs (pre-existing); every check posts to the server", "legacy firewall/styles.css remains in repo but is no longer imported"],
+      "remaining_blockers": ["G-B01..G-B06 remain", "human visual review of gd03 screenshots pending", "trial-workspace.e2e not run per owner directive (legacy selectors preserved but unverified)", "live Groq NOT RUN"],
+      "tools_used": ["terminal", "read_file", "write_file", "patch", "search_files", "local Chromium preview via design harness + stand-in Groq provider", "npm run build for preview compilation only (not verification)"],
+      "handoff_to_gd04": "Reuse parts/sections/api/model/dom pattern for the next product surface (e.g. Risk Engine) instead of growing controller.ts; keep deterministic authority separate from advisory AI; do not start G-D04 automatically."
+    }
   }
 }

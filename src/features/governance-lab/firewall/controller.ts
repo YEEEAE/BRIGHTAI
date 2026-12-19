@@ -1,362 +1,865 @@
-import { scenarios } from './types';
-import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import type { Advisory, FirewallAction, Inspection, LedgerEntry, Scenario, Span, WorkspaceServices } from './types';
+// R12.8.2-G-D03 — AI Firewall investigation workspace controller.
+// Coordinates state, API adapters and the presentation sections. Server
+// responses are the only source of truth; AI never runs automatically and
+// stale responses never replace a newer event selection.
+import { createFirewallApi, type FirewallApi } from './api';
+import { badge, clear, node, setState } from './dom';
+import {
+  CAPABILITY_ACTIONS, buildEvents, linkedApprovals, linkedAssessments, requestFailure, relatedEvidence,
+  shortHash, workflowLedger,
+} from './model';
+import { renderQueue, type QueueFilter } from './sections/queue';
+import {
+  applyActiveFinding, applyComparisonMode, renderDecision, setTechDrawer, type DecisionAttempt,
+  type LiveInspection,
+} from './sections/decision';
+import {
+  renderAdvisoryOutput, renderCapabilityOutput, renderSimulationOutput, syncCapabilityControls,
+} from './sections/capabilities';
+import { renderEvidence, type ChainState } from './sections/evidence';
+import { renderContext } from './sections/context';
+import { renderInspector } from './sections/inspector';
+import {
+  scenarios, type Advisory, type CapabilityInfo, type CapabilityResult, type FirewallCheckRow,
+  type Inspection, type LedgerEntry, type Scenario, type WorkflowDetail, type WorkspaceServices,
+} from './types';
 
-const decisions = {
-  ALLOW: { state: 'allowed', label: 'السماح', treatment: 'يمكن متابعة العمل في حدود سياسة التجربة.' },
-  BLOCK: { state: 'blocked', label: 'الحجب', treatment: 'احذف سبب الحجب ثم أعد الفحص.' },
-  REDACT: { state: 'redacted', label: 'التنقيح', treatment: 'راجع النص المنقّح قبل استخدامه.' },
-  WARN: { state: 'review', label: 'تحذير', treatment: 'راجع التحذير قبل استخدام النص.' },
-  ESCALATE: { state: 'review', label: 'يتطلب مراجعة بشرية', treatment: 'أوقف استخدام النص إلى حين المراجعة.' },
-} as const;
-const severityLabels = { high: 'عالية', med: 'متوسطة', low: 'منخفضة' };
-const icons: Record<string, string> = {
-  allowed: 'M4 12l5 5L20 6',
-  blocked: 'M6 6l12 12M18 6L6 18',
-  redacted: 'M4 19h16M6 14l9-9 4 4-9 9H6z',
-  review: 'M12 8v5m0 4h.01M12 3 2 21h20z',
-  neutral: 'M12 7v5l3 2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
-};
-
-function node<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
-  const value = document.createElement(tag);
-  value.textContent = text;
-  value.className = className;
-  return value;
-}
-
-function highlight(target: HTMLElement, text: string, spans: Span[], className: string) {
-  target.replaceChildren();
-  const merged: Span[] = [];
-  for (const [start, end] of spans.slice().sort((a, b) => a[0] - b[0])) {
-    if (start < 0 || end > text.length || end <= start) continue;
-    const previous = merged.at(-1);
-    if (previous && start <= previous[1]) previous[1] = Math.max(previous[1], end);
-    else merged.push([start, end]);
-  }
-  let offset = 0;
-  for (const [start, end] of merged) {
-    target.append(text.slice(offset, start), node('mark', text.slice(start, end), className));
-    offset = end;
-  }
-  target.append(text.slice(offset));
-}
+type WorkflowRecord = { detail?: WorkflowDetail; loading?: boolean; error?: string };
+type RequestError = { code: string; message: string };
 
 export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
-  const get = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
-  const write = (id: string, value: string) => { get(id).textContent = value; };
-  const editor = get<HTMLTextAreaElement>('check-text');
-  const inspect = get<HTMLButtonElement>('inspectBtn');
-  const advisory = get<HTMLButtonElement>('requestAdvisory');
-  const copy = get<HTMLButtonElement>('copySanitizedBtn');
-  const card = get('decisionCard');
-  const historySearch = get<HTMLInputElement>('historySearch');
-  const historyFilter = get<HTMLSelectElement>('historyFilter');
+  const q = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;
+  const api: FirewallApi = createFirewallApi(services);
+
+  const editor = q<HTMLTextAreaElement>('#check-text');
+  const inspectButton = q<HTMLButtonElement>('#inspectBtn');
+  const resetButton = q<HTMLButtonElement>('#resetBtn');
+  const senderInput = q<HTMLInputElement>('#senderInput');
+  const subjectInput = q<HTMLInputElement>('#subjectInput');
+  const counter = q<HTMLElement>('#charCounter');
+  const editorStateLabel = q<HTMLElement>('#editorStateLabel');
+  const historySearch = q<HTMLInputElement>('#historySearch');
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-scenario]')];
+  const aiOutput = q<HTMLElement>('#localExplanation');
+  const modelStatus = q<HTMLElement>('#modelStatusCode');
+  const aiState = q<HTMLElement>('[data-fwi-ai-state]');
+  const policyForm = q<HTMLFormElement>('[data-fwi-policy-form]');
+  const policyOutput = q<HTMLElement>('[data-fwi-policy-output]');
+  const policyState = q<HTMLElement>('[data-fwi-policy-state]');
+  const simulationForm = q<HTMLFormElement>('[data-fwi-simulation-form]');
+  const simulationOutput = q<HTMLElement>('[data-fwi-simulation-output]');
+  const simulationState = q<HTMLElement>('[data-fwi-simulation-state]');
+  const inspectorSlot = q<HTMLElement>('[data-fwi-inspector-slot]');
+  const inspector = q<HTMLElement>('[data-fwi-inspector]');
+  const inspectorDialog = q<HTMLDialogElement>('#fwi-inspector-dialog');
+  const inspectorOpen = q<HTMLButtonElement>('[data-fwi-inspector-open]');
+  const inspectorClose = q<HTMLButtonElement>('[data-fwi-inspector-close]');
+
+  const state = {
+    checks: [] as FirewallCheckRow[],
+    ledger: [] as LedgerEntry[],
+    events: buildEvents([], []),
+    selectedId: null as string | null,
+    attempt: { state: 'idle' } as DecisionAttempt,
+    live: null as LiveInspection | null,
+    filter: 'ALL' as QueueFilter,
+    loadingQueue: true,
+    queueError: null as string | null,
+    writable: false,
+    capabilities: [] as CapabilityInfo[],
+    capabilitiesLoaded: false,
+    checkPending: false,
+    advisoryBusy: false,
+    capabilityBusy: null as string | null,
+    policyBusy: false,
+    simulationBusy: false,
+    chain: { state: 'idle' } as ChainState,
+    workflows: new Map<string, WorkflowRecord>(),
+    activeFinding: null as number | null,
+    compareMode: 'side' as 'side' | 'unified',
+    techOpen: false,
+    query: '',
+  };
   let scenario: Scenario = 'normal';
-  let writable = false;
-  let pending = false;
-  let explaining = false;
-  let comparison: { result: Inspection; text: string } | undefined;
-  let retry: { request_id: string; text: string; scenario: Scenario } | undefined;
-  let history: LedgerEntry[] = [];
+  let retry: { request_id: string; text: string; scenario: Scenario } | null = null;
+  let initialSelectionDone = false;
 
-  function syncControls() {
-    editor.readOnly = !writable || pending;
-    inspect.disabled = !writable || pending;
-    advisory.disabled = !writable || pending || explaining || !comparison;
-    get<HTMLButtonElement>('resetBtn').disabled = pending;
-    for (const chip of chips) chip.disabled = pending;
-    copy.disabled = !comparison?.result.redacted_text;
+  const selectedEvent = () => state.events.find(event => event.id === state.selectedId) ?? null;
+
+  // ── Editor ───────────────────────────────────────────────────────────────
+  function updateCounter() {
+    const max = editor.maxLength > 0 ? editor.maxLength : 4000;
+    counter.textContent = `${editor.value.length} / ${max}`;
   }
 
-  function setCard(state: string, title: string, description: string, operationState: string) {
-    card.className = 'decision-card state-' + state;
-    card.dataset.operationState = operationState;
-    get('decisionBadge').querySelector('path')!.setAttribute('d', icons[state]);
-    write('decisionTitle', title);
-    write('decisionSummary', description);
-    get('inputPanelCard').classList.toggle('flagged-frame', ['blocked', 'redacted', 'review'].includes(state));
+  function updateEditorState(text: string) {
+    editorStateLabel.textContent = text;
   }
 
-  function setModel(code = '', message = 'تحليل استشاري اختياري بعد تسجيل قرار السياسة.', model?: string) {
-    const verified = Boolean(model);
-    get('modelStatusBanner').classList.toggle('connected', verified);
-    get('headerModelDot').classList.toggle('disconnected', !verified);
-    get('headerModelDot').classList.toggle('verified', verified);
-    write('headerModelText', model ? 'النموذج: ' + model : 'النموذج: ' + (code ? message : 'لم يُختبر'));
-    write('modelStatusCode', code);
-    write('modelStatusMsg', message);
-    write('localAnalysisStatus', verified ? 'استجابة موثّقة' : (code ? 'لا توجد استجابة موثّقة' : 'بانتظار الطلب'));
+  function clearAiFeedback() {
+    clear(aiOutput);
+    aiOutput.dataset.state = 'idle';
+    setState(aiState, 'idle', 'لم يُطلب تحليل بعد.');
+    modelStatus.hidden = true;
+    modelStatus.textContent = '';
+    modelStatus.dataset.state = '';
   }
 
-  function updateCount() {
-    write('charCounter', editor.value.length + ' / ' + editor.maxLength);
-  }
-
-  function renderFindings(result?: Inspection) {
-    const findings = result?.findings ?? [];
-    write('findingsCount', String(findings.length));
-    const rows = findings.map((finding, index) => {
-      const row = node('div', '', 'finding-row');
-      const trigger = node('button', '', 'finding-trigger');
-      trigger.type = 'button';
-      trigger.setAttribute('aria-expanded', 'false');
-      const detail = node('div', '', 'finding-details');
-      detail.id = 'firewall-finding-' + index;
-      trigger.setAttribute('aria-controls', detail.id);
-      const meta = node('span', '', 'finding-meta');
-      const arrow = node('span', '▾');
-      arrow.setAttribute('aria-hidden', 'true');
-      meta.append(node('span', severityLabels[finding.severity], 'sev-tag sev-' + finding.severity), arrow);
-      trigger.append(node('span', finding.name), meta);
-      const fields = [
-        ['الموقع', finding.spans.length ? 'تطابق (' + finding.spans.length + ')' : 'المحتوى'],
-        ['القاعدة', finding.rule_id + ' · v' + finding.rule_version],
-        ['المعالجة الموصى بها', decisions[result!.check.action].treatment],
-      ];
-      for (const [label, text] of fields) {
-        const field = node('div', '', 'detail-kv');
-        field.append(node('span', label), node('strong', text));
-        detail.append(field);
-      }
-      trigger.addEventListener('click', () => {
-        trigger.setAttribute('aria-expanded', String(row.classList.toggle('open')));
-      });
-      row.append(trigger, detail);
-      return row;
-    });
-    get('findingsList').replaceChildren(...(rows.length ? rows : [
-      node('div', result ? 'لم تسجّل السياسة تنبيهات لهذا الفحص.' : 'تظهر التنبيهات بعد الفحص.', 'empty-state'),
-    ]));
-  }
-
-  function renderComparison() {
-    const before = get('beforeBody');
-    const after = get('afterBody');
-    before.textContent = after.textContent = '—';
-    if (!comparison) return;
-    const { result, text } = comparison;
-    highlight(before, text, result.findings.flatMap(finding => finding.spans), 'span-sensitive');
-    if (result.redacted_text !== null) {
-      const safe = result.redacted_text;
-      const spans: Span[] = [...safe.matchAll(/\[بيانات منقحة\]|\[نص منقّح\]/g)]
-        .map(match => [match.index!, match.index! + match[0].length]);
-      highlight(after, safe, spans, 'span-masked');
-    } else if (result.check.action === 'ALLOW') {
-      after.textContent = text;
-    } else {
-      after.replaceChildren(node('span', 'لا يوجد نص متاح بعد المعالجة.', 'span-removed'));
+  // ── Selection and events ─────────────────────────────────────────────────
+  function rebuildEvents(preferred?: string | null) {
+    const previous = state.selectedId;
+    state.events = buildEvents(state.checks, state.ledger);
+    const wanted = preferred ?? previous;
+    const exists = Boolean(wanted && state.events.some(event => event.id === wanted));
+    state.selectedId = exists ? wanted : null;
+    if (!exists) {
+      state.live = null;
+      state.activeFinding = null;
     }
   }
 
-  function evidenceLink(link: HTMLAnchorElement, hash: string) {
-    link.href = '#ledger';
-    link.onclick = () => services.openEvidence(hash);
-  }
-
-  function renderInspection(result?: Inspection, text = '') {
-    comparison = result ? { result, text } : undefined;
-    const action = result?.check.action;
-    const display = action ? decisions[action] : undefined;
-    setCard(display?.state ?? 'neutral', display ? display.label + ' · ' + action : 'بانتظار الفحص',
-      result?.check.reason ?? 'ستظهر نتيجة السياسة بعد فحص المحتوى.', result ? 'complete' : 'idle');
-    write('decisionTime', result ? time(result.checked_at) : '—');
-    write('polDecision', action === 'ESCALATE' ? 'REVIEW · ESCALATE' : action ?? '—');
-    write('polReason', result?.check.reason ?? '—');
-    write('polApplied', result?.check.rule_id ?? '—');
-    write('polAction', display?.treatment ?? '—');
-    write('polRuleVer', result ? 'v' + result.check.rule_version : '—');
-    write('polTraceId', result?.operation_id ?? '—');
-    const link = get<HTMLAnchorElement>('inspectionEvidence');
-    link.hidden = !result;
-    link.textContent = result?.evidence_hash ?? '';
-    if (result) evidenceLink(link, result.evidence_hash);
-    renderComparison();
-    renderFindings(result);
-    write('localInferenceRef', '—');
-    write('localExplanation', '');
-    setModel();
-    syncControls();
+  function selectEvent(id: string | null) {
+    if (id === state.selectedId) return;
+    state.selectedId = id;
+    state.attempt = { state: 'idle' };
+    state.activeFinding = null;
+    clearAiFeedback();
+    renderAll();
+    const event = selectedEvent();
+    if (event?.workflowId) void loadWorkflow(event.workflowId);
   }
 
   function loadScenario(key: Scenario) {
     scenario = key;
     const fixture = scenarios[key];
-    get<HTMLInputElement>('senderInput').value = fixture.sender;
-    get<HTMLInputElement>('subjectInput').value = fixture.subject;
+    senderInput.value = fixture.sender;
+    subjectInput.value = fixture.subject;
     editor.value = fixture.text;
     for (const chip of chips) {
-      const selected = chip.dataset.scenario === key;
-      chip.classList.toggle('active', selected);
-      chip.setAttribute('aria-pressed', String(selected));
+      const active = chip.dataset.scenario === key;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', String(active));
     }
-    retry = undefined;
-    updateCount();
-    write('editorStateLabel', writable ? 'الحالة: جاهز للتحرير' : 'الحالة: قراءة فقط');
-    renderInspection();
+    retry = null;
+    state.live = null;
+    state.selectedId = null;
+    state.attempt = { state: 'idle' };
+    state.activeFinding = null;
+    updateCounter();
+    updateEditorState(state.writable ? 'الحالة: جاهز للتحرير' : 'الحالة: قراءة فقط');
+    clearAiFeedback();
+    renderAll();
   }
 
-  function requestError(error: unknown) {
-    const timeout = error instanceof DOMException && error.name === 'TimeoutError';
-    if (timeout) return { code: 'TIMEOUT', message: 'انتهت مهلة الاتصال. أعد المحاولة للتحقق من نفس الطلب.' };
-    const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : 'ERROR';
-    const message = error instanceof Error ? error.message : 'تعذر إكمال الطلب.';
-    return { code, message };
+  // ── Checks ───────────────────────────────────────────────────────────────
+  async function loadChecks(options: { silent?: boolean } = {}) {
+    if (!options.silent) {
+      state.loadingQueue = true;
+      state.queueError = null;
+      renderAll();
+    }
+    try {
+      const checks = await api.listChecks();
+      state.checks = checks;
+      state.queueError = null;
+      state.loadingQueue = false;
+      rebuildEvents();
+      if (!initialSelectionDone && !options.silent && state.events.length && !state.selectedId) {
+        state.selectedId = state.events[0].id;
+        initialSelectionDone = true;
+      }
+      renderAll();
+      const event = selectedEvent();
+      if (event?.workflowId) void loadWorkflow(event.workflowId);
+    } catch (error) {
+      if (!options.silent) {
+        state.loadingQueue = false;
+        state.queueError = requestFailure(error).message;
+        renderAll();
+      }
+    }
   }
 
-  function time(value: string) {
-    return new Date(value).toLocaleTimeString('en-GB', { hour12: false, timeZone: 'Asia/Riyadh' });
+  function optimisticCheck(result: Inspection): FirewallCheckRow {
+    return {
+      id: result.operation_id,
+      action: result.check.action,
+      rule_id: result.check.rule_id,
+      rule_version: result.check.rule_version,
+      reason: result.check.reason,
+      created_at: result.checked_at,
+    };
   }
 
-  function renderHistory() {
-    const query = historySearch.value.trim().toLowerCase();
-    const rows = history.flatMap(entry => {
-      if (entry.event_type !== 'firewall.checked') return [];
-      const action = entry.payload?.action as FirewallAction;
-      if (!Object.hasOwn(decisions, action)) return [];
-      const display = decisions[action];
-      if (historyFilter.value !== 'all' && display.state !== historyFilter.value) return [];
-      const key = String(entry.payload?.scenario ?? '');
-      const label = Object.hasOwn(scenarios, key) ? scenarios[key as Scenario].label : 'فحص محتوى';
-      const operationId = String(entry.payload?.operation_id ?? entry.hash);
-      if (query && ![operationId, entry.hash, label, action].some(value => value.toLowerCase().includes(query))) return [];
-      const row = node('div', '', 'history-row');
-      const link = node('a', 'عرض الدليل', 'mini-btn');
-      evidenceLink(link, entry.hash);
-      row.append(node('span', operationId, 'mono'), node('span', label),
-        node('span', display.label + ' · ' + action, 'history-decision state-' + display.state),
-        node('span', time(entry.created_at), 'mono'), link);
-      return [row];
-    });
-    get('historyList').replaceChildren(...(rows.length ? rows : [
-      node('div', 'لا توجد سجلات مطابقة.', 'empty-state'),
-    ]));
-  }
-
-  inspect.addEventListener('click', async () => {
-    if (!writable || pending) return;
+  async function runCheck() {
+    if (!state.writable || state.checkPending) return;
     const text = editor.value;
-    renderInspection();
     if (!text.trim()) {
-      setCard('neutral', 'محتوى فارغ', 'أدخل نصًا في المحرر لبدء الفحص.', 'empty');
+      state.attempt = { state: 'empty', message: 'أدخل نصًا في المحرر لبدء الفحص.' };
+      state.selectedId = null;
+      state.live = null;
+      state.activeFinding = null;
+      renderAll();
       editor.focus();
       return;
     }
-    retry ??= { request_id: crypto.randomUUID(), text, scenario };
+    if (!retry || retry.text !== text || retry.scenario !== scenario) {
+      retry = { request_id: crypto.randomUUID(), text, scenario };
+    }
     const request = retry;
-    pending = true;
-    syncControls();
-    setCard('neutral', 'جارٍ الفحص', 'جارٍ تطبيق سياسة مساحة التجربة.', 'pending');
-    write('editorStateLabel', 'الحالة: جارٍ الفحص');
+    state.checkPending = true;
+    state.attempt = { state: 'pending' };
+    state.selectedId = null;
+    state.live = null;
+    state.activeFinding = null;
+    updateEditorState('الحالة: جارٍ الفحص');
+    renderAll();
     try {
-      const result = await services.post<Inspection>('firewall-checks', request, AbortSignal.timeout(15_000));
-      retry = undefined;
-      renderInspection(result, text);
-      write('editorStateLabel', 'الحالة: اكتمل الفحص');
-      await services.refresh();
+      const result = await api.createCheck(
+        { text, request_id: request.request_id, workflow_id: undefined, scenario },
+        AbortSignal.timeout(15_000),
+      );
+      retry = null;
+      state.checkPending = false;
+      state.attempt = { state: 'idle' };
+      state.live = { operationId: result.operation_id, original: text, inspection: result };
+      state.selectedId = result.operation_id;
+      state.checks = [optimisticCheck(result), ...state.checks.filter(check => check.id !== result.operation_id)];
+      rebuildEvents(result.operation_id);
+      updateEditorState('الحالة: اكتمل الفحص');
+      renderAll();
+      try { await services.refresh(); } catch { /* parent refresh is best-effort */ }
+      await loadChecks({ silent: true });
     } catch (error) {
-      const { code, message } = requestError(error);
-      setCard('neutral', 'تعذّر الفحص', message, code === 'NETWORK' ? 'network' : code.toLowerCase());
-      write('editorStateLabel', 'الحالة: بقي النص في المحرر');
-      if (code === 'TRIAL_READ_ONLY') setWritable(false);
-      if (!['NETWORK', 'TIMEOUT', 'ERROR', 'RATE_LIMITED'].includes(code)) retry = undefined;
-    } finally {
-      pending = false;
-      syncControls();
-    }
-  });
-
-  advisory.addEventListener('click', async () => {
-    const current = comparison;
-    if (!current || !writable || explaining) return;
-    explaining = true;
-    syncControls();
-    write('localExplanation', 'جارٍ طلب شرح استشاري…');
-    try {
-      const result = await services.post<Advisory>('firewall-advisory', { operation_id: current.result.operation_id });
-      if (current !== comparison) return;
-      const provider = result.intelligence?.inference?.provider ?? 'groq';
-      setModel(provider.toUpperCase(), 'استُلم شرح استشاري من النموذج.', result.model);
-      write('localInferenceRef', result.inference_id);
-      const link = node('a', 'عرض دليل التحليل في Ledger');
-      evidenceLink(link, result.evidence_hash);
-      const target = get('localExplanation');
-      if (result.generative_ui) {
-        renderGenerativeUI(target, result.generative_ui);
-        target.append(link);
-      } else if (result.intelligence?.rich_output) {
-        renderRichResponse(target, result.intelligence.rich_output);
-        target.append(link);
-      } else {
-        target.replaceChildren(node('p', result.explanation), node('p', result.recommendation), link);
-      }
-      await services.refresh();
-    } catch (error) {
-      if (current !== comparison) return;
-      const { code, message } = requestError(error);
-      setModel(code, code === 'PROVIDER_TIMEOUT' ? 'انتهت مهلة النموذج' : 'التحليل غير متاح');
-      write('localExplanation', message);
-      if (code === 'TRIAL_READ_ONLY') setWritable(false);
-    } finally {
-      explaining = false;
-      syncControls();
-    }
-  });
-
-  function setView(unified: boolean) {
-    get('comparisonGrid').classList.toggle('unified', unified);
-    for (const [id, active] of [['viewSideBtn', !unified], ['viewUnifiedBtn', unified]] as const) {
-      get(id).classList.toggle('active', active);
-      get(id).setAttribute('aria-pressed', String(active));
+      const failure = requestFailure(error);
+      state.checkPending = false;
+      const isNetwork = failure.code === 'NETWORK';
+      state.attempt = isNetwork
+        ? { state: 'network', code: failure.code, message: failure.message }
+        : { state: 'error', code: failure.code, message: failure.message };
+      if (failure.code === 'TRIAL_READ_ONLY') applyWritable(false);
+      if (!['NETWORK', 'TIMEOUT', 'ERROR', 'RATE_LIMITED'].includes(failure.code)) retry = null;
+      updateEditorState('الحالة: بقي النص في المحرر');
+      renderAll();
     }
   }
 
-  get('viewSideBtn').addEventListener('click', () => setView(false));
-  get('viewUnifiedBtn').addEventListener('click', () => setView(true));
-  get('resetBtn').addEventListener('click', () => { loadScenario('normal'); setView(false); });
-  for (const chip of chips) chip.addEventListener('click', () => loadScenario(chip.dataset.scenario as Scenario));
-  editor.addEventListener('input', () => {
-    retry = undefined;
-    if (comparison) renderInspection();
-    write('editorStateLabel', 'الحالة: قيد التحرير');
-    updateCount();
-  });
-  copy.addEventListener('click', async () => {
-    const text = comparison?.result.redacted_text;
+  async function copyRedacted() {
+    const text = state.live?.inspection.redacted_text;
+    const button = q<HTMLButtonElement>('#copySanitizedBtn');
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      copy.textContent = 'تم النسخ';
+      button.textContent = 'تم النسخ';
     } catch {
-      copy.textContent = 'تعذّر النسخ';
+      button.textContent = 'تعذّر النسخ';
     }
-    window.setTimeout(() => { copy.textContent = 'نسخ النص المنقح'; }, 1400);
-  });
-  get('toggleTechMetaBtn').addEventListener('click', () => {
-    const drawer = get('techMetaDrawer');
-    drawer.hidden = !drawer.hidden;
-    drawer.classList.toggle('open', !drawer.hidden);
-    get('toggleTechMetaBtn').setAttribute('aria-expanded', String(!drawer.hidden));
-  });
-  historySearch.addEventListener('input', renderHistory);
-  historyFilter.addEventListener('change', renderHistory);
-
-  function setWritable(value: boolean) {
-    writable = value;
-    write('systemState', value ? 'جاهز' : 'قراءة فقط');
-    if (!pending) write('editorStateLabel', value ? 'الحالة: جاهز للتحرير' : 'الحالة: قراءة فقط');
-    syncControls();
+    window.setTimeout(() => { button.textContent = 'نسخ النص المنقح'; }, 1400);
   }
 
+  // ── Governed AI capabilities ─────────────────────────────────────────────
+  async function runAdvisory() {
+    const event = selectedEvent();
+    const checkId = event?.checkId;
+    if (!checkId || !state.writable || state.advisoryBusy || state.capabilityBusy) return;
+    state.advisoryBusy = true;
+    modelStatus.hidden = true;
+    setState(aiState, 'loading', 'جارٍ طلب شرح استشاري محكوم…');
+    clear(aiOutput);
+    aiOutput.dataset.state = 'loading';
+    aiOutput.append(node('p', 'fwi-empty-note', 'جارٍ انتظار استجابة النموذج عبر بوابة الذكاء…'));
+    renderAll();
+    try {
+      const result = await services.post<Advisory>('firewall-advisory', { operation_id: checkId }, AbortSignal.timeout(45_000));
+      if (selectedEvent()?.checkId !== checkId) return;
+      const provider = result.intelligence?.inference?.provider ?? 'groq';
+      modelStatus.hidden = false;
+      modelStatus.textContent = provider.toUpperCase();
+      modelStatus.dataset.state = 'ready';
+      renderAdvisoryOutput(aiOutput, result, services.openEvidence);
+      setState(aiState, 'complete', 'استُلم شرح استشاري موثّق. القرار الحتمي أعلاه لم يتغير.');
+      try { await services.refresh(); } catch { /* best effort */ }
+    } catch (error) {
+      if (selectedEvent()?.checkId !== checkId) return;
+      const failure = requestFailure(error);
+      modelStatus.hidden = false;
+      modelStatus.textContent = failure.code;
+      modelStatus.dataset.state = 'error';
+      clear(aiOutput);
+      aiOutput.dataset.state = 'error';
+      aiOutput.append(node('p', 'fwi-empty-note', failure.code === 'PROCESSING_ENVELOPE_NOT_APPROVED'
+        ? 'المعالجة بالنموذج تنتظر اعتماد سياسة البيانات. لم تُرسل أي بيانات.'
+        : failure.message));
+      setState(aiState, 'error', 'التحليل الاستشاري غير متاح. القرار الحتمي أعلاه لم يتغير.');
+      if (failure.code === 'TRIAL_READ_ONLY') applyWritable(false);
+    } finally {
+      state.advisoryBusy = false;
+      renderAll();
+    }
+  }
+
+  async function runCapability(capabilityId: string) {
+    const event = selectedEvent();
+    const checkId = event?.checkId;
+    if (!checkId || !state.writable || state.advisoryBusy || state.capabilityBusy) return;
+    state.capabilityBusy = capabilityId;
+    modelStatus.hidden = true;
+    const label = CAPABILITY_ACTIONS[capabilityId]?.action ?? capabilityId;
+    setState(aiState, 'loading', `جارٍ تنفيذ: ${label}…`);
+    clear(aiOutput);
+    aiOutput.dataset.state = 'loading';
+    aiOutput.append(node('p', 'fwi-empty-note', 'جارٍ انتظار استجابة القدرة عبر البوابة المحكومة…'));
+    renderAll();
+    try {
+      const result = await api.runCapability(
+        { capability_id: capabilityId, resource_id: checkId },
+        AbortSignal.timeout(45_000),
+      );
+      if (selectedEvent()?.checkId !== checkId) return;
+      const provider = result.intelligence?.inference?.provider ?? (result.mode === 'DETERMINISTIC' ? 'deterministic' : 'groq');
+      if (result.model || result.mode === 'DETERMINISTIC') {
+        modelStatus.hidden = false;
+        modelStatus.textContent = result.mode === 'DETERMINISTIC' ? 'DETERMINISTIC' : provider.toUpperCase();
+        modelStatus.dataset.state = 'ready';
+      }
+      renderCapabilityOutput(aiOutput, capabilityId, result, services.openEvidence);
+      setState(aiState, 'complete', 'نتيجة استشارية موثّقة. القرار الحتمي لم يتغير.');
+      try { await services.refresh(); } catch { /* best effort */ }
+    } catch (error) {
+      if (selectedEvent()?.checkId !== checkId) return;
+      const failure = requestFailure(error);
+      modelStatus.hidden = false;
+      modelStatus.textContent = failure.code;
+      modelStatus.dataset.state = 'error';
+      clear(aiOutput);
+      aiOutput.dataset.state = 'error';
+      const head = node('div', 'fwi-ai-result__head');
+      head.append(node('strong', '', label), badge('تعذّر التنفيذ', 'danger'));
+      aiOutput.append(head, node('p', 'fwi-empty-note', failure.message));
+      setState(aiState, 'error', 'تعذّر تنفيذ القدرة. القرار الحتمي لم يتغير.');
+      if (failure.code === 'TRIAL_READ_ONLY') applyWritable(false);
+    } finally {
+      state.capabilityBusy = null;
+      renderAll();
+    }
+  }
+
+  function setFormDisabled(form: HTMLFormElement, disabled: boolean): void {
+    for (const control of form.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('button, input, textarea, select')) {
+      control.disabled = disabled;
+    }
+  }
+
+  policyForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (state.policyBusy) return;
+    const data = new FormData(policyForm);
+    const description = String(data.get('description') ?? '').trim();
+    const strictness = String(data.get('strictness') ?? 'MEDIUM');
+    const field = policyForm.elements.namedItem('description') as HTMLTextAreaElement | null;
+    field?.removeAttribute('aria-invalid');
+    if (description.length < 2 || description.length > 600) {
+      field?.setAttribute('aria-invalid', 'true');
+      setState(policyState, 'error', 'وصف المتطلب من 2 إلى 600 حرفًا.');
+      field?.focus();
+      return;
+    }
+    state.policyBusy = true;
+    setFormDisabled(policyForm, true);
+    setState(policyState, 'loading', 'جارٍ توليد مسودة استشارية…');
+    clear(policyOutput);
+    try {
+      const result = await api.runCapability({ capability_id: 'E-FW-02', description, strictness }, AbortSignal.timeout(45_000));
+      renderCapabilityOutput(policyOutput, 'E-FW-02', result, services.openEvidence);
+      setState(policyState, 'complete', 'استُلمت مسودة استشارية. لم تُنشر ولم تُفعّل.');
+      try { await services.refresh(); } catch { /* best effort */ }
+    } catch (error) {
+      const failure = requestFailure(error);
+      setState(policyState, 'error', failure.message);
+      clear(policyOutput);
+      policyOutput.dataset.state = 'error';
+      if (failure.code === 'TRIAL_READ_ONLY') applyWritable(false);
+    } finally {
+      state.policyBusy = false;
+      setFormDisabled(policyForm, false);
+      renderAll();
+    }
+  });
+
+  simulationForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (state.simulationBusy) return;
+    const data = new FormData(simulationForm);
+    const name = String(data.get('name') ?? '').trim();
+    const effect = String(data.get('effect') ?? '');
+    const rawTerms = String(data.get('match_terms') ?? '');
+    const terms = rawTerms.split(/[,،\n]/).map(term => term.trim()).filter(Boolean);
+    const nameField = simulationForm.elements.namedItem('name') as HTMLInputElement | null;
+    const termsField = simulationForm.elements.namedItem('match_terms') as HTMLTextAreaElement | null;
+    nameField?.removeAttribute('aria-invalid');
+    termsField?.removeAttribute('aria-invalid');
+    if (!/^[a-z0-9][a-z0-9-]{2,59}$/.test(name)) {
+      nameField?.setAttribute('aria-invalid', 'true');
+      setState(simulationState, 'error', 'اسم مسودة القاعدة يجب أن يكون slug صغيرًا (3–60).');
+      nameField?.focus();
+      return;
+    }
+    if (!terms.length) {
+      termsField?.setAttribute('aria-invalid', 'true');
+      setState(simulationState, 'error', 'أدخل عبارة مطابقة واحدة على الأقل.');
+      termsField?.focus();
+      return;
+    }
+    if (terms.length > 5 || terms.some(term => term.length < 2 || term.length > 60)) {
+      termsField?.setAttribute('aria-invalid', 'true');
+      setState(simulationState, 'error', 'المسموح من 1 إلى 5 عبارات، وكل عبارة بين 2 و60 حرفًا.');
+      termsField?.focus();
+      return;
+    }
+    state.simulationBusy = true;
+    setFormDisabled(simulationForm, true);
+    setState(simulationState, 'loading', 'جارٍ تشغيل المحاكاة الحتمية…');
+    clear(simulationOutput);
+    try {
+      const result = await api.runCapability(
+        { capability_id: 'E-FW-05', draft_policy: { name, effect, match_terms: terms } },
+        AbortSignal.timeout(30_000),
+      );
+      renderSimulationOutput(simulationOutput, result as CapabilityResult, services.openEvidence);
+      setState(simulationState, 'complete', 'اكتملت المحاكاة الحتمية. السياسة النشطة لم تتغير.');
+      try { await services.refresh(); } catch { /* best effort */ }
+    } catch (error) {
+      const failure = requestFailure(error);
+      setState(simulationState, 'error', failure.message);
+      clear(simulationOutput);
+      simulationOutput.dataset.state = 'error';
+    } finally {
+      state.simulationBusy = false;
+      setFormDisabled(simulationForm, false);
+      renderAll();
+    }
+  });
+
+  // ── Evidence verification + workflow context ─────────────────────────────
+  async function verifyChain() {
+    if (state.chain.state === 'loading') return;
+    state.chain = { state: 'loading' };
+    renderAll();
+    try {
+      const result = await api.verifyLedger();
+      state.chain = { state: 'done', result };
+    } catch (error) {
+      state.chain = { state: 'error', message: requestFailure(error).message };
+    }
+    renderAll();
+  }
+
+  async function loadWorkflow(workflowId: string, force = false) {
+    const record = state.workflows.get(workflowId);
+    if (!force && record && !record.error) return;
+    state.workflows.set(workflowId, { loading: true });
+    renderAll();
+    try {
+      const detail = await api.workflow(workflowId);
+      state.workflows.set(workflowId, { detail });
+    } catch (error) {
+      state.workflows.set(workflowId, { error: requestFailure(error).message });
+    }
+    renderAll();
+  }
+
+  // ── Inspector drawer ─────────────────────────────────────────────────────
+  const narrowQuery = window.matchMedia('(max-width: 1239px)');
+
+  function syncInspectorMode() {
+    const open = narrowQuery.matches;
+    inspectorOpen.hidden = !open;
+    if (!open && inspectorDialog.open) inspectorDialog.close();
+    if (!open && inspector.parentElement !== inspectorSlot) inspectorSlot.append(inspector);
+    inspectorOpen.setAttribute('aria-expanded', String(inspectorDialog.open));
+    inspectorClose.hidden = !inspectorDialog.open;
+  }
+
+  function openInspector() {
+    if (!narrowQuery.matches) return;
+    if (inspector.parentElement !== inspectorDialog) inspectorDialog.append(inspector);
+    if (!inspectorDialog.open) inspectorDialog.showModal();
+    inspector.querySelector<HTMLElement>('[data-fwi-inspector-focus]')?.focus();
+    syncInspectorMode();
+  }
+
+  function closeInspector() {
+    if (inspectorDialog.open) inspectorDialog.close();
+    syncInspectorMode();
+  }
+
+  inspectorDialog.addEventListener('close', () => {
+    if (inspector.parentElement !== inspectorSlot) inspectorSlot.append(inspector);
+    syncInspectorMode();
+  });
+  narrowQuery.addEventListener('change', () => syncInspectorMode());
+
+  // ── Rendering ────────────────────────────────────────────────────────────
+  function renderAll(): void {
+    const queueRoot = root.querySelector<HTMLElement>('[data-fwi-queue]');
+    const decisionRoot = root.querySelector<HTMLElement>('[data-fwi-decision]');
+    const aiRoot = root.querySelector<HTMLElement>('[data-fwi-ai]');
+    const evidenceRoot = root.querySelector<HTMLElement>('#fwi-evidence-panel');
+    const contextRoot = root.querySelector<HTMLElement>('#fwi-context-panel');
+    const toolbarStatus = root.querySelector<HTMLElement>('[data-fwi-status]');
+    const modeChip = root.querySelector<HTMLElement>('[data-fwi-mode]');
+
+    const event = selectedEvent();
+    const workflowRecord = event?.workflowId ? state.workflows.get(event.workflowId) : undefined;
+    const workflowDetail = workflowRecord?.detail ?? null;
+
+    if (queueRoot) {
+      renderQueue(queueRoot, {
+        events: state.events,
+        selectedId: state.selectedId,
+        filter: state.filter,
+        query: state.query,
+        loading: state.loadingQueue,
+        error: state.queueError,
+      });
+    }
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-fwi-filter]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.fwiFilter === state.filter));
+    }
+
+    if (decisionRoot) {
+      renderDecision(decisionRoot, {
+        event: state.attempt.state === 'idle' ? event : null,
+        live: state.live,
+        attempt: state.attempt,
+        compareMode: state.compareMode,
+        activeFinding: state.activeFinding,
+      });
+      setTechDrawer(decisionRoot, state.techOpen);
+      applyActiveFinding(decisionRoot, state.activeFinding);
+      applyComparisonMode(decisionRoot, state.compareMode);
+    }
+
+    if (aiRoot) {
+      syncCapabilityControls(aiRoot, {
+        hasEvent: Boolean(event?.checkId),
+        writable: state.writable,
+        capabilityBusy: state.capabilityBusy,
+        advisoryBusy: state.advisoryBusy,
+        capabilities: state.capabilities,
+      });
+    }
+
+    if (evidenceRoot) {
+      renderEvidence(evidenceRoot, {
+        event,
+        records: event ? relatedEvidence(event, state.ledger) : [],
+        loading: state.loadingQueue && !state.ledger.length,
+        error: state.queueError,
+        chain: state.chain,
+      });
+    }
+
+    if (contextRoot && event) {
+      const risk = linkedAssessments(event, state.ledger);
+      const approvals = linkedApprovals(event, state.ledger);
+      const chronologyMap = new Map<string, LedgerEntry>();
+      for (const entry of [...relatedEvidence(event, state.ledger), ...workflowLedger(event, state.ledger)]) {
+        chronologyMap.set(entry.id ?? `${entry.sequence_no ?? 0}:${entry.hash}`, entry);
+      }
+      const chronology = [...chronologyMap.values()].sort((left, right) => (left.sequence_no ?? 0) - (right.sequence_no ?? 0));
+      renderContext(contextRoot, {
+        event,
+        workflow: workflowDetail,
+        workflowLoading: workflowRecord?.loading === true,
+        workflowError: workflowRecord?.error ?? null,
+        risk,
+        approvals,
+        ledger: chronology,
+        loading: state.loadingQueue,
+        error: state.queueError,
+      });
+    } else if (contextRoot) {
+      renderContext(contextRoot, {
+        event: null,
+        workflow: null,
+        workflowLoading: false,
+        workflowError: null,
+        risk: [],
+        approvals: [],
+        ledger: [],
+        loading: state.loadingQueue,
+        error: state.queueError,
+      });
+    }
+
+    const directRisk = event ? linkedAssessments(event, state.ledger)[0] : null;
+    const workflowAssessment = workflowDetail?.assessments?.[0] ?? null;
+    const riskLevel = directRisk?.riskLevel ?? workflowAssessment?.risk_level ?? null;
+    const riskScore = directRisk?.score ?? (typeof workflowAssessment?.score === 'number' ? workflowAssessment.score : null);
+    renderInspector(root, {
+      event: state.attempt.state === 'idle' ? event : null,
+      writable: state.writable,
+      busy: state.advisoryBusy ? 'advisory' : state.capabilityBusy,
+      capabilitiesLoaded: state.capabilitiesLoaded,
+      relatedCount: event ? relatedEvidence(event, state.ledger).length : 0,
+      riskLevel,
+      riskScore,
+      approvalStatus: approvalSummary(event, state.ledger),
+      workflowState: workflowDetail?.workflow.state ?? null,
+    });
+
+    if (modeChip) modeChip.textContent = state.writable ? 'مساحة قابلة للكتابة' : 'قراءة فقط';
+
+    if (toolbarStatus) {
+      if (state.loadingQueue) setState(toolbarStatus, 'loading', 'جارٍ قراءة بيانات جدار الحماية…');
+      else if (state.queueError) setState(toolbarStatus, 'error', 'تعذّرت قراءة أحداث جدار الحماية من الخادم.');
+      else if (event) setState(toolbarStatus, 'complete', `الحدث المحدد: ${event.action} · ${shortHash(event.checkId ?? event.id, 8)}`);
+      else setState(toolbarStatus, 'idle', state.events.length ? `${state.events.length} حدثًا محمّلًا · لم يُحدَّد حدث` : 'لا توجد أحداث أمنية مسجلة بعد');
+    }
+
+    editor.readOnly = !state.writable || state.checkPending;
+    inspectButton.disabled = !state.writable || state.checkPending;
+    resetButton.disabled = state.checkPending;
+    for (const chip of chips) chip.disabled = state.checkPending;
+
+    syncInspectorMode();
+  }
+
+  function approvalSummary(event: ReturnType<typeof selectedEvent>, ledger: LedgerEntry[]): string | null {
+    if (!event) return null;
+    const approvals = linkedApprovals(event, ledger);
+    const first = approvals[0];
+    const payload = first?.entry.payload as Record<string, unknown> | undefined;
+    const status = payload && typeof payload.status === 'string' ? payload.status : null;
+    if (status) return approvalStatusTextLabel(status);
+    const record = event.workflowId ? state.workflows.get(event.workflowId) : undefined;
+    const workflowApproval = record?.detail?.approvals?.[0];
+    if (workflowApproval) {
+      return approvalStatusTextLabel(String(workflowApproval.derived_status ?? workflowApproval.status ?? 'PENDING'));
+    }
+    return null;
+  }
+
+  function approvalStatusTextLabel(status: string): string {
+    if (status === 'PENDING') return 'بانتظار المراجعة';
+    if (status === 'APPROVED') return 'معتمد';
+    if (status === 'REJECTED') return 'مرفوض';
+    if (status === 'EXPIRED') return 'منتهي الصلاحية';
+    if (status === 'CANCELLED') return 'ملغى';
+    if (status === 'EXECUTED') return 'منفَّذ';
+    return status;
+  }
+
+  // ── Events: wiring ───────────────────────────────────────────────────────
+  inspectButton.addEventListener('click', () => { void runCheck(); });
+  resetButton.addEventListener('click', () => { loadScenario('normal'); state.compareMode = 'side'; renderAll(); });
+  for (const chip of chips) {
+    chip.addEventListener('click', () => loadScenario(chip.dataset.scenario as Scenario));
+  }
+  editor.addEventListener('input', () => {
+    retry = null;
+    updateCounter();
+    updateEditorState('الحالة: قيد التحرير');
+    if (state.live || state.selectedId) {
+      state.live = null;
+      state.selectedId = null;
+      state.activeFinding = null;
+      state.attempt = { state: 'idle' };
+      clearAiFeedback();
+      renderAll();
+    }
+  });
+  historySearch.addEventListener('input', () => {
+    state.query = historySearch.value;
+    const queueRoot = root.querySelector<HTMLElement>('[data-fwi-queue]');
+    if (queueRoot) {
+      renderQueue(queueRoot, {
+        events: state.events,
+        selectedId: state.selectedId,
+        filter: state.filter,
+        query: state.query,
+        loading: state.loadingQueue,
+        error: state.queueError,
+      });
+    }
+  });
+
+  root.addEventListener('click', event => {
+    const target = event.target as Element | null;
+    if (!target) return;
+
+    const evidenceTarget = target.closest<HTMLElement>('[data-fwi-evidence]');
+    if (evidenceTarget) {
+      event.preventDefault();
+      const hash = evidenceTarget.dataset.fwiEvidence;
+      if (hash) services.openEvidence(hash);
+      return;
+    }
+    const select = target.closest<HTMLElement>('[data-fwi-select]');
+    if (select) {
+      selectEvent(select.dataset.fwiSelect ?? null);
+      return;
+    }
+    const filterButton = target.closest<HTMLButtonElement>('[data-fwi-filter]');
+    if (filterButton) {
+      state.filter = (filterButton.dataset.fwiFilter ?? 'ALL') as QueueFilter;
+      renderAll();
+      return;
+    }
+    const findingButton = target.closest<HTMLButtonElement>('[data-fwi-finding]');
+    if (findingButton) {
+      const index = Number(findingButton.dataset.fwiFinding);
+      const next = state.activeFinding === index ? null : index;
+      state.activeFinding = Number.isFinite(next) ? next : null;
+      applyActiveFinding(root, state.activeFinding);
+      return;
+    }
+    if (target.closest('[data-fwi-refresh]')) {
+      void loadChecks();
+      void services.refresh().catch(() => {});
+      return;
+    }
+    const evidenceToggle = target.closest<HTMLButtonElement>('[data-fwi-evidence-toggle]');
+    if (evidenceToggle) {
+      const expanded = evidenceToggle.getAttribute('aria-expanded') === 'true';
+      evidenceToggle.setAttribute('aria-expanded', String(!expanded));
+      const detailId = evidenceToggle.getAttribute('aria-controls');
+      const detail = detailId ? root.querySelector<HTMLElement>(`#${detailId}`) : null;
+      if (detail) detail.hidden = expanded;
+      return;
+    }
+    if (target.closest('[data-fwi-verify]')) {
+      void verifyChain();
+      return;
+    }
+    const advisoryButton = target.closest<HTMLButtonElement>('[data-fwi-advisory]');
+    if (advisoryButton) {
+      void runAdvisory();
+      return;
+    }
+    const capabilityButton = target.closest<HTMLButtonElement>('[data-fwi-capability]');
+    if (capabilityButton) {
+      void runCapability(capabilityButton.dataset.fwiCapability ?? '');
+      return;
+    }
+    const inspectorAction = target.closest<HTMLButtonElement>('[data-fwi-inspector-action]');
+    if (inspectorAction) {
+      handleInspectorAction(inspectorAction.dataset.fwiInspectorAction ?? '');
+      return;
+    }
+    const prefill = target.closest<HTMLElement>('[data-fwi-sim-prefill]');
+    if (prefill) {
+      prefillSimulation(prefill.dataset.fwiSimPrefill ?? '');
+      return;
+    }
+    if (target.closest('#toggleTechMetaBtn')) {
+      state.techOpen = !state.techOpen;
+      setTechDrawer(root, state.techOpen);
+      return;
+    }
+    const workflowRetry = target.closest<HTMLElement>('[data-fwi-workflow-retry]');
+    if (workflowRetry) {
+      void loadWorkflow(workflowRetry.dataset.fwiWorkflowRetry ?? '', true);
+      return;
+    }
+    if (target.closest('#viewSideBtn')) {
+      state.compareMode = 'side';
+      applyComparisonMode(root, 'side');
+      return;
+    }
+    if (target.closest('#viewUnifiedBtn')) {
+      state.compareMode = 'unified';
+      applyComparisonMode(root, 'unified');
+      return;
+    }
+    if (target.closest('#copySanitizedBtn')) {
+      void copyRedacted();
+      return;
+    }
+    if (target.closest('[data-fwi-inspector-open]')) {
+      openInspector();
+      return;
+    }
+    if (target.closest('[data-fwi-inspector-close]')) {
+      closeInspector();
+      return;
+    }
+  });
+
+  function focusField(form: HTMLFormElement, name: string): void {
+    const field = form.elements.namedItem(name);
+    if (field && 'focus' in field && typeof (field as HTMLElement).focus === 'function') {
+      (field as HTMLElement).focus();
+    }
+  }
+
+  function handleInspectorAction(action: string): void {
+    if (action === 'advisory') { void runAdvisory(); return; }
+    if (action === 'E-FW-01' || action === 'E-FW-03' || action === 'E-FW-04') { void runCapability(action); return; }
+    closeInspector();
+    if (action === 'policy-focus') {
+      setState(policyState, 'idle', 'أكمل وصف المتطلب ثم اطلب المسودة الاستشارية.');
+      focusField(policyForm, 'description');
+      return;
+    }
+    if (action === 'simulation-focus') {
+      setState(simulationState, 'idle', 'أدخل مسودة القاعدة وعبارات المطابقة ثم شغّل المحاكاة الحتمية.');
+      focusField(simulationForm, 'name');
+    }
+  }
+
+  function prefillSimulation(raw: string): void {
+    try {
+      const data = JSON.parse(raw) as { name?: unknown; effect?: unknown };
+      if (typeof data.name === 'string') {
+        const nameField = simulationForm.elements.namedItem('name') as HTMLInputElement | null;
+        if (nameField) nameField.value = data.name;
+      }
+      if (typeof data.effect === 'string') {
+        const effectField = simulationForm.elements.namedItem('effect') as HTMLSelectElement | null;
+        if (effectField) effectField.value = data.effect;
+      }
+      setState(simulationState, 'idle', 'عُبّئ اسم المسودة وأثرها من المسودة الاستشارية. أكمل عبارات المطابقة ثم شغّل المحاكاة.');
+      focusField(simulationForm, 'match_terms');
+    } catch {
+      setState(simulationState, 'error', 'تعذّرت قراءة بيانات المسودة لتعمئتها في المحاكاة.');
+    }
+  }
+
+  // ── Public API used by LabApp ────────────────────────────────────────────
+  function applyWritable(value: boolean) {
+    state.writable = value;
+    if (!state.checkPending) updateEditorState(value ? 'الحالة: جاهز للتحرير' : 'الحالة: قراءة فقط');
+    renderAll();
+  }
+
+  async function loadCapabilities() {
+    try {
+      const catalog = await api.listCapabilities();
+      const list = Array.isArray(catalog?.capabilities) ? catalog.capabilities : [];
+      state.capabilities = list.filter(item => item.product === 'firewall');
+      state.capabilitiesLoaded = true;
+    } catch {
+      state.capabilitiesLoaded = false;
+    }
+    renderAll();
+  }
+
+  // Initial paint
   loadScenario('normal');
-  setView(false);
-  renderHistory();
+  void loadCapabilities();
+  void loadChecks();
+  root.dataset.firewallReady = 'ready';
+
   return {
-    setWritable,
+    setWritable: applyWritable,
     setHistory(entries: LedgerEntry[]) {
-      history = entries;
-      renderHistory();
+      state.ledger = Array.isArray(entries) ? entries : [];
+      rebuildEvents();
+      renderAll();
+      const event = selectedEvent();
+      if (event?.workflowId) void loadWorkflow(event.workflowId);
     },
   };
 }

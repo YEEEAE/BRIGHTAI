@@ -1,0 +1,98 @@
+---
+// R12.8.2-G-D03 — Deterministic security decision + request/threat inspection.
+// Legacy ids (#decisionCard, #decisionTitle, #finding-trigger, #viewUnifiedBtn,
+// #copySanitizedBtn, #toggleTechMetaBtn…) are preserved as stable hooks.
+---
+<section class="fwi-panel fwi-decision" aria-labelledby="fwi-decision-title" data-fwi-decision>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">DETERMINISTIC SECURITY DECISION</p>
+      <h3 id="fwi-decision-title" class="fwi-panel__title">القرار الأمني الحتمي</h3>
+      <p class="fwi-lede">القرار الرسمي والجزء الذي أدى إليه. لا يستطيع النموذج تغيير هذا القرار، والتحليل الاستشاري منفصل عنه بصريًا ودلاليًا.</p>
+    </div>
+    <span class="aigas-badge" data-tone="info" data-fwi-fact-badge>حقيقة تشغيلية من الخادم</span>
+  </header>
+
+  <p class="fwi-empty" data-fwi-decision-empty>لم يُحدَّد حدث بعد. اختر حدثًا من الطابور أو افحص محتوى اصطناعيًا جديدًا لعرض القرار والأدلة.</p>
+
+  <div class="fwi-decision__body" data-fwi-decision-body hidden>
+    <header class="fwi-event-head">
+      <div class="fwi-event-head__identity">
+        <span class="fwi-event-head__label">الحدث المحدد</span>
+        <code class="fwi-event-id" dir="ltr" data-fwi-event-id>—</code>
+        <h4 class="fwi-event-title" data-fwi-event-title>—</h4>
+      </div>
+      <div class="fwi-event-head__meta">
+        <span class="aigas-badge" data-fwi-event-action>—</span>
+        <time class="fwi-mono" data-fwi-event-time>—</time>
+        <span class="aigas-badge" data-tone="info" data-fwi-event-workflow hidden>مسار عمل مرتبط</span>
+      </div>
+    </header>
+
+    <article class="fwi-decision-card state-neutral" id="decisionCard" data-check-result data-operation-state="idle">
+      <div class="fwi-decision-card__head">
+        <div class="fwi-decision-card__badge" id="decisionBadge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          </svg>
+          <span id="decisionTitle">بانتظار الفحص</span>
+        </div>
+        <span class="fwi-mono" id="decisionTime">—</span>
+      </div>
+      <p class="fwi-decision-card__summary" id="decisionSummary">ستظهر نتيجة السياسة بعد اختيار حدث أو فحص محتوى.</p>
+      <dl class="fwi-facts fwi-facts--decision">
+        <div><dt>الإجراء الرسمي</dt><dd class="fwi-mono" data-fwi-action-code>—</dd></div>
+        <div><dt>القاعدة المطابقة</dt><dd class="fwi-mono" data-fwi-rule>—</dd></div>
+        <div><dt>سبب القرار</dt><dd data-fwi-reason>—</dd></div>
+        <div><dt>عدد النتائج المرتبطة</dt><dd class="fwi-mono" data-fwi-findings-count>—</dd></div>
+        <div><dt>الإجراء التالي وفق سياسة المساحة</dt><dd data-fwi-next-step>—</dd></div>
+        <div><dt>الدليل في سجل الأدلة</dt><dd><a class="fwi-mono fwi-evidence-link" data-fwi-evidence-link href="#ledger" hidden>—</a></dd></div>
+      </dl>
+    </article>
+
+    <div class="fwi-inspect" data-fwi-inspect>
+      <div class="fwi-subhead-row">
+        <h4 class="fwi-subhead">فحص الطلب والمحتوى</h4>
+        <span class="fwi-hint" data-fwi-inspect-note></span>
+      </div>
+
+      <div class="fwi-findings" data-fwi-findings></div>
+
+      <div class="fwi-compare" data-fwi-compare hidden>
+        <div class="fwi-compare__head">
+          <div>
+            <h4 class="fwi-subhead">المقارنة (قبل الفحص / بعد المعالجة الحتمية)</h4>
+            <p class="fwi-hint">تُعرض مواضع التظليل من نتائج الخادم فقط. النص المنقّح لا يُستخدم لإعادة بناء الأصل، والأسرار المحجوبة لا تُعرض.</p>
+          </div>
+          <div class="fwi-actions">
+            <button type="button" class="aigas-chip fwi-chip-btn" id="viewSideBtn" aria-pressed="true">جنبًا إلى جنب</button>
+            <button type="button" class="aigas-chip fwi-chip-btn" id="viewUnifiedBtn" aria-pressed="false">عرض موحد</button>
+            <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" id="copySanitizedBtn">نسخ النص المنقح</button>
+          </div>
+        </div>
+        <div class="fwi-compare__grid" id="comparisonGrid">
+          <div class="fwi-compare__pane">
+            <div class="fwi-compare__label">قبل الفحص — النص المرسل</div>
+            <div class="fwi-compare__body" id="beforeBody">—</div>
+          </div>
+          <div class="fwi-compare__pane">
+            <div class="fwi-compare__label">بعد المعالجة — النص المنقّح</div>
+            <div class="fwi-compare__body" id="afterBody" data-firewall-redacted-text>—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fwi-tech-block">
+      <button type="button" class="aigas-btn" data-variant="quiet" data-size="sm" id="toggleTechMetaBtn" aria-expanded="false" aria-controls="techMetaDrawer">عرض البيانات التقنية (إصدار القاعدة ومعرّف العملية)</button>
+      <dl class="fwi-facts fwi-tech" id="techMetaDrawer" hidden>
+        <div><dt>إصدار القاعدة</dt><dd class="fwi-mono" id="polRuleVer">—</dd></div>
+        <div><dt>معرّف العملية / الفحص</dt><dd class="fwi-mono" id="polTraceId">—</dd></div>
+        <div><dt>بصمة الدليل (Ledger)</dt><dd><a id="inspectionEvidence" class="fwi-mono fwi-evidence-link" href="#ledger" hidden></a></dd></div>
+        <div><dt>ملخص بصمة المدخل</dt><dd class="fwi-mono" data-fwi-digest>—</dd></div>
+        <div><dt>طول المدخل</dt><dd class="fwi-mono" data-fwi-input-length>—</dd></div>
+        <div><dt>مسار العمل</dt><dd class="fwi-mono" data-fwi-workflow-id>—</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

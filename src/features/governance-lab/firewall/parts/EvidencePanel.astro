@@ -1,0 +1,20 @@
+---
+// R12.8.2-G-D03 — Verified evidence inspector (progressive disclosure).
+// Hash presence is never presented as chain integrity; verification is asked
+// from the server explicitly.
+---
+<section class="fwi-panel fwi-evidence" id="fwi-evidence-panel" aria-labelledby="fwi-evidence-title" data-fwi-evidence-panel>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">VERIFIED EVIDENCE INSPECTOR</p>
+      <h3 id="fwi-evidence-title" class="fwi-panel__title">فاحص الأدلة الموثقة</h3>
+      <p class="fwi-lede">أحداث سجل الأدلة المرتبطة بالحدث المحدد ضمن هذه المساحة. وجود البصمة لا يعني سلامة السلسلة؛ حالة التحقق تُطلب من الخادم صراحةً.</p>
+    </div>
+    <div class="fwi-actions">
+      <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" data-fwi-verify>التحقق من سلسلة الأدلة</button>
+    </div>
+  </header>
+  <p class="fwi-state" data-fwi-chain-state data-state="idle" role="status" aria-live="polite">لم يُطلب التحقق من السلسلة في هذه الجلسة.</p>
+  <p class="fwi-state" data-fwi-evidence-state data-state="idle" role="status" aria-live="polite"></p>
+  <ol class="fwi-evidence__list" data-fwi-evidence-list></ol>
+</section>

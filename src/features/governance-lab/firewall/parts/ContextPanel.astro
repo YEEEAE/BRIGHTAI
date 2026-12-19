@@ -1,0 +1,32 @@
+---
+// R12.8.2-G-D03 — Cross-product governance context (workflow, risk, human
+// review, ledger chronology). Only real relations in server data are shown.
+---
+<section class="fwi-panel fwi-context" id="fwi-context-panel" aria-labelledby="fwi-context-title" data-fwi-context-panel>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">CROSS-PRODUCT GOVERNANCE CONTEXT</p>
+      <h3 id="fwi-context-title" class="fwi-panel__title">السياق العابر للمنتجات</h3>
+      <p class="fwi-lede">ارتباطات فعلية فقط: مسار عمل مرتبط، تقييمات مخاطر، وطلبات مراجعة بشرية مسجلة. ما لا يوجد له ارتباط مصرّح به لا يُعرض.</p>
+    </div>
+  </header>
+  <p class="fwi-state" data-fwi-context-state data-state="idle" role="status" aria-live="polite"></p>
+  <div class="fwi-context__grid" data-fwi-context-grid>
+    <section class="fwi-subpanel" aria-labelledby="fwi-ctx-workflow-title">
+      <h4 id="fwi-ctx-workflow-title" class="fwi-subhead">مسار العمل (Kernel)</h4>
+      <div data-fwi-context-workflow></div>
+    </section>
+    <section class="fwi-subpanel" aria-labelledby="fwi-ctx-risk-title">
+      <h4 id="fwi-ctx-risk-title" class="fwi-subhead">المخاطر المرتبطة (Risk Engine)</h4>
+      <div data-fwi-context-risk></div>
+    </section>
+    <section class="fwi-subpanel" aria-labelledby="fwi-ctx-gate-title">
+      <h4 id="fwi-ctx-gate-title" class="fwi-subhead">المراجعة البشرية (Human Gate)</h4>
+      <div data-fwi-context-gate></div>
+    </section>
+    <section class="fwi-subpanel" aria-labelledby="fwi-ctx-ledger-title">
+      <h4 id="fwi-ctx-ledger-title" class="fwi-subhead">تسلسل الأدلة (Ledger)</h4>
+      <ol class="aigas-timeline fwi-context__timeline" data-fwi-context-ledger></ol>
+    </section>
+  </div>
+</section>

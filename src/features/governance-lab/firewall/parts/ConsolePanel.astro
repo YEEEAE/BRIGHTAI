@@ -1,0 +1,63 @@
+---
+// R12.8.2-G-D03 — Adaptive inspection console for synthetic content.
+// Deterministic inspection entry point; never calls a model.
+---
+<section class="fwi-panel fwi-console" aria-labelledby="fwi-console-title" data-fwi-console>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">INSPECTION CONSOLE</p>
+      <h3 id="fwi-console-title" class="fwi-panel__title">فحص محتوى اصطناعي جديد</h3>
+      <p class="fwi-lede">اختر سيناريو اصطناعيًا أو حرّر النص ثم افحصه. يصدر القرار من محرك السياسة الحتمي، ولا يتدخل فيه النموذج.</p>
+    </div>
+    <span class="fwi-chip-static" data-fwi-mode>جارٍ التحقق</span>
+  </header>
+
+  <div class="scenario-bar fwi-scenarios" role="group" aria-label="سيناريوهات الفحص الاصطناعية">
+    <button class="scenario-chip fwi-chip-btn" data-scenario="normal" type="button" aria-pressed="true">طلب طبيعي</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="pii" type="button" aria-pressed="false">بيانات شخصية</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="sensitive" type="button" aria-pressed="false">معلومات حساسة</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="credentials" type="button" aria-pressed="false">بيانات اعتماد</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="injection" type="button" aria-pressed="false">حقن التعليمات</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="policy" type="button" aria-pressed="false">مخالفة سياسة</button>
+    <button class="scenario-chip fwi-chip-btn" data-scenario="review" type="button" aria-pressed="false">يتطلب مراجعة بشرية</button>
+  </div>
+
+  <div class="fwi-console__grid">
+    <div class="fwi-console__meta">
+      <label class="aigas-field">
+        <span class="aigas-field__label">المرسل (بيانات السيناريو الاصطناعي)</span>
+        <input class="aigas-input fwi-mono" type="text" id="senderInput" readonly dir="ltr" />
+      </label>
+      <label class="aigas-field">
+        <span class="aigas-field__label">الموضوع (بيانات السيناريو الاصطناعي)</span>
+        <input class="aigas-input" type="text" id="subjectInput" readonly />
+      </label>
+    </div>
+
+    <div class="fwi-console__editor">
+      <div class="fwi-console__editor-head">
+        <label class="aigas-field__label" for="check-text">نص المحتوى الاصطناعي</label>
+        <span class="fwi-mono" id="charCounter">0 / 4000</span>
+      </div>
+      <textarea
+        id="check-text" name="text" aria-label="محرر المحتوى الاصطناعي"
+        class="aigas-textarea fwi-textarea" dir="auto"
+        maxlength="4000"
+        placeholder="أدخل نصًا اصطناعيًا أو اختر سيناريو من الأعلى لبدء الفحص…"
+      ></textarea>
+      <div class="fwi-console__actions">
+        <p class="fwi-state" id="editorStateLabel" role="status">الحالة: جاهز للتحرير</p>
+        <div class="fwi-actions">
+          <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" id="resetBtn">
+            <span>إعادة تعيين</span>
+          </button>
+          <button type="button" class="aigas-btn" data-variant="primary" data-size="sm" id="inspectBtn">
+            <span>افحص المحتوى</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="fwi-scope-note">تُطبَّق سياسة مساحة التجربة على النص الاصطناعي. لا يُرسل النص إلى النموذج إلا عند طلب تحليل استشاري صريح من لوحة الذكاء المحكومة.</p>
+</section>

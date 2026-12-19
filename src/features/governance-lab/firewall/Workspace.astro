@@ -1,207 +1,58 @@
 ---
-import "./styles.css";
+// R12.8.2-G-D03 — AI Firewall security investigation workspace.
+// Three-region composition inside the shared AIGAS App Shell:
+//   A — unified navigation (LabApp, untouched here)
+//   B — investigation workspace (queue, decision, inspection, AI, evidence, context)
+//   C — contextual intelligence inspector (dock on wide screens, drawer on small)
+// Every value shown comes from tenant-scoped server reads; AI runs only on
+// explicit user action.
+import consolePanel from './parts/ConsolePanel.astro';
+import queuePanel from './parts/QueuePanel.astro';
+import decisionPanel from './parts/DecisionPanel.astro';
+import capabilitiesPanel from './parts/CapabilitiesPanel.astro';
+import evidencePanel from './parts/EvidencePanel.astro';
+import contextPanel from './parts/ContextPanel.astro';
+import inspectorPanel from './parts/InspectorPanel.astro';
+import './styles/investigation.css';
+
+const ConsolePanel = consolePanel;
+const QueuePanel = queuePanel;
+const DecisionPanel = decisionPanel;
+const CapabilitiesPanel = capabilitiesPanel;
+const EvidencePanel = evidencePanel;
+const ContextPanel = contextPanel;
+const InspectorPanel = inspectorPanel;
 ---
-<section id="firewall" data-lab-panel tabindex="-1" aria-labelledby="firewall-title" dir="rtl" hidden>
-<div class="shell">
-    <!-- Minimal BRIGHT AI Header -->
-    <header class="app-header">
-      <div class="header-status">
-        <span class="status-pill">
-          <span class="status-dot synthetic" aria-hidden="true"></span>
-          <span>مختبر الحوكمة · بيانات اصطناعية</span>
-        </span>
-        <span class="status-pill" id="headerModelPill">
-          <span class="status-dot disconnected" id="headerModelDot" aria-hidden="true"></span>
-          <span id="headerModelText">النموذج: لم يُختبر</span>
-        </span>
-      </div>
-    </header>
 
-    <!-- Main White Application Window -->
-    <div class="workbench-window">
-      <div class="window-top">
-        <h2 id="firewall-title">سيناريوهات الفحص الجاهزة</h2>
-        <strong id="systemState" role="status">جارٍ التحقق</strong>
-      </div>
-      <!-- 2. Horizontal Scenario Selection Chips -->
-      <div class="scenario-bar" role="group" aria-label="سيناريوهات الفحص">
-        <button class="scenario-chip active" data-scenario="normal" type="button" aria-pressed="true">طلب طبيعي</button>
-        <button class="scenario-chip" data-scenario="pii" type="button" aria-pressed="false">بيانات شخصية</button>
-        <button class="scenario-chip" data-scenario="sensitive" type="button" aria-pressed="false">معلومات حساسة</button>
-        <button class="scenario-chip" data-scenario="credentials" type="button" aria-pressed="false">بيانات اعتماد</button>
-        <button class="scenario-chip" data-scenario="injection" type="button" aria-pressed="false">حقن التعليمات</button>
-        <button class="scenario-chip" data-scenario="policy" type="button" aria-pressed="false">مخالفة سياسة</button>
-        <button class="scenario-chip" data-scenario="review" type="button" aria-pressed="false">يتطلب مراجعة بشرية</button>
-      </div>
-
-      <p class="policy-note">تُطبّق سياسة مساحة التجربة على النص الاصطناعي.</p>
-      <div class="workspace-grid">
-        <!-- Right Panel (RTL): Inspection Input -->
-        <section class="panel-card" id="inputPanelCard" aria-label="مدخلات الفحص">
-          <div class="input-meta-grid">
-            <div class="field-box">
-              <label for="senderInput">المرسل</label>
-              <input type="text" id="senderInput" readonly />
-            </div>
-            <div class="field-box">
-              <label for="subjectInput">الموضوع</label>
-              <input type="text" id="subjectInput" readonly />
-            </div>
-          </div>
-
-          <div class="editor-toolbar">
-            <span class="editor-toolbar-title">محرر المحتوى</span>
-            <span class="char-counter ltr" id="charCounter">0 / 1000</span>
-          </div>
-
-          <div class="editor-area-wrap">
-            <textarea
-              id="check-text" name="text" aria-label="محرر المحتوى"
-              class="content-editor" dir="auto"
-              maxlength="1000"
-              placeholder="أدخل النص أو اختر سيناريو من الأعلى لبدء الفحص..."
-            ></textarea>
-          </div>
-
-          <div class="editor-footer">
-            <span id="editorStateLabel">الحالة: جاهز للتحرير</span>
-        <div class="action-group">
-          <button type="button" class="btn btn-secondary" id="resetBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-            </svg>
-            <span>إعادة تعيين</span>
-          </button>
-          <button type="button" class="btn btn-primary" id="inspectBtn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-            <span>فحص المحتوى</span>
-          </button>
-        </div>
-          </div>
-        </section>
-
-
-        <section class="outcome-panel" id="outcomePanel" aria-label="نتائج الفحص">
-          <!-- Level 1: Governance Decision -->
-          <div class="decision-card state-neutral" id="decisionCard" role="status" aria-live="polite" data-check-result>
-            <div class="decision-header">
-              <div class="decision-badge" id="decisionBadge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                </svg>
-                <span id="decisionTitle">بانتظار الفحص</span>
-              </div>
-              <span class="decision-time" id="decisionTime">—</span>
-            </div>
-            <p class="decision-summary" id="decisionSummary">ستظهر نتيجة السياسة بعد فحص المحتوى.</p>
-          </div>
-
-          <!-- Level 2: Before & After Comparison -->
-          <div class="section-box">
-            <div class="section-box-header">
-              <div class="section-box-title">مقارنة النص (قبل وبعد)</div>
-              <div class="section-box-actions">
-                <button type="button" class="mini-btn active" id="viewSideBtn">جنبًا إلى جنب</button>
-                <button type="button" class="mini-btn" id="viewUnifiedBtn">عرض موحد</button>
-                <button type="button" class="mini-btn" id="copySanitizedBtn">نسخ النص المنقح</button>
-              </div>
-            </div>
-            <div class="comparison-grid" id="comparisonGrid">
-              <div class="diff-pane">
-                <div class="diff-pane-head before">قبل الفحص</div>
-                <div class="diff-pane-body" id="beforeBody"></div>
-              </div>
-              <div class="diff-pane" id="afterPane">
-                <div class="diff-pane-head after">بعد المعالجة</div>
-                <div class="diff-pane-body" id="afterBody" data-firewall-redacted-text></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Level 2b: Threat Findings -->
-          <div class="section-box">
-            <div class="section-box-header">
-              <div class="section-box-title">المخالفات والتنبيهات المكتشفة (<span id="findingsCount">0</span>)</div>
-            </div>
-            <div class="findings-list" id="findingsList"><div class="empty-state">تظهر التنبيهات بعد الفحص.</div></div>
-          </div>
-
-          <!-- Level 3: Policy Explanation -->
-          <div class="section-box">
-            <div class="section-box-header">
-              <div class="section-box-title">تفسير السياسة والأدلة</div>
-            </div>
-            <div class="policy-grid">
-              <div class="policy-item">
-                <div class="policy-item-label">القرار</div>
-                <div class="policy-item-val" id="polDecision">—</div>
-              </div>
-              <div class="policy-item">
-                <div class="policy-item-label">سبب القرار</div>
-                <div class="policy-item-val" id="polReason">—</div>
-              </div>
-              <div class="policy-item">
-                <div class="policy-item-label">السياسة المطبقة</div>
-                <div class="policy-item-val" id="polApplied">—</div>
-              </div>
-              <div class="policy-item">
-                <div class="policy-item-label">الإجراء المتخذ</div>
-                <div class="policy-item-val" id="polAction">—</div>
-              </div>
-            </div>
-            <button type="button" class="disclosure-btn" id="toggleTechMetaBtn" aria-expanded="false" aria-controls="techMetaDrawer">
-              <span>عرض البيانات التقنية (إصدار القاعدة ومعرّف العملية)</span>
-            </button>
-            <div class="tech-meta-drawer" id="techMetaDrawer" hidden>
-              <div class="local-ai-grid">
-                <div><strong>إصدار القاعدة:</strong> <span class="mono" id="polRuleVer">—</span></div>
-                <div><strong>معرّف العملية:</strong> <span class="mono" id="polTraceId">—</span></div>
-                <div><strong>دليل Ledger</strong> <a id="inspectionEvidence" class="mono" href="#ledger" hidden></a></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Level 3b: Local Intelligence Panel -->
-          <div class="section-box">
-            <div class="section-box-header">
-              <div class="section-box-title">تحليل النموذج</div>
-              <button type="button" class="mini-btn" id="requestAdvisory" disabled>اطلب تحليل النموذج</button>
-            </div>
-            <div class="local-ai-body">
-              <div class="model-status-banner" id="modelStatusBanner">
-                <span id="modelStatusMsg">تحليل استشاري اختياري بعد تسجيل قرار السياسة.</span>
-                <span class="mono" id="modelStatusCode"></span>
-              </div>
-              <div class="local-ai-grid">
-                <div><strong>حالة التحليل:</strong> <span id="localAnalysisStatus">بانتظار الطلب</span></div>
-                <div><strong>مرجع الاستدلال:</strong> <span class="mono" id="localInferenceRef">—</span></div>
-              </div>
-              <div class="local-explanation" id="localExplanation" role="status"></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 5. Expandable Inspection History -->
-      <section class="history-section" aria-label="سجل الفحوصات">
-        <div class="history-header">
-          <h2>سجل الفحوصات التجريبية</h2>
-          <div class="history-filters">
-            <input type="search" id="historySearch" aria-label="ابحث في سجل الفحوصات" class="history-search" placeholder="بحث برقم المرجع أو السيناريو..." />
-            <select id="historyFilter" aria-label="رشّح حسب القرار" class="history-filter-select">
-              <option value="all">جميع القرارات</option>
-              <option value="allowed">السماح</option>
-              <option value="redacted">التنقيح</option>
-              <option value="blocked">الحجب</option>
-              <option value="review">يتطلب مراجعة</option>
-            </select>
-          </div>
-        </div>
-        <div class="history-list" id="historyList" tabindex="0" role="region" aria-label="نتائج سجل الفحوصات"></div>
-      </section>
+<div id="firewall" class="fwi" data-firewall-ready="pending">
+  <header class="fwi-toolbar">
+    <div class="fwi-toolbar__identity">
+      <p class="fwi-overline">AI FIREWALL · SECURITY INVESTIGATION WORKSPACE</p>
+      <h2 id="fwi-title" class="fwi-toolbar__title">مساحة التحقيق الأمني</h2>
+      <p class="fwi-toolbar__meta">قرار حتمي موثّق من محرك السياسة، وأدلة قابلة للاستكشاف من سجل الأدلة، وتحليل استشاري لا يغيّر القرار. لا توجد بيانات توضيحية.</p>
     </div>
+    <div class="fwi-toolbar__actions">
+      <span class="aigas-badge" data-tone="info">بيانات اصطناعية · مساحة تجربة</span>
+      <button type="button" class="aigas-btn fwi-inspector-toggle" data-variant="secondary" data-size="sm" data-fwi-inspector-open aria-controls="fwi-inspector-dialog" aria-expanded="false" hidden>الذكاء السياقي</button>
+      <span class="fwi-state fwi-toolbar__status" data-fwi-status data-state="idle" role="status" aria-live="polite">جارٍ قراءة بيانات جدار الحماية…</span>
+    </div>
+  </header>
+
+  <div class="fwi-workspace">
+    <div class="fwi-main">
+      <div class="fwi-main__queue">
+        <QueuePanel />
+        <ConsolePanel />
+      </div>
+      <DecisionPanel />
+      <CapabilitiesPanel />
+      <div class="fwi-main__lower">
+        <EvidencePanel />
+        <ContextPanel />
+      </div>
+    </div>
+    <InspectorPanel />
   </div>
-</section>
+
+  <dialog id="fwi-inspector-dialog" class="fwi-inspector-dialog" aria-label="الفاحص السياقي للتحقيق"></dialog>
+</div>

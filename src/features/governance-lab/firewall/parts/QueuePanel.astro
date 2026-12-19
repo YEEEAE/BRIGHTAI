@@ -1,0 +1,34 @@
+---
+// R12.8.2-G-D03 — Security event queue over recorded firewall checks.
+// Rows are filled by the controller from tenant-scoped reads only.
+---
+<section class="fwi-panel fwi-queue" aria-labelledby="fwi-queue-title" data-fwi-queue>
+  <header class="fwi-panel__head">
+    <div class="fwi-panel__intro">
+      <p class="fwi-overline">SECURITY EVENT QUEUE</p>
+      <h3 id="fwi-queue-title" class="fwi-panel__title">طابور الأحداث الأمنية</h3>
+      <p class="fwi-lede">أحداث جدار الحماية المسجّلة في هذه المساحة. التصفية والبحث محليان داخل الأحداث المحمّلة فقط، ولا تُختلق أحداث أو عدادات.</p>
+    </div>
+    <div class="fwi-actions">
+      <button type="button" class="aigas-btn" data-variant="secondary" data-size="sm" data-fwi-refresh>تحديث من الخادم</button>
+    </div>
+  </header>
+
+  <div class="fwi-queue__filters">
+    <label class="aigas-field fwi-queue__search">
+      <span class="aigas-field__label">بحث محلي في الأحداث</span>
+      <input type="search" class="aigas-input" id="historySearch" placeholder="ابحث بمعرّف الحدث أو القاعدة أو القرار…" autocomplete="off" />
+    </label>
+    <div class="fwi-filter-group" role="group" aria-label="تصفية حسب القرار الأمني">
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="ALL" aria-pressed="true">الكل</button>
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="ALLOW" aria-pressed="false">سماح</button>
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="WARN" aria-pressed="false">تحذير</button>
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="REDACT" aria-pressed="false">تنقيح</button>
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="ESCALATE" aria-pressed="false">تصعيد</button>
+      <button type="button" class="aigas-chip fwi-chip-btn" data-fwi-filter="BLOCK" aria-pressed="false">حجب</button>
+    </div>
+  </div>
+
+  <p class="fwi-state" data-fwi-queue-state data-state="loading" role="status" aria-live="polite">جارٍ قراءة فحوص جدار الحماية…</p>
+  <ul class="fwi-queue__list" id="historyList" aria-label="أحداث جدار الحماية المسجلة"></ul>
+</section>
