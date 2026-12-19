@@ -453,7 +453,12 @@ function riskBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   const likelihood = finiteOrNull(deterministicResult.likelihood);
   const impact = finiteOrNull(deterministicResult.impact);
   const level = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(deterministicResult.risk_level) ? deterministicResult.risk_level : null;
-  const residual = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(deterministicResult.residual_level) ? deterministicResult.residual_level : null;
+  const residualObject = deterministicResult.residual && typeof deterministicResult.residual === 'object'
+    ? deterministicResult.residual : null;
+  const residualCandidate = deterministicResult.residual_level ?? residualObject?.risk_level;
+  const residual = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(residualCandidate) ? residualCandidate : null;
+  const residualLikelihood = finiteOrNull(deterministicResult.residual_likelihood) ?? finiteOrNull(residualObject?.likelihood);
+  const residualImpact = finiteOrNull(deterministicResult.residual_impact) ?? finiteOrNull(residualObject?.impact);
   const score = finiteOrNull(deterministicResult.score) ?? scoreValue(likelihood, impact);
   const refs = filterReferences([...(aiOutput?.evidence_references ?? []), deterministicResult.evidence_hash, deterministicResult.firewall_evidence_hash], verified);
   const metrics = [];
@@ -467,8 +472,8 @@ function riskBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   if (likelihood != null && impact != null && level) {
     const points = [{ id: 'inherent', label: 'الخطر الكامن', likelihood, impact, level, kind: 'inherent' }];
     if (residual) {
-      const rl = finiteOrNull(deterministicResult.residual_likelihood) ?? likelihood;
-      const ri = finiteOrNull(deterministicResult.residual_impact) ?? impact;
+      const rl = residualLikelihood ?? likelihood;
+      const ri = residualImpact ?? impact;
       points.push({ id: 'residual', label: 'الخطر المتبقي', likelihood: rl, impact: ri, level: residual, kind: 'residual' });
     }
     blocks.push({ type: 'risk_matrix', title: 'مصفوفة المخاطر الحتمية', scale: 3, points });
@@ -477,10 +482,24 @@ function riskBlocks({ aiOutput, deterministicResult, verified, blocked }) {
       rows: [{
         risk: textOr(deterministicResult.risk_title, 'التقييم الحتمي'), inherent_level: level, residual_level: residual,
         likelihood, impact, score,
-        residual_likelihood: finiteOrNull(deterministicResult.residual_likelihood),
-        residual_impact: finiteOrNull(deterministicResult.residual_impact),
+        residual_likelihood: residualLikelihood,
+        residual_impact: residualImpact,
       }],
     });
+  }
+  // Portfolio-level deterministic aggregate (E-RE-06 executive risk view).
+  if (deterministicResult.by_level && typeof deterministicResult.by_level === 'object') {
+    const portfolio = [
+      { label: 'إجمالي التقييمات', value: String(Number.isSafeInteger(deterministicResult.total) ? deterministicResult.total : 0) },
+      { label: 'مخاطر منخفضة', value: String(Number.isSafeInteger(deterministicResult.by_level.LOW) ? deterministicResult.by_level.LOW : 0) },
+      { label: 'مخاطر متوسطة', value: String(Number.isSafeInteger(deterministicResult.by_level.MEDIUM) ? deterministicResult.by_level.MEDIUM : 0) },
+      { label: 'مخاطر مرتفعة', value: String(Number.isSafeInteger(deterministicResult.by_level.HIGH) ? deterministicResult.by_level.HIGH : 0) },
+      { label: 'فجوات الضوابط', value: String(Number.isSafeInteger(deterministicResult.control_gap_count) ? deterministicResult.control_gap_count : 0) },
+    ];
+    if (deterministicResult.highest && Number.isFinite(deterministicResult.highest.score)) {
+      portfolio.push({ label: 'الدرجة', value: String(deterministicResult.highest.score) });
+    }
+    blocks.push({ type: 'metric_group', title: 'ملخص محفظة المخاطر', metrics: portfolio });
   }
   if (!blocked && aiOutput?.summary_ar) {
     blocks.push({

@@ -232,9 +232,12 @@ try {
   }
   const browserSignIn = async (page, email) => {
     if (page === browserPage) {
+      // Every lab URL is authorized before any workspace HTML renders: a guest
+      // is sent to the sign-in gate, which canonicalizes into the account page
+      // in sign-in mode while preserving the original lab route.
       await page.goto(origin + '/app/lab/secure-chat/');
-      await page.locator('.lab-public-primary').first().click();
-      assert.equal(new URL(page.url()).pathname, '/auth/sign-up/');
+      await page.waitForURL(url => new URL(url).pathname === '/auth/sign-up/');
+      assert.equal(new URL(page.url()).searchParams.get('mode'), 'sign-in');
       assert.equal(new URL(page.url()).searchParams.get('returnTo'), '/app/lab/secure-chat/');
       await page.goto(origin + '/auth/trial/?product=secure-chat');
       await page.waitForURL('**/auth/trial/?product=secure-chat');
@@ -243,8 +246,8 @@ try {
       assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
       assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations.map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      const image = page.locator('.trial-door');
-      await image.evaluate(node => node.decode());
+      const heroImage = page.locator('.ob-stage img').first();
+      if (await heroImage.count()) await heroImage.evaluate(node => node.decode());
     } else {
       await page.goto(origin + '/auth/trial/');
     }

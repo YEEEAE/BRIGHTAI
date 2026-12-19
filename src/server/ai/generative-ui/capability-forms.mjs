@@ -34,13 +34,26 @@ const CAPABILITY_FIELDS = Object.freeze({
     DESCRIPTION,
     field('strictness', 'مستوى الصرامة', 'select', { options: ['LOW', 'MEDIUM', 'HIGH'], default: 'MEDIUM' }),
   ],
+  'E-FW-05': [
+    field('draft_policy.name', 'اسم مسودة السياسة', 'text', {
+      required: true, default: 'policy-draft-1', dir: 'ltr', maxlength: 60,
+      hint: 'أحرف لاتينية صغيرة وأرقام وشرطات (3-60).',
+    }),
+    field('draft_policy.effect', 'أثر السياسة المقترح', 'select', {
+      required: true, options: ['ALLOW', 'WARN', 'REDACT', 'ESCALATE', 'BLOCK'], default: 'ESCALATE',
+    }),
+    field('draft_policy.match_terms', 'عبارات المطابقة (افصل بينها بفاصلة)', 'textarea', {
+      required: true, value_type: 'string-list', maxlength: 300,
+      hint: 'من عبارة إلى خمس عبارات، كل عبارة بين 2 و60 حرفًا. لا تُطبَّق أي سياسة فعليًا.',
+    }),
+  ],
   'E-RE-01': [DESCRIPTION],
   'E-RE-03': [
     field('proposed_likelihood', 'الاحتمالية المقترحة (1-3)', 'select', {
-      required: true, options: ['1', '2', '3'], default: '2',
+      required: true, options: ['1', '2', '3'], default: '2', value_type: 'number',
     }),
     field('proposed_impact', 'الأثر المقترح (1-3)', 'select', {
-      required: true, options: ['1', '2', '3'], default: '2',
+      required: true, options: ['1', '2', '3'], default: '2', value_type: 'number',
     }),
     field('control_effectiveness', 'فعالية الضابط', 'select', {
       options: ['NONE', 'LOW', 'MEDIUM', 'HIGH'], default: 'NONE',

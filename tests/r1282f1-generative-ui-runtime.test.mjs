@@ -154,24 +154,50 @@ test('F-02: a tampered AI metric is removed instead of displayed, with an honest
 test('F-02: bound deterministic metric_group and composite values are accepted', () => {
   const deterministic = {
     score: 6, risk_level: 'HIGH', likelihood: 2, impact: 3, residual_level: 'MEDIUM',
-    residual_likelihood: 1, residual_impact: 3, rule_id: 'FW-001', rule_version: 2, action: 'BLOCK',
-    findings: [{ id: '1' }, { id: '2' }],
+    residual_likelihood: 1, residual_impact: 3, firewall_action: 'BLOCK',
   };
   const rich = {
     ...baseRich,
     blocks: [
       { type: 'summary', text: 'ملخص' },
       { type: 'metric_group', title: 'مؤشرات', metrics: [
-        { label: 'القرار', value: 'BLOCK' },
-        { label: 'القاعدة', value: 'FW-001@2' },
-        { label: 'عدد النتائج', value: '2' },
-        { label: 'مدمج', value: 'HIGH · 6/9' },
-        { label: 'غير متوفر', value: '—' },
+        { label: 'مستوى الخطر الكامن', value: 'HIGH' },
+        { label: 'الدرجة', value: '6' },
+        { label: 'الاحتمالية', value: '2' },
+        { label: 'الأثر', value: '3' },
+        { label: 'مستوى الخطر المتبقي', value: 'MEDIUM' },
+        { label: 'إجراء جدار الحماية المرتبط', value: 'BLOCK' },
+        { label: 'الاحتمالية', value: '—' },
       ] },
     ],
   };
   const ui = buildCapabilityGenerativeUI({ capabilityId: 'E-RE-02', richOutput: rich, deterministic, permission: 'read' });
   assert.equal(ui.rich_output.blocks.some(block => block.type === 'metric_group'), true);
+});
+
+test('F-02: composite kernel metrics verify against their exact semantics', () => {
+  const deterministic = {
+    workflow_state: 'ACTIVE', workflow_kind: 'firewall-risk-review', terminal: false, step_count: 2,
+    pending_approval_count: 1, approval_count: 1, ledger_event_count: 3, product_origins: ['firewall'],
+    firewall_actions: ['BLOCK'], assessment_count: 1, highest_risk_level: 'HIGH', highest_risk_score: 6,
+  };
+  const rich = {
+    ...baseRich,
+    blocks: [
+      { type: 'summary', text: 'ملخص' },
+      { type: 'metric_group', title: 'مسار العمل', metrics: [
+        { label: 'حالة مسار العمل', value: 'ACTIVE' },
+        { label: 'نهائي', value: 'لا' },
+        { label: 'المنتجات المرتبطة', value: 'firewall' },
+        { label: 'أعلى مستوى خطر', value: 'HIGH · 6/9' },
+        { label: 'طلبات المراجعة', value: '1 (قيد الانتظار: 1)' },
+        { label: 'أحداث الدليل', value: '3' },
+      ] },
+    ],
+  };
+  const ui = buildCapabilityGenerativeUI({ capabilityId: 'E-KR-01', richOutput: rich, deterministic, permission: 'read' });
+  assert.equal(ui.rich_output.blocks.some(block => block.type === 'metric_group'), true);
+  assert.equal(ui.data_bindings.some(binding => binding.semantic === 'risk.scale.max' && binding.value === 9), true);
 });
 
 test('F-02: nested hash evidence refs inside blocks must be verified', () => {

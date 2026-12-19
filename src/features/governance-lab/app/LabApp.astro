@@ -24,6 +24,7 @@ import '../../../styles/variables.css';
 import '../../../styles/design-system.css';
 import '../../../styles/trial-lab.css';
 import '../../../styles/lab-app.css';
+import '../../../styles/workbench-excellence.css';
 
 const { section = null, assetId = null } = Astro.props;
 const current = section ? labProductForSlug(section) : null;
@@ -41,9 +42,15 @@ const icons: Record<string, string> = {
   'secure-chat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 10h8"/></svg>',
   kernel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
 };
+const navIcons: Record<string, string> = {
+  overview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
+  profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+  support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8"/></svg>',
+};
 ---
 <!doctype html>
-<html lang="ar-SA" dir="rtl">
+<html lang="ar-SA" dir="rtl" data-color-scheme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -64,13 +71,13 @@ const icons: Record<string, string> = {
   <dialog id="lab-drawer" aria-label="التنقل في المختبر"></dialog>
   <aside id="lab-navigation" class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
     <button type="button" class="lab-close" hidden>إغلاق القائمة ×</button>
-    <a class="lab-app-brand" href={labOverviewPath} aria-label="مساحة عمل BRIGHTAI">
+    <a class="lab-app-brand" href={labOverviewPath}>
       <img src={brand.displayLogo} alt={brand.alt} width="46" height="46" />
       <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
     </a>
     <nav aria-label="تنقل مساحة العمل">
       <a href={labOverviewPath} class="lab-app-nav-link" aria-current={path === labOverviewPath ? 'page' : undefined}>
-        <span class="lab-app-nav-icon" aria-hidden="true">⌂</span>
+        <span class="lab-app-nav-icon" set:html={navIcons.overview}></span>
         <span>نظرة عامة</span>
       </a>
       <p class="lab-app-nav-label">المنتجات</p>
@@ -86,9 +93,9 @@ const icons: Record<string, string> = {
         <span class="lab-app-nav-icon" set:html={icons.kernel}></span>
         <span>Kernel</span>
       </a>
-      <a href="/app/profile/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">♙</span><span>الملف الشخصي</span></a>
-      <a href="/app/settings/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">⚙</span><span>الإعدادات</span></a>
-      <a href="/contact/" class="lab-app-nav-link"><span class="lab-app-nav-icon" aria-hidden="true">?</span><span>الدعم</span></a>
+      <a href="/app/profile/" class="lab-app-nav-link"><span class="lab-app-nav-icon" set:html={navIcons.profile}></span><span>الملف الشخصي</span></a>
+      <a href="/app/settings/" class="lab-app-nav-link"><span class="lab-app-nav-icon" set:html={navIcons.settings}></span><span>الإعدادات</span></a>
+      <a href="/contact/" class="lab-app-nav-link"><span class="lab-app-nav-icon" set:html={navIcons.support}></span><span>الدعم</span></a>
     </nav>
     <div class="lab-app-sidebar-foot">
       <p class="lab-app-side-state" data-lab-side-state>جارٍ تحميل الحالة…</p>
@@ -118,6 +125,7 @@ const icons: Record<string, string> = {
           <span class="lab-app-chip" data-lab-trial-badge>دورة حياة التجربة</span>
           <span class="lab-app-chip" data-lab-role-badge hidden>الدور</span>
           <span class="lab-app-chip" data-lab-workspace-badge hidden>مساحة العمل</span>
+          {section && <a class="lab-app-chip lab-app-jump" href="#lab-capabilities">القدرات الذكية <span aria-hidden="true">↓</span></a>}
         </div>
       </header>
 

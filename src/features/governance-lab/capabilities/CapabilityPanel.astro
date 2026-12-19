@@ -1,15 +1,15 @@
 ---
 const { section } = Astro.props;
 ---
-<section class="section-box capability-panel" data-capability-panel data-capability-section={section} aria-label="قدرات الذكاء المحكوم">
+<section id="lab-capabilities" class="section-box capability-panel" data-capability-panel data-capability-section={section} aria-label="قدرات الذكاء المحكوم">
   <div class="section-box-header">
-    <div class="section-box-title">قدرات AI-Native (R12.8.2-F Generative UI)</div>
-    <span class="decision-time" data-capability-state>جارٍ التحقق…</span>
+    <h2 class="section-box-title capability-panel-title">قدرات الذكاء المحكوم</h2>
+    <span class="decision-time" data-capability-state role="status" aria-live="polite">جارٍ التحقق…</span>
   </div>
   <p class="decision-summary">
-    اختر قدرة لعرض حقولها المخصصة، ثم نفّذها داخل مساحة المستأجر الحالية. تُعرض النتيجة بمكوّنات تفاعلية موثوقة مع فصل الحقائق الحتمية عن التفسير الاستشاري.
+    اختر قدرة من قدرات هذا المنتج، أكمل مدخلاتها المطلوبة، ثم نفّذها داخل مساحة العمل الحالية. تُعرض النتيجة بمكوّنات موثوقة تفصل القيم الحتمية عن التفسير الاستشاري، وتُحفظ مصادر كل قيمة معروضة.
   </p>
   <div class="action-group" data-capability-actions></div>
-  <div class="section-box capability-inputs" data-capability-inputs aria-label="مدخلات القدرة" hidden></div>
+  <div id="lab-capability-inputs" role="region" class="section-box capability-inputs" data-capability-inputs aria-label="مدخلات القدرة" hidden></div>
   <div class="capability-output" data-capability-output aria-live="polite"></div>
 </section>

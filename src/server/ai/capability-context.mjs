@@ -802,7 +802,15 @@ const COLLECTORS = Object.freeze({
         product_origins: (d.product_origins ?? []).slice(0, 7),
         evidence_availability: (d.ledger_event_count ?? 0) > 3 ? 'AVAILABLE' : (d.ledger_event_count ?? 0) > 0 ? 'PARTIAL' : 'NONE',
       },
-      deterministic: { workflow_id: d.workflow_id, workflow_state: d.workflow_state, workflow_kind: d.workflow_kind, step_count: d.step_count, pending_approval_count: d.pending_approval_count, ledger_event_count: d.ledger_event_count, product_origins: d.product_origins, revision: ctx.revision },
+      deterministic: {
+        workflow_id: d.workflow_id, workflow_state: d.workflow_state, workflow_kind: d.workflow_kind,
+        terminal: d.terminal === true, step_count: d.step_count, pending_approval_count: d.pending_approval_count,
+        approval_count: d.approval_count ?? 0, assessment_count: d.assessment_count ?? 0,
+        highest_risk_level: d.highest_risk_level ?? null, highest_risk_score: d.highest_risk_score ?? null,
+        firewall_actions: Array.isArray(d.firewall_actions) ? d.firewall_actions : [],
+        latest_chat_decision: d.latest_chat_decision ?? null,
+        ledger_event_count: d.ledger_event_count, product_origins: d.product_origins, revision: ctx.revision,
+      },
     };
   },
   'E-KR-02': async ({ db, tenantId, body }) => {

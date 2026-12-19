@@ -104,6 +104,9 @@ function refsNode(refs: string[]) {
 
 function tableNode(columns: string[], rows: string[][], caption?: string, highlightRow?: number | null) {
   const wrapper = element('div', 'ai-rich-table-wrap');
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', caption ?? 'جدول بيانات قابل للتمرير أفقيًا');
   const state: { sortColumn: number; direction: 'asc' | 'desc' | 'none'; query: string } = {
     sortColumn: -1, direction: 'none', query: '',
   };
@@ -267,36 +270,106 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
   if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
   const detail = element('p', 'ai-rich-detail');
   detail.setAttribute('aria-live', 'polite');
+  detail.textContent = block.points.length
+    ? 'اختر نقطة من المصفوفة لعرض تفاصيلها.'
+    : 'لا توجد نقاط مخاطر في هذه المصفوفة.';
   const grid = element('div', 'ai-rich-matrix-grid');
-  grid.style.gridTemplateColumns = `repeat(${block.scale}, minmax(0, 1fr))`;
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', `مصفوفة المخاطر ${block.scale} في ${block.scale}: الأعمدة للأثر من 1 إلى ${block.scale}، والصفوف للاحتمالية من ${block.scale} إلى 1`);
+  grid.style.gridTemplateColumns = `minmax(30px, auto) repeat(${block.scale}, minmax(0, 1fr))`;
+  grid.append(element('span', 'ai-rich-matrix-axis ai-rich-matrix-corner', 'احتمالية / أثر'));
+  for (let impact = 1; impact <= block.scale; impact += 1) {
+    const columnLabel = element('span', 'ai-rich-matrix-axis', `أثر ${impact}`);
+    grid.append(columnLabel);
+  }
   for (let likelihood = block.scale; likelihood >= 1; likelihood -= 1) {
+    grid.append(element('span', 'ai-rich-matrix-axis ai-rich-matrix-axis-row', `احتمالية ${likelihood}`));
     for (let impact = 1; impact <= block.scale; impact += 1) {
       const cell = element('div', 'ai-rich-matrix-cell');
+      cell.setAttribute('role', 'group');
       const points = block.points.filter(point => point.likelihood === likelihood && point.impact === impact);
       if (points.length) {
         cell.dataset.level = points[0].level;
         for (const point of points) {
+          const levelLabel = RISK_LEVEL_LABELS[point.level] ?? point.level;
+          const kindLabel = RISK_KIND_LABELS[point.kind] ?? point.kind;
           const button = element('button', 'ai-rich-matrix-point', point.label);
           button.type = 'button';
           button.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-label', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact}، مستوى ${levelLabel}، ${kindLabel}`);
           button.addEventListener('click', () => {
             grid.querySelectorAll('.ai-rich-matrix-point').forEach(node => node.setAttribute('aria-pressed', 'false'));
             button.setAttribute('aria-pressed', 'true');
-            detail.textContent = `${point.label} — احتمال ${point.likelihood} × أثر ${point.impact} · المستوى ${point.level} · النوع ${point.kind}`;
+            detail.textContent = `${point.label} — احتمال ${point.likelihood} × أثر ${point.impact} · المستوى ${point.level} (${levelLabel}) · النوع ${point.kind} (${kindLabel})`;
           });
           cell.append(button);
         }
       }
-      cell.setAttribute('aria-label', `احتمالية ${likelihood} أثر ${impact}${points.length ? `: ${points.map(p => `${p.label} (${p.level})`).join(', ')}` : ''}`);
+      cell.setAttribute('aria-label', `احتمالية ${likelihood} × أثر ${impact}${points.length ? `: ${points.map(p => `${p.label} (${p.level})`).join('، ')}` : ' — لا نقاط'}`);
       grid.append(cell);
     }
   }
   section.append(grid, detail);
   const list = element('ul', 'ai-rich-matrix-legend');
   for (const point of block.points) {
-    list.append(element('li', '', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact} = ${point.level} (${point.kind})`));
+    const item = element('li');
+    const swatch = element('span', 'ai-rich-matrix-swatch');
+    swatch.dataset.level = point.level;
+    swatch.setAttribute('aria-hidden', 'true');
+    item.append(swatch, element('span', '', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact} = ${RISK_LEVEL_LABELS[point.level] ?? point.level} (${RISK_KIND_LABELS[point.kind] ?? point.kind})`));
+    list.append(item);
   }
   section.append(list);
+  return section;
+}
+
+function riskComparisonNode(block: Extract<RichBlock, { type: 'risk_comparison' }>) {
+  const section = element('section', 'ai-rich-risk-comparison');
+  if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+  const wrap = element('div', 'ai-rich-table-wrap');
+  wrap.tabIndex = 0;
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-label', block.title ?? 'مقارنة الخطر الكامن والمتبقي');
+  const table = element('table', 'ai-rich-table ai-rich-risk-table');
+  const columns = ['الخطر', 'الخطر الكامن', 'الخطر المتبقي', 'الاحتمالية × الأثر', 'الدرجة'];
+  const head = element('thead');
+  const headRow = element('tr');
+  for (const column of columns) {
+    const th = element('th', '', column);
+    th.scope = 'col';
+    headRow.append(th);
+  }
+  head.append(headRow);
+  const body = element('tbody');
+  const levelCell = (level: RiskLevel | null) => {
+    const td = element('td');
+    if (!level) {
+      td.textContent = '—';
+      return td;
+    }
+    const chip = element('span', 'ai-rich-level-chip', RISK_LEVEL_LABELS[level] ?? level);
+    chip.dataset.level = level;
+    chip.title = level;
+    td.append(chip);
+    return td;
+  };
+  for (const row of block.rows) {
+    const tr = element('tr');
+    tr.append(element('th', '', row.risk));
+    tr.querySelector('th')!.scope = 'row';
+    tr.append(levelCell(row.inherent_level), levelCell(row.residual_level ?? null));
+    const movement = row.residual_likelihood != null
+      ? `${row.likelihood}×${row.impact} ← ${row.residual_likelihood}×${row.residual_impact ?? row.impact}`
+      : `${row.likelihood}×${row.impact}`;
+    const rangeCell = element('td', '', movement);
+    rangeCell.dir = 'ltr';
+    rangeCell.style.textAlign = 'start';
+    tr.append(rangeCell, element('td', 'ai-rich-numeric', row.score != null ? String(row.score) : '—'));
+    body.append(tr);
+  }
+  table.append(head, body);
+  wrap.append(table);
+  section.append(wrap);
   return section;
 }
 
@@ -480,15 +553,8 @@ function renderBlock(block: RichBlock): HTMLElement {
       return chartNode(block);
     case 'risk_matrix':
       return riskMatrixNode(block);
-    case 'risk_comparison': {
-      const section = element('section', 'ai-rich-risk-comparison');
-      if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
-      section.append(tableNode(['الخطر', 'الكامن', 'المتبقي', 'احتمالية × أثر', 'الدرجة'],
-        block.rows.map(row => [row.risk, row.inherent_level, row.residual_level ?? '—',
-          `${row.likelihood}×${row.impact}${row.residual_likelihood != null ? ` → ${row.residual_likelihood}×${row.residual_impact ?? row.impact}` : ''}`,
-          row.score != null ? String(row.score) : '—'])));
-      return section;
-    }
+    case 'risk_comparison':
+      return riskComparisonNode(block);
     case 'threat_finding': {
       const article = element('article', 'ai-rich-finding ai-rich-threat');
       article.dataset.severity = block.severity;
@@ -693,7 +759,10 @@ export type GenerativeUi = {
   presentation: { intent: string; layout: string; components: string[] };
   rich_output: RichOutput;
   data_refs?: string[];
-  data_bindings?: { ref: string; path: string; value: string | number | boolean; value_type: string; group?: string }[];
+  data_bindings?: {
+    ref: string; path: string; value: string | number | boolean; value_type: string; group?: string;
+    field?: string; semantic?: string; context?: string; resource_id?: string | null; unit?: string | null;
+  }[];
   evidence_refs?: string[];
   actions?: GenerativeUiAction[];
   limitations?: string[];
@@ -703,6 +772,21 @@ export type GenerativeUiActionOutcome = { ok: boolean; message: string };
 export type GenerativeUiRenderOptions = {
   executeAction?: (action: GenerativeUiAction) => Promise<GenerativeUiActionOutcome>;
   onActionComplete?: (action: GenerativeUiAction, outcome: GenerativeUiActionOutcome) => void;
+};
+
+const PRODUCT_LABELS: Record<string, string> = {
+  firewall: 'جدار حماية الذكاء الاصطناعي',
+  'risk-engine': 'محرك المخاطر',
+  'human-gate': 'البوابة البشرية',
+  ledger: 'سجل الأدلة',
+  'secure-chat': 'الدردشة الآمنة',
+  kernel: 'نواة AIGAS',
+};
+const RISK_LEVEL_LABELS: Record<string, string> = {
+  LOW: 'منخفض', MEDIUM: 'متوسط', HIGH: 'مرتفع', CRITICAL: 'حرج',
+};
+const RISK_KIND_LABELS: Record<string, string> = {
+  inherent: 'كامن', residual: 'متبقي', control: 'ضابط',
 };
 
 const LAYOUT_LABELS: Record<string, string> = {
@@ -835,6 +919,8 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   const titleRow = element('div', 'ai-gu-title-row');
   titleRow.append(heading(ui.rich_output.title, 'ai-gu-title', 'h3'));
   const badges = element('div', 'ai-gu-badges');
+  const productLabel = ui.product ? PRODUCT_LABELS[ui.product] : undefined;
+  if (productLabel) badges.append(element('span', 'ai-gu-chip ai-gu-product', productLabel));
   badges.append(
     element('span', 'ai-gu-chip', INTENT_LABELS[intent] ?? intent),
     element('span', 'ai-gu-chip', LAYOUT_LABELS[layout] ?? layout),
@@ -954,9 +1040,17 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     details.append(element('summary', '', `مصادر القيم الموثّقة (${bindings.length})`));
     const list = element('ul', 'ai-gu-bindings-list');
     for (const binding of bindings.slice(0, 32)) {
-      const item = element('li');
-      item.dir = 'ltr';
-      item.append(element('code', 'ai-rich-ref', binding.path), element('span', 'ai-gu-binding-value', ` = ${String(binding.value).slice(0, 120)}`));
+      const item = element('li', 'ai-gu-binding');
+      item.dir = 'auto';
+      const field = typeof binding.field === 'string' && binding.field ? binding.field : String(binding.path).split('.').pop();
+      item.append(
+        element('span', 'ai-gu-binding-field', field ?? ''),
+        element('span', 'ai-gu-binding-value', `= ${String(binding.value).slice(0, 120)}`),
+        element('code', 'ai-rich-ref ai-gu-binding-path', binding.path),
+      );
+      if (typeof binding.semantic === 'string' && binding.semantic) {
+        item.append(element('code', 'ai-gu-binding-semantic', binding.semantic));
+      }
       list.append(item);
     }
     details.append(list);

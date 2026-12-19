@@ -49,6 +49,19 @@ export const ACTION_REGISTRY = Object.freeze({
 
 export const ALLOWED_OPERATION_IDS = Object.freeze(Object.keys(ACTION_REGISTRY));
 
+// R12.8.2-G (G.00 / F1-02) — Permission hierarchy. Every required permission is
+// checked, not only `decide`: a granted level satisfies its own level and every
+// lower one, and a missing/unknown permission never satisfies anything.
+export const PERMISSION_RANK = Object.freeze({ read: 1, write: 2, decide: 3 });
+
+export function permissionSatisfies(granted, required) {
+  if (typeof granted !== 'string' || typeof required !== 'string') return false;
+  const grantedRank = PERMISSION_RANK[granted];
+  const requiredRank = PERMISSION_RANK[required];
+  if (!grantedRank || !requiredRank) return false;
+  return grantedRank >= requiredRank;
+}
+
 export const proposedActionSchema = z.strictObject({
   contract: z.literal(PROPOSED_ACTION_VERSION),
   proposal_id: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i),
@@ -103,7 +116,7 @@ export function assertActionExecutable(action, { permission, now = Date.now() } 
   if (!Number.isFinite(Date.parse(action.expires_at ?? '')) || Date.parse(action.expires_at) <= now) {
     throw new KernelError(409, 'PROPOSED_ACTION_EXPIRED', 'انتهت صلاحية الإجراء المقترح.');
   }
-  if (permission && entry.permission !== permission) {
+  if (!permissionSatisfies(permission, entry.permission)) {
     throw new KernelError(403, 'PROPOSED_ACTION_FORBIDDEN', 'الصلاحية لا تسمح بهذا الإجراء.');
   }
   return entry;

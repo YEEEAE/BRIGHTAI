@@ -1,0 +1,234 @@
+/* R12.8.2-G — Precision Workbench excellence layer.
+   One shared, token-driven layer on top of the existing lab shell and product
+   workspaces: Arabic typographic rhythm, consistent focus/selection, calm
+   micro-states and reduced-motion safety. No layout rewrites, no new deps. */
+
+.lab-app-theme,
+.trial-lab-theme {
+  --wb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --wb-state-duration: 140ms;
+}
+
+.trial-lab-theme {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SOVEREIGN LEDGER — R12.8.2-G direction layer.
+   Warm paper ground + ink navigation rail + one lime "verified signal".
+   Applies to the whole lab (all six products) through the shared shell only.
+   ────────────────────────────────────────────────────────────────────────── */
+.trial-lab-theme.lab-app-theme.ds-theme,
+.lab-app-theme.ds-theme {
+  --workbench-ground: #f2f1ea;
+  --workbench-surface: #fbfaf6;
+  --workbench-soft: #f8f7f1;
+  --workbench-bar: #f7f6f0;
+  --workbench-panel: #eeede4;
+  --workbench-card: #f7f5ee;
+  --workbench-text: #12140f;
+  --workbench-strong: #1b1e15;
+  --workbench-rule: #e9e6da;
+  --workbench-line: #e3e0d4;
+  --workbench-panel-line: #d3cfc0;
+  --workbench-control-line: #6f7264;
+  --workbench-muted: #575a4e;
+  --workbench-inset: clamp(14px, 3vw, 30px);
+  --ink-rail: #10120d;
+  --ink-rail-soft: #1a1d14;
+  --ink-rail-line: #272b1d;
+  --ink-rail-text: #e6e8d8;
+  --ink-rail-muted: #9fa392;
+  --verified-lime: #d7ef8a;
+  --verified-lime-deep: #b9d76a;
+}
+
+.lab-app-theme .lab-app {
+  background-color: var(--workbench-ground);
+  background-image: radial-gradient(color-mix(in srgb, var(--workbench-text) 7%, transparent) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+/* The rail: ink panel, paper logo tile, lime active page. */
+.lab-app-theme .lab-app-sidebar {
+  background: var(--ink-rail);
+  border-inline-end: 1px solid var(--ink-rail-line);
+  background-image: linear-gradient(180deg, #12150e 0%, #0d0f0a 100%);
+}
+.lab-app-theme .lab-app-sidebar .lab-app-brand img {
+  background: #f4f3e9;
+  border-radius: 13px;
+  padding: 4px;
+  box-shadow: 0 0 0 1px var(--ink-rail-line);
+}
+.lab-app-theme .lab-app-sidebar .lab-app-brand-copy { color: var(--ink-rail-muted); }
+.lab-app-theme .lab-app-sidebar .lab-app-brand-copy bdi { color: var(--verified-lime); letter-spacing: 0.14em; }
+.lab-app-theme .lab-app-sidebar .lab-app-nav-label { color: #878c78; letter-spacing: 0.14em; }
+.lab-app-theme .lab-app-sidebar .lab-app-nav-link {
+  color: var(--ink-rail-text);
+  min-block-size: 42px;
+  border-color: transparent;
+}
+.lab-app-theme .lab-app-sidebar .lab-app-nav-link:hover { background: var(--ink-rail-soft); color: #f4f6e6; }
+.lab-app-theme .lab-app-sidebar .lab-app-nav-link[aria-current="page"] {
+  background: #1f2515;
+  border-color: #3a4524;
+  color: #eaf7c4;
+  font-weight: 600;
+  box-shadow: inset -3px 0 0 var(--verified-lime);
+}
+.lab-app-theme .lab-app-sidebar .lab-app-nav-link[aria-current="page"] .lab-app-nav-icon svg { color: var(--verified-lime); }
+.lab-app-theme .lab-app-sidebar .lab-app-sidebar-foot { border-block-start-color: var(--ink-rail-line); color: #b9bcaa; font-size: 12px; }
+.lab-app-theme .lab-app-sidebar .lab-app-side-state { color: #eef1df; }
+.lab-app-theme .lab-app-sidebar .lab-app-site-link { color: var(--verified-lime); }
+.lab-app-theme .lab-app-sidebar progress { accent-color: var(--verified-lime); }
+.lab-app-theme .lab-app-sidebar :where(a, button, summary):focus-visible { outline-color: var(--verified-lime); }
+
+/* Top bar reads like a ledger header: quiet paper band, no glass drift. */
+.lab-app-theme .lab-app-top {
+  background: color-mix(in srgb, var(--workbench-bar) 96%, transparent);
+  border-block-end: 1px solid var(--workbench-line);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.6) inset;
+}
+.lab-app-theme .lab-app-breadcrumb { letter-spacing: 0.01em; }
+.lab-app-theme .lab-app-breadcrumb a { text-decoration-color: var(--workbench-panel-line); text-underline-offset: 4px; }
+.lab-app-theme .lab-app-chip {
+  background: #fdfcf8;
+  border-color: var(--workbench-panel-line);
+  font-weight: 500;
+}
+.lab-app-theme .lab-app-chip.lab-app-jump {
+  background: var(--workbench-text);
+  border-color: var(--workbench-text);
+  color: #f7f7ee;
+  font-weight: 600;
+}
+.lab-app-theme .lab-app-chip.lab-app-jump:hover { background: #23402a; border-color: #23402a; }
+
+/* Page masthead: clean editorial rule instead of a floating accent bar. */
+.lab-app-theme .lab-app-heading {
+  position: relative;
+  padding-block-end: 16px;
+  margin-block-end: 16px;
+  border-block-end: 1px solid var(--workbench-line);
+}
+.lab-app-theme .lab-app-heading h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.22; }
+.lab-app-theme .lab-app-intro { color: var(--workbench-muted); }
+.lab-app-theme .lab-app-heading-meta .lab-app-chip { background: #fbf9f1; }
+
+/* Primary action stays the only ink-filled control; pressed presets get a
+   soft lime wash so they never compete with the submit action. */
+.lab-app-theme :where(.chip-btn, .scenario-chip, .mini-btn)[aria-pressed="true"],
+.lab-app-theme :where(.chip-btn.active, .scenario-chip.active) {
+  background: #e8f2c6;
+  border-color: #b9d76a;
+  color: #1a210c;
+  font-weight: 600;
+}
+.lab-app-theme :where(.split-grid) {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 2.8vw, 36px);
+}
+
+/* Quiet craft on panels and the sticky surfaces inside workspaces. */
+.lab-app-theme :where(.section-box, .panel-card, .outcome-panel, .workbench-window) {
+  background-color: var(--workbench-surface);
+  border-color: var(--workbench-panel-line);
+  box-shadow: 0 1px 2px rgb(18 20 15 / 0.04);
+}
+.lab-app-theme :where(.section-box-header, .workbench-head, .window-top) { align-items: center; }
+.lab-app-theme :where(.status-pill, .scenario-chip, .mini-btn) { border-radius: 999px; }
+
+/* Arabic-first reading rhythm: headings tight enough to scan, prose calm. */
+.lab-app-theme :where(h1, h2, h3) {
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.lab-app-theme :where(.lab-app-heading, .section-box-title, .capability-panel-title) {
+  color: var(--workbench-text, #111);
+}
+
+.lab-app-theme :where(.lab-app-description, .decision-summary, .lab-app-heading + p) {
+  max-inline-size: 74ch;
+  line-height: 1.8;
+}
+
+/* Selection echoes the brand lime without hurting text contrast. */
+.lab-app-theme ::selection {
+  background: color-mix(in srgb, var(--workbench-action, #101010) 18%, #d7ef8a);
+  color: #101010;
+}
+
+/* One visible, consistent focus treatment for every interactive element. */
+.lab-app-theme :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--workbench-focus, #101010);
+  outline-offset: 2px;
+  border-radius: max(4px, var(--workbench-control-radius, 12px));
+}
+
+/* Calm micro-states: only paint-level properties transition, never layout. */
+.lab-app-theme :where(.btn, .mini-btn, .scenario-chip, .action-chip, .lab-app-nav-link, .lab-app-chip, .capability-action, .section-box summary, details summary) {
+  transition:
+    background-color var(--wb-state-duration) var(--wb-ease),
+    border-color var(--wb-state-duration) var(--wb-ease),
+    color var(--wb-state-duration) var(--wb-ease),
+    transform var(--wb-state-duration) var(--wb-ease);
+}
+
+.lab-app-theme :where(.btn, .mini-btn, .scenario-chip, .capability-action):active {
+  transform: translateY(1px);
+}
+
+/* Workbench surfaces share one quiet edge language: hairline + no heavy shadow. */
+.lab-app-theme :where(.section-box, .panel-card, .outcome-panel, .workbench-window) {
+  border-color: var(--workbench-panel-line, #d9d9d9);
+}
+
+.lab-app-theme :where(.section-box-title, .panel-card > h2, .panel-card > h3) {
+  font-weight: 600;
+}
+
+/* Long Arabic tokens and technical ids never break the column. */
+.lab-app-theme :where(.lab-app-main, .workbench-window, .section-box, .outcome-panel) {
+  overflow-wrap: anywhere;
+}
+
+.lab-app-theme code,
+.lab-app-theme [dir="ltr"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables and wide data surfaces can always be reached without page overflow. */
+.lab-app-theme :where(.section-box, .panel-card, .outcome-panel, .ai-rich) table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.lab-app-theme details > summary {
+  cursor: pointer;
+}
+
+.lab-app-theme details[open] > summary {
+  margin-bottom: 0.35rem;
+}
+
+/* Status pills: readable weight at small sizes. */
+.lab-app-theme :where(.status-pill, .ai-gu-chip, .decision-time, .capability-mode-badge) {
+  line-height: 1.6;
+}
+
+/* Reduced motion: keep state feedback instant, never block content. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-app-theme *,
+  .lab-app-theme *::before,
+  .lab-app-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "phase": "R12.8.2-G",
+  "title": "Product Design & UX Excellence",
+  "executed_at": "2026-12-18",
+  "baseline": {
+    "head": "7b8a5249f06c13ad74f2bce709492c6cb7d0950c",
+    "working_tree": "local uncommitted changes (no commit/push/deploy)",
+    "node_runtime_observed": "v26.0.0 (package engines.node 22.23.5 — not re-pinned)",
+    "model_provider": "unchanged — single Groq model via GROQ_MODEL (openai/gpt-oss-120b); live Groq NOT RUN"
+  },
+  "owner_directive_at_close": "أوقف المالك التحقق والاختبارات أثناء التنفيذ؛ لم تُجرَ اختبارات أو تحقق بعد آخر التعديلات. الحالات أدناه تفصل ما تحقق قبل التوقف عمّا لم يُنفَّذ.",
+  "work_packages": {
+    "G.00_runtime_closure": {
+      "status": "PARTIAL — closed F1-01/F1-02/F1-03 with unit evidence; additional runtime defects fixed source-only after owner halt",
+      "F1_01_semantic_data_binding": {
+        "status": "CLOSED (unit evidence before halt)",
+        "implementation": "src/server/ai/generative-ui/projections.mjs (new allowlist projections per product/operation); contract.mjs binding schema gained semantic/context/value_type/group/resource_id; buildBindingIndex + verifyAuthoritativeBindings(blocks, bindings, product) verifies values by semantic group only; sentinel values accepted (—, غير متاح…) and methodology constants bound explicitly (risk.scale.size); engine derives bindings exclusively via projectDataBindings.",
+        "verified": true,
+        "verification_note": "tests/r1282g-generative-ui-semantics.test.mjs + r1282f1/r1282f suites passed before halt"
+      },
+      "F1_02_governed_action_authorization": {
+        "status": "CLOSED (unit evidence before halt)",
+        "implementation": "PERMISSION_RANK {read:1,write:2,decide:3} + permissionSatisfies shared by contract.mjs, actions.mjs, proposed-actions.mjs and trial/service.mjs; every capability mode (DETERMINISTIC and AI) enforces can(scope.role, capability.permission) server-side inside withTrial; human-gate.decide remains excluded.",
+        "verified": true,
+        "verification_note": "unit tests passed before halt; full authorization matrix not re-run after halt"
+      },
+      "F1_03_data_binding_minimization": {
+        "status": "CLOSED (unit evidence before halt)",
+        "implementation": "projectDataBindings emits only explicit per-capability fields (no generic copying of deterministic/output objects); ledger.related.count default:0 removed; ref collisions disambiguated with semantic suffix.",
+        "verified": true
+      },
+      "additional_runtime_defects": [
+        {"id": "R-01", "severity": "P0", "finding": "Capability form select sent numeric proposed_likelihood/impact as strings; server schema expects numbers → 400 INVALID_BODY in real browser", "fix": "capability-forms descriptors carry value_type:number; controller coerces numeric selects/numbers to Number; string-list fields supported (comma/newline → array)", "verified": "real-browser capability run completed after fix (E-RE-03 rendered generative_ui)"},
+        {"id": "R-02", "severity": "P0", "finding": "Capabilities without a tenant resource (e.g. E-RE-01, E-LG-05/06, E-SC-*, E-KR-*) wrote capability id as correlation_id, failing UUID contract with 500 INVALID_EVENT_ENVELOPE", "fix": "trial/service.mjs correlates to valid UUID resource/workflow or receipt inferenceId (fallback randomUUID); applied to ledger event and intelligence contract", "verified": "NOT VERIFIED after halt"},
+        {"id": "R-03", "severity": "P0", "finding": "Groq gateway compared UTF-8 bytes with token budget (maxRequestTokensCap=16384); Arabic prompt ~13KB + structured schema exceeded 13,824-unit bound → E-FW-01, E-FW-02, E-HG-02 always failed REQUEST_LIMIT_REACHED before dispatch", "fix": "gateway budgets in estimated tokens (3 characters/token, matching prompt-registry estimate); unit test boundary updated 81→243 ASCII chars", "verified": "groq-gateway unit suite passed after fix (61/61 across 4 files) before halt; capability sweep not re-run"},
+        {"id": "R-04", "severity": "P1", "finding": "Risk matrix cells used aria-label on generic divs (axe aria-prohibited-attr) and lacked axis labels", "fix": "role=group cells, grid group label, impact/likelihood axes, point buttons with aria-pressed + descriptive labels, visible legend swatches", "verified": "NOT VERIFIED after halt"},
+        {"id": "R-05", "severity": "P2", "finding": "html color-scheme dark on light lab page; brand link had mismatched accessible name", "fix": "data-color-scheme=light + CSS color-scheme; removed divergent aria-label", "verified": "axe/overflow baseline rerun confirmed brand fix; color-scheme source-only"},
+        {"id": "R-06", "severity": "P1", "finding": "E-FW-05 had no form fields (draft_policy required) → 400 from UI; E-HG-07 WORKFLOW capability showed a form that always 409", "fix": "E-FW-05 draft policy fields (name/effect/match_terms string-list); WORKFLOW capabilities show a clear workflow-surface note instead of a failing submit", "verified": "NOT VERIFIED after halt"}
+      ]
+    },
+    "G.01_experience_audit": {
+      "status": "PARTIAL — baseline evidence captured; vision_analyze unavailable (repeated timeouts) so review used DOM/computed styles/axe/overflow + saved screenshots",
+      "evidence": ["Audit/R12.8.2-G/evidence/before/baseline-metrics.json", "Audit/R12.8.2-G/evidence/before/public-metrics.json", "12 lab screenshots (6 pages × 1440/390)", "capability-whatif-1440/390.png", "12 public screenshots"]
+    },
+    "G.02_design_research": {
+      "status": "PARTIAL — one live MCP query executed: mcp__mgd_design__search_ui_screens ('security operations risk dashboard with evidence table and approval review', web/corporate) returned 4 original references; mcp__details__search_inspirations failed with server error; other design MCPs not called",
+      "references": [
+        {"source": "Made Good Designs — Security vulnerabilities dashboard (Wardline)", "url": "https://madegooddesigns.com/inspiration/ui/security-dashboard-web-corporate-74c7dfdab2b6", "principles": ["severity badge beside every finding", "bordered table with asset/advisory ids", "open findings grouped by severity", "live alerts separated from aggregate KPIs"]},
+        {"source": "Made Good Designs — Pay run review and approval (Rosterline)", "url": "https://madegooddesigns.com/inspiration/ui/payroll-pay-run-web-corporate-064a08d7e29f", "principles": ["progress steps before a decision", "explicit warning alerts near the approval action", "detail table with frozen identity columns and numeric right columns"]},
+        {"source": "Made Good Designs — Multi-location ops dashboard (Rosterline)", "url": "https://madegooddesigns.com/inspiration/ui/ops-dashboard-web-corporate-a4daee23b41f", "principles": ["a single needs-attention list instead of scattered alerts", "status badges pair with text"]},
+        {"source": "Made Good Designs — Cybersecurity home page (Wardline)", "url": "https://madegooddesigns.com/inspiration/ui/cybersecurity-website-web-corporate-4d357859831a", "principles": ["show the product console inside the story", "dated audit evidence next to alerts"]}
+      ],
+      "attribution": "UI references by Made Good Designs",
+      "applied_where": ["existing decision-card severity treatment retained and echoed in risk level chips (LOW/MEDIUM/HIGH/CRITICAL) with visible text", "matrix legend + risk comparison keep semantic level names beside colour", "workbench excellence layer keeps calm hairline borders and tabular numerals for ids/scores"],
+      "not_adapted": ["no donuts/progress rings added (table+number clearer for this data)", "no marketing layout copied into operations workspace"]
+    },
+    "G.03_creative_direction": {
+      "status": "DOCUMENTED — 'Precision Workbench': light calm operations workspace (existing R12.6 workbench direction) under a dark immersive public identity; shared lime accent, IBM Plex Arabic, logical RTL; no logo/name/legal identity change; hero untouched."
+    },
+    "G.04_design_system": {
+      "status": "PARTIAL",
+      "implemented": ["semantic status tokens mapped to workbench tokens for generative UI (success/warning/danger/focus)", "unified SVG icon set for nav personal/settings/support", "level chips + matrix swatches + focus-visible rules", "capability mode chips and result mode badge", "shared workbench-excellence.css: Arabic heading rhythm (1.35/1.8, balanced headings, 74ch measure), one focus-visible treatment, paint-only 140ms state transitions, consistent hairline borders, overflow-wrap anywhere, tabular numerals for technical ids, reduced-motion safety"],
+      "not_done": ["no Storybook/Figma deliverable", "no full component-state matrix implementation", "dark/light theme architecture not refactored"]
+    },
+    "G.05_information_architecture": {
+      "status": "PARTIAL",
+      "implemented": ["contextual 'القدرات الذكية ↓' jump anchor to #lab-capabilities from page header", "aria-controls + keyboard focus moves into capability inputs after selecting a capability", "aria-live output and status retained"],
+      "not_done": ["no cross-product contextual navigation redesign", "no command palette or global search added"]
+    },
+    "G.06_ai_native_interaction": {
+      "status": "PARTIAL",
+      "implemented": ["explicit deterministic-vs-advisory badge on capability result", "product chip in Generative UI header", "workflow capability note explaining governed workflow surface", "bindings disclosure lists field/value/path/semantic"],
+      "not_done": ["no conversational copilot embedded in product workspaces", "no guided investigation flows beyond existing capability panel"]
+    },
+    "G.07_generative_ui_excellence": {
+      "status": "IMPLEMENTED (source) — contract aigas-generative-ui-v1 preserved; registry still 33 components / 10 layouts",
+      "implemented": ["risk matrix: axes + row/col headers, accessible cell groups, button aria-pressed/labels, legend swatches with Arabic level/kind", "risk comparison: semantic table with level chips, residual movement column, scope=col/row, focusable scroll region", "table wrappers: role=region + tabIndex 0 + aria-label", "grid layout: comparison/table blocks span full width; risk matrix and metrics remain paired", "bindings details: dir=auto field/value/path/semantic", "product chip in header"]
+    },
+    "G.08_G.13_product_surfaces": {
+      "status": "PARTIAL — shared capability panel and Generative UI improvements benefit all six products; no bespoke workspace redesign performed for Firewall / Risk Engine / Human Gate / Ledger / Secure Chat / Kernel"
+    },
+    "G.14_visualization": {"status": "PARTIAL — risk matrix and risk comparison improved; no new chart library or additional visualization types added"},
+    "G.15_public_website": {"status": "AUDITED ONLY — public pages (/, /products/, /products/firewall/, /pricing/, /trust/, /status/) captured at 1440/390 with public-metrics.json; hero and storytelling untouched per constraints"},
+    "G.16_motion": {"status": "PARTIAL — CSS-only refinements (focus-visible, reduced-motion retained); no new motion system/library added"},
+    "G.17_arabic_ux": {"status": "PARTIAL — capability panel copy rewritten from phase jargon to user Arabic; matrix/levels/kinds labels Arabic; numeric/technical strings isolated with dir=ltr; no unified glossary deliverable"},
+    "G.18_responsive": {"status": "PARTIAL — baseline widths 320/390/768/1024/1440 captured; added responsive layout rules for grid/timeline_detail tables and mobile comparison; post-change verification NOT RUN"},
+    "G.19_accessibility": {"status": "PARTIAL — axe baseline captured; fixed brand-name mismatch and matrix aria-prohibited-attr source-only; full manual/a11y verification NOT RUN after halt; no WCAG certification claimed"},
+    "G.20_performance": {"status": "PARTIAL — local baseline captured in public-metrics.json/baseline-metrics.json; no Chrome DevTools trace or before/after comparison performed"},
+    "G.21_implementation": {
+      "status": "PARTIAL — implemented in real app code (listed files); no mock-only artifacts, no new dependencies, no React/Tailwind added"
+    },
+    "G.22_review_iteration": {"status": "NOT RUN — owner halted verification/review cycles"},
+    "G.23_full_qa": {"status": "NOT RUN — only baseline capture plus earlier E-RE-03 browser run; 36-capability runtime matrix not completed"}
+  },
+  "acceptance_scenario": {
+    "id": "AIGAS-PRODUCT-DESIGN-EXCELLENCE-E2E-001",
+    "file": "tests/product-design-excellence.e2e.mjs",
+    "status": "NOT CREATED — owner instructed no tests/verification"
+  },
+  "test_runs": {
+    "owner_halt": "all test/verification work stopped mid-phase",
+    "before_halt": {
+      "unit_subset": "61/61 PASS (groq-gateway, r1282g, r1282f1, r1282f) and 9-file suite PASS earlier",
+      "typecheck": "0 errors (last run before final UI edits)",
+      "build": "PASS (last run before final UI edits)"
+    },
+    "after_last_edits": "NOT RUN — typecheck/build/unit/browser/axe/perf all NOT RE-RUN",
+    "trial_workspace_e2e": "NOT FIXED — verified two stale onboarding artifacts: .lab-public-primary removed (gate redirects guest /app/lab/* → /auth/sign-up/?mode=sign-in&returnTo=…, verified via real HTTP 302 chain), and OTP selectors (.trial-door/[data-otp-open]) superseded by Neon-Auth-based onboarding; test edits applied for first step only; classified as carried-over harness drift",
+    "live_groq": "NOT RUN"
+  },
+  "mcp_usage_actual": {
+    "used": ["local terminal + Playwright library in harness (real Chromium)", "axe-core via @axe-core/playwright", "mcp__mgd_design__search_ui_screens (1 live query, 4 references)"],
+    "failed": {"mcp__details__search_inspirations": "MCP server returned an error response"},
+    "not_used": ["Figma", "MagicPath", "OpenDesign", "Lazyweb", "Mobbin", "Details (beyond failed call)", "Magnific", "shadcn", "storybook", "AntV", "Mermaid", "Context7", "Firecrawl", "Sentry", "PostHog", "Render", "Linear"]
+  },
+  "skills_used": ["bright-ai-aigas", "arabic-rtl-design", "accessibility-engineering", "generative-ui-engineering", "generative-ui-components", "responsive-visual-qa", "performance-engineering", "e2e-verification", "appsec-review"],
+  "remaining_blockers": [
+    {"id": "G-B01", "severity": "P0", "detail": "Fixes R-02/R-03/R-04/R-06 are source-only; no verification after owner halt; capability sweep for all 35 capabilities incomplete (earlier sweep: 3 REQUEST_LIMIT_REACHED, 10+ INVALID_EVENT_ENVELOPE, 2 TOOL_NOT_AUTHORIZED via stand-in plan tool id)"},
+    {"id": "G-B02", "severity": "P1", "detail": "No comprehensive acceptance test AIGAS-PRODUCT-DESIGN-EXCELLENCE-E2E-001; no post-change browser/axe/responsive/perf evidence"},
+    {"id": "G-B03", "severity": "P1", "detail": "Product workspaces (6) not redesigned/browser-audited individually; design direction partly applied via shared capability/Gen UI surfaces only"},
+    {"id": "G-B04", "severity": "P1", "detail": "trial-workspace.e2e browser onboarding selectors obsolete against current Neon-Auth onboarding"},
+    {"id": "G-B05", "severity": "P2", "detail": "vision_analyze tool timed out throughout; screenshot review deferred to human"},
+    {"id": "G-B06", "severity": "P2", "detail": "Node v26.0.0 vs engines 22.23.5 unchanged; live Groq, external design research, Storybook/Figma deliverables not done"}
+  ],
+  "final_local_decision": "NO FINAL GO — CONDITIONAL (partial implementation). G.00 closures and targeted design improvements implemented; phase halted mid-verification by owner, so weighted score is not computed and FULL GO gates are unmet.",
+  "production_decision": "NO-GO — production readiness not evaluated; requires live provider verification, independent security assessment, full browser/a11y/perf validation.",
+  "phase_h_handoff": {
+    "contracts_to_preserve": ["aigas-generative-ui-v1", "rich-output v2", "ACTION_REGISTRY", "PERMISSION_RANK/permissionSatisfies semantics", "projective data_bindings (semantic/context/value_type/group/resource_id)", "capability forms manifest (incl. E-FW-05 draft policy fields)"],
+    "design_direction": "Precision Workbench (light operations workspace) under dark public identity; shared lime accent, Arabic-first RTL, IBM Plex Arabic",
+    "deferred_commercial": ["pricing/plans", "subscriptions/billing", "commercial onboarding", "public hero rework"]
+  }
+}

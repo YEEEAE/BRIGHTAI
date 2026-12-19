@@ -202,9 +202,18 @@ export function createGroqGateway({ registry = null, fetchImpl = (...args) => fe
       try { allowed = await toolPolicy.pre(structuredClone(messages)) === true; } catch { throw failure('POLICY_UNAVAILABLE'); }
       if (!allowed) throw failure('POLICY_DENIED', 403);
     }
+    // Budget accounting is in tokens, matching model.maxRequestTokens and the
+    // rest of the prompt registry. Measuring UTF-8 bytes here overcharged
+    // Arabic content ~4x per character and rejected valid capability prompts
+    // (e.g. E-FW-01/E-FW-02/E-HG-02) before dispatch. The estimate below stays
+    // conservative (3 characters per token) for every script.
+    const estimateTokensOf = text => Math.ceil(Array.from(String(text ?? '')).length / 3);
+    const requestEstimateTokens = prepared
+      ? estimateTokensOf(JSON.stringify({ messages, tools: prepared.wire }))
+      : undefined;
     if (!models && (!Array.isArray(messages) || !Number.isSafeInteger(model.inputOverheadTokens) || model.inputOverheadTokens < 0 ||
         (!prepared && messages.some(m => !['system','user','assistant'].includes(m?.role) || typeof m.content !== 'string')) ||
-        (prepared ? Buffer.byteLength(JSON.stringify({ messages, tools: prepared.wire }), 'utf8') : messages.reduce((n, m) => n + Buffer.byteLength(m.content, 'utf8'), 0)) + model.inputOverheadTokens > model.maxRequestTokens - model.maxOutputTokens)) throw failure('REQUEST_LIMIT_REACHED');    const deadline = AbortSignal.timeout(timeout);
+        (prepared ? requestEstimateTokens : messages.reduce((n, m) => n + estimateTokensOf(m.content), 0)) + model.inputOverheadTokens > model.maxRequestTokens - model.maxOutputTokens)) throw failure('REQUEST_LIMIT_REACHED');    const deadline = AbortSignal.timeout(timeout);
     const combined = signal ? AbortSignal.any([signal, deadline]) : deadline;
     combined.throwIfAborted();
     const cost = (input, output) => (input * model.inputUsdPerMillion + output * model.outputUsdPerMillion) / 1e6;

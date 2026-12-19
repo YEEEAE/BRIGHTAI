@@ -108,23 +108,36 @@ test('authoritative visualization requires field-level data bindings, not only a
     () => buildGenerativeUI({ responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich, dataRefs: ['capability:E-RE-03'] }),
     error => error.code === 'UNBOUND_AUTHORITATIVE_VALUE',
   );
-  const binding = (path, value, valueType, group = 'deterministic') => ({
+  const binding = (path, value, valueType, group = 'deterministic', semantic = null) => ({
     ref: `binding:${path}`, source: 'deterministic', product: 'risk-engine', source_id: 'E-RE-03',
-    path, group, value_type: valueType, value,
+    path, field: path.split('.').pop(),
+    semantic: semantic ?? ({ likelihood: 'risk.likelihood', impact: 'risk.impact', risk_level: 'risk.level' }[path]),
+    group, resource_id: null, context: 'risk-engine/whatif-simulation',
+    value_type: valueType, value, unit: null, series: null, category: null, period: null,
   });
+  // G.00 (F1-01): 9 is no longer an implicit global constant — the 3×3 matrix
+  // size must be bound explicitly from the methodology context.
+  assert.throws(
+    () => buildGenerativeUI({
+      responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich,
+      dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 2, 'number'), binding('risk_level', 'LOW', 'string')],
+    }),
+    error => error.code === 'AUTHORITATIVE_VALUE_UNVERIFIED',
+  );
+  const scale = binding('scale.size', 3, 'number', 'methodology', 'risk.scale.size');
   // A tampered point value is rejected even when bindings exist.
   assert.throws(
     () => buildGenerativeUI({
       responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich,
-      dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 3, 'number'), binding('risk_level', 'LOW', 'string')],
+      dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 3, 'number'), binding('risk_level', 'LOW', 'string'), scale],
     }),
     error => error.code === 'AUTHORITATIVE_VALUE_UNVERIFIED',
   );
   const ok = buildGenerativeUI({
     responseId: randomUUID(), capabilityId: 'E-RE-03', product: 'risk-engine', operationId: 'op', presentation: validPresentation, richOutput: rich,
-    dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 2, 'number'), binding('risk_level', 'LOW', 'string')],
+    dataBindings: [binding('likelihood', 1, 'number'), binding('impact', 2, 'number'), binding('risk_level', 'LOW', 'string'), scale],
   });
-  assert.equal(ok.data_bindings.length, 3);
+  assert.equal(ok.data_bindings.length, 4);
 });
 
 test('unverified evidence reference is rejected', () => {

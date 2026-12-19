@@ -2326,7 +2326,10 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
     throw trialError('CAPABILITY_REQUIRES_WORKFLOW_ENDPOINT', 'هذه القدرة سير عمل مستقل بمسار API مخصص.', 409);
   }
   if (capability.mode === 'DETERMINISTIC') {
-    const collected = await withTrial(identity, requestedTenant, 'read', async (db, scope) => {
+    const collected = await withTrial(identity, requestedTenant, capability.permission === 'decide' ? 'decide' : 'read', async (db, scope) => {
+      // G.00 / F1-02: the capability's declared permission is enforced
+      // server-side for every mode, not only for the Human Gate decision path.
+      if (!can(scope.role, capability.permission)) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه القدرة.', 403);
       const ctx = await collectCapabilityContext({
         capability, db, tenantId: scope.workspace.tenant_id, userId: identity.userId,
         role: scope.role, access: scope.access, body: requestBody, now: scope.now, products: scope.products,
@@ -2355,6 +2358,9 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
   }
 
   const loadContext = async (db, scope) => {
+    if (!can(scope.role, capability.permission)) {
+      throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه القدرة.', 403);
+    }
     if (!scope.access.can_write) {
       throw trialError('TRIAL_READ_ONLY', 'القدرات الاستشارية تتطلب مساحة قابلة للكتابة.', 403);
     }
@@ -2543,25 +2549,33 @@ export async function runTrialCapability(identity, requestedTenant, body, signal
     if (!access.can_write) throw trialError('TRIAL_READ_ONLY', 'انتهت نافذة الكتابة أثناء المعالجة.', 403);
     const receipt = finalResult.receipt;
     const eventSlug = capability.product.replace(/-/g, '_');
+    // The server event envelope requires UUIDs for correlation/workflow ids.
+    // Capabilities without a tenant-owned resource correlate to their own
+    // inference receipt instead of a capability code such as `E-RE-01`, which
+    // previously produced a 500 INVALID_EVENT_ENVELOPE after inference.
+    const uuidRef = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const resourceRef = typeof body.resource_id === 'string' && uuidRef.test(body.resource_id.trim()) ? body.resource_id.trim() : null;
+    const workflowRef = typeof workflowId === 'string' && uuidRef.test(workflowId) ? workflowId : null;
+    const correlationRef = resourceRef ?? workflowRef ?? (uuidRef.test(String(receipt.inferenceId)) ? receipt.inferenceId : randomUUID());
     const evidence = await ledgerAppend(db, {
       tenantId: workspace.tenant_id, userId: identity.userId, now,
       eventType: `capability.${eventSlug}.completed`,
       payload: {
         capability_id: capability.id, operation: operationKey,
-        ...inferenceEvidence(receipt, body.resource_id ?? capability.id, workflowId),
+        ...inferenceEvidence(receipt, resourceRef ?? capability.id, workflowRef),
         output_digest: receipt.outputDigest,
         ...(toolCallCount ? { tool_call_count: toolCallCount } : {}),
-        ...(workflowId ? { workflow_id: workflowId } : {}),
+        ...(workflowRef ? { workflow_id: workflowRef } : {}),
       },
       event: {
-        policyVersion: receipt.promptVersion, correlationId: body.resource_id ?? capability.id,
-        ...(workflowId ? { workflowId } : {}),
+        policyVersion: receipt.promptVersion, correlationId: correlationRef,
+        ...(workflowRef ? { workflowId: workflowRef } : {}),
         idempotencyKey: `capability:${capability.id}:${receipt.inferenceId}`,
       },
     });
     const intelligence = await intelligenceContract({
       db, tenantId: workspace.tenant_id, receipt, evidence,
-      operationId: body.resource_id ?? capability.id, correlationId: body.resource_id ?? capability.id, workflowId,
+      operationId: resourceRef ?? capability.id, correlationId: correlationRef, workflowId: workflowRef,
       product: capability.product, operation: capability.operation, status: 'COMPLETED',
       deterministicResult: { ...context.deterministic, ...extraDeterministic },
       aiValue,

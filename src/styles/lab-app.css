@@ -114,6 +114,8 @@
   white-space: nowrap;
 }
 .lab-app-chip[data-state="offline"] { border-color: var(--workbench-error); color: var(--workbench-error); }
+.lab-app-chip.lab-app-jump { min-block-size: 32px; color: var(--workbench-text); text-decoration: none; border-color: var(--workbench-control-line); }
+.lab-app-chip.lab-app-jump:hover { background: var(--workbench-panel); }
 
 .lab-app-main {
   inline-size: 100%;

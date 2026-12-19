@@ -7,7 +7,7 @@
 // execution gate re-validates the action identity, product, permission,
 // expiration and human confirmation before any handler runs.
 
-import { ACTION_REGISTRY, assertActionExecutable } from '../proposed-actions.mjs';
+import { ACTION_REGISTRY, assertActionExecutable, permissionSatisfies } from '../proposed-actions.mjs';
 
 export const CAPABILITY_ACTIONS = Object.freeze({
   'E-FW-01': ['firewall.policy-draft'],
@@ -76,8 +76,11 @@ export function buildCapabilityActions({
     const entry = ACTION_REGISTRY[actionId];
     const required = entry.permission;
     const granted = typeof permissionForAction === 'function' ? permissionForAction(actionId) : permission;
-    const canDecide = required !== 'decide' || granted === 'decide';
-    const executable = allowExecution && status === 'COMPLETED' && entry.executable === true && canDecide;
+    // Every required permission is enforced through the shared hierarchy: a
+    // missing permission, or a lower level (read for write/decide), can never
+    // make an action executable.
+    const permissionAllowed = permissionSatisfies(granted, required);
+    const executable = allowExecution && status === 'COMPLETED' && entry.executable === true && permissionAllowed;
     return {
       action_id: actionId,
       label: ACTION_LABELS[actionId] ?? entry.label,

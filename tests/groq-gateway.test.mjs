@@ -120,7 +120,7 @@ test('unapproved object, model mismatch, missing ledger and raw network error fa
 
 test('input exceeding reserved bound never dispatches',async t=>{
   let calls=0;const gateway=fixture(t,async()=>{calls++;return ok();});
-  await assert.rejects(gateway({model,messages:[{role:'user',content:'x'.repeat(81)}]}),{code:'REQUEST_LIMIT_REACHED'});assert.equal(calls,0);
+  await assert.rejects(gateway({model,messages:[{role:'user',content:'x'.repeat(243)}]}),{code:'REQUEST_LIMIT_REACHED'});assert.equal(calls,0);
 });
 
 test('missing, malformed and locked ledger reject before dispatch', async t => {

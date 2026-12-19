@@ -9,7 +9,10 @@
 import { z } from 'zod';
 import { KernelError } from '../../kernel/core.mjs';
 import { richOutputSchema, RICH_OUTPUT_VERSION } from '../rich-output.mjs';
-import { ACTION_REGISTRY } from '../proposed-actions.mjs';
+import { ACTION_REGISTRY, permissionSatisfies } from '../proposed-actions.mjs';
+import {
+  METRIC_SEMANTICS, RISK_MATRIX_SEMANTICS, RISK_COMPARISON_SEMANTICS,
+} from './projections.mjs';
 
 export const GENERATIVE_UI_VERSION = '1.0';
 export const GENERATIVE_UI_CONTRACT = 'aigas-generative-ui-v1';
@@ -83,18 +86,28 @@ const evidenceRef = z.string().regex(/^[0-9a-f]{64}$/);
 
 // Field-level authoritative binding: one scalar value from a server-owned
 // source (`deterministic` calculation, verified ledger event, authorized
-// resource or server-generated synthetic scenario). The UI contract never
-// accepts a claim that is not backed by one of these.
+// resource or server-generated synthetic scenario). Each binding carries the
+// exact meaning it is allowed to support (G.00 / F1-01): source, authorized
+// resource, field, semantic key, unit, series, category, period and the
+// operational context. The same number can never be reused under a different
+// semantic: verification matches by semantic within one source group.
 export const dataBindingSchema = z.strictObject({
   ref: dataRef,
   source: z.enum(DATA_BINDING_SOURCES),
   product: z.enum(GENERATIVE_UI_PRODUCTS),
   source_id: z.string().trim().min(1).max(120),
   path: z.string().trim().min(1).max(160),
+  field: z.string().regex(/^[a-z0-9_.-]{1,80}$/i),
+  semantic: z.string().regex(/^[a-z][a-z0-9_.-]{1,80}$/),
   group: z.string().regex(/^[a-z0-9_.:-]{0,60}$/i).optional(),
+  resource_id: z.string().trim().max(120).nullable().optional(),
+  context: z.string().trim().min(1).max(60),
   value_type: z.enum(['number', 'string', 'boolean']),
   value: z.union([z.string().max(400), z.number().finite(), z.boolean()]),
   unit: z.string().trim().max(24).nullable().optional(),
+  series: z.string().trim().max(80).nullable().optional(),
+  category: z.string().trim().max(60).nullable().optional(),
+  period: z.string().trim().max(60).nullable().optional(),
 });
 
 export const governedActionSchema = z.strictObject({
@@ -140,137 +153,191 @@ function verifiedContains(verified, ref) {
 
 // ── Field-level authoritative value verification ─────────────────────────────
 // Every number / risk level / enum claim shown inside an authoritative block
-// must resolve to a server-provided binding. Labels and explanatory prose are
-// not claims and are ignored. Composite metric strings (e.g. "HIGH · 6/9") are
-// checked token-by-token: bound string values are stripped first, then every
-// remaining numeric token must equal a bound number (or a documented matrix
-// scale constant 9 / 25).
+// must resolve, by meaning, to a server-provided binding from the same source
+// group (one assessment, one what-if side, one workflow). Labels and
+// explanatory prose are not claims and are ignored. Composite metric strings
+// (e.g. "HIGH · 6/9") are checked token-by-token against the exact semantics
+// mapped to that metric label: no global number pool and no implicit scale
+// constant is ever accepted.
 
 const SENTINEL_VALUES = new Set([
   '—', '-', 'UNKNOWN', 'NONE', 'N/A', 'غير متاح', 'غير محدد', 'غير متوفر', 'لا يوجد', 'لا توجد',
 ]);
-// Authoritative likelihood×impact matrix maxima (3×3 = 9, 5×5 = 25). These are
-// methodology constants, not operational measures.
-const SCALE_CONSTANTS = new Set([9, 25]);
 const NUMBER_TOKEN = /-?\d+(?:\.\d+)?/g;
-
-function fieldNameOf(binding) {
-  const segments = String(binding.path).split('.');
-  return segments[segments.length - 1];
-}
 
 export function buildBindingIndex(bindings = []) {
   const groups = new Map();
-  const numbers = new Set();
-  const strings = new Set();
-  const valueStrings = new Set();
+  const bySemantic = new Map();
   for (const binding of bindings) {
+    if (!binding || typeof binding.semantic !== 'string' || !binding.semantic) continue;
     const group = binding.group ? String(binding.group) : 'default';
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(binding);
-    const raw = binding.value;
-    if (binding.value_type === 'number') {
-      const numeric = Number(raw);
-      if (Number.isFinite(numeric)) {
-        numbers.add(numeric);
-        valueStrings.add(String(numeric));
-      }
-    } else if (binding.value_type === 'boolean') {
-      valueStrings.add(String(raw));
-      valueStrings.add(raw === true ? 'نعم' : 'لا');
+    if (!groups.has(group)) groups.set(group, new Map());
+    const map = groups.get(group);
+    if (map.has(binding.semantic)) {
+      const prior = map.get(binding.semantic);
+      // A duplicate semantic inside one group with a different value is
+      // ambiguous: fail closed for that semantic in that group.
+      if (!prior || !bindingValuesEqual(prior, binding)) map.set(binding.semantic, null);
     } else {
-      const asString = String(raw);
-      strings.add(asString);
-      valueStrings.add(asString);
-      if (/^-?\d+(?:\.\d+)?$/.test(asString)) numbers.add(Number(asString));
+      map.set(binding.semantic, binding);
+    }
+    if (!bySemantic.has(binding.semantic)) bySemantic.set(binding.semantic, []);
+    bySemantic.get(binding.semantic).push(binding);
+  }
+  return { groups, bySemantic };
+}
+
+function bindingValuesEqual(left, right) {
+  if (left.value_type !== right.value_type) return false;
+  return String(left.value) === String(right.value);
+}
+
+function bindingValueMatches(binding, raw) {
+  if (!binding) return false;
+  if (binding.value_type === 'number') {
+    const numeric = Number(raw);
+    return Number.isFinite(numeric) && Number(binding.value) === numeric;
+  }
+  if (binding.value_type === 'boolean') {
+    if (binding.value === raw) return true;
+    const candidate = String(raw).trim();
+    const boolText = binding.value === true ? 'نعم' : 'لا';
+    return candidate === boolText || String(binding.value) === candidate;
+  }
+  return String(binding.value) === String(raw);
+}
+
+function candidateBindings(index, semantics = []) {
+  const out = [];
+  for (const map of index.groups.values()) {
+    for (const semantic of semantics) {
+      const binding = map.get(semantic);
+      if (binding) out.push(binding);
     }
   }
-  return { groups, numbers, strings, valueStrings };
+  return out;
 }
 
-function groupHasField(list, field, value) {
-  return list.some(binding => {
-    if (fieldNameOf(binding) !== field) return false;
-    if (binding.value_type === 'number') return Number(binding.value) === Number(value);
-    if (binding.value_type === 'boolean') return binding.value === value || String(binding.value) === String(value);
-    return String(binding.value) === String(value);
-  });
+// True when every value claim in `value` is backed by a binding carrying one of
+// the exact expected semantics. A single-semantic metric must equal its bound
+// value; composites are verified token-by-token against bound values only.
+export function metricValueBound(value, index, semantics = null) {
+  if (value === null || value === undefined) return false;
+  const raw = String(value).trim();
+  if (!raw || SENTINEL_VALUES.has(raw)) return true;
+  if (!Array.isArray(semantics) || semantics.length === 0) return false;
+  const bindings = candidateBindings(index, semantics);
+  if (!bindings.length) return false;
+  if (bindings.some(binding => bindingValueMatches(binding, raw))) return true;
+  if (semantics.length < 2) return false;
+  let remainder = raw;
+  const boundStrings = [...new Set(bindings
+    .filter(binding => binding.value_type === 'string')
+    .map(binding => String(binding.value).trim())
+    .filter(entry => entry.length >= 2))]
+    .sort((left, right) => right.length - left.length);
+  for (const entry of boundStrings) remainder = remainder.split(entry).join(' ');
+  const numbers = new Set(bindings
+    .filter(binding => binding.value_type === 'number')
+    .map(binding => Number(binding.value)));
+  const numericTokens = remainder.match(NUMBER_TOKEN) ?? [];
+  for (const token of numericTokens) {
+    if (!numbers.has(Number(token))) return false;
+  }
+  // Any remaining Latin word/token is an unbound claim, not formatting text.
+  if ((remainder.match(/[A-Za-z][A-Za-z0-9_.-]*/g) ?? []).length) return false;
+  if (numbers.size > 0 && numericTokens.length === 0) {
+    // The composite claims to be numeric but carries no bound number token.
+    return false;
+  }
+  return true;
 }
 
-function groupHasAnyField(list, fields, value) {
-  return fields.some(field => groupHasField(list, field, value));
+function groupForSemanticSet(index, sets, { likelihood, impact, level }) {
+  for (const [group, map] of index.groups) {
+    for (const [likelihoodKey, impactKey, levelKey] of sets) {
+      const l = map.get(likelihoodKey);
+      const i = map.get(impactKey);
+      const lv = map.get(levelKey);
+      if (!l || !i || !lv) continue;
+      if (bindingValueMatches(l, likelihood) && bindingValueMatches(i, impact) && bindingValueMatches(lv, level)) {
+        return { group, map };
+      }
+    }
+  }
+  return null;
 }
 
-function anyGroup(index, predicate) {
-  for (const list of index.groups.values()) {
-    if (predicate(list)) return true;
+function riskPointBound(point, index) {
+  const sets = point.kind === 'inherent' ? RISK_MATRIX_SEMANTICS.inherent
+    : point.kind === 'residual' ? RISK_MATRIX_SEMANTICS.residual
+      : [...RISK_MATRIX_SEMANTICS.inherent, ...RISK_MATRIX_SEMANTICS.residual];
+  return groupForSemanticSet(index, sets, {
+    likelihood: point.likelihood, impact: point.impact, level: point.level,
+  }) !== null;
+}
+
+function riskScaleBound(block, index) {
+  for (const map of index.groups.values()) {
+    const size = map.get('risk.scale.size');
+    if (size && bindingValueMatches(size, block.scale)) return true;
   }
   return false;
 }
 
-// True when every numeric/enum token in `value` is backed by a binding.
-export function metricValueBound(value, index) {
-  if (value === null || value === undefined) return false;
-  const raw = String(value).trim();
-  if (!raw || SENTINEL_VALUES.has(raw)) return true;
-  if (index.valueStrings.has(raw)) return true;
-  let remainder = raw;
-  const boundStrings = [...index.strings]
-    .filter(entry => entry.length >= 2)
-    .sort((left, right) => right.length - left.length);
-  for (const entry of boundStrings) {
-    if (remainder.includes(entry)) remainder = remainder.split(entry).join(' ');
+function residualRowBound(row, index) {
+  for (const map of index.groups.values()) {
+    for (const [likelihoodKey, impactKey, levelKey] of RISK_COMPARISON_SEMANTICS.residual) {
+      const level = map.get(levelKey);
+      if (!level || !bindingValueMatches(level, row.residual_level)) continue;
+      if (row.residual_likelihood != null) {
+        const likelihood = map.get(likelihoodKey);
+        if (!likelihood || !bindingValueMatches(likelihood, row.residual_likelihood)) continue;
+      }
+      if (row.residual_impact != null) {
+        const impact = map.get(impactKey);
+        if (!impact || !bindingValueMatches(impact, row.residual_impact)) continue;
+      }
+      return true;
+    }
   }
-  if (index.valueStrings.has(remainder.trim())) return true;
-  const tokens = remainder.match(NUMBER_TOKEN) ?? [];
-  for (const token of tokens) {
-    const numeric = Number(token);
-    if (index.numbers.has(numeric)) continue;
-    if (SCALE_CONSTANTS.has(numeric)) continue;
-    if (index.valueStrings.has(token)) continue;
-    return false;
-  }
-  // No bound string and no numeric token: the value must itself be a bound string.
-  const hasLetters = /\p{L}/u.test(remainder);
-  if (hasLetters) return false;
-  return true;
+  return false;
 }
 
 // Returns null when the block's authoritative claims are fully backed; returns
 // a short reason code otherwise.
-export function authoritativeBlockMismatch(block, index) {
+export function authoritativeBlockMismatch(block, index, product = null) {
   switch (block.type) {
     case 'risk_matrix': {
+      if (!riskScaleBound(block, index)) return 'RISK_MATRIX_SCALE_UNBOUND';
       for (const point of block.points) {
-        const matched = anyGroup(index, list =>
-          groupHasField(list, 'likelihood', point.likelihood)
-          && groupHasField(list, 'impact', point.impact)
-          && groupHasAnyField(list, ['risk_level', 'level'], point.level));
-        if (!matched) return 'RISK_MATRIX_POINT_UNBOUND';
+        if (!riskPointBound(point, index)) return 'RISK_MATRIX_POINT_UNBOUND';
       }
       return null;
     }
     case 'risk_comparison': {
       for (const row of block.rows) {
-        const inherent = anyGroup(index, list =>
-          groupHasField(list, 'likelihood', row.likelihood)
-          && groupHasField(list, 'impact', row.impact)
-          && groupHasAnyField(list, ['risk_level', 'level'], row.inherent_level)
-          && (row.score == null || groupHasField(list, 'score', row.score)));
+        const inherent = groupForSemanticSet(index, RISK_COMPARISON_SEMANTICS.inherent, {
+          likelihood: row.likelihood, impact: row.impact, level: row.inherent_level,
+        });
         if (!inherent) return 'RISK_COMPARISON_ROW_UNBOUND';
-        if (row.residual_level != null) {
-          const residual = anyGroup(index, list =>
-            groupHasAnyField(list, ['risk_level', 'residual_level', 'level'], row.residual_level)
-            && (row.residual_likelihood == null || groupHasAnyField(list, ['likelihood', 'residual_likelihood'], row.residual_likelihood))
-            && (row.residual_impact == null || groupHasAnyField(list, ['impact', 'residual_impact'], row.residual_impact)));
-          if (!residual) return 'RISK_COMPARISON_RESIDUAL_UNBOUND';
+        if (row.score != null) {
+          const score = inherent.map.get('risk.score') ?? inherent.map.get('risk.baseline.score');
+          if (!score || !bindingValueMatches(score, row.score)) return 'RISK_COMPARISON_SCORE_UNBOUND';
+        }
+        if (row.residual_level != null && !residualRowBound(row, index)) {
+          return 'RISK_COMPARISON_RESIDUAL_UNBOUND';
         }
       }
       return null;
     }
     case 'metric_group': {
+      const semanticsByLabel = product ? METRIC_SEMANTICS[product] : null;
+      if (!semanticsByLabel) return 'METRIC_PRODUCT_UNSUPPORTED';
       for (const metric of block.metrics) {
-        if (!metricValueBound(metric.value, index)) return 'METRIC_VALUE_UNBOUND';
+        const semantics = semanticsByLabel[metric.label];
+        if (!semantics) return 'METRIC_SEMANTIC_UNKNOWN';
+        if (!metricValueBound(metric.value, index, semantics)) return 'METRIC_VALUE_UNBOUND';
       }
       return null;
     }
@@ -278,7 +345,9 @@ export function authoritativeBlockMismatch(block, index) {
     case 'line_chart': {
       for (const entry of block.series) {
         for (const value of entry.values) {
-          if (!index.numbers.has(Number(value)) && !SCALE_CONSTANTS.has(Number(value))) return 'CHART_VALUE_UNBOUND';
+          const bound = candidateBindings(index, ['chart.value'])
+            .some(binding => (binding.series ?? '') === entry.name && bindingValueMatches(binding, value));
+          if (!bound) return 'CHART_VALUE_UNBOUND';
         }
       }
       return null;
@@ -288,16 +357,16 @@ export function authoritativeBlockMismatch(block, index) {
   }
 }
 
-export function authoritativeBlockIsBound(block, index) {
-  return authoritativeBlockMismatch(block, index) === null;
+export function authoritativeBlockIsBound(block, index, product = null) {
+  return authoritativeBlockMismatch(block, index, product) === null;
 }
 
-export function verifyAuthoritativeBindings(blocks = [], bindings = []) {
+export function verifyAuthoritativeBindings(blocks = [], bindings = [], product = null) {
   const index = buildBindingIndex(bindings);
   for (let position = 0; position < blocks.length; position += 1) {
     const block = blocks[position];
     if (!AUTHORITATIVE_BLOCK_TYPES.includes(block.type)) continue;
-    const mismatch = authoritativeBlockMismatch(block, index);
+    const mismatch = authoritativeBlockMismatch(block, index, product);
     if (mismatch) {
       throw fail('AUTHORITATIVE_VALUE_UNVERIFIED', `قيمة في البلوك ${position} (${block.type}) لا ترتبط بمصدر بيانات موثّق (${mismatch}).`);
     }
@@ -343,7 +412,7 @@ export function resolveGovernedAction({
   const entry = ACTION_REGISTRY[actionId];
   if (!entry || CONTRACT_EXCLUDED_ACTIONS.has(actionId)) throw fail('ACTION_NOT_ALLOWED', 'الإجراء المطلوب غير مسجل في السجل المعتمد.');
   if (entry.product !== product) throw fail('ACTION_PRODUCT_MISMATCH', 'الإجراء لا يخص هذا المنتج.');
-  const permissionAllowed = entry.permission !== 'decide' || permission === 'decide';
+  const permissionAllowed = permissionSatisfies(permission, entry.permission);
   const registryExecutable = entry.executable === true && permissionAllowed && status === 'COMPLETED';
   const requested = availability ?? (executable === true ? 'EXECUTABLE' : executable === false ? 'RECOMMENDATION_ONLY' : null);
   const downgraded = requested === 'RECOMMENDATION_ONLY' || requested === 'UNAVAILABLE';
@@ -391,7 +460,7 @@ export function buildGenerativeUI({
     if (dataBindings.length === 0) {
       throw fail('UNBOUND_AUTHORITATIVE_VALUE', 'قيمة موثوقة بلا ربط بيانات حقلي موثّق.');
     }
-    verifyAuthoritativeBindings(parsed.blocks, dataBindings);
+    verifyAuthoritativeBindings(parsed.blocks, dataBindings, product);
   }
   const resolvedActions = actions.slice(0, GENERATIVE_UI_LIMITS.maxActions).map(action => resolveGovernedAction({
     actionId: action?.action_id ?? action?.operation_id,

@@ -25,6 +25,7 @@ type FormField = {
   required: boolean;
   options?: string[];
   option_labels?: Record<string, string>;
+  value_type?: 'string' | 'number' | 'string-list';
   default?: string | number | boolean;
   min?: number;
   max?: number;
@@ -191,7 +192,20 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         if (control instanceof HTMLInputElement && control.type === 'checkbox') return control.checked;
         const raw = control.value.trim();
         if (raw === '') return undefined;
+        // Comma/newline separated text becomes the string array the server
+        // schema expects (e.g. draft policy match terms).
+        if (field.value_type === 'string-list') {
+          const items = raw.split(/[\n,،]+/).map(item => item.trim()).filter(Boolean);
+          return items.length ? items : undefined;
+        }
         if (control instanceof HTMLInputElement && control.type === 'number') return Number(raw);
+        // Select options are strings in the DOM; numeric descriptors (e.g. the
+        // 1–3 likelihood/impact selects) must be submitted as numbers so the
+        // server-owned request schema accepts the form without loosening it.
+        const numericSelect = field.value_type === 'number'
+          || (control instanceof HTMLSelectElement && (field.options?.length ?? 0) > 0
+            && (field.options ?? []).every(option => /^-?\d+(?:\.\d+)?$/.test(option)));
+        if (numericSelect && /^-?\d+(?:\.\d+)?$/.test(raw)) return Number(raw);
         return raw;
       },
       setError,
@@ -204,6 +218,20 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     inputsEl.hidden = false;
     const form = document.createElement('form');
     form.className = 'capability-form';
+    // Workflow capabilities (e.g. E-HG-07 request-information) are exercised
+    // through their dedicated governed workflow surface, never a synthetic
+    // capability submit that would always fail with a 409.
+    if (capability.mode === 'WORKFLOW') {
+      const note = document.createElement('p');
+      note.className = 'capability-workflow-note';
+      note.dir = 'auto';
+      note.textContent = capability.id === 'E-HG-07'
+        ? 'طلب المعلومات الإضافية إجراء سير عمل محكوم: يُنفَّذ من نموذج «طلب معلومات إضافية» في مساحة البوابة البشرية على طلب اعتماد قائم، أو من إجراء «طلب معلومات» المرتبط بنتيجة مراجعة.'
+        : 'هذه القدرة سير عمل مستقل ويُعاد فتحها من مسارها المخصص في مساحة المنتج.';
+      inputsEl.append(note);
+      submitButton = null;
+      return;
+    }
     const heading = document.createElement('p');
     heading.className = 'capability-form-title';
     heading.textContent = `مدخلات: ${capability.title}`;
@@ -276,6 +304,14 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     actionsEl.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.capabilityId === capability.id)));
     if (submitButton) submitButton.disabled = false;
     showForm(capability);
+    // Keyboard flow: after choosing a capability the next stop is its first
+    // input (or the workflow note), so the panel behaves like one coherent
+    // command surface instead of leaving focus on the button row.
+    const firstStop = inputsEl.querySelector<HTMLElement>('input:not([type="hidden"]), select, textarea, .capability-workflow-note');
+    if (firstStop) {
+      if (firstStop.classList.contains('capability-workflow-note')) firstStop.tabIndex = -1;
+      firstStop.focus({ preventScroll: false });
+    }
     if (!busy) setState(stateText);
   }
 
@@ -295,10 +331,15 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         capabilities.set(capability.id, capability);
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'btn btn-secondary';
+        button.className = 'btn btn-secondary capability-action';
         button.dataset.capabilityId = capability.id;
         button.setAttribute('aria-pressed', 'false');
-        button.textContent = `${capability.title} — ${modeLabel(capability.mode)}`;
+        button.setAttribute('aria-controls', 'lab-capability-inputs');
+        button.append(document.createTextNode(capability.title));
+        const modeChip = document.createElement('span');
+        modeChip.className = 'capability-action-mode';
+        modeChip.textContent = modeLabel(capability.mode);
+        button.append(modeChip);
         button.addEventListener('click', () => selectCapability(capability));
         actionsEl.append(button);
       }
@@ -359,10 +400,20 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     wrapper.className = 'capability-result';
     const title = document.createElement('h3');
     title.textContent = capability.title;
+    const headRow = document.createElement('div');
+    headRow.className = 'capability-result-head';
+    const mode = String(result.mode ?? '');
+    const modeBadge = document.createElement('span');
+    modeBadge.className = 'capability-mode-badge';
+    modeBadge.dataset.mode = mode || 'UNKNOWN';
+    modeBadge.textContent = mode === 'DETERMINISTIC'
+      ? 'نتيجة حتمية — لا يتدخل النموذج فيها'
+      : 'تحليل استشاري بالذكاء الاصطناعي — لا يغيّر القيم الرسمية';
+    headRow.append(title, modeBadge);
     const meta = document.createElement('p');
     meta.dir = 'ltr';
     meta.textContent = `${capability.id} · ${String(result.mode ?? '')}${result.model ? ` · ${String(result.model)}` : ''}`;
-    wrapper.append(title, meta);
+    wrapper.append(headRow, meta);
     const target = document.createElement('div');
     if (ui) {
       renderGenerativeUI(target, ui, {

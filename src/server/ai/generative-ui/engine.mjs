@@ -16,12 +16,14 @@ import {
 } from './contract.mjs';
 import { planPresentation, composeBlocks, deriveDataShape } from './planner.mjs';
 import { buildCapabilityActions } from './actions.mjs';
+import { projectDataBindings } from './projections.mjs';
 
 const DETERMINISTIC_LABELS = Object.freeze({
   baseline: 'الخط الأساسي',
   proposed: 'السيناريو المقترح',
   delta: 'فرق الدرجة',
   control_effectiveness_hint: 'إشارة فعالية الضابط',
+  control_effectiveness_applied: 'تطبيق فعالية الضابط',
   advisory_note: 'ملاحظة استشارية',
   mutations_applied: 'تغييرات مطبقة',
   assessment_mutated: 'تغيير التقييم الرسمي',
@@ -29,6 +31,12 @@ const DETERMINISTIC_LABELS = Object.freeze({
   decision: 'القرار الحتمي',
   allowed: 'مسموح',
   matched_rule: 'القاعدة المطابقة',
+  compared: 'عدد السيناريوهات المقارنة',
+  newly_allowed: 'سيناريوهات أصبحت مسموحة',
+  newly_blocked: 'سيناريوهات أصبحت محظورة',
+  escalation_changes: 'تغييرات التصعيد',
+  modelUsed: 'استُخدم نموذج',
+  conflicts: 'تعارضات السياسة',
 });
 const SCALAR_KEYS = new Set(['string', 'number', 'boolean']);
 
@@ -86,7 +94,10 @@ export function augmentDeterministicRichOutput({ rich, output } = {}) {
   for (const [key, value] of Object.entries(output)) {
     if (items.length >= 10) break;
     if (!SCALAR_KEYS.has(typeof value)) continue;
-    items.push({ label: DETERMINISTIC_LABELS[key] ?? key.slice(0, 120), value: String(value).slice(0, 400) });
+    items.push({
+      label: DETERMINISTIC_LABELS[key] ?? key.slice(0, 120),
+      value: typeof value === 'boolean' ? (value ? 'نعم' : 'لا') : String(value).slice(0, 400),
+    });
   }
   if (items.length) blocks.push({ type: 'key_values', items });
   const candidate = { ...rich, blocks: blocks.slice(0, 28) };
@@ -94,68 +105,26 @@ export function augmentDeterministicRichOutput({ rich, output } = {}) {
   return parsed.success ? parsed.data : rich;
 }
 
-// ── Field-level authoritative binding derivation ─────────────────────────────
-// Walks the server-owned deterministic result (and deterministic output) and
-// produces scalar bindings with stable paths and semantic groups. Only values
-// actually present in server data become bindings; nothing is invented.
-export function deriveDataBindings({ product, sourceId, deterministic = {}, output = null, source = 'deterministic' } = {}) {
-  const bindings = [];
-  const seen = new Set();
-  const add = ({ group, path, value, unit = null }) => {
-    if (bindings.length >= GENERATIVE_UI_LIMITS.maxDataBindings) return;
-    if (path === '' || seen.has(path)) return;
-    if (value === null || value === undefined) return;
-    const valueType = typeof value;
-    if (!['string', 'number', 'boolean'].includes(valueType)) return;
-    if (valueType === 'number' && !Number.isFinite(value)) return;
-    seen.add(path);
-    const stored = valueType === 'string' ? value.slice(0, 400) : value;
-    bindings.push({
-      ref: `binding:${path}`.slice(0, 120),
-      source,
-      product,
-      source_id: String(sourceId ?? 'server').slice(0, 120),
-      path: path.slice(0, 160),
-      group: String(group).slice(0, 60),
-      value_type: valueType,
-      value: stored,
-      ...(unit ? { unit } : {}),
-    });
-  };
-
-  const walk = (node, prefix, group, depth) => {
-    if (!node || typeof node !== 'object') return;
-    for (const [key, value] of Object.entries(node)) {
-      const path = prefix ? `${prefix}.${key}` : key;
-      if (Array.isArray(value)) {
-        add({ group, path: `${path}.count`, value: value.length });
-        if (value.length && value.every(entry => typeof entry === 'string')) {
-          add({ group, path: `${path}.joined`, value: value.join(' · ') });
-          value.slice(0, 10).forEach((entry, index) => add({ group, path: `${path}.${index}`, value: entry }));
-        } else if (value.length && value.every(entry => typeof entry === 'number' || typeof entry === 'boolean')) {
-          value.slice(0, 24).forEach((entry, index) => add({ group, path: `${path}.${index}`, value: entry }));
-        }
-      } else if (value && typeof value === 'object') {
-        if (depth >= 1) continue;
-        // One level of nested objects: baseline/proposed become their own
-        // semantic groups so risk rows can be verified field-by-field.
-        const nestedGroup = depth === 0 ? key : group;
-        walk(value, path, nestedGroup, depth + 1);
-      } else {
-        add({ group, path, value });
-      }
-    }
-  };
-
-  walk(deterministic, '', 'deterministic', 0);
-  if (output && typeof output === 'object') walk(output, '', 'output', 0);
-  // Server-derived finding count mirrors the rich-output builder exactly:
-  // an absent findings list means zero deterministic findings.
-  if (product === 'firewall' && !seen.has('findings.count')) {
-    const count = Array.isArray(deterministic.findings) ? deterministic.findings.length : 0;
-    add({ group: 'deterministic', path: 'findings.count', value: count });
-  }
-  return bindings;
+// ── Field-level authoritative binding derivation (G.00 / F1-01 + F1-03) ──────
+// Bindings are produced only through the per-capability semantic projection
+// allowlist (`projections.mjs`): each value carries its meaning, field, unit,
+// category, period, operational context and authorized resource. Internal
+// identifiers, digests, raw payloads and fields not required for presentation
+// are never copied into the contract. A number bound under one semantic cannot
+// satisfy a value shown under another meaning.
+export function deriveDataBindings({
+  product, sourceId, deterministic = {}, output = null, resourceId = null,
+  operation = null, source = 'deterministic',
+} = {}) {
+  return projectDataBindings({
+    capabilityId: sourceId,
+    product,
+    operation,
+    resourceId,
+    deterministic,
+    output,
+    source,
+  });
 }
 
 // Drops authoritative blocks whose values cannot be bound to server-owned
@@ -166,7 +135,7 @@ export function sanitizeAuthoritativeBlocks({ richOutput, bindings, product = 'u
   const kept = [];
   let removed = 0;
   for (const block of richOutput.blocks) {
-    if (AUTHORITATIVE_BLOCK_TYPES.includes(block.type) && !authoritativeBlockIsBound(block, index)) {
+    if (AUTHORITATIVE_BLOCK_TYPES.includes(block.type) && !authoritativeBlockIsBound(block, index, product)) {
       removed += 1;
       continue;
     }
@@ -201,7 +170,8 @@ function composeGenerativeUI({
   const plan = planPresentation({ capabilityId, product, status, dataShape: dataShape ?? shape });
   const orderedBlocks = composeBlocks({ components: plan.components, blocks: richOutput?.blocks ?? [] });
   const bindings = deriveDataBindings({
-    product, sourceId: capabilityId, deterministic: deterministic ?? {}, output: output ?? null,
+    product, sourceId: capabilityId, deterministic: deterministic ?? {},
+    output: output ?? null, resourceId, operation,
   });
   let boundedRich = { ...richOutput, blocks: orderedBlocks };
   const mergedLimitations = [...(limitations ?? [])];
