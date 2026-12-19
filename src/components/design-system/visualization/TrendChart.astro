@@ -1,0 +1,70 @@
+---
+import Disclosure from '../Disclosure.astro';
+
+interface Point { label: string; value: number }
+interface Props {
+  title: string;
+  points: readonly Point[];
+  ariaLabel: string;
+  meta?: string;
+  valueSuffix?: string;
+  class?: string;
+}
+const { title, points, ariaLabel, meta, valueSuffix = '%', class: className } = Astro.props;
+const W = 460;
+const X0 = 20;
+const X1 = 440;
+const Y_TOP = 20;
+const Y_BASE = 110;
+const values = points.map(point => point.value);
+const max = Math.max(...values);
+const min = Math.min(...values);
+const span = max - min || 1;
+const coords = points.map((point, index) => ({
+  ...point,
+  x: points.length === 1 ? (X0 + X1) / 2 : X0 + index * ((X1 - X0) / (points.length - 1)),
+  y: Y_BASE - ((point.value - min) / span) * (Y_BASE - Y_TOP),
+}));
+const polyline = coords.map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ');
+const delta = points.length > 1 && points[0].value !== 0
+  ? ((points[points.length - 1].value - points[0].value) / points[0].value) * 100
+  : null;
+const deltaLabel = delta === null ? undefined : `${delta >= 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)}%`;
+const midY = Math.round((Y_TOP + Y_BASE) / 2 + 2);
+---
+<figure class:list={['aigas-chart', className]}>
+  <div class="aigas-chart__head">
+    <span class="aigas-chart__title">{title}</span>
+    {(meta || deltaLabel) && <span class="aigas-chart__meta">{meta ?? deltaLabel}</span>}
+  </div>
+  <div class="aigas-chart__plot">
+    <svg viewBox={`0 0 ${W} 150`} role="img" aria-label={ariaLabel} focusable="false">
+      <line class="aigas-chart__grid" x1="0" y1={Y_TOP} x2={W} y2={Y_TOP}></line>
+      <line class="aigas-chart__grid" x1="0" y1={midY} x2={W} y2={midY}></line>
+      <line class="aigas-chart__axis" x1="0" y1={Y_BASE} x2={W} y2={Y_BASE}></line>
+      <polyline class="aigas-chart__line" points={polyline}></polyline>
+      {coords.map((point, index) => (
+        <circle
+          class:list={['aigas-chart__point', index === coords.length - 1 && 'is-last']}
+          cx={point.x.toFixed(1)}
+          cy={point.y.toFixed(1)}
+          r={index === coords.length - 1 ? 4 : 3.5}
+        ></circle>
+      ))}
+      {coords.map((point, index) => (
+        <text x={point.x.toFixed(1)} y="132" text-anchor="middle" class={index === coords.length - 1 ? 'is-emph' : undefined}>{point.label}</text>
+      ))}
+    </svg>
+  </div>
+  <Disclosure summary="عرض البيانات كجدول" class="aigas-chart__table">
+    <table class="aigas-table">
+      <caption class="aigas-visually-hidden">{title}</caption>
+      <thead><tr><th scope="col">الفترة</th><th scope="col" class="aigas-table__num">القيمة</th></tr></thead>
+      <tbody>
+        {points.map(point => (
+          <tr><th scope="row">{point.label}</th><td class="aigas-table__num">{point.value}{valueSuffix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </Disclosure>
+</figure>

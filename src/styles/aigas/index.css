@@ -1,0 +1,6 @@
+/* AIGAS Design System v1 — single entry point.
+   Import order matters: tokens → foundations → components → shell bridge. */
+@import './tokens.css';
+@import './foundations.css';
+@import './components.css';
+@import './shell.css';

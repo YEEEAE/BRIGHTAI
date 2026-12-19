@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  mode?: 'deterministic' | 'advisory' | 'verified';
+  modeLabel?: string;
+  meta?: string;
+  class?: string;
+}
+const { title, mode = 'advisory', modeLabel, meta, class: className } = Astro.props;
+const defaultMode: Record<NonNullable<Props['mode']>, string> = {
+  deterministic: 'نتيجة حتمية — لا يتدخل النموذج فيها',
+  advisory: 'تحليل استشاري — لا يغيّر القيم الرسمية',
+  verified: 'موثق بالمصادر',
+};
+const hasAssumptions = Astro.slots.has('assumptions');
+const hasLimitations = Astro.slots.has('limitations');
+---
+<article class:list={['aigas-ai', className]} data-ai-mode={mode}>
+  <header class="aigas-ai__head">
+    <h3 class="aigas-ai__title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"></path><path d="M17 14l2 2 4-4"></path></svg>
+      {title}
+    </h3>
+    <div class="aigas-cluster">
+      <span class="aigas-mode" data-mode={mode}>{modeLabel ?? defaultMode[mode]}</span>
+      {meta && <span class="aigas-ai__meta">{meta}</span>}
+    </div>
+  </header>
+  <div class="aigas-ai__body"><slot /></div>
+  {(hasAssumptions || hasLimitations) && (
+    <footer class="aigas-ai__notes">
+      {hasAssumptions && (
+        <div class="aigas-ai-note">
+          <span class="aigas-ai-note__label">الافتراضات</span>
+          <div class="aigas-ai-note__body"><slot name="assumptions" /></div>
+        </div>
+      )}
+      {hasLimitations && (
+        <div class="aigas-ai-note">
+          <span class="aigas-ai-note__label">الحدود</span>
+          <div class="aigas-ai-note__body"><slot name="limitations" /></div>
+        </div>
+      )}
+    </footer>
+  )}
+</article>

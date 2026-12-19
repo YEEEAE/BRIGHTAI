@@ -1,0 +1,62 @@
+---
+type Level = 'low' | 'medium' | 'high' | 'critical';
+interface Cell { level: Level; label: string; count?: number }
+interface Props {
+  title?: string;
+  caption: string;
+  rows: readonly string[];
+  cols: readonly string[];
+  cells: readonly (readonly Cell[])[];
+  class?: string;
+}
+const { title, caption, rows, cols, cells, class: className } = Astro.props;
+const legend: { level: Level; label: string }[] = [
+  { level: 'low', label: 'منخفض' },
+  { level: 'medium', label: 'متوسط' },
+  { level: 'high', label: 'مرتفع' },
+  { level: 'critical', label: 'حرج' },
+];
+---
+<figure class:list={['aigas-chart', className]}>
+  {title && (
+    <div class="aigas-chart__head">
+      <span class="aigas-chart__title">{title}</span>
+    </div>
+  )}
+  <div class="aigas-matrix-wrap" dir="ltr">
+    <table class="aigas-matrix">
+    <caption class="aigas-visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="aigas-visually-hidden">الأثر / الاحتمالية</span></th>
+        {cols.map(col => <th scope="col">{col}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row, rowIndex) => (
+        <tr>
+          <th scope="row">{row}</th>
+          {cols.map((_, colIndex) => {
+            const cell = cells[rowIndex]?.[colIndex];
+            if (!cell) return <td></td>;
+            return (
+              <td data-level={cell.level}>
+                <span class="aigas-matrix__level">{cell.label}</span>
+                {typeof cell.count === 'number' && <span class="aigas-matrix__count">{cell.count}</span>}
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+    </table>
+  </div>
+  <div class="aigas-legend">
+    {legend.map(item => (
+      <span class="aigas-legend__item">
+        <span class="aigas-legend__swatch" data-level={item.level} aria-hidden="true"></span>
+        {item.label}
+      </span>
+    ))}
+  </div>
+</figure>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  summary: string;
+  open?: boolean;
+  class?: string;
+}
+const { summary, open = false, class: className } = Astro.props;
+---
+<details class:list={['aigas-disclosure', className]} open={open}>
+  <summary>{summary}</summary>
+  <div class="aigas-disclosure__body"><slot /></div>
+</details>

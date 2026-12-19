@@ -1,0 +1,37 @@
+---
+interface BarItem {
+  label: string;
+  value: number;
+  tone?: 'primary' | 'success' | 'warning' | 'danger' | 'accent';
+}
+interface Props {
+  title: string;
+  items: readonly BarItem[];
+  meta?: string;
+  unit?: string;
+  class?: string;
+}
+const { title, items, meta, unit = 'حالة', class: className } = Astro.props;
+const total = items.reduce((sum, item) => sum + item.value, 0);
+const percent = (value: number) => (total > 0 ? Math.round((value / total) * 100) : 0);
+const toneAttr = (tone: BarItem['tone']) => (tone && tone !== 'primary' ? tone : undefined);
+---
+<figure class:list={['aigas-chart', className]}>
+  <div class="aigas-chart__head">
+    <span class="aigas-chart__title">{title}</span>
+    <span class="aigas-chart__meta">{meta ?? `إجمالي الحالات: ${total}`}</span>
+  </div>
+  <ul class="aigas-bars">
+    {items.map(item => (
+      <li class="aigas-bar" data-tone={toneAttr(item.tone)}>
+        <div class="aigas-bar__head">
+          <span>{item.label}</span>
+          <span class="aigas-bar__value">{item.value} {unit}</span>
+        </div>
+        <div class="aigas-bar__track" aria-hidden="true">
+          <div class="aigas-bar__fill" style={`--aigas-bar-value: ${percent(item.value)}%`}></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</figure>

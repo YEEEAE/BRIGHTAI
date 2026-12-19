@@ -3,7 +3,11 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'span'> {
   state: string;
+  dot?: boolean;
 }
-const { state, class: className, ...attrs } = Astro.props;
+const { state, dot = false, class: className, ...attrs } = Astro.props;
 ---
-<span {...attrs} class:list={['ds-badge', 'ds-product-status', className]} data-state={state}><slot /></span>
+<span {...attrs} class:list={['ds-badge', 'ds-product-status', className]} data-state={state}>
+  {dot && <span class="aigas-badge__dot" aria-hidden="true"></span>}
+  <slot />
+</span>

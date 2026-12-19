@@ -1,0 +1,23 @@
+---
+interface Metric {
+  label: string;
+  value: string;
+  note?: string;
+  tone?: 'success' | 'warning' | 'danger';
+}
+interface Props {
+  items: readonly Metric[];
+  label?: string;
+  class?: string;
+}
+const { items, label = 'المؤشرات', class: className } = Astro.props;
+---
+<dl class:list={['aigas-metrics', className]} aria-label={label}>
+  {items.map(item => (
+    <div class="aigas-metric">
+      <dt class="aigas-metric__label">{item.label}</dt>
+      <dd class="aigas-metric__value"><bdi dir="auto">{item.value}</bdi></dd>
+      {item.note && <dd class="aigas-metric__note" data-tone={item.tone}>{item.note}</dd>}
+    </div>
+  ))}
+</dl>

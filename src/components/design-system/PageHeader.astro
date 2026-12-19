@@ -1,0 +1,20 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  class?: string;
+}
+const { eyebrow, title, description, class: className } = Astro.props;
+const hasMeta = Astro.slots.has('meta');
+const hasActions = Astro.slots.has('actions');
+---
+<header class:list={['aigas-page-header', className]}>
+  <div class="aigas-page-header__main">
+    {eyebrow && <p class="aigas-page-header__eyebrow"><bdi dir="ltr">{eyebrow}</bdi></p>}
+    <h1 class="aigas-page-header__title">{title}</h1>
+    {description && <p class="aigas-page-header__desc">{description}</p>}
+    {hasMeta && <div class="aigas-page-header__meta"><slot name="meta" /></div>}
+  </div>
+  {hasActions && <div class="aigas-page-header__actions"><slot name="actions" /></div>}
+</header>

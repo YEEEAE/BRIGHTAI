@@ -1,0 +1,40 @@
+---
+interface TabItem { id: string; label: string }
+interface Props {
+  id: string;
+  label: string;
+  items: readonly TabItem[];
+  initial?: string;
+  class?: string;
+}
+const { id, label, items, initial, class: className } = Astro.props;
+const active = initial ?? items[0]?.id;
+---
+<div id={id} class:list={['aigas-tabs-host', className]} data-aigas-tabs>
+  <div class="aigas-tabs" role="tablist" aria-label={label}>
+    {items.map(item => (
+      <button
+        type="button"
+        role="tab"
+        class="aigas-tab"
+        id={`${id}-tab-${item.id}`}
+        aria-controls={`${id}-panel-${item.id}`}
+        aria-selected={item.id === active ? 'true' : 'false'}
+        tabindex={item.id === active ? 0 : -1}
+      >{item.label}</button>
+    ))}
+  </div>
+  {items.map(item => (
+    <div
+      class="aigas-tabpanel"
+      role="tabpanel"
+      id={`${id}-panel-${item.id}`}
+      aria-labelledby={`${id}-tab-${item.id}`}
+      tabindex="0"
+      hidden={item.id !== active}
+    ><slot name={item.id} /></div>
+  ))}
+</div>
+<script>
+  import '../../scripts/aigas-ui';
+</script>

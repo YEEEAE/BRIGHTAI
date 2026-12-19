@@ -1,0 +1,271 @@
+/* ==========================================================================
+   AIGAS Design System v1 · Shell bridge
+   --------------------------------------------------------------------------
+   Mounts the AIGAS token layer on the shared application shell (LabApp) by
+   bridging the legacy `--workbench-*`, `--ds-*` and `--app-*` aliases to the
+   new semantic tokens. Nothing here changes routes, contracts or behaviour;
+   public dark-brand pages are never scoped by `.aigas-ds`.
+   ========================================================================== */
+
+/* ── Lab application shell: AIGAS palette ───────────────────────────────── */
+.aigas-ds.trial-lab-theme.lab-app-theme.ds-theme,
+.aigas-ds.lab-app-theme.ds-theme {
+  --workbench-ground: var(--aigas-bg);
+  --workbench-surface: var(--aigas-surface);
+  --workbench-soft: var(--aigas-surface-low);
+  --workbench-bar: var(--aigas-bg);
+  --workbench-panel: var(--aigas-surface-low);
+  --workbench-card: var(--aigas-surface);
+  --workbench-action: var(--aigas-primary);
+  --workbench-hover: var(--aigas-primary-hover);
+  --workbench-text: var(--aigas-ink);
+  --workbench-strong: var(--aigas-ink);
+  --workbench-rule: var(--aigas-surface-container);
+  --workbench-success: var(--aigas-success);
+  --workbench-warning: var(--aigas-warning);
+  --workbench-info: var(--aigas-info);
+  --workbench-error: var(--aigas-danger);
+  --workbench-small-radius: 3px;
+  --workbench-motion: var(--aigas-dur-state);
+  --workbench-panel-motion: var(--aigas-dur-enter);
+  --workbench-muted: var(--aigas-ink-muted);
+  --workbench-line: var(--aigas-line);
+  --workbench-panel-line: var(--aigas-line);
+  --workbench-control-line: var(--aigas-line-strong);
+  --workbench-radius: var(--aigas-radius-md);
+  --workbench-panel-radius: var(--aigas-radius-md);
+  --workbench-control-radius: var(--aigas-radius-sm);
+  --workbench-row-radius: var(--aigas-radius-sm);
+  --workbench-shadow: none;
+  --workbench-width: 1320px;
+  --workbench-inset: clamp(16px, 3vw, 32px);
+  --workbench-focus: var(--aigas-focus);
+
+  /* Dark ink navigation rail (the single dark anchor inside the light lab). */
+  --ink-rail: #151817;
+  --ink-rail-soft: #1f2422;
+  --ink-rail-line: #2c3431;
+  --ink-rail-text: #e9efec;
+  --ink-rail-muted: #9aa5a1;
+  --verified-lime: #8fd3cb;
+  --verified-lime-deep: #7ac4bc;
+
+  --wb-state-duration: var(--aigas-dur-state);
+  --wb-ease: var(--aigas-ease-enter);
+
+  /* Legacy alias bridge so untouched product CSS adopts the new palette. */
+  --color-text: var(--aigas-ink);
+  --color-text-muted: var(--aigas-ink-muted);
+  --color-text-subtle: var(--aigas-ink-subtle);
+  --color-text-copy: var(--aigas-ink-muted);
+  --color-workspace-text: var(--aigas-ink);
+  --color-action: var(--aigas-primary);
+  --color-action-hover: var(--aigas-primary-hover);
+  --color-action-hover-strong: var(--aigas-primary-hover);
+  --color-focus: var(--aigas-focus);
+  --color-selection: var(--aigas-primary-container);
+  --surface-workspace-panel: var(--aigas-surface);
+  --surface-raised: var(--aigas-surface);
+  --surface-raised-hover: var(--aigas-surface-low);
+  --surface-sunken: var(--aigas-bg);
+  --border-workspace: var(--aigas-line);
+  --border-subtle: var(--aigas-line);
+  --border-strong: var(--aigas-line-strong);
+  --state-success: var(--aigas-success);
+  --state-success-text: var(--aigas-success);
+  --state-warning: var(--aigas-warning);
+  --state-warning-text: var(--aigas-warning);
+  --state-error: var(--aigas-danger);
+  --state-error-text: var(--aigas-danger);
+  --state-info: var(--aigas-info);
+  --state-info-text: var(--aigas-info);
+  --state-disabled: var(--aigas-line-strong);
+  --state-disabled-text: var(--aigas-disabled-ink);
+  --radius-control: var(--aigas-radius-sm);
+  --radius-field: var(--aigas-radius-sm);
+  --radius-card: var(--aigas-radius-md);
+  --table-header-bg: var(--aigas-surface-low);
+  --table-row-hover: var(--aigas-surface-low);
+  --table-border: var(--aigas-line);
+
+  /* `.ds-theme` aliases consumed by design-system.css. */
+  --ds-surface: var(--aigas-surface);
+  --ds-ink: var(--aigas-ink);
+  --ds-copy: var(--aigas-ink-muted);
+  --ds-control-border: var(--aigas-line-strong);
+  --ds-action: var(--aigas-primary);
+  --ds-action-hover: var(--aigas-primary-hover);
+  --ds-focus-color: var(--aigas-focus);
+  --ds-focus-width: var(--aigas-focus-width);
+  --ds-focus-offset: var(--aigas-focus-offset);
+  --ds-focus-clearance: calc(var(--aigas-focus-width) + var(--aigas-focus-offset));
+  --ds-control-size: var(--aigas-control-height);
+  --ds-shadow-raised: none;
+  --ds-shadow-modal: var(--aigas-elevation-overlay);
+  --ds-backdrop: var(--aigas-overlay);
+  --ds-z-raised: var(--aigas-z-raised);
+  --ds-z-skip: var(--aigas-z-skip);
+  --ds-motion-control: var(--aigas-dur-state);
+  --ds-motion-state: var(--aigas-dur-enter);
+  --ds-button-padding: 10px 16px;
+  --ds-card-padding: var(--aigas-panel-pad);
+  --ds-field-padding: 8px 12px;
+  --ds-tone: var(--aigas-ink-muted);
+  color-scheme: light;
+}
+
+/* The design-system reference page (`.aigas-ds docs-shell`) shares these aliases. */
+.aigas-ds {
+  --ds-surface: var(--aigas-surface);
+  --ds-ink: var(--aigas-ink);
+  --ds-copy: var(--aigas-ink-muted);
+  --ds-control-border: var(--aigas-line-strong);
+  --ds-action: var(--aigas-primary);
+  --ds-action-hover: var(--aigas-primary-hover);
+  --ds-focus-color: var(--aigas-focus);
+  --ds-focus-width: var(--aigas-focus-width);
+  --ds-focus-offset: var(--aigas-focus-offset);
+  --ds-focus-clearance: calc(var(--aigas-focus-width) + var(--aigas-focus-offset));
+  --ds-control-size: var(--aigas-control-height);
+  --ds-shadow-raised: none;
+  --ds-shadow-modal: var(--aigas-elevation-overlay);
+  --ds-backdrop: var(--aigas-overlay);
+  --ds-z-raised: var(--aigas-z-raised);
+  --ds-z-skip: var(--aigas-z-skip);
+  --ds-motion-control: var(--aigas-dur-state);
+  --ds-motion-state: var(--aigas-dur-enter);
+  --ds-button-padding: 10px 16px;
+  --ds-card-padding: var(--aigas-panel-pad);
+  --ds-field-padding: 8px 12px;
+  --ds-tone: var(--aigas-ink-muted);
+}
+
+/* Workspace palette (workspace.css) declared on `body:is(.lab-app-theme…)`:
+   bridged so legacy product markup reads AIGAS semantic colours instead of
+   the neutral/blue D00 primitives. Same specificity class layer, loaded later. */
+.aigas-ds.lab-app-theme,
+.aigas-ds.account-page {
+  --neutral-0: #ffffff;
+  --neutral-50: var(--aigas-bg);
+  --neutral-100: var(--aigas-surface-low);
+  --neutral-150: var(--aigas-surface-low);
+  --neutral-200: var(--aigas-surface-container);
+  --neutral-300: var(--aigas-line);
+  --neutral-350: var(--aigas-line);
+  --neutral-400: var(--aigas-line-strong);
+  --neutral-500: var(--aigas-ink-subtle);
+  --neutral-600: var(--aigas-ink-muted);
+  --neutral-700: var(--aigas-ink-muted);
+  --neutral-900: var(--aigas-ink);
+  --green-600: var(--aigas-success);
+  --green-500: var(--aigas-success);
+  --green-300: color-mix(in srgb, var(--aigas-success) 45%, transparent);
+  --green-50: var(--aigas-success-container);
+  --amber-700: var(--aigas-warning);
+  --amber-500: var(--aigas-warning);
+  --amber-300: color-mix(in srgb, var(--aigas-warning) 45%, transparent);
+  --amber-50: var(--aigas-warning-container);
+  --red-600: var(--aigas-danger);
+  --red-300: color-mix(in srgb, var(--aigas-danger) 45%, transparent);
+  --red-50: var(--aigas-danger-container);
+  --blue-700: var(--aigas-primary);
+  --blue-400: var(--aigas-primary);
+  --blue-300: var(--aigas-primary-line);
+  --blue-50: var(--aigas-primary-container);
+  --bg-page: var(--aigas-bg);
+  --bg-panel: var(--aigas-surface);
+  --bg-surface: var(--aigas-surface-low);
+  --bg-subtle: var(--aigas-surface-container);
+  --bg-hover: var(--aigas-surface-container);
+  --bg-pressed: var(--aigas-surface-high);
+  --bg-inverse: var(--aigas-ink);
+  --border-subtle: var(--aigas-line);
+  --border-default: var(--aigas-line);
+  --border-strong: var(--aigas-line-strong);
+  --border-focus: var(--aigas-focus);
+  --ink-primary: var(--aigas-ink);
+  --ink-secondary: var(--aigas-ink-muted);
+  --ink-muted: var(--aigas-ink-muted);
+  --ink-faint: var(--aigas-ink-subtle);
+  --ink-inverse: var(--aigas-on-primary);
+  --status-success-fg: var(--aigas-success);
+  --status-success-bg: var(--aigas-success-container);
+  --status-success-bd: color-mix(in srgb, var(--aigas-success) 35%, transparent);
+  --status-warning-fg: var(--aigas-warning);
+  --status-warning-bg: var(--aigas-warning-container);
+  --status-warning-bd: color-mix(in srgb, var(--aigas-warning) 35%, transparent);
+  --status-danger-fg: var(--aigas-danger);
+  --status-danger-bg: var(--aigas-danger-container);
+  --status-danger-bd: color-mix(in srgb, var(--aigas-danger) 35%, transparent);
+  --status-info-fg: var(--aigas-info);
+  --status-info-bg: var(--aigas-info-container);
+  --status-info-bd: var(--aigas-primary-line);
+  --font-mono: var(--aigas-font-mono);
+}
+.aigas-ds [data-tone="info"] { --ds-tone: var(--aigas-info); }
+.aigas-ds [data-tone="success"] { --ds-tone: var(--aigas-success); }
+.aigas-ds [data-tone="warning"] { --ds-tone: var(--aigas-warning); }
+.aigas-ds :is([data-tone="error"], [data-tone="danger"]) { --ds-tone: var(--aigas-danger); }
+
+/* ── Lab shell refinements on top of the bridged tokens ─────────────────── */
+.aigas-ds.lab-app-theme .lab-app { background-image: radial-gradient(color-mix(in srgb, var(--aigas-ink) 6%, transparent) 0.7px, transparent 0.7px); }
+
+.aigas-ds.lab-app-theme .lab-app-sidebar {
+  background-image: linear-gradient(180deg, #181c1a 0%, #101312 100%);
+  border-inline-end-color: var(--ink-rail-line);
+}
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-nav-label { color: #8c9a95; letter-spacing: 0.1em; }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-nav-link:hover { background: var(--ink-rail-soft); color: #f1f7f5; }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-nav-link[aria-current="page"] {
+  background: #1a2a27;
+  border-color: #2e4c47;
+  color: #e2f5f1;
+  box-shadow: inset -3px 0 0 var(--verified-lime);
+}
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-nav-link[aria-current="page"] .lab-app-nav-icon svg { color: var(--verified-lime); }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-sidebar-foot { color: #b6c2be; }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-side-state { color: #eef4f2; }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-nav-link { border-radius: var(--aigas-radius-sm); }
+.aigas-ds.lab-app-theme .lab-app-sidebar .lab-app-brand img { border-radius: var(--aigas-radius-md); }
+
+.aigas-ds.lab-app-theme .lab-app-top { background: color-mix(in srgb, var(--aigas-bg) 96%, transparent); }
+
+.aigas-ds.lab-app-theme .lab-app-chip { background: var(--aigas-surface); border-color: var(--aigas-line); }
+.aigas-ds.lab-app-theme .lab-app-heading-meta .lab-app-chip { background: var(--aigas-surface-low); }
+.aigas-ds.lab-app-theme .lab-app-chip.lab-app-jump,
+.aigas-ds.lab-app-theme .lab-app-chip.lab-app-jump:hover {
+  background: var(--aigas-primary);
+  border-color: var(--aigas-primary);
+  color: var(--aigas-on-primary);
+}
+.aigas-ds.lab-app-theme .lab-app-chip.lab-app-jump:hover { background: var(--aigas-primary-hover); border-color: var(--aigas-primary-hover); }
+
+.aigas-ds.lab-app-theme .lab-app-heading h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.28; }
+.aigas-ds.lab-app-theme .lab-app-heading { border-block-end-color: var(--aigas-line); }
+
+.aigas-ds.lab-app-theme :where(.chip-btn, .scenario-chip, .mini-btn)[aria-pressed="true"],
+.aigas-ds.lab-app-theme :where(.chip-btn.active, .scenario-chip.active) {
+  background: var(--aigas-primary-container);
+  border-color: var(--aigas-primary-line);
+  color: var(--aigas-on-primary-container);
+  font-weight: 600;
+}
+
+/* Radius discipline: 4px controls, 6px panels — no decorative pill chrome. */
+.aigas-ds.lab-app-theme :where(.status-pill, .scenario-chip, .mini-btn) { border-radius: var(--aigas-radius-sm); }
+.aigas-ds.lab-app-theme .lab-app-chip { border-radius: var(--aigas-radius-sm); }
+
+.aigas-ds.lab-app-theme ::selection { background: var(--aigas-primary-container); color: var(--aigas-on-primary-container); }
+
+.aigas-ds.lab-app-theme :where(.section-box, .panel-card, .outcome-panel, .workbench-window) {
+  background-color: var(--aigas-surface);
+  border-color: var(--aigas-line);
+}
+.aigas-ds.lab-app-theme :where(.section-box-title, .panel-card > h2, .panel-card > h3) { color: var(--aigas-ink); }
+
+/* Arabic reading rhythm inside the workspace. */
+.aigas-ds.lab-app-theme :where(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
+.aigas-ds.lab-app-theme :where(.lab-app-description, .decision-summary, .lab-app-heading + p) { max-inline-size: 72ch; line-height: 1.8; }
+
+/* The lab uses Plex Arabic everywhere; mono stays for ids/hashes. */
+.aigas-ds.lab-app-theme { font-family: var(--aigas-font-sans); }

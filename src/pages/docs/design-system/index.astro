@@ -4,208 +4,968 @@ import Alert from '../../../components/design-system/Alert.astro';
 import Badge from '../../../components/design-system/Badge.astro';
 import Breadcrumb from '../../../components/design-system/Breadcrumb.astro';
 import Button from '../../../components/design-system/Button.astro';
-import Card from '../../../components/design-system/Card.astro';
+import Disclosure from '../../../components/design-system/Disclosure.astro';
+import Drawer from '../../../components/design-system/Drawer.astro';
+import Dialog from '../../../components/design-system/Dialog.astro';
 import EmptyState from '../../../components/design-system/EmptyState.astro';
 import ErrorState from '../../../components/design-system/ErrorState.astro';
 import Input from '../../../components/design-system/Input.astro';
 import LinkButton from '../../../components/design-system/LinkButton.astro';
 import LoadingState from '../../../components/design-system/LoadingState.astro';
 import Modal from '../../../components/design-system/Modal.astro';
+import PageHeader from '../../../components/design-system/PageHeader.astro';
+import Panel from '../../../components/design-system/Panel.astro';
 import ProductStatus from '../../../components/design-system/ProductStatus.astro';
+import SearchField from '../../../components/design-system/SearchField.astro';
 import Select from '../../../components/design-system/Select.astro';
+import Skeleton from '../../../components/design-system/Skeleton.astro';
+import Stepper from '../../../components/design-system/Stepper.astro';
+import Switch from '../../../components/design-system/Switch.astro';
 import Table from '../../../components/design-system/Table.astro';
+import Tabs from '../../../components/design-system/Tabs.astro';
 import Textarea from '../../../components/design-system/Textarea.astro';
 import Toast from '../../../components/design-system/Toast.astro';
+import AiResponse from '../../../components/design-system/ai/AiResponse.astro';
+import CitationChip from '../../../components/design-system/ai/CitationChip.astro';
+import EvidenceCard from '../../../components/design-system/ai/EvidenceCard.astro';
+import BarBreakdown from '../../../components/design-system/visualization/BarBreakdown.astro';
+import MetricGroup from '../../../components/design-system/visualization/MetricGroup.astro';
+import RiskMatrix from '../../../components/design-system/visualization/RiskMatrix.astro';
+import Timeline from '../../../components/design-system/visualization/Timeline.astro';
+import TrendChart from '../../../components/design-system/visualization/TrendChart.astro';
 import '../../../styles/design-system.css';
+import '../../../styles/aigas/index.css';
 
 export const prerender = true;
 
-const palette = [
-  ['أسود', '--color-void'],
-  ['أبيض', '--color-bone-white'],
-  ['رمادي', '--color-ash-gray'],
-  ['فضي', '--color-silver-mist'],
-  ['بنفسجي', '--color-electric-iris'],
-  ['زعفراني', '--color-saffron-spark'],
-  ['أخضر', '--color-deep-verdant'],
+const surfaces = [
+  ['السطح الأساسي', 'var(--aigas-bg)', '#FAF8F4'],
+  ['حاوية منخفضة', 'var(--aigas-surface-low)', '#F5F2EB'],
+  ['حاوية وسطى', 'var(--aigas-surface-container)', '#EFECE4'],
+  ['بطاقة / جدول', 'var(--aigas-surface)', '#FFFFFF'],
 ];
-const tokens = [
-  ['الألوان', '--surface-raised · --color-text · --ds-action', 'سطح البطاقة والنص وإجراء أساسي بتباين مناسب.'],
-  ['الخط', '--font-arabic · --type-body-sm · --leading-ar-body', 'IBM Plex Sans Arabic مع مقاسات وارتفاعات أسطر مشتركة.'],
-  ['المسافات', '--spacing-6 · --spacing-12 · --spacing-24', 'مقياس أساسه 6 بكسل.'],
-  ['الحواف', '--radius-field · --radius-control · --radius-card', 'للحقول والأزرار والبطاقات.'],
-  ['الظلال', '--ds-shadow-raised · --ds-shadow-modal', 'للبطاقات والحوار.'],
-  ['التركيز', '--ds-focus-color · --ds-focus-width · --ds-focus-offset', 'حلقة ظاهرة عند التنقل بلوحة المفاتيح.'],
-  ['الطبقات', '--ds-z-raised · --ds-z-skip', 'للتنقل الثابت ورابط التخطي. الحوار يستخدم الطبقة العليا للمتصفح.'],
-  ['الحركة', '--ds-motion-control · --ds-motion-state', 'مدد الانتقال تصبح صفرًا عند تفعيل تقليل الحركة.'],
+const brandTiles = [
+  ['أساسي (Teal)', '#0E5A54', 'var(--aigas-primary)', 'var(--aigas-on-primary)'],
+  ['حاوية التمييز', '#E5F1EF', 'var(--aigas-primary-container)', 'var(--aigas-on-primary-container)'],
+  ['نصوص فحمية', '#1A1B1D', 'var(--aigas-ink)', 'var(--aigas-bg)'],
+  ['برونزي تدقيقي', '#7A5C38', 'var(--aigas-accent)', 'var(--aigas-on-accent)'],
+] as const;
+const statusRows = [
+  ['success', 'ممتثل / سليم', 'success · #166534'],
+  ['warning', 'تحذير / قيد المراجعة', 'warning · #9A3412'],
+  ['danger', 'خطر حرج / خرق', 'danger · #991B1B'],
+  ['restricted', 'مقيد الصلاحية', 'restricted · #4B5563'],
+];
+const spacingScale = [
+  ['2xs', '2px'], ['xs', '4px'], ['sm', '8px'], ['md', '12px'], ['lg', '16px'], ['xl', '24px'], ['2xl', '32px'], ['section', '40px'],
+];
+const radii = [
+  ['xs', '2px', 'var(--aigas-radius-xs)'],
+  ['sm', '4px', 'var(--aigas-radius-sm)'],
+  ['md', '6px', 'var(--aigas-radius-md)'],
+  ['lg', '8px', 'var(--aigas-radius-lg)'],
+];
+const typeScale = [
+  ['display-lg', '36 / 600 / 46', 'aigas-display', 'مركز قيادة حوكمة الذكاء الاصطناعي'],
+  ['headline-lg', '24 / 600 / 34', 'aigas-headline', 'تقييم الأثر التنظيمي وحماية البيانات الشخصية'],
+  ['title-md', '15 / 600 / 22', 'aigas-title--md', 'مصفوفة الضوابط الأمنية للنموذج اللغوي الكبير'],
+  ['body-md', '14 / 400 / 22', 'aigas-body', 'يخضع كل نموذج ذكاء اصطناعي توليدي لتدقيق آلي قبل النشر لضمان الالتزام بالسياسات الوطنية.'],
+  ['mono-md', '12 / 500 / 18', 'aigas-mono', 'AIGAS-POL-2026-014 · SHA256:8B4E19F0 · SCORE: 94.2%'],
+];
+const states = [
+  ['١. افتراضي', 'default', 'عنصر جاهز للتفاعل بإطار هادئ.', 'is-default'],
+  ['٢. تحويم', 'hover', 'تغميق طفيف للسطح وحد أوضح.', 'is-hover'],
+  ['٣. تركيز', 'focus', 'حلقة تركيز واضحة للوحة المفاتيح.', 'is-focus'],
+  ['٤. محدد', 'selected', 'تمييز نشط لعنصر مختار.', 'is-selected'],
+  ['٥. معطّل', 'disabled', 'غير متاح للتفاعل حاليًا.', 'is-disabled'],
+  ['٦. جاري التحميل', 'loading', 'يُعرض أثناء انتظار الاستجابة.', 'is-loading'],
+  ['٧. خطأ', 'error', 'تعذّر التحقق من التوقيع الرقمي.', 'is-error'],
+  ['٨. فارغ', 'empty', 'لا توجد تنبيهات مسجلة اليوم.', 'is-empty'],
+  ['٩. مقيد الصلاحية', 'restricted', 'يتطلب صلاحية مسؤول أمن المعلومات.', 'is-restricted'],
+  ['١٠. مكتمل بنجاح', 'success', 'تم اعتماد حزمة الامتثال بنجاح.', 'is-success'],
+];
+const matrixCells = [
+  [
+    { level: 'high', label: 'مرتفع', count: 3 },
+    { level: 'critical', label: 'حرج', count: 1 },
+    { level: 'critical', label: 'حرج', count: 2 },
+  ],
+  [
+    { level: 'medium', label: 'متوسط', count: 5 },
+    { level: 'high', label: 'مرتفع', count: 4 },
+    { level: 'high', label: 'مرتفع', count: 2 },
+  ],
+  [
+    { level: 'low', label: 'منخفض', count: 7 },
+    { level: 'medium', label: 'متوسط', count: 3 },
+    { level: 'high', label: 'مرتفع', count: 1 },
+  ],
+] as const;
+const trendPoints = [
+  { label: 'يوليو', value: 71.2 },
+  { label: 'أغسطس', value: 73.8 },
+  { label: 'سبتمبر', value: 76.4 },
+  { label: 'أكتوبر', value: 79.1 },
+  { label: 'نوفمبر', value: 80.5 },
+  { label: 'ديسمبر', value: 82.6 },
+];
+const barItems = [
+  { label: 'الخصوصية وحماية البيانات (PDPL)', value: 18, tone: 'danger' as const },
+  { label: 'الأمن السيبراني وحقن الأوامر', value: 13, tone: 'warning' as const },
+  { label: 'الشفافية والانحياز الخوارزمي', value: 11, tone: 'primary' as const },
+];
+const workflowSteps = [
+  { title: 'الفحص الأمني الآلي', state: 'complete' as const, note: 'مكتمل · 10:14 ص' },
+  { title: 'مراجعة مسؤول المخاطر', state: 'active' as const, note: 'بانتظار التوقيع الرقمي' },
+  { title: 'اعتماد اللجنة التنظيمية', state: 'pending' as const, note: 'معلق لحين إتمام المرحلة 02' },
+  { title: 'النشر في البيئة الإنتاجية', state: 'restricted' as const, note: 'مقيد الصلاحية' },
+];
+const timelineItems = [
+  { time: '2026-12-18 10:14', dateTime: '2026-12-18T10:14', title: 'اعتماد السياسة AIGAS-POL-014', note: 'بواسطة د. سارة القحطاني · مرجع SDAIA-AI-04', tone: 'success' as const },
+  { time: '2026-12-18 09:52', dateTime: '2026-12-18T09:52', title: 'فحص الضوابط الآلي', note: '14 ضابطًا مستوفى · 0 تجاوز', tone: 'primary' as const },
+  { time: '2026-12-17 16:30', dateTime: '2026-12-17T16:30', title: 'طلب مراجعة أمنية', note: 'ارتفاع درجة المخاطر إلى 58/100', tone: 'warning' as const },
+];
+const metrics = [
+  { label: 'أصول اصطناعية', value: '12', note: 'داخل النطاق المعتمد' },
+  { label: 'فحوص Firewall', value: '38', note: '+6 هذا الأسبوع', tone: 'success' as const },
+  { label: 'طلبات معلقة', value: '4', note: 'بانتظار مراجعة بشرية', tone: 'warning' as const },
+  { label: 'درجة الانحراف', value: '2.1%', note: 'تحت الحد المسموح' },
 ];
 ---
+
 <BaseLayout title="نظام التصميم | BRIGHTAI"
-  description="مرجع مكونات BRIGHTAI ومتغيرات التصميم العربية، مع أمثلة تفاعلية تدعم الاتجاه من اليمين إلى اليسار."
+  description="مرجع نظام تصميم AIGAS لمؤسسة BRIGHTAI: الرموز الدلالية، الطباعة العربية، المكونات المشتركة، الحوكمة والأدلة، والتصورات التفاعلية."
   robots="noindex, follow">
-  <div class="ds-theme docs-shell">
+  <div class="ds-theme aigas-ds docs-shell">
     <a class="docs-skip ds-skip" href="#design-main">انتقل للمحتوى</a>
-    <header>
-      <Breadcrumb items={[{ label: 'BRIGHTAI', href: '/' }, { label: 'نظام التصميم' }]} />
-      <LinkButton href="/app/lab/kernel/" variant="quiet">بوابة التطبيق</LinkButton>
-    </header>
-    <main id="design-main" tabindex="-1">
-      <h1>نظام تصميم BRIGHTAI</h1>
-      <p class="docs-intro">مرجع متغيرات التصميم والمكونات المستخدمة في بوابة التطبيق. الأمثلة أدناه تعمل باتجاه عربي وتستخدم عناصر HTML الأصلية للتفاعل.</p>
-      <nav aria-label="أقسام نظام التصميم" class="docs-jump">
-        <LinkButton href="#tokens" variant="quiet">المتغيرات</LinkButton>
-        <LinkButton href="#components" variant="quiet">المكونات</LinkButton>
-        <LinkButton href="#usage" variant="quiet">الاستخدام والتحقق</LinkButton>
-      </nav>
 
-      <section aria-labelledby="tokens">
-        <h2 id="tokens">متغيرات التصميم</h2>
-        <ul class="docs-palette" role="list">
-          {palette.map(([label, token]) => (
-            <li><span aria-hidden="true" style={`--swatch: var(${token})`}></span><strong>{label}</strong><code dir="ltr">{token}</code></li>
+    <div class="docs-frame">
+      <aside class="docs-rail" aria-label="فهرس نظام التصميم">
+        <div class="docs-rail-sticky">
+          <p class="docs-rail-title">فهرس المنظومة</p>
+          <nav aria-label="أقسام نظام التصميم">
+            <a href="#tokens" class="docs-rail-link"><span>١. الرموز الدلالية</span><span class="aigas-mono--sm" dir="ltr">01</span></a>
+            <a href="#typography" class="docs-rail-link"><span>٢. الطباعة العربية</span><span class="aigas-mono--sm" dir="ltr">02</span></a>
+            <a href="#navigation" class="docs-rail-link"><span>٣. التنقل والهيكل</span><span class="aigas-mono--sm" dir="ltr">03</span></a>
+            <a href="#actions" class="docs-rail-link"><span>٤. الأزرار والحالات</span><span class="aigas-mono--sm" dir="ltr">04</span></a>
+            <a href="#forms" class="docs-rail-link"><span>٥. النماذج والمرشحات</span><span class="aigas-mono--sm" dir="ltr">05</span></a>
+            <a href="#tables" class="docs-rail-link"><span>٦. جداول البيانات</span><span class="aigas-mono--sm" dir="ltr">06</span></a>
+            <a href="#overlays" class="docs-rail-link"><span>٧. الحوارات واللوحات</span><span class="aigas-mono--sm" dir="ltr">07</span></a>
+            <a href="#ai" class="docs-rail-link"><span>٨. ردود الذكاء والأدلة</span><span class="aigas-mono--sm" dir="ltr">08</span></a>
+            <a href="#viz" class="docs-rail-link"><span>٩. المخاطر والرسوم</span><span class="aigas-mono--sm" dir="ltr">09</span></a>
+            <a href="#workflow" class="docs-rail-link"><span>١٠. سير العمل والتدقيق</span><span class="aigas-mono--sm" dir="ltr">10</span></a>
+          </nav>
+          <dl class="docs-rail-facts">
+            <div><dt>وحدة القياس</dt><dd class="aigas-mono--sm">4 / 8</dd></div>
+            <div><dt>الحدود</dt><dd class="aigas-mono--sm" dir="ltr">1px hairline</dd></div>
+            <div><dt>الزوايا</dt><dd class="aigas-mono--sm" dir="ltr">2 → 8px</dd></div>
+            <div><dt>الإصدار</dt><dd class="aigas-mono--sm" dir="ltr">AIGAS-DS v1</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+      <main id="design-main" class="docs-main" tabindex="-1">
+        <div class="docs-topline">
+          <Breadcrumb items={[{ label: 'BRIGHTAI', href: '/' }, { label: 'نظام التصميم' }]} />
+          <LinkButton href="/app/lab/kernel/" variant="quiet">بوابة التطبيق</LinkButton>
+        </div>
+
+        <PageHeader
+          eyebrow="AIGAS DESIGN SYSTEM v1 · R12.8.2-G-D01"
+          title="الهوية البصرية ونظام التصميم المؤسسي لمنصة BRIGHT AI AIGAS"
+          description="لغة تصميم هندسية رصينة مصممة للبيئات التنظيمية والأمنية بالعربية: أسطح عاجية دافئة، حبر فحمي عميق، لمسات خضراء داكنة منضبطة، وبرونز تدقيقي، بكثافة معلوماتية عالية خالية من التشتيت البصري."
+        >
+          <Fragment slot="meta">
+            <Badge tone="info" dot>RTL / AR-SA</Badge>
+            <Badge tone="accent">IBM Plex Sans Arabic</Badge>
+            <Badge tone="success" dot>WCAG AA ≥ 4.5:1</Badge>
+            <Badge tone="neutral">AIGAS-DS v1</Badge>
+          </Fragment>
+          <Fragment slot="actions">
+            <LinkButton href="#usage" variant="secondary">طريقة الاستخدام</LinkButton>
+          </Fragment>
+        </PageHeader>
+
+        <nav class="docs-jump" aria-label="أقسام نظام التصميم (نسخة مختصرة)">
+          {['tokens', 'typography', 'navigation', 'actions', 'forms', 'tables', 'overlays', 'ai', 'viz', 'workflow'].map((id, index) => (
+            <a href={`#${id}`} class="aigas-chip">{['الرموز', 'الطباعة', 'التنقل', 'الأزرار', 'النماذج', 'الجداول', 'الحوارات', 'الذكاء والأدلة', 'المخاطر والرسوم', 'سير العمل'][index]}</a>
           ))}
-        </ul>
-        <Table caption="أدوار المتغيرات">
-          <thead><tr><th scope="col">الفئة</th><th scope="col">أمثلة</th><th scope="col">الاستخدام</th></tr></thead>
-          <tbody>{tokens.map(([group, names, use]) => (
-            <tr><th scope="row">{group}</th><td><code dir="ltr">{names}</code></td><td>{use}</td></tr>
-          ))}</tbody>
-        </Table>
-      </section>
+        </nav>
 
-      <section aria-labelledby="components">
-        <h2 id="components">المكونات</h2>
-        <div class="docs-grid">
-          <Card aria-labelledby="actions-heading">
-            <h3 id="actions-heading">الأزرار والروابط</h3>
-            <p><bdi>Button</bdi> ينفذ إجراءً و<bdi>LinkButton</bdi> ينقل المستخدم إلى وجهة.</p>
+        <!-- ١. الرموز الدلالية -->
+        <section id="tokens" class="aigas-section" aria-labelledby="tokens-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="tokens-title">١. الرموز الدلالية للألوان والمسافات</h2>
+              <p>تدرج الأسطح العاجية المحايدة، ألوان التمييز، وحالات المخاطر والامتثال. كل القيم معرّفة في <code dir="ltr">src/styles/aigas/tokens.css</code>.</p>
+            </div>
+            <span class="aigas-mono">tokens.css</span>
+          </div>
+
+          <div class="docs-grid-3">
+            <Panel title="الأسطح والحدود">
+              <ul class="docs-swatch-list">
+                {surfaces.map(([label, token, hex]) => (
+                  <li class="docs-swatch-row" style={`--swatch: ${token}`}>
+                    <span class="docs-swatch-chip" aria-hidden="true"></span>
+                    <span class="aigas-label--md">{label}</span>
+                    <span class="aigas-mono--sm docs-swatch-code" dir="ltr">{hex}</span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+
+            <Panel title="التمييز والحبر (Brand & Ink)">
+              <div class="docs-tile-grid">
+                {brandTiles.map(([label, hex, bg, ink]) => (
+                  <div class="docs-tile" style={`background: ${bg}; color: ${ink};`}>
+                    <span class="aigas-label--md">{label}</span>
+                    <span class="aigas-mono--sm" dir="ltr">{hex}</span>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+
+            <Panel title="الدلالات الأمنية والتنظيمية">
+              <ul class="docs-status-list">
+                {statusRows.map(([tone, label, token]) => (
+                  <li class="docs-status-row" data-tone={tone}>
+                    <span class="aigas-label--md">{label}</span>
+                    <span class="aigas-mono--sm" dir="ltr">{token}</span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          </div>
+
+          <div class="docs-grid-3">
+            <Panel title="المسافات والكثافة">
+              <ul class="docs-space-list">
+                {spacingScale.map(([name, size]) => (
+                  <li><code dir="ltr">--aigas-space-{name}</code><span class="docs-space-bar" style={`inline-size: ${size}`} aria-hidden="true"></span><span class="aigas-mono--sm" dir="ltr">{size}</span></li>
+                ))}
+              </ul>
+            </Panel>
+
+            <Panel title="الحواف والطبقات">
+              <ul class="docs-radius-list">
+                {radii.map(([name, size, token]) => (
+                  <li><span class="docs-radius-tile" style={`border-radius: ${token}`} aria-hidden="true"></span><span class="aigas-mono--sm" dir="ltr">{name} · {size}</span></li>
+                ))}
+              </ul>
+              <p class="aigas-body--sm docs-note">الظلال محدودة: <code dir="ltr">--aigas-elevation-overlay</code> للحوارات واللوحات فقط، والفصل العام عبر <code dir="ltr">1px</code> حدود وظلال داخلية خفيفة.</p>
+            </Panel>
+
+            <Panel title="الحركة والتركيز">
+              <dl class="docs-kv">
+                <div><dt>تغيّر حالة</dt><dd class="aigas-mono--sm" dir="ltr">120ms · ease-out</dd></div>
+                <div><dt>دخول سطح</dt><dd class="aigas-mono--sm" dir="ltr">180ms · cubic-bezier(0.2, 0, 0, 1)</dd></div>
+                <div><dt>خروج سطح</dt><dd class="aigas-mono--sm" dir="ltr">120ms · cubic-bezier(0.3, 0, 1, 1)</dd></div>
+              </dl>
+              <p class="aigas-body--sm docs-note">اختبار حلقة التركيز: <button type="button" class="ds-button" data-variant="secondary">تنقّل بـ Tab</button></p>
+              <p class="aigas-body--sm docs-note">تُصفَّر جميع المدد عند <code dir="ltr">prefers-reduced-motion</code>، ولا تُؤجَّل أي عملية تشغيلية لأجل الحركة.</p>
+            </Panel>
+          </div>
+
+          <div class="docs-dark-sample aigas-ds" data-aigas-theme="dark">
+            <p class="aigas-page-header__eyebrow">DARK THEME · OPT-IN</p>
+            <p class="aigas-title">معاينة الرموز الداكنة</p>
+            <p class="aigas-body--sm">نفس البنية الدلالية (<code dir="ltr">data-aigas-theme="dark"</code>) مع ألوان مطابقة للمواصفة وتباين مقيس ≥ 4.5:1.</p>
+            <div class="aigas-cluster">
+              <button type="button" class="ds-button">إجراء أساسي</button>
+              <button type="button" class="ds-button" data-variant="secondary">إجراء ثانوي</button>
+              <Badge tone="info" dot>معلومة</Badge>
+              <Badge tone="success" dot>ممتثل</Badge>
+              <Badge tone="warning" dot>مراجعة</Badge>
+              <Badge tone="danger" dot>خطر</Badge>
+            </div>
+          </div>
+        </section>
+
+        <!-- ٢. الطباعة العربية -->
+        <section id="typography" class="aigas-section" aria-labelledby="typography-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="typography-title">٢. سلم الطباعة العربية والبيانات الرقمية</h2>
+              <p>مقياس طباعي منضبط يوازن وضوح القراءة العربية مع الأرقام الجدولية المتساوية، وخط Mono للمعرّفات والسياسات والبصمات.</p>
+            </div>
+            <span class="aigas-mono">Plex Arabic · Plex Mono</span>
+          </div>
+
+          <Table caption="سلم الأدوار الطباعية" scrollLabel="سلم الأدوار الطباعية">
+            <thead>
+              <tr><th scope="col">الرمز</th><th scope="col">المقاس / الوزن / السطر</th><th scope="col">النموذج التطبيقي</th></tr>
+            </thead>
+            <tbody>
+              {typeScale.map(([role, spec, cls, sample]) => (
+                <tr>
+                  <td><code class="aigas-table__id" dir="ltr">{role}</code></td>
+                  <td class="aigas-mono--sm" dir="ltr">{spec}</td>
+                  <td><span class={cls}>{sample}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+
+          <div class="docs-grid-2">
+            <Panel title="النص المختلط والاتجاهية">
+              <p class="aigas-prose">
+                تستخدم المنصة <bdi dir="ltr" class="aigas-id">PDPL-ART-29</bdi> وضوابط <bdi dir="ltr" class="aigas-id">SDAIA-AI-04</bdi> مرجعًا تنظيميًا، بينما تبقى الأحكام بالعربية داخل <bdi dir="ltr">dir="rtl"</bdi>. تُعزل المعرّفات والبصمات مثل <code dir="ltr">SHA256:4F21E9…8C</code> داخل <bdi>&lt;bdi&gt;</bdi> أو <code dir="ltr">dir="ltr"</code> حتى لا ينكسر ترتيب النص.
+              </p>
+              <p class="aigas-body--sm docs-note">لا يُستخدم تباعد الأحرف مع العربية إطلاقًا، وتُضبط الأسطر بـ <code dir="ltr">text-wrap: balance</code> للعناوين و<code dir="ltr">pretty</code> للنصوص.</p>
+            </Panel>
+            <Panel title="الأرقام الجدولية والقياسات">
+              <ul class="docs-metrics-list">
+                <li><span class="aigas-body--sm">درجة المخاطر</span><span class="aigas-mono">12 / 100</span></li>
+                <li><span class="aigas-body--sm">بصمة السياسة</span><span class="aigas-mono" dir="ltr">8B4E19F0</span></li>
+                <li><span class="aigas-body--sm">نسبة الامتثال</span><span class="aigas-mono">96.4%</span></li>
+                <li><span class="aigas-body--sm">آخر تدقيق</span><span class="aigas-mono" dir="ltr">2026-12-18</span></li>
+              </ul>
+              <p class="aigas-body--sm docs-note">جميع المؤشرات والأرقام والطوابع الزمنية تستخدم <code dir="ltr">font-variant-numeric: tabular-nums</code>.</p>
+            </Panel>
+          </div>
+        </section>
+
+        <!-- ٣. التنقل والهيكل -->
+        <section id="navigation" class="aigas-section" aria-labelledby="navigation-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="navigation-title">٣. أنماط التنقل والهيكل المعماري</h2>
+              <p>مسار التنقل الهرمي، التبويبات التفاعلية، وعناصر القائمة الجانبية في الاتجاه اليميني.</p>
+            </div>
+            <span class="aigas-mono">Tabs · Breadcrumb</span>
+          </div>
+
+          <div class="docs-grid-2">
+            <Panel title="التبويبات والمسار">
+              <Breadcrumb items={[{ label: 'لوحة الحوكمة', href: '#navigation' }, { label: 'سجل النماذج', href: '#navigation' }, { label: 'سياسة التحقق من المخرجات' }]} />
+              <Tabs
+                id="ds-demo-tabs"
+                label="تبويبات ملف النموذج"
+                items={[
+                  { id: 'overview', label: 'نظرة عامة على الامتثال' },
+                  { id: 'controls', label: 'الضوابط الأمنية (14)' },
+                  { id: 'audit', label: 'سجل التعديلات' },
+                ]}
+              >
+                <p slot="overview" class="aigas-body--sm">تم استيفاء جميع متطلبات الإفصاح وتصنيف البيانات الحساسة وفق نظام حماية البيانات الشخصية (PDPL) بنسبة امتثال إجمالية <span class="aigas-mono">96.4%</span>.</p>
+                <p slot="controls" class="aigas-body--sm">تشمل الضوابط: عزل مفاتيح التشفير، منع تسرب البيانات في الموجّهات، ومراقبة الانحراف الدلالي للنماذج اللغوية.</p>
+                <p slot="audit" class="aigas-body--sm">آخر تحديث معتمد بتاريخ <span class="aigas-mono" dir="ltr">2026-12-18</span>، والمُراجع مسؤول الحوكمة المعيّن.</p>
+              </Tabs>
+              <p class="aigas-body--sm docs-note">تدعم التبويبات التنقل بالأسهم (مع عكس الاتجاه في RTL) و<code dir="ltr">Home/End</code>، وتُخفى اللوحات غير النشطة من شجرة الوصول.</p>
+            </Panel>
+
+            <Panel title="حالات القائمة الجانبية" low>
+              <nav aria-label="مثال القائمة الجانبية" class="docs-side-nav">
+                <a href="#navigation" aria-current="page" class="docs-side-link is-current">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path></svg>
+                  <span>مراقبة المخاطر الحية</span>
+                </a>
+                <a href="#navigation" class="docs-side-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4"></path></svg>
+                  <span>مكتبة السياسات</span>
+                </a>
+                <span class="docs-side-link is-restricted" aria-disabled="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                  <span>مفاتيح التشفير السيادية</span>
+                  <Badge tone="restricted">مقيد</Badge>
+                </span>
+              </nav>
+              <p class="aigas-body--sm docs-note">حالة <code dir="ltr">aria-current="page"</code> لا تعتمد على اللون وحده: خلفية الحاوية + خط جانبي + وزن الخط.</p>
+            </Panel>
+          </div>
+        </section>
+
+        <!-- ٤. الأزرار ومصفوفة الحالات -->
+        <section id="actions" class="aigas-section" aria-labelledby="actions-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="actions-title">٤. الأزرار ومصفوفة الحالات التفاعلية العشر</h2>
+              <p>توثيق كامل لأنواع الأزرار والحالات العشر المطلوبة عبر الأزرار والبطاقات والحاويات.</p>
+            </div>
+            <span class="aigas-mono">Button · Badge</span>
+          </div>
+
+          <Panel>
             <div class="docs-actions">
               <Button id="ds-toast-trigger">اعرض إشعارًا</Button>
-              <Button variant="secondary" id="ds-modal-trigger" aria-haspopup="dialog">افتح الحوار</Button>
+              <Button variant="secondary" id="ds-modal-trigger" aria-haspopup="dialog" data-aigas-dialog-open="ds-example-modal">افتح الحوار</Button>
               <Button disabled>إجراء غير متاح</Button>
               <LinkButton href="#usage" variant="quiet">اقرأ طريقة الاستخدام</LinkButton>
             </div>
             <Toast id="ds-example-toast" />
-          </Card>
-
-          <Card aria-labelledby="fields-heading">
-            <h3 id="fields-heading">حقول الإدخال</h3>
-            <p><bdi>Input / Select / Textarea</bdi> تربط كل حقل بتسميته وتتيح إرفاق التلميح والخطأ.</p>
-            <Input id="ds-email" label="البريد الإلكتروني" type="email" dir="ltr" required autocomplete="email"
-              value="example" hint="استخدم عنوان بريد إلكتروني." error="أدخل عنوانًا بصيغة name@example.com." />
-            <Select id="ds-product" label="المنتج">
-              <option>Kernel</option><option>Ledger</option>
-            </Select>
-            <Textarea id="ds-notes" label="ملاحظات المراجعة" rows="3" dir="auto" />
-          </Card>
-
-          <Card aria-labelledby="status-heading">
-            <h3 id="status-heading">حالات الإتاحة</h3>
-            <p><bdi>Alert / Badge / ProductStatus</bdi> تعرض الحالة بنص واضح.</p>
-            <Alert tone="warning"><strong>يتطلب مراجعة</strong><p>اعتماد الطلب مطلوب قبل تنفيذ الإجراء.</p></Alert>
+            <hr class="aigas-rule docs-rule" />
             <div class="docs-actions">
-              <Badge tone="info">يتطلب حسابًا</Badge>
-              <ProductStatus state="ENABLED">مفعّل للمؤسسة</ProductStatus>
-              <ProductStatus state="EXPIRED">انتهى قرار الإتاحة</ProductStatus>
-              <ProductStatus state="DISABLED">معطّل</ProductStatus>
+              <Button>اعتماد السياسة</Button>
+              <Button variant="secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                طلب مراجعة أمنية
+              </Button>
+              <Button variant="tertiary">تصدير السجل</Button>
+              <Button variant="destructive">إيقاف النموذج</Button>
+              <Button variant="ghost">تجاهل</Button>
+              <Button variant="icon" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </Button>
+              <Button loading>جارٍ الاعتماد…</Button>
+              <Button variant="secondary" disabled>معطّل</Button>
             </div>
-          </Card>
+          </Panel>
 
-          <Card aria-labelledby="feedback-heading">
-            <h3 id="feedback-heading">الفراغ والتحميل والخطأ</h3>
-            <div class="docs-stack">
-              <EmptyState><strong>لا توجد نتائج</strong><p>غيّر الفلتر واعرض القائمة مرة أخرى.</p></EmptyState>
-              <LoadingState role="presentation">جارٍ تحميل السجل…</LoadingState>
-              <ErrorState><strong>تعذر تحميل السجل</strong><p>تحقق من الاتصال ثم أعد المحاولة.</p></ErrorState>
+          <div class="docs-state-grid">
+            {states.map(([label, token, text, cls]) => (
+              <div class:list={['docs-state-card', cls]}>
+                <div class="docs-state-head">
+                  <span class="aigas-label--sm">{label}</span>
+                  <span class="aigas-mono--sm" dir="ltr">{token}</span>
+                </div>
+                {token === 'loading' ? <Skeleton lines={2} /> : <p class="aigas-body--sm">{text}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- ٥. النماذج والمرشحات -->
+        <section id="forms" class="aigas-section" aria-labelledby="forms-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="forms-title">٥. النماذج وأدوات التصفية الدقيقة</h2>
+              <p>مدخلات نماذج السياسات، الاختيارات المتعددة، وشريط المرشحات الدلالية.</p>
             </div>
-          </Card>
-        </div>
-        <Modal id="ds-example-modal" aria-labelledby="ds-modal-title" aria-describedby="ds-modal-description">
-          <h2 id="ds-modal-title">مثال حوار</h2>
-          <p id="ds-modal-description">استخدم Tab للتنقل وEscape للإغلاق. يعود التركيز إلى زر الفتح.</p>
-          <form method="dialog" class="docs-actions">
-            <Button type="submit" autofocus>إغلاق الحوار</Button>
-            <Button type="submit" variant="secondary" value="done">إنهاء المعاينة</Button>
-          </form>
-        </Modal>
-      </section>
+            <span class="aigas-mono">Input · Select · Switch</span>
+          </div>
 
-      <section aria-labelledby="usage">
-        <h2 id="usage">الاستخدام والتحقق</h2>
-        <Card>
-          <p>استورد المكونات من <code dir="ltr">src/components/design-system/</code> وملفَي <code dir="ltr">variables.css</code> و<code dir="ltr">design-system.css</code>. أضف <code dir="ltr">ds-theme</code> إلى حاوية الواجهة واستخدم <code dir="ltr">dir="rtl"</code> على المستند العربي.</p>
-          <ul>
-            <li>ابدأ بالمتغير الدلالي المناسب. راجع <code dir="ltr">src/styles/tokens.json</code> لأسماء المتغيرات ووظائفها.</li>
-            <li>استخدم الخصائص المنطقية للمحاذاة والمسافات و<bdi>dir="auto"</bdi> أو <bdi>&lt;bdi&gt;</bdi> للنص المختلط. عرّف جداول البيانات بتسمية وعناوين أعمدة أو صفوف.</li>
-            <li>اربط الخطأ بالحقل واذكر طريقة التصحيح. استخدم <bdi>role="status"</bdi> للتحديثات العادية و<bdi>role="alert"</bdi> للرسائل العاجلة التي تظهر بعد التفاعل.</li>
-            <li>افتح <bdi>Modal</bdi> عبر <code dir="ltr">showModal()</code> وحدد أول عنصر مناسب للتركيز. استخدم <code dir="ltr">toast.show(message, trigger)</code> لإعلان تحديث موجز قابل للإغلاق.</li>
-            <li>تحقق من التركيز والتباين وإعادة تدفق المحتوى وترتيب القراءة في كل موضع تستخدم فيه المكونات.</li>
-          </ul>
-          <p><a href="https://www.w3.org/TR/WCAG22/" lang="en" dir="ltr">Web Content Accessibility Guidelines 2.2</a></p>
-        </Card>
-      </section>
-    </main>
+          <Panel>
+            <div class="docs-filter-bar">
+              <SearchField id="ds-search" label="بحث في السياسات" hideLabel placeholder="ابحث بالمعرّف أو اسم الضابط..." name="q" />
+              <div class="aigas-cluster">
+                <button type="button" class="aigas-chip-btn docs-filter-chip" aria-pressed="true">المستوى: مرتفع وحرج ×</button>
+                <button type="button" class="aigas-chip-btn docs-filter-chip" aria-pressed="false">الإطار: PDPL</button>
+              </div>
+              <button type="button" class="ds-button" data-variant="quiet" id="ds-filters-reset">إعادة ضبط المرشحات</button>
+            </div>
+
+            <div class="aigas-grid--3 docs-form-grid">
+              <Input id="ds-email" label="البريد الإلكتروني" type="email" dir="ltr" required autocomplete="email"
+                value="example" hint="استخدم عنوان بريد إلكتروني." error="أدخل عنوانًا بصيغة name@example.com." />
+              <Input id="ds-system-id" label="معرّف النظام الذكي" type="text" dir="ltr" value="AIGAS-LLM-04"
+                hint="مربوط بسجل الأصول المركزي" />
+              <Select id="ds-product" label="المنتج" hint="يحدد مسار الاعتماد الإلزامي">
+                <option>Kernel</option><option>Ledger</option><option>Risk Engine</option>
+              </Select>
+              <div class="docs-span-all">
+                <Textarea id="ds-notes" label="ملاحظات المراجعة" rows="3" dir="auto" placeholder="اكتب ملاحظاتك هنا…" />
+              </div>
+            </div>
+
+            <div class="docs-form-row">
+              <label class="aigas-check" for="ds-check-1">
+                <input id="ds-check-1" type="checkbox" checked />
+                <span>إلزام التوقيع الرقمي</span>
+              </label>
+              <label class="aigas-check" for="ds-radio-1">
+                <input id="ds-radio-1" type="radio" name="audit-mode" checked />
+                <span>تدقيق آلي مستمر</span>
+              </label>
+              <label class="aigas-check" for="ds-radio-2">
+                <input id="ds-radio-2" type="radio" name="audit-mode" />
+                <span>مراجعة يدوية دورية</span>
+              </label>
+              <Switch id="ds-switch-1" label="تفعيل الحجب الفوري للمخرجات الحساسة" checked />
+            </div>
+          </Panel>
+        </section>
+
+        <!-- ٦. جداول البيانات -->
+        <section id="tables" class="aigas-section" aria-labelledby="tables-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="tables-title">٦. جداول البيانات عالية الكثافة</h2>
+              <p>سجل مراجعة النماذج والسياسات مع محاذاة يمينية وأرقام جدولية دقيقة ومناطق تمرير قابلة للتركيز.</p>
+            </div>
+            <span class="aigas-mono">Table</span>
+          </div>
+
+          <Table caption="سجل مراجعة النماذج والسياسات" scrollLabel="سجل مراجعة النماذج والسياسات">
+            <thead>
+              <tr>
+                <th scope="col"><span class="aigas-visually-hidden">تحديد</span><input type="checkbox" aria-label="تحديد جميع الصفوف" /></th>
+                <th scope="col">المعرّف</th>
+                <th scope="col" aria-sort="ascending">السياسة / النموذج</th>
+                <th scope="col" class="aigas-table__num">درجة المخاطر</th>
+                <th scope="col">الحالة</th>
+                <th scope="col">آخر تدقيق</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr aria-selected="true">
+                <td><input type="checkbox" checked aria-label="تحديد الصف الأول" /></td>
+                <td><span class="aigas-table__id">AIGAS-014</span></td>
+                <td><span class="aigas-strong">ضبط تسرب البيانات الشخصية في الموجّهات</span></td>
+                <td class="aigas-table__num"><span class="aigas-mono">12 / 100</span></td>
+                <td><Badge tone="success" dot>ممتثل</Badge></td>
+                <td><span class="aigas-mono--sm" dir="ltr">2026-12-18</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" aria-label="تحديد الصف الثاني" /></td>
+                <td><span class="aigas-table__id">AIGAS-029</span></td>
+                <td>كشف الانحياز الديموغرافي في نماذج التقييم الائتماني</td>
+                <td class="aigas-table__num"><span class="aigas-mono docs-warning-ink">58 / 100</span></td>
+                <td><Badge tone="warning" dot>يتطلب مراجعة</Badge></td>
+                <td><span class="aigas-mono--sm" dir="ltr">2026-12-17</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" aria-label="تحديد الصف الثالث" /></td>
+                <td><span class="aigas-table__id">AIGAS-041</span></td>
+                <td>نقل أوزان النموذج خارج النطاق السيادي المعتمد</td>
+                <td class="aigas-table__num"><span class="aigas-mono docs-danger-ink">89 / 100</span></td>
+                <td><Badge tone="danger" dot>خطر مرتفع</Badge></td>
+                <td><span class="aigas-mono--sm" dir="ltr">2026-12-16</span></td>
+              </tr>
+            </tbody>
+          </Table>
+        </section>
+
+        <!-- ٧. الحوارات واللوحات -->
+        <section id="overlays" class="aigas-section" aria-labelledby="overlays-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="overlays-title">٧. الحوارات واللوحات السياقية</h2>
+              <p>حوارات التأكيد الحرجة، اللوحة الجانبية السياقية، وحوار التأكيد المحكوم للإجراءات.</p>
+            </div>
+            <span class="aigas-mono">Dialog · Drawer</span>
+          </div>
+
+          <div class="docs-grid-2">
+            <Panel title="حوارات التأكيد">
+              <p class="aigas-body--sm">تُستخدم للحظات القرار غير القابلة للتراجع: اعتماد الحزم، إيقاف النماذج، وتنفيذ إجراء محكوم.</p>
+              <div class="docs-actions">
+                <Button variant="secondary" aria-haspopup="dialog" data-aigas-dialog-open="ds-confirm-dialog">فتح حوار الاعتماد</Button>
+                <Button variant="ghost" aria-haspopup="dialog" data-aigas-dialog-open="ds-inspector-drawer">فتح اللوحة السياقية</Button>
+              </div>
+              <p class="aigas-body--sm docs-note">التركيز محصور داخل الحوار، و<code dir="ltr">Escape</code> يغلق، ويعود التركيز إلى العنصر الذي فتحه.</p>
+            </Panel>
+
+            <Panel title="اللوحة السياقية: فحص الضابط AIGAS-014" meta="قيد الفحص" low>
+              <dl class="docs-kv">
+                <div><dt>المسؤول المكلّف</dt><dd>مسؤول الحوكمة المعيّن</dd></div>
+                <div><dt>المرجع التنظيمي</dt><dd class="aigas-mono--sm" dir="ltr">PDPL-ART-12</dd></div>
+                <div><dt>آخر مراجعة</dt><dd class="aigas-mono--sm" dir="ltr">2026-12-18</dd></div>
+              </dl>
+              <p class="aigas-body--sm">تُفحص مخرجات واجهة برمجة التطبيقات لاكتشاف المعرّفات الشخصية والحسابات البنكية وحجبها قبل العرض.</p>
+            </Panel>
+          </div>
+        </section>
+
+        <!-- ٨. الذكاء والأدلة -->
+        <section id="ai" class="aigas-section" aria-labelledby="ai-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="ai-title">٨. مكونات استجابة الذكاء الاصطناعي والاستشهاد بالأدلة</h2>
+              <p>تصميم رصين لردود المساعد التنظيمي مرتبط بمصادر موثقة، مع تمييز صريح بين الحتمي والاستشاري والموثق.</p>
+            </div>
+            <Badge tone="accent">بيانات توضيحية</Badge>
+          </div>
+
+          <div class="docs-grid-2 docs-ai-grid">
+            <AiResponse
+              title="تحليل المطابقة التنظيمية الآلي"
+              mode="advisory"
+              meta="98.4% موثق بالمصادر"
+            >
+              <p>
+                بناءً على مراجعة بنية النموذج <bdi dir="ltr" class="aigas-id">AIGAS-LLM-04</bdi>، تتوافق آلية معالجة البيانات النصية مع ضوابط الإقامة السيادية
+                <CitationChip label="دليل #1: PDPL-ART-29" />، مع ضرورة إضافة سجل موافقة صريح قبل تفعيل التخصيص المستند إلى سلوك المستخدم
+                <CitationChip label="دليل #2: SDAIA-AI-04" />.
+              </p>
+              <Fragment slot="assumptions">
+                <p>المدخلات مصنّفة «بيانات اصطناعية» ضمن سيناريو الاختبار المعتمد.</p>
+              </Fragment>
+              <Fragment slot="limitations">
+                <p>هذا التحليل استشاري ولا يغيّر قرار الحوكمة أو درجة المخاطر المحسوبة خادميًا.</p>
+              </Fragment>
+            </AiResponse>
+
+            <div class="aigas-stack">
+              <EvidenceCard
+                id="دليل #1 · PDPL-ART-29"
+                kind="مادة نظامية"
+                quote="«لا يجوز لجهة التحكم نقل البيانات الشخصية إلى خارج المملكة إلا وفق الضوابط المحددة في اللائحة التنفيذية وبما يضمن مستوى حماية مكافئًا.»"
+                hash="SHA256:4F21E9…8C"
+              />
+              <AiResponse title="حساب الدرجة الكامنة والمتبقية" mode="deterministic" modeLabel="نتيجة حتمية — لا يتدخل النموذج فيها">
+                <p class="aigas-body--sm">تُحسب الدرجة من جدول الاحتمالية × الأثر ومن فعالية الضوابط في الخادم، ويُعرض النص التفسيري فقط كمصاحب للنتيجة.</p>
+              </AiResponse>
+            </div>
+          </div>
+        </section>
+
+        <!-- ٩. المخاطر والرسوم -->
+        <section id="viz" class="aigas-section" aria-labelledby="viz-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="viz-title">٩. مؤشرات المخاطر والرسوم البيانية التحليلية</h2>
+              <p>رسوم متجهة نظيفة تعرض اتجاه الامتثال وتوزيع المخاطر حسب المحور، مع بدائل نصية وجدولية ومفتاح دلالي غير معتمد على اللون.</p>
+            </div>
+            <Badge tone="accent">بيانات توضيحية</Badge>
+          </div>
+
+          <div class="docs-grid-2">
+            <TrendChart
+              title="اتجاه الامتثال التنظيمي (٦ أشهر)"
+              ariaLabel="رسم بياني لاتجاه الامتثال التنظيمي خلال ستة أشهر من 71.2% إلى 82.6%"
+              points={trendPoints}
+            />
+            <BarBreakdown title="توزيع المخاطر حسب المحور" items={barItems} />
+          </div>
+
+          <div class="docs-grid-2">
+            <RiskMatrix
+              title="مصفوفة المخاطر: الأثر × الاحتمالية"
+              caption="مصفوفة المخاطر التوضيحية: ثلاث درجات احتمال وثلاث درجات أثر"
+              rows={['أثر حرج', 'أثر مرتفع', 'أثر متوسط']}
+              cols={['احتمالية منخفضة', 'احتمالية متوسطة', 'احتمالية مرتفعة']}
+              cells={matrixCells}
+            />
+            <div class="aigas-stack">
+              <MetricGroup items={metrics} label="مؤشرات مساحة العمل" />
+              <Panel title="أحداث التدقيق" low>
+                <Timeline label="أحداث التدقيق الأخيرة" items={timelineItems} />
+              </Panel>
+            </div>
+          </div>
+        </section>
+
+        <!-- ١٠. سير العمل والتدقيق -->
+        <section id="workflow" class="aigas-section" aria-labelledby="workflow-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="workflow-title">١٠. مكونات سير العمل والاعتماد والكشف التدريجي</h2>
+              <p>مسار الموافقات التنظيمية متعدد المراحل، وحالات القرار، والكشف التدريجي من النظرة العامة إلى التفاصيل التقنية.</p>
+            </div>
+            <span class="aigas-mono">Stepper · Disclosure</span>
+          </div>
+
+          <Panel title="مسار اعتماد الحزمة التنظيمية" meta="2026-12-18">
+            <Stepper label="مراحل اعتماد الحزمة التنظيمية" steps={workflowSteps} />
+          </Panel>
+
+          <div class="docs-grid-2">
+            <div class="aigas-stack">
+              <Disclosure summary="المستوى الأول: النظرة العامة" open>
+                <p class="aigas-body--sm">تُعرض الخلاصة أولًا: الحالة، الدرجة، الجهة المسؤولة، والإجراء التالي — دون أي حقول تقنية.</p>
+              </Disclosure>
+              <Disclosure summary="المستوى الثاني: السياق والأدلة">
+                <p class="aigas-body--sm">يُكشف السياق عند الطلب: المرجع التنظيمي، تاريخ الاعتماد، والأدلة المرتبطة بمعرّفات قابلة للتحقق.</p>
+              </Disclosure>
+              <Disclosure summary="المستوى الثالث: التفاصيل التقنية">
+                <pre class="docs-pre" dir="ltr">{`{
+  "policy": "AIGAS-POL-2026-014",
+  "hash": "SHA256:8B4E19F0",
+  "score": 94.2
+}`}</pre>
+              </Disclosure>
+            </div>
+
+            <Panel title="حالات القرار والصلاحيات" low>
+              <ul class="docs-status-list">
+                <li class="docs-status-row" data-tone="success"><span class="aigas-label--md">معتمد</span><span class="aigas-mono--sm">Human Gate · OWNER</span></li>
+                <li class="docs-status-row" data-tone="warning"><span class="aigas-label--md">بانتظار المراجعة البشرية</span><span class="aigas-mono--sm">pending review</span></li>
+                <li class="docs-status-row" data-tone="danger"><span class="aigas-label--md">محجوب — تجاوز سياسة</span><span class="aigas-mono--sm">Firewall · BLOCK</span></li>
+                <li class="docs-status-row" data-tone="restricted"><span class="aigas-label--md">مقيد الصلاحية</span><span class="aigas-mono--sm">role &lt; required</span></li>
+              </ul>
+              <p class="aigas-body--sm docs-note">حالات القرار تأتي من الخادم فقط؛ الواجهة تعرضها ولا تحسبها.</p>
+              <div class="aigas-cluster docs-status-demo">
+                <ProductStatus state="ENABLED" dot>نواة AIGAS مفعّلة</ProductStatus>
+                <ProductStatus state="READ_ONLY">للقراءة فقط</ProductStatus>
+              </div>
+            </Panel>
+          </div>
+        </section>
+
+        <!-- الاستخدام -->
+        <section id="usage" class="aigas-section" aria-labelledby="usage-title">
+          <div class="aigas-section-head">
+            <div>
+              <h2 id="usage-title">الاستخدام والاستيراد والتحقق</h2>
+              <p>نقطة الدخول الموحدة للمنظومة، ومسؤوليات الملفات، وقواعد الاستدامة للمراحل اللاحقة.</p>
+            </div>
+            <span class="aigas-mono">index.css</span>
+          </div>
+
+          <div class="docs-grid-2">
+            <Panel title="الاستيراد">
+              <pre class="docs-pre" dir="ltr">{`---
+import '../../../styles/design-system.css';
+import '../../../styles/aigas/index.css';
+---
+<body class="ds-theme ... aigas-ds">`}</pre>
+              <ul class="docs-bullets">
+                <li>استورد <code dir="ltr">aigas/index.css</code> بعد <code dir="ltr">design-system.css</code>؛ فهو يحمل التوكنات والأسس والمكونات وجسر الواجهة.</li>
+                <li>ضع <code dir="ltr">aigas-ds</code> على حاوية الواجهة (أو <code dir="ltr">&lt;body&gt;</code> في مساحة العمل) — لا تغيّر صفحات الهوية العامة الداكنة.</li>
+                <li>استورد المكونات من <code dir="ltr">src/components/design-system/</code> و<code dir="ltr">design-system/ai/</code> و<code dir="ltr">design-system/visualization/</code>.</li>
+                <li>لا تُنشئ نظامًا موازيًا لكل منتج: أضف المكوّن إلى السجل المشترك أولًا (G-D02+).</li>
+              </ul>
+            </Panel>
+
+            <Panel title="ملفات المنظومة والتحقق">
+              <ul class="docs-bullets">
+                <li><code dir="ltr">src/styles/aigas/tokens.css</code> — الألوان والطباعة والمقاسات والحركة والتصور والثيم الداكن.</li>
+                <li><code dir="ltr">foundations.css</code> — أدوار الطباعة، التخطيط، التركيز، أدوات الوصول.</li>
+                <li><code dir="ltr">components.css</code> — المكونات المشتركة و<span dir="ltr">.ds-*</span> القديمة داخل النطاق.</li>
+                <li><code dir="ltr">shell.css</code> — جسر <code dir="ltr">--workbench-*</code>/<code dir="ltr">--ds-*</code> وقشرة مساحة العمل.</li>
+                <li><code dir="ltr">src/scripts/aigas-ui.ts</code> — الحوارات واللوحات والتبويبات (تحسين تدريجي).</li>
+              </ul>
+              <p class="aigas-body--sm docs-note">التحقق: <code dir="ltr">npm run typecheck</code> · <code dir="ltr">npm run build</code> · فحص المتصفح و<code dir="ltr">axe</code> · اختبار الإعادة عند 320/390/1440. تفاصيل التسليم والاستمرارية في <code dir="ltr">Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md</code>.</p>
+              <p class="aigas-body--sm docs-note">مرجع معياري: <a href="https://www.w3.org/TR/WCAG22/" lang="en" dir="ltr">Web Content Accessibility Guidelines 2.2</a></p>
+            </Panel>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- حوار الحالة القياسي (اختبار التنقل بلوحة المفاتيح) -->
+    <Modal id="ds-example-modal" aria-labelledby="ds-modal-title" aria-describedby="ds-modal-description" data-aigas-dialog>
+      <h2 id="ds-modal-title">مثال حوار</h2>
+      <p id="ds-modal-description">استخدم Tab للتنقل وEscape للإغلاق. يعود التركيز إلى زر الفتح.</p>
+      <form method="dialog" class="docs-actions">
+        <Button type="submit" autofocus>إغلاق الحوار</Button>
+        <Button type="submit" variant="secondary" value="done">إنهاء المعاينة</Button>
+      </form>
+    </Modal>
+
+    <Dialog
+      id="ds-confirm-dialog"
+      title="اعتماد حزمة الامتثال الربع سنوية"
+      description="سيتم توقيع الحزمة رقميًا وإدراجها في سجل التدقيق الدائم."
+    >
+      <p class="aigas-body--sm">تتضمن الحزمة <span class="aigas-mono">14</span> دليلًا موثقًا متوافقًا مع ضوابط الهيئة السعودية للبيانات والذكاء الاصطناعي (SDAIA).</p>
+      <Fragment slot="footer">
+        <Button variant="secondary" data-aigas-dialog-close>إلغاء</Button>
+        <Button data-aigas-dialog-close>تأكيد الاعتماد</Button>
+      </Fragment>
+    </Dialog>
+
+    <Drawer
+      id="ds-inspector-drawer"
+      title="اللوحة السياقية: فحص الضابط AIGAS-014"
+      description="تفاصيل الضابط المرتبط بالسياسة AIGAS-POL-2026-014."
+    >
+      <dl class="docs-kv">
+        <div><dt>المسؤول المكلّف</dt><dd>مسؤول الحوكمة المعيّن</dd></div>
+        <div><dt>المرجع التنظيمي</dt><dd class="aigas-mono--sm" dir="ltr">PDPL-ART-12</dd></div>
+        <div><dt>الحالة</dt><dd><Badge tone="success" dot>ممتثل</Badge></dd></div>
+      </dl>
+      <p class="aigas-body--sm">تُفحص مخرجات واجهة برمجة التطبيقات تلقائيًا لاكتشاف المعرّفات الشخصية والحسابات البنكية وحجبها قبل العرض.</p>
+      <Fragment slot="footer">
+        <Button variant="secondary" data-aigas-dialog-close>إغلاق</Button>
+      </Fragment>
+    </Drawer>
   </div>
 </BaseLayout>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('#ds-example-modal');
-  document.getElementById('ds-modal-trigger')?.addEventListener('click', () => dialog?.showModal());
-  dialog?.addEventListener('keydown', event => {
-    if (event.key !== 'Tab') return;
-    const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
-      .filter(node => node.getClientRects().length);
-    const first = focusable[0];
-    const last = focusable.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first?.focus();
-    }
-  });
+  import '../../../scripts/aigas-ui';
 
-  const trigger = document.getElementById('ds-toast-trigger');
-  trigger?.addEventListener('click', async () => {
+  const toastTrigger = document.getElementById('ds-toast-trigger');
+  toastTrigger?.addEventListener('click', async () => {
     await customElements.whenDefined('brightai-toast');
     const toast = document.querySelector<HTMLElement & { show(message: string, trigger: HTMLElement): void }>('#ds-example-toast');
-    toast?.show('ظهر الإشعار وبقي التركيز على زر العرض.', trigger);
+    toast?.show('ظهر الإشعار وبقي التركيز على زر العرض.', toastTrigger);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.docs-filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+  document.getElementById('ds-filters-reset')?.addEventListener('click', () => {
+    document.querySelectorAll<HTMLButtonElement>('.docs-filter-chip[aria-pressed="true"]').forEach(chip => chip.setAttribute('aria-pressed', 'false'));
   });
 </script>
 
 <style>
   .docs-shell {
-    max-inline-size: 72rem;
-    margin-inline: auto;
-    padding: var(--spacing-24) var(--spacing-18) var(--spacing-60);
-    color: var(--ds-ink);
-    font: var(--type-body-sm) / var(--leading-ar-body) var(--font-arabic);
+    min-block-size: 100vh;
+    color: var(--aigas-ink);
+    background-color: var(--aigas-bg);
   }
-  .docs-shell header, .docs-actions, .docs-jump {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-12);
-  }
-  .docs-shell header { justify-content: space-between; border-block-end: 1px solid var(--border-subtle); }
-  .docs-shell h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: var(--leading-ar-h1); margin-block: var(--spacing-36) var(--spacing-6); }
-  .docs-shell h2 { font-size: 1.625rem; line-height: var(--leading-ar-h2); margin-block: var(--spacing-36) var(--spacing-12); }
-  .docs-shell h3 { font-size: 1.25rem; margin-block-start: 0; }
-  .docs-intro { color: var(--ds-copy); max-inline-size: var(--measure-reading); }
   .docs-skip {
     position: fixed;
-    inset-block-start: var(--spacing-6);
-    inset-inline-start: var(--spacing-12);
-    padding: var(--spacing-6) var(--spacing-12);
-    translate: 0 -200%;
+    inset-block-start: var(--aigas-space-sm);
+    inset-inline-start: var(--aigas-space-md);
+    z-index: var(--aigas-z-skip);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--aigas-touch-target);
+    padding: var(--aigas-space-sm) var(--aigas-space-lg);
+    border-radius: var(--aigas-radius-sm);
+    background: var(--aigas-primary);
+    color: var(--aigas-on-primary);
+    font-weight: 600;
+    translate: 0 -220%;
   }
   .docs-skip:focus { translate: 0 0; }
-  .docs-grid, .docs-stack, .docs-palette { display: grid; gap: var(--spacing-12); }
-  .docs-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
-  .docs-palette { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); padding: 0; list-style: none; }
-  .docs-palette li { display: grid; gap: var(--spacing-6); align-content: start; }
-  .docs-palette li span { block-size: var(--spacing-36); border: 1px solid var(--ds-control-border); border-radius: var(--radius-field); background: var(--swatch); }
-  .docs-shell code { font-family: var(--font-monospace); font-size: .85em; overflow-wrap: anywhere; unicode-bidi: isolate; }
-  .docs-actions { margin-block: var(--spacing-12); }
+
+  .docs-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: var(--aigas-max-width);
+    margin-inline: auto;
+  }
+  @media (min-width: 1024px) {
+    .docs-frame { grid-template-columns: var(--aigas-rail-width) minmax(0, 1fr); }
+  }
+
+  .docs-rail {
+    display: none;
+    padding: var(--aigas-space-xl) var(--aigas-space-lg);
+    border-inline-end: 1px solid var(--aigas-line);
+    background: color-mix(in srgb, var(--aigas-surface-low) 60%, transparent);
+  }
+  @media (min-width: 1024px) { .docs-rail { display: block; } }
+  .docs-rail-sticky { position: sticky; inset-block-start: var(--aigas-space-xl); display: flex; flex-direction: column; gap: var(--aigas-space-lg); }
+  .docs-rail-title { margin: 0; color: var(--aigas-ink-subtle); font-size: var(--aigas-text-label-sm-size); line-height: var(--aigas-text-label-sm-leading); font-weight: 500; padding-inline: var(--aigas-space-sm); }
+  .docs-rail nav { display: flex; flex-direction: column; gap: 2px; }
+  .docs-rail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--aigas-space-sm);
+    min-block-size: 36px;
+    padding: 4px var(--aigas-space-sm);
+    border-radius: var(--aigas-radius-sm);
+    color: var(--aigas-ink-muted);
+    font-size: var(--aigas-text-label-size);
+    line-height: var(--aigas-text-label-leading);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .docs-rail-link:hover { background: var(--aigas-surface-container); color: var(--aigas-ink); }
+  .docs-rail-link .aigas-mono--sm { color: var(--aigas-ink-subtle); }
+  .docs-rail-facts { display: grid; gap: 6px; margin: 0; padding: var(--aigas-space-lg) var(--aigas-space-sm) 0; border-block-start: 1px solid var(--aigas-line); }
+  .docs-rail-facts div { display: flex; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); }
+  .docs-rail-facts dt { color: var(--aigas-ink-muted); font-size: var(--aigas-text-body-sm-size); }
+  .docs-rail-facts dd { margin: 0; color: var(--aigas-ink); }
+
+  .docs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--aigas-space-section);
+    min-inline-size: 0;
+    padding: var(--aigas-space-xl) var(--aigas-content-pad) 64px;
+  }
+  .docs-main:focus-visible { outline: var(--aigas-focus-width) solid var(--aigas-focus); outline-offset: 4px; }
+  .docs-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); }
+  .docs-jump { display: flex; flex-wrap: wrap; gap: var(--aigas-space-xs); margin-block-start: calc(-1 * var(--aigas-space-lg)); }
+  @media (min-width: 1024px) { .docs-jump { display: none; } }
+  .docs-jump .aigas-chip { text-decoration: none; min-block-size: 36px; }
+
+  .docs-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aigas-space-lg); align-items: start; }
+  .docs-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--aigas-space-lg); align-items: start; }
+  @media (max-width: 1023px) {
+    .docs-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .docs-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .docs-swatch-list { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); overflow: hidden; }
+  .docs-swatch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); padding: 8px var(--aigas-space-md); background: var(--swatch); border-block-end: 1px solid var(--aigas-line); }
+  .docs-swatch-row:last-child { border-block-end: 0; }
+  .docs-swatch-chip { display: none; }
+  .docs-swatch-code { color: var(--aigas-ink-muted); white-space: nowrap; }
+
+  .docs-tile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aigas-space-sm); }
+  .docs-tile { display: flex; flex-direction: column; justify-content: space-between; gap: var(--aigas-space-lg); min-block-size: 76px; padding: var(--aigas-space-md); border-radius: var(--aigas-radius-sm); border: 1px solid var(--aigas-line); }
+
+  .docs-status-list { display: flex; flex-direction: column; gap: var(--aigas-space-xs); margin: 0; padding: 0; list-style: none; }
+  .docs-status-row { display: flex; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); padding: 6px var(--aigas-space-md); border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); }
+  .docs-status-row[data-tone="success"] { background: var(--aigas-success-container); color: var(--aigas-on-success-container); border-color: color-mix(in srgb, var(--aigas-success) 28%, transparent); }
+  .docs-status-row[data-tone="warning"] { background: var(--aigas-warning-container); color: var(--aigas-on-warning-container); border-color: color-mix(in srgb, var(--aigas-warning) 28%, transparent); }
+  .docs-status-row[data-tone="danger"] { background: var(--aigas-danger-container); color: var(--aigas-on-danger-container); border-color: color-mix(in srgb, var(--aigas-danger) 28%, transparent); }
+  .docs-status-row[data-tone="restricted"] { background: var(--aigas-restricted-container); color: var(--aigas-on-restricted-container); }
+
+  .docs-space-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .docs-space-list li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: var(--aigas-space-sm); }
+  .docs-space-list code { color: var(--aigas-ink-muted); font-size: var(--aigas-text-mono-sm-size); white-space: nowrap; }
+  .docs-space-bar { display: block; justify-self: start; block-size: 6px; background: var(--aigas-primary-container); border-inline-start: 2px solid var(--aigas-primary); border-radius: var(--aigas-radius-xs); max-inline-size: 100%; }
+
+  .docs-radius-list { display: flex; flex-wrap: wrap; gap: var(--aigas-space-md); margin: 0; padding: 0; list-style: none; }
+  .docs-radius-list li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .docs-radius-tile { inline-size: 56px; block-size: 44px; border: 1px solid var(--aigas-line-strong); background: var(--aigas-surface-low); }
+
+  .docs-kv { display: grid; gap: 0; margin: 0 0 var(--aigas-space-md); }
+  .docs-kv div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); padding-block: 8px; border-block-end: 1px solid var(--aigas-line); }
+  .docs-kv dt { color: var(--aigas-ink-muted); font-size: var(--aigas-text-body-sm-size); }
+  .docs-kv dd { margin: 0; color: var(--aigas-ink); font-size: var(--aigas-text-body-size); text-align: end; }
+  .docs-note { color: var(--aigas-ink-muted); margin-block-start: var(--aigas-space-md); }
+
+  .docs-dark-sample { padding: var(--aigas-panel-pad); border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-md); }
+  .docs-dark-sample .aigas-title { color: var(--aigas-ink); margin-block: 4px 6px; }
+  .docs-dark-sample .aigas-body--sm { color: var(--aigas-ink-muted); margin-block-end: var(--aigas-space-md); max-inline-size: 68ch; }
+
+  .docs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aigas-space-md); }
+  .docs-rule { margin-block: var(--aigas-space-lg); }
+
+  .docs-state-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--aigas-space-md); }
+  .docs-state-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--aigas-space-sm); min-block-size: 112px; padding: var(--aigas-space-md); border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); background: var(--aigas-surface); }
+  .docs-state-head { display: flex; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); color: var(--aigas-ink-subtle); }
+  .docs-state-card p { color: var(--aigas-ink); }
+  .docs-state-card.is-hover { background: var(--aigas-surface-low); border-color: var(--aigas-line-strong); }
+  .docs-state-card.is-focus { outline: 2px solid var(--aigas-focus); outline-offset: 2px; }
+  .docs-state-card.is-selected { background: var(--aigas-primary-container); border-color: var(--aigas-primary); }
+  .docs-state-card.is-selected p { color: var(--aigas-on-primary-container); }
+  .docs-state-card.is-disabled { background: var(--aigas-disabled-bg); }
+  .docs-state-card.is-disabled p { color: var(--aigas-disabled-ink); }
+  .docs-state-card.is-error { background: var(--aigas-danger-container); border-color: var(--aigas-danger); }
+  .docs-state-card.is-error p, .docs-state-card.is-error .docs-state-head { color: var(--aigas-on-danger-container); }
+  .docs-state-card.is-empty { background: var(--aigas-bg); border-style: dashed; border-color: var(--aigas-line-strong); }
+  .docs-state-card.is-restricted { background: var(--aigas-restricted-container); }
+  .docs-state-card.is-restricted p, .docs-state-card.is-restricted .docs-state-head { color: var(--aigas-on-restricted-container); }
+  .docs-state-card.is-success { background: var(--aigas-success-container); border-color: color-mix(in srgb, var(--aigas-success) 35%, transparent); }
+  .docs-state-card.is-success p, .docs-state-card.is-success .docs-state-head { color: var(--aigas-on-success-container); }
+
+  .docs-filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--aigas-space-md); padding-block-end: var(--aigas-space-lg); margin-block-end: var(--aigas-space-lg); border-block-end: 1px solid var(--aigas-line); }
+  .docs-filter-bar > :first-child { flex: 1 1 260px; max-inline-size: 28rem; }
+  .docs-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--aigas-space-lg); }
+  .docs-span-all { grid-column: 1 / -1; }
+  @media (max-width: 899px) { .docs-form-grid { grid-template-columns: minmax(0, 1fr); } }
+  .docs-form-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aigas-space-sm) var(--aigas-space-xl); margin-block-start: var(--aigas-space-lg); padding-block-start: var(--aigas-space-md); border-block-start: 1px solid var(--aigas-line); }
+
+  .docs-warning-ink { color: var(--aigas-warning); }
+  .docs-danger-ink { color: var(--aigas-danger); }
+
+  .docs-side-nav { display: flex; flex-direction: column; gap: var(--aigas-space-xs); }
+  .docs-side-link {
+    display: flex;
+    align-items: center;
+    gap: var(--aigas-space-sm);
+    min-block-size: 40px;
+    padding: 6px var(--aigas-space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--aigas-radius-sm);
+    color: var(--aigas-ink);
+    font-size: var(--aigas-text-label-size);
+    line-height: var(--aigas-text-label-leading);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .docs-side-link svg { inline-size: var(--aigas-icon-size); block-size: var(--aigas-icon-size); flex: none; }
+  .docs-side-link:hover { background: var(--aigas-surface-container); }
+  .docs-side-link.is-current { background: var(--aigas-primary-container); border-color: var(--aigas-primary-line); color: var(--aigas-on-primary-container); box-shadow: inset -3px 0 0 var(--aigas-primary); }
+  .docs-side-link.is-restricted { color: var(--aigas-ink-muted); cursor: not-allowed; }
+  .docs-side-link.is-restricted .ds-badge { margin-inline-start: auto; }
+
+  .docs-ai-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  @media (max-width: 899px) { .docs-ai-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .docs-metrics-list { display: flex; flex-direction: column; gap: 0; margin: 0 0 var(--aigas-space-sm); padding: 0; list-style: none; }
+  .docs-metrics-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--aigas-space-sm); padding-block: 8px; border-block-end: 1px solid var(--aigas-line); }
+  .docs-metrics-list li:last-child { border-block-end: 0; }
+
+  .docs-pre { margin: 0; padding: var(--aigas-space-md); border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); background: var(--aigas-surface-low); color: var(--aigas-ink); font-family: var(--aigas-font-mono); font-size: var(--aigas-text-mono-sm-size); line-height: 1.7; overflow-x: auto; text-align: start; }
+  .docs-status-demo { margin-block-start: var(--aigas-space-md); }
+  .docs-bullets { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-inline-start: 1.1rem; color: var(--aigas-ink-muted); font-size: var(--aigas-text-body-sm-size); line-height: 1.8; }
+  .docs-bullets code { color: var(--aigas-ink); }
 </style>

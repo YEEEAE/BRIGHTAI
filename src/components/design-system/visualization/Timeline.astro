@@ -1,0 +1,24 @@
+---
+interface Item {
+  time: string;
+  dateTime?: string;
+  title: string;
+  note?: string;
+  tone?: 'primary' | 'success' | 'warning' | 'danger' | 'muted';
+}
+interface Props {
+  label: string;
+  items: readonly Item[];
+  class?: string;
+}
+const { label, items, class: className } = Astro.props;
+---
+<ol class:list={['aigas-timeline', className]} aria-label={label}>
+  {items.map(item => (
+    <li class="aigas-timeline__item" data-tone={item.tone}>
+      <time class="aigas-timeline__time" datetime={item.dateTime}><bdi dir="ltr">{item.time}</bdi></time>
+      <span class="aigas-timeline__title">{item.title}</span>
+      {item.note && <span class="aigas-timeline__note">{item.note}</span>}
+    </li>
+  ))}
+</ol>

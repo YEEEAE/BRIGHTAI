@@ -2,8 +2,13 @@
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'button'> {
-  variant?: 'primary' | 'secondary' | 'quiet';
+  variant?: 'primary' | 'secondary' | 'quiet' | 'tertiary' | 'destructive' | 'ghost' | 'icon';
+  size?: 'sm';
+  loading?: boolean;
 }
-const { variant = 'primary', type = 'button', class: className, ...attrs } = Astro.props;
+const { variant = 'primary', size, loading = false, type = 'button', class: className, ...attrs } = Astro.props;
 ---
-<button {...attrs} type={type} class:list={['ds-button', className]} data-variant={variant}><slot /></button>
+<button {...attrs} type={type} class:list={['ds-button', className]} data-variant={variant} data-size={size} data-loading={loading ? 'true' : undefined} aria-busy={loading ? 'true' : undefined}>
+  {loading && <span class="aigas-btn__spinner" aria-hidden="true"></span>}
+  <slot />
+</button>

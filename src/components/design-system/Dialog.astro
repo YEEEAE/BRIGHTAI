@@ -1,0 +1,33 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  closeLabel?: string;
+  class?: string;
+}
+const { id, title, description, closeLabel = 'إغلاق الحوار', class: className } = Astro.props;
+const hasFooter = Astro.slots.has('footer');
+---
+<dialog
+  id={id}
+  class:list={['aigas-dialog', className]}
+  data-aigas-dialog
+  aria-labelledby={`${id}-title`}
+  aria-describedby={description ? `${id}-desc` : undefined}
+>
+  <div class="aigas-dialog__head">
+    <div>
+      <h2 id={`${id}-title`} class="aigas-dialog__title">{title}</h2>
+      {description && <p id={`${id}-desc`} class="aigas-dialog__desc">{description}</p>}
+    </div>
+    <button type="button" class="ds-button" data-variant="icon" data-aigas-dialog-close aria-label={closeLabel}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="aigas-dialog__body"><slot /></div>
+  {hasFooter && <div class="aigas-dialog__foot"><slot name="footer" /></div>}
+</dialog>
+<script>
+  import '../../scripts/aigas-ui';
+</script>

@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type'> {
+  id: string;
+  label: string;
+  hideLabel?: boolean;
+  class?: string;
+}
+const { id, label, hideLabel = false, class: className, ...attrs } = Astro.props;
+---
+<div class:list={['aigas-field', className]}>
+  <label for={id} class:list={['aigas-field__label', { 'aigas-visually-hidden': hideLabel }]}>{label}</label>
+  <div class="aigas-search">
+    <svg class="aigas-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input {...attrs} id={id} type="search" class="aigas-input" />
+  </div>
+</div>

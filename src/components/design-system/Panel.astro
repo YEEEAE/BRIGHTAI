@@ -1,0 +1,26 @@
+---
+interface Props {
+  title?: string;
+  meta?: string;
+  low?: boolean;
+  flush?: boolean;
+  ruled?: boolean;
+  class?: string;
+  id?: string;
+}
+const { title, meta, low = false, flush = false, ruled = false, class: className, id } = Astro.props;
+const hasActions = Astro.slots.has('actions');
+const hasHead = Boolean(title || meta || hasActions);
+---
+<section id={id} class:list={['aigas-panel', low && 'aigas-panel--low', flush && 'aigas-panel--flush', className]}>
+  {hasHead && (
+    <div class:list={['aigas-panel__head', ruled && 'aigas-panel__head--ruled']}>
+      <div>
+        {title && <h3 class="aigas-panel__title">{title}</h3>}
+        {meta && <p class="aigas-panel__meta"><bdi dir="ltr">{meta}</bdi></p>}
+      </div>
+      {hasActions && <div class="aigas-cluster"><slot name="actions" /></div>}
+    </div>
+  )}
+  <slot />
+</section>

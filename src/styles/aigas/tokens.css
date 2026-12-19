@@ -1,0 +1,319 @@
+/* ==========================================================================
+   BRIGHT AI — AIGAS Design System v1 · Tokens (R12.8.2-G-D01)
+   --------------------------------------------------------------------------
+   One central place for every primitive, semantic, component, interaction,
+   visualization and responsive token consumed by the shared component layer.
+
+   Direction: "Understated Luxury Meets Enterprise Engineering"
+   — warm ivory paper, deep charcoal ink, restrained deep teal, audit bronze,
+     1px hairlines, 4px architecture, 4/8 spacing, calm 120/180ms motion.
+
+   Scope: every token lives under `.aigas-ds`. Legacy `--ds-*`, `--workbench-*`
+   and `--app-*` surfaces are bridged in `shell.css`; public dark brand pages
+   are never touched.
+   ========================================================================== */
+
+/* Local Arabic family (IBM Plex Sans Arabic, OFL) — already shipped by the app. */
+@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* IBM Plex Mono (OFL, latin subset) — technical ids, hashes, policy codes. */
+@font-face { font-family: 'Plex Mono'; src: url('/fonts/plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('/fonts/plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+.aigas-ds {
+  color-scheme: light;
+
+  /* ── 1. Primitives — reference palette (never used directly by components) */
+  --aigas-color-ivory: #faf8f4;
+  --aigas-color-paper: #f5f2eb;
+  --aigas-color-white: #ffffff;
+  --aigas-color-ink: #1a1b1d;
+  --aigas-color-ink-2: #4c4e52;
+  --aigas-color-outline: #6e7075;
+  --aigas-color-line: #d8d3c8;
+  --aigas-color-teal: #0e5a54;
+  --aigas-color-teal-deep: #0a3f3b;
+  --aigas-color-teal-wash: #e5f1ef;
+  --aigas-color-bronze: #7a5c38;
+  --aigas-color-bronze-wash: #f5efe6;
+  --aigas-color-bronze-ink: #4a361e;
+  --aigas-color-secondary: #4a5d5b;
+  --aigas-color-success: #166534;
+  --aigas-color-success-wash: #dcfce7;
+  --aigas-color-success-ink: #14532d;
+  --aigas-color-warning: #9a3412;
+  --aigas-color-warning-wash: #fef3c7;
+  --aigas-color-warning-ink: #78350f;
+  --aigas-color-danger: #991b1b;
+  --aigas-color-danger-wash: #fee2e2;
+  --aigas-color-danger-ink: #7f1d1d;
+  --aigas-color-restricted: #4b5563;
+  --aigas-color-restricted-wash: #efece4;
+  --aigas-color-restricted-ink: #374151;
+
+  /* ── 2. Semantic — surfaces, ink, lines ──────────────────────────────── */
+  --aigas-bg: var(--aigas-color-ivory);
+  --aigas-surface: var(--aigas-color-white);
+  --aigas-surface-low: var(--aigas-color-paper);
+  --aigas-surface-container: #efece4;
+  --aigas-surface-high: #e7e3d9;
+  --aigas-surface-highest: #dfdbd0;
+  --aigas-surface-dim: #eae6dd;
+  --aigas-ink: var(--aigas-color-ink);
+  --aigas-ink-muted: var(--aigas-color-ink-2);
+  --aigas-ink-subtle: var(--aigas-color-outline);
+  --aigas-line: var(--aigas-color-line);
+  --aigas-line-strong: var(--aigas-color-outline);
+
+  /* ── 3. Semantic — action, accent, states ────────────────────────────── */
+  --aigas-primary: var(--aigas-color-teal);
+  --aigas-primary-hover: var(--aigas-color-teal-deep);
+  --aigas-on-primary: #ffffff;
+  --aigas-primary-container: var(--aigas-color-teal-wash);
+  --aigas-on-primary-container: var(--aigas-color-teal-deep);
+  --aigas-primary-line: color-mix(in srgb, var(--aigas-primary) 22%, transparent);
+  --aigas-accent: var(--aigas-color-bronze);
+  --aigas-accent-hover: #654a2b;
+  --aigas-on-accent: #ffffff;
+  --aigas-accent-container: var(--aigas-color-bronze-wash);
+  --aigas-on-accent-container: var(--aigas-color-bronze-ink);
+  --aigas-accent-line: color-mix(in srgb, var(--aigas-accent) 24%, transparent);
+
+  --aigas-success: var(--aigas-color-success);
+  --aigas-success-container: var(--aigas-color-success-wash);
+  --aigas-on-success-container: var(--aigas-color-success-ink);
+  --aigas-warning: var(--aigas-color-warning);
+  --aigas-warning-container: var(--aigas-color-warning-wash);
+  --aigas-on-warning-container: var(--aigas-color-warning-ink);
+  --aigas-danger: var(--aigas-color-danger);
+  --aigas-danger-hover: var(--aigas-color-danger-ink);
+  --aigas-danger-container: var(--aigas-color-danger-wash);
+  --aigas-on-danger-container: var(--aigas-color-danger-ink);
+  --aigas-info: var(--aigas-color-teal);
+  --aigas-info-container: var(--aigas-primary-container);
+  --aigas-on-info-container: var(--aigas-on-primary-container);
+  --aigas-restricted: var(--aigas-color-restricted);
+  --aigas-restricted-container: var(--aigas-color-restricted-wash);
+  --aigas-on-restricted-container: var(--aigas-color-restricted-ink);
+
+  --aigas-focus: var(--aigas-color-teal);
+  --aigas-focus-width: 2px;
+  --aigas-focus-offset: 2px;
+  --aigas-selection-bg: var(--aigas-primary-container);
+  --aigas-selection-ink: var(--aigas-on-primary-container);
+  --aigas-overlay: rgb(26 27 29 / 0.42);
+
+  /* Disabled + placeholder text (measured >= 4.5:1 on surface/white). */
+  --aigas-disabled-bg: var(--aigas-surface-container);
+  --aigas-disabled-ink: #62646a;
+  --aigas-placeholder: #6e7075;
+
+  /* ── 4. Typography ───────────────────────────────────────────────────── */
+  --aigas-font-sans: 'Plex Arabic', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --aigas-font-mono: 'Plex Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --aigas-weight-regular: 400;
+  --aigas-weight-medium: 500;
+  --aigas-weight-semibold: 600;
+
+  --aigas-text-display-size: 36px;   --aigas-text-display-leading: 46px;  --aigas-text-display-weight: 600;
+  --aigas-text-display-sm-size: 28px; --aigas-text-display-sm-leading: 36px; --aigas-text-display-sm-weight: 600;
+  --aigas-text-headline-size: 24px;  --aigas-text-headline-leading: 34px;  --aigas-text-headline-weight: 600;
+  --aigas-text-headline-md-size: 20px; --aigas-text-headline-md-leading: 28px; --aigas-text-headline-md-weight: 600;
+  --aigas-text-title-size: 17px;     --aigas-text-title-leading: 24px;     --aigas-text-title-weight: 600;
+  --aigas-text-title-md-size: 15px;  --aigas-text-title-md-leading: 22px;  --aigas-text-title-md-weight: 600;
+  --aigas-text-body-lg-size: 15px;   --aigas-text-body-lg-leading: 24px;   --aigas-text-body-lg-weight: 400;
+  --aigas-text-body-size: 14px;      --aigas-text-body-leading: 22px;      --aigas-text-body-weight: 400;
+  --aigas-text-body-sm-size: 13px;   --aigas-text-body-sm-leading: 20px;   --aigas-text-body-sm-weight: 400;
+  --aigas-text-label-lg-size: 13px;  --aigas-text-label-lg-leading: 18px;  --aigas-text-label-lg-weight: 500;
+  --aigas-text-label-size: 12px;     --aigas-text-label-leading: 16px;     --aigas-text-label-weight: 500;
+  --aigas-text-label-sm-size: 12px;  --aigas-text-label-sm-leading: 14px;  --aigas-text-label-sm-weight: 500;
+  --aigas-text-mono-size: 12px;      --aigas-text-mono-leading: 18px;      --aigas-text-mono-weight: 500;
+  --aigas-text-mono-sm-size: 12px;   --aigas-text-mono-sm-leading: 16px;   --aigas-text-mono-sm-weight: 400;
+
+  /* ── 5. Spacing, sizing, layout ──────────────────────────────────────── */
+  --aigas-space-2xs: 2px;
+  --aigas-space-xs: 4px;
+  --aigas-space-sm: 8px;
+  --aigas-space-md: 12px;
+  --aigas-space-lg: 16px;
+  --aigas-space-xl: 24px;
+  --aigas-space-2xl: 32px;
+  --aigas-space-section: 40px;
+  --aigas-space-page: 32px;
+
+  --aigas-control-height: 44px;
+  --aigas-control-height-sm: 36px;
+  --aigas-icon-size: 18px;
+  --aigas-touch-target: 44px;
+
+  --aigas-max-width: 1440px;
+  --aigas-rail-width: 240px;
+  --aigas-topbar-height: 56px;
+  --aigas-content-pad: clamp(16px, 2.2vw, 32px);
+  --aigas-measure: 72ch;
+  --aigas-measure-lead: 62ch;
+
+  /* Documented breakpoints (CSS vars for JS/tests; media queries use literals):
+     mobile 360 · mobile-l 390 · tablet 768 · desktop 1024 · wide 1440 · ultra 1920 */
+  --aigas-bp-mobile: 360px;
+  --aigas-bp-mobile-l: 390px;
+  --aigas-bp-tablet: 768px;
+  --aigas-bp-desktop: 1024px;
+  --aigas-bp-wide: 1440px;
+  --aigas-bp-ultra: 1920px;
+
+  /* ── 6. Shape, border, elevation, opacity, layers ────────────────────── */
+  --aigas-radius-none: 0px;
+  --aigas-radius-xs: 2px;
+  --aigas-radius-sm: 4px;
+  --aigas-radius-md: 6px;
+  --aigas-radius-lg: 8px;
+  --aigas-radius-full: 9999px;
+  --aigas-border-width: 1px;
+  --aigas-elevation-0: none;
+  --aigas-elevation-overlay: 0 18px 40px -28px rgb(26 27 29 / 0.24);
+  --aigas-elevation-sticky: 0 1px 0 0 rgb(255 255 255 / 0.55) inset;
+  --aigas-opacity-muted: 0.72;
+  --aigas-opacity-disabled: 0.6;
+
+  --aigas-z-base: 0;
+  --aigas-z-raised: 1;
+  --aigas-z-sticky: 30;
+  --aigas-z-overlay: 60;
+  --aigas-z-toast: 80;
+  --aigas-z-skip: 90;
+
+  /* ── 7. Density (comfortable default, compact opt-in) ────────────────── */
+  --aigas-row-pad-block: 12px;
+  --aigas-row-pad-inline: 16px;
+  --aigas-cell-pad-block: 12px;
+  --aigas-cell-pad-inline: 16px;
+  --aigas-panel-pad: 24px;
+  --aigas-section-gap: 40px;
+
+  /* ── 8. Motion ───────────────────────────────────────────────────────── */
+  --aigas-dur-state: 120ms;
+  --aigas-dur-enter: 180ms;
+  --aigas-dur-exit: 120ms;
+  --aigas-ease-state: ease-out;
+  --aigas-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --aigas-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --aigas-transition-state:
+    background-color var(--aigas-dur-state) var(--aigas-ease-state),
+    border-color var(--aigas-dur-state) var(--aigas-ease-state),
+    color var(--aigas-dur-state) var(--aigas-ease-state);
+
+  /* ── 9. Visualization palette + risk semantics ───────────────────────── */
+  --aigas-viz-1: #0e5a54;
+  --aigas-viz-2: #7a5c38;
+  --aigas-viz-3: #166534;
+  --aigas-viz-4: #9a3412;
+  --aigas-viz-5: #4a5d5b;
+  --aigas-viz-6: #4b5563;
+  --aigas-viz-grid: var(--aigas-line);
+  --aigas-viz-axis: var(--aigas-ink-subtle);
+  --aigas-viz-surface: var(--aigas-surface);
+  --aigas-risk-low: #166534;
+  --aigas-risk-low-container: #dcfce7;
+  --aigas-risk-medium: #7a5c38;
+  --aigas-risk-medium-container: #f5efe6;
+  --aigas-risk-high: #9a3412;
+  --aigas-risk-high-container: #fef3c7;
+  --aigas-risk-critical: #991b1b;
+  --aigas-risk-critical-container: #fee2e2;
+  --aigas-risk-low-ink: #14532d;
+  --aigas-risk-medium-ink: #4a361e;
+  --aigas-risk-high-ink: #78350f;
+  --aigas-risk-critical-ink: #7f1d1d;
+}
+
+/* Compact density: same tokens, tighter rows/panels. */
+.aigas-ds[data-aigas-density="compact"] {
+  --aigas-row-pad-block: 6px;
+  --aigas-row-pad-inline: 12px;
+  --aigas-cell-pad-block: 6px;
+  --aigas-cell-pad-inline: 12px;
+  --aigas-panel-pad: 16px;
+  --aigas-section-gap: 24px;
+}
+
+/* ── Dark theme (explicit opt-in; spec colours, measured contrast) ──────── */
+.aigas-ds[data-aigas-theme="dark"] {
+  color-scheme: dark;
+  --aigas-bg: #141615;
+  --aigas-surface: #141615;
+  --aigas-surface-low: #1a1c1b;
+  --aigas-surface-container: #212423;
+  --aigas-surface-high: #2b2e2d;
+  --aigas-surface-highest: #353937;
+  --aigas-surface-dim: #0e100f;
+  --aigas-ink: #f2efe9;
+  --aigas-ink-muted: #c4c1b8;
+  --aigas-ink-subtle: #8e9190;
+  --aigas-line: #3a3d3b;
+  --aigas-line-strong: #8e9190;
+  --aigas-primary: #7ac4bc;
+  --aigas-primary-hover: #9ad8d1;
+  --aigas-on-primary: #003734;
+  --aigas-primary-container: #135d58;
+  --aigas-on-primary-container: #e5f1ef;
+  --aigas-primary-line: rgb(122 196 188 / 0.32);
+  --aigas-accent: #d6b892;
+  --aigas-accent-hover: #e6cba7;
+  --aigas-on-accent: #3d2b16;
+  --aigas-accent-container: #594125;
+  --aigas-on-accent-container: #f5efe6;
+  --aigas-accent-line: rgb(214 184 146 / 0.32);
+  --aigas-success: #86efac;
+  --aigas-success-container: #14532d;
+  --aigas-on-success-container: #dcfce7;
+  --aigas-warning: #fdba74;
+  --aigas-warning-container: #7c2d12;
+  --aigas-on-warning-container: #ffedd5;
+  --aigas-danger: #fca5a5;
+  --aigas-danger-hover: #fecaca;
+  --aigas-danger-container: #991b1b;
+  --aigas-on-danger-container: #fee2e2;
+  --aigas-info: #7ac4bc;
+  --aigas-info-container: #135d58;
+  --aigas-on-info-container: #e5f1ef;
+  --aigas-restricted: #c4c1b8;
+  --aigas-restricted-container: #2b2e2d;
+  --aigas-on-restricted-container: #e5e7eb;
+  --aigas-focus: #7ac4bc;
+  --aigas-selection-bg: #135d58;
+  --aigas-selection-ink: #e5f1ef;
+  --aigas-overlay: rgb(0 0 0 / 0.62);
+  --aigas-disabled-bg: #212423;
+  --aigas-disabled-ink: #a3a6a4;
+  --aigas-placeholder: #9a9f9c;
+  --aigas-elevation-sticky: 0 1px 0 0 rgb(255 255 255 / 0.04) inset;
+  --aigas-viz-1: #7ac4bc;
+  --aigas-viz-2: #d6b892;
+  --aigas-viz-3: #86efac;
+  --aigas-viz-4: #fdba74;
+  --aigas-viz-5: #b2ccc8;
+  --aigas-viz-6: #c4c1b8;
+  --aigas-risk-low: #86efac;
+  --aigas-risk-low-container: #14532d;
+  --aigas-risk-low-ink: #dcfce7;
+  --aigas-risk-medium: #d6b892;
+  --aigas-risk-medium-container: #594125;
+  --aigas-risk-medium-ink: #f5efe6;
+  --aigas-risk-high: #fdba74;
+  --aigas-risk-high-container: #7c2d12;
+  --aigas-risk-high-ink: #ffedd5;
+  --aigas-risk-critical: #fca5a5;
+  --aigas-risk-critical-container: #991b1b;
+  --aigas-risk-critical-ink: #fee2e2;
+}
+
+/* Reduced motion: all motion tokens collapse to instant state change. */
+@media (prefers-reduced-motion: reduce) {
+  .aigas-ds {
+    --aigas-dur-state: 0ms;
+    --aigas-dur-enter: 0ms;
+    --aigas-dur-exit: 0ms;
+  }
+}

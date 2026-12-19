@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  kind?: string;
+  quote: string;
+  hash?: string;
+  href?: string;
+  linkLabel?: string;
+  class?: string;
+}
+const { id, kind = 'مادة نظامية', quote, hash, href, linkLabel = 'فتح المصدر', class: className } = Astro.props;
+---
+<article class:list={['aigas-evidence', className]}>
+  <div class="aigas-evidence__head">
+    <span class="aigas-evidence__id"><bdi dir="ltr">{id}</bdi></span>
+    <span class="aigas-evidence__kind">{kind}</span>
+  </div>
+  <blockquote class="aigas-evidence__quote">{quote}</blockquote>
+  {(hash || href) && (
+    <div class="aigas-split">
+      {hash && <code class="aigas-evidence__hash" dir="ltr">{hash}</code>}
+      {href && <a href={href} class="aigas-label">{linkLabel}</a>}
+    </div>
+  )}
+</article>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  lines?: number;
+  class?: string;
+}
+const { lines = 1, class: className } = Astro.props;
+const widths = [100, 72, 48, 86, 34];
+---
+<div class:list={['aigas-skeleton-group', className]} aria-hidden="true">
+  {Array.from({ length: Math.max(1, lines) }, (_, index) => (
+    <span class="aigas-skeleton" data-width={widths[index % widths.length]}></span>
+  ))}
+</div>

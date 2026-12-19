@@ -25,6 +25,7 @@ import '../../../styles/design-system.css';
 import '../../../styles/trial-lab.css';
 import '../../../styles/lab-app.css';
 import '../../../styles/workbench-excellence.css';
+import '../../../styles/aigas/index.css';
 
 const { section = null, assetId = null } = Astro.props;
 const current = section ? labProductForSlug(section) : null;
@@ -60,7 +61,7 @@ const navIcons: Record<string, string> = {
   <title>{heading} | BRIGHTAI</title>
   <BrandIcons />
 </head>
-<body class="ds-theme trial-lab-theme lab-app-theme">
+<body class="ds-theme trial-lab-theme lab-app-theme aigas-ds">
 <a class="ds-skip" href="#main">انتقل للمحتوى</a>
 <div class="lab-app"
   data-lab-app

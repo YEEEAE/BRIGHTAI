@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  checked?: boolean;
+  name?: string;
+  disabled?: boolean;
+  class?: string;
+}
+const { id, label, checked = false, name, disabled = false, class: className } = Astro.props;
+---
+<label class:list={['aigas-switch', className]} for={id}>
+  <input id={id} type="checkbox" role="switch" name={name} checked={checked} disabled={disabled} />
+  <span class="aigas-switch__track" aria-hidden="true"></span>
+  <span>{label}</span>
+</label>
