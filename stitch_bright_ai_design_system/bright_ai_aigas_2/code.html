@@ -1,0 +1,1101 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRIGHT AI AIGAS — نظام التصميم والهوية المؤسسية</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Hairline-Ruled Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-xl h-14 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <!-- Architectural Geometric Monogram -->
+          <div class="w-8 h-8 rounded-sm bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="6" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              <rect x="10" y="2" width="6" height="6" stroke="#7AC4BC" stroke-width="1.5"></rect>
+              <rect x="2" y="10" width="14" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">BRIGHT AI AIGAS</span>
+            <span class="text-light-outline-variant" aria-hidden="true">|</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">نظام التصميم والهوية المؤسسية</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">AIGAS-DS v2.4</span>
+            <span class="text-light-outline-variant">·</span>
+            <span class="font-mono text-mono-sm text-light-primary">RTL / AR-SA</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-primary/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span class="font-label text-label-sm">متوافق مع SDAIA · PDPL</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Architectural Workspace Grid -->
+    <div class="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-[240px_1fr]">
+
+      <!-- Right-Hand RTL Index Rail -->
+      <aside class="hidden lg:block border-l border-light-outline-variant bg-light-surface-container-low/60 px-gutter-lg py-gutter-xl">
+        <div class="sticky top-20 flex flex-col gap-gutter-lg">
+          <div>
+            <p class="font-label text-label-sm text-light-outline mb-gutter-sm px-gutter-sm">فهرس المنظومة</p>
+            <nav aria-label="أقسام نظام التصميم" class="flex flex-col gap-gutter-2xs">
+              <a href="#tokens" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md border border-light-primary/20">
+                <span>١. الرموز الدلالية</span>
+                <span class="font-mono text-mono-sm tabular-nums">01</span>
+              </a>
+              <a href="#typography" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٢. الطباعة العربية</span>
+                <span class="font-mono text-mono-sm tabular-nums">02</span>
+              </a>
+              <a href="#navigation" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٣. التنقل والهيكل</span>
+                <span class="font-mono text-mono-sm tabular-nums">03</span>
+              </a>
+              <a href="#buttons-states" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٤. الأزرار والحالات العشر</span>
+                <span class="font-mono text-mono-sm tabular-nums">04</span>
+              </a>
+              <a href="#forms-filters" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٥. النماذج والمرشحات</span>
+                <span class="font-mono text-mono-sm tabular-nums">05</span>
+              </a>
+              <a href="#tables" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٦. جداول البيانات</span>
+                <span class="font-mono text-mono-sm tabular-nums">06</span>
+              </a>
+              <a href="#dialogs-panels" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٧. الحوارات واللوحات</span>
+                <span class="font-mono text-mono-sm tabular-nums">07</span>
+              </a>
+              <a href="#ai-evidence" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٨. ردود الذكاء والأدلة</span>
+                <span class="font-mono text-mono-sm tabular-nums">08</span>
+              </a>
+              <a href="#risk-charts" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>٩. المخاطر والرسوم</span>
+                <span class="font-mono text-mono-sm tabular-nums">09</span>
+              </a>
+              <a href="#workflow" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span>١٠. سير العمل والتدقيق</span>
+                <span class="font-mono text-mono-sm tabular-nums">10</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-xs px-gutter-sm">
+            <span class="font-label text-label-sm text-light-outline">الأساس الهندسي</span>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">وحدة القياس</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">4px / 8px</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">الحدود</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">1px Hairline</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">الزوايا</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">4px – 6px</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Canvas -->
+      <main class="px-gutter-xl py-gutter-2xl flex flex-col gap-section min-w-0">
+
+        <!-- Hero / Foundation Brief -->
+        <section class="pb-gutter-xl border-b border-light-outline-variant grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-gutter-xl items-end">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary uppercase">FOUNDATIONAL DESIGN SYSTEM</span>
+              <span class="text-light-outline-variant">·</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">منصة حوكمة وأمن الذكاء الاصطناعي</span>
+            </div>
+            <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              الهوية البصرية ونظام التصميم المؤسسي لمنصة BRIGHT AI AIGAS
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              لغة تصميم هندسية رصينة مصممة خصيصاً للبيئات التنظيمية والأمنية باللغة العربية: أسطح عاجية دافئة، تباين فحمي عميق، لمسات خضراء داكنة منضبطة، وكثافة معلوماتية عالية خالية من التشتيت البصري.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg grid grid-cols-2 gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm text-light-outline block">الخط الرئيسي</span>
+              <span class="font-body text-title-md text-light-on-surface">IBM Plex Sans Arabic</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-outline block">الخط التقني</span>
+              <span class="font-mono text-mono-md text-light-on-surface">IBM Plex Mono</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-outline block">نطاق التباين</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">WCAG AA ≥ 4.5:1</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-outline block">الاتجاه الأصلي</span>
+              <span class="font-mono text-mono-md text-light-on-surface">RTL (dir=&#34;rtl&#34;)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: Semantic Design Tokens -->
+        <section id="tokens" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">١. الرموز الدلالية للألوان والمسافات</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">تدرج الأسطح العاجية المحايدة، ألوان التمييز، وحالات المخاطر والامتثال.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">tailwind.config.js</span>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg">
+            <!-- Surfaces -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">الأسطح والحدود (Surfaces)</h3>
+              <div class="flex flex-col divide-y divide-light-outline-variant border border-light-outline-variant rounded-sm overflow-hidden">
+                <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface">
+                  <span class="font-label text-label-md text-light-on-surface">السطح الأساسي</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">surface · #FAF8F4</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container-low">
+                  <span class="font-label text-label-md text-light-on-surface">حاوية منخفضة</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">container-low · #F5F2EB</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container">
+                  <span class="font-label text-label-md text-light-on-surface">حاوية وسطى</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">container · #EFECE4</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container-lowest">
+                  <span class="font-label text-label-md text-light-on-surface">بطاقة / جدول</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">lowest · #FFFFFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brand & Ink -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">التمييز والحبر (Brand &amp; Ink)</h3>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-md rounded-sm bg-light-primary text-light-on-primary flex flex-col justify-between min-h-[72px]">
+                  <span class="font-label text-label-md">أساسي (Teal)</span>
+                  <span class="font-mono text-mono-sm">#0E5A54</span>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-primary/20 flex flex-col justify-between min-h-[72px]">
+                  <span class="font-label text-label-md">حاوية التمييز</span>
+                  <span class="font-mono text-mono-sm">#E5F1EF</span>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-light-on-surface text-light-surface flex flex-col justify-between min-h-[72px]">
+                  <span class="font-label text-label-md">نصوص فحمية</span>
+                  <span class="font-mono text-mono-sm">#1A1B1D</span>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-light-tertiary text-light-on-tertiary flex flex-col justify-between min-h-[72px]">
+                  <span class="font-label text-label-md">برونزي تدقيقي</span>
+                  <span class="font-mono text-mono-sm">#7A5C38</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Semantic Status -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">الدلالات الأمنية والتنظيمية</h3>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-sm bg-success-container text-on-success-container border border-success/20">
+                  <span class="font-label text-label-md">ممتثل / سليم</span>
+                  <span class="font-mono text-mono-sm">success · #166534</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-sm bg-warning-container text-on-warning-container border border-warning/20">
+                  <span class="font-label text-label-md">تحذير / قيد المراجعة</span>
+                  <span class="font-mono text-mono-sm">warning · #9A3412</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-sm bg-danger-container text-on-danger-container border border-danger/20">
+                  <span class="font-label text-label-md">خطر حرج / خرق</span>
+                  <span class="font-mono text-mono-sm">danger · #991B1B</span>
+                </div>
+                <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-sm bg-restricted-container text-on-restricted-container border border-light-outline-variant">
+                  <span class="font-label text-label-md">مقيد الصلاحية</span>
+                  <span class="font-mono text-mono-sm">restricted · #4B5563</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Arabic Typography -->
+        <section id="typography" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٢. سلم الطباعة العربية والبيانات الرقمية</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">مقياس طباعي منضبط يوازن وضوح القراءة العربية مع الأرقام الجدولية المتساوية.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">IBM Plex Sans Arabic</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+            <table class="w-full text-right border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant">الرمز</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant">المقاس / الوزن</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant">النموذج التطبيقي</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">display-lg</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">36px / 600 / 46px</td>
+                  <td class="px-gutter-lg py-gutter-md font-display text-display-lg text-light-on-surface">مركز قيادة حوكمة الذكاء الاصطناعي</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">headline-lg</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24px / 600 / 34px</td>
+                  <td class="px-gutter-lg py-gutter-md font-headline text-headline-lg text-light-on-surface">تقييم الأثر التنظيمي وحماية البيانات الشخصية</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">title-md</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15px / 600 / 22px</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface">مصفوفة الضوابط الأمنية للنموذج اللغوي الكبير</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">body-md</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14px / 400 / 22px</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant">يخضع كل نموذج ذكاء اصطناعي توليدي لتدقيق آلي قبل النشر لضمان الالتزام بالسياسات الوطنية.</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-primary">mono-md</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12px / 500 / 18px</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">AIGAS-POL-2026-014 · SHA256:8B4E19F0 · SCORE: 94.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Navigation -->
+        <section id="navigation" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٣. أنماط التنقل والهيكل المعماري</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">مسار التنقل الهرمي، التبويبات التفاعلية، وعناصر القائمة الجانبية في الاتجاه اليميني.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-gutter-lg">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-lg">
+              <!-- RTL Breadcrumb -->
+              <nav aria-label="مسار التنقل" class="flex items-center gap-gutter-xs text-body-sm">
+                <a href="#navigation" class="text-light-on-surface-variant hover:text-light-primary">لوحة الحوكمة</a>
+                <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">chevron_left</span>
+                <a href="#navigation" class="text-light-on-surface-variant hover:text-light-primary">سجل النماذج</a>
+                <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">chevron_left</span>
+                <span class="font-label text-label-md text-light-on-surface font-medium">سياسة التحقق من المخرجات</span>
+              </nav>
+
+              <!-- Interactive Tabs -->
+              <div>
+                <div role="tablist" aria-label="تبويبات ملف النموذج" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+                  <button type="button" role="tab" aria-selected="true" data-tab-target="tab-overview" class="pb-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                    نظرة عامة على الامتثال
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-tab-target="tab-controls" class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+                    الضوابط الأمنية (14)
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-tab-target="tab-audit" class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+                    سجل التعديلات
+                  </button>
+                </div>
+                <div id="tab-overview" role="tabpanel" class="pt-gutter-md font-body text-body-md text-light-on-surface-variant">
+                  تم استيفاء جميع متطلبات الإفصاح وتصنيف البيانات الحساسة وفق نظام حماية البيانات الشخصية (PDPL) بنسبة امتثال إجمالية <span class="font-mono text-light-on-surface tabular-nums">96.4%</span>.
+                </div>
+                <div id="tab-controls" role="tabpanel" hidden class="pt-gutter-md font-body text-body-md text-light-on-surface-variant">
+                  تشمل الضوابط: عزل مفاتيح التشفير، منع تسرب البيانات في الموجهات (Prompts)، ومراقبة الانحراف الدلالي للنماذج اللغوية.
+                </div>
+                <div id="tab-audit" role="tabpanel" hidden class="pt-gutter-md font-body text-body-md text-light-on-surface-variant">
+                  آخر تحديث معتمد بواسطة <span class="font-medium text-light-on-surface">د. سارة القحطاني</span> بتاريخ <span class="font-mono tabular-nums">2026-12-18</span>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Sidebar Nav Snippet -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm mb-gutter-xs">حالات القائمة الجانبية</span>
+              <a href="#navigation" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+                <span>مراقبة المخاطر الحية</span>
+              </a>
+              <a href="#navigation" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">policy</span>
+                <span>مكتبة السياسات</span>
+              </a>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant cursor-not-allowed">
+                <div class="flex items-center gap-gutter-sm font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                  <span>مفاتيح التشفير السيادية</span>
+                </div>
+                <span class="font-label text-label-sm bg-restricted-container text-on-restricted-container border border-light-outline-variant px-gutter-xs rounded-xs">مقيد</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Buttons & The 10-State Governance Matrix -->
+        <section id="buttons-states" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٤. الأزرار ومصفوفة الحالات التفاعلية العشر</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">توثيق كامل لجميع الحالات العشر المطلوبة عبر الأزرار والبطاقات والحاويات.</p>
+            </div>
+          </div>
+
+          <!-- Canonical Buttons Row (from Component Kit) -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">اعتماد السياسة</span>
+              </button>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">طلب مراجعة أمنية</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">تصدير السجل</span>
+              </button>
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-danger text-on-danger border border-danger hover:bg-on-danger-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">إيقاف النموذج</span>
+              </button>
+            </div>
+            <button id="open-live-modal-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-primary/20 hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <span>معاينة حوار تفاعلي</span>
+            </button>
+          </div>
+
+          <!-- 10-State Matrix Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <!-- 1. Default -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-outline">١. افتراضي</span>
+                <span class="font-mono text-mono-sm text-light-outline">default</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface">عنصر جاهز للتفاعل بإطار هادئ.</p>
+            </div>
+
+            <!-- 2. Hover -->
+            <div class="bg-light-surface-container-low border border-light-outline rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface">٢. تحويم</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">hover</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface">تغميق طفيف للسطح وحد أوضح.</p>
+            </div>
+
+            <!-- 3. Focus -->
+            <div class="bg-light-surface-container-lowest border border-light-primary ring-2 ring-light-primary ring-offset-2 ring-offset-light-surface rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-primary">٣. تركيز</span>
+                <span class="font-mono text-mono-sm text-light-primary">focus</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface">حلقة تركيز واضحة للوحة المفاتيح.</p>
+            </div>
+
+            <!-- 4. Selected -->
+            <div class="bg-light-primary-container border border-light-primary rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-primary-container">٤. محدد</span>
+                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-primary-container">تمييز نشط لعنصر مختار.</p>
+            </div>
+
+            <!-- 5. Disabled -->
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-not-allowed">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">٥. معطّل</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">disabled</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">غير متاح للتفاعل حالياً.</p>
+            </div>
+
+            <!-- 6. Loading -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-primary">٦. جاري التحميل</span>
+                <span class="font-mono text-mono-sm text-light-outline">loading</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="h-2.5 w-3/4 bg-light-surface-container rounded-xs"></div>
+                <div class="h-2 w-1/2 bg-light-primary/30 rounded-xs"></div>
+              </div>
+            </div>
+
+            <!-- 7. Error -->
+            <div class="bg-danger-container/60 border border-danger rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-danger-container">٧. خطأ</span>
+                <span class="material-symbols-outlined text-[16px] text-danger" aria-hidden="true">error</span>
+              </div>
+              <p class="font-body text-body-sm text-on-danger-container">تعذّر التحقق من التوقيع الرقمي.</p>
+            </div>
+
+            <!-- 8. Empty -->
+            <div class="bg-light-surface border border-dashed border-light-outline rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">٨. فارغ</span>
+                <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">inbox</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">لا توجد تنبيهات مسجلة اليوم.</p>
+            </div>
+
+            <!-- 9. Restricted -->
+            <div class="bg-restricted-container border border-light-outline-variant rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-restricted-container">٩. مقيد الصلاحية</span>
+                <span class="material-symbols-outlined text-[16px] text-restricted" aria-hidden="true">lock</span>
+              </div>
+              <p class="font-body text-body-sm text-on-restricted-container">يتطلب صلاحية مسؤول أمن المعلومات.</p>
+            </div>
+
+            <!-- 10. Success -->
+            <div class="bg-success-container border border-success/40 rounded-sm p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-success-container">١٠. مكتمل بنجاح</span>
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-body text-body-sm text-on-success-container">تم اعتماد حزمة الامتثال بنجاح.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Forms & Filters -->
+        <section id="forms-filters" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٥. النماذج وأدوات التصفية الدقيقة</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">مدخلات نماذج السياسات، الاختيارات المتعددة، وشريط المرشحات الدلالية.</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-xl">
+            <!-- Filter Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-sm flex-1">
+                <div class="relative min-w-[240px] flex-1 max-w-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-outline absolute right-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input type="search" aria-label="بحث في السياسات" placeholder="ابحث بالمعرّف أو اسم الضابط..." class="w-full pr-gutter-2xl pl-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface placeholder:text-light-outline border border-light-outline-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary font-body text-body-sm">
+                </div>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-primary/30 font-label text-label-md">
+                  <span>المستوى: مرتفع وحرج</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-outline font-label text-label-md">
+                  <span>الإطار: PDPL</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+              <button type="button" class="font-label text-label-md text-light-primary hover:underline">إعادة ضبط المرشحات</button>
+            </div>
+
+            <!-- Form Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">معرّف النظام الذكي</span>
+                <input type="text" value="AIGAS-LLM-04" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary font-mono text-mono-md">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">مربوط بسجل الأصول المركزي</span>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">التصنيف التنظيمي (PDPL)</span>
+                <input type="text" value="PDPL-999" aria-invalid="true" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-danger focus:border-danger focus:ring-1 focus:ring-danger font-mono text-mono-md">
+                <span role="alert" class="font-body text-body-sm text-danger">الرمز غير مطابق لدليل تصنيف البيانات</span>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">الجهة المشرفة</span>
+                <select class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary font-body text-body-md">
+                  <option>مكتب إدارة البيانات الوطنية</option>
+                  <option>لجنة أخلاقيات الذكاء الاصطناعي</option>
+                  <option>إدارة الأمن السيبراني</option>
+                </select>
+                <span class="font-body text-body-sm text-light-on-surface-variant">يحدد مسار الاعتماد الإلزامي</span>
+              </label>
+            </div>
+
+            <!-- Checkboxes, Radios & Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xl">
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded-xs border-light-primary text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">إلزام التوقيع الرقمي</span>
+                </label>
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="audit-mode" checked class="border-light-primary text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">تدقيق آلي مستمر</span>
+                </label>
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="audit-mode" class="border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface">مراجعة يدوية دورية</span>
+                </label>
+              </div>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-9 h-5 bg-light-outline-variant rounded-full peer peer-checked:bg-light-primary relative transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:right-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:-translate-x-4"></div>
+                <span class="font-label text-label-md text-light-on-surface">تفعيل الحجب الفوري للمخرجات الحساسة</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Enterprise Data Table -->
+        <section id="tables" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٦. جداول البيانات عالية الكثافة</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">سجل مراجعة النماذج والسياسات مع محاذاة يمينية وأرقام جدولية دقيقة.</p>
+            </div>
+          </div>
+
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-sm">
+            <table class="w-full text-right border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="w-10 px-gutter-lg py-gutter-md">
+                    <input type="checkbox" aria-label="تحديد جميع الصفوف" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">المعرّف</th>
+                  <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface">السياسة / النموذج</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">درجة المخاطر</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant">الحالة</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">آخر تدقيق</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr aria-selected="true" class="bg-light-primary-container/40">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <input type="checkbox" checked aria-label="تحديد الصف الأول" class="rounded-xs border-light-primary text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-light-primary tabular-nums">AIGAS-014</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface font-medium">ضبط تسرب البيانات الشخصية في الموجهات</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">12 / 100</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-sm bg-success-container text-on-success-container border border-success/20">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">ممتثل</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-18</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <input type="checkbox" aria-label="تحديد الصف الثاني" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface-variant tabular-nums">AIGAS-029</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">كشف الانحياز الديموغرافي في نماذج التقييم الائتماني</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-warning tabular-nums">58 / 100</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-sm bg-warning-container text-on-warning-container border border-warning/20">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">يتطلب مراجعة</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-17</td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <input type="checkbox" aria-label="تحديد الصف الثالث" class="rounded-xs border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface-variant tabular-nums">AIGAS-041</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">نقل أوزان النموذج خارج النطاق السيادي المعتمد</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-danger tabular-nums">89 / 100</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-sm bg-danger-container text-on-danger-container border border-danger/20">
+                      <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">خطر مرتفع</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026-12-16</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7: Dialogs & Contextual Panels -->
+        <section id="dialogs-panels" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٧. الحوارات واللوحات السياقية</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">حوارات التأكيد الحرجة واللوحة الجانبية السياقية لفحص تفاصيل الضوابط.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-start">
+            <!-- Standard Dialog Preview -->
+            <div data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <header class="flex items-start justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">اعتماد حزمة الامتثال الربع سنوية</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">سيتم توقيع الحزمة رقمياً وإدراجها في سجل التدقيق الدائم.</p>
+                </div>
+                <button type="button" aria-label="إغلاق" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </header>
+              <div class="px-gutter-xl py-gutter-lg">
+                <p class="font-body text-body-md text-light-on-surface">تتضمن الحزمة <span class="font-mono tabular-nums">14</span> دليلاً موثقاً متوافقاً مع ضوابط الهيئة السعودية للبيانات والذكاء الاصطناعي (SDAIA).</p>
+              </div>
+              <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+                <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg">إلغاء</button>
+                <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-on-primary-container font-label text-label-lg">تأكيد الاعتماد</button>
+              </footer>
+            </div>
+
+            <!-- Contextual Inspection Panel -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="flex items-center justify-between px-gutter-xl py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">side_navigation</span>
+                  <span class="font-title text-title-md text-light-on-surface">اللوحة السياقية: فحص الضابط AIGAS-014</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary">قيد الفحص</span>
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-2 gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                  <div>
+                    <span class="font-label text-label-sm text-light-outline block">المسؤول المكلّف</span>
+                    <span class="font-body text-body-md text-light-on-surface">م. فهد العتيبي</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-light-outline block">المرجع التنظيمي</span>
+                    <span class="font-mono text-mono-md text-light-on-surface">PDPL-ART-12</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  يتم فحص جميع مخرجات واجهة برمجة التطبيقات تلقائياً لاكتشاف أرقام الهوية الوطنية أو الحسابات البنكية وحجبها قبل العرض.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: AI Response & Evidence Citations -->
+        <section id="ai-evidence" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٨. مكونات استجابة الذكاء الاصطناعي والاستشهاد بالأدلة</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">تصميم رصين لردود المساعد التنظيمي مرتبط بمصادر موثقة دون تدرجات أو مؤثرات بصرية زائدة.</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">fact_check</span>
+                  <span class="font-title text-title-md text-light-on-surface">تحليل المطابقة التنظيمية الآلي</span>
+                </div>
+                <span class="font-mono text-mono-sm text-success bg-success-container px-gutter-sm py-gutter-2xs rounded-sm tabular-nums">98.4% موثق بالمصادر</span>
+              </div>
+
+              <p class="font-body text-body-lg text-light-on-surface leading-relaxed">
+                بناءً على مراجعة بنية النموذج <span class="font-mono text-mono-md text-light-primary">AIGAS-LLM-04</span>، تتوافق آلية معالجة البيانات النصية مع ضوابط الإقامة السيادية للبيانات
+                <button type="button" class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-0.5 mx-0.5 rounded-xs bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm border border-light-primary/20 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">[دليل #1: PDPL-ART-29]</button>،
+                مع ضرورة إضافة سجل موافقة صريح قبل تفعيل التخصيص المستند إلى سلوك المستخدم
+                <button type="button" class="inline-flex items-center gap-gutter-2xs px-gutter-xs py-0.5 mx-0.5 rounded-xs bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm border border-light-primary/20 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">[دليل #2: SDAIA-AI-04]</button>.
+              </p>
+            </div>
+
+            <!-- Cited Evidence Card -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-primary">دليل #1 · PDPL-ART-29</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">مادة نظامية</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface">
+                «لا يجوز لجهة التحكم نقل البيانات الشخصية إلى خارج المملكة إلا وفق الضوابط المحددة في اللائحة التنفيذية وبما يضمن مستوى حماية مكافئاً.»
+              </p>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">SHA256:4F21E9...8C</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: Risk Indicators & Charts -->
+        <section id="risk-charts" class="flex flex-col gap-gutter-lg scroll-mt-20">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">٩. مؤشرات المخاطر والرسوم البيانية التحليلية</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">رسوم بيانية متجهة نظيفة تعرض اتجاه الامتثال وتوزيع المخاطر حسب المحور.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg">
+            <!-- Compliance Trend SVG Chart -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">اتجاه الامتثال التنظيمي (٦ أشهر)</h3>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">+11.4%</span>
+              </div>
+              <div class="w-full">
+                <svg viewBox="0 0 460 150" class="w-full h-36 overflow-visible" role="img" aria-label="رسم بياني لاتجاه الامتثال التنظيمي خلال ستة أشهر">
+                  <!-- Horizontal Gridlines -->
+                  <line x1="0" y1="20" x2="460" y2="20" stroke="#D8D3C8" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="0" y1="65" x2="460" y2="65" stroke="#D8D3C8" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="0" y1="110" x2="460" y2="110" stroke="#D8D3C8" stroke-width="1"></line>
+                  <!-- Trend Polyline -->
+                  <polyline fill="none" stroke="#0E5A54" stroke-width="2" points="20,98 104,88 188,76 272,62 356,42 440,26"></polyline>
+                  <!-- Data Points -->
+                  <circle cx="20" cy="98" r="3.5" fill="#FFFFFF" stroke="#0E5A54" stroke-width="2"></circle>
+                  <circle cx="104" cy="88" r="3.5" fill="#FFFFFF" stroke="#0E5A54" stroke-width="2"></circle>
+                  <circle cx="188" cy="76" r="3.5" fill="#FFFFFF" stroke="#0E5A54" stroke-width="2"></circle>
+                  <circle cx="272" cy="62" r="3.5" fill="#FFFFFF" stroke="#0E5A54" stroke-width="2"></circle>
+                  <circle cx="356" cy="42" r="3.5" fill="#FFFFFF" stroke="#0E5A54" stroke-width="2"></circle>
+                  <circle cx="440" cy="26" r="4" fill="#0E5A54"></circle>
+                  <!-- Labels -->
+                  <text x="20" y="132" text-anchor="middle" fill="#6E7075" font-size="11" font-family="IBM Plex Sans Arabic">يوليو</text>
+                  <text x="104" y="132" text-anchor="middle" fill="#6E7075" font-size="11" font-family="IBM Plex Sans Arabic">أغسطس</text>
+                  <text x="188" y="132" text-anchor="middle" fill="#6E7075" font-size="11" font-family="IBM Plex Sans Arabic">سبتمبر</text>
+                  <text x="272" y="132" text-anchor="middle" fill="#6E7075" font-size="11" font-family="IBM Plex Sans Arabic">أكتوبر</text>
+                  <text x="356" y="132" text-anchor="middle" fill="#6E7075" font-size="11" font-family="IBM Plex Sans Arabic">نوفمبر</text>
+                  <text x="440" y="132" text-anchor="middle" fill="#1A1B1D" font-size="11" font-weight="600" font-family="IBM Plex Sans Arabic">ديسمبر</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Risk Breakdown Bars -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">توزيع المخاطر حسب المحور</h3>
+                <span class="font-mono text-mono-sm text-light-outline">إجمالي الحالات: 42</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="text-light-on-surface">الخصوصية وحماية البيانات (PDPL)</span>
+                    <span class="font-mono text-mono-sm text-danger tabular-nums">18 حالة</span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container rounded-xs overflow-hidden">
+                    <div class="h-full bg-danger w-[43%]"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="text-light-on-surface">الأمن السيبراني وحقن الأوامر</span>
+                    <span class="font-mono text-mono-sm text-warning tabular-nums">13 حالة</span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container rounded-xs overflow-hidden">
+                    <div class="h-full bg-warning w-[31%]"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="text-light-on-surface">الشفافية والانحياز الخوارزمي</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">11 حالة</span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container rounded-xs overflow-hidden">
+                    <div class="h-full bg-light-primary w-[26%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 10: Workflow Components -->
+        <section id="workflow" class="flex flex-col gap-gutter-lg scroll-mt-20 pb-gutter-2xl">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">١٠. مكونات سير العمل والاعتماد</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">مسار الموافقات التنظيمية متعدد المراحل وسجل التدقيق الزمني.</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-xl">
+            <!-- 4-Step RTL Stepper -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-md rounded-sm bg-success-container/40 border border-success/30 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-success">المرحلة 01</span>
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface">الفحص الأمني الآلي</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">مكتمل · 10:14 ص</span>
+              </div>
+
+              <div class="p-gutter-md rounded-sm bg-light-primary-container border border-light-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-primary">المرحلة 02</span>
+                  <span class="font-label text-label-sm bg-light-surface-container-lowest text-light-primary border border-light-primary/30 px-gutter-xs rounded-xs">نشط</span>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface">مراجعة مسؤول المخاطر</span>
+                <span class="font-body text-body-sm text-light-on-primary-container">بانتظار التوقيع الرقمي</span>
+              </div>
+
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">المرحلة 03</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">schedule</span>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface">اعتماد اللجنة التنظيمية</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">معلق لحين إتمام 02</span>
+              </div>
+
+              <div class="p-gutter-md rounded-sm bg-restricted-container border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-restricted">المرحلة 04</span>
+                  <span class="material-symbols-outlined text-[18px] text-restricted" aria-hidden="true">lock</span>
+                </div>
+                <span class="font-title text-title-md text-on-restricted-container">النشر في البيئة الإنتاجية</span>
+                <span class="font-body text-body-sm text-on-restricted-container">مقيد الصلاحية</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Interactive Dialog Demo -->
+  <dialog id="live-demo-dialog" class="p-0 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-md max-w-md w-full backdrop:bg-light-on-surface/30">
+    <header class="flex items-center justify-between px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <h3 class="font-title text-title-lg text-light-on-surface">معاينة الحوار التفاعلي</h3>
+      <button id="close-live-modal-btn" type="button" aria-label="إغلاق" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="px-gutter-xl py-gutter-lg font-body text-body-md text-light-on-surface-variant">
+      هذا الحوار يستخدم عنصر <span class="font-mono text-light-on-surface">&lt;dialog&gt;</span> الأصلي مع تركيز لوحة المفاتيح وتصميم مسطح بإطار 1px متسق مع هوية BRIGHT AI AIGAS.
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+      <button id="confirm-live-modal-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">إغلاق المعاينة</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-primary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+            var panel = document.getElementById(t.getAttribute('data-tab-target'));
+            if (panel) panel.hidden = true;
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-primary');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          var activePanel = document.getElementById(targetId);
+          if (activePanel) activePanel.hidden = false;
+        });
+      });
+
+      var dialog = document.getElementById('live-demo-dialog');
+      var openBtn = document.getElementById('open-live-modal-btn');
+      var closeBtn = document.getElementById('close-live-modal-btn');
+      var confirmBtn = document.getElementById('confirm-live-modal-btn');
+      if (dialog && openBtn) {
+        openBtn.addEventListener('click', function () { dialog.showModal(); });
+      }
+      if (dialog && closeBtn) {
+        closeBtn.addEventListener('click', function () { dialog.close(); });
+      }
+      if (dialog && confirmBtn) {
+        confirmBtn.addEventListener('click', function () { dialog.close(); });
+      }
+    })();
+  </script>
+
+
+</body></html>

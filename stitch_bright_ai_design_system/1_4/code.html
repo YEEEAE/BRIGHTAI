@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حالات التفاعل (1/4) — تدفقات الذكاء الاصطناعي والاعتماد</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .reduced-motion * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div id="motion-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified Interaction Spec Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          <span>النواة</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-mono text-mono-sm text-light-primary">MOTION-SPEC · 1/4</span>
+          <h1 class="font-headline text-title-lg text-light-on-surface">حالات التفاعل الدقيقة — تدفقات الذكاء الاصطناعي والاعتماد</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <nav aria-label="سلسلة حالات التفاعل" class="flex items-center gap-gutter-xs">
+          <a href="InteractionStatesAIWorkflows.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">1 · الذكاء الاصطناعي</a>
+          <a href="../interaction-states-analytics-navigation/InteractionStatesAnalyticsNav.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">2 · التحليلات والتنقل</a>
+          <a href="../interaction-states-system-resilience/InteractionStatesResilience.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">3 · التحميل والتعافي</a>
+          <a href="../interaction-states-mobile-drawer/MobileNavigationDrawerStates.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">4 · درج الجوال</a>
+        </nav>
+
+        <button id="toggle-rm" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">accessibility_new</span>
+          <span id="rm-label">prefers-reduced-motion: off</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-section">
+
+      <!-- Sequence 1: AI Request Submission & Structured Response Reveal -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">1. إرسال طلب الذكاء الاصطناعي وكشف الاستجابة المنظمة</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">تنتقل الحاوية من الإدخال إلى الفحص الدلالي ثم الكشف التدريجي للبطاقة دون تغيير أبعاد المساحة.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-xs">opacity 0→1 · 180ms cubic-bezier(0.2, 0, 0, 1)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Before -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[220px]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-light-surface-container text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs">قبل · Before</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">IDLE</span>
+            </div>
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-dashed border-light-outline-variant text-center">
+              <span class="font-body text-body-sm text-light-on-surface-variant">مساحة الاستجابة المولّدة جاهزة</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex-1 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface truncate">ما ضوابط نقل البيانات خارج المملكة؟</div>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">إرسال</button>
+            </div>
+          </div>
+
+          <!-- Active -->
+          <div class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[220px]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs">أثناء · Active</span>
+              <span class="font-mono text-mono-sm text-light-primary">STREAMING · 180ms</span>
+            </div>
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-light-primary">جاري التحقق عبر AI Firewall ومطابقة PDPL...</span>
+              </div>
+              <div class="h-3 w-4/5 rounded-xs bg-light-surface-container"></div>
+              <div class="h-3 w-3/5 rounded-xs bg-light-surface-container"></div>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex-1 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant truncate">تم الإرسال — قيد المعالجة...</div>
+              <button type="button" disabled class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap">جاري...</button>
+            </div>
+          </div>
+
+          <!-- Completed -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[220px]">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs">مكتمل · Completed</span>
+              <span class="font-mono text-mono-sm text-success">REVEALED</span>
+            </div>
+            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">إجابة تنظيمية موثقة</span>
+                <span class="font-mono text-mono-sm text-success bg-success-container px-gutter-xs rounded-xs">98.4%</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">لا يُسمح بالنقل المباشر خارج النطاق السيادي إلا باستثناء معتمد [PDPL-ART-29].</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex-1 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant truncate">أدخل استفساراً جديداً...</div>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sequence 2: Evidence Citation Expansion -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">2. توسيع الاستشهاد بالأدلة (Evidence Citation Expansion)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">النقر على شارة المرجع يفعّل حلقة التركيز ثم يكشف لوحة النص النظامي وبصمة التحقق.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-xs">max-height + opacity · 150ms ease-state-change</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm bg-light-surface-container text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs self-start">قبل · مطوي</span>
+            <p class="font-body text-body-sm text-light-on-surface leading-relaxed">
+              يجب حصر معالجة السجلات داخل المملكة
+              <span class="inline-block px-gutter-xs py-0.5 rounded-xs bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">[PDPL-ART-29]</span>.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs self-start">أثناء · تحديد وتركيز</span>
+            <p class="font-body text-body-sm text-light-on-surface leading-relaxed">
+              يجب حصر معالجة السجلات داخل المملكة
+              <span class="inline-block px-gutter-xs py-0.5 rounded-xs bg-light-primary-container border border-light-primary ring-2 ring-light-primary/30 font-mono text-mono-sm text-light-on-primary-container">[PDPL-ART-29]</span>.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs self-start">مكتمل · دليل موسّع</span>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-primary/40 flex flex-col gap-gutter-2xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface font-medium">المادة 29 — نظام حماية البيانات</span>
+                <span class="font-mono text-mono-sm text-success">SHA256:4F21E9</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">«لا يجوز نقل البيانات الشخصية خارج المملكة إلا في الحالات المحددة نظاماً.»</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sequence 3 & 4: Dynamic Form Opening & Governed Action Confirmation -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+        <!-- 3. Dynamic Form Opening -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">3. فتح نموذج من توصية ذكاء اصطناعي</h2>
+            <span class="font-mono text-mono-sm text-light-primary">220ms expand</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">قبل: بطاقة توصية مغلقة</span>
+              <span class="font-mono text-mono-sm text-light-primary">تفعيل AIGAS-PII-MASK ←</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-primary">أثناء: تمدد الحاوية وتعبئة المعرفات</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">RBAC-L3...</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-success">مكتمل: نموذج Human Gate جاهز</span>
+                <span class="font-mono text-mono-sm bg-light-surface-container-low px-gutter-xs rounded-xs">PROD-RUH-01</span>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">المبرر: الامتثال للمادة 12 من PDPL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Governed Action Confirmation -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">4. تأكيد الإجراء المحكوم (Human Gate)</h2>
+            <span class="font-mono text-mono-sm text-light-primary">150ms state lock</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">قبل: بانتظار التوقيع الصريح</span>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">تأكيد التنفيذ الموقّع</button>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-warning rounded-sm p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-warning">أثناء: قفل الزر وتوليد بصمة السجل</span>
+              <span class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">جاري التوثيق...</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-success rounded-sm p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-success">مكتمل: معتمد في Ledger</span>
+              <span class="font-mono text-mono-sm bg-success-container text-on-success-container px-gutter-sm py-0.5 rounded-xs">SHA256:9C40F1</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-rm');
+      var label = document.getElementById('rm-label');
+      var root = document.getElementById('motion-root');
+      if (btn && label && root) {
+        btn.addEventListener('click', function () {
+          var active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          root.classList.toggle('reduced-motion', !active);
+          label.textContent = !active ? 'prefers-reduced-motion: reduce' : 'prefers-reduced-motion: off';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

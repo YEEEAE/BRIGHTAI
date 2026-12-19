@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حالات التفاعل (4/4) — درج التنقل على الجوال</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile App Bar -->
+    <header class="sticky top-0 z-20 h-14 bg-light-surface border-b border-light-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-drawer-btn" type="button" aria-label="فتح قائمة التنقل" class="w-9 h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-md text-light-on-surface font-semibold">BRIGHT AI</span>
+          <span class="font-mono text-mono-sm text-light-primary">MOBILE DRAWER · 4/4</span>
+        </div>
+      </div>
+      <span class="font-mono text-mono-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs">390px RTL</span>
+    </header>
+
+    <!-- Sequential States Stack on Mobile (Before -> Active -> Completed) -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-col gap-gutter-2xs">
+        <h1 class="font-headline text-headline-md text-light-on-surface">8. درج التنقل على الجوال (RTL)</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant">ينزلق الدرج من الحافة اليمنى بسرعة 220ms مع طبقة تعتيم خلفية دون ضغط المحتوى.</p>
+      </div>
+
+      <!-- State 1: Before (Closed) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm bg-light-surface-container text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs">قبل · الدرج مغلق</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">translateX(100%)</span>
+        </div>
+        <div class="border border-light-outline-variant rounded-sm overflow-hidden bg-light-surface">
+          <div class="h-10 px-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">menu</span>
+            <span class="font-label text-label-sm text-light-on-surface">محرك المخاطر</span>
+            <span class="font-mono text-mono-sm text-light-primary">PROD-RUH-01</span>
+          </div>
+          <div class="p-gutter-md text-body-sm text-light-on-surface-variant">المحتوى الأساسي يملأ العرض الكامل</div>
+        </div>
+      </section>
+
+      <!-- State 2: Active (Sliding In + Scrim) -->
+      <section class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs">أثناء · انزلاق 220ms</span>
+          <span class="font-mono text-mono-sm text-light-primary">translateX(40%)</span>
+        </div>
+        <div class="border border-light-outline-variant rounded-sm overflow-hidden flex h-28">
+          <div class="w-3/5 bg-light-surface-container-low border-l border-light-outline-variant p-gutter-sm flex flex-col justify-between">
+            <span class="font-label text-label-sm text-light-on-surface font-medium">منظومات الحوكمة</span>
+            <span class="font-label text-label-sm bg-light-primary text-light-on-primary px-gutter-xs py-0.5 rounded-xs">محرك المخاطر</span>
+          </div>
+          <div class="flex-1 bg-light-on-surface/25 p-gutter-sm flex items-center justify-center">
+            <span class="font-mono text-mono-sm text-light-on-surface bg-light-surface px-gutter-xs rounded-xs">تعتيم 25%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- State 3: Completed (Drawer Open) -->
+      <section class="bg-light-surface-container-lowest border border-success rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs">مكتمل · الدرج مفتوح</span>
+          <span class="font-mono text-mono-sm text-success">translateX(0)</span>
+        </div>
+        <div class="border border-light-outline-variant rounded-sm overflow-hidden flex">
+          <div class="w-4/5 bg-light-surface-container-low border-l border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant">
+              <span class="font-headline text-label-md text-light-on-surface font-semibold">BRIGHT AI</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">close</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface">النواة المركزية · Kernel</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">محرك المخاطر · Risk Engine</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface">المحادثة الآمنة · Secure Chat</span>
+          </div>
+          <div class="flex-1 bg-light-on-surface/35"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Live Interactive Mobile Drawer Overlay -->
+    <div id="live-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex justify-start">
+      <aside aria-label="قائمة التنقل على الجوال" class="w-72 bg-light-surface-container-low border-l border-light-outline-variant min-h-[884px] p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <span class="font-headline text-title-md text-light-on-surface">AIGAS KERNEL</span>
+            <button id="close-drawer-btn" type="button" aria-label="إغلاق القائمة" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-gutter-xs">
+            <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="px-gutter-sm py-gutter-sm rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container">النواة المركزية · Kernel</a>
+            <a href="../aigas-risk-engine/RiskEngineWorkspace.html" class="px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">محرك المخاطر · Risk Engine</a>
+            <a href="../secure-chat-citation/SecureChatCitation.html" class="px-gutter-sm py-gutter-sm rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container">المحادثة الآمنة · Secure Chat</a>
+          </nav>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">د. سارة القحطاني · PROD-RUH-01</div>
+      </aside>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('open-drawer-btn');
+      var closeBtn = document.getElementById('close-drawer-btn');
+      var drawer = document.getElementById('live-drawer-backdrop');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Engine — حالات المحاكاة والتصفية والبيانات الفارغة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified Right-Side RTL Navigation Rail (Shell Parity) -->
+    <aside class="w-full lg:w-[248px] shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-l border-light-outline-variant flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded-sm bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="6" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                <rect x="10" y="2" width="6" height="6" stroke="#7AC4BC" stroke-width="1.5"></rect>
+                <rect x="2" y="10" width="14" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-light-on-surface font-semibold leading-tight">BRIGHT AI</span>
+              <span class="font-mono text-mono-sm text-light-primary leading-tight">AIGAS KERNEL</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs bg-light-surface-container border border-light-outline-variant">v4.2</span>
+        </div>
+
+        <div class="p-gutter-md border-b border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">مساحة العمل السيادية</span>
+          <div class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-right">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-light-on-surface truncate">مختبر النماذج السيادي</span>
+              <span class="font-mono text-mono-sm text-light-primary">LAB-SEC-09</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+
+        <nav aria-label="التنقل الرئيسي للمنصة" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm mb-gutter-2xs">منظومات الحوكمة</span>
+
+          <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">hub</span>
+              <span>النواة المركزية · Kernel</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">01</span>
+          </a>
+
+          <a href="../aigas-security-investigation/SecurityInvestigation.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">security</span>
+              <span>جدار الحماية · AI Firewall</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary">نشط</span>
+          </a>
+
+          <a href="../aigas-risk-engine/RiskEngineWorkspace.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+              <span>محرك المخاطر · Risk Engine</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">0</span>
+          </a>
+
+          <a href="../aigas-kernel-workspace/KernelWorkspace.html#human-gate" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">how_to_reg</span>
+              <span>البوابة البشرية · Human Gate</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-warning-container text-on-warning-container px-gutter-xs rounded-xs tabular-nums">3</span>
+          </a>
+
+          <a href="../aigas-kernel-workspace/KernelWorkspace.html#evidence-ledger" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">fact_check</span>
+              <span>سجل الأدلة · Ledger</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">verified</span>
+          </a>
+
+          <a href="../secure-chat-citation/SecureChatCitation.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">forum</span>
+              <span>المحادثة الآمنة · Secure Chat</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">TLS</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant">الإطار التنظيمي</span>
+          <span class="font-mono text-mono-sm text-light-on-surface">SDAIA · PDPL</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <div class="w-7 h-7 rounded-sm bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">س</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface truncate">د. سارة القحطاني</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate">كبير مسؤولي الحوكمة</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Analytical Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-xl h-14 flex items-center justify-between gap-gutter-lg">
+        <div class="relative flex-1 max-w-xl">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute right-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="بحث في نقاط المخاطر والضوابط" placeholder="ابحث برمز الخطر، الضابط، أو بصمة الدليل..." class="w-full pr-gutter-2xl pl-gutter-2xl py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary font-body text-body-sm">
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-light-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none">⌘K</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container border border-success/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm">النواة متصلة · 99.98%</span>
+          </span>
+          <button type="button" aria-label="تنبيهات المخاطر" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] min-w-0">
+
+        <main class="min-w-0 flex flex-col gap-gutter-xl px-gutter-xl py-gutter-xl border-b xl:border-b-0 xl:border-l border-light-outline-variant">
+
+          <!-- Header -->
+          <section class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-2xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary">RISK-ENGINE · LAB-SEC-09</span>
+                <span class="text-light-on-surface-variant">/</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">حالات التصفية والمحاكاة والبيانات الفارغة</span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">نتائج التصفية المشددة ومحاكاة السيناريو</h1>
+            </div>
+            <a href="../aigas-risk-engine/RiskEngineWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span>إعادة ضبط المرشحات والعودة للبيانات الكاملة</span>
+            </a>
+          </section>
+
+          <!-- State 1: Filters Applied Banner -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface font-medium">المرشحات المطبقة حالياً:</span>
+              <span class="font-mono text-mono-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-xs border border-light-primary/30">البيئة: LAB-SEC-09</span>
+              <span class="font-mono text-mono-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-xs border border-light-primary/30">الفئة: حقن الأوامر</span>
+              <span class="font-mono text-mono-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-xs border border-light-primary/30">الفترة: آخر 24 ساعة</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">النتائج المطابقة: 0 سجلات</span>
+          </section>
+
+          <!-- State 2: Simulation Parameters Changed -->
+          <section class="bg-light-surface-container-lowest border border-warning rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">science</span>
+                <h2 class="font-title text-title-md text-light-on-surface">معاملات المحاكاة المعدّلة (وضع التجربة نشط)</h2>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-0.5 rounded-xs">النتائج توضيحية وليست منهجية رسمية</span>
+                <span class="font-mono text-mono-md text-success bg-success-container px-gutter-sm py-0.5 rounded-xs tabular-nums">المتبقي المحاكى: 19 / 100 (-53)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">تغطية التنقيح الدلالي</span>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">100% (معدّل)</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">صرامة حجب الحقن</span>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">5 / 5 (معدّل)</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">العزل السيادي الكامل</span>
+                <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs">مفعّل</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- State 3: Empty / Unavailable Data States (Chart + Evidence Table) -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+
+            <!-- Empty Trend Chart State -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-[240px]">
+              <div class="w-10 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">show_chart</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-sm">
+                <h3 class="font-title text-title-md text-light-on-surface">لا تتوفر بيانات زمنية للنطاق المصفّى</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  بيئة <span class="font-mono">LAB-SEC-09</span> معزولة للاختبار ولم تسجّل حوادث حقن أوامر خلال آخر 24 ساعة.
+                </p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-0.5 rounded-xs border border-light-outline-variant">حالة المصدر: غير متاح في النطاق المحدد</span>
+            </div>
+
+            <!-- Empty Evidence Table State -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-[240px]">
+              <div class="w-10 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-sm">
+                <h3 class="font-title text-title-md text-light-on-surface">سجل الأدلة فارغ (0 سجلات)</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  لم يتم العثور على أدلة تدقيق تطابق المرشحات الثلاثة المطبقة. قم بتوسيع النطاق الزمني أو إزالة مرشح البيئة.
+                </p>
+              </div>
+              <a href="../aigas-risk-engine/RiskEngineWorkspace.html" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">
+                عرض جميع البيئات (PROD-RUH-01)
+              </a>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Empty Inspector State -->
+        <aside aria-label="فاحص نقطة الخطر" class="bg-light-surface-container-low/70 p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-title-md text-light-on-surface">فاحص نقطة الخطر</h2>
+            <span class="font-mono text-mono-sm bg-restricted-container text-on-restricted-container px-gutter-xs py-0.5 rounded-xs">غير محدد</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">ads_click</span>
+            <h3 class="font-title text-title-md text-light-on-surface">لا توجد نقطة خطر محددة</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              أعد ضبط المرشحات للعودة إلى مصفوفة المخاطر النشطة واختيار إحدى النقاط للمعاينة.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

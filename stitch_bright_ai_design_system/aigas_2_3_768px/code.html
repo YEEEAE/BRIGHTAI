@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIGAS المتجاوب (2/3) — الجهاز اللوحي 768px</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tablet Top Bar with RTL Nav Drawer Trigger & Contextual Inspector Trigger -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="tablet-nav-btn" type="button" aria-label="فتح قائمة التنقل" class="min-w-[44px] min-h-[44px] rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface font-semibold leading-tight">BRIGHT AI AIGAS</span>
+          <span class="font-mono text-mono-sm text-light-primary leading-tight" dir="ltr">TABLET · 768px · PROD-RUH-01</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="tablet-drawer-btn" type="button" class="min-h-[40px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
+          <span>فاحص الأدلة (EVD-9041)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Tablet 2-Column Adapted Grid -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Adapted Risk Matrix + Interactive Chart Side-by-Side -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface">مصفوفة المخاطر</h2>
+            <span class="font-mono text-mono-sm text-danger" dir="ltr">R-01: 78</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs" dir="ltr">
+            <div class="h-11 rounded-xs bg-warning-container/60 border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm">M-1</div>
+            <div class="h-11 rounded-xs bg-danger-container/70 border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm">H-2</div>
+            <button type="button" class="h-11 rounded-xs bg-light-primary border-2 border-light-on-surface flex items-center justify-center font-mono text-mono-sm text-light-on-primary">R-01</button>
+            <div class="h-11 rounded-xs bg-success-container/60 border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm">L-1</div>
+            <div class="h-11 rounded-xs bg-warning-container/60 border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm">M-2</div>
+            <div class="h-11 rounded-xs bg-danger-container/50 border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm">H-1</div>
+          </div>
+        </section>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface">اتجاه المخاطر</h2>
+            <span class="font-mono text-mono-sm text-light-primary" dir="ltr">10:00 → 14:00</span>
+          </div>
+          <div dir="ltr" class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xs">
+            <svg viewBox="0 0 260 80" class="w-full h-20" role="img" aria-label="اتجاه المخاطر">
+              <line x1="15" y1="64" x2="245" y2="64" stroke="#D8D3C8" stroke-width="1"></line>
+              <polyline fill="none" stroke="#0E5A54" stroke-width="2" points="20,54 75,46 135,38 195,20 240,30"></polyline>
+              <circle cx="195" cy="20" r="4" fill="#991B1B"></circle>
+              <text x="15" y="76" font-size="9" fill="#4C4E52" font-family="IBM Plex Mono">10:00</text>
+              <text x="215" y="76" font-size="9" fill="#4C4E52" font-family="IBM Plex Mono">14:00</text>
+            </svg>
+          </div>
+        </section>
+      </div>
+
+      <!-- Responsive Analytical Table (Tablet Priority Columns) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">الأحداث التحليلية</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">مرر أو انقر للفحص</span>
+        </div>
+        <table class="w-full text-right text-body-sm">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+            <tr>
+              <th class="px-gutter-md py-gutter-xs">المعرف</th>
+              <th class="px-gutter-md py-gutter-xs">الحدث والسياسة</th>
+              <th class="px-gutter-md py-gutter-xs">الحالة</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="bg-light-primary-container/20">
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-primary" dir="ltr">EVT-882</td>
+              <td class="px-gutter-md py-gutter-sm text-light-on-surface">نقل هوية وطنية · <span class="font-mono text-mono-sm" dir="ltr">PDPL-ART-29</span></td>
+              <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-xs bg-danger-container text-on-danger-container font-label text-label-sm">محجوب</span></td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-primary" dir="ltr">EVT-881</td>
+              <td class="px-gutter-md py-gutter-sm text-light-on-surface">إطلاق <span class="font-mono text-mono-sm" dir="ltr">pricing-v3.4</span> · <span class="font-mono text-mono-sm" dir="ltr">AIGAS-POL-12</span></td>
+              <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-xs bg-warning-container text-on-warning-container font-label text-label-sm">مراجعة</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- AI Advisory + Accessible Form -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <section class="bg-light-tertiary-container/60 border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-tertiary-container">توصية AI</span>
+            <span class="font-mono text-mono-sm text-light-tertiary">غير ملزم</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface">تطبيق <span class="font-mono" dir="ltr">AIGAS-PII-MASK</span> داخل الرياض يخفض الخطر إلى 19/100.</p>
+        </section>
+
+        <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <label for="tablet-action" class="font-label text-label-sm text-light-on-surface">القرار البشري</label>
+          <select id="tablet-action" class="min-h-[44px] rounded-sm border-light-outline-variant bg-light-surface text-body-sm">
+            <option>الموافقة المشروطة بالتقنيع</option>
+            <option>رفض النقل</option>
+          </select>
+          <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">تأكيد القرار</button>
+        </form>
+      </div>
+
+      <!-- Inline Evidence Summary + Viewport Links -->
+      <div class="flex items-center justify-between p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm text-body-sm">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" dir="ltr">EVD-9041 · sha256:9f4a...c812</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../responsive-aigas-desktop/ResponsiveAIGASDesktop.html" class="font-mono text-mono-sm text-light-primary">1440px</a>
+          <a href="../responsive-aigas-mobile/ResponsiveAIGASMobile.html" class="font-mono text-mono-sm text-light-primary">390px</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Slide-Over Contextual Evidence Drawer -->
+    <div id="tablet-drawer" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex justify-end">
+      <aside class="w-80 bg-light-surface-container-lowest border-r border-light-outline-variant h-full p-gutter-lg flex flex-col justify-between">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <span class="font-title text-title-md text-light-on-surface">فاحص الأدلة السياقي</span>
+            <button id="close-tablet-drawer" type="button" aria-label="إغلاق" class="min-w-[40px] min-h-[40px] flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface">تم رصد 14,200 سجل يحتوي على <span class="font-mono" dir="ltr">national_id_raw</span> غير مقنّع.</p>
+        </div>
+        <span class="font-mono text-mono-sm text-success" dir="ltr">VERIFIED · sha256:9f4a...c812</span>
+      </aside>
+    </div>
+
+  </div>
+  <script>
+    const d = document.getElementById('tablet-drawer');
+    document.getElementById('tablet-drawer-btn')?.addEventListener('click', () => { d.hidden = false; });
+    document.getElementById('close-tablet-drawer')?.addEventListener('click', () => { d.hidden = true; });
+  </script>
+
+
+</body></html>

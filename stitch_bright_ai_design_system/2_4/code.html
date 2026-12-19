@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حالات التفاعل (2/4) — المصفوفة والخط الزمني والانتقال</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          <span>النواة</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-mono text-mono-sm text-light-primary">MOTION-SPEC · 2/4</span>
+          <h1 class="font-headline text-title-lg text-light-on-surface">حالات التفاعل الدقيقة — المصفوفة والخط الزمني والانتقال بين المنظومات</h1>
+        </div>
+      </div>
+
+      <nav aria-label="سلسلة حالات التفاعل" class="flex flex-wrap items-center gap-gutter-xs">
+        <a href="../interaction-states-ai-workflows/InteractionStatesAIWorkflows.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">1 · الذكاء الاصطناعي</a>
+        <a href="InteractionStatesAnalyticsNav.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">2 · التحليلات والتنقل</a>
+        <a href="../interaction-states-system-resilience/InteractionStatesResilience.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">3 · التحميل والتعافي</a>
+        <a href="../interaction-states-mobile-drawer/MobileNavigationDrawerStates.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-sm">4 · درج الجوال</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-section">
+
+      <!-- Sequence 5: Risk Matrix Selection & Contextual Inspector Expansion -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">5. تحديد نقطة في مصفوفة المخاطر وتوسيع الفاحص السياقي</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">اختيار الخلية يربطها بصرياً باللوحة الجانبية عبر تمييز فوري وإظهار تفاصيل الخطر الكامن والمتبقي.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-xs">cross-highlight 150ms · inspector reveal 200ms</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm bg-light-surface-container text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs self-start">قبل · غير محدد</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div class="h-10 rounded-xs bg-warning-container/50 border border-light-outline-variant"></div>
+              <div class="h-10 rounded-xs bg-danger-container/60 border border-light-outline-variant flex items-center justify-center"><span class="px-1.5 py-0.5 rounded-xs bg-light-surface-container-lowest border border-danger font-mono text-mono-sm text-on-danger-container">R-01</span></div>
+              <div class="h-10 rounded-xs bg-danger-container/80 border border-light-outline-variant"></div>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">الفاحص: اختر نقطة للمعاينة</div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs self-start">أثناء · تحديد وتحديث</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div class="h-10 rounded-xs bg-warning-container/50 border border-light-outline-variant"></div>
+              <div class="h-10 rounded-xs bg-danger-container/60 border border-light-primary flex items-center justify-center"><span class="px-1.5 py-0.5 rounded-xs bg-light-primary text-light-on-primary ring-2 ring-light-primary ring-offset-1 font-mono text-mono-sm">R-01</span></div>
+              <div class="h-10 rounded-xs bg-danger-container/80 border border-light-outline-variant"></div>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-primary-container/50 border border-light-primary font-label text-label-sm text-light-on-primary-container">جاري تحميل بيانات R-01...</div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs self-start">مكتمل · الفاحص موسّع</span>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface font-medium">كشف الهوية الوطنية</span>
+                <span class="font-mono text-mono-sm text-danger">78/100</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">الكامن: 94 · الضابط: AIGAS-PII-MASK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sequence 6: Timeline Event Selection -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">6. اختيار حدث في الخط الزمني التفاعلي</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">تمييز الصف المحدد بحد جانبي دقيق وخلفية دلالية خفيفة مع ربطه بسجل التحقيق.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-xs">background + border-color · 150ms</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface">قبل: حجب محاولة حقن أوامر</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">12:38</span>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-primary rounded-sm p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface font-medium">أثناء: تركيز على الحدث EVT-901</span>
+            <span class="font-mono text-mono-sm text-light-primary">نشط</span>
+          </div>
+          <div class="bg-light-primary-container/40 border border-light-primary rounded-sm p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-primary-container font-medium">مكتمل: عرض السياق في الفاحص</span>
+            <span class="font-mono text-mono-sm text-light-primary">EVT-901</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sequence 7: Cross-Product Workspace Transition -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">7. الانتقال بين منظومات العمل (Cross-Product Transition)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">تبقى سكة التنقل اليمنى وشريط الأدوات ثابتين، بينما يتبدل المحتوى المركزي ومسار التنقل بسلاسة.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-xs">shell locked · content cross-fade 160ms</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm bg-light-surface-container text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs self-start">قبل · AI Firewall</span>
+            <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span>جدار الحماية · AI Firewall</span>
+              <span>نشط</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">النقر على &#34;محرك المخاطر&#34; في السكة اليمنى</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-xs py-0.5 rounded-xs self-start">أثناء · تبديل السياق</span>
+            <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">
+              <span>محرك المخاطر · Risk Engine</span>
+              <span class="font-mono text-mono-sm text-light-primary">جاري...</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">ثبات السكة اليمنى وتلاشي المحتوى السابق</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-success rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-xs py-0.5 rounded-xs self-start">مكتمل · Risk Engine</span>
+            <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span>محرك المخاطر · Risk Engine</span>
+              <span>6</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">تحديث المسار إلى RISK-ENGINE · PROD-RUH-01</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

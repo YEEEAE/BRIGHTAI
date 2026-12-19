@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Chat (4/4) — توصية تشغيلية محكومة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Conversation & Unified Platform Sidebar -->
+    <aside class="w-full lg:w-[264px] shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-l border-light-outline-variant flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded-sm bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="6" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                <rect x="10" y="2" width="6" height="6" stroke="#7AC4BC" stroke-width="1.5"></rect>
+                <rect x="2" y="10" width="14" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-light-on-surface font-semibold leading-tight">BRIGHT AI</span>
+              <span class="font-mono text-mono-sm text-light-primary leading-tight">SECURE CHAT</span>
+            </div>
+          </div>
+          <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="font-label text-label-sm text-light-primary hover:underline">النواة</a>
+        </div>
+
+        <div class="p-gutter-md border-b border-light-outline-variant">
+          <button type="button" class="w-full flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>جلسة حوكمة جديدة</span>
+          </button>
+        </div>
+
+        <nav aria-label="سجل المحادثات التوليدية" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm mb-gutter-2xs">المحادثات النشطة</span>
+
+          <a href="../secure-chat-citation/SecureChatCitation.html" class="px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container flex flex-col gap-gutter-2xs transition-colors duration-state-change">
+            <span class="font-label text-label-md">ضوابط نقل البيانات PDPL-29</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">شاشة 1 · شرح موثق بالأدلة</span>
+          </a>
+
+          <a href="../secure-chat-risk-analysis/SecureChatRiskAnalysis.html" class="px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container flex flex-col gap-gutter-2xs transition-colors duration-state-change">
+            <span class="font-label text-label-md">تقييم مخاطر AIGAS-LLM-04</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">شاشة 2 · تحليل ومصفوفة مخاطر</span>
+          </a>
+
+          <a href="../secure-chat-comparison/SecureChatComparison.html" class="px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container flex flex-col gap-gutter-2xs transition-colors duration-state-change">
+            <span class="font-label text-label-md">مقارنة بدائل العزل الأمني</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">شاشة 3 · جدول مقارنة وبدائل</span>
+          </a>
+
+          <a href="SecureChatGovernedAction.html" aria-current="page" class="px-gutter-sm py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container border border-light-primary/30 flex flex-col gap-gutter-2xs">
+            <span class="font-label text-label-md font-medium">تفعيل قاعدة حجب AIGAS-FW-09</span>
+            <span class="font-mono text-mono-sm text-light-primary">شاشة 4 · إجراء تشغيلي محكوم</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center justify-between text-body-sm">
+        <span class="text-light-on-surface-variant">البيئة: PROD-RUH-01</span>
+        <span class="font-mono text-mono-sm text-success">TLS 1.3</span>
+      </div>
+    </aside>
+
+    <!-- Main Generative Workspace + Governed Execution Inspector -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <header class="h-14 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-title-md text-light-on-surface">توصية تشغيلية محكومة: تفعيل التنقيح الفوري</h1>
+          <span class="font-mono text-mono-sm bg-warning-container text-on-warning-container px-gutter-sm py-0.5 rounded-xs">نمط: إجراء تشغيلي محكوم</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">د. سارة القحطاني</span>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] min-w-0">
+
+        <main class="min-w-0 flex flex-col justify-between px-gutter-xl py-gutter-xl gap-gutter-xl border-b xl:border-b-0 xl:border-l border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-lg max-w-3xl">
+
+            <!-- User Request -->
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-8 h-8 rounded-sm bg-light-surface-container border border-light-outline-variant flex items-center justify-center font-label text-label-md text-light-on-surface shrink-0">س</div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-lg py-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface">جهّز طلب تفعيل قاعدة التنقيح الدلالي <span class="font-mono text-mono-sm text-light-primary">AIGAS-PII-MASK</span> على بيئة الإنتاج.</p>
+              </div>
+            </div>
+
+            <!-- Governed Operational Recommendation Form -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">admin_panel_settings</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface">نموذج التنفيذ المحكوم (Human Gate)</h2>
+                </div>
+                <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-0.5 rounded-xs">يتطلب تأكيداً صريحاً</span>
+              </div>
+
+              <!-- Action Permissions Strip -->
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified_user</span>
+                  <span class="font-label text-label-md text-light-on-surface">الصلاحية المطلوبة: <span class="font-mono text-light-primary">RBAC-L3</span></span>
+                </div>
+                <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-sm py-0.5 rounded-xs">متوفرة لحساب د. سارة القحطاني</span>
+              </div>
+
+              <!-- Contextual Form -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">معرّف القاعدة (للقراءة فقط)</span>
+                  <input type="text" value="AIGAS-PII-MASK" disabled class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed font-mono text-mono-md">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">نطاق التطبيق المستهدف</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant focus:border-light-primary font-body text-body-md">
+                    <option>بيئة الإنتاج — الرياض (PROD-RUH-01)</option>
+                    <option>بيئة التقييم — الدمام (STG-DMM-02)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                  <span class="font-label text-label-md text-light-on-surface">مبرر التغيير التنظيمي (مطلوب للتوثيق)</span>
+                  <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant focus:border-light-primary font-body text-body-md">الالتزام بضوابط المادة 12 من نظام PDPL ومنع ظهور أرقام الهوية الوطنية في مخرجات التمويل العقاري.</textarea>
+                </label>
+              </div>
+
+              <!-- Explicit Confirmation State -->
+              <div id="confirm-banner" hidden class="p-gutter-md rounded-sm bg-success-container border border-success/30 flex items-center justify-between">
+                <span class="font-label text-label-md text-on-success-container">تم تنفيذ القاعدة وتوثيق القرار البشري في سجل Ledger (SHA256:4B91D0).</span>
+                <span class="font-mono text-mono-sm text-success">CONFIRMED</span>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg">إلغاء</button>
+                <button id="exec-governed-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container">
+                  <span data-design-text-token="label-lg">تأكيد التنفيذ الموقّع</span>
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Composer -->
+          <div class="max-w-3xl bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md flex items-center gap-gutter-sm">
+            <input type="text" aria-label="استفسار متابعة" placeholder="أدخل تعليمات إضافية أو اطلب التراجع..." class="flex-1 px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary font-body text-body-md">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">إرسال</button>
+          </div>
+        </main>
+
+        <!-- Pre-Execution Ledger Preview Inspector -->
+        <aside aria-label="معاينة سجل التدقيق" class="bg-light-surface-container-low/70 p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-title-md text-light-on-surface">معاينة أثر السجل (Ledger)</h2>
+            <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-xs py-0.5 rounded-xs">DRY-RUN</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">التغييرات المتوقعة عند التأكيد:</span>
+            <pre dir="ltr" class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface overflow-x-auto">+ rule: AIGAS-PII-MASK
++ scope: PROD-RUH-01
++ mode: ENFORCE_REDACTION
++ approver: s.alqahtani</pre>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('exec-governed-btn');
+      var banner = document.getElementById('confirm-banner');
+      if (btn && banner) {
+        btn.addEventListener('click', function () {
+          banner.hidden = false;
+          btn.disabled = true;
+          btn.textContent = 'تم التنفيذ والتوثيق';
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('bg-success-container', 'text-on-success-container');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Gate (2/4) — سياق القرار</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#991B1B',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0E5A54',
+        'on-info': '#FFFFFF',
+        'info-container': '#E5F1EF',
+        'on-info-container': '#0A3F3B',
+        'restricted': '#4B5563',
+        'on-restricted': '#FFFFFF',
+        'restricted-container': '#EFECE4',
+        'on-restricted-container': '#374151',
+        'light-primary': '#0E5A54',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5F1EF',
+        'light-on-primary-container': '#0A3F3B',
+        'light-secondary': '#4A5D5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECEA',
+        'light-on-secondary-container': '#2B3635',
+        'light-tertiary': '#7A5C38',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5EFE6',
+        'light-on-tertiary-container': '#4A361E',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#1A1B1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#EAE6DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E7E3D9',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#1A1B1D',
+        'light-surface-variant': '#EAE6DD',
+        'light-on-surface-variant': '#4C4E52',
+        'light-outline': '#6E7075',
+        'light-outline-variant': '#D8D3C8',
+        'light-inverse-surface': '#1A1B1D',
+        'light-inverse-on-surface': '#FAF8F4',
+        'light-inverse-primary': '#7AC4BC',
+        'dark-primary': '#7AC4BC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#135D58',
+        'dark-on-primary-container': '#E5F1EF',
+        'dark-secondary': '#B2CCC8',
+        'dark-on-secondary': '#1D3432',
+        'dark-secondary-container': '#364D4B',
+        'dark-on-secondary-container': '#E8ECEA',
+        'dark-tertiary': '#D6B892',
+        'dark-on-tertiary': '#3D2B16',
+        'dark-tertiary-container': '#594125',
+        'dark-on-tertiary-container': '#F5EFE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141615',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#141615',
+        'dark-surface-dim': '#0E100F',
+        'dark-surface-bright': '#2A2D2B',
+        'dark-surface-container-lowest': '#0E100F',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#212423',
+        'dark-surface-container-high': '#2B2E2D',
+        'dark-surface-container-highest': '#353937',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-variant': '#2B2E2D',
+        'dark-on-surface-variant': '#C4C1B8',
+        'dark-outline': '#8E9190',
+        'dark-outline-variant': '#3A3D3B',
+        'dark-inverse-surface': '#F2EFE9',
+        'dark-inverse-on-surface': '#1A1B1D',
+        'dark-inverse-primary': '#0E5A54',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified Right-Side RTL Navigation Rail -->
+    <aside class="w-full lg:w-[248px] shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-l border-light-outline-variant flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded-sm bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="6" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                <rect x="10" y="2" width="6" height="6" stroke="#7AC4BC" stroke-width="1.5"></rect>
+                <rect x="2" y="10" width="14" height="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-light-on-surface font-semibold leading-tight">BRIGHT AI</span>
+              <span class="font-mono text-mono-sm text-light-primary leading-tight">HUMAN GATE</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant px-gutter-xs py-0.5 rounded-xs bg-light-surface-container border border-light-outline-variant">v4.2</span>
+        </div>
+
+        <div class="p-gutter-md border-b border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">مساحة العمل السيادية</span>
+          <div class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-light-on-surface truncate">بيئة الإنتاج — الرياض</span>
+              <span class="font-mono text-mono-sm text-light-primary" dir="ltr">PROD-RUH-01</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <nav aria-label="التنقل الرئيسي للمنصة" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm mb-gutter-2xs">منظومات الحوكمة</span>
+          <a href="../aigas-kernel-workspace/KernelWorkspace.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">hub</span>
+              <span>النواة المركزية · Kernel</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">01</span>
+          </a>
+          <a href="../aigas-security-investigation/SecurityInvestigation.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">security</span>
+              <span>جدار الحماية · AI Firewall</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-primary">نشط</span>
+          </a>
+          <a href="../aigas-risk-engine/RiskEngineWorkspace.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">analytics</span>
+              <span>محرك المخاطر · Risk Engine</span>
+            </span>
+            <span class="font-mono text-mono-sm text-warning tabular-nums">4</span>
+          </a>
+          <a href="../human-gate-overview/HumanGateOverview.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+              <span>البوابة البشرية · Human Gate</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-light-on-primary/15 px-gutter-xs rounded-xs tabular-nums">3</span>
+          </a>
+          <a href="../secure-chat-citation/SecureChatCitation.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">forum</span>
+              <span>المحادثة الآمنة · Secure Chat</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">TLS</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant">الإطار التنظيمي</span>
+          <span class="font-mono text-mono-sm text-light-on-surface" dir="ltr">SDAIA · PDPL</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <div class="w-7 h-7 rounded-sm bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">س</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface truncate">د. سارة القحطاني</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate">سلطة القرار البشري</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Consistent Case Context Header -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-mono text-mono-md px-gutter-sm py-gutter-2xs rounded-xs bg-light-surface-container border border-light-outline-variant text-light-on-surface" dir="ltr">HG-2026-0418</span>
+            <h1 class="font-headline text-headline-md text-light-on-surface">استثناء معالجة بيانات عملاء خارج النطاق السيادي — نموذج التسعير v3.4</h1>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container">بانتظار القرار البشري</span>
+            <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant tabular-nums" dir="ltr">SLA 01:42:15</span>
+          </div>
+        </div>
+
+        <!-- 4-Level Progressive Disclosure Stepper -->
+        <nav aria-label="مستويات التدرج المعرفي للمراجعة" class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../human-gate-overview/HumanGateOverview.html" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md flex items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-light-primary">1/4</span>
+            <span>نظرة عامة للمراجعة</span>
+          </a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_left</span>
+          <a href="HumanGateDecisionContext.html" aria-current="step" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md flex items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm">2/4</span>
+            <span>سياق القرار</span>
+          </a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_left</span>
+          <a href="../human-gate-evidence/HumanGateEvidenceInvestigation.html" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md flex items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-light-primary">3/4</span>
+            <span>التحقيق في الأدلة</span>
+          </a>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">chevron_left</span>
+          <a href="../human-gate-technical-audit/HumanGateTechnicalAudit.html" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md flex items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm text-light-primary">4/4</span>
+            <span>التدقيق التقني</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Primary Column: Risk Factors + Policy Context + Decision Alternatives -->
+        <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Risk Factors Breakdown -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-lg text-light-on-surface">عوامل المخاطر المرصودة</h2>
+              <span class="font-mono text-mono-sm text-danger tabular-nums">الدرجة المركبة: 78/100</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface">1. نقل بيانات شخصية خارج الحدود السيادية</span>
+                  <span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-xs bg-danger-container text-on-danger-container">تأثير +42</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">الوجهة المطلوبة تقع خارج مراكز البيانات المعتمدة داخل المملكة دون قرار كفاية تنظيمي ساري.</p>
+              </div>
+              <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface">2. غياب تقنيع الهوية الوطنية والدخل</span>
+                  <span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-xs bg-warning-container text-on-warning-container">تأثير +26</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">تحتوي الحزمة على 14,200 سجل بهوية صريحة قابلة للربط المباشر بالأفراد.</p>
+              </div>
+              <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface">3. صلاحية مؤقتة منتهية لمسار الاستثناء السابق</span>
+                  <span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant">تأثير +10</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">انتهت مدة الاعتماد التجريبي السابق قبل 11 يوماً ولم تُجدد موافقة مالك البيانات.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Relevant Policy Context (Expandable) -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-lg text-light-on-surface">السياق التنظيمي والسياسات المطبقة</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">3 ضوابط حاكمة</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-primary" dir="ltr">PDPL-ART-29</span>
+                  <span class="font-label text-label-sm text-danger">تعارض</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface">حظر نقل البيانات الشخصية خارج المملكة إلا وفق الضوابط المعتمدة.</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-primary" dir="ltr">SDAIA-GOV-04</span>
+                  <span class="font-label text-label-sm text-warning">مشروط</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface">إلزامية تقنيع البيانات الحساسة قبل تمريرها لنماذج الاستدلال.</span>
+              </div>
+              <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-primary" dir="ltr">AIGAS-POL-12</span>
+                  <span class="font-label text-label-sm text-success">متوافق</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface">إلزامية بوابة القرار البشري لأي استثناء يتجاوز حد الخطر 65.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Selectable Decision Alternatives -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 class="font-title text-title-lg text-light-on-surface">بدائل القرار المتاحة للمراجع البشري</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant">اختر بديلاً لمعاينة أثره</span>
+            </div>
+
+            <div id="alternatives-list" class="flex flex-col gap-gutter-sm">
+              <button type="button" data-alt="mask" class="alt-option text-right p-gutter-md rounded-sm border-2 border-light-primary bg-light-primary-container/25 flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-2xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface">البديل أ: الموافقة المشروطة بالتقنيع داخل الرياض</span>
+                    <span class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-success-container text-on-success-container">يخفض الخطر إلى 19/100</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">إلزام المسار بتطبيق ضابط <span class="font-mono text-mono-sm" dir="ltr">AIGAS-PII-MASK</span> وتشغيل الاستدلال محلياً في <span class="font-mono text-mono-sm" dir="ltr">PROD-RUH-01</span>.</p>
+                </div>
+                <span class="font-label text-label-sm text-light-primary shrink-0">محدد</span>
+              </button>
+
+              <button type="button" data-alt="reject" class="alt-option text-right p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low hover:border-light-outline flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-2xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface">البديل ب: رفض النقل وإلغاء الطلب نهائياً</span>
+                    <span class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-light-surface-container text-light-on-surface-variant">خطر متبقٍ 0/100</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">إغلاق الطلب وتوجيه إشعار امتثال إلزامي لفريق التسعير الذكي لإعادة التصميم.</p>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">اختيار</span>
+              </button>
+
+              <button type="button" data-alt="defer" class="alt-option text-right p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low hover:border-light-outline flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-2xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface">البديل ج: تأجيل القرار وطلب استيفاء المستندات</span>
+                    <span class="font-label text-label-sm px-gutter-xs py-0.5 rounded-xs bg-warning-container text-on-warning-container">تعليق مؤقت</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">الانتقال إلى المستوى 3 لطلب موافقة مالك البيانات الموقعة وشهادة التشفير.</p>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">اختيار</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Secondary Column: AI Advisory Insights (Separated) + Human Decision Authority -->
+        <aside class="xl:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- AI Advisory Insights (Explicitly Non-Authoritative) -->
+          <section class="bg-light-tertiary-container/60 border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <span class="font-title text-title-md text-light-on-tertiary-container">رؤى استشارية (AI Advisory)</span>
+              <span class="font-mono text-mono-sm text-light-tertiary">غير ملزمة</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface leading-relaxed">
+              تُظهر المقارنة المعيارية أن البديل (أ) يحافظ على زمن استجابة النموذج دون مخالفة المادة 29، بينما يؤدي رفض الطلب دون بديل إلى تأخير دورة التسعير 48 ساعة.
+            </p>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-sm flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">درجة ثقة التحليل الآلي</span>
+              <span class="font-mono text-mono-sm text-light-on-surface">94.2%</span>
+            </div>
+          </section>
+
+          <!-- Exclusive Human Decision Authority -->
+          <section class="bg-light-surface-container-lowest border border-light-primary rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">how_to_reg</span>
+              <h2 class="font-title text-title-md text-light-on-surface">سلطة القرار البشري</h2>
+            </div>
+            <div id="selected-alt-summary" class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-2xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">البديل المحدد حالياً</span>
+              <span id="selected-alt-title" class="font-title text-title-md text-light-primary">البديل أ: الموافقة المشروطة بالتقنيع داخل الرياض</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <button id="commit-decision-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+                اعتماد القرار المحدد وتوقيعه
+              </button>
+              <a href="../human-gate-evidence/HumanGateEvidenceInvestigation.html" class="w-full py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md text-center hover:border-light-primary transition-colors">
+                فحص الأدلة قبل القرار (المستوى 3)
+              </a>
+            </div>
+            <p id="decision-feedback" hidden class="font-body text-body-sm text-on-success-container bg-success-container p-gutter-sm rounded-sm">
+              تم تسجيل القرار البشري وتوثيقه في سجل الأدلة.
+            </p>
+          </section>
+
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const options = document.querySelectorAll('.alt-option');
+    const titleEl = document.getElementById('selected-alt-title');
+    const titles = {
+      mask: 'البديل أ: الموافقة المشروطة بالتقنيع داخل الرياض',
+      reject: 'البديل ب: رفض النقل وإلغاء الطلب نهائياً',
+      defer: 'البديل ج: تأجيل القرار وطلب استيفاء المستندات'
+    };
+    options.forEach(btn => {
+      btn.addEventListener('click', () => {
+        options.forEach(o => {
+          o.classList.remove('border-2', 'border-light-primary', 'bg-light-primary-container/25');
+          o.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+        });
+        btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+        btn.classList.add('border-2', 'border-light-primary', 'bg-light-primary-container/25');
+        titleEl.textContent = titles[btn.dataset.alt];
+      });
+    });
+    document.getElementById('commit-decision-btn')?.addEventListener('click', () => {
+      document.getElementById('decision-feedback').hidden = false;
+    });
+  </script>
+
+
+</body></html>
