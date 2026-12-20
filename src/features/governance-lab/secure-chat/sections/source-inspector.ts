@@ -7,13 +7,15 @@
 // container so later packages (artifacts) can host richer content beside it.
 import { badge, citationTone, clear, fact, node, safeExternalUrl } from '../dom';
 import {
-  bindingLabel, citationStatusLabel, dateLabel, licensingLabel, verificationLabel,
+  bindingLabel, citationStatusLabel, dateLabel, licensingLabel, shortText, verificationLabel,
 } from '../model';
 import type { ChatResult, Citation, KnowledgeSource } from '../types';
+import type { AnalyticalInspectorView } from './analytics';
 
 export type SourceInspectorView = {
   citation: Citation | null;
   messageEvidence?: ChatResult | null;
+  analytical?: AnalyticalInspectorView | null;
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -34,9 +36,82 @@ function categoryLabel(value: string | null | undefined): string {
 function emptyState(): HTMLElement {
   const wrap = node('div', 'sc-inspector__empty');
   wrap.append(
-    node('p', 'sc-inspector__empty-title', 'اختر مرجعًا من الإجابة لعرض تفاصيل المصدر.'),
-    node('p', 'sc-inspector__empty-note', 'يعرض الفاحص هوية المصدر، والمقتطف المرجعي، وحالة التحقق، والحدود المعلنة، ورابط المصدر الرسمي عند توفره. لا تُستنتج أي معلومة غير مسترجعة من الخادم.'),
+    node('p', 'sc-inspector__empty-title', 'اختر مرجعًا من الإجابة أو عنصرًا تحليليًا لعرض تفاصيله.'),
+    node('p', 'sc-inspector__empty-note', 'يعرض الفاحص هوية المصدر ومقتطفه وحالة التحقق، أو بيانات الخطر المحدد في المصفوفة والمؤشرات والرسوم. لا تُستنتج أي قيمة غير مسترجعة من الخادم.'),
   );
+  return wrap;
+}
+
+function analyticalBody(view: AnalyticalInspectorView): HTMLElement {
+  const wrap = node('div', 'sc-analytical');
+  const head = node('div', 'sc-analytical__head');
+  head.append(badge(view.kindLabel, 'info'));
+  if (view.identifier) {
+    const code = node('code', 'sc-analytical__id sc-mono', view.identifier);
+    code.dir = 'ltr';
+    head.append(code);
+  }
+  wrap.append(head);
+  const titleRow = node('div', 'sc-analytical__title-row');
+  titleRow.append(node('h4', 'sc-analytical__title', view.title));
+  const status = badge(view.statusLabel, view.statusTone);
+  titleRow.append(status);
+  wrap.append(titleRow);
+
+  const factsSection = node('section', 'sc-analytical__section');
+  factsSection.append(node('h5', 'sc-source__label', view.factsTitle));
+  const facts = node('dl', 'sc-facts');
+  for (const item of view.facts) facts.append(fact(item.label, item.value, { mono: item.mono, dir: item.dir }));
+  factsSection.append(facts);
+  wrap.append(factsSection);
+
+  if (view.controls.length) {
+    const controlsSection = node('section', 'sc-analytical__section');
+    controlsSection.append(node('h5', 'sc-source__label', 'الضابط المرتبط'));
+    const list = node('ul', 'sc-analytical__controls');
+    for (const control of view.controls) list.append(node('li', '', control));
+    controlsSection.append(list);
+    wrap.append(controlsSection);
+  }
+
+  const evidenceSection = node('section', 'sc-analytical__section');
+  evidenceSection.append(node('h5', 'sc-source__label', 'الأدلة المرتبطة'));
+  if (view.evidence.length) {
+    const list = node('ul', 'sc-analytical__evidence');
+    for (const ref of view.evidence) {
+      const item = node('li', 'sc-analytical__evidence-item');
+      item.append(node('span', 'sc-analytical__evidence-label', ref.label));
+      const code = node('code', 'sc-mono sc-analytical__ref', shortText(ref.ref, 40));
+      code.dir = 'ltr';
+      code.title = ref.ref;
+      item.append(code);
+      list.append(item);
+    }
+    evidenceSection.append(list);
+  } else {
+    evidenceSection.append(node('p', 'sc-source__note', 'لم تُرفق مراجع أدلة بهذه الاستجابة.'));
+  }
+  evidenceSection.append(node('p', 'sc-source__note', 'الإشارة إلى مرجع دليل لا تعني أن كل استنتاج مدعوم به؛ راجع المصدر قبل الاعتماد.'));
+  wrap.append(evidenceSection);
+
+  if (view.interpretation) {
+    const section = node('section', 'sc-analytical__section sc-analytical__interpretation');
+    const labelRow = node('div', 'sc-analytical__label-row');
+    labelRow.append(node('h5', 'sc-source__label', 'التفسير الاستشاري'), badge('تفسير استشاري', 'warning'));
+    section.append(labelRow, node('p', 'sc-analytical__paragraph', view.interpretation));
+    wrap.append(section);
+  }
+
+  if (view.missing.length) {
+    const section = node('section', 'sc-analytical__section sc-analytical__missing');
+    section.append(node('h5', 'sc-source__label', 'معلومات غير متوفرة'));
+    const list = node('ul', 'sc-analytical__missing-list');
+    for (const item of view.missing) list.append(node('li', '', item));
+    section.append(list);
+    wrap.append(section);
+  }
+
+  wrap.append(node('p', 'sc-source__note sc-source__note--trust', view.note));
   return wrap;
 }
 
@@ -148,7 +223,11 @@ function sourceBody(citation: Citation, source: KnowledgeSource): HTMLElement {
 
 export function renderSourceInspector(host: HTMLElement, view: SourceInspectorView): void {
   clear(host);
-  const { citation } = view;
+  const { citation, analytical } = view;
+  if (analytical) {
+    host.append(analyticalBody(analytical));
+    return;
+  }
   if (!citation) {
     host.append(emptyState());
     return;

@@ -10,6 +10,7 @@ import { crossProductFactsFromWorkflowContext } from '../ai/cross-product-contex
 import { buildIntelligenceContract, mapAiOutput } from '../ai/output-contract.mjs';
 import { richBlockSchema, SECURE_CHAT_MODEL_BLOCKS, buildRichOutput } from '../ai/rich-output.mjs';
 import { buildCapabilityGenerativeUI, buildOperationGenerativeUI, buildRestrictedGenerativeUI, augmentDeterministicRichOutput } from '../ai/generative-ui/engine.mjs';
+import { contextualControl } from '../risk-engine/core.mjs';
 import { blockEvidenceHashes } from '../ai/generative-ui/contract.mjs';
 import { parseEvidenceQuery, buildEvidenceSearchSql } from '../ai/evidence-query.mjs';
 import { CAPABILITY_BY_ID, capabilityScenarioIdForOperation } from '../ai/capability-catalog.mjs';
@@ -2810,7 +2811,11 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
     const synthetic = chatSyntheticRequest(body);
     const history = body.history ?? [];
     const assessment = (await db.query(
-      'SELECT id, asset_id, likelihood, impact FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+      `SELECT a.id, a.asset_id, a.asset_version, a.likelihood, a.impact, a.score, a.risk_level, a.method_version,
+              s.name AS asset_name, s.purpose AS asset_purpose
+         FROM public.aigas_trial_assessments a
+         JOIN public.aigas_trial_assets s ON s.id = a.asset_id AND s.tenant_id = a.tenant_id
+        WHERE a.tenant_id=$1 AND a.id=$2 AND a.created_by=$3`,
       [tenantId, body.assessment_id, identity.userId],
     )).rows[0];
     if (!assessment) throw trialError('ASSESSMENT_REQUIRED', 'اختر تقييم مخاطر محفوظًا في مساحة التجربة.', 422);
@@ -2935,11 +2940,33 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
         }
       }
     }
+    const assessmentContext = {
+      id: assessment.id,
+      asset_id: assessment.asset_id,
+      asset_name: String(assessment.asset_name ?? 'أصل التجربة').slice(0, 160),
+      likelihood: assessment.likelihood,
+      impact: assessment.impact,
+      score: risk.score,
+      risk_level: risk.risk_level,
+      method_version: assessment.method_version,
+      requires_human_review: risk.requires_human_review === true,
+      suggested_control: contextualControl(
+        { name: assessment.asset_name, purpose: assessment.asset_purpose },
+        risk.risk_level,
+      ).slice(0, 800),
+      interpretation_scope: 'DETERMINISTIC_METHODOLOGY_DRAFT',
+    };
+    const approvalStatus = approvalId
+      ? (approval?.status === 'PENDING' && Date.parse(approval.expires_at) <= Date.parse(now) ? 'EXPIRED' : approval?.status ?? 'UNAVAILABLE')
+      : null;
     const metadata = { correlation_id: correlationId, evidence_hash: event.hash, rule: check.rule,
       risk_level: risk.risk_level, risk_score: risk.score, assessment_id: assessment.id,
+      assessment: assessmentContext, assessment_review: {
+        required: risk.requires_human_review === true,
+        approval_status: approvalStatus,
+      },
       ...(workflowId ? { workflow_id: workflowId } : {}),
-      ...(approvalId ? { approval_id: approvalId, approval_status: approval?.status === 'PENDING' &&
-        Date.parse(approval.expires_at) <= Date.parse(now) ? 'EXPIRED' : approval?.status ?? 'UNAVAILABLE' } : {}) };
+      ...(approvalId ? { approval_id: approvalId, approval_status: approvalStatus } : {}) };
     if (review || blocked) {
       const workflowState = workflowId
         ? (await projectWorkflow(db, tenantId, workflowId)).state : null;
@@ -3136,12 +3163,16 @@ export async function completeTrialChat(identity, requestedTenant, body, signal,
       status: output.decision === 'BLOCK' ? 'BLOCKED' : 'COMPLETED',
       deterministicResult: {
         assessment_id: context.metadata.assessment_id,
+        assessment: context.metadata.assessment,
+        assessment_review: context.metadata.assessment_review,
+        ...(context.synthetic?.parameters ?? {}),
         risk_level: context.metadata.risk_level,
         risk_score: context.metadata.risk_score,
         input_decision: context.check.decision,
         output_decision: output.decision,
         output_rule: output.rule ?? null,
         firewall_output_evidence_hash: outputFirewall.hash,
+        evidence_count: [evidence.hash, outputFirewall.hash].filter(Boolean).length,
         decision,
         ...(context.metadata.approval_id ? { approval_id: context.metadata.approval_id } : {}),
         related: [{

@@ -1,6 +1,8 @@
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
+import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
 import { createChatApi } from './api';
+import { inspectorAnalyticalView } from './sections/analytics';
 import { createConversationStore, MAX_CONVERSATIONS, MAX_RETAINED_TURNS } from './state/conversation-state';
 import { createRequestState } from './state/request-state';
 import { createSelectionState } from './state/selection-state';
@@ -255,7 +257,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     for (const control of reviewBox.querySelectorAll('button')) control.disabled = request.busy() || !writable;
     get<HTMLButtonElement>('newChatBtn').disabled = request.busy();
     get('composerBox')?.classList.toggle('is-busy', request.busy());
-    inspectorToggle.hidden = !inspectorNarrow.matches || !selection.activeSourceId;
+    inspectorToggle.hidden = !inspectorNarrow.matches || !selection.hasContext;
     titleNode.textContent = conversation ? conversationTitle(conversation) : 'محادثة جديدة';
     updateSuggestions();
   }
@@ -310,12 +312,24 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         });
       }
     }
+    const activeAnalytical = selection.activeAnalytical;
+    if (activeAnalytical && !citationsByMessage.has(activeAnalytical.messageId)) {
+      selection.clearAnalytical();
+    }
     renderMessageStream(messages, {
       turns,
       messageKeyPrefix: prefix,
       activeSourceId: selection.activeSourceId,
       activeMessageId: selection.activeMessageId,
-    }, { renderMarkdown, renderGenerativeUI, renderRichResponse });
+      activeAnalytical: selection.activeAnalytical,
+    }, {
+      renderMarkdown, renderGenerativeUI, renderRichResponse,
+      onAnalyticalSelect: (next: AnalyticalSelection) => {
+        const origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        selectAnalytical(next, origin);
+      },
+    });
+    applyAnalyticalMarks();
     updateEmptyVisibility();
     updateJump();
   }
@@ -331,12 +345,48 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     if (!body) return;
     const record = selection.activeMessageId ? citationsByMessage.get(selection.activeMessageId) : undefined;
     const citation = selection.activeCitation ?? record?.citations.find(item => item.id === selection.activeSourceId) ?? null;
-    renderSourceInspector(body, { citation, messageEvidence: record?.evidence ?? null });
+    const analytical = selection.activeAnalytical
+      ? inspectorAnalyticalView(selection.activeAnalytical, record?.evidence ?? null)
+      : null;
+    renderSourceInspector(body, { citation, messageEvidence: record?.evidence ?? null, analytical });
+  }
+
+  function applyAnalyticalMarks() {
+    const active = selection.activeAnalytical;
+    const activeKey = active
+      ? `${active.messageId}::${active.blockIndex}::${active.blockType}::${active.elementId}`
+      : null;
+    for (const element of root.querySelectorAll<HTMLElement>('[data-selection-key]')) {
+      const selected = activeKey !== null && element.dataset.selectionKey === activeKey;
+      element.setAttribute('aria-pressed', String(selected));
+      element.classList.toggle('is-active', selected);
+    }
+    for (const cell of root.querySelectorAll<HTMLElement>('.ai-rich-matrix-cell')) {
+      cell.removeAttribute('data-selected');
+    }
+    if (activeKey) {
+      const target = root.querySelector<HTMLElement>(`.ai-rich-matrix-point[data-selection-key="${CSS.escape(activeKey)}"], .ai-rich-matrix-cell-btn[data-selection-key="${CSS.escape(activeKey)}"]`);
+      target?.closest<HTMLElement>('.ai-rich-matrix-cell')?.setAttribute('data-selected', 'true');
+    }
+  }
+
+  function selectAnalytical(next: AnalyticalSelection, origin?: HTMLElement | null) {
+    const conversation = store.current();
+    if (!conversation || !citationsByMessage.has(next.messageId)) return;
+    selection.selectAnalytical(next, conversation.id, origin ?? null);
+    for (const element of root.querySelectorAll<HTMLElement>('.sc-cite[data-cite-id]')) {
+      element.classList.remove('is-active');
+      element.setAttribute('aria-pressed', 'false');
+    }
+    applyAnalyticalMarks();
+    renderInspector();
+    if (inspectorNarrow.matches) openInspector();
+    syncInspectorMode();
   }
 
   function syncInspectorMode() {
     const narrowInspector = inspectorNarrow.matches;
-    inspectorToggle.hidden = !narrowInspector || !selection.activeSourceId;
+    inspectorToggle.hidden = !narrowInspector || !selection.hasContext;
     inspectorClose.hidden = !sourceInspectorDialog.open;
     if (!narrowInspector && sourceInspectorDialog.open) sourceInspectorDialog.close();
     if (!narrowInspector && sourceInspector.parentElement !== sourceInspectorSlot) sourceInspectorSlot.append(sourceInspector);
@@ -345,7 +395,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function openInspector() {
-    if (!inspectorNarrow.matches || !selection.activeCitation) return;
+    if (!inspectorNarrow.matches || !selection.hasContext) return;
     if (sourceInspector.parentElement !== sourceInspectorDialog) sourceInspectorDialog.append(sourceInspector);
     renderInspector();
     if (!sourceInspectorDialog.open) sourceInspectorDialog.showModal();
@@ -364,6 +414,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const citation = record?.citations.find(item => item.id === sourceId) ?? null;
     if (!citation) return;
     selection.select(citation, messageId, chip ?? null);
+    applyAnalyticalMarks();
     for (const element of root.querySelectorAll<HTMLElement>('.sc-cite[data-cite-id]')) {
       const active = element.dataset.citeId === sourceId && element.dataset.citeMessage === messageId;
       element.classList.toggle('is-active', active);
@@ -721,7 +772,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   });
   inspectorNarrow.addEventListener('change', syncInspectorMode);
   inspectorToggle.addEventListener('click', () => {
-    if (!selection.activeCitation) return;
+    if (!selection.hasContext) return;
     if (sourceInspectorDialog.open) closeInspector();
     else openInspector();
   });

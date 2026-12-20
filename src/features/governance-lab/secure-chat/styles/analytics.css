@@ -1,0 +1,363 @@
+/* R12.8.2-G-D05 — Adaptive analytical Generative UI in Secure Chat.
+   Risk summary, interactive matrix selection, analytical inspector and
+   chart/indicator selection styling. Logical properties only; semantic
+   tokens only; no motion when the user prefers reduced motion. */
+
+/* ── Executive risk intelligence summary ─────────────────────────────── */
+#secure-chat .sc-risk-summary {
+  margin-block-start: 14px;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-md, 12px);
+  background: var(--aigas-surface-low);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+#secure-chat .sc-risk-summary__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#secure-chat .sc-risk-summary__title {
+  margin: 0;
+  font-size: var(--aigas-text-title-sm-size, 14px);
+  font-weight: 700;
+  color: var(--aigas-ink);
+  letter-spacing: 0;
+}
+
+#secure-chat .sc-risk-summary__grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+#secure-chat .sc-risk-summary__item {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px 12px;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-surface);
+  min-inline-size: 0;
+}
+
+#secure-chat .sc-risk-summary__item[data-provenance="advisory"] {
+  border-style: dashed;
+  background: var(--aigas-surface-low);
+}
+
+#secure-chat .sc-risk-summary__item[data-missing="true"] {
+  border-style: dashed;
+}
+
+#secure-chat .sc-risk-summary__item[data-missing="true"] .sc-fact__value {
+  color: var(--aigas-ink-subtle);
+  font-weight: 500;
+}
+
+#secure-chat .sc-risk-summary__item .sc-fact__label {
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--aigas-ink-subtle);
+  margin: 0;
+}
+
+#secure-chat .sc-risk-summary__item .sc-fact__value {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--aigas-ink);
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#secure-chat .sc-risk-summary__tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--aigas-line-strong);
+  color: var(--aigas-ink-subtle);
+  white-space: nowrap;
+}
+
+#secure-chat .sc-risk-summary__tag[data-tone="warning"] {
+  color: var(--aigas-warning, #8a4b0f);
+  border-color: color-mix(in srgb, var(--aigas-warning, #8a4b0f) 45%, transparent);
+}
+
+#secure-chat .sc-risk-summary__tag[data-tone="restricted"] {
+  border-style: dashed;
+}
+
+#secure-chat .sc-risk-summary__hint-row {
+  margin-block-start: 2px;
+}
+
+#secure-chat .sc-risk-summary__hint {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--aigas-ink-subtle);
+}
+
+#secure-chat .sc-risk-summary__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--aigas-ink-subtle);
+}
+
+/* ── Analytical inspector (same container as Source Inspector) ──────── */
+#secure-chat .sc-analytical {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-surface);
+}
+
+#secure-chat .sc-analytical__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#secure-chat .sc-analytical__id {
+  color: var(--aigas-ink-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+#secure-chat .sc-analytical__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#secure-chat .sc-analytical__title {
+  margin: 0;
+  font-size: var(--aigas-text-title-md-size, 15px);
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--aigas-ink);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+  flex: 1 1 200px;
+}
+
+#secure-chat .sc-analytical__section {
+  display: grid;
+  gap: 8px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--aigas-line);
+}
+
+#secure-chat .sc-analytical__section .sc-facts { margin: 0; }
+
+#secure-chat .sc-analytical__controls,
+#secure-chat .sc-analytical__evidence,
+#secure-chat .sc-analytical__missing-list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--aigas-ink);
+}
+
+#secure-chat .sc-analytical__controls li,
+#secure-chat .sc-analytical__missing-list li { overflow-wrap: anywhere; }
+
+#secure-chat .sc-analytical__evidence-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#secure-chat .sc-analytical__evidence-label {
+  color: var(--aigas-ink-subtle);
+  font-size: 11px;
+}
+
+#secure-chat .sc-analytical__ref {
+  color: var(--aigas-ink-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+#secure-chat .sc-analytical__interpretation {
+  padding: 10px 12px;
+  border: 1px dashed var(--aigas-line-strong);
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-surface-low);
+  border-block-start-width: 1px;
+  margin-block-start: 2px;
+}
+
+#secure-chat .sc-analytical__label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#secure-chat .sc-analytical__paragraph {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--aigas-ink);
+  overflow-wrap: anywhere;
+}
+
+#secure-chat .sc-analytical__missing-list li {
+  color: var(--aigas-ink-subtle);
+}
+
+#secure-chat .sc-analytical__missing {
+  border-block-start-style: dashed;
+}
+
+/* ── Interactive matrix / metric / chart states ─────────────────────── */
+#secure-chat .ai-rich-matrix-cell[data-selected="true"] {
+  outline: 2px solid var(--aigas-accent, var(--workbench-focus, #0e5a54));
+  outline-offset: -2px;
+}
+
+#secure-chat .ai-rich-matrix-point.is-active {
+  outline: 2px solid var(--aigas-accent, var(--workbench-focus, #0e5a54));
+  outline-offset: 1px;
+  font-weight: 600;
+}
+
+#secure-chat .ai-rich-matrix-cell-btn,
+#secure-chat .ai-rich-metric-select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+#secure-chat .ai-rich-matrix-cell-btn {
+  inline-size: 100%;
+  min-block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 1px dashed transparent;
+  border-radius: var(--aigas-radius-sm, 8px);
+  background: transparent;
+  font-size: 11px;
+  color: var(--aigas-ink-subtle);
+  opacity: 0.75;
+}
+
+#secure-chat .ai-rich-matrix-cell-btn:hover,
+#secure-chat .ai-rich-matrix-cell-btn:focus-visible {
+  opacity: 1;
+  border-color: var(--aigas-line-strong);
+}
+
+#secure-chat .ai-rich-metric-select {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--aigas-radius-sm, 8px);
+  padding: 0 4px;
+  margin-inline: -4px;
+}
+
+#secure-chat .ai-rich-metric-select:hover,
+#secure-chat .ai-rich-metric-select:focus-visible,
+#secure-chat .ai-rich-metric-select[aria-pressed="true"] {
+  border-color: var(--aigas-line-strong);
+  background: var(--aigas-surface-low);
+}
+
+#secure-chat .ai-rich-line-point {
+  fill: var(--aigas-surface);
+  stroke: var(--aigas-ink);
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+
+#secure-chat .ai-rich-line-point:hover,
+#secure-chat .ai-rich-line-point:focus-visible,
+#secure-chat .ai-rich-line-point[aria-pressed="true"] {
+  fill: var(--aigas-accent, var(--workbench-focus, #0e5a54));
+  stroke: var(--aigas-accent, var(--workbench-focus, #0e5a54));
+  outline: none;
+}
+
+#secure-chat .ai-rich-line-point:focus-visible {
+  stroke-width: 3;
+}
+
+#secure-chat .ai-rich-bar:is(button) {
+  padding: 0;
+  border-inline: 0;
+  border-block-start: 0;
+  cursor: pointer;
+}
+
+#secure-chat .ai-rich-bar:is(button)[aria-pressed="true"] {
+  outline: 2px solid var(--aigas-accent, var(--workbench-focus, #0e5a54));
+  outline-offset: 1px;
+}
+
+/* ── Motion: functional only, disabled under reduced motion ─────────── */
+@media (prefers-reduced-motion: no-preference) {
+  #secure-chat .sc-risk-summary,
+  #secure-chat .sc-analytical {
+    animation: sc-analytics-enter 180ms ease-out both;
+  }
+
+  #secure-chat .ai-rich-matrix-cell,
+  #secure-chat .ai-rich-matrix-point,
+  #secure-chat .ai-rich-metric-select {
+    transition: outline-color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+}
+
+@keyframes sc-analytics-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  #secure-chat .sc-risk-summary { padding: 12px; }
+
+  #secure-chat .sc-risk-summary__grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  #secure-chat .sc-risk-summary__item { padding: 8px 10px; }
+
+  #secure-chat .ai-rich-matrix-cell { min-block-size: 46px; }
+
+  #secure-chat .ai-rich-matrix-cell-btn { font-size: 10px; }
+}
+
+@media (max-width: 520px) {
+  #secure-chat .sc-risk-summary__grid { grid-template-columns: 1fr 1fr; }
+  #secure-chat .sc-risk-summary__item .sc-fact__value { font-size: 13px; }
+}

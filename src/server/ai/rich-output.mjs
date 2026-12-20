@@ -792,6 +792,59 @@ function kernelBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   return blocks;
 }
 
+// R12.8.2-G-D05 — Verified analytical blocks for Secure Chat. Only values
+// already present in the server-owned deterministic assessment result become
+// indicators / risk matrix points; the residual estimate is absent from the
+// trial assessment model and therefore is never rendered as zero.
+function secureChatAssessmentBlocks(deterministicResult) {
+  const assessment = deterministicResult.assessment && typeof deterministicResult.assessment === 'object'
+    ? deterministicResult.assessment : null;
+  if (!assessment) return [];
+  const likelihood = finiteOrNull(assessment.likelihood);
+  const impact = finiteOrNull(assessment.impact);
+  const score = finiteOrNull(assessment.score);
+  const level = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(assessment.risk_level) ? assessment.risk_level : null;
+  const assetName = textOr(assessment.asset_name, 'التقييم المحفوظ').slice(0, 160);
+  const assessmentId = textOr(String(assessment.id ?? ''), 'assessment').slice(0, 64);
+  const blocks = [];
+  const metrics = [];
+  if (level) metrics.push({ label: 'مستوى الخطر الكامن', value: level });
+  if (score != null) metrics.push({ label: 'الدرجة', value: `${score}/9` });
+  if (likelihood != null) metrics.push({ label: 'الاحتمالية', value: String(likelihood) });
+  if (impact != null) metrics.push({ label: 'الأثر', value: String(impact) });
+  if (typeof assessment.requires_human_review === 'boolean') {
+    metrics.push({ label: 'مراجعة بشرية مطلوبة', value: assessment.requires_human_review ? 'نعم' : 'لا' });
+  }
+  const evidenceCount = finiteOrNull(deterministicResult.evidence_count);
+  if (evidenceCount != null) metrics.push({ label: 'مراجع الأدلة الموثقة', value: String(evidenceCount) });
+  if (metrics.length) blocks.push({ type: 'metric_group', title: 'مؤشرات التقييم المحفوظ', metrics });
+  if (likelihood != null && impact != null && level && [1, 2, 3].includes(likelihood) && [1, 2, 3].includes(impact)) {
+    blocks.push({
+      type: 'risk_matrix', title: 'مصفوفة المخاطر التفاعلية', scale: 3,
+      points: [{
+        id: assessmentId, label: assetName, likelihood, impact, level,
+        kind: 'inherent',
+      }],
+    });
+    blocks.push({
+      type: 'risk_comparison', title: 'الخطر الكامن والخطر المتبقي',
+      rows: [{
+        risk: assetName, inherent_level: level, residual_level: null,
+        likelihood, impact, score: score != null ? Math.trunc(score) : null,
+        residual_likelihood: null, residual_impact: null,
+      }],
+    });
+  }
+  if (typeof assessment.suggested_control === 'string' && assessment.suggested_control.trim()) {
+    blocks.push({
+      type: 'expandable_details', title: 'الضابط المقترح من محرك المخاطر',
+      paragraphs: [assessment.suggested_control.trim().slice(0, 800)],
+      default_open: false,
+    });
+  }
+  return blocks;
+}
+
 function secureChatBlocks({ aiOutput, deterministicResult, verified, blocked }) {
   const blocks = [];
   const decision = ['ALLOW', 'REDACT', 'BLOCK'].includes(deterministicResult.decision) ? deterministicResult.decision : 'UNKNOWN';
@@ -813,6 +866,7 @@ function secureChatBlocks({ aiOutput, deterministicResult, verified, blocked }) 
       severity: 'high', evidence_refs: [],
     });
   }
+  blocks.push(...secureChatAssessmentBlocks(deterministicResult));
   const modelBlocks = Array.isArray(aiOutput?.rich_blocks) ? aiOutput.rich_blocks : [];
   for (const candidate of modelBlocks.slice(0, 10)) {
     if (!SECURE_CHAT_MODEL_BLOCKS.includes(candidate?.type)) continue;

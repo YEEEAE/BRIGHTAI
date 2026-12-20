@@ -36,6 +36,14 @@ export const METRIC_SEMANTICS = Object.freeze({
     'مخاطر مرتفعة': Object.freeze(['risk.portfolio.high']),
     'فجوات الضوابط': Object.freeze(['risk.portfolio.control_gaps']),
   }),
+  'secure-chat': Object.freeze({
+    'مستوى الخطر الكامن': Object.freeze(['risk.level']),
+    'الدرجة': Object.freeze(['risk.score', 'risk.scale.max']),
+    'الاحتمالية': Object.freeze(['risk.likelihood']),
+    'الأثر': Object.freeze(['risk.impact']),
+    'مراجعة بشرية مطلوبة': Object.freeze(['secure-chat.review.required']),
+    'مراجع الأدلة الموثقة': Object.freeze(['secure-chat.evidence.count']),
+  }),
   kernel: Object.freeze({
     'حالة مسار العمل': Object.freeze(['kernel.workflow_state']),
     'نوع مسار العمل': Object.freeze(['kernel.workflow_kind']),
@@ -183,6 +191,21 @@ const LEDGER_CORE = [
   det('gap_count', 'ledger.gap.count', { unit: 'family', category: 'gap' }),
 ];
 
+const SECURE_CHAT_ASSESSMENT = [
+  det('assessment.id', 'secure-chat.assessment.id', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.asset_id', 'secure-chat.assessment.asset_id', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.asset_name', 'secure-chat.assessment.asset_name', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.likelihood', 'risk.likelihood', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.impact', 'risk.impact', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.score', 'risk.score', { group: 'assessment', unit: 'score', category: 'risk_assessment' }),
+  det('assessment.risk_level', 'risk.level', { group: 'assessment', category: 'risk_assessment' }),
+  det('assessment.method_version', 'risk.method_version', { group: 'assessment', category: 'methodology' }),
+  det('assessment.requires_human_review', 'secure-chat.review.required', { group: 'assessment', category: 'governance' }),
+  det('assessment.suggested_control', 'secure-chat.assessment.control', { group: 'assessment', category: 'control' }),
+  det('evidence_count', 'secure-chat.evidence.count', { unit: 'evidence', category: 'evidence' }),
+  ...RISK_SCALE,
+];
+
 const SECURE_CHAT_COMPLETION = [
   det('decision', 'secure-chat.decision', { category: 'decision' }),
   det('risk_level', 'secure-chat.risk_level', { category: 'decision' }),
@@ -191,6 +214,7 @@ const SECURE_CHAT_COMPLETION = [
   det('topic', 'secure-chat.topic', { category: 'request' }),
   det('depth', 'secure-chat.depth', { category: 'request' }),
   det('detail', 'secure-chat.detail', { category: 'request' }),
+  ...SECURE_CHAT_ASSESSMENT,
 ];
 
 const KERNEL_WORKFLOW = [

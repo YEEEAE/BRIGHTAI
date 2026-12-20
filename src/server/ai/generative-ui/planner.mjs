@@ -156,6 +156,17 @@ export function planPresentation({ capabilityId, product, status = 'COMPLETED', 
       intent = 'explain';
     } else {
       layout = adaptLayout(layout, shape);
+      // R12.8.2-G-D05 — Secure Chat analytical answers: when a verified risk
+      // matrix is present, adapt the presentation to an analytical grid with
+      // indicators and matrix before the narrative sections.
+      if (capabilityId === 'E-SC-01' && shape.hasRiskMatrix) {
+        layout = 'grid';
+        intent = 'analyze';
+        components = [
+          'summary', 'metric_group', 'risk_matrix', 'risk_comparison',
+          'expandable_details', 'markdown_section', 'key_values', 'evidence_citations',
+        ];
+      }
       // Include the actual block types present so composition order reflects
       // the response content; summary first, limitations last.
       for (const type of shape.blockTypes ?? []) {

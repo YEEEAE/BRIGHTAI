@@ -12,8 +12,12 @@ import {
   decisionLabel, decisionTone, modeLabel, resolveCitations, responseHighlights, riskLabel,
 } from '../model';
 import { renderCitationStrip } from './citations';
+import { renderAnalyticalSummary } from './analytics';
 import { renderResponseActions, type ActionDescriptor } from './response-actions';
-import type { GenerativeUi, RichOutput } from '../../../../scripts/ai-response-renderer';
+import type {
+  AnalyticalSelection, GenerativeUi, GenerativeUiRenderOptions, RichOutput,
+} from '../../../../scripts/ai-response-renderer';
+import type { ActiveAnalyticalSelection } from '../state/selection-state';
 import type { ChatResult, ChatTurn } from '../types';
 
 export type InlineCitation = { id: string; index: number; title: string; messageId: string };
@@ -21,8 +25,9 @@ export type MarkdownRenderer = (text: string, options?: { citations?: InlineCita
 
 export type MessageRenderDeps = {
   renderMarkdown: MarkdownRenderer;
-  renderGenerativeUI: (target: HTMLElement, ui: GenerativeUi) => void;
+  renderGenerativeUI: (target: HTMLElement, ui: GenerativeUi, options?: GenerativeUiRenderOptions) => void;
   renderRichResponse: (target: HTMLElement, rich: RichOutput) => void;
+  onAnalyticalSelect?: (selection: AnalyticalSelection, origin?: HTMLElement | null) => void;
 };
 
 export type MessageStreamView = {
@@ -30,6 +35,7 @@ export type MessageStreamView = {
   messageKeyPrefix: string;
   activeSourceId: string | null;
   activeMessageId: string | null;
+  activeAnalytical?: ActiveAnalyticalSelection | null;
 };
 
 function governanceTrace(result: ChatResult): HTMLElement {
@@ -144,9 +150,26 @@ function assistantMessage(entry: ChatTurn, messageId: string, view: MessageStrea
     }));
     block.append(answer);
 
+    const summary = renderAnalyticalSummary(result);
+    if (summary) block.append(summary);
+
     if (result.generative_ui) {
       const structured = node('div', 'sc-structured');
-      deps.renderGenerativeUI(structured, result.generative_ui);
+      const active = view.activeAnalytical;
+      const selected = active && active.messageId === messageId
+        ? {
+          messageId,
+          visualizationId: `${active.messageId}::${active.blockIndex}::${active.blockType}`,
+          elementId: active.elementId,
+        }
+        : null;
+      deps.renderGenerativeUI(structured, result.generative_ui, {
+        messageId,
+        selected,
+        onAnalyticalSelect: deps.onAnalyticalSelect
+          ? selection => deps.onAnalyticalSelect?.(selection)
+          : undefined,
+      });
       block.append(structured);
     } else if (result.intelligence?.rich_output) {
       const structured = node('div', 'sc-structured');

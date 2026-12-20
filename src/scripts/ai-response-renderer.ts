@@ -195,23 +195,54 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
   return wrapper;
 }
 
-function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>) {
+function selectionVisualizationId(ctx: BlockContext | null | undefined): string {
+  if (!ctx) return '';
+  return `${ctx.messageId}::${ctx.blockIndex}::${ctx.blockType}`;
+}
+
+function selectionMatches(ctx: BlockContext | null | undefined, elementId: string): boolean {
+  if (!ctx?.selected) return false;
+  return ctx.selected.visualizationId === selectionVisualizationId(ctx) && ctx.selected.elementId === elementId;
+}
+
+function markSelectable(node: HTMLElement | SVGElement, ctx: BlockContext | null | undefined, elementId: string, active: boolean) {
+  if (!ctx?.onSelect) return;
+  node.setAttribute('data-selection-key', `${selectionVisualizationId(ctx)}::${elementId}`);
+  if (node instanceof HTMLElement || node instanceof SVGElement) node.setAttribute('aria-pressed', String(active));
+}
+
+function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>, ctx: BlockContext | null = null) {
   const section = element('figure', 'ai-rich-chart');
   section.dataset.chart = block.type;
   if (block.title) section.append(heading(block.title, 'ai-rich-chart-title'));
   const all = block.series.flatMap(entry => entry.values);
   const max = Math.max(1, ...all.map(Math.abs));
+  const visualizationId = selectionVisualizationId(ctx);
   if (block.type === 'bar_chart') {
     const plot = element('div', 'ai-rich-bars');
     block.categories.forEach((category, index) => {
       const group = element('div', 'ai-rich-bar-group');
       block.series.forEach((entry, seriesIndex) => {
-        const bar = element('div', 'ai-rich-bar');
         const value = entry.values[index] ?? 0;
+        const bar = ctx?.onSelect ? element('button', 'ai-rich-bar') : element('div', 'ai-rich-bar');
+        if (bar instanceof HTMLButtonElement) bar.type = 'button';
         bar.style.height = `${Math.max(2, (Math.abs(value) / max) * 100)}%`;
         bar.title = `${entry.name}: ${value}${block.unit ?? ''}`;
         bar.dataset.series = String(seriesIndex);
         bar.setAttribute('aria-label', `${category} ${entry.name} ${value}${block.unit ?? ''}`);
+        const elementId = `bar:${index}:${seriesIndex}`;
+        if (ctx?.onSelect) {
+          const active = selectionMatches(ctx, elementId);
+          markSelectable(bar, ctx, elementId, active);
+          bar.addEventListener('click', () => {
+            ctx.onSelect?.({
+              kind: 'chart-bar', messageId: ctx.messageId, visualizationId,
+              blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
+              label: `${category} · ${entry.name}`,
+              chart: { series: entry.name, category, value },
+            });
+          });
+        }
         group.append(bar);
       });
       const label = element('span', 'ai-rich-bar-label', category);
@@ -224,15 +255,43 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
     const canvas = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': block.title ?? 'مخطط خطي' });
     canvas.classList.add('ai-rich-line-svg');
     block.series.forEach((entry, seriesIndex) => {
-      const points = entry.values.map((value, index) => {
+      const coords = entry.values.map((value, index) => {
         const x = pad + (index / Math.max(1, entry.values.length - 1)) * (width - pad * 2);
         const y = height - pad - ((value + max) / (2 * max)) * (height - pad * 2);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
+        return { x, y, value, index };
+      });
+      const points = coords.map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ');
       canvas.append(svg('polyline', {
         points, fill: 'none', 'stroke-width': 2,
         'data-series': seriesIndex, class: 'ai-rich-line',
       }));
+      if (ctx?.onSelect) {
+        for (const point of coords) {
+          const category = block.categories[point.index] ?? String(point.index);
+          const elementId = `point:${seriesIndex}:${point.index}`;
+          const active = selectionMatches(ctx, elementId);
+          const dot = svg('circle', {
+            cx: point.x.toFixed(1), cy: point.y.toFixed(1), r: 3.4,
+            class: 'ai-rich-line-point', 'data-series': seriesIndex, tabindex: 0, role: 'button',
+            'aria-label': `${entry.name} — ${category}: ${point.value}${block.unit ?? ''}`,
+          });
+          markSelectable(dot, ctx, elementId, active);
+          const emit = () => ctx.onSelect?.({
+            kind: 'chart-point', messageId: ctx.messageId, visualizationId,
+            blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
+            label: `${category} · ${entry.name}`,
+            chart: { series: entry.name, category, value: point.value },
+          });
+          dot.addEventListener('click', emit);
+          dot.addEventListener('keydown', event => {
+            const key = (event as KeyboardEvent).key;
+            if (key !== 'Enter' && key !== ' ') return;
+            event.preventDefault();
+            emit();
+          });
+          canvas.append(dot);
+        }
+      }
     });
     section.append(canvas);
   }
@@ -265,13 +324,22 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
   return section;
 }
 
-function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
+function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>, ctx: BlockContext | null = null) {
   const section = element('section', 'ai-rich-matrix');
   if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
+  const visualizationId = selectionVisualizationId(ctx);
   const detail = element('p', 'ai-rich-detail');
   detail.setAttribute('aria-live', 'polite');
+  const describePoint = (point: Extract<RichBlock, { type: 'risk_matrix' }>['points'][number]) => {
+    const levelLabel = RISK_LEVEL_LABELS[point.level] ?? point.level;
+    const kindLabel = RISK_KIND_LABELS[point.kind] ?? point.kind;
+    return `${point.label} — احتمال ${point.likelihood} × أثر ${point.impact} · المستوى ${point.level} (${levelLabel}) · النوع ${point.kind} (${kindLabel})`;
+  };
+  const initialPoint = ctx?.selected
+    ? block.points.find(point => selectionMatches(ctx, `risk:${point.id}:${point.likelihood}:${point.impact}`))
+    : undefined;
   detail.textContent = block.points.length
-    ? 'اختر نقطة من المصفوفة لعرض تفاصيلها.'
+    ? (initialPoint ? describePoint(initialPoint) : 'اختر نقطة من المصفوفة لعرض تفاصيلها.')
     : 'لا توجد نقاط مخاطر في هذه المصفوفة.';
   const grid = element('div', 'ai-rich-matrix-grid');
   grid.setAttribute('role', 'group');
@@ -282,28 +350,72 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>) {
     const columnLabel = element('span', 'ai-rich-matrix-axis', `أثر ${impact}`);
     grid.append(columnLabel);
   }
+  const clearPressed = () => {
+    grid.querySelectorAll('.ai-rich-matrix-point, .ai-rich-matrix-cell-btn').forEach(node => {
+      node.setAttribute('aria-pressed', 'false');
+    });
+    grid.querySelectorAll('.ai-rich-matrix-cell').forEach(node => {
+      node.removeAttribute('data-selected');
+    });
+  };
   for (let likelihood = block.scale; likelihood >= 1; likelihood -= 1) {
     grid.append(element('span', 'ai-rich-matrix-axis ai-rich-matrix-axis-row', `احتمالية ${likelihood}`));
     for (let impact = 1; impact <= block.scale; impact += 1) {
       const cell = element('div', 'ai-rich-matrix-cell');
       cell.setAttribute('role', 'group');
       const points = block.points.filter(point => point.likelihood === likelihood && point.impact === impact);
+      const cellId = `cell:${likelihood}:${impact}`;
+      const cellSelected = Boolean(ctx?.selected && selectionMatches(ctx, cellId));
       if (points.length) {
         cell.dataset.level = points[0].level;
+        if (cellSelected) cell.dataset.selected = 'true';
         for (const point of points) {
           const levelLabel = RISK_LEVEL_LABELS[point.level] ?? point.level;
           const kindLabel = RISK_KIND_LABELS[point.kind] ?? point.kind;
+          const elementId = `risk:${point.id}:${point.likelihood}:${point.impact}`;
+          const active = selectionMatches(ctx, elementId);
           const button = element('button', 'ai-rich-matrix-point', point.label);
           button.type = 'button';
-          button.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', String(active));
           button.setAttribute('aria-label', `${point.label}: احتمال ${point.likelihood} × أثر ${point.impact}، مستوى ${levelLabel}، ${kindLabel}`);
+          markSelectable(button, ctx, elementId, active);
+          button.dataset.cellKey = cellId;
           button.addEventListener('click', () => {
-            grid.querySelectorAll('.ai-rich-matrix-point').forEach(node => node.setAttribute('aria-pressed', 'false'));
+            clearPressed();
             button.setAttribute('aria-pressed', 'true');
-            detail.textContent = `${point.label} — احتمال ${point.likelihood} × أثر ${point.impact} · المستوى ${point.level} (${levelLabel}) · النوع ${point.kind} (${kindLabel})`;
+            cell.dataset.selected = 'true';
+            detail.textContent = describePoint(point);
+            ctx?.onSelect?.({
+              kind: 'risk-point', messageId: ctx.messageId, visualizationId,
+              blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
+              label: point.label,
+              cell: { likelihood, impact },
+              point: { id: point.id, label: point.label, likelihood: point.likelihood, impact: point.impact, level: point.level, kind: point.kind },
+            });
           });
           cell.append(button);
         }
+      } else if (ctx?.onSelect) {
+        // An empty cell is selectable only to report that no risk is recorded
+        // there — it never fabricates a point.
+        const empty = element('button', 'ai-rich-matrix-cell-btn', 'لا مخاطر');
+        empty.type = 'button';
+        empty.setAttribute('aria-pressed', String(cellSelected));
+        empty.setAttribute('aria-label', `احتمالية ${likelihood} × أثر ${impact}: لا توجد مخاطر مسجلة في هذه الخلية`);
+        markSelectable(empty, ctx, cellId, cellSelected);
+        empty.addEventListener('click', () => {
+          clearPressed();
+          empty.setAttribute('aria-pressed', 'true');
+          cell.dataset.selected = 'true';
+          detail.textContent = `احتمالية ${likelihood} × أثر ${impact} — لا توجد مخاطر مسجلة في هذه الخلية.`;
+          ctx.onSelect?.({
+            kind: 'risk-cell', messageId: ctx.messageId, visualizationId,
+            blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId: cellId,
+            label: `خلية احتمالية ${likelihood} × أثر ${impact}`,
+            cell: { likelihood, impact },
+          });
+        });
+        cell.append(empty);
       }
       cell.setAttribute('aria-label', `احتمالية ${likelihood} × أثر ${impact}${points.length ? `: ${points.map(p => `${p.label} (${p.level})`).join('، ')}` : ' — لا نقاط'}`);
       grid.append(cell);
@@ -423,7 +535,7 @@ function graphNode(block: Extract<RichBlock, { type: 'evidence_graph' | 'flow_di
   return section;
 }
 
-function renderBlock(block: RichBlock): HTMLElement {
+function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLElement {
   switch (block.type) {
     case 'summary':
       return element('p', 'ai-rich-summary', block.text);
@@ -537,22 +649,45 @@ function renderBlock(block: RichBlock): HTMLElement {
       const section = element('section', 'ai-rich-metrics');
       if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
       const grid = element('div', 'ai-rich-metric-grid');
-      for (const metric of block.metrics) {
+      const visualizationId = selectionVisualizationId(ctx);
+      block.metrics.forEach((metric, index) => {
         const card = element('div', 'ai-rich-metric');
-        card.append(element('span', 'ai-rich-metric-label', metric.label),
-          element('strong', 'ai-rich-metric-value', `${metric.value}${metric.unit ? ` ${metric.unit}` : ''}`));
+        card.append(element('span', 'ai-rich-metric-label', metric.label));
+        const valueText = `${metric.value}${metric.unit ? ` ${metric.unit}` : ''}`;
+        if (ctx?.onSelect) {
+          const elementId = `metric:${index}`;
+          const active = selectionMatches(ctx, elementId);
+          const select = element('button', 'ai-rich-metric-value ai-rich-metric-select', valueText);
+          select.type = 'button';
+          select.setAttribute('aria-pressed', String(active));
+          select.setAttribute('aria-label', `${metric.label}: ${valueText}`);
+          markSelectable(select, ctx, elementId, active);
+          select.addEventListener('click', () => {
+            section.querySelectorAll('.ai-rich-metric-select').forEach(node => node.setAttribute('aria-pressed', 'false'));
+            select.setAttribute('aria-pressed', 'true');
+            ctx.onSelect?.({
+              kind: 'metric', messageId: ctx.messageId, visualizationId,
+              blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
+              label: metric.label,
+              metric: { label: metric.label, value: metric.value, ...(metric.unit ? { unit: metric.unit } : {}) },
+            });
+          });
+          card.append(select);
+        } else {
+          card.append(element('strong', 'ai-rich-metric-value', valueText));
+        }
         if (metric.delta) card.append(element('span', `ai-rich-metric-delta is-${metric.trend ?? 'flat'}`, metric.delta));
         if (metric.note) card.append(element('span', 'ai-rich-metric-note', metric.note));
         grid.append(card);
-      }
+      });
       section.append(grid);
       return section;
     }
     case 'bar_chart':
     case 'line_chart':
-      return chartNode(block);
+      return chartNode(block, ctx);
     case 'risk_matrix':
-      return riskMatrixNode(block);
+      return riskMatrixNode(block, ctx);
     case 'risk_comparison':
       return riskComparisonNode(block);
     case 'threat_finding': {
@@ -748,6 +883,13 @@ export type GenerativeUiAction = {
   availability: 'EXECUTABLE' | 'RECOMMENDATION_ONLY' | 'UNAVAILABLE';
 };
 
+export type GenerativeUiBinding = {
+  ref: string; path: string; value: string | number | boolean; value_type: string; group?: string;
+  field?: string; semantic?: string; context?: string; resource_id?: string | null; unit?: string | null;
+  source?: string; product?: string; source_id?: string; series?: string | null; category?: string | null;
+  period?: string | null;
+};
+
 export type GenerativeUi = {
   schema_version: string;
   contract?: string;
@@ -759,19 +901,50 @@ export type GenerativeUi = {
   presentation: { intent: string; layout: string; components: string[] };
   rich_output: RichOutput;
   data_refs?: string[];
-  data_bindings?: {
-    ref: string; path: string; value: string | number | boolean; value_type: string; group?: string;
-    field?: string; semantic?: string; context?: string; resource_id?: string | null; unit?: string | null;
-  }[];
+  data_bindings?: GenerativeUiBinding[];
   evidence_refs?: string[];
   actions?: GenerativeUiAction[];
   limitations?: string[];
 };
 
+export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar';
+
+// R12.8.2-G-D05 — analytical selection descriptor emitted by trusted blocks.
+// It carries only values already validated in the rendered Generative UI
+// contract (point, binding or chart datum); no inference runs on interaction.
+export type AnalyticalSelection = {
+  kind: AnalyticalSelectionKind;
+  messageId: string;
+  visualizationId: string;
+  blockIndex: number;
+  blockType: string;
+  elementId: string;
+  label?: string;
+  cell?: { likelihood: number; impact: number };
+  point?: { id: string; label: string; likelihood: number; impact: number; level: RiskLevel; kind: 'inherent' | 'residual' | 'control' };
+  metric?: { label: string; value: string; unit?: string };
+  chart?: { series?: string; category?: string; value?: number };
+  resourceId?: string | null;
+  dataRevision?: string | null;
+};
+
+export type AnalyticalSelectionState = { messageId: string; visualizationId: string; elementId: string } | null;
+
 export type GenerativeUiActionOutcome = { ok: boolean; message: string };
 export type GenerativeUiRenderOptions = {
   executeAction?: (action: GenerativeUiAction) => Promise<GenerativeUiActionOutcome>;
   onActionComplete?: (action: GenerativeUiAction, outcome: GenerativeUiActionOutcome) => void;
+  messageId?: string;
+  selected?: AnalyticalSelectionState;
+  onAnalyticalSelect?: (selection: AnalyticalSelection) => void;
+};
+
+type BlockContext = {
+  messageId: string;
+  blockIndex: number;
+  blockType: string;
+  selected: AnalyticalSelectionState;
+  onSelect?: (selection: AnalyticalSelection) => void;
 };
 
 const PRODUCT_LABELS: Record<string, string> = {
@@ -815,10 +988,10 @@ const FLOW_TYPES = new Set(['flow_diagram']);
 const COMPARE_TYPES = new Set(['comparison_table', 'decision_comparison', 'risk_comparison', 'table']);
 const METRIC_TYPES = new Set(['metric_group', 'key_values']);
 
-function wrapBlock(block: RichBlock, extraClass = ''): HTMLElement {
+function wrapBlock(block: RichBlock, extraClass = '', ctx: BlockContext | null = null): HTMLElement {
   const wrap = element('div', `ai-gu-block${extraClass ? ` ${extraClass}` : ''}`);
   wrap.dataset.blockType = block.type;
-  wrap.append(renderBlock(block));
+  wrap.append(renderBlock(block, ctx));
   return wrap;
 }
 
@@ -935,6 +1108,18 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   root.append(header);
 
   const blocks = ui.rich_output.blocks;
+  const blockIndexes = new Map<RichBlock, number>();
+  blocks.forEach((block, index) => blockIndexes.set(block, index));
+  const ctxFor = (block: RichBlock): BlockContext | null => {
+    if (!options.onAnalyticalSelect && !options.selected) return null;
+    return {
+      messageId: options.messageId ?? 'message',
+      blockIndex: blockIndexes.get(block) ?? 0,
+      blockType: block.type,
+      selected: options.selected ?? null,
+      onSelect: options.onAnalyticalSelect,
+    };
+  };
   const summaryBlocks = blocks.filter(block => block.type === 'summary');
   const limitationBlocks = blocks.filter(block => block.type === 'limitations');
   const rest = blocks.filter(block => block.type !== 'summary' && block.type !== 'limitations');
@@ -951,73 +1136,73 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     }
   } else if (layout === 'summary_detail') {
     const detail = element('div', 'ai-gu-detail');
-    for (const block of rest) detail.append(wrapBlock(block));
+    for (const block of rest) detail.append(wrapBlock(block, '', ctxFor(block)));
     body.append(detail);
   } else if (layout === 'grid') {
     const grid = element('div', 'ai-gu-grid');
-    for (const block of rest) grid.append(wrapBlock(block, 'ai-gu-cell'));
+    for (const block of rest) grid.append(wrapBlock(block, 'ai-gu-cell', ctxFor(block)));
     body.append(grid);
   } else if (layout === 'comparison') {
     const compare = rest.filter(block => COMPARE_TYPES.has(block.type));
     const others = rest.filter(block => !COMPARE_TYPES.has(block.type));
     const compareWrap = element('div', 'ai-gu-compare');
     const compareGrid = element('div', 'ai-gu-compare-grid');
-    for (const block of compare) compareGrid.append(wrapBlock(block));
+    for (const block of compare) compareGrid.append(wrapBlock(block, '', ctxFor(block)));
     compareWrap.append(compareGrid);
-    for (const block of others) compareWrap.append(wrapBlock(block, 'ai-gu-compare-notes'));
+    for (const block of others) compareWrap.append(wrapBlock(block, 'ai-gu-compare-notes', ctxFor(block)));
     if (!compare.length) {
-      for (const block of others) compareWrap.append(wrapBlock(block));
+      for (const block of others) compareWrap.append(wrapBlock(block, '', ctxFor(block)));
     }
     body.append(compareWrap);
   } else if (layout === 'timeline_detail') {
     const timeline = rest.filter(block => TIMELINE_TYPES.has(block.type));
     const detailBlocks = rest.filter(block => !TIMELINE_TYPES.has(block.type));
     const timelineWrap = element('div', 'ai-gu-timeline');
-    for (const block of timeline) timelineWrap.append(wrapBlock(block));
+    for (const block of timeline) timelineWrap.append(wrapBlock(block, '', ctxFor(block)));
     const detail = element('aside', 'ai-gu-detail');
     detail.setAttribute('aria-label', 'تفاصيل الحدث');
-    for (const block of detailBlocks) detail.append(wrapBlock(block));
+    for (const block of detailBlocks) detail.append(wrapBlock(block, '', ctxFor(block)));
     body.append(timelineWrap, detail);
   } else if (layout === 'graph_inspector') {
     const graph = rest.filter(block => GRAPH_TYPES.has(block.type));
     const inspectorBlocks = rest.filter(block => !GRAPH_TYPES.has(block.type));
     const graphWrap = element('div', 'ai-gu-graph');
-    for (const block of graph) graphWrap.append(wrapBlock(block));
+    for (const block of graph) graphWrap.append(wrapBlock(block, '', ctxFor(block)));
     const inspector = element('aside', 'ai-gu-inspector');
     inspector.setAttribute('aria-label', 'مفتش العقد');
-    for (const block of inspectorBlocks) inspector.append(wrapBlock(block));
+    for (const block of inspectorBlocks) inspector.append(wrapBlock(block, '', ctxFor(block)));
     body.append(graphWrap, inspector);
   } else if (layout === 'report_sections') {
     for (const block of rest) {
       if (block.type === 'markdown_section') {
-        const article = wrapBlock(block, 'ai-gu-report-section');
+        const article = wrapBlock(block, 'ai-gu-report-section', ctxFor(block));
         article.setAttribute('role', 'article');
         body.append(article);
       } else {
-        body.append(wrapBlock(block, 'ai-gu-report-support'));
+        body.append(wrapBlock(block, 'ai-gu-report-support', ctxFor(block)));
       }
     }
   } else if (layout === 'workflow_steps') {
     const flow = rest.filter(block => FLOW_TYPES.has(block.type));
     const others = rest.filter(block => !FLOW_TYPES.has(block.type));
     const steps = element('div', 'ai-gu-steps');
-    for (const block of flow) steps.append(wrapBlock(block));
-    for (const block of others) steps.append(wrapBlock(block, 'ai-gu-workflow-detail'));
+    for (const block of flow) steps.append(wrapBlock(block, '', ctxFor(block)));
+    for (const block of others) steps.append(wrapBlock(block, 'ai-gu-workflow-detail', ctxFor(block)));
     body.append(steps);
   } else if (layout === 'form') {
     const form = element('div', 'ai-gu-form');
-    for (const block of rest) form.append(wrapBlock(block));
+    for (const block of rest) form.append(wrapBlock(block, '', ctxFor(block)));
     body.append(form);
   } else if (layout === 'metric_group') {
     const metrics = rest.filter(block => METRIC_TYPES.has(block.type));
     const others = rest.filter(block => !METRIC_TYPES.has(block.type));
     const metricWrap = element('div', 'ai-gu-metrics');
-    for (const block of metrics) metricWrap.append(wrapBlock(block));
+    for (const block of metrics) metricWrap.append(wrapBlock(block, '', ctxFor(block)));
     const detail = element('div', 'ai-gu-metric-detail');
-    for (const block of others) detail.append(wrapBlock(block));
+    for (const block of others) detail.append(wrapBlock(block, '', ctxFor(block)));
     body.append(metricWrap, detail);
   } else {
-    for (const block of rest) body.append(wrapBlock(block));
+    for (const block of rest) body.append(wrapBlock(block, '', ctxFor(block)));
   }
   if (body.childNodes.length) root.append(body);
 
