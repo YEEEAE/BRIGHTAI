@@ -1,0 +1,13 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"ACTIONABILITY_UNRESOLVED","method":"browser_click","callIndex":1,"nextAction":"inspect_target"}
+ERROR ACTIONABILITY_UNRESOLVED cause=no_click_point stage=actionability: No usable click point was available; this alone does not establish obstruction.
+
+Inspect the reported failure at its known stage and current page evidence; do not repeat unchanged input, broaden the target or replay uncertain effects.
+ERROR ACTIONABILITY_UNRESOLVED
+{"control":{"documentRevision":"rev_b38f34d9-2e5b-4681-aec8-e5b6ff35f43d","error":{"cause":"no_click_point","code":"ACTIONABILITY_UNRESOLVED","retryable":true,"stage":"actionability"},"requiresSnapshot":true,"status":"error","tabId":"tab_769e6126-2440-4d01-9fa7-772ee7867201"},"kind":"error","schema":"manus.browser/v1"}
+ERROR ACTIONABILITY_UNRESOLVED
+{"control":{"documentRevision":"rev_b38f34d9-2e5b-4681-aec8-e5b6ff35f43d","error":{"cause":"no_click_point","code":"ACTIONABILITY_UNRESOLVED","retryable":true,"stage":"actionability"},"requiresSnapshot":true,"status":"error","tabId":"tab_769e6126-2440-4d01-9fa7-772ee7867201"},"kind":"error","schema":"manus.browser/v1"}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_769e6126-2440-4d01-9fa7-772ee7867201, Title: "Google Search Console", URL: "https://search.google.com/search-console/about".
+There has been no change in the accessibility tree.
+Screenshot reference: {"path":"/var/folders/md/ply6x_qd1k3gzt5vvg5ksnrr0000gn/T/manus-browser-artifacts-ajiu3v/screenshot-7zZXQC/Google Search Console.png","mimeType":"image/png"}
