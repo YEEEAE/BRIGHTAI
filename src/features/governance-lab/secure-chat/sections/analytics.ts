@@ -10,6 +10,7 @@ import type {
 } from '../../../../scripts/ai-response-renderer';
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+import { decisionInspectorView } from './decision-inspector';
 import { badge, fact, node, type Tone } from '../dom';
 import { shortText } from '../model';
 import type { ChatResult } from '../types';
@@ -368,6 +369,7 @@ export function inspectorAnalyticalView(
   selection: AnalyticalSelection,
   result: ChatResult | null,
 ): AnalyticalInspectorView | null {
+  if (selection.kind === 'comparison' || selection.kind === 'artifact') return decisionInspectorView(selection, result);
   if (selection.kind === 'risk-point' && selection.point) return riskPointView(selection, result);
   if (selection.kind === 'risk-cell' && selection.cell) return riskCellView(selection, result);
   if (selection.kind === 'metric') return metricView(selection, result);

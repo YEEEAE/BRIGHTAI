@@ -102,7 +102,7 @@ function refsNode(refs: string[]) {
   return wrap;
 }
 
-function tableNode(columns: string[], rows: string[][], caption?: string, highlightRow?: number | null) {
+function tableNode(columns: string[], rows: string[][], caption?: string, highlightRow?: number | null, ctx: BlockContext | null = null) {
   const wrapper = element('div', 'ai-rich-table-wrap');
   wrapper.tabIndex = 0;
   wrapper.setAttribute('role', 'region');
@@ -110,7 +110,7 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
   const state: { sortColumn: number; direction: 'asc' | 'desc' | 'none'; query: string } = {
     sortColumn: -1, direction: 'none', query: '',
   };
-  if (rows.length > 10) {
+  if (rows.length > 10 || (ctx?.onSelect && rows.length > 1)) {
     const toolbar = element('div', 'ai-rich-table-toolbar');
     const filter = element('input', 'ai-rich-table-filter');
     filter.type = 'search';
@@ -152,6 +152,8 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
   table.append(head, body);
   wrapper.append(table);
 
+  const rowNodes = new Map<number, HTMLTableRowElement>();
+
   function rebuild() {
     // Filtering is presentation-only over already-authorized rows.
     const visible = rows
@@ -166,7 +168,7 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
         const right = String(b.row[index] ?? '');
         const leftNumber = Number(left.replace(/[^\d.-]/g, ''));
         const rightNumber = Number(right.replace(/[^\d.-]/g, ''));
-        const numeric = left.trim() !== '' && right.trim() !== '' && Number.isFinite(leftNumber) && Number.isFinite(rightNumber);
+        const numeric = !ctx && left.trim() !== '' && right.trim() !== '' && Number.isFinite(leftNumber) && Number.isFinite(rightNumber);
         const compare = numeric ? leftNumber - rightNumber : left.localeCompare(right, 'ar');
         return state.direction === 'asc' ? compare : -compare;
       });
@@ -175,7 +177,8 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
       const active = state.sortColumn === index && state.direction !== 'none';
       th.setAttribute('aria-sort', active ? (state.direction === 'asc' ? 'ascending' : 'descending') : 'none');
     });
-    body.replaceChildren();
+    body.querySelector('.ai-rich-table-empty')?.remove();
+    for (const row of rowNodes.values()) row.hidden = true;
     if (!visible.length) {
       const tr = element('tr', 'ai-rich-table-empty');
       const td = element('td', '', 'لا توجد صفوف مطابقة.');
@@ -185,9 +188,26 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
       return;
     }
     for (const { row, originalIndex } of visible) {
+      const existing = rowNodes.get(originalIndex);
+      if (existing) {
+        existing.hidden = false;
+        body.append(existing);
+        continue;
+      }
       const tr = element('tr');
       if (highlightRow === originalIndex) tr.className = 'is-highlight';
-      for (let i = 0; i < columns.length; i += 1) tr.append(element('td', '', row[i] ?? '—'));
+      for (let i = 0; i < columns.length; i += 1) {
+        const cell = element(i === 0 && ctx?.onSelect ? 'th' : 'td', '', row[i] || '—');
+        if (i === 0 && ctx?.onSelect) {
+          cell.setAttribute('scope', 'row');
+          const label = row[0] || `بديل ${originalIndex + 1}`;
+          const button = detailButton(ctx, `row-${originalIndex}`, label, 'comparison',
+            columns.map((title, index) => ({ label: title, value: row[index] || 'غير متاح' })));
+          if (button) cell.replaceChildren(button);
+        }
+        tr.append(cell);
+      }
+      rowNodes.set(originalIndex, tr);
       body.append(tr);
     }
   }
@@ -209,6 +229,22 @@ function markSelectable(node: HTMLElement | SVGElement, ctx: BlockContext | null
   if (!ctx?.onSelect) return;
   node.setAttribute('data-selection-key', `${selectionVisualizationId(ctx)}::${elementId}`);
   if (node instanceof HTMLElement || node instanceof SVGElement) node.setAttribute('aria-pressed', String(active));
+}
+
+function detailButton(
+  ctx: BlockContext | null, elementId: string, label: string,
+  kind: 'comparison' | 'artifact', details: NonNullable<AnalyticalSelection['details']>,
+) {
+  if (!ctx?.onSelect) return null;
+  const button = element('button', 'ai-rich-detail-select', label);
+  button.type = 'button';
+  markSelectable(button, ctx, elementId, selectionMatches(ctx, elementId));
+  button.addEventListener('click', () => ctx.onSelect?.({
+    kind, elementId, label, details,
+    messageId: ctx.messageId, blockIndex: ctx.blockIndex, blockType: ctx.blockType,
+    visualizationId: selectionVisualizationId(ctx),
+  }));
+  return button;
 }
 
 function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>, ctx: BlockContext | null = null) {
@@ -553,7 +589,7 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
     case 'table':
       return tableNode(block.columns, block.rows);
     case 'comparison_table':
-      return tableNode(block.columns, block.rows, block.caption, block.highlight_row);
+      return tableNode(block.columns, block.rows, block.caption, ctx?.onSelect ? null : block.highlight_row, ctx);
     case 'recommendations': {
       const list = element('ul', 'ai-rich-recommendations');
       for (const item of block.items) list.append(element('li', '', item));
@@ -724,7 +760,16 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
       for (const option of block.options) {
         const card = element('article', 'ai-rich-decision-card');
         card.dataset.option = option.option;
-        card.append(heading(option.label ?? option.option, 'ai-rich-decision-title'));
+        const title = heading(option.label ?? option.option, 'ai-rich-decision-title');
+        const button = detailButton(ctx, `option-${grid.childElementCount}`, option.label ?? option.option, 'comparison', [
+          { label: 'معرّف البديل', value: option.option },
+          ...option.arguments_for.map(value => ({ label: 'ميزة', value })),
+          ...option.arguments_against.map(value => ({ label: 'قيد', value })),
+          ...(option.conditions ?? []).map(value => ({ label: 'شرط', value })),
+          ...(option.risk_impact ? [{ label: 'أثر المخاطر', value: option.risk_impact }] : []),
+        ]);
+        if (button) title.replaceChildren(button);
+        card.append(title);
         if (option.arguments_for.length) {
           card.append(heading('مؤيد', 'ai-rich-arg-title'), bulletList(option.arguments_for, 'ai-rich-arg-for'));
         }
@@ -907,7 +952,7 @@ export type GenerativeUi = {
   limitations?: string[];
 };
 
-export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar';
+export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar' | 'comparison' | 'artifact';
 
 // R12.8.2-G-D05 — analytical selection descriptor emitted by trusted blocks.
 // It carries only values already validated in the rendered Generative UI
@@ -920,6 +965,7 @@ export type AnalyticalSelection = {
   blockType: string;
   elementId: string;
   label?: string;
+  details?: { label: string; value: string }[];
   cell?: { likelihood: number; impact: number };
   point?: { id: string; label: string; likelihood: number; impact: number; level: RiskLevel; kind: 'inherent' | 'residual' | 'control' };
   metric?: { label: string; value: string; unit?: string };
@@ -991,7 +1037,23 @@ const METRIC_TYPES = new Set(['metric_group', 'key_values']);
 function wrapBlock(block: RichBlock, extraClass = '', ctx: BlockContext | null = null): HTMLElement {
   const wrap = element('div', `ai-gu-block${extraClass ? ` ${extraClass}` : ''}`);
   wrap.dataset.blockType = block.type;
-  wrap.append(renderBlock(block, ctx));
+  const content = renderBlock(block, ctx);
+  const artifactLabel = block.type === 'markdown_section' ? 'قسم من التقرير'
+    : block.type === 'code_block' ? 'معاينة نصية للكود' : null;
+  if (ctx?.onSelect && artifactLabel) {
+    const disclosure = element('details', 'ai-rich-artifact');
+    const title = block.type === 'markdown_section' ? block.heading
+      : block.type === 'code_block' ? block.caption || block.language : artifactLabel;
+    disclosure.append(element('summary', '', title), content);
+    const inspect = detailButton(ctx, 'artifact', 'فحص سياق المخرج', 'artifact', [
+      { label: 'عنوان المخرج', value: title },
+      { label: 'نوع المخرج', value: artifactLabel },
+    ]);
+    if (inspect) disclosure.append(inspect);
+    wrap.append(disclosure);
+  } else {
+    wrap.append(content);
+  }
   return wrap;
 }
 

@@ -227,3 +227,17 @@
 - **Handoff to G-D04:** أعد استخدام `parts/sections/api/model/dom` كنمط لبقية المنتجات (Risk Engine مثلًا) بدل تضخيم `controller.ts`؛ حافظ على فصل القرار الحتمي عن AI؛ لا تبدأ G-D04 تلقائيًا.
 
 **ملاحظة ختامية:** كل ما ورد أعلاه تعديلات محلية فقط؛ لم يُنفَّذ commit أو push أو deploy، ولم يُغيَّر أي نظام إنتاجي.
+
+## G-D04–G-D06 — Secure Chat
+
+- G-D04 موثقة من المصدر الحالي: مجرى المحادثة المقسّم ووحدات الاقتباس والفاحص المشترك.
+- G-D05 موثقة من المصدر الحالي: التخطيط التكيفي والإسقاطات الدلالية وفحص العناصر التحليلية عبر حالة اختيار المحادثة.
+- G-D06 — PARTIAL. خط الأساس `dad2b9808b0a84d2e6478417669463773e54b785` والمرجع `secure_chat_3_4/code.html`.
+- الاستجابة من POST `secure-chat` تستخدم `generative_ui` الحالي. تصفية نصية محلية، ترتيب نصي قابل للإلغاء، تحديد صف أو خيار وفحصه، وأقسام تقرير وكود قابلة للتوسيع. مراجع الدليل عامة للرد، ولا تفترض الواجهة ارتباطها بكل خلية.
+- الملفات: `src/scripts/ai-response-renderer.ts`، وداخل Secure Chat: `Workspace.astro`، `controller.ts`، `sections/analytics.ts`، `sections/decision-inspector.ts`، `styles/decision.css`.
+- الأدوات: Git وrg وPython وImpeccable context. المعاينة البصرية غير منفذة.
+- المتبقي: التوفر المصرح به والأدلة الخاصة بكل بديل تحتاج حقولًا صريحة في العقد. مسار Rich Output القديم يعرض المخرجات بالطريقة القائمة.
+- G-D07: يبقى تنفيذ الإجراءات عبر سجل الإجراءات المحكومة؛ حالة العرض لا تمنح أي صلاحية تنفيذ.
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

@@ -373,6 +373,15 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   function selectAnalytical(next: AnalyticalSelection, origin?: HTMLElement | null) {
     const conversation = store.current();
     if (!conversation || !citationsByMessage.has(next.messageId)) return;
+    const active = selection.activeAnalytical;
+    if ((next.kind === 'comparison' || next.kind === 'artifact') &&
+        active?.visualizationId === next.visualizationId && active.elementId === next.elementId) {
+      selection.clear();
+      applyAnalyticalMarks();
+      renderInspector();
+      syncInspectorMode();
+      return;
+    }
     selection.selectAnalytical(next, conversation.id, origin ?? null);
     for (const element of root.querySelectorAll<HTMLElement>('.sc-cite[data-cite-id]')) {
       element.classList.remove('is-active');

@@ -9,6 +9,39 @@
     "model_provider": "unchanged — single Groq model via GROQ_MODEL (openai/gpt-oss-120b); live Groq NOT RUN"
   },
   "owner_directive_at_close": "أوقف المالك التحقق والاختبارات أثناء التنفيذ؛ لم تُجرَ اختبارات أو تحقق بعد آخر التعديلات. الحالات أدناه تفصل ما تحقق قبل التوقف عمّا لم يُنفَّذ.",
+  "secure_chat_packages": {
+    "G-D04": {
+      "implementation": "Recovered from source: modular conversation stream, citations and shared inspector.",
+      "operational_acceptance": "NOT VERIFIED"
+    },
+    "G-D05": {
+      "implementation": "Recovered from source: central Generative UI, semantic projections and analytical selection.",
+      "operational_acceptance": "NOT VERIFIED"
+    },
+    "G-D06": {
+      "head": "dad2b9808b0a84d2e6478417669463773e54b785",
+      "reference": "stitch_bright_ai_design_system/secure_chat_3_4/code.html",
+      "implementation": "PARTIAL",
+      "contract": "Existing secure-chat POST → generative_ui → registered comparison_table, decision_comparison, markdown_section and code_block renderers.",
+      "interactions": "Local text search and sorting, row or option selection, native disclosure, existing conversation selection and responsive inspector.",
+      "authority": "Only existing authorized blocks are displayed. Response-level references remain labeled at response scope. No numeric comparison inferred from text.",
+      "tools": [
+        "Git",
+        "rg",
+        "Python",
+        "Impeccable context"
+      ],
+      "limitations": [
+        "No per-alternative evidence or typed availability in these blocks",
+        "No decision controls on legacy rich-output-only responses",
+        "No browser preview"
+      ],
+      "tests": "NOT RUN — OWNER DIRECTIVE",
+      "operational_acceptance": "NOT VERIFIED",
+      "production_readiness": "NOT CERTIFIED",
+      "handoff": "G-D07 can consume existing authorized actions registry separately from view selection."
+    }
+  },
   "work_packages": {
     "G.00_runtime_closure": {
       "status": "PARTIAL — closed F1-01/F1-02/F1-03 with unit evidence; additional runtime defects fixed source-only after owner halt",

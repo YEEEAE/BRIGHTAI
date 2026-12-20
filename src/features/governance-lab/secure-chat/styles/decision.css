@@ -1,0 +1,54 @@
+#secure-chat .ai-rich-detail-select,
+#secure-chat .ai-rich-artifact > summary {
+  color: var(--aigas-ink);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#secure-chat .ai-rich-detail-select {
+  background: var(--aigas-surface);
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  font: inherit;
+  padding: .35rem .6rem;
+  text-align: start;
+}
+
+#secure-chat .ai-rich-detail-select[aria-pressed="true"] {
+  border-color: currentColor;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+#secure-chat tr:has(.ai-rich-detail-select[aria-pressed="true"]),
+#secure-chat .ai-rich-decision-card:has(.ai-rich-detail-select[aria-pressed="true"]) {
+  background: var(--aigas-surface-low);
+}
+
+#secure-chat .ai-rich-detail-select:focus-visible,
+#secure-chat .ai-rich-artifact > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#secure-chat .ai-rich-artifact {
+  min-inline-size: 0;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-md);
+  padding: .75rem;
+}
+
+#secure-chat .ai-rich-artifact > summary {
+  font-weight: 700;
+}
+
+#secure-chat .ai-rich-artifact[open] > summary {
+  margin-block-end: .75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #secure-chat .ai-rich-detail-select {
+    transition: border-color var(--aigas-motion-fast, 120ms) ease-out;
+  }
+}
