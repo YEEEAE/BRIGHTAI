@@ -248,6 +248,20 @@ function detailButton(
   return button;
 }
 
+export function renderRecordedLineChart(
+  target: HTMLElement, title: string, categories: string[], values: number[],
+  selectPoint: (index: number) => void,
+) {
+  const block = {
+    type: 'line_chart', title, categories, unit: '/9',
+    source: 'التقييمات المحفوظة', series: [{ name: title, values }],
+  } as const;
+  target.append(chartNode({ ...block, series: [...block.series] }, {
+    messageId: title, blockIndex: 0, blockType: block.type, selected: null,
+    onSelect: point => selectPoint(Number(point.elementId.split(':').at(-1))),
+  }));
+}
+
 function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>, ctx: BlockContext | null = null) {
   const section = element('figure', 'ai-rich-chart');
   section.dataset.chart = block.type;

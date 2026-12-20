@@ -738,12 +738,18 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     }
   }
 
+  let linkedAssessment = new URLSearchParams(location.search).get('assessment');
   function updateAssessments(assets: Asset[], assessments: Assessment[]) {
     const previous = assessment.value;
     const names = new Map(assets.map(asset => [asset.id, asset.name]));
     assessment.replaceChildren(new Option('اختر تقييمًا محفوظًا', ''), ...assessments.map(item =>
       new Option(`${names.get(item.asset_id) ?? 'أصل التجربة'} · ${item.risk_level} · ${item.score}/9`, item.id)));
-    assessment.value = previous;
+    if (linkedAssessment && assessments.some(item => item.id === linkedAssessment)) {
+      assessment.value = linkedAssessment;
+      linkedAssessment = null;
+    } else {
+      assessment.value = previous;
+    }
     sync();
     void loadCapabilities();
   }

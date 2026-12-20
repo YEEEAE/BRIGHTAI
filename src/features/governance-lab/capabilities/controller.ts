@@ -82,6 +82,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
   let loaded = false;
   let forms: Record<string, FormSpec> = {};
   const capabilities = new Map<string, Capability>();
+  let riskContext: { id: string; description?: string | null } | undefined;
   let selectedId: string | null = null;
   let generation = 0;
   let controller: AbortController | null = null;
@@ -244,9 +245,26 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     heading.className = 'capability-form-title';
     heading.textContent = `مدخلات: ${capability.title}`;
     form.append(heading);
+    if (section === 'risk-engine' && riskContext) {
+      const context = document.createElement('p');
+      const id = document.createElement('bdi');
+      id.textContent = riskContext.id;
+      context.append(capability.id === 'E-RE-06'
+        ? 'الملخص يغطي مساحة العمل. التقييم المفتوح: '
+        : 'التقييم المفتوح: ', id);
+      form.append(context);
+    }
     const readers: { field: FormField; read: () => unknown; wrapper: HTMLElement; setError: (text: string | null) => void }[] = [];
     for (const field of spec?.fields ?? []) {
-      const control = fieldControl(field);
+      const contextValue = section === 'risk-engine'
+        ? (/^E-RE-0[2-5]$/.test(capability.id) && field.name === 'resource_id' ? riskContext?.id
+          : capability.id === 'E-RE-01' && field.name === 'description' ? riskContext?.description : undefined)
+        : undefined;
+      const control = fieldControl(contextValue ? { ...field, default: contextValue } : field);
+      if (contextValue && field.name === 'resource_id') {
+        const input = control.wrapper.querySelector('input');
+        if (input) input.readOnly = true;
+      }
       readers.push({ field, ...control });
       form.append(control.wrapper);
     }
@@ -568,4 +586,18 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
 
   // Catalog read only: no model inference on page load.
   void load();
+  return {
+    setRiskContext(next?: { id: string; description?: string | null }) {
+      if (section !== 'risk-engine' || (next?.id === riskContext?.id && next?.description === riskContext?.description)) return;
+      riskContext = next;
+      generation += 1;
+      controller?.abort();
+      controller = null;
+      busy = false;
+      outputEl.replaceChildren();
+      const active = selectedId ? capabilities.get(selectedId) : undefined;
+      if (active) showForm(active);
+      setState(next ? 'حُدّث سياق التقييم. راجع المدخلات قبل التنفيذ.' : 'اختر تقييمًا من سجل المخاطر.');
+    },
+  };
 }

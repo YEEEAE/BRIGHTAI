@@ -155,6 +155,7 @@ function start(root: HTMLElement) {
   let ledger: ReturnType<typeof mountLedger> | null = null;
   let firewall: ReturnType<typeof mountFirewall> | null = null;
   let humanGate: ReturnType<typeof mountHumanGate> | null = null;
+  let capabilityControls: ReturnType<typeof mountCapabilities>;
   let risk: ReturnType<typeof mountRisk> | null = null;
   let chat: ReturnType<typeof mountSecureChat> | null = null;
   let kernel: ReturnType<typeof mountKernel> | null = null;
@@ -184,7 +185,9 @@ function start(root: HTMLElement) {
       if (element) firewall = mountFirewall(element, { call, post, openEvidence, refresh: load });
     } else if (section === 'risk-engine') {
       const element = root.querySelector<HTMLElement>('#risk-engine');
-      if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview });
+      if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview,
+        setCapabilityContext: assessment => capabilityControls?.setRiskContext(assessment && { id: assessment.id, description: assessment.details?.description }),
+      });
     } else if (section === 'human-gate') {
       const element = root.querySelector<HTMLElement>('#human-gate');
       if (element) humanGate = mountHumanGate(element, { post, openEvidence, refresh: load });
@@ -199,7 +202,7 @@ function start(root: HTMLElement) {
       if (element) kernel = mountKernel(element, { call, post, openEvidence, refresh: load });
     }
     const capabilityPanel = root.querySelector<HTMLElement>('[data-capability-panel]');
-    if (capabilityPanel) mountCapabilities(capabilityPanel, { call, post });
+    if (capabilityPanel) capabilityControls = mountCapabilities(capabilityPanel, { call, post });
     const infoRequestPanel = root.querySelector<HTMLElement>('[data-info-request-panel]');
     if (infoRequestPanel) mountInformationRequest(infoRequestPanel, { call, post, refresh: load });
   }
@@ -402,7 +405,7 @@ function start(root: HTMLElement) {
       ]);
       if (version !== requestVersion) return;
       if (!section) renderActivity(root, ledgerEntries.entries, approvals.approvals);
-      if (risk) risk.update(assets.assets, assessments.assessments);
+      if (risk) risk.update(assets.assets, assessments.assessments, approvals.approvals, ledgerEntries.entries);
       if (humanGate) humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
       if (ledger) {
         ledger.update(ledgerEntries.entries, lifecycle.can_write);

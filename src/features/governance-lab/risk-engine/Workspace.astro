@@ -2,14 +2,72 @@
 import { evaluateRisk, RISK_METHOD } from '../../../engines/governance/index.mjs';
 import { scenarios } from './types';
 import './styles.css';
+import Explorer from './Explorer.astro';
+import EvidenceCard from '../../../components/design-system/ai/EvidenceCard.astro';
+import CitationChip from '../../../components/design-system/ai/CitationChip.astro';
 
 const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط' }, { value: 3, label: 'مرتفع' }];
 ---
 
 <section id="risk-engine" data-lab-panel tabindex="-1" aria-labelledby="risk-engine-title" hidden>
   <div class="lab-window">
+    <Explorer>
+        <div>
+          <div class="col-heading">
+            <span data-risk-inspected-asset></span>
+            <span id="risk-status" role="status">جارٍ تحميل التقييمات…</span>
+          </div>
+          <div class="outcome-card">
+            <p class="empty-state" id="risk-empty">اختر تقييمًا محفوظًا من السجل.</p>
+            <div id="risk-result" hidden>
+              <div class="risk-score-row" data-assess-result role="status"><span id="risk-tier" class="risk-tier"></span> <b id="risk-score" class="risk-num"></b></div>
+              <ul class="reason-list">
+                <li class="reason-item"><span class="step-node" aria-hidden="true">1</span><div><strong class="reason-title">الحالة الاصطناعية</strong><span class="reason-desc" id="risk-saved-description"></span></div></li>
+                <li class="reason-item"><span class="step-node" aria-hidden="true">2</span><div><strong class="reason-title" id="risk-saved-axes"></strong><span class="reason-desc" id="risk-next-step"></span></div></li>
+              </ul>
+
+              <div class="compare-section" id="risk-comparison" hidden>
+                <div class="compare-heading"><span>مقارنة التقييمين المحفوظين</span><span id="risk-delta"></span></div>
+                <div class="compare-grid">
+                  <div class="compare-box"><p class="compare-tag">التقييم السابق</p><p id="risk-previous" class="compare-score"></p><p id="risk-previous-meta" class="compare-meta"></p></div>
+                  <div class="compare-box current"><p class="compare-tag">التقييم الحالي</p><p id="risk-current" class="compare-score"></p><p id="risk-current-meta" class="compare-meta"></p></div>
+                </div>
+              </div>
+            </div>
+            <p class="methodology-box"><strong>منهجية المصفوفة:</strong> الاحتمالية (1–3) × الأثر (1–3). الدرجات (1–2) منخفض، (3–4) متوسط، و(6–9) مرتفع. الخطر المرتفع يتطلب مراجعة بشرية. <bdi>{RISK_METHOD.id}</bdi></p>
+          </div>
+        </div>
+
+        <section class="outcome-card" id="risk-result-tools" aria-labelledby="risk-result-details" hidden>
+          <h3 id="risk-result-details">متابعة التقييم</h3>
+          <ul id="risk-score-pair" class="risk-score-pair"></ul>
+          <ul id="risk-factors" class="risk-details"></ul>
+          <p id="risk-review-status"></p>
+          <details class="risk-details">
+            <summary>الأدلة المرتبطة بالتقييم</summary>
+            <label>نوع الحدث <select id="risk-evidence-type"></select></label>
+            <div id="risk-evidence"></div>
+            <template id="risk-evidence-template">
+              <details>
+                <summary><span data-risk-event-kind></span> <CitationChip label="الحدث" /></summary>
+                <EvidenceCard id="الحدث" kind="دفتر الأدلة" quote="" href="/app/lab/ledger/" linkLabel="فتح الحدث في دفتر الأدلة" />
+              </details>
+            </template>
+          </details>
+          <ul id="risk-product-links" class="risk-records"></ul>
+          <div class="risk-links">
+            <a href="#lab-capabilities" data-risk-capability-link>فتح القدرات بسياق هذا التقييم</a>
+            <a href="#human-gate" id="risk-review" hidden>إحالة إلى القرار البشري</a>
+            <a href="#ledger" id="risk-ledger">البحث عن أدلة التقييم في دفتر الأدلة</a>
+          </div>
+          <button class="btn-secondary" type="button" id="risk-advisory">اطلب توصيات النموذج</button>
+          <div class="risk-details" id="risk-advisory-result" role="status"></div>
+        </section>
+    </Explorer>
+    <details class="risk-surface risk-draft" open>
+      <summary>إنشاء تقييم اصطناعي</summary>
     <div class="control-strip">
-      <span class="strip-meta">صف حالة استخدام اصطناعية، حدد الاحتمالية والأثر على المصفوفة، ثم احفظ التقييم وقارن بعد تعديل أي قيمة</span>
+      <span class="strip-meta">صف حالة استخدام اصطناعية، حدد الاحتمالية والأثر على المصفوفة، ثم احفظ التقييم لإصدار النتيجة من الخادم</span>
       <div class="scenario-group" role="group" aria-label="أمثلة اصطناعية جاهزة">
         {scenarios.map((scenario, index) => <button class={index === 0 ? 'chip-btn active' : 'chip-btn'} type="button" data-preset={index} aria-pressed={index === 0 ? 'true' : 'false'}>{scenario.label}</button>)}
       </div>
@@ -19,7 +77,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
       <div class="split-grid">
         <div>
           <div class="col-heading">
-            <h2 id="risk-engine-title">مصفوفة المخاطر</h2>
+            <h2 id="risk-draft-matrix-title">مصفوفة المسودة</h2>
             <span>إدخال قابل للتعديل</span>
           </div>
 
@@ -83,6 +141,7 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
             <textarea id="risk-treatment" name="treatment" class="text-area" maxlength="300"></textarea>
           </details>
         </section>
+            <p id="risk-save-status" role="status"></p>
             <p id="risk-error" class="inline-error visible" role="alert" hidden></p>
             <div class="action-row">
               <button class="btn-primary" type="submit">احسب واحفظ التقييم</button>
@@ -91,44 +150,8 @@ const axes = [{ value: 1, label: 'منخفض' }, { value: 2, label: 'متوسط'
           </form>
         </div>
 
-        <div>
-          <div class="col-heading">
-            <span>نتيجة التقييم والمقارنة</span>
-            <span id="risk-status" role="status">جارٍ تحميل التقييمات…</span>
-          </div>
-          <div class="outcome-card">
-            <p class="empty-state" id="risk-empty">لم يُحفظ أي تقييم لهذا الأصل. اختر خلية واحفظ التقييم، ثم عدّل المدخلات واحفظ مرة أخرى للمقارنة.</p>
-            <div id="risk-result" hidden>
-              <div class="risk-score-row" data-assess-result role="status"><span id="risk-tier" class="risk-tier"></span> <b id="risk-score" class="risk-num"></b></div>
-              <ul class="reason-list">
-                <li class="reason-item"><span class="step-node" aria-hidden="true">1</span><div><strong class="reason-title">الحالة الاصطناعية</strong><span class="reason-desc" id="risk-saved-description"></span></div></li>
-                <li class="reason-item"><span class="step-node" aria-hidden="true">2</span><div><strong class="reason-title" id="risk-saved-axes"></strong><span class="reason-desc" id="risk-next-step"></span></div></li>
-              </ul>
-
-              <div class="compare-section" id="risk-comparison" hidden>
-                <div class="compare-heading"><span>مقارنة التقييمين المحفوظين</span><span id="risk-delta"></span></div>
-                <div class="compare-grid">
-                  <div class="compare-box"><p class="compare-tag">التقييم السابق</p><p id="risk-previous" class="compare-score"></p><p id="risk-previous-meta" class="compare-meta"></p></div>
-                  <div class="compare-box current"><p class="compare-tag">التقييم الحالي</p><p id="risk-current" class="compare-score"></p><p id="risk-current-meta" class="compare-meta"></p></div>
-                </div>
-              </div>
-            </div>
-            <p class="methodology-box"><strong>منهجية المصفوفة:</strong> الاحتمالية (1–3) × الأثر (1–3). الدرجات (1–2) منخفض، (3–4) متوسط، و(6–9) مرتفع. الخطر المرتفع يتطلب مراجعة بشرية. <bdi>{RISK_METHOD.id}</bdi></p>
-          </div>
-        </div>
-      </div>
-
-        <section class="outcome-card" id="risk-result-tools" aria-labelledby="risk-result-details" hidden>
-          <h3 id="risk-result-details">متابعة التقييم</h3>
-          <ul id="risk-factors" class="risk-details"></ul>
-          <details class="risk-details"><summary>سجل التقييمات والإصدارات</summary><ol data-assessment-history></ol></details>
-          <div class="risk-links">
-            <a href="#human-gate" id="risk-review" hidden>إحالة إلى القرار البشري</a>
-            <a href="#ledger" id="risk-ledger">عرض دليل التقييم</a>
-          </div>
-          <button class="btn-secondary" type="button" id="risk-advisory">اطلب توصيات النموذج</button>
-          <div class="risk-details" id="risk-advisory-result" role="status"></div>
-        </section>
       </div>
     </div>
+    </details>
+  </div>
 </section>

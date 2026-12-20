@@ -32,5 +32,6 @@ export type WorkspaceServices = {
   post: <T>(path: string, body: object) => Promise<T>;
   refresh: () => Promise<void>;
   openEvidence: (reference: string) => void;
+  setCapabilityContext: (assessment?: Assessment) => void;
   prepareReview: (assessment: Assessment) => void;
 };

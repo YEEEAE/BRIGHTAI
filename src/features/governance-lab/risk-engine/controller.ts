@@ -1,3 +1,7 @@
+import type { Approval } from '../human-gate/types';
+import type { LedgerEntry } from '../ledger/types';
+import { ledgerEventDisplay } from '../ledger/event-labels';
+import { mountExplorer, requiresReview } from './explorer';
 import { riskLabels, scenarios } from './types';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Advisory, Assessment, Asset, RiskScore, WorkspaceServices } from './types';
@@ -17,13 +21,19 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   const advisory = get<HTMLButtonElement>('risk-advisory');
   const cells = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-risk-choice]'));
   const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset]'));
-  const history = root.querySelector<HTMLOListElement>('[data-assessment-history]')!;
   let assets: Asset[] = [];
+  let approvals: Approval[] = [];
+  let ledger: LedgerEntry[] = [];
+  let evidenceAssessment: string | undefined;
+  const evidenceType = get<HTMLSelectElement>('risk-evidence-type');
+  evidenceType.addEventListener('change', renderEvidence);
   let assessments: Assessment[] = [];
   let current: Assessment | undefined;
   let writable = false;
   let saving = false;
   let asking = false;
+  let selectionGeneration = 0;
+  const explorer = mountExplorer(root, render);
 
   function showError(message = '') {
     error.textContent = message;
@@ -37,6 +47,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       }
     }
     asset.disabled = saving || !assets.length;
+    for (const cell of cells) cell.disabled = saving || !writable;
     for (const chip of chips) chip.disabled = saving || !writable;
     form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = saving || !writable || !asset.value;
     advisory.disabled = asking || saving || !writable;
@@ -66,33 +77,95 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     }));
   }
 
-  function render() {
-    const selected = assets.find(item => item.id === asset.value);
-    const records = assessments.filter(item => item.asset_id === selected?.id);
-    const [latest, previous] = records;
-    if (current?.id !== latest?.id) write('risk-advisory-result', '');
+  function renderEvidence() {
+    const direct = current ? ledger.filter(entry => entry.payload?.assessment_id === current?.id) : [];
+    const correlations = new Set(direct.filter(entry => entry.event_type === 'assessment.created')
+      .map(entry => entry.payload?.correlation_id).filter(value => typeof value === 'string' && value));
+    const entries = ledger.filter(entry => direct.includes(entry) ||
+      (entry.event_type === 'firewall.checked' && correlations.has(entry.payload?.correlation_id)));
+    const links = new Map<string, string>();
+    for (const entry of entries) {
+      const payload = entry.payload;
+      const workflow = payload?.workflow_id;
+      if (typeof workflow === 'string' && workflow) links.set(`/app/lab/kernel/?workflow=${encodeURIComponent(workflow)}`, 'فتح مسار العمل المرتبط في Kernel');
+      const check = payload?.operation_id ?? payload?.check_id;
+      if (entry.event_type === 'firewall.checked' && typeof check === 'string' && check) {
+        links.set(`/app/lab/firewall/?check=${encodeURIComponent(check)}`, 'فتح فحص جدار الحماية المرتبط');
+      }
+      if (entry.event_type === 'secure_chat.preflight' && current) {
+        links.set(`/app/lab/secure-chat/?assessment=${encodeURIComponent(current.id)}`, 'فتح التقييم في Secure Chat');
+      }
+    }
+    get('risk-product-links').replaceChildren(...Array.from(links, ([href, label]) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      item.append(link);
+      return item;
+    }));
+    const keep = evidenceAssessment === current?.id ? evidenceType.value : '';
+    evidenceAssessment = current?.id;
+    const types = [...new Set(entries.map(entry => entry.event_type))];
+    evidenceType.replaceChildren(new Option('جميع أنواع الأحداث', ''), ...types.map(type => new Option(ledgerEventDisplay(type), type)));
+    if (types.includes(keep)) evidenceType.value = keep;
+    const visible = entries.filter(entry => !evidenceType.value || entry.event_type === evidenceType.value);
+    const target = get('risk-evidence');
+    target.replaceChildren(...visible.map(entry => {
+      const template = get<HTMLTemplateElement>('risk-evidence-template');
+      const detail = template.content.firstElementChild!.cloneNode(true) as HTMLDetailsElement;
+      detail.querySelector('[data-risk-event-kind]')!.textContent = ledgerEventDisplay(entry.event_type);
+      detail.querySelector('.aigas-cite bdi')!.textContent = '#' + entry.sequence_no;
+      detail.querySelector('.aigas-evidence__id bdi')!.textContent = entry.id;
+      detail.querySelector('.aigas-evidence__quote')!.textContent =
+        new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh' });
+      detail.querySelector<HTMLAnchorElement>('.aigas-evidence a')!.href =
+        '/app/lab/ledger/?event=' + encodeURIComponent(entry.id);
+      return detail;
+    }));
+    if (!visible.length) target.textContent = 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.';
+  }
+
+  function render(latest?: Assessment) {
+    const records = assessments.filter(item => item.asset_id === latest?.asset_id)
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    const previous = latest ? records[records.findIndex(item => item.id === latest.id) + 1] : undefined;
+    if (current?.id !== latest?.id) {
+      selectionGeneration++;
+      write('risk-advisory-result', '');
+    }
     current = latest;
-    write('risk-asset-meta', selected ? `${selected.purpose} · ${selected.data_class} · نسخة الأصل ${selected.version}` : '');
+    services.setCapabilityContext(current);
+    syncDraftAsset();
     get('risk-empty').hidden = !!current;
     get('risk-result').hidden = !current;
     get('risk-result-tools').hidden = !current;
     write('risk-status', current ? 'تقييم محفوظ' : assets.length ? 'بانتظار التنفيذ' : 'أضف أصلًا للبدء');
-    for (const cell of cells) {
-      if (current && cell.dataset.riskChoice === `${current.likelihood}-${current.impact}`) cell.setAttribute('aria-current', 'true');
-      else cell.removeAttribute('aria-current');
-    }
     if (current) {
+      const statuses: Record<Approval['derived_status'], string> = {
+        PENDING: 'بانتظار القرار', APPROVED: 'معتمد', REJECTED: 'مرفوض',
+        EXPIRED: 'منتهي المهلة', CANCELLED: 'ملغى', EXECUTED: 'منفّذ',
+      };
+      const linked = approvals.filter(approval => approval.assessment?.id === current?.id);
+      write('risk-review-status', linked.length
+        ? `طلبات المراجعة المرتبطة · ${linked.map(approval => statuses[approval.derived_status]).join('، ')}`
+        : 'لا يظهر طلب مراجعة مرتبط ضمن الطلبات المتاحة.');
+      renderEvidence();
       write('risk-tier', riskLabels[current.risk_level]);
       write('risk-score', `${current.score}/9`);
       const details = current.details;
-      write('risk-saved-description', details?.description ?? selected?.purpose ?? 'تقييم محفوظ');
+      write('risk-saved-description', details?.description ?? 'وصف الحالة غير متوفر');
       write('risk-saved-axes', `الخطر الكامن · ${axesText(current)}`);
-      write('risk-next-step', current.risk_level === 'HIGH' || details?.residual?.risk_level === 'HIGH'
+      write('risk-next-step', requiresReview(current)
         ? 'يتطلب الخطر المرتفع مراجعة بشرية.' : 'حُفظ التقييم وفق منهجية المصفوفة.');
+      const pair = get('risk-score-pair');
+      list(pair, [
+        `الكامن · ${scoreText(current)} · ${axesText(current)}`,
+        details?.residual ? `المتبقي · ${scoreText(details.residual)} · ${axesText(details.residual)}` : 'المتبقي · غير مقيّم',
+      ]);
       list(get('risk-factors'), [
-        ...(details?.controls ? [`الضوابط الحالية · ${details.controls}`] : []),
-        ...(details?.effectiveness ? [`فاعلية الضوابط · ${details.effectiveness}`] : []),
-        ...(details?.residual ? [`الخطر المتبقي · ${scoreText(details.residual)} · ${axesText(details.residual)}`] : []),
+        details?.controls ? `الضوابط الحالية · ${details.controls}` : 'الضوابط الحالية · غير موثقة',
+        details?.effectiveness ? `تقدير الفاعلية · ${details.effectiveness}` : 'تقدير الفاعلية · غير متوفر',
         ...(details?.treatment ? [`المعالجة · ${details.treatment}`] : []),
         `نسخة الأصل ${current.asset_version} · ${current.method_version}`,
       ]);
@@ -105,7 +178,6 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
         const delta = current.score - previous.score;
         write('risk-delta', delta === 0 ? 'الدرجة ثابتة' : `تغيّر الدرجة ${delta > 0 ? '+' : ''}${delta}`);
       }
-      list(history, records.map((record, index) => `التقييم ${records.length - index} · ${scoreText(record)} · نسخة الأصل ${record.asset_version} · ${new Date(record.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh' })}`));
     }
     syncControls();
   }
@@ -116,7 +188,11 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   }));
   likelihood.addEventListener('change', syncMatrix);
   impact.addEventListener('change', syncMatrix);
-  asset.addEventListener('change', render);
+  function syncDraftAsset() {
+    const selected = assets.find(item => item.id === asset.value);
+    write('risk-asset-meta', selected ? `${selected.purpose} · ${selected.data_class} · نسخة الأصل ${selected.version}` : 'لا توجد أصول متاحة.');
+  }
+  asset.addEventListener('change', () => { syncDraftAsset(); syncControls(); });
   description.addEventListener('input', () => chips.forEach(chip => chip.setAttribute('aria-pressed', 'false')));
   chips.forEach((chip, index) => chip.addEventListener('click', () => {
     const preset = scenarios[index];
@@ -158,7 +234,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     saving = true;
     showError();
     syncControls();
-    write('risk-status', 'جارٍ حفظ التقييم…');
+    write('risk-save-status', 'جارٍ حفظ التقييم…');
     try {
       const { assessment } = await services.post<{ assessment: Assessment }>('assessments', {
         asset_id: field('asset_id'), likelihood: Number(field('likelihood')), impact: Number(field('impact')),
@@ -170,28 +246,30 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
           residual: residualLikelihood ? { likelihood: Number(residualLikelihood), impact: Number(residualImpact) } : null,
         },
       });
-      assessments = [assessment, ...assessments];
-      render();
-      await services.refresh();
+      write('risk-save-status', 'حُفظ التقييم.');
+      assessments = [assessment, ...assessments.filter(item => item.id !== assessment.id)];
+      explorer.update(assets, assessments, assessment);
     } catch (cause) {
       showError((cause as Error).message);
-      write('risk-status', 'تعذر حفظ التقييم');
+      write('risk-save-status', 'تعذر تأكيد الحفظ. راجع سجل التقييمات قبل إعادة المحاولة.');
     } finally {
       saving = false;
       syncControls();
     }
+    await services.refresh();
   });
 
   advisory.addEventListener('click', async () => {
     if (!current || asking || !writable) return;
     const id = current.id;
+    const generation = selectionGeneration;
     asking = true;
     syncControls();
     write('risk-advisory-result', 'جارٍ طلب التوصيات…');
     try {
       const response = await services.post<{ advisory: Advisory; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi }>('risk-advisory', { assessment_id: id });
       const result = response.advisory;
-      if (current?.id === id) {
+      if (current?.id === id && generation === selectionGeneration) {
         const target = get('risk-advisory-result');
         if (response.generative_ui) {
           renderGenerativeUI(target, response.generative_ui);
@@ -203,11 +281,17 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       }
       await services.refresh();
     } catch (cause) {
-      if (current?.id === id) write('risk-advisory-result', (cause as Error).message);
+      if (current?.id === id && generation === selectionGeneration) write('risk-advisory-result', (cause as Error).message);
     } finally {
       asking = false;
       syncControls();
     }
+  });
+
+  root.querySelector('[data-risk-capability-link]')?.addEventListener('click', () => {
+    const drawer = root.querySelector<HTMLDialogElement>('[data-risk-drawer]');
+    if (drawer?.open) drawer.close();
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('#lab-capabilities [data-capability-id]')?.focus());
   });
 
   get('risk-ledger').addEventListener('click', () => { if (current) services.openEvidence(current.id); });
@@ -215,13 +299,15 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
 
   return {
     setWritable(value: boolean) { writable = value; syncControls(); },
-    update(nextAssets: Asset[], nextAssessments: Assessment[]) {
+    update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[]) {
+      approvals = nextApprovals;
+      ledger = nextLedger;
       assets = nextAssets;
       assessments = nextAssessments;
       const selected = asset.value;
       asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
       if (assets.some(item => item.id === selected)) asset.value = selected;
-      render();
+      explorer.update(assets, assessments);
     },
   };
 }

@@ -1,4 +1,85 @@
 {
+  "G-D08": {
+    "head": "6cf7fd57ccc4a370d0c8db00ab788c15d78256cb",
+    "baseline_tree": "clean",
+    "reference": "stitch_bright_ai_design_system/risk_engine_1/code.html",
+    "implementation": "COMPLETED",
+    "methodology": "Operational 3×3 from evaluateRisk and RISK_METHOD. Stitch 5×5 is illustrative. Scores and review authority retained.",
+    "workspace": "Stored assessment selection, matrix and filtered history, shared interactive line chart, responsive modal drawer and recorded controls, review and ledger evidence.",
+    "api": {
+      "GET": [
+        "assets",
+        "assessments",
+        "approvals",
+        "ledger",
+        "capabilities"
+      ],
+      "POST": [
+        "assessments",
+        "risk-advisory",
+        "capabilities"
+      ]
+    },
+    "capabilities": {
+      "E-RE-01": "Discovery",
+      "E-RE-02": "Control recommendations",
+      "E-RE-03": "Deterministic simulation",
+      "E-RE-04": "Regulatory mapping",
+      "E-RE-05": "Treatment planning",
+      "E-RE-06": "Executive summary"
+    },
+    "reused": [
+      "App Shell",
+      "Central Generative UI and Rich Output renderers",
+      "Shared capability panel",
+      "Ledger event labels and navigation",
+      "Human Gate navigation",
+      "Shared line chart renderer",
+      "EvidenceCard",
+      "CitationChip"
+    ],
+    "files": [
+      "risk-engine/Workspace.astro",
+      "risk-engine/Explorer.astro",
+      "risk-engine/controller.ts",
+      "risk-engine/explorer.ts",
+      "risk-engine/styles.css",
+      "src/scripts/lab-app.ts",
+      "capabilities/controller.ts",
+      "firewall/controller.ts",
+      "kernel/controller.ts",
+      "secure-chat/controller.ts",
+      "src/scripts/ai-response-renderer.ts"
+    ],
+    "tools": [
+      "Git",
+      "rg",
+      "frontend-design skill",
+      "local source reads and edits"
+    ],
+    "limitations": [
+      "Authenticated visual preview not performed",
+      "E-RE-06 remains workspace-scoped per server contract",
+      "Missing residual observations remain visible in row history; no continuous residual line is plotted across missing observations"
+    ],
+    "handoff": "Use independent stored assessment selection for G-D09. Existing E-RE-03 and deterministic simulator are preserved.",
+    "tests": "NOT RUN — OWNER DIRECTIVE",
+    "operational_acceptance": "NOT VERIFIED",
+    "production_readiness": "NOT CERTIFIED",
+    "capability_context": {
+      "E-RE-01": "Prefills stored assessment description when available",
+      "E-RE-02/03/04/05": "Binds the stored assessment resource_id in shared capability forms",
+      "E-RE-06": "Shows active assessment context. Existing backend scope is the workspace portfolio.",
+      "selection_change": "Cancels pending browser wait, discards stale output and refreshes form context."
+    },
+    "cross_product_links": [
+      "Ledger event ID",
+      "Human Gate assessment reference",
+      "Firewall check or operation ID linked explicitly or through the assessment creation correlation",
+      "Kernel workflow ID from related evidence",
+      "Secure Chat assessment preselection when linked preflight exists"
+    ]
+  },
   "phase": "R12.8.2-G",
   "title": "Product Design & UX Excellence",
   "executed_at": "2026-12-18",

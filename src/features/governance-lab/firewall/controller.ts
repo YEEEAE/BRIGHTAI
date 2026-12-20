@@ -106,10 +106,13 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   // ── Selection and events ─────────────────────────────────────────────────
+  let linkedCheck = new URLSearchParams(location.search).get('check');
   function rebuildEvents(preferred?: string | null) {
     const previous = state.selectedId;
     state.events = buildEvents(state.checks, state.ledger);
-    const wanted = preferred ?? previous;
+    const linked = state.events.find(event => event.id === linkedCheck);
+    if (linked) linkedCheck = null;
+    const wanted = preferred ?? linked?.id ?? previous;
     const exists = Boolean(wanted && state.events.some(event => event.id === wanted));
     state.selectedId = exists ? wanted : null;
     if (!exists) {

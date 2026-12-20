@@ -121,7 +121,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let workflowsLoaded = false;
   let workflowsError = '';
   let filterQuery = '';
-  let selectedId: string | null = null;
+  let selectedId: string | null = new URLSearchParams(location.search).get('workflow');
   let detail: WorkflowDetail | null = null;
   let selectedStep: number | null = null;
   let writable = false;

@@ -1,0 +1,177 @@
+import { renderRecordedLineChart } from '../../../scripts/ai-response-renderer';
+import { riskLabels, type Assessment, type Asset, type RiskScore } from './types';
+
+export const requiresReview = (record: Assessment) =>
+  record.risk_level === 'HIGH' || record.details?.residual?.risk_level === 'HIGH';
+
+const date = new Intl.DateTimeFormat('ar-SA', {
+  calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh',
+});
+const stamp = (value: string) => Number.isFinite(Date.parse(value)) ? date.format(new Date(value)) : 'التاريخ غير متوفر';
+const label = (score?: RiskScore | null) => score ? `${riskLabels[score.risk_level]} · ${score.score}/9` : 'غير مقيّم';
+
+export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment) => void) {
+  const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const asset = get<HTMLSelectElement>('[data-risk-explore-asset]');
+  const level = get<HTMLSelectElement>('[data-risk-level]');
+  const version = get<HTMLSelectElement>('[data-risk-version]');
+  const review = get<HTMLSelectElement>('[data-risk-review-filter]');
+  const inherent = get<HTMLInputElement>('[data-risk-inherent]');
+  const residual = get<HTMLInputElement>('[data-risk-residual]');
+  const clear = get<HTMLButtonElement>('[data-risk-clear-cell]');
+  const toggle = get<HTMLButtonElement>('[data-risk-inspector-toggle]');
+  const inspector = get('[data-risk-inspector-content]');
+  const dock = get('[data-risk-inspector-dock]');
+  const drawer = get<HTMLDialogElement>('[data-risk-drawer]');
+  const drawerBody = get('[data-risk-drawer-body]');
+  const desktop = window.matchMedia('(min-width: 1280px)');
+  const cells = [...root.querySelectorAll<HTMLButtonElement>('[data-explore-cell]')];
+  let items: Assessment[] = [];
+  let selected: string | undefined;
+  let cellFilter = '';
+
+  function row(record: Assessment, history = false) {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const heading = document.createElement('strong');
+    const metadata = document.createElement('small');
+    const identifier = document.createElement('bdi');
+    button.type = 'button';
+    button.className = 'risk-record';
+    if (record.id === selected) button.setAttribute('aria-current', 'true');
+    identifier.textContent = record.id;
+    heading.textContent = history ? stamp(record.created_at) : record.details?.description || 'تقييم محفوظ';
+    metadata.textContent = history
+      ? `نسخة الأصل ${record.asset_version} · ${record.method_version}`
+      : `${label(record)} · احتمالية ${record.likelihood} · أثر ${record.impact} · متبقٍ: ${label(record.details?.residual)} · نسخة الأصل ${record.asset_version} · ${stamp(record.created_at)} · ${requiresReview(record) ? 'المراجعة مطلوبة' : 'المراجعة غير مطلوبة وفق الدرجة'}`;
+    button.append(heading, metadata, identifier);
+    if (history) {
+      const series: [string, RiskScore | null | undefined, boolean][] = [
+        ['الكامن', record, inherent.checked], ['المتبقي', record.details?.residual, residual.checked],
+      ];
+      for (const [name, score, visible] of series) {
+        if (!visible) continue;
+        const line = document.createElement('span');
+        line.className = 'risk-series';
+        line.textContent = `${name} · ${label(score)}`;
+        if (score) {
+          const bar = document.createElement('meter');
+          bar.min = 0;
+          bar.max = 9;
+          bar.value = score.score;
+          bar.setAttribute('aria-label', name);
+          line.append(bar);
+        }
+        button.append(line);
+      }
+    }
+    button.addEventListener('click', () => {
+      selected = record.id;
+      if (cellFilter && cellFilter !== `${record.likelihood}-${record.impact}`) cellFilter = '';
+      const index = [...item.parentElement!.children].indexOf(item);
+      render();
+      const selector = history ? '[data-assessment-history]' : '[data-risk-register]';
+      get(selector).children[index]?.querySelector('button')?.focus();
+    });
+    item.append(button);
+    return item;
+  }
+
+  function render() {
+    const records = items.filter(record => record.asset_id === asset.value);
+    const filtered = records.filter(record =>
+      (!level.value || record.risk_level === level.value) &&
+      (!version.value || String(record.asset_version) === version.value) &&
+      (!review.value || requiresReview(record) === (review.value === 'required')));
+    const visible = filtered.filter(record => !cellFilter || cellFilter === `${record.likelihood}-${record.impact}`);
+    const active = records.find(record => record.id === selected);
+    for (const cell of cells) {
+      const key = cell.dataset.exploreCell;
+      const count = filtered.filter(record => key === `${record.likelihood}-${record.impact}`).length;
+      const markers = active ? [
+        key === `${active.likelihood}-${active.impact}` ? 'الكامن' : '',
+        key === `${active.details?.residual?.likelihood}-${active.details?.residual?.impact}` ? 'المتبقي' : '',
+      ].filter(Boolean) : [];
+      cell.querySelector('[data-cell-count]')!.textContent = [count ? `${count} تقييم` : 'خالٍ', ...markers].join(' · ');
+      cell.setAttribute('aria-pressed', String(key === cellFilter));
+    }
+    clear.hidden = !cellFilter;
+    get('[data-risk-register-status]').textContent = visible.length ? `${visible.length} تقييم معروض` : 'لا توجد تقييمات مطابقة.';
+    get('[data-risk-register]').replaceChildren(...visible.map(record => row(record)));
+    get('[data-risk-history-status]').textContent = records.length > 1
+      ? 'الدرجات المسجلة للأصل مرتبة زمنيًا حسب السجل المعروض.'
+      : records.length ? 'تتوفر قراءة واحدة لهذا الأصل.' : 'لا تتوفر قراءات لهذا الأصل.';
+    const ordered = records.slice().reverse();
+    get('[data-assessment-history]').replaceChildren(...ordered.map(record => row(record, true)));
+    const chart = get('[data-risk-history-chart]');
+    chart.replaceChildren();
+    const selectPoint = (index: number) => {
+      get('[data-assessment-history]').children[index]?.querySelector('button')?.click();
+    };
+    if (ordered.length > 1 && inherent.checked) {
+      renderRecordedLineChart(chart, 'الخطر الكامن', ordered.map(record => stamp(record.created_at)), ordered.map(record => record.score), selectPoint);
+    }
+    if (ordered.length > 1 && residual.checked && ordered.every(record => record.details?.residual)) {
+      renderRecordedLineChart(chart, 'الخطر المتبقي', ordered.map(record => stamp(record.created_at)), ordered.map(record => record.details!.residual!.score), selectPoint);
+    }
+    get('[data-risk-inspected-asset]').textContent = active ? asset.selectedOptions[0]?.text ?? '' : '';
+    onSelect(active);
+  }
+
+  function updateVersions() {
+    const versions = [...new Set(items.filter(item => item.asset_id === asset.value).map(item => item.asset_version))];
+    const previous = version.value;
+    version.replaceChildren(new Option('جميع النسخ', ''), ...versions.map(value => new Option(String(value), String(value))));
+    if (versions.includes(Number(previous))) version.value = previous;
+  }
+
+  asset.addEventListener('change', () => {
+    selected = items.find(item => item.asset_id === asset.value)?.id;
+    cellFilter = '';
+    updateVersions();
+    render();
+  });
+  for (const control of [level, version, review, inherent, residual]) control.addEventListener('change', render);
+  for (const cell of cells) cell.addEventListener('click', () => {
+    cellFilter = cellFilter === cell.dataset.exploreCell ? '' : cell.dataset.exploreCell!;
+    render();
+  });
+  clear.addEventListener('click', () => {
+    cells.find(cell => cell.dataset.exploreCell === cellFilter)?.focus();
+    cellFilter = '';
+    render();
+  });
+  toggle.addEventListener('click', () => {
+    drawerBody.append(inspector);
+    drawer.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+  drawer.addEventListener('close', () => {
+    dock.append(inspector);
+    toggle.setAttribute('aria-expanded', 'false');
+    if (!desktop.matches) toggle.focus();
+  });
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && drawer.open) drawer.close();
+  });
+
+  return {
+    update(assets: Asset[], assessments: Assessment[], saved?: Assessment) {
+      const previous = asset.value;
+      items = assessments.filter(record => assets.some(item => item.id === record.asset_id))
+        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+      asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
+      const desired = saved?.asset_id ?? previous;
+      if (assets.some(item => item.id === desired)) asset.value = desired;
+      if (saved) {
+        selected = saved.id;
+        cellFilter = '';
+      }
+      if (!items.some(record => record.id === selected && record.asset_id === asset.value)) {
+        selected = items.find(record => record.asset_id === asset.value)?.id;
+      }
+      updateVersions();
+      render();
+    },
+  };
+}

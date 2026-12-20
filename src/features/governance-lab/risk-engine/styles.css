@@ -483,3 +483,195 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
+
+#risk-engine .risk-explorer,
+#risk-engine .risk-draft {
+  margin: var(--aigas-space-lg, 16px);
+}
+
+.risk-explorer > header {
+  padding-block: 1rem;
+}
+
+.risk-explorer h2,
+.risk-explorer h3 {
+  color: var(--aigas-ink);
+  margin-block: 0 .5rem;
+}
+
+.risk-provenance {
+  border-inline-start: 3px solid var(--aigas-accent);
+  padding: .65rem .85rem;
+  background: var(--aigas-surface-low);
+  overflow-wrap: anywhere;
+}
+
+.risk-explore-grid,
+.risk-explore-analysis {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  align-items: start;
+}
+
+.risk-surface {
+  border: 1px solid var(--aigas-line);
+  background: var(--aigas-surface);
+  border-radius: .75rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.risk-explorer .matrix-grid {
+  grid-template-columns: minmax(0, .8fr) repeat(3, minmax(0, 1fr));
+}
+
+.risk-explorer .matrix-cell {
+  min-block-size: 4.25rem;
+  min-inline-size: 0;
+  padding: .25rem;
+  white-space: normal;
+}
+
+.risk-explorer .matrix-cell small {
+  display: block;
+}
+
+.risk-explorer .matrix-cell[aria-pressed="true"],
+.risk-record[aria-current="true"] {
+  box-shadow: inset 0 0 0 2px var(--aigas-primary);
+}
+
+.risk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: .75rem;
+}
+
+.risk-filters label {
+  min-inline-size: 0;
+}
+
+.risk-filters select {
+  max-inline-size: 100%;
+}
+
+.risk-records,
+.risk-score-pair {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.risk-record {
+  display: grid;
+  gap: .35rem;
+  width: 100%;
+  border: 1px solid var(--aigas-line);
+  border-radius: .5rem;
+  background: var(--aigas-surface-low);
+  color: var(--aigas-ink);
+  padding: .75rem;
+  text-align: start;
+  cursor: pointer;
+  transition: box-shadow var(--aigas-dur-state, 120ms) var(--aigas-ease-enter, ease);
+}
+
+.risk-record bdi {
+  font: .75rem var(--aigas-font-mono, monospace);
+  color: var(--aigas-ink-muted);
+}
+
+.risk-series,
+.risk-score-pair > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  padding: .4rem .6rem;
+  border-inline-start: 3px solid var(--aigas-primary);
+}
+
+.risk-series meter {
+  inline-size: min(100%, 10rem);
+}
+
+.risk-explorer :is(button, select, input, a):focus-visible,
+.risk-draft summary:focus-visible {
+  outline: 2px solid var(--aigas-focus);
+  outline-offset: 2px;
+}
+
+.risk-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.risk-draft > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (min-width: 1280px) {
+  .risk-explore-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr);
+  }
+  .risk-inspector {
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+  .risk-inspector-toggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .risk-record {
+    transition: none;
+  }
+}
+
+#risk-engine .risk-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  inline-size: min(100%, 30rem);
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--aigas-surface);
+  color: var(--aigas-ink);
+  border: 0;
+  border-inline-start: 1px solid var(--aigas-line);
+  padding: 1rem;
+}
+
+#risk-engine .risk-drawer::backdrop {
+  background: color-mix(in srgb, var(--aigas-ink) 42%, transparent);
+}
+
+.risk-drawer > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+@media (max-width: 1279px) {
+  [data-risk-inspector-dock] {
+    display: none;
+  }
+
+  .risk-drawer #risk-inspector-content {
+    display: block;
+  }
+}
