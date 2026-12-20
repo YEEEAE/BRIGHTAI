@@ -86,7 +86,8 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
     case 'writes': {
       const entries = Object.entries(fields).filter(([path, reference]) =>
         /^[a-z0-9/-]{1,125}$/.test(path) && recordsOperation(path)
-        && (reference === '' || (typeof reference === 'string' && /^[a-f0-9-]{36}$/i.test(reference))));
+        && (reference === '' || (path === 'firewall-checks' && typeof reference === 'string'
+          && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(reference))));
       return Object.fromEntries(entries.slice(0, MAX_PENDING_WRITES));
     }
     case 'ledger': return id('eventId') ? { eventId: id('eventId') } : null;

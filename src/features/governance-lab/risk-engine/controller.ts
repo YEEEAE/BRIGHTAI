@@ -1,4 +1,4 @@
-import { LabRequestError } from '../shared/interaction';
+import { captureResourceView, LabRequestError } from '../shared/interaction';
 import type { Approval } from '../human-gate/types';
 import type { LedgerEntry } from '../ledger/types';
 import { ledgerEventDisplay } from '../ledger/event-labels';
@@ -59,7 +59,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     asset.disabled = saving || !assets.length;
     for (const cell of cells) cell.disabled = saving || !writable;
     for (const chip of chips) chip.disabled = saving || !writable;
-    form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = saving || saveOutcomeUnknown || !writable || !asset.value;
+    form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = saving || saveOutcomeUnknown || !writable || resourceStates.assets !== 'available' || !asset.value;
     advisory.disabled = asking || saving || !writable;
     get('risk-review').hidden = !writable || !current
       || (current.risk_level !== 'HIGH' && current.details?.residual?.risk_level !== 'HIGH');
@@ -122,6 +122,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     if (types.includes(keep)) evidenceType.value = keep;
     const visible = entries.filter(entry => !evidenceType.value || entry.event_type === evidenceType.value);
     const target = get('risk-evidence');
+    const restore = evidenceAssessment === assessmentId ? captureResourceView(target, ['data-view-key', 'href']) : null;
     const openIds = evidenceAssessment === assessmentId
       ? new Set(Array.from(target.querySelectorAll<HTMLDetailsElement>('details[open]'), detail => detail.dataset.eventId))
       : new Set();
@@ -129,6 +130,9 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       const template = get<HTMLTemplateElement>('risk-evidence-template');
       const detail = template.content.firstElementChild!.cloneNode(true) as HTMLDetailsElement;
       detail.dataset.eventId = entry.id;
+      detail.dataset.viewKey = entry.id;
+      const disclosure = detail.querySelector('summary');
+      if (disclosure) disclosure.dataset.viewKey = `summary:${entry.id}`;
       detail.open = openIds.has(entry.id);
       detail.querySelector('[data-risk-event-kind]')!.textContent = ledgerEventDisplay(entry.event_type);
       detail.querySelector('.aigas-cite bdi')!.textContent = '#' + entry.sequence_no;
@@ -146,6 +150,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       detail.append(fact);
       return detail;
     }));
+    restore?.();
     evidenceAssessment = assessmentId;
     const state = resourceStates.ledger;
     target.dataset.state = state;
@@ -257,7 +262,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (saving || saveOutcomeUnknown || !writable) return;
+    if (saving || saveOutcomeUnknown || !writable || resourceStates.assets !== 'available') return;
     const values = new FormData(form);
     const field = (key: string) => String(values.get(key) ?? '').trim();
     if (field('description').length < 2) {

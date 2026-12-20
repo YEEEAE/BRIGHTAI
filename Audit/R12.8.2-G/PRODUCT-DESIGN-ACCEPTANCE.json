@@ -1464,5 +1464,489 @@
       "Consent": "GET summary: consent version + accepted_at",
       "Unresolved": "No attributable receipt remains locked until authorized evidence is found. Scoped session storage only and no request bodies stored."
     }
+  },
+  "G-D12.1": {
+    "title": "Governed Interaction Choreography Closure",
+    "git_baseline": "dd4cc72c1ebfb6b2817386932d49a527dd8b282a",
+    "previous_gd11_baseline": "48b421c2018b8a87b034325ea411538848bb9ab9",
+    "working_tree_at_baseline": "clean",
+    "design_reference": "stitch_bright_ai_design_system/3_4/code.html",
+    "source_implementation": "PARTIAL",
+    "visual_design_implementation": "PARTIAL",
+    "modified_source_files": [
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/features/governance-lab/firewall/controller.ts",
+      "src/features/governance-lab/firewall/sections/context.ts",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/human-gate/information-request.ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/ledger/controller.ts",
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/secure-chat/controller.ts",
+      "src/features/governance-lab/shared/interaction.ts",
+      "src/features/governance-lab/shared/selection-store.ts",
+      "src/features/governance-lab/workspace/KernelWorkflows.astro",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/lab-app.ts",
+      "src/scripts/workspace-context.ts",
+      "src/styles/aigas/components.css"
+    ],
+    "closure_register": {
+      "GC-01": {
+        "previous_status": "PARTIAL",
+        "current_status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "setStatus / updateWriteRecovery",
+        "implemented": "فصل حالة العرض عن الطلب وربط التعافي والنتيجة غير المؤكدة بالقراءات الحالية.",
+        "remaining": "لا تستخدم كل المتحكمات دلالات العرض المشتركة بعد."
+      },
+      "GC-02": {
+        "previous_status": "PARTIAL",
+        "current_status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/workspace/KernelWorkflows.astro",
+          "src/features/governance-lab/kernel/controller.ts"
+        ],
+        "component": "Skeleton / renderDetail",
+        "implemented": "هيكل لقراءة تفاصيل المسار الأولى فقط مع حالة نصية وaria-busy.",
+        "remaining": "بعض الطلبات الفرعية الأخرى تعرض نص الانتظار فقط."
+      },
+      "GC-03": {
+        "previous_status": "PARTIAL",
+        "current_status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "component": "selectWorkflow / revealAigasSurface",
+        "implemented": "دخول تفاصيل المسار عند اعتماد أول محتوى للهوية الحالية، مع إبقاء تحديث التفاصيل بلا إعادة دخول.",
+        "remaining": "تغطية انتقالات الموارد الفرعية تختلف حسب المنتج."
+      },
+      "GC-04": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/kernel/controller.ts"
+        ],
+        "component": "readResource / resourceRead / loadOperational",
+        "implemented": "نشر أدلة وموافقات النظرة العامة كل على حدة مع إعادة قراءة محلية، ونشر الأصول والتقييمات بمجرد وصول كل قراءة، ومشاركة الطلب الجاري للمورد نفسه داخل المساحة. تحقق Kernel من السجل يبدأ بطلب صريح فقط.",
+        "remaining": "تُحفظ التبعيات الحقيقية، مثل اختيار أصل عند إنشاء مراجعة. لا API لسجل محادثة دائم ضمن العقد."
+      },
+      "GC-05": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "component": "captureResourceView / renderInspector / renderContext / renderEvidence",
+        "implemented": "استعادة التركيز والتمرير داخل الفاحص للمورد نفسه، وتوسيع الأدلة بمفاتيحها المستقرة في Risk Engine، واستعادة تركيز روابط Ledger وHuman Gate وSecure Chat وأحداث Kernel. يحافظ نقل فاحص المخاطر إلى الدرج على محتواه وموضعه.",
+        "remaining": "استعادة المحادثة ضمن الصفحة فقط، ولا استعادة لمورد منتهي الصلاحية أو مفقود. صقل سلوك الأدراج عند التحول بين المقاسات يتبع G-D13."
+      },
+      "GC-06": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "component": "LabRequestError / call / responseFailure",
+        "implemented": "فصل الإلغاء المتعمد والجلسة وعدم صلاحية الاستجابة عن الاتصال والمهلة، والاحتفاظ برموز المجال الفعلية دون رسائل خام.",
+        "remaining": "قد يقتصر تشخيص النقل على ما تعرضه Fetch، وهو حد للعقد."
+      },
+      "GC-07": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "component": "operationClass / canRetryRead / canRetryInference",
+        "implemented": "تصنيف القراءة والحتمي والاستشارة والكتابة والقرار والمسار. لا إعادة تلقائية للكتابة أو الاستدلال. E-HG-07 عبر المسار المخصص.",
+        "remaining": "تجديد الجلسة وإعادة GET/HEAD مرة واحدة من appFetch وفق العقد السابق."
+      },
+      "GC-08": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/shared/selection-store.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "post / reconcileWrites / mayHaveRecordedWrite",
+        "implemented": "فصل المعلّق عن غير المؤكد، إثبات ملكية سجل العملية عند التسوية، وقفل قرارات ومعلومات وإلغاء كل مورد بمعرّف مستقل.",
+        "remaining": "الإنشاءات بلا مرجع تسوية تبقى مقفلة على المسار. لا حماية خادمية عبر جلسة أو تبويب."
+      },
+      "GC-09": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/capabilities/controller.ts"
+        ],
+        "component": "parseRetryAfter / call / submit",
+        "implemented": "يدعم الثواني وتاريخ HTTP القياسي، ويصد الإرسال المبكر محليًا على المسار نفسه ويميّز قيود الحصة والميزانية.",
+        "remaining": "تظهر المهلة فقط عند رأس صالح. الإرسال التالي صريح وتُضبط الحصة في الخادم."
+      },
+      "GC-10": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/scripts/workspace-context.ts",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ],
+        "component": "readResource / resourceRead / retireWorkspace",
+        "implemented": "طلب واحد للمورد المتطابق أثناء انتظار القراءة، وملكية حالة الانشغال لكل منطقة عند تداخل الطلبات، وحجب نشر نتائج التحديث بعد تغير جيل المساحة. تبقى ملكية المحادثة والعملية والتقييم في متحكماتها.",
+        "remaining": "لا تعتبر إشارة إلغاء الانتظار إلغاءً خادميًا."
+      },
+      "GC-11": {
+        "previous_status": "PARTIAL",
+        "current_status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts"
+        ],
+        "component": "Product controllers",
+        "implemented": "ربط سياسات القراءة والكتابة والقيود في النقل المشترك، وتحسين التفاصيل والمراجعة والاستدلال المتأثر.",
+        "remaining": "مسارات التعافي المحلية ليست مغطاة بالقدر نفسه لكل مورد."
+      },
+      "GC-12": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "component": "renderBlock / renderGenerativeUI",
+        "implemented": "تمييز الكتلة غير المدعومة والفاسدة ومرجع الدليل الغائب. يعرض الأجزاء القابلة للعرض بلا إجراءات محكومة عند الجزئية.",
+        "remaining": "Rich Output يعتمد على توفر مخرج معتمد مرافق. الدلالة والأدلة من العقد الخادمي."
+      },
+      "GC-13": {
+        "previous_status": "PARTIAL",
+        "current_status": "CLOSED",
+        "files": [
+          "src/features/governance-lab/capabilities/controller.ts",
+          "src/scripts/lab-app.ts",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "component": "executeGovernedAction / renderGovernedActions / post",
+        "implemented": "حماية إرسال الإجراء عبر دورة العرض وجيل السياق وقفل العملية المرتبط بالمسار والمورد في نطاق التبويب والجلسة المصرح بهما.",
+        "remaining": "الضمان عبر تبويبات متعددة أو بعد فقد التخزين يحتاج عقدًا خادميًا."
+      },
+      "GC-14": {
+        "previous_status": "PARTIAL",
+        "current_status": "PARTIAL",
+        "files": [
+          "src/styles/aigas/components.css",
+          "src/features/governance-lab/workspace/KernelWorkflows.astro",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "component": "Skeleton / revealAigasSurface",
+        "implemented": "إعادة استخدام الحركة القائمة والهيكل الساكن، والانتظار المعلن في تفاصيل Kernel.",
+        "remaining": "مزيد من صقل التركيز والحوارات بين المقاسات في G-D13."
+      },
+      "GC-15": {
+        "previous_status": "CLOSED",
+        "current_status": "CLOSED",
+        "files": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json"
+        ],
+        "component": "G-D12.1",
+        "implemented": "سجل الإغلاق والتغطية ومصفوفة التسوية والمحددات.",
+        "remaining": "الحزمة المصدرية جزئية في البنود المحددة."
+      }
+    },
+    "operation_recovery_register": [
+      {
+        "operation": "Asset creation",
+        "operation_class": "كتابة",
+        "request_identity": "معرّف أصل من الرد",
+        "idempotency": "لا مفتاح طلب في العقد",
+        "retry_eligibility": "قراءة فقط",
+        "reconciliation_source": "GET assets",
+        "remaining_limitation": "القائمة لا تثبت المحاولة",
+        "unknown_outcome_behavior": "قفل assets",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Assessment creation",
+        "operation_class": "كتابة",
+        "request_identity": "معرّف تقييم من الرد",
+        "idempotency": "لا مفتاح طلب في العقد",
+        "retry_eligibility": "قراءة فقط",
+        "reconciliation_source": "GET assessments",
+        "remaining_limitation": "القائمة لا تثبت المحاولة",
+        "unknown_outcome_behavior": "قفل assessments",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Approval creation",
+        "operation_class": "كتابة",
+        "request_identity": "معرّف موافقة من الرد",
+        "idempotency": "لا مفتاح طلب في العقد",
+        "retry_eligibility": "قراءة فقط",
+        "reconciliation_source": "GET approvals",
+        "remaining_limitation": "القائمة لا تثبت المحاولة",
+        "unknown_outcome_behavior": "قفل approvals",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Workflow creation",
+        "operation_class": "كتابة",
+        "request_identity": "معرّف من الخادم وcorrelation_id اختياري",
+        "idempotency": "مفتاح حدث الإنشاء يتبع معرّف الخادم وليس إعادة إرسال العميل",
+        "retry_eligibility": "قراءة فقط",
+        "reconciliation_source": "GET workflows / ledger",
+        "remaining_limitation": "المرجع الاختياري ليس ضمان تفرد محاولة",
+        "unknown_outcome_behavior": "قفل workflows",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Firewall check",
+        "operation_class": "كتابة مرتبطة بطلب",
+        "request_identity": "request_id",
+        "idempotency": "يستعيد الخادم الفحص عند مطابقة الطلب والبصمة والسياسة",
+        "retry_eligibility": "قراءة فقط أثناء الغموض",
+        "reconciliation_source": "GET ledger",
+        "remaining_limitation": "معرّف الطلب المطابق في firewall.checked",
+        "unknown_outcome_behavior": "قفل مسار الفحص مع request_id",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Consent",
+        "operation_class": "كتابة لحالة",
+        "request_identity": "نسخة السياسة",
+        "idempotency": "إعادة الإتاحة وفق حالة المساحة الخادمية",
+        "retry_eligibility": "قراءة الملخص أثناء الغموض",
+        "reconciliation_source": "GET summary",
+        "remaining_limitation": "قبول النسخة الحالية يثبت الحالة",
+        "unknown_outcome_behavior": "قفل consent",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Approval decision",
+        "operation_class": "قرار بشري",
+        "request_identity": "معرّف الموافقة",
+        "idempotency": "قرار مشروط بحالة PENDING ومفتاح حدث للطلب",
+        "retry_eligibility": "قراءة فقط أثناء الغموض",
+        "reconciliation_source": "GET approvals",
+        "remaining_limitation": "الحالة المسجلة تثبت القرار الحالي لا محاولة المتصفح",
+        "unknown_outcome_behavior": "قفل المورد",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Information request",
+        "operation_class": "سير بشري",
+        "request_identity": "معرّف الموافقة ومعرّف طلب من الرد",
+        "idempotency": "الخادم يقبل idempotency_key اختياريًا، والواجهات الحالية لا ترسله",
+        "retry_eligibility": "قراءة فقط أثناء الغموض",
+        "reconciliation_source": "GET approvals",
+        "remaining_limitation": "طلب مفتوح ليس علاقة حاسمة بالمحاولة",
+        "unknown_outcome_behavior": "قفل المورد",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Information response",
+        "operation_class": "كتابة",
+        "request_identity": "معرّف الموافقة وطلب المعلومات",
+        "idempotency": "انتقال من OPEN ومفتاح حدث للاستجابة",
+        "retry_eligibility": "قراءة فقط أثناء الغموض",
+        "reconciliation_source": "GET approvals",
+        "remaining_limitation": "حدث الرد المطابق لمعرّف طلب المعلومات",
+        "unknown_outcome_behavior": "قفل طلب المعلومات",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Workflow cancellation",
+        "operation_class": "سير محكوم",
+        "request_identity": "معرّف المسار",
+        "idempotency": "مفتاح workflow.cancel مرتبط بالمسار",
+        "retry_eligibility": "قراءة فقط أثناء الغموض",
+        "reconciliation_source": "GET workflows",
+        "remaining_limitation": "CANCELLED تثبت الحالة الحالية",
+        "unknown_outcome_behavior": "قفل المسار",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Session revocation",
+        "operation_class": "كتابة متعددة الخطوات",
+        "request_identity": "الجلسات ونطاق المساحة",
+        "idempotency": "لا عقد إعادة إرسال عام",
+        "retry_eligibility": "قراءة الحالة المتاحة فقط",
+        "reconciliation_source": "ملخص الدخول والجلسة",
+        "remaining_limitation": "انتهاء الجلسة لا يثبت نتيجة إلغاء كل الجلسات",
+        "unknown_outcome_behavior": "قفل المسار في الجلسة الحالية",
+        "storage_scope": "التبويب والجلسة والمستأجر عند توفر التخزين"
+      },
+      {
+        "operation": "Ledger search",
+        "operation_class": "قراءة حتمية",
+        "request_identity": "جيل البحث",
+        "idempotency": "لا حاجة لمفتاح كتابة",
+        "retry_eligibility": "إعادة صريحة وفق أهلية القراءة",
+        "reconciliation_source": "POST ledger/search",
+        "remaining_limitation": "نتائج من طلب نشط فقط",
+        "unknown_outcome_behavior": "ذاكرة الصفحة",
+        "storage_scope": "ذاكرة الصفحة"
+      },
+      {
+        "operation": "Deterministic capability",
+        "operation_class": "حتمي",
+        "request_identity": "معرّف القدرة وسياقها",
+        "idempotency": "لا يُفترض ضمان عام لإعادة التنفيذ",
+        "retry_eligibility": "تشغيل صريح",
+        "reconciliation_source": "رد الخادم",
+        "remaining_limitation": "لا نجاح دون رد مقبول",
+        "unknown_outcome_behavior": "ذاكرة الصفحة",
+        "storage_scope": "ذاكرة الصفحة"
+      },
+      {
+        "operation": "Advisory capabilities",
+        "operation_class": "استدلال",
+        "request_identity": "معرّف القدرة أو المورد",
+        "idempotency": "لا ضمان عام للاستهلاك أو التنفيذ",
+        "retry_eligibility": "تشغيل صريح وفق الحصة والقيود",
+        "reconciliation_source": "رد الخادم",
+        "remaining_limitation": "لا إعادة تلقائية بعد الغموض",
+        "unknown_outcome_behavior": "ذاكرة الصفحة",
+        "storage_scope": "ذاكرة الصفحة"
+      },
+      {
+        "operation": "Secure Chat",
+        "operation_class": "استدلال محكوم",
+        "request_identity": "operation_id والمحادثة",
+        "idempotency": "الخادم يرفض CHAT_ALREADY_DISPATCHED",
+        "retry_eligibility": "إجراء صريح ضمن العقد والحصة",
+        "reconciliation_source": "رد الخادم / دليل العملية",
+        "remaining_limitation": "رفض سبق الإرسال لا يثبت وصول الرد",
+        "unknown_outcome_behavior": "ذاكرة الصفحة",
+        "storage_scope": "ذاكرة الصفحة"
+      }
+    ],
+    "product_interaction_coverage": {
+      "Kernel": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "IMPLEMENTED",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "NOT APPLICABLE",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Firewall": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Risk Engine": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Human Gate": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "IMPLEMENTED",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Ledger": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "IMPLEMENTED",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "NOT APPLICABLE",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Secure Chat": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "IMPLEMENTED",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED",
+        "persisted_conversation_history": "NOT SUPPORTED BY CURRENT CONTRACT"
+      }
+    },
+    "product_changes": {
+      "Kernel": "حفظ التركيز داخل خط الأدلة للفاحص نفسه، وإبقاء فحوص الأمن المتاحة، والتحقق من سلامة السجل بإجراء صريح فقط.",
+      "Firewall": "إعادة قراءة المسار المرتبط وحده عند الخطأ العابر مع إبقاء آخر تفاصيل متاحة.",
+      "Risk Engine": "حفظ تفاصيل الأدلة والتحديد والتمرير عبر التحديث ونقل الفاحص بين موضعه والدرج.",
+      "Human Gate": "نشر الطابور ومدخلات الإنشاء بصورة مستقلة وإبقاء تفاصيل المراجعة مفتوحة لنفس الطلب. يشارك نموذج المعلومات القراءة الجارية للموافقات.",
+      "Ledger": "حفظ فتح المعلومات وتركيز الروابط داخل سياق الحدث الحالي. قراءة النظرة العامة مستقلة.",
+      "Secure Chat": "نشر التقييمات بمجرد وصولها، وإبقاء الفاحص والردود ضمن هوية المحادثة والرسالة الحالية."
+    },
+    "contract_limitations": [
+      "لا سجل عمليات خادمي لإنشاءات بلا رابط محاولة. تبقى النتيجة غير مؤكدة والقفل محليًا.",
+      "الحالة الحالية للموافقة أو المسار لا تنسب الكتابة إلى محاولة بعينها.",
+      "غياب سجل أو تعذر قراءته لا يثبت عدم التنفيذ.",
+      "التخزين المحلي ليس ضمانًا بين التبويبات أو بعد تبدل الجلسة."
+    ],
+    "tools": [
+      "Git",
+      "rg",
+      "قراءة المصدر والعقود",
+      "تحرير الملفات"
+    ],
+    "handoff": "G-D13: stitch_bright_ai_design_system/4_4/code.html. التركيز عند إغلاق الأدراج، استعادة التركيز بعد فشل الإجراء، وسلوك أدراج RTL.",
+    "evidence": [
+      "Tests: NOT RUN — OWNER DIRECTIVE.",
+      "Visual verification: NOT PERFORMED.",
+      "Operational acceptance: NOT VERIFIED.",
+      "Production readiness: NOT CERTIFIED."
+    ],
+    "continuation_baseline": "معرّف HEAD بقي dd4cc72c1ebfb6b2817386932d49a527dd8b282a. استُكملت تعديلات G-D12.1 المحلية الموجودة في بداية هذه الجولة."
   }
 }

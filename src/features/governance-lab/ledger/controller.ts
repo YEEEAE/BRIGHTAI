@@ -113,7 +113,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     const sameEvent = contextBody.dataset.eventId === entry.id;
     const previousDisclosure = contextBody.querySelector<HTMLDetailsElement>('.ledger-context__more');
     const disclosureOpen = sameEvent && previousDisclosure?.open;
-    const restoreSummaryFocus = sameEvent && previousDisclosure?.querySelector('summary') === document.activeElement;
+    const restoreContext = sameEvent ? captureResourceView(contextBody, ['data-view-key', 'href']) : null;
     contextBody.dataset.eventId = entry.id;
     contextBody.replaceChildren();
 
@@ -140,6 +140,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     more.className = 'ledger-context__more';
     more.open = disclosureOpen === true;
     const moreSummary = document.createElement('summary');
+    moreSummary.dataset.viewKey = 'event-detail';
     moreSummary.textContent = 'المعرّفات والبصمات وتفاصيل الحمولة';
     const moreFacts = document.createElement('dl');
     moreFacts.className = 'ledger-context__facts';
@@ -152,7 +153,6 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     }
     more.append(moreSummary, moreFacts);
     contextBody.append(more);
-    if (restoreSummaryFocus) moreSummary.focus({ preventScroll: true });
 
     const related = document.createElement('div');
     related.className = 'ledger-context__related';
@@ -172,6 +172,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn-secondary';
+      button.dataset.viewKey = 'related-events';
       button.textContent = 'عرض الأحداث المرتبطة بمعرّف الربط';
       button.addEventListener('click', () => {
         filterLedger(correlation);
@@ -191,6 +192,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     note.className = 'ledger-context__note';
     note.textContent = 'اختيار الحدث لا يعتبر تحققًا من سلامة السلسلة ولا موافقة على مراجعة. التحقق يتم صراحةً بأمر «تحقق من السلسلة»، والانتقال إلى أي مورد يخضع لصلاحيات المنتج المستقبِل.';
     contextBody.append(note);
+    restoreContext?.();
 
     if (reveal) revealAigasSurface(contextBody);
   }

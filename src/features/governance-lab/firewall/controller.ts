@@ -28,7 +28,7 @@ import {
   type Inspection, type LedgerEntry, type Scenario, type WorkflowDetail, type WorkspaceServices,
 } from './types';
 
-type WorkflowRecord = { detail?: WorkflowDetail; loading?: boolean; error?: string };
+type WorkflowRecord = { detail?: WorkflowDetail; loading?: boolean; error?: string; retryable?: boolean };
 type RequestError = { code: string; message: string };
 
 export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
@@ -504,16 +504,24 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
 
   async function loadWorkflow(workflowId: string, force = false) {
     const record = state.workflows.get(workflowId);
-    if (!force && record && !record.error) return;
-    state.workflows.set(workflowId, { loading: true });
-    renderAll();
+    if (record?.loading || (!force && record?.detail && !record.error)) return;
+    const pending = { detail: record?.detail, loading: true };
+    state.workflows.set(workflowId, pending);
+    const isSelected = () => selectedEvent()?.workflowId === workflowId;
+    if (isSelected()) renderAll();
     try {
       const detail = await api.workflow(workflowId);
+      if (state.workflows.get(workflowId) !== pending) return;
       state.workflows.set(workflowId, { detail });
     } catch (error) {
-      state.workflows.set(workflowId, { error: requestFailure(error).message });
+      if (state.workflows.get(workflowId) !== pending) return;
+      state.workflows.set(workflowId, {
+        detail: canRetryRead(error) ? record?.detail : undefined,
+        error: requestFailure(error).message,
+        retryable: canRetryRead(error),
+      });
     }
-    renderAll();
+    if (isSelected()) renderAll();
   }
 
   // ── Inspector drawer ─────────────────────────────────────────────────────
@@ -633,6 +641,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
         workflow: workflowDetail,
         workflowLoading: workflowRecord?.loading === true,
         workflowError: workflowRecord?.error ?? null,
+        workflowRetryable: workflowRecord?.retryable ?? false,
         risk,
         approvals,
         ledger: chronology,

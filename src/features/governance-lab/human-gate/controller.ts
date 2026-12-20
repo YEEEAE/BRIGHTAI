@@ -137,6 +137,12 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   }
 
   function renderRequest(approval: Approval | null) {
+    const scope = approval?.id ?? '';
+    const restore = scope && evidenceBody.dataset.approvalId === scope
+      ? captureResourceView(evidenceBody, 'href') : null;
+    const disclosure = evidenceBody.closest('details');
+    if (disclosure && evidenceBody.dataset.approvalId !== scope) disclosure.open = false;
+    evidenceBody.dataset.approvalId = scope;
     if (!approval) {
       requestId.textContent = '—';
       requestTag.textContent = '—';
@@ -162,6 +168,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderRelated(approval);
     evidenceLabel.textContent = `فتح الأدلة الداعمة (${approval.events.length} أحداث مرتبطة)`;
     renderEvidence(approval);
+    restore?.();
     stateTag.textContent = approval.decision
       ? `مسجّل: ${decisionLabels[approval.decision] ?? approval.decision}`
       : statusLabels[status] ?? status;
@@ -642,7 +649,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       assessments = nextAssessments;
       supportingDataIssue = issue;
       updateCreateOptions();
-      render();
+      syncControls();
     },
     setSupportingDataIssue(message: string) {
       supportingDataIssue = message;

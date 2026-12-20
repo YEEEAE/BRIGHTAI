@@ -17,6 +17,7 @@ export type ContextView = {
   workflow: WorkflowDetail | null;
   workflowLoading: boolean;
   workflowError: string | null;
+  workflowRetryable?: boolean;
   risk: LinkedAssessment[];
   approvals: LinkedApproval[];
   ledger: LedgerEntry[];
@@ -61,17 +62,12 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
   const workflowId = view.event.workflowId;
   if (!workflowId) {
     workflowHost.append(node('p', 'fwi-empty-note', 'لا يوجد مسار عمل مرتبط بهذا الحدث.'));
-  } else if (view.workflowLoading) {
+  } else if (view.workflowLoading && !view.workflow) {
     workflowHost.append(node('p', 'fwi-state', 'جارٍ قراءة مسار العمل المرتبط…'));
-  } else if (view.workflowError || !view.workflow) {
+  } else if (!view.workflow) {
     workflowHost.append(node('p', 'fwi-state', view.workflowError ?? 'تعذّر قراءة مسار العمل.'));
-    const retry = node('button', 'aigas-btn', 'إعادة المحاولة');
-    retry.type = 'button';
-    retry.dataset.variant = 'secondary';
-    retry.dataset.size = 'sm';
-    retry.dataset.fwiWorkflowRetry = workflowId;
-    workflowHost.append(retry);
   } else {
+    if (view.workflowError) workflowHost.append(node('p', 'fwi-state', 'تعذّر التحديث. يظهر آخر مسار متاح.'));
     const workflow = view.workflow.workflow;
     const dl = node('dl', 'fwi-facts fwi-facts--compact');
     const rows: Array<[string, string, boolean?]> = [
@@ -93,6 +89,15 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
     const link = node('a', 'fwi-context-link', 'فتح مسار العمل في Kernel');
     link.href = kernelWorkflowLink(workflow.id) ?? '/app/lab/kernel/';
     workflowHost.append(link);
+  }
+
+  if (workflowId && view.workflowRetryable && !view.workflowLoading) {
+    const retry = node('button', 'aigas-btn', 'إعادة المحاولة');
+    retry.type = 'button';
+    retry.dataset.variant = 'secondary';
+    retry.dataset.size = 'sm';
+    retry.dataset.fwiWorkflowRetry = workflowId;
+    workflowHost.append(retry);
   }
 
   // ── Risk Engine ──────────────────────────────────────────────────────────

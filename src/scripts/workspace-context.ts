@@ -192,6 +192,8 @@ document.addEventListener('change', event => {
   const workspace = select.value;
   // A malformed or already-applied value never triggers a navigation.
   if (!UUID.test(workspace) || workspace === verifiedWorkspace) return;
+  sessionEpoch++;
+  document.dispatchEvent(new Event('workspace-selection-scope-changed'));
   const main = document.querySelector('main');
   select.disabled = true;
   select.setAttribute('aria-busy', 'true');

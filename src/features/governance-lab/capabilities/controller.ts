@@ -1,3 +1,4 @@
+import { LabRequestError } from '../shared/interaction';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-F.1 — capability panel controller with typed forms, Generative UI.
 // Loads the server capability catalog and per-capability form descriptors (no
@@ -485,8 +486,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         });
         return { ok: true, message: 'أُرسل طلب المعلومات وسُجّل في مسار الاعتماد.' };
       } catch (error) {
-        const status = (error as { status?: number }).status;
-        if (!status || status === 408 || status >= 500) {
+        if (error instanceof LabRequestError && error.unknownOutcome) {
           return { ok: false, outcomeUnknown: true, message: 'تعذر تأكيد نتيجة الإرسال. راجع سجل طلب المراجعة قبل إرسال طلب آخر.' };
         }
         return { ok: false, message: errorMessage(error) };
@@ -517,9 +517,12 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     wrapper.append(headRow, meta);
     const target = document.createElement('div');
     if (ui) {
+      const owner = generation;
       renderGenerativeUI(target, ui, {
         richFallback: result.intelligence?.rich_output,
-        executeAction: executeGovernedAction,
+        executeAction: action => owner === generation && target.isConnected
+          ? executeGovernedAction(action)
+          : Promise.resolve({ ok: false, message: 'تغير سياق النتيجة. راجع المورد الحالي.' }),
         onActionComplete: (_action, outcome) => {
           if (outcome.ok) setState(outcome.message);
         },
@@ -589,7 +592,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       const status = (error as { status?: number }).status;
       if (status === 401) setState('انتهت الجلسة');
       else if (status === 403) setState('غير مصرّح أو المعالجة مقيدة');
-      else if (status === 429) setState('تجاوزت حد الطلبات');
+      else if (status === 429) setState(errorMessage(error));
       else if (status === 422) setState('مخرج غير صالح للتحقق');
       else setState(error instanceof Error ? error.message : 'فشل التنفيذ');
     } finally {

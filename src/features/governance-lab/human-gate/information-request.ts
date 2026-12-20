@@ -1,3 +1,4 @@
+import { canRetryRead, LabRequestError } from '../shared/interaction';
 // R12.8.2-E.1 — Human Gate information-request panel controller (E-HG-07).
 // Wires the governed API endpoints:
 //   POST approvals/{approvalId}/information-requests
@@ -42,6 +43,14 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
   let approvals: ApprovalRow[] = [];
   let current: ApprovalRow | undefined;
   let busy = false;
+  let fresh = false;
+  let loading = false;
+
+  function syncControls() {
+    selectEl.disabled = busy || loading;
+    submitEl.disabled = busy || !fresh || !current;
+    respondEl.disabled = busy || !fresh || !current?.information_request;
+  }
 
   const setError = (text: string) => { errorNode.textContent = text; };
   const setState = (text: string) => { stateNode.textContent = text; };
@@ -58,6 +67,10 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
   }
 
   async function load() {
+    if (loading) return;
+    loading = true;
+    fresh = false;
+    syncControls();
     try {
       const data = await services.call<{ approvals: ApprovalRow[] }>('approvals');
       approvals = (data.approvals ?? []).filter(item => item.derived_status === 'PENDING');
@@ -71,25 +84,36 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
       }
       if (previous && approvals.some(item => item.id === previous)) selectEl.value = previous;
       current = approvals.find(item => item.id === selectEl.value);
+      fresh = true;
       showOpen();
       setState(approvals.length ? 'جاهز' : 'لا توجد طلبات معلّقة');
     } catch (error) {
+      if (!canRetryRead(error)) {
+        approvals = [];
+        current = undefined;
+        selectEl.replaceChildren();
+        showOpen();
+      }
       setState(error instanceof Error ? error.message : 'تعذر تحميل الطلبات');
+    } finally {
+      loading = false;
+      syncControls();
     }
   }
 
   selectEl.addEventListener('change', () => {
     current = approvals.find(item => item.id === selectEl.value);
     showOpen();
+    syncControls();
   });
 
   async function postRequest() {
-    if (busy || !current) return;
+    if (busy || !fresh || !current) return;
     const list = questionsEl.value.split('\n').map(line => line.trim()).filter(line => line.length >= 2).slice(0, 5);
     const reason = rationaleEl.value.trim();
     if (!list.length) { setError('اكتب سؤالًا واحدًا على الأقل (سطر لكل سؤال).'); return; }
     if (reason.length < 2) { setError('اكتب مبرر طلب المعلومات.'); return; }
-    busy = true; setError(''); setState('جارٍ الإرسال…');
+    busy = true; syncControls(); setError(''); setState('جارٍ الإرسال…');
     try {
       await services.post(`approvals/${current.id}/information-requests`, { questions: list, rationale: reason });
       questionsEl.value = '';
@@ -100,17 +124,18 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
     } catch (error) {
       const status = (error as { status?: number }).status;
       setError(status === 409 ? 'يوجد طلب معلومات مفتوح لهذا الطلب.' : status === 403 ? 'الصلاحية لا تسمح بطلب المعلومات.' : (error as Error).message);
-      setState('فشل الطلب');
+      setState(error instanceof LabRequestError && error.unknownOutcome ? 'نتيجة الإرسال غير مؤكدة.' : 'تعذر إنشاء الطلب.');
     } finally {
       busy = false;
+      syncControls();
     }
   }
 
   async function postResponse() {
-    if (busy || !current?.information_request) return;
+    if (busy || !fresh || !current?.information_request) return;
     const text = responseEl.value.trim();
     if (text.length < 2) { setError('اكتب الرد قبل الإرسال.'); return; }
-    busy = true; setError(''); setState('جارٍ إرسال الرد…');
+    busy = true; syncControls(); setError(''); setState('جارٍ إرسال الرد…');
     try {
       await services.post(`approvals/${current.id}/information-requests/${current.information_request.id}/response`, { response: text });
       responseEl.value = '';
@@ -119,13 +144,15 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
       await load();
     } catch (error) {
       setError((error as Error).message);
-      setState('فشل الرد');
+      setState(error instanceof LabRequestError && error.unknownOutcome ? 'نتيجة تسجيل الرد غير مؤكدة.' : 'تعذر تسجيل الرد.');
     } finally {
       busy = false;
+      syncControls();
     }
   }
 
   submitEl.addEventListener('click', () => { void postRequest(); });
   respondEl.addEventListener('click', () => { void postResponse(); });
   void load();
+  return { refresh: load };
 }

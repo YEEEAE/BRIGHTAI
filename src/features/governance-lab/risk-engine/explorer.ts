@@ -1,3 +1,4 @@
+import { captureResourceView } from '../shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderRecordedLineChart } from '../../../scripts/ai-response-renderer';
 import { evaluateRisk } from '../../../engines/governance/index.mjs';
@@ -456,14 +457,18 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     clear.focus();
   });
   toggle.addEventListener('click', () => {
+    const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     drawerBody.append(inspector);
     drawer.showModal();
+    restore();
     toggle.setAttribute('aria-expanded', 'true');
     revealAigasSurface(inspector);
   });
   drawer.addEventListener('close', () => {
     cancelAigasReveal(inspector);
+    const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     dock.append(inspector);
+    restore();
     toggle.setAttribute('aria-expanded', 'false');
     if (!desktop.matches && document.activeElement === document.body) toggle.focus({ preventScroll: true });
   });

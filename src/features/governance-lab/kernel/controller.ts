@@ -172,7 +172,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let checksStatus: 'loading' | 'ready' | 'restricted' | 'error' = 'loading';
   let checksMessage = '';
   let verify: KernelVerify | null = null;
-  let verifyState: 'loading' | 'ready' | 'error' = 'loading';
+  let verifyState: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
   let verifyMessage = '';
   let verifiedAt: string | null = null;
   const storedFilter = storedSelection?.filter;
@@ -318,6 +318,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
   }
 
   function renderDetail() {
+    stepsHost.dataset.state = !detail && loadingDetail ? 'loading' : detailIssue ? 'error' : 'ready';
+    stepsHost.setAttribute('aria-busy', String(loadingDetail));
     detailPanel.hidden = !selectedId;
     facts.replaceChildren();
     stepsHost.replaceChildren();
@@ -420,6 +422,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
         ? 'جارٍ تحميل تفاصيل مسار العمل…'
         : 'المساحة للقراءة فقط؛ التحليل الاستشاري غير متاح.');
     }
+    const firstDetail = !detail;
     const request = ++detailRequest;
     detailIssue = '';
     loadingDetail = true;
@@ -433,10 +436,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
       loadingDetail = false;
       renderDetail();
       persistContext();
-      if (focusHeading) {
-        heading.focus({ preventScroll: true });
-        revealAigasSurface(stepsHost);
-      }
+      if (focusHeading) heading.focus({ preventScroll: true });
+      if (firstDetail) revealAigasSurface(stepsHost);
       if (summaryState.dataset.state === 'loading' || summaryState.dataset.state === 'idle' || summaryState.dataset.state === 'blocked') {
         setSummaryState(writable ? 'idle' : 'blocked', writable
           ? 'جاهز لطلب التحليل الاستشاري عند الحاجة.'
@@ -717,6 +718,19 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderInspector() {
     if (!inspector) return;
     reconcileTimelineSelection();
+    const key = JSON.stringify([selectedId, selectedStep, selectedTimelineEvent?.id]);
+    const restore = inspector.dataset.viewContext === key
+      ? captureResourceView(inspector, ['data-timeline-event', 'data-view-key', 'href']) : null;
+    inspector.dataset.viewContext = key;
+    try {
+      renderInspectorContent();
+    } finally {
+      restore?.();
+    }
+  }
+
+  function renderInspectorContent() {
+    if (!inspector) return;
     const summaryEntry = currentSummary();
     const workflow = detail?.workflow ?? summaryEntry;
     if (!selectedId || !workflow) {
@@ -947,17 +961,18 @@ export function mountKernel(root: HTMLElement, services: Services) {
       const nonAllow = (checks ?? []).filter(item => item.action !== 'ALLOW').length;
       setMetric('security_findings', {
         value: String(nonAllow), tone: nonAllow ? 'warning' : 'success',
-        note: `${checks?.length ?? 0} فحصًا مسجلًا · ${nonAllow} قرارًا غير تمرير.`, state: 'ready',
+        note: checksMessage || `${checks?.length ?? 0} فحصًا مسجلًا · ${nonAllow} قرارًا غير تمرير.`, state: 'ready',
       });
     }
 
     // Evidence integrity — value comes only from the server verification result.
-    if (verifyState === 'loading') setMetric('evidence_integrity', { value: '…', note: 'جارٍ التحقق من سلسلة الأدلة…', tone: 'neutral', state: 'loading' });
+    if (verifyState === 'idle') setMetric('evidence_integrity', { value: '—', note: 'لم يُطلب التحقق من سلسلة الأدلة.', tone: 'neutral', state: 'unavailable' });
+    else if (verifyState === 'loading') setMetric('evidence_integrity', { value: '…', note: 'جارٍ التحقق من سلسلة الأدلة…', tone: 'neutral', state: 'loading' });
     else if (verifyState === 'error') setMetric('evidence_integrity', { value: '—', note: verifyMessage, tone: 'danger', state: 'error' });
     else if (!verify) setMetric('evidence_integrity', { value: '—', note: 'لا نتيجة تحقق متاحة.', tone: 'neutral', state: 'unavailable' });
     else if (verify.state === 'VERIFIED') setMetric('evidence_integrity', {
       value: 'سليمة', tone: 'success',
-      note: `${verify.checked ?? 0} حدثًا · ${shortHash(verify.head, 14)}`, state: 'ready',
+      note: `آخر تحقق مسجّل في الصفحة · ${verify.checked ?? 0} حدثًا · ${shortHash(verify.head, 14)}${verifiedAt ? ` · ${formatDate(verifiedAt)}` : ''}`, state: 'ready',
     });
     else if (verify.state === 'BLOCKED') setMetric('evidence_integrity', {
       value: 'خلل في السلسلة', tone: 'danger',
@@ -1170,6 +1185,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
       } else if (checksStatus === 'error') {
         checksStateNode.dataset.state = 'error';
         checksStateNode.textContent = checksMessage;
+      } else if (checksMessage) {
+        checksStateNode.dataset.state = 'partial';
+        checksStateNode.textContent = checksMessage;
       } else if (!(checks ?? []).length) {
         checksStateNode.dataset.state = 'empty';
         checksStateNode.textContent = 'لا توجد فحوص جدار حماية مسجلة بعد.';
@@ -1221,42 +1239,29 @@ export function mountKernel(root: HTMLElement, services: Services) {
 
   // ── Read endpoints: firewall checks + ledger verification ───────────────
   async function loadOperational() {
+    if (opsLoading) return;
     opsLoading = true;
     syncControls();
-    const checksTask = (async () => {
-      checksStatus = 'loading';
-      renderOverview();
-      try {
-        const data = await services.call<{ checks?: KernelCheck[] }>('firewall-checks');
-        checks = Array.isArray(data?.checks) ? data.checks : [];
-        checksStatus = 'ready';
-        checksMessage = '';
-      } catch (error) {
-        checks = null;
-        const status = errorStatus(error);
-        const code = errorCode(error);
-        checksStatus = status === 403 || status === 401 || blockedCodes.has(code) ? 'restricted' : 'error';
-        checksMessage = errorMessage(error);
-      }
-    })();
-    const verifyTask = (async () => {
-      verifyState = 'loading';
-      renderOverview();
-      try {
-        verify = await services.call<KernelVerify>('ledger/verify');
-        verifyState = 'ready';
-        verifyMessage = '';
-        verifiedAt = new Date().toISOString();
-      } catch (error) {
-        verify = null;
-        verifyState = 'error';
-        verifyMessage = errorMessage(error);
-      }
-    })();
-    await Promise.all([checksTask, verifyTask]);
-    opsLoading = false;
-    syncControls();
-    renderAllOperational();
+    if (checks === null) checksStatus = 'loading';
+    renderOverview();
+    try {
+      const data = await services.call<{ checks?: KernelCheck[] }>('firewall-checks');
+      checks = Array.isArray(data?.checks) ? data.checks : [];
+      checksStatus = 'ready';
+      checksMessage = '';
+    } catch (error) {
+      const retained = checks !== null && canRetryRead(error);
+      if (!retained) checks = null;
+      const status = errorStatus(error);
+      const code = errorCode(error);
+      checksStatus = retained ? 'ready'
+        : status === 403 || status === 401 || blockedCodes.has(code) ? 'restricted' : 'error';
+      checksMessage = retained ? 'تعذر تحديث الفحوص. تظهر آخر قراءة متاحة.' : errorMessage(error);
+    } finally {
+      opsLoading = false;
+      syncControls();
+      renderAllOperational();
+    }
   }
 
   async function verifyNow() {

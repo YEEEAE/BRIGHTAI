@@ -614,7 +614,9 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
   try {
     return renderBlockContent(block, ctx);
   } catch {
-    return element('p', 'ai-gu-invalid', 'تعذر عرض هذا الجزء من النتيجة.');
+    const notice = element('p', 'ai-gu-invalid', 'تعذر عرض هذا الجزء من النتيجة.');
+    notice.dataset.presentationState = 'invalid-block';
+    return notice;
   }
 }
 
@@ -918,8 +920,19 @@ function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLEle
       return details;
     }
     case 'evidence_citations': {
+      if (!block.citations.length) {
+        const notice = element('p', 'ai-gu-invalid', 'مراجع الأدلة غير متاحة لهذا الجزء.');
+        notice.dataset.presentationState = 'evidence-unavailable';
+        return notice;
+      }
       const list = element('ul', 'ai-rich-evidence');
       for (const citation of block.citations) {
+        if (typeof citation?.reference !== 'string' || !citation.reference.trim()) {
+          const notice = element('li', 'ai-gu-invalid', 'مرجع الدليل غير متاح.');
+          notice.dataset.presentationState = 'evidence-unavailable';
+          list.append(notice);
+          continue;
+        }
         const li = element('li');
         li.append(element('code', 'ai-rich-ref', citation.reference));
         if (citation.label) li.append(element('span', 'ai-rich-note', citation.label));
@@ -979,8 +992,11 @@ function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLEle
       section.append(list);
       return section;
     }
-    default:
-      return element('p', 'ai-gu-invalid', 'هذا الجزء من النتيجة غير مدعوم في العرض الحالي.');
+    default: {
+      const notice = element('p', 'ai-gu-invalid', 'هذا الجزء من النتيجة غير مدعوم في العرض الحالي.');
+      notice.dataset.presentationState = 'unsupported-block';
+      return notice;
+    }
   }
 }
 
@@ -1304,7 +1320,7 @@ function interactiveBlockContext(options: GenerativeUiRenderOptions, block: Rich
 export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions = {}): void {
   try {
     if (ui && typeof ui.rich_output?.title === 'string' && ui.presentation
-      && Array.isArray(ui.rich_output.blocks) && typeof ui.status === 'string') {
+      && Array.isArray(ui.rich_output.blocks) && Object.hasOwn(STATUS_LABELS, ui.status)) {
       renderStructuredResponse(target, ui, options);
       return;
     }
@@ -1522,7 +1538,9 @@ function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options
 
   if (omittedBlocks || root.querySelector('.ai-gu-invalid')) {
     root.dataset.presentationState = 'partial';
-    root.append(element('p', 'ai-gu-invalid', 'عُرضت الأجزاء المتاحة. الإجراءات المحكومة متوقفة لهذه النتيجة.'));
+    const notice = element('p', 'ai-gu-invalid', 'عُرضت الأجزاء المتاحة. الإجراءات المحكومة متوقفة لهذه النتيجة.');
+    notice.setAttribute('role', 'status');
+    root.append(notice);
   } else {
     const actionsSection = renderGovernedActions(ui, options);
     if (actionsSection) root.append(actionsSection);

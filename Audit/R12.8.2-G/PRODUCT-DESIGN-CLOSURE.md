@@ -518,3 +518,71 @@ G-D13 عبر stitch_bright_ai_design_system/4_4/code.html. نقاط التكام
 - Visual verification: NOT PERFORMED.
 - Operational acceptance: NOT VERIFIED.
 - Production readiness: NOT CERTIFIED.
+
+## G-D12.1 — Governed Interaction Choreography Closure
+
+**PARTIAL** في تنفيذ المصدر وتصميم التفاعل.
+
+خط الأساس النظيف على main هو `dd4cc72c1ebfb6b2817386932d49a527dd8b282a`. تُراجع تسلسلات التحميل والتعافي وتقليل الحركة في `stitch_bright_ai_design_system/3_4/code.html`.
+
+استُكملت تعديلات G-D12.1 الموجودة محليًا عند بداية الجولة. بقي معرّف HEAD كما هو.
+
+### سجل الإغلاق
+
+| البند | السابق | الحالي | المصدر والدالة | التنفيذ | المتبقي |
+| --- | --- | --- | --- | --- | --- |
+| GC-01 | PARTIAL | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/shared/interaction.ts` · `setStatus / updateWriteRecovery` | فصل حالة العرض عن الطلب وربط التعافي والنتيجة غير المؤكدة بالقراءات الحالية. | لا تستخدم كل المتحكمات دلالات العرض المشتركة بعد. |
+| GC-02 | PARTIAL | PARTIAL | `src/features/governance-lab/workspace/KernelWorkflows.astro`, `src/features/governance-lab/kernel/controller.ts` · `Skeleton / renderDetail` | هيكل لقراءة تفاصيل المسار الأولى فقط مع حالة نصية وaria-busy. | بعض الطلبات الفرعية الأخرى تعرض نص الانتظار فقط. |
+| GC-03 | PARTIAL | PARTIAL | `src/features/governance-lab/kernel/controller.ts`, `src/scripts/aigas-motion.ts` · `selectWorkflow / revealAigasSurface` | دخول تفاصيل المسار عند اعتماد أول محتوى للهوية الحالية، مع إبقاء تحديث التفاصيل بلا إعادة دخول. | تغطية انتقالات الموارد الفرعية تختلف حسب المنتج. |
+| GC-04 | PARTIAL | CLOSED | `src/scripts/lab-app.ts`, `src/features/governance-lab/kernel/controller.ts` · `readResource / resourceRead / loadOperational` | نشر أدلة وموافقات النظرة العامة كل على حدة مع إعادة قراءة محلية، ونشر الأصول والتقييمات بمجرد وصول كل قراءة، ومشاركة الطلب الجاري للمورد نفسه داخل المساحة. تحقق Kernel من السجل يبدأ بطلب صريح فقط. | تُحفظ التبعيات الحقيقية، مثل اختيار أصل عند إنشاء مراجعة. لا API لسجل محادثة دائم ضمن العقد. |
+| GC-05 | PARTIAL | CLOSED | `src/features/governance-lab/shared/interaction.ts`, `src/features/governance-lab/kernel/controller.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/risk-engine/controller.ts`, `src/features/governance-lab/secure-chat/controller.ts`, `src/features/governance-lab/human-gate/controller.ts` · `captureResourceView / renderInspector / renderContext / renderEvidence` | استعادة التركيز والتمرير داخل الفاحص للمورد نفسه، وتوسيع الأدلة بمفاتيحها المستقرة في Risk Engine، واستعادة تركيز روابط Ledger وHuman Gate وSecure Chat وأحداث Kernel. يحافظ نقل فاحص المخاطر إلى الدرج على محتواه وموضعه. | استعادة المحادثة ضمن الصفحة فقط، ولا استعادة لمورد منتهي الصلاحية أو مفقود. صقل سلوك الأدراج عند التحول بين المقاسات يتبع G-D13. |
+| GC-06 | PARTIAL | CLOSED | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts` · `LabRequestError / call / responseFailure` | فصل الإلغاء المتعمد والجلسة وعدم صلاحية الاستجابة عن الاتصال والمهلة، والاحتفاظ برموز المجال الفعلية دون رسائل خام. | قد يقتصر تشخيص النقل على ما تعرضه Fetch، وهو حد للعقد. |
+| GC-07 | PARTIAL | CLOSED | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts` · `operationClass / canRetryRead / canRetryInference` | تصنيف القراءة والحتمي والاستشارة والكتابة والقرار والمسار. لا إعادة تلقائية للكتابة أو الاستدلال. E-HG-07 عبر المسار المخصص. | تجديد الجلسة وإعادة GET/HEAD مرة واحدة من appFetch وفق العقد السابق. |
+| GC-08 | PARTIAL | CLOSED | `src/scripts/lab-app.ts`, `src/features/governance-lab/shared/selection-store.ts`, `src/features/governance-lab/shared/interaction.ts` · `post / reconcileWrites / mayHaveRecordedWrite` | فصل المعلّق عن غير المؤكد، إثبات ملكية سجل العملية عند التسوية، وقفل قرارات ومعلومات وإلغاء كل مورد بمعرّف مستقل. | الإنشاءات بلا مرجع تسوية تبقى مقفلة على المسار. لا حماية خادمية عبر جلسة أو تبويب. |
+| GC-09 | PARTIAL | CLOSED | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts`, `src/features/governance-lab/secure-chat/controller.ts`, `src/features/governance-lab/capabilities/controller.ts` · `parseRetryAfter / call / submit` | يدعم الثواني وتاريخ HTTP القياسي، ويصد الإرسال المبكر محليًا على المسار نفسه ويميّز قيود الحصة والميزانية. | تظهر المهلة فقط عند رأس صالح. الإرسال التالي صريح وتُضبط الحصة في الخادم. |
+| GC-10 | PARTIAL | CLOSED | `src/scripts/lab-app.ts`, `src/scripts/workspace-context.ts`, `src/features/governance-lab/shared/selection-store.ts` · `readResource / resourceRead / retireWorkspace` | طلب واحد للمورد المتطابق أثناء انتظار القراءة، وملكية حالة الانشغال لكل منطقة عند تداخل الطلبات، وحجب نشر نتائج التحديث بعد تغير جيل المساحة. تبقى ملكية المحادثة والعملية والتقييم في متحكماتها. | لا تعتبر إشارة إلغاء الانتظار إلغاءً خادميًا. |
+| GC-11 | PARTIAL | PARTIAL | `src/features/governance-lab/kernel/controller.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/controller.ts`, `src/features/governance-lab/human-gate/controller.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/secure-chat/controller.ts` · `Product controllers` | ربط سياسات القراءة والكتابة والقيود في النقل المشترك، وتحسين التفاصيل والمراجعة والاستدلال المتأثر. | مسارات التعافي المحلية ليست مغطاة بالقدر نفسه لكل مورد. |
+| GC-12 | PARTIAL | CLOSED | `src/scripts/ai-response-renderer.ts` · `renderBlock / renderGenerativeUI` | تمييز الكتلة غير المدعومة والفاسدة ومرجع الدليل الغائب. يعرض الأجزاء القابلة للعرض بلا إجراءات محكومة عند الجزئية. | Rich Output يعتمد على توفر مخرج معتمد مرافق. الدلالة والأدلة من العقد الخادمي. |
+| GC-13 | PARTIAL | CLOSED | `src/features/governance-lab/capabilities/controller.ts`, `src/scripts/lab-app.ts`, `src/scripts/ai-response-renderer.ts` · `executeGovernedAction / renderGovernedActions / post` | حماية إرسال الإجراء عبر دورة العرض وجيل السياق وقفل العملية المرتبط بالمسار والمورد في نطاق التبويب والجلسة المصرح بهما. | الضمان عبر تبويبات متعددة أو بعد فقد التخزين يحتاج عقدًا خادميًا. |
+| GC-14 | PARTIAL | PARTIAL | `src/styles/aigas/components.css`, `src/features/governance-lab/workspace/KernelWorkflows.astro`, `src/scripts/aigas-motion.ts` · `Skeleton / revealAigasSurface` | إعادة استخدام الحركة القائمة والهيكل الساكن، والانتظار المعلن في تفاصيل Kernel. | مزيد من صقل التركيز والحوارات بين المقاسات في G-D13. |
+| GC-15 | CLOSED | CLOSED | `Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md`, `Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json` · `G-D12.1` | سجل الإغلاق والتغطية ومصفوفة التسوية والمحددات. | الحزمة المصدرية جزئية في البنود المحددة. |
+
+### تغطية المنتجات الستة
+
+- **Kernel** — حفظ التركيز داخل خط الأدلة للفاحص نفسه، وإبقاء فحوص الأمن المتاحة، والتحقق من سلامة السجل بإجراء صريح فقط.
+- **Firewall** — إعادة قراءة المسار المرتبط وحده عند الخطأ العابر مع إبقاء آخر تفاصيل متاحة.
+- **Risk Engine** — حفظ تفاصيل الأدلة والتحديد والتمرير عبر التحديث ونقل الفاحص بين موضعه والدرج.
+- **Human Gate** — نشر الطابور ومدخلات الإنشاء بصورة مستقلة وإبقاء تفاصيل المراجعة مفتوحة لنفس الطلب. يشارك نموذج المعلومات القراءة الجارية للموافقات.
+- **Ledger** — حفظ فتح المعلومات وتركيز الروابط داخل سياق الحدث الحالي. قراءة النظرة العامة مستقلة.
+- **Secure Chat** — نشر التقييمات بمجرد وصولها، وإبقاء الفاحص والردود ضمن هوية المحادثة والرسالة الحالية.
+
+### سجل تسوية العمليات
+
+| العملية | التصنيف | الهوية | دعم تكرار الطلب | الأهلية | مصدر القراءة | حد الإثبات | التصرف عند الغموض | نطاق التخزين |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asset creation | كتابة | معرّف أصل من الرد | لا مفتاح طلب في العقد | قراءة فقط | GET assets | القائمة لا تثبت المحاولة | قفل assets | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Assessment creation | كتابة | معرّف تقييم من الرد | لا مفتاح طلب في العقد | قراءة فقط | GET assessments | القائمة لا تثبت المحاولة | قفل assessments | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Approval creation | كتابة | معرّف موافقة من الرد | لا مفتاح طلب في العقد | قراءة فقط | GET approvals | القائمة لا تثبت المحاولة | قفل approvals | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Workflow creation | كتابة | معرّف من الخادم وcorrelation_id اختياري | مفتاح حدث الإنشاء يتبع معرّف الخادم وليس إعادة إرسال العميل | قراءة فقط | GET workflows / ledger | المرجع الاختياري ليس ضمان تفرد محاولة | قفل workflows | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Firewall check | كتابة مرتبطة بطلب | request_id | يستعيد الخادم الفحص عند مطابقة الطلب والبصمة والسياسة | قراءة فقط أثناء الغموض | GET ledger | معرّف الطلب المطابق في firewall.checked | قفل مسار الفحص مع request_id | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Consent | كتابة لحالة | نسخة السياسة | إعادة الإتاحة وفق حالة المساحة الخادمية | قراءة الملخص أثناء الغموض | GET summary | قبول النسخة الحالية يثبت الحالة | قفل consent | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Approval decision | قرار بشري | معرّف الموافقة | قرار مشروط بحالة PENDING ومفتاح حدث للطلب | قراءة فقط أثناء الغموض | GET approvals | الحالة المسجلة تثبت القرار الحالي لا محاولة المتصفح | قفل المورد | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Information request | سير بشري | معرّف الموافقة ومعرّف طلب من الرد | الخادم يقبل idempotency_key اختياريًا، والواجهات الحالية لا ترسله | قراءة فقط أثناء الغموض | GET approvals | طلب مفتوح ليس علاقة حاسمة بالمحاولة | قفل المورد | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Information response | كتابة | معرّف الموافقة وطلب المعلومات | انتقال من OPEN ومفتاح حدث للاستجابة | قراءة فقط أثناء الغموض | GET approvals | حدث الرد المطابق لمعرّف طلب المعلومات | قفل طلب المعلومات | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Workflow cancellation | سير محكوم | معرّف المسار | مفتاح workflow.cancel مرتبط بالمسار | قراءة فقط أثناء الغموض | GET workflows | CANCELLED تثبت الحالة الحالية | قفل المسار | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Session revocation | كتابة متعددة الخطوات | الجلسات ونطاق المساحة | لا عقد إعادة إرسال عام | قراءة الحالة المتاحة فقط | ملخص الدخول والجلسة | انتهاء الجلسة لا يثبت نتيجة إلغاء كل الجلسات | قفل المسار في الجلسة الحالية | التبويب والجلسة والمستأجر عند توفر التخزين |
+| Ledger search | قراءة حتمية | جيل البحث | لا حاجة لمفتاح كتابة | إعادة صريحة وفق أهلية القراءة | POST ledger/search | نتائج من طلب نشط فقط | ذاكرة الصفحة | ذاكرة الصفحة |
+| Deterministic capability | حتمي | معرّف القدرة وسياقها | لا يُفترض ضمان عام لإعادة التنفيذ | تشغيل صريح | رد الخادم | لا نجاح دون رد مقبول | ذاكرة الصفحة | ذاكرة الصفحة |
+| Advisory capabilities | استدلال | معرّف القدرة أو المورد | لا ضمان عام للاستهلاك أو التنفيذ | تشغيل صريح وفق الحصة والقيود | رد الخادم | لا إعادة تلقائية بعد الغموض | ذاكرة الصفحة | ذاكرة الصفحة |
+| Secure Chat | استدلال محكوم | operation_id والمحادثة | الخادم يرفض CHAT_ALREADY_DISPATCHED | إجراء صريح ضمن العقد والحصة | رد الخادم / دليل العملية | رفض سبق الإرسال لا يثبت وصول الرد | ذاكرة الصفحة | ذاكرة الصفحة |
+
+تبقى حدود التسوية في العقد الخادمي. لا يُعد غياب السجل دليلًا على أن العملية لم تنفذ.
+
+ملفات التنفيذ ومصفوفة التغطية التفصيلية في سجل JSON. استُخدم Git وrg وقراءة المصدر والعقود وتحرير الملفات.
+
+G-D13: stitch_bright_ai_design_system/4_4/code.html. التركيز عند إغلاق الأدراج، استعادة التركيز بعد فشل الإجراء، وسلوك أدراج RTL.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

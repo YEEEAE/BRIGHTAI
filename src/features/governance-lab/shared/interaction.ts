@@ -1,15 +1,24 @@
+type RequestFailureKind = 'http' | 'network' | 'timeout' | 'cancelled' | 'session' | 'invalid-response' | 'cooldown';
+
 export class LabRequestError extends Error {
   constructor(
     message: string,
     readonly status?: number,
     readonly code?: string,
     readonly unknownOutcome = false,
+    readonly kind: RequestFailureKind = 'http',
+    readonly retryAt?: number,
   ) {
     super(message);
   }
 }
 
 const domainMessages: Readonly<Record<string, string>> = {
+  INFERENCE_QUOTA_NOT_APPROVED: 'تعذر تأكيد حصة الاستدلال المعتمدة.',
+  NO_APPROVED_MODEL: 'لا يوجد نموذج معتمد لهذا الطلب.',
+  PROVIDER_UNAVAILABLE: 'مزوّد الاستدلال غير متاح حاليًا.',
+  PROVIDER_NOT_CONFIGURED: 'مزوّد الاستدلال غير مهيأ لهذه المساحة.',
+  GROQ_CONCURRENCY_LIMIT: 'بلغ مزوّد الاستدلال حد الطلبات المتزامنة.',
   INFERENCE_QUOTA_EXCEEDED: 'انتهت حصة الاستدلال لهذا المنتج خلال التجربة.',
   BUDGET_CAP_REACHED: 'بلغ الاستدلال حد الميزانية المعتمدة.',
   PROCESSING_ENVELOPE_NOT_APPROVED: 'تحتاج معالجة البيانات إلى اعتماد السياسة قبل إرسالها للنموذج.',
@@ -34,36 +43,100 @@ export function responseFailure(status: number, code?: string, retryAfter?: stri
     503: 'الخدمة اللازمة للطلب غير متاحة حاليًا.',
     504: 'انتهت مهلة استجابة الخادم.',
   };
-  const delay = retryAfter && /^\d+$/.test(retryAfter)
-    ? ` أعد المحاولة بعد ${retryAfter} ثانية حسب مهلة الخادم.` : '';
+  const retryAt = status === 429 || status === 503 ? parseRetryAfter(retryAfter) : undefined;
   const message = code && Object.hasOwn(domainMessages, code) ? domainMessages[code] : undefined;
-  return new LabRequestError(message ?? ((messages[status] ?? 'تعذر إكمال الطلب.') + (status === 429 ? delay : '')), status, code);
+  const deadline = retryAt && retryAt > Date.now() && !blockedRetryCodes.has(code ?? '')
+    ? ` المحاولة التالية متاحة بعد ${new Date(retryAt).toLocaleTimeString('ar-SA', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', second: '2-digit' })} بتوقيت الرياض.` : '';
+  return new LabRequestError((message ?? messages[status] ?? 'تعذر إكمال الطلب.') + deadline, status, code, false, 'http', retryAt);
 }
+
+function parseRetryAfter(value?: string | null): number | undefined {
+  const raw = value?.trim() ?? '';
+  const now = Date.now();
+  if (/^\d+$/.test(raw)) {
+    const at = now + Number(raw) * 1000;
+    return Number.isSafeInteger(at) && at <= 8.64e15 ? at : undefined;
+  }
+  if (!/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/.test(raw)) return undefined;
+  const at = Date.parse(raw);
+  return Number.isFinite(at) && new Date(at).toUTCString() === raw ? at : undefined;
+}
+
+const blockedRetryCodes = new Set([
+  'INFERENCE_QUOTA_EXCEEDED', 'INFERENCE_QUOTA_NOT_APPROVED', 'BUDGET_CAP_REACHED',
+  'PROCESSING_ENVELOPE_NOT_APPROVED', 'TRIAL_READ_ONLY', 'NO_APPROVED_MODEL',
+  'PROVIDER_NOT_CONFIGURED', 'REQUEST_LIMIT_REACHED', 'CHAT_ALREADY_DISPATCHED',
+]);
 
 export function canRetryRead(error: unknown) {
-  return error instanceof LabRequestError &&
-    (error.status === undefined || [408, 429, 500, 502, 503, 504].includes(error.status));
+  return error instanceof LabRequestError && !error.unknownOutcome
+    && !blockedRetryCodes.has(error.code ?? '')
+    && (error.kind === 'network' || error.kind === 'timeout' || error.kind === 'cooldown'
+      || [408, 429, 500, 502, 503, 504].includes(error.status ?? 0));
 }
 
-// Each route below can record a new operation. Readback alone does not prove
-// that an absent record was never written, so it cannot unlock submission.
-export function recordsOperation(path: string) {
-  return ['assets', 'assessments', 'approvals', 'firewall-checks', 'consent', 'workflows', 'sessions/revoke-all'].includes(path)
-    || /^workflows\/[^/]+\/cancel$/.test(path)
-    || /^approvals\/[^/]+\/(?:decision|information-requests(?:\/[^/]+\/response)?)$/.test(path);
+export function canRetryInference(error: unknown) {
+  return canRetryRead(error) && (!(error instanceof LabRequestError) || (error.retryAt ?? 0) <= Date.now());
+}
+
+export function mayHaveRecordedWrite(error: unknown) {
+  return error instanceof LabRequestError && error.kind !== 'cooldown' && (error.kind === 'network' || error.kind === 'timeout'
+    || error.kind === 'cancelled' || error.kind === 'invalid-response'
+    || error.status === 408 || (error.status ?? 0) >= 500);
+}
+
+const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+const approvalWrite = new RegExp(`^approvals/${UUID}/(decision|information-requests(?:/${UUID}/response)?)$`, 'i');
+const workflowWrite = new RegExp(`^workflows/${UUID}/cancel$`, 'i');
+const createRoutes = new Set(['assets', 'assessments', 'approvals', 'workflows', 'sessions/revoke-all']);
+
+export function operationClass(path: string, method: 'read' | 'post', capabilityId?: string) {
+  if (method === 'read' || path === 'ledger/search') return 'read';
+  if (path === 'firewall-checks' || path === 'consent') return 'idempotent-write';
+  if (workflowWrite.test(path)) return 'governed-workflow';
+  const approvalAction = approvalWrite.exec(path)?.[1];
+  if (approvalAction === 'decision') return 'human-decision';
+  if (approvalAction || createRoutes.has(path)) return 'write';
+  // Capability contracts can be deterministic, advisory or workflow-backed.
+  // None gets automatic replay through the shared client.
+  if (path === 'capabilities') {
+    if (capabilityId && ['E-FW-05', 'E-RE-03', 'E-HG-04', 'E-LG-04'].includes(capabilityId)) return 'deterministic';
+    if (capabilityId === 'E-HG-07') return 'dedicated-workflow';
+    return 'capability';
+  }
+  return 'inference';
+}
+
+export function recordsOperation(path: string, capabilityId?: string) {
+  return ['idempotent-write', 'governed-workflow', 'human-decision', 'write'].includes(operationClass(path, 'post', capabilityId));
 }
 
 // Restore focus only if the same control is still present after reconciliation.
-export function captureResourceView(region: HTMLElement, key: string) {
+export function captureResourceView(region: HTMLElement, key: string | string[]) {
   const focus = document.activeElement;
-  const identity = focus instanceof HTMLElement && region.contains(focus) ? focus.getAttribute(key) : null;
+  const attributes = Array.isArray(key) ? key : [key];
+  const identity = focus instanceof HTMLElement && region.contains(focus)
+    ? attributes.map(attribute => [attribute, focus.getAttribute(attribute)] as const).find(([, value]) => value)
+    : undefined;
   const top = region.scrollTop;
   const left = region.scrollLeft;
+  const snapshots = new Map(Array.from(region.querySelectorAll<HTMLElement>('[data-view-key]'), item => [
+    item.dataset.viewKey,
+    { top: item.scrollTop, left: item.scrollLeft, open: item instanceof HTMLDetailsElement ? item.open : undefined },
+  ] as const));
   return () => {
+    for (const item of region.querySelectorAll<HTMLElement>('[data-view-key]')) {
+      const saved = snapshots.get(item.dataset.viewKey);
+      if (!saved) continue;
+      if (item instanceof HTMLDetailsElement && saved.open !== undefined) item.open = saved.open;
+      item.scrollTop = saved.top;
+      item.scrollLeft = saved.left;
+    }
     if (identity && (!focus?.isConnected || document.activeElement === document.body)) {
-      const control = Array.from(region.querySelectorAll<HTMLElement>(`[${key}]`))
-        .find(item => item.getAttribute(key) === identity);
-      control?.focus({ preventScroll: true });
+      const [attribute, value] = identity;
+      const controls = Array.from(region.querySelectorAll<HTMLElement>(`[${attribute}]`))
+        .filter(item => item.getAttribute(attribute) === value);
+      if (controls.length === 1) controls[0].focus({ preventScroll: true });
     }
     region.scrollTop = top;
     region.scrollLeft = left;

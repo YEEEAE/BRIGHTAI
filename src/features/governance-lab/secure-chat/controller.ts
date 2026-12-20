@@ -1,3 +1,4 @@
+import { canRetryInference, captureResourceView } from '../shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
@@ -356,7 +357,13 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const analytical = selection.activeAnalytical
       ? inspectorAnalyticalView(selection.activeAnalytical, record?.evidence ?? null)
       : null;
+    const point = selection.activeAnalytical;
+    const key = JSON.stringify([store.currentId(), selection.activeMessageId, citation?.id,
+      point?.blockIndex, point?.blockType, point?.elementId]);
+    const restore = body.dataset.viewContext === key ? captureResourceView(body, 'href') : null;
+    body.dataset.viewContext = key;
     renderSourceInspector(body, { citation, messageEvidence: record?.evidence ?? null, analytical });
+    restore?.();
   }
 
   function applyAnalyticalMarks() {
@@ -413,13 +420,15 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
 
   function openInspector() {
     if (!inspectorNarrow.matches || !selection.hasContext) return;
+    const restore = captureResourceView(sourceInspector, 'href');
     if (sourceInspector.parentElement !== sourceInspectorDialog) sourceInspectorDialog.append(sourceInspector);
     renderInspector();
     if (!sourceInspectorDialog.open) sourceInspectorDialog.showModal();
+    restore();
     selection.markInspector(true);
     inspectorClose.hidden = false;
     inspectorToggle.setAttribute('aria-expanded', 'true');
-    sourceInspector.querySelector<HTMLElement>('.sc-inspector__title')?.focus();
+    sourceInspector.querySelector<HTMLElement>('.sc-inspector__title')?.focus({ preventScroll: true });
   }
 
   function closeInspector() {
@@ -722,9 +731,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
       } else {
         if (phase === 'send') modelStatus('اتصال النموذج غير متحقق');
         setBanner(failure.message || 'تعذر إكمال الطلب.', true);
-        retry.hidden = ['CHAT_ALREADY_DISPATCHED', 'PROCESSING_ENVELOPE_NOT_APPROVED', 'INFERENCE_QUOTA_EXCEEDED',
-          'BUDGET_CAP_REACHED', 'REQUEST_LIMIT_REACHED', 'NO_APPROVED_MODEL'].includes(failure.code ?? '')
-          || [400, 403, 404, 409, 422].includes(failure.status ?? 0);
+        retry.hidden = !canRetryInference(error);
         if (!retry.hidden && phase === 'send') {
           setBanner(`${failure.message || 'تعذر إكمال الطلب.'} قد تُحتسب محاولة الإرسال ضمن حصة الاستدلال.`, true);
         }
