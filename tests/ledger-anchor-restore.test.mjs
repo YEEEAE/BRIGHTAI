@@ -1,5 +1,5 @@
 import { localDatabaseUrl, installSchema, grantProduct } from './helpers/database.mjs';
-// Disposable local PostgreSQL pair only. Never reads .env or changes remote databases.
+// Disposable local PostgreSQL pair only. Single-database mode skips this contract.
 // Requires LEDGER_RESTORE_SOURCE_DATABASE_URL and LEDGER_RESTORE_TARGET_DATABASE_URL
 // (both fresh localhost databases) plus pg_dump/pg_restore from the matching major
 // version (set LEDGER_PG_BIN when they are not on PATH). Run this file alone.
@@ -19,8 +19,17 @@ import { setTenantScope } from '../src/server/kernel/db.mjs';
 const sourceUrl = localDatabaseUrl('LEDGER_RESTORE_SOURCE_DATABASE_URL');
 const targetUrl = localDatabaseUrl('LEDGER_RESTORE_TARGET_DATABASE_URL');
 const bin = name => process.env.LEDGER_PG_BIN ? join(process.env.LEDGER_PG_BIN, name) : name;
+const pgToolEnv = {
+  PATH: process.env.PATH,
+  USER: process.env.USER,
+  ...(process.env.PGPASSWORD ? { PGPASSWORD: process.env.PGPASSWORD } : {}),
+};
 
-test('Postgres dump/restore: restored events and operator checkpoints still verify offline', { skip: !sourceUrl || !targetUrl }, async () => {
+test('Postgres dump/restore: restored events and operator checkpoints still verify offline', {
+  skip: process.env.AIGAS_TEST_SINGLE_DATABASE === 'true'
+    ? 'requires distinct source and target databases'
+    : !sourceUrl || !targetUrl,
+}, async () => {
   const savedKeyring = process.env.AIGAS_LEDGER_KEYRING, savedRetention = process.env.AIGAS_LEDGER_RETENTION_POLICY_REF;
   const eventPair = generateKeyPairSync('ed25519'), anchorPair = generateKeyPairSync('ed25519');
   const privatePem = pair => pair.privateKey.export({ type:'pkcs8', format:'pem' });
@@ -50,9 +59,9 @@ test('Postgres dump/restore: restored events and operator checkpoints still veri
     const anchor = await transact(source)(client => createAnchor(client, tenant, anchorKey()));
     assert.equal(anchor.sequence_no, '2');
     const dump = join(workspace, 'ledger.dump');
-    const dumped = spawnSync(bin('pg_dump'), ['-Fc', '-d', sourceUrl, '-f', dump], { encoding:'utf8', env:{ PATH:process.env.PATH, USER:process.env.USER } });
+    const dumped = spawnSync(bin('pg_dump'), ['-Fc', '-d', sourceUrl, '-f', dump], { encoding:'utf8', env:pgToolEnv });
     assert.equal(dumped.status, 0, dumped.stderr);
-    const restored = spawnSync(bin('pg_restore'), ['--no-owner', '--exit-on-error', '-d', targetUrl, dump], { encoding:'utf8', env:{ PATH:process.env.PATH, USER:process.env.USER } });
+    const restored = spawnSync(bin('pg_restore'), ['--no-owner', '--exit-on-error', '-d', targetUrl, dump], { encoding:'utf8', env:pgToolEnv });
     assert.equal(restored.status, 0, restored.stderr);
     assert.deepEqual((await target.query('SELECT (SELECT count(*)::int FROM aigas_ld_events) AS events, (SELECT count(*)::int FROM aigas_ld_event_signatures) AS signatures, (SELECT count(*)::int FROM aigas_ld_anchors) AS anchors')).rows[0], { events:2, signatures:2, anchors:1 });
     const restoredService = createLedgerService(transact(target));

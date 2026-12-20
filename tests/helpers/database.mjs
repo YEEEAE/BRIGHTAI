@@ -16,9 +16,18 @@ export function fixtureKey(name) {
   return name.startsWith('LEDGER_RESTORE_') ? `${name}_DATABASE_URL` : `${name}_TEST_DATABASE_URL`;
 }
 
-// Only fresh, dedicated localhost databases. Never load dotenv or infer a DSN.
+// Local-only fixtures. Single-DB mode resets user schemas before each DB test;
+// the configured database must be the dedicated disposable acceptance database.
+const SINGLE_DATABASE_NAME = 'brightai_gd13_acceptance_test';
+const MULTI_DATABASE_FIXTURES = new Set([
+  'LEDGER_RESTORE_SOURCE_DATABASE_URL',
+  'LEDGER_RESTORE_TARGET_DATABASE_URL',
+]);
+const singleDatabaseMode = () => process.env.AIGAS_TEST_SINGLE_DATABASE === 'true';
+
 export function localDatabaseUrl(name) {
-  const value = process.env[name];
+  if (singleDatabaseMode() && MULTI_DATABASE_FIXTURES.has(name)) return undefined;
+  const value = singleDatabaseMode() ? process.env.AIGAS_TEST_DATABASE_URL : process.env[name];
   if (!value) {
     if (process.env.AIGAS_REQUIRE_DB_TESTS === 'true') throw new Error(`Required local fixture missing: ${name}`);
     return undefined;
@@ -27,9 +36,40 @@ export function localDatabaseUrl(name) {
   assert(['postgres:', 'postgresql:'].includes(url.protocol));
   assert(['localhost', '127.0.0.1'].includes(url.hostname), 'Disposable localhost DB required');
   assert(!url.search, 'Connection overrides are forbidden in test DSNs');
+  if (singleDatabaseMode()) {
+    assert.equal(url.hostname, '127.0.0.1', 'Single database mode requires loopback IPv4');
+    assert.equal(url.port, '5456', 'Single database mode requires the dedicated local PostgreSQL port');
+    assert.equal(url.username, 'bootstrap_admin', 'Single database mode requires the local test administrator');
+    assert.equal(url.password, '', 'Keep the local password in PGPASSWORD, not in the DSN');
+    assert.equal(url.pathname, `/${SINGLE_DATABASE_NAME}`, 'Refusing a non-fixture database');
+  }
   return value;
 }
+
+async function resetSingleDatabaseSchemas(db) {
+  assert.equal(process.env.AIGAS_TEST_SINGLE_DATABASE_RESET_SCHEMA, 'true',
+    'Single database mode requires explicit schema-reset permission');
+  const identity = (await db.query(`SELECT current_database() AS database, current_user AS user,
+    current_setting('server_version_num') AS version_num,
+    (SELECT rolsuper FROM pg_roles WHERE rolname=current_user) AS is_superuser`)).rows[0];
+  assert.equal(identity.database, SINGLE_DATABASE_NAME, 'Refusing to reset an unapproved database');
+  assert.equal(identity.user, 'bootstrap_admin', 'Schema reset requires the dedicated local administrator');
+  assert.equal(identity.version_num.slice(0, 2), '18', 'PostgreSQL 18 is required');
+  assert.equal(identity.is_superuser, true, 'Schema reset requires the dedicated local superuser');
+
+  const schemas = (await db.query(`SELECT nspname FROM pg_namespace
+    WHERE nspname NOT IN ('information_schema', 'public') AND nspname !~ '^pg_'
+    ORDER BY nspname`)).rows;
+  for (const { nspname } of schemas) {
+    const identifier = `"${nspname.replaceAll('"', '""')}"`;
+    await db.query(`DROP SCHEMA ${identifier} CASCADE`);
+  }
+  await db.query('DROP SCHEMA IF EXISTS public CASCADE');
+  await db.query('CREATE SCHEMA public AUTHORIZATION bootstrap_admin');
+}
+
 export async function installSchema(db, { through = '9999' } = {}) {
+  if (singleDatabaseMode()) await resetSingleDatabaseSchemas(db);
   assert.equal((await db.query('SHOW server_version_num')).rows[0].server_version_num.slice(0,2), '18');
   assert.equal((await db.query("SELECT count(*)::int AS n FROM pg_tables WHERE schemaname IN ('public','neon_auth')")).rows[0].n, 0, 'Fresh database required');
   // Local stand-in for the managed Auth catalog, not an Auth runtime simulation.

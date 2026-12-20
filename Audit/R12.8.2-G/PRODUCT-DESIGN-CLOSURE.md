@@ -696,7 +696,16 @@ GC-01 وGC-11 بقيا PARTIAL بعد توسيع التغطية إلى المت�
 - MI-15 — لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي.
 - MI-19 — تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية.
 
-- Tests: NOT RUN — OWNER DIRECTIVE.
+### تحقق متابعة R12.8.2-G-D13.1-R1 — 2026-12-20
+
+- `npm run typecheck` على Node 22.23.5: PASS، 364 ملفًا، 0 أخطاء، 20 تلميحًا؛ `npm run build`: PASS، 69 صفحة عامة.
+- اختبارات مركزة للأمن وR127 وSEO وRisk Assist وselection-store: 80/80 PASS؛ وتشغيل منفصل لـ`local-harness` مع R127/SEO/Risk Assist/selection-store: 31/31 PASS.
+- أُصلح استيراد TypeScript بلا امتداد في `src/scripts/ai-response-renderer.ts`، وصُححت كلمتا المورد المتعارضتان مع النص الظاهر في `src/server/seo/page-registry.mjs`؛ اجتازت الاختبارات المركزة، لكن لم يُعد تشغيل regression شامل.
+- `test:security:smoke` لم يبدأ خادمه: سياسة التنفيذ منعت bind على `127.0.0.1` برسالة `EPERM`. فحص دالة الاستجابة المولدة أثبت أن hash للـinline bootstrap العام يطابق المسموح، والنسخة السرية لا تحتوي inline scripts؛ هذا لا يحدد استجابة SSR للمصادقة التي رصدت المخالفة. لم تُرخَ السياسة ولم تُضف hashes.
+- اختبارات PostgreSQL وR128 Budget وSecure Chat وLedger لم تُتحقق في هذه المتابعة؛ محاولة DB السابقة مُنعت `EPERM` على `127.0.0.1:5456`. لم يُعد بناء أو تصفير قاعدة البيانات.
+- الحالة تبقى PARTIAL/NO-GO: لا تحقق مصادق بصري على المقاسات المطلوبة، ولا Accessibility/Performance/E2E أو regression شامل؛ لا قبول تشغيلي أو إنتاجي.
+
+- Tests: focused regression 80/80 PASS; full regression NOT RUN after focused fixes.
 - Visual verification: NOT PERFORMED.
 - Operational acceptance: NOT VERIFIED.
 - Production readiness: NOT CERTIFIED.

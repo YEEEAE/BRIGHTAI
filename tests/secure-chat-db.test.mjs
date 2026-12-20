@@ -70,11 +70,17 @@ test('Chat policy, durable metadata, refusal and conservative cancellation on re
     process.env.AIGAS_SC_LIMITS_APPROVAL_REF = 'OWNER_2026_11_11_5_REQUESTS_30000_TOKENS_DAY_48H';
     process.env.AIGAS_SC_TENANT_REQUESTS_PER_DAY = '5';
     process.env.AIGAS_SC_TENANT_TOKENS_PER_DAY = '30000';
-    await db.query('CREATE ROLE secure_chat_fixture_login LOGIN NOINHERIT');
+    await db.query(`DO $$ BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='secure_chat_fixture_login') THEN
+        CREATE ROLE secure_chat_fixture_login LOGIN NOINHERIT;
+      END IF;
+    END $$`);
+    assert.ok(process.env.PGPASSWORD, 'Local database password is required for the runtime fixture role');
+    const rolePassword = await db.query("SELECT format('ALTER ROLE %I PASSWORD %L', 'secure_chat_fixture_login', $1) AS sql", [process.env.PGPASSWORD]);
+    await db.query(rolePassword.rows[0].sql);
     await db.query('GRANT aigas_runtime TO secure_chat_fixture_login');
     const runtimeUrl = new URL(connectionString);
     runtimeUrl.username = 'secure_chat_fixture_login';
-    runtimeUrl.password = '';
     process.env.DATABASE_URL = runtimeUrl.href;
     poolStarted = true;
     process.env.AIGAS_DB_RUNTIME_ROLE = 'aigas_runtime';

@@ -87,20 +87,18 @@ test('provider runs outside the transaction and a revoked grant suppresses the d
  await assert.rejects(f.assist({}, 'tenant-a', body), error => error.status === 403);
 });
 
-test('default Ollama path denies processing before any network request', async t => {
- const original = { ...process.env };
- for (const [key, value] of Object.entries({
-  NODE_ENV: 'test',
-  AIGAS_SC_PROVIDER: 'ollama',
-  OLLAMA_MODEL: 'qwen3.5:4b',
-  OLLAMA_BASE_URL: 'http://127.0.0.1:11434/v1',
- })) {
-  process.env[key] = value;
-  t.after(() => {
-   if (original[key] === undefined) delete process.env[key];
-   else process.env[key] = original[key];
-  });
- }
+test('legacy Ollama selector cannot activate inference and missing Groq credentials fail before network access', async t => {
+ const keys = ['AIGAS_SC_PROVIDER', 'GROQ_API_KEY', 'AIGAS_SC_GROQ_API_KEY'];
+ const original = new Map(keys.map(key => [key, process.env[key]]));
+ t.after(() => {
+  for (const [key, value] of original) {
+   if (value === undefined) delete process.env[key];
+   else process.env[key] = value;
+  }
+ });
+ process.env.AIGAS_SC_PROVIDER = 'ollama';
+ delete process.env.GROQ_API_KEY;
+ delete process.env.AIGAS_SC_GROQ_API_KEY;
  const fetch = t.mock.method(globalThis, 'fetch', async () => {
   throw new Error('unexpected provider request');
  });
@@ -109,6 +107,6 @@ test('default Ollama path denies processing before any network request', async t
   guard: async () => ({ tenant: { tenant_id: 'tenant-a' } }),
   access: async () => ({ role: 'OWNER' }),
  });
- await assert.rejects(assist({}, 'tenant-a', body), { code: 'NO_APPROVED_MODEL' });
+ await assert.rejects(assist({}, 'tenant-a', body), { code: 'PROVIDER_NOT_CONFIGURED' });
  assert.equal(fetch.mock.callCount(), 0);
 });

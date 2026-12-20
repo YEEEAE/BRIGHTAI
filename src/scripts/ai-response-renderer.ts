@@ -5,7 +5,7 @@
 // text via textContent. No innerHTML, no eval, no model-controlled event
 // handlers or API calls. The only interaction is copying plain text/hashes.
 
-import { bindAnalyticalNavigation, captureResourceView } from '../features/governance-lab/shared/interaction';
+import { bindAnalyticalNavigation, captureResourceView } from '../features/governance-lab/shared/interaction.ts';
 
 export const ALLOWED_RENDERER_ACTIONS = Object.freeze(['copy_text']);
 

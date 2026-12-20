@@ -1,5 +1,5 @@
-import { recordsOperation } from './interaction';
-import { safeResourceId } from './contextual-navigation';
+import { recordsOperation } from './interaction.ts';
+import { safeResourceId } from './contextual-navigation.ts';
 
 export const MAX_PENDING_WRITES = 12;
 type Selections = {
@@ -84,11 +84,15 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
       return views;
     }
     case 'writes': {
-      const entries = Object.entries(fields).filter(([path, reference]) =>
-        /^[a-z0-9/-]{1,125}$/.test(path) && recordsOperation(path)
-        && (reference === '' || (path === 'firewall-checks' && typeof reference === 'string'
-          && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(reference))));
-      return Object.fromEntries(entries.slice(0, MAX_PENDING_WRITES));
+      const writes: Selections['writes'] = {};
+      for (const [path, reference] of Object.entries(fields)) {
+        const allowedReference = reference === '' || (path === 'firewall-checks' && typeof reference === 'string'
+          && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(reference));
+        if (!/^[a-z0-9/-]{1,125}$/.test(path) || !recordsOperation(path) || !allowedReference) continue;
+        writes[path] = reference;
+        if (Object.keys(writes).length >= MAX_PENDING_WRITES) break;
+      }
+      return writes;
     }
     case 'ledger': return id('eventId') ? { eventId: id('eventId') } : null;
     case 'firewall': {

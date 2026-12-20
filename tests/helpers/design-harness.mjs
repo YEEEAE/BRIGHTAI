@@ -40,7 +40,7 @@ export async function bootDesignHarness({ databaseVar = 'PRODUCT_DESIGN_EXCELLEN
     console.log(`SKIP: ${databaseVar} is not set`);
     return null;
   }
-  await resetDatabase(url);
+  if (process.env.AIGAS_TEST_SINGLE_DATABASE !== 'true') await resetDatabase(url);
   const owner = new pg.Pool({ connectionString: url, max: 6 });
   await installSchema(owner);
   await owner.query(`DO $$ BEGIN
@@ -158,6 +158,7 @@ export async function bootDesignHarness({ databaseVar = 'PRODUCT_DESIGN_EXCELLEN
   const origin = `http://127.0.0.1:${port}`;
   const serverEnv = {
     PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, TZ: 'Asia/Riyadh',
+    ...(process.env.PGPASSWORD ? { PGPASSWORD: process.env.PGPASSWORD } : {}),
     NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
     AIGAS_APP_ENABLED: 'true', AIGAS_REQUIRE_RLS: 'true', AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
     AIGAS_ENVIRONMENT: 'local', DATABASE_URL: runtimeUrl.href,

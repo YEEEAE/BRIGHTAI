@@ -62,7 +62,7 @@ test('Postgres: operator checkpoint, append concurrency, rotation, revocation an
     const replay = await transact(c => createAnchor(c, tenant, anchorKey()));
     assert.equal(replay.replayed, true); assert.equal(replay.sequence_no, anchored.sequence_no);
     // The operator CLI is a separate invocation, not part of the append path.
-    const cli = (...extra) => spawnSync(process.execPath, [new URL('../scripts/ledger-anchor.mjs', import.meta.url).pathname, '--tenant', tenant, '--actor', owner.userId, ...extra], { encoding:'utf8', env:{ PATH:process.env.PATH, USER:process.env.USER, NODE_OPTIONS:process.env.NODE_OPTIONS, AIGAS_LEDGER_ANCHOR_DSN:url, AIGAS_LEDGER_KEYRING:process.env.AIGAS_LEDGER_KEYRING } });
+    const cli = (...extra) => spawnSync(process.execPath, [new URL('../scripts/ledger-anchor.mjs', import.meta.url).pathname, '--tenant', tenant, '--actor', owner.userId, ...extra], { encoding:'utf8', env:{ PATH:process.env.PATH, USER:process.env.USER, NODE_OPTIONS:process.env.NODE_OPTIONS, ...(process.env.PGPASSWORD ? { PGPASSWORD:process.env.PGPASSWORD } : {}), AIGAS_LEDGER_ANCHOR_DSN:url, AIGAS_LEDGER_KEYRING:process.env.AIGAS_LEDGER_KEYRING } });
     const dryRun = cli(); assert.equal(dryRun.status, 0, dryRun.stderr);
     const dry = JSON.parse(dryRun.stdout); assert.equal(dry.applied, false); assert.equal(dry.sequence_no, String(anchored.sequence_no));
     const applied = cli('--apply'); assert.equal(applied.status, 0, applied.stderr);

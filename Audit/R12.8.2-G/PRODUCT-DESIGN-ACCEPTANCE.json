@@ -2320,6 +2320,20 @@
         "حالة محلية مستقلة لقراءة كتالوج القدرات وإعادة قراءته مع إبقاء مسارات التعافي من الاستدلال على قواعدها الحالية."
       ]
     },
+    "latest_verification": {
+      "date": "2026-12-20",
+      "status": "PARTIAL — NO-GO",
+      "typecheck": "PASS — Node 22.23.5; 364 files; 0 errors; 20 hints.",
+      "build": "PASS — 69 public pages.",
+      "focused_tests": "PASS — 80/80 security, R127, SEO, Risk Assist and selection-store tests; separate local-harness set 31/31 PASS.",
+      "security_smoke": "BLOCKED — local execution policy denied loopback bind with EPERM before server startup; prior CSP violation remains unresolved.",
+      "portal_unavailable_response_probe": "PASS — generated public bootstrap hash matches the allowed CSP hash; confidential response contains zero inline scripts. This does not identify the auth SSR response that produced the earlier violation.",
+      "database_tests": "BLOCKED — loopback connection denied with EPERM on 127.0.0.1:5456; no DB rebuild performed.",
+      "full_regression": "NOT RUN after focused fixes; previous 2 FAIL / 33 SKIP is historical, not current verification.",
+      "visual_e2e_accessibility_performance": "NOT VERIFIED.",
+      "production_readiness": "NOT CERTIFIED.",
+      "next_package_started": false
+    },
     "remaining_limitations": [
       "MI-01 — تبقى حالات بعض الرسوم والحقول المخصصة خاصة بالمنتج.",
       "MI-05 — لا يوجد فتح تلقائي عند الرجوع إلى المقاس الضيق.",

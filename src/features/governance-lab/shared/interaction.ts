@@ -1,15 +1,26 @@
 type RequestFailureKind = 'http' | 'network' | 'timeout' | 'cancelled' | 'session' | 'invalid-response' | 'cooldown';
 
 export class LabRequestError extends Error {
+  readonly status?: number;
+  readonly code?: string;
+  readonly unknownOutcome: boolean;
+  readonly kind: RequestFailureKind;
+  readonly retryAt?: number;
+
   constructor(
     message: string,
-    readonly status?: number,
-    readonly code?: string,
-    readonly unknownOutcome = false,
-    readonly kind: RequestFailureKind = 'http',
-    readonly retryAt?: number,
+    status?: number,
+    code?: string,
+    unknownOutcome = false,
+    kind: RequestFailureKind = 'http',
+    retryAt?: number,
   ) {
     super(message);
+    this.status = status;
+    this.code = code;
+    this.unknownOutcome = unknownOutcome;
+    this.kind = kind;
+    this.retryAt = retryAt;
   }
 }
 

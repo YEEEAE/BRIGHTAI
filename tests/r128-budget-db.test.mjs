@@ -12,7 +12,6 @@ test('account reservations serialize concurrent requests and keep a failed attem
   await owner.connect();
   const runtime = new URL(url);
   runtime.username='aigas_app_login';
-  runtime.password='';
   const model = { approval:{reference:'synthetic-only',noTraining:true,expiresAt:'2099-01-01'},
     providerModel:'qwen/qwen3.8-27b', apiKeyEnv:'GROQ_API_KEY', endpoint:'https://api.groq.com/openai/v1/chat/completions',
     inputOverheadTokens:0,maxRequestTokens:100,maxOutputTokens:20,inputUsdPerMillion:1,outputUsdPerMillion:1 };
