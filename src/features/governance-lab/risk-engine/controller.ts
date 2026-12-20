@@ -317,12 +317,16 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     const generation = selectionGeneration;
     asking = true;
     syncControls();
+    const resultHost = get('risk-advisory-result');
+    resultHost.dataset.presentationState = 'loading';
+    advisory.setAttribute('aria-busy', 'true');
     write('risk-advisory-result', 'جارٍ طلب التوصيات…');
     try {
       const response = await services.post<{ advisory: Advisory; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi }>('risk-advisory', { assessment_id: id });
       const result = response.advisory;
       if (current?.id === id && generation === selectionGeneration) {
-        const target = get('risk-advisory-result');
+        const target = resultHost;
+        target.dataset.presentationState = 'ready';
         if (response.generative_ui) {
           renderGenerativeUI(target, response.generative_ui, { reveal: true, richFallback: response.intelligence?.rich_output });
         } else if (response.intelligence?.rich_output) {
@@ -333,9 +337,14 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       }
       await services.refresh();
     } catch (cause) {
-      if (current?.id === id && generation === selectionGeneration) write('risk-advisory-result', (cause as Error).message);
+      if (current?.id === id && generation === selectionGeneration) {
+        resultHost.dataset.presentationState = 'failed';
+        write('risk-advisory-result', (cause as Error).message);
+      }
     } finally {
       asking = false;
+      advisory.removeAttribute('aria-busy');
+      if (resultHost.dataset.presentationState === 'loading') delete resultHost.dataset.presentationState;
       syncControls();
     }
   });

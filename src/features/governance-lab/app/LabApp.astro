@@ -78,11 +78,13 @@ const navIcons: Record<string, string> = {
   data-consent-version={CONSENT_VERSION}>
   <dialog id="lab-drawer" aria-label="التنقل في المختبر"></dialog>
   <aside id="lab-navigation" class="lab-app-sidebar" aria-label="التنقل في مساحة العمل">
-    <button type="button" class="lab-close" hidden>إغلاق القائمة ×</button>
-    <a class="lab-app-brand" href={labOverviewPath}>
-      <img src={brand.displayLogo} alt={brand.alt} width="46" height="46" />
-      <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
-    </a>
+    <div class="lab-app-brand-row">
+      <a class="lab-app-brand" href={labOverviewPath}>
+        <img src={brand.displayLogo} alt={brand.alt} width="46" height="46" />
+        <span class="lab-app-brand-copy"><bdi dir="ltr">AIGAS</bdi><small>مساحة العمل</small></span>
+      </a>
+      <button type="button" class="lab-close" aria-label="إغلاق قائمة التنقل" autofocus hidden>×</button>
+    </div>
     <nav aria-label="تنقل مساحة العمل">
       <a href={labOverviewPath} class="lab-app-nav-link" aria-current={path === labOverviewPath ? 'page' : undefined}>
         <span class="lab-app-nav-icon" set:html={navIcons.overview}></span>

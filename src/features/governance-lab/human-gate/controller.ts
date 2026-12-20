@@ -1,4 +1,4 @@
-import { captureResourceView, LabRequestError } from '../shared/interaction';
+import { bindAnalyticalNavigation, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { assessmentLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
@@ -57,6 +57,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const clear = get<HTMLButtonElement>('[data-hg-clear]');
   const empty = get('[data-hg-empty]');
   const queue = get<HTMLElement>('[data-approvals]');
+  bindAnalyticalNavigation(queue, '[data-approval-select]', 'vertical');
   const eventList = get<HTMLElement>('[data-hg-event-list]');
   const relatedHost = root.querySelector<HTMLElement>('[data-hg-related]');
 
@@ -91,6 +92,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   function showError(message = '') {
     error.textContent = message;
+    delete error.dataset.presentationState;
   }
 
   function blockText(approval: Approval | null) {
@@ -103,6 +105,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const busy = deciding || asking() || creating;
     const canDecide = writable && !staleQueue && !!approval && approval.can_decide && approval.derived_status === 'PENDING' && !busy && !unconfirmedDecisions.has(approval.id);
     submit.disabled = !canDecide;
+    const decision = decisionInputs.find(input => input.checked)?.value;
+    submit.textContent = deciding ? 'جارٍ تسجيل القرار…' : decision === 'APPROVE' ? 'سجّل قرار الاعتماد'
+      : decision === 'REJECT' ? 'سجّل قرار الرفض' : 'سجّل القرار المحدد';
     reset.disabled = busy;
     for (const input of decisionInputs) input.disabled = !canDecide;
     rationale.disabled = !approval || approval.derived_status !== 'PENDING' || !writable || deciding;
@@ -481,7 +486,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   });
 
   for (const input of decisionInputs) {
-    input.addEventListener('change', () => showError(blockText(selected())));
+    input.addEventListener('change', () => {
+      showError(blockText(selected()));
+      syncControls();
+    });
   }
 
   form.addEventListener('submit', async event => {
@@ -503,7 +511,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       rationale.focus();
       return;
     }
+    const trigger = document.activeElement === rationale ? rationale : submit;
+    const restoreDecisionFocus = captureRecoveryFocus(trigger);
     deciding = true;
+    form.dataset.presentationState = 'loading';
     form.setAttribute('aria-busy', 'true');
     showError('');
     syncControls();
@@ -525,11 +536,21 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     } catch (cause) {
       if (cause instanceof LabRequestError && cause.unknownOutcome) unconfirmedDecisions.add(approval.id);
       await services.refresh().catch(() => undefined);
-      if (selectedId === approval.id) showError((cause as Error).message);
+      if (selectedId === approval.id) {
+        showError((cause as Error).message);
+        error.dataset.presentationState = unconfirmedDecisions.has(approval.id) ? 'unknown-outcome' : 'failed';
+      }
     } finally {
       deciding = false;
       form.removeAttribute('aria-busy');
+      if (form.dataset.presentationState === 'loading') delete form.dataset.presentationState;
       syncControls();
+      if (selectedId === approval.id) {
+        error.tabIndex = -1;
+        restoreDecisionFocus(error.textContent ? error : submit, requestTitle);
+      } else {
+        restoreDecisionFocus();
+      }
     }
   });
 

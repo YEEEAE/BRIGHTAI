@@ -66,3 +66,186 @@
 [data-sim-status] {
   transition: var(--aigas-transition-state);
 }
+
+/* The native dialog owns modality and focus. CSS retains the top layer
+   during the visual exit where discrete transitions are supported. */
+@media (max-width: 999px) and (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    #lab-drawer {
+      --lab-drawer-offscreen: -100%;
+      --lab-drawer-duration: var(--aigas-dur-exit);
+      --lab-drawer-ease: var(--aigas-ease-exit);
+      transform: translateX(var(--lab-drawer-offscreen));
+      transition:
+        transform var(--lab-drawer-duration) var(--lab-drawer-ease),
+        display var(--lab-drawer-duration) allow-discrete,
+        overlay var(--lab-drawer-duration) allow-discrete;
+    }
+    #lab-drawer:dir(rtl) { --lab-drawer-offscreen: 100%; }
+    #lab-drawer[open] {
+      --lab-drawer-duration: var(--aigas-dur-enter);
+      --lab-drawer-ease: var(--aigas-ease-enter);
+      transform: none;
+    }
+    #lab-drawer::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--aigas-dur-exit) var(--aigas-ease-exit),
+        display var(--aigas-dur-exit) allow-discrete,
+        overlay var(--aigas-dur-exit) allow-discrete;
+    }
+    #lab-drawer[open]::backdrop {
+      opacity: 1;
+      transition-duration: var(--aigas-dur-enter);
+      transition-timing-function: var(--aigas-ease-enter);
+    }
+    @starting-style {
+      #lab-drawer[open] { transform: translateX(var(--lab-drawer-offscreen)); }
+      #lab-drawer[open]::backdrop { opacity: 0; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.lab-app-theme .lab-app :is(
+    .lab-app-nav-link, .lab-toggle, .lab-close, button[aria-pressed],
+    button[aria-expanded], button[aria-current], [role="tab"], summary, input, select, textarea
+  ) {
+    transition: var(--aigas-transition-state);
+  }
+}
+
+.lab-app :is(button, [role="button"], [role="switch"], summary):not(:disabled, [aria-disabled="true"], :focus-visible):active {
+  outline: 1px solid var(--aigas-focus);
+  outline-offset: -2px;
+}
+
+.lab-app :is([aria-pressed="true"], [aria-selected="true"], button[aria-current="true"]) {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lab-app-theme .lab-app :is(button, a, [role="button"], [role="tab"], summary, input, select, textarea) {
+    transition: none;
+  }
+}
+
+.lab-app-status[data-presentation-state="refreshing"] {
+  color: var(--aigas-primary);
+}
+.lab-app-status[data-presentation-state="failed"] {
+  color: var(--aigas-danger);
+}
+
+.ai-rich-line-svg [data-series][hidden] { display: none; }
+
+.ai-rich-line-point[role="button"] { cursor: pointer; }
+.ai-rich-line-point:is(:focus-visible, [aria-pressed="true"]) {
+  stroke: var(--aigas-focus);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lab-app [role="status"][data-presentation-state="failed"] { color: var(--aigas-danger); }
+.lab-app [role="status"][data-presentation-state="restricted"] { color: var(--aigas-ink-muted); }
+
+.lab-app dialog:not(#lab-drawer) {
+  max-inline-size: calc(100vi - 1rem);
+  max-block-size: calc(100dvb - 1rem);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.risk-resource-recovery > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--aigas-space-sm);
+}
+.risk-resource-recovery > div:has([role="status"]:empty):has(button[hidden]) { display: none; }
+
+.lab-app [data-resource-reading] { cursor: progress; }
+.lab-app [role="status"][data-presentation-state="recovering"] { color: var(--aigas-primary); }
+
+
+/* Keep status, selection and focus perceptible on the existing product controls. */
+.lab-app :is(button, a[href], summary, [role="button"], [role="tab"], [role="switch"], input, select, textarea):focus-visible {
+  outline: var(--aigas-focus-width) solid var(--aigas-focus);
+  outline-offset: var(--aigas-focus-offset);
+}
+
+.lab-app :is(button, [role="button"], [role="tab"])[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.lab-app [data-lab-panel],
+.lab-app [data-lab-panel] :is(.lab-window, .lab-panel, .aigas-panel, .outcome-card, .hg-panel-card, .fwi-panel, .sc-inspector__panel),
+.lab-app :is(.ai-rich-root, .ai-gu-root, .ai-gu-body, .ai-gu-block, .ai-gu-action-confirm) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.lab-app :is(.ai-gu-title, .ai-gu-meta, .ai-gu-chip, .ai-gu-action-label, .ai-gu-action-result, .ai-gu-binding, .ai-rich-ref, .kops-event-code, .fwi-mono) {
+  overflow-wrap: anywhere;
+}
+
+.lab-app .ai-rich-table-wrap {
+  max-inline-size: 100%;
+  overscroll-behavior-inline: contain;
+}
+
+.lab-app :is(.trial-actions, .fwi-form__actions, .ai-gu-action-controls, .risk-resource-recovery > div) {
+  gap: var(--aigas-space-sm);
+  flex-wrap: wrap;
+}
+
+.lab-app .ai-rich-point-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aigas-space-sm);
+  margin-block-start: var(--aigas-space-sm);
+}
+.lab-app .ai-rich-point-controls button {
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (any-pointer: coarse) {
+  .lab-app :is(
+    [data-lab-panel] button:not(.ai-rich-bar), dialog button, .ai-gu-root button:not(.ai-rich-bar), .ai-rich-root button:not(.ai-rich-bar),
+    [data-lab-panel] summary, .lab-app-nav-link, .lab-toggle, .lab-close,
+    [data-lab-panel] select, [data-lab-panel] input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+    [data-lab-panel] [role="tab"], [data-lab-panel] [role="switch"], .sc-cite
+  ) {
+    min-block-size: 44px;
+  }
+
+  .lab-app :is(dialog button, [data-lab-panel] button:not(.ai-rich-bar), .lab-toggle, .lab-close) {
+    min-inline-size: min(44px, 100%);
+  }
+
+  .lab-app label:has(> input:is([type="checkbox"], [type="radio"])) {
+    min-block-size: 44px;
+    align-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-app :is(.ai-gu-body, .ai-gu-grid, .ai-gu-compare-grid, .ai-gu-metrics) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-app :is(dialog.fwi-inspector-dialog, dialog.sc-inspector-dialog, dialog.risk-drawer, dialog.evidence-drawer) {
+    max-inline-size: calc(100vi - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-block-size: calc(100dvb - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .lab-app :is(.ai-gu-action-controls, .trial-actions, .fwi-form__actions) > :is(button, a) {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

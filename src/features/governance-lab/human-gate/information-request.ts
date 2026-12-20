@@ -1,4 +1,4 @@
-import { canRetryRead, LabRequestError } from '../shared/interaction';
+import { canRetryRead, captureRecoveryFocus, LabRequestError } from '../shared/interaction';
 // R12.8.2-E.1 — Human Gate information-request panel controller (E-HG-07).
 // Wires the governed API endpoints:
 //   POST approvals/{approvalId}/information-requests
@@ -18,6 +18,8 @@ type InfoRequestServices = {
 };
 
 export function mountInformationRequest(root: HTMLElement, services: InfoRequestServices) {
+  const retry = root.querySelector<HTMLButtonElement>('[data-info-request-retry]');
+  let retryAt = 0;
   const stateEl = root.querySelector<HTMLElement>('[data-info-request-state]');
   const select = root.querySelector<HTMLSelectElement>('[data-info-request-approval]');
   const questions = root.querySelector<HTMLTextAreaElement>('[data-info-request-questions]');
@@ -66,10 +68,13 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
     }
   }
 
-  async function load() {
+  async function load(recovering = false) {
     if (loading) return;
     loading = true;
     fresh = false;
+    retry?.setAttribute('aria-disabled', 'true');
+    stateNode.dataset.presentationState = recovering ? 'recovering' : 'loading';
+    setState(approvals.length ? 'جارٍ تحديث طلبات المعلومات المحفوظة…' : 'جارٍ تحميل طلبات المعلومات…');
     syncControls();
     try {
       const data = await services.call<{ approvals: ApprovalRow[] }>('approvals');
@@ -86,9 +91,16 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
       current = approvals.find(item => item.id === selectEl.value);
       fresh = true;
       showOpen();
+      stateNode.dataset.presentationState = approvals.length ? 'ready' : 'empty';
+      if (retry) retry.hidden = true;
       setState(approvals.length ? 'جاهز' : 'لا توجد طلبات معلّقة');
     } catch (error) {
-      if (!canRetryRead(error)) {
+      const retryable = canRetryRead(error);
+      retryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+      if (retry) retry.hidden = !retryable;
+      stateNode.dataset.presentationState = retryable && approvals.length ? 'partial'
+        : error instanceof LabRequestError && [401, 403].includes(error.status ?? 0) ? 'restricted' : 'failed';
+      if (!retryable) {
         approvals = [];
         current = undefined;
         selectEl.replaceChildren();
@@ -97,6 +109,7 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
       setState(error instanceof Error ? error.message : 'تعذر تحميل الطلبات');
     } finally {
       loading = false;
+      retry?.removeAttribute('aria-disabled');
       syncControls();
     }
   }
@@ -153,6 +166,16 @@ export function mountInformationRequest(root: HTMLElement, services: InfoRequest
 
   submitEl.addEventListener('click', () => { void postRequest(); });
   respondEl.addEventListener('click', () => { void postResponse(); });
+  retry?.addEventListener('click', async () => {
+    if (busy || loading || Date.now() < retryAt) return;
+    const restore = captureRecoveryFocus(retry);
+    try {
+      await load(true);
+    } finally {
+      stateNode.tabIndex = -1;
+      restore(retry, current ? selectEl : null, stateNode);
+    }
+  });
   void load();
   return { refresh: load };
 }

@@ -1,4 +1,4 @@
-import { captureResourceView } from '../shared/interaction';
+import { bindAnalyticalNavigation, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { hasContextParam, payloadResourceLinks, readContextParam, recordedAssessmentId } from '../shared/contextual-navigation';
@@ -37,6 +37,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   mountExercise(root);
   const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
   const track = root.querySelector<HTMLElement>('[data-event-track]')!;
+  bindAnalyticalNavigation(track, 'button[aria-controls]', 'both');
   const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
   const contextPanel = root.querySelector<HTMLElement>('[data-ledger-context]');
   const contextState = root.querySelector<HTMLElement>('[data-ledger-context-state]');
@@ -314,7 +315,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       details.addEventListener('toggle',()=>step.setAttribute('aria-expanded',String(details.open)));
       step.addEventListener('click',()=>{
         details.open = !details.open;
-        if (details.open) title.focus();
+        if (details.open) title.focus({ preventScroll: true });
       });
       track.prepend(step);
       details.append(title);
@@ -397,10 +398,15 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     renderContext(false);
   }
   let searchGeneration = 0;
+  let searchRetryAt = 0;
+  let failedQuery = '';
   let searching = false;
   function resetLedgerPage() {
     searchGeneration++;
-    if (searching && ledgerSearchStatus) ledgerSearchStatus.textContent = '';
+    if (searching && ledgerSearchStatus) {
+      ledgerSearchStatus.textContent = '';
+      delete ledgerSearchStatus.dataset.presentationState;
+    }
     ledgerPageIndex = 0;
     refreshLedgerPage();
   }
@@ -419,21 +425,35 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     if (!ledgerSearch || !ledgerSearchStatus || searching) return;
     const query = ledgerSearch.value.trim();
     if (!query) { filterLedger(''); return; }
+    if (query === failedQuery && Date.now() < searchRetryAt) return;
+    const trigger = document.activeElement === ledgerSearch ? ledgerSearch : ledgerSearchSubmit;
+    const restoreFocus = trigger ? captureRecoveryFocus(trigger) : null;
     const generation = ++searchGeneration;
     searching = true;
     if (ledgerSearchSubmit) ledgerSearchSubmit.disabled = true;
+    ledgerSearchStatus.dataset.presentationState = query === failedQuery ? 'recovering' : 'loading';
     ledgerSearchStatus.textContent = 'جارٍ البحث في سجل الأدلة المحفوظة…';
     try {
       const result = await post<{ entries: LedgerEntry[]; count: number; search?: { filters?: Record<string, unknown> } }>('ledger/search', { query });
       if (generation !== searchGeneration) return;
       serverSearchActive = true;
+      failedQuery = '';
+      ledgerSearchStatus.dataset.presentationState = 'ready';
       ledgerSearchStatus.textContent = `نتائج بحث الخادم: ${result.count} حدث مطابق. البحث حتمي بمرشحات مصرح بها ولا يستخدم نموذجًا.`;
       renderLedger(result.entries);
     } catch (error) {
-      if (generation === searchGeneration) ledgerSearchStatus.textContent = (error as Error).message;
+      if (generation === searchGeneration) {
+        searchRetryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+        failedQuery = query;
+        ledgerSearchStatus.dataset.presentationState = error instanceof LabRequestError && [401, 403].includes(error.status ?? 0)
+          ? 'restricted' : 'failed';
+        ledgerSearchStatus.textContent = (error as Error).message;
+      }
     } finally {
       searching = false;
       if (ledgerSearchSubmit) ledgerSearchSubmit.disabled = false;
+      if (generation === searchGeneration) restoreFocus?.(trigger);
+      else restoreFocus?.();
     }
   }
   ledgerSearchSubmit?.addEventListener('click', () => { void runServerSearch(); });
@@ -449,24 +469,31 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
   ledgerNext?.addEventListener('click', () => { ledgerPageIndex++; refreshLedgerPage(); });
   let chainPresentation = 0;
-  function action(selector: string, waiting: string, execute: () => Promise<string>) {
+  function action(selector: string, waiting: string, execute: () => Promise<string>, opener?: HTMLButtonElement) {
     const button = root.querySelector<HTMLButtonElement>(selector)!;
     button.addEventListener('click', async () => {
       const presentation = ++chainPresentation;
       button.disabled = true;
+      opener?.setAttribute('aria-disabled', 'true');
       cancelAigasReveal(chainResult);
       setResult(chainResult, waiting);
+      chainResult.dataset.presentationState = 'loading';
       button.setAttribute('aria-busy', 'true');
       try {
         const result = await execute();
         if (presentation === chainPresentation && chainResult.isConnected) {
           setResult(chainResult, result);
+          chainResult.dataset.presentationState = 'ready';
           revealAigasSurface(chainResult);
         }
       } catch (error) {
-        if (presentation === chainPresentation) setResult(chainResult, (error as Error).message);
+        if (presentation === chainPresentation) {
+          setResult(chainResult, (error as Error).message);
+          chainResult.dataset.presentationState = 'failed';
+        }
       } finally {
         button.removeAttribute('aria-busy');
+        opener?.removeAttribute('aria-disabled');
         button.disabled = false;
       }
     });
@@ -481,7 +508,9 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   const exportDialog = root.querySelector<HTMLDialogElement>('[data-export-dialog]')!;
   const exportButton = root.querySelector<HTMLButtonElement>('[data-export-report]')!;
   root.querySelector('[data-export-cancel]')!.addEventListener('click',()=>exportDialog.close());
-  exportButton.addEventListener('click',()=>exportDialog.showModal());
+  exportButton.addEventListener('click', () => {
+    if (!exportDialog.open && exportButton.getAttribute('aria-disabled') !== 'true') exportDialog.showModal();
+  });
   root.querySelector('[data-export-confirm]')!.addEventListener('click',()=>exportDialog.close());
   action('[data-export-confirm]', 'جارٍ تجهيز التقرير…', async () => {
     const result = await call<{ report: unknown; digest: string }>('report');
@@ -493,7 +522,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     return `نُزّل التقرير · ${result.digest.slice(0, 16)}…`;
-  });
+  }, exportButton);
 
   return {
     update(entries: LedgerEntry[], canWrite: boolean) {

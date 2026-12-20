@@ -1,4 +1,4 @@
-import { canRetryRead, captureResourceView } from '../shared/interaction';
+import { bindAnalyticalNavigation, canRetryRead, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse, type GenerativeUi, type RichOutput } from '../../../scripts/ai-response-renderer';
@@ -117,10 +117,15 @@ export function mountKernel(root: HTMLElement, services: Services) {
   const opsVerify = root.querySelector<HTMLButtonElement>('[data-ops-verify]');
   const opsExport = root.querySelector<HTMLButtonElement>('[data-ops-export]');
   const activitySection = root.querySelector<HTMLElement>('[data-ops-activity-list]');
+  if (activitySection) bindAnalyticalNavigation(activitySection, '[data-timeline-event]', 'both');
+  const stageList = root.querySelector<HTMLElement>('[data-workflow-stages]');
+  if (stageList) bindAnalyticalNavigation(stageList, '[data-flow-step]', 'both');
   const activityState = root.querySelector<HTMLElement>('[data-ops-activity-state]');
   const pendingHost = root.querySelector<HTMLElement>('[data-ops-pending-list]');
   const pendingState = root.querySelector<HTMLElement>('[data-ops-pending-state]');
   const checksBody = root.querySelector<HTMLElement>('[data-ops-checks-list]');
+  const checksRetry = root.querySelector<HTMLButtonElement>('[data-ops-checks-retry]');
+  let checksRetryAt = 0;
   const checksStateNode = root.querySelector<HTMLElement>('[data-ops-checks-state]');
   const inspector = root.querySelector<HTMLElement>('[data-kernel-inspector]');
   const inspectorEmpty = root.querySelector<HTMLElement>('[data-inspector-empty]');
@@ -132,6 +137,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   const inspectorTransition = root.querySelector<HTMLElement>('[data-inspector-transition]');
   const inspectorRelations = root.querySelector<HTMLElement>('[data-inspector-relations]');
   const inspectorEvidence = root.querySelector<HTMLElement>('[data-inspector-evidence]');
+  if (inspectorEvidence) bindAnalyticalNavigation(inspectorEvidence, '[data-timeline-event]', 'both');
   const inspectorEvidenceState = root.querySelector<HTMLElement>('[data-inspector-evidence-state]');
   const inspectorEvent = root.querySelector<HTMLElement>('[data-inspector-event]');
   const inspectorEventFacts = root.querySelector<HTMLElement>('[data-inspector-event-facts]');
@@ -602,8 +608,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
 
   function selectStep(index: number | null) {
     if (selectedStep === index) return;
+    const restore = stageList ? captureResourceView(stageList, 'data-flow-step') : null;
     selectedStep = index;
     renderFlow();
+    restore?.();
     renderInspector();
   }
 
@@ -1238,9 +1246,15 @@ export function mountKernel(root: HTMLElement, services: Services) {
   }
 
   // ── Read endpoints: firewall checks + ledger verification ───────────────
-  async function loadOperational() {
+  async function loadOperational(recovering = false) {
     if (opsLoading) return;
     opsLoading = true;
+    checksRetry?.setAttribute('aria-disabled', 'true');
+    if (checksStateNode) {
+      checksStateNode.dataset.presentationState = recovering ? 'recovering' : checks === null ? 'loading' : 'refreshing';
+      checksStateNode.textContent = recovering ? 'جارٍ إعادة قراءة فحوص جدار الحماية…' : 'جارٍ تحديث فحوص جدار الحماية…';
+    }
+    checksBody?.setAttribute('aria-busy', 'true');
     syncControls();
     if (checks === null) checksStatus = 'loading';
     renderOverview();
@@ -1249,8 +1263,12 @@ export function mountKernel(root: HTMLElement, services: Services) {
       checks = Array.isArray(data?.checks) ? data.checks : [];
       checksStatus = 'ready';
       checksMessage = '';
+      if (checksRetry) checksRetry.hidden = true;
     } catch (error) {
-      const retained = checks !== null && canRetryRead(error);
+      const retryable = canRetryRead(error);
+      if (checksRetry) checksRetry.hidden = !retryable;
+      checksRetryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+      const retained = checks !== null && retryable;
       if (!retained) checks = null;
       const status = errorStatus(error);
       const code = errorCode(error);
@@ -1259,10 +1277,24 @@ export function mountKernel(root: HTMLElement, services: Services) {
       checksMessage = retained ? 'تعذر تحديث الفحوص. تظهر آخر قراءة متاحة.' : errorMessage(error);
     } finally {
       opsLoading = false;
+      checksRetry?.removeAttribute('aria-disabled');
+      checksBody?.removeAttribute('aria-busy');
+      if (checksStateNode) delete checksStateNode.dataset.presentationState;
       syncControls();
       renderAllOperational();
     }
   }
+
+  checksRetry?.addEventListener('click', async () => {
+    if (opsLoading || Date.now() < checksRetryAt) return;
+    const restore = captureRecoveryFocus(checksRetry);
+    try {
+      await loadOperational(true);
+    } finally {
+      if (checksStateNode) checksStateNode.tabIndex = -1;
+      restore(checksRetry, checksStateNode);
+    }
+  });
 
   async function verifyNow() {
     if (busy) return;
@@ -1341,6 +1373,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function setAiState(state: string, text: string) {
     if (!aiState) return;
     aiState.dataset.state = state;
+    aiState.dataset.presentationState = ({ loading: 'loading', blocked: 'restricted', error: 'failed', unavailable: 'failed', auth: 'restricted' } as Record<string, string>)[state] ?? 'ready';
     aiState.textContent = text;
   }
 
@@ -1480,12 +1513,11 @@ export function mountKernel(root: HTMLElement, services: Services) {
     if (!palette || palette.open) return;
     palette.showModal();
     const first = palette.querySelector<HTMLElement>('button:not([disabled]), a[href]');
-    first?.focus();
+    first?.focus({ preventScroll: true });
   }
 
   function closePalette() {
     if (palette?.open) palette.close();
-    paletteTrigger?.focus();
   }
 
   // ── Public data setters ─────────────────────────────────────────────────
@@ -1547,7 +1579,18 @@ export function mountKernel(root: HTMLElement, services: Services) {
   opsRefresh?.addEventListener('click', () => void refreshAll());
   opsVerify?.addEventListener('click', () => void verifyNow());
   opsExport?.addEventListener('click', () => void exportReport());
-  paletteTrigger?.addEventListener('click', openPalette);
+  palette?.addEventListener('close', () => {
+    if (palette.open) return;
+    paletteTrigger?.setAttribute('aria-expanded', 'false');
+    if (document.activeElement === document.body && paletteTrigger?.getClientRects().length) {
+      paletteTrigger.focus({ preventScroll: true });
+    }
+  });
+  paletteTrigger?.setAttribute('aria-expanded', 'false');
+  paletteTrigger?.addEventListener('click', () => {
+    openPalette();
+    paletteTrigger.setAttribute('aria-expanded', String(Boolean(palette?.open)));
+  });
   paletteClose?.addEventListener('click', closePalette);
   palette?.addEventListener('click', event => {
     if (event.target === palette) closePalette();

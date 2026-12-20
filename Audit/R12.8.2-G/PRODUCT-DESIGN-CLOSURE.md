@@ -586,3 +586,117 @@ G-D13: stitch_bright_ai_design_system/4_4/code.html. التركيز عند إغ�
 - Visual verification: NOT PERFORMED.
 - Operational acceptance: NOT VERIFIED.
 - Production readiness: NOT CERTIFIED.
+
+## G-D13 — Advanced Micro-interactions & Motion Polish
+
+**PARTIAL** في تنفيذ المصدر وتصميم التفاعل. خط الأساس النظيف على main هو `80c01f55a6aabef3b3e7997396428ae860b3ede7`. المرجع `stitch_bright_ai_design_system/4_4/code.html`.
+
+يعتمد الدرج على dialog الأصلي و::backdrop وانتقالات CSS المنفصلة. استُخدم عرض 288px من Sequence 8 مع حد نسبي للشاشات الضيقة ومدة دخول 180ms المعتمدة في الطلب. تبقى حركة دخول المحتوى البرمجية في aigas-motion.ts.
+
+| البند | الحالة | المصدر والمكوّن | التنفيذ | المتبقي |
+| --- | --- | --- | --- | --- |
+| MI-01 | PARTIAL | `src/styles/aigas/motion.css` · المحددات الدلالية | حالات الضغط والتحديد والانتقال مشتركة عبر عناصر المساحة. | تبقى حالات بعض الرسوم والحقول المخصصة خاصة بالمنتج. |
+| MI-02 | CLOSED | `src/styles/aigas/motion.css`, `src/styles/aigas/tokens.css` · حركة الدرج | تطبيق رموز 120ms للحالة والخروج و180ms للدخول مع منحنيات النظام. | — |
+| MI-03 | CLOSED | `src/features/governance-lab/app/LabApp.astro`, `src/scripts/lab-app.ts`, `src/styles/workspace.css`, `src/styles/aigas/motion.css` · mountNavigation | درج أصلي من بداية RTL وعرض 288px كحد أعلى وشجرة تنقل واحدة. | — |
+| MI-04 | CLOSED | `src/scripts/lab-app.ts`, `src/styles/workspace.css`, `src/styles/aigas/motion.css` · mountNavigation | عزل أصلي، خلفية بتدرج شفافية، إغلاق صريح أو Escape أو ضغط على الخلفية، وانتقال قابل للعكس بلا مؤقت. | المتصفح الذي يفتقد دعم الانتقالات المنفصلة يستخدم الفتح والإغلاق الفوريين. |
+| MI-05 | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/explorer.ts` · mountNavigation / syncInspectorMode / matchMedia | تنظيف سطح التنقل وإعادة موضعة الفاحصين عند تغير المقاس. | لا يوجد فتح تلقائي عند الرجوع إلى المقاس الضيق. |
+| MI-06 | PARTIAL | `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/explorer.ts`, `src/features/governance-lab/shared/interaction.ts` · الفاحصان / captureResourceView | نقل محتوى الفاحص القائم مع حفظ التركيز والتمرير حيث يسمح السطح. | تبقى تكاملات أدلة المنتجات الأخرى على سلوكها السابق. |
+| MI-07 | PARTIAL | `src/scripts/aigas-ui.ts`, `src/scripts/ai-response-renderer.ts` · openDialog / initAigasUi / run | اعتماد التركيز الأولي الأصلي وتجاهل الإغلاق المتأخر لحوار أعيد فتحه. | لم توحد دورة حياة جميع حوارات المنتجات. |
+| MI-08 | PARTIAL | `src/scripts/ai-response-renderer.ts` · run / confirmationLabel | تسمية التأكيد بحسب الإجراء واستعادة التركيز عند بقاء المستخدم في سياقه. | حوارات المنتجات الخاصة تحتفظ بتدفقها السابق. |
+| MI-09 | PARTIAL | `src/scripts/aigas-ui.ts`, `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts`, `src/scripts/ai-response-renderer.ts` · captureResourceView / mountNavigation / run | تصفية أهداف الاستعادة غير المرئية أو غير المتاحة. | تختلف تفاصيل استعادة التركيز بعد التعافي حسب المنتج. |
+| MI-10 | PARTIAL | `src/scripts/aigas-ui.ts` · bindTabs / onKeyDown | مفاتيح RTL والاتجاه العمودي وHome وEnd مع تجاوز التبويبات غير المتاحة. | لوحات المفاتيح المخصصة للرسوم لم تُوحّد. |
+| MI-11 | PARTIAL | `src/styles/aigas/motion.css`, `src/styles/workspace.css` · أهداف اللمس | ارتفاع 44px لروابط الدرج وزر إغلاقه وعناصر لمس مشتركة محددة. | لم تُطبّق قياسات جديدة على كل زر خاص بالمنتج. |
+| MI-12 | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/explorer.ts`, `src/features/governance-lab/shared/interaction.ts` · mountNavigation / الفاحصان | الدرج نافذة مستقلة التمرير، واستبقاء موضع فاحص Firewall عند نقله. | لا تغيير لسياسة تمرير المحادثة والجداول. |
+| MI-13 | CLOSED | `src/scripts/lab-app.ts`, `src/features/governance-lab/app/LabApp.astro`, `src/features/governance-lab/shared/contextual-navigation.ts` · شجرة التنقل / loadWorkspace | تبقى روابط السياق والمعرفات القائمة، ويصبح المنتج المقيد غير قابل للتنقل وفق الاستحقاق الوارد. | — |
+| MI-14 | PARTIAL | `src/styles/aigas/motion.css`, `src/features/governance-lab/risk-engine/explorer.ts`, `src/scripts/ai-response-renderer.ts` · حالة الاختيار الدلالية | تأكيد بصري للتحديد القائم على aria-pressed مع الإبقاء على ربط الفاحص. | لم تستكمل أدوات شرح ومسح الاختيار لكل مكون رسومي. |
+| MI-15 | PARTIAL | `src/scripts/ai-response-renderer.ts`, `src/styles/aigas/motion.css` · العارض المركزي / run | صقل استجابة أزرار الإجراءات المنظمة وتركيز نتيجة الخطأ. | لا تغطية جديدة لكل حالات العرض الجزئي والرسوم. |
+| MI-16 | PARTIAL | `src/styles/aigas/motion.css`, `src/scripts/lab-app.ts` · setStatus / lab-app-status | تمييز التحديث والفشل فوق رسائل الحالة الموجودة. | تبقى مؤشرات الطلبات الثانوية متفاوتة ولم تتوسع تغطية Skeleton. |
+| MI-17 | CLOSED | `src/styles/aigas/motion.css`, `src/scripts/aigas-motion.ts` · الدرج ومتحكم الدخول القائم | CSS يملك حركة الدرج وWAAPI يبقى لأسطح الدخول الحالية. تقليل الحركة يعرض الدرج فورًا. | — |
+| MI-18 | PARTIAL | `src/features/governance-lab/app/LabApp.astro`, `src/styles/aigas/motion.css`, `src/features/governance-lab/shared/interaction.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/explorer.ts`, `src/scripts/ai-response-renderer.ts` · App Shell / مشتقات التفاعل | الشريط والدرج وقواعد التفاعل المشتركة تغطي المساحات الست. Firewall وRisk Engine لهما تغييرات فاحص مباشرة. | لم تستكمل كل التفاعلات الخاصة بكل منتج. |
+| MI-19 | PARTIAL | `src/styles/workspace.css`, `src/styles/aigas/motion.css` · درج التنقل | تخطيط منطقي وارتفاع viewport ومناطق آمنة وتمرير مستقل. | لم تُراجع قواعد كل سطح مخصص لكل المقاسات. |
+| MI-20 | CLOSED | `Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md`, `Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json` · سجل الإغلاق | تسجيل أدلة المصدر وحدود التغطية وتسليم الحزمة التالية. | — |
+
+### تغطية المنتجات
+
+- **Kernel** — الدرج وحالات الاختيار المشتركة وتصفية استعادة التركيز داخل المكونات المستعملة فعليًا.
+- **Firewall** — الدرج وحالات الفلاتر المشتركة ونقل فاحص التحقيق وإدارة تركيزه.
+- **Risk Engine** — الدرج والاختيار الدلالي وحفظ الفاحص عند الانتقال إلى موضعه المكتبي.
+- **Human Gate** — الدرج ومعالجة عناصر الاختيار والإفصاح المشتركة وتسمية إجراء طلب المعلومات في العارض المركزي.
+- **Ledger** — الدرج وأزرار اختيار الحدث والفلاتر والإفصاح ضمن قواعد التفاعل المشتركة.
+- **Secure Chat** — الدرج وشرائح اختيار السيناريو والاستشهادات والتأكيد في العارض المركزي.
+
+### متابعة G-D12.1
+
+- **GC-01** — PARTIAL — صقل مشترك لحالات الضغط والتحديد والتحديث، مع تفاوت تغطية الحالات بين المتحكمات.
+- **GC-02** — PARTIAL — الهياكل الحالية قائمة وتبقى بعض القراءات الثانوية نصية.
+- **GC-03** — PARTIAL — لا تأخير للمحتوى بسبب حركة الدرج، وتغطية الدخول لم تتوسع لكل مورد.
+- **GC-11** — PARTIAL — دمج مشترك في الستة وتغييرات فاحص مباشرة في منتجين، وتبقى تفاعلات خاصة مفتوحة.
+- **GC-14** — PARTIAL — حركة درج فورية عند تقليل الحركة، وتبقى تفاصيل بعض أسطح المنتجات عبر المقاسات.
+
+الأدوات المستخدمة هي Git، rg، قراءة المصدر ومراجع Stitch، مهارة frontend-design، تحرير المصدر والملفين المركزيين.
+
+G-D14 — Human Review & Approval Workspace. المرجع stitch_bright_ai_design_system/human_gate_1_4/code.html. استخدم نمط الحوار الأصلي، وحفظ التركيز حسب هوية الطلب، ودلالات الانتظار والتعافي الحالية. تبقى مراجعة حوارات Human Gate الخاصة ضمن نطاق الحزمة التالية.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.
+
+### استكمال G-D13 على المصدر الحالي
+
+أُغلق MI-07 مصدرًا. بقيت الحزمة PARTIAL بسبب حدود تفاعلات الرسوم والتحميل والتعافي أدناه.
+
+- **Kernel** — عرض انتظار المساعد وتقييده وفشله، واستعادة حالة زر لوحة الأوامر عند Escape أو الإغلاق. `src/features/governance-lab/kernel/controller.ts` · `setAiState / openPalette`.
+- **Firewall** — إعلان تحديث الطابور خلال القراءة القائمة، مع إبقاء منطق أهلية المحاولة والاسترداد وفاحص التحقيق. `src/features/governance-lab/firewall/controller.ts` · `refreshChecks / syncInspectorMode`.
+- **Risk Engine** — تمييز الانتظار والتقييد والنتيجة المرتبطة بمسودة سابقة، مع إبقاء الحساب الحتمي ومسار السيناريو. `src/features/governance-lab/risk-engine/simulation.ts` · `refreshDraft`.
+- **Human Gate** — تمييز انتظار القرار وخطئه والنتيجة غير المؤكدة للطلب الحالي وفق القفل الموجود. `src/features/governance-lab/human-gate/controller.ts` · `decision form / showError`.
+- **Ledger** — وصف حوار التصدير وربط حالة بدء التصدير ونتيجته بالعملية ومنع إعادة فتح الحوار أثناء الطلب الجاري. `src/features/governance-lab/ledger/controller.ts` · `action / exportDialog`.
+- **Secure Chat** — إعلان انتظار الرد، وحماية حالة الدرج والفاحص من أحداث الإغلاق المتأخرة، وتصفية هدف استعادة التركيز. `src/features/governance-lab/secure-chat/controller.ts` · `showProcessing / drawer / sourceInspectorDialog`.
+
+| البند | الحالة الحالية | التنفيذ | المتبقي |
+| --- | --- | --- | --- |
+| MI-07 | CLOSED | عولجت الحوارات الأصلية الخاصة بلوحة أوامر Kernel وتصدير Ledger وأدراج Secure Chat فوق الأساس القائم. Human Gate يحتفظ بتأكيد القرار في النموذج الفعلي. | — |
+| MI-09 | PARTIAL | التركيز بعد إغلاق لوحة الأوامر وأدراج Secure Chat يتحقق من سياق السطح والعنصر المتاح. | استعادة التركيز بعد التعافي تختلف باختلاف طلبات المنتجات. |
+| MI-10 | PARTIAL | تنقل أفقي متوافق مع RTL وHome وEnd في الرسوم والمصفوفة المنظمة، وتنقل ثنائي المحور في مصفوفة Risk Engine، مع بقاء التحديد بتفعيل صريح. | بقية المصفوفات والرسوم الخاصة لا تستخدم كلها المسار نفسه. |
+| MI-14 | PARTIAL | تحسين دلالة نقاط SVG وإخفاء السلسلة فعليًا وإضافة مسح للاختيار المحلي. | مسح الاختيار الخارجي يبقى بيد متحكم المنتج، وتبقى تفاصيل لوحة المفاتيح في الرسوم غير المشتركة. |
+| MI-15 | PARTIAL | اختيار المخطط وفاحصه ومسح التحديد المحلي تحدث داخل الرد القائم. | لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي. |
+| MI-16 | PARTIAL | حالات مصدرية مرتبطة بالطلبات القائمة في المتحكمات الستة. | لم تتوحد تغطية Skeleton وإشعارات التعافي لكل طلب ثانوي. |
+| MI-18 | PARTIAL | تعديلات مصدرية مباشرة في المتحكمات الستة والعارض المشترك. | تبقى تغطية المسارات الثانوية وتفاصيل الرسوم الخاصة جزئية. |
+| MI-19 | PARTIAL | حدود منطقية للحوار وفق viewport والتفاف المعرفات الطويلة وتقييد التمرير. | تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية. |
+
+GC-01 وGC-11 بقيا PARTIAL بعد توسيع التغطية إلى المتحكمات الستة. لم تتغير حدود GC-02 وGC-03 وGC-14.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.
+
+### إغلاق تنقل الرسوم والقراءات الثانوية
+
+أُغلقت MI-10 وMI-14 وMI-16 وMI-18 في المصدر. يوضح هذا السجل أحدث حالة لهذه البنود ويحل محل حالتها الواردة أعلاه.
+
+| المنتج | التنقل بلوحة المفاتيح | التحميل والتعافي |
+| --- | --- | --- |
+| Kernel | تنقل مراحل المسار وأحداث النشاط والدليل بـ Home وEnd والأسهم، وحفظ تركيز المرحلة بعد إعادة الرسم. | حالة محلية لفحوص Firewall مع إبقاء آخر قراءة وإعادة قراءة صريحة للفشل العابر. |
+| Firewall | تنقل بين نتائج التحقيق دون إعادة الفحص. | إعلان قراءة كتالوج القدرات وتعافيه وإظهار إعادة القراءة عند أهلية الخطأ. بقي زر إعادة قراءة تفاصيل المسار مربوطًا بسياق التحقيق. |
+| Risk Engine | أسهم ثنائية المحور في المصفوفة وتنقل في نقاط التاريخ مع حفظ تركيز النقطة بحسب معرّفها. | قراءة واسترداد مستقلان للأصول والتقييمات والمراجعات والأدلة، مع عرض آخر بيانات صالحة عند الفشل العابر. |
+| Human Gate | تنقل عمودي في طابور الموافقات، وتظل مراحل الحالة الوصفية غير تفاعلية. | تحميل وإعادة قراءة طلبات المعلومات محليًا مع حفظ الاختيار وتعطيل الكتابة عند تقادم القراءة. |
+| Ledger | تنقل في شريط أحداث السجل والإفصاح الصريح عن الحدث. | تمييز التحميل والتعافي والفشل في البحث، مع احترام مهلة إعادة البحث والاستمرار في عرض النتائج المتاحة. |
+| Secure Chat | تنقل أفقي بين استشهادات الرسائل مع تفعيل المصدر صراحة. | حالة محلية مستقلة لقراءة كتالوج القدرات وإعادة قراءته مع إبقاء مسارات التعافي من الاستدلال على قواعدها الحالية. |
+
+أُغلق GC-11 مصدرًا في حدود دمج تفاعل G-D13 في المنتجات الستة. تبقى بقية بنود GC على حدودها السابقة. حالة الحزمة الإجمالية PARTIAL بسبب البنود التالية.
+
+- MI-01 — تبقى حالات بعض الرسوم والحقول المخصصة خاصة بالمنتج.
+- MI-05 — لا يوجد فتح تلقائي عند الرجوع إلى المقاس الضيق.
+- MI-06 — تبقى تكاملات أدلة المنتجات الأخرى على سلوكها السابق.
+- MI-08 — حوارات المنتجات الخاصة تحتفظ بتدفقها السابق.
+- MI-09 — استعادة التركيز بعد التعافي تختلف باختلاف طلبات المنتجات.
+- MI-11 — لم تُطبّق قياسات جديدة على كل زر خاص بالمنتج.
+- MI-12 — لا تغيير لسياسة تمرير المحادثة والجداول.
+- MI-15 — لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي.
+- MI-19 — تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

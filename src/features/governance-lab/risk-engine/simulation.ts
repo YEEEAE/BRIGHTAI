@@ -38,8 +38,10 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
     const preview = evaluateRisk(axes()) as RiskScore;
     get('preview').textContent = `معاينة محلية · ${score(preview)} · المراجعة في السيناريو ${review(reviewRequired(preview))}`;
     const differs = selected && (point(selected.result.proposed) !== point(preview) || selected.assumption !== assumption.value.trim());
-    get('status').toggleAttribute('data-aigas-stale', Boolean(differs) && !pending);
-    get('status').textContent = pending ? 'جارٍ انتظار نتيجة المحاكاة…'
+    const status = get('status');
+    status.dataset.presentationState = pending ? 'loading' : restricted ? 'restricted' : differs ? 'stale' : 'ready';
+    status.toggleAttribute('data-aigas-stale', Boolean(differs) && !pending);
+    status.textContent = pending ? 'جارٍ انتظار نتيجة المحاكاة…'
       : [message, differs ? 'النتيجة المعروضة تخص معاملات أو افتراضًا مختلفًا عن المسودة الحالية.' : ''].filter(Boolean).join(' ');
     submit.disabled = Boolean(pending) || restricted;
     form.setAttribute('aria-busy', String(Boolean(pending)));

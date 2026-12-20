@@ -11,20 +11,15 @@ type DialogWithOpener = HTMLDialogElement & { __aigasOpener?: HTMLElement };
 let delegated = false;
 
 function focusableIn(root: HTMLElement): HTMLElement[] {
-  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(node => node.getClientRects().length > 0);
+  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(node =>
+    node.getClientRects().length > 0 && !node.closest('[inert]') && getComputedStyle(node).visibility === 'visible');
 }
 
 function openDialog(dialog: HTMLDialogElement, trigger: HTMLElement | null) {
   if (dialog.open) return;
   if (trigger) (dialog as DialogWithOpener).__aigasOpener = trigger;
   dialog.showModal();
-  const auto = dialog.querySelector<HTMLElement>('[autofocus]');
-  const target = auto ?? focusableIn(dialog)[0];
-  if (target) target.focus();
-  else {
-    dialog.tabIndex = -1;
-    dialog.focus();
-  }
+  if (!dialog.contains(document.activeElement)) focusableIn(dialog)[0]?.focus({ preventScroll: true });
 }
 
 function onClick(event: MouseEvent) {
@@ -51,7 +46,7 @@ function onKeyDown(event: KeyboardEvent) {
   const active = document.activeElement;
   if (!(active instanceof HTMLElement)) return;
   const dialog = active.closest('dialog[open]');
-  if (!dialog) return;
+  if (!dialog?.matches(':modal')) return;
 
   if (event.key === 'Escape') {
     // Native dialog cancel handles Escape; stop propagation so page handlers
@@ -80,7 +75,8 @@ function onKeyDown(event: KeyboardEvent) {
 function bindTabs(root: HTMLElement) {
   if (root.dataset.aigasBound === 'true') return;
   root.dataset.aigasBound = 'true';
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+    .filter(tab => tab.closest('[data-aigas-tabs]') === root);
   if (!tabs.length) return;
   const panels = tabs.map(tab => {
     const id = tab.getAttribute('aria-controls');
@@ -98,23 +94,33 @@ function bindTabs(root: HTMLElement) {
     if (moveFocus) tab.focus();
   };
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(tab, false));
+  const available = () => tabs.filter(tab => !tab.disabled && !tab.hidden && tab.getAttribute('aria-disabled') !== 'true');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (available().includes(tab)) select(tab, false);
+    });
     tab.addEventListener('keydown', event => {
+      const operable = available();
+      const index = operable.indexOf(tab);
+      if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      const vertical = root.getAttribute('aria-orientation') === 'vertical';
       const rtl = getComputedStyle(tab).direction === 'rtl';
       let next = -1;
-      if (event.key === 'ArrowRight') next = rtl ? index - 1 : index + 1;
-      else if (event.key === 'ArrowLeft') next = rtl ? index + 1 : index - 1;
+      if (vertical && event.key === 'ArrowDown') next = index + 1;
+      else if (vertical && event.key === 'ArrowUp') next = index - 1;
+      else if (!vertical && event.key === 'ArrowRight') next = rtl ? index - 1 : index + 1;
+      else if (!vertical && event.key === 'ArrowLeft') next = rtl ? index + 1 : index - 1;
       else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === 'End') next = operable.length - 1;
       else return;
       event.preventDefault();
-      select(tabs[(next + tabs.length) % tabs.length], true);
+      select(operable[(next + operable.length) % operable.length], true);
     });
   });
 
-  const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
-  select(selected, false);
+  const operable = available();
+  const selected = operable.find(tab => tab.getAttribute('aria-selected') === 'true') ?? operable[0];
+  if (selected) select(selected, false);
 }
 
 export function initAigasUi() {
@@ -127,6 +133,7 @@ export function initAigasUi() {
     if (dialog.dataset.aigasDialogBound === 'true') return;
     dialog.dataset.aigasDialogBound = 'true';
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
       const opener = (dialog as DialogWithOpener).__aigasOpener;
       (dialog as DialogWithOpener).__aigasOpener = undefined;
       // Native dialog close already returns focus to the opener in most

@@ -111,6 +111,24 @@ export function recordsOperation(path: string, capabilityId?: string) {
   return ['idempotent-write', 'governed-workflow', 'human-decision', 'write'].includes(operationClass(path, 'post', capabilityId));
 }
 
+// Recovery owns focus only while the user stays with its initiating control.
+export function captureRecoveryFocus(trigger: HTMLElement) {
+  const startedFocused = document.activeElement === trigger;
+  let moved = false;
+  const track = (event: FocusEvent) => {
+    if (event.target !== trigger && event.target !== document.body) moved = true;
+  };
+  if (startedFocused) document.addEventListener('focusin', track, true);
+  return (...targets: (HTMLElement | null | undefined)[]) => {
+    document.removeEventListener('focusin', track, true);
+    if (!startedFocused || moved || (document.activeElement !== trigger && document.activeElement !== document.body)) return;
+    const target = targets.find(item => item?.isConnected && item.getClientRects().length &&
+      !item.matches(':disabled, [aria-disabled="true"]') && !item.closest('[hidden], [inert]') &&
+      getComputedStyle(item).visibility === 'visible');
+    if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+  };
+}
+
 // Restore focus only if the same control is still present after reconciliation.
 export function captureResourceView(region: HTMLElement, key: string | string[]) {
   const focus = document.activeElement;
@@ -135,10 +153,33 @@ export function captureResourceView(region: HTMLElement, key: string | string[])
     if (identity && (!focus?.isConnected || document.activeElement === document.body)) {
       const [attribute, value] = identity;
       const controls = Array.from(region.querySelectorAll<HTMLElement>(`[${attribute}]`))
-        .filter(item => item.getAttribute(attribute) === value);
+        .filter(item => item.getAttribute(attribute) === value &&
+          item.getClientRects().length > 0 && !item.matches(':disabled, [aria-disabled="true"]') &&
+          !item.closest('[inert]') && getComputedStyle(item).visibility === 'visible');
       if (controls.length === 1) controls[0].focus({ preventScroll: true });
     }
     region.scrollTop = top;
     region.scrollLeft = left;
   };
+}
+
+export function bindAnalyticalNavigation(group: HTMLElement, selector: string, axis: 'horizontal' | 'vertical' | 'both' = 'horizontal') {
+  group.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const active = event.target;
+    if (!(active instanceof HTMLElement || active instanceof SVGElement) || !active.matches(selector)) return;
+    const items = [...group.querySelectorAll<HTMLElement | SVGElement>(selector)]
+      .filter(item => !item.matches(':disabled, [aria-disabled="true"]') && !item.closest('[hidden]'));
+    const index = items.indexOf(active);
+    if (index < 0) return;
+    const direction = getComputedStyle(group).direction === 'rtl' ? -1 : 1;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+      : axis !== 'vertical' && event.key === 'ArrowLeft' ? index - direction
+        : axis !== 'vertical' && event.key === 'ArrowRight' ? index + direction
+        : axis !== 'horizontal' && event.key === 'ArrowUp' ? index - 1
+        : axis !== 'horizontal' && event.key === 'ArrowDown' ? index + 1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    items[next]?.focus({ preventScroll: true });
+  });
 }

@@ -1948,5 +1948,388 @@
       "Production readiness: NOT CERTIFIED."
     ],
     "continuation_baseline": "معرّف HEAD بقي dd4cc72c1ebfb6b2817386932d49a527dd8b282a. استُكملت تعديلات G-D12.1 المحلية الموجودة في بداية هذه الجولة."
+  },
+  "G-D13": {
+    "git_baseline": "80c01f55a6aabef3b3e7997396428ae860b3ede7",
+    "working_tree_at_start": "clean",
+    "overall_status": "PARTIAL",
+    "source_implementation": "PARTIAL",
+    "visual_design_implementation": "PARTIAL",
+    "authoritative_design_reference": "stitch_bright_ai_design_system/4_4/code.html",
+    "modified_source_files": [
+      "src/features/governance-lab/app/LabApp.astro",
+      "src/features/governance-lab/firewall/controller.ts",
+      "src/features/governance-lab/firewall/parts/CapabilitiesPanel.astro",
+      "src/features/governance-lab/human-gate/InformationRequestPanel.astro",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/human-gate/information-request.ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/ledger/Chain.astro",
+      "src/features/governance-lab/ledger/controller.ts",
+      "src/features/governance-lab/risk-engine/Workspace.astro",
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/risk-engine/simulation.ts",
+      "src/features/governance-lab/secure-chat/controller.ts",
+      "src/features/governance-lab/shared/interaction.ts",
+      "src/features/governance-lab/workspace/KernelActivity.astro",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/aigas-ui.ts",
+      "src/scripts/lab-app.ts",
+      "src/styles/aigas/motion.css",
+      "src/styles/workspace.css"
+    ],
+    "motion_architecture": "يعتمد الدرج على dialog الأصلي و::backdrop وانتقالات CSS المنفصلة. استُخدم عرض 288px من Sequence 8 مع حد نسبي للشاشات الضيقة ومدة دخول 180ms المعتمدة في الطلب. تبقى حركة دخول المحتوى البرمجية في aigas-motion.ts.",
+    "closure_register": {
+      "MI-01": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/styles/aigas/motion.css"
+        ],
+        "component": "المحددات الدلالية",
+        "implemented_behavior": "حالات الضغط والتحديد والانتقال مشتركة عبر عناصر المساحة.",
+        "remaining_limitations": "تبقى حالات بعض الرسوم والحقول المخصصة خاصة بالمنتج."
+      },
+      "MI-02": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/styles/aigas/motion.css",
+          "src/styles/aigas/tokens.css"
+        ],
+        "component": "حركة الدرج",
+        "implemented_behavior": "تطبيق رموز 120ms للحالة والخروج و180ms للدخول مع منحنيات النظام.",
+        "remaining_limitations": "—"
+      },
+      "MI-03": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/features/governance-lab/app/LabApp.astro",
+          "src/scripts/lab-app.ts",
+          "src/styles/workspace.css",
+          "src/styles/aigas/motion.css"
+        ],
+        "component": "mountNavigation",
+        "implemented_behavior": "درج أصلي من بداية RTL وعرض 288px كحد أعلى وشجرة تنقل واحدة.",
+        "remaining_limitations": "—"
+      },
+      "MI-04": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/scripts/lab-app.ts",
+          "src/styles/workspace.css",
+          "src/styles/aigas/motion.css"
+        ],
+        "component": "mountNavigation",
+        "implemented_behavior": "عزل أصلي، خلفية بتدرج شفافية، إغلاق صريح أو Escape أو ضغط على الخلفية، وانتقال قابل للعكس بلا مؤقت.",
+        "remaining_limitations": "المتصفح الذي يفتقد دعم الانتقالات المنفصلة يستخدم الفتح والإغلاق الفوريين."
+      },
+      "MI-05": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts"
+        ],
+        "component": "mountNavigation / syncInspectorMode / matchMedia",
+        "implemented_behavior": "تنظيف سطح التنقل وإعادة موضعة الفاحصين عند تغير المقاس.",
+        "remaining_limitations": "لا يوجد فتح تلقائي عند الرجوع إلى المقاس الضيق."
+      },
+      "MI-06": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "الفاحصان / captureResourceView",
+        "implemented_behavior": "نقل محتوى الفاحص القائم مع حفظ التركيز والتمرير حيث يسمح السطح.",
+        "remaining_limitations": "تبقى تكاملات أدلة المنتجات الأخرى على سلوكها السابق."
+      },
+      "MI-07": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/scripts/aigas-ui.ts",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/ledger/Chain.astro"
+        ],
+        "component": "openDialog / initAigasUi / run",
+        "implemented_behavior": "عولجت الحوارات الأصلية الخاصة بلوحة أوامر Kernel وتصدير Ledger وأدراج Secure Chat فوق الأساس القائم. Human Gate يحتفظ بتأكيد القرار في النموذج الفعلي.",
+        "remaining_limitations": "—"
+      },
+      "MI-08": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "component": "run / confirmationLabel",
+        "implemented_behavior": "تسمية التأكيد بحسب الإجراء واستعادة التركيز عند بقاء المستخدم في سياقه.",
+        "remaining_limitations": "حوارات المنتجات الخاصة تحتفظ بتدفقها السابق."
+      },
+      "MI-09": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/scripts/aigas-ui.ts",
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts"
+        ],
+        "component": "captureResourceView / mountNavigation / run",
+        "implemented_behavior": "التركيز بعد إغلاق لوحة الأوامر وأدراج Secure Chat يتحقق من سياق السطح والعنصر المتاح.",
+        "remaining_limitations": "استعادة التركيز بعد التعافي تختلف باختلاف طلبات المنتجات."
+      },
+      "MI-10": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/scripts/aigas-ui.ts",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "bindTabs / onKeyDown",
+        "implemented_behavior": "تنقل بالأسهم وHome وEnd في الرسوم التفاعلية ومراحل Kernel وأحداثه ونتائج Firewall ومصفوفة وتاريخ Risk Engine وطابور Human Gate وأحداث Ledger واستشهادات Secure Chat.",
+        "remaining_limitations": "التنقل ينقل التركيز فقط. التحديد يبقى إجراءً صريحًا."
+      },
+      "MI-11": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/styles/aigas/motion.css",
+          "src/styles/workspace.css"
+        ],
+        "component": "أهداف اللمس",
+        "implemented_behavior": "ارتفاع 44px لروابط الدرج وزر إغلاقه وعناصر لمس مشتركة محددة.",
+        "remaining_limitations": "لم تُطبّق قياسات جديدة على كل زر خاص بالمنتج."
+      },
+      "MI-12": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "mountNavigation / الفاحصان",
+        "implemented_behavior": "الدرج نافذة مستقلة التمرير، واستبقاء موضع فاحص Firewall عند نقله.",
+        "remaining_limitations": "لا تغيير لسياسة تمرير المحادثة والجداول."
+      },
+      "MI-13": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/app/LabApp.astro",
+          "src/features/governance-lab/shared/contextual-navigation.ts"
+        ],
+        "component": "شجرة التنقل / loadWorkspace",
+        "implemented_behavior": "تبقى روابط السياق والمعرفات القائمة، ويصبح المنتج المقيد غير قابل للتنقل وفق الاستحقاق الوارد.",
+        "remaining_limitations": "—"
+      },
+      "MI-14": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/styles/aigas/motion.css",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "component": "حالة الاختيار الدلالية",
+        "implemented_behavior": "الرسوم المسجلة والمخرجات المنظمة تستخدم أهدافًا قابلة للتركيز، ومصفوفة المخاطر لها أسهم ثنائية المحور. أضيف تنقل للمراحل والأحداث والمقاييس.",
+        "remaining_limitations": "المخططات التلخيصية بلا اختيار تُعرض كنص أو بيانات وصفية. اختيار السياق الخارجي يبقى بيد المتحكم المالك."
+      },
+      "MI-15": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/scripts/ai-response-renderer.ts",
+          "src/styles/aigas/motion.css"
+        ],
+        "component": "العارض المركزي / run",
+        "implemented_behavior": "اختيار المخطط وفاحصه ومسح التحديد المحلي تحدث داخل الرد القائم.",
+        "remaining_limitations": "لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي."
+      },
+      "MI-16": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/styles/aigas/motion.css",
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/simulation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/human-gate/information-request.ts",
+          "src/features/governance-lab/risk-engine/controller.ts"
+        ],
+        "component": "setStatus / lab-app-status",
+        "implemented_behavior": "حالة تحميل وتعافٍ محلية ومرتبطة بطلبات فعلية في المنتجات الستة. تُتاح إعادة قراءة المورد فقط حيث يسمح تصنيف الخطأ، مع استبقاء البيانات الصالحة أو عرض القيد عند فقد الإتاحة.",
+        "remaining_limitations": "بعض القراءات تعرض حالة نصية بدل Skeleton وفق طبيعة السطح. بقيت قيود الاستدلال والنتيجة غير المؤكدة على عقودها."
+      },
+      "MI-17": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/styles/aigas/motion.css",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "component": "الدرج ومتحكم الدخول القائم",
+        "implemented_behavior": "CSS يملك حركة الدرج وWAAPI يبقى لأسطح الدخول الحالية. تقليل الحركة يعرض الدرج فورًا.",
+        "remaining_limitations": "—"
+      },
+      "MI-18": {
+        "status": "CLOSED",
+        "source_files": [
+          "src/features/governance-lab/app/LabApp.astro",
+          "src/styles/aigas/motion.css",
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/risk-engine/simulation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts",
+          "src/features/governance-lab/human-gate/information-request.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "component": "App Shell / مشتقات التفاعل",
+        "implemented_behavior": "عُدّل مصدر التفاعل والقراءات الثانوية في المنتجات الستة كما هو موثق في مصفوفة التغطية.",
+        "remaining_limitations": "القبول التشغيلي غير متحقق وفق توجيه المالك."
+      },
+      "MI-19": {
+        "status": "PARTIAL",
+        "source_files": [
+          "src/styles/workspace.css",
+          "src/styles/aigas/motion.css"
+        ],
+        "component": "درج التنقل",
+        "implemented_behavior": "حدود منطقية للحوار وفق viewport والتفاف المعرفات الطويلة وتقييد التمرير.",
+        "remaining_limitations": "تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية."
+      },
+      "MI-20": {
+        "status": "CLOSED",
+        "source_files": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json"
+        ],
+        "component": "سجل الإغلاق",
+        "implemented_behavior": "تسجيل أدلة المصدر وحدود التغطية وتسليم الحزمة التالية.",
+        "remaining_limitations": "—"
+      }
+    },
+    "product_coverage": {
+      "Kernel": "الدرج وحالات الاختيار المشتركة وتصفية استعادة التركيز داخل المكونات المستعملة فعليًا.",
+      "Firewall": "الدرج وحالات الفلاتر المشتركة ونقل فاحص التحقيق وإدارة تركيزه.",
+      "Risk Engine": "الدرج والاختيار الدلالي وحفظ الفاحص عند الانتقال إلى موضعه المكتبي.",
+      "Human Gate": "الدرج ومعالجة عناصر الاختيار والإفصاح المشتركة وتسمية إجراء طلب المعلومات في العارض المركزي.",
+      "Ledger": "الدرج وأزرار اختيار الحدث والفلاتر والإفصاح ضمن قواعد التفاعل المشتركة.",
+      "Secure Chat": "الدرج وشرائح اختيار السيناريو والاستشهادات والتأكيد في العارض المركزي."
+    },
+    "gc_followup": {
+      "GC-01": "PARTIAL — غُطّيت حالات القراءات الثانوية في المنتجات الستة. يبقى توحيد بعض حالات الحقول المتخصصة.",
+      "GC-02": "PARTIAL — الهياكل الحالية قائمة وتبقى بعض القراءات الثانوية نصية.",
+      "GC-03": "PARTIAL — لا تأخير للمحتوى بسبب حركة الدرج، وتغطية الدخول لم تتوسع لكل مورد.",
+      "GC-11": "CLOSED — نُشر صقل التفاعل والقراءات الثانوية في متحكمات المنتجات الستة مصدرًا.",
+      "GC-14": "PARTIAL — حركة درج فورية عند تقليل الحركة، وتبقى تفاصيل بعض أسطح المنتجات عبر المقاسات."
+    },
+    "tools": [
+      "Git",
+      "rg",
+      "قراءة المصدر ومراجع Stitch",
+      "مهارة frontend-design",
+      "تحرير المصدر والملفين المركزيين"
+    ],
+    "handoff": "G-D14 — Human Review & Approval Workspace. المرجع stitch_bright_ai_design_system/human_gate_1_4/code.html. استخدم نمط الحوار الأصلي، وحفظ التركيز حسب هوية الطلب، ودلالات الانتظار والتعافي الحالية. تبقى مراجعة حوارات Human Gate الخاصة ضمن نطاق الحزمة التالية.",
+    "evidence": [
+      "Tests: NOT RUN — OWNER DIRECTIVE.",
+      "Visual verification: NOT PERFORMED.",
+      "Operational acceptance: NOT VERIFIED.",
+      "Production readiness: NOT CERTIFIED."
+    ],
+    "continuation_baseline": "تعديلات G-D13 السابقة كانت موجودة محليًا فوق HEAD عند استئناف العمل.",
+    "continuation_coverage": {
+      "Kernel": {
+        "source": "src/features/governance-lab/kernel/controller.ts",
+        "component": "setAiState / openPalette",
+        "behavior": "عرض انتظار المساعد وتقييده وفشله، واستعادة حالة زر لوحة الأوامر عند Escape أو الإغلاق."
+      },
+      "Firewall": {
+        "source": "src/features/governance-lab/firewall/controller.ts",
+        "component": "refreshChecks / syncInspectorMode",
+        "behavior": "إعلان تحديث الطابور خلال القراءة القائمة، مع إبقاء منطق أهلية المحاولة والاسترداد وفاحص التحقيق."
+      },
+      "Risk Engine": {
+        "source": "src/features/governance-lab/risk-engine/simulation.ts",
+        "component": "refreshDraft",
+        "behavior": "تمييز الانتظار والتقييد والنتيجة المرتبطة بمسودة سابقة، مع إبقاء الحساب الحتمي ومسار السيناريو."
+      },
+      "Human Gate": {
+        "source": "src/features/governance-lab/human-gate/controller.ts",
+        "component": "decision form / showError",
+        "behavior": "تمييز انتظار القرار وخطئه والنتيجة غير المؤكدة للطلب الحالي وفق القفل الموجود."
+      },
+      "Ledger": {
+        "source": "src/features/governance-lab/ledger/controller.ts",
+        "component": "action / exportDialog",
+        "behavior": "وصف حوار التصدير وربط حالة بدء التصدير ونتيجته بالعملية ومنع إعادة فتح الحوار أثناء الطلب الجاري."
+      },
+      "Secure Chat": {
+        "source": "src/features/governance-lab/secure-chat/controller.ts",
+        "component": "showProcessing / drawer / sourceInspectorDialog",
+        "behavior": "إعلان انتظار الرد، وحماية حالة الدرج والفاحص من أحداث الإغلاق المتأخرة، وتصفية هدف استعادة التركيز."
+      }
+    },
+    "final_source_coverage": {
+      "Kernel": [
+        "تنقل مراحل المسار وأحداث النشاط والدليل بـ Home وEnd والأسهم، وحفظ تركيز المرحلة بعد إعادة الرسم.",
+        "حالة محلية لفحوص Firewall مع إبقاء آخر قراءة وإعادة قراءة صريحة للفشل العابر."
+      ],
+      "Firewall": [
+        "تنقل بين نتائج التحقيق دون إعادة الفحص.",
+        "إعلان قراءة كتالوج القدرات وتعافيه وإظهار إعادة القراءة عند أهلية الخطأ. بقي زر إعادة قراءة تفاصيل المسار مربوطًا بسياق التحقيق."
+      ],
+      "Risk Engine": [
+        "أسهم ثنائية المحور في المصفوفة وتنقل في نقاط التاريخ مع حفظ تركيز النقطة بحسب معرّفها.",
+        "قراءة واسترداد مستقلان للأصول والتقييمات والمراجعات والأدلة، مع عرض آخر بيانات صالحة عند الفشل العابر."
+      ],
+      "Human Gate": [
+        "تنقل عمودي في طابور الموافقات، وتظل مراحل الحالة الوصفية غير تفاعلية.",
+        "تحميل وإعادة قراءة طلبات المعلومات محليًا مع حفظ الاختيار وتعطيل الكتابة عند تقادم القراءة."
+      ],
+      "Ledger": [
+        "تنقل في شريط أحداث السجل والإفصاح الصريح عن الحدث.",
+        "تمييز التحميل والتعافي والفشل في البحث، مع احترام مهلة إعادة البحث والاستمرار في عرض النتائج المتاحة."
+      ],
+      "Secure Chat": [
+        "تنقل أفقي بين استشهادات الرسائل مع تفعيل المصدر صراحة.",
+        "حالة محلية مستقلة لقراءة كتالوج القدرات وإعادة قراءته مع إبقاء مسارات التعافي من الاستدلال على قواعدها الحالية."
+      ]
+    },
+    "remaining_limitations": [
+      "MI-01 — تبقى حالات بعض الرسوم والحقول المخصصة خاصة بالمنتج.",
+      "MI-05 — لا يوجد فتح تلقائي عند الرجوع إلى المقاس الضيق.",
+      "MI-06 — تبقى تكاملات أدلة المنتجات الأخرى على سلوكها السابق.",
+      "MI-08 — حوارات المنتجات الخاصة تحتفظ بتدفقها السابق.",
+      "MI-09 — استعادة التركيز بعد التعافي تختلف باختلاف طلبات المنتجات.",
+      "MI-11 — لم تُطبّق قياسات جديدة على كل زر خاص بالمنتج.",
+      "MI-12 — لا تغيير لسياسة تمرير المحادثة والجداول.",
+      "MI-15 — لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي.",
+      "MI-19 — تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية."
+    ]
   }
 }

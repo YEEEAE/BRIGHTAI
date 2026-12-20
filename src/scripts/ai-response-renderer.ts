@@ -5,6 +5,8 @@
 // text via textContent. No innerHTML, no eval, no model-controlled event
 // handlers or API calls. The only interaction is copying plain text/hashes.
 
+import { bindAnalyticalNavigation, captureResourceView } from '../features/governance-lab/shared/interaction';
+
 export const ALLOWED_RENDERER_ACTIONS = Object.freeze(['copy_text']);
 
 type Severity = 'low' | 'medium' | 'high' | 'critical';
@@ -285,6 +287,7 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
   const all = block.series.flatMap(entry => entry.values);
   const max = Math.max(1, ...all.map(Math.abs));
   const visualizationId = selectionVisualizationId(ctx);
+  const pointControls = element('div', 'ai-rich-point-controls');
   if (block.type === 'bar_chart') {
     const plot = element('div', 'ai-rich-bars');
     block.categories.forEach((category, index) => {
@@ -302,7 +305,7 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
         if (ctx?.onSelect) {
           const active = selectionMatches(ctx, elementId);
           markSelectable(bar, ctx, elementId, active);
-          bar.addEventListener('click', () => {
+          const emit = () => {
             const binding = chartBinding(ctx, entry.name, category, value, block.unit);
             ctx.onSelect?.({
               kind: 'chart-bar', messageId: ctx.messageId, visualizationId,
@@ -312,7 +315,13 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
               details: binding ? [{ label: 'مرجع المصدر', value: binding.ref }, ...(binding.period ? [{ label: 'الفترة', value: binding.period }] : [])] : [],
               chart: { series: entry.name, category, value, unit: block.unit, source: block.source },
             });
-          });
+          };
+          bar.addEventListener('click', emit);
+          const touchBar = element('button', 'ai-rich-chart-toggle', bar.getAttribute('aria-label') ?? category);
+          touchBar.type = 'button';
+          touchBar.dataset.series = String(seriesIndex);
+          touchBar.addEventListener('click', emit);
+          pointControls.append(touchBar);
         }
         group.append(bar);
       });
@@ -323,7 +332,7 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
     section.append(plot);
   } else {
     const width = 300, height = 120, pad = 10;
-    const canvas = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': block.title ?? 'مخطط خطي' });
+    const canvas = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: ctx?.onSelect ? 'group' : 'img', 'aria-label': block.title ?? 'مخطط خطي' });
     canvas.classList.add('ai-rich-line-svg');
     block.series.forEach((entry, seriesIndex) => {
       const coords = entry.values.map((value, index) => {
@@ -364,6 +373,11 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
             event.preventDefault();
             emit();
           });
+          const touchPoint = element('button', 'ai-rich-chart-toggle', dot.getAttribute('aria-label') ?? category);
+          touchPoint.type = 'button';
+          touchPoint.dataset.series = String(seriesIndex);
+          touchPoint.addEventListener('click', emit);
+          pointControls.append(touchPoint);
           canvas.append(dot);
         }
       }
@@ -381,7 +395,7 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
         const pressed = toggle.getAttribute('aria-pressed') === 'true';
         toggle.setAttribute('aria-pressed', String(!pressed));
         section.querySelectorAll(`[data-series="${seriesIndex}"]`).forEach(node => {
-          (node as HTMLElement).hidden = pressed;
+          node.toggleAttribute('hidden', pressed);
         });
       });
       toggles.append(toggle);
@@ -395,7 +409,9 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
   details.append(element('summary', '', 'بيانات المخطط'));
   details.append(tableNode(['الفئة', ...block.series.map(entry => entry.name)],
     block.categories.map((category, index) => [category, ...block.series.map(entry => String(entry.values[index] ?? 'غير متوفرة'))])));
+  if (pointControls.childElementCount) details.append(pointControls);
   section.append(details);
+  if (ctx?.onSelect) bindAnalyticalNavigation(section, '[data-selection-key]');
   return section;
 }
 
@@ -418,6 +434,7 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>, ctx:
     : 'لا توجد نقاط مخاطر في هذه المصفوفة.';
   const grid = element('div', 'ai-rich-matrix-grid');
   grid.setAttribute('role', 'group');
+  bindAnalyticalNavigation(grid, '.ai-rich-matrix-point, .ai-rich-matrix-cell-btn');
   grid.setAttribute('aria-label', `مصفوفة المخاطر ${block.scale} في ${block.scale}: الأعمدة للأثر من 1 إلى ${block.scale}، والصفوف للاحتمالية من ${block.scale} إلى 1`);
   grid.style.gridTemplateColumns = `minmax(30px, auto) repeat(${block.scale}, minmax(0, 1fr))`;
   grid.append(element('span', 'ai-rich-matrix-axis ai-rich-matrix-corner', 'احتمالية / أثر'));
@@ -675,6 +692,7 @@ function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLEle
       const detail = element('p', 'ai-rich-detail');
       detail.setAttribute('aria-live', 'polite');
       const list = element('ol', 'ai-rich-timeline');
+      if (ctx?.onSelect) bindAnalyticalNavigation(list, '.ai-rich-event-toggle', 'both');
       block.events.forEach((event, index) => {
         const elementId = `event:${index}`;
         const active = selectionMatches(ctx, elementId);
@@ -748,6 +766,7 @@ function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLEle
       const section = element('section', 'ai-rich-metrics');
       if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
       const grid = element('div', 'ai-rich-metric-grid');
+      if (ctx?.onSelect) bindAnalyticalNavigation(grid, '.ai-rich-metric-select', 'both');
       const visualizationId = selectionVisualizationId(ctx);
       block.metrics.forEach((metric, index) => {
         const card = element('div', 'ai-rich-metric');
@@ -1002,7 +1021,9 @@ function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLEle
 
 export function renderRichResponse(target: HTMLElement, rich: RichOutput, options: GenerativeUiRenderOptions = {}): void {
   if (!rich || typeof rich.title !== 'string' || !Array.isArray(rich.blocks)) {
-    target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض المخرج الغني.'));
+    const error = element('p', 'ai-gu-invalid', 'تعذر عرض المخرج الغني.');
+    error.setAttribute('role', 'status');
+    target.replaceChildren(error);
     return;
   }
   const root = element('div', 'ai-rich-root');
@@ -1014,6 +1035,12 @@ export function renderRichResponse(target: HTMLElement, rich: RichOutput, option
     const ctx = block && typeof block.type === 'string' ? interactiveBlockContext(options, block, index) : null;
     root.append(ctx ? wrapBlock(block, '', ctx) : renderBlock(block));
   });
+  if (root.querySelector('.ai-gu-invalid')) {
+    root.dataset.presentationState = 'partial';
+    const notice = element('p', 'ai-gu-state', 'عُرضت الأجزاء المتاحة من المخرج.');
+    notice.setAttribute('role', 'status');
+    header.after(notice);
+  }
   target.replaceChildren(root);
   if (options.reveal) root.dataset.aigasReveal = '';
   target.classList.add('ai-rich');
@@ -1158,6 +1185,7 @@ function wrapBlock(block: RichBlock, extraClass = '', ctx: BlockContext | null =
     : block.type === 'code_block' ? 'معاينة نصية للكود' : null;
   if (ctx?.onSelect && artifactLabel) {
     const disclosure = element('details', 'ai-rich-artifact');
+    disclosure.dataset.viewKey = `artifact:${ctx.blockIndex}`;
     const title = block.type === 'markdown_section' ? block.heading
       : block.type === 'code_block' ? block.caption || block.language : artifactLabel;
     disclosure.append(element('summary', '', title), content);
@@ -1229,6 +1257,8 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         result.textContent = error instanceof Error ? error.message : 'تعذر تنفيذ الإجراء.';
         result.dataset.ok = 'false';
       } finally {
+        const active = document.activeElement;
+        const ownsFocus = active === document.body || active === runButton || confirmBox.contains(active);
         busy = false;
         runButton.disabled = outcomeUnknown;
         confirmButton.disabled = false;
@@ -1236,10 +1266,10 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         controls.removeAttribute('aria-busy');
         pending.textContent = '';
         if (confirmBox.open && confirmBox.isConnected) confirmBox.close();
-        if (focusTarget?.isConnected && (row.isConnected || document.activeElement === document.body)) {
-          focusTarget.focus();
-        }
-        else if (outcomeUnknown && result.isConnected) {
+        if (ownsFocus && focusTarget?.isConnected && focusTarget.getClientRects().length &&
+          !focusTarget.matches(':disabled, [aria-disabled="true"]')) {
+          focusTarget.focus({ preventScroll: true });
+        } else if (ownsFocus && (outcomeUnknown || result.dataset.ok === 'false') && result.isConnected) {
           result.tabIndex = -1;
           result.focus({ preventScroll: true });
         }
@@ -1274,8 +1304,14 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
       confirmation.append(element('p', 'ai-gu-confirm-text', 'يفتح نموذج القدرة لمراجعة المدخلات قبل إرسال طلب مستقل.'));
     }
     pending.tabIndex = -1;
-    confirmation.append(element('span', 'ai-gu-confirm-text', 'يتطلب هذا الإجراء تأكيدًا صريحًا قبل التنفيذ. لا يُنفّذ أي إجراء تلقائيًا.'));
-    const confirmButton = element('button', 'btn btn-primary ai-gu-action-confirm-run', 'تأكيد التنفيذ');
+    const confirmDescription = element('span', 'ai-gu-confirm-text', 'يتطلب هذا الإجراء تأكيدًا صريحًا قبل التنفيذ.');
+    confirmation.append(confirmDescription);
+    const confirmationLabel = action.action_id === 'human-gate.request-information'
+      ? 'أرسل طلب المعلومات'
+      : action.action_id === 'firewall.policy-draft' || action.action_id === 'risk-engine.assess'
+        ? 'افتح نموذج المراجعة'
+        : `نفّذ ${action.label}`;
+    const confirmButton = element('button', 'btn btn-primary ai-gu-action-confirm-run', confirmationLabel);
     confirmButton.type = 'button';
     const cancelButton = element('button', 'btn btn-secondary ai-gu-action-cancel', 'إلغاء');
     cancelButton.type = 'button';
@@ -1332,11 +1368,14 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     renderRichResponse(target, fallback, options);
     return;
   }
-  target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة المنظمة.'));
+  const error = element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة المنظمة.');
+  error.setAttribute('role', 'status');
+  target.replaceChildren(error);
 }
 
 function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions) {
-  if (!options.onAnalyticalSelect || options.inspectChartSelection) {
+  const externalSelection = Boolean(options.onAnalyticalSelect);
+  if (!externalSelection || options.inspectChartSelection) {
     const originalOptions = options;
     options = {
       ...originalOptions,
@@ -1377,6 +1416,21 @@ function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options
         if (!selection.resourceId && (selection.kind === 'chart-bar' || selection.kind === 'chart-point')) {
           inspector.append(element('p', '', 'لا توجد علاقة مورد محددة لهذه النقطة في بيانات الاستجابة.'));
         }
+        if (!externalSelection && chart) {
+          const clear = element('button', 'ai-rich-chart-toggle', 'امسح اختيار المخطط');
+          clear.type = 'button';
+          clear.addEventListener('click', () => {
+            const selected = root.querySelector<HTMLElement | SVGElement>('[data-selection-key][aria-pressed="true"]');
+            selected?.setAttribute('aria-pressed', 'false');
+            const plot = selected?.closest<HTMLElement>('.ai-rich-chart');
+            inspector.hidden = true;
+            inspector.replaceChildren();
+            const target = selected && !selected.closest('[hidden]') ? selected
+              : plot?.querySelector<HTMLElement>('summary');
+            target?.focus({ preventScroll: true });
+          });
+          inspector.append(clear);
+        }
         inspector.hidden = false;
       },
     };
@@ -1412,10 +1466,13 @@ function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options
   header.append(meta);
   root.append(header);
 
-  const blocks = ui.rich_output.blocks.filter(block => block && typeof block.type === 'string');
-  const omittedBlocks = blocks.length !== ui.rich_output.blocks.length;
   const blockIndexes = new Map<RichBlock, number>();
-  blocks.forEach((block, index) => blockIndexes.set(block, index));
+  const blocks = ui.rich_output.blocks.filter((block, index) => {
+    if (!block || typeof block.type !== 'string') return false;
+    blockIndexes.set(block, index);
+    return true;
+  });
+  const omittedBlocks = blocks.length !== ui.rich_output.blocks.length;
   const ctxFor = (block: RichBlock) => interactiveBlockContext(options, block, blockIndexes.get(block) ?? 0, ui);
   const summaryBlocks = blocks.filter(block => block.type === 'summary');
   const limitationBlocks = blocks.filter(block => block.type === 'limitations');
@@ -1513,9 +1570,13 @@ function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options
     root.append(limitSection);
   }
 
-  const bindings = Array.isArray(ui.data_bindings) ? ui.data_bindings : [];
+  const suppliedBindings = Array.isArray(ui.data_bindings) ? ui.data_bindings : [];
+  const bindings = suppliedBindings.filter(binding => binding && typeof binding.path === 'string');
+  const omittedBindings = bindings.length !== suppliedBindings.length ||
+    (ui.data_bindings != null && !Array.isArray(ui.data_bindings));
   if (bindings.length) {
     const details = element('details', 'ai-gu-bindings');
+    details.dataset.viewKey = 'response-bindings';
     details.append(element('summary', '', `مصادر القيم الموثّقة (${bindings.length})`));
     const list = element('ul', 'ai-gu-bindings-list');
     for (const binding of bindings.slice(0, 32)) {
@@ -1536,17 +1597,23 @@ function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options
     root.append(details);
   }
 
-  if (omittedBlocks || root.querySelector('.ai-gu-invalid')) {
+  if (omittedBlocks || omittedBindings || root.querySelector('.ai-gu-invalid')) {
     root.dataset.presentationState = 'partial';
     const notice = element('p', 'ai-gu-invalid', 'عُرضت الأجزاء المتاحة. الإجراءات المحكومة متوقفة لهذه النتيجة.');
     notice.setAttribute('role', 'status');
-    root.append(notice);
+    header.after(notice);
   } else {
     const actionsSection = renderGovernedActions(ui, options);
     if (actionsSection) root.append(actionsSection);
   }
 
+  const previous = target.querySelector<HTMLElement>(':scope > .ai-gu-root');
+  const responseId = ui.response_id;
+  if (responseId) root.dataset.responseId = responseId;
+  const sameResponse = Boolean(responseId && previous?.dataset.responseId === responseId);
+  const restore = sameResponse ? captureResourceView(target, ['data-selection-key', 'href']) : null;
   target.replaceChildren(root);
-  if (options.reveal) root.dataset.aigasReveal = '';
+  restore?.();
+  if (options.reveal && !sameResponse) root.dataset.aigasReveal = '';
   target.classList.add('ai-rich');
 }

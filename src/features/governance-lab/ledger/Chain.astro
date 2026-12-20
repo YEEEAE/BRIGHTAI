@@ -34,9 +34,9 @@ import Button from '../../../components/design-system/Button.astro';
         <Button type="button" data-verify-chain>تحقق من السلسلة</Button>
         <Button type="button" data-export-report aria-haspopup="dialog" variant="secondary">تصدير تقرير الجلسة</Button>
       </div>
-      <dialog data-export-dialog aria-labelledby="ledger-export-title">
+      <dialog data-export-dialog aria-labelledby="ledger-export-title" aria-describedby="ledger-export-description">
         <h3 id="ledger-export-title">تصدير تقرير الجلسة</h3>
-        <p>يشمل ملف JSON بيانات التجربة وأحداثها. احفظه في مكان آمن. التقرير ليس شهادة تدقيق موقّعة.</p>
+        <p id="ledger-export-description">يشمل ملف JSON بيانات التجربة وأحداثها. احفظه في مكان آمن. التقرير ليس شهادة تدقيق موقّعة.</p>
         <div class="trial-actions">
           <button type="button" class="ds-button" data-export-cancel autofocus>إلغاء</button>
           <button type="button" class="ds-button" data-export-confirm>تنزيل JSON</button>

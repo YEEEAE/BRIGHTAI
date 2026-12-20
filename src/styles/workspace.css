@@ -154,17 +154,60 @@ body:is(.lab-app-theme,.account-page,.ob) dialog::backdrop { background: rgb(28 
   body .lab-app { grid-template-columns: var(--sidebar-w) minmax(0,1fr); }
   body .lab-app.rail-closed { grid-template-columns: minmax(0,1fr); }
 }
-#lab-drawer {
+body.lab-app-theme #lab-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
   margin: 0;
-  margin-inline-end: auto;
   padding: 0;
-  max-block-size: 100dvh;
-  inline-size: min(88vw,320px);
+  inline-size: min(18rem, 82vi);
+  max-inline-size: 100%;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  overflow: hidden;
+  border: 0;
+  border-inline-end: 1px solid var(--aigas-line);
   border-radius: 0;
+  box-shadow: none;
+  background: var(--aigas-surface);
+  color: var(--aigas-ink);
 }
-#lab-drawer .lab-app-sidebar { display: flex; flex-flow: column nowrap; align-items: stretch; block-size: 100dvh; }
-#lab-drawer nav { display: grid; flex: none; overflow: visible; }
-#lab-drawer .lab-app-sidebar-foot { display: block; }
+body.lab-app-theme #lab-drawer::backdrop { background: var(--aigas-overlay); }
+#lab-drawer .lab-app-sidebar {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  block-size: 100%;
+  padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+  padding-inline: max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-left));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--aigas-surface-low);
+}
+#lab-drawer .lab-app-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--aigas-line);
+}
+#lab-drawer .lab-close {
+  min-inline-size: 44px;
+  background: var(--aigas-surface);
+  border: 1px solid var(--aigas-line);
+  color: var(--aigas-ink);
+  font-size: 1.25rem;
+}
+#lab-drawer nav { display: grid; flex: none; gap: 4px; overflow: visible; }
+#lab-drawer .lab-app-nav-link { min-block-size: 44px; white-space: normal; overflow-wrap: anywhere; }
+#lab-drawer .lab-app-nav-link[aria-current="page"] {
+  background: var(--aigas-primary);
+  color: var(--aigas-on-primary);
+  font-weight: 600;
+}
+#lab-drawer .lab-app-sidebar-foot { display: grid; overflow-wrap: anywhere; }
 body:has(#lab-drawer[open]) { overflow: hidden; }
 
 /* Keep decision, human authority and evidence visually distinct. */

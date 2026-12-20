@@ -329,6 +329,9 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     const ordered = records.slice().reverse();
     get('[data-assessment-history]').replaceChildren(...ordered.map(record => row(record, true)));
     const chart = get('[data-risk-history-chart]');
+    const activePoint = document.activeElement;
+    const chartKey = activePoint instanceof SVGElement && chart.contains(activePoint)
+      ? activePoint.getAttribute('data-selection-key') : null;
     chart.replaceChildren();
     const selectRecord = (id: string) => {
       const row = get('[data-assessment-history]').querySelector<HTMLButtonElement>(`button[data-assessment-id="${CSS.escape(id)}"]`);
@@ -344,6 +347,9 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
       ? [{ ...history[index], score: record.details.residual.score }] : []);
     if (residualHistory.length > 1 && residual.checked) {
       renderRecordedLineChart(chart, 'الخطر المتبقي', residualHistory, selectRecord, active?.id);
+    }
+    if (chartKey && document.activeElement === document.body) {
+      chart.querySelector<SVGElement>(`[data-selection-key="${CSS.escape(chartKey)}"]`)?.focus({ preventScroll: true });
     }
     get('[data-risk-inspected-asset]').textContent = active ? (assetNames.get(active.asset_id) ?? '') : '';
     renderCellContext();
@@ -456,7 +462,27 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     persist();
     clear.focus();
   });
+  for (const cell of cells) {
+    cell.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const [likelihood, impact] = cell.dataset.exploreCell!.split('-').map(Number);
+      const rtl = getComputedStyle(cell).direction === 'rtl';
+      const keys: Record<string, [number, number]> = {
+        ArrowUp: [likelihood + 1, impact],
+        ArrowDown: [likelihood - 1, impact],
+        ArrowLeft: [likelihood, impact + (rtl ? 1 : -1)],
+        ArrowRight: [likelihood, impact + (rtl ? -1 : 1)],
+      };
+      const offset = keys[event.key];
+      const next = offset ? cells.find(item => item.dataset.exploreCell === offset.join('-'))
+        : event.key === 'Home' ? cells[0] : event.key === 'End' ? cells[cells.length - 1] : undefined;
+      if (!next || next.disabled || next.hidden) return;
+      event.preventDefault();
+      next.focus({ preventScroll: true });
+    });
+  }
   toggle.addEventListener('click', () => {
+    if (desktop.matches || drawer.open) return;
     const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     drawerBody.append(inspector);
     drawer.showModal();
@@ -465,6 +491,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     revealAigasSurface(inspector);
   });
   drawer.addEventListener('close', () => {
+    if (drawer.open) return;
     cancelAigasReveal(inspector);
     const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     dock.append(inspector);
@@ -473,7 +500,19 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     if (!desktop.matches && document.activeElement === document.body) toggle.focus({ preventScroll: true });
   });
   desktop.addEventListener('change', () => {
-    if (desktop.matches && drawer.open) drawer.close();
+    const active = document.activeElement;
+    if (!desktop.matches) {
+      if (inspector.contains(active) && toggle.getClientRects().length) toggle.focus({ preventScroll: true });
+      return;
+    }
+    if (!drawer.open) return;
+    const restore = captureResourceView(inspector, ['data-view-key', 'href']);
+    drawer.close();
+    dock.append(inspector);
+    restore();
+    if (active instanceof HTMLElement && inspector.contains(active) && active.getClientRects().length) {
+      active.focus({ preventScroll: true });
+    }
   });
 
   return {

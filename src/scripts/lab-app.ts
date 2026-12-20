@@ -1,4 +1,4 @@
-import { canRetryRead, captureResourceView, LabRequestError, mayHaveRecordedWrite, recordsOperation, responseFailure } from '../features/governance-lab/shared/interaction';
+import { canRetryRead, captureRecoveryFocus, captureResourceView, LabRequestError, mayHaveRecordedWrite, recordsOperation, responseFailure } from '../features/governance-lab/shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from './aigas-motion';
 import { loadSelection, MAX_PENDING_WRITES, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
 import type { ResourceState } from '../features/governance-lab/risk-engine/types';
@@ -116,6 +116,7 @@ function start(root: HTMLElement) {
     if (region) {
       busyRegions.set(region, (busyRegions.get(region) ?? 0) + 1);
       region.setAttribute('aria-busy', 'true');
+      region.setAttribute('data-resource-reading', '');
     }
     try {
       return await request();
@@ -126,6 +127,7 @@ function start(root: HTMLElement) {
         else {
           busyRegions.delete(region);
           region.removeAttribute('aria-busy');
+          region.removeAttribute('data-resource-reading');
         }
       }
     }
@@ -639,6 +641,15 @@ function start(root: HTMLElement) {
         const slug = link.dataset.labNav ?? '';
         const decision = productMap[slug];
         const locked = decision ? decision.enabled === false : false;
+        if (locked && link.hasAttribute('href')) {
+          link.dataset.labDestination = link.getAttribute('href') ?? '';
+          link.removeAttribute('href');
+          link.setAttribute('role', 'link');
+        } else if (!locked && link.dataset.labDestination) {
+          link.setAttribute('href', link.dataset.labDestination);
+          link.removeAttribute('role');
+          delete link.dataset.labDestination;
+        }
         link.setAttribute('aria-disabled', String(locked));
         if (!locked) link.removeAttribute('title');
         link.classList.toggle('is-locked', locked);
@@ -683,47 +694,94 @@ function start(root: HTMLElement) {
           assets: pendingState(data.assets), assessments: pendingState(data.assessments),
           approvals: pendingState(data.approvals), ledger: pendingState(data.ledger),
         };
-        const publish = () => target.update(data.assets, data.assessments, data.approvals, data.ledger, states);
+        const publish = () => {
+          riskData = data;
+          target.update(data.assets, data.assessments, data.approvals, data.ledger, states);
+        };
+        const recoveries = root.querySelector<HTMLElement>('[data-risk-resource-recovery]');
+        recoveries?.replaceChildren();
         const read = async <K extends keyof typeof data>(
-          key: K, request: Promise<(typeof data)[K]>,
+          key: K, selector: string, label: string, request: () => Promise<(typeof data)[K]>,
         ) => {
-          try {
-            const rows = await request;
-            if (version !== requestVersion) return;
-            if (!Array.isArray(rows)) throw new LabRequestError('تعذر قراءة قائمة المورد من الاستجابة.', undefined, 'INVALID_RESPONSE', false, 'invalid-response');
-            data[key] = rows;
-            states[key] = rows.length ? 'available' : 'empty';
-          } catch (error) {
-            if (version !== requestVersion) return;
-            const status = error instanceof LabRequestError ? error.status : undefined;
-            if (status === 401) {
-              expireRiskSession();
-              return;
-            }
-            if (canRetryRead(error) && data[key].length) {
-              states[key] = 'stale';
-            } else {
-              data[key] = [] as (typeof data)[K];
-              states[key] = status === 403 ? 'restricted' : status === 404 ? 'unavailable' : 'failed';
-            }
+          const row = document.createElement('div');
+          const message = document.createElement('span');
+          message.setAttribute('role', 'status');
+          const reread = document.createElement('button');
+          reread.type = 'button';
+          reread.className = 'btn-secondary';
+          reread.textContent = `أعد قراءة ${label}`;
+          reread.hidden = true;
+          row.append(message, reread);
+          recoveries?.append(row);
+          let retryAt = 0;
+          let reading = false;
+          async function run(recovering = false) {
+            if (reading || version !== requestVersion || scopeEnded) return;
+            reading = true;
+            // Keep the activated control focused while a local read is in flight.
+            reread.setAttribute('aria-disabled', 'true');
+            message.dataset.presentationState = recovering ? 'recovering' : data[key].length ? 'refreshing' : 'loading';
+            message.textContent = `جارٍ ${recovering ? 'إعادة قراءة' : 'قراءة'} ${label}…`;
+            await resourceRead(selector, async () => {
+              try {
+                const rows = await request();
+                if (version !== requestVersion || scopeEnded) return;
+                if (!Array.isArray(rows)) throw new LabRequestError('تعذر قراءة قائمة المورد من الاستجابة.', undefined, 'INVALID_RESPONSE', false, 'invalid-response');
+                data[key] = rows;
+                states[key] = rows.length ? 'available' : 'empty';
+                message.dataset.presentationState = 'ready';
+                message.textContent = recovering ? `اكتملت إعادة قراءة ${label}.` : '';
+                reread.hidden = true;
+              } catch (error) {
+                if (version !== requestVersion || scopeEnded) return;
+                const statusCode = error instanceof LabRequestError ? error.status : undefined;
+                if (statusCode === 401) {
+                  expireRiskSession();
+                  return;
+                }
+                const retryable = canRetryRead(error);
+                retryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+                if (retryable && data[key].length) {
+                  states[key] = 'stale';
+                } else {
+                  data[key] = [] as (typeof data)[K];
+                  states[key] = statusCode === 403 ? 'restricted' : statusCode === 404 ? 'unavailable' : 'failed';
+                }
+                const restricted = states[key] === 'restricted';
+                message.dataset.presentationState = restricted ? 'restricted' : states[key] === 'stale' ? 'partial' : 'failed';
+                message.textContent = restricted ? `صلاحية قراءة ${label} غير متاحة.`
+                  : states[key] === 'stale' ? `تعذر تحديث ${label}. تظهر آخر قراءة متاحة.`
+                  : error instanceof Error ? `${label} · ${error.message}` : `تعذر تحميل ${label}.`;
+                reread.hidden = !retryable;
+              } finally {
+                reading = false;
+                reread.removeAttribute('aria-disabled');
+              }
+              if (version === requestVersion && !scopeEnded) publish();
+            });
           }
-          publish();
+          reread.addEventListener('click', async () => {
+            if (reading || Date.now() < retryAt) return;
+            const restore = captureRecoveryFocus(reread);
+            try {
+              await run(true);
+            } finally {
+              message.tabIndex = -1;
+              if (version === requestVersion && !scopeEnded) restore(reread, message);
+              else restore();
+            }
+          });
+          return run();
         };
         if (!riskResourcesLoaded) publish();
         await Promise.all([
-          resourceRead('#assess-asset', () => read('assets', call<{ assets: Asset[] }>('assets').then(value => value.assets))),
-          resourceRead('[data-risk-register]', () => read('assessments', call<{ assessments: Assessment[] }>('assessments').then(value => value.assessments))),
-          read('approvals', call<{ approvals: Approval[] }>('approvals').then(value => value.approvals)),
-          resourceRead('#risk-evidence', () => read('ledger', call<{ entries: LedgerEntry[] }>('ledger').then(value => value.entries))),
+          read('assets', '#assess-asset', 'الأصول', () => readResource<{ assets: Asset[] }>('assets').then(value => value.assets)),
+          read('assessments', '[data-risk-register]', 'التقييمات', () => readResource<{ assessments: Assessment[] }>('assessments').then(value => value.assessments)),
+          read('approvals', '#risk-review-status', 'طلبات المراجعة', () => readResource<{ approvals: Approval[] }>('approvals').then(value => value.approvals)),
+          read('ledger', '#risk-evidence', 'الأدلة', () => readResource<{ entries: LedgerEntry[] }>('ledger').then(value => value.entries)),
         ]);
         if (version !== requestVersion) return;
         const firstRiskLoad = !riskResourcesLoaded;
-        riskData = data;
-        if (Object.values(states).some(state => state === 'stale')) {
-          setStatus('تعذر تحديث بعض موارد المخاطر. بقيت النتائج المتاحة من آخر قراءة.', 'error');
-          status.dataset.presentationState = 'partial';
-          retry.hidden = false;
-        }
         restoreView();
         riskResourcesLoaded = true;
         if (firstRiskLoad && assetId) {
@@ -945,15 +1003,24 @@ function start(root: HTMLElement) {
     } catch (error) {
       setStatus((error as Error).message, 'error');
       showError('لم نتأكد من تفعيل المساحة. أعد تحميل الحالة قبل تقديم طلب آخر.');
-      errorRetry.focus();
+      errorRetry.focus({ preventScroll: true });
     } finally {
       feedback.textContent = '';
       consentCheck.disabled = false;
     }
   });
-  retry.addEventListener('click', () => { void load(); });
-  errorRetry.addEventListener('click', () => { void load(); });
-  refresh.addEventListener('click', () => { void load(); });
+  for (const trigger of [retry, errorRetry, refresh]) {
+    trigger.addEventListener('click', async () => {
+      const restore = captureRecoveryFocus(trigger);
+      try {
+        await load();
+      } finally {
+        const destination = blocked.hidden ? status : blocked;
+        if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+        restore(trigger, errorRetry, retry, destination);
+      }
+    });
+  }
   let signedOut = false;
   revoke.addEventListener('click', () => {
     void (async () => {
@@ -1030,19 +1097,32 @@ function mountNavigation(shell: HTMLElement) {
   let collapsed = false;
   function sync() {
     const mobile = compact.matches;
-    if (!mobile && drawer.open) drawer.close();
-    if (mobile) drawer.append(rail);
-    else drawer.after(rail);
+    const focus = document.activeElement;
+    const focusInRail = focus instanceof HTMLElement && rail.contains(focus);
+    const wasOpen = drawer.open;
+    if (!mobile && wasOpen) drawer.close();
+    if (mobile && rail.parentElement !== drawer) drawer.append(rail);
+    if (!mobile && rail.parentElement === drawer) drawer.after(rail);
     rail.hidden = !mobile && collapsed;
     shell.classList.toggle('rail-closed', rail.hidden);
     close.hidden = !mobile;
     toggle.hidden = false;
     toggle.setAttribute('aria-expanded', String(mobile ? drawer.open : !collapsed));
     toggle.setAttribute('aria-controls', mobile ? drawer.id : rail.id);
+    if (mobile) toggle.setAttribute('aria-haspopup', 'dialog');
+    else toggle.removeAttribute('aria-haspopup');
+
+    if (focusInRail) {
+      const target = mobile || rail.hidden ? toggle
+        : focus === close ? (rail.querySelector<HTMLElement>('[aria-current="page"]') ?? rail.querySelector<HTMLElement>('.lab-app-brand')) : focus;
+      target?.focus({ preventScroll: true });
+    }
   }
   toggle.onclick = () => {
     if (compact.matches) {
+      if (drawer.open) return;
       drawer.showModal();
+      close.focus({ preventScroll: true });
       toggle.setAttribute('aria-expanded', 'true');
     } else {
       collapsed = !collapsed;
@@ -1051,7 +1131,17 @@ function mountNavigation(shell: HTMLElement) {
   };
   close.onclick = () => drawer.close();
   drawer.onclose = () => {
-    if (compact.matches) toggle.setAttribute('aria-expanded', 'false');
+    if (!compact.matches || drawer.open) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (document.activeElement === document.body) toggle.focus({ preventScroll: true });
+  };
+  // The panel fills its dialog box. Only a gesture starting and ending
+  // on the native backdrop dismisses it.
+  let backdropPress = false;
+  drawer.onpointerdown = event => { backdropPress = event.target === drawer; };
+  drawer.onclick = event => {
+    if (backdropPress && event.target === drawer) drawer.close();
+    backdropPress = false;
   };
   compact.addEventListener('change', sync);
   sync();
@@ -1077,18 +1167,17 @@ function renderActivity(shell: HTMLElement, resource: 'ledger' | 'approvals', ro
     button.dataset.viewKey = 'retry';
     button.textContent = resource === 'ledger' ? 'أعد قراءة الأدلة' : 'أعد قراءة طلبات المراجعة';
     button.addEventListener('click', async () => {
-      if (button.disabled) return;
-      button.disabled = true;
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const restoreFocus = captureRecoveryFocus(button);
+      button.setAttribute('aria-disabled', 'true');
       try {
         await retry();
       } catch {
         // Session invalidation is handled by the shared request path.
       } finally {
-        if (button.isConnected) button.disabled = false;
-        else if (list.isConnected && document.activeElement === document.body) {
-          list.tabIndex = -1;
-          list.focus({ preventScroll: true });
-        }
+        button.removeAttribute('aria-disabled');
+        list.tabIndex = -1;
+        restoreFocus(button, list.querySelector<HTMLElement>('[data-view-key="retry"]'), list);
       }
     });
     row.append(button);

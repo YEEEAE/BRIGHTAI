@@ -1,4 +1,4 @@
-import { canRetryRead, captureResourceView, LabRequestError } from '../shared/interaction';
+import { bindAnalyticalNavigation, canRetryRead, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-G-D03 — AI Firewall investigation workspace controller.
@@ -45,6 +45,8 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   const historySearch = q<HTMLInputElement>('#historySearch');
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-scenario]')];
   const aiOutput = q<HTMLElement>('#localExplanation');
+  const findings = q<HTMLElement>('[data-fwi-findings]');
+  bindAnalyticalNavigation(findings, '[data-fwi-finding]', 'both');
   const modelStatus = q<HTMLElement>('#modelStatusCode');
   const aiState = q<HTMLElement>('[data-fwi-ai-state]');
   const policyForm = q<HTMLFormElement>('[data-fwi-policy-form]');
@@ -530,17 +532,32 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   function syncInspectorMode() {
     const open = narrowQuery.matches;
     inspectorOpen.hidden = !open;
-    if (!open && inspectorDialog.open) inspectorDialog.close();
-    if (!open && inspector.parentElement !== inspectorSlot) inspectorSlot.append(inspector);
+    if (open && !inspectorDialog.open && inspector.contains(document.activeElement)) {
+      inspectorOpen.focus({ preventScroll: true });
+    }
+    if (!open && inspectorDialog.open) {
+      const active = document.activeElement;
+      const scroll = inspectorDialog.scrollTop;
+      inspectorDialog.close();
+      inspectorSlot.append(inspector);
+      inspector.scrollTop = scroll;
+      const target = active instanceof HTMLElement && inspector.contains(active) && active !== inspectorClose
+        ? active : inspector.querySelector<HTMLElement>('[data-fwi-inspector-focus]');
+      if (target?.getClientRects().length) target.focus({ preventScroll: true });
+    } else if (!open && inspector.parentElement !== inspectorSlot) {
+      inspectorSlot.append(inspector);
+    }
     inspectorOpen.setAttribute('aria-expanded', String(inspectorDialog.open));
     inspectorClose.hidden = !inspectorDialog.open;
   }
 
   function openInspector() {
-    if (!narrowQuery.matches) return;
+    if (!narrowQuery.matches || inspectorDialog.open) return;
+    const scroll = inspector.scrollTop;
     if (inspector.parentElement !== inspectorDialog) inspectorDialog.append(inspector);
     if (!inspectorDialog.open) inspectorDialog.showModal();
-    inspector.querySelector<HTMLElement>('[data-fwi-inspector-focus]')?.focus();
+    inspectorDialog.scrollTop = scroll;
+    inspector.querySelector<HTMLElement>('[data-fwi-inspector-focus]')?.focus({ preventScroll: true });
     syncInspectorMode();
   }
 
@@ -550,9 +567,14 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   inspectorDialog.addEventListener('close', () => {
-    if (inspector.parentElement !== inspectorSlot) inspectorSlot.append(inspector);
+    if (inspectorDialog.open) return;
+    if (inspector.parentElement !== inspectorSlot) {
+      const scroll = inspectorDialog.scrollTop;
+      inspectorSlot.append(inspector);
+      inspector.scrollTop = scroll;
+    }
     syncInspectorMode();
-    if (document.activeElement === document.body || inspector.contains(document.activeElement)) {
+    if (document.activeElement === document.body || document.activeElement === inspectorClose) {
       const fallback = inspectorOpen.hidden ? editor : inspectorOpen;
       fallback.focus({ preventScroll: true });
     }
@@ -914,14 +936,32 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     renderAll();
   }
 
-  async function loadCapabilities() {
+  const catalogStatus = q<HTMLElement>('[data-fwi-catalog-state]');
+  const catalogRetry = q<HTMLButtonElement>('[data-fwi-catalog-retry]');
+  let catalogLoading = false;
+  let catalogRetryAt = 0;
+  async function loadCapabilities(recovering = false) {
+    if (catalogLoading) return;
+    catalogLoading = true;
+    catalogRetry.setAttribute('aria-disabled', 'true');
+    setState(catalogStatus, recovering ? 'recovering' : 'loading', 'جارٍ قراءة كتالوج قدرات جدار الحماية…');
     try {
       const catalog = await api.listCapabilities();
       const list = Array.isArray(catalog?.capabilities) ? catalog.capabilities : [];
       state.capabilities = list.filter(item => item.product === 'firewall');
       state.capabilitiesLoaded = true;
-    } catch {
+      setState(catalogStatus, 'ready', recovering ? 'اكتملت إعادة قراءة كتالوج القدرات.' : '');
+      catalogRetry.hidden = true;
+    } catch (error) {
       state.capabilitiesLoaded = false;
+      catalogRetryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+      catalogRetry.hidden = !canRetryRead(error);
+      const failure = requestFailure(error);
+      setState(catalogStatus, error instanceof LabRequestError && [401, 403].includes(error.status ?? 0)
+        ? 'restricted' : 'error', failure.message);
+    } finally {
+      catalogLoading = false;
+      catalogRetry.removeAttribute('aria-disabled');
     }
     renderAll();
   }
@@ -933,6 +973,17 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       toggle => toggle.dataset.evidenceId ?? '');
     saveSelection('firewall', { checkId: event.checkId ?? '', eventId: event.id, evidenceIds,
       inspectorScroll: inspectorDialog.open ? inspectorDialog.scrollTop : inspector.scrollTop });
+  });
+
+  catalogRetry.addEventListener('click', async () => {
+    if (catalogLoading || Date.now() < catalogRetryAt) return;
+    const restore = captureRecoveryFocus(catalogRetry);
+    try {
+      await loadCapabilities(true);
+    } finally {
+      catalogStatus.tabIndex = -1;
+      restore(catalogRetry, catalogStatus);
+    }
   });
 
   // Initial paint
@@ -971,10 +1022,12 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     async refreshChecks() {
       const queue = root.querySelector<HTMLElement>('#historyList');
       queue?.setAttribute('aria-busy', 'true');
+      if (queue) queue.dataset.presentationState = 'refreshing';
       try {
         await loadChecks({ silent: true });
       } finally {
         queue?.removeAttribute('aria-busy');
+        if (queue) delete queue.dataset.presentationState;
       }
     },
     setWritable: applyWritable,

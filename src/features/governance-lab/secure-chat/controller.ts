@@ -1,4 +1,4 @@
-import { canRetryInference, captureResourceView } from '../shared/interaction';
+import { bindAnalyticalNavigation, canRetryInference, canRetryRead, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
@@ -150,6 +150,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   const banner = get('workspaceBanner');
   const reviewBox = get('chatReview');
   const messages = get('chatMessages');
+  bindAnalyticalNavigation(messages, '.sc-cite[data-cite-id]');
   const empty = get('chatEmpty');
   const nav = get('navSidebar');
   const scroll = get('chatScroll');
@@ -295,6 +296,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     if (!text) cancelAigasReveal(processing);
     processing.hidden = !text;
     processingStatus.textContent = text ?? '';
+    processing.dataset.presentationState = text ? 'loading' : 'ready';
     messages.setAttribute('aria-busy', text ? 'true' : 'false');
     if (text) revealAigasSurface(processing);
   }
@@ -412,7 +414,21 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const narrowInspector = inspectorNarrow.matches;
     inspectorToggle.hidden = !narrowInspector || !selection.hasContext;
     inspectorClose.hidden = !sourceInspectorDialog.open;
-    if ((!narrowInspector || !selection.hasContext) && sourceInspectorDialog.open) closeInspector();
+    if (narrowInspector && !inspectorToggle.hidden && !sourceInspectorDialog.open && sourceInspector.contains(document.activeElement)) {
+      inspectorToggle.focus({ preventScroll: true });
+    }
+    if (!narrowInspector && sourceInspectorDialog.open && selection.hasContext) {
+      const active = document.activeElement;
+      const scroll = sourceInspectorDialog.scrollTop;
+      closeInspector();
+      sourceInspectorSlot.append(sourceInspector);
+      sourceInspector.scrollTop = scroll;
+      const target = active instanceof HTMLElement && sourceInspector.contains(active) && active !== inspectorClose
+        ? active : sourceInspector.querySelector<HTMLElement>('.sc-inspector__title');
+      if (target?.getClientRects().length) target.focus({ preventScroll: true });
+    } else if (!selection.hasContext && sourceInspectorDialog.open) {
+      closeInspector();
+    }
     if (!narrowInspector && sourceInspector.parentElement !== sourceInspectorSlot) sourceInspectorSlot.append(sourceInspector);
     inspectorToggle.setAttribute('aria-expanded', String(sourceInspectorDialog.open));
     inspectorToggle.setAttribute('aria-controls', 'sourceInspectorDrawer');
@@ -420,11 +436,17 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
 
   function openInspector() {
     if (!inspectorNarrow.matches || !selection.hasContext) return;
+    if (sourceInspectorDialog.open) {
+      renderInspector();
+      return;
+    }
     const restore = captureResourceView(sourceInspector, 'href');
+    const scroll = sourceInspector.scrollTop;
     if (sourceInspector.parentElement !== sourceInspectorDialog) sourceInspectorDialog.append(sourceInspector);
     renderInspector();
     if (!sourceInspectorDialog.open) sourceInspectorDialog.showModal();
     restore();
+    sourceInspectorDialog.scrollTop = scroll;
     selection.markInspector(true);
     inspectorClose.hidden = false;
     inspectorToggle.setAttribute('aria-expanded', 'true');
@@ -500,7 +522,8 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function showDrawer(result = request.lastEvidence) {
-    drawerTrigger = document.activeElement as HTMLElement | null;
+    if (drawer.open) return;
+    drawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const body = get('drawerBody');
     body.replaceChildren(node('h3', 'drawer-section-title', 'دليل العملية'));
     if (result) {
@@ -511,7 +534,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     } else body.append(node('p', '', 'تظهر تفاصيل العملية بعد فحص رسالة.'));
     drawer.showModal();
     get('toggleEvidenceBtn').setAttribute('aria-expanded', 'true');
-    get('closeDrawerBtn').focus();
+    get('closeDrawerBtn').focus({ preventScroll: true });
   }
 
   function closeDrawer() {
@@ -812,13 +835,20 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     updateContextDetails(request.lastEvidence);
   }
 
-  async function loadCapabilities() {
+  async function loadCapabilities(trigger?: HTMLButtonElement) {
     const host = root.querySelector<HTMLElement>('[data-sc-capabilities]');
     if (!host || capabilitiesLoaded || !call) return;
+    const state = node('p', 'sc-empty__hint', 'جارٍ تحميل كتالوج قدرات المحادثة…');
+    state.setAttribute('role', 'status');
+    host.dataset.presentationState = host.dataset.presentationState === 'failed' ? 'recovering' : 'loading';
+    const restore = trigger ? captureRecoveryFocus(trigger) : null;
+    state.tabIndex = -1;
+    host.replaceChildren(state);
     capabilitiesLoaded = true;
     try {
       const data = await call<{ capabilities?: CapabilitySummary[] }>('capabilities');
       const items = (data.capabilities ?? []).filter(item => item.product === 'secure-chat');
+      host.dataset.presentationState = items.length ? 'ready' : 'empty';
       host.replaceChildren();
       for (const item of items) {
         const control = node('button', 'sc-cap', item.title || item.id);
@@ -828,10 +858,26 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         control.append(mode);
         host.append(control);
       }
-      if (!items.length) host.append(node('p', 'sc-empty__hint', 'لا توجد قدرات Secure Chat مسجلة في الكتالوج الحالي.'));
-    } catch {
+      if (!items.length) {
+        state.textContent = 'لا توجد قدرات Secure Chat مسجلة في الكتالوج الحالي.';
+        host.append(state);
+      }
+      restore?.(host.querySelector<HTMLButtonElement>('button'), state);
+    } catch (error) {
+      const restricted = error instanceof LabRequestError && [401, 403].includes(error.status ?? 0);
+      host.dataset.presentationState = restricted ? 'restricted' : 'failed';
       capabilitiesLoaded = false;
-      host.replaceChildren(node('p', 'sc-empty__hint', 'تعذر تحميل كتالوج القدرات من الخادم.'));
+      state.textContent = error instanceof Error ? error.message : 'تعذر تحميل كتالوج القدرات من الخادم.';
+      if (canRetryRead(error)) {
+        const retryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
+        const recovery = button('أعد قراءة كتالوج القدرات', () => {
+          if (Date.now() >= retryAt) void loadCapabilities(recovery);
+        });
+        host.append(recovery);
+        restore?.(recovery, state);
+      } else {
+        restore?.(state);
+      }
     }
   }
 
@@ -880,9 +926,10 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   get('closeDrawerBtn').addEventListener('click', closeDrawer);
 
   drawer.addEventListener('close', () => {
+    if (drawer.open) return;
     get('toggleEvidenceBtn').setAttribute('aria-expanded', 'false');
     if (document.activeElement === document.body || drawer.contains(document.activeElement)) {
-      const target = drawerTrigger?.isConnected ? drawerTrigger : get('toggleEvidenceBtn');
+      const target = drawerTrigger?.getClientRects().length && !drawerTrigger.matches(':disabled, [aria-disabled="true"]') ? drawerTrigger : get('toggleEvidenceBtn');
       target.focus({ preventScroll: true });
     }
     drawerTrigger = null;
@@ -894,12 +941,17 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   });
 
   sourceInspectorDialog.addEventListener('close', () => {
-    if (sourceInspector.parentElement !== sourceInspectorSlot) sourceInspectorSlot.append(sourceInspector);
+    if (sourceInspectorDialog.open) return;
+    if (sourceInspector.parentElement !== sourceInspectorSlot) {
+      const scroll = sourceInspectorDialog.scrollTop;
+      sourceInspectorSlot.append(sourceInspector);
+      sourceInspector.scrollTop = scroll;
+    }
     selection.markInspector(false);
     inspectorClose.hidden = true;
     inspectorToggle.setAttribute('aria-expanded', 'false');
     const trigger = selection.trigger;
-    if (document.activeElement === document.body || sourceInspector.contains(document.activeElement)) {
+    if (document.activeElement === document.body || document.activeElement === inspectorClose) {
       const target = trigger?.isConnected && trigger.getClientRects().length ? trigger
         : !inspectorToggle.hidden ? inspectorToggle : input;
       target.focus({ preventScroll: true });
