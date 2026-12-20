@@ -1,3 +1,4 @@
+import { LabRequestError } from '../shared/interaction';
 import type { Approval } from '../human-gate/types';
 import type { LedgerEntry } from '../ledger/types';
 import { ledgerEventDisplay } from '../ledger/event-labels';
@@ -36,6 +37,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   let current: Assessment | undefined;
   let writable = false;
   let saving = false;
+  let saveOutcomeUnknown = false;
   let asking = false;
   let selectionGeneration = 0;
   let selectionRestored = false;
@@ -57,7 +59,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     asset.disabled = saving || !assets.length;
     for (const cell of cells) cell.disabled = saving || !writable;
     for (const chip of chips) chip.disabled = saving || !writable;
-    form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = saving || !writable || !asset.value;
+    form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = saving || saveOutcomeUnknown || !writable || !asset.value;
     advisory.disabled = asking || saving || !writable;
     get('risk-review').hidden = !writable || !current
       || (current.risk_level !== 'HIGH' && current.details?.residual?.risk_level !== 'HIGH');
@@ -146,7 +148,13 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     }));
     evidenceAssessment = assessmentId;
     const state = resourceStates.ledger;
+    target.dataset.state = state;
     evidenceType.disabled = !types.length;
+    if (visible.length && state === 'stale') {
+      const notice = document.createElement('p');
+      notice.textContent = resourceMessages.stale;
+      target.prepend(notice);
+    }
     if (!visible.length) target.textContent = state === 'available' || state === 'empty'
       ? (entries.length ? 'لا توجد أحداث تطابق نوع الحدث المختار.' : 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.')
       : `أدلة التقييم · ${resourceMessages[state]}`;
@@ -249,7 +257,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (saving || !writable) return;
+    if (saving || saveOutcomeUnknown || !writable) return;
     const values = new FormData(form);
     const field = (key: string) => String(values.get(key) ?? '').trim();
     if (field('description').length < 2) {
@@ -286,8 +294,11 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       assessments = [assessment, ...assessments.filter(item => item.id !== assessment.id)];
       explorer.update(assets, assessments, assessment);
     } catch (cause) {
+      saveOutcomeUnknown = cause instanceof LabRequestError && cause.unknownOutcome;
       showError((cause as Error).message);
-      write('risk-save-status', 'تعذر تأكيد الحفظ. راجع سجل التقييمات قبل إعادة المحاولة.');
+      write('risk-save-status', saveOutcomeUnknown
+        ? 'نتيجة الحفظ غير مؤكدة. راجع سجل التقييمات. الإرسال موقوف في هذه الصفحة.'
+        : 'تعذر حفظ التقييم. بقيت المسودة في النموذج.');
     } finally {
       saving = false;
       syncControls();
@@ -308,7 +319,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       if (current?.id === id && generation === selectionGeneration) {
         const target = get('risk-advisory-result');
         if (response.generative_ui) {
-          renderGenerativeUI(target, response.generative_ui, { reveal: true });
+          renderGenerativeUI(target, response.generative_ui, { reveal: true, richFallback: response.intelligence?.rich_output });
         } else if (response.intelligence?.rich_output) {
           renderRichResponse(target, response.intelligence.rich_output, { reveal: true });
         } else {
@@ -344,17 +355,32 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     },
     setWritable(value: boolean) { writable = value; syncControls(); },
     update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[], states: typeof resourceStates) {
-      resourceStates = states;
+      const assetsChanged = assets !== nextAssets;
+      const collectionChanged = assetsChanged || assessments !== nextAssessments
+        || resourceStates.assets !== states.assets || resourceStates.assessments !== states.assessments;
+      const evidenceChanged = approvals !== nextApprovals || ledger !== nextLedger
+        || resourceStates.approvals !== states.approvals || resourceStates.ledger !== states.ledger;
+      resourceStates = { ...states };
       approvals = nextApprovals;
       ledger = nextLedger;
       assets = nextAssets;
       assessments = nextAssessments;
-      const selected = asset.value;
-      asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
-      if (assets.some(item => item.id === selected)) asset.value = selected;
-      explorer.update(assets, assessments, undefined,
-        states.assessments === 'available' || states.assessments === 'empty' ? '' : resourceMessages[states.assessments],
-        states.assets !== 'restricted');
+      if (assetsChanged) {
+        const selected = asset.value;
+        asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
+        if (assets.some(item => item.id === selected)) asset.value = selected;
+      }
+      get('risk-evidence').dataset.state = states.ledger;
+      const register = root.querySelector<HTMLElement>('[data-risk-register-status]');
+      if (register) register.dataset.state = states.assessments;
+      if (collectionChanged) {
+        explorer.update(assets, assessments, undefined,
+          states.assessments === 'available' || states.assessments === 'empty' || states.assessments === 'stale'
+            ? '' : resourceMessages[states.assessments],
+          states.assets !== 'restricted', states.assessments === 'stale' ? resourceMessages.stale : '');
+      } else if (evidenceChanged) {
+        renderEvidence();
+      }
       if (!selectionRestored && (states.assessments === 'available' || states.assessments === 'empty')) {
         selectionRestored = true;
         if (hasContextParam('assessment')) {

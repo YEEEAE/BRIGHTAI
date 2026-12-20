@@ -443,3 +443,78 @@
 - Visual verification: NOT PERFORMED.
 - Operational acceptance: NOT VERIFIED.
 - Production readiness: NOT CERTIFIED.
+
+## G-D12 — Governed Interaction Choreography
+
+**PARTIAL** في التنفيذ المصدري وتنفيذ التصميم.
+
+خط الأساس النظيف `48b421c2018b8a87b034325ea411538848bb9ab9` على `main`. المرجع `stitch_bright_ai_design_system/3_4/code.html` بتسلسلي 9 و10 ومواصفات تقليل الحركة.
+
+أُعيد استخدام `Skeleton` و`revealAigasSurface` و`appFetch` و`selection-store` وعارض Rich Output. استُخدم Git وrg وقراءة المصدر ومهارة frontend-design.
+
+### سجل الإغلاق
+
+| البند | الحالة | الملفات والدالة | التنفيذ | المتبقي |
+| --- | --- | --- | --- | --- |
+| GC-01 · Shared interaction states | PARTIAL | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts` · `LabRequestError / loadWorkspace` | فصل نتائج الطلب عن القرار الخادمي، والتحميل الأولي عن التحديث. | دلالات PARTIAL وRECOVERING غير موحدة في جميع الأسطح. |
+| GC-02 · Intelligent skeletons | PARTIAL | `src/features/governance-lab/app/LabApp.astro`, `src/components/design-system/Skeleton.astro`, `src/styles/aigas/components.css`, `src/features/governance-lab/firewall/parts/EvidencePanel.astro`, `src/features/governance-lab/firewall/parts/QueuePanel.astro`, `src/features/governance-lab/human-gate/Workspace.astro`, `src/features/governance-lab/ledger/Chain.astro`, `src/features/governance-lab/risk-engine/Explorer.astro`, `src/features/governance-lab/risk-engine/Workspace.astro`, `src/features/governance-lab/secure-chat/parts/MessageStream.astro`, `src/features/governance-lab/workspace/KernelWorkflows.astro` · `Skeleton` | هياكل مرتبطة بمسار العمل وطابور الفحوص وأدلته وتقييمات المخاطر وأدلتها وقائمة الموافقات وسجل Ledger والرد المنظم في Secure Chat. | بعض أسطح الفاحص والتحليلات الفرعية تستخدم حالة نصية بدل الهيكل. |
+| GC-03 · Loading-to-content transitions | PARTIAL | `src/scripts/lab-app.ts`, `src/scripts/aigas-motion.ts` · `loadWorkspace / revealAigasSurface` | يُزال الهيكل من حالة القراءة المحلية أو انتظار الاستدلال. يظهر السطح عند اعتماد الاستجابة دون انتظار الحركة. | حركة الدخول موجودة على الأسطح التي تستخدم revealAigasSurface. لم تُعمم على كل مورد. |
+| GC-04 · Independent resource loading | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/risk-engine/controller.ts` · `loadWorkspace` | تُنشر قراءات Kernel والمخاطر بصورة مستقلة. Human Gate يعرض الطابور قبل اكتمال الأصول والتقييمات. تتوازى قراءتا طابور Firewall والأدلة. Secure Chat يتيح التقييم بعد قراءته قبل أسماء الأصول. | بعض التجميعات المرجعية تبقى مرتبطة. لا قراءة مستقلة لسجل محادثة دائم ضمن العقد الحالي. |
+| GC-05 · Context-preserving refresh | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/kernel/controller.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/shared/interaction.ts`, `src/features/governance-lab/risk-engine/explorer.ts`, `src/features/governance-lab/shared/selection-store.ts`, `src/features/governance-lab/firewall/controller.ts` · `finishContextRestore / captureResourceView` | يستعيد AI Firewall الفحص أو حدث السجل المؤكد من التبويب نفسه، وصفوف الأدلة الموسعة، وحالة الفاحص وموضع تمريره. تحفظ إعادة الرسم التركيز والتمرير داخل الفاحص. | تخضع الاستعادة لبقاء المورد متاحًا في القراءة المصرح بها. سياقات الفواحص الأخرى تظل بحسب عقود منتجاتها. |
+| GC-06 · Error classification and presentation | PARTIAL | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts` · `responseFailure / call` | رسائل عربية من رموز العقد وحالة HTTP مع حجب الرسائل الخام. | التغطية السياقية والحقول تختلف حسب المتحكم. |
+| GC-07 · Governed retry eligibility | PARTIAL | `src/features/governance-lab/shared/interaction.ts`, `src/scripts/lab-app.ts` · `canRetryRead / recordsOperation / post` | حصر قفل الكتابة في المسارات المعروفة وعدم إعادة إرسالها تلقائيًا. | المصفوفة لا تعمل كضابط موحد لكل إمكانات المنتج. |
+| GC-08 · Unknown outcome recovery | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/human-gate/controller.ts`, `src/features/governance-lab/risk-engine/controller.ts`, `src/features/governance-lab/shared/selection-store.ts` · `post / reconcileWrites / updateWriteRecovery` | يحفظ المسار ومعرّف طلب Firewall قبل الإرسال في مخزن التبويب المعزول. تستأنف التسوية بقراءات Ledger والموافقات والمسارات وملخص المساحة. | عند غياب مطابقة موثوقة يبقى المسار مقفولًا في التبويب. إنشاء التقييم أو الموافقة أو الأصل أو المسار وطلب المعلومات الجديد لا تملك مطابقة عامة. الاستئناف مشروط ببقاء الجلسة والتبويب وإتاحة التخزين والقراءة. |
+| GC-09 · Rate limits and quotas | PARTIAL | `src/features/governance-lab/shared/interaction.ts`, `src/features/governance-lab/secure-chat/controller.ts` · `responseFailure / submit` | تمييز الحصة عن HTTP 429 وتقييد زر التكرار في المحادثة. | Retry-After العددي فقط، ودون قفل مؤقت موحد على عناصر التحكم. |
+| GC-10 · Session and stale request protection | PARTIAL | `src/scripts/lab-app.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/shared/selection-store.ts` · `load / runServerSearch / loadChecks` | إعادة استخدام نطاق الجلسة والمستخدم والمستأجر لمفاتيح استعادة الفحص والكتابات المعلقة. يحذف تغيير النطاق تلك المفاتيح وتُسقط استجابات التسوية القديمة. | الحماية تمتد للتبويب نفسه. لا تسوية موحدة بين التبويبات أو بعد بدء جلسة أخرى. |
+| GC-11 · Six-product integration | PARTIAL | `src/features/governance-lab/kernel/controller.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/risk-engine/controller.ts`, `src/features/governance-lab/human-gate/controller.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/secure-chat/controller.ts` · `Product controllers` | ربط التحميل والتحديث بالموارد المحلية للمنتجات الستة، وربط مخرجاتها الاستشارية بالعارض المركزي. | بقيت حدود تسوية نتيجة الكتابة، وبعض الموارد الثانوية، والتحقق التشغيلي. |
+| GC-12 · Generative UI recovery | PARTIAL | `src/scripts/ai-response-renderer.ts`, `src/features/governance-lab/secure-chat/sections/messages.ts`, `src/features/governance-lab/capabilities/controller.ts`, `src/features/governance-lab/firewall/controller.ts`, `src/features/governance-lab/firewall/sections/capabilities.ts`, `src/features/governance-lab/human-gate/controller.ts`, `src/features/governance-lab/kernel/controller.ts`, `src/features/governance-lab/ledger/controller.ts`, `src/features/governance-lab/risk-engine/controller.ts`, `src/features/governance-lab/secure-chat/controller.ts` · `renderGenerativeUI` | تعافي Rich Output المرافق في مداخل الاستشارة الستة. يعزل العارض خطأ الكتلة ويُبقي الأجزاء المتاحة ويوقف الإجراءات عند العرض الجزئي. | التعافي يعتمد على المخرج الغني المرافق عند وجوده. التحقق الدلالي يبقى من مسؤولية العقود الخادمية. |
+| GC-13 · Governed action pending states | PARTIAL | `src/scripts/ai-response-renderer.ts`, `src/scripts/lab-app.ts` · `renderGovernedActions / post` | العارض يحافظ على قفل الإجراء عند نتيجة غير مؤكدة، وطلب المعلومات محمي عبر مسار الكتابة. | تسوية النتيجة عبر إعادة رسم السطح محدودة بحياة الصفحة. |
+| GC-14 · Reduced motion and responsive presentation | PARTIAL | `src/styles/aigas/components.css`, `src/scripts/aigas-motion.ts` · `Skeleton / revealAigasSurface` | هياكل ساكنة، قياسات منطقية، واحترام تفضيل تقليل الحركة في الدخول. | المقاسات المطلوبة لم تُعاين وفق توجيه المالك. |
+| GC-15 · Documentation closure | CLOSED | `Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md`, `Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json` · `G-D12` | سجل الإغلاق والمصفوفتان وحدود القبول. | الحزمة المصدرية جزئية. |
+
+### أهلية إعادة المحاولة
+
+| العملية | السلوك |
+| --- | --- |
+| Read-only retrieval | تحديث صريح. إعادة المصادقة الحالية لقراءات GET/HEAD تبقى ضمن appFetch. |
+| Deterministic computation | تشغيل صريح، بحسب عقد العملية. لا يكتسب POST أهلية عامة من كونه حتميًا. |
+| Advisory inference | إرسال صريح فقط. Secure Chat يعيد استخدام معرّف العملية عند إعادة المحاولة المؤهلة. |
+| Idempotent mutation | يُحفظ request_id لفحص Firewall قبل الإرسال. المطابقة مع firewall.checked تُظهر النتيجة من دون إعادة إرسال. |
+| Non-idempotent mutation | يبقى مسار الإرسال مقفولًا بعد العودة في التبويب والجلسة نفسيهما إذا لم يعرض العقد مرجع ربط يثبت النتيجة. |
+| Human approval decision | تُقرأ حالة القرار المسجل لذات الطلب. لا تُنسب إلى محاولة المتصفح المعلقة. لا إعادة إرسال تلقائية. |
+| Governed workflow execution | لا إعادة تلقائية. راجع حالة المسار والأحداث المسجلة. لا تسوية عامة جديدة. |
+
+### تغطية المنتجات
+
+I = IMPLEMENTED، P = PARTIAL، N = NOT APPLICABLE، U = NOT SUPPORTED BY CURRENT CONTRACT.
+
+| المنتج | أولي | مورد | تحديث | إتاحة جزئية | خطأ | قراءة | استدلال | كتابة | نتيجة مجهولة | سياق | تقليل الحركة |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kernel | I | P | P | P | P | P | P | N | N | P | I |
+| Firewall | I | P | P | P | P | P | P | P | P | P | I |
+| Risk Engine | I | P | P | P | P | P | P | P | P | P | I |
+| Human Gate | I | P | P | P | P | P | P | P | P | P | I |
+| Ledger | I | I | P | P | P | P | P | N | N | P | I |
+| Secure Chat | I | P | P | P | P | P | P | N | P | P | I |
+
+- **Kernel** — قراءات مستقلة للمسارات والموافقات والأحداث والمخاطر. يحتفظ النشاط بالقراءة السابقة عند التعذر العابر.
+- **Firewall** — استعادة الفحص أو الحدث والأدلة المفتوحة والفاحص في التبويب المصرح به، ومطابقة نتيجة الفحص بمعرّف الطلب في سجل الأدلة.
+- **Risk Engine** — نشر كل مورد عند اكتماله وإبقاء التحديد والتحليل والمسودة عند فشل قراءة عابرة.
+- **Human Gate** — عرض طابور الموافقات مستقلًا عن مدخلات الإنشاء، وقف القرار عند قدم الطابور.
+- **Ledger** — حفظ البحث وفتح التفاصيل والتمرير في القوائم، وقفل الاستشارة للحدث أثناء طلبها.
+- **Secure Chat** — تحميل سياق التقييم دون انتظار أسماء الأصول، وإبقاء المحادثة مع منع الإرسال عند تعذر التقييم.
+
+### الاستعادة والتسوية بعد العودة
+
+- يُحفظ مرجع العملية قبل الإرسال في نطاق الجلسة والمستخدم والمستأجر داخل التبويب. يتضمن المسار ومعرّف فحص Firewall عند وجوده. المدخلات ونصوص القرارات والأدلة خارج التخزين.
+- تطابق قراءة Ledger معرّف طلب Firewall. وتعرض قراءتا الموافقات والمسارات القرار المسجل أو رد المعلومات أو حالة الإلغاء للمورد نفسه. يثبت ملخص المساحة تسجيل الموافقة المطلوبة.
+- تظل العمليات بلا مرجع ربط دقيق غير مؤكدة ويظل إرسال المسار مقفولًا في التبويب. أثر القفل مشروط بتوفر التخزين وبقاء الجلسة نفسها. غياب السجل أو رفض قراءته لا يحسم نتيجة الكتابة.
+
+ملفات التنفيذ المعدلة مدرجة أيضًا في `modified_source_files` في سجل القبول.
+
+G-D13 عبر stitch_bright_ai_design_system/4_4/code.html. نقاط التكامل هي تركيز التعافي والحوارات، الأدراج في RTL، وانتقال الموارد الفرعية مع بقاء المحتوى المتاح.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

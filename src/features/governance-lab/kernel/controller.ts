@@ -1,3 +1,4 @@
+import { canRetryRead, captureResourceView } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse, type GenerativeUi, type RichOutput } from '../../../scripts/ai-response-renderer';
@@ -156,6 +157,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let writable = false;
   let loadingList = false;
   let loadingDetail = false;
+  let detailIssue = '';
   let busy = false;
   let detailRequest = 0;
   let summaryRequest = 0;
@@ -187,6 +189,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     });
   }
   let loadError = '';
+  let staleResources = { approvals: false, ledger: false, assessments: false };
   let resourceIssues = { approvals: '', ledger: '', assessments: '' };
   let aiBusy = false;
   let aiRequest = 0;
@@ -281,6 +284,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   }
 
   function renderList() {
+    const restoreView = captureResourceView(list, 'data-workflow-id');
     list.replaceChildren();
     const visible = filteredWorkflows();
     for (const workflow of visible) {
@@ -310,6 +314,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       list.append(item);
     }
     syncSelection();
+    restoreView();
   }
 
   function renderDetail() {
@@ -365,6 +370,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
         ordered.append(item);
       }
       stepsHost.append(ordered);
+    } else if (detailIssue) {
+      stepsHost.append(node('p', 'workflow-meta', detailIssue));
     } else if (loadingDetail) {
       stepsHost.append(node('p', 'workflow-meta', 'جارٍ تحميل الانتقالات المسجلة…'));
     } else {
@@ -398,7 +405,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   async function selectWorkflow(id: string, focusHeading = false) {
     if (busy) return;
     const selectionChanged = selectedId !== id;
-    if (focusHeading && !selectionChanged && (loadingDetail || detail)) return;
+    if (focusHeading && !selectionChanged && (loadingDetail || (detail && !detailIssue))) return;
     if (selectionChanged) {
       if (focusHeading || pendingEvent?.source === 'workflow') pendingEvent = null;
       requestedWorkflow = false;
@@ -414,6 +421,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
         : 'المساحة للقراءة فقط؛ التحليل الاستشاري غير متاح.');
     }
     const request = ++detailRequest;
+    detailIssue = '';
     loadingDetail = true;
     renderDetail();
     syncSelection();
@@ -423,7 +431,6 @@ export function mountKernel(root: HTMLElement, services: Services) {
       if (request !== detailRequest || selectedId !== id) return;
       detail = data;
       loadingDetail = false;
-      selectedStep = null;
       renderDetail();
       persistContext();
       if (focusHeading) {
@@ -437,11 +444,13 @@ export function mountKernel(root: HTMLElement, services: Services) {
       }
     } catch (error) {
       if (request !== detailRequest || selectedId !== id) return;
-      detail = null;
+      if (!canRetryRead(error)) detail = null;
+      detailIssue = detail ? 'تعذر تحديث تفاصيل المسار. تظهر آخر قراءة متاحة.' : errorMessage(error);
       loadingDetail = false;
       renderDetail();
+      if (detail) stepsHost.prepend(node('p', 'workflow-meta', detailIssue));
       const code = errorCode(error);
-      setSummaryState(blockedCodes.has(code) ? 'blocked' : code && unavailableCodes.has(code) ? 'unavailable' : 'error', errorMessage(error));
+      if (!detail || !summaryResult.childElementCount) setSummaryState(blockedCodes.has(code) ? 'blocked' : code && unavailableCodes.has(code) ? 'unavailable' : 'error', errorMessage(error));
     } finally {
       if (request === detailRequest) {
         loadingDetail = false;
@@ -454,7 +463,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     if (loadingList || busy) return;
     loadingList = true;
     syncControls();
-    setListState('loading', 'جارٍ تحميل مسارات العمل…');
+    setListState(workflowsLoaded ? 'refreshing' : 'loading', workflowsLoaded ? 'جارٍ تحديث مسارات العمل…' : 'جارٍ تحميل مسارات العمل…');
     renderOverview();
     renderBreakdowns();
     try {
@@ -491,15 +500,12 @@ export function mountKernel(root: HTMLElement, services: Services) {
       }
       requestedWorkflow = false;
       const next = available ? selectedId! : workflows[0].id;
-      detail = null;
-      selectedStep = null;
-      clearSummaryOutput();
-      clearAiOutput();
-      setSummaryState(writable ? 'idle' : 'blocked', writable
-        ? 'جارٍ تحميل تفاصيل مسار العمل…'
-        : 'المساحة للقراءة فقط؛ التحليل الاستشاري غير متاح.');
       await selectWorkflow(next, false);
     } catch (error) {
+      if (workflowsLoaded && canRetryRead(error)) {
+        setListState('error', 'تعذر التحديث. تظهر آخر قائمة مقروءة.');
+        return;
+      }
       workflows = [];
       workflowsLoaded = true;
       workflowsError = errorMessage(error);
@@ -525,7 +531,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     summaryResult.replaceChildren();
     summaryResult.dataset.state = 'success';
     if (result.generative_ui) {
-      renderGenerativeUI(summaryResult, result.generative_ui, { reveal: true });
+      renderGenerativeUI(summaryResult, result.generative_ui, { reveal: true, richFallback: result.intelligence?.rich_output });
     } else if (result.intelligence?.rich_output) {
       renderRichResponse(summaryResult, result.intelligence.rich_output, { reveal: true });
     } else {
@@ -602,7 +608,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
 
   function reconcileTimelineSelection() {
     if (pendingEvent) {
-      const available = pendingEvent.source === 'workflow' ? detail?.workflow.evidence_events ?? (detail ? [] : null) : resourceIssues.ledger ? null : ledger;
+      const available = pendingEvent.source === 'workflow' ? detail?.workflow.evidence_events ?? (detail ? [] : null) : (resourceIssues.ledger && !staleResources.ledger) ? null : ledger;
       if (available) {
         const record = available.find(entry => entry.id === pendingEvent?.eventId);
         selectedTimelineEvent = record ? { ...record, source: pendingEvent.source } : null;
@@ -614,6 +620,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
     const selected = selectedTimelineEvent;
     if (!selected) return;
     if (selected.source === 'workflow' && loadingDetail) return;
+    if (selected.source === 'activity' && staleResources.ledger) {
+      timelineNotice = resourceIssues.ledger;
+      return;
+    }
     if (selected.source === 'activity' && resourceIssues.ledger) {
       timelineNotice = resourceIssues.ledger;
       selectedTimelineEvent = null;
@@ -1032,7 +1042,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderActivity() {
     if (!activitySection) return;
     activitySection.replaceChildren();
-    if (loadError || resourceIssues.ledger) {
+    if (loadError || (resourceIssues.ledger && !staleResources.ledger)) {
       if (activityState) {
         activityState.dataset.state = 'error';
         activityState.textContent = loadError || resourceIssues.ledger;
@@ -1049,8 +1059,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
     const sorted = ledger.slice().sort((left, right) => right.sequence_no - left.sequence_no);
     const filtered = sorted.filter(entry => activityFilter === 'ALL' || activityCategory(entry.event_type) === activityFilter);
     if (activityState) {
-      activityState.dataset.state = filtered.length ? 'ready' : 'empty';
-      activityState.textContent = filtered.length
+      activityState.dataset.state = staleResources.ledger ? 'error' : filtered.length ? 'ready' : 'empty';
+      activityState.textContent = staleResources.ledger ? 'تعذر تحديث النشاط. تظهر آخر قراءة ناجحة.' : filtered.length
         ? `${filtered.length} حدثًا مطابقًا${activityFilter === 'ALL' ? '' : ' لتصفية النشاط'} · أحدث ${Math.min(filtered.length, 20)} معروضة.`
         : (ledger.length ? 'لا أحداث مطابقة للتصفية المختارة.' : 'لا توجد أحداث تشغيل مسجلة بعد.');
     }
@@ -1095,7 +1105,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderPending() {
     if (!pendingHost) return;
     pendingHost.replaceChildren();
-    if (loadError || resourceIssues.approvals) {
+    if (loadError || (resourceIssues.approvals && !staleResources.approvals)) {
       if (pendingState) {
         pendingState.dataset.state = 'error';
         pendingState.textContent = loadError || resourceIssues.approvals;
@@ -1113,8 +1123,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
       .filter(item => (item.derived_status ?? item.status) === 'PENDING')
       .sort((left, right) => String(right.created_at ?? '').localeCompare(String(left.created_at ?? '')));
     if (pendingState) {
-      pendingState.dataset.state = pending.length ? 'ready' : 'empty';
-      pendingState.textContent = pending.length
+      pendingState.dataset.state = staleResources.approvals ? 'error' : pending.length ? 'ready' : 'empty';
+      pendingState.textContent = staleResources.approvals ? 'تعذر تحديث طلبات المراجعة. تظهر آخر قراءة ناجحة.' : pending.length
         ? `${pending.length} طلب مراجعة بانتظار قرار بشري.`
         : 'لا توجد طلبات مراجعة معلقة حاليًا.';
     }
@@ -1314,12 +1324,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
   async function refreshAll() {
     if (busy) return;
     setOpsStatus('loading', 'جارٍ تحديث مساحة العمل…');
-    clearAiOutput();
     try {
-      await Promise.resolve(services.refresh?.());
-      await loadWorkflows();
-      await loadOperational();
-      setOpsStatus('success', 'حُدّثت بيانات مسار العمل والمؤشرات من الخادم.');
+      await Promise.all([services.refresh ? services.refresh() : loadWorkflows(), loadOperational()]);
+      setOpsStatus('idle', 'انتهت طلبات التحديث. تظهر نتيجة كل قراءة في قسمها.');
     } catch (error) {
       setOpsStatus(statusLabel(errorStatus(error), errorCode(error)), errorMessage(error));
     }
@@ -1366,6 +1373,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     const target = node('div', 'kops-ai-result__body');
     if (result.generative_ui) {
       renderGenerativeUI(target, result.generative_ui, {
+        richFallback: result.intelligence?.rich_output,
         executeAction: async () => ({
           ok: false,
           message: 'الإجراءات المقترحة استشارية هنا؛ نفّذها من المنتج المختص ضمن صلاحياتك.',
@@ -1482,7 +1490,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
       summary = data.summary ?? null;
       summaryLoaded = true;
     }
+    if (data.ledger !== undefined && staleResources.ledger && !data.staleResources?.ledger) timelineNotice = '';
     if (data.resourceIssues) resourceIssues = data.resourceIssues;
+    if (data.staleResources) staleResources = data.staleResources;
     if (data.approvals !== undefined) approvals = Array.isArray(data.approvals) ? data.approvals : [];
     if (data.ledger !== undefined) ledger = Array.isArray(data.ledger) ? data.ledger : [];
     if (data.assessments !== undefined) assessments = Array.isArray(data.assessments) ? data.assessments : [];

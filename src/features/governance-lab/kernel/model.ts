@@ -122,6 +122,7 @@ export type KernelWorkspaceData = {
   approvals?: KernelApproval[];
   ledger?: KernelLedgerEntry[];
   assessments?: KernelAssessment[];
+  staleResources?: { approvals: boolean; ledger: boolean; assessments: boolean };
   resourceIssues?: { approvals: string; ledger: string; assessments: string };
 };
 

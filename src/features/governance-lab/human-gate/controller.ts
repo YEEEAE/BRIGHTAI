@@ -1,3 +1,4 @@
+import { captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { assessmentLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
@@ -66,6 +67,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const createAssessment = get<HTMLSelectElement>('[data-approval-assessment]');
   const createResult = get('[data-approval-result]');
 
+  const unconfirmedDecisions = new Set<string>();
+  let unconfirmedCreation = false;
+  let staleQueue = false;
   let approvals: Approval[] = [];
   let assets: Asset[] = [];
   let assessments: Assessment[] = [];
@@ -97,7 +101,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   function syncControls() {
     const approval = selected();
     const busy = deciding || asking() || creating;
-    const canDecide = writable && !!approval && approval.can_decide && approval.derived_status === 'PENDING' && !busy;
+    const canDecide = writable && !staleQueue && !!approval && approval.can_decide && approval.derived_status === 'PENDING' && !busy && !unconfirmedDecisions.has(approval.id);
     submit.disabled = !canDecide;
     reset.disabled = busy;
     for (const input of decisionInputs) input.disabled = !canDecide;
@@ -107,7 +111,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     for (const control of Array.from(createForm.elements)) {
       if (control instanceof HTMLButtonElement || control instanceof HTMLInputElement
         || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement) {
-        control.disabled = creating || !writable || Boolean(supportingDataIssue);
+        control.disabled = creating || (unconfirmedCreation && control instanceof HTMLButtonElement) || !writable || Boolean(supportingDataIssue);
       }
     }
     for (const chip of chips) chip.disabled = busy || !approvals.length;
@@ -313,7 +317,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     count.textContent = `${filtered.length} / ${approvals.length}`;
     clear.hidden = !query && !status;
     empty.hidden = !loadState.hidden || !approvals.length || filtered.length > 0;
+    const restoreView = captureResourceView(queue, 'data-approval-select');
     queue.replaceChildren(...filtered.map(queueItem));
+    restoreView();
     if (!approvals.length && loadState.hidden) {
       queue.replaceChildren(element('li', 'hg-empty', 'لا توجد طلبات داخل مساحة التجربة بعد.'));
     }
@@ -357,6 +363,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const actions = element('div', 'hg-queue-actions');
     const selectButton = element('button', 'btn-secondary', 'راجع الطلب');
     selectButton.type = 'button';
+    selectButton.dataset.approvalSelect = approval.id;
     selectButton.addEventListener('click', () => setSelected(approval.id, true));
     actions.append(selectButton);
     const ledgerHref = approvalLedgerLink(approval);
@@ -473,7 +480,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const approval = selected();
-    if (!approval || deciding) return;
+    if (!approval || deciding || staleQueue || unconfirmedDecisions.has(approval.id)) return;
     if (!approval.can_decide || approval.derived_status !== 'PENDING' || !writable) {
       showError(blockText(approval) || 'القرار غير متاح لهذا الحساب.');
       return;
@@ -509,8 +516,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       }
       await services.refresh();
     } catch (cause) {
-      if (selectedId === approval.id) showError((cause as Error).message);
+      if (cause instanceof LabRequestError && cause.unknownOutcome) unconfirmedDecisions.add(approval.id);
       await services.refresh().catch(() => undefined);
+      if (selectedId === approval.id) showError((cause as Error).message);
     } finally {
       deciding = false;
       form.removeAttribute('aria-busy');
@@ -541,7 +549,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       }>(`approvals/${approval.id}/advisory`, {});
       if (advisoryRequest !== request || !root.isConnected) return;
       if (result.generative_ui) {
-        renderGenerativeUI(advisoryResult, result.generative_ui, { reveal: true });
+        renderGenerativeUI(advisoryResult, result.generative_ui, { reveal: true, richFallback: result.intelligence?.rich_output });
       } else if (result.intelligence?.rich_output) {
         renderRichResponse(advisoryResult, result.intelligence.rich_output, { reveal: true });
       } else {
@@ -589,7 +597,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   });
   createForm.addEventListener('submit', async event => {
     event.preventDefault();
-    if (creating || !writable) return;
+    if (creating || unconfirmedCreation || !writable) return;
     const title = createTitle.value.trim();
     if (title.length < 2) {
       createResult.textContent = 'اكتب عنوانًا للطلب بحرفين على الأقل.';
@@ -613,6 +621,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       await services.refresh();
       if (result.approval?.id) setSelected(result.approval.id);
     } catch (cause) {
+      unconfirmedCreation = cause instanceof LabRequestError && cause.unknownOutcome;
       createResult.textContent = (cause as Error).message;
     } finally {
       creating = false;
@@ -621,11 +630,26 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   });
 
   return {
+    showStaleQueue() {
+      staleQueue = true;
+      loadState.dataset.state = 'error';
+      loadState.hidden = false;
+      loadState.textContent = 'تعذر تحديث طلبات المراجعة. تظهر آخر قائمة مقروءة. حدّثها قبل تسجيل قرار.';
+      syncControls();
+    },
+    updateSupporting(nextAssets: Asset[], nextAssessments: Assessment[], issue: string) {
+      assets = nextAssets;
+      assessments = nextAssessments;
+      supportingDataIssue = issue;
+      updateCreateOptions();
+      render();
+    },
     setSupportingDataIssue(message: string) {
       supportingDataIssue = message;
       syncControls();
     },
     setUnavailable(message: string) {
+      loadState.dataset.state = 'error';
       approvals = [];
       selectedId = null;
       clearAdvisory();
@@ -641,6 +665,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       syncControls();
     },
     update(nextApprovals: Approval[], nextAssets: Asset[], nextAssessments: Assessment[], nextRole: string | null) {
+      staleQueue = false;
+      loadState.dataset.state = 'ready';
       loadState.hidden = true;
       loadState.textContent = '';
       const previous = selected();

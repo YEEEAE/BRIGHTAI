@@ -1,4 +1,5 @@
 ---
+import Skeleton from '../../../components/design-system/Skeleton.astro';
 import { scenarioPresets } from './types';
 import InformationRequestPanel from './InformationRequestPanel.astro';
 import './styles.css';
@@ -35,7 +36,8 @@ import './styles.css';
           </label>
           <button type="button" class="btn-secondary" data-hg-clear hidden>امسح التصفية</button>
         </div>
-        <p class="hg-empty" data-hg-load-state role="status" aria-live="polite">جارٍ تحميل طلبات المراجعة…</p>
+        <p class="hg-empty" data-hg-load-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل طلبات المراجعة…</p>
+        <Skeleton class="aigas-resource-placeholder" variant="queue" lines={3} />
         <p class="hg-empty" data-hg-empty hidden>لا توجد طلبات مطابقة داخل مساحة العمل.</p>
         <ul aria-labelledby="hg-queue-title" class="hg-queue" data-approvals></ul>
       </section>

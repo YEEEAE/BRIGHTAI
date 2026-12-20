@@ -1,10 +1,13 @@
+import { recordsOperation } from './interaction';
 import { safeResourceId } from './contextual-navigation';
 
+export const MAX_PENDING_WRITES = 12;
 type Selections = {
+  writes: Record<string, string>;
   view: Partial<Record<string, { scroll: number; inspector: boolean }>>;
   ledger: { eventId: string };
   kernel: { workflowId: string; eventId: string; source: 'workflow' | 'activity'; filter: string };
-  firewall: { checkId: string };
+  firewall: { checkId: string; eventId?: string; evidenceIds?: string[]; inspectorScroll?: number };
   'human-gate': { approvalId: string };
   'risk-engine': {
     assessmentId: string;
@@ -80,8 +83,23 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
       }
       return views;
     }
+    case 'writes': {
+      const entries = Object.entries(fields).filter(([path, reference]) =>
+        /^[a-z0-9/-]{1,125}$/.test(path) && recordsOperation(path)
+        && (reference === '' || (typeof reference === 'string' && /^[a-f0-9-]{36}$/i.test(reference))));
+      return Object.fromEntries(entries.slice(0, MAX_PENDING_WRITES));
+    }
     case 'ledger': return id('eventId') ? { eventId: id('eventId') } : null;
-    case 'firewall': return id('checkId') ? { checkId: id('checkId') } : null;
+    case 'firewall': {
+      const eventId = id('eventId');
+      const checkId = id('checkId');
+      if (!checkId && !eventId) return null;
+      const evidenceIds = Array.isArray(fields.evidenceIds)
+        ? fields.evidenceIds.slice(0, 12).map(safeResourceId).filter((value): value is string => value !== null) : [];
+      const inspectorScroll = typeof fields.inspectorScroll === 'number' && Number.isFinite(fields.inspectorScroll)
+        ? Math.max(0, Math.min(100000, fields.inspectorScroll)) : 0;
+      return { checkId, eventId, evidenceIds, inspectorScroll };
+    }
     case 'human-gate': return id('approvalId') ? { approvalId: id('approvalId') } : null;
     case 'risk-engine': return cleanRisk(fields);
     case 'kernel': {

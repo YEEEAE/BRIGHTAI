@@ -1,12 +1,13 @@
 ---
 interface Props {
   lines?: number;
+  variant?: 'metrics' | 'matrix' | 'table' | 'timeline' | 'inspector' | 'conversation' | 'queue' | 'workflow' | 'structured';
   class?: string;
 }
-const { lines = 1, class: className } = Astro.props;
+const { lines = 1, variant, class: className } = Astro.props;
 const widths = [100, 72, 48, 86, 34];
 ---
-<div class:list={['aigas-skeleton-group', className]} aria-hidden="true">
+<div class:list={['aigas-skeleton-group', className]} data-skeleton-variant={variant} aria-hidden="true">
   {Array.from({ length: Math.max(1, lines) }, (_, index) => (
     <span class="aigas-skeleton" data-width={widths[index % widths.length]}></span>
   ))}

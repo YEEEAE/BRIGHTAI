@@ -47,6 +47,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
   let selectedCell: CellSelection | null = null;
   let cellFilter = '';
   let unavailable = '';
+  let freshnessNotice = '';
   let notice = '';
   let visibleInMatrix: Assessment[] = [];
   let active: Assessment | undefined;
@@ -317,7 +318,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
       selectionState.textContent = message;
     }
     renderFilters();
-    get('[data-risk-register-status]').textContent = unavailable || (visible.length
+    get('[data-risk-register-status]').textContent = unavailable || freshnessNotice || (visible.length
       ? `${visible.length} تقييم معروض${selected && !active ? ' · التقييم المحدد خارج نطاق العرض' : ''}`
       : items.length ? '0 تقييم يطابق الفلاتر الحالية.' : 'لا توجد تقييمات محفوظة ضمن البيانات المتاحة.');
     get('[data-risk-register]').replaceChildren(...visible.map(record => row(record)));
@@ -490,9 +491,10 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
         cellFilter,
       };
     },
-    update(assets: Asset[], assessments: Assessment[], saved?: Assessment, status = '', allowUnlistedAssets = true) {
+    update(assets: Asset[], assessments: Assessment[], saved?: Assessment, status = '', allowUnlistedAssets = true, freshness = '') {
       const previous = asset.value;
       unavailable = status;
+      freshnessNotice = freshness;
       assetNames = new Map(assets.map(item => [item.id, item.name]));
       items = assessments.filter(record => allowUnlistedAssets || assets.some(item => item.id === record.asset_id))
         .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));

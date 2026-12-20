@@ -1,3 +1,4 @@
+import { captureResourceView } from '../../shared/interaction';
 // R12.8.2-G-D03 — verified evidence inspector.
 // Ledger rows are shown as recorded references; chain integrity is reported
 // only from the server's explicit verification result.
@@ -17,6 +18,8 @@ export type EvidenceView = {
   records: LedgerEntry[];
   loading: boolean;
   error: string | null;
+  stale?: boolean;
+  restoredEvidenceIds?: string[];
   chain: ChainState;
 };
 
@@ -44,9 +47,11 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
   if (!list) return;
 
   const selectedId = view.event?.id ?? '';
+  const restoreView = captureResourceView(list, 'data-evidence-id');
   const openRows = new Set(list.dataset.selectedId === selectedId
     ? Array.from(list.querySelectorAll<HTMLButtonElement>('button[aria-expanded="true"]'), button => button.dataset.evidenceId)
     : []);
+  for (const id of view.restoredEvidenceIds ?? []) openRows.add(id);
   list.dataset.selectedId = selectedId;
   clear(list);
   const line = chainLine(view.chain);
@@ -63,7 +68,7 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
   }
   if (view.error) {
     setState(state, 'error', view.error);
-    return;
+    if (!view.stale || !view.records.length) return;
   }
   if (!view.event) {
     setState(state, 'empty', 'اختر حدثًا لعرض الأحداث المرتبطة من سجل الأدلة.');
@@ -73,7 +78,7 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
     setState(state, 'empty', 'لا توجد أحداث سجل مرتبطة بهذا الحدث ضمن النطاق المصرّح به.');
     return;
   }
-  setState(state, 'ready', `${view.records.length} حدث سجل مرتبط بالحدث المحدد.`);
+  if (!view.stale) setState(state, 'ready', `${view.records.length} حدث سجل مرتبط بالحدث المحدد.`);
 
   view.records.forEach((entry, index) => {
     const source = sourceProduct(entry.event_type);
@@ -130,4 +135,5 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
     item.append(toggle, detail);
     list.append(item);
   });
+  restoreView();
 }

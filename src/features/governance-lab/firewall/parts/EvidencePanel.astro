@@ -1,4 +1,5 @@
 ---
+import Skeleton from '../../../../components/design-system/Skeleton.astro';
 // R12.8.2-G-D03 — Verified evidence inspector (progressive disclosure).
 // Hash presence is never presented as chain integrity; verification is asked
 // from the server explicitly.
@@ -16,5 +17,6 @@
   </header>
   <p class="fwi-state" data-fwi-chain-state data-state="idle" role="status" aria-live="polite">لم يُطلب التحقق من السلسلة في هذه الجلسة.</p>
   <p class="fwi-state" data-fwi-evidence-state data-state="idle" role="status" aria-live="polite"></p>
+  <Skeleton class="aigas-resource-placeholder" variant="timeline" lines={3} />
   <ol class="fwi-evidence__list" data-fwi-evidence-list></ol>
 </section>

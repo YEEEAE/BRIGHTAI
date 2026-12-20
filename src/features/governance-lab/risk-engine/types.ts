@@ -28,13 +28,14 @@ export type Asset = { id: string; name: string; purpose: string; data_class: str
 import type { RichOutput } from '../../../scripts/ai-response-renderer';
 export type Advisory = { explanation: string; controls: string; treatment: string };
 export type AdvisoryResponse = { advisory: Advisory; inference_id?: string; model?: string; evidence_hash?: string; workflow_id?: string; intelligence?: { rich_output?: RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi };
-export type ResourceState = 'loading' | 'available' | 'empty' | 'unavailable' | 'restricted' | 'failed';
+export type ResourceState = 'loading' | 'available' | 'empty' | 'unavailable' | 'restricted' | 'failed' | 'stale';
 export const resourceMessages: Record<ResourceState, string> = {
   loading: 'جارٍ التحميل…',
   available: 'متاح',
   empty: 'لا توجد سجلات متاحة.',
   unavailable: 'المورد غير متاح حاليًا.',
   restricted: 'القراءة مقيدة بالصلاحيات.',
+  stale: 'تعذر التحديث. تظهر آخر قراءة متاحة.',
   failed: 'تعذر التحميل. أعد تحميل مساحة العمل للمحاولة.',
 };
 

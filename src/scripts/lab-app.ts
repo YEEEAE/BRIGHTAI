@@ -1,4 +1,6 @@
-import { loadSelection, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
+import { canRetryRead, LabRequestError, recordsOperation, responseFailure } from '../features/governance-lab/shared/interaction';
+import { cancelAigasReveal, revealAigasSurface } from './aigas-motion';
+import { loadSelection, MAX_PENDING_WRITES, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
 import type { ResourceState } from '../features/governance-lab/risk-engine/types';
 import { restoreWorkspacePreferences } from './workspace-preferences';
 import { labRouteForSlug } from '../shared/lab-routes.mjs';
@@ -89,11 +91,30 @@ function start(root: HTMLElement) {
   };
   const trialLabels: Record<string, string> = { active: 'التجربة نشطة', expiring: 'التجربة تنتهي قريبًا', read_only_export: 'التجربة للقراءة والتصدير', licensed: 'وصول مؤسسي' };
 
-  class LabRequestError extends Error {
-    constructor(message: string, readonly status?: number, readonly code?: string) {
-      super(message);
+  const writeRecovery = root.querySelector<HTMLElement>('[data-lab-write-recovery]')!;
+  let recordedOutcomes: string[] = [];
+  const pendingOperations = new Set<string>();
+  const unknownMessage = 'تعذر تأكيد نتيجة العملية. راجع السجل المحفوظ قبل تقديم طلب آخر.';
+  const skeleton = root.querySelector<HTMLElement>('[data-lab-loading]');
+  let activeLoad: Promise<void> | undefined;
+  let scopeEnded = false;
+  let previousRole: Summary['role'] | undefined;
+  let lastEvidence: LedgerEntry[] | undefined;
+  let supportingAssets: Asset[] | undefined;
+  let supportingAssessments: Assessment[] | undefined;
+  let kernelApprovals: Approval[] | undefined;
+  let kernelAssessments: Assessment[] | undefined;
+
+  async function resourceRead<T>(selector: string, request: () => Promise<T>): Promise<T> {
+    const region = root.querySelector<HTMLElement>(selector);
+    region?.setAttribute('aria-busy', 'true');
+    try {
+      return await request();
+    } finally {
+      region?.removeAttribute('aria-busy');
     }
   }
+  let riskData = { assets: [] as Asset[], assessments: [] as Assessment[], approvals: [] as Approval[], ledger: [] as LedgerEntry[] };
 
   function setStatus(text: string, state: 'pending' | 'complete' | 'error' = 'complete') {
     status.textContent = text;
@@ -114,25 +135,29 @@ function start(root: HTMLElement) {
       if (error instanceof Error && 'unauthorized' in error && error.unauthorized === true) {
         throw new LabRequestError('انتهت جلسة الدخول. سجّل الدخول مرة ثانية.', 401);
       }
-      throw new LabRequestError('تعذر الاتصال بالخادم. تعرض هذه المساحة بيانات الخادم فقط؛ لا توجد نتائج محلية بديلة.', undefined, 'NETWORK');
+      const timedOut = init.signal?.reason?.name === 'TimeoutError';
+      throw new LabRequestError(timedOut ? 'انتهت مهلة انتظار الخادم.' : 'تعذر الاتصال بالخادم.', undefined, timedOut ? 'TIMEOUT' : 'NETWORK');
     }
-    const data = await response.json().catch(() => ({}));
+    const data = await response.json().catch(() => null);
+    if (scopeEnded) throw new LabRequestError('انتهت جلسة الدخول. سجّل الدخول للمتابعة.', 401);
+    if (response.status === 401) document.dispatchEvent(new Event('workspace-session-ended'));
     if (!response.ok) {
-      const message = response.status === 429 ? 'وصلت إلى حد الطلبات. انتظر قليلًا ثم حاول مرة أخرى.'
-        : data.code === 'PROCESSING_ENVELOPE_NOT_APPROVED' ? 'المعالجة بالنموذج تنتظر اعتماد سياسة البيانات. لم تُرسل أي بيانات.'
-        : data.message ?? 'تعذر إكمال الطلب.';
-      throw new LabRequestError(message, response.status, data.code);
+      throw responseFailure(response.status, typeof data?.code === 'string' ? data.code : undefined, response.headers.get('Retry-After'));
+    }
+    if (!data || typeof data !== 'object') {
+      throw new LabRequestError('تعذر قراءة الاستجابة الواردة من الخادم.', undefined, 'INVALID_RESPONSE');
     }
     return data as T;
   }
 
-  async function readPanel<T>(path: string, label: string): Promise<{ data: T | null; issue: string }> {
+  async function readPanel<T>(path: string, label: string): Promise<{ data: T | null; issue: string; retain: boolean }> {
     try {
-      return { data: await call<T>(path), issue: '' };
+      return { data: await call<T>(path), issue: '', retain: false };
     } catch (error) {
       if (error instanceof LabRequestError && error.status === 401) throw error;
       return {
         data: null,
+        retain: canRetryRead(error),
         issue: error instanceof LabRequestError && error.status === 403
           ? `صلاحية القراءة غير متاحة · ${label}`
           : `تعذر تحميل البيانات · ${label}`,
@@ -140,8 +165,106 @@ function start(root: HTMLElement) {
     }
   }
 
-  function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
-    return call<T>(path, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  function updateWriteRecovery() {
+    const writes = loadSelection('writes') ?? {};
+    const count = Object.keys(writes).filter(path => !pendingOperations.has(path)).length;
+    const message = count
+      ? `توجد ${count} عملية بنتيجة غير مؤكدة في هذا التبويب. حدّث بيانات المساحة لمراجعة السجلات المتاحة. إعادة الإرسال موقوفة للمسارات المعنية.`
+      : '';
+    writeRecovery.textContent = [...recordedOutcomes, message].filter(Boolean).join(' ');
+    writeRecovery.hidden = !writeRecovery.textContent;
+    firewall?.setRecoveryLock(Object.hasOwn(writes, 'firewall-checks') && !pendingOperations.has('firewall-checks'));
+  }
+
+  function clearPendingWrite(path: string) {
+    const writes = loadSelection('writes') ?? {};
+    delete writes[path];
+    saveSelection('writes', writes);
+  }
+
+  async function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
+    const normalized = path.replace(/\/+$/, '');
+    const governed = recordsOperation(normalized);
+    if (pendingOperations.has(normalized)) throw new LabRequestError('الطلب قيد التنفيذ.');
+    if (governed) {
+      const writes = loadSelection('writes') ?? {};
+      if (Object.hasOwn(writes, normalized)) throw new LabRequestError(unknownMessage, undefined, undefined, true);
+      if (Object.keys(writes).length >= MAX_PENDING_WRITES) {
+        throw new LabRequestError('توجد عمليات سابقة تحتاج مراجعة سجلاتها قبل إرسال عملية جديدة.');
+      }
+      const requestId = normalized === 'firewall-checks' && 'request_id' in body && typeof body.request_id === 'string'
+        ? body.request_id : '';
+      // Write before dispatch: navigation can stop the client before a response or catch handler runs.
+      saveSelection('writes', { ...writes, [normalized]: requestId });
+      pendingOperations.add(normalized);
+    }
+    try {
+      const result = await call<T>(normalized, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (governed) clearPendingWrite(normalized);
+      return result;
+    } catch (error) {
+      if (governed && error instanceof LabRequestError && (error.status === undefined || error.status === 408 || error.status >= 500)) {
+        throw new LabRequestError(unknownMessage, error.status, error.code, true);
+      }
+      if (governed && !scopeEnded) clearPendingWrite(normalized);
+      throw error;
+    } finally {
+      if (governed) {
+        pendingOperations.delete(normalized);
+        if (!scopeEnded) updateWriteRecovery();
+      }
+    }
+  }
+
+  async function reconcileWrites(summary: Summary, version: number) {
+    const pending = Object.entries(loadSelection('writes') ?? {}).filter(([path]) => !pendingOperations.has(path));
+    if (!pending.length) return;
+    const approvalsNeeded = pending.some(([path]) => /^approvals\/[^/]+\/(?:decision|information-requests\/[^/]+\/response)$/.test(path));
+    const needsWorkflows = pending.some(([path]) => /^workflows\/[^/]+\/cancel$/.test(path));
+    const [evidence, approvals, workflows] = await Promise.all([
+      pending.some(([path, id]) => path === 'firewall-checks' && id)
+        ? readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة') : null,
+      approvalsNeeded ? readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة') : null,
+      needsWorkflows ? readPanel<{ workflows: Array<{ id: string; state: string }> }>('workflows', 'مسارات العمل') : null,
+    ]);
+    if (version !== requestVersion) return;
+    for (const [path, reference] of pending) {
+      if (pendingOperations.has(path) || (loadSelection('writes') ?? {})[path] !== reference) continue;
+      let outcome = '';
+      if (path === 'firewall-checks' && reference && Array.isArray(evidence?.data?.entries)) {
+        const recorded = evidence.data.entries.find(entry => entry.event_type === 'firewall.checked'
+          && entry.payload?.request_id === reference && typeof entry.payload?.operation_id === 'string');
+        if (recorded) {
+          const action = recorded.payload?.action;
+          outcome = typeof action === 'string' && ['ALLOW', 'REDACT', 'BLOCK', 'WARN', 'ESCALATE'].includes(action)
+            ? `نتيجة الفحص المسجلة والمطابقة لمعرّف الطلب هي ${action}.`
+            : 'عُثر على نتيجة الفحص المطابقة لمعرّف الطلب في سجل الأدلة.';
+        }
+      } else if (path === 'consent' && summary.consent?.accepted_at && summary.consent.version === consentVersion) {
+        outcome = 'تُظهر حالة المساحة أن الموافقة المطلوبة مسجلة.';
+      } else if (path.startsWith('workflows/') && path.endsWith('/cancel')) {
+        const id = path.split('/')[1];
+        if (Array.isArray(workflows?.data?.workflows) && workflows.data.workflows.some(item => item.id === id && item.state === 'CANCELLED')) {
+          outcome = 'تُظهر حالة مسار العمل الحالية أنه أُلغي.';
+        }
+      } else {
+        const match = /^approvals\/([^/]+)\/(decision|information-requests\/([^/]+)\/response)$/.exec(path);
+        const approval = match && Array.isArray(approvals?.data?.approvals)
+          ? approvals.data.approvals.find(item => item.id === match[1]) : undefined;
+        if (approval && match?.[2] === 'decision' && approval.decided_at && (approval.decision === 'APPROVE' || approval.decision === 'REJECT')) {
+          outcome = approval.decision === 'APPROVE'
+            ? 'القرار المسجل حاليًا لطلب المراجعة هو الاعتماد.'
+            : 'القرار المسجل حاليًا لطلب المراجعة هو الرفض.';
+        } else if (approval && match?.[3] && approval.events?.some(event => event.event_type === 'human_gate.information_responded'
+          && event.payload?.request_id === match[3])) {
+          outcome = 'تُظهر أحداث طلب المراجعة أن الرد على طلب المعلومات مسجل.';
+        }
+      }
+      if (!outcome) continue;
+      clearPendingWrite(path);
+      if (!recordedOutcomes.includes(outcome)) recordedOutcomes.push(outcome);
+    }
+    updateWriteRecovery();
   }
 
   function showWorkspace(show: boolean) {
@@ -335,11 +458,7 @@ function start(root: HTMLElement) {
 
   function expireRiskSession() {
     delete document.documentElement.dataset.labAuthorizedWorkspace;
-    document.dispatchEvent(new Event('workspace-selection-scope-changed'));
-    requestVersion++;
-    showBlocked('انتهت الجلسة. جارٍ فتح صفحة الدخول…');
-    setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
-    window.setTimeout(() => location.assign(signIn), 900);
+    document.dispatchEvent(new Event('workspace-session-ended'));
   }
 
   let riskResourcesLoaded = false;
@@ -348,10 +467,14 @@ function start(root: HTMLElement) {
     if (viewRestored || !section) return;
     viewRestored = true;
     const saved = loadSelection('view')?.[section];
-    if (!saved) return;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-fwi-inspector-open], [data-risk-inspector-toggle]');
+    if (!saved) {
+      firewall?.finishContextRestore(false);
+      return;
+    }
+    const toggle = root.querySelector<HTMLButtonElement>('[data-risk-inspector-toggle]');
     const explicitContext = ['workflow', 'check', 'assessment', 'approval', 'event'].some(key => new URLSearchParams(location.search).has(key));
     if (explicitContext) return;
+    firewall?.finishContextRestore(saved.inspector);
     const disclosure = root.querySelector<HTMLDetailsElement>('[data-hg-evidence], [data-ledger-context]:not([hidden]) .ledger-context__more');
     if (disclosure) disclosure.open = saved.inspector;
     if (saved.inspector && toggle && !toggle.hidden && toggle.getClientRects().length && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
@@ -367,11 +490,29 @@ function start(root: HTMLElement) {
     });
   });
 
-  async function load() {
+  function load() {
+    if (scopeEnded) return Promise.resolve();
+    if (activeLoad) return activeLoad;
+    const refreshing = !workspace.hidden;
+    if (skeleton) skeleton.hidden = refreshing;
+    refresh.disabled = true;
+    retry.disabled = true;
+    errorRetry.disabled = true;
+    activeLoad = loadWorkspace(refreshing).finally(() => {
+      activeLoad = undefined;
+      if (skeleton) skeleton.hidden = true;
+      refresh.disabled = false;
+      retry.disabled = false;
+      errorRetry.disabled = false;
+    });
+    return activeLoad;
+  }
+
+  async function loadWorkspace(refreshing: boolean) {
     const version = ++requestVersion;
     retry.hidden = true;
     errorPanel.hidden = true;
-    setStatus('جارٍ تحميل مساحة العمل من الخادم…', 'pending');
+    setStatus(refreshing ? 'جارٍ تحديث بيانات المساحة…' : 'جارٍ تحميل مساحة العمل من الخادم…', 'pending');
     setConnection('جارٍ التحقق من الاتصال', 'online');
     clearInterval(tick);
     try {
@@ -385,7 +526,17 @@ function start(root: HTMLElement) {
       const selectionNamespace = summary.tenant_id ? await workspaceSelectionNamespace(summary.tenant_id) : null;
       if (version !== requestVersion) return;
       setSelectionNamespace(selectionNamespace);
+      updateWriteRecovery();
+      void reconcileWrites(summary, version).catch(() => {
+        if (version === requestVersion) updateWriteRecovery();
+      });
       if (summary.tenant_id) scope.labAuthorizedWorkspace = summary.tenant_id;
+      if (previousRole !== undefined && previousRole !== summary.role) {
+        window.location.reload();
+        workspace.hidden = true;
+        return;
+      }
+      previousRole = summary.role;
       expiredHandled = false;
       setConnection('متصل بالخادم');
       void loadProvider();
@@ -442,11 +593,14 @@ function start(root: HTMLElement) {
         return;
       }
       showWorkspace(true);
+      if (skeleton) skeleton.hidden = true;
+      if (!refreshing) revealAigasSurface(workspace);
       renderClock(summary);
       renderCounts(summary);
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'انتهت نافذة الكتابة. يمكنك القراءة والتصدير فقط.');
-      if (consentCheck.disabled) status.focus();
+      if (!refreshing && consentCheck.disabled) status.focus();
       mountProduct();
+      updateWriteRecovery();
       if (chat) {
         chat.setAccess(summary.tenant_id, lifecycle.can_write, trialStateLabel(summary.state, summary.purge_confirmed));
         chat.setProvider(providerLabel);
@@ -466,9 +620,11 @@ function start(root: HTMLElement) {
 
       if (risk) {
         const target = risk;
-        const data = { assets: [] as Asset[], assessments: [] as Assessment[], approvals: [] as Approval[], ledger: [] as LedgerEntry[] };
+        const data = { ...riskData };
+        const pendingState = (rows: unknown[]): ResourceState => rows.length ? 'available' : 'loading';
         const states: Record<keyof typeof data, ResourceState> = {
-          assets: 'loading', assessments: 'loading', approvals: 'loading', ledger: 'loading',
+          assets: pendingState(data.assets), assessments: pendingState(data.assessments),
+          approvals: pendingState(data.approvals), ledger: pendingState(data.ledger),
         };
         const publish = () => target.update(data.assets, data.assessments, data.approvals, data.ledger, states);
         const read = async <K extends keyof typeof data>(
@@ -477,6 +633,7 @@ function start(root: HTMLElement) {
           try {
             const rows = await request;
             if (version !== requestVersion) return;
+            if (!Array.isArray(rows)) throw new LabRequestError('تعذر قراءة قائمة المورد من الاستجابة.', undefined, 'INVALID_RESPONSE');
             data[key] = rows;
             states[key] = rows.length ? 'available' : 'empty';
           } catch (error) {
@@ -486,22 +643,32 @@ function start(root: HTMLElement) {
               expireRiskSession();
               return;
             }
-            states[key] = status === 403 ? 'restricted' : status === 404 ? 'unavailable' : 'failed';
+            if (canRetryRead(error) && data[key].length) {
+              states[key] = 'stale';
+            } else {
+              data[key] = [] as (typeof data)[K];
+              states[key] = status === 403 ? 'restricted' : status === 404 ? 'unavailable' : 'failed';
+            }
           }
-          if (!riskResourcesLoaded) publish();
+          publish();
         };
         if (!riskResourcesLoaded) publish();
         await Promise.all([
-          read('assets', call<{ assets: Asset[] }>('assets').then(value => value.assets)),
-          read('assessments', call<{ assessments: Assessment[] }>('assessments').then(value => value.assessments)),
+          resourceRead('#assess-asset', () => read('assets', call<{ assets: Asset[] }>('assets').then(value => value.assets))),
+          resourceRead('[data-risk-register]', () => read('assessments', call<{ assessments: Assessment[] }>('assessments').then(value => value.assessments))),
           read('approvals', call<{ approvals: Approval[] }>('approvals').then(value => value.approvals)),
-          read('ledger', call<{ entries: LedgerEntry[] }>('ledger').then(value => value.entries)),
+          resourceRead('#risk-evidence', () => read('ledger', call<{ entries: LedgerEntry[] }>('ledger').then(value => value.entries))),
         ]);
         if (version !== requestVersion) return;
-        publish();
+        const firstRiskLoad = !riskResourcesLoaded;
+        riskData = data;
+        if (Object.values(states).some(state => state === 'stale')) {
+          setStatus('تعذر تحديث بعض موارد المخاطر. بقيت النتائج المتاحة من آخر قراءة.', 'error');
+          retry.hidden = false;
+        }
         restoreView();
         riskResourcesLoaded = true;
-        if (assetId) {
+        if (firstRiskLoad && assetId) {
           const select = root.querySelector<HTMLSelectElement>('#assess-asset');
           if (select && data.assets.some(asset => asset.id === assetId)) {
             select.value = assetId;
@@ -512,33 +679,70 @@ function start(root: HTMLElement) {
       }
 
       if (ledger || firewall) {
-        const evidence = await readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة');
+        const checks = firewall && (refreshing ? firewall.refreshChecks() : firewall.initialChecks);
+        const evidence = await resourceRead('[data-ledger-list], [data-fwi-evidence-list]',
+          () => readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة'));
         if (version !== requestVersion) return;
+        if (evidence.data) lastEvidence = evidence.data.entries;
+        else if (!evidence.retain) lastEvidence = undefined;
+        const retained = !evidence.data && lastEvidence !== undefined;
         if (evidence.data) ledger?.update(evidence.data.entries, lifecycle.can_write);
-        else ledger?.setUnavailable(evidence.issue);
-        firewall?.setHistory(evidence.data?.entries ?? [], evidence.issue || null);
-        await firewall?.initialChecks;
+        else if (!retained) ledger?.setUnavailable(evidence.issue);
+        firewall?.setHistory(lastEvidence ?? [], retained ? 'تعذر تحديث الأدلة. تظهر آخر قراءة متاحة.' : evidence.issue || null, retained);
+        await checks;
         if (version !== requestVersion) return;
         if (!evidence.issue) restoreView();
-        if (evidence.issue) setStatus(evidence.issue, 'error');
+        if (evidence.issue) {
+          setStatus(retained ? 'تعذر تحديث سجل الأدلة. تظهر آخر قراءة متاحة.' : evidence.issue, 'error');
+          retry.hidden = !evidence.retain;
+        }
         return;
       }
 
       if (kernel) {
-        const [approvals, evidence, assessments] = await Promise.all([
-          readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة'),
-          readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة'),
-          readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر'),
+        const target = kernel;
+        const issues = { approvals: '', ledger: '', assessments: '' };
+        const stale = { approvals: false, ledger: false, assessments: false };
+        let recoverable = false;
+        const publish = (data: Parameters<typeof target.setWorkspace>[0]) =>
+          target.setWorkspace({ ...data, resourceIssues: { ...issues }, staleResources: { ...stale } });
+        const workflows = refreshing ? target.reload() : target.initialDetails;
+        await Promise.all([
+          resourceRead('[data-ops-pending-state]', async () => {
+            const result = await readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة');
+            if (version !== requestVersion) return;
+            if (result.data || !result.retain) kernelApprovals = result.data?.approvals;
+            issues.approvals = result.issue;
+            recoverable ||= result.retain;
+            stale.approvals = Boolean(result.issue && kernelApprovals);
+            publish({ approvals: kernelApprovals ?? [] });
+          }),
+          resourceRead('[data-ops-activity-state]', async () => {
+            const result = await readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة');
+            if (version !== requestVersion) return;
+            if (result.data || !result.retain) lastEvidence = result.data?.entries;
+            issues.ledger = result.issue;
+            recoverable ||= result.retain;
+            stale.ledger = Boolean(result.issue && lastEvidence);
+            publish({ ledger: lastEvidence ?? [] });
+          }),
+          resourceRead('[data-ops-viz="risk_distribution"]', async () => {
+            const result = await readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر');
+            if (version !== requestVersion) return;
+            if (result.data || !result.retain) kernelAssessments = result.data?.assessments;
+            issues.assessments = result.issue;
+            recoverable ||= result.retain;
+            stale.assessments = Boolean(result.issue && kernelAssessments);
+            publish({ assessments: kernelAssessments ?? [] });
+          }),
+          workflows,
         ]);
-        if (version !== requestVersion) return;
-        kernel.setWorkspace({
-          approvals: approvals.data?.approvals ?? [],
-          ledger: evidence.data?.entries ?? [],
-          assessments: assessments.data?.assessments ?? [],
-          resourceIssues: { approvals: approvals.issue, ledger: evidence.issue, assessments: assessments.issue },
-        });
-        await kernel.initialDetails;
-        if (version === requestVersion) restoreView();
+        if (version === requestVersion) {
+          restoreView();
+          const failures = Object.values(issues).filter(Boolean);
+          if (failures.length) setStatus(failures.join(' · '), 'error');
+          retry.hidden = !recoverable;
+        }
         return;
       }
 
@@ -550,19 +754,44 @@ function start(root: HTMLElement) {
         return;
       }
 
-      const [assets, assessments, approvals] = await Promise.all([
-        readPanel<{ assets: Asset[] }>('assets', 'الأصول'),
-        readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر'),
-        humanGate ? readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة') : Promise.resolve(null),
-      ]);
+      const gate = humanGate;
+      const queue = gate ? resourceRead('[data-approvals]', async () => {
+        const result = await readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة');
+        if (version !== requestVersion) return result;
+        if (result.data) gate.update(result.data.approvals, supportingAssets ?? [], supportingAssessments ?? [], summary.role);
+        else if (refreshing && result.retain) gate.showStaleQueue();
+        else gate.setUnavailable(result.issue);
+        return result;
+      }).catch(error => ({ data: null, issue: (error as Error).message, retain: false })) : Promise.resolve(null);
+
+      gate?.setSupportingDataIssue('جارٍ تحديث الأصول والتقييمات المتاحة لإنشاء الطلب.');
+      const assetsRead = readPanel<{ assets: Asset[] }>('assets', 'الأصول');
+      const assessmentsRead = resourceRead('#chatAssessment', async () => {
+        const result = await readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر');
+        if (version === requestVersion && chat) {
+          if (result.data || !result.retain) supportingAssessments = result.data?.assessments;
+          const issue = result.retain && supportingAssessments
+            ? 'تعذر تحديث التقييمات. تظهر آخر قراءة متاحة.' : result.issue;
+          chat.updateAssessments(supportingAssets ?? [], supportingAssessments ?? [], issue, Boolean(result.issue));
+        }
+        return result;
+      });
+      const [assets, assessments] = await Promise.all([assetsRead, assessmentsRead]);
       if (version !== requestVersion) return;
-      humanGate?.setSupportingDataIssue([assets.issue, assessments.issue].filter(Boolean).join(' · '));
-      if (humanGate && approvals?.data) humanGate.update(approvals.data.approvals, assets.data?.assets ?? [], assessments.data?.assessments ?? [], summary.role);
-      else if (humanGate && approvals) humanGate.setUnavailable(approvals.issue);
-      if (chat) chat.updateAssessments(assets.data?.assets ?? [], assessments.data?.assessments ?? [], [assets.issue, assessments.issue].filter(Boolean).join(' · '));
+      if (assets.data || !assets.retain) supportingAssets = assets.data?.assets;
+      if (assessments.data || !assessments.retain) supportingAssessments = assessments.data?.assessments;
+      const supportingIssue = [
+        assets.retain && supportingAssets ? 'تعذر تحديث الأصول. تظهر آخر قراءة متاحة.' : assets.issue,
+        assessments.retain && supportingAssessments ? 'تعذر تحديث التقييمات. تظهر آخر قراءة متاحة.' : assessments.issue,
+      ].filter(Boolean).join(' · ');
+      gate?.updateSupporting(supportingAssets ?? [], supportingAssessments ?? [], supportingIssue);
+      if (chat) chat.updateAssessments(supportingAssets ?? [], supportingAssessments ?? [], supportingIssue, Boolean(assessments.issue));
+      const approvals = await queue;
+      if (version !== requestVersion) return;
       if (!assets.issue && !assessments.issue && !approvals?.issue) restoreView();
       if (assets.issue || assessments.issue || approvals?.issue) {
-        setStatus([assets.issue, assessments.issue, approvals?.issue].filter(Boolean).join(' · '), 'error');
+        setStatus([supportingIssue, approvals?.issue].filter(Boolean).join(' · '), 'error');
+        retry.hidden = !(assets.retain || assessments.retain || approvals?.retain);
         return;
       }
       if (section === 'human-gate' && humanGate && hasContextParam('review-assessment')) {
@@ -580,7 +809,17 @@ function start(root: HTMLElement) {
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
     } catch (error) {
       if (version !== requestVersion) return;
-      if (risk) risk.setUnavailable(error instanceof LabRequestError && error.status === 403);
+      if (refreshing && !workspace.hidden && canRetryRead(error)) {
+        setConnection('تعذر تحديث الاتصال', 'offline');
+        setStatus('تعذر التحديث. البيانات المعروضة من آخر قراءة ناجحة.', 'error');
+        retry.hidden = false;
+        return;
+      }
+      if (error instanceof LabRequestError && [403, 410].includes(error.status ?? 0)) {
+        showBlocked(error.message);
+        return;
+      }
+      if (risk) risk.setUnavailable(false);
       setConnection('تعذر الاتصال بالخادم', 'offline');
       if (risk && error instanceof LabRequestError && error.status === 401) {
         expireRiskSession();
@@ -658,11 +897,25 @@ function start(root: HTMLElement) {
     if (event.persisted) location.reload();
   });
   document.addEventListener('workspace-session-ended', () => {
+    if (scopeEnded) return;
+    scopeEnded = true;
+    recordedOutcomes = [];
+    writeRecovery.hidden = true;
+    writeRecovery.textContent = '';
+    lastEvidence = undefined;
+    supportingAssets = undefined;
+    supportingAssessments = undefined;
+    kernelApprovals = undefined;
+    kernelAssessments = undefined;
+    riskData = { assets: [], assessments: [], approvals: [], ledger: [] };
     delete document.documentElement.dataset.labAuthorizedWorkspace;
     requestVersion += 1;
     clearInterval(tick);
     chat?.setAccess(null, false, 'انتهت الجلسة');
+    cancelAigasReveal(workspace);
     workspace.hidden = true;
+    workspace.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(dialog => dialog.close());
+    workspace.replaceChildren();
     consent.hidden = true;
     // The account menu owns its own post-sign-out destination; navigating here
     // would race that redirect and could bounce a signed-out visitor back into

@@ -1,3 +1,4 @@
+import { captureResourceView } from '../../shared/interaction';
 // R12.8.2-G-D03 — security event queue (local filter/search over loaded rows).
 import { badge, clear, node, setState } from '../dom';
 import { ACTION_META, formatTime, scenarioLabel, shortHash, type InvestigationEvent } from '../model';
@@ -11,6 +12,7 @@ export type QueueView = {
   query: string;
   loading: boolean;
   error: string | null;
+  stale?: boolean;
 };
 
 export function filterEvents(events: InvestigationEvent[], filter: QueueFilter, query: string): InvestigationEvent[] {
@@ -30,6 +32,7 @@ export function renderQueue(root: HTMLElement, view: QueueView): void {
   const list = root.querySelector<HTMLUListElement>('#historyList');
   const state = root.querySelector<HTMLElement>('[data-fwi-queue-state]');
   if (!list) return;
+  const restoreView = captureResourceView(list, 'data-fwi-select');
   clear(list);
   if (view.loading) {
     setState(state, 'loading', 'جارٍ قراءة فحوص جدار الحماية…');
@@ -37,7 +40,7 @@ export function renderQueue(root: HTMLElement, view: QueueView): void {
   }
   if (view.error) {
     setState(state, 'error', view.error);
-    return;
+    if (!view.stale || !view.events.length) return;
   }
   if (!view.events.length) {
     setState(state, 'empty', 'لا توجد أحداث مسجّلة بعد. افحص محتوى اصطناعيًا لتسجيل أول حدث.');
@@ -45,10 +48,10 @@ export function renderQueue(root: HTMLElement, view: QueueView): void {
   }
   const rows = filterEvents(view.events, view.filter, view.query);
   if (!rows.length) {
-    setState(state, 'empty', 'لا توجد أحداث مطابقة للمرشّح أو البحث المحلي.');
+    if (!view.stale) setState(state, 'empty', 'لا توجد أحداث مطابقة للمرشّح أو البحث المحلي.');
     return;
   }
-  setState(state, 'ready', `يُعرض ${rows.length} حدثًا من أصل ${view.events.length} في نافذة القراءة الحالية.`);
+  if (!view.stale) setState(state, 'ready', `يُعرض ${rows.length} حدثًا من أصل ${view.events.length} في نافذة القراءة الحالية.`);
 
   const fragment = document.createDocumentFragment();
   for (const event of rows) {
@@ -96,4 +99,5 @@ export function renderQueue(root: HTMLElement, view: QueueView): void {
     fragment.append(item);
   }
   list.append(fragment);
+  restoreView();
 }

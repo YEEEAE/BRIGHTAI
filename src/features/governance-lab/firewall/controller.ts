@@ -1,3 +1,4 @@
+import { canRetryRead, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-G-D03 — AI Firewall investigation workspace controller.
@@ -84,6 +85,9 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     query: '',
   };
   let scenario: Scenario = 'normal';
+  let checkOutcomeUnknown = false;
+  let queueGeneration = 0;
+  let queueStale = false;
   let retry: { request_id: string; text: string; scenario: Scenario } | null = null;
   let initialSelectionDone = false;
 
@@ -111,21 +115,24 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   // ── Selection and events ─────────────────────────────────────────────────
   let linkedCheck = readContextParam('firewall', 'check');
   let pendingCheckContext = hasContextParam('check');
-  let storedCheck = pendingCheckContext ? null : loadSelection('firewall')?.checkId;
+  let savedInspection = pendingCheckContext ? null : loadSelection('firewall');
+  let restoredEvidence = false;
+  let storedCheck = savedInspection?.checkId;
+  let storedEvent = savedInspection?.eventId;
   let evidenceLoading = true;
   let evidenceError: string | null = null;
+  let evidenceStale = false;
   function rebuildEvents(preferred?: string | null) {
     const previous = state.selectedId;
     state.events = buildEvents(state.checks, state.ledger);
     const linked = state.events.find(event => event.id === linkedCheck);
     if (linked || preferred) { linkedCheck = null; pendingCheckContext = false; }
-    const restored = state.events.find(event => event.checkId === storedCheck);
-    if (restored || preferred) storedCheck = null;
+    const restored = state.events.find(event => event.id === storedEvent || event.checkId === storedCheck);
+    if (restored || preferred) { storedCheck = undefined; storedEvent = undefined; }
     const wanted = preferred ?? linked?.id ?? restored?.id ?? previous;
     const exists = Boolean(wanted && state.events.some(event => event.id === wanted));
     state.selectedId = exists ? wanted : null;
-    const checkId = state.events.find(event => event.id === state.selectedId)?.checkId;
-    if (checkId) saveSelection('firewall', { checkId });
+
     if (!exists) {
       state.live = null;
       state.activeFinding = null;
@@ -135,9 +142,11 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   function selectEvent(id: string | null) {
     pendingCheckContext = false;
     linkedCheck = null;
-    storedCheck = null;
-    const checkId = state.events.find(event => event.id === id)?.checkId;
-    saveSelection('firewall', checkId ? { checkId } : null);
+    storedCheck = undefined;
+    storedEvent = undefined;
+    savedInspection = null;
+    const next = state.events.find(event => event.id === id);
+    saveSelection('firewall', next ? { checkId: next.checkId ?? '', eventId: next.id } : null);
     if (id === state.selectedId) return;
     state.selectedId = id;
     state.attempt = { state: 'idle' };
@@ -163,7 +172,9 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     state.live = null;
     state.selectedId = null;
     if (resetContext) {
-      storedCheck = null;
+      storedCheck = undefined;
+      storedEvent = undefined;
+      savedInspection = null;
       linkedCheck = null;
       pendingCheckContext = false;
       saveSelection('firewall', null);
@@ -178,18 +189,21 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
 
   // ── Checks ───────────────────────────────────────────────────────────────
   async function loadChecks(options: { silent?: boolean } = {}) {
+    const generation = ++queueGeneration;
     if (!options.silent) {
-      state.loadingQueue = true;
+      state.loadingQueue = !state.checks.length;
       state.queueError = null;
       renderAll();
     }
     try {
       const checks = await api.listChecks();
+      if (generation !== queueGeneration) return;
       state.checks = checks;
+      queueStale = false;
       state.queueError = null;
       state.loadingQueue = false;
       rebuildEvents();
-      if (!initialSelectionDone && !options.silent && state.events.length && !state.selectedId && !pendingCheckContext && !storedCheck) {
+      if (!initialSelectionDone && !options.silent && state.events.length && !state.selectedId && !pendingCheckContext && !storedCheck && !storedEvent) {
         state.selectedId = state.events[0].id;
         initialSelectionDone = true;
       }
@@ -197,11 +211,19 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       const event = selectedEvent();
       if (event?.workflowId) void loadWorkflow(event.workflowId);
     } catch (error) {
-      if (!options.silent) {
-        state.loadingQueue = false;
-        state.queueError = requestFailure(error).message;
-        renderAll();
+      if (generation !== queueGeneration) return;
+      state.loadingQueue = false;
+      const retained = canRetryRead(error) && state.checks.length > 0;
+      queueStale = retained;
+      if (!retained) {
+        state.checks = [];
+        state.live = null;
+        rebuildEvents();
       }
+      state.queueError = retained
+        ? 'تعذر تحديث الفحوص. تظهر آخر قائمة مقروءة.'
+        : requestFailure(error).message;
+      renderAll();
     }
   }
 
@@ -217,7 +239,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   async function runCheck() {
-    if (!state.writable || state.checkPending) return;
+    if (!state.writable || state.checkPending || checkOutcomeUnknown) return;
     const text = editor.value;
     if (!text.trim()) {
       state.attempt = { state: 'empty', message: 'أدخل نصًا في المحرر لبدء الفحص.' };
@@ -254,16 +276,17 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       updateEditorState('الحالة: اكتمل الفحص');
       renderAll();
       try { await services.refresh(); } catch { /* parent refresh is best-effort */ }
-      await loadChecks({ silent: true });
     } catch (error) {
       const failure = requestFailure(error);
       state.checkPending = false;
-      const isNetwork = failure.code === 'NETWORK';
+      checkOutcomeUnknown = error instanceof LabRequestError && error.unknownOutcome;
+      if (checkOutcomeUnknown) void services.refresh().catch(() => {});
+      const isNetwork = !checkOutcomeUnknown && failure.code === 'NETWORK';
       state.attempt = isNetwork
         ? { state: 'network', code: failure.code, message: failure.message }
         : { state: 'error', code: failure.code, message: failure.message };
       if (failure.code === 'TRIAL_READ_ONLY') applyWritable(false);
-      if (!['NETWORK', 'TIMEOUT', 'ERROR', 'RATE_LIMITED'].includes(failure.code)) retry = null;
+      if (!checkOutcomeUnknown && !['NETWORK', 'TIMEOUT', 'ERROR', 'RATE_LIMITED'].includes(failure.code)) retry = null;
       updateEditorState('الحالة: بقي النص في المحرر');
       renderAll();
     }
@@ -530,6 +553,8 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
 
   // ── Rendering ────────────────────────────────────────────────────────────
   function renderAll(): void {
+    const restoreInspector = captureResourceView(inspector, 'data-fwi-inspector-action');
+    const dialogScroll = inspectorDialog.scrollTop;
     const queueRoot = root.querySelector<HTMLElement>('[data-fwi-queue]');
     const decisionRoot = root.querySelector<HTMLElement>('[data-fwi-decision]');
     const aiRoot = root.querySelector<HTMLElement>('[data-fwi-ai]');
@@ -550,6 +575,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
         query: state.query,
         loading: state.loadingQueue,
         error: state.queueError,
+        stale: queueStale,
       });
     }
     for (const button of root.querySelectorAll<HTMLButtonElement>('[data-fwi-filter]')) {
@@ -580,13 +606,18 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     }
 
     if (evidenceRoot) {
+      const restoreEvidence = !restoredEvidence && !evidenceLoading && !evidenceError && event && savedInspection
+        && (event.id === savedInspection.eventId || event.checkId === savedInspection.checkId);
       renderEvidence(evidenceRoot, {
         event,
         records: event ? relatedEvidence(event, state.ledger) : [],
         loading: evidenceLoading,
         error: evidenceError,
+        stale: evidenceStale,
+        restoredEvidenceIds: restoreEvidence ? savedInspection?.evidenceIds : undefined,
         chain: state.chain,
       });
+      if (restoreEvidence) restoredEvidence = true;
     }
 
     if (contextRoot && event) {
@@ -652,11 +683,13 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     }
 
     editor.readOnly = !state.writable || state.checkPending;
-    inspectButton.disabled = !state.writable || state.checkPending;
+    inspectButton.disabled = !state.writable || state.checkPending || checkOutcomeUnknown;
     resetButton.disabled = state.checkPending;
     for (const chip of chips) chip.disabled = state.checkPending;
 
     syncInspectorMode();
+    restoreInspector();
+    inspectorDialog.scrollTop = dialogScroll;
   }
 
   function approvalSummary(event: ReturnType<typeof selectedEvent>, ledger: LedgerEntry[]): string | null {
@@ -715,6 +748,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
         query: state.query,
         loading: state.loadingQueue,
         error: state.queueError,
+        stale: queueStale,
       });
     }
   });
@@ -750,7 +784,6 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       return;
     }
     if (target.closest('[data-fwi-refresh]')) {
-      void loadChecks();
       void services.refresh().catch(() => {});
       return;
     }
@@ -884,6 +917,15 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     renderAll();
   }
 
+  window.addEventListener('pagehide', () => {
+    const event = selectedEvent();
+    if (!event || root.closest('[hidden]')) return;
+    const evidenceIds = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-evidence-id][aria-expanded="true"]'),
+      toggle => toggle.dataset.evidenceId ?? '');
+    saveSelection('firewall', { checkId: event.checkId ?? '', eventId: event.id, evidenceIds,
+      inspectorScroll: inspectorDialog.open ? inspectorDialog.scrollTop : inspector.scrollTop });
+  });
+
   // Initial paint
   loadScenario('normal', false);
   void loadCapabilities();
@@ -892,8 +934,43 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
 
   return {
     initialChecks,
+    finishContextRestore(inspectorWasOpen: boolean) {
+      const event = selectedEvent();
+      if (pendingCheckContext) return;
+      if (!event) {
+        if (savedInspection && !state.queueError && !evidenceError) {
+          setState(root.querySelector<HTMLElement>('[data-fwi-status]'), 'empty', 'الفحص المحفوظ غير متاح ضمن السجلات الحالية.');
+        }
+        return;
+      }
+      if (inspectorWasOpen && savedInspection && (event.id === savedInspection.eventId || event.checkId === savedInspection.checkId)) openInspector();
+      if (savedInspection && (event.id === savedInspection.eventId || event.checkId === savedInspection.checkId)) {
+        if (inspectorDialog.open) inspectorDialog.scrollTop = savedInspection.inspectorScroll ?? 0;
+        else inspector.scrollTop = savedInspection.inspectorScroll ?? 0;
+        savedInspection = null;
+      }
+    },
+    setRecoveryLock(locked: boolean) {
+      if (checkOutcomeUnknown === locked) return;
+      checkOutcomeUnknown = locked;
+      if (!locked && state.attempt.state === 'error') {
+        state.attempt = { state: 'idle' };
+        retry = null;
+      }
+      renderAll();
+    },
+    async refreshChecks() {
+      const queue = root.querySelector<HTMLElement>('#historyList');
+      queue?.setAttribute('aria-busy', 'true');
+      try {
+        await loadChecks({ silent: true });
+      } finally {
+        queue?.removeAttribute('aria-busy');
+      }
+    },
     setWritable: applyWritable,
-    setHistory(entries: LedgerEntry[], error: string | null = null) {
+    setHistory(entries: LedgerEntry[], error: string | null = null, stale = false) {
+      evidenceStale = stale;
       evidenceLoading = false;
       evidenceError = error;
       state.ledger = entries.slice().reverse();

@@ -1,3 +1,4 @@
+import { captureResourceView } from '../shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { hasContextParam, payloadResourceLinks, readContextParam, recordedAssessmentId } from '../shared/contextual-navigation';
@@ -53,6 +54,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   let ledgerEntries: LedgerEntry[] = [];
   let baseEntries: LedgerEntry[] = [];
   let serverSearchActive = false;
+  const advisoryPending = new Set<string>();
   let ledgerPageIndex = 0;
   let writable = false;
   let selectedEventId: string | null = null;
@@ -287,6 +289,9 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     ledgerNext.disabled = ledgerPageIndex >= pages - 1;
     ledgerPage.textContent = entries.length ? `${ledgerPageIndex + 1} / ${pages} · ${entries.length} حدث` : 'لا توجد أحداث مطابقة.';
     const visible = entries.slice(ledgerPageIndex * pageSize, (ledgerPageIndex + 1) * pageSize);
+    const openEvents = new Set(Array.from(ledgerList.querySelectorAll<HTMLDetailsElement>('details[open]'), item => item.id));
+    const restoreList = captureResourceView(ledgerList, 'data-ledger-disclosure');
+    const restoreTrack = captureResourceView(track, 'aria-controls');
     track.replaceChildren();
     track.hidden = !visible.length;
     ledgerList.replaceChildren(...visible.map(entry => {
@@ -296,12 +301,14 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       title.textContent = 'تفاصيل الدليل';
       title.setAttribute('aria-label', 'تفاصيل الدليل رقم ' + entry.sequence_no);
       details.id = 'event-' + entry.sequence_no;
+      details.open = openEvents.has(details.id);
+      title.dataset.ledgerDisclosure = entry.id;
       const step = document.createElement('button');
       step.type = 'button';
       step.textContent = '#' + entry.sequence_no + ' · ' + ledgerEventDisplay(entry.event_type);
       step.dir = 'ltr';
       step.setAttribute('aria-controls', details.id);
-      step.setAttribute('aria-expanded','false');
+      step.setAttribute('aria-expanded', String(details.open));
       details.addEventListener('toggle',()=>step.setAttribute('aria-expanded',String(details.open)));
       step.addEventListener('click',()=>{
         details.open = !details.open;
@@ -350,35 +357,51 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       const explain = document.createElement('button');
       explain.className = 'btn-secondary';
       explain.type = 'button';
+      explain.dataset.ledgerAdvisory = entry.id;
       explain.textContent = 'شرح استشاري عبر النموذج';
       const explanation = document.createElement('div');
       explanation.setAttribute('role', 'status');
-      explain.disabled = !writable;
+      explain.disabled = !writable || advisoryPending.has(entry.id);
       explain.addEventListener('click', async () => {
+        if (!writable || advisoryPending.has(entry.id)) return;
+        advisoryPending.add(entry.id);
         explain.disabled = true;
         explanation.textContent = 'جارٍ طلب شرح فئة الدليل…';
         try {
           const result = await post<{ explanation: string; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi }>('ledger/advisory', { event_id: entry.id });
+          if (!explanation.isConnected || !writable) return;
           if (result.generative_ui) {
-            renderGenerativeUI(explanation, result.generative_ui, { reveal: true });
+            renderGenerativeUI(explanation, result.generative_ui, { reveal: true, richFallback: result.intelligence?.rich_output });
           } else if (result.intelligence?.rich_output) {
             renderRichResponse(explanation, result.intelligence.rich_output, { reveal: true });
           } else {
             explanation.textContent = 'شرح استشاري: ' + result.explanation;
           }
         } catch (error) {
-          explanation.textContent = (error as Error).message;
+          if (explanation.isConnected) explanation.textContent = (error as Error).message;
         } finally {
-          explain.disabled = !writable;
+          advisoryPending.delete(entry.id);
+          const current = Array.from(ledgerList.querySelectorAll<HTMLButtonElement>('[data-ledger-advisory]'))
+            .find(button => button.dataset.ledgerAdvisory === entry.id);
+          if (current) current.disabled = !writable;
         }
       });
       details.append(explain, explanation);
       item.append(details);
       return item;
     }));
+    restoreList();
+    restoreTrack();
     renderContext(false);
   }
-  function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
+  let searchGeneration = 0;
+  let searching = false;
+  function resetLedgerPage() {
+    searchGeneration++;
+    if (searching && ledgerSearchStatus) ledgerSearchStatus.textContent = '';
+    ledgerPageIndex = 0;
+    refreshLedgerPage();
+  }
   function filterLedger(reference: string) {
     if (!ledgerSearch || !ledgerType) return;
     if (serverSearchActive) {
@@ -391,19 +414,23 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     resetLedgerPage();
   }
   async function runServerSearch() {
-    if (!ledgerSearch || !ledgerSearchStatus) return;
+    if (!ledgerSearch || !ledgerSearchStatus || searching) return;
     const query = ledgerSearch.value.trim();
     if (!query) { filterLedger(''); return; }
-    ledgerSearchSubmit && (ledgerSearchSubmit.disabled = true);
+    const generation = ++searchGeneration;
+    searching = true;
+    if (ledgerSearchSubmit) ledgerSearchSubmit.disabled = true;
     ledgerSearchStatus.textContent = 'جارٍ البحث في سجل الأدلة المحفوظة…';
     try {
       const result = await post<{ entries: LedgerEntry[]; count: number; search?: { filters?: Record<string, unknown> } }>('ledger/search', { query });
+      if (generation !== searchGeneration) return;
       serverSearchActive = true;
       ledgerSearchStatus.textContent = `نتائج بحث الخادم: ${result.count} حدث مطابق. البحث حتمي بمرشحات مصرح بها ولا يستخدم نموذجًا.`;
       renderLedger(result.entries);
     } catch (error) {
-      ledgerSearchStatus.textContent = (error as Error).message;
+      if (generation === searchGeneration) ledgerSearchStatus.textContent = (error as Error).message;
     } finally {
+      searching = false;
       if (ledgerSearchSubmit) ledgerSearchSubmit.disabled = false;
     }
   }
@@ -469,8 +496,15 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   return {
     update(entries: LedgerEntry[], canWrite: boolean) {
       if (!restoredSelection) selectionNotice = '';
+      const unchanged = restoredSelection && writable === canWrite && baseEntries.length === entries.length
+        && baseEntries.every((entry, index) => entry.id === entries[index].id && entry.hash === entries[index].hash);
       writable = canWrite;
       baseEntries = entries;
+      if (unchanged) return;
+      if (serverSearchActive) {
+        if (ledgerSearchStatus) ledgerSearchStatus.textContent = 'تحدّث السجل الأساسي. أعد البحث لتحديث نتائجه المعروضة.';
+        return;
+      }
       serverSearchActive = false;
       if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
       if (selectedEventId && !entries.some(entry => entry.id === selectedEventId)) {
@@ -482,6 +516,8 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       restoreSelection();
     },
     setUnavailable(message: string) {
+      searchGeneration++;
+      serverSearchActive = false;
       baseEntries = [];
       writable = false;
       selectedEventId = null;

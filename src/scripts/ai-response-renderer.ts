@@ -611,6 +611,14 @@ function graphNode(block: Extract<RichBlock, { type: 'evidence_graph' | 'flow_di
 }
 
 function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLElement {
+  try {
+    return renderBlockContent(block, ctx);
+  } catch {
+    return element('p', 'ai-gu-invalid', 'تعذر عرض هذا الجزء من النتيجة.');
+  }
+}
+
+function renderBlockContent(block: RichBlock, ctx: BlockContext | null): HTMLElement {
   switch (block.type) {
     case 'summary':
       return element('p', 'ai-rich-summary', block.text);
@@ -972,18 +980,22 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
       return section;
     }
     default:
-      return element('div');
+      return element('p', 'ai-gu-invalid', 'هذا الجزء من النتيجة غير مدعوم في العرض الحالي.');
   }
 }
 
 export function renderRichResponse(target: HTMLElement, rich: RichOutput, options: GenerativeUiRenderOptions = {}): void {
+  if (!rich || typeof rich.title !== 'string' || !Array.isArray(rich.blocks)) {
+    target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض المخرج الغني.'));
+    return;
+  }
   const root = element('div', 'ai-rich-root');
   root.dataset.schemaVersion = rich.schema_version;
   const header = element('header', 'ai-rich-header');
   header.append(heading(rich.title, 'ai-rich-title'), element('span', 'ai-rich-badge', 'مخرج استدلال محكوم'));
   root.append(header);
   rich.blocks.forEach((block, index) => {
-    const ctx = interactiveBlockContext(options, block, index);
+    const ctx = block && typeof block.type === 'string' ? interactiveBlockContext(options, block, index) : null;
     root.append(ctx ? wrapBlock(block, '', ctx) : renderBlock(block));
   });
   target.replaceChildren(root);
@@ -1060,6 +1072,7 @@ export type AnalyticalSelectionState = { messageId: string; visualizationId: str
 export type GenerativeUiActionOutcome = { ok: boolean; message: string; focusTarget?: HTMLElement | null; outcomeUnknown?: boolean };
 export type GenerativeUiRenderOptions = {
   reveal?: boolean;
+  richFallback?: RichOutput;
   executeAction?: (action: GenerativeUiAction) => Promise<GenerativeUiActionOutcome>;
   onActionComplete?: (action: GenerativeUiAction, outcome: GenerativeUiActionOutcome) => void;
   messageId?: string;
@@ -1124,6 +1137,7 @@ function wrapBlock(block: RichBlock, extraClass = '', ctx: BlockContext | null =
   const wrap = element('div', `ai-gu-block${extraClass ? ` ${extraClass}` : ''}`);
   wrap.dataset.blockType = block.type;
   const content = renderBlock(block, ctx);
+  if (content.classList.contains('ai-gu-invalid')) return content;
   const artifactLabel = block.type === 'markdown_section' ? 'قسم من التقرير'
     : block.type === 'code_block' ? 'معاينة نصية للكود' : null;
   if (ctx?.onSelect && artifactLabel) {
@@ -1195,6 +1209,7 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         result.dataset.ok = String(outcome.ok);
         if (row.isConnected) options.onActionComplete?.(action, outcome);
       } catch (error) {
+        outcomeUnknown = Boolean((error as { unknownOutcome?: boolean } | null)?.unknownOutcome);
         result.textContent = error instanceof Error ? error.message : 'تعذر تنفيذ الإجراء.';
         result.dataset.ok = 'false';
       } finally {
@@ -1287,10 +1302,24 @@ function interactiveBlockContext(options: GenerativeUiRenderOptions, block: Rich
 }
 
 export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions = {}): void {
-  if (!ui || !ui.rich_output || !ui.presentation || !Array.isArray(ui.rich_output.blocks)) {
-    target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة: عقد العرض غير مكتمل.'));
+  try {
+    if (ui && typeof ui.rich_output?.title === 'string' && ui.presentation
+      && Array.isArray(ui.rich_output.blocks) && typeof ui.status === 'string') {
+      renderStructuredResponse(target, ui, options);
+      return;
+    }
+  } catch {
+    // The structured surface is built off-DOM, so no partial actions are mounted.
+  }
+  const fallback = options.richFallback;
+  if (fallback && Array.isArray(fallback.blocks)) {
+    renderRichResponse(target, fallback, options);
     return;
   }
+  target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة المنظمة.'));
+}
+
+function renderStructuredResponse(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions) {
   if (!options.onAnalyticalSelect || options.inspectChartSelection) {
     const originalOptions = options;
     options = {
@@ -1367,7 +1396,8 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   header.append(meta);
   root.append(header);
 
-  const blocks = ui.rich_output.blocks;
+  const blocks = ui.rich_output.blocks.filter(block => block && typeof block.type === 'string');
+  const omittedBlocks = blocks.length !== ui.rich_output.blocks.length;
   const blockIndexes = new Map<RichBlock, number>();
   blocks.forEach((block, index) => blockIndexes.set(block, index));
   const ctxFor = (block: RichBlock) => interactiveBlockContext(options, block, blockIndexes.get(block) ?? 0, ui);
@@ -1401,9 +1431,6 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     for (const block of compare) compareGrid.append(wrapBlock(block, '', ctxFor(block)));
     compareWrap.append(compareGrid);
     for (const block of others) compareWrap.append(wrapBlock(block, 'ai-gu-compare-notes', ctxFor(block)));
-    if (!compare.length) {
-      for (const block of others) compareWrap.append(wrapBlock(block, '', ctxFor(block)));
-    }
     body.append(compareWrap);
   } else if (layout === 'timeline_detail') {
     const timeline = rest.filter(block => TIMELINE_TYPES.has(block.type));
@@ -1493,8 +1520,13 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     root.append(details);
   }
 
-  const actionsSection = renderGovernedActions(ui, options);
-  if (actionsSection) root.append(actionsSection);
+  if (omittedBlocks || root.querySelector('.ai-gu-invalid')) {
+    root.dataset.presentationState = 'partial';
+    root.append(element('p', 'ai-gu-invalid', 'عُرضت الأجزاء المتاحة. الإجراءات المحكومة متوقفة لهذه النتيجة.'));
+  } else {
+    const actionsSection = renderGovernedActions(ui, options);
+    if (actionsSection) root.append(actionsSection);
+  }
 
   target.replaceChildren(root);
   if (options.reveal) root.dataset.aigasReveal = '';

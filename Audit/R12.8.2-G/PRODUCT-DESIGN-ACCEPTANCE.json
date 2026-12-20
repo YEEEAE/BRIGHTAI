@@ -1100,5 +1100,369 @@
         ]
       }
     }
+  },
+  "G-D12": {
+    "title": "Governed Interaction Choreography",
+    "git_baseline": "48b421c2018b8a87b034325ea411538848bb9ab9",
+    "working_tree_at_baseline": "clean",
+    "previous_gd11_commit": "70a51d730b05f7c44e667906c672c88469cddcbf",
+    "source_implementation": "PARTIAL",
+    "visual_design_implementation": "PARTIAL",
+    "design_reference": "stitch_bright_ai_design_system/3_4/code.html",
+    "modified_source_files": [
+      "src/components/design-system/Skeleton.astro",
+      "src/features/governance-lab/app/LabApp.astro",
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/features/governance-lab/firewall/controller.ts",
+      "src/features/governance-lab/firewall/parts/EvidencePanel.astro",
+      "src/features/governance-lab/firewall/parts/QueuePanel.astro",
+      "src/features/governance-lab/firewall/sections/capabilities.ts",
+      "src/features/governance-lab/firewall/sections/evidence.ts",
+      "src/features/governance-lab/firewall/sections/queue.ts",
+      "src/features/governance-lab/human-gate/Workspace.astro",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/kernel/model.ts",
+      "src/features/governance-lab/ledger/Chain.astro",
+      "src/features/governance-lab/ledger/controller.ts",
+      "src/features/governance-lab/risk-engine/Explorer.astro",
+      "src/features/governance-lab/risk-engine/Workspace.astro",
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/risk-engine/types.ts",
+      "src/features/governance-lab/secure-chat/controller.ts",
+      "src/features/governance-lab/secure-chat/parts/MessageStream.astro",
+      "src/features/governance-lab/secure-chat/sections/messages.ts",
+      "src/features/governance-lab/shared/interaction.ts",
+      "src/features/governance-lab/shared/selection-store.ts",
+      "src/features/governance-lab/workspace/KernelWorkflows.astro",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/lab-app.ts",
+      "src/styles/aigas/components.css"
+    ],
+    "reused": [
+      "Skeleton.astro",
+      "revealAigasSurface",
+      "selection-store.ts",
+      "appFetch",
+      "renderRichResponse"
+    ],
+    "retry_matrix": {
+      "Read-only retrieval": "تحديث صريح. إعادة المصادقة الحالية لقراءات GET/HEAD تبقى ضمن appFetch.",
+      "Deterministic computation": "تشغيل صريح، بحسب عقد العملية. لا يكتسب POST أهلية عامة من كونه حتميًا.",
+      "Advisory inference": "إرسال صريح فقط. Secure Chat يعيد استخدام معرّف العملية عند إعادة المحاولة المؤهلة.",
+      "Idempotent mutation": "يُحفظ request_id لفحص Firewall قبل الإرسال. المطابقة مع firewall.checked تُظهر النتيجة من دون إعادة إرسال.",
+      "Non-idempotent mutation": "يبقى مسار الإرسال مقفولًا بعد العودة في التبويب والجلسة نفسيهما إذا لم يعرض العقد مرجع ربط يثبت النتيجة.",
+      "Human approval decision": "تُقرأ حالة القرار المسجل لذات الطلب. لا تُنسب إلى محاولة المتصفح المعلقة. لا إعادة إرسال تلقائية.",
+      "Governed workflow execution": "لا إعادة تلقائية. راجع حالة المسار والأحداث المسجلة. لا تسوية عامة جديدة."
+    },
+    "product_coverage": {
+      "Kernel": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "NOT APPLICABLE",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Firewall": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Risk Engine": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Human Gate": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "PARTIAL",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Ledger": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "IMPLEMENTED",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "NOT APPLICABLE",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED"
+      },
+      "Secure Chat": {
+        "initial_loading": "IMPLEMENTED",
+        "resource_loading": "PARTIAL",
+        "background_refresh": "PARTIAL",
+        "partial_availability": "PARTIAL",
+        "error_presentation": "PARTIAL",
+        "read_recovery": "PARTIAL",
+        "inference_recovery": "PARTIAL",
+        "mutation_recovery": "NOT APPLICABLE",
+        "unknown_outcome": "PARTIAL",
+        "context_preservation": "PARTIAL",
+        "reduced_motion": "IMPLEMENTED",
+        "persisted_conversation_history": "NOT SUPPORTED BY CURRENT CONTRACT"
+      }
+    },
+    "closure_register": {
+      "GC-01": {
+        "title": "Shared interaction states",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "symbol": "LabRequestError / loadWorkspace",
+        "implemented": "فصل نتائج الطلب عن القرار الخادمي، والتحميل الأولي عن التحديث.",
+        "remaining": "دلالات PARTIAL وRECOVERING غير موحدة في جميع الأسطح."
+      },
+      "GC-02": {
+        "title": "Intelligent skeletons",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/app/LabApp.astro",
+          "src/components/design-system/Skeleton.astro",
+          "src/styles/aigas/components.css",
+          "src/features/governance-lab/firewall/parts/EvidencePanel.astro",
+          "src/features/governance-lab/firewall/parts/QueuePanel.astro",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/ledger/Chain.astro",
+          "src/features/governance-lab/risk-engine/Explorer.astro",
+          "src/features/governance-lab/risk-engine/Workspace.astro",
+          "src/features/governance-lab/secure-chat/parts/MessageStream.astro",
+          "src/features/governance-lab/workspace/KernelWorkflows.astro"
+        ],
+        "symbol": "Skeleton",
+        "implemented": "هياكل مرتبطة بمسار العمل وطابور الفحوص وأدلته وتقييمات المخاطر وأدلتها وقائمة الموافقات وسجل Ledger والرد المنظم في Secure Chat.",
+        "remaining": "بعض أسطح الفاحص والتحليلات الفرعية تستخدم حالة نصية بدل الهيكل."
+      },
+      "GC-03": {
+        "title": "Loading-to-content transitions",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "symbol": "loadWorkspace / revealAigasSurface",
+        "implemented": "يُزال الهيكل من حالة القراءة المحلية أو انتظار الاستدلال. يظهر السطح عند اعتماد الاستجابة دون انتظار الحركة.",
+        "remaining": "حركة الدخول موجودة على الأسطح التي تستخدم revealAigasSurface. لم تُعمم على كل مورد."
+      },
+      "GC-04": {
+        "title": "Independent resource loading",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/risk-engine/controller.ts"
+        ],
+        "symbol": "loadWorkspace",
+        "implemented": "تُنشر قراءات Kernel والمخاطر بصورة مستقلة. Human Gate يعرض الطابور قبل اكتمال الأصول والتقييمات. تتوازى قراءتا طابور Firewall والأدلة. Secure Chat يتيح التقييم بعد قراءته قبل أسماء الأصول.",
+        "remaining": "بعض التجميعات المرجعية تبقى مرتبطة. لا قراءة مستقلة لسجل محادثة دائم ضمن العقد الحالي."
+      },
+      "GC-05": {
+        "title": "Context-preserving refresh",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/features/governance-lab/risk-engine/explorer.ts",
+          "src/features/governance-lab/shared/selection-store.ts",
+          "src/features/governance-lab/firewall/controller.ts"
+        ],
+        "symbol": "finishContextRestore / captureResourceView",
+        "implemented": "يستعيد AI Firewall الفحص أو حدث السجل المؤكد من التبويب نفسه، وصفوف الأدلة الموسعة، وحالة الفاحص وموضع تمريره. تحفظ إعادة الرسم التركيز والتمرير داخل الفاحص.",
+        "remaining": "تخضع الاستعادة لبقاء المورد متاحًا في القراءة المصرح بها. سياقات الفواحص الأخرى تظل بحسب عقود منتجاتها."
+      },
+      "GC-06": {
+        "title": "Error classification and presentation",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "symbol": "responseFailure / call",
+        "implemented": "رسائل عربية من رموز العقد وحالة HTTP مع حجب الرسائل الخام.",
+        "remaining": "التغطية السياقية والحقول تختلف حسب المتحكم."
+      },
+      "GC-07": {
+        "title": "Governed retry eligibility",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "symbol": "canRetryRead / recordsOperation / post",
+        "implemented": "حصر قفل الكتابة في المسارات المعروفة وعدم إعادة إرسالها تلقائيًا.",
+        "remaining": "المصفوفة لا تعمل كضابط موحد لكل إمكانات المنتج."
+      },
+      "GC-08": {
+        "title": "Unknown outcome recovery",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ],
+        "symbol": "post / reconcileWrites / updateWriteRecovery",
+        "implemented": "يحفظ المسار ومعرّف طلب Firewall قبل الإرسال في مخزن التبويب المعزول. تستأنف التسوية بقراءات Ledger والموافقات والمسارات وملخص المساحة.",
+        "remaining": "عند غياب مطابقة موثوقة يبقى المسار مقفولًا في التبويب. إنشاء التقييم أو الموافقة أو الأصل أو المسار وطلب المعلومات الجديد لا تملك مطابقة عامة. الاستئناف مشروط ببقاء الجلسة والتبويب وإتاحة التخزين والقراءة."
+      },
+      "GC-09": {
+        "title": "Rate limits and quotas",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/features/governance-lab/secure-chat/controller.ts"
+        ],
+        "symbol": "responseFailure / submit",
+        "implemented": "تمييز الحصة عن HTTP 429 وتقييد زر التكرار في المحادثة.",
+        "remaining": "Retry-After العددي فقط، ودون قفل مؤقت موحد على عناصر التحكم."
+      },
+      "GC-10": {
+        "title": "Session and stale request protection",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ],
+        "symbol": "load / runServerSearch / loadChecks",
+        "implemented": "إعادة استخدام نطاق الجلسة والمستخدم والمستأجر لمفاتيح استعادة الفحص والكتابات المعلقة. يحذف تغيير النطاق تلك المفاتيح وتُسقط استجابات التسوية القديمة.",
+        "remaining": "الحماية تمتد للتبويب نفسه. لا تسوية موحدة بين التبويبات أو بعد بدء جلسة أخرى."
+      },
+      "GC-11": {
+        "title": "Six-product integration",
+        "status": "PARTIAL",
+        "files": [
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts"
+        ],
+        "symbol": "Product controllers",
+        "implemented": "ربط التحميل والتحديث بالموارد المحلية للمنتجات الستة، وربط مخرجاتها الاستشارية بالعارض المركزي.",
+        "remaining": "بقيت حدود تسوية نتيجة الكتابة، وبعض الموارد الثانوية، والتحقق التشغيلي."
+      },
+      "GC-12": {
+        "title": "Generative UI recovery",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/secure-chat/sections/messages.ts",
+          "src/features/governance-lab/capabilities/controller.ts",
+          "src/features/governance-lab/firewall/controller.ts",
+          "src/features/governance-lab/firewall/sections/capabilities.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/kernel/controller.ts",
+          "src/features/governance-lab/ledger/controller.ts",
+          "src/features/governance-lab/risk-engine/controller.ts",
+          "src/features/governance-lab/secure-chat/controller.ts"
+        ],
+        "symbol": "renderGenerativeUI",
+        "implemented": "تعافي Rich Output المرافق في مداخل الاستشارة الستة. يعزل العارض خطأ الكتلة ويُبقي الأجزاء المتاحة ويوقف الإجراءات عند العرض الجزئي.",
+        "remaining": "التعافي يعتمد على المخرج الغني المرافق عند وجوده. التحقق الدلالي يبقى من مسؤولية العقود الخادمية."
+      },
+      "GC-13": {
+        "title": "Governed action pending states",
+        "status": "PARTIAL",
+        "files": [
+          "src/scripts/ai-response-renderer.ts",
+          "src/scripts/lab-app.ts"
+        ],
+        "symbol": "renderGovernedActions / post",
+        "implemented": "العارض يحافظ على قفل الإجراء عند نتيجة غير مؤكدة، وطلب المعلومات محمي عبر مسار الكتابة.",
+        "remaining": "تسوية النتيجة عبر إعادة رسم السطح محدودة بحياة الصفحة."
+      },
+      "GC-14": {
+        "title": "Reduced motion and responsive presentation",
+        "status": "PARTIAL",
+        "files": [
+          "src/styles/aigas/components.css",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "symbol": "Skeleton / revealAigasSurface",
+        "implemented": "هياكل ساكنة، قياسات منطقية، واحترام تفضيل تقليل الحركة في الدخول.",
+        "remaining": "المقاسات المطلوبة لم تُعاين وفق توجيه المالك."
+      },
+      "GC-15": {
+        "title": "Documentation closure",
+        "status": "CLOSED",
+        "files": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json"
+        ],
+        "symbol": "G-D12",
+        "implemented": "سجل الإغلاق والمصفوفتان وحدود القبول.",
+        "remaining": "الحزمة المصدرية جزئية."
+      }
+    },
+    "tools": [
+      "Git",
+      "rg",
+      "shell source inspection",
+      "frontend-design skill"
+    ],
+    "handoff": "G-D13 عبر stitch_bright_ai_design_system/4_4/code.html. نقاط التكامل هي تركيز التعافي والحوارات، الأدراج في RTL، وانتقال الموارد الفرعية مع بقاء المحتوى المتاح.",
+    "evidence": [
+      "Tests: NOT RUN — OWNER DIRECTIVE.",
+      "Visual verification: NOT PERFORMED.",
+      "Operational acceptance: NOT VERIFIED.",
+      "Production readiness: NOT CERTIFIED."
+    ],
+    "product_details": {
+      "Kernel": "قراءات مستقلة للمسارات والموافقات والأحداث والمخاطر. يحتفظ النشاط بالقراءة السابقة عند التعذر العابر.",
+      "Firewall": "استعادة الفحص أو الحدث والأدلة المفتوحة والفاحص في التبويب المصرح به، ومطابقة نتيجة الفحص بمعرّف الطلب في سجل الأدلة.",
+      "Risk Engine": "نشر كل مورد عند اكتماله وإبقاء التحديد والتحليل والمسودة عند فشل قراءة عابرة.",
+      "Human Gate": "عرض طابور الموافقات مستقلًا عن مدخلات الإنشاء، وقف القرار عند قدم الطابور.",
+      "Ledger": "حفظ البحث وفتح التفاصيل والتمرير في القوائم، وقفل الاستشارة للحدث أثناء طلبها.",
+      "Secure Chat": "تحميل سياق التقييم دون انتظار أسماء الأصول، وإبقاء المحادثة مع منع الإرسال عند تعذر التقييم."
+    },
+    "write_readback": {
+      "Firewall check": "GET ledger: firewall.checked + payload.request_id",
+      "Approval decision": "GET approvals: same approval ID + decided_at + recorded decision",
+      "Information response": "GET approvals: same approval, information response event, same request ID",
+      "Workflow cancellation": "GET workflows: same workflow ID + CANCELLED",
+      "Consent": "GET summary: consent version + accepted_at",
+      "Unresolved": "No attributable receipt remains locked until authorized evidence is found. Scoped session storage only and no request bodies stored."
+    }
   }
 }

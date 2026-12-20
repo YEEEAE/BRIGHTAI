@@ -1,4 +1,5 @@
 ---
+import Skeleton from '../../../components/design-system/Skeleton.astro';
 // R12.8.2-G-D02 — Governance Workflow Explorer.
 // All values and states are rendered from the tenant-scoped workflows API.
 // The figure below is a projection of server transitions only; the accessible
@@ -33,6 +34,7 @@ import SearchField from '../../../components/design-system/SearchField.astro';
   <div class="kops-explorer__grid">
     <div class="kops-explorer__list-col">
       <p class="kops-state" data-workflow-list-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل مسارات العمل…</p>
+      <Skeleton class="aigas-resource-placeholder" variant="workflow" lines={3} />
       <ul class="kops-workflow-list" data-workflow-list aria-label="مسارات العمل المسجلة"></ul>
     </div>
 

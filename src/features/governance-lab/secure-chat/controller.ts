@@ -154,6 +154,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   const scroll = get('chatScroll');
   const drawer = get<HTMLDialogElement>('evidenceDrawer');
   const processing = get('chatProcessing');
+  const processingStatus = get('chatProcessingStatus');
   const jump = get<HTMLButtonElement>('scJumpLatest');
   const titleNode = get('scConversationTitle');
   const search = get<HTMLInputElement>('convSearchInput');
@@ -245,18 +246,20 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     empty.hidden = turns > 0 || !reviewBox.hidden;
   }
 
+  let assessmentUnavailable = false;
+
   function sync() {
     const conversation = store.current();
     syncComposer(input, assessment, topic, detail, sendButton, stopButton, retry, countLabel, contextNote, {
       writable,
       busy: request.busy(),
-      hasAssessment: Boolean(assessment.value),
+      hasAssessment: !assessmentUnavailable && Boolean(assessment.value),
       hasText: Boolean(input.value.trim()),
       historyTurns: conversation?.history.length ?? 0,
       hasReceipt: Boolean(conversation?.receipt),
       maxLength: input.maxLength > 0 ? input.maxLength : 2000,
     });
-    for (const control of reviewBox.querySelectorAll('button')) control.disabled = request.busy() || !writable;
+    for (const control of reviewBox.querySelectorAll('button')) control.disabled = request.busy() || !writable || assessmentUnavailable;
     get<HTMLButtonElement>('newChatBtn').disabled = request.busy();
     get('composerBox')?.classList.toggle('is-busy', request.busy());
     inspectorToggle.hidden = !inspectorNarrow.matches || !selection.hasContext;
@@ -287,10 +290,10 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function showProcessing(text: string | null) {
-    if (text && !processing.hidden && processing.textContent === text) return;
+    if (text && !processing.hidden && processingStatus.textContent === text) return;
     if (!text) cancelAigasReveal(processing);
     processing.hidden = !text;
-    processing.textContent = text ?? '';
+    processingStatus.textContent = text ?? '';
     messages.setAttribute('aria-busy', text ? 'true' : 'false');
     if (text) revealAigasSurface(processing);
   }
@@ -604,7 +607,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   async function submit(phase: ChatPhase, restart = false) {
-    if (request.busy() || !writable || !assessment.value || !input.value.trim()) return;
+    if (request.busy() || !writable || assessmentUnavailable || !assessment.value || !input.value.trim()) return;
     if (!navigator.onLine) { setBanner('الاتصال بالشبكة منقطع.', true); return; }
     if (!store.current()) {
       const text = input.value;
@@ -708,15 +711,23 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
       const failure = error as Error & { code?: string; status?: number };
       if (controller.signal.aborted) {
         setBanner('أُلغي انتظار الرد. قد تكون المعالجة بدأت بالفعل.');
-        retry.hidden = false;
-      } else if (failure.status === 401 || failure.code === 'SESSION_REQUIRED' || failure.code === 'TRIAL_READ_ONLY' || failure.status === 410) {
+        retry.hidden = phase === 'send';
+      } else if (failure.code === 'TRIAL_READ_ONLY') {
+        setAccess(tenant, false, 'الكتابة غير متاحة');
+        setBanner(failure.message, true);
+      } else if (failure.status === 401 || failure.code === 'SESSION_REQUIRED' || failure.status === 410) {
         reset();
         setAccess(tenant, false, 'الكتابة غير متاحة');
         setBanner(failure.message, true);
       } else {
         if (phase === 'send') modelStatus('اتصال النموذج غير متحقق');
         setBanner(failure.message || 'تعذر إكمال الطلب.', true);
-        retry.hidden = ['CHAT_ALREADY_DISPATCHED', 'PROCESSING_ENVELOPE_NOT_APPROVED'].includes(failure.code ?? '');
+        retry.hidden = ['CHAT_ALREADY_DISPATCHED', 'PROCESSING_ENVELOPE_NOT_APPROVED', 'INFERENCE_QUOTA_EXCEEDED',
+          'BUDGET_CAP_REACHED', 'REQUEST_LIMIT_REACHED', 'NO_APPROVED_MODEL'].includes(failure.code ?? '')
+          || [400, 403, 404, 409, 422].includes(failure.status ?? 0);
+        if (!retry.hidden && phase === 'send') {
+          setBanner(`${failure.message || 'تعذر إكمال الطلب.'} قد تُحتسب محاولة الإرسال ضمن حصة الاستدلال.`, true);
+        }
         if (failure.code === 'CHAT_ALREADY_DISPATCHED') {
           clearReview();
           renderMessages();
@@ -758,7 +769,14 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function setAccess(workspace: string | null, allowed: boolean, label: string) {
-    if (workspace !== tenant || (!allowed && writable)) reset();
+    if (workspace !== tenant) reset();
+    else if (!allowed && writable) {
+      request.bumpSequence();
+      request.abortWaiting();
+      request.settle(request.controller);
+      showProcessing(null);
+      clearReview();
+    }
     tenant = workspace;
     writable = allowed;
     get('trialStatusPill').textContent = label;
@@ -812,12 +830,18 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
 
   const linkedAssessment = readContextParam('secure-chat', 'assessment');
   const assessmentContext = get('chatAssessmentContext');
-  function updateAssessments(assets: Asset[], assessments: Assessment[], issue = '') {
+  function updateAssessments(assets: Asset[], assessments: Assessment[], issue = '', unavailable = false) {
+    assessmentUnavailable = unavailable;
     const previous = assessment.value;
     const names = new Map(assets.map(asset => [asset.id, asset.name]));
     assessment.replaceChildren(new Option('اختر تقييمًا محفوظًا', ''), ...assessments.map(item =>
       new Option(`${names.get(item.asset_id) ?? 'أصل التجربة'} · ${item.risk_level} · ${item.score}/9`, item.id)));
     assessment.value = assessments.some(item => item.id === previous) ? previous : '';
+    if (previous && !assessment.value) {
+      request.reset();
+      showProcessing(null);
+      clearReview();
+    }
     if (issue) {
       assessmentContext.hidden = false;
       assessmentContext.textContent = issue;

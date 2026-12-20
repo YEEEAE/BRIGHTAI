@@ -163,7 +163,7 @@ function assistantMessage(entry: ChatTurn, messageId: string, view: MessageStrea
         selected: active?.messageId === messageId ? active : null,
         onAnalyticalSelect: deps.onAnalyticalSelect,
       };
-      if (result.generative_ui) deps.renderGenerativeUI(structured, result.generative_ui, options);
+      if (result.generative_ui) deps.renderGenerativeUI(structured, result.generative_ui, { ...options, richFallback: rich ?? undefined });
       else if (rich) deps.renderRichResponse(structured, rich, options);
       block.append(structured);
     }

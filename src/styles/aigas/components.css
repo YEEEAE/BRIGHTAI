@@ -949,3 +949,44 @@
   .aigas-ds .aigas-switch { min-block-size: var(--aigas-touch-target); }
   .aigas-ds :is(.aigas-btn, .ds-button)[data-size="sm"] { min-block-size: var(--aigas-touch-target); }
 }
+
+.aigas-ds .aigas-skeleton-group[data-skeleton-variant] {
+  min-inline-size: 0;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.aigas-ds [data-skeleton-variant] .aigas-skeleton {
+  animation: none;
+  max-inline-size: 100%;
+}
+.aigas-ds :is([data-skeleton-variant="metrics"], [data-skeleton-variant="matrix"], [data-skeleton-variant="workflow"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.aigas-ds :is([data-skeleton-variant="table"], [data-skeleton-variant="metrics"], [data-skeleton-variant="workflow"], [data-skeleton-variant="matrix"]) .aigas-skeleton {
+  inline-size: 100%;
+  block-size: 2.75rem;
+}
+.aigas-ds :is([data-skeleton-variant="queue"], [data-skeleton-variant="conversation"]) .aigas-skeleton {
+  block-size: 3.5rem;
+}
+.aigas-ds [data-skeleton-variant="conversation"] .aigas-skeleton:nth-child(even) {
+  justify-self: end;
+}
+.aigas-ds [data-skeleton-variant="timeline"] {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid currentColor;
+}
+
+.aigas-ds .aigas-skeleton-group.aigas-resource-placeholder { display: none; }
+.aigas-ds :is(
+  [data-fwi-queue-state][data-state="loading"],
+  [data-fwi-evidence-state][data-state="loading"],
+  [data-workflow-list-state][data-state="loading"],
+  [data-hg-load-state][data-state="loading"],
+  [data-risk-register-status][data-state="loading"],
+  #risk-evidence[data-state="loading"],
+  [data-ledger-list][aria-busy="true"]:empty
+) + .aigas-resource-placeholder { display: grid; }
+.aigas-ds [data-skeleton-variant="structured"] .aigas-skeleton:first-child {
+  block-size: 1.5rem;
+}

@@ -88,6 +88,7 @@ function renderBody(body: HTMLElement, result: CapabilityResult | Advisory): voi
   const generic = result as CapabilityResult;
   if (generic.generative_ui) {
     renderGenerativeUI(body, generic.generative_ui, {
+      richFallback: result.intelligence?.rich_output,
       reveal: true,
       executeAction: async () => ({
         ok: false,

@@ -518,6 +518,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     const target = document.createElement('div');
     if (ui) {
       renderGenerativeUI(target, ui, {
+        richFallback: result.intelligence?.rich_output,
         executeAction: executeGovernedAction,
         onActionComplete: (_action, outcome) => {
           if (outcome.ok) setState(outcome.message);

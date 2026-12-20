@@ -1,4 +1,5 @@
 ---
+import Skeleton from '../../../components/design-system/Skeleton.astro';
 import { evaluateRisk, RISK_METHOD } from '../../../engines/governance/index.mjs';
 import SimulationWorkspace from './parts/SimulationWorkspace.astro';
 const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
@@ -44,6 +45,7 @@ const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
         <button type="button" class="btn-secondary" data-risk-clear-cell hidden>إلغاء تصفية الخلية</button>
         <div class="risk-filters risk-active-filters" data-risk-active-filters hidden></div>
         <p data-risk-register-status tabindex="-1" role="status">جارٍ تحميل التقييمات…</p>
+        <Skeleton class="aigas-resource-placeholder" variant="table" lines={3} />
         <ul data-risk-register class="risk-records"></ul>
       </section>
       <section class="risk-surface" aria-labelledby="risk-history-title">
