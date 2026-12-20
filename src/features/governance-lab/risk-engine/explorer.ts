@@ -60,7 +60,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     const empty = !selected && !selectedCell && !cellFilter && !asset.value
       && !level.value && !version.value && !review.value;
     if (empty) { saveSelection(STORAGE_KEY, null); return; }
-    saveSelection(STORAGE_KEY, {
+    const selection = {
       assessmentId: selected ?? '',
       assetId: asset.value,
       level: level.value,
@@ -69,7 +69,8 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
       cellFilter,
       likelihood: selectedCell?.likelihood ?? 0,
       impact: selectedCell?.impact ?? 0,
-    });
+    };
+    saveSelection(STORAGE_KEY, selection);
   }
 
   function setNotice(text: string) {
@@ -84,6 +85,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     const metadata = document.createElement('small');
     const identifier = document.createElement('bdi');
     button.type = 'button';
+    button.dataset.assessmentId = record.id;
     button.className = 'risk-record';
     if (record.id === selected) button.setAttribute('aria-current', 'true');
     identifier.textContent = record.id;
@@ -326,15 +328,20 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     get('[data-assessment-history]').replaceChildren(...ordered.map(record => row(record, true)));
     const chart = get('[data-risk-history-chart]');
     chart.replaceChildren();
-    const selectPoint = (index: number) => {
-      get('[data-assessment-history]').children[index]?.querySelector('button')?.click();
+    const selectRecord = (id: string) => {
+      const row = get('[data-assessment-history]').querySelector<HTMLButtonElement>(`button[data-assessment-id="${CSS.escape(id)}"]`);
+      row?.click();
     };
-    const activeIndex = active ? ordered.findIndex(record => record.id === active!.id) : -1;
-    if (ordered.length > 1 && inherent.checked) {
-      renderRecordedLineChart(chart, 'الخطر الكامن', ordered.map(record => stamp(record.created_at)), ordered.map(record => record.score), selectPoint, activeIndex);
+    const history = ordered.map(record => ({
+      id: record.id, timestamp: stamp(record.created_at), score: record.score,
+    }));
+    if (history.length > 1 && inherent.checked) {
+      renderRecordedLineChart(chart, 'الخطر الكامن', history, selectRecord, active?.id);
     }
-    if (ordered.length > 1 && residual.checked && ordered.every(record => record.details?.residual)) {
-      renderRecordedLineChart(chart, 'الخطر المتبقي', ordered.map(record => stamp(record.created_at)), ordered.map(record => record.details!.residual!.score), selectPoint, activeIndex);
+    const residualHistory = ordered.flatMap((record, index) => record.details?.residual
+      ? [{ ...history[index], score: record.details.residual.score }] : []);
+    if (residualHistory.length > 1 && residual.checked) {
+      renderRecordedLineChart(chart, 'الخطر المتبقي', residualHistory, selectRecord, active?.id);
     }
     get('[data-risk-inspected-asset]').textContent = active ? (assetNames.get(active.asset_id) ?? '') : '';
     renderCellContext();
@@ -365,7 +372,16 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
   }
 
   function restoreSelection(): boolean {
-    const stored = loadSelection(STORAGE_KEY);
+    const stored = loadSelection(STORAGE_KEY) as {
+      assessmentId?: unknown;
+      assetId?: unknown;
+      level?: unknown;
+      version?: unknown;
+      review?: unknown;
+      cellFilter?: unknown;
+      likelihood?: unknown;
+      impact?: unknown;
+    } | null;
     if (!stored) return false;
     let applied = false;
     const assetId = typeof stored.assetId === 'string' ? stored.assetId : '';
@@ -490,7 +506,10 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
         level.value = version.value = review.value = cellFilter = '';
         persist();
       }
-      if (!items.some(record => record.id === selected)) selected = undefined;
+      if (selected && !items.some(record => record.id === selected)) {
+        selected = undefined;
+        notice = status || 'التقييم المحدد لم يعد متاحًا ضمن البيانات الحالية.';
+      }
       updateVersions();
       render();
     },

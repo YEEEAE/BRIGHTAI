@@ -1,9 +1,10 @@
+import { loadSelection, saveSelection } from '../shared/selection-store';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse, type GenerativeUi, type RichOutput } from '../../../scripts/ai-response-renderer';
 import { ledgerEventLabel } from '../ledger/event-labels';
 import {
   assessmentLink, firewallCheckLink, humanGateApprovalLink, ledgerEventLink,
-  payloadResourceLinks, productWorkspaceLink, readContextParam, type ProductSlug,
+  hasContextParam, payloadResourceLinks, productWorkspaceLink, readContextParam, type ProductSlug,
 } from '../shared/contextual-navigation';
 import {
   AI_ACTIONS, activityCategory, approvalStatusCounts, approvalStatusText, blockedCodes,
@@ -17,6 +18,8 @@ import {
 import { renderDistribution, renderWorkflowFlow } from './visuals';
 
 type TimelineSelection = {
+  source: 'workflow' | 'activity';
+  created_by?: string | null;
   id: string;
   sequence_no: number;
   event_type: string;
@@ -142,10 +145,14 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let workflowsLoaded = false;
   let workflowsError = '';
   let filterQuery = '';
-  let selectedId: string | null = readContextParam('workflow');
+  let requestedWorkflow = hasContextParam('workflow');
+  const storedSelection = requestedWorkflow ? null : loadSelection('kernel');
+  let selectedId = readContextParam('kernel', 'workflow') ?? (storedSelection?.workflowId || null);
+  let pendingEvent = storedSelection?.eventId ? storedSelection : null;
   let detail: WorkflowDetail | null = null;
   let selectedStep: number | null = null;
   let selectedTimelineEvent: TimelineSelection | null = null;
+  let timelineNotice = '';
   let writable = false;
   let loadingList = false;
   let loadingDetail = false;
@@ -166,8 +173,21 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let verifyState: 'loading' | 'ready' | 'error' = 'loading';
   let verifyMessage = '';
   let verifiedAt: string | null = null;
-  let activityFilter: ActivityCategory = 'ALL';
+  const storedFilter = storedSelection?.filter;
+  let activityFilter: ActivityCategory = storedFilter === 'security' || storedFilter === 'approval'
+    || storedFilter === 'evidence' || storedFilter === 'workflow' ? storedFilter : 'ALL';
+
+  function persistContext() {
+    if (pendingEvent) return;
+    saveSelection('kernel', {
+      workflowId: selectedId ?? '',
+      eventId: selectedTimelineEvent?.id ?? '',
+      source: selectedTimelineEvent?.source ?? 'activity',
+      filter: activityFilter,
+    });
+  }
   let loadError = '';
+  let resourceIssues = { approvals: '', ledger: '', assessments: '' };
   let aiBusy = false;
   let aiRequest = 0;
   let aiAbort: AbortController | null = null;
@@ -244,6 +264,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function syncFilterState() {
     if (!filterInput) return;
     if (!workflowsLoaded && loadingList) return;
+    if (requestedWorkflow && !selectedId && !workflowsError) {
+      setListState('empty', 'مسار العمل المحدد في الرابط غير متاح ضمن هذه المساحة.');
+      return;
+    }
     const query = filterQuery.trim();
     if (!workflows.length) return;
     const visible = filteredWorkflows().length;
@@ -376,6 +400,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
     const selectionChanged = selectedId !== id;
     if (focusHeading && !selectionChanged && (loadingDetail || detail)) return;
     if (selectionChanged) {
+      if (focusHeading || pendingEvent?.source === 'workflow') pendingEvent = null;
+      requestedWorkflow = false;
+      timelineNotice = '';
       selectedId = id;
       detail = null;
       selectedStep = null;
@@ -398,6 +425,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       loadingDetail = false;
       selectedStep = null;
       renderDetail();
+      persistContext();
       if (focusHeading) {
         heading.focus({ preventScroll: true });
         revealAigasSurface(stepsHost);
@@ -451,7 +479,18 @@ export function mountKernel(root: HTMLElement, services: Services) {
       }
       renderList();
       syncFilterState();
-      const next = selectedId && workflows.some(item => item.id === selectedId) ? selectedId : workflows[0].id;
+      const available = selectedId && workflows.some(item => item.id === selectedId);
+      if (requestedWorkflow && !available) {
+        selectedId = null;
+        detail = null;
+        selectedStep = null;
+        selectedTimelineEvent = null;
+        renderDetail();
+        setListState('ready', 'مسار العمل المحدد في الرابط غير متاح ضمن هذه المساحة.');
+        return;
+      }
+      requestedWorkflow = false;
+      const next = available ? selectedId! : workflows[0].id;
       detail = null;
       selectedStep = null;
       clearSummaryOutput();
@@ -561,12 +600,53 @@ export function mountKernel(root: HTMLElement, services: Services) {
     renderInspector();
   }
 
+  function reconcileTimelineSelection() {
+    if (pendingEvent) {
+      const available = pendingEvent.source === 'workflow' ? detail?.workflow.evidence_events ?? (detail ? [] : null) : resourceIssues.ledger ? null : ledger;
+      if (available) {
+        const record = available.find(entry => entry.id === pendingEvent?.eventId);
+        selectedTimelineEvent = record ? { ...record, source: pendingEvent.source } : null;
+        if (!record) timelineNotice = 'الحدث المحفوظ غير متاح ضمن البيانات الحالية.';
+        pendingEvent = null;
+        persistContext();
+      }
+    }
+    const selected = selectedTimelineEvent;
+    if (!selected) return;
+    if (selected.source === 'workflow' && loadingDetail) return;
+    if (selected.source === 'activity' && resourceIssues.ledger) {
+      timelineNotice = resourceIssues.ledger;
+      selectedTimelineEvent = null;
+      pendingEvent = { workflowId: selectedId ?? '', eventId: selected.id, source: 'activity', filter: activityFilter };
+      return;
+    }
+    const records = selected.source === 'workflow' ? detail?.workflow.evidence_events : ledger;
+    const current = records?.find(event => event.id === selected.id);
+    const ledgerRecord = current && selected.source === 'workflow' ? ledger?.find(entry => entry.id === current.id) : undefined;
+    selectedTimelineEvent = current ? { ...ledgerRecord, ...current, source: selected.source } : null;
+    if (!current) {
+      timelineNotice = (selected.source === 'activity' && resourceIssues.ledger) || (selected.source === 'workflow' && !detail
+        ? 'تعذر عرض تفاصيل الحدث من بيانات المسار الحالية.'
+        : 'الحدث المحدد لم يعد موجودًا ضمن البيانات الحالية.');
+      if (selected.source === 'activity' ? ledger !== null && !resourceIssues.ledger : detail !== null) persistContext();
+    }
+  }
+
   function renderInspectorEvent() {
     if (!inspectorEvent || !inspectorEventFacts) return;
+    reconcileTimelineSelection();
     const event = selectedTimelineEvent;
-    if (!event) {
-      inspectorEvent.hidden = true;
+    if (event?.source === 'workflow' && loadingDetail) {
+      inspectorEvent.hidden = false;
       inspectorEventFacts.replaceChildren();
+      inspectorEventLinks?.replaceChildren();
+      factRow(inspectorEventFacts, 'التحديد', 'جارٍ تحديث تفاصيل الحدث…');
+      return;
+    }
+    if (!event) {
+      inspectorEvent.hidden = !timelineNotice;
+      inspectorEventFacts.replaceChildren();
+      if (timelineNotice) factRow(inspectorEventFacts, 'التحديد', timelineNotice);
       inspectorEventLinks?.replaceChildren();
       return;
     }
@@ -577,8 +657,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
     factRow(inspectorEventFacts, 'التسلسل', `#${event.sequence_no}`);
     factRow(inspectorEventFacts, 'الوقت', formatDate(event.created_at));
     if (event.hash) factRow(inspectorEventFacts, 'البصمة', shortHash(event.hash, 20), true);
+    if (event.created_by) factRow(inspectorEventFacts, 'معرف الفاعل المسجل', event.created_by, true);
     if (event.product) factRow(inspectorEventFacts, 'المنتج', productArabicText(event.product));
-    if (event.state) factRow(inspectorEventFacts, 'الحالة المسجلة', stateText(event.state));
+    const recordedState = event.state ?? event.payload?.status ?? event.payload?.state;
+    if (typeof recordedState === 'string') factRow(inspectorEventFacts, 'الحالة المسجلة', stateText(recordedState));
     if (!inspectorEventLinks) return;
     inspectorEventLinks.replaceChildren();
     const enabled = (slug: string) => (summaryLoaded ? isProductEnabled(summary, slug) : true);
@@ -601,7 +683,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       link.href = related.href;
       inspectorEventLinks.append(link);
     }
-    if (activityFilter !== 'ALL' && activityCategory(event.event_type) !== activityFilter) {
+    if (event.source === 'activity' && activityFilter !== 'ALL' && activityCategory(event.event_type) !== activityFilter) {
       inspectorEventLinks.append(node('span', 'kops-hint', 'الحدث المحدد خارج تصفية النشاط الحالية.'));
     }
   }
@@ -611,8 +693,11 @@ export function mountKernel(root: HTMLElement, services: Services) {
   }
 
   function selectTimelineEvent(event: TimelineSelection, focus = true) {
-    if (selectedTimelineEvent?.id === event.id) return;
+    if (selectedTimelineEvent?.id === event.id && selectedTimelineEvent.source === event.source) return;
+    timelineNotice = '';
+    pendingEvent = null;
     selectedTimelineEvent = event;
+    persistContext();
     renderActivity();
     renderInspector();
     revealAigasSurface(inspectorEvent);
@@ -621,6 +706,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
 
   function renderInspector() {
     if (!inspector) return;
+    reconcileTimelineSelection();
     const summaryEntry = currentSummary();
     const workflow = detail?.workflow ?? summaryEntry;
     if (!selectedId || !workflow) {
@@ -787,7 +873,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     for (const event of events.slice().sort((left, right) => left.sequence_no - right.sequence_no)) {
       const item = node('li', 'aigas-timeline__item kops-evidence-item');
       item.dataset.tone = event.event_type.includes('blocked') || event.event_type.includes('failed') ? 'danger' : 'neutral';
-      const isSelected = selectedTimelineEvent?.id === event.id;
+      const isSelected = selectedTimelineEvent?.source === 'workflow' && selectedTimelineEvent.id === event.id;
       if (isSelected) item.dataset.selected = 'true';
       item.append(node('span', 'aigas-timeline__time', formatDate(event.created_at)));
       item.append(node('span', 'aigas-timeline__title', `${ledgerEventLabel(event.event_type)} · ${event.event_type}`));
@@ -799,7 +885,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       selectButton.setAttribute('aria-pressed', String(isSelected));
       selectButton.dataset.timelineEvent = event.id;
       selectButton.addEventListener('click', () => selectTimelineEvent({
-        id: event.id, sequence_no: event.sequence_no, event_type: event.event_type,
+        source: 'workflow', id: event.id, sequence_no: event.sequence_no, event_type: event.event_type,
         hash: event.hash, created_at: event.created_at,
         product: event.product ?? null, state: event.state ?? null,
       }));
@@ -829,7 +915,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     }
 
     // Pending human reviews
-    if (loadError) setMetric('pending_approvals', { value: '—', note: loadError, tone: 'danger', state: 'error' });
+    if (loadError || resourceIssues.approvals) setMetric('pending_approvals', { value: '—', note: loadError || resourceIssues.approvals, tone: 'danger', state: 'error' });
     else if (approvals === null) setMetric('pending_approvals', { value: '…', note: 'جارٍ تحميل طلبات المراجعة…', tone: 'neutral', state: 'loading' });
     else {
       const pending = approvals.filter(item => (item.derived_status ?? item.status) === 'PENDING').length;
@@ -840,7 +926,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     }
 
     // Risk exposure
-    if (loadError) setMetric('risk_exposure', { value: '—', note: loadError, tone: 'danger', state: 'error' });
+    if (loadError || resourceIssues.assessments) setMetric('risk_exposure', { value: '—', note: loadError || resourceIssues.assessments, tone: 'danger', state: 'error' });
     else setMetric('risk_exposure', riskExposure(assessments));
 
     // Security findings
@@ -924,7 +1010,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     }
     const riskHost = root.querySelector<HTMLElement>('[data-ops-viz="risk_distribution"]');
     if (riskHost) {
-      if (loadError) setVizState(riskHost, 'error', loadError);
+      if (loadError || resourceIssues.assessments) setVizState(riskHost, 'error', loadError || resourceIssues.assessments);
       else if (assessments === null) setVizState(riskHost, 'loading', 'جارٍ تحميل توزيع مستويات المخاطر…');
       else {
         const counts = riskLevelCounts(assessments);
@@ -935,7 +1021,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     }
     const approvalHost = root.querySelector<HTMLElement>('[data-ops-viz="approval_status"]');
     if (approvalHost) {
-      if (loadError) setVizState(approvalHost, 'error', loadError);
+      if (loadError || resourceIssues.approvals) setVizState(approvalHost, 'error', loadError || resourceIssues.approvals);
       else if (approvals === null) setVizState(approvalHost, 'loading', 'جارٍ تحميل توزيع طلبات المراجعة…');
       else renderDistribution(approvalHost, approvalStatusCounts(approvals), {
         emptyText: 'لا توجد طلبات مراجعة مسجلة لعرض التوزيع.',
@@ -946,10 +1032,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderActivity() {
     if (!activitySection) return;
     activitySection.replaceChildren();
-    if (loadError) {
+    if (loadError || resourceIssues.ledger) {
       if (activityState) {
         activityState.dataset.state = 'error';
-        activityState.textContent = loadError;
+        activityState.textContent = loadError || resourceIssues.ledger;
       }
       return;
     }
@@ -973,7 +1059,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     for (const entry of filtered.slice(0, 20)) {
       const item = node('li', 'aigas-timeline__item kops-activity-item');
       item.dataset.tone = entry.event_type.includes('blocked') || entry.event_type.includes('failed') ? 'danger' : 'neutral';
-      const isSelected = selectedTimelineEvent?.id === entry.id;
+      const isSelected = selectedTimelineEvent?.source === 'activity' && selectedTimelineEvent.id === entry.id;
       if (isSelected) item.dataset.selected = 'true';
       item.append(node('span', 'aigas-timeline__time', formatDate(entry.created_at)));
       item.append(node('span', 'aigas-timeline__title', ledgerEventLabel(entry.event_type)));
@@ -987,7 +1073,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       selectButton.setAttribute('aria-pressed', String(isSelected));
       selectButton.dataset.timelineEvent = entry.id;
       selectButton.addEventListener('click', () => selectTimelineEvent({
-        id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
+        source: 'activity', id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
         hash: entry.hash ?? null, created_at: entry.created_at, payload: entry.payload,
       }));
       item.append(selectButton);
@@ -1009,10 +1095,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
   function renderPending() {
     if (!pendingHost) return;
     pendingHost.replaceChildren();
-    if (loadError) {
+    if (loadError || resourceIssues.approvals) {
       if (pendingState) {
         pendingState.dataset.state = 'error';
-        pendingState.textContent = loadError;
+        pendingState.textContent = loadError || resourceIssues.approvals;
       }
       return;
     }
@@ -1396,9 +1482,11 @@ export function mountKernel(root: HTMLElement, services: Services) {
       summary = data.summary ?? null;
       summaryLoaded = true;
     }
+    if (data.resourceIssues) resourceIssues = data.resourceIssues;
     if (data.approvals !== undefined) approvals = Array.isArray(data.approvals) ? data.approvals : [];
     if (data.ledger !== undefined) ledger = Array.isArray(data.ledger) ? data.ledger : [];
     if (data.assessments !== undefined) assessments = Array.isArray(data.assessments) ? data.assessments : [];
+    reconcileTimelineSelection();
     renderAllOperational();
   }
 
@@ -1423,7 +1511,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
       const value = button.dataset.opsActivityFilter;
       if (value === 'ALL' || value === 'security' || value === 'approval' || value === 'evidence' || value === 'workflow') {
         activityFilter = value;
+        persistContext();
         renderActivity();
+        renderInspectorEvent();
         syncActivityFilters();
       }
     });
@@ -1497,8 +1587,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
   syncActivityFilters();
   renderOverview();
   renderBreakdowns();
-  void loadWorkflows();
+  const initialDetails = loadWorkflows();
   void loadOperational();
 
-  return { setWritable, reload: loadWorkflows, setWorkspace, setUnavailable, refreshOperational: loadOperational };
+  return { initialDetails, setWritable, reload: loadWorkflows, setWorkspace, setUnavailable, refreshOperational: loadOperational };
 }

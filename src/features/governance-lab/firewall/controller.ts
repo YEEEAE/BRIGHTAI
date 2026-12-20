@@ -1,3 +1,4 @@
+import { loadSelection, saveSelection } from '../shared/selection-store';
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-G-D03 — AI Firewall investigation workspace controller.
 // Coordinates state, API adapters and the presentation sections. Server
@@ -20,7 +21,7 @@ import {
 import { renderEvidence, type ChainState } from './sections/evidence';
 import { renderContext } from './sections/context';
 import { renderInspector } from './sections/inspector';
-import { readContextParam } from '../shared/contextual-navigation';
+import { hasContextParam, readContextParam } from '../shared/contextual-navigation';
 import {
   scenarios, type Advisory, type CapabilityInfo, type CapabilityResult, type FirewallCheckRow,
   type Inspection, type LedgerEntry, type Scenario, type WorkflowDetail, type WorkspaceServices,
@@ -108,15 +109,23 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   // ── Selection and events ─────────────────────────────────────────────────
-  let linkedCheck = readContextParam('check');
+  let linkedCheck = readContextParam('firewall', 'check');
+  let pendingCheckContext = hasContextParam('check');
+  let storedCheck = pendingCheckContext ? null : loadSelection('firewall')?.checkId;
+  let evidenceLoading = true;
+  let evidenceError: string | null = null;
   function rebuildEvents(preferred?: string | null) {
     const previous = state.selectedId;
     state.events = buildEvents(state.checks, state.ledger);
     const linked = state.events.find(event => event.id === linkedCheck);
-    if (linked) linkedCheck = null;
-    const wanted = preferred ?? linked?.id ?? previous;
+    if (linked || preferred) { linkedCheck = null; pendingCheckContext = false; }
+    const restored = state.events.find(event => event.checkId === storedCheck);
+    if (restored || preferred) storedCheck = null;
+    const wanted = preferred ?? linked?.id ?? restored?.id ?? previous;
     const exists = Boolean(wanted && state.events.some(event => event.id === wanted));
     state.selectedId = exists ? wanted : null;
+    const checkId = state.events.find(event => event.id === state.selectedId)?.checkId;
+    if (checkId) saveSelection('firewall', { checkId });
     if (!exists) {
       state.live = null;
       state.activeFinding = null;
@@ -124,6 +133,11 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   function selectEvent(id: string | null) {
+    pendingCheckContext = false;
+    linkedCheck = null;
+    storedCheck = null;
+    const checkId = state.events.find(event => event.id === id)?.checkId;
+    saveSelection('firewall', checkId ? { checkId } : null);
     if (id === state.selectedId) return;
     state.selectedId = id;
     state.attempt = { state: 'idle' };
@@ -134,7 +148,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     if (event?.workflowId) void loadWorkflow(event.workflowId);
   }
 
-  function loadScenario(key: Scenario) {
+  function loadScenario(key: Scenario, resetContext = true) {
     scenario = key;
     const fixture = scenarios[key];
     senderInput.value = fixture.sender;
@@ -148,6 +162,12 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     retry = null;
     state.live = null;
     state.selectedId = null;
+    if (resetContext) {
+      storedCheck = null;
+      linkedCheck = null;
+      pendingCheckContext = false;
+      saveSelection('firewall', null);
+    }
     state.attempt = { state: 'idle' };
     state.activeFinding = null;
     updateCounter();
@@ -169,7 +189,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       state.queueError = null;
       state.loadingQueue = false;
       rebuildEvents();
-      if (!initialSelectionDone && !options.silent && state.events.length && !state.selectedId) {
+      if (!initialSelectionDone && !options.silent && state.events.length && !state.selectedId && !pendingCheckContext && !storedCheck) {
         state.selectedId = state.events[0].id;
         initialSelectionDone = true;
       }
@@ -563,8 +583,8 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       renderEvidence(evidenceRoot, {
         event,
         records: event ? relatedEvidence(event, state.ledger) : [],
-        loading: state.loadingQueue && !state.ledger.length,
-        error: state.queueError,
+        loading: evidenceLoading,
+        error: evidenceError,
         chain: state.chain,
       });
     }
@@ -626,6 +646,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     if (toolbarStatus) {
       if (state.loadingQueue) setState(toolbarStatus, 'loading', 'جارٍ قراءة بيانات جدار الحماية…');
       else if (state.queueError) setState(toolbarStatus, 'error', 'تعذّرت قراءة أحداث جدار الحماية من الخادم.');
+      else if (pendingCheckContext) setState(toolbarStatus, 'empty', 'الفحص المحدد في الرابط غير متاح ضمن البيانات المحمّلة.');
       else if (event) setState(toolbarStatus, 'complete', `الحدث المحدد: ${event.action} · ${shortHash(event.checkId ?? event.id, 8)}`);
       else setState(toolbarStatus, 'idle', state.events.length ? `${state.events.length} حدثًا محمّلًا · لم يُحدَّد حدث` : 'لا توجد أحداث أمنية مسجلة بعد');
     }
@@ -676,6 +697,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     if (state.live || state.selectedId) {
       state.live = null;
       state.selectedId = null;
+      saveSelection('firewall', null);
       state.activeFinding = null;
       state.attempt = { state: 'idle' };
       clearAiFeedback();
@@ -863,15 +885,18 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   // Initial paint
-  loadScenario('normal');
+  loadScenario('normal', false);
   void loadCapabilities();
-  void loadChecks();
+  const initialChecks = loadChecks();
   root.dataset.firewallReady = 'ready';
 
   return {
+    initialChecks,
     setWritable: applyWritable,
-    setHistory(entries: LedgerEntry[]) {
-      state.ledger = Array.isArray(entries) ? entries : [];
+    setHistory(entries: LedgerEntry[], error: string | null = null) {
+      evidenceLoading = false;
+      evidenceError = error;
+      state.ledger = entries.slice().reverse();
       rebuildEvents();
       renderAll();
       const event = selectedEvent();

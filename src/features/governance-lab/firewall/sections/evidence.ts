@@ -3,6 +3,7 @@
 // only from the server's explicit verification result.
 import { badge, clear, node, setState } from '../dom';
 import { describeLedgerEvent, formatTime, shortHash, sourceProduct, type InvestigationEvent } from '../model';
+import { ledgerEventLink } from '../../shared/contextual-navigation';
 import type { LedgerEntry, LedgerVerify } from '../types';
 
 export type ChainState = {
@@ -42,6 +43,11 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
   const verify = root.querySelector<HTMLButtonElement>('[data-fwi-verify]');
   if (!list) return;
 
+  const selectedId = view.event?.id ?? '';
+  const openRows = new Set(list.dataset.selectedId === selectedId
+    ? Array.from(list.querySelectorAll<HTMLButtonElement>('button[aria-expanded="true"]'), button => button.dataset.evidenceId)
+    : []);
+  list.dataset.selectedId = selectedId;
   clear(list);
   const line = chainLine(view.chain);
   setState(chain, line.state, line.text);
@@ -77,7 +83,9 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
     const toggle = node('button', 'fwi-evidence-toggle');
     toggle.type = 'button';
     toggle.dataset.fwiEvidenceToggle = String(index);
-    toggle.setAttribute('aria-expanded', 'false');
+    toggle.dataset.evidenceId = entry.id ?? entry.hash;
+    const expanded = openRows.has(toggle.dataset.evidenceId);
+    toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-controls', detailId);
     const tone = source === 'AI Firewall' ? 'info' : source === 'Risk Engine' ? 'warning' : source === 'Human Gate' ? 'accent' : 'restricted';
     toggle.append(
@@ -89,7 +97,7 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
 
     const detail = node('div', 'fwi-evidence-detail');
     detail.id = detailId;
-    detail.hidden = true;
+    detail.hidden = !expanded;
 
     const dl = node('dl', 'fwi-facts fwi-facts--compact');
     const rows: Array<[string, string, boolean?]> = [
@@ -112,10 +120,12 @@ export function renderEvidence(root: HTMLElement, view: EvidenceView): void {
     }
     detail.append(dl);
 
-    const link = node('a', 'fwi-evidence-open', 'فتح الدليل في سجل الأدلة');
-    link.href = '#ledger';
-    link.dataset.fwiEvidence = entry.hash;
-    detail.append(link);
+    const href = ledgerEventLink(entry.id ?? entry.hash);
+    if (href) {
+      const link = node('a', 'fwi-evidence-open', 'فتح الدليل في سجل الأدلة');
+      link.href = href;
+      detail.append(link);
+    }
 
     item.append(toggle, detail);
     list.append(item);

@@ -272,3 +272,22 @@
   color: var(--workbench-text);
   background-color: var(--workbench-surface);
 }
+
+/* Contextual surfaces share the product column at narrow and split layouts. */
+.lab-app-workspace,
+.lab-app-workspace [data-lab-panel] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.lab-app-workspace [data-lab-panel] dialog {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 1rem);
+  max-block-size: calc(100dvb - 1rem);
+  overscroll-behavior: contain;
+}
+
+.lab-app-workspace :is([data-inspector-event], [data-ledger-context], [data-sc-inspector-body], [data-hg-evidence]) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

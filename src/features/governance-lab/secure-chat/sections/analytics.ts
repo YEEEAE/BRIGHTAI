@@ -343,24 +343,29 @@ function metricView(selection: AnalyticalSelection, result: ChatResult | null): 
   };
 }
 
-function chartView(selection: AnalyticalSelection, result: ChatResult | null): AnalyticalInspectorView {
+function chartView(selection: AnalyticalSelection): AnalyticalInspectorView {
   const datum = selection.chart ?? {};
   const facts: AnalyticalFact[] = [];
   if (datum.series) facts.push({ label: 'السلسلة', value: String(datum.series), dir: 'auto' });
   if (datum.category) facts.push({ label: 'الفئة', value: String(datum.category), dir: 'auto' });
   if (datum.value !== undefined) facts.push({ label: 'القيمة', value: String(datum.value), mono: true });
+  if (datum.unit) facts.push({ label: 'الوحدة', value: datum.unit, dir: 'auto' });
+  if (datum.source) facts.push({ label: 'المصدر المبيّن في الرسم', value: datum.source, dir: 'auto' });
+  if (selection.resourceId) facts.push({ label: 'المورد المرتبط بالمصدر', value: selection.resourceId, mono: true });
+  if (selection.dataRevision) facts.push({ label: 'معرّف الاستجابة', value: selection.dataRevision, mono: true });
+  facts.push(...(selection.details ?? []));
   return {
     kindLabel: selection.kind === 'chart-bar' ? 'عمود محدد' : 'نقطة محددة',
     title: selection.label ?? datum.category ?? 'عنصر من الرسم',
     identifier: selection.elementId,
-    statusLabel: 'قيمة من بيانات موثقة',
+    statusLabel: 'قيمة معروضة في الرسم',
     statusTone: 'info',
     factsTitle: 'بيانات العنصر',
     facts,
     controls: [],
-    evidence: evidenceFrom(result),
+    evidence: [],
     interpretation: null,
-    missing: facts.length ? [] : ['لم تتوفر بيانات إضافية للعنصر المحدد.'],
+    missing: ['لا يحمل عقد الرسم رابط دليل خاصًا بهذه النقطة.'],
     note: 'التحديد لا يشغّل استدلالًا ولا يطلب بيانات جديدة من الخادم.',
   };
 }
@@ -369,6 +374,17 @@ export function inspectorAnalyticalView(
   selection: AnalyticalSelection,
   result: ChatResult | null,
 ): AnalyticalInspectorView | null {
+  if (selection.kind === 'timeline-event') {
+    return {
+      kindLabel: 'حدث محدد', title: selection.label ?? 'حدث', identifier: null,
+      statusLabel: 'معروض في الاستجابة', statusTone: 'info',
+      factsTitle: 'تفاصيل الحدث', facts: selection.details ?? [],
+      controls: [], interpretation: null,
+      evidence: (selection.evidenceRefs ?? []).map(ref => ({ ref, label: 'مرجع الدليل المعروض' })),
+      missing: selection.evidenceRefs?.length ? [] : ['لا يوجد مرجع دليل لهذا الحدث.'],
+      note: 'يُعرض المرجع كما ورد في الاستجابة. اختيار الحدث لا يتحقق من سلامة الدليل.',
+    };
+  }
   if (selection.kind === 'recommendation') {
     return {
       kindLabel: 'توصية استشارية', title: selection.label ?? 'توصية', identifier: null,
@@ -387,7 +403,7 @@ export function inspectorAnalyticalView(
   if (selection.kind === 'risk-point' && selection.point) return riskPointView(selection, result);
   if (selection.kind === 'risk-cell' && selection.cell) return riskCellView(selection, result);
   if (selection.kind === 'metric') return metricView(selection, result);
-  if (selection.kind === 'chart-point' || selection.kind === 'chart-bar') return chartView(selection, result);
+  if (selection.kind === 'chart-point' || selection.kind === 'chart-bar') return chartView(selection);
   return null;
 }
 

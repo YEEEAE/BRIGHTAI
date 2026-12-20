@@ -5,7 +5,7 @@ import { mountSimulation } from './simulation';
 import { mountExplorer, requiresReview } from './explorer';
 import { resourceMessages, riskLabels, scenarios, type ResourceState } from './types';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import { readContextParam, humanGateApprovalLink, kernelWorkflowLink, firewallCheckLink, contextualLink } from '../shared/contextual-navigation';
+import { hasContextParam, readContextParam, humanGateApprovalLink, ledgerEventLink, payloadResourceLinks, recordedAssessmentId, contextualLink } from '../shared/contextual-navigation';
 import type { Advisory, Assessment, Asset, RiskScore, WorkspaceServices } from './types';
 
 const scoreText = (score: RiskScore) => `${riskLabels[score.risk_level]} · ${score.score}/9`;
@@ -39,7 +39,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   let asking = false;
   let selectionGeneration = 0;
   let selectionRestored = false;
-  const linkedAssessment = readContextParam('assessment');
+  const linkedAssessment = readContextParam('risk-engine', 'assessment');
   const simulation = mountSimulation(root, services, () => explorer.renderMatrix());
   const explorer = mountExplorer(root, render, simulation);
 
@@ -86,25 +86,20 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   }
 
   function renderEvidence() {
-    const direct = current ? ledger.filter(entry => entry.payload?.assessment_id === current?.id) : [];
-    const correlations = new Set(direct.filter(entry => entry.event_type === 'assessment.created')
-      .map(entry => entry.payload?.correlation_id).filter(value => typeof value === 'string' && value));
-    const entries = ledger.filter(entry => direct.includes(entry) ||
-      (entry.event_type === 'firewall.checked' && correlations.has(entry.payload?.correlation_id)));
+    const assessmentId = current?.id;
+    const direct = assessmentId ? ledger.filter(entry => recordedAssessmentId(entry.event_type, entry.payload) === assessmentId) : [];
+    const firewallHashes = new Set(direct.filter(entry => entry.event_type === 'assessment.created')
+      .map(entry => entry.payload?.firewall_evidence_hash).filter(value => typeof value === 'string' && value));
+    const entries = ledger.filter(entry => direct.includes(entry)
+      || (entry.event_type === 'firewall.checked' && firewallHashes.has(entry.hash)));
     const links = new Map<string, string>();
     for (const entry of entries) {
-      const payload = entry.payload;
-      const workflow = payload?.workflow_id;
-      const workflowHref = kernelWorkflowLink(workflow);
-      if (workflowHref) links.set(workflowHref, 'عرض مسار العمل المرتبط في Kernel');
-      const check = payload?.operation_id ?? payload?.check_id;
-      if (entry.event_type === 'firewall.checked' && typeof check === 'string' && check) {
-        const checkHref = firewallCheckLink(check);
-        if (checkHref) links.set(checkHref, 'فتح فحص جدار الحماية المرتبط');
+      for (const relation of payloadResourceLinks(entry.payload, entry.event_type)) {
+        if (relation.kind !== 'assessment') links.set(relation.href, relation.label);
       }
-      if (entry.event_type === 'secure_chat.preflight' && current) {
-        const chatHref = contextualLink('secure-chat', 'assessment', current.id);
-        if (chatHref) links.set(chatHref, 'فتح التقييم في Secure Chat');
+      if (entry.event_type === 'secure_chat.preflight') {
+        const chatHref = contextualLink('secure-chat', 'assessment', assessmentId);
+        if (chatHref) links.set(chatHref, 'عرض مرجع التقييم في Secure Chat');
       }
     }
     for (const approval of approvals.filter(item => item.assessment?.id === current?.id)) {
@@ -120,28 +115,40 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       return item;
     }));
     const keep = evidenceAssessment === current?.id ? evidenceType.value : '';
-    evidenceAssessment = current?.id;
     const types = [...new Set(entries.map(entry => entry.event_type))];
     evidenceType.replaceChildren(new Option('جميع أنواع الأحداث', ''), ...types.map(type => new Option(ledgerEventDisplay(type), type)));
     if (types.includes(keep)) evidenceType.value = keep;
     const visible = entries.filter(entry => !evidenceType.value || entry.event_type === evidenceType.value);
     const target = get('risk-evidence');
+    const openIds = evidenceAssessment === assessmentId
+      ? new Set(Array.from(target.querySelectorAll<HTMLDetailsElement>('details[open]'), detail => detail.dataset.eventId))
+      : new Set();
     target.replaceChildren(...visible.map(entry => {
       const template = get<HTMLTemplateElement>('risk-evidence-template');
       const detail = template.content.firstElementChild!.cloneNode(true) as HTMLDetailsElement;
+      detail.dataset.eventId = entry.id;
+      detail.open = openIds.has(entry.id);
       detail.querySelector('[data-risk-event-kind]')!.textContent = ledgerEventDisplay(entry.event_type);
       detail.querySelector('.aigas-cite bdi')!.textContent = '#' + entry.sequence_no;
       detail.querySelector('.aigas-evidence__id bdi')!.textContent = entry.id;
       detail.querySelector('.aigas-evidence__quote')!.textContent =
         new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh' });
-      detail.querySelector<HTMLAnchorElement>('.aigas-evidence a')!.href =
-        '/app/lab/ledger/?event=' + encodeURIComponent(entry.id);
+      const link = detail.querySelector<HTMLAnchorElement>('.aigas-evidence a')!;
+      const href = ledgerEventLink(entry.id);
+      if (href) link.href = href;
+      else link.remove();
+      const fact = document.createElement('p');
+      fact.className = 'risk-event-reference';
+      fact.textContent = entry.hash;
+      fact.dir = 'ltr';
+      detail.append(fact);
       return detail;
     }));
+    evidenceAssessment = assessmentId;
     const state = resourceStates.ledger;
     evidenceType.disabled = !types.length;
     if (!visible.length) target.textContent = state === 'available' || state === 'empty'
-      ? 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.'
+      ? (entries.length ? 'لا توجد أحداث تطابق نوع الحدث المختار.' : 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.')
       : `أدلة التقييم · ${resourceMessages[state]}`;
   }
 
@@ -323,7 +330,11 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     requestAnimationFrame(() => document.querySelector<HTMLElement>('#lab-capabilities [data-capability-id]')?.focus());
   });
 
-  get('risk-ledger').addEventListener('click', () => { if (current) services.openEvidence(current.id); });
+  get('risk-ledger').addEventListener('click', event => {
+    event.preventDefault();
+    const href = contextualLink('ledger', 'assessment', current?.id);
+    if (href) location.assign(href);
+  });
   get('risk-review').addEventListener('click', () => { if (current) services.prepareReview(current); });
 
   return {
@@ -346,8 +357,8 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
         states.assets !== 'restricted');
       if (!selectionRestored && (states.assessments === 'available' || states.assessments === 'empty')) {
         selectionRestored = true;
-        if (linkedAssessment) {
-          if (!explorer.selectLinkedAssessment(linkedAssessment)) {
+        if (hasContextParam('assessment')) {
+          if (!linkedAssessment || !explorer.selectLinkedAssessment(linkedAssessment)) {
             explorer.setNotice('التقييم المرتبط من الرابط السابق غير متاح ضمن البيانات المصرح بها لهذه المساحة.');
           }
         } else {

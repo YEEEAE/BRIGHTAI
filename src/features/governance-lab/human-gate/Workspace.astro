@@ -35,6 +35,7 @@ import './styles.css';
           </label>
           <button type="button" class="btn-secondary" data-hg-clear hidden>امسح التصفية</button>
         </div>
+        <p class="hg-empty" data-hg-load-state role="status" aria-live="polite">جارٍ تحميل طلبات المراجعة…</p>
         <p class="hg-empty" data-hg-empty hidden>لا توجد طلبات مطابقة داخل مساحة العمل.</p>
         <ul aria-labelledby="hg-queue-title" class="hg-queue" data-approvals></ul>
       </section>
@@ -186,7 +187,7 @@ import './styles.css';
       <section class="hg-panel-card" aria-labelledby="hg-history-title">
         <div class="section-heading">
           <div><h3 id="hg-history-title">سجل الطلب والأدلة</h3></div>
-          <a href="#ledger" class="hg-inline-link" data-hg-open-ledger>عرض سجل الأدلة الكامل</a>
+          <a href="/app/lab/ledger/" class="hg-inline-link">عرض سجل الأدلة الكامل</a>
         </div>
         <ol class="hg-event-list" data-hg-event-list tabindex="0" aria-label="أحداث الطلب">
           <li class="hg-empty">اختر طلبًا لعرض أحداثه المرتبطة.</li>

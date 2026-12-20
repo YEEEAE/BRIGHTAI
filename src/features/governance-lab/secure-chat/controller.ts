@@ -2,7 +2,7 @@ import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-mo
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
-import { assessmentLink, humanGateApprovalLink, readContextParam } from '../shared/contextual-navigation';
+import { assessmentLink, humanGateApprovalLink, hasContextParam, readContextParam } from '../shared/contextual-navigation';
 import { createChatApi } from './api';
 import { inspectorAnalyticalView } from './sections/analytics';
 import { createConversationStore, MAX_CONVERSATIONS, MAX_RETAINED_TURNS } from './state/conversation-state';
@@ -492,9 +492,9 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const body = get('drawerBody');
     body.replaceChildren(node('h3', 'drawer-section-title', 'دليل العملية'));
     if (result) {
-      body.append(evidenceFields(result), relatedResourceLinks(result), button('عرض أحداث العملية في Ledger', () => {
+      body.append(evidenceFields(result), relatedResourceLinks(result), button('عرض دليل العملية في سجل الأدلة', () => {
         closeDrawer();
-        openEvidence(result.correlation_id);
+        openEvidence(result.evidence_hash);
       }));
     } else body.append(node('p', '', 'تظهر تفاصيل العملية بعد فحص رسالة.'));
     drawer.showModal();
@@ -810,17 +810,26 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     }
   }
 
-  let linkedAssessment = readContextParam('assessment');
-  function updateAssessments(assets: Asset[], assessments: Assessment[]) {
+  const linkedAssessment = readContextParam('secure-chat', 'assessment');
+  const assessmentContext = get('chatAssessmentContext');
+  function updateAssessments(assets: Asset[], assessments: Assessment[], issue = '') {
     const previous = assessment.value;
     const names = new Map(assets.map(asset => [asset.id, asset.name]));
     assessment.replaceChildren(new Option('اختر تقييمًا محفوظًا', ''), ...assessments.map(item =>
       new Option(`${names.get(item.asset_id) ?? 'أصل التجربة'} · ${item.risk_level} · ${item.score}/9`, item.id)));
-    if (linkedAssessment && assessments.some(item => item.id === linkedAssessment)) {
-      assessment.value = linkedAssessment;
-      linkedAssessment = null;
+    assessment.value = assessments.some(item => item.id === previous) ? previous : '';
+    if (issue) {
+      assessmentContext.hidden = false;
+      assessmentContext.textContent = issue;
+    } else if (hasContextParam('assessment')) {
+      const linked = assessments.find(item => item.id === linkedAssessment);
+      assessmentContext.hidden = false;
+      assessmentContext.textContent = linked
+        ? `التقييم المرتبط: ${names.get(linked.asset_id) ?? 'أصل التجربة'} · ${linked.risk_level} · ${linked.score}/9. اختره من القائمة لاستخدامه في المحادثة.`
+        : 'التقييم المرتبط غير متاح ضمن بيانات هذه المساحة.';
     } else {
-      assessment.value = previous;
+      assessmentContext.hidden = true;
+      assessmentContext.textContent = '';
     }
     sync();
     void loadCapabilities();

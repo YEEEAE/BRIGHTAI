@@ -1,6 +1,6 @@
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import { payloadResourceLinks } from '../shared/contextual-navigation';
+import { hasContextParam, payloadResourceLinks, readContextParam, recordedAssessmentId } from '../shared/contextual-navigation';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { mountExercise } from './exercise';
 import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
@@ -57,6 +57,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   let writable = false;
   let selectedEventId: string | null = null;
   let restoredSelection = false;
+  let selectionNotice = '';
 
   const entryById = (id: string | null) => id
     ? baseEntries.find(entry => entry.id === id) ?? ledgerEntries.find(entry => entry.id === id) ?? null
@@ -96,17 +97,22 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     if (!entry) {
       selectedEventId = null;
       cancelAigasReveal(contextBody);
-      contextPanel.hidden = true;
+      contextPanel.hidden = !selectionNotice;
       contextBody.replaceChildren();
-      contextState.textContent = 'لم يُحدَّد حدث بعد. اختر حدثًا من التسلسل الزمني لعرض سياقه.';
+      contextState.textContent = selectionNotice || 'لم يُحدَّد حدث بعد. اختر حدثًا من التسلسل الزمني لعرض سياقه.';
       return;
     }
     contextPanel.hidden = false;
-    const hiddenByFilter = !ledgerEntries.some(item => item.id === entry.id);
+    const hiddenByFilter = !ledgerEntries.some(item => item.id === entry.id && matchesLedgerFilters(item));
     contextState.textContent = hiddenByFilter
       ? 'الحدث المحدد خارج نتائج التصفية الحالية؛ ما زال سياقه معروضًا من البيانات المصرح بها فقط.'
       : `الحدث المحدد: ${ledgerEventDisplay(entry.event_type)} · #${entry.sequence_no}`;
 
+    const sameEvent = contextBody.dataset.eventId === entry.id;
+    const previousDisclosure = contextBody.querySelector<HTMLDetailsElement>('.ledger-context__more');
+    const disclosureOpen = sameEvent && previousDisclosure?.open;
+    const restoreSummaryFocus = sameEvent && previousDisclosure?.querySelector('summary') === document.activeElement;
+    contextBody.dataset.eventId = entry.id;
     contextBody.replaceChildren();
 
     const identity = document.createElement('div');
@@ -124,11 +130,13 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     fact(facts, 'نوع الحدث', `${ledgerEventDisplay(entry.event_type)} · ${entry.event_type}`, true);
     fact(facts, 'التسلسل', `#${entry.sequence_no}`);
     fact(facts, 'الوقت', stamp(entry.created_at));
+    if (entry.created_by) fact(facts, 'معرف الفاعل المسجل', entry.created_by, true);
     fact(facts, 'البصمة', entry.hash, true);
     contextBody.append(facts);
 
     const more = document.createElement('details');
     more.className = 'ledger-context__more';
+    more.open = disclosureOpen === true;
     const moreSummary = document.createElement('summary');
     moreSummary.textContent = 'المعرّفات والبصمات وتفاصيل الحمولة';
     const moreFacts = document.createElement('dl');
@@ -142,6 +150,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     }
     more.append(moreSummary, moreFacts);
     contextBody.append(more);
+    if (restoreSummaryFocus) moreSummary.focus({ preventScroll: true });
 
     const related = document.createElement('div');
     related.className = 'ledger-context__related';
@@ -186,6 +195,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
 
   function selectEntry(entry: LedgerEntry, options: { reveal?: boolean; jump?: boolean } = {}) {
     if (selectedEventId === entry.id) return;
+    selectionNotice = '';
     selectedEventId = entry.id;
     persistSelection();
     if (options.jump) {
@@ -203,38 +213,28 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     renderContext(options.reveal !== false);
   }
 
-  /** Selects a recorded event by exact id; unknown references keep the legacy text filter. */
-  function selectEvent(reference: string | null): boolean {
-    const id = reference?.trim() || null;
-    if (!id) {
-      selectedEventId = null;
-      persistSelection();
-      syncSelectionMarkers();
-      renderContext(false);
-      return false;
-    }
-    const entry = entryById(id);
-    if (!entry) {
-      filterLedger(id);
-      return false;
-    }
-    if (selectedEventId === entry.id) return true;
-    const rendered = ledgerList.querySelector<HTMLElement>(`[data-ledger-event="${CSS.escape(entry.id)}"]`);
-    selectEntry(entry, { reveal: true, jump: !rendered });
-    return true;
-  }
-
   function restoreSelection() {
     if (restoredSelection) return;
     restoredSelection = true;
-    const stored = loadSelection(STORAGE_KEY);
-    const id = stored && typeof stored.eventId === 'string' ? stored.eventId : null;
-    const entry = entryById(id);
-    if (!entry) {
-      if (id) persistSelection();
-      return;
+    const explicitEvent = hasContextParam('event');
+    const explicitAssessment = hasContextParam('assessment');
+    const reference = readContextParam('ledger', 'event');
+    const assessment = readContextParam('ledger', 'assessment');
+    const stored = explicitEvent || explicitAssessment ? null : loadSelection(STORAGE_KEY);
+    const entry = explicitEvent
+      ? baseEntries.find(item => item.id === reference || item.hash === reference)
+      : explicitAssessment
+        ? baseEntries.find(item => assessment && recordedAssessmentId(item.event_type, item.payload) === assessment)
+        : entryById(stored?.eventId ?? null);
+    if (entry) {
+      selectEntry(entry, { reveal: false, jump: true });
+    } else if (explicitEvent || explicitAssessment || stored) {
+      selectionNotice = explicitAssessment && !explicitEvent
+        ? 'لا يوجد حدث مرتبط بهذا التقييم ضمن السجل المتاح.'
+        : 'الحدث المحدد غير متاح ضمن السجل الحالي.';
+      persistSelection();
+      renderContext();
     }
-    selectEntry(entry, { reveal: false, jump: true });
   }
 
   function row(entry: LedgerEntry): HTMLLIElement {
@@ -268,14 +268,18 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     refreshLedgerPage();
   }
 
+  function matchesLedgerFilters(entry: LedgerEntry): boolean {
+    if (ledgerType?.value && entry.event_type !== ledgerType.value) return false;
+    const query = ledgerSearch?.value.trim().toLowerCase() ?? '';
+    return [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id,
+      entry.payload?.approval_id, entry.payload?.assessment_id, entry.payload?.operation_id, entry.payload?.asset_id]
+      .some(value => String(value ?? '').toLowerCase().includes(query));
+  }
+
   function refreshLedgerPage() {
     if (!ledgerSearch || !ledgerType || !ledgerPrev || !ledgerNext || !ledgerPage) return;
-    const query = ledgerSearch.value.trim().toLowerCase();
-    ledgerClear.hidden = !query && !ledgerType.value;
-    const entries = ledgerEntries.filter(entry =>
-      (!ledgerType.value || entry.event_type === ledgerType.value) &&
-      [entry.id, entry.event_type, entry.hash, entry.sequence_no, entry.payload?.correlation_id, entry.payload?.approval_id, entry.payload?.assessment_id, entry.payload?.operation_id, entry.payload?.asset_id]
-        .some(value => String(value ?? '').toLowerCase().includes(query)));
+    ledgerClear.hidden = !ledgerSearch.value.trim() && !ledgerType.value;
+    const entries = ledgerEntries.filter(matchesLedgerFilters);
     const pageSize = 10;
     const pages = Math.max(1, Math.ceil(entries.length / pageSize));
     ledgerPageIndex = Math.min(Math.max(0, ledgerPageIndex), pages - 1);
@@ -464,18 +468,28 @@ export function mountLedger(root: HTMLElement, { call, post }: {
 
   return {
     update(entries: LedgerEntry[], canWrite: boolean) {
+      if (!restoredSelection) selectionNotice = '';
       writable = canWrite;
       baseEntries = entries;
       serverSearchActive = false;
       if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
       if (selectedEventId && !entries.some(entry => entry.id === selectedEventId)) {
+        selectionNotice = 'الحدث المحدد لم يعد متاحًا ضمن السجل الحالي.';
         selectedEventId = null;
         persistSelection();
       }
       renderLedger(entries);
       restoreSelection();
     },
+    setUnavailable(message: string) {
+      baseEntries = [];
+      writable = false;
+      selectedEventId = null;
+      restoredSelection = false;
+      selectionNotice = message;
+      renderLedger([]);
+      renderContext();
+    },
     filter: filterLedger,
-    selectEvent,
   };
 }

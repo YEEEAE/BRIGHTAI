@@ -933,3 +933,7 @@
   outline: 2px solid var(--aigas-focus, var(--aigas-primary));
   outline-offset: 2px;
 }
+
+.risk-event-reference { max-inline-size: 100%; overflow-wrap: anywhere; text-align: start; }
+#risk-evidence summary { min-block-size: 2.75rem; overflow-wrap: anywhere; }
+#risk-evidence summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

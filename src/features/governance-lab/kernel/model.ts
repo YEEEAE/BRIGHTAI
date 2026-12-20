@@ -88,6 +88,7 @@ export type KernelLedgerEntry = {
   sequence_no: number;
   event_type: string;
   hash?: string;
+  created_by?: string | null;
   created_at: string;
   payload?: Record<string, unknown>;
 };
@@ -121,6 +122,7 @@ export type KernelWorkspaceData = {
   approvals?: KernelApproval[];
   ledger?: KernelLedgerEntry[];
   assessments?: KernelAssessment[];
+  resourceIssues?: { approvals: string; ledger: string; assessments: string };
 };
 
 export type ActivityCategory = 'ALL' | 'security' | 'approval' | 'evidence' | 'workflow';

@@ -10,8 +10,10 @@ let sessionCheck: ReturnType<WorkspaceAuth['getSession']> | undefined;
 // tenant. A URL parameter is a selector, never proof of membership; navigation
 // must not carry it until the backend has answered for it.
 let verifiedWorkspace = '';
+let verifiedUser = '';
+let verifiedSessionId = '';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; sessionCheck = undefined; });
+document.addEventListener('workspace-session-ended', () => { sessionEpoch++; restored = false; verifiedWorkspace = ''; verifiedUser = ''; verifiedSessionId = ''; sessionCheck = undefined; });
 const sessionChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aigas-session') : null;
 sessionChannel?.addEventListener('message', event => { if (event.data === 'SIGN_OUT') document.dispatchEvent(new Event('workspace-session-ended')); });
 export function notifyWorkspaceSignOut() {
@@ -72,6 +74,9 @@ export function createWorkspaceAuth(): WorkspaceAuth {
 export const selectedWorkspace = () => new URL(location.href).searchParams.get('workspace') || '';
 // Applies a tenant id that the server has already authorized for this session.
 export function setWorkspace(id: string) {
+  if (verifiedWorkspace && id !== verifiedWorkspace) {
+    document.dispatchEvent(new Event('workspace-selection-scope-changed'));
+  }
   verifiedWorkspace = id;
   const url = new URL(location.href);
   if (id) url.searchParams.set('workspace', id); else url.searchParams.delete('workspace');
@@ -99,6 +104,20 @@ export async function getWorkspaceSession(auth: WorkspaceAuth, force = false) {
     if (sessionCheck === check) sessionCheck = undefined;
   }
 }
+// Use the session record ID, distinct from the provider token used to authorize requests.
+export async function workspaceSelectionNamespace(tenant: string): Promise<string | null> {
+  if (!UUID.test(tenant) || !verifiedUser || !verifiedSessionId || !globalThis.crypto?.subtle) return null;
+  const epoch = sessionEpoch;
+  const identity = new TextEncoder().encode(JSON.stringify([verifiedSessionId, verifiedUser, tenant]));
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', identity);
+    if (epoch !== sessionEpoch) return null;
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return null;
+  }
+}
+
 export async function appFetch(auth: WorkspaceAuth, input: string, init: RequestInit = {}, { useSelectedWorkspace = true } = {}) {
   const url = new URL(input, location.origin);
   if (url.origin !== location.origin || !url.pathname.startsWith('/app/api/')) {
@@ -112,12 +131,21 @@ export async function appFetch(auth: WorkspaceAuth, input: string, init: Request
     if (epoch === sessionEpoch) document.dispatchEvent(new Event('workspace-session-ended'));
     throw expired();
   }
+  if (epoch !== sessionEpoch) throw expired();
+  if ((verifiedUser && session.data.user.id !== verifiedUser)
+    || (verifiedSessionId && session.data.session.id !== verifiedSessionId)) {
+    document.dispatchEvent(new Event('workspace-session-ended'));
+    throw expired();
+  }
+  verifiedUser = session.data.user.id;
+  verifiedSessionId = session.data.session.id;
   const token = await auth.getJWTToken();
   if (epoch !== sessionEpoch) throw expired();
   if (!token) {
     const refreshed = await getWorkspaceSession(auth, true);
     if (epoch !== sessionEpoch) throw expired();
-    if (!refreshed.error && (!refreshed.data?.session || refreshed.data.user?.id !== session.data.user.id)) {
+    if (!refreshed.error && (!refreshed.data?.session || refreshed.data.user?.id !== session.data.user.id
+      || refreshed.data.session.id !== session.data.session.id)) {
       document.dispatchEvent(new Event('workspace-session-ended'));
       throw expired();
     }
@@ -135,7 +163,8 @@ export async function appFetch(auth: WorkspaceAuth, input: string, init: Request
   if (response.status === 401) {
     const refreshed = await getWorkspaceSession(auth, true);
     if (epoch !== sessionEpoch) throw expired();
-    const sameIdentity = !refreshed.error && !!refreshed.data?.session && refreshed.data.user?.id === session.data.user.id;
+    const sameIdentity = !refreshed.error && !!refreshed.data?.session && refreshed.data.user?.id === session.data.user.id
+      && refreshed.data.session?.id === session.data.session.id;
     // Replay reads once after refresh. A mutation must be retried explicitly.
     if (sameIdentity && ['GET', 'HEAD'].includes((init.method ?? 'GET').toUpperCase())) {
       const fresh = await auth.getJWTToken();

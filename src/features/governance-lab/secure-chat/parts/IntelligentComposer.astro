@@ -10,7 +10,8 @@ const { catalogJson, topics, details } = Astro.props;
   <div class="sc-composer__controls">
     <label class="sc-field">
       <span class="sc-field__label">تقييم المخاطر</span>
-      <select class="sc-select" id="chatAssessment" required></select>
+      <select class="sc-select" id="chatAssessment" aria-describedby="chatAssessmentContext" required></select>
+      <span id="chatAssessmentContext" class="sc-field__hint" role="status" hidden></span>
     </label>
     <label class="sc-field">
       <span class="sc-field__label">موضوع السيناريو</span>

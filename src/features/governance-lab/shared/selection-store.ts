@@ -1,70 +1,129 @@
-// R12.8.2-G-D11 — per-workspace selection restoration.
-//
-// Only identifiers, coordinates and small enum-like values are kept in
-// sessionStorage for the current browser tab session. No prompts, conversation
-// text, evidence content, credentials or session tokens are written. Callers
-// must validate a stored value against authorized server data before using it
-// (a stored id is never proof that the resource exists or is still readable).
+import { safeResourceId } from './contextual-navigation';
 
-const PREFIX = 'aigas:lab:selection:';
+type Selections = {
+  view: Partial<Record<string, { scroll: number; inspector: boolean }>>;
+  ledger: { eventId: string };
+  kernel: { workflowId: string; eventId: string; source: 'workflow' | 'activity'; filter: string };
+  firewall: { checkId: string };
+  'human-gate': { approvalId: string };
+  'risk-engine': {
+    assessmentId: string;
+    assetId: string;
+    level: string;
+    version: string;
+    review: string;
+    cellFilter: string;
+    likelihood: number;
+    impact: number;
+  };
+};
 
-export type StoredSelection = Record<string, string | number | boolean>;
+const selections = new Map<keyof Selections, unknown>();
+const LEGACY_PREFIX = 'aigas:lab:selection:';
+const PREFIX = 'aigas:lab:selection-v2:';
+let namespace: string | null = null;
 
-const NAME = /^[a-zA-Z0-9_]{1,32}$/;
-const MAX_KEYS = 12;
-const MAX_STRING = 160;
-
-function storageKey(product: string): string {
-  return PREFIX + product.replace(/[^a-z0-9-]/gi, '').slice(0, 40);
-}
-
-export function loadSelection(product: string): StoredSelection | null {
-  try {
-    const raw = sessionStorage.getItem(storageKey(product));
-    if (!raw || raw.length > 4096) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
-    const clean: StoredSelection = {};
-    let count = 0;
-    for (const [name, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (count >= MAX_KEYS || !NAME.test(name)) continue;
-      if (typeof value === 'string' && value.length <= MAX_STRING) { clean[name] = value; count += 1; }
-      else if (typeof value === 'number' && Number.isFinite(value)) { clean[name] = value; count += 1; }
-      else if (typeof value === 'boolean') { clean[name] = value; count += 1; }
-    }
-    return Object.keys(clean).length ? clean : null;
-  } catch {
-    return null;
-  }
-}
-
-export function saveSelection(product: string, value: StoredSelection | null): void {
-  try {
-    if (value && Object.keys(value).length) sessionStorage.setItem(storageKey(product), JSON.stringify(value));
-    else sessionStorage.removeItem(storageKey(product));
-  } catch {
-    /* Restoring context is best-effort; storage denial never blocks work. */
-  }
-}
-
-export function clearSelection(product: string): void {
-  saveSelection(product, null);
-}
-
-export function clearAllSelections(): void {
+function pruneStorage(keep: string | null): void {
   try {
     for (let index = sessionStorage.length - 1; index >= 0; index -= 1) {
       const key = sessionStorage.key(index);
-      if (key?.startsWith(PREFIX)) sessionStorage.removeItem(key);
+      if (key && (key.startsWith(LEGACY_PREFIX) || key === 'aigas:lab:pending-review'
+        || (key.startsWith(PREFIX) && (!keep || !key.startsWith(`${PREFIX}${keep}:`))))) {
+        sessionStorage.removeItem(key);
+      }
     }
   } catch {
-    /* nothing to clear */
+    // A denied storage API leaves document-local memory available.
   }
 }
 
-if (typeof window !== 'undefined') {
-  // Session end must not leave any prior selection behind for the next user.
-  window.addEventListener('workspace-session-ended', clearAllSelections);
+export function setSelectionNamespace(value: string | null): void {
+  const next = value && /^[a-f0-9]{64}$/.test(value) ? value : null;
+  if (next !== namespace) selections.clear();
+  namespace = next;
+  pruneStorage(next);
+}
+
+function clearAllSelections(): void {
+  selections.clear();
+  setSelectionNamespace(null);
+}
+
+function cleanRisk(value: Record<string, unknown>): Selections['risk-engine'] {
+  const likelihood = typeof value.likelihood === 'number' && [1, 2, 3].includes(value.likelihood) ? value.likelihood : 0;
+  const impact = typeof value.impact === 'number' && [1, 2, 3].includes(value.impact) ? value.impact : 0;
+  return {
+    assessmentId: safeResourceId(value.assessmentId) ?? '',
+    assetId: safeResourceId(value.assetId) ?? '',
+    level: typeof value.level === 'string' && ['LOW', 'MEDIUM', 'HIGH'].includes(value.level) ? value.level : '',
+    version: typeof value.version === 'string' && /^[1-9][0-9]{0,9}$/.test(value.version) ? value.version : '',
+    review: typeof value.review === 'string' && ['required', 'optional'].includes(value.review) ? value.review : '',
+    cellFilter: typeof value.cellFilter === 'string' && /^[1-3]-[1-3]$/.test(value.cellFilter) ? value.cellFilter : '',
+    likelihood: impact ? likelihood : 0,
+    impact: likelihood ? impact : 0,
+  };
+}
+
+function cleanSelection(product: keyof Selections, value: unknown): Selections[keyof Selections] | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const fields = value as Record<string, unknown>;
+  const id = (key: string) => safeResourceId(fields[key]) ?? '';
+  switch (product) {
+    case 'view': {
+      const views: Selections['view'] = {};
+      for (const product of ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat']) {
+        const entry = fields[product] ?? (fields.product === product ? fields : null);
+        if (!entry || typeof entry !== 'object') continue;
+        const view = entry as Record<string, unknown>;
+        if (typeof view.scroll !== 'number' || !Number.isFinite(view.scroll)) continue;
+        views[product] = { scroll: Math.max(0, Math.min(view.scroll, 100000)), inspector: view.inspector === true };
+      }
+      return views;
+    }
+    case 'ledger': return id('eventId') ? { eventId: id('eventId') } : null;
+    case 'firewall': return id('checkId') ? { checkId: id('checkId') } : null;
+    case 'human-gate': return id('approvalId') ? { approvalId: id('approvalId') } : null;
+    case 'risk-engine': return cleanRisk(fields);
+    case 'kernel': {
+      const workflowId = id('workflowId');
+      const eventId = id('eventId');
+      const source = fields.source === 'workflow' ? 'workflow' : 'activity';
+      const filter = typeof fields.filter === 'string' && ['ALL', 'security', 'approval', 'evidence', 'workflow'].includes(fields.filter)
+        ? fields.filter : 'ALL';
+      return { workflowId, eventId, source, filter };
+    }
+  }
+}
+
+export function loadSelection<P extends keyof Selections>(product: P): Selections[P] | null {
+  let value = selections.get(product);
+  if (value === undefined && namespace) {
+    try {
+      const raw = sessionStorage.getItem(`${PREFIX}${namespace}:${product}`);
+      if (raw && raw.length <= 2048) value = JSON.parse(raw);
+    } catch {
+      // Malformed storage is ignored.
+    }
+  }
+  return cleanSelection(product, value) as Selections[P] | null;
+}
+
+export function saveSelection<P extends keyof Selections>(product: P, value: Selections[P] | null): void {
+  const clean = cleanSelection(product, value);
+  selections.set(product, clean);
+  if (!namespace) return;
+  try {
+    const key = `${PREFIX}${namespace}:${product}`;
+    if (clean) sessionStorage.setItem(key, JSON.stringify(clean));
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Document-local state is already updated.
+  }
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('workspace-session-ended', clearAllSelections);
+  document.addEventListener('workspace-selection-scope-changed', clearAllSelections);
 }
 
 /** Restores keyboard focus after a contextual surface closes. */

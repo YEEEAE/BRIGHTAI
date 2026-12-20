@@ -81,6 +81,7 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
         executeAction: action => action.action_id === 'risk-engine.assess' && selected?.result === result && !body.hidden
           ? services.executeCapabilityAction(action)
           : Promise.resolve({ ok: false, message: 'لم يعد الإجراء متاحًا لهذا السيناريو.' }),
+        inspectChartSelection: true,
         onAnalyticalSelect(selection) {
           if (selection.cell) setPoint(selection.cell.likelihood, selection.cell.impact);
         },

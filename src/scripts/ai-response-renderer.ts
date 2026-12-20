@@ -254,22 +254,28 @@ export function renderComparisonTable(target: HTMLElement, columns: string[], ro
 }
 
 export function renderRecordedLineChart(
-  target: HTMLElement, title: string, categories: string[], values: number[],
-  selectPoint: (index: number) => void,
-  selectedIndex?: number | null,
+  target: HTMLElement, title: string, records: readonly { id: string; timestamp: string; score: number }[],
+  selectRecord: (id: string) => void,
+  selectedId?: string,
 ) {
   const block = {
-    type: 'line_chart', title, categories, unit: '/9',
-    source: 'التقييمات المحفوظة', series: [{ name: title, values }],
+    type: 'line_chart', title, categories: records.map(record => record.timestamp), unit: '/9',
+    source: 'التقييمات المحفوظة', series: [{ name: title, values: records.map(record => record.score) }],
   } as const;
-  const visualizationId = `${title}::0::line_chart`;
-  const selected = typeof selectedIndex === 'number' && selectedIndex >= 0
-    ? { messageId: title, visualizationId, elementId: `point:0:${selectedIndex}` }
-    : null;
-  target.append(chartNode({ ...block, series: [...block.series] }, {
-    messageId: title, blockIndex: 0, blockType: block.type, selected,
-    onSelect: point => selectPoint(Number(point.elementId.split(':').at(-1))),
-  }));
+  const chart = chartNode({ ...block, series: [...block.series] }, {
+    messageId: title, blockIndex: 0, blockType: block.type,
+    selected: selectedId ? { messageId: title, visualizationId: `${title}::0::line_chart`, elementId: `point:0:${selectedId}` } : null,
+    datumIds: records.map(record => record.id),
+    onSelect: point => { if (point.resourceId) selectRecord(point.resourceId); },
+  });
+  target.append(chart);
+}
+
+function chartBinding(ctx: BlockContext | null, series: string, category: string, value: number, unit?: string) {
+  const matches = ctx?.bindings?.filter(binding => binding.semantic === 'chart.value'
+    && binding.series === series && binding.category === category && binding.value_type === 'number'
+    && binding.value === value && (binding.unit ?? '') === (unit ?? '') && binding.resource_id) ?? [];
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' }>, ctx: BlockContext | null = null) {
@@ -284,7 +290,8 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
     block.categories.forEach((category, index) => {
       const group = element('div', 'ai-rich-bar-group');
       block.series.forEach((entry, seriesIndex) => {
-        const value = entry.values[index] ?? 0;
+        const value = entry.values[index];
+        if (!Number.isFinite(value)) return;
         const bar = ctx?.onSelect ? element('button', 'ai-rich-bar') : element('div', 'ai-rich-bar');
         if (bar instanceof HTMLButtonElement) bar.type = 'button';
         bar.style.height = `${Math.max(2, (Math.abs(value) / max) * 100)}%`;
@@ -296,11 +303,14 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
           const active = selectionMatches(ctx, elementId);
           markSelectable(bar, ctx, elementId, active);
           bar.addEventListener('click', () => {
+            const binding = chartBinding(ctx, entry.name, category, value, block.unit);
             ctx.onSelect?.({
               kind: 'chart-bar', messageId: ctx.messageId, visualizationId,
               blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
               label: `${category} · ${entry.name}`,
-              chart: { series: entry.name, category, value },
+              resourceId: binding?.resource_id, dataRevision: binding ? ctx.revision : null,
+              details: binding ? [{ label: 'مرجع المصدر', value: binding.ref }, ...(binding.period ? [{ label: 'الفترة', value: binding.period }] : [])] : [],
+              chart: { series: entry.name, category, value, unit: block.unit, source: block.source },
             });
           });
         }
@@ -329,7 +339,8 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
       if (ctx?.onSelect) {
         for (const point of coords) {
           const category = block.categories[point.index] ?? String(point.index);
-          const elementId = `point:${seriesIndex}:${point.index}`;
+          const resourceId = ctx.datumIds?.[point.index];
+          const elementId = `point:${seriesIndex}:${resourceId ?? point.index}`;
           const active = selectionMatches(ctx, elementId);
           const dot = svg('circle', {
             cx: point.x.toFixed(1), cy: point.y.toFixed(1), r: 3.4,
@@ -337,11 +348,14 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
             'aria-label': `${entry.name} — ${category}: ${point.value}${block.unit ?? ''}`,
           });
           markSelectable(dot, ctx, elementId, active);
+          const binding = chartBinding(ctx, entry.name, category, point.value, block.unit);
           const emit = () => ctx.onSelect?.({
             kind: 'chart-point', messageId: ctx.messageId, visualizationId,
             blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
             label: `${category} · ${entry.name}`,
-            chart: { series: entry.name, category, value: point.value },
+            resourceId: resourceId ?? binding?.resource_id, dataRevision: binding ? ctx.revision : null,
+            details: binding ? [{ label: 'مرجع المصدر', value: binding.ref }, ...(binding.period ? [{ label: 'الفترة', value: binding.period }] : [])] : [],
+            chart: { series: entry.name, category, value: point.value, unit: block.unit, source: block.source },
           });
           dot.addEventListener('click', emit);
           dot.addEventListener('keydown', event => {
@@ -380,7 +394,7 @@ function chartNode(block: Extract<RichBlock, { type: 'bar_chart' | 'line_chart' 
   const details = element('details', 'ai-rich-chart-data');
   details.append(element('summary', '', 'بيانات المخطط'));
   details.append(tableNode(['الفئة', ...block.series.map(entry => entry.name)],
-    block.categories.map((category, index) => [category, ...block.series.map(entry => String(entry.values[index] ?? 0))])));
+    block.categories.map((category, index) => [category, ...block.series.map(entry => String(entry.values[index] ?? 'غير متوفرة'))])));
   section.append(details);
   return section;
 }
@@ -651,22 +665,36 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
       const detail = element('p', 'ai-rich-detail');
       detail.setAttribute('aria-live', 'polite');
       const list = element('ol', 'ai-rich-timeline');
-      for (const event of block.events) {
+      block.events.forEach((event, index) => {
+        const elementId = `event:${index}`;
+        const active = selectionMatches(ctx, elementId);
+        const describe = () => [event.timestamp, event.event_type, event.product, event.detail, event.hash]
+          .filter(Boolean).join(' · ') || event.label;
         const li = element('li', 'ai-rich-event');
         const toggle = element('button', 'ai-rich-event-toggle', `${event.sequence ?? '—'} · ${event.label}`);
         toggle.type = 'button';
-        toggle.setAttribute('aria-pressed', 'false');
+        toggle.setAttribute('aria-pressed', String(active));
+        markSelectable(toggle, ctx, elementId, active);
+        if (active) detail.textContent = describe();
         toggle.addEventListener('click', () => {
           list.querySelectorAll('.ai-rich-event-toggle').forEach(node => node.setAttribute('aria-pressed', 'false'));
           toggle.setAttribute('aria-pressed', 'true');
-          detail.textContent = [event.timestamp, event.event_type, event.product, event.detail, event.hash].filter(Boolean).join(' · ') || event.label;
+          detail.textContent = describe();
+          if (ctx?.onSelect) {
+            ctx.onSelect({
+              kind: 'timeline-event', messageId: ctx.messageId, visualizationId: selectionVisualizationId(ctx),
+              blockIndex: ctx.blockIndex, blockType: ctx.blockType, elementId,
+              label: event.label, details: [{ label: 'تفاصيل الحدث', value: describe() }],
+              evidenceRefs: event.hash ? [event.hash] : [],
+            });
+          }
         });
         li.append(toggle);
         if (event.timestamp || event.event_type) li.append(element('span', 'ai-rich-timeline-time', [event.timestamp, event.event_type, event.product].filter(Boolean).join(' · ')));
         if (event.detail) li.append(element('span', 'ai-rich-timeline-detail', event.detail));
         if (event.hash) li.append(element('code', 'ai-rich-ref', event.hash));
         list.append(li);
-      }
+      });
       section.append(list, detail);
       return section;
     }
@@ -1004,7 +1032,7 @@ export type GenerativeUi = {
   limitations?: string[];
 };
 
-export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar' | 'comparison' | 'artifact' | 'recommendation';
+export type AnalyticalSelectionKind = 'timeline-event' | 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar' | 'comparison' | 'artifact' | 'recommendation';
 
 // R12.8.2-G-D05 — analytical selection descriptor emitted by trusted blocks.
 // It carries only values already validated in the rendered Generative UI
@@ -1022,7 +1050,7 @@ export type AnalyticalSelection = {
   cell?: { likelihood: number; impact: number };
   point?: { id: string; label: string; likelihood: number; impact: number; level: RiskLevel; kind: 'inherent' | 'residual' | 'control' };
   metric?: { label: string; value: string; unit?: string };
-  chart?: { series?: string; category?: string; value?: number };
+  chart?: { series?: string; category?: string; value?: number; unit?: string; source?: string };
   resourceId?: string | null;
   dataRevision?: string | null;
 };
@@ -1037,9 +1065,13 @@ export type GenerativeUiRenderOptions = {
   messageId?: string;
   selected?: AnalyticalSelectionState;
   onAnalyticalSelect?: (selection: AnalyticalSelection) => void;
+  inspectChartSelection?: boolean;
 };
 
 type BlockContext = {
+  datumIds?: readonly string[];
+  bindings?: readonly GenerativeUiBinding[];
+  revision?: string;
   messageId: string;
   blockIndex: number;
   blockType: string;
@@ -1241,9 +1273,11 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
   return section;
 }
 
-function interactiveBlockContext(options: GenerativeUiRenderOptions, block: RichBlock, index: number): BlockContext | null {
+function interactiveBlockContext(options: GenerativeUiRenderOptions, block: RichBlock, index: number, ui?: GenerativeUi): BlockContext | null {
   if (!options.onAnalyticalSelect && !options.selected) return null;
   return {
+    bindings: ui?.data_bindings,
+    revision: ui?.response_id,
     messageId: options.messageId ?? 'message',
     blockIndex: index,
     blockType: block.type,
@@ -1257,9 +1291,58 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
     target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة: عقد العرض غير مكتمل.'));
     return;
   }
+  if (!options.onAnalyticalSelect || options.inspectChartSelection) {
+    const originalOptions = options;
+    options = {
+      ...originalOptions,
+      onAnalyticalSelect(selection) {
+        originalOptions.onAnalyticalSelect?.(selection);
+        const chart = selection.kind === 'chart-bar' || selection.kind === 'chart-point';
+        if (originalOptions.onAnalyticalSelect && !chart) {
+          inspector.hidden = true;
+          return;
+        }
+        root.querySelectorAll<HTMLElement | SVGElement>('[data-selection-key]').forEach(item => {
+          const active = item.getAttribute('data-selection-key') === `${selection.visualizationId}::${selection.elementId}`;
+          item.setAttribute('aria-pressed', String(active));
+        });
+        inspector.replaceChildren();
+        const heading = element('strong', '', selection.label ?? 'العنصر المحدد');
+        inspector.append(heading);
+        const facts = element('dl', 'ai-gu-selection-facts');
+        const rows = [
+          ['السلسلة', selection.chart?.series], ['الفئة', selection.chart?.category],
+          ['القيمة', selection.chart?.value], ['الوحدة', selection.chart?.unit],
+          ['المصدر', selection.chart?.source], ['المورد', selection.resourceId],
+          ['معرّف الاستجابة', selection.dataRevision],
+          ...(selection.details ?? []).map(detail => [detail.label, detail.value]),
+        ];
+        for (const [label, value] of rows) {
+          if (value === null || value === undefined || value === '') continue;
+          const term = element('dt', '', String(label));
+          const detail = element('dd', '', String(value));
+          facts.append(term, detail);
+        }
+        inspector.append(facts);
+        if (selection.evidenceRefs?.length) {
+          const references = element('ul', 'ai-rich-evidence');
+          for (const reference of selection.evidenceRefs) references.append(element('li', '', reference));
+          inspector.append(references);
+        }
+        if (!selection.resourceId && (selection.kind === 'chart-bar' || selection.kind === 'chart-point')) {
+          inspector.append(element('p', '', 'لا توجد علاقة مورد محددة لهذه النقطة في بيانات الاستجابة.'));
+        }
+        inspector.hidden = false;
+      },
+    };
+  }
   const layout = typeof ui.presentation.layout === 'string' ? ui.presentation.layout : 'single_column';
   const intent = typeof ui.presentation.intent === 'string' ? ui.presentation.intent : 'analyze';
   const root = element('div', 'ai-gu-root');
+  const inspector = element('aside', 'ai-gu-selection-inspector');
+  inspector.hidden = true;
+  inspector.setAttribute('aria-live', 'polite');
+  root.append(inspector);
   root.dataset.layout = layout;
   root.dataset.intent = intent;
   root.dataset.status = ui.status;
@@ -1287,7 +1370,7 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   const blocks = ui.rich_output.blocks;
   const blockIndexes = new Map<RichBlock, number>();
   blocks.forEach((block, index) => blockIndexes.set(block, index));
-  const ctxFor = (block: RichBlock) => interactiveBlockContext(options, block, blockIndexes.get(block) ?? 0);
+  const ctxFor = (block: RichBlock) => interactiveBlockContext(options, block, blockIndexes.get(block) ?? 0, ui);
   const summaryBlocks = blocks.filter(block => block.type === 'summary');
   const limitationBlocks = blocks.filter(block => block.type === 'limitations');
   const rest = blocks.filter(block => block.type !== 'summary' && block.type !== 'limitations');

@@ -19,7 +19,28 @@ const PRODUCT_ROUTES: Record<ProductSlug, string> = {
   'secure-chat': '/app/lab/secure-chat/',
 };
 
-const PARAM_ALLOWLIST = new Set(['workflow', 'event', 'check', 'assessment', 'approval']);
+const PRODUCT_PARAMS = {
+  kernel: ['workflow'],
+  firewall: ['check'],
+  'risk-engine': ['assessment'],
+  'human-gate': ['approval', 'review-assessment'],
+  ledger: ['event', 'assessment'],
+  'secure-chat': ['assessment'],
+} as const satisfies Record<ProductSlug, readonly string[]>;
+
+type ProductParam<P extends ProductSlug> = (typeof PRODUCT_PARAMS)[P][number];
+const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const HASH = /^[a-f0-9]{64}$/i;
+
+function validProduct(product: ProductSlug): boolean {
+  return Object.prototype.hasOwnProperty.call(PRODUCT_PARAMS, product);
+}
+
+function contextId(key: string, value: unknown): string | null {
+  const id = safeResourceId(value);
+  if (!id || !(UUID.test(id) || (key === 'event' && HASH.test(id)))) return null;
+  return id.toLowerCase();
+}
 
 // UUIDs, ledger event ids, hashes and operation ids share this safe shape.
 const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
@@ -30,11 +51,14 @@ export function safeResourceId(value: unknown): string | null {
   return SAFE_ID.test(trimmed) ? trimmed : null;
 }
 
-export function contextualLink(product: ProductSlug, key: string, value: unknown): string | null {
-  if (!PARAM_ALLOWLIST.has(key)) return null;
-  const id = safeResourceId(value);
+export function contextualLink<P extends ProductSlug>(product: P, key: ProductParam<P>, value: unknown): string | null {
+  if (!validProduct(product) || !(PRODUCT_PARAMS[product] as readonly string[]).includes(key)) return null;
+  const id = contextId(key, value);
   if (!id) return null;
-  return `${PRODUCT_ROUTES[product]}?${key}=${encodeURIComponent(id)}`;
+  const params = new URLSearchParams({ [key]: id });
+  const workspace = typeof document === 'undefined' ? null : document.documentElement.dataset.labAuthorizedWorkspace;
+  if (workspace && UUID.test(workspace)) params.set('workspace', workspace);
+  return `${PRODUCT_ROUTES[product]}?${params}`;
 }
 
 export const kernelWorkflowLink = (id: unknown) => contextualLink('kernel', 'workflow', id);
@@ -44,22 +68,35 @@ export const assessmentLink = (id: unknown) => contextualLink('risk-engine', 'as
 export const humanGateApprovalLink = (id: unknown) => contextualLink('human-gate', 'approval', id);
 export const productWorkspaceLink = (product: ProductSlug) => PRODUCT_ROUTES[product];
 
-export type ContextParam = 'workflow' | 'event' | 'check' | 'assessment' | 'approval';
-
-/** Reads one allowlisted contextual identifier from the current URL. */
-export function readContextParam(name: ContextParam): string | null {
-  if (typeof location === 'undefined') return null;
-  return safeResourceId(new URLSearchParams(location.search).get(name));
+export function readContextParam<P extends ProductSlug>(product: P, key: ProductParam<P>): string | null {
+  if (typeof location === 'undefined' || !validProduct(product)
+    || !(PRODUCT_PARAMS[product] as readonly string[]).includes(key)) return null;
+  const values = new URLSearchParams(location.search).getAll(key);
+  return values.length === 1 ? contextId(key, values[0]) : null;
 }
 
-/** True for an identifier the ledger/search contract records on a payload. */
-export function payloadResourceId(payload: Record<string, unknown> | undefined, keys: string[]): string | null {
-  if (!payload) return null;
-  for (const key of keys) {
-    const id = safeResourceId(payload[key]);
-    if (id) return id;
-  }
-  return null;
+export function hasContextParam(key: string): boolean {
+  return typeof location !== 'undefined' && new URLSearchParams(location.search).has(key);
+}
+
+const APPROVAL_EVENTS = new Set([
+  'approval.requested', 'approval.decided', 'approval.advisory.completed',
+  'human_gate.information_requested', 'human_gate.information_responded',
+]);
+const ASSESSMENT_EVENTS = new Set(['assessment.created', 'assessment.advisory.completed', 'approval.requested', 'secure_chat.preflight']);
+const WORKFLOW_EVENTS = new Set([
+  'firewall.checked', 'firewall.advisory.completed', 'assessment.created', 'assessment.advisory.completed',
+  'approval.requested', 'approval.advisory.completed', 'kernel.workflow_summary.completed',
+  'kernel.workflow.started', 'kernel.workflow.step', 'kernel.workflow.completed', 'kernel.workflow.failed',
+  'secure_chat.preflight',
+]);
+
+export function recordedAssessmentId(eventType: string, payload?: Record<string, unknown>): string | null {
+  return ASSESSMENT_EVENTS.has(eventType) ? contextId('assessment', payload?.assessment_id) : null;
+}
+
+export function recordedApprovalId(eventType: string, payload?: Record<string, unknown>): string | null {
+  return APPROVAL_EVENTS.has(eventType) ? contextId('approval', payload?.approval_id) : null;
 }
 
 export type RelatedLinkKind = 'assessment' | 'approval' | 'workflow' | 'check';
@@ -80,13 +117,15 @@ export function payloadResourceLinks(payload: Record<string, unknown> | undefine
     links.push({ href, label, kind });
   };
   if (!payload) return links;
-  const read = (key: string) => safeResourceId(payload[key]);
-  add(assessmentLink(read('assessment_id')), 'عرض التقييم المرتبط', 'assessment');
-  add(humanGateApprovalLink(read('approval_id')), 'فتح طلب المراجعة المرتبط', 'approval');
-  add(kernelWorkflowLink(read('workflow_id')), 'عرض مسار العمل المرتبط', 'workflow');
-  // `operation_id` is a firewall check id only on firewall events; other
-  // products reuse the field as an operation reference.
-  const check = read('check_id') ?? (eventType.startsWith('firewall.') ? read('operation_id') : null);
-  add(firewallCheckLink(check), 'فتح فحص جدار الحماية المرتبط', 'check');
+  add(assessmentLink(recordedAssessmentId(eventType, payload)), 'عرض التقييم المرتبط', 'assessment');
+  add(humanGateApprovalLink(recordedApprovalId(eventType, payload)), 'فتح طلب المراجعة المرتبط', 'approval');
+  if (WORKFLOW_EVENTS.has(eventType)) {
+    add(kernelWorkflowLink(payload.workflow_id), 'عرض مسار العمل المرتبط', 'workflow');
+  }
+  if (eventType === 'firewall.checked') {
+    add(firewallCheckLink(payload.check_id ?? payload.operation_id), 'فتح فحص جدار الحماية المرتبط', 'check');
+  } else if (eventType === 'assessment.created') {
+    add(firewallCheckLink(payload.firewall_check_id), 'فتح فحص جدار الحماية المرتبط', 'check');
+  }
   return links;
 }

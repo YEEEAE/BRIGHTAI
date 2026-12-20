@@ -1,5 +1,6 @@
+import { loadSelection, saveSelection } from '../shared/selection-store';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import { assessmentLink, contextualLink, readContextParam } from '../shared/contextual-navigation';
+import { assessmentLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -56,7 +57,6 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const empty = get('[data-hg-empty]');
   const queue = get<HTMLElement>('[data-approvals]');
   const eventList = get<HTMLElement>('[data-hg-event-list]');
-  const openLedger = get<HTMLAnchorElement>('[data-hg-open-ledger]');
   const relatedHost = root.querySelector<HTMLElement>('[data-hg-related]');
 
   const createForm = get<HTMLFormElement>('[data-approval-form]');
@@ -72,12 +72,17 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let role: string | null = null;
   let writable = false;
   let selectedId: string | null = null;
-  let linkedApproval = readContextParam('approval');
+  const linkedApproval = readContextParam('human-gate', 'approval');
+  let requestedApproval = hasContextParam('approval');
+  let unavailableApproval = false;
+  let storedApproval = requestedApproval ? null : loadSelection('human-gate')?.approvalId;
   let deciding = false;
   let advisoryRequest: object | undefined;
   const asking = () => advisoryRequest !== undefined;
   let creating = false;
+  let supportingDataIssue = '';
 
+  const loadState = get<HTMLElement>('[data-hg-load-state]');
   const selected = () => approvals.find(item => item.id === selectedId) ?? null;
 
   function showError(message = '') {
@@ -102,7 +107,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     for (const control of Array.from(createForm.elements)) {
       if (control instanceof HTMLButtonElement || control instanceof HTMLInputElement
         || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement) {
-        control.disabled = creating || !writable;
+        control.disabled = creating || !writable || Boolean(supportingDataIssue);
       }
     }
     for (const chip of chips) chip.disabled = busy || !approvals.length;
@@ -115,6 +120,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   }
 
   function setSelected(id: string, focus = false) {
+    unavailableApproval = false;
+    saveSelection('human-gate', { approvalId: id });
     if (selectedId !== id) clearAdvisory();
     selectedId = id;
     deciding = false;
@@ -157,6 +164,12 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderTransitions(approval);
   }
 
+  function approvalLedgerLink(approval: Approval) {
+    const event = approval.events.find(item => item.event_type === 'approval.requested'
+      && recordedApprovalId(item.event_type, item.payload) === approval.id);
+    return ledgerEventLink(event?.id);
+  }
+
   function renderRelated(approval: Approval) {
     if (!relatedHost) return;
     relatedHost.replaceChildren();
@@ -167,16 +180,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       link.href = assessmentHref;
       links.push(link);
     }
-    const ledgerHref = contextualLink('ledger', 'event', approval.id);
+    const ledgerHref = approvalLedgerLink(approval);
     if (ledgerHref) {
-      const link = element('a', 'hg-inline-link', 'فتح أحداث الطلب في سجل الأدلة');
+      const link = element('a', 'hg-inline-link', 'فتح حدث إنشاء الطلب في سجل الأدلة');
       link.href = ledgerHref;
       links.push(link);
     }
-    if (!links.length) {
-      relatedHost.hidden = true;
-      return;
-    }
+    if (!ledgerHref) relatedHost.append(element('span', undefined, 'لا يتوفر حدث إنشاء مرتبط بهذا الطلب.'));
     for (const link of links) relatedHost.append(link);
     relatedHost.hidden = false;
   }
@@ -302,9 +312,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     });
     count.textContent = `${filtered.length} / ${approvals.length}`;
     clear.hidden = !query && !status;
-    empty.hidden = filtered.length > 0;
+    empty.hidden = !loadState.hidden || !approvals.length || filtered.length > 0;
     queue.replaceChildren(...filtered.map(queueItem));
-    if (!approvals.length) {
+    if (!approvals.length && loadState.hidden) {
       queue.replaceChildren(element('li', 'hg-empty', 'لا توجد طلبات داخل مساحة التجربة بعد.'));
     }
   }
@@ -349,10 +359,12 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     selectButton.type = 'button';
     selectButton.addEventListener('click', () => setSelected(approval.id, true));
     actions.append(selectButton);
-    const ledgerLink = element('a', 'hg-inline-link', 'أحداث الطلب');
-    ledgerLink.href = '#ledger';
-    ledgerLink.addEventListener('click', () => services.openEvidence(approval.id));
-    actions.append(ledgerLink);
+    const ledgerHref = approvalLedgerLink(approval);
+    if (ledgerHref) {
+      const ledgerLink = element('a', 'hg-inline-link', 'حدث إنشاء الطلب');
+      ledgerLink.href = ledgerHref;
+      actions.append(ledgerLink);
+    }
     item.append(actions);
 
     return item;
@@ -368,15 +380,40 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       eventList.replaceChildren(element('li', 'hg-empty', 'لا أحداث مسجّلة لهذا الطلب بعد.'));
       return;
     }
+    const sameRequest = eventList.dataset.approvalId === approval.id;
+    const openEvents = new Set(sameRequest
+      ? Array.from(eventList.querySelectorAll<HTMLDetailsElement>('details[open]'), item => item.dataset.eventId)
+      : []);
+    eventList.dataset.approvalId = approval.id;
     eventList.replaceChildren(...events.map(event => {
       const item = element('li');
-      const head = element('div', 'hg-event-head');
-      head.append(element('span', 'hg-event-type', event.event_type));
-      head.append(element('span', 'hg-event-time', shortTime(event.created_at)));
-      item.append(head);
-      const label = eventLabels[event.event_type];
-      if (label) item.append(element('span', 'hg-event-time', label));
-      item.append(element('span', 'hg-event-hash', `#${event.sequence_no} · ${event.hash}`));
+      const details = element('details');
+      details.dataset.eventId = event.id;
+      details.open = openEvents.has(event.id);
+      const head = element('summary', 'hg-event-head');
+      head.textContent = `#${event.sequence_no} · ${eventLabels[event.event_type] ?? event.event_type} · ${shortTime(event.created_at)}`;
+      details.append(head);
+      const identity = element('bdi', 'hg-event-hash', event.id);
+      identity.dir = 'ltr';
+      const hash = element('bdi', 'hg-event-hash', event.hash);
+      hash.dir = 'ltr';
+      const direct = recordedApprovalId(event.event_type, event.payload) === approval.id;
+      details.append(element('p', 'hg-event-time', direct ? 'حدث مسجّل على الطلب' : 'حدث مرتبط ضمن دليل الطلب'));
+      for (const [label, value] of [
+        ['نوع الحدث', event.event_type],
+        ['الحالة المسجّلة', event.payload?.status ?? event.payload?.state],
+        ['القرار المسجّل', event.payload?.decision],
+      ]) {
+        if (typeof value === 'string') details.append(element('p', 'hg-event-time', `${label} · ${value}`));
+      }
+      details.append(identity, hash);
+      const href = ledgerEventLink(event.id);
+      if (href) {
+        const link = element('a', 'hg-inline-link', 'فتح الحدث في سجل الأدلة');
+        link.href = href;
+        details.append(link);
+      }
+      item.append(details);
       return item;
     }));
   }
@@ -550,11 +587,6 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderQueue();
     search.focus();
   });
-  openLedger.addEventListener('click', () => {
-    const approval = selected();
-    if (approval) services.openEvidence(approval.id);
-  });
-
   createForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (creating || !writable) return;
@@ -589,12 +621,28 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   });
 
   return {
+    setSupportingDataIssue(message: string) {
+      supportingDataIssue = message;
+      syncControls();
+    },
+    setUnavailable(message: string) {
+      approvals = [];
+      selectedId = null;
+      clearAdvisory();
+      loadState.hidden = false;
+      loadState.textContent = message;
+      render();
+      empty.hidden = true;
+      showError(message);
+    },
     setWritable(value: boolean) {
       if (writable !== value) clearAdvisory();
       writable = value;
       syncControls();
     },
     update(nextApprovals: Approval[], nextAssets: Asset[], nextAssessments: Assessment[], nextRole: string | null) {
+      loadState.hidden = true;
+      loadState.textContent = '';
       const previous = selected();
       const previousRole = role;
       approvals = nextApprovals;
@@ -602,7 +650,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       assessments = nextAssessments;
       role = nextRole;
       updateCreateOptions();
-      if (linkedApproval) {
+      if (requestedApproval) {
+        requestedApproval = false;
+        unavailableApproval = !linkedApproval || !approvals.some(item => item.id === linkedApproval);
         if (approvals.some(item => item.id === linkedApproval)) {
           if (selectedId !== linkedApproval) clearAdvisory();
           selectedId = linkedApproval;
@@ -610,9 +660,12 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
           rationale.value = '';
           showError(blockText(selected()));
         }
-        linkedApproval = null;
       }
-      if (!approvals.some(item => item.id === selectedId)) {
+      if (storedApproval) {
+        if (approvals.some(item => item.id === storedApproval)) selectedId = storedApproval;
+        storedApproval = null;
+      }
+      if (!unavailableApproval && !approvals.some(item => item.id === selectedId)) {
         const preferred = approvals.find(item => item.derived_status === 'PENDING') ?? approvals[0] ?? null;
         if (preferred) {
           selectedId = preferred.id;
@@ -624,11 +677,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         }
       }
       const current = selected();
+      if (current) saveSelection('human-gate', { approvalId: current.id });
       if (previousRole !== role || previous?.id !== current?.id
         || previous?.derived_status !== current?.derived_status || previous?.can_decide !== current?.can_decide) {
         clearAdvisory();
       }
       render();
+      if (unavailableApproval) showError('طلب المراجعة المحدد في الرابط غير متاح ضمن هذه المساحة.');
     },
     prepareReview(assessment: Assessment) {
       if (!assets.some(asset => asset.id === assessment.asset_id)) return;

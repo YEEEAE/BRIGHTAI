@@ -387,3 +387,59 @@
 - Production readiness: NOT CERTIFIED.
 
 عند استئناف G-D11 يُستخدم مرجع `stitch_bright_ai_design_system/2_4/code.html` مع التحديد التحليلي ومصفوفة المخاطر والفاحص والإفصاحات الأصلية والتنقل وحفظ السياق والحركة المشتركة.
+
+## G-D11 — Original Contextual Interaction Implementation
+
+مرجع التغيير `32c30fa7757cc25b0336e9c103e99277b492cf37..70a51d730b05f7c44e667906c672c88469cddcbf`، 23 ملفًا. مرجع التصميم `stitch_bright_ai_design_system/2_4/code.html`، التسلسلات 5–7.
+
+- فصل Risk Engine تحديد الخلية عن تطبيق فلترها وعن اختيار التقييم، وأظهر الدرجات المرتبطة والتاريخ عبر `risk-engine/explorer.ts`.
+- أضاف Kernel وLedger فاحصي أحداث وعلامات تحديد وحركة عبر `kernel/controller.ts` و`ledger/controller.ts`.
+- أضاف روابط في Human Gate وFirewall وSecure Chat ووصلها عبر `shared/contextual-navigation.ts`. التخزين الأصلي في `shared/selection-store.ts` كان مشتركًا لكل منتج داخل التبويب، ورابط Human Gate عامل معرف الطلب كحدث.
+- أعاد استخدام `ai-response-renderer.ts` وطبقة الحركة المشتركة ومساحة المختبر القائمة. التنفيذ الأصلي **PARTIAL** في العقود والعزل واستمرارية التحديد.
+
+## G-D11.1 — Contextual Interaction & Disclosure Closure
+
+**Source implementation: CLOSED. Visual design verification: NOT RUN.**
+
+أثناء العمل تقدّم HEAD إلى `b3e02f075d99b2e41bba7db0dcaa9cb22bb94104` بتغيير اقتصر على سجل المشروع.
+
+| البند | الحالة | الدليل المصدري والحدود |
+| --- | --- | --- |
+| CI-01 — Selection isolation | CLOSED | `shared/selection-store.ts` و`workspace-context.ts:workspaceSelectionNamespace`. مشتق SHA-256 من معرّف سجل الجلسة والمستخدم والمساحة المعتمدة، دون رمز مصادقة. مخططات لكل منتج وذاكرة المستند عند غياب النطاق، وتنظيف التخزين عند تبدله أو انتهاء الجلسة. |
+| CI-02 — Typed navigation | CLOSED | `shared/contextual-navigation.ts`، `PRODUCT_PARAMS` و`contextId` و`payloadResourceLinks`. مسارات ثابتة ومفاتيح حسب المنتج ومعرفات UUID، ويقبل Ledger بصمة الدليل أيضًا. الروابط من الحمولة مشروطة بنوع الحدث المسجل. |
+| CI-03 — Human Gate / Ledger reference | CLOSED | `human-gate/controller.ts`، `approvalLedgerLink`. حدث إنشاء فعلي يحمل معرف الموافقة في سجل مصرح به، مع بيان غياب العلاقة ورابط عام مستقل. |
+| CI-04 — Timeline lifecycle | CLOSED | `kernel/controller.ts:reconcileTimelineSelection` و`ledger/controller.ts:renderContext` و`update`. استعادة معرف الحدث من المصدر الحالي، وإعادة ربطه عند التحديث، والحفاظ على إفصاح Ledger مع تمييز الحدث خارج الفلتر. بيانات Kernel الإضافية تأتي من حدث Ledger المطابق بالمعرّف. |
+| CI-05 — Matrix and inspector | CLOSED | `risk-engine/explorer.ts:render` و`risk-engine/controller.ts:renderEvidence`. الربط بين السلسلتين وصف التاريخ والمصفوفة بمعرف التقييم، ويستقل توفر القياسات المتبقية عن الكامنة. أدلة التقييم من نوع حدث معتمد، وعلاقة Firewall من البصمة المسجلة، مع حفظ الإفصاح وتوضيح غياب النتائج. |
+| CI-06 — Context restoration | CLOSED | مخزن جلسة معزول يحفظ العرض لكل منتج على حدة. يستعيد موضع العرض وإفصاح Human Gate وLedger وحواري Risk وFirewall. ينتظر فحوص Firewall وتفاصيل Kernel الأولية ويعطي السياق الصريح في الرابط الأولوية. سياق Secure Chat المتاح عبر الرابط يُطابق التقييم المصرح به، والمحادثات التي لا يعيدها الخادم تبقى في ذاكرة المستند. |
+| CI-07 — Generative UI integration | CLOSED | يستخدم العارض مطابقة دلالية فريدة للسلسلة والفئة والوحدة والقيمة. يظهر المورد ومعرّف الاستجابة والدليل المسجل عند توفره في الفاحص المشترك، وفاحص Secure Chat، وعرض الرسوم داخل محاكاة Risk Engine، مع الحفاظ على تفاعل خلايا المحاكاة. |
+| CI-08 — Contextual states and responsive design | CLOSED | تظهر حالات القراءة والتحميل والفراغ والتقييد في لوحات المنتجات بحسب المورد، مع عزل أخطاء الموارد المساندة. تضبط قواعد CSS المشتركة أحجام الحوارات وأعمدة المنتجات والتفاف بيانات الفاحص، وتحتفظ الألواح الضيقة بسلوك الإفصاح والتركيز. التحقق التشغيلي والبصري مؤجل بتوجيه المالك. |
+| CI-09 — Documentation | CLOSED | هذا القسم وسجل `contextual_interaction` في `PRODUCT-DESIGN-ACCEPTANCE.json`. |
+
+### Product Coverage Register
+
+`I = IMPLEMENTED` · `P = PARTIAL` · `NS = NOT SUPPORTED BY CURRENT CONTRACT` · `NA = NOT APPLICABLE`
+
+| المنتج | تحليل | مورد | خط زمني | دليل | فاحص | صادر | وارد | استعادة | حركة |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kernel | P | I | I | I | I | I | I | I | I |
+| Firewall | P | I | P | I | I | I | I | I | I |
+| Risk Engine | I | I | I | I | I | I | I | I | I |
+| Human Gate | NA | I | I | I | I | I | I | I | P |
+| Ledger | P | I | I | I | I | I | I | I | I |
+| Secure Chat | I | I | P | I | I | I | P | P | I |
+
+| المنتج | الصادر | الوارد والمطابقة |
+| --- | --- | --- |
+| Kernel | حدث Ledger وروابط التقييم والموافقة والفحص وفق الحدث أو إسقاط المسار | `workflow` من قائمة المسارات المصرح بها، مع بيان الغياب. |
+| Firewall | سير العمل والتقييم والموافقة وأحداث الدليل من السجلات | `check` من طابور الفحوص والسجل الحالي، مع فصل فشل القراءة عن عدم توفر الفحص. |
+| Risk Engine | Kernel وFirewall وHuman Gate وSecure Chat وLedger بحسب المراجع المتوفرة | `assessment` من التقييمات الحالية، مع فصل الفلاتر والتحديد. تستعيد جلسة التبويب المعزولة الخلية والفلاتر والمعرفات بعد المطابقة. |
+| Human Gate | تقييم مرتبط وحدث إنشاء الموافقة المسجل | `approval` من الطلبات المصرح بها، و`review-assessment` يهيئ النموذج من البيانات الحالية عند توفر الأصل. |
+| Ledger | علاقات الفحص والتقييم والموافقة والمسار من أنواع الأحداث المعروفة | `event` بمعرف أو بصمة مطابقة، أو `assessment` عن طريق حقل مسجل في نوع حدث معتمد. يُستعاد معرف الحدث من جلسة التبويب المعزولة بعد مطابقة السجل. |
+| Secure Chat | تقييم وموافقة مرتبطان بالنتيجة وبصمة دليل العملية | `assessment` للعرض بعد المطابقة مع التقييمات الحالية، ثم يختار المستخدم ما يستخدمه في المحادثة. |
+
+لـ G-D12 لاحقًا، نقاط الدمج هي فصل حالات الانتظار والخطأ عن المورد المفقود، وإدارة إعادة المحاولة مع ملكية الطلب، وحفظ التحديد عند تبدل حالة الطلب. المرجع `stitch_bright_ai_design_system/3_4/code.html`.
+
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Visual verification: NOT PERFORMED.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

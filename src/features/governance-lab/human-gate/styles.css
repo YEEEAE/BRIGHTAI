@@ -520,3 +520,14 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
+
+.hg-event-list details { min-inline-size: 0; overflow-wrap: anywhere; }
+.hg-event-list summary.hg-event-head { display: list-item; min-block-size: 2.75rem; cursor: pointer; }
+.hg-event-list summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.hg-review, .hg-window, .hg-panel-card, .hg-queue { min-inline-size: 0; max-inline-size: 100%; }
+.hg-load-state, .hg-empty, .hg-event-list { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .hg-filters { min-inline-size: 0; }
+  .hg-filter, .hg-filter input, .hg-filter select { min-inline-size: 0; max-inline-size: 100%; }
+}

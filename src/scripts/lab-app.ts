@@ -1,3 +1,4 @@
+import { loadSelection, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
 import type { ResourceState } from '../features/governance-lab/risk-engine/types';
 import { restoreWorkspacePreferences } from './workspace-preferences';
 import { labRouteForSlug } from '../shared/lab-routes.mjs';
@@ -12,11 +13,11 @@ import { ledgerEventDisplay } from '../features/governance-lab/ledger/event-labe
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
 import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
 import { mountSecureChat } from '../features/governance-lab/secure-chat/controller';
-import { contextualLink } from '../features/governance-lab/shared/contextual-navigation';
+import { contextualLink, hasContextParam, readContextParam } from '../features/governance-lab/shared/contextual-navigation';
 import type { Approval } from '../features/governance-lab/human-gate/types';
 import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
 import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
-import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut } from './workspace-context';
+import { appFetch, createWorkspaceAuth, notifyWorkspaceSignOut, workspaceSelectionNamespace } from './workspace-context';
 
 type Summary = {
   configured: boolean;
@@ -125,6 +126,20 @@ function start(root: HTMLElement) {
     return data as T;
   }
 
+  async function readPanel<T>(path: string, label: string): Promise<{ data: T | null; issue: string }> {
+    try {
+      return { data: await call<T>(path), issue: '' };
+    } catch (error) {
+      if (error instanceof LabRequestError && error.status === 401) throw error;
+      return {
+        data: null,
+        issue: error instanceof LabRequestError && error.status === 403
+          ? `صلاحية القراءة غير متاحة · ${label}`
+          : `تعذر تحميل البيانات · ${label}`,
+      };
+    }
+  }
+
   function post<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
     return call<T>(path, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   }
@@ -172,8 +187,8 @@ function start(root: HTMLElement) {
   }
 
   function prepareReview(assessment: Assessment) {
-    try { sessionStorage.setItem('aigas:lab:pending-review', assessment.id); } catch { /* navigation still works */ }
-    location.assign('/app/lab/human-gate/');
+    const href = contextualLink('human-gate', 'review-assessment', assessment.id);
+    if (href) location.assign(href);
   }
 
   function mountProduct() {
@@ -319,6 +334,8 @@ function start(root: HTMLElement) {
   }
 
   function expireRiskSession() {
+    delete document.documentElement.dataset.labAuthorizedWorkspace;
+    document.dispatchEvent(new Event('workspace-selection-scope-changed'));
     requestVersion++;
     showBlocked('انتهت الجلسة. جارٍ فتح صفحة الدخول…');
     setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
@@ -326,6 +343,29 @@ function start(root: HTMLElement) {
   }
 
   let riskResourcesLoaded = false;
+  let viewRestored = false;
+  function restoreView() {
+    if (viewRestored || !section) return;
+    viewRestored = true;
+    const saved = loadSelection('view')?.[section];
+    if (!saved) return;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-fwi-inspector-open], [data-risk-inspector-toggle]');
+    const explicitContext = ['workflow', 'check', 'assessment', 'approval', 'event'].some(key => new URLSearchParams(location.search).has(key));
+    if (explicitContext) return;
+    const disclosure = root.querySelector<HTMLDetailsElement>('[data-hg-evidence], [data-ledger-context]:not([hidden]) .ledger-context__more');
+    if (disclosure) disclosure.open = saved.inspector;
+    if (saved.inspector && toggle && !toggle.hidden && toggle.getClientRects().length && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+    requestAnimationFrame(() => window.scrollTo({ top: saved.scroll, behavior: 'instant' }));
+  }
+  window.addEventListener('pagehide', () => {
+    if (!section || workspace.hidden) return;
+    const inspector = root.querySelector<HTMLDialogElement>('#fwi-inspector-dialog, [data-risk-drawer]');
+    const disclosure = root.querySelector<HTMLDetailsElement>('[data-hg-evidence], [data-ledger-context]:not([hidden]) .ledger-context__more');
+    saveSelection('view', {
+      ...loadSelection('view'),
+      [section]: { scroll: window.scrollY, inspector: Boolean(inspector?.open || disclosure?.open) },
+    });
+  });
 
   async function load() {
     const version = ++requestVersion;
@@ -337,6 +377,15 @@ function start(root: HTMLElement) {
     try {
       const summary = await loadSummary();
       if (version !== requestVersion) return;
+      const scope = document.documentElement.dataset;
+      if (scope.labAuthorizedWorkspace && scope.labAuthorizedWorkspace !== summary.tenant_id) {
+        document.dispatchEvent(new Event('workspace-session-ended'));
+        return;
+      }
+      const selectionNamespace = summary.tenant_id ? await workspaceSelectionNamespace(summary.tenant_id) : null;
+      if (version !== requestVersion) return;
+      setSelectionNamespace(selectionNamespace);
+      if (summary.tenant_id) scope.labAuthorizedWorkspace = summary.tenant_id;
       expiredHandled = false;
       setConnection('متصل بالخادم');
       void loadProvider();
@@ -450,6 +499,7 @@ function start(root: HTMLElement) {
         ]);
         if (version !== requestVersion) return;
         publish();
+        restoreView();
         riskResourcesLoaded = true;
         if (assetId) {
           const select = root.querySelector<HTMLSelectElement>('#assess-asset');
@@ -461,34 +511,70 @@ function start(root: HTMLElement) {
         return;
       }
 
-      const [assets, assessments, approvals, ledgerEntries] = await Promise.all([
-        call<{ assets: Asset[] }>('assets'),
-        call<{ assessments: Assessment[] }>('assessments'),
-        call<{ approvals: Approval[] }>('approvals'),
-        call<{ entries: LedgerEntry[] }>('ledger'),
+      if (ledger || firewall) {
+        const evidence = await readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة');
+        if (version !== requestVersion) return;
+        if (evidence.data) ledger?.update(evidence.data.entries, lifecycle.can_write);
+        else ledger?.setUnavailable(evidence.issue);
+        firewall?.setHistory(evidence.data?.entries ?? [], evidence.issue || null);
+        await firewall?.initialChecks;
+        if (version !== requestVersion) return;
+        if (!evidence.issue) restoreView();
+        if (evidence.issue) setStatus(evidence.issue, 'error');
+        return;
+      }
+
+      if (kernel) {
+        const [approvals, evidence, assessments] = await Promise.all([
+          readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة'),
+          readPanel<{ entries: LedgerEntry[] }>('ledger', 'سجل الأدلة'),
+          readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر'),
+        ]);
+        if (version !== requestVersion) return;
+        kernel.setWorkspace({
+          approvals: approvals.data?.approvals ?? [],
+          ledger: evidence.data?.entries ?? [],
+          assessments: assessments.data?.assessments ?? [],
+          resourceIssues: { approvals: approvals.issue, ledger: evidence.issue, assessments: assessments.issue },
+        });
+        await kernel.initialDetails;
+        if (version === requestVersion) restoreView();
+        return;
+      }
+
+      if (!humanGate && !chat) {
+        if (!section) {
+          const [evidence, approvals] = await Promise.all([call<{ entries: LedgerEntry[] }>('ledger'), call<{ approvals: Approval[] }>('approvals')]);
+          if (version === requestVersion) renderActivity(root, evidence.entries, approvals.approvals);
+        }
+        return;
+      }
+
+      const [assets, assessments, approvals] = await Promise.all([
+        readPanel<{ assets: Asset[] }>('assets', 'الأصول'),
+        readPanel<{ assessments: Assessment[] }>('assessments', 'تقييمات المخاطر'),
+        humanGate ? readPanel<{ approvals: Approval[] }>('approvals', 'طلبات المراجعة') : Promise.resolve(null),
       ]);
       if (version !== requestVersion) return;
-      if (!section) renderActivity(root, ledgerEntries.entries, approvals.approvals);
-      if (humanGate) humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
-      if (ledger) {
-        ledger.update(ledgerEntries.entries, lifecycle.can_write);
-        const wanted = new URL(location.href).searchParams.get('event');
-        if (wanted) ledger.selectEvent(wanted);
+      humanGate?.setSupportingDataIssue([assets.issue, assessments.issue].filter(Boolean).join(' · '));
+      if (humanGate && approvals?.data) humanGate.update(approvals.data.approvals, assets.data?.assets ?? [], assessments.data?.assessments ?? [], summary.role);
+      else if (humanGate && approvals) humanGate.setUnavailable(approvals.issue);
+      if (chat) chat.updateAssessments(assets.data?.assets ?? [], assessments.data?.assessments ?? [], [assets.issue, assessments.issue].filter(Boolean).join(' · '));
+      if (!assets.issue && !assessments.issue && !approvals?.issue) restoreView();
+      if (assets.issue || assessments.issue || approvals?.issue) {
+        setStatus([assets.issue, assessments.issue, approvals?.issue].filter(Boolean).join(' · '), 'error');
+        return;
       }
-      if (firewall) firewall.setHistory(ledgerEntries.entries.slice().reverse());
-      if (kernel) kernel.setWorkspace({
-        approvals: approvals.approvals,
-        ledger: ledgerEntries.entries,
-        assessments: assessments.assessments,
-      });
-      if (chat) chat.updateAssessments(assets.assets, assessments.assessments);
-      if (section === 'human-gate' && humanGate) {
-        let pending = '';
-        try { pending = sessionStorage.getItem('aigas:lab:pending-review') ?? ''; } catch { pending = ''; }
-        if (pending) {
-          const assessment = assessments.assessments.find(item => item.id === pending);
-          if (assessment) humanGate.prepareReview(assessment);
-          try { sessionStorage.removeItem('aigas:lab:pending-review'); } catch { /* noop */ }
+      if (section === 'human-gate' && humanGate && hasContextParam('review-assessment')) {
+        const pending = readContextParam('human-gate', 'review-assessment');
+        const assessment = assessments.data?.assessments.find(item => item.id === pending);
+        const url = new URL(location.href);
+        url.searchParams.delete('review-assessment');
+        history.replaceState(history.state, '', url);
+        if (assessment) humanGate.prepareReview(assessment);
+        else {
+          setStatus('التقييم المطلوب للمراجعة غير متاح ضمن بيانات هذه المساحة.', 'error');
+          return;
         }
       }
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
@@ -565,7 +651,15 @@ function start(root: HTMLElement) {
       }
     })();
   });
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) workspace.hidden = true;
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
+  });
   document.addEventListener('workspace-session-ended', () => {
+    delete document.documentElement.dataset.labAuthorizedWorkspace;
+    requestVersion += 1;
     clearInterval(tick);
     chat?.setAccess(null, false, 'انتهت الجلسة');
     workspace.hidden = true;

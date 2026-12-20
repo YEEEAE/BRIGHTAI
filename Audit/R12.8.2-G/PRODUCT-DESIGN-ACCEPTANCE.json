@@ -513,67 +513,197 @@
         "verified": true
       },
       "additional_runtime_defects": [
-        {"id": "R-01", "severity": "P0", "finding": "Capability form select sent numeric proposed_likelihood/impact as strings; server schema expects numbers → 400 INVALID_BODY in real browser", "fix": "capability-forms descriptors carry value_type:number; controller coerces numeric selects/numbers to Number; string-list fields supported (comma/newline → array)", "verified": "real-browser capability run completed after fix (E-RE-03 rendered generative_ui)"},
-        {"id": "R-02", "severity": "P0", "finding": "Capabilities without a tenant resource (e.g. E-RE-01, E-LG-05/06, E-SC-*, E-KR-*) wrote capability id as correlation_id, failing UUID contract with 500 INVALID_EVENT_ENVELOPE", "fix": "trial/service.mjs correlates to valid UUID resource/workflow or receipt inferenceId (fallback randomUUID); applied to ledger event and intelligence contract", "verified": "NOT VERIFIED after halt"},
-        {"id": "R-03", "severity": "P0", "finding": "Groq gateway compared UTF-8 bytes with token budget (maxRequestTokensCap=16384); Arabic prompt ~13KB + structured schema exceeded 13,824-unit bound → E-FW-01, E-FW-02, E-HG-02 always failed REQUEST_LIMIT_REACHED before dispatch", "fix": "gateway budgets in estimated tokens (3 characters/token, matching prompt-registry estimate); unit test boundary updated 81→243 ASCII chars", "verified": "groq-gateway unit suite passed after fix (61/61 across 4 files) before halt; capability sweep not re-run"},
-        {"id": "R-04", "severity": "P1", "finding": "Risk matrix cells used aria-label on generic divs (axe aria-prohibited-attr) and lacked axis labels", "fix": "role=group cells, grid group label, impact/likelihood axes, point buttons with aria-pressed + descriptive labels, visible legend swatches", "verified": "NOT VERIFIED after halt"},
-        {"id": "R-05", "severity": "P2", "finding": "html color-scheme dark on light lab page; brand link had mismatched accessible name", "fix": "data-color-scheme=light + CSS color-scheme; removed divergent aria-label", "verified": "axe/overflow baseline rerun confirmed brand fix; color-scheme source-only"},
-        {"id": "R-06", "severity": "P1", "finding": "E-FW-05 had no form fields (draft_policy required) → 400 from UI; E-HG-07 WORKFLOW capability showed a form that always 409", "fix": "E-FW-05 draft policy fields (name/effect/match_terms string-list); WORKFLOW capabilities show a clear workflow-surface note instead of a failing submit", "verified": "NOT VERIFIED after halt"}
+        {
+          "id": "R-01",
+          "severity": "P0",
+          "finding": "Capability form select sent numeric proposed_likelihood/impact as strings; server schema expects numbers → 400 INVALID_BODY in real browser",
+          "fix": "capability-forms descriptors carry value_type:number; controller coerces numeric selects/numbers to Number; string-list fields supported (comma/newline → array)",
+          "verified": "real-browser capability run completed after fix (E-RE-03 rendered generative_ui)"
+        },
+        {
+          "id": "R-02",
+          "severity": "P0",
+          "finding": "Capabilities without a tenant resource (e.g. E-RE-01, E-LG-05/06, E-SC-*, E-KR-*) wrote capability id as correlation_id, failing UUID contract with 500 INVALID_EVENT_ENVELOPE",
+          "fix": "trial/service.mjs correlates to valid UUID resource/workflow or receipt inferenceId (fallback randomUUID); applied to ledger event and intelligence contract",
+          "verified": "NOT VERIFIED after halt"
+        },
+        {
+          "id": "R-03",
+          "severity": "P0",
+          "finding": "Groq gateway compared UTF-8 bytes with token budget (maxRequestTokensCap=16384); Arabic prompt ~13KB + structured schema exceeded 13,824-unit bound → E-FW-01, E-FW-02, E-HG-02 always failed REQUEST_LIMIT_REACHED before dispatch",
+          "fix": "gateway budgets in estimated tokens (3 characters/token, matching prompt-registry estimate); unit test boundary updated 81→243 ASCII chars",
+          "verified": "groq-gateway unit suite passed after fix (61/61 across 4 files) before halt; capability sweep not re-run"
+        },
+        {
+          "id": "R-04",
+          "severity": "P1",
+          "finding": "Risk matrix cells used aria-label on generic divs (axe aria-prohibited-attr) and lacked axis labels",
+          "fix": "role=group cells, grid group label, impact/likelihood axes, point buttons with aria-pressed + descriptive labels, visible legend swatches",
+          "verified": "NOT VERIFIED after halt"
+        },
+        {
+          "id": "R-05",
+          "severity": "P2",
+          "finding": "html color-scheme dark on light lab page; brand link had mismatched accessible name",
+          "fix": "data-color-scheme=light + CSS color-scheme; removed divergent aria-label",
+          "verified": "axe/overflow baseline rerun confirmed brand fix; color-scheme source-only"
+        },
+        {
+          "id": "R-06",
+          "severity": "P1",
+          "finding": "E-FW-05 had no form fields (draft_policy required) → 400 from UI; E-HG-07 WORKFLOW capability showed a form that always 409",
+          "fix": "E-FW-05 draft policy fields (name/effect/match_terms string-list); WORKFLOW capabilities show a clear workflow-surface note instead of a failing submit",
+          "verified": "NOT VERIFIED after halt"
+        }
       ]
     },
     "G.01_experience_audit": {
       "status": "PARTIAL — baseline evidence captured; vision_analyze unavailable (repeated timeouts) so review used DOM/computed styles/axe/overflow + saved screenshots",
-      "evidence": ["Audit/R12.8.2-G/evidence/before/baseline-metrics.json", "Audit/R12.8.2-G/evidence/before/public-metrics.json", "12 lab screenshots (6 pages × 1440/390)", "capability-whatif-1440/390.png", "12 public screenshots"]
+      "evidence": [
+        "Audit/R12.8.2-G/evidence/before/baseline-metrics.json",
+        "Audit/R12.8.2-G/evidence/before/public-metrics.json",
+        "12 lab screenshots (6 pages × 1440/390)",
+        "capability-whatif-1440/390.png",
+        "12 public screenshots"
+      ]
     },
     "G.02_design_research": {
       "status": "PARTIAL — one live MCP query executed: mcp__mgd_design__search_ui_screens ('security operations risk dashboard with evidence table and approval review', web/corporate) returned 4 original references; mcp__details__search_inspirations failed with server error; other design MCPs not called",
       "references": [
-        {"source": "Made Good Designs — Security vulnerabilities dashboard (Wardline)", "url": "https://madegooddesigns.com/inspiration/ui/security-dashboard-web-corporate-74c7dfdab2b6", "principles": ["severity badge beside every finding", "bordered table with asset/advisory ids", "open findings grouped by severity", "live alerts separated from aggregate KPIs"]},
-        {"source": "Made Good Designs — Pay run review and approval (Rosterline)", "url": "https://madegooddesigns.com/inspiration/ui/payroll-pay-run-web-corporate-064a08d7e29f", "principles": ["progress steps before a decision", "explicit warning alerts near the approval action", "detail table with frozen identity columns and numeric right columns"]},
-        {"source": "Made Good Designs — Multi-location ops dashboard (Rosterline)", "url": "https://madegooddesigns.com/inspiration/ui/ops-dashboard-web-corporate-a4daee23b41f", "principles": ["a single needs-attention list instead of scattered alerts", "status badges pair with text"]},
-        {"source": "Made Good Designs — Cybersecurity home page (Wardline)", "url": "https://madegooddesigns.com/inspiration/ui/cybersecurity-website-web-corporate-4d357859831a", "principles": ["show the product console inside the story", "dated audit evidence next to alerts"]}
+        {
+          "source": "Made Good Designs — Security vulnerabilities dashboard (Wardline)",
+          "url": "https://madegooddesigns.com/inspiration/ui/security-dashboard-web-corporate-74c7dfdab2b6",
+          "principles": [
+            "severity badge beside every finding",
+            "bordered table with asset/advisory ids",
+            "open findings grouped by severity",
+            "live alerts separated from aggregate KPIs"
+          ]
+        },
+        {
+          "source": "Made Good Designs — Pay run review and approval (Rosterline)",
+          "url": "https://madegooddesigns.com/inspiration/ui/payroll-pay-run-web-corporate-064a08d7e29f",
+          "principles": [
+            "progress steps before a decision",
+            "explicit warning alerts near the approval action",
+            "detail table with frozen identity columns and numeric right columns"
+          ]
+        },
+        {
+          "source": "Made Good Designs — Multi-location ops dashboard (Rosterline)",
+          "url": "https://madegooddesigns.com/inspiration/ui/ops-dashboard-web-corporate-a4daee23b41f",
+          "principles": [
+            "a single needs-attention list instead of scattered alerts",
+            "status badges pair with text"
+          ]
+        },
+        {
+          "source": "Made Good Designs — Cybersecurity home page (Wardline)",
+          "url": "https://madegooddesigns.com/inspiration/ui/cybersecurity-website-web-corporate-4d357859831a",
+          "principles": [
+            "show the product console inside the story",
+            "dated audit evidence next to alerts"
+          ]
+        }
       ],
       "attribution": "UI references by Made Good Designs",
-      "applied_where": ["existing decision-card severity treatment retained and echoed in risk level chips (LOW/MEDIUM/HIGH/CRITICAL) with visible text", "matrix legend + risk comparison keep semantic level names beside colour", "workbench excellence layer keeps calm hairline borders and tabular numerals for ids/scores"],
-      "not_adapted": ["no donuts/progress rings added (table+number clearer for this data)", "no marketing layout copied into operations workspace"]
+      "applied_where": [
+        "existing decision-card severity treatment retained and echoed in risk level chips (LOW/MEDIUM/HIGH/CRITICAL) with visible text",
+        "matrix legend + risk comparison keep semantic level names beside colour",
+        "workbench excellence layer keeps calm hairline borders and tabular numerals for ids/scores"
+      ],
+      "not_adapted": [
+        "no donuts/progress rings added (table+number clearer for this data)",
+        "no marketing layout copied into operations workspace"
+      ]
     },
     "G.03_creative_direction": {
       "status": "DOCUMENTED — 'Precision Workbench': light calm operations workspace (existing R12.6 workbench direction) under a dark immersive public identity; shared lime accent, IBM Plex Arabic, logical RTL; no logo/name/legal identity change; hero untouched."
     },
     "G.04_design_system": {
       "status": "PARTIAL",
-      "implemented": ["semantic status tokens mapped to workbench tokens for generative UI (success/warning/danger/focus)", "unified SVG icon set for nav personal/settings/support", "level chips + matrix swatches + focus-visible rules", "capability mode chips and result mode badge", "shared workbench-excellence.css: Arabic heading rhythm (1.35/1.8, balanced headings, 74ch measure), one focus-visible treatment, paint-only 140ms state transitions, consistent hairline borders, overflow-wrap anywhere, tabular numerals for technical ids, reduced-motion safety"],
-      "not_done": ["no Storybook/Figma deliverable", "no full component-state matrix implementation", "dark/light theme architecture not refactored"]
+      "implemented": [
+        "semantic status tokens mapped to workbench tokens for generative UI (success/warning/danger/focus)",
+        "unified SVG icon set for nav personal/settings/support",
+        "level chips + matrix swatches + focus-visible rules",
+        "capability mode chips and result mode badge",
+        "shared workbench-excellence.css: Arabic heading rhythm (1.35/1.8, balanced headings, 74ch measure), one focus-visible treatment, paint-only 140ms state transitions, consistent hairline borders, overflow-wrap anywhere, tabular numerals for technical ids, reduced-motion safety"
+      ],
+      "not_done": [
+        "no Storybook/Figma deliverable",
+        "no full component-state matrix implementation",
+        "dark/light theme architecture not refactored"
+      ]
     },
     "G.05_information_architecture": {
       "status": "PARTIAL",
-      "implemented": ["contextual 'القدرات الذكية ↓' jump anchor to #lab-capabilities from page header", "aria-controls + keyboard focus moves into capability inputs after selecting a capability", "aria-live output and status retained"],
-      "not_done": ["no cross-product contextual navigation redesign", "no command palette or global search added"]
+      "implemented": [
+        "contextual 'القدرات الذكية ↓' jump anchor to #lab-capabilities from page header",
+        "aria-controls + keyboard focus moves into capability inputs after selecting a capability",
+        "aria-live output and status retained"
+      ],
+      "not_done": [
+        "no cross-product contextual navigation redesign",
+        "no command palette or global search added"
+      ]
     },
     "G.06_ai_native_interaction": {
       "status": "PARTIAL",
-      "implemented": ["explicit deterministic-vs-advisory badge on capability result", "product chip in Generative UI header", "workflow capability note explaining governed workflow surface", "bindings disclosure lists field/value/path/semantic"],
-      "not_done": ["no conversational copilot embedded in product workspaces", "no guided investigation flows beyond existing capability panel"]
+      "implemented": [
+        "explicit deterministic-vs-advisory badge on capability result",
+        "product chip in Generative UI header",
+        "workflow capability note explaining governed workflow surface",
+        "bindings disclosure lists field/value/path/semantic"
+      ],
+      "not_done": [
+        "no conversational copilot embedded in product workspaces",
+        "no guided investigation flows beyond existing capability panel"
+      ]
     },
     "G.07_generative_ui_excellence": {
       "status": "IMPLEMENTED (source) — contract aigas-generative-ui-v1 preserved; registry still 33 components / 10 layouts",
-      "implemented": ["risk matrix: axes + row/col headers, accessible cell groups, button aria-pressed/labels, legend swatches with Arabic level/kind", "risk comparison: semantic table with level chips, residual movement column, scope=col/row, focusable scroll region", "table wrappers: role=region + tabIndex 0 + aria-label", "grid layout: comparison/table blocks span full width; risk matrix and metrics remain paired", "bindings details: dir=auto field/value/path/semantic", "product chip in header"]
+      "implemented": [
+        "risk matrix: axes + row/col headers, accessible cell groups, button aria-pressed/labels, legend swatches with Arabic level/kind",
+        "risk comparison: semantic table with level chips, residual movement column, scope=col/row, focusable scroll region",
+        "table wrappers: role=region + tabIndex 0 + aria-label",
+        "grid layout: comparison/table blocks span full width; risk matrix and metrics remain paired",
+        "bindings details: dir=auto field/value/path/semantic",
+        "product chip in header"
+      ]
     },
     "G.08_G.13_product_surfaces": {
       "status": "PARTIAL — shared capability panel and Generative UI improvements benefit all six products; no bespoke workspace redesign performed for Firewall / Risk Engine / Human Gate / Ledger / Secure Chat / Kernel"
     },
-    "G.14_visualization": {"status": "PARTIAL — risk matrix and risk comparison improved; no new chart library or additional visualization types added"},
-    "G.15_public_website": {"status": "AUDITED ONLY — public pages (/, /products/, /products/firewall/, /pricing/, /trust/, /status/) captured at 1440/390 with public-metrics.json; hero and storytelling untouched per constraints"},
-    "G.16_motion": {"status": "PARTIAL — CSS-only refinements (focus-visible, reduced-motion retained); no new motion system/library added"},
-    "G.17_arabic_ux": {"status": "PARTIAL — capability panel copy rewritten from phase jargon to user Arabic; matrix/levels/kinds labels Arabic; numeric/technical strings isolated with dir=ltr; no unified glossary deliverable"},
-    "G.18_responsive": {"status": "PARTIAL — baseline widths 320/390/768/1024/1440 captured; added responsive layout rules for grid/timeline_detail tables and mobile comparison; post-change verification NOT RUN"},
-    "G.19_accessibility": {"status": "PARTIAL — axe baseline captured; fixed brand-name mismatch and matrix aria-prohibited-attr source-only; full manual/a11y verification NOT RUN after halt; no WCAG certification claimed"},
-    "G.20_performance": {"status": "PARTIAL — local baseline captured in public-metrics.json/baseline-metrics.json; no Chrome DevTools trace or before/after comparison performed"},
+    "G.14_visualization": {
+      "status": "PARTIAL — risk matrix and risk comparison improved; no new chart library or additional visualization types added"
+    },
+    "G.15_public_website": {
+      "status": "AUDITED ONLY — public pages (/, /products/, /products/firewall/, /pricing/, /trust/, /status/) captured at 1440/390 with public-metrics.json; hero and storytelling untouched per constraints"
+    },
+    "G.16_motion": {
+      "status": "PARTIAL — CSS-only refinements (focus-visible, reduced-motion retained); no new motion system/library added"
+    },
+    "G.17_arabic_ux": {
+      "status": "PARTIAL — capability panel copy rewritten from phase jargon to user Arabic; matrix/levels/kinds labels Arabic; numeric/technical strings isolated with dir=ltr; no unified glossary deliverable"
+    },
+    "G.18_responsive": {
+      "status": "PARTIAL — baseline widths 320/390/768/1024/1440 captured; added responsive layout rules for grid/timeline_detail tables and mobile comparison; post-change verification NOT RUN"
+    },
+    "G.19_accessibility": {
+      "status": "PARTIAL — axe baseline captured; fixed brand-name mismatch and matrix aria-prohibited-attr source-only; full manual/a11y verification NOT RUN after halt; no WCAG certification claimed"
+    },
+    "G.20_performance": {
+      "status": "PARTIAL — local baseline captured in public-metrics.json/baseline-metrics.json; no Chrome DevTools trace or before/after comparison performed"
+    },
     "G.21_implementation": {
       "status": "PARTIAL — implemented in real app code (listed files); no mock-only artifacts, no new dependencies, no React/Tailwind added"
     },
-    "G.22_review_iteration": {"status": "NOT RUN — owner halted verification/review cycles"},
-    "G.23_full_qa": {"status": "NOT RUN — only baseline capture plus earlier E-RE-03 browser run; 36-capability runtime matrix not completed"}
+    "G.22_review_iteration": {
+      "status": "NOT RUN — owner halted verification/review cycles"
+    },
+    "G.23_full_qa": {
+      "status": "NOT RUN — only baseline capture plus earlier E-RE-03 browser run; 36-capability runtime matrix not completed"
+    }
   },
   "acceptance_scenario": {
     "id": "AIGAS-PRODUCT-DESIGN-EXCELLENCE-E2E-001",
@@ -592,36 +722,121 @@
     "live_groq": "NOT RUN"
   },
   "mcp_usage_actual": {
-    "used": ["local terminal + Playwright library in harness (real Chromium)", "axe-core via @axe-core/playwright", "mcp__mgd_design__search_ui_screens (1 live query, 4 references)"],
-    "failed": {"mcp__details__search_inspirations": "MCP server returned an error response"},
-    "not_used": ["Figma", "MagicPath", "OpenDesign", "Lazyweb", "Mobbin", "Details (beyond failed call)", "Magnific", "shadcn", "storybook", "AntV", "Mermaid", "Context7", "Firecrawl", "Sentry", "PostHog", "Render", "Linear"]
+    "used": [
+      "local terminal + Playwright library in harness (real Chromium)",
+      "axe-core via @axe-core/playwright",
+      "mcp__mgd_design__search_ui_screens (1 live query, 4 references)"
+    ],
+    "failed": {
+      "mcp__details__search_inspirations": "MCP server returned an error response"
+    },
+    "not_used": [
+      "Figma",
+      "MagicPath",
+      "OpenDesign",
+      "Lazyweb",
+      "Mobbin",
+      "Details (beyond failed call)",
+      "Magnific",
+      "shadcn",
+      "storybook",
+      "AntV",
+      "Mermaid",
+      "Context7",
+      "Firecrawl",
+      "Sentry",
+      "PostHog",
+      "Render",
+      "Linear"
+    ]
   },
-  "skills_used": ["bright-ai-aigas", "arabic-rtl-design", "accessibility-engineering", "generative-ui-engineering", "generative-ui-components", "responsive-visual-qa", "performance-engineering", "e2e-verification", "appsec-review"],
+  "skills_used": [
+    "bright-ai-aigas",
+    "arabic-rtl-design",
+    "accessibility-engineering",
+    "generative-ui-engineering",
+    "generative-ui-components",
+    "responsive-visual-qa",
+    "performance-engineering",
+    "e2e-verification",
+    "appsec-review"
+  ],
   "remaining_blockers": [
-    {"id": "G-B01", "severity": "P0", "detail": "Fixes R-02/R-03/R-04/R-06 are source-only; no verification after owner halt; capability sweep for all 35 capabilities incomplete (earlier sweep: 3 REQUEST_LIMIT_REACHED, 10+ INVALID_EVENT_ENVELOPE, 2 TOOL_NOT_AUTHORIZED via stand-in plan tool id)"},
-    {"id": "G-B02", "severity": "P1", "detail": "No comprehensive acceptance test AIGAS-PRODUCT-DESIGN-EXCELLENCE-E2E-001; no post-change browser/axe/responsive/perf evidence"},
-    {"id": "G-B03", "severity": "P1", "detail": "Product workspaces (6) not redesigned/browser-audited individually; design direction partly applied via shared capability/Gen UI surfaces only"},
-    {"id": "G-B04", "severity": "P1", "detail": "trial-workspace.e2e browser onboarding selectors obsolete against current Neon-Auth onboarding"},
-    {"id": "G-B05", "severity": "P2", "detail": "vision_analyze tool timed out throughout; screenshot review deferred to human"},
-    {"id": "G-B06", "severity": "P2", "detail": "Node v26.0.0 vs engines 22.23.5 unchanged; live Groq, external design research, Storybook/Figma deliverables not done"}
+    {
+      "id": "G-B01",
+      "severity": "P0",
+      "detail": "Fixes R-02/R-03/R-04/R-06 are source-only; no verification after owner halt; capability sweep for all 35 capabilities incomplete (earlier sweep: 3 REQUEST_LIMIT_REACHED, 10+ INVALID_EVENT_ENVELOPE, 2 TOOL_NOT_AUTHORIZED via stand-in plan tool id)"
+    },
+    {
+      "id": "G-B02",
+      "severity": "P1",
+      "detail": "No comprehensive acceptance test AIGAS-PRODUCT-DESIGN-EXCELLENCE-E2E-001; no post-change browser/axe/responsive/perf evidence"
+    },
+    {
+      "id": "G-B03",
+      "severity": "P1",
+      "detail": "Product workspaces (6) not redesigned/browser-audited individually; design direction partly applied via shared capability/Gen UI surfaces only"
+    },
+    {
+      "id": "G-B04",
+      "severity": "P1",
+      "detail": "trial-workspace.e2e browser onboarding selectors obsolete against current Neon-Auth onboarding"
+    },
+    {
+      "id": "G-B05",
+      "severity": "P2",
+      "detail": "vision_analyze tool timed out throughout; screenshot review deferred to human"
+    },
+    {
+      "id": "G-B06",
+      "severity": "P2",
+      "detail": "Node v26.0.0 vs engines 22.23.5 unchanged; live Groq, external design research, Storybook/Figma deliverables not done"
+    }
   ],
   "final_local_decision": "NO FINAL GO — CONDITIONAL (partial implementation). G.00 closures and targeted design improvements implemented; phase halted mid-verification by owner, so weighted score is not computed and FULL GO gates are unmet.",
   "production_decision": "NO-GO — production readiness not evaluated; requires live provider verification, independent security assessment, full browser/a11y/perf validation.",
   "phase_h_handoff": {
-    "contracts_to_preserve": ["aigas-generative-ui-v1", "rich-output v2", "ACTION_REGISTRY", "PERMISSION_RANK/permissionSatisfies semantics", "projective data_bindings (semantic/context/value_type/group/resource_id)", "capability forms manifest (incl. E-FW-05 draft policy fields)"],
+    "contracts_to_preserve": [
+      "aigas-generative-ui-v1",
+      "rich-output v2",
+      "ACTION_REGISTRY",
+      "PERMISSION_RANK/permissionSatisfies semantics",
+      "projective data_bindings (semantic/context/value_type/group/resource_id)",
+      "capability forms manifest (incl. E-FW-05 draft policy fields)"
+    ],
     "design_direction": "Precision Workbench (light operations workspace) under dark public identity; shared lime accent, Arabic-first RTL, IBM Plex Arabic",
-    "deferred_commercial": ["pricing/plans", "subscriptions/billing", "commercial onboarding", "public hero rework"]
+    "deferred_commercial": [
+      "pricing/plans",
+      "subscriptions/billing",
+      "commercial onboarding",
+      "public hero rework"
+    ]
   },
   "increments": {
     "G-D01_design_system_foundation": {
       "documented_from_repo_without_reimplementation": true,
-      "files": ["src/styles/aigas/tokens.css", "foundations.css", "components.css", "shell.css", "index.css", "src/components/design-system/**", "src/pages/docs/design-system/index.astro"],
+      "files": [
+        "src/styles/aigas/tokens.css",
+        "foundations.css",
+        "components.css",
+        "shell.css",
+        "index.css",
+        "src/components/design-system/**",
+        "src/pages/docs/design-system/index.astro"
+      ],
       "evidence": "Audit/R12.8.2-G/evidence/gd01/ (18 screenshots)"
     },
     "G-D02_kernel_experience": {
       "documented_from_repo_without_reimplementation": true,
-      "files": ["src/features/governance-lab/workspace/Kernel{Workspace,Ops,Overview,Workflows,Activity,Inspector,Map}.astro", "src/features/governance-lab/kernel/{controller,model,visuals}.ts", "src/features/governance-lab/kernel/kernel-ops.css"],
-      "evidence": ["Audit/R12.8.2-G/evidence/gd02/verification-run.json (ok=true, 2026-12-19)", "gd02 screenshots 1440/390"]
+      "files": [
+        "src/features/governance-lab/workspace/Kernel{Workspace,Ops,Overview,Workflows,Activity,Inspector,Map}.astro",
+        "src/features/governance-lab/kernel/{controller,model,visuals}.ts",
+        "src/features/governance-lab/kernel/kernel-ops.css"
+      ],
+      "evidence": [
+        "Audit/R12.8.2-G/evidence/gd02/verification-run.json (ok=true, 2026-12-19)",
+        "gd02 screenshots 1440/390"
+      ]
     },
     "G-D03_ai_firewall_investigation": {
       "executed_at": "2026-12-19",
@@ -631,17 +846,259 @@
       "operational_acceptance": "NOT VERIFIED",
       "production_readiness": "NOT CERTIFIED",
       "design": "Three-region investigation workspace inside the shared App Shell: unified nav (untouched) / investigation workspace (event queue, synthetic console, deterministic decision + request inspection + findings + comparison, governed AI capabilities E-FW-01..05, verified evidence inspector, cross-product governance context) / contextual intelligence inspector (dock ≥1240px, native <dialog> drawer below). Mobile ordering leads with console → decision → AI → queue → supporting panels.",
-      "files_modified": ["src/features/governance-lab/firewall/Workspace.astro", "src/features/governance-lab/firewall/controller.ts", "src/features/governance-lab/firewall/types.ts", "src/scripts/lab-app.ts"],
-      "files_new": ["src/features/governance-lab/firewall/api.ts", "model.ts", "dom.ts", "sections/queue.ts", "sections/decision.ts", "sections/capabilities.ts", "sections/evidence.ts", "sections/context.ts", "sections/inspector.ts", "parts/ConsolePanel.astro", "parts/QueuePanel.astro", "parts/DecisionPanel.astro", "parts/CapabilitiesPanel.astro", "parts/EvidencePanel.astro", "parts/ContextPanel.astro", "parts/InspectorPanel.astro", "styles/investigation.css"],
-      "evidence": ["Audit/R12.8.2-G/evidence/gd03/*.png (12 screenshots: 1440 initial/allow/redact/advisory/ai/context, 1280, 1024, 768, 390, 390 sheet, 320)"],
-      "reused_components": ["LabApp App Shell", "aigas-ds shared classes (btn/badge/chip/field/input/select/textarea/timeline/table)", "renderGenerativeUI + renderRichResponse (ai-response-renderer.ts)", "services.call/post/openEvidence/refresh"],
-      "api_mappings": ["GET/POST /app/api/trial/workspace/firewall-checks", "POST /app/api/trial/workspace/firewall-advisory", "GET/POST /app/api/trial/workspace/capabilities", "GET /app/api/trial/workspace/workflows/:workflowId", "GET /app/api/trial/workspace/ledger/verify", "openEvidence → /app/lab/ledger/?event=<hash>"],
-      "implemented_interactions": ["queue selection preserved across refresh", "local action filter + local search", "synthetic check with stable request_id retry", "deterministic decision card states ALLOW/WARN/REDACT/ESCALATE/BLOCK", "findings disclosure with server span highlighting", "before/after comparison side-by-side and unified modes", "technical comparison drawer", "explicit advisory + E-FW-01/03/04 via governed gateway", "E-FW-02 policy draft form", "E-FW-05 deterministic simulation form + table", "evidence disclosure + explicit ledger chain verification", "workflow/risk/human-gate/ledger context from recorded relations", "contextual inspector dock/drawer with focus management"],
-      "core_preview_observations": ["0 page errors", "ALLOW/REDACT/BLOCK checks succeed against real local server", "advisory blocked with PROCESSING_ENVELOPE_NOT_APPROVED (expected server state)", "E-FW-02 draft returned via local stand-in provider", "E-FW-05 simulation rendered 6 corpus rows", "ledger/verify returned VERIFIED (8 events)", "no horizontal overflow or clipped text at 320/375/390/430/768/1024/1280/1440/1920", "mobile dialog opens with inspector inside and restores it on close"],
-      "design_limitations": ["vision_analyze timed out — no automated/human visual sign-off; review used real-browser previews + DOM/layout measurements + saved screenshots", "queue filters by security action only (no threat-classification field in firewall-checks read)", "Secure Chat conversation linkage not available in contracts (listed as an explicit gap)", "original check text is not stored server-side for ledger-only events (comparison unavailable, stated in UI)", "synthetic scenario chips in the editor remain local seed inputs (pre-existing); every check posts to the server", "legacy firewall/styles.css remains in repo but is no longer imported"],
-      "remaining_blockers": ["G-B01..G-B06 remain", "human visual review of gd03 screenshots pending", "trial-workspace.e2e not run per owner directive (legacy selectors preserved but unverified)", "live Groq NOT RUN"],
-      "tools_used": ["terminal", "read_file", "write_file", "patch", "search_files", "local Chromium preview via design harness + stand-in Groq provider", "npm run build for preview compilation only (not verification)"],
+      "files_modified": [
+        "src/features/governance-lab/firewall/Workspace.astro",
+        "src/features/governance-lab/firewall/controller.ts",
+        "src/features/governance-lab/firewall/types.ts",
+        "src/scripts/lab-app.ts"
+      ],
+      "files_new": [
+        "src/features/governance-lab/firewall/api.ts",
+        "model.ts",
+        "dom.ts",
+        "sections/queue.ts",
+        "sections/decision.ts",
+        "sections/capabilities.ts",
+        "sections/evidence.ts",
+        "sections/context.ts",
+        "sections/inspector.ts",
+        "parts/ConsolePanel.astro",
+        "parts/QueuePanel.astro",
+        "parts/DecisionPanel.astro",
+        "parts/CapabilitiesPanel.astro",
+        "parts/EvidencePanel.astro",
+        "parts/ContextPanel.astro",
+        "parts/InspectorPanel.astro",
+        "styles/investigation.css"
+      ],
+      "evidence": [
+        "Audit/R12.8.2-G/evidence/gd03/*.png (12 screenshots: 1440 initial/allow/redact/advisory/ai/context, 1280, 1024, 768, 390, 390 sheet, 320)"
+      ],
+      "reused_components": [
+        "LabApp App Shell",
+        "aigas-ds shared classes (btn/badge/chip/field/input/select/textarea/timeline/table)",
+        "renderGenerativeUI + renderRichResponse (ai-response-renderer.ts)",
+        "services.call/post/openEvidence/refresh"
+      ],
+      "api_mappings": [
+        "GET/POST /app/api/trial/workspace/firewall-checks",
+        "POST /app/api/trial/workspace/firewall-advisory",
+        "GET/POST /app/api/trial/workspace/capabilities",
+        "GET /app/api/trial/workspace/workflows/:workflowId",
+        "GET /app/api/trial/workspace/ledger/verify",
+        "openEvidence → /app/lab/ledger/?event=<hash>"
+      ],
+      "implemented_interactions": [
+        "queue selection preserved across refresh",
+        "local action filter + local search",
+        "synthetic check with stable request_id retry",
+        "deterministic decision card states ALLOW/WARN/REDACT/ESCALATE/BLOCK",
+        "findings disclosure with server span highlighting",
+        "before/after comparison side-by-side and unified modes",
+        "technical comparison drawer",
+        "explicit advisory + E-FW-01/03/04 via governed gateway",
+        "E-FW-02 policy draft form",
+        "E-FW-05 deterministic simulation form + table",
+        "evidence disclosure + explicit ledger chain verification",
+        "workflow/risk/human-gate/ledger context from recorded relations",
+        "contextual inspector dock/drawer with focus management"
+      ],
+      "core_preview_observations": [
+        "0 page errors",
+        "ALLOW/REDACT/BLOCK checks succeed against real local server",
+        "advisory blocked with PROCESSING_ENVELOPE_NOT_APPROVED (expected server state)",
+        "E-FW-02 draft returned via local stand-in provider",
+        "E-FW-05 simulation rendered 6 corpus rows",
+        "ledger/verify returned VERIFIED (8 events)",
+        "no horizontal overflow or clipped text at 320/375/390/430/768/1024/1280/1440/1920",
+        "mobile dialog opens with inspector inside and restores it on close"
+      ],
+      "design_limitations": [
+        "vision_analyze timed out — no automated/human visual sign-off; review used real-browser previews + DOM/layout measurements + saved screenshots",
+        "queue filters by security action only (no threat-classification field in firewall-checks read)",
+        "Secure Chat conversation linkage not available in contracts (listed as an explicit gap)",
+        "original check text is not stored server-side for ledger-only events (comparison unavailable, stated in UI)",
+        "synthetic scenario chips in the editor remain local seed inputs (pre-existing); every check posts to the server",
+        "legacy firewall/styles.css remains in repo but is no longer imported"
+      ],
+      "remaining_blockers": [
+        "G-B01..G-B06 remain",
+        "human visual review of gd03 screenshots pending",
+        "trial-workspace.e2e not run per owner directive (legacy selectors preserved but unverified)",
+        "live Groq NOT RUN"
+      ],
+      "tools_used": [
+        "terminal",
+        "read_file",
+        "write_file",
+        "patch",
+        "search_files",
+        "local Chromium preview via design harness + stand-in Groq provider",
+        "npm run build for preview compilation only (not verification)"
+      ],
       "handoff_to_gd04": "Reuse parts/sections/api/model/dom pattern for the next product surface (e.g. Risk Engine) instead of growing controller.ts; keep deterministic authority separate from advisory AI; do not start G-D04 automatically."
+    }
+  },
+  "contextual_interaction": {
+    "G-D11": {
+      "title": "Original Contextual Interaction Implementation",
+      "status": "PARTIAL",
+      "baseline": "32c30fa7757cc25b0336e9c103e99277b492cf37",
+      "commit": "70a51d730b05f7c44e667906c672c88469cddcbf",
+      "implementation": [
+        "Risk matrix and inspector",
+        "Kernel and Ledger event selection",
+        "Cross-product links",
+        "Initial tab-local selection store"
+      ]
+    },
+    "G-D11.1": {
+      "title": "Contextual Interaction & Disclosure Closure",
+      "reviewed_head": "b3e02f075d99b2e41bba7db0dcaa9cb22bb94104",
+      "source_implementation": "CLOSED",
+      "visual_design_implementation": "CLOSED",
+      "reference": "stitch_bright_ai_design_system/2_4/code.html",
+      "sequences": [
+        5,
+        6,
+        7
+      ],
+      "tests": "NOT RUN — OWNER DIRECTIVE",
+      "visual_verification": "NOT PERFORMED",
+      "operational_acceptance": "NOT VERIFIED",
+      "production_readiness": "NOT CERTIFIED",
+      "criteria": {
+        "CI-01": {
+          "title": "Selection isolation",
+          "status": "CLOSED",
+          "source": "shared/selection-store.ts:saveSelection; scripts/workspace-context.ts:appFetch",
+          "evidence": "shared/selection-store.ts وworkspace-context.ts:workspaceSelectionNamespace. مشتق SHA-256 من معرّف سجل الجلسة والمستخدم والمساحة المعتمدة، دون رمز مصادقة. مخططات لكل منتج وذاكرة المستند عند غياب النطاق، وتنظيف التخزين عند تبدله أو انتهاء الجلسة."
+        },
+        "CI-02": {
+          "title": "Typed navigation",
+          "status": "CLOSED",
+          "source": "shared/contextual-navigation.ts:contextualLink, readContextParam, payloadResourceLinks"
+        },
+        "CI-03": {
+          "title": "Human Gate / Ledger reference",
+          "status": "CLOSED",
+          "source": "human-gate/controller.ts:approvalLedgerLink"
+        },
+        "CI-04": {
+          "title": "Timeline lifecycle",
+          "status": "CLOSED",
+          "source": "kernel/controller.ts:reconcileTimelineSelection; ledger/controller.ts:update",
+          "evidence": "kernel/controller.ts:reconcileTimelineSelection وledger/controller.ts:renderContext وupdate. استعادة معرف الحدث من المصدر الحالي، وإعادة ربطه عند التحديث، والحفاظ على إفصاح Ledger مع تمييز الحدث خارج الفلتر. بيانات Kernel الإضافية تأتي من حدث Ledger المطابق بالمعرّف."
+        },
+        "CI-05": {
+          "title": "Matrix and inspector",
+          "status": "CLOSED",
+          "source": "risk-engine/explorer.ts:update; risk-engine/controller.ts:risk-ledger",
+          "evidence": "risk-engine/explorer.ts:render وrisk-engine/controller.ts:renderEvidence. الربط بين السلسلتين وصف التاريخ والمصفوفة بمعرف التقييم، ويستقل توفر القياسات المتبقية عن الكامنة. أدلة التقييم من نوع حدث معتمد، وعلاقة Firewall من البصمة المسجلة، مع حفظ الإفصاح وتوضيح غياب النتائج."
+        },
+        "CI-06": {
+          "title": "Context restoration",
+          "status": "CLOSED",
+          "source": "ledger/controller.ts:restoreSelection; scripts/lab-app.ts:load, prepareReview",
+          "evidence": "مخزن جلسة معزول يحفظ العرض لكل منتج على حدة. يستعيد موضع العرض وإفصاح Human Gate وLedger وحواري Risk وFirewall. ينتظر فحوص Firewall وتفاصيل Kernel الأولية ويعطي السياق الصريح في الرابط الأولوية. سياق Secure Chat المتاح عبر الرابط يُطابق التقييم المصرح به، والمحادثات التي لا يعيدها الخادم تبقى في ذاكرة المستند."
+        },
+        "CI-07": {
+          "title": "Generative UI integration",
+          "status": "CLOSED",
+          "source": "scripts/ai-response-renderer.ts:event_timeline; secure-chat/sections/analytics.ts:inspectorAnalyticalView",
+          "evidence": "يستخدم العارض مطابقة دلالية فريدة للسلسلة والفئة والوحدة والقيمة. يظهر المورد ومعرّف الاستجابة والدليل المسجل عند توفره في الفاحص المشترك، وفاحص Secure Chat، وعرض الرسوم داخل محاكاة Risk Engine، مع الحفاظ على تفاعل خلايا المحاكاة."
+        },
+        "CI-08": {
+          "title": "Contextual states and responsive design",
+          "status": "CLOSED",
+          "source": "secure-chat/parts/IntelligentComposer.astro:chatAssessmentContext; styles/ai-response.css:ai-rich-event-toggle",
+          "evidence": "تظهر حالات القراءة والتحميل والفراغ والتقييد في لوحات المنتجات بحسب المورد، مع عزل أخطاء الموارد المساندة. تضبط قواعد CSS المشتركة أحجام الحوارات وأعمدة المنتجات والتفاف بيانات الفاحص، وتحتفظ الألواح الضيقة بسلوك الإفصاح والتركيز. التحقق التشغيلي والبصري مؤجل بتوجيه المالك."
+        },
+        "CI-09": {
+          "title": "Documentation",
+          "status": "CLOSED",
+          "source": "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md; Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json"
+        }
+      },
+      "product_coverage": {
+        "kernel": {
+          "analytical_selection": "PARTIAL",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "IMPLEMENTED",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "IMPLEMENTED",
+          "context_restoration": "IMPLEMENTED",
+          "motion_integration": "IMPLEMENTED"
+        },
+        "firewall": {
+          "analytical_selection": "PARTIAL",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "PARTIAL",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "IMPLEMENTED",
+          "context_restoration": "IMPLEMENTED",
+          "motion_integration": "IMPLEMENTED"
+        },
+        "risk-engine": {
+          "analytical_selection": "IMPLEMENTED",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "IMPLEMENTED",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "IMPLEMENTED",
+          "context_restoration": "IMPLEMENTED",
+          "motion_integration": "IMPLEMENTED"
+        },
+        "human-gate": {
+          "analytical_selection": "NOT APPLICABLE",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "IMPLEMENTED",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "IMPLEMENTED",
+          "context_restoration": "IMPLEMENTED",
+          "motion_integration": "PARTIAL"
+        },
+        "ledger": {
+          "analytical_selection": "PARTIAL",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "IMPLEMENTED",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "IMPLEMENTED",
+          "context_restoration": "IMPLEMENTED",
+          "motion_integration": "IMPLEMENTED"
+        },
+        "secure-chat": {
+          "analytical_selection": "IMPLEMENTED",
+          "resource_selection": "IMPLEMENTED",
+          "timeline_selection": "PARTIAL",
+          "evidence_disclosure": "IMPLEMENTED",
+          "contextual_inspector": "IMPLEMENTED",
+          "outbound_contextual_navigation": "IMPLEMENTED",
+          "inbound_contextual_navigation": "PARTIAL",
+          "context_restoration": "PARTIAL",
+          "motion_integration": "IMPLEMENTED"
+        }
+      },
+      "open": [],
+      "handoff": {
+        "package": "G-D12",
+        "reference": "stitch_bright_ai_design_system/3_4/code.html",
+        "topics": [
+          "loading",
+          "errors",
+          "retry ownership",
+          "context preservation"
+        ]
+      }
     }
   }
 }
