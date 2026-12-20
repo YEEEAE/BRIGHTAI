@@ -21,25 +21,31 @@
     "G-D06": {
       "head": "dad2b9808b0a84d2e6478417669463773e54b785",
       "reference": "stitch_bright_ai_design_system/secure_chat_3_4/code.html",
-      "implementation": "PARTIAL",
-      "contract": "Existing secure-chat POST → generative_ui → registered comparison_table, decision_comparison, markdown_section and code_block renderers.",
-      "interactions": "Local text search and sorting, row or option selection, native disclosure, existing conversation selection and responsive inspector.",
-      "authority": "Only existing authorized blocks are displayed. Response-level references remain labeled at response scope. No numeric comparison inferred from text.",
+      "implementation": "COMPLETED",
+      "contract": "Existing Secure Chat POST → Rich Output or aigas-generative-ui-v1 → shared trusted renderer and contextual inspector.",
+      "interactions": "Local text search and sorting, availability filtering, toggleable alternative selection, native artifact disclosure and shared inspector.",
+      "authority": "For an actual REDACT output inspection only: server-owned original/protected display options use that response’s tenant-verified Firewall evidence. Advisory comparison rows have unknown availability and no alternative evidence unless the server provides an exact association.",
       "tools": [
         "Git",
         "rg",
         "Python",
-        "Impeccable context"
+        "Astro dev",
+        "Playwright browser (visual preview only)"
       ],
       "limitations": [
-        "No per-alternative evidence or typed availability in these blocks",
-        "No decision controls on legacy rich-output-only responses",
-        "No browser preview"
+        "No authenticated operational acceptance",
+        "Unbound advisory rows cannot carry operational facts or evidence from other alternatives"
       ],
       "tests": "NOT RUN — OWNER DIRECTIVE",
       "operational_acceptance": "NOT VERIFIED",
       "production_readiness": "NOT CERTIFIED",
-      "handoff": "G-D07 can consume existing authorized actions registry separately from view selection."
+      "handoff": "G-D07 can consume existing authorized actions registry separately from view selection.",
+      "follow_up_head": "89fa7d686",
+      "visual_preview": {
+        "desktop": "evidence/gd06/desktop-1440.png",
+        "mobile": "evidence/gd06/mobile-390.png",
+        "scope": "Isolated renderer, artifact and inspector preview with labeled demonstration values. Protected route redirected to sign-in; no authenticated shell or mobile drawer verified."
+      }
     }
   },
   "work_packages": {

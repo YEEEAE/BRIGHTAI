@@ -388,6 +388,10 @@ export function blockEvidenceHashes(blocks = []) {
       for (const ref of block.references ?? []) push(ref);
     } else if (block.type === 'evidence_citations') {
       for (const citation of block.citations ?? []) push(citation.reference);
+    } else if (block.type === 'decision_comparison') {
+      for (const option of block.options) {
+        for (const ref of option.evidence_refs ?? []) push(ref);
+      }
     } else if (block.type === 'prioritized_recommendations') {
       for (const item of block.items ?? []) {
         for (const ref of item.evidence_refs ?? []) push(ref);

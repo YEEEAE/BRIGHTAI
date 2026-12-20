@@ -26,7 +26,7 @@ export type MarkdownRenderer = (text: string, options?: { citations?: InlineCita
 export type MessageRenderDeps = {
   renderMarkdown: MarkdownRenderer;
   renderGenerativeUI: (target: HTMLElement, ui: GenerativeUi, options?: GenerativeUiRenderOptions) => void;
-  renderRichResponse: (target: HTMLElement, rich: RichOutput) => void;
+  renderRichResponse: (target: HTMLElement, rich: RichOutput, options?: GenerativeUiRenderOptions) => void;
   onAnalyticalSelect?: (selection: AnalyticalSelection, origin?: HTMLElement | null) => void;
 };
 
@@ -153,27 +153,17 @@ function assistantMessage(entry: ChatTurn, messageId: string, view: MessageStrea
     const summary = renderAnalyticalSummary(result);
     if (summary) block.append(summary);
 
-    if (result.generative_ui) {
+    const rich = result.intelligence?.rich_output;
+    if (result.generative_ui || rich) {
       const structured = node('div', 'sc-structured');
       const active = view.activeAnalytical;
-      const selected = active && active.messageId === messageId
-        ? {
-          messageId,
-          visualizationId: `${active.messageId}::${active.blockIndex}::${active.blockType}`,
-          elementId: active.elementId,
-        }
-        : null;
-      deps.renderGenerativeUI(structured, result.generative_ui, {
+      const options: GenerativeUiRenderOptions = {
         messageId,
-        selected,
-        onAnalyticalSelect: deps.onAnalyticalSelect
-          ? selection => deps.onAnalyticalSelect?.(selection)
-          : undefined,
-      });
-      block.append(structured);
-    } else if (result.intelligence?.rich_output) {
-      const structured = node('div', 'sc-structured');
-      deps.renderRichResponse(structured, result.intelligence.rich_output);
+        selected: active?.messageId === messageId ? active : null,
+        onAnalyticalSelect: deps.onAnalyticalSelect,
+      };
+      if (result.generative_ui) deps.renderGenerativeUI(structured, result.generative_ui, options);
+      else if (rich) deps.renderRichResponse(structured, rich, options);
       block.append(structured);
     }
 

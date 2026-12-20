@@ -30,7 +30,7 @@ export type RichBlock =
   | { type: 'risk_comparison'; title?: string; rows: { risk: string; inherent_level: RiskLevel; residual_level: RiskLevel | null; likelihood: number; impact: number; score?: number | null; residual_likelihood?: number | null; residual_impact?: number | null }[] }
   | { type: 'threat_finding'; id?: string; title: string; description: string; severity: Severity; rule_id?: string; rule_version?: string; evidence_refs: string[]; explanation?: string; remediation?: string }
   | { type: 'redaction_comparison'; action: string; before_label?: string; after_label?: string; redactions: { kind: string; count: number }[]; safe_excerpt?: string | null; note?: string }
-  | { type: 'decision_comparison'; title?: string; authority_note: string; recommended?: string | null; options: { option: string; label?: string; arguments_for: string[]; arguments_against: string[]; conditions?: string[]; risk_impact?: string }[] }
+  | { type: 'decision_comparison'; title?: string; authority_note: string; recommended?: string | null; options: { option: string; label?: string; arguments_for: string[]; arguments_against: string[]; conditions?: string[]; risk_impact?: string; availability?: "AVAILABLE" | "UNAVAILABLE"; evidence_refs?: string[] }[] }
   | { type: 'evidence_graph'; title?: string; nodes: { id: string; label: string; kind: string; hash?: string | null; verified?: boolean }[]; edges: { from: string; to: string; relation: string }[] }
   | { type: 'flow_diagram'; title?: string; steps: { id: string; label: string; status?: string; detail?: string }[]; edges: { from: string; to: string; label?: string }[] }
   | { type: 'architecture_diagram'; title?: string; layers: { name: string; components: { id: string; label: string; kind?: string }[] }[]; connections: { from: string; to: string; label?: string }[] }
@@ -202,7 +202,7 @@ function tableNode(columns: string[], rows: string[][], caption?: string, highli
           cell.setAttribute('scope', 'row');
           const label = row[0] || `بديل ${originalIndex + 1}`;
           const button = detailButton(ctx, `row-${originalIndex}`, label, 'comparison',
-            columns.map((title, index) => ({ label: title, value: row[index] || 'غير متاح' })));
+            columns.map((title, index) => ({ label: title, value: row[index] || 'غير متاح' })).concat({ label: 'حالة التوفر', value: 'غير محددة' }));
           if (button) cell.replaceChildren(button);
         }
         tr.append(cell);
@@ -234,13 +234,14 @@ function markSelectable(node: HTMLElement | SVGElement, ctx: BlockContext | null
 function detailButton(
   ctx: BlockContext | null, elementId: string, label: string,
   kind: 'comparison' | 'artifact', details: NonNullable<AnalyticalSelection['details']>,
+  evidenceRefs?: string[],
 ) {
   if (!ctx?.onSelect) return null;
   const button = element('button', 'ai-rich-detail-select', label);
   button.type = 'button';
   markSelectable(button, ctx, elementId, selectionMatches(ctx, elementId));
   button.addEventListener('click', () => ctx.onSelect?.({
-    kind, elementId, label, details,
+    kind, elementId, label, details, evidenceRefs,
     messageId: ctx.messageId, blockIndex: ctx.blockIndex, blockType: ctx.blockType,
     visualizationId: selectionVisualizationId(ctx),
   }));
@@ -757,19 +758,42 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
       if (block.title) section.append(heading(block.title, 'ai-rich-subtitle'));
       section.append(element('p', 'ai-rich-authority', block.authority_note));
       const grid = element('div', 'ai-rich-decision-grid');
+      if (ctx?.onSelect && block.options.some(option => option.availability === 'AVAILABLE')
+        && block.options.some(option => option.availability !== 'AVAILABLE')) {
+        const label = element('label', 'ai-rich-decision-filter', 'عرض البدائل');
+        const filter = element('select');
+        for (const [value, title] of [['all', 'جميع البدائل'], ['available', 'المتاحة للعرض']]) {
+          const item = element('option', '', title);
+          item.value = value;
+          filter.append(item);
+        }
+        label.append(filter);
+        section.append(label);
+        filter.addEventListener('change', () => {
+          [...grid.children].forEach((child, index) => {
+            child.toggleAttribute('hidden', filter.value === 'available'
+              && block.options[index]?.availability !== 'AVAILABLE');
+          });
+        });
+      }
       for (const option of block.options) {
         const card = element('article', 'ai-rich-decision-card');
         card.dataset.option = option.option;
         const title = heading(option.label ?? option.option, 'ai-rich-decision-title');
         const button = detailButton(ctx, `option-${grid.childElementCount}`, option.label ?? option.option, 'comparison', [
           { label: 'معرّف البديل', value: option.option },
+          { label: 'حالة التوفر', value: option.availability === 'AVAILABLE' ? 'متاح للعرض'
+            : option.availability === 'UNAVAILABLE' ? 'غير متاح' : 'غير محددة' },
           ...option.arguments_for.map(value => ({ label: 'ميزة', value })),
           ...option.arguments_against.map(value => ({ label: 'قيد', value })),
           ...(option.conditions ?? []).map(value => ({ label: 'شرط', value })),
           ...(option.risk_impact ? [{ label: 'أثر المخاطر', value: option.risk_impact }] : []),
-        ]);
+        ], option.evidence_refs);
         if (button) title.replaceChildren(button);
         card.append(title);
+        if (option.availability) card.append(element('p', 'ai-rich-authority',
+          option.availability === 'AVAILABLE' ? 'متاح للعرض' : 'غير متاح'));
+        if (option.evidence_refs?.length) card.append(element('p', 'ai-rich-authority', 'دليل مرتبط بالبديل'));
         if (option.arguments_for.length) {
           card.append(heading('مؤيد', 'ai-rich-arg-title'), bulletList(option.arguments_for, 'ai-rich-arg-for'));
         }
@@ -900,13 +924,16 @@ function renderBlock(block: RichBlock, ctx: BlockContext | null = null): HTMLEle
   }
 }
 
-export function renderRichResponse(target: HTMLElement, rich: RichOutput): void {
+export function renderRichResponse(target: HTMLElement, rich: RichOutput, options: GenerativeUiRenderOptions = {}): void {
   const root = element('div', 'ai-rich-root');
   root.dataset.schemaVersion = rich.schema_version;
   const header = element('header', 'ai-rich-header');
   header.append(heading(rich.title, 'ai-rich-title'), element('span', 'ai-rich-badge', 'مخرج استدلال محكوم'));
   root.append(header);
-  for (const block of rich.blocks) root.append(renderBlock(block));
+  rich.blocks.forEach((block, index) => {
+    const ctx = interactiveBlockContext(options, block, index);
+    root.append(ctx ? wrapBlock(block, '', ctx) : renderBlock(block));
+  });
   target.replaceChildren(root);
   target.classList.add('ai-rich');
 }
@@ -966,6 +993,7 @@ export type AnalyticalSelection = {
   elementId: string;
   label?: string;
   details?: { label: string; value: string }[];
+  evidenceRefs?: string[];
   cell?: { likelihood: number; impact: number };
   point?: { id: string; label: string; likelihood: number; impact: number; level: RiskLevel; kind: 'inherent' | 'residual' | 'control' };
   metric?: { label: string; value: string; unit?: string };
@@ -1137,6 +1165,17 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
   return section;
 }
 
+function interactiveBlockContext(options: GenerativeUiRenderOptions, block: RichBlock, index: number): BlockContext | null {
+  if (!options.onAnalyticalSelect && !options.selected) return null;
+  return {
+    messageId: options.messageId ?? 'message',
+    blockIndex: index,
+    blockType: block.type,
+    selected: options.selected ?? null,
+    onSelect: options.onAnalyticalSelect,
+  };
+}
+
 export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, options: GenerativeUiRenderOptions = {}): void {
   if (!ui || !ui.rich_output || !ui.presentation || !Array.isArray(ui.rich_output.blocks)) {
     target.replaceChildren(element('p', 'ai-gu-invalid', 'تعذر عرض النتيجة: عقد العرض غير مكتمل.'));
@@ -1172,16 +1211,7 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   const blocks = ui.rich_output.blocks;
   const blockIndexes = new Map<RichBlock, number>();
   blocks.forEach((block, index) => blockIndexes.set(block, index));
-  const ctxFor = (block: RichBlock): BlockContext | null => {
-    if (!options.onAnalyticalSelect && !options.selected) return null;
-    return {
-      messageId: options.messageId ?? 'message',
-      blockIndex: blockIndexes.get(block) ?? 0,
-      blockType: block.type,
-      selected: options.selected ?? null,
-      onSelect: options.onAnalyticalSelect,
-    };
-  };
+  const ctxFor = (block: RichBlock) => interactiveBlockContext(options, block, blockIndexes.get(block) ?? 0);
   const summaryBlocks = blocks.filter(block => block.type === 'summary');
   const limitationBlocks = blocks.filter(block => block.type === 'limitations');
   const rest = blocks.filter(block => block.type !== 'summary' && block.type !== 'limitations');

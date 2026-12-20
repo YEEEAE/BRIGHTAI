@@ -52,3 +52,20 @@
     transition: border-color var(--aigas-motion-fast, 120ms) ease-out;
   }
 }
+
+#secure-chat .ai-rich-decision-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+#secure-chat .ai-rich-decision-filter select {
+  font: inherit;
+  color: var(--aigas-ink);
+  background: var(--aigas-surface);
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  padding: .3rem .5rem;
+}

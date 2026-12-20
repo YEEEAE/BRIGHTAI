@@ -15,10 +15,11 @@ export function decisionInspectorView(
     factsTitle: artifact ? 'سياق المخرج' : 'معايير البديل',
     facts: selection.details ?? [],
     controls: [],
-    evidence: [...new Set(result?.generative_ui?.evidence_refs ?? [])]
-      .map(ref => ({ ref, label: 'مرجع للرد ككل' })),
+    evidence: artifact
+      ? [...new Set(result?.generative_ui?.evidence_refs ?? [])].map(ref => ({ ref, label: 'مرجع للرد ككل' }))
+      : [...new Set(selection.evidenceRefs ?? [])].map(ref => ({ ref, label: 'دليل مرتبط بالبديل' })),
     interpretation: null,
-    missing: artifact ? [] : ['لا يتضمن هذا العرض مراجع أدلة مرتبطة بكل معيار.'],
+    missing: artifact || selection.evidenceRefs?.length ? [] : ['لا يتوفر دليل مرتبط بهذا البديل.'],
     note: artifact ? 'معاينة من الرد المرتبط في المحادثة.' : 'التحديد للعرض فقط ولا يعتمد البديل.',
   };
 }

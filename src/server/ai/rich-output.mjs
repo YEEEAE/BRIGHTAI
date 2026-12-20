@@ -140,6 +140,8 @@ const blockBranches = [
       option: text(80), label: optionalText(160),
       arguments_for: z.array(text(400)).max(8), arguments_against: z.array(text(400)).max(8),
       conditions: z.array(text(400)).max(6).optional(), risk_impact: optionalText(400),
+      availability: z.enum(['AVAILABLE', 'UNAVAILABLE']).optional(),
+      evidence_refs: z.array(refText).max(6).optional(),
     })).min(2).max(4),
   }),
   z.strictObject({
@@ -867,6 +869,29 @@ function secureChatBlocks({ aiOutput, deterministicResult, verified, blocked }) 
     });
   }
   blocks.push(...secureChatAssessmentBlocks(deterministicResult));
+  // Only this server-owned output inspection can establish the relationship
+  // between both delivery alternatives and the evidence for this response.
+  if (deterministicResult.output_decision === 'REDACT') {
+    const evidence = filterReferences([deterministicResult.firewall_output_evidence_hash], verified);
+    if (evidence.length) blocks.push({
+      type: 'decision_comparison', title: 'مقارنة صيغ عرض الرد',
+      authority_note: 'حالة العرض صادرة عن فحص المخرجات لهذه الرسالة.',
+      options: [
+        {
+          option: 'PROTECTED_REPLY', label: 'الرد بعد التنقيح', availability: 'AVAILABLE',
+          arguments_for: ['يمكن قراءة النص الذي سمحت السياسة بعرضه.'],
+          arguments_against: ['المحتوى الذي شمله التنقيح غير معروض.'],
+          evidence_refs: evidence,
+        },
+        {
+          option: 'ORIGINAL_REPLY', label: 'الرد قبل التنقيح', availability: 'UNAVAILABLE',
+          arguments_for: [],
+          arguments_against: ['سياسة حماية المخرجات تتطلب التنقيح قبل العرض.'],
+          evidence_refs: evidence,
+        },
+      ],
+    });
+  }
   const modelBlocks = Array.isArray(aiOutput?.rich_blocks) ? aiOutput.rich_blocks : [];
   for (const candidate of modelBlocks.slice(0, 10)) {
     if (!SECURE_CHAT_MODEL_BLOCKS.includes(candidate?.type)) continue;
