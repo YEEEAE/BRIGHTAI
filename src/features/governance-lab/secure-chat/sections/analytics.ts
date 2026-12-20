@@ -369,6 +369,20 @@ export function inspectorAnalyticalView(
   selection: AnalyticalSelection,
   result: ChatResult | null,
 ): AnalyticalInspectorView | null {
+  if (selection.kind === 'recommendation') {
+    return {
+      kindLabel: 'توصية استشارية', title: selection.label ?? 'توصية', identifier: null,
+      statusLabel: 'غير قابلة للتنفيذ من المحادثة', statusTone: 'restricted',
+      factsTitle: 'حدود الطلب', facts: [
+        { label: 'الصلاحية', value: 'يتحقق منها الخادم في مساحة المنتج المختص.' },
+        { label: 'المعاينة', value: 'لا توجد معاينة خادمية أو مورد محدد لهذه التوصية.' },
+        { label: 'أثر السجل المتوقع', value: 'غير متوفر في عقد هذه التوصية.' },
+      ],
+      controls: [], evidence: evidenceFrom(result), interpretation: null,
+      missing: ['لم يُنشأ طلب ولم يُنفذ إجراء عند اختيار التوصية.'],
+      note: 'المراجع المعروضة تخص الاستجابة، ولا تثبت تنفيذ التوصية أو اعتمادها.',
+    };
+  }
   if (selection.kind === 'comparison' || selection.kind === 'artifact') return decisionInspectorView(selection, result);
   if (selection.kind === 'risk-point' && selection.point) return riskPointView(selection, result);
   if (selection.kind === 'risk-cell' && selection.cell) return riskCellView(selection, result);

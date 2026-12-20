@@ -14,6 +14,7 @@ import {
 import { renderCitationStrip } from './citations';
 import { renderAnalyticalSummary } from './analytics';
 import { renderResponseActions, type ActionDescriptor } from './response-actions';
+import { renderGovernanceBoundary } from './governed-boundary';
 import type {
   AnalyticalSelection, GenerativeUi, GenerativeUiRenderOptions, RichOutput,
 } from '../../../../scripts/ai-response-renderer';
@@ -173,6 +174,8 @@ function assistantMessage(entry: ChatTurn, messageId: string, view: MessageStrea
       if (highlights.missing.length) notes.append(noteList('معلومات ناقصة', highlights.missing));
       block.append(notes);
     }
+    const boundary = renderGovernanceBoundary(result, messageId);
+    if (boundary) block.append(boundary);
   }
 
   if (!blocked) {

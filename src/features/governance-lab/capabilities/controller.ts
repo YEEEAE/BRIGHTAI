@@ -213,7 +213,8 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
   }
 
   function showForm(capability: Capability) {
-    const spec = forms[capability.id] ?? { capability_id: capability.id, fields: [] };
+    const reviewRequired = section === 'secure-chat';
+    const spec = forms[capability.id];
     inputsEl.replaceChildren();
     inputsEl.hidden = false;
     const form = document.createElement('form');
@@ -232,12 +233,19 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       submitButton = null;
       return;
     }
+    if (reviewRequired && spec?.capability_id !== capability.id) {
+      const note = document.createElement('p');
+      note.textContent = 'مخطط مدخلات هذه القدرة غير متاح.';
+      inputsEl.append(note);
+      submitButton = null;
+      return;
+    }
     const heading = document.createElement('p');
     heading.className = 'capability-form-title';
     heading.textContent = `مدخلات: ${capability.title}`;
     form.append(heading);
     const readers: { field: FormField; read: () => unknown; wrapper: HTMLElement; setError: (text: string | null) => void }[] = [];
-    for (const field of spec.fields) {
+    for (const field of spec?.fields ?? []) {
       const control = fieldControl(field);
       readers.push({ field, ...control });
       form.append(control.wrapper);
@@ -245,12 +253,28 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     submitButton = document.createElement('button');
     submitButton.type = 'submit';
     submitButton.className = 'btn btn-primary';
-    submitButton.textContent = 'تنفيذ القدرة';
+    submitButton.textContent = reviewRequired ? 'معاينة مدخلات القدرة' : 'تنفيذ القدرة';
     submitButton.disabled = busy;
     form.append(submitButton);
+    const previewButton = submitButton;
+    const preview = document.createElement('fieldset');
+    preview.hidden = true;
+    let reviewedValues: string | null = null;
+    let confirmButton: HTMLButtonElement | null = null;
+    function clearPreview() {
+      reviewedValues = null;
+      confirmButton = null;
+      preview.hidden = true;
+      preview.replaceChildren();
+    }
+    if (reviewRequired) {
+      form.append(preview);
+      form.addEventListener('input', clearPreview);
+      form.addEventListener('change', clearPreview);
+    }
     form.addEventListener('submit', event => {
       event.preventDefault();
-      if (busy) return;
+      if (busy || selectedId !== capability.id || !form.isConnected) return;
       const values: Record<string, unknown> = {};
       let firstInvalid: HTMLElement | null = null;
       for (const { field, read, wrapper, setError } of readers) {
@@ -263,8 +287,54 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         if (!empty) values[field.name] = value;
       }
       if (firstInvalid) {
+        clearPreview();
         setState('أكمل الحقول المطلوبة المميزة.');
         firstInvalid.focus();
+        return;
+      }
+      if (reviewRequired) {
+        const snapshot = JSON.stringify(values);
+        if (confirmButton && event.submitter === confirmButton && reviewedValues === snapshot) {
+          clearPreview();
+          previewButton.focus();
+          void run(capability, values);
+          return;
+        }
+        clearPreview();
+        reviewedValues = snapshot;
+        const legend = document.createElement('legend');
+        legend.textContent = `معاينة محلية · ${capability.title}`;
+        const note = document.createElement('p');
+        note.textContent = 'راجع المدخلات قبل إرسال طلب القدرة. التأكيد يرسل الطلب إلى الخادم للتحقق من الصلاحية والمدخلات.';
+        const list = document.createElement('dl');
+        for (const { field } of readers) {
+          const label = document.createElement('dt');
+          label.textContent = field.label_ar;
+          const description = document.createElement('dd');
+          description.dir = 'auto';
+          const value = values[field.name];
+          description.textContent = value === undefined ? 'غير محدد'
+            : field.name === 'document.content_base64' ? 'محتوى المستند مرفق'
+            : typeof value === 'boolean' ? (value ? 'نعم' : 'لا')
+            : String(value);
+          list.append(label, description);
+        }
+        confirmButton = document.createElement('button');
+        confirmButton.type = 'submit';
+        confirmButton.className = 'btn btn-primary';
+        confirmButton.textContent = 'تأكيد إرسال طلب القدرة';
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'btn btn-secondary';
+        back.textContent = 'العودة للمدخلات';
+        back.addEventListener('click', () => {
+          clearPreview();
+          previewButton.focus();
+        });
+        preview.append(legend, note, list, confirmButton, back);
+        preview.hidden = false;
+        legend.tabIndex = -1;
+        legend.focus();
         return;
       }
       void run(capability, values);
@@ -272,6 +342,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     // Native constraint validation stays active; each invalid control gets an
     // accessible Arabic message instead of a browser-language tooltip.
     form.addEventListener('invalid', event => {
+      clearPreview();
       const target = event.target as HTMLInputElement | null;
       if (!target) return;
       const entry = readers.find(reader => reader.wrapper.contains(target));

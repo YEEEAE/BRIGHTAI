@@ -1,0 +1,19 @@
+#secure-chat .sc-governance-boundary {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-md);
+  background: var(--aigas-surface-low);
+  overflow-wrap: anywhere;
+}
+#secure-chat .sc-governance-boundary__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+#secure-chat .sc-governance-boundary__head h4 { margin: 0; }
+#secure-chat .sc-governance-boundary__status { font-size: .8rem; font-weight: 700; }
+#secure-chat .sc-governance-boundary p { margin-block: .6rem; }
+#secure-chat .sc-governance-boundary__details summary { cursor: pointer; font-weight: 700; }
+#secure-chat .sc-governance-boundary__details summary:focus-visible, #secure-chat .sc-governance-boundary__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#secure-chat .sc-governance-boundary__facts { display: grid; gap: .65rem; margin-block: .8rem; }
+#secure-chat .sc-governance-boundary__recommendations { display: grid; gap: .65rem; padding-inline-start: 1.5rem; }
+#secure-chat .sc-governance-boundary__recommendation { padding: .55rem .7rem; border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); background: var(--aigas-surface); }
+#secure-chat .sc-governance-boundary__inspect { color: var(--aigas-ink); background: transparent; border: 1px solid var(--aigas-line); border-radius: var(--aigas-radius-sm); padding: .45rem .65rem; font: inherit; cursor: pointer; }
+#secure-chat .sc-governance-boundary__inspect:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

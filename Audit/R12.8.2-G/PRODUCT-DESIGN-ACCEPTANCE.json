@@ -10,6 +10,27 @@
   },
   "owner_directive_at_close": "أوقف المالك التحقق والاختبارات أثناء التنفيذ؛ لم تُجرَ اختبارات أو تحقق بعد آخر التعديلات. الحالات أدناه تفصل ما تحقق قبل التوقف عمّا لم يُنفَّذ.",
   "secure_chat_packages": {
+    "G-D07": {
+      "head": "365a6c3768a11e1d045b4b997b5fefa0dd99b795",
+      "reference": "stitch_bright_ai_design_system/secure_chat_4_4/code.html",
+      "implementation": "PARTIAL",
+      "scope": "Advisory authority boundary and message-bound recommendation inspection in the shared inspector; server-returned review status and evidence distinction",
+      "supported_actions": "No Secure Chat capability actions in current CAPABILITY_ACTIONS; human-gate.decide remains excluded",
+      "api": "Existing secure-chat and capabilities routes; no new API",
+      "limitations": [
+        "Secure Chat capability forms use server descriptors and require local preview and explicit confirmation before submission. Operational action confirmation and execution evidence are unavailable under the current action map.",
+        "Visual preview and authenticated acceptance not performed"
+      ],
+      "tools": [
+        "Git",
+        "rg",
+        "frontend-design skill"
+      ],
+      "tests": "NOT RUN — OWNER DIRECTIVE",
+      "operational_acceptance": "NOT VERIFIED",
+      "production_readiness": "NOT CERTIFIED",
+      "handoff": "Reuse analytical renderer, shared inspector and central capability forms for G-D08; complete G-D07 within approved authorization."
+    },
     "G-D04": {
       "implementation": "Recovered from source: modular conversation stream, citations and shared inspector.",
       "operational_acceptance": "NOT VERIFIED"

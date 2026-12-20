@@ -868,6 +868,17 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const record = citationsByMessage.get(messageId);
     const index = Number(messageId.split(':').pop());
     const entry = store.current()?.turns[index];
+    if (action.dataset.action === 'inspect-recommendation' && record) {
+      const recommendationIndex = Number(action.dataset.recommendationIndex);
+      const recommendation = record.evidence.intelligence?.ai_output?.recommendations?.[recommendationIndex];
+      if (typeof recommendation !== 'string' || !recommendation.trim()) return;
+      selectAnalytical({
+        kind: 'recommendation', messageId, visualizationId: 'governed-recommendations',
+        blockIndex: recommendationIndex, blockType: 'recommendation', elementId: String(recommendationIndex),
+        label: recommendation,
+      }, action);
+      return;
+    }
     if (action.dataset.action === 'copy' && entry) {
       void navigator.clipboard.writeText(entry.turn.content).then(
         () => { get('toast').textContent = 'نُسخ الرد.'; },

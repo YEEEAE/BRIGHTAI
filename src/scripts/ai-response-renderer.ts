@@ -979,7 +979,7 @@ export type GenerativeUi = {
   limitations?: string[];
 };
 
-export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar' | 'comparison' | 'artifact';
+export type AnalyticalSelectionKind = 'risk-cell' | 'risk-point' | 'metric' | 'chart-point' | 'chart-bar' | 'comparison' | 'artifact' | 'recommendation';
 
 // R12.8.2-G-D05 — analytical selection descriptor emitted by trusted blocks.
 // It carries only values already validated in the rendered Generative UI
