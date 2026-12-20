@@ -1,3 +1,4 @@
+import type { ResourceState } from '../features/governance-lab/risk-engine/types';
 import { restoreWorkspacePreferences } from './workspace-preferences';
 import { labRouteForSlug } from '../shared/lab-routes.mjs';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
@@ -135,6 +136,8 @@ function start(root: HTMLElement) {
   }
 
   function showBlocked(message: string) {
+    risk?.setWritable(false);
+    risk?.setUnavailable(true);
     workspace.hidden = true;
     consent.hidden = true;
     errorPanel.hidden = true;
@@ -185,7 +188,9 @@ function start(root: HTMLElement) {
       if (element) firewall = mountFirewall(element, { call, post, openEvidence, refresh: load });
     } else if (section === 'risk-engine') {
       const element = root.querySelector<HTMLElement>('#risk-engine');
-      if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview,
+      if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview, expireSession: expireRiskSession,
+        openScenarioCapability: (id, scenario) => capabilityControls?.openRiskScenarioCapability(id, scenario)
+          ?? 'لوحة القدرات غير متاحة حاليًا.',
         executeCapabilityAction: action => capabilityControls?.executeGovernedAction(action)
           ?? Promise.resolve({ ok: false, message: 'لوحة القدرات غير متاحة حاليًا.' }),
         setCapabilityContext: assessment => capabilityControls?.setRiskContext(assessment && { id: assessment.id, description: assessment.details?.description }),
@@ -311,6 +316,15 @@ function start(root: HTMLElement) {
     }
   }
 
+  function expireRiskSession() {
+    requestVersion++;
+    showBlocked('انتهت الجلسة. جارٍ فتح صفحة الدخول…');
+    setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
+    window.setTimeout(() => location.assign(signIn), 900);
+  }
+
+  let riskResourcesLoaded = false;
+
   async function load() {
     const version = ++requestVersion;
     retry.hidden = true;
@@ -399,6 +413,52 @@ function start(root: HTMLElement) {
         kernel.setWorkspace({ summary });
       }
 
+      if (risk) {
+        const target = risk;
+        const data = { assets: [] as Asset[], assessments: [] as Assessment[], approvals: [] as Approval[], ledger: [] as LedgerEntry[] };
+        const states: Record<keyof typeof data, ResourceState> = {
+          assets: 'loading', assessments: 'loading', approvals: 'loading', ledger: 'loading',
+        };
+        const publish = () => target.update(data.assets, data.assessments, data.approvals, data.ledger, states);
+        const read = async <K extends keyof typeof data>(
+          key: K, request: Promise<(typeof data)[K]>,
+        ) => {
+          try {
+            const rows = await request;
+            if (version !== requestVersion) return;
+            data[key] = rows;
+            states[key] = rows.length ? 'available' : 'empty';
+          } catch (error) {
+            if (version !== requestVersion) return;
+            const status = error instanceof LabRequestError ? error.status : undefined;
+            if (status === 401) {
+              expireRiskSession();
+              return;
+            }
+            states[key] = status === 403 ? 'restricted' : status === 404 ? 'unavailable' : 'failed';
+          }
+          if (!riskResourcesLoaded) publish();
+        };
+        if (!riskResourcesLoaded) publish();
+        await Promise.all([
+          read('assets', call<{ assets: Asset[] }>('assets').then(value => value.assets)),
+          read('assessments', call<{ assessments: Assessment[] }>('assessments').then(value => value.assessments)),
+          read('approvals', call<{ approvals: Approval[] }>('approvals').then(value => value.approvals)),
+          read('ledger', call<{ entries: LedgerEntry[] }>('ledger').then(value => value.entries)),
+        ]);
+        if (version !== requestVersion) return;
+        publish();
+        riskResourcesLoaded = true;
+        if (assetId) {
+          const select = root.querySelector<HTMLSelectElement>('#assess-asset');
+          if (select && data.assets.some(asset => asset.id === assetId)) {
+            select.value = assetId;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+        return;
+      }
+
       const [assets, assessments, approvals, ledgerEntries] = await Promise.all([
         call<{ assets: Asset[] }>('assets'),
         call<{ assessments: Assessment[] }>('assessments'),
@@ -407,7 +467,6 @@ function start(root: HTMLElement) {
       ]);
       if (version !== requestVersion) return;
       if (!section) renderActivity(root, ledgerEntries.entries, approvals.approvals);
-      if (risk) risk.update(assets.assets, assessments.assessments, approvals.approvals, ledgerEntries.entries);
       if (humanGate) humanGate.update(approvals.approvals, assets.assets, assessments.assessments, summary.role);
       if (ledger) {
         ledger.update(ledgerEntries.entries, lifecycle.can_write);
@@ -421,13 +480,6 @@ function start(root: HTMLElement) {
         assessments: assessments.assessments,
       });
       if (chat) chat.updateAssessments(assets.assets, assessments.assessments);
-      if (section === 'risk-engine' && assetId) {
-        const select = root.querySelector<HTMLSelectElement>('#assess-asset');
-        if (select && Array.from(select.options).some(option => option.value === assetId)) {
-          select.value = assetId;
-          select.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      }
       if (section === 'human-gate' && humanGate) {
         let pending = '';
         try { pending = sessionStorage.getItem('aigas:lab:pending-review') ?? ''; } catch { pending = ''; }
@@ -442,6 +494,10 @@ function start(root: HTMLElement) {
       if (version !== requestVersion) return;
       if (risk) risk.setUnavailable(error instanceof LabRequestError && error.status === 403);
       setConnection('تعذر الاتصال بالخادم', 'offline');
+      if (risk && error instanceof LabRequestError && error.status === 401) {
+        expireRiskSession();
+        return;
+      }
       if (error instanceof LabRequestError && error.status === 401) {
         setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
         setTimeout(() => location.assign(signIn), 900);

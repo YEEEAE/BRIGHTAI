@@ -318,3 +318,42 @@
 - الأدوات الفعلية هي الملفات المحلية وGit، مع إرشادات frontend-design وimpeccable وسياقها المحلي. قائمة الملفات في `PRODUCT-DESIGN-ACCEPTANCE.json`.
 - اختبارات **NOT RUN — OWNER DIRECTIVE**. القبول التشغيلي **NOT VERIFIED**. جاهزية الإنتاج **NOT CERTIFIED**. المعاينة داخل جلسة مصادق عليها واللقطات غير متوفرة لهذا التنفيذ. تبقى G-D09 **PARTIAL**.
 - يستخدم تسليم G-D11 حالة التحديد والفاحص الحاليين وإظهار التفاصيل الأصلي ونقطة إظهار السطح المشترك. مرجع المرحلة `stitch_bright_ai_design_system/2_4/code.html`.
+
+
+## G-D09.1 — Risk Engine Design & Engineering Closure
+
+- خط الأساس المحلي `a785ed13b2d2cbd0f49756df5d542e5f93b3edbf` على `main`، وشجرة العمل نظيفة عند البداية. مرجع G-D09 هو `82d8ba1b044c4391c404d1bc3bae9bd253d1f532`، وحالته السابقة والحالية **PARTIAL**.
+- استُخدمت حركة G-D10 المشتركة في اختيار السيناريو والفاحص، مع إبقاء حركة النتائج والتأكيد المحكوم. حالة G-D10 السابقة محفوظة.
+- الأدوات المستخدمة فعليًا هي الطرفية وChrome DevTools. الدليل البصري للتطبيق المصادق عليه غير متوفر، ولم تُحفظ لقطة لصفحة الدخول باعتبارها دليلًا على مساحة العمل.
+
+| البند | الحالة | التنفيذ أو القيد |
+|---|---|---|
+| RE-01 | BLOCKED | بوابة التطبيق المحلي أعادت Chrome DevTools إلى تسجيل الدخول. تعذر دخول المالك ولم تُفتح مساحة العمل المصادق عليها. |
+| RE-02 | PARTIAL | تحميل مستقل للأصول والتقييمات والمراجعات والأدلة في lab-app.ts، ورسائل مستقلة في controller.ts. لوحة القدرات تستخدم مسار تحميلها القائم، دون مصفوفة حالات موحدة. |
+| RE-03 | CLOSED | simulation.ts يربط العملية بهوية الطلب ونسخة التقييم والمعاملات والافتراض. اكتمال طلب قديم لا يغيّر انشغال طلب أحدث. |
+| RE-04 | CLOSED | simulation.ts وsimulation-model.ts يطابقان الرد بالتقييم والطلب، ويتحققان من المحاور والدرجات والتصنيف والفرق عبر evaluateRisk. متطلب المراجعة الافتراضي مشتق من المنهجية. sensitivity مصفوفة المحاور التسعة ولا تُعرض كدليل إضافي. |
+| RE-05 | PARTIAL | simulation-inspector.ts ينظم هوية السيناريو والمقارنة والافتراضات والضوابط والمراجعة والأدلة. الفاحص المشترك يفصل حالة Human Gate الفعلية عن نتيجة ما قد يستلزمه السيناريو. المعاينة المصادق عليها معلقة. |
+| RE-06 | PARTIAL | styles.css يصقل المساحات الضيقة داخل التخطيط والفاحص الحاليين. لم تُعاين المقاسات 320 و360 و390 و768 و1024 و1440 و1920 داخل التطبيق. |
+| RE-07 | CLOSED | E-RE-02 وE-RE-05 تفتحان نموذج القدرة بسياق التقييم المحفوظ وإرسال صريح. risk-engine.assess يفتح نموذج اكتشاف المخاطر E-RE-01 عبر التأكيد القائم. |
+
+استمر حد آخر ست نتائج في ذاكرة الصفحة لنفس التقييم ونسخته. يظل عقد الخادم والمحاكاة الحتمية وHuman Gate وLedger على مساراتها القائمة.
+
+الملفات المعدلة
+
+- `src/features/governance-lab/risk-engine/controller.ts`
+- `src/features/governance-lab/risk-engine/explorer.ts`
+- `src/features/governance-lab/risk-engine/types.ts`
+- `src/features/governance-lab/risk-engine/simulation.ts`
+- `src/features/governance-lab/risk-engine/simulation-model.ts`
+- `src/features/governance-lab/risk-engine/simulation-inspector.ts`
+- `src/features/governance-lab/risk-engine/styles.css`
+- `src/features/governance-lab/risk-engine/parts/SimulationWorkspace.astro`
+- `src/scripts/lab-app.ts`
+- `src/features/governance-lab/capabilities/controller.ts`
+- `src/server/ai/generative-ui/actions.mjs`
+
+- Source implementation: PARTIAL.
+- Visual design completion: PARTIAL.
+- Tests: NOT RUN — OWNER DIRECTIVE.
+- Operational acceptance: NOT VERIFIED.
+- Production readiness: NOT CERTIFIED.

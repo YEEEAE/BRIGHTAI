@@ -3,7 +3,7 @@ import type { LedgerEntry } from '../ledger/types';
 import { ledgerEventDisplay } from '../ledger/event-labels';
 import { mountSimulation } from './simulation';
 import { mountExplorer, requiresReview } from './explorer';
-import { riskLabels, scenarios } from './types';
+import { resourceMessages, riskLabels, scenarios, type ResourceState } from './types';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { Advisory, Assessment, Asset, RiskScore, WorkspaceServices } from './types';
 
@@ -22,6 +22,9 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   const advisory = get<HTMLButtonElement>('risk-advisory');
   const cells = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-risk-choice]'));
   const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset]'));
+  let resourceStates: Record<'assets' | 'assessments' | 'approvals' | 'ledger', ResourceState> = {
+    assets: 'loading', assessments: 'loading', approvals: 'loading', ledger: 'loading',
+  };
   let assets: Asset[] = [];
   let approvals: Approval[] = [];
   let ledger: LedgerEntry[] = [];
@@ -125,7 +128,11 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
         '/app/lab/ledger/?event=' + encodeURIComponent(entry.id);
       return detail;
     }));
-    if (!visible.length) target.textContent = 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.';
+    const state = resourceStates.ledger;
+    evidenceType.disabled = !types.length;
+    if (!visible.length) target.textContent = state === 'available' || state === 'empty'
+      ? 'لا توجد أحداث مرتبطة ضمن الأدلة المتاحة لمساحة العمل.'
+      : `أدلة التقييم · ${resourceMessages[state]}`;
   }
 
   function render(latest?: Assessment) {
@@ -138,19 +145,27 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     }
     current = latest;
     services.setCapabilityContext(current);
-    simulation.update(current);
     syncDraftAsset();
     get('risk-empty').hidden = !!current;
     get('risk-result').hidden = !current;
     get('risk-result-tools').hidden = !current;
     write('risk-status', current ? 'تقييم محفوظ' : assets.length ? 'بانتظار التنفيذ' : 'أضف أصلًا للبدء');
+    if (!current) {
+      for (const id of ['risk-review-status', 'risk-evidence', 'risk-product-links', 'risk-tier', 'risk-score',
+        'risk-saved-description', 'risk-saved-axes', 'risk-next-step', 'risk-score-pair', 'risk-factors',
+        'risk-current', 'risk-current-meta', 'risk-previous', 'risk-previous-meta', 'risk-delta']) write(id, '');
+      evidenceType.replaceChildren();
+    }
     if (current) {
       const statuses: Record<Approval['derived_status'], string> = {
         PENDING: 'بانتظار القرار', APPROVED: 'معتمد', REJECTED: 'مرفوض',
         EXPIRED: 'منتهي المهلة', CANCELLED: 'ملغى', EXECUTED: 'منفّذ',
       };
       const linked = approvals.filter(approval => approval.assessment?.id === current?.id);
-      write('risk-review-status', linked.length
+      const state = resourceStates.approvals;
+      write('risk-review-status', state !== 'available' && state !== 'empty'
+        ? `طلبات المراجعة · ${resourceMessages[state]}`
+        : linked.length
         ? `طلبات المراجعة المرتبطة · ${linked.map(approval => statuses[approval.derived_status]).join('، ')}`
         : 'لا يظهر طلب مراجعة مرتبط ضمن الطلبات المتاحة.');
       renderEvidence();
@@ -182,6 +197,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
         write('risk-delta', delta === 0 ? 'الدرجة ثابتة' : `تغيّر الدرجة ${delta > 0 ? '+' : ''}${delta}`);
       }
     }
+    simulation.update(current);
     syncControls();
   }
 
@@ -193,7 +209,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   impact.addEventListener('change', syncMatrix);
   function syncDraftAsset() {
     const selected = assets.find(item => item.id === asset.value);
-    write('risk-asset-meta', selected ? `${selected.purpose} · ${selected.data_class} · نسخة الأصل ${selected.version}` : 'لا توجد أصول متاحة.');
+    write('risk-asset-meta', selected ? `${selected.purpose} · ${selected.data_class} · نسخة الأصل ${selected.version}` : resourceMessages[resourceStates.assets]);
   }
   asset.addEventListener('change', () => { syncDraftAsset(); syncControls(); });
   description.addEventListener('input', () => chips.forEach(chip => chip.setAttribute('aria-pressed', 'false')));
@@ -301,9 +317,13 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   get('risk-review').addEventListener('click', () => { if (current) services.prepareReview(current); });
 
   return {
-    setUnavailable: explorer.setUnavailable,
+    setUnavailable(restricted: boolean) {
+      const state = restricted ? 'restricted' : 'unavailable';
+      this.update([], [], [], [], { assets: state, assessments: state, approvals: state, ledger: state });
+    },
     setWritable(value: boolean) { writable = value; syncControls(); },
-    update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[]) {
+    update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[], states: typeof resourceStates) {
+      resourceStates = states;
       approvals = nextApprovals;
       ledger = nextLedger;
       assets = nextAssets;
@@ -311,7 +331,9 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       const selected = asset.value;
       asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
       if (assets.some(item => item.id === selected)) asset.value = selected;
-      explorer.update(assets, assessments);
+      explorer.update(assets, assessments, undefined,
+        states.assessments === 'available' || states.assessments === 'empty' ? '' : resourceMessages[states.assessments],
+        states.assets !== 'restricted');
     },
   };
 }

@@ -8,7 +8,7 @@ import { RISK_METHOD } from '../../../../engines/governance/index.mjs';
   </header>
   <p data-sim-context>اختر تقييمًا محفوظًا لبدء المحاكاة.</p>
   <div id="risk-sim-body" hidden>
-    <p class="risk-sim-notice">أنت تستكشف سيناريو افتراضيًا. سيبقى التقييم المحفوظ كما هو.</p>
+    <p class="risk-sim-notice">عدّل الاحتمالية والأثر من الحقول أو من مصفوفة المخاطر، ثم شغّل المحاكاة لإضافة النتيجة إلى المقارنة.</p>
     <form data-sim-form>
       <div class="risk-filters">
         <label>الاحتمالية المقترحة
@@ -35,7 +35,7 @@ import { RISK_METHOD } from '../../../../engines/governance/index.mjs';
     <section data-sim-results hidden aria-labelledby="risk-sim-results-title">
       <h4 id="risk-sim-results-title">مقارنة نتائج الجلسة</h4>
       <p>تظل آخر ست نتائج لهذا التقييم متاحة في الصفحة خلال الجلسة.</p>
-      <label>النتيجة المعروضة <select data-sim-select></select></label>
+      <label>السيناريو المحدد <select data-sim-select></select></label>
       <div data-sim-comparison class="ai-rich"></div>
       <div data-sim-output></div>
     </section>

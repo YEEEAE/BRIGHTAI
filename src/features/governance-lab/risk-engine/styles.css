@@ -737,3 +737,71 @@
       background-color var(--aigas-dur-state) var(--aigas-ease-state);
   }
 }
+
+.risk-simulation [data-sim-context],
+.risk-simulation [data-sim-preview] {
+  padding: .75rem;
+  border: 1px solid var(--aigas-line);
+  background: var(--aigas-surface-low);
+  overflow-wrap: anywhere;
+}
+
+.risk-simulation [data-sim-preview] {
+  font-weight: 600;
+}
+
+.risk-sim-inspector {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.risk-sim-inspector h4 {
+  margin-block: 0 .5rem;
+}
+
+.risk-sim-inspector dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: .75rem;
+  margin-block: .75rem;
+}
+
+.risk-sim-inspector dd {
+  margin-inline-start: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-sim-inspector dd[data-risk="LOW"] { color: var(--aigas-risk-low); }
+.risk-sim-inspector dd[data-risk="MEDIUM"] { color: var(--aigas-risk-medium); }
+.risk-sim-inspector dd[data-risk="HIGH"] { color: var(--aigas-risk-high); }
+
+.risk-sim-inspector details {
+  border-block-start: 1px solid var(--aigas-line);
+  padding-block: .5rem;
+}
+
+.risk-sim-inspector summary {
+  min-block-size: 24px;
+  cursor: pointer;
+}
+
+.risk-sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+.risk-simulation [data-sim-comparison] {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+@media (max-width: 480px) {
+  .risk-simulation form .risk-filters > *,
+  .risk-sim-actions > button {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+}

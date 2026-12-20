@@ -50,7 +50,7 @@ export const CAPABILITY_ACTIONS = Object.freeze({
 
 const ACTION_LABELS = Object.freeze({
   'firewall.policy-draft': 'إنشاء مسودة سياسة جدار الحماية',
-  'risk-engine.assess': 'بدء تقييم مخاطر جديد',
+  'risk-engine.assess': 'فتح نموذج اكتشاف المخاطر',
   'human-gate.review': 'فتح مراجعة الطلب بشريًا',
   'human-gate.request-information': 'طلب معلومات إضافية من مقدم الطلب',
   'kernel.review-workflow': 'فتح مسار العمل للمراجعة',

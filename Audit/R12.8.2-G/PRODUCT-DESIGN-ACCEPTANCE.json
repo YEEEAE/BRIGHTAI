@@ -1,4 +1,68 @@
 {
+  "G-D09.1": {
+    "git_baseline": "a785ed13b2d2cbd0f49756df5d542e5f93b3edbf",
+    "gd09_baseline": "82d8ba1b044c4391c404d1bc3bae9bd253d1f532",
+    "previous_gd09_status": "PARTIAL",
+    "source_implementation": "PARTIAL",
+    "visual_design_completion": "PARTIAL",
+    "gd10_compatibility": "Existing shared motion and governed confirmation reused.",
+    "findings": {
+      "RE-01": {
+        "status": "BLOCKED",
+        "evidence": "بوابة التطبيق المحلي أعادت Chrome DevTools إلى تسجيل الدخول. تعذر دخول المالك ولم تُفتح مساحة العمل المصادق عليها."
+      },
+      "RE-02": {
+        "status": "PARTIAL",
+        "evidence": "تحميل مستقل للأصول والتقييمات والمراجعات والأدلة في lab-app.ts، ورسائل مستقلة في controller.ts. لوحة القدرات تستخدم مسار تحميلها القائم، دون مصفوفة حالات موحدة."
+      },
+      "RE-03": {
+        "status": "CLOSED",
+        "evidence": "simulation.ts يربط العملية بهوية الطلب ونسخة التقييم والمعاملات والافتراض. اكتمال طلب قديم لا يغيّر انشغال طلب أحدث."
+      },
+      "RE-04": {
+        "status": "CLOSED",
+        "evidence": "simulation.ts وsimulation-model.ts يطابقان الرد بالتقييم والطلب، ويتحققان من المحاور والدرجات والتصنيف والفرق عبر evaluateRisk. متطلب المراجعة الافتراضي مشتق من المنهجية. sensitivity مصفوفة المحاور التسعة ولا تُعرض كدليل إضافي."
+      },
+      "RE-05": {
+        "status": "PARTIAL",
+        "evidence": "simulation-inspector.ts ينظم هوية السيناريو والمقارنة والافتراضات والضوابط والمراجعة والأدلة. الفاحص المشترك يفصل حالة Human Gate الفعلية عن نتيجة ما قد يستلزمه السيناريو. المعاينة المصادق عليها معلقة."
+      },
+      "RE-06": {
+        "status": "PARTIAL",
+        "evidence": "styles.css يصقل المساحات الضيقة داخل التخطيط والفاحص الحاليين. لم تُعاين المقاسات 320 و360 و390 و768 و1024 و1440 و1920 داخل التطبيق."
+      },
+      "RE-07": {
+        "status": "CLOSED",
+        "evidence": "E-RE-02 وE-RE-05 تفتحان نموذج القدرة بسياق التقييم المحفوظ وإرسال صريح. risk-engine.assess يفتح نموذج اكتشاف المخاطر E-RE-01 عبر التأكيد القائم."
+      }
+    },
+    "files": [
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/risk-engine/types.ts",
+      "src/features/governance-lab/risk-engine/simulation.ts",
+      "src/features/governance-lab/risk-engine/simulation-model.ts",
+      "src/features/governance-lab/risk-engine/simulation-inspector.ts",
+      "src/features/governance-lab/risk-engine/styles.css",
+      "src/features/governance-lab/risk-engine/parts/SimulationWorkspace.astro",
+      "src/scripts/lab-app.ts",
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/server/ai/generative-ui/actions.mjs"
+    ],
+    "tools_used": [
+      "Terminal",
+      "Chrome DevTools"
+    ],
+    "visual_evidence": [],
+    "remaining_limitations": [
+      "Authenticated local access unavailable",
+      "Requested viewport previews pending",
+      "Capability availability retains its existing loader"
+    ],
+    "tests": "NOT RUN — OWNER DIRECTIVE",
+    "operational_acceptance": "NOT VERIFIED",
+    "production_readiness": "NOT CERTIFIED"
+  },
   "G-D10": {
     "head": "82d8ba1b044c4391c404d1bc3bae9bd253d1f532",
     "baseline_tree": "clean",

@@ -463,6 +463,11 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     if (targetCapabilityId) {
       const target = capabilities.get(targetCapabilityId);
       if (!target) return { ok: false, message: 'القدرة الهدف غير متاحة في هذا المنتج.' };
+      if (action.action_id === 'risk-engine.assess') {
+        selectCapability(target, 'فُتح نموذج اكتشاف المخاطر لمراجعة الحالة. أكمل المدخلات وأرسلها صراحةً لاقتراح تقييم.');
+        return { ok: true, focusTarget: inputsEl.querySelector<HTMLElement>('textarea, input, select'),
+          message: 'فُتح نموذج اكتشاف المخاطر.' };
+      }
       selectCapability(target, `فُتح النموذج من «${action.label}». راجع المدخلات وأكمل المسودة قبل الإرسال.`);
       const focusTarget = inputsEl.querySelector<HTMLElement>('textarea, input, select');
       return { ok: true, focusTarget, message: `فُتحت «${target.title}» (${target.id}) لإكمال المدخلات.` };
@@ -600,6 +605,13 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
   void load();
   return {
     executeGovernedAction,
+    openRiskScenarioCapability(id: 'E-RE-02' | 'E-RE-05', scenario: number) {
+      const capability = capabilities.get(id);
+      if (section !== 'risk-engine' || !riskContext || !capability) return 'القدرة غير متاحة لهذا التقييم.';
+      selectCapability(capability,
+        `فُتح النموذج من السيناريو ${scenario} لمتابعة المعالجة. يستند الطلب إلى التقييم المحفوظ ${riskContext.id}. راجع المدخلات ثم أرسل الطلب.`);
+      inputsEl.querySelector<HTMLElement>('input:not([type="hidden"]), select, textarea')?.focus();
+    },
     setRiskContext(next?: { id: string; description?: string | null }) {
       if (section !== 'risk-engine' || (next?.id === riskContext?.id && next?.description === riskContext?.description)) return;
       riskContext = next;

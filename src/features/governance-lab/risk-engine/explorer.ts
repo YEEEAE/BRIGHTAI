@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderRecordedLineChart } from '../../../scripts/ai-response-renderer';
 import { riskLabels, type Assessment, type Asset, type RiskScore } from './types';
 
@@ -159,7 +160,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     renderFilters();
     get('[data-risk-register-status]').textContent = unavailable || (visible.length
       ? `${visible.length} تقييم معروض${selected && !active ? ' · التقييم المحدد خارج نطاق العرض' : ''}`
-      : items.length ? 'لا توجد تقييمات تطابق الفلاتر الحالية.' : 'لا توجد تقييمات محفوظة ضمن البيانات المتاحة.');
+      : items.length ? '0 تقييم يطابق الفلاتر الحالية.' : 'لا توجد تقييمات محفوظة ضمن البيانات المتاحة.');
     get('[data-risk-register]').replaceChildren(...visible.map(record => row(record)));
     get('[data-risk-history-status]').textContent = records.length > 1
       ? 'الدرجات المسجلة للأصل مرتبة زمنيًا حسب السجل المعروض.'
@@ -210,6 +211,7 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     drawerBody.append(inspector);
     drawer.showModal();
     toggle.setAttribute('aria-expanded', 'true');
+    revealAigasSurface(inspector);
   });
   drawer.addEventListener('close', () => {
     dock.append(inspector);
@@ -222,17 +224,11 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
 
   return {
     renderMatrix,
-    setUnavailable(restricted: boolean) {
-      unavailable = restricted ? 'قراءة التقييمات مقيدة بالصلاحيات.' : 'تعذر تحميل بيانات التقييمات.';
-      items = [];
-      selected = undefined;
-      render();
-    },
-    update(assets: Asset[], assessments: Assessment[], saved?: Assessment) {
+    update(assets: Asset[], assessments: Assessment[], saved?: Assessment, status = '', allowUnlistedAssets = true) {
       const previous = asset.value;
-      unavailable = '';
+      unavailable = status;
       assetNames = new Map(assets.map(item => [item.id, item.name]));
-      items = assessments.filter(record => assets.some(item => item.id === record.asset_id))
+      items = assessments.filter(record => allowUnlistedAssets || assets.some(item => item.id === record.asset_id))
         .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
       asset.replaceChildren(new Option('جميع الأصول', ''), ...assets.map(item => new Option(item.name, item.id)));
       const desired = saved?.asset_id ?? previous;
