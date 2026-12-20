@@ -200,13 +200,11 @@ body.account-page .settings-nav [aria-current] { background: var(--bg-inverse); 
 body.ob .ob-stage, .lab-app-theme .lab-app-consent { background: var(--bg-panel); padding: clamp(12px,3vw,32px); }
 body:is(.lab-app-theme,.account-page,.ob) :is([role=alert],.lab-app-error) { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion:no-preference) {
-  .lab-app-theme :is(dialog[open],details[open] > :not(summary),[data-lab-panel]:not([hidden])),.account-page dialog[open] {
+  .account-page dialog[open] {
     animation: workspace-enter var(--dur-base) var(--ease-out);
   }
-  .lab-app-theme [aria-busy=true] { animation: workspace-pulse 1s ease-in-out infinite alternate; }
 }
 @keyframes workspace-enter { from { opacity: 0; transform: translateY(5px); } }
-@keyframes workspace-pulse { to { opacity: .75; } }
 @media (prefers-reduced-motion:reduce) {
   body:is(.lab-app-theme,.account-page,.ob) * { animation: none !important; transition: none !important; }
 }

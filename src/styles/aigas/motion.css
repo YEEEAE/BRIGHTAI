@@ -1,0 +1,64 @@
+/* Native disclosure owns visibility, focus and keyboard behavior. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-aigas-reveal],
+  .ai-rich-details[open] > :not(summary),
+  .ai-rich-artifact[open] > :not(summary),
+  .ai-gu-bindings[open] > :not(summary),
+  [data-ledger-list] details[open] > :not(summary),
+  [data-hg-evidence][open] > :not(summary),
+  dialog[data-aigas-dialog][open] {
+    animation: aigas-disclose var(--aigas-dur-enter) var(--aigas-ease-enter);
+  }
+}
+
+@keyframes aigas-disclose {
+  from { opacity: 0.84; }
+  to { opacity: 1; }
+}
+
+.sc-cite,
+[data-fwi-evidence-toggle],
+.ai-gu-action-run,
+.ai-gu-action-confirm-run {
+  transition: var(--aigas-transition-state);
+}
+
+.ai-gu-action-dialog {
+  box-sizing: border-box;
+  inline-size: min(31rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: 0;
+  margin: auto;
+  color: var(--aigas-ink, CanvasText);
+  background: var(--aigas-surface, Canvas);
+  border: 0;
+  border-radius: var(--aigas-radius-lg, 8px);
+}
+
+.ai-gu-action-dialog .ai-gu-action-confirm {
+  margin: 0;
+  padding: 1rem;
+}
+
+.ai-gu-action-pending {
+  flex-basis: 100%;
+}
+
+.ai-gu-action-pending:empty {
+  margin: 0;
+  flex-basis: 0;
+}
+
+.ai-gu-action-dialog .ai-gu-confirm-text {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-aigas-stale] {
+  color: var(--aigas-on-warning-container);
+  background-color: var(--aigas-warning-container);
+}
+
+[data-sim-status] {
+  transition: var(--aigas-transition-state);
+}

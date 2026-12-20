@@ -217,12 +217,13 @@ function plainAssistant(content: string, index: number): HTMLElement {
   return row;
 }
 
-export function renderMessageStream(host: HTMLElement, view: MessageStreamView, deps: MessageRenderDeps): void {
-  clear(host);
-  view.turns.forEach((entry, index) => {
+export function renderMessageStream(host: HTMLElement, view: MessageStreamView, deps: MessageRenderDeps, from = 0): void {
+  if (!from) clear(host);
+  for (let index = from; index < view.turns.length; index += 1) {
+    const entry = view.turns[index];
     const messageId = `${view.messageKeyPrefix}:${index}`;
     if (entry.turn.role === 'user') host.append(userMessage(entry.turn.content, index));
     else if (entry.evidence) host.append(assistantMessage(entry, messageId, view, deps));
     else host.append(plainAssistant(entry.turn.content, index));
-  });
+  }
 }

@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { mountExercise } from './exercise';
 import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
@@ -139,9 +140,9 @@ export function mountLedger(root: HTMLElement, { call, post }: {
         try {
           const result = await post<{ explanation: string; intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi }>('ledger/advisory', { event_id: entry.id });
           if (result.generative_ui) {
-            renderGenerativeUI(explanation, result.generative_ui);
+            renderGenerativeUI(explanation, result.generative_ui, { reveal: true });
           } else if (result.intelligence?.rich_output) {
-            renderRichResponse(explanation, result.intelligence.rich_output);
+            renderRichResponse(explanation, result.intelligence.rich_output, { reveal: true });
           } else {
             explanation.textContent = 'شرح استشاري: ' + result.explanation;
           }
@@ -202,11 +203,14 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     button.addEventListener('click', async () => {
       button.disabled = true;
       setResult(chainResult, waiting);
+      button.setAttribute('aria-busy', 'true');
       try {
         setResult(chainResult, await execute());
+        revealAigasSurface(chainResult);
       } catch (error) {
         setResult(chainResult, (error as Error).message);
       } finally {
+        button.removeAttribute('aria-busy');
         button.disabled = false;
       }
     });

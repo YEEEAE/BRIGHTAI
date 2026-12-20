@@ -275,9 +275,9 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       if (current?.id === id && generation === selectionGeneration) {
         const target = get('risk-advisory-result');
         if (response.generative_ui) {
-          renderGenerativeUI(target, response.generative_ui);
+          renderGenerativeUI(target, response.generative_ui, { reveal: true });
         } else if (response.intelligence?.rich_output) {
-          renderRichResponse(target, response.intelligence.rich_output);
+          renderRichResponse(target, response.intelligence.rich_output, { reveal: true });
         } else {
           write('risk-advisory-result', `توصيات استشارية من النموذج · ${result.explanation} · الضوابط: ${result.controls} · المعالجة: ${result.treatment}`);
         }

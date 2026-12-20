@@ -1,4 +1,116 @@
 {
+  "G-D10": {
+    "head": "82d8ba1b044c4391c404d1bc3bae9bd253d1f532",
+    "baseline_tree": "clean",
+    "reference": "stitch_bright_ai_design_system/1_4/code.html",
+    "implementation": "PARTIAL",
+    "motion_tokens": [
+      "--aigas-dur-state",
+      "--aigas-dur-enter",
+      "--aigas-dur-exit",
+      "--aigas-ease-state",
+      "--aigas-ease-enter",
+      "--aigas-ease-exit",
+      "--aigas-transition-state"
+    ],
+    "architecture": "Explicit presentation from existing controller handlers, CSS disclosure, scoped Web Animations API and native dialog. No animation completion callback dispatches operational work or grants authority.",
+    "sequence_order": [
+      "trigger",
+      "actual_state",
+      "presentation",
+      "transition",
+      "result"
+    ],
+    "sequences": {
+      "request": [
+        "إرسال صريح",
+        "الطلب قيد الانتظار في المتحكم",
+        "رسالة انتظار حسب نوع العملية مع حالة busy وضبط الإرسال",
+        "إبراز مؤشر الطلب",
+        "نتيجة أو تقييد أو خطأ من المسار القائم"
+      ],
+      "response": [
+        "استلام رد مطابق للسياق",
+        "قبول نتيجة الطلب في المتحكم",
+        "Generative UI أو Rich Output أو العرض المحلي القائم",
+        "دخول قصير بلا تأخير",
+        "الناتج والأدلة متاحان فورًا"
+      ],
+      "evidence": [
+        "اختيار استشهاد أو فتح دليل",
+        "تحديد المصدر أو فتح disclosure",
+        "الفاحص أو التفاصيل في سياق المورد",
+        "إظهار التفاصيل مع إبقاء عنصر التحديد",
+        "عرض بيانات المصدر المصرّح بها"
+      ],
+      "form": [
+        "اختيار قدرة أو فتحها من إجراء مسجل",
+        "اختيار القدرة داخل متحكم النماذج",
+        "حقول المخطط المسجل وحالة المسودة",
+        "إظهار النموذج ثم متابعة الإدخال من موضع التركيز",
+        "الإرسال يتطلب إجراءً مستقلًا"
+      ],
+      "confirmation": [
+        "مراجعة ثم تأكيد صريح",
+        "حوار محلي ثم طلب فعلي إذا كان الإجراء يتطلبه",
+        "وصف الأثر والإلغاء والانتظار",
+        "دخول الحوار وقفل التأكيد أثناء المعالجة",
+        "نتيجة المعالج أو حالة نتيجة غير مؤكدة لطلب المعلومات"
+      ]
+    },
+    "products": {
+      "Secure Chat": "انتظار وصفي، إلحاق الرد بالـDOM الحالي ضمن حد الاحتفاظ، وإبراز الفاحص عند اختيار الاستشهاد. القدرات المشتركة هي مدخل النماذج.",
+      "AI Firewall": "الفحص الحتمي من المتحكم، ردود التحليل والقدرات والمحاكاة، وتوسيع الدليل. القرار يُعرض فورًا.",
+      "Risk Engine": "فتح المحاكاة ومعاينتها الحتمية، كشف النتيجة بعد التحقق من نسخة التقييم، وتنبيه اختلاف المسودة. اختيار سيناريو سابق يعرضه دون كشف نتيجة جديدة.",
+      "AIGAS Kernel": "تفاصيل المسار المختار بعد تحقق هوية الطلب، كشف التحليل الصريح، واستخدام لوحة القدرات القائمة.",
+      "Human Gate": "عرض الاستشارة وتوسيع الدليل وحالة انتظار حفظ القرار البشري. حوار الإجراءات يغطي طلب المعلومات المسجل.",
+      "Ledger": "توسيع الدليل وعرض الشرح ونتيجة التحقق المعادة من الخادم."
+    },
+    "identity": "Existing request guards and controller ownership retained. Human Gate suppresses selected-card feedback after selection changes. Motion carries no request payload.",
+    "accessibility": "Native dialog and disclosure, cancel as initial confirmation focus, status and aria-busy, existing inspector focus. CSS media query and shared duration tokens, vertical movement and logical sizing for RTL.",
+    "reused": [
+      "App Shell",
+      "aigas-generative-ui-v1",
+      "Rich Output",
+      "Source Inspector",
+      "Capability Forms",
+      "native dialog",
+      "native details"
+    ],
+    "files_changed": [
+      "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json",
+      "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/features/governance-lab/firewall/controller.ts",
+      "src/features/governance-lab/firewall/sections/capabilities.ts",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/ledger/controller.ts",
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/simulation.ts",
+      "src/features/governance-lab/secure-chat/controller.ts",
+      "src/features/governance-lab/secure-chat/sections/messages.ts",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/aigas-motion.ts",
+      "src/styles/aigas/index.css",
+      "src/styles/aigas/motion.css",
+      "src/styles/workspace.css"
+    ],
+    "tools": [
+      "Local shell and Git",
+      "frontend-design",
+      "impeccable context and animate guidance"
+    ],
+    "tests": "NOT RUN — OWNER DIRECTIVE",
+    "operational_acceptance": "NOT VERIFIED",
+    "production_readiness": "NOT CERTIFIED",
+    "limitations": [
+      "Authenticated visual preview and screenshots unavailable in this run.",
+      "Historical G-D09 remains PARTIAL.",
+      "Registered form opens through the existing handler and does not import arbitrary suggested parameters. Confirmation displays only action-specific inputs available in the current UI contract."
+    ],
+    "handoff": "G-D11 may use existing selection controllers, inspector and native disclosure along with the scoped presentation primitives. Reference stitch_bright_ai_design_system/2_4/code.html."
+  },
   "G-D09": {
     "head": "2782f254199fa9b6de75d6ba9b31a515584c5440",
     "baseline_tree": "clean",

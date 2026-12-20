@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-F.1 — capability panel controller with typed forms, Generative UI.
 // Loads the server capability catalog and per-capability form descriptors (no
 // inference on load), renders typed controls with accessible validation, runs
@@ -379,6 +380,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       return;
     }
     selectedId = capability.id;
+    outputEl.replaceChildren();
     // Switching capability abandons the previous display request: its late
     // response is discarded by generation identity and never shown under the
     // newly selected capability. Server work already dispatched may still
@@ -387,12 +389,14 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       controller.abort();
       controller = null;
       busy = false;
+      inputsEl.removeAttribute('aria-busy');
       setState('أُلغي انتظار الطلب السابق عند تغيير القدرة.');
     }
     generation += 1;
     actionsEl.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.capabilityId === capability.id)));
     if (submitButton) submitButton.disabled = false;
     showForm(capability);
+    revealAigasSurface(inputsEl);
     // Keyboard flow: after choosing a capability the next stop is its first
     // input (or the workflow note), so the panel behaves like one coherent
     // command surface instead of leaving focus on the button row.
@@ -459,10 +463,9 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     if (targetCapabilityId) {
       const target = capabilities.get(targetCapabilityId);
       if (!target) return { ok: false, message: 'القدرة الهدف غير متاحة في هذا المنتج.' };
-      selectCapability(target, 'جاهز: أكمل مدخلات القدرة المطلوبة ثم نفّذ.');
+      selectCapability(target, `فُتح النموذج من «${action.label}». راجع المدخلات وأكمل المسودة قبل الإرسال.`);
       const focusTarget = inputsEl.querySelector<HTMLElement>('textarea, input, select');
-      focusTarget?.focus();
-      return { ok: true, message: `فُتحت «${target.title}» (${target.id}) لإكمال المدخلات.` };
+      return { ok: true, focusTarget, message: `فُتحت «${target.title}» (${target.id}) لإكمال المدخلات.` };
     }
     if (action.action_id === 'human-gate.request-information') {
       const resourceId = typeof action.parameters?.resource_id === 'string' ? action.parameters.resource_id : '';
@@ -477,6 +480,10 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
         });
         return { ok: true, message: 'أُرسل طلب المعلومات وسُجّل في مسار الاعتماد.' };
       } catch (error) {
+        const status = (error as { status?: number }).status;
+        if (!status || status === 408 || status >= 500) {
+          return { ok: false, outcomeUnknown: true, message: 'تعذر تأكيد نتيجة الإرسال. راجع سجل طلب المراجعة قبل إرسال طلب آخر.' };
+        }
         return { ok: false, message: errorMessage(error) };
       }
     }
@@ -548,6 +555,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       wrapper.append(details);
     }
     outputEl.replaceChildren(wrapper);
+    revealAigasSurface(wrapper);
   }
 
   async function run(capability: Capability, values: Record<string, unknown>) {
@@ -557,7 +565,10 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
     if (submitButton) submitButton.disabled = true;
     controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     outputEl.replaceChildren();
-    setState('جارٍ التنفيذ…');
+    inputsEl.setAttribute('aria-busy', 'true');
+    setState(capability.mode === 'AI' ? 'جارٍ طلب التحليل الاستشاري…'
+      : capability.mode === 'WORKFLOW' ? 'جارٍ إرسال طلب سير العمل المحكوم…'
+      : 'جارٍ انتظار نتيجة المعالجة الحتمية…');
     try {
       const body: Record<string, unknown> = { capability_id: capability.id, ...nestValues(values) };
       const result = await services.post<CapabilityResult>('capabilities', body, controller?.signal);
@@ -579,6 +590,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       if (myGeneration === generation) {
         busy = false;
         controller = null;
+        inputsEl.removeAttribute('aria-busy');
         if (submitButton && selectedId === capability.id) submitButton.disabled = false;
       }
     }
@@ -595,6 +607,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
       controller?.abort();
       controller = null;
       busy = false;
+      inputsEl.removeAttribute('aria-busy');
       outputEl.replaceChildren();
       const active = selectedId ? capabilities.get(selectedId) : undefined;
       if (active) showForm(active);

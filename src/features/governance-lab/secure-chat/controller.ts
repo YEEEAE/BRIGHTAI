@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
@@ -288,6 +289,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     processing.hidden = !text;
     processing.textContent = text ?? '';
     messages.setAttribute('aria-busy', text ? 'true' : 'false');
+    if (text) revealAigasSurface(processing);
   }
 
   function renderList() {
@@ -299,7 +301,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     });
   }
 
-  function renderMessages() {
+  function renderMessages(from = 0) {
     const conversation = store.current();
     const turns = conversation?.turns ?? [];
     const prefix = conversation?.id ?? 'none';
@@ -328,7 +330,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         const origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         selectAnalytical(next, origin);
       },
-    });
+    }, from);
     applyAnalyticalMarks();
     updateEmptyVisibility();
     updateJump();
@@ -429,8 +431,9 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
       element.classList.toggle('is-active', active);
       element.setAttribute('aria-pressed', String(active));
     }
-    renderInspector();
     if (inspectorNarrow.matches) openInspector();
+    else renderInspector();
+    revealAigasSurface(sourceInspector.querySelector<HTMLElement>('[data-sc-inspector-body]'));
     syncInspectorMode();
   }
 
@@ -593,8 +596,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const outgoing = operation.result?.safe_text ?? text;
     const size = new TextEncoder().encode(conversation.history.map(turn => turn.content).join('') + text).byteLength;
     const history = size <= 2350 ? conversation.history : [];
-    const statusText = phase === 'review' ? 'جارٍ التحقق من المدخلات والمخاطر…' : 'جارٍ تنفيذ الطلب المحكوم…';
-    const wasAtBottom = atBottom();
+    const statusText = phase === 'review' ? 'جارٍ التحقق من المدخلات والمخاطر…' : 'جارٍ انتظار الرد على الطلب المحكوم…';
     setBanner(statusText);
     showProcessing(statusText);
     retry.hidden = true;
@@ -617,6 +619,9 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
       } else {
         const prompt: Turn = { role: 'user', content: outgoing };
         const reply: Turn = { role: 'assistant', content: result.reply };
+        const atBottomBeforeAppend = atBottom();
+        const previousCount = conversation.turns.length;
+        const appendOnly = previousCount + 2 <= MAX_RETAINED_TURNS && messages.childElementCount === previousCount;
         conversation.turns.push({ turn: prompt }, { turn: reply, evidence: result });
         if (conversation.turns.length > MAX_RETAINED_TURNS) conversation.turns.splice(0, 2);
         conversation.history = result.context_receipt ? [prompt, reply] : [];
@@ -628,12 +633,13 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         selection.clear();
         renderInspector();
         clearReview();
-        renderMessages();
+        renderMessages(appendOnly ? previousCount : 0);
+        revealAigasSurface(messages.lastElementChild as HTMLElement | null);
         renderFollowUps();
-        if (wasAtBottom) revealLatest();
+        if (atBottomBeforeAppend) revealLatest();
       }
       setBanner('');
-      if (!awaitingReview && !wasAtBottom) updateJump();
+      if (!awaitingReview) updateJump();
     } catch (error) {
       if (epoch !== request.sequence) return;
       const failure = error as Error & { code?: string; status?: number };

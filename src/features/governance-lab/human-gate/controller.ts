@@ -418,24 +418,30 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       return;
     }
     deciding = true;
+    form.setAttribute('aria-busy', 'true');
     showError('');
     syncControls();
     try {
       const result = await services.post<{
         approval: { status: ReviewStatus; decision: Decision; reason: string; decided_at: string; scenario?: { decision: string; mode: string; rule?: string | null } };
       }>(`approvals/${approval.id}/decision`, { decision, reason });
+      if (selectedId !== approval.id) {
+        await services.refresh();
+        return;
+      }
       const scenario = result.approval.scenario;
-      stateTag.textContent = `تم التسجيل: ${decisionLabels[decision] ?? decision}`;
+      stateTag.textContent = `تم التسجيل: ${decisionLabels[result.approval.decision] ?? result.approval.decision}`;
       showError('');
       if (scenario) {
         outcome.prepend(reasonItem('✓', undefined, 'فحص Secure Chat بعد الاعتماد', `${decisionLabels[scenario.decision as Decision] ?? scenario.decision} · مراجعة أولية بالسياسة؛ إكمال المحادثة من Secure Chat`));
       }
       await services.refresh();
     } catch (cause) {
-      showError((cause as Error).message);
+      if (selectedId === approval.id) showError((cause as Error).message);
       await services.refresh().catch(() => undefined);
     } finally {
       deciding = false;
+      form.removeAttribute('aria-busy');
       syncControls();
     }
   });
@@ -460,9 +466,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
       }>(`approvals/${approval.id}/advisory`, {});
       if (result.generative_ui) {
-        renderGenerativeUI(advisoryResult, result.generative_ui);
+        renderGenerativeUI(advisoryResult, result.generative_ui, { reveal: true });
       } else if (result.intelligence?.rich_output) {
-        renderRichResponse(advisoryResult, result.intelligence.rich_output);
+        renderRichResponse(advisoryResult, result.intelligence.rich_output, { reveal: true });
       } else {
         advisoryResult.textContent = [
           `توصية استشارية (لا تمنح قرارًا): ${result.advisory.recommendation}`,

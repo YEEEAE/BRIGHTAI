@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 // R12.8.2-G-D03 — AI Firewall investigation workspace controller.
 // Coordinates state, API adapters and the presentation sections. Server
 // responses are the only source of truth; AI never runs automatically and
@@ -231,6 +232,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       rebuildEvents(result.operation_id);
       updateEditorState('الحالة: اكتمل الفحص');
       renderAll();
+      revealAigasSurface(root.querySelector<HTMLElement>('[data-fwi-decision]'));
       try { await services.refresh(); } catch { /* parent refresh is best-effort */ }
       await loadChecks({ silent: true });
     } catch (error) {
@@ -729,7 +731,10 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       evidenceToggle.setAttribute('aria-expanded', String(!expanded));
       const detailId = evidenceToggle.getAttribute('aria-controls');
       const detail = detailId ? root.querySelector<HTMLElement>(`#${detailId}`) : null;
-      if (detail) detail.hidden = expanded;
+      if (detail) {
+        detail.hidden = expanded;
+        if (!expanded) revealAigasSurface(detail);
+      }
       return;
     }
     if (target.closest('[data-fwi-verify]')) {

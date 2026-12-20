@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse, type GenerativeUi, type RichOutput } from '../../../scripts/ai-response-renderer';
 import { ledgerEventLabel } from '../ledger/event-labels';
 import {
@@ -373,7 +374,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
       loadingDetail = false;
       selectedStep = null;
       renderDetail();
-      if (focusHeading) heading.focus?.();
+      if (focusHeading) {
+        heading.focus({ preventScroll: true });
+        revealAigasSurface(stepsHost);
+      }
       if (summaryState.dataset.state === 'loading' || summaryState.dataset.state === 'idle' || summaryState.dataset.state === 'blocked') {
         setSummaryState(writable ? 'idle' : 'blocked', writable
           ? 'جاهز لطلب التحليل الاستشاري عند الحاجة.'
@@ -457,9 +461,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
     summaryResult.replaceChildren();
     summaryResult.dataset.state = 'success';
     if (result.generative_ui) {
-      renderGenerativeUI(summaryResult, result.generative_ui);
+      renderGenerativeUI(summaryResult, result.generative_ui, { reveal: true });
     } else if (result.intelligence?.rich_output) {
-      renderRichResponse(summaryResult, result.intelligence.rich_output);
+      renderRichResponse(summaryResult, result.intelligence.rich_output, { reveal: true });
     } else {
       summaryResult.append(node('p', '', result.summary));
     }
@@ -1165,6 +1169,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     const note = node('p', 'kops-ai-note', 'مخرج استشاري لا يغيّر القرارات أو الحالات أو الأدلة الحتمية. الحالة المعروضة من الخادم.');
     wrapper.append(note);
     aiResult.append(wrapper);
+    revealAigasSurface(wrapper);
     setAiState('success', 'استُلم تحليل استشاري موثّق من النموذج.');
   }
 

@@ -4,3 +4,5 @@
 @import './foundations.css';
 @import './components.css';
 @import './shell.css';
+
+@import './motion.css';

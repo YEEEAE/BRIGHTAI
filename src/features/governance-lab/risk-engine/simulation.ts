@@ -1,3 +1,4 @@
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { evaluateRisk, RISK_METHOD } from '../../../engines/governance/index.mjs';
 import { renderComparisonTable, renderGenerativeUI, type GenerativeUi } from '../../../scripts/ai-response-renderer';
 import { riskLabels, type Assessment, type RiskScore, type WorkspaceServices } from './types';
@@ -56,9 +57,11 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
     const preview = evaluateRisk(axes()) as RiskScore;
     get('preview').textContent = `معاينة محلية · ${score(preview)} · المراجعة في السيناريو ${review(preview.risk_level === 'HIGH')}`;
     const differs = selected && (point(selected.result.proposed) !== point(preview) || selected.assumption !== assumption.value.trim());
+    get('status').toggleAttribute('data-aigas-stale', Boolean(differs) && !pending);
     get('status').textContent = pending ? 'جارٍ انتظار نتيجة المحاكاة…'
       : [message, differs ? 'النتيجة المعروضة تخص معاملات أو افتراضًا مختلفًا عن المسودة الحالية.' : ''].filter(Boolean).join(' ');
     submit.disabled = pending || restricted;
+    form.setAttribute('aria-busy', String(pending));
     updateMatrix();
   }
 
@@ -131,8 +134,11 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
 
   toggle.addEventListener('click', () => {
     if (!baseline) return;
-    setMode(body.hidden);
-    if (!body.hidden) likelihood.focus();
+    setMode(Boolean(body.hidden));
+    if (!body.hidden) {
+      likelihood.focus();
+      revealAigasSurface(body);
+    }
   });
   form.addEventListener('input', refreshDraft);
   get('reset').addEventListener('click', () => {
@@ -178,6 +184,7 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
       select.value = String(selected.number);
       message = 'اكتملت المحاكاة الحتمية.';
       showResults();
+      revealAigasSurface(get('results'));
     } catch (error) {
       if (ticket !== generation) return;
       const status = (error as { status?: number }).status;

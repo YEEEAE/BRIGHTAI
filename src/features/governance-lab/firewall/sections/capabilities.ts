@@ -88,13 +88,14 @@ function renderBody(body: HTMLElement, result: CapabilityResult | Advisory): voi
   const generic = result as CapabilityResult;
   if (generic.generative_ui) {
     renderGenerativeUI(body, generic.generative_ui, {
+      reveal: true,
       executeAction: async () => ({
         ok: false,
         message: 'الإجراءات المقترحة استشارية؛ نفّذها من المنتج المختص ضمن صلاحياتك.',
       }),
     });
   } else if (result.intelligence?.rich_output) {
-    renderRichResponse(body, result.intelligence.rich_output);
+    renderRichResponse(body, result.intelligence.rich_output, { reveal: true });
   } else if ('explanation' in result && typeof result.explanation === 'string') {
     const advisory = result as Advisory;
     body.append(node('p', '', advisory.explanation));
@@ -244,6 +245,7 @@ export function renderSimulationOutput(
   if (result.generative_ui) {
     const gui = node('div', 'fwi-ai-result__body');
     renderGenerativeUI(gui, result.generative_ui, {
+      reveal: true,
       executeAction: async () => ({ ok: false, message: 'المحاكاة استشارية حتمية ولا تنفّذ إجراء.' }),
     });
     target.append(gui);

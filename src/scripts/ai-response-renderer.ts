@@ -1,3 +1,5 @@
+import { revealAigasSurface } from './aigas-motion';
+
 // R12.7.1 — Safe client renderer for validated rich AI outputs v2.
 //
 // Accepts only the server-validated rich-output contract; creates DOM nodes and
@@ -953,6 +955,7 @@ export function renderRichResponse(target: HTMLElement, rich: RichOutput, option
     root.append(ctx ? wrapBlock(block, '', ctx) : renderBlock(block));
   });
   target.replaceChildren(root);
+  if (options.reveal) root.dataset.aigasReveal = '';
   target.classList.add('ai-rich');
 }
 
@@ -1022,8 +1025,9 @@ export type AnalyticalSelection = {
 
 export type AnalyticalSelectionState = { messageId: string; visualizationId: string; elementId: string } | null;
 
-export type GenerativeUiActionOutcome = { ok: boolean; message: string };
+export type GenerativeUiActionOutcome = { ok: boolean; message: string; focusTarget?: HTMLElement | null; outcomeUnknown?: boolean };
 export type GenerativeUiRenderOptions = {
+  reveal?: boolean;
   executeAction?: (action: GenerativeUiAction) => Promise<GenerativeUiActionOutcome>;
   onActionComplete?: (action: GenerativeUiAction, outcome: GenerativeUiActionOutcome) => void;
   messageId?: string;
@@ -1132,15 +1136,25 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
     const result = element('span', 'ai-gu-action-result');
     result.setAttribute('role', 'status');
     let busy = false;
+    const pending = element('p', 'ai-gu-action-pending');
+    pending.setAttribute('role', 'status');
     const run = async () => {
-      if (busy) return;
+      if (busy || !row.isConnected) return;
       busy = true;
       runButton.disabled = true;
       confirmButton.disabled = true;
       cancelButton.disabled = true;
-      runButton.textContent = 'جارٍ التنفيذ…';
+      result.textContent = 'جارٍ معالجة الإجراء…';
+      delete result.dataset.ok;
+      controls.setAttribute('aria-busy', 'true');
+      pending.textContent = 'جارٍ معالجة الإجراء المؤكد…';
+      if (confirmBox.open) pending.focus({ preventScroll: true });
+      let focusTarget: HTMLElement | null | undefined;
+      let outcomeUnknown = false;
       try {
         const outcome = await options.executeAction!(action);
+        focusTarget = outcome.focusTarget;
+        outcomeUnknown = outcome.outcomeUnknown === true;
         result.textContent = outcome.message;
         result.dataset.ok = String(outcome.ok);
         options.onActionComplete?.(action, outcome);
@@ -1149,31 +1163,69 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         result.dataset.ok = 'false';
       } finally {
         busy = false;
-        runButton.disabled = false;
+        runButton.disabled = outcomeUnknown;
         confirmButton.disabled = false;
         cancelButton.disabled = false;
-        runButton.textContent = 'تنفيذ الإجراء';
+        controls.removeAttribute('aria-busy');
+        pending.textContent = '';
+        if (confirmBox.open && confirmBox.isConnected) confirmBox.close();
+        if (focusTarget?.isConnected) focusTarget.focus();
+        else if (outcomeUnknown && result.isConnected) {
+          result.tabIndex = -1;
+          result.focus({ preventScroll: true });
+        }
       }
     };
-    const runButton = element('button', 'btn btn-secondary ai-gu-action-run', 'تنفيذ الإجراء');
+    const runButton = element('button', 'btn btn-secondary ai-gu-action-run', action.requires_confirmation ? 'مراجعة الإجراء' : 'تنفيذ الإجراء');
     runButton.type = 'button';
-    const confirmBox = element('div', 'ai-gu-action-confirm');
-    confirmBox.hidden = true;
-    confirmBox.setAttribute('role', 'group');
-    confirmBox.setAttribute('aria-label', 'تأكيد الإجراء');
-    confirmBox.append(element('span', 'ai-gu-confirm-text', 'يتطلب هذا الإجراء تأكيدًا صريحًا قبل التنفيذ. لا يُنفّذ أي إجراء تلقائيًا.'));
+    const confirmBox = element('dialog', 'ai-gu-action-dialog');
+    confirmBox.setAttribute('aria-label', `تأكيد الإجراء: ${action.label}`);
+    const confirmation = element('div', 'ai-gu-action-confirm');
+    confirmation.append(heading(action.label, 'ai-gu-action-label'));
+    if (action.reason) confirmation.append(element('p', 'ai-gu-action-reason', action.reason));
+    const resource = action.parameters?.resource_id;
+    if (action.action_id === 'human-gate.request-information') {
+      const effect = element('p', 'ai-gu-confirm-text', 'يرسل طلب معلومات للمراجعة ويتطلب صلاحية اتخاذ القرار. تبقى الموافقة بيد المراجع البشري.');
+      confirmation.append(effect);
+      if (typeof resource === 'string' && resource) {
+        const target = element('p', 'ai-gu-confirm-text', 'طلب المراجعة ');
+        target.append(element('bdi', '', resource));
+        confirmation.append(target);
+      }
+      const questions = action.parameters?.questions;
+      if (Array.isArray(questions)) {
+        const list = element('ul', 'ai-gu-confirm-text');
+        for (const question of questions.filter((item): item is string => typeof item === 'string').slice(0, 10)) {
+          list.append(element('li', '', question));
+        }
+        confirmation.append(list);
+      }
+    } else if (action.action_id === 'firewall.policy-draft' || action.action_id === 'risk-engine.assess') {
+      confirmation.append(element('p', 'ai-gu-confirm-text', 'يفتح نموذج القدرة لمراجعة المدخلات قبل إرسال طلب مستقل.'));
+    }
+    pending.tabIndex = -1;
+    confirmation.append(element('span', 'ai-gu-confirm-text', 'يتطلب هذا الإجراء تأكيدًا صريحًا قبل التنفيذ. لا يُنفّذ أي إجراء تلقائيًا.'));
     const confirmButton = element('button', 'btn btn-primary ai-gu-action-confirm-run', 'تأكيد التنفيذ');
     confirmButton.type = 'button';
     const cancelButton = element('button', 'btn btn-secondary ai-gu-action-cancel', 'إلغاء');
     cancelButton.type = 'button';
-    confirmBox.append(confirmButton, cancelButton);
+    confirmation.append(confirmButton, cancelButton, pending);
+    confirmBox.append(confirmation);
     if (action.requires_confirmation) {
-      runButton.addEventListener('click', () => { confirmBox.hidden = false; confirmButton.focus(); });
-      cancelButton.addEventListener('click', () => { confirmBox.hidden = true; runButton.focus(); });
+      runButton.setAttribute('aria-haspopup', 'dialog');
+      cancelButton.autofocus = true;
+      runButton.addEventListener('click', () => {
+        if (confirmBox.open) return;
+        confirmBox.showModal();
+        revealAigasSurface(confirmBox);
+      });
+      confirmBox.addEventListener('cancel', event => {
+        if (busy) event.preventDefault();
+      });
+      cancelButton.addEventListener('click', () => confirmBox.close());
       confirmButton.addEventListener('click', () => { void run(); });
     } else {
       runButton.addEventListener('click', () => { void run(); });
-      confirmBox.hidden = true;
     }
     const controls = element('div', 'ai-gu-action-controls');
     controls.append(runButton, confirmBox);
@@ -1356,5 +1408,6 @@ export function renderGenerativeUI(target: HTMLElement, ui: GenerativeUi, option
   if (actionsSection) root.append(actionsSection);
 
   target.replaceChildren(root);
+  if (options.reveal) root.dataset.aigasReveal = '';
   target.classList.add('ai-rich');
 }
