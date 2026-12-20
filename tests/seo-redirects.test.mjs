@@ -27,15 +27,20 @@ test('every public alias returns the same 301 destination and preserves the quer
         location: destination + query,
       }, `${method} ${source}`);
     }
-    assert.notEqual(publicRedirectForRequest('GET', destination), { status: 301, location: destination }, `self redirect: ${destination}`);
+    assert.equal(publicRedirectForRequest('GET', destination), undefined, `self redirect: ${destination}`);
   }
 });
 
-test('legacy Saudi search landing pages with trailing slashes resolve to their current equivalents', () => {
+test('legacy search and GSC sector URLs resolve to their current equivalents', () => {
   for (const [source, destination] of [
     ['/docs/ai-governance-saudi-arabia/', '/knowledge/ai-governance-saudi/'],
     ['/hub/ai-governance/', '/docs/topics/ai-governance/'],
     ['/docs/pdpl-ai-complete-guide/', '/knowledge/pdpl-and-ai/'],
+    ['/solutions/government-ai-governance/', '/solutions/government/'],
+    ['/solutions/healthcare-ai-governance/', '/solutions/healthcare/'],
+    ['/solutions/manufacturing-ai-governance/', '/solutions/manufacturing/'],
+    ['/solutions/banking-ai-governance/riyadh/', '/solutions/finance/'],
+    ['/kernel/scenarios/', '/kernel/'],
   ]) {
     assert.deepEqual(publicRedirectForRequest('GET', source, query), {
       status: 301,

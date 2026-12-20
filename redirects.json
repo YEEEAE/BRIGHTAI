@@ -405,6 +405,10 @@
       "destination": "/kernel/"
     },
     {
+      "source": "/kernel/scenarios/",
+      "destination": "/kernel/"
+    },
+    {
       "source": "/knowledge",
       "destination": "/docs/"
     },

@@ -5,6 +5,9 @@ yazeaqssffy@gmail.com
 
 حساب cloudflare : yazeedaiai0@gmail.com
 
+google consol : yazeed1job@gmail.com
+
+تحليلات قوقل :  zezo--09@hotmail.com
 ## Current Architecture — الوضع المعماري الحالي (موثّق 2026-11-26)
 
 - مصدر النشر: Astro 7.4.13 مع @astrojs/node 11.1.14 على Node 22.23.5، بإخراج SSR. بناء محلي ناجح ينتج 67 صفحة قابلة للفهرسة.
