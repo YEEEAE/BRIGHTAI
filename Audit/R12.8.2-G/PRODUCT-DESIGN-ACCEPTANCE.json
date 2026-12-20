@@ -1,4 +1,103 @@
 {
+  "G-D10.1": {
+    "git_baseline": "6610b790a64310406870359ce856191a7f2a6377",
+    "previous_gd10_status": "PARTIAL",
+    "overall_status": "COMPLETED — SOURCE SCOPE",
+    "source_implementation": "COMPLETED",
+    "visual_design_completion": "NOT RUN — OWNER DIRECTIVE",
+    "gd09_1_compatibility": "إلغاء الحركة عند إغلاق المحاكاة والفاحص فقط في Risk Engine. بقيت ملكية الطلب ونسخة التقييم وفحوص الاتساق وحد السيناريوهات ومسارات القدرات المحكومة على حالها.",
+    "findings": {
+      "MT-01": {
+        "status": "CLOSED",
+        "evidence": "aigas-motion.ts يراقب مسارات الإزالة المباشرة للسطح النشط طوال دخوله فقط، ويلغي الحركة عند فصل السطح أو إخفائه. تلغى الحركة أيضًا عند إغلاق فاحصي الدليل والمحاكاة وتبديل Astro ومغادرة الصفحة."
+      },
+      "MT-02": {
+        "status": "CLOSED",
+        "evidence": "يستخدم aigas-motion.ts مستمع تفضيل واحدًا أثناء وجود حركة برمجية، وتخضع الحركة التصريحية لاستعلام CSS. أزيل النبض المستمر لمؤشر Secure Chat."
+      },
+      "MT-03": {
+        "status": "CLOSED",
+        "evidence": "CSS يملك الإفصاحات الأصلية وحوار التأكيد وجذر المخرجات المنظمة ذي data-aigas-reveal. المتحكمات تملك دخول الأسطح المحددة بعد تغير الحالة. أزيل دخول ملخص Secure Chat المتداخل مع دخول الرسالة ودخول محتوى الفاحص المتكرر."
+      },
+      "MT-04": {
+        "status": "CLOSED",
+        "evidence": "مؤشر Secure Chat يتبع هوية الطلب، وتوصية Human Gate تتبع طلبها وسياق المراجعة. Ledger يعرض نتيجة أحدث إجراء على السطح المشترك، والقدرات تحفظ حالة الانتظار عند إعادة الاختيار."
+      },
+      "MT-05": {
+        "status": "CLOSED",
+        "evidence": "يظهر الرد المقبول فورًا وتتحرك الرسالة المسموحة الجديدة وحدها. قرار Firewall الحتمي يظهر فورًا. مسارا Generative UI وRich Output القائمان مستمران."
+      },
+      "MT-06": {
+        "status": "CLOSED",
+        "evidence": "إغلاق دليل Firewall يوقف دخوله. اختيار الاستشهاد نفسه في Secure Chat يحافظ على السياق من دون إعادة عرض الفاحص المفتوح. الإفصاحات الأصلية مستمرة في المنتجات الأخرى."
+      },
+      "MT-07": {
+        "status": "CLOSED",
+        "evidence": "يستخدم متحكم القدرات النموذج المسجل ويركز أول حقل عند الفتح، ويحفظ النموذج والانتظار عند إعادة اختيار القدرة. الإرسال مستقل عن الحركة والفتح."
+      },
+      "MT-08": {
+        "status": "CLOSED",
+        "evidence": "حوار التأكيد الأصلي يستخدم دخول CSS، ويبدأ من الإلغاء، ويقفل التأكيد أثناء المعالجة ويتجاهل أثر العرض عند إزالة صف الإجراء. الإرسال لا يعتمد على الحركة."
+      },
+      "MT-09": {
+        "status": "CLOSED",
+        "evidence": "يعيد Secure Chat التركيز إلى التحكم المقابل في الرسالة المحتفظ بها أو إلى المحرر عند حذفها. إغلاق الفاحص يستعيد المستدعي أو وجهة صالحة عند فقده. الحوارات المشتركة تستخدم المستدعي أو المعلم الرئيسي عند فقده. Firewall وRisk Engine يحافظان على استعادة التركيز عند إغلاق الفاحص."
+      },
+      "MT-10": {
+        "status": "CLOSED",
+        "evidence": "يستعيد Secure Chat موضع الرسالة الباقية عند إعادة الرسم بسبب حد الاحتفاظ ويبقي الفاحص والتحديد عند إلحاق الرسالة. Kernel يمرر الفاحص لأقرب محاذاة دون قفزة تركيز ثانية."
+      },
+      "MT-11": {
+        "status": "NOT APPLICABLE",
+        "evidence": "تجاوز المالك المعاينة المصادق عليها. المحاولة السابقة وصلت إلى بوابة Google. لا توجد لقطات قبول."
+      },
+      "MT-12": {
+        "status": "CLOSED",
+        "evidence": "حوار التأكيد يستخدم ارتفاع الشاشة الديناميكي وتمريرًا داخليًا ويلف المحتوى الطويل. معاينة المقاسات المحددة أُسقطت بتوجيه المالك."
+      }
+    },
+    "product_integrations": {
+      "Secure Chat": "هوية الطلب، مؤشر الانتظار، موضع القراءة، كشف الرد المسموح.",
+      "AI Firewall": "القرار الحتمي الفوري وإلغاء حركة الدليل عند إغلاقه.",
+      "Risk Engine": "إدارة دورة الحركة المشتركة عبر simulation.ts وexplorer.ts.",
+      "AIGAS Kernel": "اختيار المسار والفاحص السياقي.",
+      "Human Gate": "عزل رد الاستشارة حسب سياق المراجعة، وإفصاح الأدلة القائم.",
+      "Ledger": "إظهار نتيجة التحقق عبر الوحدة المشتركة، والإفصاح التصريحي القائم.",
+      "Shared Capabilities": "حالة الطلب عند إعادة الاختيار، ودورة الكشف المشتركة وحوار التأكيد."
+    },
+    "files_changed": [
+      "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json",
+      "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/features/governance-lab/firewall/controller.ts",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/kernel/controller.ts",
+      "src/features/governance-lab/ledger/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/risk-engine/simulation.ts",
+      "src/features/governance-lab/secure-chat/controller.ts",
+      "src/features/governance-lab/secure-chat/state/request-state.ts",
+      "src/features/governance-lab/secure-chat/styles/analytics.css",
+      "src/features/governance-lab/secure-chat/styles/conversation.css",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/aigas-motion.ts",
+      "src/scripts/aigas-ui.ts",
+      "src/styles/aigas/motion.css"
+    ],
+    "tools_used": [
+      "Git",
+      "shell",
+      "Chrome DevTools",
+      "frontend-design",
+      "impeccable"
+    ],
+    "visual_evidence": [],
+    "tests": "NOT RUN — OWNER DIRECTIVE",
+    "operational_acceptance": "NOT VERIFIED",
+    "production_readiness": "NOT CERTIFIED",
+    "handoff": "G-D11 عند استئناف المالك. مرجع 2_4/code.html. نقاط التكامل هي التحديد التحليلي، المصفوفة، الفاحص، الإفصاحات الأصلية، التنقل والسياق والحركة المشتركة.",
+    "verification": "Source review, git diff --check, JSON parse. No browser preview in the follow-up."
+  },
   "G-D09.1": {
     "git_baseline": "a785ed13b2d2cbd0f49756df5d542e5f93b3edbf",
     "gd09_baseline": "82d8ba1b044c4391c404d1bc3bae9bd253d1f532",

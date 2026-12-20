@@ -1,4 +1,4 @@
-import { revealAigasSurface } from '../../../scripts/aigas-motion';
+import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderRecordedLineChart } from '../../../scripts/ai-response-renderer';
 import { riskLabels, type Assessment, type Asset, type RiskScore } from './types';
 
@@ -214,9 +214,10 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     revealAigasSurface(inspector);
   });
   drawer.addEventListener('close', () => {
+    cancelAigasReveal(inspector);
     dock.append(inspector);
     toggle.setAttribute('aria-expanded', 'false');
-    if (!desktop.matches) toggle.focus();
+    if (!desktop.matches && document.activeElement === document.body) toggle.focus({ preventScroll: true });
   });
   desktop.addEventListener('change', () => {
     if (desktop.matches && drawer.open) drawer.close();

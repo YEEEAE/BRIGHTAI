@@ -50,7 +50,8 @@ export function createRequestState() {
       return { controller: next, epoch: sequence };
     },
     settle(active: AbortController | undefined): void {
-      if (controller === active) controller = undefined;
+      if (controller !== active) return;
+      controller = undefined;
       activePhase = 'idle';
     },
     abortWaiting(): void {

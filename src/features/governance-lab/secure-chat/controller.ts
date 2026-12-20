@@ -1,4 +1,4 @@
-import { revealAigasSurface } from '../../../scripts/aigas-motion';
+import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
@@ -286,6 +286,8 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function showProcessing(text: string | null) {
+    if (text && !processing.hidden && processing.textContent === text) return;
+    if (!text) cancelAigasReveal(processing);
     processing.hidden = !text;
     processing.textContent = text ?? '';
     messages.setAttribute('aria-busy', text ? 'true' : 'false');
@@ -399,7 +401,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const narrowInspector = inspectorNarrow.matches;
     inspectorToggle.hidden = !narrowInspector || !selection.hasContext;
     inspectorClose.hidden = !sourceInspectorDialog.open;
-    if (!narrowInspector && sourceInspectorDialog.open) sourceInspectorDialog.close();
+    if ((!narrowInspector || !selection.hasContext) && sourceInspectorDialog.open) closeInspector();
     if (!narrowInspector && sourceInspector.parentElement !== sourceInspectorSlot) sourceInspectorSlot.append(sourceInspector);
     inspectorToggle.setAttribute('aria-expanded', String(sourceInspectorDialog.open));
     inspectorToggle.setAttribute('aria-controls', 'sourceInspectorDrawer');
@@ -417,6 +419,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   function closeInspector() {
+    cancelAigasReveal(sourceInspector.querySelector<HTMLElement>('[data-sc-inspector-body]'));
     if (sourceInspectorDialog.open) sourceInspectorDialog.close();
   }
 
@@ -424,7 +427,12 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     const record = citationsByMessage.get(messageId);
     const citation = record?.citations.find(item => item.id === sourceId) ?? null;
     if (!citation) return;
+    const sameCitation = selection.activeSourceId === sourceId && selection.activeMessageId === messageId;
     selection.select(citation, messageId, chip ?? null);
+    if (sameCitation) {
+      if (inspectorNarrow.matches && !sourceInspectorDialog.open) openInspector();
+      return;
+    }
     applyAnalyticalMarks();
     for (const element of root.querySelectorAll<HTMLElement>('.sc-cite[data-cite-id]')) {
       const active = element.dataset.citeId === sourceId && element.dataset.citeMessage === messageId;
@@ -609,7 +617,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         assessment_id: operation.assessment,
         ...(catalog.scenarioId ? { synthetic: { scenario_id: catalog.scenarioId, parameters: { topic: topic.value, detail: detail.value } } } : {}),
       }, controller.signal);
-      if (controller.signal.aborted || epoch !== request.sequence) return;
+      if (controller.signal.aborted || epoch !== request.sequence || request.controller !== controller) return;
       request.lastEvidence = operation.result = result;
       updateContextDetails(result);
       const awaitingReview = ['GOVERNANCE_BLOCKED', 'PREFLIGHT'].includes(result.mode);
@@ -622,6 +630,22 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         const atBottomBeforeAppend = atBottom();
         const previousCount = conversation.turns.length;
         const appendOnly = previousCount + 2 <= MAX_RETAINED_TURNS && messages.childElementCount === previousCount;
+        const retainedOffset = Math.max(0, previousCount + 2 - MAX_RETAINED_TURNS);
+        const preserveReading = !appendOnly && !atBottomBeforeAppend;
+        const viewportTop = preserveReading ? scroll.getBoundingClientRect().top : 0;
+        const anchor = preserveReading
+          ? Array.from(messages.children).slice(retainedOffset).find(row => row.getBoundingClientRect().bottom > viewportTop)
+          : undefined;
+        const anchorIndex = anchor ? Number((anchor as HTMLElement).dataset.turnIndex) - retainedOffset : -1;
+        const anchorTop = anchor?.getBoundingClientRect().top;
+        const active = document.activeElement;
+        const focusedRow = !appendOnly && active instanceof HTMLElement && messages.contains(active)
+          ? active.closest<HTMLElement>('[data-turn-index]')
+          : null;
+        const controlSelector = 'button, a[href], summary, input, select, textarea, [tabindex]';
+        const focusedIndex = focusedRow
+          ? Array.from(focusedRow.querySelectorAll(controlSelector)).indexOf(active!)
+          : -1;
         conversation.turns.push({ turn: prompt }, { turn: reply, evidence: result });
         if (conversation.turns.length > MAX_RETAINED_TURNS) conversation.turns.splice(0, 2);
         conversation.history = result.context_receipt ? [prompt, reply] : [];
@@ -630,18 +654,38 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         store.touch(conversation);
         conversation.title = conversationTitle(conversation);
         if (result.model) modelStatus('النموذج متصل', true);
-        selection.clear();
-        renderInspector();
+        if (!appendOnly) {
+          selection.clear();
+          renderInspector();
+          syncInspectorMode();
+        }
         clearReview();
         renderMessages(appendOnly ? previousCount : 0);
-        revealAigasSurface(messages.lastElementChild as HTMLElement | null);
+        if (focusedRow && document.activeElement === document.body) {
+          const retainedIndex = Number(focusedRow.dataset.turnIndex) - retainedOffset;
+          const replacement = retainedIndex >= 0 && focusedIndex >= 0
+            ? messages.children.item(retainedIndex)?.querySelectorAll<HTMLElement>(controlSelector).item(focusedIndex)
+            : null;
+          if (replacement?.getClientRects().length && !replacement.matches(':disabled')) {
+            replacement.focus({ preventScroll: true });
+          } else {
+            input.focus({ preventScroll: true });
+          }
+        }
+        if (anchorTop !== undefined) {
+          const retained = messages.children.item(anchorIndex);
+          if (retained) scroll.scrollTop += retained.getBoundingClientRect().top - anchorTop;
+        }
+        if (result.decision === 'ALLOW') {
+          revealAigasSurface(messages.lastElementChild as HTMLElement | null);
+        }
         renderFollowUps();
         if (atBottomBeforeAppend) revealLatest();
       }
       setBanner('');
       if (!awaitingReview) updateJump();
     } catch (error) {
-      if (epoch !== request.sequence) return;
+      if (epoch !== request.sequence || request.controller !== controller) return;
       const failure = error as Error & { code?: string; status?: number };
       if (controller.signal.aborted) {
         setBanner('أُلغي انتظار الرد. قد تكون المعالجة بدأت بالفعل.');
@@ -661,16 +705,19 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
         }
       }
     } finally {
-      showProcessing(null);
-      request.settle(controller);
-      renderList();
-      renderFollowUps();
-      sync();
+      if (request.controller === controller) {
+        showProcessing(null);
+        request.settle(controller);
+        renderList();
+        renderFollowUps();
+        sync();
+      }
     }
   }
 
   function reset() {
     request.reset();
+    showProcessing(null);
     selection.clear();
     selection.markInspector(false);
     store.reset();
@@ -775,7 +822,11 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
 
   drawer.addEventListener('close', () => {
     get('toggleEvidenceBtn').setAttribute('aria-expanded', 'false');
-    if (!drawerTrigger?.isConnected) get('toggleEvidenceBtn').focus();
+    if (document.activeElement === document.body || drawer.contains(document.activeElement)) {
+      const target = drawerTrigger?.isConnected ? drawerTrigger : get('toggleEvidenceBtn');
+      target.focus({ preventScroll: true });
+    }
+    drawerTrigger = null;
   });
   drawer.addEventListener('click', event => {
     if (event.target !== drawer) return;
@@ -789,7 +840,11 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     inspectorClose.hidden = true;
     inspectorToggle.setAttribute('aria-expanded', 'false');
     const trigger = selection.trigger;
-    if (trigger?.isConnected) trigger.focus();
+    if (document.activeElement === document.body || sourceInspector.contains(document.activeElement)) {
+      const target = trigger?.isConnected && trigger.getClientRects().length ? trigger
+        : !inspectorToggle.hidden ? inspectorToggle : input;
+      target.focus({ preventScroll: true });
+    }
   });
   inspectorNarrow.addEventListener('change', syncInspectorMode);
   inspectorToggle.addEventListener('click', () => {

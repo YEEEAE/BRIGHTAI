@@ -1,4 +1,4 @@
-import { revealAigasSurface } from '../../../scripts/aigas-motion';
+import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { evaluateRisk } from '../../../engines/governance/index.mjs';
 import { renderComparisonTable, renderGenerativeUI } from '../../../scripts/ai-response-renderer';
 import type { Assessment, RiskScore, WorkspaceServices } from './types';
@@ -95,6 +95,10 @@ export function mountSimulation(root: HTMLElement, services: WorkspaceServices, 
   }
 
   function setMode(open: boolean) {
+    if (!open) {
+      cancelAigasReveal(body);
+      cancelAigasReveal(get('results'));
+    }
     body.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'العودة إلى مصفوفة التقييمات' : 'استكشاف سيناريو';

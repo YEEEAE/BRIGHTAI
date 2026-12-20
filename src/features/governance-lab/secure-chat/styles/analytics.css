@@ -325,21 +325,13 @@
 
 /* ── Motion: functional only, disabled under reduced motion ─────────── */
 @media (prefers-reduced-motion: no-preference) {
-  #secure-chat .sc-risk-summary,
-  #secure-chat .sc-analytical {
-    animation: sc-analytics-enter 180ms ease-out both;
-  }
-
   #secure-chat .ai-rich-matrix-cell,
   #secure-chat .ai-rich-matrix-point,
   #secure-chat .ai-rich-metric-select {
-    transition: outline-color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+    transition: outline-color var(--aigas-dur-state) var(--aigas-ease-state),
+      background-color var(--aigas-dur-state) var(--aigas-ease-state),
+      border-color var(--aigas-dur-state) var(--aigas-ease-state);
   }
-}
-
-@keyframes sc-analytics-enter {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────── */

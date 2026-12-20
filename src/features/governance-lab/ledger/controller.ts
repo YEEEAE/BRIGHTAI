@@ -1,4 +1,4 @@
-import { revealAigasSurface } from '../../../scripts/aigas-motion';
+import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import { mountExercise } from './exercise';
 import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
@@ -198,17 +198,23 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   ledgerType?.addEventListener('change', resetLedgerPage);
   ledgerPrev?.addEventListener('click', () => { ledgerPageIndex--; refreshLedgerPage(); });
   ledgerNext?.addEventListener('click', () => { ledgerPageIndex++; refreshLedgerPage(); });
+  let chainPresentation = 0;
   function action(selector: string, waiting: string, execute: () => Promise<string>) {
     const button = root.querySelector<HTMLButtonElement>(selector)!;
     button.addEventListener('click', async () => {
+      const presentation = ++chainPresentation;
       button.disabled = true;
+      cancelAigasReveal(chainResult);
       setResult(chainResult, waiting);
       button.setAttribute('aria-busy', 'true');
       try {
-        setResult(chainResult, await execute());
-        revealAigasSurface(chainResult);
+        const result = await execute();
+        if (presentation === chainPresentation && chainResult.isConnected) {
+          setResult(chainResult, result);
+          revealAigasSurface(chainResult);
+        }
       } catch (error) {
-        setResult(chainResult, (error as Error).message);
+        if (presentation === chainPresentation) setResult(chainResult, (error as Error).message);
       } finally {
         button.removeAttribute('aria-busy');
         button.disabled = false;

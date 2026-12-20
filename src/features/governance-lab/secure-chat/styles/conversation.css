@@ -377,9 +377,7 @@
   block-size: 8px;
   border-radius: 50%;
   background: var(--aigas-primary);
-  animation: sc-pulse 1s ease-in-out infinite alternate;
 }
-@keyframes sc-pulse { from { opacity: 0.25; } to { opacity: 1; } }
 
 /* Review panel */
 #secure-chat .sc-review-host { display: grid; gap: 10px; }

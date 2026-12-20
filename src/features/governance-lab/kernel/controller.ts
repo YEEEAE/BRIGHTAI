@@ -352,7 +352,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
 
   async function selectWorkflow(id: string, focusHeading = false) {
     if (busy) return;
-    if (selectedId !== id) {
+    const selectionChanged = selectedId !== id;
+    if (focusHeading && !selectionChanged && (loadingDetail || detail)) return;
+    if (selectionChanged) {
       selectedId = id;
       detail = null;
       selectedStep = null;
@@ -1288,9 +1290,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-open-inspector]')) {
     button.addEventListener('click', () => {
       if (!inspector) return;
-      inspector.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      inspector.scrollIntoView({ behavior: 'instant', block: 'nearest' });
       const focusTarget = inspector.querySelector<HTMLElement>('[data-inspector-focus]') ?? inspector;
-      focusTarget.focus();
+      focusTarget.focus({ preventScroll: true });
     });
   }
   opsRefresh?.addEventListener('click', () => void refreshAll());

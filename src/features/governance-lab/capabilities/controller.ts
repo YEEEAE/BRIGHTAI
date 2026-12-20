@@ -376,7 +376,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
 
   function selectCapability(capability: Capability, stateText = 'أدخل المدخلات ثم نفّذ') {
     if (selectedId === capability.id && inputsEl.hidden === false) {
-      setState(stateText);
+      if (!busy) setState(stateText);
       return;
     }
     selectedId = capability.id;

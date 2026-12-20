@@ -71,7 +71,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let writable = false;
   let selectedId: string | null = null;
   let deciding = false;
-  let asking = false;
+  let advisoryRequest: object | undefined;
+  const asking = () => advisoryRequest !== undefined;
   let creating = false;
 
   const selected = () => approvals.find(item => item.id === selectedId) ?? null;
@@ -87,7 +88,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   function syncControls() {
     const approval = selected();
-    const busy = deciding || asking || creating;
+    const busy = deciding || asking() || creating;
     const canDecide = writable && !!approval && approval.can_decide && approval.derived_status === 'PENDING' && !busy;
     submit.disabled = !canDecide;
     reset.disabled = busy;
@@ -104,15 +105,19 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     for (const chip of chips) chip.disabled = busy || !approvals.length;
   }
 
+  function clearAdvisory() {
+    advisoryRequest = undefined;
+    advisoryResult.removeAttribute('aria-busy');
+    advisoryResult.textContent = 'لم تُطلب توصية بعد.';
+  }
+
   function setSelected(id: string, focus = false) {
+    if (selectedId !== id) clearAdvisory();
     selectedId = id;
     deciding = false;
-    asking = false;
     showError(blockText(selected()));
     for (const input of decisionInputs) input.checked = false;
     rationale.value = '';
-    if (advisoryResult.dataset.approval !== id) advisoryResult.textContent = 'لم تُطلب توصية بعد.';
-    advisoryResult.dataset.approval = id;
     render();
     if (focus) requestTitle.focus({ preventScroll: false });
   }
@@ -454,8 +459,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   advisoryButton.addEventListener('click', async () => {
     const approval = selected();
-    if (!approval || asking) return;
-    asking = true;
+    if (!approval || !writable || approval.derived_status !== 'PENDING' || asking()) return;
+    const request = {};
+    advisoryRequest = request;
+    advisoryResult.setAttribute('aria-busy', 'true');
     syncControls();
     advisoryResult.textContent = 'جارٍ طلب التوصية من النموذج…';
     try {
@@ -465,6 +472,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         intelligence?: { rich_output?: import('../../../scripts/ai-response-renderer').RichOutput };
         generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
       }>(`approvals/${approval.id}/advisory`, {});
+      if (advisoryRequest !== request || !root.isConnected) return;
       if (result.generative_ui) {
         renderGenerativeUI(advisoryResult, result.generative_ui, { reveal: true });
       } else if (result.intelligence?.rich_output) {
@@ -480,10 +488,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       }
       await services.refresh();
     } catch (cause) {
-      advisoryResult.textContent = (cause as Error).message;
+      if (advisoryRequest === request) advisoryResult.textContent = (cause as Error).message;
     } finally {
-      asking = false;
-      syncControls();
+      if (advisoryRequest === request) {
+        advisoryRequest = undefined;
+        advisoryResult.removeAttribute('aria-busy');
+        syncControls();
+      }
     }
   });
 
@@ -549,10 +560,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   return {
     setWritable(value: boolean) {
+      if (writable !== value) clearAdvisory();
       writable = value;
       syncControls();
     },
     update(nextApprovals: Approval[], nextAssets: Asset[], nextAssessments: Assessment[], nextRole: string | null) {
+      const previous = selected();
+      const previousRole = role;
       approvals = nextApprovals;
       assets = nextAssets;
       assessments = nextAssessments;
@@ -568,6 +582,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         } else {
           selectedId = null;
         }
+      }
+      const current = selected();
+      if (previousRole !== role || previous?.id !== current?.id
+        || previous?.derived_status !== current?.derived_status || previous?.can_decide !== current?.can_decide) {
+        clearAdvisory();
       }
       render();
     },

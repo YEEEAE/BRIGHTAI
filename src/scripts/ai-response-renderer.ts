@@ -1,4 +1,3 @@
-import { revealAigasSurface } from './aigas-motion';
 
 // R12.7.1 — Safe client renderer for validated rich AI outputs v2.
 //
@@ -1144,10 +1143,10 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
       runButton.disabled = true;
       confirmButton.disabled = true;
       cancelButton.disabled = true;
-      result.textContent = 'جارٍ معالجة الإجراء…';
+      result.textContent = confirmBox.open ? '' : 'جارٍ معالجة الإجراء…';
       delete result.dataset.ok;
       controls.setAttribute('aria-busy', 'true');
-      pending.textContent = 'جارٍ معالجة الإجراء المؤكد…';
+      if (confirmBox.open) pending.textContent = 'جارٍ معالجة الإجراء المؤكد…';
       if (confirmBox.open) pending.focus({ preventScroll: true });
       let focusTarget: HTMLElement | null | undefined;
       let outcomeUnknown = false;
@@ -1157,7 +1156,7 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         outcomeUnknown = outcome.outcomeUnknown === true;
         result.textContent = outcome.message;
         result.dataset.ok = String(outcome.ok);
-        options.onActionComplete?.(action, outcome);
+        if (row.isConnected) options.onActionComplete?.(action, outcome);
       } catch (error) {
         result.textContent = error instanceof Error ? error.message : 'تعذر تنفيذ الإجراء.';
         result.dataset.ok = 'false';
@@ -1169,7 +1168,9 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
         controls.removeAttribute('aria-busy');
         pending.textContent = '';
         if (confirmBox.open && confirmBox.isConnected) confirmBox.close();
-        if (focusTarget?.isConnected) focusTarget.focus();
+        if (focusTarget?.isConnected && (row.isConnected || document.activeElement === document.body)) {
+          focusTarget.focus();
+        }
         else if (outcomeUnknown && result.isConnected) {
           result.tabIndex = -1;
           result.focus({ preventScroll: true });
@@ -1179,6 +1180,7 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
     const runButton = element('button', 'btn btn-secondary ai-gu-action-run', action.requires_confirmation ? 'مراجعة الإجراء' : 'تنفيذ الإجراء');
     runButton.type = 'button';
     const confirmBox = element('dialog', 'ai-gu-action-dialog');
+    confirmBox.dataset.aigasDialog = '';
     confirmBox.setAttribute('aria-label', `تأكيد الإجراء: ${action.label}`);
     const confirmation = element('div', 'ai-gu-action-confirm');
     confirmation.append(heading(action.label, 'ai-gu-action-label'));
@@ -1217,7 +1219,6 @@ function renderGovernedActions(ui: GenerativeUi, options: GenerativeUiRenderOpti
       runButton.addEventListener('click', () => {
         if (confirmBox.open) return;
         confirmBox.showModal();
-        revealAigasSurface(confirmBox);
       });
       confirmBox.addEventListener('cancel', event => {
         if (busy) event.preventDefault();

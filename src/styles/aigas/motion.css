@@ -27,6 +27,9 @@
   box-sizing: border-box;
   inline-size: min(31rem, calc(100% - 2rem));
   max-block-size: calc(100% - 2rem);
+  max-block-size: calc(100dvb - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: 0;
   margin: auto;
   color: var(--aigas-ink, CanvasText);
@@ -37,7 +40,9 @@
 
 .ai-gu-action-dialog .ai-gu-action-confirm {
   margin: 0;
-  padding: 1rem;
+  padding: clamp(0.75rem, 3vi, 1.25rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .ai-gu-action-pending {
@@ -45,8 +50,7 @@
 }
 
 .ai-gu-action-pending:empty {
-  margin: 0;
-  flex-basis: 0;
+  display: none;
 }
 
 .ai-gu-action-dialog .ai-gu-confirm-text {

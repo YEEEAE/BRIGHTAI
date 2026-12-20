@@ -134,7 +134,16 @@ export function initAigasUi() {
       // the closed dialog, never steal it from a control the user reached.
       const active = document.activeElement;
       const focusIdle = !active || active === document.body || dialog.contains(active);
-      if (opener?.isConnected && focusIdle) opener.focus();
+      if (!opener || !focusIdle) return;
+      if (opener.isConnected && opener.getClientRects().length && !opener.matches(':disabled')) {
+        opener.focus({ preventScroll: true });
+        return;
+      }
+      const main = document.querySelector<HTMLElement>('main');
+      if (main) {
+        if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
     });
   });
   document.querySelectorAll<HTMLElement>('[data-aigas-tabs]').forEach(bindTabs);
