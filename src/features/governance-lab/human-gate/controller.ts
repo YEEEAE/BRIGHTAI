@@ -1,4 +1,5 @@
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { assessmentLink, contextualLink, readContextParam } from '../shared/contextual-navigation';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -56,6 +57,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const queue = get<HTMLElement>('[data-approvals]');
   const eventList = get<HTMLElement>('[data-hg-event-list]');
   const openLedger = get<HTMLAnchorElement>('[data-hg-open-ledger]');
+  const relatedHost = root.querySelector<HTMLElement>('[data-hg-related]');
 
   const createForm = get<HTMLFormElement>('[data-approval-form]');
   const createTitle = get<HTMLInputElement>('#approval-title');
@@ -70,6 +72,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let role: string | null = null;
   let writable = false;
   let selectedId: string | null = null;
+  let linkedApproval = readContextParam('approval');
   let deciding = false;
   let advisoryRequest: object | undefined;
   const asking = () => advisoryRequest !== undefined;
@@ -131,6 +134,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       evidenceLabel.textContent = 'فتح الأدلة الداعمة';
       evidenceBody.replaceChildren(element('div', 'evidence-item', 'لا بيانات بعد. حمّل الطلبات من الخادم.'));
       stateTag.textContent = 'بانتظار التسجيل';
+      relatedHost?.replaceChildren();
+      if (relatedHost) relatedHost.hidden = true;
       return;
     }
     const status = approval.derived_status;
@@ -143,12 +148,37 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     requestTitle.textContent = approval.title;
     requestSummary.textContent = approval.description
       ?? 'لا يوجد وصف إضافي مسجّل لهذا الطلب. راجع الأدلة المرتبطة أدناه قبل القرار.';
+    renderRelated(approval);
     evidenceLabel.textContent = `فتح الأدلة الداعمة (${approval.events.length} أحداث مرتبطة)`;
     renderEvidence(approval);
     stateTag.textContent = approval.decision
       ? `مسجّل: ${decisionLabels[approval.decision] ?? approval.decision}`
       : statusLabels[status] ?? status;
     renderTransitions(approval);
+  }
+
+  function renderRelated(approval: Approval) {
+    if (!relatedHost) return;
+    relatedHost.replaceChildren();
+    const links: HTMLAnchorElement[] = [];
+    const assessmentHref = approval.assessment ? assessmentLink(approval.assessment.id) : null;
+    if (assessmentHref) {
+      const link = element('a', 'hg-inline-link', 'عرض التقييم المرتبط في محرك المخاطر');
+      link.href = assessmentHref;
+      links.push(link);
+    }
+    const ledgerHref = contextualLink('ledger', 'event', approval.id);
+    if (ledgerHref) {
+      const link = element('a', 'hg-inline-link', 'فتح أحداث الطلب في سجل الأدلة');
+      link.href = ledgerHref;
+      links.push(link);
+    }
+    if (!links.length) {
+      relatedHost.hidden = true;
+      return;
+    }
+    for (const link of links) relatedHost.append(link);
+    relatedHost.hidden = false;
   }
 
   function evidenceItem(title: string, text: string, meta?: string) {
@@ -572,6 +602,16 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       assessments = nextAssessments;
       role = nextRole;
       updateCreateOptions();
+      if (linkedApproval) {
+        if (approvals.some(item => item.id === linkedApproval)) {
+          if (selectedId !== linkedApproval) clearAdvisory();
+          selectedId = linkedApproval;
+          for (const input of decisionInputs) input.checked = false;
+          rationale.value = '';
+          showError(blockText(selected()));
+        }
+        linkedApproval = null;
+      }
       if (!approvals.some(item => item.id === selectedId)) {
         const preferred = approvals.find(item => item.derived_status === 'PENDING') ?? approvals[0] ?? null;
         if (preferred) {

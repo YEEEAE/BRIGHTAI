@@ -5,6 +5,7 @@ import { mountSimulation } from './simulation';
 import { mountExplorer, requiresReview } from './explorer';
 import { resourceMessages, riskLabels, scenarios, type ResourceState } from './types';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { readContextParam, humanGateApprovalLink, kernelWorkflowLink, firewallCheckLink, contextualLink } from '../shared/contextual-navigation';
 import type { Advisory, Assessment, Asset, RiskScore, WorkspaceServices } from './types';
 
 const scoreText = (score: RiskScore) => `${riskLabels[score.risk_level]} · ${score.score}/9`;
@@ -37,6 +38,8 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   let saving = false;
   let asking = false;
   let selectionGeneration = 0;
+  let selectionRestored = false;
+  const linkedAssessment = readContextParam('assessment');
   const simulation = mountSimulation(root, services, () => explorer.renderMatrix());
   const explorer = mountExplorer(root, render, simulation);
 
@@ -92,14 +95,21 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     for (const entry of entries) {
       const payload = entry.payload;
       const workflow = payload?.workflow_id;
-      if (typeof workflow === 'string' && workflow) links.set(`/app/lab/kernel/?workflow=${encodeURIComponent(workflow)}`, 'فتح مسار العمل المرتبط في Kernel');
+      const workflowHref = kernelWorkflowLink(workflow);
+      if (workflowHref) links.set(workflowHref, 'عرض مسار العمل المرتبط في Kernel');
       const check = payload?.operation_id ?? payload?.check_id;
       if (entry.event_type === 'firewall.checked' && typeof check === 'string' && check) {
-        links.set(`/app/lab/firewall/?check=${encodeURIComponent(check)}`, 'فتح فحص جدار الحماية المرتبط');
+        const checkHref = firewallCheckLink(check);
+        if (checkHref) links.set(checkHref, 'فتح فحص جدار الحماية المرتبط');
       }
       if (entry.event_type === 'secure_chat.preflight' && current) {
-        links.set(`/app/lab/secure-chat/?assessment=${encodeURIComponent(current.id)}`, 'فتح التقييم في Secure Chat');
+        const chatHref = contextualLink('secure-chat', 'assessment', current.id);
+        if (chatHref) links.set(chatHref, 'فتح التقييم في Secure Chat');
       }
+    }
+    for (const approval of approvals.filter(item => item.assessment?.id === current?.id)) {
+      const approvalHref = humanGateApprovalLink(approval.id);
+      if (approvalHref) links.set(approvalHref, 'فتح طلب المراجعة المرتبط في Human Gate');
     }
     get('risk-product-links').replaceChildren(...Array.from(links, ([href, label]) => {
       const item = document.createElement('li');
@@ -334,6 +344,16 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
       explorer.update(assets, assessments, undefined,
         states.assessments === 'available' || states.assessments === 'empty' ? '' : resourceMessages[states.assessments],
         states.assets !== 'restricted');
+      if (!selectionRestored && (states.assessments === 'available' || states.assessments === 'empty')) {
+        selectionRestored = true;
+        if (linkedAssessment) {
+          if (!explorer.selectLinkedAssessment(linkedAssessment)) {
+            explorer.setNotice('التقييم المرتبط من الرابط السابق غير متاح ضمن البيانات المصرح بها لهذه المساحة.');
+          }
+        } else {
+          explorer.restoreSelection();
+        }
+      }
     },
   };
 }

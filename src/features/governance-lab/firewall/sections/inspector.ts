@@ -2,6 +2,9 @@
 // Renders verified facts, available capabilities, missing information and
 // related resources for the selected event. No AI runs without user action.
 import { clear, fact, node, setState } from '../dom';
+import {
+  assessmentLink, humanGateApprovalLink, kernelWorkflowLink,
+} from '../../shared/contextual-navigation';
 import { formatTime, scenarioLabel, shortHash, type InvestigationEvent } from '../model';
 
 export type InspectorView = {
@@ -14,6 +17,8 @@ export type InspectorView = {
   riskScore?: number | null;
   approvalStatus?: string | null;
   workflowState?: string | null;
+  assessmentId?: string | null;
+  approvalId?: string | null;
 };
 
 export function renderInspector(root: HTMLElement, view: InspectorView): void {
@@ -100,9 +105,17 @@ export function renderInspector(root: HTMLElement, view: InspectorView): void {
         links.push(link);
       };
       if (event.evidenceHash) addLink('الدليل في سجل الأدلة', '#ledger', { fwiEvidence: event.evidenceHash });
-      if (event.workflowId) addLink(`مسار العمل ${shortHash(event.workflowId, 8)}`, '/app/lab/kernel/');
-      if (view.riskLevel) addLink('تقييم المخاطر', '/app/lab/risk-engine/');
-      if (view.approvalStatus) addLink(`المراجعة البشرية · ${view.approvalStatus}`, '/app/lab/human-gate/');
+      if (event.workflowId) {
+        addLink(`مسار العمل ${shortHash(event.workflowId, 8)}`, kernelWorkflowLink(event.workflowId) ?? '/app/lab/kernel/');
+      }
+      if (view.riskLevel || view.assessmentId) {
+        const href = view.assessmentId ? assessmentLink(view.assessmentId) : null;
+        addLink(href ? 'عرض التقييم المرتبط' : 'فتح مساحة محرك المخاطر', href ?? '/app/lab/risk-engine/');
+      }
+      if (view.approvalStatus || view.approvalId) {
+        const href = view.approvalId ? humanGateApprovalLink(view.approvalId) : null;
+        addLink(href ? `فتح طلب المراجعة · ${view.approvalStatus ?? ''}`.trim() : 'فتح البوابة البشرية', href ?? '/app/lab/human-gate/');
+      }
       if (!links.length) resourcesHost.append(node('p', 'fwi-empty-note', 'لا توجد موارد مرتبطة إضافية لهذا الحدث.'));
       else for (const link of links) resourcesHost.append(link);
     }

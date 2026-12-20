@@ -4,6 +4,9 @@
 // those assessments, and the ledger chronology for the workflow.
 import { badge, clear, node, setState } from '../dom';
 import {
+  assessmentLink, humanGateApprovalLink, kernelWorkflowLink, ledgerEventLink,
+} from '../../shared/contextual-navigation';
+import {
   approvalStatusText, describeLedgerEvent, formatTime, kindText, riskText, shortHash, sourceProduct, stateText,
   type InvestigationEvent, type LinkedApproval, type LinkedAssessment,
 } from '../model';
@@ -87,8 +90,8 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
     }
     workflowHost.append(dl);
     if (workflow.terminal) workflowHost.append(badge('مسار منتهٍ', 'restricted'));
-    const link = node('a', 'fwi-context-link', 'فتح مساحة Kernel');
-    link.href = '/app/lab/kernel/';
+    const link = node('a', 'fwi-context-link', 'فتح مسار العمل في Kernel');
+    link.href = kernelWorkflowLink(workflow.id) ?? '/app/lab/kernel/';
     workflowHost.append(link);
   }
 
@@ -108,6 +111,12 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
         li.append(node('p', 'fwi-hint', `المستوى المتبقي: ${riskText(item.residualLevel)}`));
       }
       li.append(node('time', 'fwi-mono fwi-hint', formatTime(item.entry.created_at)));
+      const assessmentHref = assessmentLink(item.assessmentId);
+      if (assessmentHref) {
+        const link = node('a', 'fwi-context-link', 'عرض التقييم في محرك المخاطر');
+        link.href = assessmentHref;
+        li.append(link);
+      }
       list.append(li);
     }
     riskHost.append(list);
@@ -125,6 +134,12 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
           node('span', 'fwi-hint', `تقييم ${shortHash(assessment.id, 8)}`),
         );
         li.append(head);
+        const assessmentHref = assessmentLink(assessment.id);
+        if (assessmentHref) {
+          const link = node('a', 'fwi-context-link', 'عرض التقييم في محرك المخاطر');
+          link.href = assessmentHref;
+          li.append(link);
+        }
         list.append(li);
       }
       riskHost.append(list);
@@ -165,6 +180,12 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
       li.append(head);
       if (approval.title) li.append(node('p', '', approval.title));
       if (approval.at) li.append(node('time', 'fwi-mono fwi-hint', formatTime(approval.at)));
+      const approvalHref = humanGateApprovalLink(approval.id);
+      if (approvalHref) {
+        const link = node('a', 'fwi-context-link', 'فتح طلب المراجعة في Human Gate');
+        link.href = approvalHref;
+        li.append(link);
+      }
       list.append(li);
     }
     gateHost.append(list);
@@ -186,6 +207,12 @@ export function renderContext(root: HTMLElement, view: ContextView): void {
         node('span', 'aigas-timeline__title', describeLedgerEvent(entry.event_type)),
         node('span', 'aigas-timeline__note', `${source} · ${shortHash(entry.hash, 10)}`),
       );
+      const eventHref = ledgerEventLink(entry.id);
+      if (eventHref) {
+        const link = node('a', 'fwi-context-link', 'فتح الحدث في سجل الأدلة');
+        link.href = eventHref;
+        item.append(link);
+      }
       ledgerHost.append(item);
     }
   }

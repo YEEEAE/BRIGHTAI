@@ -481,6 +481,9 @@
   margin: 0 0 14px;
 }
 #secure-chat .drawer-kv dt { font-size: 12px; color: var(--aigas-ink-subtle); }
+#secure-chat .drawer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block: 8px; }
+#secure-chat .drawer-links[hidden] { display: none; }
+#secure-chat .drawer-link { font-size: 13px; color: var(--aigas-accent, var(--aigas-ink)); text-decoration: underline; text-underline-offset: 3px; }
 #secure-chat .drawer-kv dd {
   margin: 0;
   font-size: 13px;

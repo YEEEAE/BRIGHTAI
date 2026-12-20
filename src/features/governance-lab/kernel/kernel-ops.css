@@ -540,3 +540,36 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* R12.8.2-G-D11 — timeline event selection and contextual event facts. */
+.kops-activity-select {
+  align-self: flex-start;
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-sm);
+  background: var(--aigas-surface);
+  color: var(--aigas-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--aigas-transition-state);
+}
+.kops-activity-select:hover { border-color: var(--aigas-primary); }
+.kops-activity-select[aria-pressed="true"] {
+  border-color: var(--aigas-primary);
+  background: var(--aigas-surface-low);
+  font-weight: 600;
+}
+.kops-activity-item[data-selected="true"],
+.kops-evidence-item[data-selected="true"] {
+  box-shadow: inset 3px 0 0 var(--aigas-primary);
+  background: var(--aigas-surface-low);
+}
+.kops-event-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-block-start: 8px;
+}

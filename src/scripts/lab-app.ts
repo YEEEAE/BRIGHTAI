@@ -12,6 +12,7 @@ import { ledgerEventDisplay } from '../features/governance-lab/ledger/event-labe
 import { mountRisk } from '../features/governance-lab/risk-engine/controller';
 import type { Assessment, Asset } from '../features/governance-lab/risk-engine/types';
 import { mountSecureChat } from '../features/governance-lab/secure-chat/controller';
+import { contextualLink } from '../features/governance-lab/shared/contextual-navigation';
 import type { Approval } from '../features/governance-lab/human-gate/types';
 import { trialClockText, trialCountdown, trialDate, trialStateLabel } from '../features/trial/lifecycle/presentation';
 import type { TrialLifecycle } from '../features/trial/lifecycle/presentation';
@@ -166,7 +167,8 @@ function start(root: HTMLElement) {
   let mounted = false;
 
   function openEvidence(reference: string) {
-    location.assign(`/app/lab/ledger/?event=${encodeURIComponent(reference)}`);
+    const href = contextualLink('ledger', 'event', reference);
+    if (href) location.assign(href);
   }
 
   function prepareReview(assessment: Assessment) {
@@ -471,7 +473,7 @@ function start(root: HTMLElement) {
       if (ledger) {
         ledger.update(ledgerEntries.entries, lifecycle.can_write);
         const wanted = new URL(location.href).searchParams.get('event');
-        if (wanted) ledger.filter(wanted);
+        if (wanted) ledger.selectEvent(wanted);
       }
       if (firewall) firewall.setHistory(ledgerEntries.entries.slice().reverse());
       if (kernel) kernel.setWorkspace({

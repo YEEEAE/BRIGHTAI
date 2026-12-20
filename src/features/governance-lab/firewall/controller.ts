@@ -20,6 +20,7 @@ import {
 import { renderEvidence, type ChainState } from './sections/evidence';
 import { renderContext } from './sections/context';
 import { renderInspector } from './sections/inspector';
+import { readContextParam } from '../shared/contextual-navigation';
 import {
   scenarios, type Advisory, type CapabilityInfo, type CapabilityResult, type FirewallCheckRow,
   type Inspection, type LedgerEntry, type Scenario, type WorkflowDetail, type WorkspaceServices,
@@ -107,7 +108,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   // ── Selection and events ─────────────────────────────────────────────────
-  let linkedCheck = new URLSearchParams(location.search).get('check');
+  let linkedCheck = readContextParam('check');
   function rebuildEvents(preferred?: string | null) {
     const previous = state.selectedId;
     state.events = buildEvents(state.checks, state.ledger);
@@ -602,6 +603,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     }
 
     const directRisk = event ? linkedAssessments(event, state.ledger)[0] : null;
+    const directApproval = event ? linkedApprovals(event, state.ledger)[0] : null;
     const workflowAssessment = workflowDetail?.assessments?.[0] ?? null;
     const riskLevel = directRisk?.riskLevel ?? workflowAssessment?.risk_level ?? null;
     const riskScore = directRisk?.score ?? (typeof workflowAssessment?.score === 'number' ? workflowAssessment.score : null);
@@ -615,6 +617,8 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       riskScore,
       approvalStatus: approvalSummary(event, state.ledger),
       workflowState: workflowDetail?.workflow.state ?? null,
+      assessmentId: directRisk?.assessmentId ?? workflowAssessment?.id ?? null,
+      approvalId: directApproval?.approvalId ?? workflowDetail?.approvals?.[0]?.id ?? null,
     });
 
     if (modeChip) modeChip.textContent = state.writable ? 'مساحة قابلة للكتابة' : 'قراءة فقط';

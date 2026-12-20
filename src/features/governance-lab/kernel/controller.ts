@@ -2,6 +2,10 @@ import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse, type GenerativeUi, type RichOutput } from '../../../scripts/ai-response-renderer';
 import { ledgerEventLabel } from '../ledger/event-labels';
 import {
+  assessmentLink, firewallCheckLink, humanGateApprovalLink, ledgerEventLink,
+  payloadResourceLinks, productWorkspaceLink, readContextParam, type ProductSlug,
+} from '../shared/contextual-navigation';
+import {
   AI_ACTIONS, activityCategory, approvalStatusCounts, approvalStatusText, blockedCodes,
   errorCode, errorMessage, errorStatus, firewallActionLabels, formatDate, isProductEnabled,
   kindText, productArabicText, productText, riskExposure, riskLevelCounts, riskText,
@@ -11,6 +15,19 @@ import {
   type MetricView, type WorkflowDetail, type WorkflowSummary,
 } from './model';
 import { renderDistribution, renderWorkflowFlow } from './visuals';
+
+type TimelineSelection = {
+  id: string;
+  sequence_no: number;
+  event_type: string;
+  hash?: string | null;
+  created_at: string;
+  payload?: Record<string, unknown>;
+  product?: string | null;
+  state?: string | null;
+};
+
+const PRODUCT_SLUGS: readonly ProductSlug[] = ['kernel', 'firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
 
 type SummaryResult = {
   summary: string;
@@ -112,6 +129,9 @@ export function mountKernel(root: HTMLElement, services: Services) {
   const inspectorRelations = root.querySelector<HTMLElement>('[data-inspector-relations]');
   const inspectorEvidence = root.querySelector<HTMLElement>('[data-inspector-evidence]');
   const inspectorEvidenceState = root.querySelector<HTMLElement>('[data-inspector-evidence-state]');
+  const inspectorEvent = root.querySelector<HTMLElement>('[data-inspector-event]');
+  const inspectorEventFacts = root.querySelector<HTMLElement>('[data-inspector-event-facts]');
+  const inspectorEventLinks = root.querySelector<HTMLElement>('[data-inspector-event-links]');
   const aiResult = root.querySelector<HTMLElement>('[data-kernel-ai-result]');
   const aiState = root.querySelector<HTMLElement>('[data-kernel-ai-state]');
   const palette = root.querySelector<HTMLDialogElement>('[data-ops-palette]');
@@ -122,9 +142,10 @@ export function mountKernel(root: HTMLElement, services: Services) {
   let workflowsLoaded = false;
   let workflowsError = '';
   let filterQuery = '';
-  let selectedId: string | null = new URLSearchParams(location.search).get('workflow');
+  let selectedId: string | null = readContextParam('workflow');
   let detail: WorkflowDetail | null = null;
   let selectedStep: number | null = null;
+  let selectedTimelineEvent: TimelineSelection | null = null;
   let writable = false;
   let loadingList = false;
   let loadingDetail = false;
@@ -358,6 +379,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
       selectedId = id;
       detail = null;
       selectedStep = null;
+      selectedTimelineEvent = null;
       clearSummaryOutput();
       clearAiOutput();
       setSummaryState(writable ? 'idle' : 'blocked', writable
@@ -416,6 +438,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
         selectedId = null;
         detail = null;
         selectedStep = null;
+        selectedTimelineEvent = null;
         clearSummaryOutput();
         clearAiOutput();
         renderList();
@@ -538,14 +561,91 @@ export function mountKernel(root: HTMLElement, services: Services) {
     renderInspector();
   }
 
+  function renderInspectorEvent() {
+    if (!inspectorEvent || !inspectorEventFacts) return;
+    const event = selectedTimelineEvent;
+    if (!event) {
+      inspectorEvent.hidden = true;
+      inspectorEventFacts.replaceChildren();
+      inspectorEventLinks?.replaceChildren();
+      return;
+    }
+    inspectorEvent.hidden = false;
+    inspectorEventFacts.replaceChildren();
+    factRow(inspectorEventFacts, 'نوع الحدث', `${ledgerEventLabel(event.event_type)} · ${event.event_type}`, true);
+    factRow(inspectorEventFacts, 'معرّف الحدث', event.id, true);
+    factRow(inspectorEventFacts, 'التسلسل', `#${event.sequence_no}`);
+    factRow(inspectorEventFacts, 'الوقت', formatDate(event.created_at));
+    if (event.hash) factRow(inspectorEventFacts, 'البصمة', shortHash(event.hash, 20), true);
+    if (event.product) factRow(inspectorEventFacts, 'المنتج', productArabicText(event.product));
+    if (event.state) factRow(inspectorEventFacts, 'الحالة المسجلة', stateText(event.state));
+    if (!inspectorEventLinks) return;
+    inspectorEventLinks.replaceChildren();
+    const enabled = (slug: string) => (summaryLoaded ? isProductEnabled(summary, slug) : true);
+    const eventHref = ledgerEventLink(event.id);
+    if (eventHref) {
+      if (enabled('ledger')) {
+        const link = node('a', 'kops-relation__link', 'عرض الحدث في سجل الأدلة');
+        link.href = eventHref;
+        inspectorEventLinks.append(link);
+      } else {
+        inspectorEventLinks.append(node('span', 'kops-badge', 'سجل الأدلة غير مشمول'));
+      }
+    }
+    for (const related of payloadResourceLinks(event.payload, event.event_type)) {
+      const slug = related.kind === 'assessment' ? 'risk-engine'
+        : related.kind === 'approval' ? 'human-gate'
+          : related.kind === 'check' ? 'firewall' : 'kernel';
+      if (!enabled(slug)) continue;
+      const link = node('a', 'kops-relation__link', related.label);
+      link.href = related.href;
+      inspectorEventLinks.append(link);
+    }
+    if (activityFilter !== 'ALL' && activityCategory(event.event_type) !== activityFilter) {
+      inspectorEventLinks.append(node('span', 'kops-hint', 'الحدث المحدد خارج تصفية النشاط الحالية.'));
+    }
+  }
+
+  function focusTimelineButton(eventId: string) {
+    root.querySelector<HTMLButtonElement>(`[data-timeline-event="${CSS.escape(eventId)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function selectTimelineEvent(event: TimelineSelection, focus = true) {
+    if (selectedTimelineEvent?.id === event.id) return;
+    selectedTimelineEvent = event;
+    renderActivity();
+    renderInspector();
+    revealAigasSurface(inspectorEvent);
+    if (focus) focusTimelineButton(event.id);
+  }
+
   function renderInspector() {
     if (!inspector) return;
     const summaryEntry = currentSummary();
     const workflow = detail?.workflow ?? summaryEntry;
     if (!selectedId || !workflow) {
+      if (selectedTimelineEvent) {
+        if (inspectorEmpty) inspectorEmpty.hidden = true;
+        if (inspectorBody) inspectorBody.hidden = false;
+        if (inspectorKind) inspectorKind.textContent = 'حدث من الخط الزمني';
+        if (inspectorTitle) inspectorTitle.textContent = 'حدث محدد من نشاط المساحة';
+        if (inspectorId) inspectorId.textContent = selectedTimelineEvent.id;
+        if (inspectorFacts) inspectorFacts.replaceChildren();
+        if (inspectorTransition) { inspectorTransition.replaceChildren(); inspectorTransition.hidden = true; }
+        if (inspectorRelations) inspectorRelations.replaceChildren();
+        if (inspectorEvidence) inspectorEvidence.replaceChildren();
+        if (inspectorEvidenceState) {
+          inspectorEvidenceState.dataset.state = 'idle';
+          inspectorEvidenceState.textContent = 'اختر مسار عمل لعرض أحداث دليله المرتبطة.';
+        }
+        renderInspectorEvent();
+        syncAiButtons();
+        return;
+      }
       if (inspectorEmpty) inspectorEmpty.hidden = false;
       if (inspectorBody) inspectorBody.hidden = true;
       if (inspectorTitle) inspectorTitle.textContent = 'لم يُحدد عنصر';
+      renderInspectorEvent();
       syncAiButtons();
       return;
     }
@@ -580,11 +680,31 @@ export function mountKernel(root: HTMLElement, services: Services) {
         factRow(list, 'الوقت', formatDate(step.created_at));
         if (step.hash) factRow(list, 'بصمة الانتقال', shortHash(step.hash, 20), true);
         section.append(list);
+        const ledgerEnabled = summaryLoaded ? isProductEnabled(summary, 'ledger') : true;
+        const stepEventHref = step.event_id ? ledgerEventLink(step.event_id) : null;
+        if (stepEventHref) {
+          if (ledgerEnabled) {
+            const link = node('a', 'kops-relation__link', 'عرض حدث الدليل المرتبط بالانتقال');
+            link.href = stepEventHref;
+            section.append(link);
+          } else {
+            section.append(node('span', 'kops-badge', 'سجل الأدلة غير مشمول'));
+          }
+        }
+        if (step.product && (PRODUCT_SLUGS as readonly string[]).includes(step.product)) {
+          const slug = step.product as ProductSlug;
+          if (!summaryLoaded || isProductEnabled(summary, slug)) {
+            const link = node('a', 'kops-relation__link', 'فتح مساحة المنتج للانتقال');
+            link.href = productWorkspaceLink(slug);
+            section.append(link);
+          }
+        }
         inspectorTransition.append(section);
       }
     }
     renderRelations(workflow);
     renderEvidenceTimeline();
+    renderInspectorEvent();
     syncAiButtons();
   }
 
@@ -594,7 +714,7 @@ export function mountKernel(root: HTMLElement, services: Services) {
     item.append(main);
     if (note) item.append(node('span', 'kops-relation__note', note));
     if (href) {
-      const link = node('a', 'kops-relation__link', 'فتح المنتج');
+      const link = node('a', 'kops-relation__link', 'فتح المورد');
       link.href = href;
       item.append(link);
     } else {
@@ -613,26 +733,27 @@ export function mountKernel(root: HTMLElement, services: Services) {
       count += 1;
       const label = `تقييم مخاطر · ${riskText(assessment.risk_level)} · الدرجة ${Number(assessment.score ?? 0)}/9`;
       group.append(relationLink(label,
-        enabled('risk-engine') ? `/app/lab/risk-engine/` : null,
+        enabled('risk-engine') ? assessmentLink(assessment.id) : null,
         `${assessment.id.slice(0, 8)}… · ${formatDate(assessment.created_at)}`));
     }
     for (const approval of detail?.approvals ?? []) {
       count += 1;
       group.append(relationLink(
         `طلب مراجعة بشرية · ${approvalStatusText(approval.status ?? approval.derived_status ?? 'PENDING')}`,
-        enabled('human-gate') ? `/app/lab/human-gate/` : null,
+        enabled('human-gate') ? humanGateApprovalLink(approval.id) : null,
         `${approval.id.slice(0, 8)}… · ${formatDate(approval.created_at)}`));
     }
     const checkIds = workflow.links?.check_ids ?? [];
     for (const checkId of checkIds.slice(0, 6)) {
       count += 1;
-      group.append(relationLink('فحص جدار حماية مرتبط', enabled('firewall') ? '/app/lab/firewall/' : null, `${checkId.slice(0, 8)}…`));
+      group.append(relationLink('فحص جدار حماية مرتبط', enabled('firewall') ? firewallCheckLink(checkId) : null, `${checkId.slice(0, 8)}…`));
     }
     const evidenceEvents = detail?.workflow.evidence_events ?? [];
     if (evidenceEvents.length) {
+      const latest = evidenceEvents[evidenceEvents.length - 1];
       count += 1;
-      group.append(relationLink(`${evidenceEvents.length} حدث دليل مرتبط`, enabled('ledger') ? '/app/lab/ledger/' : null,
-        `أحدث بصمة ${shortHash(evidenceEvents[evidenceEvents.length - 1]?.hash, 12)}`));
+      group.append(relationLink(`${evidenceEvents.length} حدث دليل مرتبط`, enabled('ledger') ? ledgerEventLink(latest?.id) : null,
+        `أحدث بصمة ${shortHash(latest?.hash, 12)}`));
     }
     if (!count) {
       group.append(node('li', 'kops-empty-line', detail ? 'لا توجد موارد مرتبطة مسجلة لهذا المسار بعد.' : 'جارٍ تحميل العلاقات…'));
@@ -666,14 +787,26 @@ export function mountKernel(root: HTMLElement, services: Services) {
     for (const event of events.slice().sort((left, right) => left.sequence_no - right.sequence_no)) {
       const item = node('li', 'aigas-timeline__item kops-evidence-item');
       item.dataset.tone = event.event_type.includes('blocked') || event.event_type.includes('failed') ? 'danger' : 'neutral';
+      const isSelected = selectedTimelineEvent?.id === event.id;
+      if (isSelected) item.dataset.selected = 'true';
       item.append(node('span', 'aigas-timeline__time', formatDate(event.created_at)));
       item.append(node('span', 'aigas-timeline__title', `${ledgerEventLabel(event.event_type)} · ${event.event_type}`));
       const metaBits = [`تسلسل ${event.sequence_no}`, event.product ? productArabicText(event.product) : null,
         event.state ? stateText(event.state) : null, `بصمة ${shortHash(event.hash, 12)}`].filter(Boolean);
       item.append(node('span', 'aigas-timeline__note', metaBits.join(' · ')));
+      const selectButton = node('button', 'kops-activity-select', isSelected ? 'الحدث محدد' : 'فحص سياق الحدث');
+      selectButton.type = 'button';
+      selectButton.setAttribute('aria-pressed', String(isSelected));
+      selectButton.dataset.timelineEvent = event.id;
+      selectButton.addEventListener('click', () => selectTimelineEvent({
+        id: event.id, sequence_no: event.sequence_no, event_type: event.event_type,
+        hash: event.hash, created_at: event.created_at,
+        product: event.product ?? null, state: event.state ?? null,
+      }));
+      item.append(selectButton);
       if (ledgerEnabled) {
         const link = node('a', 'kops-evidence-link', 'فتح الحدث في سجل الأدلة');
-        link.href = `/app/lab/ledger/?event=${encodeURIComponent(event.id)}`;
+        link.href = ledgerEventLink(event.id) ?? `/app/lab/ledger/`;
         item.append(link);
       } else {
         item.append(node('span', 'kops-badge', 'سجل الأدلة غير مشمول'));
@@ -840,6 +973,8 @@ export function mountKernel(root: HTMLElement, services: Services) {
     for (const entry of filtered.slice(0, 20)) {
       const item = node('li', 'aigas-timeline__item kops-activity-item');
       item.dataset.tone = entry.event_type.includes('blocked') || entry.event_type.includes('failed') ? 'danger' : 'neutral';
+      const isSelected = selectedTimelineEvent?.id === entry.id;
+      if (isSelected) item.dataset.selected = 'true';
       item.append(node('span', 'aigas-timeline__time', formatDate(entry.created_at)));
       item.append(node('span', 'aigas-timeline__title', ledgerEventLabel(entry.event_type)));
       const code = node('code', 'kops-event-code', entry.event_type);
@@ -847,9 +982,18 @@ export function mountKernel(root: HTMLElement, services: Services) {
       item.append(code);
       const bits = [`تسلسل ${entry.sequence_no}`, `بصمة ${shortHash(entry.hash, 12)}`];
       item.append(node('span', 'aigas-timeline__note', bits.join(' · ')));
+      const selectButton = node('button', 'kops-activity-select', isSelected ? 'الحدث محدد' : 'فحص سياق الحدث');
+      selectButton.type = 'button';
+      selectButton.setAttribute('aria-pressed', String(isSelected));
+      selectButton.dataset.timelineEvent = entry.id;
+      selectButton.addEventListener('click', () => selectTimelineEvent({
+        id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
+        hash: entry.hash ?? null, created_at: entry.created_at, payload: entry.payload,
+      }));
+      item.append(selectButton);
       if (ledgerEnabled) {
         const link = node('a', 'kops-evidence-link', 'فتح في سجل الأدلة');
-        link.href = `/app/lab/ledger/?event=${encodeURIComponent(entry.id)}`;
+        link.href = ledgerEventLink(entry.id) ?? `/app/lab/ledger/`;
         item.append(link);
       }
       activitySection.append(item);

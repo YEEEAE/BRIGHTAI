@@ -14,7 +14,8 @@ const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
       <SimulationWorkspace />
       <section class="risk-surface" aria-labelledby="risk-explore-matrix">
         <h3 id="risk-explore-matrix">مصفوفة التقييمات المحفوظة</h3>
-        <p data-risk-matrix-help>الاحتمالية أفقياً والأثر عمودياً. اختر خلية لتصفية السجل.</p>
+        <p class="risk-mode-chip" data-risk-mode data-mode="explore" role="status" aria-live="polite">وضع الاستكشاف — اختيار الخلية تحليل فقط دون حفظ أو تصفية.</p>
+        <p data-risk-matrix-help>الاحتمالية أفقياً والأثر عمودياً. اختر خلية لعرض سياقها في الفاحص، أو استخدم زر التصفية داخل السياق لتصفية السجل.</p>
         <div class="matrix-grid" role="group" aria-labelledby="risk-explore-matrix">
           <span class="matrix-axis">الأثر / الاحتمال</span>
           {scale.map(value => <span class="matrix-axis">{value}</span>)}
@@ -30,6 +31,7 @@ const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
             })}
           </>)}
         </div>
+        <p class="risk-selection-state" data-risk-selection-state role="status" hidden></p>
       </section>
       <section class="risk-surface" aria-labelledby="risk-register-title">
         <h3 id="risk-register-title">سجل تقييمات مساحة العمل</h3>
@@ -59,6 +61,22 @@ const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
       <h3 id="risk-inspector-title">فاحص التقييم</h3>
       <button type="button" class="btn-secondary risk-inspector-toggle" data-risk-inspector-toggle aria-expanded="false" aria-controls="risk-inspector-content">عرض تفاصيل التقييم</button>
       <div data-risk-inspector-dock><div id="risk-inspector-content" data-risk-inspector-content>
+        <section class="risk-context" data-risk-cell-context aria-label="سياق الخلية المحددة" hidden>
+          <header class="risk-context__head">
+            <div>
+              <p class="risk-context__kind">السياق المحدد</p>
+              <h4 data-risk-cell-title>خلية من مصفوفة المخاطر</h4>
+            </div>
+            <button type="button" class="btn-secondary" data-risk-cell-clear>إلغاء تحديد الخلية</button>
+          </header>
+          <p class="risk-context__mode" data-risk-cell-mode></p>
+          <dl class="risk-context__facts" data-risk-cell-facts></dl>
+          <div class="risk-context__actions">
+            <button type="button" class="btn-secondary" data-risk-filter-cell>تصفية السجل بهذه الخلية</button>
+          </div>
+          <div class="risk-context__related" data-risk-cell-related></div>
+          <p class="risk-context__note">اختيار الخلية لا يحفظ تقييمًا ولا يشغّل المحاكاة ولا يستدعي النموذج. الدرجات معروضة من المنهجية الحتمية.</p>
+        </section>
         <section data-sim-inspector class="risk-sim-inspector" aria-label="سياق المحاكاة" hidden></section>
         <slot />
       </div></div>

@@ -486,6 +486,8 @@
 
   .hg-inline-link { font-size: 13px; color: var(--hg-ink); text-decoration: underline; text-underline-offset: 3px; }
   .hg-inline-link:hover { color: var(--hg-strong); }
+  .hg-related { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block-start: 8px; }
+  .hg-related[hidden] { display: none; }
 
   .hg-create { display: grid; gap: 12px; }
   .hg-field { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--hg-muted); }

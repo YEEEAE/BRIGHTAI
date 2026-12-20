@@ -256,13 +256,18 @@ export function renderComparisonTable(target: HTMLElement, columns: string[], ro
 export function renderRecordedLineChart(
   target: HTMLElement, title: string, categories: string[], values: number[],
   selectPoint: (index: number) => void,
+  selectedIndex?: number | null,
 ) {
   const block = {
     type: 'line_chart', title, categories, unit: '/9',
     source: 'التقييمات المحفوظة', series: [{ name: title, values }],
   } as const;
+  const visualizationId = `${title}::0::line_chart`;
+  const selected = typeof selectedIndex === 'number' && selectedIndex >= 0
+    ? { messageId: title, visualizationId, elementId: `point:0:${selectedIndex}` }
+    : null;
   target.append(chartNode({ ...block, series: [...block.series] }, {
-    messageId: title, blockIndex: 0, blockType: block.type, selected: null,
+    messageId: title, blockIndex: 0, blockType: block.type, selected,
     onSelect: point => selectPoint(Number(point.elementId.split(':').at(-1))),
   }));
 }

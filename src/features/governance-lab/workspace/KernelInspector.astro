@@ -29,6 +29,13 @@ import { AI_ACTIONS } from '../kernel/model';
     <dl class="kops-facts" data-inspector-facts></dl>
     <div class="kops-inspector__transition" data-inspector-transition hidden></div>
 
+    <section class="kops-inspector__section" aria-labelledby="kops-event-context-title" data-inspector-event hidden>
+      <h3 id="kops-event-context-title" class="kops-subhead">الحدث المحدد من الخط الزمني</h3>
+      <p class="kops-hint">تفاصيل الحدث المسجل كما وردت من الخادم. اختيار الحدث لا يتحقق من سلامة السلسلة ولا يعتبر موافقة على أي مراجعة.</p>
+      <dl class="kops-facts" data-inspector-event-facts></dl>
+      <div class="kops-event-links" data-inspector-event-links></div>
+    </section>
+
     <section class="kops-inspector__section" aria-labelledby="kops-relations-title">
       <h3 id="kops-relations-title" class="kops-subhead">خريطة الأدلة والعلاقات</h3>
       <p class="kops-hint">روابط إلى موارد المنتجات المصرّح بها فقط؛ ما ليس مشمولًا يظهر بوسم صريح.</p>

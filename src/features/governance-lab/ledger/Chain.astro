@@ -16,6 +16,12 @@ import Button from '../../../components/design-system/Button.astro';
       <p data-ledger-search-status role="status"></p>
       <p data-ledger-page role="status"></p>
       <ol class="trial-list" aria-label="التسلسل الزمني للأدلة" data-ledger-list></ol>
+      <section class="ledger-context" aria-labelledby="ledger-context-title" data-ledger-context hidden>
+        <p class="ledger-context__kind">السياق المحدد</p>
+        <h3 id="ledger-context-title" class="ledger-context__title" data-ledger-context-title>سياق الحدث المحدد</h3>
+        <p class="meta ledger-context__state" data-ledger-context-state role="status" aria-live="polite">لم يُحدَّد حدث بعد.</p>
+        <div data-ledger-context-body></div>
+      </section>
       <div class="trial-actions">
         <Button type="button" variant="secondary" data-ledger-prev>السابق</Button>
         <Button type="button" variant="secondary" data-ledger-next>التالي</Button>

@@ -1,8 +1,33 @@
 import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-motion';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
+import { payloadResourceLinks } from '../shared/contextual-navigation';
+import { loadSelection, saveSelection } from '../shared/selection-store';
 import { mountExercise } from './exercise';
 import { ledgerEventDisplay, ledgerEventLabel } from './event-labels';
 import type { LedgerEntry } from './types';
+
+const STORAGE_KEY = 'ledger';
+
+const ledgerTime = new Intl.DateTimeFormat('ar-SA', {
+  timeZone: 'Asia/Riyadh', calendar: 'gregory', dateStyle: 'medium', timeStyle: 'short',
+});
+const stamp = (value: string) => {
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? ledgerTime.format(new Date(time)) : 'التاريخ غير متوفر';
+};
+
+const PAYLOAD_FIELDS: Array<[string, string]> = [
+  ['معرّف الربط', 'correlation_id'],
+  ['طلب المراجعة', 'approval_id'],
+  ['تقييم المخاطر', 'assessment_id'],
+  ['مسار العمل', 'workflow_id'],
+  ['مستوى المخاطر', 'risk_level'],
+  ['القرار', 'decision'],
+  ['القاعدة', 'rule'],
+  ['السياسة', 'policy'],
+  ['الحالة', 'status'],
+  ['الفاعل', 'actor'],
+];
 
 export function mountLedger(root: HTMLElement, { call, post }: {
   call: <T>(path: string) => Promise<T>;
@@ -12,18 +37,10 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   const ledgerList = root.querySelector<HTMLElement>('[data-ledger-list]')!;
   const track = root.querySelector<HTMLElement>('[data-event-track]')!;
   const chainResult = root.querySelector<HTMLElement>('[data-chain-result]')!;
+  const contextPanel = root.querySelector<HTMLElement>('[data-ledger-context]');
+  const contextState = root.querySelector<HTMLElement>('[data-ledger-context-state]');
+  const contextBody = root.querySelector<HTMLElement>('[data-ledger-context-body]');
   const setResult = (element: HTMLElement, value: string) => { element.textContent = value; };
-
-  function item(primary: string, meta: string) {
-    const row = document.createElement('li');
-    const title = document.createElement('b');
-    const date = document.createElement('span');
-    title.textContent = primary;
-    date.textContent = meta;
-    date.className = 'meta';
-    row.append(title, date);
-    return row;
-  }
 
   const ledgerSearch = root.querySelector<HTMLInputElement>('[data-ledger-search]');
   const ledgerSearchSubmit = root.querySelector<HTMLButtonElement>('[data-ledger-search-submit]');
@@ -38,6 +55,206 @@ export function mountLedger(root: HTMLElement, { call, post }: {
   let serverSearchActive = false;
   let ledgerPageIndex = 0;
   let writable = false;
+  let selectedEventId: string | null = null;
+  let restoredSelection = false;
+
+  const entryById = (id: string | null) => id
+    ? baseEntries.find(entry => entry.id === id) ?? ledgerEntries.find(entry => entry.id === id) ?? null
+    : null;
+
+  function persistSelection() {
+    if (selectedEventId) saveSelection(STORAGE_KEY, { eventId: selectedEventId });
+    else saveSelection(STORAGE_KEY, null);
+  }
+
+  function syncSelectionMarkers() {
+    for (const button of ledgerList.querySelectorAll<HTMLButtonElement>('[data-ledger-event]')) {
+      const active = button.dataset.ledgerEvent === selectedEventId;
+      button.setAttribute('aria-pressed', String(active));
+      const row = button.closest('li');
+      if (row) {
+        if (active) row.dataset.selected = 'true';
+        else delete row.dataset.selected;
+      }
+    }
+  }
+
+  function fact(dl: HTMLElement, label: string, value: string, mono = false) {
+    const line = document.createElement('div');
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value;
+    if (mono) detail.dir = 'ltr';
+    line.append(term, detail);
+    dl.append(line);
+  }
+
+  function renderContext(reveal = false) {
+    if (!contextPanel || !contextState || !contextBody) return;
+    const entry = entryById(selectedEventId);
+    if (!entry) {
+      selectedEventId = null;
+      cancelAigasReveal(contextBody);
+      contextPanel.hidden = true;
+      contextBody.replaceChildren();
+      contextState.textContent = 'لم يُحدَّد حدث بعد. اختر حدثًا من التسلسل الزمني لعرض سياقه.';
+      return;
+    }
+    contextPanel.hidden = false;
+    const hiddenByFilter = !ledgerEntries.some(item => item.id === entry.id);
+    contextState.textContent = hiddenByFilter
+      ? 'الحدث المحدد خارج نتائج التصفية الحالية؛ ما زال سياقه معروضًا من البيانات المصرح بها فقط.'
+      : `الحدث المحدد: ${ledgerEventDisplay(entry.event_type)} · #${entry.sequence_no}`;
+
+    contextBody.replaceChildren();
+
+    const identity = document.createElement('div');
+    identity.className = 'ledger-context__identity';
+    const title = document.createElement('strong');
+    title.textContent = ledgerEventDisplay(entry.event_type);
+    const code = document.createElement('code');
+    code.dir = 'ltr';
+    code.textContent = entry.id;
+    identity.append(title, code);
+    contextBody.append(identity);
+
+    const facts = document.createElement('dl');
+    facts.className = 'ledger-context__facts';
+    fact(facts, 'نوع الحدث', `${ledgerEventDisplay(entry.event_type)} · ${entry.event_type}`, true);
+    fact(facts, 'التسلسل', `#${entry.sequence_no}`);
+    fact(facts, 'الوقت', stamp(entry.created_at));
+    fact(facts, 'البصمة', entry.hash, true);
+    contextBody.append(facts);
+
+    const more = document.createElement('details');
+    more.className = 'ledger-context__more';
+    const moreSummary = document.createElement('summary');
+    moreSummary.textContent = 'المعرّفات والبصمات وتفاصيل الحمولة';
+    const moreFacts = document.createElement('dl');
+    moreFacts.className = 'ledger-context__facts';
+    fact(moreFacts, 'البصمة السابقة', entry.previous_hash ?? 'غير متوفرة', true);
+    fact(moreFacts, 'خوارزمية السلسلة', entry.hash_profile, true);
+    for (const [label, key] of PAYLOAD_FIELDS) {
+      const value = entry.payload?.[key];
+      if (typeof value !== 'string' && typeof value !== 'number') continue;
+      fact(moreFacts, label, String(value), typeof value === 'string' && /^[A-Za-z0-9._:-]+$/.test(value) && /[a-z]/.test(value) && /[-_:.]/.test(value));
+    }
+    more.append(moreSummary, moreFacts);
+    contextBody.append(more);
+
+    const related = document.createElement('div');
+    related.className = 'ledger-context__related';
+    const heading = document.createElement('h4');
+    heading.textContent = 'الموارد المرتبطة المسجلة';
+    related.append(heading);
+    const links = payloadResourceLinks(entry.payload, entry.event_type);
+    for (const item of links) {
+      const link = document.createElement('a');
+      link.className = 'ledger-context__link';
+      link.href = item.href;
+      link.textContent = item.label;
+      related.append(link);
+    }
+    const correlation = entry.payload?.correlation_id;
+    if (typeof correlation === 'string' && correlation.trim()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn-secondary';
+      button.textContent = 'عرض الأحداث المرتبطة بمعرّف الربط';
+      button.addEventListener('click', () => {
+        filterLedger(correlation);
+        ledgerSearch?.focus();
+      });
+      related.append(button);
+    }
+    if (!links.length && !(typeof correlation === 'string' && correlation.trim())) {
+      const empty = document.createElement('p');
+      empty.className = 'meta';
+      empty.textContent = 'لا توجد موارد أخرى مرتبطة مسجلة في حمولة هذا الحدث.';
+      related.append(empty);
+    }
+    contextBody.append(related);
+
+    const note = document.createElement('p');
+    note.className = 'ledger-context__note';
+    note.textContent = 'اختيار الحدث لا يعتبر تحققًا من سلامة السلسلة ولا موافقة على مراجعة. التحقق يتم صراحةً بأمر «تحقق من السلسلة»، والانتقال إلى أي مورد يخضع لصلاحيات المنتج المستقبِل.';
+    contextBody.append(note);
+
+    if (reveal) revealAigasSurface(contextBody);
+  }
+
+  function selectEntry(entry: LedgerEntry, options: { reveal?: boolean; jump?: boolean } = {}) {
+    if (selectedEventId === entry.id) return;
+    selectedEventId = entry.id;
+    persistSelection();
+    if (options.jump) {
+      if (ledgerSearch && ledgerSearch.value) ledgerSearch.value = '';
+      if (ledgerType && ledgerType.value) ledgerType.value = '';
+      serverSearchActive = false;
+      if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
+      ledgerEntries = baseEntries.slice().reverse();
+      const index = ledgerEntries.findIndex(item => item.id === entry.id);
+      ledgerPageIndex = Math.max(0, Math.floor(index / 10));
+      refreshLedgerPage();
+    } else {
+      syncSelectionMarkers();
+    }
+    renderContext(options.reveal !== false);
+  }
+
+  /** Selects a recorded event by exact id; unknown references keep the legacy text filter. */
+  function selectEvent(reference: string | null): boolean {
+    const id = reference?.trim() || null;
+    if (!id) {
+      selectedEventId = null;
+      persistSelection();
+      syncSelectionMarkers();
+      renderContext(false);
+      return false;
+    }
+    const entry = entryById(id);
+    if (!entry) {
+      filterLedger(id);
+      return false;
+    }
+    if (selectedEventId === entry.id) return true;
+    const rendered = ledgerList.querySelector<HTMLElement>(`[data-ledger-event="${CSS.escape(entry.id)}"]`);
+    selectEntry(entry, { reveal: true, jump: !rendered });
+    return true;
+  }
+
+  function restoreSelection() {
+    if (restoredSelection) return;
+    restoredSelection = true;
+    const stored = loadSelection(STORAGE_KEY);
+    const id = stored && typeof stored.eventId === 'string' ? stored.eventId : null;
+    const entry = entryById(id);
+    if (!entry) {
+      if (id) persistSelection();
+      return;
+    }
+    selectEntry(entry, { reveal: false, jump: true });
+  }
+
+  function row(entry: LedgerEntry): HTMLLIElement {
+    const item = document.createElement('li');
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'ledger-event-select';
+    select.dataset.ledgerEvent = entry.id;
+    select.setAttribute('aria-pressed', String(entry.id === selectedEventId));
+    if (entry.id === selectedEventId) item.dataset.selected = 'true';
+    const title = document.createElement('b');
+    title.textContent = `#${entry.sequence_no} · ${ledgerEventDisplay(entry.event_type)}`;
+    const date = document.createElement('span');
+    date.className = 'meta';
+    date.textContent = stamp(entry.created_at);
+    select.append(title, date);
+    select.addEventListener('click', () => selectEntry(entry, { reveal: true }));
+    item.append(select);
+    return item;
+  }
 
   function renderLedger(entries: LedgerEntry[]) {
     ledgerEntries = entries.slice().reverse();
@@ -69,8 +286,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     track.replaceChildren();
     track.hidden = !visible.length;
     ledgerList.replaceChildren(...visible.map(entry => {
-      const row = item(`#${entry.sequence_no} · ${ledgerEventDisplay(entry.event_type)}`,
-        new Date(entry.created_at).toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh', calendar: 'gregory' }));
+      const item = row(entry);
       const details = document.createElement('details');
       const title = document.createElement('summary');
       title.textContent = 'تفاصيل الدليل';
@@ -153,9 +369,10 @@ export function mountLedger(root: HTMLElement, { call, post }: {
         }
       });
       details.append(explain, explanation);
-      row.append(details);
-      return row;
+      item.append(details);
+      return item;
     }));
+    renderContext(false);
   }
   function resetLedgerPage() { ledgerPageIndex = 0; refreshLedgerPage(); }
   function filterLedger(reference: string) {
@@ -251,8 +468,14 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       baseEntries = entries;
       serverSearchActive = false;
       if (ledgerSearchStatus) ledgerSearchStatus.textContent = '';
+      if (selectedEventId && !entries.some(entry => entry.id === selectedEventId)) {
+        selectedEventId = null;
+        persistSelection();
+      }
       renderLedger(entries);
+      restoreSelection();
     },
     filter: filterLedger,
+    selectEvent,
   };
 }

@@ -2,6 +2,7 @@ import { cancelAigasReveal, revealAigasSurface } from '../../../scripts/aigas-mo
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
 import type { AnalyticalSelection } from '../../../scripts/ai-response-renderer';
 import type { Assessment, Asset } from '../risk-engine/types';
+import { assessmentLink, humanGateApprovalLink, readContextParam } from '../shared/contextual-navigation';
 import { createChatApi } from './api';
 import { inspectorAnalyticalView } from './sections/analytics';
 import { createConversationStore, MAX_CONVERSATIONS, MAX_RETAINED_TURNS } from './state/conversation-state';
@@ -468,12 +469,30 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     return list;
   }
 
+  function relatedResourceLinks(result: ChatResult) {
+    const host = node('div', 'drawer-links');
+    const assessmentHref = result.assessment_id ? assessmentLink(result.assessment_id) : null;
+    if (assessmentHref) {
+      const link = node('a', 'drawer-link', 'عرض التقييم المرتبط في محرك المخاطر');
+      link.href = assessmentHref;
+      host.append(link);
+    }
+    const approvalHref = result.approval_id ? humanGateApprovalLink(result.approval_id) : null;
+    if (approvalHref) {
+      const link = node('a', 'drawer-link', 'فتح طلب المراجعة المرتبط في Human Gate');
+      link.href = approvalHref;
+      host.append(link);
+    }
+    host.hidden = !assessmentHref && !approvalHref;
+    return host;
+  }
+
   function showDrawer(result = request.lastEvidence) {
     drawerTrigger = document.activeElement as HTMLElement | null;
     const body = get('drawerBody');
     body.replaceChildren(node('h3', 'drawer-section-title', 'دليل العملية'));
     if (result) {
-      body.append(evidenceFields(result), button('عرض أحداث العملية في Ledger', () => {
+      body.append(evidenceFields(result), relatedResourceLinks(result), button('عرض أحداث العملية في Ledger', () => {
         closeDrawer();
         openEvidence(result.correlation_id);
       }));
@@ -791,7 +810,7 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     }
   }
 
-  let linkedAssessment = new URLSearchParams(location.search).get('assessment');
+  let linkedAssessment = readContextParam('assessment');
   function updateAssessments(assets: Asset[], assessments: Assessment[]) {
     const previous = assessment.value;
     const names = new Map(assets.map(asset => [asset.id, asset.name]));
