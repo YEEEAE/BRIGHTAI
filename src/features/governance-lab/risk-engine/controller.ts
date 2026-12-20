@@ -1,6 +1,7 @@
 import type { Approval } from '../human-gate/types';
 import type { LedgerEntry } from '../ledger/types';
 import { ledgerEventDisplay } from '../ledger/event-labels';
+import { mountSimulation } from './simulation';
 import { mountExplorer, requiresReview } from './explorer';
 import { riskLabels, scenarios } from './types';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
@@ -33,7 +34,8 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   let saving = false;
   let asking = false;
   let selectionGeneration = 0;
-  const explorer = mountExplorer(root, render);
+  const simulation = mountSimulation(root, services, () => explorer.renderMatrix());
+  const explorer = mountExplorer(root, render, simulation);
 
   function showError(message = '') {
     error.textContent = message;
@@ -136,6 +138,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     }
     current = latest;
     services.setCapabilityContext(current);
+    simulation.update(current);
     syncDraftAsset();
     get('risk-empty').hidden = !!current;
     get('risk-result').hidden = !current;
@@ -298,6 +301,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   get('risk-review').addEventListener('click', () => { if (current) services.prepareReview(current); });
 
   return {
+    setUnavailable: explorer.setUnavailable,
     setWritable(value: boolean) { writable = value; syncControls(); },
     update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[]) {
       approvals = nextApprovals;

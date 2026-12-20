@@ -1,4 +1,71 @@
 {
+  "G-D09": {
+    "head": "2782f254199fa9b6de75d6ba9b31a515584c5440",
+    "baseline_tree": "clean",
+    "reference": "stitch_bright_ai_design_system/risk_engine_2/code.html",
+    "implementation": "PARTIAL",
+    "methodology": "Shared evaluateRisk and RISK_METHOD, 3×3, scores 1–9, LOW 1–2, MEDIUM 3–4, HIGH 6–9. Existing review rules preserved.",
+    "api": {
+      "POST": [
+        "/app/api/trial/workspace/capabilities"
+      ],
+      "capability": "E-RE-03",
+      "permission": "read",
+      "payload": [
+        "capability_id",
+        "resource_id",
+        "proposed_likelihood",
+        "proposed_impact"
+      ],
+      "response": [
+        "baseline",
+        "proposed",
+        "delta",
+        "sensitivity",
+        "deterministic",
+        "generative_ui"
+      ],
+      "evidence": "No operation or evidence ID returned by the existing deterministic branch. No inference reservation or Ledger append in that branch."
+    },
+    "workspace": "Existing G-D08 explorer, matrix and inspector; saved assessment context, explicit scenario mode, shared local preview, authoritative result, six temporary same-baseline comparisons, read-failure and filter states.",
+    "controls": "Saved controls remain in the assessment inspector; optional local assumption; no numeric effectiveness change.",
+    "decision_support": "E-RE-02 and E-RE-05 use saved assessment context through the existing capability panel. Confirmed risk-engine.assess action opens existing E-RE-01 flow. Recommendations and human approval retain existing contracts.",
+    "reused": [
+      "App Shell",
+      "G-D08 matrix and inspector",
+      "aigas-generative-ui-v1",
+      "shared comparison table",
+      "capability action executor"
+    ],
+    "runtime_evidence": "Authenticated visual preview and interaction acceptance were not obtained. No screenshots.",
+    "remaining": [
+      "Authenticated visual preview across requested viewport sizes",
+      "Operational acceptance",
+      "Per-resource read failures still surface at workspace level because G-D08 loads resources together"
+    ],
+    "changed_files": [
+      "src/features/governance-lab/risk-engine/Explorer.astro",
+      "src/features/governance-lab/risk-engine/controller.ts",
+      "src/features/governance-lab/risk-engine/explorer.ts",
+      "src/features/governance-lab/risk-engine/parts/SimulationWorkspace.astro",
+      "src/features/governance-lab/risk-engine/simulation.ts",
+      "src/features/governance-lab/risk-engine/styles.css",
+      "src/features/governance-lab/risk-engine/types.ts",
+      "src/features/governance-lab/capabilities/controller.ts",
+      "src/scripts/ai-response-renderer.ts",
+      "src/scripts/lab-app.ts"
+    ],
+    "tools": [
+      "Git",
+      "rg",
+      "source review",
+      "frontend-design skill"
+    ],
+    "tests": "NOT RUN — OWNER DIRECTIVE",
+    "operational_acceptance": "NOT VERIFIED",
+    "production_readiness": "NOT CERTIFIED",
+    "handoff": "G-D10: reuse pending/result/context-change states, analytical selection, confirmed actions and existing inspector. No G-D10 implementation."
+  },
   "G-D08": {
     "head": "6cf7fd57ccc4a370d0c8db00ab788c15d78256cb",
     "baseline_tree": "clean",

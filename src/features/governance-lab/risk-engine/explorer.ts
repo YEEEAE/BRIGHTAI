@@ -10,7 +10,7 @@ const date = new Intl.DateTimeFormat('ar-SA', {
 const stamp = (value: string) => Number.isFinite(Date.parse(value)) ? date.format(new Date(value)) : 'التاريخ غير متوفر';
 const label = (score?: RiskScore | null) => score ? `${riskLabels[score.risk_level]} · ${score.score}/9` : 'غير مقيّم';
 
-export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment) => void) {
+export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment) => void, simulation: Pick<ReturnType<typeof import('./simulation').mountSimulation>, 'pickCell' | 'markers' | 'isOpen'>) {
   const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const asset = get<HTMLSelectElement>('[data-risk-explore-asset]');
   const level = get<HTMLSelectElement>('[data-risk-level]');
@@ -27,8 +27,12 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
   const desktop = window.matchMedia('(min-width: 1280px)');
   const cells = [...root.querySelectorAll<HTMLButtonElement>('[data-explore-cell]')];
   let items: Assessment[] = [];
+  let assetNames = new Map<string, string>();
   let selected: string | undefined;
   let cellFilter = '';
+  let unavailable = '';
+  let visibleInMatrix: Assessment[] = [];
+  let active: Assessment | undefined;
 
   function row(record: Assessment, history = false) {
     const item = document.createElement('li');
@@ -67,40 +71,99 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     }
     button.addEventListener('click', () => {
       selected = record.id;
-      if (cellFilter && cellFilter !== `${record.likelihood}-${record.impact}`) cellFilter = '';
-      const index = [...item.parentElement!.children].indexOf(item);
+      if (!asset.value) {
+        asset.value = record.asset_id;
+        updateVersions();
+      }
+      if (history && !isVisible(record)) {
+        level.value = version.value = review.value = cellFilter = '';
+      }
       render();
       const selector = history ? '[data-assessment-history]' : '[data-risk-register]';
-      get(selector).children[index]?.querySelector('button')?.focus();
+      get(selector).querySelector<HTMLElement>('[aria-current=true]')?.focus();
     });
     item.append(button);
     return item;
   }
 
-  function render() {
-    const records = items.filter(record => record.asset_id === asset.value);
-    const filtered = records.filter(record =>
+  function matches(record: Assessment) {
+    return (!asset.value || record.asset_id === asset.value) &&
       (!level.value || record.risk_level === level.value) &&
       (!version.value || String(record.asset_version) === version.value) &&
-      (!review.value || requiresReview(record) === (review.value === 'required')));
-    const visible = filtered.filter(record => !cellFilter || cellFilter === `${record.likelihood}-${record.impact}`);
-    const active = records.find(record => record.id === selected);
+      (!review.value || requiresReview(record) === (review.value === 'required'));
+  }
+
+  function isVisible(record: Assessment) {
+    return matches(record) && (!cellFilter || cellFilter === `${record.likelihood}-${record.impact}`);
+  }
+
+  function renderMatrix() {
+    const open = simulation.isOpen();
+    get('[data-risk-matrix-help]').textContent = open
+      ? 'اختر خلية لتعديل معاملات المسودة. تظهر علامات التقييم والنتيجة بجوار عدد السجلات.'
+      : 'الاحتمالية أفقيًا والأثر عموديًا. اختر خلية لتصفية السجل.';
     for (const cell of cells) {
-      const key = cell.dataset.exploreCell;
-      const count = filtered.filter(record => key === `${record.likelihood}-${record.impact}`).length;
+      const key = cell.dataset.exploreCell!;
+      const count = visibleInMatrix.filter(record => key === `${record.likelihood}-${record.impact}`).length;
       const markers = active ? [
         key === `${active.likelihood}-${active.impact}` ? 'الكامن' : '',
         key === `${active.details?.residual?.likelihood}-${active.details?.residual?.impact}` ? 'المتبقي' : '',
       ].filter(Boolean) : [];
-      cell.querySelector('[data-cell-count]')!.textContent = [count ? `${count} تقييم` : 'خالٍ', ...markers].join(' · ');
-      cell.setAttribute('aria-pressed', String(key === cellFilter));
+      const scenario = simulation.markers(key);
+      cell.querySelector('[data-cell-count]')!.textContent =
+        [unavailable || (count ? `${count} تقييم` : 'خالٍ'), ...markers, ...scenario].join(' · ');
+      cell.setAttribute('aria-pressed', String(open ? scenario.includes('المسودة') : key === cellFilter));
+      cell.disabled = Boolean(unavailable);
     }
+  }
+
+  function renderFilters() {
+    const bar = get('[data-risk-active-filters]');
+    bar.replaceChildren();
+    const entries = [
+      [asset, 'الأصل'], [level, 'المستوى'], [version, 'النسخة'], [review, 'المراجعة'],
+    ] as const;
+    const add = (label: string, remove: () => void) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn-secondary';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        remove();
+        render();
+        asset.focus();
+      });
+      bar.append(button);
+    };
+    for (const [control, label] of entries) {
+      if (!control.value) continue;
+      add(`إزالة فلتر ${label} · ${control.selectedOptions[0]?.text}`, () => {
+        control.value = '';
+        if (control === asset) updateVersions();
+      });
+    }
+    if (cellFilter) add(`إزالة فلتر الخلية · ${cellFilter}`, () => { cellFilter = ''; });
+    bar.hidden = !bar.childElementCount;
+    if (!bar.hidden) add('مسح جميع الفلاتر', () => {
+      asset.value = level.value = version.value = review.value = cellFilter = '';
+      updateVersions();
+    });
+  }
+
+  function render() {
+    const records = items.filter(record => record.asset_id === asset.value);
+    visibleInMatrix = items.filter(matches);
+    const visible = visibleInMatrix.filter(isVisible);
+    active = visible.find(record => record.id === selected);
     clear.hidden = !cellFilter;
-    get('[data-risk-register-status]').textContent = visible.length ? `${visible.length} تقييم معروض` : 'لا توجد تقييمات مطابقة.';
+    renderFilters();
+    get('[data-risk-register-status]').textContent = unavailable || (visible.length
+      ? `${visible.length} تقييم معروض${selected && !active ? ' · التقييم المحدد خارج نطاق العرض' : ''}`
+      : items.length ? 'لا توجد تقييمات تطابق الفلاتر الحالية.' : 'لا توجد تقييمات محفوظة ضمن البيانات المتاحة.');
     get('[data-risk-register]').replaceChildren(...visible.map(record => row(record)));
     get('[data-risk-history-status]').textContent = records.length > 1
       ? 'الدرجات المسجلة للأصل مرتبة زمنيًا حسب السجل المعروض.'
-      : records.length ? 'تتوفر قراءة واحدة لهذا الأصل.' : 'لا تتوفر قراءات لهذا الأصل.';
+      : unavailable || (records.length ? 'تتوفر قراءة واحدة لهذا الأصل.' : asset.value ? 'لا تتوفر قراءات لهذا الأصل.' : 'اختر أصلًا لعرض تاريخه.');
     const ordered = records.slice().reverse();
     get('[data-assessment-history]').replaceChildren(...ordered.map(record => row(record, true)));
     const chart = get('[data-risk-history-chart]');
@@ -114,25 +177,27 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
     if (ordered.length > 1 && residual.checked && ordered.every(record => record.details?.residual)) {
       renderRecordedLineChart(chart, 'الخطر المتبقي', ordered.map(record => stamp(record.created_at)), ordered.map(record => record.details!.residual!.score), selectPoint);
     }
-    get('[data-risk-inspected-asset]').textContent = active ? asset.selectedOptions[0]?.text ?? '' : '';
+    get('[data-risk-inspected-asset]').textContent = active ? (assetNames.get(active.asset_id) ?? '') : '';
     onSelect(active);
+    renderMatrix();
   }
 
   function updateVersions() {
-    const versions = [...new Set(items.filter(item => item.asset_id === asset.value).map(item => item.asset_version))];
+    const versions = [...new Set(items.filter(item => !asset.value || item.asset_id === asset.value).map(item => item.asset_version))];
     const previous = version.value;
     version.replaceChildren(new Option('جميع النسخ', ''), ...versions.map(value => new Option(String(value), String(value))));
     if (versions.includes(Number(previous))) version.value = previous;
   }
 
   asset.addEventListener('change', () => {
-    selected = items.find(item => item.asset_id === asset.value)?.id;
     cellFilter = '';
     updateVersions();
     render();
   });
   for (const control of [level, version, review, inherent, residual]) control.addEventListener('change', render);
   for (const cell of cells) cell.addEventListener('click', () => {
+    const [l, i] = cell.dataset.exploreCell!.split('-').map(Number);
+    if (simulation.pickCell(l, i)) return;
     cellFilter = cellFilter === cell.dataset.exploreCell ? '' : cell.dataset.exploreCell!;
     render();
   });
@@ -156,20 +221,27 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
   });
 
   return {
+    renderMatrix,
+    setUnavailable(restricted: boolean) {
+      unavailable = restricted ? 'قراءة التقييمات مقيدة بالصلاحيات.' : 'تعذر تحميل بيانات التقييمات.';
+      items = [];
+      selected = undefined;
+      render();
+    },
     update(assets: Asset[], assessments: Assessment[], saved?: Assessment) {
       const previous = asset.value;
+      unavailable = '';
+      assetNames = new Map(assets.map(item => [item.id, item.name]));
       items = assessments.filter(record => assets.some(item => item.id === record.asset_id))
         .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
-      asset.replaceChildren(...assets.map(item => new Option(item.name, item.id)));
+      asset.replaceChildren(new Option('جميع الأصول', ''), ...assets.map(item => new Option(item.name, item.id)));
       const desired = saved?.asset_id ?? previous;
       if (assets.some(item => item.id === desired)) asset.value = desired;
       if (saved) {
         selected = saved.id;
-        cellFilter = '';
+        level.value = version.value = review.value = cellFilter = '';
       }
-      if (!items.some(record => record.id === selected && record.asset_id === asset.value)) {
-        selected = items.find(record => record.asset_id === asset.value)?.id;
-      }
+      if (!items.some(record => record.id === selected)) selected = undefined;
       updateVersions();
       render();
     },

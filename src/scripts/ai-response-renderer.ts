@@ -248,6 +248,10 @@ function detailButton(
   return button;
 }
 
+export function renderComparisonTable(target: HTMLElement, columns: string[], rows: string[][], selectedRow: number) {
+  target.replaceChildren(tableNode(columns, rows, 'مقارنة التقييم والسيناريوهات', selectedRow));
+}
+
 export function renderRecordedLineChart(
   target: HTMLElement, title: string, categories: string[], values: number[],
   selectPoint: (index: number) => void,

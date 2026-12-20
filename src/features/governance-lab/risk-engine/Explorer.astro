@@ -1,6 +1,7 @@
 ---
 import { evaluateRisk, RISK_METHOD } from '../../../engines/governance/index.mjs';
-const scale = [1, 2, 3];
+import SimulationWorkspace from './parts/SimulationWorkspace.astro';
+const scale = Object.keys(RISK_METHOD.axes.likelihood.labels).map(Number);
 ---
 <section class="risk-explorer" aria-labelledby="risk-engine-title">
   <header>
@@ -10,9 +11,10 @@ const scale = [1, 2, 3];
   </header>
   <div class="risk-explore-grid">
     <div class="risk-explore-analysis">
+      <SimulationWorkspace />
       <section class="risk-surface" aria-labelledby="risk-explore-matrix">
         <h3 id="risk-explore-matrix">مصفوفة التقييمات المحفوظة</h3>
-        <p>الاحتمالية أفقياً والأثر عمودياً. اختر خلية لتصفية السجل.</p>
+        <p data-risk-matrix-help>الاحتمالية أفقياً والأثر عمودياً. اختر خلية لتصفية السجل.</p>
         <div class="matrix-grid" role="group" aria-labelledby="risk-explore-matrix">
           <span class="matrix-axis">الأثر / الاحتمال</span>
           {scale.map(value => <span class="matrix-axis">{value}</span>)}
@@ -38,7 +40,8 @@ const scale = [1, 2, 3];
           <label>المراجعة <select data-risk-review-filter><option value="">الكل</option><option value="required">مطلوبة</option><option value="optional">غير مطلوبة وفق الدرجة</option></select></label>
         </div>
         <button type="button" class="btn-secondary" data-risk-clear-cell hidden>إلغاء تصفية الخلية</button>
-        <p data-risk-register-status role="status">جارٍ تحميل التقييمات…</p>
+        <div class="risk-filters risk-active-filters" data-risk-active-filters hidden></div>
+        <p data-risk-register-status tabindex="-1" role="status">جارٍ تحميل التقييمات…</p>
         <ul data-risk-register class="risk-records"></ul>
       </section>
       <section class="risk-surface" aria-labelledby="risk-history-title">
@@ -56,6 +59,7 @@ const scale = [1, 2, 3];
       <h3 id="risk-inspector-title">فاحص التقييم</h3>
       <button type="button" class="btn-secondary risk-inspector-toggle" data-risk-inspector-toggle aria-expanded="false" aria-controls="risk-inspector-content">عرض تفاصيل التقييم</button>
       <div data-risk-inspector-dock><div id="risk-inspector-content" data-risk-inspector-content>
+        <section data-sim-inspector class="risk-sim-inspector" aria-label="سياق المحاكاة" hidden></section>
         <slot />
       </div></div>
       <dialog class="risk-drawer" data-risk-drawer aria-labelledby="risk-drawer-title">

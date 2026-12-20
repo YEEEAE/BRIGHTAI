@@ -587,6 +587,7 @@ export function mountCapabilities(root: HTMLElement, services: CapabilityService
   // Catalog read only: no model inference on page load.
   void load();
   return {
+    executeGovernedAction,
     setRiskContext(next?: { id: string; description?: string | null }) {
       if (section !== 'risk-engine' || (next?.id === riskContext?.id && next?.description === riskContext?.description)) return;
       riskContext = next;

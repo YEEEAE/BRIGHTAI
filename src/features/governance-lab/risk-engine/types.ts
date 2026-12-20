@@ -30,6 +30,7 @@ export type Advisory = { explanation: string; controls: string; treatment: strin
 export type AdvisoryResponse = { advisory: Advisory; inference_id?: string; model?: string; evidence_hash?: string; workflow_id?: string; intelligence?: { rich_output?: RichOutput }; generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi };
 export type WorkspaceServices = {
   post: <T>(path: string, body: object) => Promise<T>;
+  executeCapabilityAction: NonNullable<import('../../../scripts/ai-response-renderer').GenerativeUiRenderOptions['executeAction']>;
   refresh: () => Promise<void>;
   openEvidence: (reference: string) => void;
   setCapabilityContext: (assessment?: Assessment) => void;

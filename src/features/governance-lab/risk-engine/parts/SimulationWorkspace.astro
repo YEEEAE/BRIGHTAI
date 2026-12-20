@@ -1,0 +1,43 @@
+---
+import { RISK_METHOD } from '../../../../engines/governance/index.mjs';
+---
+<section class="risk-surface risk-simulation" aria-labelledby="risk-simulation-title" data-risk-simulation>
+  <header>
+    <h3 id="risk-simulation-title">محاكاة أثر السيناريو</h3>
+    <button type="button" class="btn-secondary" data-sim-toggle aria-expanded="false" aria-controls="risk-sim-body" disabled>استكشاف سيناريو</button>
+  </header>
+  <p data-sim-context>اختر تقييمًا محفوظًا لبدء المحاكاة.</p>
+  <div id="risk-sim-body" hidden>
+    <p class="risk-sim-notice">أنت تستكشف سيناريو افتراضيًا. سيبقى التقييم المحفوظ كما هو.</p>
+    <form data-sim-form>
+      <div class="risk-filters">
+        <label>الاحتمالية المقترحة
+          <select name="likelihood">
+            {Object.entries(RISK_METHOD.axes.likelihood.labels).map(([key, label]) => <option value={key}>{key} · {label}</option>)}
+          </select>
+        </label>
+        <label>الأثر المقترح
+          <select name="impact">
+            {Object.entries(RISK_METHOD.axes.impact.labels).map(([key, label]) => <option value={key}>{key} · {label}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>افتراض السيناريو <small>ملاحظة اختيارية تبقى في هذه الصفحة</small>
+        <textarea name="assumption" rows="2" maxlength="300"></textarea>
+      </label>
+      <p data-sim-preview></p>
+      <div class="risk-filters">
+        <button class="btn btn-primary" type="submit">تشغيل المحاكاة</button>
+        <button class="btn-secondary" type="button" data-sim-reset>استعادة القيم الأصلية</button>
+      </div>
+    </form>
+    <p data-sim-status role="status"></p>
+    <section data-sim-results hidden aria-labelledby="risk-sim-results-title">
+      <h4 id="risk-sim-results-title">مقارنة نتائج الجلسة</h4>
+      <p>تظل آخر ست نتائج لهذا التقييم متاحة في الصفحة خلال الجلسة.</p>
+      <label>النتيجة المعروضة <select data-sim-select></select></label>
+      <div data-sim-comparison class="ai-rich"></div>
+      <div data-sim-output></div>
+    </section>
+  </div>
+</section>

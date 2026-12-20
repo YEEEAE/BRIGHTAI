@@ -675,3 +675,65 @@
     display: block;
   }
 }
+
+.risk-simulation {
+  border-inline-start: 3px solid var(--aigas-accent);
+  min-inline-size: 0;
+}
+
+.risk-simulation header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.risk-simulation bdi {
+  overflow-wrap: anywhere;
+}
+
+.risk-sim-notice,
+.risk-sim-inspector,
+.risk-active-filters {
+  padding: .75rem;
+  background: var(--aigas-surface-low);
+  border-radius: .5rem;
+}
+
+.risk-simulation textarea {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  margin-block: .35rem .75rem;
+}
+
+.risk-simulation :focus-visible,
+.risk-active-filters :focus-visible {
+  outline: 2px solid var(--aigas-accent);
+  outline-offset: 3px;
+}
+
+.risk-simulation [data-sim-results] {
+  border-block-start: 1px solid var(--aigas-border, currentColor);
+  margin-block-start: 1rem;
+  padding-block-start: .75rem;
+}
+
+.risk-simulation [data-sim-comparison] {
+  margin-block: .75rem;
+}
+
+.risk-simulation [hidden],
+.risk-active-filters[hidden],
+.risk-sim-inspector[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .risk-explorer .matrix-cell {
+    transition: border-color var(--aigas-dur-state) var(--aigas-ease-state),
+      background-color var(--aigas-dur-state) var(--aigas-ease-state);
+  }
+}

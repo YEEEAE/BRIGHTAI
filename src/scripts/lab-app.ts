@@ -186,6 +186,8 @@ function start(root: HTMLElement) {
     } else if (section === 'risk-engine') {
       const element = root.querySelector<HTMLElement>('#risk-engine');
       if (element) risk = mountRisk(element, { post, openEvidence, refresh: load, prepareReview,
+        executeCapabilityAction: action => capabilityControls?.executeGovernedAction(action)
+          ?? Promise.resolve({ ok: false, message: 'لوحة القدرات غير متاحة حاليًا.' }),
         setCapabilityContext: assessment => capabilityControls?.setRiskContext(assessment && { id: assessment.id, description: assessment.details?.description }),
       });
     } else if (section === 'human-gate') {
@@ -438,6 +440,7 @@ function start(root: HTMLElement) {
       setStatus(lifecycle.can_write ? 'مساحة العمل جاهزة.' : 'نافذة الكتابة انتهت. يمكنك القراءة والتصدير فقط.');
     } catch (error) {
       if (version !== requestVersion) return;
+      if (risk) risk.setUnavailable(error instanceof LabRequestError && error.status === 403);
       setConnection('تعذر الاتصال بالخادم', 'offline');
       if (error instanceof LabRequestError && error.status === 401) {
         setStatus('انتهت الجلسة. جارٍ فتح صفحة الدخول…', 'error');
