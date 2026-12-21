@@ -400,6 +400,12 @@ try {
       await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'أكد الخادم حفظ العملية' }).waitFor();
       await googlePage.waitForFunction(() => !document.querySelector('[data-approval-form] [type=submit]')?.disabled);
       await googlePage.locator('[data-lab-manage] summary').click();
+      // Restricted state: the requester's own approval cannot be decided.
+      if (images) await googlePage.screenshot({ path: join(images, 'human-gate-restricted-self-review-390.png') });
+      await googlePage.locator('[data-hg-search]').fill('لا-طلب-بهذا-الاسم');
+      await googlePage.locator('[data-hg-empty]').waitFor({ state: 'visible' });
+      if (images) await googlePage.screenshot({ path: join(images, 'human-gate-empty-queue-390.png') });
+      await googlePage.locator('[data-hg-clear]').click();
       // G-D14 Level-1 overview: case header, governance indicators, executive
       // summary and the human authority panel render from recorded data.
       await googlePage.locator('[data-hg-indicators] .hg-indicator').first().waitFor({ state: 'visible' });

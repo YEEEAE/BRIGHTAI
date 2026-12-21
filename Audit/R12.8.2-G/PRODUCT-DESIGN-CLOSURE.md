@@ -717,3 +717,58 @@ Security Smoke وTypecheck وBuild ناجحة محليًا. المجموعة ا�
 ### متابعة القبول المحلي — G-D13.1
 
 أثبتت معاينة Chromium المصادقة المحلية في MT-11 وRE-01، وأُصلحت استمرارية فاحصي Firewall وRisk Engine في MI-05 عند تبديل المقاس. يبقى GC-11 مغلقًا مصدرًا وفق سجل G-D13. المصفوفة الفريدة في G-D13.1-REQUIREMENTS.json تفصل الحالة المصدرية عن حدود القبول. الصور في evidence/gd13-recovery/.
+
+---
+
+## G-D14 — Human Review & Approval Workspace (المستوى 1) + D14.1 Acceptance Closure
+
+- **Baseline:** `079e4d7a5adf23eebae918ccb638a51dcf38855e`؛ نسخة المراجعة `49e74ba72a16799e214dc372a6ee0b6e984db3e0`؛ النسخة المختبرة في D14.1 = `49e74ba` + تغييرات D14.1 المحلية (بلا commit/push/deploy).
+- **المرجع التصميمي:** `stitch_bright_ai_design_system/human_gate_1_4/code.html` (دون تعديل ودون نسخ بيانات اصطناعية).
+- **انتقال المرحلة:** بقرار المالك بعد اعتبار G-D13.1 منتهية لأغراض خارطة الطريق. حالات PARTIAL/NO-GO التاريخية أعلاه محفوظة كما هي؛ لا تُحوَّل إلى VERIFIED CLOSED دون أدلة.
+- **النطاق:** المستوى الأول فقط (نظرة عامة للمراجعة). لم تبدأ G-D15/G-D16/G-D17.
+- **إصلاح Preflight (HG-01):** سبب بقاء Skeleton مخفيًا في Risk Engine مثبت بلقطة DOM: عنصر `.aigas-skeleton-group` داخل صف flex بعرض `0px` فيُحسب مخفيًا. الإصلاح الجذري في `src/styles/aigas/motion.css`: `.risk-resource-recovery .aigas-skeleton-group { flex: 1 1 180px; max-inline-size: 420px; }`. أعيد تشغيل `tests/workspace-authenticated.e2e.mjs`: PASS لكل المساحات بما فيها مقطع skeleton في risk-engine.
+- **إصلاح عقد السلطة (D14.1):** فصلت `authorityView` أهلية القرار عن أهلية طلب المعلومات وفق العقدين الخادميين الفعليين (`approvalAccess` للقرار، و`informationRequestAllowed` لطلب المعلومات). طلب OPEN قائم يمنع الثاني ولا يمنع القرار؛ `RESPONDED` تاريخ لا علّق؛ `BINDING_INVALID` يمنع القرار ولا يمنع طلب المعلومات؛ حوار التأكيد يُبطل عند تغيّر التحديد أو الحالة أو الصلاحية أو انتهاء الجلسة.
+
+| البند | الحالة | ملفات المصدر | الاختبارات الفعلية | الأدلة | القيود المتبقية |
+| --- | --- | --- | --- | --- | --- |
+| HG-01 Foundation preflight | VERIFIED CLOSED | `motion.css`, `workspace-authenticated.e2e.mjs` | workspace-authenticated PASS (7 مساحات) | `evidence/gd14/` | — |
+| HG-02 Approval queue | VERIFIED CLOSED | `human-gate/Workspace.astro`, `controller.ts` | e2e بحث/تصفية/فارغ/تحديث | `human-gate-empty-queue-390.png`, مقاسات 8×2 | الترقيم NOT APPLICABLE WITH EVIDENCE: العقد الخادمي الحالي يعيد القائمة كاملة بلا ترقيم |
+| HG-03 Case context header | VERIFIED CLOSED | `Workspace.astro`, `controller.ts`, `presentation.ts` | وحدة + e2e | `human-gate-1440-light-viewport.png` | الانتهاء معروض من `expires_at` المسجل فقط؛ بلا عدّاد SLA وهمي |
+| HG-04 Progressive disclosure navigation | VERIFIED CLOSED | `Workspace.astro`, `controller.ts` | e2e (حالة المستوى 1 + روابط 2/3/4 الصادقة) | لقطات المقاسات | المستويان 2–4 وجهات قائمة (تقييم/طلب معلومات/سجل) لا صفحات G-D15..17 |
+| HG-05 Governance indicators | VERIFIED CLOSED | `presentation.ts`, `controller.ts` | وحدة (17) | `human-gate-1440-light-viewport.png` | الأولوية التشغيلية «غير متاح»: لا عقد خادمي لها |
+| HG-06 Executive review summary | VERIFIED CLOSED | `presentation.ts`, `controller.ts` | وحدة + e2e | لقطات المقاسات | حقائق مسجلة فقط؛ بلا ملخص قانوني |
+| HG-07 Expandable scope | VERIFIED CLOSED | `controller.ts` (أدلة قائمة) | e2e فتح الأدلة | `human-gate.png` | تظهر الحقول المسجلة فقط (أصل/تقييم/جدار/أسباب) |
+| HG-08 Human authority panel | VERIFIED CLOSED | `presentation.ts`, `controller.ts` | وحدة D14.1 لكل إجراء | `human-gate-restricted-self-review-390.png` | — |
+| HG-09 Governed decision controls | VERIFIED CLOSED | `controller.ts`, `service.mjs` (قائم) | DB + e2e قرار كامل | google-direct PASS | — |
+| HG-10 Decision confirmation | VERIFIED CLOSED | `controller.ts`, `Workspace.astro` (dialog) | e2e إلغاء+استعادة تركيز+تأكيد | `human-gate-decision-dialog-390.png` | إبطال الجلسة/الحالة/الصلاحية بحارس خادمي+عميل |
+| HG-11 Durable operation integrity | VERIFIED CLOSED | `service.mjs` (قائم: FOR UPDATE + UPDATE مشروط + مفتاح `approval.decided:<id>`؛ إيصالات 0071 لطلب المعلومات/الإنشاء) | DB تزامن/عزل/تراجع | — | لا exactly-once لمفاتيح مستقلة مختلفة (مقصود) |
+| HG-12 AI advisory separation | VERIFIED CLOSED | `controller.ts`, `Workspace.astro` | وحدة فصل + e2e (لا تحديد مسبق) | `human-gate-decision-dialog-390.png` (اللوحة منفصلة) | Groq الحي غير مختبر في هذه البيئة |
+| HG-13 Review state presentation | VERIFIED CLOSED | `presentation.ts`, `types.ts` | وحدة | لقطات | حالات من `derived_status` الخادمي فقط |
+| HG-14 Cross-product context | VERIFIED CLOSED | `shared/contextual-navigation.ts` (قائم) | وحدة/e2e روابط مسجلة | — | رابط السجل من حدث `approval.requested` المسجل فقط |
+| HG-15 Independent resource loading | VERIFIED CLOSED | `lab-app.ts` (قائم) | e2e (طابور قديم يمنع القرار) | — | — |
+| HG-16 Context preservation | VERIFIED CLOSED | `shared/selection-store.ts` (قائم), `controller.ts` | e2e تحديث صفحة | — | مسودة المبرر لا تُحفظ عبر الطلبات |
+| HG-17 Responsive implementation | VERIFIED CLOSED | `styles.css` | e2e 320/360/375/390/768/1024/1440/1920 بثيمين، بلا تجاوز عرض | مقاسات `evidence/gd14/` الثمانية | — |
+| HG-18 Accessibility and motion | VERIFIED CLOSED | `styles.css` (قائم reduced-motion) | axe فاتح/داكن 390 + حوار، accessibility smoke PASS | axe في سجلات e2e | axe وحده لا يثبت WCAG كاملًا |
+| HG-19 Security and human authority | VERIFIED CLOSED | `service.mjs`, `approval-authority.mjs` (قائمة) | DB: فصل مهام 403، عزل مستأجر 404، تزامن 200/409، إلغاء صلاحية | — | — |
+| HG-20 Unit and integration acceptance | VERIFIED CLOSED | `tests/human-gate-gd14-presentation.test.mjs` | 17 وحدة عرض + 32 مركزة DB/عقد | — | — |
+| HG-21 Authenticated browser acceptance | VERIFIED CLOSED | `tests/workspace-authenticated.e2e.mjs`, `tests/google-direct-auth.e2e.mjs` | PASS كامل (قرار فعلي عبر الحوار + تحديث) | `evidence/gd14/` (22 لقطة) | — |
+| HG-22 Visual and performance acceptance | PARTIAL | — | accessibility-performance smoke PASS محليًا | 22 لقطةhuman-gate (8 مقاسات × ثيمين + حوار + مقيد + فارغ) | لقطتا «قرار مسجل» و«نتيجة غير مؤكدة» غير ملتقطتين (مثبتتان سلوكيًا بلا صورة)؛ الأداء المحلي فقط، لا ميداني |
+| HG-23 Full regression | VERIFIED CLOSED | — | انظر الإجماليات أدناه | — | 5 تخطيات مصنفة (healthz جاهزية، استعادة بقاعدتين، Ollama ×2، هدف منشور) |
+| HG-24 Documentation and handoff | VERIFIED CLOSED | هذا الملف + `PRODUCT-DESIGN-ACCEPTANCE.json` | — | — | G-D15 لم تبدأ؛ نقاط التكامل جاهزة فقط |
+
+**نتائج الانحدار الفعلية (D14.1، PG18 محلي معزول، بيانات اصطناعية):**
+
+- `npm run typecheck`: PASS (365 ملفًا، 0 أخطاء).
+- `npm run build`: PASS.
+- `npm run test:lab:auth`: 14/14 PASS.
+- `npm run test:trial:workspace:unit`: 25/25 PASS.
+- `npm run test:accessibility:smoke`: PASS (failures: []).
+- `npm run test:security:smoke`: PASS (74 وثيقة، CSP).
+- `npm run test:healthz`: 19 PASS / 1 SKIP.
+- المجموعة الكاملة `tests/*.test.mjs` (وضع القاعدة الموحدة، 3 دفعات): **1192 اختبارًا — 1187 PASS / 0 FAIL / 5 SKIP**.
+- `npm run test:trial:workspace`: PASS.
+- `node tests/workspace-authenticated.e2e.mjs`: PASS (7 مساحات، skeleton، axe، حوار).
+- `node tests/google-direct-auth.e2e.mjs`: PASS (قرار Human Gate فعلي عبر حوار التأكيد بعد إلغاء أول).
+- اختبارات مركزة (human-gate-db, trial-tenancy-db, auth-revocation-db, r1282e1, gd14-presentation): 32/32 PASS.
+
+**قرار G-D14:** PARTIAL — قبول محلي تشغيلي للمستوى الأول ضمن النطاق المنفذ، مع بقاء HG-22 جزئيًا (أداء ميداني ولقطتا حالتين) وبقاء Groq الحي والجاهزية الإنتاجية غير مثبتتين. PASS ≠ RELEASED. لا commit/push/deploy في هذه الجولة.

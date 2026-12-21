@@ -2395,5 +2395,356 @@
       "status": "PARTIAL — NO-GO",
       "next": "Diagnose hidden loading skeleton, rerun authenticated acceptance and full regression."
     }
+  },
+  "G-D14": {
+    "git_baseline": "079e4d7a5adf23eebae918ccb638a51dcf38855e",
+    "reviewed_commit": "49e74ba72a16799e214dc372a6ee0b6e984db3e0",
+    "tested_version": "49e74ba + uncommitted D14.1 changes (no commit/push/deploy in this round)",
+    "design_reference": "stitch_bright_ai_design_system/human_gate_1_4/code.html",
+    "overall_status": "PARTIAL — local Level-1 acceptance; HG-22 partial (performance/screenshot gaps); live Groq and production NOT VERIFIED",
+    "phase_transition": "Owner-authorized move from D13.1 (roadmap) without rewriting historical PARTIAL/NO-GO verdicts.",
+    "database_changes": "None in D14.1 (existing migration 0071 receipts reused).",
+    "api_contract_changes": "None. Per-action authority presentation aligned to existing approvalAccess + informationRequestAllowed contracts.",
+    "test_runs": {
+      "full_suite": "1192 tests: 1187 PASS / 0 FAIL / 5 SKIP",
+      "commands": [
+        "npm run typecheck PASS (365 files)",
+        "npm run build PASS",
+        "npm run test:lab:auth 14/14",
+        "npm run test:trial:workspace:unit 25/25",
+        "npm run test:accessibility:smoke PASS",
+        "npm run test:security:smoke PASS",
+        "npm run test:healthz 19 PASS/1 SKIP",
+        "npm run test:trial:workspace PASS",
+        "node tests/workspace-authenticated.e2e.mjs PASS",
+        "node tests/google-direct-auth.e2e.mjs PASS",
+        "focused DB/contract 32/32"
+      ]
+    },
+    "visual_evidence": "Audit/R12.8.2-G/evidence/gd14/ (22 human-gate screenshots: 8 widths x2 themes, dialog, restricted, empty)",
+    "security_findings": "Self-review denied (403 server), cross-tenant 404, concurrent decide 200/409, revocation honored; confirmation invalidated on selection/state/authority/session change.",
+    "performance": "Local smoke only; no field claims.",
+    "remaining_limitations": [
+      "HG-22 partial: recorded-decision + unknown-outcome screenshots not captured",
+      "Live Groq/provider not verified",
+      "Production readiness not certified; PASS != RELEASED"
+    ],
+    "hg_register": {
+      "HG-01": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/styles/aigas/motion.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS"
+        ],
+        "evidence": [
+          "evidence/gd14 (22 screenshots)"
+        ],
+        "limits": "Skeleton root cause proven by DOM probe: zero-width flex child; fixed with flex basis."
+      },
+      "HG-02": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "controller.ts"
+        ],
+        "tests": [
+          "workspace-authenticated search/filter/empty/refresh PASS"
+        ],
+        "evidence": [
+          "human-gate-empty-queue-390.png"
+        ],
+        "limits": "Pagination NOT APPLICABLE WITH EVIDENCE: server returns full list, no pagination contract."
+      },
+      "HG-03": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "Workspace.astro",
+          "controller.ts",
+          "presentation.ts"
+        ],
+        "tests": [
+          "unit + e2e PASS"
+        ],
+        "evidence": [
+          "human-gate-1440-light-viewport.png"
+        ],
+        "limits": "expires_at shown only from recorded server value; no invented SLA countdown."
+      },
+      "HG-04": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "Workspace.astro",
+          "controller.ts"
+        ],
+        "tests": [
+          "e2e level states PASS"
+        ],
+        "evidence": [
+          "evidence/gd14 viewport shots"
+        ],
+        "limits": "Levels 2-4 link to existing destinations; G-D15..17 pages not built."
+      },
+      "HG-05": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts"
+        ],
+        "tests": [
+          "human-gate-gd14-presentation 17 PASS"
+        ],
+        "evidence": [
+          "human-gate-1440-light-viewport.png"
+        ],
+        "limits": "Operational priority unavailable: no server contract; never guessed."
+      },
+      "HG-06": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts"
+        ],
+        "tests": [
+          "unit summary facts PASS"
+        ],
+        "evidence": [
+          "evidence/gd14"
+        ],
+        "limits": "Recorded facts only."
+      },
+      "HG-07": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts evidence disclosure"
+        ],
+        "tests": [
+          "e2e PASS"
+        ],
+        "evidence": [
+          "human-gate.png"
+        ],
+        "limits": "Only recorded fields shown."
+      },
+      "HG-08": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts authorityView",
+          "controller.ts"
+        ],
+        "tests": [
+          "unit D14.1 per-action PASS"
+        ],
+        "evidence": [
+          "human-gate-restricted-self-review-390.png"
+        ],
+        "limits": "Info-request eligibility separated from can_decide per server contracts."
+      },
+      "HG-09": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "src/server/trial/service.mjs decideApproval"
+        ],
+        "tests": [
+          "google-direct-auth decision PASS",
+          "human-gate-db PASS"
+        ],
+        "evidence": [
+          "google-direct PASS log (local)"
+        ],
+        "limits": ""
+      },
+      "HG-10": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "Workspace.astro dialog"
+        ],
+        "tests": [
+          "e2e cancel+focus+confirm PASS"
+        ],
+        "evidence": [
+          "human-gate-decision-dialog-390.png"
+        ],
+        "limits": "Invalidated on selection/state/authority/session change."
+      },
+      "HG-11": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "service.mjs FOR UPDATE + conditional UPDATE + ledger idempotency; migration 0071 receipts"
+        ],
+        "tests": [
+          "DB concurrency/isolation/rollback PASS"
+        ],
+        "evidence": [],
+        "limits": "No exactly-once claim for distinct keys."
+      },
+      "HG-12": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "Workspace.astro advisory panel",
+          "controller.ts"
+        ],
+        "tests": [
+          "unit separation + e2e no-preselect PASS"
+        ],
+        "evidence": [
+          "human-gate-decision-dialog-390.png"
+        ],
+        "limits": "Live Groq not verified in this environment."
+      },
+      "HG-13": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "types.ts"
+        ],
+        "tests": [
+          "unit PASS"
+        ],
+        "evidence": [
+          "evidence/gd14"
+        ],
+        "limits": "Server derived_status only."
+      },
+      "HG-14": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "shared/contextual-navigation.ts"
+        ],
+        "tests": [
+          "unit/e2e recorded links PASS"
+        ],
+        "evidence": [],
+        "limits": "Ledger link only from recorded approval.requested payload."
+      },
+      "HG-15": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/scripts/lab-app.ts"
+        ],
+        "tests": [
+          "e2e stale-queue blocks decision PASS"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "HG-16": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "shared/selection-store.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "e2e refresh persistence PASS"
+        ],
+        "evidence": [],
+        "limits": "Rationale draft not persisted across approvals."
+      },
+      "HG-17": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "human-gate/styles.css"
+        ],
+        "tests": [
+          "e2e 8 widths x 2 themes no overflow PASS"
+        ],
+        "evidence": [
+          "evidence/gd14 8-width viewport shots"
+        ],
+        "limits": ""
+      },
+      "HG-18": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "styles.css"
+        ],
+        "tests": [
+          "axe light/dark PASS",
+          "test:accessibility:smoke PASS"
+        ],
+        "evidence": [
+          "e2e axe logs"
+        ],
+        "limits": "axe alone does not prove full WCAG."
+      },
+      "HG-19": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "approval-authority.mjs",
+          "information-requests.mjs",
+          "service.mjs"
+        ],
+        "tests": [
+          "trial-tenancy-db + auth-revocation-db PASS (self-review 403, cross-tenant 404, concurrency 200/409)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "HG-20": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "tests/human-gate-gd14-presentation.test.mjs"
+        ],
+        "tests": [
+          "17 unit PASS",
+          "32 focused DB/contract PASS"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "HG-21": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "tests/google-direct-auth.e2e.mjs"
+        ],
+        "tests": [
+          "both PASS"
+        ],
+        "evidence": [
+          "evidence/gd14 (22)"
+        ],
+        "limits": "Synthetic Google journey only; no live IdP."
+      },
+      "HG-22": {
+        "status": "PARTIAL",
+        "source": [],
+        "tests": [
+          "accessibility-performance smoke PASS (local)"
+        ],
+        "evidence": [
+          "evidence/gd14 visual 22"
+        ],
+        "limits": "Recorded-decision and unknown-outcome screenshots not captured (behaviorally proven); performance local-only, no field data."
+      },
+      "HG-23": {
+        "status": "VERIFIED CLOSED",
+        "source": [],
+        "tests": [
+          "typecheck PASS",
+          "build PASS",
+          "lab-auth 14/14",
+          "trial-unit 25/25",
+          "security PASS",
+          "healthz 19 PASS/1 SKIP",
+          "full suite 1187 PASS/0 FAIL/5 SKIP of 1192",
+          "trial:workspace PASS"
+        ],
+        "evidence": [],
+        "limits": "5 skips classified: healthz ready URL, 2-DB restore, Ollama x2, deployed target."
+      },
+      "HG-24": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "PRODUCT-DESIGN-ACCEPTANCE.json"
+        ],
+        "tests": [],
+        "evidence": [],
+        "limits": "G-D15 not started; integration points only."
+      }
+    },
+    "handoff": "G-D15 not started. Integration points: level-2 card/assessment link, advisory panel separation, authorityView per-action fields."
   }
 }

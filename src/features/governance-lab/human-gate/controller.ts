@@ -403,12 +403,16 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const view = authorityView(approval, writable, approval ? unconfirmedDecisions.has(approval.id) : false);
     const rows: Array<[string, string]> = [
       ['هل أنت مخوّل بالمراجعة؟', view.canDecideNow ? 'نعم — يمكنك تسجيل قرار الآن.' : view.decided ? 'الطلب محسوم.' : 'لا — راجع سبب الإيقاف أدناه.'],
+      ['اعتماد / رفض', view.canDecideNow ? 'مسموح الآن.' : 'غير متاح الآن.'],
+      ['طلب معلومات إضافية', view.canRequestInformation ? 'مسموح الآن.' : view.pendingInfo ? 'يوجد طلب معلومات مفتوح.' : 'غير متاح الآن.'],
       ['الإجراءات المسموح بها', view.allowedActions.length ? view.allowedActions.join(' · ') : 'لا إجراء متاح الآن.'],
       ['هل الطلب قابل للقرار؟', approval?.derived_status === 'PENDING' && !view.decided ? 'نعم، ما زال معلقًا.' : 'لا.'],
       ['معلومات ناقصة معلّقة؟', view.pendingInfo ? 'يوجد طلب معلومات مفتوح.' : 'لا يوجد طلب معلومات مفتوح مسجل.'],
       ['عملية قيد التنفيذ أو غير مؤكدة؟', deciding ? 'جارٍ تسجيل قرار…' : view.unknownOutcome ? 'نتيجة محاولة سابقة غير مؤكدة.' : 'لا توجد.'],
     ];
-    if (view.blockText && !view.canDecideNow) rows.push(['سبب عدم الإتاحة', view.blockText]);
+    if (!view.canDecideNow && approval?.review_block) {
+      rows.push(['سبب عدم إتاحة القرار', blockLabels[approval.review_block] ?? approval.review_block]);
+    } else if (view.blockText && !view.canDecideNow) rows.push(['سبب عدم الإتاحة', view.blockText]);
     authorityFacts.replaceChildren(...rows.map(([term, value]) => factRow(term, value)));
   }
 
@@ -829,6 +833,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
   });
 
+  // D14.1: a session ending while the confirmation dialog is open must drop
+  // the pending payload; the server remains the authority on any new attempt.
+  document.addEventListener('workspace-session-ended', () => closeConfirmation());
+
   document.addEventListener('workspace-write-reconciled', event => {
     const path = (event as CustomEvent<{ path: string }>).detail.path;
     if (path === 'approvals') {
@@ -914,6 +922,12 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         }
       }
       const current = selected();
+      // D14.1: a refresh that changes identity, state, or authority while the
+      // confirmation dialog is open invalidates the pending confirmation.
+      if (pendingConfirmation && (!current || current.id !== pendingConfirmation.approvalId
+        || current.derived_status !== 'PENDING' || !current.can_decide)) {
+        closeConfirmation();
+      }
       if (current) saveSelection('human-gate', { approvalId: current.id });
       if (previousRole !== role || previous?.id !== current?.id
         || previous?.derived_status !== current?.derived_status || previous?.can_decide !== current?.can_decide) {

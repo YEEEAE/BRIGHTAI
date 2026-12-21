@@ -85,8 +85,75 @@ test('summary surfaces pending information questions without inventing a legal c
 test('authority: authorized reviewer on a pending approval may decide', () => {
   const view = authorityView(base, true, false);
   assert.equal(view.canDecideNow, true);
+  assert.equal(view.canRequestInformation, true);
   assert.deepEqual(view.allowedActions, ['اعتماد', 'رفض', 'طلب معلومات إضافية']);
   assert.equal(view.blockText, null);
+});
+
+test('authority (D14.1): an OPEN information request blocks a second one, not the decision', () => {
+  const approval = {
+    ...base,
+    information_request: {
+      id: 'r1', state: 'OPEN', effective_state: 'OPEN', questions: ['ما النطاق؟'], rationale: 'x',
+    },
+  };
+  const view = authorityView(approval, true, false);
+  assert.equal(view.canDecideNow, true);
+  assert.equal(view.canRequestInformation, false);
+  assert.equal(view.pendingInfo, true);
+  assert.deepEqual(view.allowedActions, ['اعتماد', 'رفض']);
+  assert.equal(hasPendingInformation(approval), true);
+});
+
+test('authority (D14.1): a RESPONDED request is history — pending clears and a new request is allowed', () => {
+  const approval = {
+    ...base,
+    information_request: {
+      id: 'r1', state: 'RESPONDED', effective_state: 'RESPONDED', questions: ['ما النطاق؟'], rationale: 'x',
+    },
+  };
+  const view = authorityView(approval, true, false);
+  assert.equal(view.pendingInfo, false);
+  assert.equal(hasPendingInformation(approval), false);
+  assert.equal(view.canRequestInformation, true);
+  assert.doesNotMatch(JSON.stringify(executiveSummaryFacts(approval)), /معلومات مطلوبة معلّقة/);
+});
+
+test('authority (D14.1): an expired OPEN row is not pending information', () => {
+  const approval = {
+    ...base,
+    information_request: {
+      id: 'r1', state: 'OPEN', effective_state: 'EXPIRED', questions: ['ما النطاق؟'], rationale: 'x',
+    },
+  };
+  assert.equal(hasPendingInformation(approval), false);
+  // The server still sees a state='OPEN' row, so a second request stays blocked.
+  assert.equal(authorityView(approval, true, false).canRequestInformation, false);
+});
+
+test('authority (D14.1): BINDING_INVALID blocks the decision but not an information request', () => {
+  const approval = { ...base, can_decide: false, review_block: 'BINDING_INVALID' };
+  const view = authorityView(approval, true, false);
+  assert.equal(view.canDecideNow, false);
+  assert.equal(view.canRequestInformation, true);
+  assert.deepEqual(view.allowedActions, ['طلب معلومات إضافية']);
+});
+
+test('authority (D14.1): role and self-review blocks deny both decision and information request', () => {
+  for (const reviewBlock of ['ROLE_NOT_PERMITTED', 'SELF_REVIEW', 'TRIAL_READ_ONLY', 'REQUEST_EXPIRED']) {
+    const view = authorityView({ ...base, can_decide: false, review_block: reviewBlock }, true, false);
+    assert.equal(view.canDecideNow, false, reviewBlock);
+    assert.equal(view.canRequestInformation, false, reviewBlock);
+  }
+  const self = authorityView({ ...base, is_requester: true, can_decide: false, review_block: 'SELF_REVIEW' }, true, false);
+  assert.equal(self.canRequestInformation, false);
+});
+
+test('authority (D14.1): unknown outcome blocks the decision retry, not the information action', () => {
+  const view = authorityView(base, true, true);
+  assert.equal(view.canDecideNow, false);
+  assert.equal(view.canRequestInformation, true);
+  assert.equal(view.unknownOutcome, true);
 });
 
 test('authority: self-review block and read-only workspace deny decision', () => {
@@ -102,7 +169,7 @@ test('authority: unknown outcome blocks a fresh decision attempt', () => {
   const view = authorityView(base, true, true);
   assert.equal(view.unknownOutcome, true);
   assert.equal(view.canDecideNow, false);
-  assert.match(view.blockText, /غير مؤكدة/);
+  assert.deepEqual(view.allowedActions, ['طلب معلومات إضافية']);
 });
 
 test('authority: decided approval cannot be decided again', () => {

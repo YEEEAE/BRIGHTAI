@@ -18,12 +18,31 @@ export type GovernanceIndicator = {
 export type AuthorityView = {
   authorized: boolean;
   canDecideNow: boolean;
+  canRequestInformation: boolean;
   allowedActions: string[];
   blockText: string | null;
   pendingInfo: boolean;
   unknownOutcome: boolean;
   decided: boolean;
 };
+
+// The server keeps a second, separate row for information requests. An OPEN
+// (not expired) request is the pending-information state; a RESPONDED or
+// EXPIRED row is history, not a pending block.
+export function informationRequestIsOpen(approval: Approval | null): boolean {
+  const info = approval?.information_request;
+  if (!info) return false;
+  const effective = (info as { effective_state?: string | null }).effective_state;
+  if (effective) return effective === 'OPEN';
+  return info.status ? info.status === 'OPEN' : true;
+}
+
+export function informationRequestRowIsOpen(approval: Approval | null): boolean {
+  const info = approval?.information_request;
+  if (!info) return false;
+  const state = (info as { state?: string | null }).state ?? info.status;
+  return state ? state === 'OPEN' : informationRequestIsOpen(approval);
+}
 
 export function sourceProductLabel(approval: Approval): string {
   if (approval.firewall) return 'فحص جدار الحماية · ' + (firewallLabels[approval.firewall.action] ?? approval.firewall.action);
@@ -84,10 +103,10 @@ export function executiveSummaryFacts(approval: Approval | null): SummaryFact[] 
   if (approval.review_block) {
     facts.push({ label: 'سبب الإيقاف عن القرار', value: blockLabels[approval.review_block] ?? approval.review_block });
   }
-  if (approval.information_request) {
+  if (informationRequestIsOpen(approval)) {
     facts.push({
       label: 'معلومات مطلوبة معلّقة',
-      value: (approval.information_request.questions ?? []).join(' · ') || 'يوجد طلب معلومات مفتوح.',
+      value: (approval.information_request?.questions ?? []).join(' · ') || 'يوجد طلب معلومات مفتوح.',
     });
   }
   if (approval.expires_at) facts.push({ label: 'انتهاء الطلب المسجل', value: approval.expires_at });
@@ -100,23 +119,45 @@ export function authorityView(
   unknownOutcome: boolean,
 ): AuthorityView {
   const base: AuthorityView = {
-    authorized: false, canDecideNow: false, allowedActions: [], blockText: null,
+    authorized: false, canDecideNow: false, canRequestInformation: false, allowedActions: [], blockText: null,
     pendingInfo: false, unknownOutcome, decided: false,
   };
   if (!approval) return { ...base, blockText: 'اختر طلبًا لعرض سلطتك تجاهه.' };
   const decided = Boolean(approval.decision) || approval.derived_status !== 'PENDING';
-  const pendingInfo = Boolean(approval.information_request);
+  const pendingInfo = informationRequestIsOpen(approval);
   let blockText: string | null = null;
   if (decided) blockText = 'الطلب محسوم؛ لا يقبل قرارًا جديدًا.';
   else if (!writable) blockText = 'نافذة الكتابة في مساحة التجربة غير متاحة لهذا الحساب.';
   else if (approval.review_block) blockText = blockLabels[approval.review_block] ?? approval.review_block;
   else if (unknownOutcome) blockText = 'نتيجة محاولة سابقة غير مؤكدة؛ راجع الحالة المسجلة قبل أي قرار جديد.';
   const canDecideNow = Boolean(writable && approval.can_decide && approval.derived_status === 'PENDING' && !unknownOutcome);
+  // Information requests are a separate server contract
+  // (informationRequestAllowed): PENDING, not expired, no OPEN request, not
+  // the requester, and a decide-capable role. A broken asset/assessment
+  // binding blocks the decision itself (BINDING_INVALID) but the server does
+  // not apply that check to opening an information request, so it must not
+  // hide that action here. An existing OPEN row blocks a second request even
+  // when the decision itself is available.
+  const roleOrBindingAloneBlocksInfo = approval.review_block != null
+    && approval.review_block !== 'BINDING_INVALID';
+  const canRequestInformation = Boolean(
+    writable
+    && approval.derived_status === 'PENDING'
+    && !approval.is_requester
+    && !informationRequestRowIsOpen(approval)
+    && !roleOrBindingAloneBlocksInfo,
+  );
+  const allowedActions = [
+    ...(canDecideNow ? ['اعتماد', 'رفض'] : []),
+    ...(canRequestInformation ? ['طلب معلومات إضافية'] : []),
+  ];
   return {
-    authorized: canDecideNow || (approval.derived_status === 'PENDING' && approval.can_decide),
+    authorized: canDecideNow || canRequestInformation
+      || (approval.derived_status === 'PENDING' && approval.can_decide),
     canDecideNow,
-    allowedActions: canDecideNow ? ['اعتماد', 'رفض', 'طلب معلومات إضافية'] : [],
-    blockText: canDecideNow ? null : blockText,
+    canRequestInformation,
+    allowedActions,
+    blockText: canDecideNow || canRequestInformation ? null : blockText,
     pendingInfo,
     unknownOutcome,
     decided,
@@ -124,5 +165,5 @@ export function authorityView(
 }
 
 export function hasPendingInformation(approval: Approval): boolean {
-  return Boolean(approval.information_request);
+  return informationRequestIsOpen(approval);
 }
