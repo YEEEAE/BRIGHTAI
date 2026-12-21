@@ -829,3 +829,9 @@
   #human-gate .hg-ta-head .btn-secondary, #human-gate .hg-ta-receipt .btn-secondary { inline-size: 100%; justify-content: center; }
   #human-gate .hg-ta-receipt .hg-field { flex: 1 1 100%; }
 }
+
+#human-gate .hg-ta-metadata-group { border-block-end: 1px solid var(--hg-line); padding-block: 8px; }
+#human-gate .hg-ta-metadata-group summary { cursor: pointer; font-weight: 600; min-block-size: 32px; }
+#human-gate .hg-ta-metadata-group .btn-secondary { min-block-size: 32px; }
+#human-gate [data-hg-ta-metadata-search] { min-inline-size: 0; inline-size: 100%; }
+#human-gate [data-hg-ta-metadata-explorer][hidden] { display: none; }

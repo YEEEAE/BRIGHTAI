@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-21",
+  "commit": "eda0ecc697f7f83ecd3e7f3dfd56fbcc4f4ce566",
+  "workingTree": "local SEO-03 changes uncommitted (see CHANGED-FILES.md)",
+  "build": {
+    "status": "PASS",
+    "publicPages": 83,
+    "ssrIndexablePages": 0
+  },
+  "typecheck": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "hints": 20
+  },
+  "seoTests": {
+    "status": "PASS",
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "files": [
+      "tests/sitemap-regression.test.mjs",
+      "tests/seo-build.test.mjs",
+      "tests/seo-redirects.test.mjs",
+      "tests/editorial-schema.test.mjs",
+      "tests/seo-keyword-coverage.test.mjs",
+      "tests/seo-page-registry.test.mjs",
+      "tests/internal-link-graph.test.mjs"
+    ]
+  },
+  "seoVerify": {
+    "status": "PASS",
+    "routes": 83,
+    "served200": 83,
+    "sitemap": 83,
+    "links": 1147,
+    "redirects": 374,
+    "rendered": 83,
+    "products": 5,
+    "blocking": 0,
+    "evidence": "evidence/seo-verify-after.json"
+  },
+  "humanGateE2E": {
+    "status": "PASS",
+    "rounds": 3,
+    "passed": 3,
+    "evidence": [
+      "evidence/human-gate/round-1.log",
+      "evidence/human-gate/round-2.log",
+      "evidence/human-gate/round-3.log"
+    ],
+    "note": "Fresh disposable PostgreSQL 18 database per round; target assertion tests/workspace-authenticated.e2e.mjs:910 passed; no assertion or timeout changed."
+  },
+  "indexationReport": {
+    "status": "PASS",
+    "command": "npm run seo:indexation:report",
+    "before": 83,
+    "after": 83,
+    "beforeIndexed": 69,
+    "afterIndexed": 69,
+    "lostIndexation": 0
+  },
+  "notRun": [
+    "Full Google Page Indexing report (no connector)",
+    "Verified-bot identity and Cloudflare firewall events (plan-limited)",
+    "External backlinks (Ahrefs insufficient plan)",
+    "Field Core Web Vitals",
+    "AI search / GEO benchmark"
+  ]
+}

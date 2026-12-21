@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-21T12:00:05.060Z",
+  "source": "Audit/SEO-MASTER/SEO-03/evidence/seo-verify-after.json (npm run seo:verify)",
+  "registry": {
+    "publicPages": 83,
+    "indexableSitemapPaths": 83
+  },
+  "built": {
+    "eligiblePagesServed200": 83
+  },
+  "sitemap": {
+    "documents": [
+      "https://brightai.live/sitemap-index.xml",
+      "https://brightai.live/sitemap-0.xml"
+    ],
+    "urls": 83,
+    "unique": 83
+  },
+  "sitemapVsRegistry": {
+    "eligibleMissingFromSitemap": 0,
+    "sitemapEntriesNotInRegistry": 0,
+    "privateInSitemap": 0,
+    "redirectInSitemap": 0,
+    "duplicateInSitemap": 0
+  },
+  "canonical": {
+    "selfCanonicalMismatches": 0
+  },
+  "robots": {
+    "indexableNoindexConflicts": 0
+  },
+  "discovery": {
+    "orphanEligiblePages": 0,
+    "maxDepth": 3,
+    "depthDistribution": {
+      "0": 1,
+      "1": 29,
+      "2": 51,
+      "3": 2
+    }
+  },
+  "llmsTxt": {
+    "links": 83
+  },
+  "blockingIssues": 0,
+  "issueTypes": {},
+  "reconciliation": "PASS",
+  "notes": "Every check is produced by the existing npm run seo:verify gate; no parallel gate was added."
+}

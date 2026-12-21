@@ -477,6 +477,11 @@ import './styles.css';
               </div>
             </div>
 
+            <section class="hg-dc-card" aria-labelledby="hg-ta-summary-title">
+              <h4 id="hg-ta-summary-title">ملخص التدقيق التقني</h4>
+              <dl class="hg-dc-facts hg-ta-facts" data-hg-ta-summary></dl>
+              <p class="hg-dc-note">سلامة السجل لا تثبت صحة القرار أو الامتثال.</p>
+            </section>
             <div class="hg-ta-grid">
               <section class="hg-dc-card hg-ta-card" aria-labelledby="hg-ta-ids-title">
                 <h4 id="hg-ta-ids-title">معرفات الموارد المصرّح بها</h4>
@@ -580,7 +585,14 @@ import './styles.css';
                 <button type="button" class="btn-secondary" data-hg-ta-metadata-toggle aria-expanded="true" aria-controls="hg-ta-metadata-body">طي / توسيع الحزمة التقنية</button>
               </div>
               <p class="hg-dc-note" data-hg-ta-metadata-note>عرض وصفي محكوم بحقول مسموحة فقط؛ لا يتضمن نصوصًا حرة أو أسرارًا.</p>
-              <pre id="hg-ta-metadata-body" class="hg-ta-json" dir="ltr" tabindex="0" aria-label="حزمة البيانات الوصفية للتدقيق التقني" data-hg-ta-metadata-body></pre>
+                <div data-hg-ta-metadata-explorer>
+                  <label class="hg-field">البحث في الحقول المسجلة
+                    <input type="search" data-hg-ta-metadata-search placeholder="اسم الحقل أو قيمته" autocomplete="off" />
+                  </label>
+                  <div data-hg-ta-metadata-groups></div>
+                  <p class="hg-dc-note" data-hg-ta-metadata-status role="status"></p>
+                </div>
+                <pre id="hg-ta-metadata-body" class="hg-ta-json" dir="ltr" tabindex="0" aria-label="حزمة البيانات الوصفية للتدقيق التقني" data-hg-ta-metadata-body></pre>
             </section>
           </section>
         </div>

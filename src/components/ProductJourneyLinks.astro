@@ -1,6 +1,7 @@
 ---
 import { knowledgeHubs, productGuides, guidePath, hubPath } from '../data/knowledge-hubs';
 import { accessPath } from '../shared/access-journey.mjs';
+import { labGuides, labGuidePath } from '../data/lab-guides.mjs';
 
 interface Props {
   slug: keyof typeof productGuides;
@@ -8,10 +9,12 @@ interface Props {
 const { slug } = Astro.props;
 const [guideSlug, guideTitle] = productGuides[slug];
 const hub = knowledgeHubs.find(item => item.products.some(([id]) => id === slug));
+const labLinks = labGuides.filter(item => item.product === slug);
 ---
 <ul class="product-journey-links">
   <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
   {hub && <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>}
+  {labLinks.map(item => <li><a href={labGuidePath(item.slug)}>دليل المختبر: {item.heading}</a></li>)}
   <li><a href={accessPath(slug, 'production')}>اطلب مراجعة للتشغيل المؤسسي</a></li>
 </ul>
 

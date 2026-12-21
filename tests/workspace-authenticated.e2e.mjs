@@ -703,7 +703,8 @@ try {
       await googlePage.locator('[data-hg-level-btn="4"]').click();
       await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
       gd17Perf.levelSwitchMs = Math.round((await googlePage.evaluate(() => performance.now())) - gd17SwitchStart);
-      assert.equal(await googlePage.evaluate(() => document.activeElement?.hasAttribute('data-hg-ta-heading')), true);
+      assert.equal(await googlePage.locator('[data-hg-ta-heading]').evaluate(el => el === document.activeElement), true);
+      assert.match(await googlePage.locator('[data-hg-ta-summary]').innerText(), /التحقق الحتمي/);
       assert.equal(await googlePage.locator('[data-hg-level-view="1"]').isHidden(), true);
       assert.equal(await googlePage.locator('[data-hg-level-view="2"]').isHidden(), true);
       assert.equal(await googlePage.locator('[data-hg-level-view="3"]').isHidden(), true);
@@ -719,10 +720,13 @@ try {
       const verifyButtons = googlePage.locator('[data-hg-ta-verify-list] [data-hg-ta-event]');
       const verifyCount = await verifyButtons.count();
       assert.ok(verifyCount > 0, 'verification inspector lists recorded events');
-      await verifyButtons.first().focus();
-      await googlePage.keyboard.press('ArrowDown');
-      assert.equal(await googlePage.evaluate(() =>
-        document.activeElement?.hasAttribute('data-hg-ta-event')), true, 'verification list supports arrow navigation');
+      if (verifyCount > 1) {
+        await verifyButtons.first().focus();
+        await googlePage.keyboard.press('ArrowDown');
+        assert.equal(await verifyButtons.nth(1).evaluate(el => el === document.activeElement), true);
+        await googlePage.keyboard.press('Home');
+        assert.equal(await verifyButtons.first().evaluate(el => el === document.activeElement), true);
+      }
       await verifyButtons.first().click();
       await googlePage.locator('[data-hg-ta-detail]').waitFor({ state: 'visible' });
       const selectedAuditRef = await googlePage.locator('[data-hg-ta-detail-ref]').innerText();
@@ -746,6 +750,13 @@ try {
       assert.equal(metadataParsed.sanitization.version, 'gd17-audit-metadata-v1');
       assert.ok(!('title' in metadataParsed.case) && !('description' in metadataParsed.case));
       assert.ok(metadataParsed.sanitization.redacted_field_count > 0);
+      const metadataSearch = googlePage.locator('[data-hg-ta-metadata-search]');
+      await metadataSearch.fill('approval_id');
+      assert.match(await googlePage.locator('[data-hg-ta-metadata-status]').innerText(), /الحقول المطابقة/);
+      assert.ok(await googlePage.locator('[data-hg-ta-metadata-groups] details[open]').count() > 0);
+      await metadataSearch.fill('no-such-recorded-field');
+      assert.equal(await googlePage.locator('[data-hg-ta-metadata-groups] details').count(), 0);
+      await metadataSearch.fill('');
       const metadataStart = await googlePage.evaluate(() => performance.now());
       await metadataToggle.click();
       assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'false');
@@ -907,6 +918,7 @@ try {
       await googlePage.locator('[data-hg-case-header]').filter({ hasText: 'نظرة عامة للمراجعة' }).waitFor();
       await googlePage.locator('[data-hg-level-btn="1"]').click();
       await googlePage.locator('[data-hg-level-view="1"]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-outcome]').filter({ hasText: 'القرار المسجّل' }).waitFor();
       assert.ok(await googlePage.evaluate(() =>
         document.querySelector('[data-hg-outcome]')?.textContent.includes('القرار المسجّل')));
       gd15Perf.advisoryCalls = advisoryCalls;

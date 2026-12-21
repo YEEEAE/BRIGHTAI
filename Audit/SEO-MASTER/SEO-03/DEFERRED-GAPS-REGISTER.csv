@@ -1,0 +1,10 @@
+﻿id,phase,severity,description,status,evidence
+SEO03-EXT-01,SEO-04,P2,Full Google Page Indexing report export (all exclusion reasons),BLOCKED,No Search Console connector available in session; owner export required
+SEO03-EXT-02,SEO-04,P1,Google crawl discovery of the 14 new URLs after deployment,PENDING PRODUCTION VERIFICATION,INDEXATION-REQUEST-QUEUE.csv
+SEO03-EXT-03,Owner/Cloudflare,P2,Verified-bot identity check (botManagement) and Cloudflare firewall events dataset,BLOCKED,Not exposed on zone plan; CRAWLER-ACCESS-EVIDENCE.json
+SEO03-EXT-04,SEO-04,P2,"Googlebot legacy 404 paths (blog/, answer/, docs/kernel-*, hub/) observed in edge logs",OPEN,CRAWLER-ACCESS-EVIDENCE.json; CRAWLER-ACCESS-EVIDENCE.json observations
+SEO03-EXT-05,Owner,P2,Seven SEO-01 raw evidence files missing,BLOCKED,evidence/missing-seo01-evidence.json
+SEO03-EXT-06,SEO-06/07,P2,External backlinks and GSC performance export (Ahrefs insufficient plan),BLOCKED,PREVIOUS-STAGE-GAP-CLOSURE.json
+SEO03-EXT-07,SEO-05,P2,Field Core Web Vitals,NOT RUN,PREVIOUS-STAGE-GAP-CLOSURE.json
+SEO03-EXT-08,SEO-21/22,P2,AI search / GEO measurement,NOT RUN,PREVIOUS-STAGE-GAP-CLOSURE.json
+SEO03-EXT-09,SEO-04 / Owner,P2,IndexNow/Bing: no integration exists in repo; Bing Webmaster Tools not connected,NOT RUN — NOT ADDED,Evaluated only; no key or notification sent; recommend deciding after deployment

@@ -279,6 +279,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const taMetadataToggle = root.querySelector<HTMLButtonElement>('[data-hg-ta-metadata-toggle]');
   const taMetadataBody = root.querySelector<HTMLElement>('[data-hg-ta-metadata-body]');
   const taMetadataNote = root.querySelector<HTMLElement>('[data-hg-ta-metadata-note]');
+  const taSummary = root.querySelector<HTMLElement>('[data-hg-ta-summary]');
+  const taExplorer = root.querySelector<HTMLElement>('[data-hg-ta-metadata-explorer]');
+  const taGroups = root.querySelector<HTMLElement>('[data-hg-ta-metadata-groups]');
+  const taSearch = root.querySelector<HTMLInputElement>('[data-hg-ta-metadata-search]');
+  const taMetadataStatus = root.querySelector<HTMLElement>('[data-hg-ta-metadata-status]');
   if (taVerifyList) bindAnalyticalNavigation(taVerifyList, '[data-hg-ta-event]', 'vertical');
   if (taTimeline) bindAnalyticalNavigation(taTimeline, '[data-hg-ta-node]', 'vertical');
   if (taNodes) bindAnalyticalNavigation(taNodes, '[data-hg-ta-node]', 'vertical');
@@ -1510,6 +1515,53 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     taReceiptResult.textContent = lines.join(' — ');
   }
 
+  function renderMetadataGroups(view: ReturnType<typeof sanitizedAuditMetadata>) {
+    if (!taGroups) return;
+    taGroups.replaceChildren();
+    if (!view) return;
+    const groups: Array<[string, unknown]> = [
+      ['الموارد', { identifiers: view.identifiers, resources: view.resources }],
+      ['القرار', view.case], ['السياسات', view.policy_versions],
+      ['الأحداث', view.events], ['السلامة', view.integrity], ['الاستدلال', view.inference],
+    ];
+    const query = (taSearch?.value ?? '').trim().toLocaleLowerCase();
+    let count = 0;
+    for (const [label, data] of groups) {
+      const rows: Array<[string, string]> = [];
+      const visit = (value: unknown, path: string) => {
+        if (value == null) return;
+        if (Array.isArray(value)) { value.forEach((item, index) => visit(item, path + '[' + index + ']')); return; }
+        if (typeof value === 'object') {
+          for (const [key, item] of Object.entries(value)) visit(item, path ? path + '.' + key : key);
+          return;
+        }
+        const text = String(value);
+        if (!query || (path + ' ' + text).toLocaleLowerCase().includes(query)) rows.push([path, text]);
+      };
+      visit(data, '');
+      if (!rows.length) continue;
+      count += rows.length;
+      const details = element('details', 'hg-ta-metadata-group');
+      details.open = Boolean(query);
+      details.append(element('summary', undefined, label + ' · ' + rows.length));
+      const list = element('dl', 'hg-dc-facts hg-ta-facts');
+      for (const [path, value] of rows) {
+        const row = taFact(path, value, { ltr: true });
+        const copy = element('button', 'btn-secondary', 'نسخ');
+        copy.type = 'button';
+        copy.setAttribute('aria-label', 'نسخ ' + path);
+        copy.dataset.hgTaCopyValue = value;
+        row.append(copy);
+        list.append(row);
+      }
+      details.append(list);
+      taGroups.append(details);
+    }
+    if (taMetadataStatus) taMetadataStatus.textContent = query ? 'الحقول المطابقة: ' + count : 'افتح مجموعة لاستكشاف الحقول المحكومة.';
+  }
+
+  taSearch?.addEventListener('input', () => renderMetadataGroups(sanitizedAuditMetadata(selected())));
+
   function renderAuditMetadata(approval: Approval | null) {
     if (!taMetadataBody) return;
     if (taMetadataToggle) {
@@ -1517,13 +1569,16 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       taMetadataToggle.textContent = metadataOpen ? 'طي الحزمة التقنية' : 'توسيع الحزمة التقنية';
     }
     taMetadataBody.hidden = !metadataOpen;
+    if (taExplorer) taExplorer.hidden = !metadataOpen;
     if (!approval) {
       taMetadataBody.textContent = '';
+      renderMetadataGroups(null);
       if (taMetadataNote) taMetadataNote.textContent = 'اختر طلبًا لعرض البيانات الوصفية المحكومة.';
       return;
     }
     const view = sanitizedAuditMetadata(approval);
     taMetadataBody.textContent = view ? JSON.stringify(view, null, 2) : '';
+    renderMetadataGroups(view);
     if (taMetadataNote) {
       taMetadataNote.textContent = view
         ? `عرض وصفي محكوم (${view.sanitization.version}) — حقول محجوبة أو محذوفة: ${view.sanitization.redacted_field_count}. ${view.sanitization.note}`
@@ -1544,6 +1599,16 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
     const verificationItems = auditVerificationItems(approval);
     const verificationSummary = auditVerificationSummary(approval);
+    if (taSummary) {
+      const account = auditAccountability(approval);
+      taSummary.replaceChildren(
+        taFact('الحقائق المسجلة', approval ? String(auditIdentifiers(approval).length) + ' معرّفًا' : 'اختر طلبًا'),
+        taFact('التحقق الحتمي', approval ? integrityStateLabels[verificationSummary.state] : 'غير متاح'),
+        taFact('القرار البشري', account?.decisionLabel ?? 'لم يُسجّل قرار'),
+        taFact('الاستشارة', approval ? String(auditInferenceMetadata(approval).length) + ' سجل استشاري' : 'غير متاح'),
+        taFact('حدود التحقق', approval ? verificationSummary.note : 'غير متاح'),
+      );
+    }
 
     if (taIdentifiers) {
       const rows = auditIdentifiers(approval);
@@ -2309,7 +2374,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       selectAuditNode(eventButton.dataset.hgTaEvent);
       return;
     }
-    const copyButton = target.closest<HTMLButtonElement>('[data-hg-ta-copy-hash], [data-hg-ta-copy-id]');
+    const copyButton = target.closest<HTMLButtonElement>('[data-hg-ta-copy-hash], [data-hg-ta-copy-id], [data-hg-ta-copy-value]');
     if (copyButton) {
       void copyAuditValue(copyButton);
     }

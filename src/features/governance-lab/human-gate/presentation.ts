@@ -1017,6 +1017,10 @@ function eventPolicyVersion(event: ApprovalEvent): string | null {
   return auditString(eventEnvelope(event).policy_version, 80) ?? auditString(event.payload?.policy_version, 80);
 }
 
+function scopedAuditEvents(approval: Approval): ApprovalEvent[] {
+  return approval.events.filter(event => !event.tenant_id || event.tenant_id === approval.tenant_id);
+}
+
 function isAdvisoryEvent(event: ApprovalEvent): boolean {
   return event.event_type === 'approval.advisory.completed' || /\.advisory\.completed$/.test(event.event_type);
 }
@@ -1053,7 +1057,7 @@ export function auditIdentifiers(approval: Approval | null): AuditIdentifier[] {
   add('assessment', 'معرّف التقييم', approval.assessment?.id, 'approval.assessment.id');
   add('firewall', 'معرّف فحص جدار الحماية', approval.firewall?.check_id, 'approval.firewall.check_id');
   add('event', 'حدث دليل جدار الحماية', approval.firewall?.evidence_event, 'approval.firewall.evidence_event');
-  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+  for (const event of [...scopedAuditEvents(approval)].sort((a, b) => a.sequence_no - b.sequence_no)) {
     add('event', `حدث #${event.sequence_no} · ${event.event_type}`, event.id, 'approval.events[].id');
     add('workflow', `مسار العمل في الحدث #${event.sequence_no}`,
       event.payload?.workflow_id ?? eventEnvelope(event).workflow_id, 'payload.workflow_id');
@@ -1093,7 +1097,7 @@ export function auditTimestamps(approval: Approval | null): AuditTimestamp[] {
     add(`مهلة طلب معلومات ${short}`, request.due_at, 'information_requests[].due_at');
     add(`الرد على طلب معلومات ${short}`, request.responded_at, 'information_requests[].responded_at');
   }
-  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+  for (const event of [...scopedAuditEvents(approval)].sort((a, b) => a.sequence_no - b.sequence_no)) {
     add(`حدث #${event.sequence_no} · ${event.event_type}`, event.created_at, 'approval.events[].created_at');
   }
   return rows;
@@ -1116,7 +1120,7 @@ export function auditPolicyVersions(approval: Approval | null): AuditPolicyVersi
   const eventVersions = new Map<string, string[]>();
   const promptVersions = new Map<string, string[]>();
   const promptLibraries = new Map<string, string[]>();
-  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+  for (const event of [...scopedAuditEvents(approval)].sort((a, b) => a.sequence_no - b.sequence_no)) {
     const source = `#${event.sequence_no} ${event.event_type}`;
     group(eventPolicies, eventPolicyVersion(event), source);
     group(eventVersions, auditString(eventEnvelope(event).event_version, 40), source);
@@ -1188,7 +1192,7 @@ export function auditAccountability(approval: Approval | null): AuditAccountabil
   if (!approval) return null;
   const decision = approval.decision;
   const decidedEvent = decision
-    ? [...approval.events]
+    ? [...scopedAuditEvents(approval)]
       .filter(event => event.event_type === 'approval.decided' && event.payload?.decision === decision)
       .sort((a, b) => b.sequence_no - a.sequence_no)[0] ?? null
     : null;
@@ -1323,7 +1327,7 @@ export function auditRelationships(approval: Approval | null): AuditRelationship
     }
   }
 
-  const sortedEvents = [...approval.events]
+  const sortedEvents = [...scopedAuditEvents(approval)]
     .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at));
 
   let firewallRef: string | null = null;
@@ -1539,7 +1543,7 @@ export type AuditVerificationItem = {
 export function auditVerificationItems(approval: Approval | null): AuditVerificationItem[] {
   if (!approval) return [];
   const integrity = approval.ledger_integrity;
-  return [...approval.events]
+  return [...scopedAuditEvents(approval)]
     .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
     .map(event => {
       const envelope = eventEnvelope(event);
@@ -1654,7 +1658,7 @@ export type AuditInferenceRecord = {
 
 export function auditInferenceMetadata(approval: Approval | null): AuditInferenceRecord[] {
   if (!approval) return [];
-  return [...approval.events]
+  return [...scopedAuditEvents(approval)]
     .filter(isAdvisoryEvent)
     .sort((a, b) => a.sequence_no - b.sequence_no)
     .map(event => {
@@ -1719,12 +1723,12 @@ export function auditTraceabilityRefs(approval: Approval | null): AuditTraceabil
   if (!approval) {
     return { approvalId: '', assessmentId: null, firewallCheckId: null, ledgerEventId: null, eventIds: [], workflowIds: [] };
   }
-  const eventIds = [...new Set(approval.events.map(event => event.id).filter(id => AUDIT_SAFE_ID.test(id)))];
-  const workflowIds = [...new Set(approval.events.flatMap(event => {
+  const eventIds = [...new Set(scopedAuditEvents(approval).map(event => event.id).filter(id => AUDIT_SAFE_ID.test(id)))];
+  const workflowIds = [...new Set(scopedAuditEvents(approval).flatMap(event => {
     const id = event.payload?.workflow_id ?? eventEnvelope(event).workflow_id;
     return typeof id === 'string' && AUDIT_SAFE_ID.test(id) ? [id] : [];
   }))];
-  const requested = approval.events.find(event =>
+  const requested = scopedAuditEvents(approval).find(event =>
     event.event_type === 'approval.requested'
     && (event.payload?.approval_id === approval.id || event.payload?.correlation_id === approval.id));
   return {
@@ -1889,7 +1893,7 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
   if (!approval) return null;
   const redactions: AuditRedactions = { count: 0 };
   const summary = auditVerificationSummary(approval);
-  const events = [...approval.events]
+  const events = [...scopedAuditEvents(approval)]
     .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
     .flatMap(event => {
       if (event.tenant_id && event.tenant_id !== approval.tenant_id) {
@@ -1913,7 +1917,7 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
         payload: sanitizeAuditRecord(business, AUDIT_PAYLOAD_ALLOWLIST, redactions),
       }];
     });
-  const advisoryEvents = [...approval.events].filter(isAdvisoryEvent);
+  const advisoryEvents = [...scopedAuditEvents(approval)].filter(isAdvisoryEvent);
   const distinct = (values: Array<string | null>) => [...new Set(values.filter((value): value is string => Boolean(value)))].sort();
   const inference = auditInferenceMetadata(approval).map(record => compactRecord({
     inference_id: auditTokenOrUndefined(record.inferenceId),
@@ -1959,8 +1963,8 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
     },
     identifiers: auditIdentifiers(approval).map(item => ({ kind: item.kind, value: item.value, source: item.source })),
     policy_versions: {
-      event_policies: distinct(approval.events.map(eventPolicyVersion)),
-      event_versions: distinct(approval.events.map(event => auditString(eventEnvelope(event).event_version, 40))),
+      event_policies: distinct(scopedAuditEvents(approval).map(eventPolicyVersion)),
+      event_versions: distinct(scopedAuditEvents(approval).map(event => auditString(eventEnvelope(event).event_version, 40))),
       assessment_method_version: auditTokenOrUndefined(approval.assessment?.method_version ?? null) as string ?? null,
       firewall_rule_id: auditTokenOrUndefined(approval.firewall?.rule_id ?? null) as string ?? null,
       firewall_rule_version: approval.firewall?.rule_version ?? null,

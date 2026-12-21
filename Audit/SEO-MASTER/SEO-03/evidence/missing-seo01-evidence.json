@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-21T12:00:05.060Z",
+  "missingFrom": "Audit/SEO-MASTER/SEO-01/evidence/",
+  "paths": [
+    "evidence/crawl.json",
+    "evidence/url-inspection.json",
+    "evidence/source-registry.json",
+    "evidence/connectors.json",
+    "evidence/chromium.json",
+    "evidence/analytics-access.json",
+    "evidence/report-qa.json"
+  ],
+  "search": [
+    "working tree: directory does not exist",
+    "git log --all -- Audit/SEO-MASTER/SEO-01/evidence: no commits",
+    "SEO-01 CSV/JSON evidence present: 36 files"
+  ],
+  "result": "NOT RECOVERABLE FROM HISTORY",
+  "replacement": "Fresh measurements recorded in Audit/SEO-MASTER/SEO-03/ (seo-verify-after.json, GOOGLE-URL-INSPECTION.csv, CRAWLER-ACCESS-EVIDENCE.json, snapshots). No historical files fabricated; prior audit files untouched."
+}

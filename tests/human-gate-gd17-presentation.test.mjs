@@ -452,3 +452,33 @@ test('TA: derivations are pure and never mutate the recorded approval view', () 
   sanitizedAuditMetadata(base);
   assert.deepEqual(base, snapshot);
 });
+
+test('TA: foreign tenant events cannot enter identifiers, timestamps or audit metadata', () => {
+  const foreign = { ...event(6, 'approval.advisory.completed', { inference_id: 'foreign-inference' }), tenant_id: 'other-tenant', created_at: '2030-01-01T00:00:00.000Z' };
+  const approval = { ...base, events: [...base.events, foreign] };
+  assert.ok(!auditIdentifiers(approval).some(row => row.value === foreign.id));
+  assert.ok(!auditTimestamps(approval).some(row => row.iso === foreign.created_at));
+  assert.ok(!auditInferenceMetadata(approval).some(row => row.eventId === foreign.id));
+  assert.ok(!JSON.stringify(sanitizedAuditMetadata(approval)).includes(foreign.id));
+});
+
+test('TA: stale or malformed coverage never verifies an event', () => {
+  const target = events[1];
+  const original = coverage[1];
+  for (const row of [
+    { ...original, id: eventId(9) },
+    { ...original, hash: hash(9) },
+    { ...original, tenant_id: 'other-tenant' },
+    { ...original, sequence_no: 9 },
+    { ...original, position: -1 },
+    { ...original, position: 4 },
+    { ...original, position: 0.5 },
+  ]) {
+    const snapshot = { ...base, ledger_integrity: { ...base.ledger_integrity, event_coverage: [row] } };
+    assert.equal(eventIntegrity(snapshot, target), 'NOT_VERIFIED');
+  }
+  for (const checked of [-1, 0, 1, NaN]) {
+    const snapshot = { ...base, ledger_integrity: { ...base.ledger_integrity, checked } };
+    assert.equal(eventIntegrity(snapshot, target), 'NOT_VERIFIED');
+  }
+});

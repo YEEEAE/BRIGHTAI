@@ -1,0 +1,187 @@
+{
+  "checkedAt": "2026-12-21T12:00:19.915990Z",
+  "source": "Cloudflare GraphQL Analytics API (read-only) via cloudflare_mcp; dataset httpRequestsAdaptiveGroups",
+  "zone": {
+    "id": "84f10ab197fbc115d772951fd43dc52a",
+    "name": "brightai.live",
+    "plan": "Free Website",
+    "status": "active"
+  },
+  "period": {
+    "from": "2026-12-14T00:00:00Z",
+    "to": "2026-12-21T23:59:59Z"
+  },
+  "identityVerification": {
+    "status": "PARTIAL",
+    "detail": "botManagement (verifiedBot/botScore) is not exposed for this zone/plan; firewallEventsAdaptive is not accessible. Counts below are by declared User-Agent over edge logs and are NOT identity proof."
+  },
+  "byDeclaredUserAgent": {
+    "Googlebot": {
+      "404": 682,
+      "200": 712,
+      "301": 154,
+      "503": 18,
+      "304": 3,
+      "429": 2,
+      "403": 2
+    },
+    "bingbot": {
+      "200": 283,
+      "404": 117,
+      "301": 67,
+      "502": 6,
+      "302": 4,
+      "304": 4
+    },
+    "PerplexityBot": {
+      "200": 174,
+      "404": 75,
+      "301": 26,
+      "302": 16
+    },
+    "OAI-SearchBot": {
+      "200": 287,
+      "204": 16,
+      "404": 14,
+      "302": 10,
+      "301": 2
+    },
+    "ChatGPT-User": {
+      "200": 34,
+      "404": 68,
+      "301": 12,
+      "502": 8,
+      "302": 2,
+      "403": 1
+    },
+    "GPTBot": {
+      "200": 177,
+      "301": 10,
+      "302": 8,
+      "404": 6,
+      "502": 4
+    },
+    "DuckDuckBot": {
+      "200": 37,
+      "301": 26,
+      "404": 2
+    },
+    "ClaudeBot": {
+      "200": 113
+    },
+    "AhrefsSiteAudit": {
+      "200": 839,
+      "301": 48,
+      "404": 46,
+      "302": 14
+    },
+    "SemrushBot": {
+      "200": 277,
+      "301": 86,
+      "404": 270,
+      "302": 2
+    }
+  },
+  "googlebotTop404": [
+    {
+      "path": "/kernel/chat/",
+      "count": 18
+    },
+    {
+      "path": "/answer/ai-safety-platform-enterprise/",
+      "count": 14
+    },
+    {
+      "path": "/blog/ai-implementation-cost-saudi/",
+      "count": 13
+    },
+    {
+      "path": "/answer/nca-ecc-controls/",
+      "count": 12
+    },
+    {
+      "path": "/blog/",
+      "count": 12
+    },
+    {
+      "path": "/blog/ai-vs-machine-learning-explained/",
+      "count": 12
+    },
+    {
+      "path": "/docs/kernel-audit-evidence/",
+      "count": 12
+    },
+    {
+      "path": "/blog/sdaia-allam-model-enterprise/",
+      "count": 12
+    },
+    {
+      "path": "/api/measurement-status/",
+      "count": 10
+    },
+    {
+      "path": "/cookie-policy/",
+      "count": 10
+    },
+    {
+      "path": "/tools/ai-governance-controls/",
+      "count": 10
+    },
+    {
+      "path": "/docs/human-approval-layer/",
+      "count": 10
+    }
+  ],
+  "googlebot503Paths": [
+    {
+      "path": "/privacy-policy/",
+      "count": 2
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "count": 2
+    },
+    {
+      "path": "/pillars/safety/",
+      "count": 2
+    },
+    {
+      "path": "/pricing/",
+      "count": 2
+    },
+    {
+      "path": "/docs/",
+      "count": 2
+    },
+    {
+      "path": "/blog/ai-vs-machine-learning-explained/",
+      "count": 2
+    }
+  ],
+  "googlebotTop200Pages": [
+    "/robots.txt x109",
+    "/solutions/healthcare/ x26",
+    "/products/risk-engine/ x24",
+    "/products/firewall/ x21",
+    "/ x20",
+    "/compliance/ x16",
+    "/products/secure-chat/ x14",
+    "/solutions/finance/ x12",
+    "/knowledge/protect-company-data-chatgpt/ x12",
+    "/products/human-gate/ x10",
+    "/products/ledger/ x8"
+  ],
+  "observations": [
+    "Googlebot receives 200 on public pages and is actively crawling; no /governance-lab/ or /governance-lab/* path appears in the top 100 Googlebot request paths for the period.",
+    "Googlebot 404s (682) are concentrated on legacy/removed paths (/blog/*, /answer/*, /docs/kernel-*, /hub, /tools/*, /cookie-policy/). These are documented as SEO-04 cleanup inputs, not sitemap URLs.",
+    "Googlebot 503s (18 total, 2 per path) hit real public pages (/pricing/, /docs/, /pillars/safety/, /authors/brightai-team/). Root cause is an origin/edge 5xx transient; it needs Render/Cloudflare log correlation by the owner. No Cloudflare or Render settings were changed.",
+    "PerplexityBot and OAI-SearchBot reached /auth/sign-in/ and /auth/sign-up/ (HTTP 200, noindex) — no private content exposed; auth routes stay noindex,nofollow and no-store.",
+    "GPTBot and ClaudeBot requests still reach origin with 200 although robots.txt disallows them; robots.txt is a request, not enforcement. Private surfaces stay behind authentication.",
+    "ChatGPT-User UA includes probes for secret paths (.env*, .pypirc, config.yaml, secrets.json) returning 404/301; UA is not identity proof and these are treated as untrusted scanners."
+  ],
+  "waf": {
+    "status": "NOT AVAILABLE",
+    "detail": "firewallEventsAdaptive dataset is not accessible for this zone/plan; no WAF action evidence in this run."
+  },
+  "conclusion": "Edge passage is confirmed for Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ChatGPT-User and others. No verified-bot identity check or WAF block/false-block evidence is available on this plan; no Cloudflare settings were changed."
+}

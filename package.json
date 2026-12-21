@@ -27,6 +27,7 @@
     "test:accessibility:smoke": "node tests/accessibility-performance-smoke.mjs",
     "test:seo": "npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs",
     "seo:verify": "npm run build && node scripts/seo-verify.mjs",
+    "seo:indexation:report": "node scripts/seo-indexation-report.mjs diff --before Audit/SEO-MASTER/SEO-03/INDEXATION-BASELINE-BEFORE.json --after Audit/SEO-MASTER/SEO-03/INDEXATION-BASELINE-AFTER.json --out Audit/SEO-MASTER/SEO-03/indexation-diff.json",
     "test:links": "node --test tests/internal-link-graph.test.mjs",
     "test:healthz": "node --test tests/healthz.test.mjs tests/healthz-integration.test.mjs",
     "test:measurement": "node --test tests/measurement-status-contract.test.mjs",

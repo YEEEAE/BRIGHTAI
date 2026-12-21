@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-21",
+  "sources": {
+    "local_source": [
+      "src/data/lab-guides.mjs",
+      "src/pages/governance-lab/[guide].astro",
+      "src/pages/governance-lab/index.astro",
+      "src/components/ProductJourneyLinks.astro",
+      "scripts/seo-indexation-report.mjs"
+    ],
+    "local_runtime": [
+      "evidence/seo-verify-after.json",
+      "SITEMAP-RECONCILIATION.json",
+      "PAGE-QUALITY-REGISTER.csv",
+      "DISCOVERY-GRAPH.csv"
+    ],
+    "github_source": [
+      "HEAD eda0ecc697f7f83ecd3e7f3dfd56fbcc4f4ce566 (git log, working tree changes uncommitted)"
+    ],
+    "live_production": [
+      "live HTTP checks 2026-12-21 (sitemap 83 URLs, robots 200, 14 pages 200)",
+      "Render MCP deploy dep-dckgvtou01pc73faoaj0 live sha eda0ecc697f7 at 2026-12-21T11:40:27Z"
+    ],
+    "google_index_state": [
+      "GOOGLE-URL-INSPECTION.csv (URL Inspection baseline 2026-12-21T11:19:30Z)",
+      "SEO-02 CONNECTOR-BASELINE.json gscSitemaps"
+    ],
+    "cloudflare_edge": [
+      "CRAWLER-ACCESS-EVIDENCE.json (GraphQL 2026-12-14..21)"
+    ]
+  },
+  "files": [
+    {
+      "id": "EV-01",
+      "path": "evidence/seo-verify-after.json",
+      "supports": "83 routes, 83 sitemap, 1147 links, 374 redirects, 0 blocking"
+    },
+    {
+      "id": "EV-02",
+      "path": "GOOGLE-URL-INSPECTION.csv",
+      "supports": "83 URL Inspection states (69 indexed, 14 unknown)"
+    },
+    {
+      "id": "EV-03",
+      "path": "INDEXATION-BASELINE-BEFORE.json",
+      "supports": "baseline snapshot"
+    },
+    {
+      "id": "EV-04",
+      "path": "INDEXATION-BASELINE-AFTER.json",
+      "supports": "after snapshot"
+    },
+    {
+      "id": "EV-05",
+      "path": "indexation-diff.json",
+      "supports": "diff before/after (0 lost indexation)"
+    },
+    {
+      "id": "EV-06",
+      "path": "evidence/human-gate/round-1.log",
+      "supports": "Human Gate round 1 PASS"
+    },
+    {
+      "id": "EV-07",
+      "path": "evidence/human-gate/round-2.log",
+      "supports": "Human Gate round 2 PASS"
+    },
+    {
+      "id": "EV-08",
+      "path": "evidence/human-gate/round-3.log",
+      "supports": "Human Gate round 3 PASS"
+    },
+    {
+      "id": "EV-09",
+      "path": "evidence/final-gate.log",
+      "supports": "build + seo:verify + 47 SEO tests"
+    },
+    {
+      "id": "EV-10",
+      "path": "CRAWLER-ACCESS-EVIDENCE.json",
+      "supports": "Cloudflare edge crawler counts 2026-12-14..21"
+    },
+    {
+      "id": "EV-11",
+      "path": "SITEMAP-RECONCILIATION.json",
+      "supports": "registry↔built↔sitemap↔canonical↔links reconciliation"
+    },
+    {
+      "id": "EV-12",
+      "path": "LAB-GUIDE-QUALITY-REPORT.md",
+      "supports": "before/after guide word counts + FAQ schema"
+    },
+    {
+      "id": "EV-13",
+      "path": "PRODUCT-INDEXATION-PROTECTION.json",
+      "supports": "5 products protected, content not reduced"
+    },
+    {
+      "id": "EV-14",
+      "path": "MASTER-INDEXATION-INVENTORY.csv",
+      "supports": "637 URLs classified"
+    },
+    {
+      "id": "EV-15",
+      "path": "PAGE-QUALITY-REGISTER.csv",
+      "supports": "83 pages quality review"
+    },
+    {
+      "id": "EV-16",
+      "path": "INDEXATION-ROOT-CAUSE-REGISTER.csv",
+      "supports": "14 root causes"
+    }
+  ],
+  "notVerified": [
+    "Google re-crawl/indexation after deployment",
+    "Google Page Indexing report",
+    "Verified-bot identity / WAF events",
+    "External backlinks",
+    "Field Core Web Vitals"
+  ]
+}

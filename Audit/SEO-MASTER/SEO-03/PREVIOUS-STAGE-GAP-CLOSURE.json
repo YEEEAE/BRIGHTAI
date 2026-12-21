@@ -1,0 +1,128 @@
+{
+  "checkedAt": "2026-12-21T12:00:05.060Z",
+  "gaps": [
+    {
+      "id": "EXT-01",
+      "phase": "SEO-03",
+      "source": "SEO-02 DEFERRED-GAPS-REGISTER.csv",
+      "description": "Page Indexing report, discovery timing for the 14 URLs, last sitemap fetch",
+      "status": "PARTIAL",
+      "evidence": "GOOGLE-URL-INSPECTION.csv; INDEXATION-ROOT-CAUSE-REGISTER.csv; CRAWLER-ACCESS-EVIDENCE.json",
+      "note": "No Search Console connector was available during SEO-03 to re-query; the 2026-12-21T11:19Z URL Inspection baseline plus Cloudflare edge logs were used. Full Page Indexing export remains an owner action."
+    },
+    {
+      "id": "EXT-02",
+      "phase": "SEO-04",
+      "source": "SEO-02",
+      "description": "from/scenario/UTM spread and scenario selector",
+      "status": "NOT RUN",
+      "evidence": "SEO-04-EXECUTION-HANDOFF.md",
+      "note": "Out of SEO-03 scope; carried forward with inventory counts."
+    },
+    {
+      "id": "EXT-03",
+      "phase": "SEO-05",
+      "source": "SEO-02",
+      "description": "Field Core Web Vitals",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-04",
+      "phase": "SEO-06",
+      "source": "SEO-02",
+      "description": "Keyword intelligence",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-05",
+      "phase": "SEO-07",
+      "source": "SEO-02",
+      "description": "Keyword cannibalization",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-06",
+      "phase": "SEO-17/18",
+      "source": "SEO-02",
+      "description": "External backlinks",
+      "status": "BLOCKED",
+      "evidence": "CRAWLER-ACCESS-EVIDENCE.json",
+      "note": "Ahrefs connector active but API returned \"Insufficient plan\"; Semrush not connected."
+    },
+    {
+      "id": "EXT-07",
+      "phase": "SEO-20",
+      "source": "SEO-02",
+      "description": "Independent AEO benchmark",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-08",
+      "phase": "SEO-21/22",
+      "source": "SEO-02",
+      "description": "Independent GEO benchmark",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-09",
+      "phase": "SEO-24",
+      "source": "SEO-02",
+      "description": "GA4 OAuth and conversion attribution",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of scope."
+    },
+    {
+      "id": "EXT-10",
+      "phase": "Owner/SEO-03",
+      "source": "SEO-02",
+      "description": "Verified crawler passage and Google soft 404 verdict",
+      "status": "PARTIAL",
+      "evidence": "CRAWLER-ACCESS-EVIDENCE.json; SITEMAP-RECONCILIATION.json",
+      "note": "Edge passage confirmed from Cloudflare logs; verified-bot identity and cloudflare firewall events dataset unavailable on this plan. Soft 404 verdict requires Google Search Console."
+    },
+    {
+      "id": "EXT-11",
+      "phase": "Owner",
+      "source": "SEO-02",
+      "description": "Seven SEO-01 raw evidence files missing from working tree",
+      "status": "BLOCKED",
+      "evidence": "evidence/missing-seo01-evidence.json",
+      "note": "Checked git history (all refs) and the working tree: the seven paths never existed in any commit. No historical file can be honestly restored; fresh measurements were taken where needed (see EVIDENCE-INDEX.json)."
+    },
+    {
+      "id": "EXT-12",
+      "phase": "Owner/Cloudflare",
+      "source": "SEO-02",
+      "description": "Cloudflare email worker 404",
+      "status": "NOT RUN",
+      "evidence": "—",
+      "note": "Out of SEO-03 scope; no Cloudflare settings changed."
+    },
+    {
+      "id": "EXT-13",
+      "phase": "Human Gate/Owner",
+      "source": "SEO-02",
+      "description": "Recorded decision reload failure at tests/workspace-authenticated.e2e.mjs:910",
+      "status": "CLOSED",
+      "evidence": "evidence/human-gate/round-1.log, round-2.log, round-3.log",
+      "note": "3 consecutive fresh-DB runs passed the target assertion (33 PASS checks and GD15_PERF each). No test assertion or timeout was changed; no product logic changed."
+    }
+  ],
+  "summary": {
+    "CLOSED": 1,
+    "PARTIAL": 2,
+    "BLOCKED": 2,
+    "NOT RUN": 8
+  }
+}

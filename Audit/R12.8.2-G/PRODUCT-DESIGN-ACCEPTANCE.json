@@ -4671,7 +4671,7 @@
   "G-D17": {
     "status": "PARTIAL",
     "baseline": "1f9c480de06db64ffeb844bf65b18a45ca442b35",
-    "tested_revision": "1f9c480de06db64ffeb844bf65b18a45ca442b35 + local uncommitted working tree",
+    "tested_revision": "Working tree on eda0ecc697f7f83ecd3e7f3dfd56fbcc4f4ce566; see followup evidence for current checks.",
     "design_reference": "stitch_bright_ai_design_system/human_gate_4_4/code.html (structure only; dummy data not copied)",
     "requirements_ref": "G-D17.requirements",
     "acceptance_status_vocabulary": [
@@ -4687,8 +4687,8 @@
         "evidence": "Working-tree implementation: Workspace.astro, controller.ts, presentation.ts, styles.css, selection-store.ts, types.ts, lab-app.ts; typecheck PASS; build PASS (83 pages). Not committed/pushed."
       },
       "local_operational_acceptance": {
-        "status": "VERIFIED CLOSED",
-        "evidence": "13 presentation PASS; 1 DB PASS on fresh local PostgreSQL 18.6; GD16 DB regression 1 PASS; 76 Human Gate unit PASS; authenticated browser E2E PASS; SEO 12 PASS; full suite 1,240 tests with only the pre-existing Design failure outside scope."
+        "status": "PARTIAL",
+        "evidence": "Core local journeys pass: 13 presentation PASS; 1 DB PASS on fresh local PostgreSQL 18.6; GD16 DB regression 1 PASS; 76 Human Gate unit PASS; authenticated browser E2E PASS for Level-4 journey; SEO 12 PASS; full suite 1,240 tests with only the pre-existing Design failure outside scope. Partial items: TA-08 heading focus/arrow navigation not asserted in the final passing E2E log, TA-25 no dedicated Level-4 unknown-outcome injection, TA-41 manual WCAG/screen-reader matrix incomplete, TA-46 pre-existing Design failure."
       },
       "cryptographic_verification": {
         "status": "PARTIAL",
@@ -4718,7 +4718,7 @@
       "DB": "1 PASS / 0 FAIL / 0 SKIP — tests/human-gate-gd17-db.test.mjs on fresh local PostgreSQL 18.6.",
       "GD16_DB_REGRESSION": "1 PASS / 0 FAIL / 0 SKIP — tests/human-gate-gd16-db.test.mjs on fresh local PostgreSQL 18.6.",
       "HUMAN_GATE_UNIT": "76 PASS / 0 FAIL / 0 SKIP — GD14/15/16/17 + authority + agent + base tests.",
-      "BROWSER": "PASS — node tests/auth-browser.e2e.mjs on Chromium + local OAuth fixture + PostgreSQL 18.6.",
+      "BROWSER": "PASS — node tests/auth-browser.e2e.mjs on Chromium + local OAuth fixture + PostgreSQL 18.6. Covers Level-4 in-place open, verification selection/copy, timeline, absent inference, metadata toggle, invalid receipt no-request, committed receipt, aborted receipt no-retry, reload persistence, responsive 320–1920 light/dark, axe Level-4 0 violations. Heading focus and arrow navigation exist in code but were not part of the final passing E2E log.",
       "A11Y": "Axe Level-4 scan 0 violations; manual WCAG matrix incomplete.",
       "FULL": "1,240 tests: 1,204 PASS / 1 FAIL pre-existing (tests/r1271-secret-scanner.test.mjs Path not found: Design) / 35 SKIP.",
       "SEO": "12 PASS / 0 FAIL — tests/seo-build.test.mjs + tests/sitemap-regression.test.mjs on final build."
@@ -4752,9 +4752,76 @@
     "traceability_contract_map": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
     "requirements": {
       "TA-01": {
-        "requirement": "المستوى الرابع مساحة تدقيق داخل Human Gate دون تحويل خارجي إلى Ledger",
+        "requirement": "Foundation preflight",
+        "implemented_behavior": "PostgreSQL 18 معزولة، عقود ومخطط اصطناعي؛ التحقق المحلي موثق في سجلات الجولة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-02": {
+        "requirement": "Historical evidence preservation",
+        "implemented_behavior": "جرد الحذف من Git دون استعادة ملفات أو حذف أدلة.",
+        "source_files": [
+          "Audit/R12.8.2-G/HISTORICAL-EVIDENCE-PRESERVATION-REGISTER.md"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-03": {
+        "requirement": "Authoritative design reference",
+        "implemented_behavior": "استخدام الهيكل من human_gate_4_4 مع الحفاظ على المراجع الأصلية.",
+        "source_files": [
+          "stitch_bright_ai_design_system/human_gate_4_4/code.html"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-04": {
+        "requirement": "Technical traceability contract map",
+        "implemented_behavior": "خريطة مصادر الحقيقة والعقود وحدود التحقق.",
+        "source_files": [
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-05": {
+        "requirement": "Level-4 audit workspace",
         "implemented_behavior": "عرض [data-hg-level-view=\"4\"] داخل نفس الغلاف، زر تنقل حقيقي 4/4 وبطاقة تقدم 4، والعناوين والرأس المشترك يبقيان لهما نفس الطلب.",
-        "contract": "متطلبات R12.8.2-G-D17 Part A: in-place Level-4 workspace",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "npm run typecheck && npm run build",
           "node tests/auth-browser.e2e.mjs"
@@ -4775,13 +4842,35 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "لا تحويل خارجي؛ لم يُختبر تنقل مباشر عبر رابط URL منفصل للمستوى 4.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-02": {
-        "requirement": "المعرّفات المصرّح بها فقط دون توليد أو تخمين",
+      "TA-06": {
+        "requirement": "Technical audit summary",
+        "implemented_behavior": "ملخص حقائق ومعاينة التحقق والقرار والاستشارة وحدودها.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-07": {
+        "requirement": "Authorized resource identifiers",
         "implemented_behavior": "auditIdentifiers يقرأ approval/tenant/actor/asset/assessment/firewall/event/info/workflow/inference من حقول الخادم فقط، يعرض المصدر، يزيل التكرار، ويرفض القيم غير الآمنة.",
-        "contract": "عقد الحقول في listApprovals وAUDIT_SAFE_ID",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
@@ -4802,13 +4891,63 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "لا معرّفات غير مسجّلة؛ قيم الحقول الطويلة أو غير الآمنة تُحجب.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-03": {
-        "requirement": "الطوابع الزمنية المسجّلة بدقة دون إعادة صياغة",
+      "TA-08": {
+        "requirement": "Resource relationship inspector",
+        "implemented_behavior": "auditRelationships يبني asset/assessment/firewall/info/workflow/event nodes وedges من approval.asset_id وassessment.asset_id وpayload correlations/workflow_id/previous_hash.؛ unconfirmed يعرض تعارض الأصل/التقييم أو approval_id لطلب المعلومات أو عدم إمكان إثبات سلسلة/جدار الحماية.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-09": {
+        "requirement": "Precise recorded timestamps",
         "implemented_behavior": "auditTimestamps يحفظ ISO 8601 كما أعاده الخادم ويحذف غير الصالح/الناقص.",
-        "contract": "approval/assessment/firewall/events created_at/decided_at/expires_at",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
@@ -4828,13 +4967,18 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "يعرض القيمة الخام؛ لا تحويل منطقة زمنية في طبقة التدقيق.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-04": {
-        "requirement": "تتبع إصدارات السياسات والقواعد والموجّهات",
+      "TA-10": {
+        "requirement": "Policy version traceability",
         "implemented_behavior": "auditPolicyVersions يجمع policy_version وevent_version ومنهجية التقييم وقاعدة جدار الحماية وإصدارها وإصدارات موجّهات الاستشارة مع مصدر كل قيمة.",
-        "contract": "payload.event.policy_version وpayload.policy_version وevent_version وassessment.method_version وfirewall.rule_id/rule_version وpayload.prompt_version/prompt_library_version",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
@@ -4855,13 +4999,18 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "القيم الغائبة تظهر «غير مسجّل» ولا تُستنتج من سياق آخر.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-05": {
-        "requirement": "القرار البشري والمساءلة والمبرّر",
+      "TA-11": {
+        "requirement": "Human decision traceability",
         "implemented_behavior": "auditAccountability يعرض الحالة والقرار والفاعل ومقدّم الطلب ونسبة الفاعل للمقدّم والمبرّر والقيد وحدث القرار وحالة سلامته؛ التوصية الاستشارية لا تُعرض قرارًا.",
-        "contract": "approval.status/derived_status/decision/decided_by/requested_by/decided_at/reason/review_block/can_decide وأحداث approval.decided",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
@@ -4886,13 +5035,220 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "لا يُنشأ قرار غائب؛ حالة الانتظار تظهر بلا فاعل قرار.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-06": {
-        "requirement": "مراجع سلامة السجل وحدود الادعاء التشفيري",
+      "TA-12": {
+        "requirement": "Human accountability",
+        "implemented_behavior": "auditAccountability يعرض الحالة والقرار والفاعل ومقدّم الطلب ونسبة الفاعل للمقدّم والمبرّر والقيد وحدث القرار وحالة سلامته؛ التوصية الاستشارية لا تُعرض قرارًا.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-13": {
+        "requirement": "Technical event timeline",
+        "implemented_behavior": "auditRelationships يرتب الأحداث بالتسلسل ثم الوقت، ويعرض العقد والخط الزمني من الحقول المسجّلة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-14": {
+        "requirement": "Event relationship visualization",
+        "implemented_behavior": "auditRelationships يبني asset/assessment/firewall/info/workflow/event nodes وedges من approval.asset_id وassessment.asset_id وpayload correlations/workflow_id/previous_hash.؛ unconfirmed يعرض تعارض الأصل/التقييم أو approval_id لطلب المعلومات أو عدم إمكان إثبات سلسلة/جدار الحماية.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-15": {
+        "requirement": "EI-F01 regression preservation",
+        "implemented_behavior": "إعادة استخدام eventIntegrity ومرساة Firewall نفسها وعدم تغيير قواعد التغطية أو القدم أو المقارنة أو حالة المعلومات؛ eventIntegrity فُتحت للاستيراد فقط.؛ eventIntegrity يشترط hash 64 hex وtenant مطابق وتسلسل صحيح وعنصر تغطية مطابق وموضعًا < checked وتسلسل = الموضع + 1.؛ عند state=BLOCKED يظهر الصف عند position=index=checked فاشلًا، البادئة المتحقق منها فقط VERIFIED، والباقي NOT_VERIFIED.؛ غياب ledger_integrity يعرض UNAVAILABLE/غير متاح وNOT_VERIFIED لكل حدث دون اختراع نتيجة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node --experimental-strip-types --test tests/human-gate-gd16-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "G-D16 presentation tests PASS; G-D17 tests include blocked/coverage/mismatch cases."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-16": {
+        "requirement": "EI-F02 regression preservation",
+        "implemented_behavior": "العقدة firewall لا تُعتبر مثبتة ولا VERIFIED إلا عند تطابق event.id وevidence_hash وtenant_id وevent_type=firewall.checked وpayload.correlation_id وpayload.check_id.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-17": {
+        "requirement": "Ledger integrity references",
         "implemented_behavior": "auditVerificationSummary يعرض نتيجة الخادم state/checked/index/head/reason والتغطية؛ VERIFIED فقط للصفوف المغطاة؛ BLOCKED يتحول إلى VERIFICATION_FAILED عند نقطة الكسر.",
-        "contract": "approval.ledger_integrity من verifyLedgerChain",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
@@ -4917,13 +5273,746 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "الادعاء محدود بنتيجة الخادم؛ لا إعادة حساب تشفيرية مستقلة في الواجهة (بوابة CRYPTOGRAPHIC VERIFICATION = PARTIAL).",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-07": {
-        "requirement": "الحفاظ على EI-F01..EI-F05 دون تخفيف",
+      "TA-18": {
+        "requirement": "Technical verification inspector",
+        "implemented_behavior": "auditVerificationItems يبني القائمة من approval.events[] فقط مرتبة بالتسلسل مع الحالة والتغطية ووقت التسجيل.؛ يعرض renderAuditDetail نوع العقدة والعنوان والوقت والتسلسل والبصمة وبصمة السابقة والموضع وموضع التغطية والمستأجر والفاعل والسياسة والمنتج المصدر.؛ eventIntegrity يشترط hash 64 hex وtenant مطابق وتسلسل صحيح وعنصر تغطية مطابق وموضعًا < checked وتسلسل = الموضع + 1.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-19": {
+        "requirement": "Cryptographic failure experience",
+        "implemented_behavior": "عند state=BLOCKED يظهر الصف عند position=index=checked فاشلًا، البادئة المتحقق منها فقط VERIFIED، والباقي NOT_VERIFIED.؛ غياب ledger_integrity يعرض UNAVAILABLE/غير متاح وNOT_VERIFIED لكل حدث دون اختراع نتيجة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-20": {
+        "requirement": "Command receipt inspection",
+        "implemented_behavior": "receiptKeyValid يفحص UUID 8-4-4-4-12؛ المفتاح غير الصالح يعرض رسالة INVALID دون إرسال طلب.؛ GET receipts/:key عبر readCommandReceipt يستعلم tenant_id + actor_id + request_key؛ لا قائمة ولا بحث؛ GET فقط.؛ receiptView يعرض operationLabel/resourceId فقط عند عملية معروفة ومعرّف مورد آمن؛ غير ذلك UNKNOWN.؛ receiptView يعرض UNCONFIRMED مع نص أن الغياب غير قاطع أثناء التنفيذ ولا يُستنتج منه مورد.؛ checkReceipt يثبت receiptBusy ويمنع التكرار، ويعرض رسالة ERROR/غير مؤكدة عند فشل الشبكة أو الخادم؛ لا إعادة إرسال تلقائية.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/server/trial/service.mjs",
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-21": {
+        "requirement": "Unknown operation outcome",
+        "implemented_behavior": "data-hg-ta-unknown-outcome يظهر عند وجود قرار/طلب معلومات/إنشاء غير مؤكد في التبويب ويوجّه لفحص الإيصال أو التحديث دون إعادة إرسال.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-22": {
+        "requirement": "AI inference traceability",
+        "implemented_behavior": "auditInferenceMetadata يقرأ فقط *.advisory.completed من approval.events[]؛ الغياب يعني [] ولا يُختلق سجل.؛ اعرض decision_effect/authority وadvisoryOnly من الحقول المسجّلة مع نص صريح أنه استشاري فقط ولا يمنح إذنًا.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-23": {
+        "requirement": "Advisory context integrity",
+        "implemented_behavior": "auditInferenceMetadata يقرأ فقط *.advisory.completed من approval.events[]؛ الغياب يعني [] ولا يُختلق سجل.؛ اعرض decision_effect/authority وadvisoryOnly من الحقول المسجّلة مع نص صريح أنه استشاري فقط ولا يمنح إذنًا.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-24": {
+        "requirement": "AI-assisted audit understanding",
+        "implemented_behavior": "الاستشارة القائمة تظل صريحة واستشارية؛ قبول تفسير التدقيق المنظم يحتاج دليلًا مخصصًا.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-25": {
+        "requirement": "Structured audit intelligence",
+        "implemented_behavior": "إعادة استخدام عارض الاستشارة القائم؛ قبول جميع أشكال التدقيق المنظمة غير مثبت.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-26": {
+        "requirement": "AI runtime contract",
+        "implemented_behavior": "العقد الحالي محفوظ؛ اختبار HTTP stub لا يثبت Groq الحي.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "git diff -- src/server/ai",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-27": {
+        "requirement": "Technical metadata inspector",
+        "implemented_behavior": "مجموعات قابلة للطي وبحث ونسخ للحقول المحكومة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "FOLLOWUP BROWSER",
+            "result": "G-D17 metadata search and disclosure passed before final tenant filtering."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "اختبار البحث والطي في رحلة G-D17 المحلية؛ الرحلة الكاملة أخفقت لاحقًا في G-D15.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-28": {
+        "requirement": "Governed technical data view",
+        "implemented_behavior": "sanitizedAuditMetadata يستخدم قوائم سماح للمغلف (event_id/actor_ref/tenant_id/timestamp/policy_version/...) والحمولة؛ أي مفتاح خارجها يُحذف ويُعد.؛ قيم bearer/sk-/api_key/secret/password/token/authorization/cookie وسلاسل غير ASCII تُحذف وتُحسب في redacted_field_count.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-29": {
+        "requirement": "Audit artifact presentation",
+        "implemented_behavior": "عرض حزمة محكومة داخل التطبيق؛ لا توقيع أو تصدير جديد.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-30": {
+        "requirement": "Cross-product traceability",
+        "implemented_behavior": "auditTraceabilityRefs وروابط التفاصيل تستخدم assessmentLink/firewallCheckLink/ledgerEventLink/kernelWorkflowLink من contextual-navigation؛ لا مسارات حرة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/shared/contextual-navigation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-31": {
+        "requirement": "Four-level Human Gate integration",
+        "implemented_behavior": "عرض [data-hg-level-view=\"4\"] داخل نفس الغلاف، زر تنقل حقيقي 4/4 وبطاقة تقدم 4، والعناوين والرأس المشترك يبقيان لهما نفس الطلب.؛ مخزن التحديد يسمح level 4 وauditRef آمن وmetadataOpen؛ يرفض ref غير صالح/غير آمن ولا يخزن receipt key أو مسودات.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "npm run typecheck && npm run build",
+          "node tests/auth-browser.e2e.mjs",
+          "node --test tests/human-gate-gd17-presentation.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BUILD",
+            "result": "npm run typecheck && npm run build: PASS; 83 public pages."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-32": {
+        "requirement": "Context persistence",
+        "implemented_behavior": "مخزن التحديد يسمح level 4 وauditRef آمن وmetadataOpen؛ يرفض ref غير صالح/غير آمن ولا يخزن receipt key أو مسودات.؛ بعد reload يستعيد المتحكم المستوى 4 والطلب والمرجع المحدد وحالة البيانات الوصفية من السجلات دون استدعاء نموذج.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/shared/selection-store.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-33": {
+        "requirement": "Independent loading and recovery",
+        "implemented_behavior": "فشل قراءة الإيصال لا يعيد كتابة العملية؛ مصفوفة التعافي الكاملة تحتاج اختبارات إضافية.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-34": {
+        "requirement": "Functional motion",
+        "implemented_behavior": "setLevel يستدعي revealAigasSurface للأسطح؛ لا محرك حركة جديد؛ اختبار E2E يفعّل reducedMotion=reduce.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
+        "status": "VERIFIED CLOSED"
+      },
+      "TA-35": {
+        "requirement": "Responsive technical experience",
+        "implemented_behavior": "شبكة Level-4 تتحول لعمود واحد ≤1100/900 وصف واحد ≤560 مع RTL ولا تجاوز أفقي في الاختبار.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-36": {
+        "requirement": "Accessibility",
+        "implemented_behavior": "AxeBuilder بوسوم wcag2a/wcag2aa/wcag21aa/wcag22aa على [data-hg-level-view=\"4\"] يعيد 0 انتهاكات.؛ تركيز العنوان، bindAnalyticalNavigation للأسهم، pre قابل للتركيز، ونصوص حالة واضحة؛ لم تُستكمل مصفوفة قارئ شاشة/تباين يدوية شاملة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "A11Y",
+            "result": "AxeBuilder withTags wcag2a/wcag2aa/wcag21aa/wcag22aa on [data-hg-level-view=\"4\"]: 0 violations."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-37": {
+        "requirement": "Technical data security",
+        "implemented_behavior": "قيم bearer/sk-/api_key/secret/password/token/authorization/cookie وسلاسل غير ASCII تُحذف وتُحسب في redacted_field_count.؛ sanitizedAuditMetadata يحذف الحدث إذا tenant_id != approval.tenant_id؛ pre يحمل tabindex=0 وaria-label لمنع انتهاك scrollable-region-focusable.؛ قائمة outsider لا تعرض طلب المستأجر A؛ readCommandReceipt لفاعل/مستأجر آخر UNCONFIRMED؛ لا قائمة إيصالات.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          },
+          {
+            "run": "A11Y",
+            "result": "AxeBuilder withTags wcag2a/wcag2aa/wcag21aa/wcag22aa on [data-hg-level-view=\"4\"]: 0 violations."
+          },
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-db.test.mjs"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-38": {
+        "requirement": "Unit test acceptance",
         "implemented_behavior": "إعادة استخدام eventIntegrity ومرساة Firewall نفسها وعدم تغيير قواعد التغطية أو القدم أو المقارنة أو حالة المعلومات؛ eventIntegrity فُتحت للاستيراد فقط.",
-        "contract": "EI-F01..EI-F05 وقواعد eventIntegrity/evidenceInventory",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
           "node --experimental-strip-types --test tests/human-gate-gd16-presentation.test.mjs",
@@ -4945,43 +6034,33 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "لا فشل انحدار في EI-F01..EI-F05.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-08": {
-        "requirement": "التنقل والتركيز والعنوان عند فتح المستوى الرابع",
-        "implemented_behavior": "setLevel(4) يظهر العرض في المكان، يحدّث aria-current، يستدعي revealAigasSurface، وينقل التركيز إلى عنوان data-hg-ta-heading.",
-        "contract": "نمط المستويات القائم ومتطلبات الوصول",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
+      "TA-39": {
+        "requirement": "API and database acceptance",
+        "implemented_behavior": "قائمة outsider لا تعرض طلب المستأجر A؛ readCommandReceipt لفاعل/مستأجر آخر UNCONFIRMED؛ لا قائمة إيصالات.؛ فشل حفظ حدث طلب المعلومات يرجع المعاملة ويبقي الإيصال UNCONFIRMED؛ عبث البصمة يقلب السلسلة BLOCKED؛ abort القراءة يبقي ERROR دون retry.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
           "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
         ],
-        "remaining_limitations": "اختُبر التركيز بعد النقر وتنقل الأسهم في قائمة التحقق؛ لم تُجرَ مصفوفة قارئ شاشة يدوية كاملة.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-09": {
-        "requirement": "فاحص التحقق يعرض الأحداث المسجّلة للطلب",
-        "implemented_behavior": "auditVerificationItems يبني القائمة من approval.events[] فقط مرتبة بالتسلسل مع الحالة والتغطية ووقت التسجيل.",
-        "contract": "approval.events[] وledger_integrity.event_coverage",
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
           "node tests/auth-browser.e2e.mjs"
         ],
         "test_results": [
           {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
           },
           {
             "run": "DB",
@@ -4993,29 +6072,32 @@
           }
         ],
         "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
+          "tests/human-gate-gd17-db.test.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "لا أحداث غير مسجّلة؛ الطلب بلا أحداث يعرض حالة فراغ.",
-        "status": "VERIFIED CLOSED"
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
       },
-      "TA-10": {
-        "requirement": "تفاصيل الحدث: البصمة والسابقة والتغطية والمستأجر والفاعل والسياسة والمنتج",
-        "implemented_behavior": "يعرض renderAuditDetail نوع العقدة والعنوان والوقت والتسلسل والبصمة وبصمة السابقة والموضع وموضع التغطية والمستأجر والفاعل والسياسة والمنتج المصدر.",
-        "contract": "AuditVerificationItem وAuditNode",
+      "TA-40": {
+        "requirement": "Authenticated browser acceptance",
+        "implemented_behavior": "بعد reload يستعيد المتحكم المستوى 4 والطلب والمرجع المحدد وحالة البيانات الوصفية من السجلات دون استدعاء نموذج.؛ AxeBuilder بوسوم wcag2a/wcag2aa/wcag21aa/wcag22aa على [data-hg-level-view=\"4\"] يعيد 0 انتهاكات.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
           "node tests/auth-browser.e2e.mjs"
         ],
         "test_results": [
           {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+            "run": "FINAL BROWSER",
+            "result": "Authenticated Chromium journey PASS, including keyboard, metadata search, receipt and axe."
           }
         ],
         "evidence_paths": [
@@ -5023,15 +6105,58 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "الحقول الغائبة تظهر «غير مسجّل/غير متاح».",
+        "remaining_limitations": "Local synthetic authentication and HTTP advisory stub.",
         "status": "VERIFIED CLOSED"
       },
-      "TA-11": {
-        "requirement": "VERIFIED فقط عند تطابق الحدث والصورة والتسلسل والمستأجر وموضع التغطية",
-        "implemented_behavior": "eventIntegrity يشترط hash 64 hex وtenant مطابق وتسلسل صحيح وعنصر تغطية مطابق وموضعًا < checked وتسلسل = الموضع + 1.",
-        "contract": "EI-F01 وقواعد eventIntegrity",
+      "TA-41": {
+        "requirement": "Failure injection acceptance",
+        "implemented_behavior": "فشل حفظ حدث طلب المعلومات يرجع المعاملة ويبقي الإيصال UNCONFIRMED؛ عبث البصمة يقلب السلسلة BLOCKED؛ abort القراءة يبقي ERROR دون retry.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [
+          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
+          "node tests/auth-browser.e2e.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "DB",
+            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
+          },
+          {
+            "run": "BROWSER",
+            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd17-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
+      },
+      "TA-42": {
+        "requirement": "Evidence security regression",
+        "implemented_behavior": "sanitizedAuditMetadata يحذف الحدث إذا tenant_id != approval.tenant_id؛ pre يحمل tabindex=0 وaria-label لمنع انتهاك scrollable-region-focusable.؛ قائمة outsider لا تعرض طلب المستأجر A؛ readCommandReceipt لفاعل/مستأجر آخر UNCONFIRMED؛ لا قائمة إيصالات.؛ فشل حفظ حدث طلب المعلومات يرجع المعاملة ويبقي الإيصال UNCONFIRMED؛ عبث البصمة يقلب السلسلة BLOCKED؛ abort القراءة يبقي ERROR دون retry.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node --test tests/human-gate-gd17-presentation.test.mjs",
+          "node tests/auth-browser.e2e.mjs",
           "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
         ],
         "test_results": [
@@ -5040,99 +6165,12 @@
             "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
           },
           {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا ترقية من وجود البصمة وحدها.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-12": {
-        "requirement": "VERIFICATION_FAILED عند نقطة الكسر والباقي NOT_VERIFIED مع احتفاظ البادئة",
-        "implemented_behavior": "عند state=BLOCKED يظهر الصف عند position=index=checked فاشلًا، البادئة المتحقق منها فقط VERIFIED، والباقي NOT_VERIFIED.",
-        "contract": "verifyLedgerChain وeventIntegrity",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "اختبار PostgreSQL يعبث ببصمة صف حقيقي ويؤكد الحالات الثلاث.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-13": {
-        "requirement": "لا ادعاء تحقق عند غياب نتيجة السلسلة أو تعذر التغطية",
-        "implemented_behavior": "غياب ledger_integrity يعرض UNAVAILABLE/غير متاح وNOT_VERIFIED لكل حدث دون اختراع نتيجة.",
-        "contract": "عقد listApprovals عند غياب التغطية",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا يُدّعى تحقق دون تغطية.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-14": {
-        "requirement": "نسخ البصمة أو المعرّف دون كتابة أو استدعاء نموذج",
-        "implemented_behavior": "أزرار النسخ تنسخ القيمة المسجّلة من الحافظة مع رسالة نجاح/تعذر، دون POST ودون استدعاء AI.",
-        "contract": "واجهة الحافظة الأصلية وعدم تغيير الحالة",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
             "run": "BROWSER",
             "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "النسخ يعتمد على إذن المتصفح؛ عند المنع تظهر رسالة بديلة.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-15": {
-        "requirement": "الخط الزمني مرتب بالتسلسل المسجّل فقط",
-        "implemented_behavior": "auditRelationships يرتب الأحداث بالتسلسل ثم الوقت، ويعرض العقد والخط الزمني من الحقول المسجّلة.",
-        "contract": "approval.events[]",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
+          },
           {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
+            "run": "A11Y",
+            "result": "AxeBuilder withTags wcag2a/wcag2aa/wcag21aa/wcag22aa on [data-hg-level-view=\"4\"]: 0 violations."
           },
           {
             "run": "DB",
@@ -5141,106 +6179,10 @@
           {
             "run": "BROWSER",
             "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الترتيب لا يعني سببية.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-16": {
-        "requirement": "حالة الرابط في السلسلة أول/مطابق/غير مطابق/غير معروف",
-        "implemented_behavior": "chainLink: أول حدث بلا previous_hash وتسلسل 1؛ matched فقط عند تجاور التسلسل وتطابق البصمة؛ mismatch عند تعارضهما؛ unknown عند عدم إمكان الإثبات (فجوة/غياب).",
-        "contract": "previous_hash وأحداث الطلب",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الفجوة في مجموعة الأحداث تُعرض unknown وليست mismatch كاذبة.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-17": {
-        "requirement": "العقد والعلاقات المثبتة فقط من حقول مسجّلة",
-        "implemented_behavior": "auditRelationships يبني asset/assessment/firewall/info/workflow/event nodes وedges من approval.asset_id وassessment.asset_id وpayload correlations/workflow_id/previous_hash.",
-        "contract": "عقد الموافقة والأحداث",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
           },
           {
             "run": "DB",
             "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا تُستنتج علاقة من النص الحر.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-18": {
-        "requirement": "مرساة جدار الحماية الكاملة",
-        "implemented_behavior": "العقدة firewall لا تُعتبر مثبتة ولا VERIFIED إلا عند تطابق event.id وevidence_hash وtenant_id وevent_type=firewall.checked وpayload.correlation_id وpayload.check_id.",
-        "contract": "EI-F02",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "أي اختلاف يتحول إلى علاقة غير مثبتة وليس رابطًا مؤكدًا.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-19": {
-        "requirement": "العلاقات غير المثبتة تُفصل ولا تُرسم كمؤكدة",
-        "implemented_behavior": "unconfirmed يعرض تعارض الأصل/التقييم أو approval_id لطلب المعلومات أو عدم إمكان إثبات سلسلة/جدار الحماية.",
-        "contract": "AuditUnconfirmedRelation",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
           },
           {
             "run": "BROWSER",
@@ -5250,219 +6192,24 @@
         "evidence_paths": [
           "src/features/governance-lab/human-gate/Workspace.astro",
           "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/human-gate-gd17-db.test.mjs"
         ],
-        "remaining_limitations": "العرض يوضح سبب عدم الإثبات.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-20": {
-        "requirement": "فاحص الإيصال يتحقق من صيغة UUID قبل أي طلب",
-        "implemented_behavior": "receiptKeyValid يفحص UUID 8-4-4-4-12؛ المفتاح غير الصالح يعرض رسالة INVALID دون إرسال طلب.",
-        "contract": "RECEIPT_KEY_PATTERN",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "اختبار المتصفح يثبت receiptRequests=0 للمفتاح غير الصالح.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-21": {
-        "requirement": "قراءة الإيصال محصورة بالفاعل ومساحة العمل دون استكشاف",
-        "implemented_behavior": "GET receipts/:key عبر readCommandReceipt يستعلم tenant_id + actor_id + request_key؛ لا قائمة ولا بحث؛ GET فقط.",
-        "contract": "routes.mjs:63 وresponse-schemas.mjs:230 وservice.mjs:885",
-        "test_commands": [
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/server/trial/service.mjs",
-          "src/scripts/lab-app.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا مسار كتابة جديد؛ مفاتيح الإيصالات لا تُخزن في التحديد.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-22": {
-        "requirement": "إيصال COMMITTED يعرض العملية والمورد",
-        "implemented_behavior": "receiptView يعرض operationLabel/resourceId فقط عند عملية معروفة ومعرّف مورد آمن؛ غير ذلك UNKNOWN.",
-        "contract": "عقد response-schemas للإيصال",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الإيصال يثبت الحفظ والربط بالمورد فقط ولا يثبت أثرًا خارج الأمر.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-23": {
-        "requirement": "UNCONFIRMED غير قاطع ولا يُستنتج منه مورد",
-        "implemented_behavior": "receiptView يعرض UNCONFIRMED مع نص أن الغياب غير قاطع أثناء التنفيذ ولا يُستنتج منه مورد.",
-        "contract": "عقد readCommandReceipt",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "يُعرض أيضًا لفاعل آخر أو مساحة أخرى كـ UNCONFIRMED.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-24": {
-        "requirement": "فشل قراءة الإيصال يبقى خطأ/غير مؤكد دون إعادة محاولة تلقائية",
-        "implemented_behavior": "checkReceipt يثبت receiptBusy ويمنع التكرار، ويعرض رسالة ERROR/غير مؤكدة عند فشل الشبكة أو الخادم؛ لا إعادة إرسال تلقائية.",
-        "contract": "LabRequestError في shared/interaction.ts",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "حُقن فشل abort مرة واحدة وتأكد عدم التكرار بعد 400ms وغياب COMMITTED.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-25": {
-        "requirement": "عرض النتيجة غير المؤكدة للكتابات المعلّقة",
-        "implemented_behavior": "data-hg-ta-unknown-outcome يظهر عند وجود قرار/طلب معلومات/إنشاء غير مؤكد في التبويب ويوجّه لفحص الإيصال أو التحديث دون إعادة إرسال.",
-        "contract": "unconfirmedDecisions/unconfirmedInfo/unconfirmedCreation",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الرحلة الحالية تتحقق من ظهور unknown-outcome في G-D15 وتتأكد من عنصر المستوى 4 في DOM؛ لا اختبار E2E مخصص يرفع الحالة داخل المستوى 4. بوابة جزئية.",
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
         "status": "PARTIAL"
       },
-      "TA-26": {
-        "requirement": "بيانات الاستدلال من أحداث الاستشارة المسجّلة فقط",
-        "implemented_behavior": "auditInferenceMetadata يقرأ فقط *.advisory.completed من approval.events[]؛ الغياب يعني [] ولا يُختلق سجل.",
-        "contract": "أحداث approval.advisory.completed",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          }
-        ],
-        "evidence_paths": [
+      "TA-43": {
+        "requirement": "AI regression acceptance",
+        "implemented_behavior": "Route stub لاستشارات approvals؛ الرحلة تعد الاستدعاءات ولا تسمح باستدعاء من المستوى 4.",
+        "source_files": [
           "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "اختبار DB يؤكد [] لطلب بلا حدث استشارة.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-27": {
-        "requirement": "الاستدلال استشاري ولا يملك القرار ولا يمنح إذنًا",
-        "implemented_behavior": "اعرض decision_effect/authority وadvisoryOnly من الحقول المسجّلة مع نص صريح أنه استشاري فقط ولا يمنح إذنًا.",
-        "contract": "payload.decision_effect/authority/requires_human_review",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
           "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
         ],
-        "remaining_limitations": "لا يُستنتج أثر قرار غير مسجّل.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-28": {
-        "requirement": "فتح المستوى 4 وتفاعلاته لا تستدعي النموذج",
-        "implemented_behavior": "لا مسار استدعاء AI في presentation/controller للمستوى 4؛ كل التفاعلات محلية أو قراءة GET للإيصال. اختبار المتصفح يرصد طلبات advisory.",
-        "contract": "HTTP stub على /approvals/**/advisory**",
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node tests/auth-browser.e2e.mjs"
         ],
@@ -5473,324 +6220,25 @@
           }
         ],
         "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
           "tests/workspace-authenticated.e2e.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "advisoryCalls=2 من نقرتين صريحتين سابقتين؛ 0 من رحلة G-D17.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-29": {
-        "requirement": "عدم إجراء تغييرات على النموذج/المزوّد/الموجّهات",
-        "implemented_behavior": "لم تُعدل ملفات Groq أو provider أو prompts في هذه الجولة؛ المستوى 4 قراءة فقط.",
-        "contract": "نطاق الجولة",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "git diff -- src/server/ai",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا تغييرات في مسار المزود.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-30": {
-        "requirement": "التحقق الحي من Groq",
-        "implemented_behavior": "غير منفذ: لا مفتاح ولا ميزانية اختبار مصرح بهما في هذه الجولة.",
-        "contract": "متطلب stage boundaries",
-        "test_commands": [],
-        "test_results": [
-          {
-            "run": "LIVE GROQ",
-            "result": "NOT RUN — no authorized key/budget."
-          }
-        ],
-        "evidence_paths": [
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "يبقى BLOCKED حتى توفر تفويض ومفتاح وميزانية اختبار.",
-        "status": "BLOCKED"
-      },
-      "TA-31": {
-        "requirement": "البيانات الوصفية بحقول مسموحة فقط",
-        "implemented_behavior": "sanitizedAuditMetadata يستخدم قوائم سماح للمغلف (event_id/actor_ref/tenant_id/timestamp/policy_version/...) والحمولة؛ أي مفتاح خارجها يُحذف ويُعد.",
-        "contract": "AUDIT_ENVELOPE_ALLOWLIST وAUDIT_PAYLOAD_ALLOWLIST",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا نص حر (title/description/reason/response/questions) في العرض.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-32": {
-        "requirement": "تحذير القيم الشبيهة بالأسرار وتتبع العدد",
-        "implemented_behavior": "قيم bearer/sk-/api_key/secret/password/token/authorization/cookie وسلاسل غير ASCII تُحذف وتُحسب في redacted_field_count.",
-        "contract": "AUDIT_SECRET_VALUE وAUDIT_TOKEN",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/presentation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "اختبار PostgreSQL الحقيقي يثبت redacted_field_count > 0 وغياب النص الحر.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-33": {
-        "requirement": "استبعاد أحداث المستأجر الآخر والحفاظ على JSON آمن وعرض قابل للتركيز",
-        "implemented_behavior": "sanitizedAuditMetadata يحذف الحدث إذا tenant_id != approval.tenant_id؛ pre يحمل tabindex=0 وaria-label لمنع انتهاك scrollable-region-focusable.",
-        "contract": "Audit metadata sanitization وaxe",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          },
-          {
-            "run": "A11Y",
-            "result": "AxeBuilder withTags wcag2a/wcag2aa/wcag21aa/wcag22aa on [data-hg-level-view=\"4\"]: 0 violations."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/Workspace.astro",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "JSON ناتج JSON.parse-safe؛ axe بلا انتهاكات.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-34": {
-        "requirement": "طي/توسيع البيانات الوصفية مع aria-expanded واستعادة الحالة",
-        "implemented_behavior": "زر data-hg-ta-metadata-toggle يبدل aria-expanded ويعرض/يخفي pre؛ الحالة metadataOpen تُحفظ وتُستعاد بعد إعادة التحميل.",
-        "contract": "selection-store metadataOpen",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "تبديل الحالة يعيد التركيز إلى الزر.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-35": {
-        "requirement": "روابط المنتجات عبر allowlist فقط",
-        "implemented_behavior": "auditTraceabilityRefs وروابط التفاصيل تستخدم assessmentLink/firewallCheckLink/ledgerEventLink/kernelWorkflowLink من contextual-navigation؛ لا مسارات حرة.",
-        "contract": "shared/contextual-navigation.ts",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/shared/contextual-navigation.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الروابط لا تمنح وصولًا؛ المنتج الوجهة يتحقق من المورد.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-36": {
-        "requirement": "استمرارية سياق المستويات الأربعة دون تخزين مفاتيح الإيصال",
-        "implemented_behavior": "مخزن التحديد يسمح level 4 وauditRef آمن وmetadataOpen؛ يرفض ref غير صالح/غير آمن ولا يخزن receipt key أو مسودات.",
-        "contract": "selection-store human-gate cleaner",
-        "test_commands": [
-          "node --test tests/human-gate-gd17-presentation.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "PRESENTATION",
-            "result": "node --test tests/human-gate-gd17-presentation.test.mjs: 13 PASS / 0 FAIL / 0 SKIP."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/shared/selection-store.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "مرجع التدقيق يُعاد التحقق منه مقابل عقد الطلب قبل الاستخدام.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-37": {
-        "requirement": "استعادة الحمل وإعادة التحميل دون فقدان التحديد",
-        "implemented_behavior": "بعد reload يستعيد المتحكم المستوى 4 والطلب والمرجع المحدد وحالة البيانات الوصفية من السجلات دون استدعاء نموذج.",
-        "contract": "loadSelection + update + renderAudit",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "اختبار E2E يتحقق من العنوان والمرجع وaria-expanded بعد reload.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-38": {
-        "requirement": "الحركة عبر revealAigasSurface القائم مع احترام تقليل الحركة",
-        "implemented_behavior": "setLevel يستدعي revealAigasSurface للأسطح؛ لا محرك حركة جديد؛ اختبار E2E يفعّل reducedMotion=reduce.",
-        "contract": "src/scripts/aigas-motion.ts",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "src/features/governance-lab/human-gate/controller.ts",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا قياس لحركة الفيديو؛ تقليل الحركة مطبق.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-39": {
-        "requirement": "استجابة 320–1920 فاتح/داكن دون تجاوز أفقي",
-        "implemented_behavior": "شبكة Level-4 تتحول لعمود واحد ≤1100/900 وصف واحد ≤560 مع RTL ولا تجاوز أفقي في الاختبار.",
-        "contract": "CSS tokens وbreakpoints القائمة",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لقطات عند 320/390/1024/1440/1920 لكل الثيمين وفحص 360/768 بلا تجاوز.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-40": {
-        "requirement": "فحص WCAG 2.2 AA آلي للمستوى 4",
-        "implemented_behavior": "AxeBuilder بوسوم wcag2a/wcag2aa/wcag21aa/wcag22aa على [data-hg-level-view=\"4\"] يعيد 0 انتهاكات.",
-        "contract": "axe-core/playwright",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "A11Y",
-            "result": "AxeBuilder withTags wcag2a/wcag2aa/wcag21aa/wcag22aa on [data-hg-level-view=\"4\"]: 0 violations."
-          }
-        ],
-        "evidence_paths": [
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "الفحص الآلي لا يثبت WCAG كاملًا؛ المصفوفة اليدوية منفصلة.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-41": {
-        "requirement": "الوصول اليدوي ولوحة المفاتيح وقارئ الشاشة",
-        "implemented_behavior": "تركيز العنوان، bindAnalyticalNavigation للأسهم، pre قابل للتركيز، ونصوص حالة واضحة؛ لم تُستكمل مصفوفة قارئ شاشة/تباين يدوية شاملة.",
-        "contract": "WCAG 2.2 AA manual matrix",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "مكتمل آليًا وجزئيًا يدويًا؛ القبول اليدوي النهائي مفتوح.",
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
         "status": "PARTIAL"
       },
-      "TA-42": {
-        "requirement": "الأدلة البصرية للمستوى الرابع",
+      "TA-44": {
+        "requirement": "Visual acceptance",
         "implemented_behavior": "لقطات Chromium للمستوى 4 بالثيمين ولعدة مقاسات مع فحص عدم التجاوز؛ الاعتماد البصري البشري منفصل.",
-        "contract": "متطلب visual evidence",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node tests/auth-browser.e2e.mjs"
         ],
@@ -5805,86 +6253,41 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "بوابة VISUAL ACCEPTANCE = PARTIAL حتى الاعتماد البشري.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-43": {
-        "requirement": "عزل المستأجرين وعدم استكشاف إيصالات الآخرين",
-        "implemented_behavior": "قائمة outsider لا تعرض طلب المستأجر A؛ readCommandReceipt لفاعل/مستأجر آخر UNCONFIRMED؛ لا قائمة إيصالات.",
-        "contract": "RLS + workspace scoping في service.mjs",
-        "test_commands": [
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "tests/human-gate-gd17-db.test.mjs",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "لا تسريب لبيانات مستأجر آخر.",
-        "status": "VERIFIED CLOSED"
-      },
-      "TA-44": {
-        "requirement": "حقن الفشل: تراجع الكتابة وعبث السلسلة وفشل قراءة الإيصال",
-        "implemented_behavior": "فشل حفظ حدث طلب المعلومات يرجع المعاملة ويبقي الإيصال UNCONFIRMED؛ عبث البصمة يقلب السلسلة BLOCKED؛ abort القراءة يبقي ERROR دون retry.",
-        "contract": "failure injection fixtures",
-        "test_commands": [
-          "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs",
-          "node tests/auth-browser.e2e.mjs"
-        ],
-        "test_results": [
-          {
-            "run": "DB",
-            "result": "HUMAN_GATE_GD17_TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5455/<fresh_db> node --test tests/human-gate-gd17-db.test.mjs: 1 PASS / 0 FAIL / 0 SKIP on fresh local PostgreSQL 18.6."
-          },
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
-        "evidence_paths": [
-          "tests/human-gate-gd17-db.test.mjs",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ],
-        "remaining_limitations": "كل الحالات فشلت مغلقة ولم تخفِ الفشل.",
-        "status": "VERIFIED CLOSED"
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
       },
       "TA-45": {
-        "requirement": "انحدار AI عبر HTTP stub",
-        "implemented_behavior": "Route stub لاستشارات approvals؛ الرحلة تعد الاستدعاءات ولا تسمح باستدعاء من المستوى 4.",
-        "contract": "advisoryCalls في E2E",
-        "test_commands": [
-          "node tests/auth-browser.e2e.mjs"
+        "requirement": "Performance acceptance",
+        "implemented_behavior": "قياسات محلية أحادية للتبديل والطي والإيصال؛ الذاكرة والمهام الطويلة والمقارنة المضبوطة غير مثبتة.",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
         ],
-        "test_results": [
-          {
-            "run": "BROWSER",
-            "result": "node tests/auth-browser.e2e.mjs: PASS on authenticated Chromium + local OAuth fixture + PostgreSQL 18.6. GD17_PERF levelSwitchMs=67, metadataToggleMs=43, receiptCheckMs=144, advisoryCalls=2 (0 from Level 4), verifyCount=9."
-          }
-        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "test_commands": [],
+        "test_results": [],
         "evidence_paths": [
-          "tests/workspace-authenticated.e2e.mjs",
-          "Audit/R12.8.2-G/evidence/gd17/",
-          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+          "Audit/R12.8.2-G/evidence/gd17/"
         ],
-        "remaining_limitations": "Stub ليس Groq حي؛ Live Groq منفصل BLOCKED.",
-        "status": "VERIFIED CLOSED"
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
+        "status": "PARTIAL"
       },
       "TA-46": {
-        "requirement": "الانحدار الشامل والبناء دون إضعاف الاختبارات",
+        "requirement": "Full regression",
         "implemented_behavior": "typecheck/build PASS؛ 13 presentation + 1 DB + 76 Human Gate + E2E PASS؛ SEO 12 PASS؛ لا assertions مخففة.",
-        "contract": "package.json scripts + node test",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "npm run typecheck && npm run build",
           "node --test tests/*.test.mjs",
@@ -5908,13 +6311,21 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "الفشل الوحيد المتبقي هو اختبار Design السابق خارج النطاق؛ 35 SKIP بيئية.",
+        "remaining_limitations": "التغطية المطلوبة كاملة غير مثبتة؛ راجع حدود الأدلة السابقة والجولة الحالية.",
         "status": "PARTIAL"
       },
       "TA-47": {
-        "requirement": "التوثيق والأدلة وتسليم G-D18 دون بدء G-D18",
+        "requirement": "Documentation and handoff",
         "implemented_behavior": "تحديث PRODUCT-DESIGN-CLOSURE.md وPRODUCT-DESIGN-ACCEPTANCE.json وسجل حفظ الأدلة التاريخية وخريطة العقد وسجلات الاختبار والأداء؛ لم يبدأ G-D18 ولا commit/push/deploy.",
-        "contract": "متطلبات التوثيق والتسليم",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
         "test_commands": [
           "node tests/auth-browser.e2e.mjs"
         ],
@@ -5930,7 +6341,7 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
         ],
-        "remaining_limitations": "G-D18 لم تبدأ؛ لا استعادة أدلة تاريخية تلقائية.",
+        "remaining_limitations": "ضمن نطاق الأدلة المحلية الموثقة فقط.",
         "status": "VERIFIED CLOSED"
       }
     },
@@ -5956,7 +6367,22 @@
       "Full suite has one pre-existing failure: tests/r1271-secret-scanner.test.mjs (Path not found: Design), outside scope.",
       "Level-4 unknown-outcome banner is wired to existing pending-write state but has no dedicated Level-4 E2E injection.",
       "Cryptographic verification is bounded to server chain result; no independent recomputation in UI.",
-      "Nothing committed, pushed, deployed, or migrated on production."
-    ]
+      "Nothing committed, pushed, deployed, or migrated on production.",
+      "Heading focus and verification arrow-key navigation are implemented but not asserted in the final passing E2E log (TA-08 PARTIAL)."
+    ],
+    "followup": {
+      "presentation": "15 PASS, including malformed coverage and foreign tenant injection",
+      "database": "1 PASS on fresh PostgreSQL 18 after final source changes",
+      "browser": "PASS authenticated Chromium, axe and full journey; GD17_PERF 61/31/64ms, 2 explicit advisory calls, 0 from L4",
+      "full_regression": "1205 PASS / 1 FAIL / 35 SKIP, 1241 total; failure Design path scanner",
+      "typecheck": "PASS, 0 errors / 0 warnings, final source",
+      "visual": "followup screenshots captured before tenant filtering; manual sign-off pending",
+      "performance": "57ms switch, 29ms metadata toggle, 66ms receipt; single local run",
+      "status": "PARTIAL",
+      "build": "PASS, final source, 83 public pages",
+      "security_smoke": "PASS",
+      "accessibility_smoke": "PASS, failures=[]",
+      "limitations": "Manual accessibility and visual sign-off, live Groq, exhaustive failure matrix and controlled memory/performance comparison remain unverified."
+    }
   }
 }

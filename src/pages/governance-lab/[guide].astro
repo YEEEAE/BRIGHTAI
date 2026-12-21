@@ -10,19 +10,60 @@ export function getStaticPaths() {
 interface Props { guide: (typeof labGuides)[number] }
 const { guide } = Astro.props;
 const related = labGuides.filter(item => item.product === guide.product && item.slug !== guide.slug);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map((item: { question: string; answer: string }) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
-<PageShell title={labGuideTitle(guide.heading)} description={guide.description} crumbs={[{ name: 'مختبر الحوكمة', href: labGuideRoot }, { name: guide.heading }]}>
+<PageShell title={labGuideTitle(guide.heading)} description={guide.description} crumbs={[{ name: 'مختبر الحوكمة', href: labGuideRoot }, { name: guide.heading }]} structuredData={faqSchema}>
   <section class="block">
     <h1>{guide.heading}</h1>
     <p class="lead">{guide.description}</p>
+    <p>{guide.definition}</p>
     <p>يتطلب التطبيق تسجيل الدخول وصلاحية الوصول إلى مساحة المنتج. استخدم بيانات اصطناعية في التمرين.</p>
     <p><a class="button" href={labSignInFor(guide.workspace)}>سجّل الدخول إلى مساحة <bdi dir="ltr">{guide.productName}</bdi></a></p>
   </section>
   <section class="block">
+    <h2>المشكلة المؤسسية التي يعالجها</h2>
+    <p>{guide.problem}</p>
+    <h2>كيف تعمل الوظيفة</h2>
+    <p>{guide.howItWorks}</p>
+  </section>
+  <section class="block">
+    <h2>متطلبات الاستخدام</h2>
+    <ul>{guide.requirements.map((item: string) => <li>{item}</li>)}</ul>
+  </section>
+  <section class="block">
     <h2>خطوات التقييم</h2>
     <ol>{guide.steps.map((step: string) => <li>{step}</li>)}</ol>
+  </section>
+  <section class="block">
+    <h2>سيناريو اصطناعي</h2>
+    <p>{guide.scenario}</p>
+  </section>
+  <section class="block">
+    <h2>النتائج المتوقعة وكيف تُقرأ</h2>
+    <p>{guide.expected}</p>
+    <p>{guide.interpretation}</p>
     <h2>دليل القبول</h2>
     <p>{guide.evidence}</p>
+  </section>
+  <section class="block">
+    <h2>أخطاء شائعة</h2>
+    <ul>{guide.mistakes.map((item: string) => <li>{item}</li>)}</ul>
+    <h2>حدود الدليل</h2>
+    <ul>{guide.limits.map((item: string) => <li>{item}</li>)}</ul>
+  </section>
+  <section class="block">
+    <h2>أسئلة متكررة</h2>
+    <dl>{guide.faqs.map((item: { question: string; answer: string }) => (
+      <><dt>{item.question}</dt><dd>{item.answer}</dd></>
+    ))}</dl>
   </section>
   <section class="block">
     <h2>مراجع التجربة</h2>
@@ -30,6 +71,7 @@ const related = labGuides.filter(item => item.product === guide.product && item.
       <li><a href={guide.productPath}>قدرات <bdi dir="ltr">{guide.productName}</bdi> وخيارات الوصول</a></li>
       <li><a href={guide.reference[0]}>{guide.reference[1]}</a></li>
       {related.map(item => <li><a href={labGuidePath(item.slug)}>{item.heading}</a></li>)}
+      <li><a href={labGuideRoot}>العودة إلى فهرس أدلة المختبر</a></li>
     </ul>
     <p>هذا التمرين على طبقة Kernel المشتركة؛ راجع <a href={guide.productPath}>حدود <bdi dir="ltr">{guide.productName}</bdi> وما يخرج عن نطاقه</a> قبل تطبيقه على حالة حقيقية.</p>
   </section>
