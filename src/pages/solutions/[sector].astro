@@ -1,4 +1,5 @@
 ---
+import { labGuidePath } from '../../data/lab-guides.mjs';
 import SectorDiagram from '../../components/SectorDiagram.astro';
 import SectorContentExtension from '../../components/SectorContentExtension.astro';
 import FaqAnswers from '../../components/FaqAnswers.astro';
@@ -127,6 +128,14 @@ const relatedLinks: Record<string, [string, string][]> = {
    ['/resources/ai-risk-register/', 'قالب سجل مخاطر الذكاء الاصطناعي'],
  ],
 };
+const labExercises: Record<string, [string, string, string]> = {
+  government: ['approval-review', 'تقييم اعتماد توصية في خدمة عامة', 'جرّب طلبًا اصطناعيًا يغيّر تصنيف معاملة. تحقق من أن المراجع المخوّل يرى أثر التغيير على المستفيد ويستطيع تسجيل سبب قراره.'],
+  finance: ['risk-matrix', 'تقييم خطر توصية في معاملة مصرفية', 'اختر توصية اصطناعية قد تؤثر في معاملة عميل. افحص احتمال الخطأ وأثره كلًا على حدة قبل تحديد متى يحتاج الاستخدام إلى مراجعة بشرية.'],
+  healthcare: ['input-policy', 'اختبار فحص مدخلات مهمة إدارية صحية', 'قارن طلبين اصطناعيين لإعادة صياغة تعليمات موعد، يتضمن أحدهما معرّف مريض اصطناعيًا. افحص القرار والمبرر وفق فئة البيانات في سياسة التجربة.'],
+  enterprise: ['chat-request-review', 'مراجعة طلب تلخيص مستند عمل', 'قارن بين طلب يلخّص نصًا عامًا وآخر يحمل حقلًا اصطناعيًا من فئة مقيّدة. راجع ما يحتاج الموظف إلى حذفه قبل الإرسال.'],
+  manufacturing: ['risk-treatment', 'اختبار معالجة خطر توصية صيانة', 'افترض أن نموذجًا أوصى بتأجيل صيانة معدة اصطناعية. سجّل مَن يتحقق من سجل الفحص، ثم قارن الخطر الأولي بالخطر بعد تطبيق الضابط.'],
+};
+const [exercise, exerciseTitle, exerciseDetail] = labExercises[slug];
 const direct = directAnswers[slug];
 const related = relatedLinks[slug];
 ---
@@ -137,7 +146,11 @@ const related = relatedLinks[slug];
     <p>{direct.answer}</p>
     <p>{direct.closing}</p>
   </section>
-  <p class="note">هذه أسئلة للتخطيط وليست توصية تشغيلية أو شهادة امتثال. الالتزامات تختلف بحسب الجهة والقطاع وحالة الاستخدام. يمكنك الآن <a href="/app/lab/">تجربة منتجات AIGAS</a> ببيانات اصطناعية.</p>
+  <section class="block">
+    <h2>{exerciseTitle}</h2>
+    <p>{exerciseDetail}</p>
+    <p><a href={labGuidePath(exercise)}>خطوات التقييم في مختبر AIGAS</a></p>
+  </section>
   <section class="block review-questions"><h2>قرارات تبدأ<br/>بالسؤال الصحيح.</h2><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></section>
   <section class="block"><h2>خطوة عملية</h2><p>{firstSteps[slug]}</p><p>راجع النطاق مع مالك الاستخدام والجهات المختصة بالأمن والخصوصية والامتثال قبل اختيار أداة أو إدخال بيانات فعلية.</p><div class="actions"><a class="button" href={`/contact/?topic=${encodeURIComponent(title)}`}>أرسل استفساراً</a><a class="ghost" href={`/knowledge/${sectorGuides[slug][0]}/`}>{sectorGuides[slug][1]}</a></div></section>
   <FaqAnswers path={pagePath} />

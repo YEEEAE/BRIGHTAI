@@ -167,3 +167,386 @@ export function authorityView(
 export function hasPendingInformation(approval: Approval): boolean {
   return informationRequestIsOpen(approval);
 }
+
+// ---------------------------------------------------------------------------
+// R12.8.2-G-D15 — Level-2 Decision Context derivations. Pure functions over
+// the recorded approval view only: recorded facts, deterministic findings,
+// missing/unknown information and confirmed system behaviour stay in
+// separate categories. Nothing here invents scores, policies, evidence or
+// authority; an absent recorded value is reported as unavailable.
+
+export type ContextCategory = 'recorded' | 'deterministic' | 'missing' | 'unknown';
+
+export type ContextFact = { category: ContextCategory; label: string; value: string };
+
+export type DecisionAlternativeId = 'approve' | 'reject' | 'information';
+
+export type AlternativeImplication = {
+  kind: 'confirmed';
+  text: string;
+};
+
+export type DecisionAlternative = {
+  id: DecisionAlternativeId;
+  label: string;
+  eligible: boolean;
+  unavailableReason: string | null;
+  conditions: string[];
+  implications: AlternativeImplication[];
+};
+
+export type RiskContextView = {
+  available: boolean;
+  bindingValid: boolean;
+  assessmentId: string | null;
+  assetLabel: string | null;
+  likelihood: number | null;
+  impact: number | null;
+  score: number | null;
+  level: string | null;
+  levelLabel: string | null;
+  methodVersion: string | null;
+  createdAt: string | null;
+  residual: { likelihood: number; impact: number; score: number; level: string | null; levelLabel: string | null } | null;
+  controls: string | null;
+  effectiveness: string | null;
+  treatment: string | null;
+  missingNotes: string[];
+};
+
+export type MissingInformationItem = {
+  kind: 'required' | 'unavailable' | 'optional';
+  text: string;
+};
+
+export type ReadinessView = {
+  informationState: 'available' | 'partial' | 'missing';
+  informationNotes: string[];
+  authorityState: 'eligible' | 'information-only' | 'blocked';
+  canDecide: boolean;
+  canRequestInformation: boolean;
+  blockText: string | null;
+};
+
+export type PolicyContextView = {
+  available: boolean;
+  references: string[];
+  findings: string[];
+  restrictions: string[];
+  requirements: string[];
+  note: string;
+};
+
+export type EvidenceSummaryItem = {
+  kind: 'asset' | 'assessment' | 'firewall' | 'event' | 'review-reason' | 'information-request';
+  title: string;
+  detail: string;
+  meta: string | null;
+};
+
+function assessmentBindingValid(approval: Approval): boolean {
+  if (!approval.assessment) return false;
+  if (approval.review_block === 'BINDING_INVALID') return false;
+  if (approval.asset) return approval.assessment.asset_id === approval.asset.id;
+  return true;
+}
+
+export function riskContextView(approval: Approval | null): RiskContextView {
+  const base: RiskContextView = {
+    available: false, bindingValid: false, assessmentId: null, assetLabel: null,
+    likelihood: null, impact: null, score: null, level: null, levelLabel: null,
+    methodVersion: null, createdAt: null, residual: null,
+    controls: null, effectiveness: null, treatment: null, missingNotes: [],
+  };
+  if (!approval) return { ...base, missingNotes: ['اختر طلبًا لعرض سياق المخاطر المسجّل.'] };
+  const assessment = approval.assessment;
+  if (!assessment) {
+    return {
+      ...base,
+      missingNotes: ['لا يوجد تقييم مخاطر مرتبط مسجّل بهذا الطلب؛ لا تُحسب درجة بديلة في هذه المساحة.'],
+    };
+  }
+  const bindingValid = assessmentBindingValid(approval);
+  const residual = assessment.details?.residual ?? null;
+  const missingNotes: string[] = [];
+  if (!bindingValid) missingNotes.push('ارتباط التقييم بالأصل غير صالح حاليًا وفق بيانات الطلب المسجّلة.');
+  if (!approval.asset) missingNotes.push('لا يوجد أصل مرتبط مسجّل بالطلب.');
+  if (!residual) missingNotes.push('لا يوجد خطر متبقٍ مسجّل في تفاصيل هذا التقييم.');
+  return {
+    available: true,
+    bindingValid,
+    assessmentId: assessment.id,
+    assetLabel: approval.asset ? `${approval.asset.name} · النسخة ${approval.asset.version}` : null,
+    likelihood: assessment.likelihood,
+    impact: assessment.impact,
+    score: assessment.score,
+    level: assessment.risk_level,
+    levelLabel: riskLabels[assessment.risk_level] ?? assessment.risk_level,
+    methodVersion: assessment.method_version,
+    createdAt: assessment.created_at,
+    residual: residual ? {
+      likelihood: residual.likelihood, impact: residual.impact, score: residual.score,
+      level: residual.risk_level, levelLabel: riskLabels[residual.risk_level] ?? residual.risk_level,
+    } : null,
+    controls: assessment.details?.controls ?? null,
+    effectiveness: assessment.details?.effectiveness ?? null,
+    treatment: assessment.details?.treatment ?? null,
+    missingNotes,
+  };
+}
+
+export function decisionIntelligenceFacts(approval: Approval | null): ContextFact[] {
+  if (!approval) return [{ category: 'unknown', label: 'سياق القرار', value: 'اختر طلبًا من طابور المراجعات.' }];
+  const facts: ContextFact[] = [
+    { category: 'recorded', label: 'العملية المطلوب اعتمادها أو رفضها', value: approval.title },
+    { category: 'recorded', label: 'مصدر الطلب', value: sourceProductLabel(approval) },
+    {
+      category: 'recorded', label: 'حالة الطلب الحالية',
+      value: statusLabels[approval.derived_status] ?? approval.derived_status,
+    },
+    {
+      category: 'recorded', label: 'سبب الإحالة إلى مراجعة بشرية',
+      value: approval.review_reasons.length
+        ? approval.review_reasons.map(code => reviewReasonLabels[code] ?? code).join(' · ')
+        : 'لا سبب مسجّل في بيانات الطلب.',
+    },
+  ];
+  if (approval.asset) {
+    facts.push({
+      category: 'recorded', label: 'الأصل المرتبط',
+      value: `${approval.asset.name} · ${approval.asset.purpose} · التصنيف ${approval.asset.data_class} · النسخة ${approval.asset.version}`,
+    });
+  } else {
+    facts.push({ category: 'missing', label: 'الأصل المرتبط', value: 'غير مسجّل بهذا الطلب.' });
+  }
+  if (approval.firewall) {
+    facts.push({
+      category: 'deterministic', label: 'نتيجة جدار الحماية المسجّلة',
+      value: `${firewallLabels[approval.firewall.action] ?? approval.firewall.action}`
+        + (approval.firewall.rule_id ? ` · القاعدة ${approval.firewall.rule_id}` : '')
+        + (approval.firewall.reason ? ` · ${approval.firewall.reason}` : ''),
+    });
+  }
+  const risk = riskContextView(approval);
+  if (risk.available) {
+    facts.push({
+      category: 'deterministic', label: 'تقييم المخاطر المسجّل',
+      value: `${risk.levelLabel} · ${risk.score}/9 · الاحتمالية ${risk.likelihood} · الأثر ${risk.impact}`
+        + ` · ${risk.methodVersion}`,
+    });
+    if (risk.residual) {
+      facts.push({
+        category: 'deterministic', label: 'الخطر المتبقي المسجّل',
+        value: `${risk.residual.levelLabel} · ${risk.residual.score}/9 · الاحتمالية ${risk.residual.likelihood} · الأثر ${risk.residual.impact}`,
+      });
+    }
+  } else {
+    facts.push({ category: 'missing', label: 'تقييم المخاطر', value: 'لا يوجد تقييم مرتبط مسجّل.' });
+  }
+  if (approval.description) {
+    facts.push({ category: 'recorded', label: 'وصف الطلب المسجّل', value: approval.description });
+  } else {
+    facts.push({ category: 'missing', label: 'وصف الطلب', value: 'لا يوجد وصف إضافي مسجّل.' });
+  }
+  if (approval.review_block) {
+    facts.push({
+      category: 'recorded', label: 'قيد مانع من القرار',
+      value: blockLabels[approval.review_block] ?? approval.review_block,
+    });
+  }
+  return facts;
+}
+
+export function decisionReadinessView(
+  approval: Approval | null,
+  writable: boolean,
+  unknownOutcome: boolean,
+): ReadinessView {
+  const authority = authorityView(approval, writable, unknownOutcome);
+  if (!approval) {
+    return {
+      informationState: 'missing', informationNotes: ['اختر طلبًا لعرض جاهزية المعلومات.'],
+      authorityState: 'blocked', canDecide: false, canRequestInformation: false,
+      blockText: authority.blockText,
+    };
+  }
+  const notes: string[] = [];
+  if (!approval.asset) notes.push('الأصل المرتبط غير مسجّل.');
+  if (!approval.assessment) notes.push('تقييم المخاطر المرتبط غير مسجّل.');
+  if (!approval.description) notes.push('وصف الطلب غير مسجّل.');
+  if (approval.assessment && !approval.assessment.details?.residual) notes.push('الخطر المتبقي غير مسجّل في التقييم.');
+  if (approval.review_block === 'BINDING_INVALID') notes.push('ارتباط الأصل/التقييم غير صالح وفق البيانات المسجّلة.');
+  if (hasPendingInformation(approval)) notes.push('يوجد طلب معلومات مفتوح لم تُستكمل إجابته بعد.');
+  if (unknownOutcome) notes.push('توجد محاولة قرار سابقة نتيجتها غير مؤكدة.');
+  const informationState: ReadinessView['informationState'] = notes.length === 0
+    ? 'available' : (approval.asset && approval.assessment ? 'partial' : 'missing');
+  if (informationState === 'available') notes.push('المعلومات المسجّلة الأساسية متاحة للمراجعة.');
+  const authorityState: ReadinessView['authorityState'] = authority.canDecideNow
+    ? 'eligible' : authority.canRequestInformation ? 'information-only' : 'blocked';
+  return {
+    informationState, informationNotes: notes, authorityState,
+    canDecide: authority.canDecideNow,
+    canRequestInformation: authority.canRequestInformation,
+    blockText: authority.blockText,
+  };
+}
+
+export function decisionAlternativesView(
+  approval: Approval | null,
+  writable: boolean,
+  unknownOutcome: boolean,
+): DecisionAlternative[] {
+  const authority = authorityView(approval, writable, unknownOutcome);
+  const decisionImplications: AlternativeImplication[] = [
+    { kind: 'confirmed', text: 'يسجّل الخادم القرار وحالته على الطلب فقط؛ لا ينفّذ النظام عملية خارجية ولا يمنح صلاحية تنفيذ.' },
+    { kind: 'confirmed', text: 'يُحفظ المبرّر المكتوب مع القرار المسجّل ويظهر في سجل الطلب.' },
+  ];
+  const decideReason = authority.canDecideNow ? null
+    : authority.decided ? 'الطلب محسوم ولا يقبل قرارًا جديدًا.'
+      : approval?.review_block ? (blockLabels[approval.review_block] ?? approval.review_block)
+        : authority.blockText ?? 'القرار غير متاح لهذا الحساب الآن.';
+  const infoReason = authority.canRequestInformation ? null
+    : authority.pendingInfo ? 'يوجد طلب معلومات مفتوح؛ لا يمكن فتح طلب ثانٍ قبل اكتماله وفق العقد الحالي.'
+      : authority.decided ? 'الطلب محسوم؛ لا يُفتح طلب معلومات على طلب مقفل.'
+        : authority.blockText ?? 'طلب المعلومات غير متاح لهذا الحساب الآن.';
+  return [
+    {
+      id: 'approve', label: 'الموافقة',
+      eligible: authority.canDecideNow,
+      unavailableReason: decideReason,
+      conditions: ['مراجع مخوّل ومستقل عن مقدم الطلب', 'الطلب في حالة معلّقة وساري', 'ارتباط صالح بالأصل والتقييم عند وجودهما', 'مبرّر مكتوب يُراجع في حوار التأكيد'],
+      implications: decisionImplications,
+    },
+    {
+      id: 'reject', label: 'الرفض',
+      eligible: authority.canDecideNow,
+      unavailableReason: decideReason,
+      conditions: ['مراجع مخوّل ومستقل عن مقدم الطلب', 'الطلب في حالة معلّقة وساري', 'ارتباط صالح بالأصل والتقييم عند وجودهما', 'مبرّر مكتوب يُراجع في حوار التأكيد'],
+      implications: [
+        ...decisionImplications,
+        { kind: 'confirmed', text: 'يغلق الرفض الطلب بحالة مرفوض؛ لا يلغي المخاطر المسجّلة ولا يعدّل التقييم المرتبط.' },
+      ],
+    },
+    {
+      id: 'information', label: 'طلب معلومات إضافية',
+      eligible: authority.canRequestInformation,
+      unavailableReason: infoReason,
+      conditions: ['الطلب معلّق وسارٍ', 'لا يوجد طلب معلومات مفتوح قائم', 'صاحب الطلب ليس مقدمه'],
+      implications: [
+        { kind: 'confirmed', text: 'يفتح طلب معلومات منظّمًا دون تغيير حالة الطلب ودون تسجيل قرار؛ ردّ الحصول على المعلومة يتم عبر مسار طلبات المعلومات القائم.' },
+        { kind: 'confirmed', text: 'لا يمنع طلب المعلومات المفتوح تسجيل قرار لاحق وفق العقد الخادمي الحالي.' },
+      ],
+    },
+  ];
+}
+
+export function missingInformationView(approval: Approval | null): MissingInformationItem[] {
+  if (!approval) return [{ kind: 'unavailable', text: 'اختر طلبًا لعرض المعلومات الناقصة.' }];
+  const items: MissingInformationItem[] = [];
+  if (!approval.asset) items.push({ kind: 'unavailable', text: 'الأصل المرتبط بالطلب غير مسجّل؛ لا يمكن ربط المخاطر بأصل محدد من البيانات الحالية.' });
+  if (!approval.assessment) items.push({ kind: 'unavailable', text: 'تقييم المخاطر المرتبط غير مسجّل؛ سياق المخاطر غير متاح لهذا الطلب.' });
+  if (approval.assessment && !approval.assessment.details?.residual) {
+    items.push({ kind: 'unavailable', text: 'الخطر المتبقي غير مسجّل في تفاصيل التقييم المرتبط.' });
+  }
+  if (!approval.description) items.push({ kind: 'optional', text: 'وصف إضافي للطلب غير مسجّل؛ العنوان والأدلة المرتبطة هما المتاحان.' });
+  if (!approval.firewall) items.push({ kind: 'optional', text: 'لا يوجد فحص جدار حماية مسجّل مرتبط بهذا الطلب.' });
+  const info = approval.information_request as
+    | { state?: string | null; effective_state?: string | null; status?: string | null; questions?: string[] }
+    | null | undefined;
+  const state = info?.effective_state ?? info?.state ?? info?.status ?? null;
+  if (info && state === 'OPEN') {
+    items.push({
+      kind: 'required',
+      text: `طلب معلومات مفتوح بانتظار الرد: ${(info.questions ?? []).join(' · ') || 'أسئلة مسجّلة في مسار طلبات المعلومات.'}`,
+    });
+  } else if (info && state) {
+    items.push({ kind: 'optional', text: `آخر طلب معلومات مسجّل بحالة ${state}؛ هو تاريخ مكتمل لا تعليق قائم.` });
+  }
+  if (!items.length) items.push({ kind: 'optional', text: 'لا توجد معلومات أساسية ناقصة في البيانات المسجّلة الحالية.' });
+  return items;
+}
+
+export function policyContextView(approval: Approval | null): PolicyContextView {
+  if (!approval) {
+    return { available: false, references: [], findings: [], restrictions: [], requirements: [], note: 'اختر طلبًا لعرض السياق التنظيمي المسجّل.' };
+  }
+  const reasons = approval.review_reasons.map(code => reviewReasonLabels[code] ?? code);
+  const references: string[] = [];
+  const restrictions: string[] = [];
+  if (approval.firewall?.rule_id) references.push(approval.firewall.rule_id);
+  if (approval.review_block) restrictions.push(blockLabels[approval.review_block] ?? approval.review_block);
+  const requirements: string[] = [];
+  if (approval.assessment) requirements.push('مراجعة بشرية وفق تقييم المخاطر المرتبط المسجّل.');
+  if (approval.firewall) requirements.push(`معالجة نتيجة جدار الحماية المسجّلة (${firewallLabels[approval.firewall.action] ?? approval.firewall.action}).`);
+  const findings = [...reasons];
+  if (approval.assessment?.details?.treatment) findings.push(`المعالجة المسجّلة في التقييم: ${approval.assessment.details.treatment}`);
+  const available = references.length > 0 || findings.length > 0 || restrictions.length > 0;
+  return {
+    available, references, findings, restrictions, requirements,
+    note: available
+      ? 'ينعكس هذا العرض من الحقول المسجّلة على الطلب فقط؛ لا يُستنتج منه حكم امتثال نهائي.'
+      : 'لا توجد سياسة أو قاعدة مسجّلة مرتبطة بهذا الطلب في العقد الحالي.',
+  };
+}
+
+export function evidenceSummaryView(approval: Approval | null): EvidenceSummaryItem[] {
+  if (!approval) return [];
+  const items: EvidenceSummaryItem[] = [];
+  if (approval.asset) {
+    items.push({
+      kind: 'asset', title: 'الأصل المرتبط',
+      detail: approval.asset.purpose,
+      meta: `${approval.asset.name} · التصنيف ${approval.asset.data_class} · النسخة ${approval.asset.version}`,
+    });
+  }
+  if (approval.assessment) {
+    const a = approval.assessment;
+    items.push({
+      kind: 'assessment', title: 'تقييم المخاطر المرتبط',
+      detail: `${riskLabels[a.risk_level] ?? a.risk_level} · ${a.score}/9 · الاحتمالية ${a.likelihood} · الأثر ${a.impact}`,
+      meta: `${a.method_version} · ${a.created_at}`,
+    });
+  }
+  if (approval.firewall) {
+    items.push({
+      kind: 'firewall', title: 'فحص جدار الحماية',
+      detail: `${firewallLabels[approval.firewall.action] ?? approval.firewall.action}`
+        + (approval.firewall.reason ? ` · ${approval.firewall.reason}` : ''),
+      meta: `بصمة الدليل ${approval.firewall.evidence_hash}`,
+    });
+  }
+  for (const event of approval.events) {
+    items.push({
+      kind: 'event', title: event.event_type,
+      detail: typeof event.payload?.status === 'string' ? String(event.payload.status) : 'حدث مسجّل مرتبط بالطلب',
+      meta: `#${event.sequence_no} · ${event.created_at}`,
+    });
+  }
+  return items;
+}
+
+export type AdvisoryContextSnapshot = {
+  approvalId: string;
+  derivedStatus: string;
+  assessmentId: string | null;
+};
+
+export function advisorySnapshotFor(approval: Approval | null): AdvisoryContextSnapshot | null {
+  if (!approval) return null;
+  return {
+    approvalId: approval.id,
+    derivedStatus: approval.derived_status,
+    assessmentId: approval.assessment?.id ?? null,
+  };
+}
+
+export function advisoryIsStale(
+  snapshot: AdvisoryContextSnapshot | null,
+  approval: Approval | null,
+): boolean {
+  if (!snapshot) return false;
+  if (!approval) return true;
+  return snapshot.approvalId !== approval.id
+    || snapshot.derivedStatus !== approval.derived_status
+    || snapshot.assessmentId !== (approval.assessment?.id ?? null);
+}

@@ -109,8 +109,8 @@ export default function seoBuild() {
             `Add ${alias} -> ${path} to redirects.json`);
         }
         const groups = [
-          ['مختبر الحوكمة العام', page => new URL(page.url).pathname.startsWith('/app/lab/')],
-          ['التعريف والخدمات والثقة', page => !/^\/(app\/lab|knowledge|products|solutions|pillars)\//.test(new URL(page.url).pathname)],
+          ['مختبر الحوكمة العام', page => new URL(page.url).pathname.startsWith('/governance-lab/')],
+          ['التعريف والخدمات والثقة', page => !/^\/(governance-lab|knowledge|products|solutions|pillars)\//.test(new URL(page.url).pathname)],
           ['منتجات AIGAS', page => new URL(page.url).pathname.startsWith('/products/')],
           ['القطاعات وأركان الحوكمة', page => /^\/(solutions|pillars)\//.test(new URL(page.url).pathname)],
           ['أدلة المعرفة', page => new URL(page.url).pathname.startsWith('/knowledge/')],

@@ -1,0 +1,35 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { labGuides, labGuidePath, labGuideRoot, labGuideTitle } from '../../data/lab-guides.mjs';
+import { labSignInFor } from '../../shared/lab-routes.mjs';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return labGuides.map(guide => ({ params: { guide: guide.slug }, props: { guide } }));
+}
+interface Props { guide: (typeof labGuides)[number] }
+const { guide } = Astro.props;
+const related = labGuides.filter(item => item.product === guide.product && item.slug !== guide.slug);
+---
+<PageShell title={labGuideTitle(guide.heading)} description={guide.description} crumbs={[{ name: 'مختبر الحوكمة', href: labGuideRoot }, { name: guide.heading }]}>
+  <section class="block">
+    <h1>{guide.heading}</h1>
+    <p class="lead">{guide.description}</p>
+    <p>يتطلب التطبيق تسجيل الدخول وصلاحية الوصول إلى مساحة المنتج. استخدم بيانات اصطناعية في التمرين.</p>
+    <p><a class="button" href={labSignInFor(guide.workspace)}>سجّل الدخول إلى مساحة <bdi dir="ltr">{guide.productName}</bdi></a></p>
+  </section>
+  <section class="block">
+    <h2>خطوات التقييم</h2>
+    <ol>{guide.steps.map((step: string) => <li>{step}</li>)}</ol>
+    <h2>دليل القبول</h2>
+    <p>{guide.evidence}</p>
+  </section>
+  <section class="block">
+    <h2>مراجع التجربة</h2>
+    <ul>
+      <li><a href={guide.productPath}>قدرات <bdi dir="ltr">{guide.productName}</bdi> وخيارات الوصول</a></li>
+      <li><a href={guide.reference[0]}>{guide.reference[1]}</a></li>
+      {related.map(item => <li><a href={labGuidePath(item.slug)}>{item.heading}</a></li>)}
+    </ul>
+  </section>
+</PageShell>

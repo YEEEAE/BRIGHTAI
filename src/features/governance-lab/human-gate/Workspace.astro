@@ -68,16 +68,17 @@ import './styles.css';
             <div><dt>حالة المراجعة</dt><dd data-hg-case-review>—</dd></div>
           </dl>
           <nav class="hg-levels" aria-label="مستويات التدرج المعرفي للمراجعة" data-hg-levels>
-            <span class="hg-level hg-level-current" aria-current="step"><span class="hg-level-num" dir="ltr">1/4</span> نظرة عامة للمراجعة</span>
+            <button type="button" class="hg-level hg-level-current" data-hg-level-btn="1" aria-current="step"><span class="hg-level-num" dir="ltr">1/4</span> نظرة عامة للمراجعة</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
-            <span class="hg-level" data-hg-level-link="2"><span class="hg-level-num" dir="ltr">2/4</span> سياق القرار</span>
+            <button type="button" class="hg-level" data-hg-level-btn="2"><span class="hg-level-num" dir="ltr">2/4</span> سياق القرار</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
-            <span class="hg-level" data-hg-level-link="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</span>
+            <button type="button" class="hg-level" data-hg-goto-level="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
             <span class="hg-level" data-hg-level-link="4"><span class="hg-level-num" dir="ltr">4/4</span> التدقيق التقني</span>
           </nav>
         </div>
 
+        <div data-hg-level-view="1">
         <section class="hg-indicators" aria-label="مؤشرات حوكمة الطلب" data-hg-indicators></section>
 
         <section class="hg-summary" aria-labelledby="hg-summary-title" data-hg-summary>
@@ -164,6 +165,7 @@ import './styles.css';
                   <h5>سياق القرار</h5>
                   <p>عوامل المخاطر والبدائل وفق البيانات المسجلة.</p>
                   <span class="hg-progress-state" data-hg-level-state="2">—</span>
+                  <button type="button" class="btn-secondary hg-dc-open" data-hg-goto-level="2">فتح سياق القرار</button>
                 </div>
                 <div class="hg-progress-card" data-hg-level-card="3">
                   <span class="hg-level-num" dir="ltr">3/4</span>
@@ -214,6 +216,113 @@ import './styles.css';
               </ol>
             </div>
           </div>
+        </div>
+        </div>
+
+        <div data-hg-level-view="2" hidden>
+          <section class="hg-dc" aria-labelledby="hg-dc-title" data-hg-decision-context>
+            <div class="hg-dc-head">
+              <div>
+                <h3 id="hg-dc-title" tabindex="-1" data-hg-dc-heading>سياق القرار ودعم القرار</h3>
+                <p class="hg-dc-note">مساحة تحليل داخل Human Gate: حقائق مسجّلة، نتائج حتمية، ومعلومات مجهولة معروضة منفصلة. اختيار بديل هنا لا يسجّل قرارًا.</p>
+              </div>
+              <button type="button" class="btn-secondary" data-hg-goto-level="1">العودة إلى نظرة المراجعة</button>
+            </div>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-intel-title">
+              <h4 id="hg-dc-intel-title">ملخص ذكاء القرار</h4>
+              <p class="hg-dc-note">لماذا يحتاج الطلب إلى قرار بشري، وما المتاح وما الناقص — من البيانات المسجّلة فقط.</p>
+              <div class="hg-dc-cats" data-hg-dc-intelligence></div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-ready-title">
+              <h4 id="hg-dc-ready-title">جاهزية القرار</h4>
+              <p class="hg-dc-note">تُفصل جاهزية المعلومات عن أهلية المراجع؛ لا توجد درجة رقمية مختلقة.</p>
+              <div class="hg-dc-ready-grid">
+                <div>
+                  <h5>جاهزية المعلومات للمراجعة</h5>
+                  <p class="hg-dc-state" data-hg-dc-info-state>—</p>
+                  <ul class="hg-dc-list" data-hg-dc-info-notes></ul>
+                </div>
+                <div>
+                  <h5>أهليتك لاتخاذ القرار</h5>
+                  <p class="hg-dc-state" data-hg-dc-auth-state>—</p>
+                  <p class="hg-dc-note" data-hg-dc-auth-note></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-risk-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-dc-risk-title">سياق المخاطر المسجّل</h4>
+                <span class="hg-inline-link" data-hg-dc-risk-link-host></span>
+              </div>
+              <dl class="hg-dc-facts" data-hg-dc-risk-facts></dl>
+              <div class="hg-dc-risk-viz" data-hg-dc-risk-viz hidden>
+                <p class="hg-dc-note">الخطر الكامن مقابل المتبقي كما هما مسجّلان في التقييم. اختر موضعًا لعرض تفسيره ومصدره.</p>
+                <div dir="ltr" class="hg-dc-matrix" data-hg-dc-matrix role="group" aria-label="موضع التقييم المسجّل على مصفوفة الاحتمالية والأثر"></div>
+                <div class="hg-dc-bars" data-hg-dc-bars></div>
+                <p class="hg-dc-inspector" data-hg-dc-risk-inspector role="status">لم يُختر موضع بعد.</p>
+                <button type="button" class="btn-secondary hg-dc-clear" data-hg-dc-risk-clear hidden>مسح تحديد المخاطر</button>
+              </div>
+              <p class="hg-dc-note" data-hg-dc-risk-missing></p>
+              <p class="hg-dc-note">استكشاف السيناريوهات «ماذا لو» يتم عبر محاكاة محرك المخاطر الحتمية القائمة (E-RE-03) من التقييم المرتبط؛ لا تُنشئ هذه المساحة محرك محاكاة موازيًا ولا تعدّل التقييم المسجّل.</p>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-policy-title">
+              <h4 id="hg-dc-policy-title">السياق التنظيمي والسياسات</h4>
+              <dl class="hg-dc-facts" data-hg-dc-policy></dl>
+              <p class="hg-dc-note" data-hg-dc-policy-note></p>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-alt-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-dc-alt-title">بدائل القرار المتاحة فعليًا</h4>
+                <span class="hg-dc-note">اختيار بديل للمعاينة فقط — لا يُرسل أي قرار</span>
+              </div>
+              <div class="hg-dc-alts" data-hg-dc-alternatives role="group" aria-label="بدائل القرار لمعاينة آثارها"></div>
+              <div class="hg-dc-table-wrap" tabindex="0" role="region" aria-label="جدول مقارنة بدائل القرار">
+                <table class="hg-dc-table">
+                  <thead><tr><th scope="col">الخيار</th><th scope="col">الأهلية الآن</th><th scope="col">الأثر المؤكد خادميًا</th></tr></thead>
+                  <tbody data-hg-dc-compare-body></tbody>
+                </table>
+              </div>
+              <div data-hg-dc-implications></div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-missing-title">
+              <h4 id="hg-dc-missing-title">المعلومات الناقصة</h4>
+              <p class="hg-dc-note">تمييز بين المعلومة المطلوبة تعاقديًا، والمتاحة غير المسجّلة، والداعمة الاختيارية. أسئلة الاستشارة الاصطناعية تظهر فقط داخل مخرجات الاستشارة المصرح بها.</p>
+              <ul class="hg-dc-list" data-hg-dc-missing></ul>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-dc-evidence-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-dc-evidence-title">ملخص الأدلة المرتبطة</h4>
+                <button type="button" class="btn-secondary" data-hg-goto-level="3">فتح مسار التحقيق في الأدلة</button>
+              </div>
+              <ul class="hg-dc-list" data-hg-dc-evidence></ul>
+              <p class="hg-dc-note">معرف الطلب ليس معرف حدث سجل؛ روابط السجل تُبنى من أحداث مسجّلة فقط وتُفتح في مسار التدقيق القائم.</p>
+            </section>
+
+            <section class="hg-dc-card hg-dc-advisory-card" aria-labelledby="hg-dc-advisory-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-dc-advisory-title">توصية استشارية غير ملزمة</h4>
+                <button type="button" class="btn-secondary" data-hg-advisory-l2 disabled>اطلب التوصية لهذا الطلب</button>
+              </div>
+              <p class="hg-dc-note">استشارة محكومة عبر قدرة الخادم المعتمدة فقط وبطلب صريح؛ لا تتخذ القرار ولا تمنح صلاحية ولا تغيّر المخاطر أو السياسات. التفاعل المحلي مع المخرجات لا يستدعي النموذج مجددًا.</p>
+              <p class="hg-dc-proof" data-hg-dc-provenance></p>
+              <p class="hg-dc-stale" data-hg-dc-advisory-stale hidden>تنبيه: تغيّرت بيانات هذا الطلب بعد إنشاء الاستشارة؛ النص أدناه مرتبط بسياق سابق ولا يعتمد كوصف للحالة الحالية.</p>
+              <div class="hg-dc-advisory-result" data-hg-dc-advisory-result role="status">لم تُطلب توصية بعد.</div>
+            </section>
+
+            <section class="hg-dc-card hg-dc-authority-card" aria-labelledby="hg-dc-handoff-title">
+              <h4 id="hg-dc-handoff-title">سلطة القرار البشري والتسليم</h4>
+              <p class="hg-dc-note" data-hg-dc-handoff-summary>القرار يملكه المراجع المخوّل وحده عبر مسار القرار والحوار القائمين في نظرة المراجعة.</p>
+              <p class="hg-dc-note">البديل المحدد للمعاينة: <strong data-hg-dc-selected-alt>لا شيء محدد</strong>. هذا التحديد لا يعبّئ نموذج القرار ولا يُرسل شيئًا.</p>
+              <button type="button" class="btn-secondary" data-hg-goto-level="1" data-hg-goto-decision>العودة إلى مسار القرار</button>
+            </section>
+          </section>
         </div>
       </section>
     </div>

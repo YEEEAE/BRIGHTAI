@@ -425,6 +425,123 @@ try {
       if (images) await googlePage.screenshot({ path: join(images, 'human-gate-decision-dialog-390.png') });
       await googlePage.locator('[data-hg-confirm-cancel]').click();
       await googlePage.waitForFunction(() => document.activeElement?.id === 'hg-submit');
+      // --- R12.8.2-G-D15 Level-2 Decision Context journey -------------------
+      const gd15Perf = {};
+      const caseIdBefore = await googlePage.locator('[data-hg-case-id]').innerText();
+      let advisoryCalls = 0;
+      await googlePage.route('**/approvals/**/advisory**', async route => {
+        advisoryCalls += 1;
+        await route.continue();
+      });
+      const switchStart = await googlePage.evaluate(() => performance.now());
+      await googlePage.locator('[data-hg-level-btn="2"]').click();
+      await googlePage.locator('[data-hg-level-view="2"]').waitFor({ state: 'visible' });
+      gd15Perf.levelSwitchMs = Math.round((await googlePage.evaluate(() => performance.now())) - switchStart);
+      assert.equal(await googlePage.locator('[data-hg-level-view="1"]').isHidden(), true);
+      // Shared case header identity is preserved across levels.
+      assert.equal(await googlePage.locator('[data-hg-case-id]').innerText(), caseIdBefore);
+      assert.ok(await googlePage.locator('[data-hg-dc-intelligence]').innerText().then(text => text.includes('حقائق مسجّلة')));
+      assert.ok(await googlePage.locator('[data-hg-dc-info-state]').innerText().then(text => text.length > 0));
+      assert.ok(await googlePage.locator('[data-hg-dc-auth-state]').innerText().then(text => text.length > 0));
+      // Risk context: recorded assessment or an honest missing note.
+      const riskVizVisible = await googlePage.locator('[data-hg-dc-risk-viz]').isVisible();
+      if (riskVizVisible) {
+        assert.equal(await googlePage.locator('[data-hg-dc-matrix] [data-hg-risk-cell]').count(), 9);
+        const inherent = googlePage.locator('[data-hg-dc-matrix] [data-inherent="true"]').first();
+        await inherent.click();
+        assert.ok(await googlePage.locator('[data-hg-dc-risk-inspector]').innerText().then(text => text.includes('الخطر الكامن')));
+        await googlePage.locator('[data-hg-dc-risk-clear]').click();
+        assert.ok(await googlePage.locator('[data-hg-dc-risk-inspector]').innerText().then(text => text.includes('لم يُختر')));
+      } else {
+        assert.ok(await googlePage.locator('[data-hg-dc-risk-missing]').innerText().then(text => text.length > 0));
+      }
+      assert.ok(await googlePage.locator('[data-hg-dc-missing]').innerText().then(text => text.length > 0));
+      assert.ok((await googlePage.locator('[data-hg-dc-evidence] li').count()) > 0);
+      // Alternative preview is local: decision radios stay untouched.
+      const checkedBefore = await googlePage.evaluate(() =>
+        Array.from(document.querySelectorAll('[data-hg-decision]')).map(input => input.checked));
+      await googlePage.locator('[data-hg-alt-toggle="approve"]').click();
+      assert.equal(await googlePage.locator('[data-hg-alt-toggle="approve"]').getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await googlePage.evaluate(() =>
+        Array.from(document.querySelectorAll('[data-hg-decision]')).map(input => input.checked)), checkedBefore);
+      assert.ok(await googlePage.locator('[data-hg-dc-selected-alt]').innerText().then(text => text.includes('الموافقة')));
+      assert.ok(await googlePage.locator('[data-hg-dc-compare-body]').innerText().then(text => text.includes('الموافقة')));
+      if (images) await googlePage.screenshot({ path: join(images, 'gd15-decision-context-390-light.png'), fullPage: true });
+      // Explicit advisory request only; local interaction must not re-infer.
+      await googlePage.locator('[data-hg-advisory-l2]').click();
+      await googlePage.waitForFunction(() => {
+        const el = document.querySelector('[data-hg-dc-advisory-result]');
+        return el && !el.getAttribute('aria-busy') && el.textContent !== 'لم تُطلب توصية بعد.';
+      });
+      assert.equal(advisoryCalls, 1);
+      if (riskVizVisible) {
+        await googlePage.locator('[data-hg-dc-matrix] [data-inherent="true"]').first().click();
+        await googlePage.locator('[data-hg-dc-risk-clear]').click();
+      }
+      await googlePage.locator('[data-hg-alt-toggle="reject"]').click();
+      assert.equal(advisoryCalls, 1, 'local interaction must not call the model again');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd15-advisory-unavailable-390-light.png'), fullPage: true });
+      await googlePage.setViewportSize({ width: 1440, height: 900 });
+      assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'level-2 at 1440px');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd15-decision-context-1440-light.png'), fullPage: true });
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      await googlePage.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+      await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'dark'; });
+      if (images) await googlePage.screenshot({ path: join(images, 'gd15-decision-context-390-dark.png'), fullPage: true });
+      await googlePage.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+      await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'light'; });
+      await googlePage.setViewportSize({ width: 320, height: 800 });
+      assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'level-2 at 320px');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd15-decision-context-320-light.png'), fullPage: true });
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      // Back to Level 1 through the governed decision handoff.
+      await googlePage.locator('[data-hg-goto-decision]').click();
+      await googlePage.locator('[data-hg-level-view="1"]').waitFor({ state: 'visible' });
+      await googlePage.waitForFunction(() => document.activeElement?.id === 'hg-req-title');
+      assert.deepEqual(await googlePage.evaluate(() =>
+        Array.from(document.querySelectorAll('[data-hg-decision]')).map(input => input.checked)), checkedBefore);
+      // HG-22 completion: unknown-outcome presentation with a lost response,
+      // then the recorded decision after reconciliation and reload.
+      let decisionIntercepts = 0;
+      await googlePage.route('**/approvals/**/decision**', async route => {
+        decisionIntercepts += 1;
+        const response = await route.fetch();
+        console.log('GD15_DECISION_INTERCEPT', response.status());
+        await route.abort('failed'); // Decision commits; the browser loses the response.
+      }, { times: 1 });
+      await googlePage.locator('#hg-submit').click();
+      await googlePage.locator('[data-hg-confirm-dialog]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-confirm-ok]').click();
+      try {
+        await googlePage.waitForFunction(() => {
+          const el = document.querySelector('[data-hg-error]');
+          // The lost response surfaces the unknown-outcome message; a fast
+          // reconciliation may re-label the state while keeping that text.
+          return el?.dataset.presentationState === 'unknown-outcome'
+            || /تعذر تأكيد نتيجة العملية|غير مؤكدة/.test(el?.textContent ?? '');
+        }, null, { timeout: 15000 });
+      } catch {
+        console.log('GD15_UNKNOWN_DIAG', JSON.stringify({
+          intercepts: decisionIntercepts,
+          errorText: await googlePage.locator('[data-hg-error]').innerText().catch(() => ''),
+          errorState: await googlePage.evaluate(() => document.querySelector('[data-hg-error]')?.dataset.presentationState ?? null),
+          outcome: await googlePage.locator('[data-hg-outcome]').innerText().catch(() => ''),
+          caseStatus: await googlePage.locator('[data-hg-case-status]').innerText().catch(() => ''),
+        }));
+        throw new Error('unknown-outcome state not presented');
+      }
+      if (images) await googlePage.screenshot({ path: join(images, 'human-gate-unknown-outcome-390.png'), fullPage: true });
+      await googlePage.locator('[data-hg-outcome]').filter({ hasText: 'القرار المسجّل' }).waitFor();
+      if (images) await googlePage.screenshot({ path: join(images, 'human-gate-recorded-decision-390.png'), fullPage: true });
+      await googlePage.reload();
+      await googlePage.locator('[data-hg-case-header]').filter({ hasText: 'نظرة عامة للمراجعة' }).waitFor();
+      await googlePage.locator('[data-hg-level-btn="1"]').click();
+      await googlePage.locator('[data-hg-level-view="1"]').waitFor({ state: 'visible' });
+      assert.ok(await googlePage.evaluate(() =>
+        document.querySelector('[data-hg-outcome]')?.textContent.includes('القرار المسجّل')));
+      gd15Perf.advisoryCalls = advisoryCalls;
+      gd15Perf.riskVizVisible = riskVizVisible;
+      console.log('GD15_PERF', JSON.stringify(gd15Perf));
     }
     for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
       await googlePage.setViewportSize({ width, height: 900 });

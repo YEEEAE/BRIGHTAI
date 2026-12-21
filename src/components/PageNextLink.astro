@@ -1,0 +1,9 @@
+---
+import { pageDiscovery } from '../data/page-discovery';
+
+const next = pageDiscovery[Astro.url.pathname]?.next;
+---
+
+{next && <aside class="block" aria-label="متابعة القراءة">
+  <a class="ghost" data-editorial-next href={next.href}>{next.label}</a>
+</aside>}

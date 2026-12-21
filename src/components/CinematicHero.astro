@@ -1,5 +1,6 @@
 <section class="cinematic-hero" aria-labelledby="hero-title">
   <div class="cinematic-hero__background" aria-hidden="true">
+    <img class="cinematic-hero__poster" src="/media/brightai-hero-poster.jpg" width="1280" height="960" alt="" fetchpriority="high" />
     <video class="cinematic-hero__video" data-hero-video data-src="/media/brightai-hero.mp4" muted playsinline preload="none" tabindex="-1"></video>
   </div>
   <div class="cinematic-hero__shade" aria-hidden="true"></div>
@@ -29,18 +30,23 @@
       if (motion.matches) pause();
     });
     addEventListener('pagehide', pause);
-    if (!motion.matches && video.dataset.src) {
+    const startVideo = () => {
+      if (motion.matches || !matchMedia('(min-width: 768px)').matches || !video.dataset.src) return;
+      if (video.getBoundingClientRect().bottom <= 0) return;
       video.src = video.dataset.src;
       void video.play().catch(() => { video.hidden = true; });
-    }
+    };
+    // The poster and text get the initial network and rendering budget.
+    if (document.readyState === 'complete') startVideo();
+    else addEventListener('load', startVideo, { once: true });
   }
 </script>
 
 <style>
   .cinematic-hero { position: relative; isolation: isolate; min-height: max(650px, 100svh); overflow: clip; display: flex; align-items: center; background: #050505; color: #fff; }
   .cinematic-hero__background, .cinematic-hero__shade { position: absolute; inset: 0; pointer-events: none; }
-  .cinematic-hero__background { z-index: -2; overflow: clip; background: #050505 url('/media/brightai-hero-poster.jpg') center / cover no-repeat; }
-  .cinematic-hero__video { position: absolute; inset: 0; display: block; width: 100%; max-width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .cinematic-hero__background { z-index: -2; overflow: clip; background: #050505; }
+  .cinematic-hero__poster, .cinematic-hero__video { position: absolute; inset: 0; display: block; width: 100%; max-width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .cinematic-hero__shade { z-index: -1; background: linear-gradient(0deg,#050505,transparent 24%),linear-gradient(270deg,#050505e8,transparent 85%); }
   .cinematic-hero__content { width: min(650px, 86%); margin-inline: 7% auto; padding-block: 150px 160px; text-align: start; }
   .cinematic-hero__label { color: #d8d5dc; font-size: 14px; font-weight: 600; }

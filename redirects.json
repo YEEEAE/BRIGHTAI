@@ -1351,6 +1351,110 @@
     {
       "source": "/knowledge/nist-ai-rmf-saudi/index.html",
       "destination": "/knowledge/nist-ai-rmf-saudi/"
+    },
+    {
+      "source": "/governance-lab.html",
+      "destination": "/governance-lab/"
+    },
+    {
+      "source": "/governance-lab/index.html",
+      "destination": "/governance-lab/"
+    },
+    {
+      "source": "/governance-lab/approval-information.html",
+      "destination": "/governance-lab/approval-information/"
+    },
+    {
+      "source": "/governance-lab/approval-information/index.html",
+      "destination": "/governance-lab/approval-information/"
+    },
+    {
+      "source": "/governance-lab/approval-review.html",
+      "destination": "/governance-lab/approval-review/"
+    },
+    {
+      "source": "/governance-lab/approval-review/index.html",
+      "destination": "/governance-lab/approval-review/"
+    },
+    {
+      "source": "/governance-lab/chat-request-review.html",
+      "destination": "/governance-lab/chat-request-review/"
+    },
+    {
+      "source": "/governance-lab/chat-request-review/index.html",
+      "destination": "/governance-lab/chat-request-review/"
+    },
+    {
+      "source": "/governance-lab/chat-response-review.html",
+      "destination": "/governance-lab/chat-response-review/"
+    },
+    {
+      "source": "/governance-lab/chat-response-review/index.html",
+      "destination": "/governance-lab/chat-response-review/"
+    },
+    {
+      "source": "/governance-lab/evidence-export.html",
+      "destination": "/governance-lab/evidence-export/"
+    },
+    {
+      "source": "/governance-lab/evidence-export/index.html",
+      "destination": "/governance-lab/evidence-export/"
+    },
+    {
+      "source": "/governance-lab/evidence-verification.html",
+      "destination": "/governance-lab/evidence-verification/"
+    },
+    {
+      "source": "/governance-lab/evidence-verification/index.html",
+      "destination": "/governance-lab/evidence-verification/"
+    },
+    {
+      "source": "/governance-lab/input-policy.html",
+      "destination": "/governance-lab/input-policy/"
+    },
+    {
+      "source": "/governance-lab/input-policy/index.html",
+      "destination": "/governance-lab/input-policy/"
+    },
+    {
+      "source": "/governance-lab/output-review.html",
+      "destination": "/governance-lab/output-review/"
+    },
+    {
+      "source": "/governance-lab/output-review/index.html",
+      "destination": "/governance-lab/output-review/"
+    },
+    {
+      "source": "/governance-lab/policy-versioning.html",
+      "destination": "/governance-lab/policy-versioning/"
+    },
+    {
+      "source": "/governance-lab/policy-versioning/index.html",
+      "destination": "/governance-lab/policy-versioning/"
+    },
+    {
+      "source": "/governance-lab/risk-matrix.html",
+      "destination": "/governance-lab/risk-matrix/"
+    },
+    {
+      "source": "/governance-lab/risk-matrix/index.html",
+      "destination": "/governance-lab/risk-matrix/"
+    },
+    {
+      "source": "/governance-lab/risk-treatment.html",
+      "destination": "/governance-lab/risk-treatment/"
+    },
+    {
+      "source": "/governance-lab/risk-treatment/index.html",
+      "destination": "/governance-lab/risk-treatment/"
+    },
+    {
+      "source": "/governance-lab/workspace-access.html",
+      "destination": "/governance-lab/workspace-access/"
+    },
+    {
+      "source": "/governance-lab/workspace-access/index.html",
+      "destination": "/governance-lab/workspace-access/"
     }
   ]
 }

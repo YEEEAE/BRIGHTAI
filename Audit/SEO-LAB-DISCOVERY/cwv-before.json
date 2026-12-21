@@ -1,0 +1,2943 @@
+{
+  "browser": "159.0.8154.108",
+  "device": "Pixel 7",
+  "latencyMs": 100,
+  "downloadBytesPerSecond": 200000,
+  "cpu": 4,
+  "rows": [
+    {
+      "path": "/",
+      "error": "TimeoutError: page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:64859/\", waiting until \"load\"\n"
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "lcp": 1680,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 4818,
+          "duration": 64,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4818,
+          "duration": 64,
+          "name": "pointerup"
+        },
+        {
+          "id": 4818,
+          "duration": 64,
+          "name": "click"
+        },
+        {
+          "id": 4825,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4825,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 4825,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 20618,
+      "interactionCount": 2,
+      "maximumInteractionMs": 64,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/authors/",
+      "status": 200,
+      "lcp": 1516,
+      "lcpElement": "P",
+      "cls": 0.0006714746745632023,
+      "events": [
+        {
+          "id": 3371,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3371,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 3371,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 16594,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "status": 200,
+      "lcp": 1520,
+      "lcpElement": "P",
+      "cls": 0.033894767807923554,
+      "events": [
+        {
+          "id": 7696,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7696,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 7696,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 16902,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "status": 200,
+      "lcp": 1540,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 7492,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7492,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 7492,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 16999,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/compliance/",
+      "status": 200,
+      "lcp": 1560,
+      "lcpElement": "H1",
+      "cls": 0.0016271651320495849,
+      "events": [
+        {
+          "id": 2056,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2056,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2056,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 21975,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "lcp": 1624,
+      "lcpElement": "P",
+      "cls": 0.0013251682922398218,
+      "events": [
+        {
+          "id": 6693,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6693,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6693,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 23477,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 48845,
+      "failed": []
+    },
+    {
+      "path": "/data-handling/",
+      "status": 200,
+      "lcp": 1540,
+      "lcpElement": "P",
+      "cls": 0.0006714746745632023,
+      "events": [
+        {
+          "id": 4464,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4464,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 4464,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 4471,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4471,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 4471,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 18367,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/docs/",
+      "status": 200,
+      "lcp": 2956,
+      "lcpElement": "H1",
+      "cls": 0.001007173166931809,
+      "events": [
+        {
+          "id": 4163,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4163,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 4163,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 127204,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 173345,
+      "failed": []
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "status": 200,
+      "lcp": 1472,
+      "lcpElement": "P",
+      "cls": 0.0011664637096646838,
+      "events": [
+        {
+          "id": 3226,
+          "duration": 256,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3226,
+          "duration": 248,
+          "name": "pointerup"
+        },
+        {
+          "id": 3226,
+          "duration": 248,
+          "name": "click"
+        },
+        {
+          "id": 3233,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3233,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 3233,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 2380.60000000149,
+          "duration": 68
+        },
+        {
+          "start": 3103.400000002235,
+          "duration": 87
+        }
+      ],
+      "viewport": 412,
+      "navBytes": 22117,
+      "interactionCount": 2,
+      "maximumInteractionMs": 256,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "status": 200,
+      "lcp": 1552,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 5050,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5050,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 5050,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 30995,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/docs/topics/ai-risk/",
+      "status": 200,
+      "lcp": 1452,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 3265,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3265,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 3265,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19417,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/",
+      "status": 200,
+      "lcp": 1460,
+      "lcpElement": "P",
+      "cls": 0.0019291308312772246,
+      "events": [
+        {
+          "id": 8447,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8447,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8447,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 20105,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/approval-information/",
+      "status": 200,
+      "lcp": 1452,
+      "lcpElement": "P",
+      "cls": 0.002090797648257721,
+      "events": [
+        {
+          "id": 2856,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2856,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 2856,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 2863,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2863,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 2863,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17401,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/approval-review/",
+      "status": 200,
+      "lcp": 1492,
+      "lcpElement": "P",
+      "cls": 0.004658500704645212,
+      "events": [
+        {
+          "id": 7902,
+          "duration": 304,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7902,
+          "duration": 296,
+          "name": "pointerup"
+        },
+        {
+          "id": 7902,
+          "duration": 296,
+          "name": "click"
+        },
+        {
+          "id": 7909,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7909,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 7909,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 3046.699999999255,
+          "duration": 255
+        }
+      ],
+      "viewport": 412,
+      "navBytes": 17204,
+      "interactionCount": 2,
+      "maximumInteractionMs": 304,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/chat-request-review/",
+      "status": 200,
+      "lcp": 1664,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 624,
+          "duration": 168,
+          "name": "pointerdown"
+        },
+        {
+          "id": 624,
+          "duration": 168,
+          "name": "pointerup"
+        },
+        {
+          "id": 624,
+          "duration": 168,
+          "name": "click"
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 2952.699999999255,
+          "duration": 56
+        },
+        {
+          "start": 3010.89999999851,
+          "duration": 104
+        }
+      ],
+      "viewport": 412,
+      "navBytes": 17327,
+      "interactionCount": 2,
+      "maximumInteractionMs": 168,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/chat-response-review/",
+      "status": 200,
+      "lcp": 1812,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 2798,
+          "duration": 112,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2798,
+          "duration": 112,
+          "name": "pointerup"
+        },
+        {
+          "id": 2798,
+          "duration": 112,
+          "name": "click"
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 3130.199999999255,
+          "duration": 91
+        }
+      ],
+      "viewport": 412,
+      "navBytes": 17345,
+      "interactionCount": 2,
+      "maximumInteractionMs": 112,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/evidence-export/",
+      "status": 200,
+      "lcp": 1612,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 4741,
+          "duration": 96,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4741,
+          "duration": 96,
+          "name": "pointerup"
+        },
+        {
+          "id": 4741,
+          "duration": 96,
+          "name": "click"
+        },
+        {
+          "id": 4748,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4748,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 4748,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17133,
+      "interactionCount": 2,
+      "maximumInteractionMs": 96,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/evidence-verification/",
+      "status": 200,
+      "lcp": 1444,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 6327,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6327,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6327,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17009,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/input-policy/",
+      "status": 200,
+      "lcp": 1456,
+      "lcpElement": "P",
+      "cls": 0.0020982492986270267,
+      "events": [
+        {
+          "id": 8589,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8589,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 8589,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17432,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/output-review/",
+      "status": 200,
+      "lcp": 1456,
+      "lcpElement": "P",
+      "cls": 0.0020982492986270267,
+      "events": [
+        {
+          "id": 9720,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9720,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 9720,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17271,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/policy-versioning/",
+      "status": 200,
+      "lcp": 1464,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 7723,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7723,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 7723,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17209,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/risk-matrix/",
+      "status": 200,
+      "lcp": 1448,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 6567,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6567,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6567,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17065,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/risk-treatment/",
+      "status": 200,
+      "lcp": 1452,
+      "lcpElement": "P",
+      "cls": 0.002090797648257721,
+      "events": [
+        {
+          "id": 2382,
+          "duration": 56,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2382,
+          "duration": 56,
+          "name": "pointerup"
+        },
+        {
+          "id": 2382,
+          "duration": 56,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17190,
+      "interactionCount": 2,
+      "maximumInteractionMs": 56,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/governance-lab/workspace-access/",
+      "status": 200,
+      "lcp": 1448,
+      "lcpElement": "P",
+      "cls": 0.0020881426173113013,
+      "events": [
+        {
+          "id": 2339,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2339,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 2339,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 2346,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2346,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 2346,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17201,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/kernel/",
+      "status": 200,
+      "lcp": 1600,
+      "lcpElement": "H1",
+      "cls": 0.007817372208067727,
+      "events": [
+        {
+          "id": 5214,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5214,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 5214,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 17364,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "status": 200,
+      "lcp": 1600,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8450,
+          "duration": 56,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8450,
+          "duration": 56,
+          "name": "pointerup"
+        },
+        {
+          "id": 8450,
+          "duration": 56,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 39040,
+      "interactionCount": 2,
+      "maximumInteractionMs": 56,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "status": 200,
+      "lcp": 1556,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8724,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8724,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8724,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 33844,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "status": 200,
+      "lcp": 2180,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9715,
+          "duration": 112,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9715,
+          "duration": 112,
+          "name": "pointerup"
+        },
+        {
+          "id": 9715,
+          "duration": 112,
+          "name": "click"
+        },
+        {
+          "id": 9722,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9722,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 9722,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34777,
+      "interactionCount": 2,
+      "maximumInteractionMs": 112,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "status": 200,
+      "lcp": 1556,
+      "lcpElement": "SPAN",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8143,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8143,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8143,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34230,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "status": 200,
+      "lcp": 1584,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 2003,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2003,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2003,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36397,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "status": 200,
+      "lcp": 1548,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8659,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8659,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8659,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34174,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "status": 200,
+      "lcp": 1584,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 2925,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2925,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2925,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 39254,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "status": 200,
+      "lcp": 1560,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 2191,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2191,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2191,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36954,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "status": 200,
+      "lcp": 1560,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 1781,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1781,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 1781,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36945,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "status": 200,
+      "lcp": 1656,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 6542,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6542,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6542,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 51726,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "status": 200,
+      "lcp": 1576,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8269,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8269,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8269,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 35583,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "status": 200,
+      "lcp": 1548,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 5609,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5609,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 5609,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 5616,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5616,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 5616,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34637,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "status": 200,
+      "lcp": 1552,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 4886,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4886,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 4886,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34240,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "status": 200,
+      "lcp": 1572,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9564,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9564,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 9564,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 9571,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9571,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 9571,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 39148,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "status": 200,
+      "lcp": 1596,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 6851,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6851,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 6851,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 6858,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6858,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 6858,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 40653,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "status": 200,
+      "lcp": 1668,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 4567,
+          "duration": 80,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4567,
+          "duration": 80,
+          "name": "pointerup"
+        },
+        {
+          "id": 4567,
+          "duration": 80,
+          "name": "click"
+        },
+        {
+          "id": 4574,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4574,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 4574,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 33991,
+      "interactionCount": 2,
+      "maximumInteractionMs": 80,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "status": 200,
+      "lcp": 1588,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9489,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9489,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 9489,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 37717,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "status": 200,
+      "lcp": 1564,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 4966,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4966,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 4966,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34510,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "status": 200,
+      "lcp": 1544,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 5542,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5542,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 5542,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34675,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "status": 200,
+      "lcp": 1580,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 1187,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1187,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 1187,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 1194,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1194,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 1194,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 39575,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "status": 200,
+      "lcp": 1540,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 6964,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6964,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6964,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34116,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "status": 200,
+      "lcp": 1968,
+      "lcpElement": "SPAN",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 6632,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6632,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6632,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 77261,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 28944,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "status": 200,
+      "lcp": 1600,
+      "lcpElement": "SPAN",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 3446,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3446,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 3446,
+          "duration": 48,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 42974,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "status": 200,
+      "lcp": 1856,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 8685,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8685,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 8685,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 8692,
+          "duration": 24,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8692,
+          "duration": 24,
+          "name": "pointerup"
+        },
+        {
+          "id": 8692,
+          "duration": 24,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 69356,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 33085,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "status": 200,
+      "lcp": 1604,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 1332,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1332,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 1332,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 33702,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "status": 200,
+      "lcp": 1576,
+      "lcpElement": "P",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 2848,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2848,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2848,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36537,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "status": 200,
+      "lcp": 2128,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 5860,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5860,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 5860,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 5867,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5867,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 5867,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 93983,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 29600,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "status": 200,
+      "lcp": 1892,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 6527,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6527,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6527,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 91507,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 29919,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "status": 200,
+      "lcp": 1776,
+      "lcpElement": "SPAN",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9254,
+          "duration": 120,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9254,
+          "duration": 120,
+          "name": "pointerup"
+        },
+        {
+          "id": 9254,
+          "duration": 120,
+          "name": "click"
+        },
+        {
+          "id": 9261,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9261,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 9261,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 35238,
+      "interactionCount": 2,
+      "maximumInteractionMs": 120,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "status": 200,
+      "lcp": 2096,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 7334,
+          "duration": 104,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7334,
+          "duration": 104,
+          "name": "pointerup"
+        },
+        {
+          "id": 7334,
+          "duration": 104,
+          "name": "click"
+        },
+        {
+          "id": 7341,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7341,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 7341,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 85837,
+      "interactionCount": 2,
+      "maximumInteractionMs": 104,
+      "scripts": 29141,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "status": 200,
+      "lcp": 2104,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9541,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9541,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 9541,
+          "duration": 40,
+          "name": "click"
+        },
+        {
+          "id": 9548,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9548,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 9548,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 98514,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 31475,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "status": 200,
+      "lcp": 2052,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 9315,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9315,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 9315,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 9322,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9322,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 9322,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 92950,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 28704,
+      "failed": []
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "status": 200,
+      "lcp": 1564,
+      "lcpElement": "IMG",
+      "cls": 9.682943117803255e-05,
+      "events": [
+        {
+          "id": 1289,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1289,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 1289,
+          "duration": 40,
+          "name": "click"
+        },
+        {
+          "id": 1296,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1296,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 1296,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 34823,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 27547,
+      "failed": []
+    },
+    {
+      "path": "/pillars/privacy/",
+      "status": 200,
+      "lcp": 1644,
+      "lcpElement": "H1",
+      "cls": 0.0019488686804522402,
+      "events": [
+        {
+          "id": 5816,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5816,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 5816,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19826,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/pillars/safety/",
+      "status": 200,
+      "lcp": 1596,
+      "lcpElement": "H1",
+      "cls": 0.0013726786917891535,
+      "events": [
+        {
+          "id": 3205,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3205,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 3205,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 3212,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3212,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 3212,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19094,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/pillars/transparency/",
+      "status": 200,
+      "lcp": 1588,
+      "lcpElement": "H1",
+      "cls": 0.0013726786917891535,
+      "events": [
+        {
+          "id": 4381,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4381,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 4381,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19062,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/pricing/",
+      "status": 200,
+      "lcp": 1620,
+      "lcpElement": "P",
+      "cls": 0.0016232308589198897,
+      "events": [
+        {
+          "id": 4364,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4364,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 4364,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 30239,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "lcp": 1604,
+      "lcpElement": "IMG",
+      "cls": 0.0006728504633263471,
+      "events": [
+        {
+          "id": 2440,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2440,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2440,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 32721,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/products/",
+      "status": 200,
+      "lcp": 1780,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 1446,
+          "duration": 56,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1446,
+          "duration": 56,
+          "name": "pointerup"
+        },
+        {
+          "id": 1446,
+          "duration": 56,
+          "name": "click"
+        },
+        {
+          "id": 1453,
+          "duration": 24,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1453,
+          "duration": 24,
+          "name": "pointerup"
+        },
+        {
+          "id": 1453,
+          "duration": 24,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 46979,
+      "interactionCount": 2,
+      "maximumInteractionMs": 56,
+      "scripts": 25817,
+      "failed": []
+    },
+    {
+      "path": "/products/firewall/",
+      "status": 200,
+      "lcp": 1856,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 4927,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 4927,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 4927,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 38729,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 26196,
+      "failed": []
+    },
+    {
+      "path": "/products/human-gate/",
+      "status": 200,
+      "lcp": 1648,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 6914,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 6914,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 6914,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 35132,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 26196,
+      "failed": []
+    },
+    {
+      "path": "/products/ledger/",
+      "status": 200,
+      "lcp": 1664,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 8439,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8439,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8439,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 37846,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 26196,
+      "failed": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "status": 200,
+      "lcp": 1668,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 9522,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9522,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 9522,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36014,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 26196,
+      "failed": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "status": 200,
+      "lcp": 1660,
+      "lcpElement": "H1",
+      "cls": 0,
+      "events": [
+        {
+          "id": 3919,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 3919,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 3919,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 36585,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 26196,
+      "failed": []
+    },
+    {
+      "path": "/resources/",
+      "status": 200,
+      "lcp": 1548,
+      "lcpElement": "P",
+      "cls": 0.001150007797687966,
+      "events": [
+        {
+          "id": 9134,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 9134,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 9134,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19394,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "status": 200,
+      "lcp": 1568,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 1940,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1940,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 1940,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 27930,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "status": 200,
+      "lcp": 1564,
+      "lcpElement": "P",
+      "cls": 0.001147352766741546,
+      "events": [
+        {
+          "id": 8853,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8853,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8853,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 28261,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "status": 200,
+      "lcp": 1584,
+      "lcpElement": "P",
+      "cls": 0.022236322191722394,
+      "events": [
+        {
+          "id": 8746,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8746,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8746,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 28927,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/services/",
+      "status": 200,
+      "lcp": 1580,
+      "lcpElement": "P",
+      "cls": 0.001150007797687966,
+      "events": [
+        {
+          "id": 558,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 558,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 558,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 25066,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/",
+      "status": 200,
+      "lcp": 1592,
+      "lcpElement": "P",
+      "cls": 0.0016232308589198897,
+      "events": [
+        {
+          "id": 7856,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 7856,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 7856,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 22495,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "status": 200,
+      "lcp": 1664,
+      "lcpElement": "H1",
+      "cls": 0.026801758243040097,
+      "events": [
+        {
+          "id": 2457,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2457,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2457,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 32054,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "status": 200,
+      "lcp": 1956,
+      "lcpElement": "H1",
+      "cls": 0.0024403045643581777,
+      "events": [
+        {
+          "id": 1342,
+          "duration": 96,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1342,
+          "duration": 96,
+          "name": "pointerup"
+        },
+        {
+          "id": 1342,
+          "duration": 96,
+          "name": "click"
+        },
+        {
+          "id": 1349,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 1349,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 1349,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 35407,
+      "interactionCount": 2,
+      "maximumInteractionMs": 96,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/government/",
+      "status": 200,
+      "lcp": 1664,
+      "lcpElement": "H1",
+      "cls": 0.0260486225101206,
+      "events": [
+        {
+          "id": 541,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 541,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 541,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 33818,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "status": 200,
+      "lcp": 1644,
+      "lcpElement": "H1",
+      "cls": 0.0268202227764402,
+      "events": [
+        {
+          "id": 5538,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 5538,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 5538,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 32223,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "status": 200,
+      "lcp": 1660,
+      "lcpElement": "H1",
+      "cls": 0.0017130191781988223,
+      "events": [
+        {
+          "id": 2572,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 2572,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 2572,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 31594,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/terms/",
+      "status": 200,
+      "lcp": 1540,
+      "lcpElement": "H1",
+      "cls": 0.0006728504633263471,
+      "events": [
+        {
+          "id": 8470,
+          "duration": 40,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8470,
+          "duration": 40,
+          "name": "pointerup"
+        },
+        {
+          "id": 8470,
+          "duration": 40,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 19667,
+      "interactionCount": 2,
+      "maximumInteractionMs": 40,
+      "scripts": 39500,
+      "failed": []
+    },
+    {
+      "path": "/trust/",
+      "status": 200,
+      "lcp": 1624,
+      "lcpElement": "H1",
+      "cls": 0.00180945854395372,
+      "events": [
+        {
+          "id": 8390,
+          "duration": 48,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8390,
+          "duration": 48,
+          "name": "pointerup"
+        },
+        {
+          "id": 8390,
+          "duration": 48,
+          "name": "click"
+        },
+        {
+          "id": 8397,
+          "duration": 16,
+          "name": "pointerdown"
+        },
+        {
+          "id": 8397,
+          "duration": 16,
+          "name": "pointerup"
+        },
+        {
+          "id": 8397,
+          "duration": 16,
+          "name": "click"
+        }
+      ],
+      "longTasks": [],
+      "viewport": 412,
+      "navBytes": 32519,
+      "interactionCount": 2,
+      "maximumInteractionMs": 48,
+      "scripts": 39500,
+      "failed": []
+    }
+  ]
+}

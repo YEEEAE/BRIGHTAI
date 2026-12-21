@@ -2746,5 +2746,554 @@
       }
     },
     "handoff": "G-D15 not started. Integration points: level-2 card/assessment link, advisory panel separation, authorityView per-action fields."
+  },
+  "G-D15": {
+    "git_baseline": "79447c385396d2a2dbb31a0038cdc958d87d5e50",
+    "tested_version": "79447c3 + uncommitted G-D15 changes (no commit/push/deploy in this round)",
+    "design_reference": "stitch_bright_ai_design_system/human_gate_2_4/code.html (structure only; its synthetic scores/policies/confidence never copied)",
+    "overall_status": "PARTIAL — local Level-2 acceptance within implemented scope; live Groq NOT VERIFIED; what-if via Risk Engine handoff; 2 pre-existing SEO failures in owner Phase03 uncommitted files (unrelated to this package)",
+    "database_changes": "None. Existing approvals/advisory/receipt contracts reused; no new migration.",
+    "api_contract_changes": "None. Level-2 derives purely from the recorded approval view + existing advisory endpoint.",
+    "test_runs": {
+      "full_suite": "1205 tests (3 batches, PG18 5455 legacy fixtures): 1199 PASS incl. 2 env-proven reruns / 2 FAIL pre-existing SEO (owner Phase03 uncommitted page-registry) / 4 SKIP",
+      "commands": [
+        "npm run typecheck PASS (365 files, 0 errors)",
+        "npm run build PASS",
+        "npm run test:lab:auth 14/14",
+        "npm run test:trial:workspace:unit 25/25",
+        "npm run test:accessibility:smoke PASS (failures: [])",
+        "npm run test:security:smoke PASS (74 documents, CSP)",
+        "npm run test:healthz 19 PASS / 1 SKIP",
+        "tests/human-gate-gd15-presentation.test.mjs 12/12",
+        "tests/human-gate-gd14-presentation.test.mjs 17/17",
+        "focused DB: human-gate-db + trial-tenancy-db + auth-revocation-db 3/3 PASS",
+        "node tests/workspace-authenticated.e2e.mjs PASS (final source; GD15_PERF levelSwitchMs=35 advisoryCalls=1 riskVizVisible=true)",
+        "node tests/google-direct-auth.e2e.mjs PASS",
+        "ledger-anchor-restore PASS with pg_dump 18 in PATH (batch fail was pg_dump 14 vs server 18.6)",
+        "secure-chat-db PASS with PGPASSWORD fixture env (batch fail was missing harness env)"
+      ]
+    },
+    "visual_evidence": "Audit/R12.8.2-G/evidence/gd15/ (decision-context 320/390/1440 light + 390 dark, advisory-unavailable) + gd14/ completed with human-gate-recorded-decision-390.png and human-gate-unknown-outcome-390.png",
+    "security_findings": "Human authority preserved: alternative/risk-cell selection never touches decision radios or writes; advisory bound to approval snapshot with stale detection; self-review/role/binding blocks from server fields; cross-tenant + concurrency covered by DB suites.",
+    "performance": "Local only: level switch 35ms (Playwright, synthetic session). No field/Core Web Vitals/60FPS claim. evidence/gd15/performance.json",
+    "remaining_limitations": [
+      "Live Groq smoke NOT RUN (no approved test key/budget in this round); advisory error path proven in browser instead",
+      "DC-12 what-if is a contextual handoff to Risk Engine E-RE-03, not an in-Human-Gate simulation run",
+      "Full-suite 2 SEO failures belong to owner uncommitted Phase03 registry work; SEO files untouched by G-D15 per scope",
+      "Production readiness NOT CERTIFIED; PASS != RELEASED"
+    ],
+    "dc_register": {
+      "DC-01": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "scripts/db-local-fixtures.mjs (legacy fx fixtures, PG18 127.0.0.1:5455)"
+        ],
+        "tests": [
+          "typecheck/build baseline PASS before edits; PG ready; fixtures recreated"
+        ],
+        "evidence": [],
+        "limits": "Single-db 5456 cluster was down; legacy 5455 fixtures used instead and documented."
+      },
+      "DC-02": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "stitch_bright_ai_design_system/human_gate_2_4/code.html (read-only)"
+        ],
+        "tests": [
+          "structure mapped to sections; fabricated Stitch data excluded"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": "Stitch file untouched."
+      },
+      "DC-03": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey)",
+          "tests/human-gate-gd15-presentation.test.mjs 12/12"
+        ],
+        "evidence": [
+          "evidence/gd15/gd15-decision-context-390-light.png",
+          "evidence/gd15/gd15-decision-context-1440-light.png"
+        ],
+        "limits": ""
+      },
+      "DC-04": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (case id identical across levels)"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": ""
+      },
+      "DC-05": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (category separation)"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": ""
+      },
+      "DC-06": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (info vs authority split, no numeric score)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-07": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (risk mapping/binding)",
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (riskVizVisible=true)"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": "evaluateRisk/RISK_METHOD untouched; values displayed as recorded."
+      },
+      "DC-08": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (9 cells, inherent select, clear)"
+        ],
+        "evidence": [
+          "evidence/gd15/gd15-decision-context-390-light.png"
+        ],
+        "limits": "Keyboard-native buttons; reduced-motion covered by global rule + e2e emulateMedia."
+      },
+      "DC-09": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (eligibility incl. BINDING_INVALID/OPEN/unknown)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-10": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (aria-pressed preview, radios unchanged)"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": ""
+      },
+      "DC-11": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (confirmed-only implications, no external-execution claim)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-12": {
+        "status": "PARTIAL",
+        "source": [
+          "controller.ts (assessment link)"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (link rendered for seeded assessment)"
+        ],
+        "evidence": [],
+        "limits": "Contextual handoff to existing Risk Engine E-RE-03 simulation per spec fallback; not executed inside Human Gate."
+      },
+      "DC-13": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (recorded refs only, no ISO/PDPL invention)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-14": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (OPEN required vs RESPONDED history)"
+        ],
+        "evidence": [],
+        "limits": "Specialized investigation remains G-D16."
+      },
+      "DC-15": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (approval id never a ledger event id)"
+        ],
+        "evidence": [
+          "evidence/gd15/"
+        ],
+        "limits": "Level-3 investigation not started."
+      },
+      "DC-16": {
+        "status": "PARTIAL",
+        "source": [
+          "controller.ts",
+          "src/server/trial/service.mjs (existing approvals/{id}/advisory)"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (advisoryCalls=1, unavailable error path)",
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (stale snapshot)"
+        ],
+        "evidence": [
+          "evidence/gd15/gd15-advisory-unavailable-390-light.png"
+        ],
+        "limits": "Server contract serves seeded synthetic approvals only; live Groq NOT VERIFIED."
+      },
+      "DC-17": {
+        "status": "PARTIAL",
+        "source": [
+          "controller.ts",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "tests": [
+          "r1282f-generative-ui + r1282f1 runtime suites PASS in full run"
+        ],
+        "evidence": [],
+        "limits": "No live-provider structured-output sample in this round."
+      },
+      "DC-18": {
+        "status": "PARTIAL",
+        "source": [
+          "controller.ts",
+          "ai-response-renderer.ts (shared)"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (local interaction keeps advisoryCalls=1)"
+        ],
+        "evidence": [
+          "evidence/gd15/gd15-advisory-unavailable-390-light.png"
+        ],
+        "limits": "Generative blocks render through shared renderer when server returns them; browser round exercised the unavailable path."
+      },
+      "DC-19": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "presentation.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12 (advisoryIsStale identity/status/assessment)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-20": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (no pre-selection, rationale untouched)"
+        ],
+        "evidence": [],
+        "limits": "No confidence values displayed."
+      },
+      "DC-21": {
+        "status": "PARTIAL",
+        "source": [
+          "service.mjs (existing guards)",
+          "controller.ts"
+        ],
+        "tests": [
+          "full-suite AI contract tests PASS; security smoke PASS"
+        ],
+        "evidence": [],
+        "limits": "No new injection-specific browser test added in G-D15; relies on existing contract suites."
+      },
+      "DC-22": {
+        "status": "PARTIAL",
+        "source": [
+          "controller.ts",
+          "shared/interaction.ts"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (provider-unavailable advisory error keeps facts readable)"
+        ],
+        "evidence": [
+          "evidence/gd15/gd15-advisory-unavailable-390-light.png"
+        ],
+        "limits": "Timeout/rate-limit/quota paths covered by shared interaction suites, not re-injected in browser."
+      },
+      "DC-23": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts (authorityView)",
+          "controller.ts"
+        ],
+        "tests": [
+          "tests/human-gate-gd14-presentation.test.mjs 17/17",
+          "tests/human-gate-gd15-presentation.test.mjs 12/12",
+          "tests/human-gate-db.test.mjs + trial-tenancy-db + auth-revocation-db PASS (PG18 local 5455)",
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (self-review restricted screenshot from D14.1 run)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-24": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts (existing confirmation dialog)"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (dialog cancel + focus restore + confirmed decision)"
+        ],
+        "evidence": [
+          "evidence/gd14/human-gate-decision-dialog-390.png"
+        ],
+        "limits": ""
+      },
+      "DC-25": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "service.mjs (existing receipts/FOR UPDATE)"
+        ],
+        "tests": [
+          "tests/human-gate-db.test.mjs + trial-tenancy-db + auth-revocation-db PASS (PG18 local 5455) (concurrency, receipt reconciliation, rollback)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-26": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "shared/selection-store.ts"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (reload restores level + recorded state)"
+        ],
+        "evidence": [],
+        "limits": "Alternative preview cleared on approval change; rationale/drafts never persisted."
+      },
+      "DC-27": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "src/scripts/lab-app.ts (existing independent reads)"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey)"
+        ],
+        "evidence": [],
+        "limits": "L2 sections derive from the same recorded snapshot; advisory failure never blocks facts."
+      },
+      "DC-28": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts",
+          "shared/contextual-navigation.ts"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (level 3 goto focuses existing info panel; ledger links from recorded events)"
+        ],
+        "evidence": [],
+        "limits": "G-D16/G-D17 not started."
+      },
+      "DC-29": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "controller.ts (revealAigasSurface)",
+          "styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (reducedMotion emulateMedia across widths)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-30": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (8 widths x2 themes no-overflow loop; L2 320/390/1440 asserts)"
+        ],
+        "evidence": [
+          "evidence/gd14/ (width loop)",
+          "evidence/gd15/ (L2)"
+        ],
+        "limits": ""
+      },
+      "DC-31": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (axe HG workspace light/dark + dialog PASS)"
+        ],
+        "evidence": [],
+        "limits": "axe pass is not a full WCAG 2.2 AA certification."
+      },
+      "DC-32": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "tests/human-gate-gd15-presentation.test.mjs"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12",
+          "tests/human-gate-gd14-presentation.test.mjs 17/17",
+          "tests/human-gate-db.test.mjs + trial-tenancy-db + auth-revocation-db PASS (PG18 local 5455)",
+          "full suite counts in test_runs"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-33": {
+        "status": "PARTIAL",
+        "source": [
+          "ai-response-renderer.ts",
+          "generative-ui contract (existing)"
+        ],
+        "tests": [
+          "r1282f/r1282f1 suites PASS in full run",
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (single explicit call)"
+        ],
+        "evidence": [],
+        "limits": "Transport-stub contract suites pass; live Groq smoke NOT RUN."
+      },
+      "DC-34": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey)",
+          "google-direct-auth PASS"
+        ],
+        "evidence": [
+          "evidence/gd15/",
+          "evidence/gd14/human-gate-recorded-decision-390.png"
+        ],
+        "limits": ""
+      },
+      "DC-35": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "presentation.ts",
+          "controller.ts",
+          "service.mjs"
+        ],
+        "tests": [
+          "tests/human-gate-gd15-presentation.test.mjs 12/12",
+          "tests/human-gate-db.test.mjs + trial-tenancy-db + auth-revocation-db PASS (PG18 local 5455)",
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (selection never writes; unauthorized/self-review denied server-side)"
+        ],
+        "evidence": [],
+        "limits": ""
+      },
+      "DC-36": {
+        "status": "PARTIAL",
+        "source": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/styles.css"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (GD15_PERF)"
+        ],
+        "evidence": [
+          "evidence/gd15/performance.json",
+          "evidence/gd15/*.png"
+        ],
+        "limits": "Local measurements/screenshots only; no field performance claim."
+      },
+      "DC-37": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "tests": [
+          "tests/workspace-authenticated.e2e.mjs PASS (incl. G-D15 journey) (unknown-outcome + recorded-decision captured)"
+        ],
+        "evidence": [
+          "evidence/gd14/human-gate-unknown-outcome-390.png",
+          "evidence/gd14/human-gate-recorded-decision-390.png"
+        ],
+        "limits": "Closes the D14.1 screenshot gap within local scope; historical G-D14 register left unchanged."
+      },
+      "DC-38": {
+        "status": "PARTIAL",
+        "source": [],
+        "tests": [
+          "full suite 1205: 1199 PASS / 2 FAIL pre-existing SEO / 4 SKIP (see test_runs)"
+        ],
+        "evidence": [],
+        "limits": "The 2 SEO failures trace to owner uncommitted Phase03 registry files untouched by G-D15; fixing them is outside this package scope."
+      },
+      "DC-39": {
+        "status": "VERIFIED CLOSED",
+        "source": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json"
+        ],
+        "tests": [],
+        "evidence": [
+          "Audit/R12.8.2-G/evidence/gd15/"
+        ],
+        "limits": "G-D16 handoff recorded; not started."
+      }
+    }
   }
 }

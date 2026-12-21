@@ -7,6 +7,8 @@ import { after, before, describe, test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
+import { labGuides, labGuidePath } from '../src/data/lab-guides.mjs';
+import { labSignInFor } from '../src/shared/lab-routes.mjs';
 import redirects from '../redirects.json' with { type: 'json' };
 import { isPublicIndexPath, publicSite } from '../src/server/seo/indexability.mjs';
 
@@ -231,6 +233,20 @@ describe('published sitemap contract on the production Node entry point', {
       }
       assert.equal(anonymous.status, 200, destination);
       assert.equal(anonymous.headers.get('location'), null, destination);
+    }
+  });
+
+  test('public lab guides link to the authorized sign-in destination for each product', async () => {
+    const hub = await request('/governance-lab/');
+    assert.equal(hub.status, 200);
+    const overview = await hub.text();
+    for (const guide of labGuides) {
+      const href = labGuidePath(guide.slug);
+      assert(overview.includes(`href="${href}"`), href);
+      const response = await request(href);
+      assert.equal(response.status, 200, href);
+      assert((await response.text()).includes(`href="${labSignInFor(guide.workspace)}"`), href);
+      assert(!isPublicIndexPath(guide.workspace), guide.workspace);
     }
   });
 

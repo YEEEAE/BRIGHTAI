@@ -8,7 +8,7 @@ type Selections = {
   ledger: { eventId: string };
   kernel: { workflowId: string; eventId: string; source: 'workflow' | 'activity'; filter: string };
   firewall: { checkId: string; eventId?: string; evidenceIds?: string[]; inspectorScroll?: number };
-  'human-gate': { approvalId: string };
+  'human-gate': { approvalId: string; level?: string; alternative?: string };
   'risk-engine': {
     assessmentId: string;
     assetId: string;
@@ -105,7 +105,16 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
         ? Math.max(0, Math.min(100000, fields.inspectorScroll)) : 0;
       return { checkId, eventId, evidenceIds, inspectorScroll };
     }
-    case 'human-gate': return id('approvalId') ? { approvalId: id('approvalId') } : null;
+    case 'human-gate': {
+      const approvalId = id('approvalId');
+      if (!approvalId) return null;
+      return {
+        approvalId,
+        level: fields.level === '2' ? '2' : '1',
+        alternative: ['approve', 'reject', 'information'].includes(String(fields.alternative))
+          ? String(fields.alternative) : undefined,
+      };
+    }
     case 'risk-engine': return cleanRisk(fields);
     case 'kernel': {
       const workflowId = id('workflowId');

@@ -1,0 +1,104 @@
+path,decision,reason,local_xml,live_xml,live_robots,gsc_coverage,gsc_last_crawl,gsc_canonical,gsc_inspection
+/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-20T21:11:08Z,https://brightai.live/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=sUPsdiBviXpoNJnuDYKeuQ&utm_medium=link&utm_source=api
+/about/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/authors/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/authors/brightai-team/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/authors/yazeed-alshareef/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/compliance/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/contact/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/data-handling/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/docs/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/docs/topics/ai-data-security/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/docs/topics/ai-governance/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/docs/topics/ai-risk/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/governance-lab/,index,canonical public HTML,True,False,"noindex, follow",لم يُفحص,,,
+/governance-lab/approval-information/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/approval-review/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/chat-request-review/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/chat-response-review/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/evidence-export/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/evidence-verification/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/input-policy/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/output-review/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/policy-versioning/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/risk-matrix/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/risk-treatment/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/governance-lab/workspace-access/,index,canonical public HTML,True,False,,لم يُفحص,,,
+/kernel/,index,canonical public HTML,True,True,"index, follow",Excluded by ‘noindex’ tag,2026-11-13T15:45:21Z,https://brightai.live/kernel/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=xozJw-1ZVFjON6qianyzVA&utm_medium=link&utm_source=api
+/knowledge/ai-audit-trail/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-bias-fairness/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-contract-clauses/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-cybersecurity-nca/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-data-residency-saudi/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-employee-training/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-governance-committee-raci/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-governance-financial-sector/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-governance-healthcare/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-governance-saudi/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-18T01:10:21Z,https://brightai.live/knowledge/ai-governance-saudi/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=H7Lu7lNAI7NLyddwA-azvA&utm_medium=link&utm_source=api
+/knowledge/ai-hallucinations-controls/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-impact-assessment/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-inventory-register/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-risk-assessment/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-use-policy-employees/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/ai-vendor-assessment/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/choose-ai-governance-platform/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/data-breach-72-hours-ai/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/data-classification-for-ai/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/data-governance-vs-ai-governance/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/deepfake-policy-organizations/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/iso-42001-saudi/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/nist-ai-rmf-saudi/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/pdpl-and-ai/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/prompt-injection/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/protect-company-data-chatgpt/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/saudi-ai-ethics-principles/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/saudi-ai-law-binding-vs-guidance/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/saudi-ai-regulators-map/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/sdaia-ai-adoption-framework/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/sdaia-ai-ethics-self-assessment/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/sdaia-generative-ai-guidelines/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/knowledge/shadow-ai-detection/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/pillars/privacy/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/pillars/safety/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/pillars/transparency/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/pricing/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/privacy/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/products/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-19T12:05:41Z,https://brightai.live/products/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Lhdd4_XhFKE4yseNuy4bUg&utm_medium=link&utm_source=api
+/products/firewall/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-16T12:20:42Z,https://brightai.live/products/firewall/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Gk8GpV0yJ55oUcEv-Brq2w&utm_medium=link&utm_source=api
+/products/human-gate/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-16T22:57:13Z,https://brightai.live/products/human-gate/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=lPokpI_rcSLobLS9YBeK0g&utm_medium=link&utm_source=api
+/products/ledger/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-18T16:03:12Z,https://brightai.live/products/ledger/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=R-9CW8lNApLe-TMsfXDovA&utm_medium=link&utm_source=api
+/products/risk-engine/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-21T00:34:31Z,https://brightai.live/products/risk-engine/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=0o6sSqZKZqW69-Ew2ZyEDQ&utm_medium=link&utm_source=api
+/products/secure-chat/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-16T08:02:59Z,https://brightai.live/products/secure-chat/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=V1UhHqj9i0kD6aJmlTfDHQ&utm_medium=link&utm_source=api
+/resources/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/resources/ai-risk-register/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/resources/ai-use-policy/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/resources/responsibility-evidence-matrix/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/services/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/solutions/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/solutions/enterprise/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-17T06:21:02Z,https://brightai.live/solutions/enterprise/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=-V0JJjEOd4totnYWE2KXhQ&utm_medium=link&utm_source=api
+/solutions/finance/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-18T08:52:14Z,https://brightai.live/solutions/finance/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=JTksL2uR6r3-EEBbKljuJg&utm_medium=link&utm_source=api
+/solutions/government/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-16T21:20:04Z,https://brightai.live/solutions/government/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=_XMRPcNniUhAO1CY9dLLCw&utm_medium=link&utm_source=api
+/solutions/healthcare/,index,canonical public HTML,True,True,"index, follow",Submitted and indexed,2026-12-20T14:56:26Z,https://brightai.live/solutions/healthcare/,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=8oYQY2idVHnresu_yzz14g&utm_medium=link&utm_source=api
+/solutions/manufacturing/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/terms/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/trust/,index,canonical public HTML,True,True,"index, follow",لم يُفحص,,,
+/app/lab/,exclude,authenticated workspace,False,False,"noindex, nofollow",URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=4z3y3sS_qBPhM_wYA2KUlA&utm_medium=link&utm_source=api
+/app/lab/firewall/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=3tZ8EsWF9cv85fdVJHrnZQ&utm_medium=link&utm_source=api
+/app/lab/human-gate/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=TstBZOD3fAGTTyTSUdWbgQ&utm_medium=link&utm_source=api
+/app/lab/kernel/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=7iiwFHwDjkfqp8JjmM6Rzw&utm_medium=link&utm_source=api
+/app/lab/ledger/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=2BiA9fXNTvtMyGwy6NKFiw&utm_medium=link&utm_source=api
+/app/lab/risk-engine/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Mmu7K3-mTWRo_dghcax0Yw&utm_medium=link&utm_source=api
+/app/lab/secure-chat/,exclude,authenticated workspace,False,False,,URL is unknown to Google,,,https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=5LHTrKF0CptF3mHABrrqcQ&utm_medium=link&utm_source=api
+/app/,exclude,تطبيق AIGAS الخاص — كل ما تحت /app/ محمي بالمصادقة,False,False,,لم يُفحص,,,
+/auth/,exclude,المصادقة وcallbacks — قد تحمل رموزًا,False,False,,لم يُفحص,,,
+/app/api/,exclude,واجهات API داخلية,False,False,,لم يُفحص,,,
+/api/,exclude,واجهات API عامة غير قابلة للفهرسة,False,False,,لم يُفحص,,,
+/demo/,exclude,أُلغيت المحاكاة القديمة كتجربة مستقلة؛ كل روابطها تُحوَّل 301 إلى /app/lab/*,False,False,,لم يُفحص,,,
+/demo/workshop-preview/,exclude,معاينة تطوير أُزيلت نهائيًا دون بديل,False,False,,لم يُفحص,,,
+/status/,exclude,حالة تشغيلية متغيرة — لا قيمة بحثية,False,False,,لم يُفحص,,,
+/request-access/,exclude,صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/,False,False,,لم يُفحص,,,
+/docs/design-system/,exclude,مرجع داخلي للتصميم,False,False,,لم يُفحص,,,
+/docs/api-contract/,exclude,مرجع تقني داخلي مولّد,False,False,,لم يُفحص,,,
+/products/:product/complaint/,exclude,أُلغيت رحلة الشكوى المحاكاة محلياً؛ كل مساراتها تُحوَّل 301 إلى صفحة المنتج,False,False,,لم يُفحص,,,
+/healthz/,exclude,فحص صحة الخدمة — واجهة تشغيلية غير عامة,False,False,,لم يُفحص,,,
+/readyz/,exclude,فحص جاهزية الخدمة — واجهة تشغيلية غير عامة,False,False,,لم يُفحص,,,

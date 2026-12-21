@@ -6,6 +6,7 @@ import '../styles/experience.css';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import MotionController from '../components/MotionController.astro';
 import { organization } from '../data/organization';
+import { pageDiscovery } from '../data/page-discovery';
 import { brand } from '../data/brand';
 import { isPublicIndexPath, publicSite } from '../server/seo/indexability.mjs';
 
@@ -19,12 +20,14 @@ interface Props {
   structuredData?: Record<string, unknown>;
 }
 
-const { title, description, robots: requestedRobots = 'index, follow', ogType = 'website', breadcrumbs, structuredData } = Astro.props;
+const { title, description: defaultDescription, robots: requestedRobots = 'index, follow', ogType = 'website', breadcrumbs, structuredData } = Astro.props;
 // Public content is always indexable, including parameterized URLs; the clean
 // canonical below consolidates them. Only the account surface stays private.
 const isPrivateRoute = Astro.url.pathname.startsWith('/auth/');
 const robots = isPrivateRoute ? 'noindex, nofollow' : requestedRobots;
 const path = Astro.url.pathname;
+const hasPublicSchema = isPublicIndexPath(path) && !/\bnoindex\b/i.test(robots);
+const description = (hasPublicSchema ? pageDiscovery[path]?.description : undefined) ?? defaultDescription;
 const canonical = new URL(path, publicSite).href;
 const isErrorPage = ['/404', '/404/', '/404.html'].includes(path);
 if (robots.includes('noindex')) Astro.response.headers.set('X-Robots-Tag', robots);
@@ -41,6 +44,8 @@ const pageTypes: Record<string, string> = {
   '/about/': 'AboutPage',
   '/contact/': 'ContactPage',
   '/authors/': 'CollectionPage',
+  '/docs/': 'CollectionPage',
+  '/governance-lab/': 'CollectionPage',
   '/products/': 'CollectionPage',
   '/resources/': 'CollectionPage',
   '/solutions/': 'CollectionPage',
@@ -73,7 +78,6 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [organization, websiteSchema, webPage, breadcrumb, mainEntity].filter(Boolean),
 };
-const hasPublicSchema = isPublicIndexPath(path) && !/\bnoindex\b/i.test(robots);
 ---
 
 <!doctype html>

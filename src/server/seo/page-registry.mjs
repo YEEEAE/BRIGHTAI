@@ -21,6 +21,8 @@
 // transactional | navigational. `goal` is the single business action the page
 // is expected to produce; `null` means the page is supporting evidence.
 
+import { labGuides, labGuidePath, labGuideRoot } from '../../data/lab-guides.mjs';
+
 export const publicSite = 'https://brightai.live';
 
 /** Cluster ids mirror the topical map: one owner per cluster head. */
@@ -191,6 +193,11 @@ export const publicPages = [
     ['مصفوفة المسؤوليات والأدلة', 'من ينفذ ومن يعتمد', 'الدليل'], 'template_download'),
   p('/kernel/', 'lab', 'product', 'commercial', 'حوكمة الذكاء الاصطناعي من السياسة إلى الدليل',
     ['AIGAS Kernel', 'مختبر حوكمة الذكاء الاصطناعي', 'حوكمة الذكاء الاصطناعي', 'من السياسة إلى الدليل'], 'lab_open'),
+
+  p(labGuideRoot, 'lab', 'product', 'transactional', 'مختبر حوكمة الذكاء الاصطناعي',
+    ['AIGAS Governance Lab', 'أدلة تجربة حوكمة الذكاء الاصطناعي'], 'lab_open'),
+  ...labGuides.map(guide => p(labGuidePath(guide.slug), 'lab', 'product',
+    'informational', guide.heading, guide.keywords, 'lab_open')),
 
   // --- legal ---------------------------------------------------------------
   p('/privacy/', 'legal', 'legal', 'navigational', 'الخصوصية',

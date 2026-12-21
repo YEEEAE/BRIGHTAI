@@ -3,6 +3,7 @@ import '../styles/theme.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageNextLink from '../components/PageNextLink.astro';
 import { publicLaunchDescription } from '../server/product-readiness.mjs';
 import CinematicHero from '../components/CinematicHero.astro';
 import GovernanceStory from '../components/GovernanceStory.astro';
@@ -21,7 +22,7 @@ const sectors = [
   { slug: 'enterprise', title: 'الشركات', label: 'ENTERPRISE', description: 'مساحة لفريقك يبتكر فيها بثقة.' },
 ];
 ---
-<BaseLayout title="BRIGHTAI | مؤسسة مُشرقة لحوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية" description={`حوكمة وأمان الذكاء الاصطناعي: ${publicLaunchDescription()}`}>
+<BaseLayout title="حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI" description={`حوكمة وأمان الذكاء الاصطناعي: ${publicLaunchDescription()}`}>
   <Header />
   <main id="main" tabindex="-1">
     <CinematicHero />
@@ -66,6 +67,7 @@ const sectors = [
         <p><a class="ghost" href="/knowledge/protect-company-data-chatgpt/">حماية بيانات المنشأة عند استخدام ChatGPT</a></p>
       </nav>
     </section>
+    <div class="wrap"><PageNextLink /></div>
   </main>
   <Footer />
 </BaseLayout>

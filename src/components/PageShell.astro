@@ -1,5 +1,6 @@
 ---
 import '../styles/pages.css';
+import { labGuides, labGuidePath } from '../data/lab-guides.mjs';
 import '../styles/interior.css';
 import InteriorController from './InteriorController.astro';
 import InteriorMotion from './InteriorMotion.astro';
@@ -8,6 +9,7 @@ import ArticleContext from './ArticleContext.astro';
 import type { EditorialRecord } from '../data/editorial';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
+import PageNextLink from './PageNextLink.astro';
 import Footer from './Footer.astro';
 import KnowledgeReader from './KnowledgeReader.astro';
 interface Crumb { name: string; href?: string }
@@ -15,7 +17,8 @@ interface Props { title: string; description: string; crumbs: Crumb[]; robots?: 
 const { title, description, crumbs, robots = 'index, follow', ogType = 'website', structuredData, editorial } = Astro.props;
 const family = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'home';
 const segment = Astro.url.pathname.split('/').filter(Boolean)[1] ?? 'index';
-const includesMotionStudy = !['docs', 'knowledge', 'products'].includes(family);
+const includesMotionStudy = !['docs', 'knowledge', 'products', 'governance-lab'].includes(family);
+const labReferences = family === 'knowledge' ? labGuides.filter(guide => guide.reference[0] === Astro.url.pathname) : [];
 if (includesMotionStudy) await import('../styles/interior-motion.css');
 // Opt in only the public editorial families; leave product and home styling alone.
 const publicContent = ['solutions', 'pillars', 'services', 'pricing', 'about', 'contact', 'trust', 'compliance', 'docs', 'knowledge', 'privacy', 'terms'].includes(family);
@@ -46,9 +49,14 @@ const minutes = Math.max(1, Math.ceil(words / 180));
     {reading && family !== 'knowledge' && <nav class="document-toc" aria-label="تنقل القراءة" data-document-toc><p>{family === 'knowledge' ? `وقت قراءة تقريبي: ${minutes} دقيقة، بافتراض 180 كلمة في الدقيقة.` : 'داخل هذه الوثيقة'}</p><details open><summary>انتقل إلى قسم</summary>{toc.map(item => <a href={`#${item.id}`}>{item.title}</a>)}</details></nav>}
     {structuredData?.['@type'] === 'Article' && <ArticleContext editorial={editorial} />}
     {family === 'knowledge' ? <KnowledgeReader content={content} toc={toc} minutes={minutes} path={Astro.url.pathname}/> : <Fragment set:html={content} /> }
-    {!['docs', 'knowledge', 'products'].includes(family) && <PageMotionStudy family={family} segment={segment}/>}
+    {labReferences.length > 0 && <section class="block">
+      <h2>تطبيق الدليل في مختبر الحوكمة</h2>
+      <ul>{labReferences.map(guide => <li><a href={labGuidePath(guide.slug)}>{guide.heading}</a></li>)}</ul>
+    </section>}
+    <PageNextLink />
+    {includesMotionStudy && <PageMotionStudy family={family} segment={segment}/>}
   </main>
-  {!['docs', 'knowledge', 'products'].includes(family) && <><InteriorController /><InteriorMotion /></>}
+  {includesMotionStudy && <><InteriorController /><InteriorMotion /></>}
   <script>import '../scripts/knowledge-context';</script>
   <Footer />
 </BaseLayout>

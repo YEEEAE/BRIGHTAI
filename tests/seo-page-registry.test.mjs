@@ -206,6 +206,18 @@ test('every indexable page actually renders the keyword it claims', { skip: !bui
   }
 });
 
+test('every public page renders one contextual link to a different indexable page', { skip: !built && 'run npm run build' }, async () => {
+  for (const entry of publicPages) {
+    if (SSR_LAB.has(entry.path)) continue;
+    const html = await readFile(new URL(`${entry.path.slice(1)}index.html`, client), 'utf8');
+    const links = [...html.matchAll(/<a\b[^>]*data-editorial-next[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(links.length, 1, entry.path);
+    const [, target, anchor] = links[0];
+    assert(target !== entry.path && isPublicIndexPath(target), `${entry.path}: ${target}`);
+    assert(anchor.trim(), entry.path);
+  }
+});
+
 test('the sitemap lists exactly the registered sitemap paths', { skip: !built && 'run npm run build' }, async () => {
   const index = await readFile(new URL('sitemap-index.xml', client), 'utf8');
   const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);

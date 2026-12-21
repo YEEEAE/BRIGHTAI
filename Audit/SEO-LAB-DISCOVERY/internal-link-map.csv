@@ -1,0 +1,2650 @@
+source,target,anchor,occurrences
+/,/about/,من نحن,1
+/,/compliance/,الامتثال,1
+/,/contact/,تواصل معنا,2
+/,/docs/,اقرأ إرشادات الاستخدام ↓,1
+/,/docs/,تصفح مركز المعرفة ↖,1
+/,/docs/,مركز المعرفة,2
+/,/governance-lab/,أدلة مختبر الحوكمة,1
+/,/kernel/,اكتشف Kernel ←,1
+/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعودية: من أين تبدأ؟,1
+/,/knowledge/ai-risk-assessment/,ورقة عمل تقييم مخاطر الذكاء الاصطناعي,1
+/,/knowledge/ai-use-policy-employees/,إعداد سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/,/knowledge/choose-ai-governance-platform/,قارن معايير اختيار منصة الحوكمة قبل بدء التقييم,1
+/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,1
+/,/pillars/privacy/,اكتشف هذا الركن ←,1
+/,/pillars/privacy/,الخصوصية,1
+/,/pillars/safety/,اكتشف هذا الركن ←,1
+/,/pillars/safety/,السلامة,1
+/,/pillars/transparency/,اكتشف هذا الركن ←,1
+/,/pillars/transparency/,الشفافية,1
+/,/pricing/,الأسعار,1
+/,/pricing/,طلب عرض سعر,1
+/,/privacy/,سياسة الخصوصية,1
+/,/products/,Kernel والمنتجات,1
+/,/products/,المنتجات,1
+/,/products/,تفاصيل المنتجات وحالتها ←,1
+/,/products/firewall/,AIGAS Firewallفحص المدخلات والمخرجات وفق سياسة الجهة.,1
+/,/products/firewall/,اكتشف Firewall ←,1
+/,/products/firewall/,تعرّف على Firewall ←,1
+/,/products/human-gate/,AIGAS Human Gateمسارات المراجعة البشرية والاعتماد.,1
+/,/products/human-gate/,اكتشف Risk Engine / Human Gate ←,1
+/,/products/human-gate/,تعرّف على Human Gate ←,1
+/,/products/ledger/,AIGAS Ledgerحوكمة الأدلة التشغيلية والوصول إليها.,1
+/,/products/ledger/,اكتشف Ledger ←,1
+/,/products/ledger/,تعرّف على Ledger ←,1
+/,/products/risk-engine/,AIGAS Risk Engineتقييم مخاطر حالات الاستخدام وربطها بالضوابط.,1
+/,/products/secure-chat/,AIGAS Secure Chatواجهة مؤسسية لمساعدات الذكاء الاصطناعي.,1
+/,/services/,الخدمات,2
+/,/solutions/enterprise/,04 / ENTERPRISEالشركات ↖مساحة لفريقك يبتكر فيها بثقة.اكتشف الحل ←,1
+/,/solutions/finance/,02 / FINANCIAL SERVICESالبنوك والمالية ↖حماية البيانات في كل تفاعل وقرار.اكتشف الحل ←,1
+/,/solutions/government/,01 / GOVERNMENTالجهات الحكومية ↖ابتكار يخدم الناس، ضمن حدود واضحة.اكتشف الحل ←,1
+/,/solutions/healthcare/,03 / HEALTHCAREالصحة ↖خصوصية المريض أولاً. دائماً.اكتشف الحل ←,1
+/,/terms/,الشروط والأحكام,1
+/,/trust/,مركز الثقة,1
+/about/,/,,2
+/about/,/,https://brightai.live/,1
+/about/,/,الحلول,1
+/about/,/,الرئيسية,1
+/about/,/authors/,اطّلع على سجل الناشر والمساهمين,1
+/about/,/compliance/,الامتثال,1
+/about/,/contact/,تواصل معنا,2
+/about/,/docs/,تصفح مركز المعرفة,1
+/about/,/docs/,مركز المعرفة,2
+/about/,/governance-lab/,أدلة مختبر الحوكمة,1
+/about/,/knowledge/choose-ai-governance-platform/,راجع معايير تقييم المنصة ضمن نطاق عمل BRIGHTAI,1
+/about/,/pillars/privacy/,الخصوصية,1
+/about/,/pillars/safety/,السلامة,1
+/about/,/pillars/transparency/,الشفافية,1
+/about/,/pricing/,الأسعار,1
+/about/,/pricing/,طلب عرض سعر,1
+/about/,/privacy/,سياسة الخصوصية,1
+/about/,/products/,Kernel والمنتجات,1
+/about/,/products/,المنتجات,1
+/about/,/products/,تعرّف على المنتجات وأدوارها,1
+/about/,/products/,مركز المنتجات,1
+/about/,/services/,الخدمات,2
+/about/,/terms/,الشروط والأحكام,1
+/about/,/trust/,راجع حدود الأدلة المعلنة,1
+/about/,/trust/,مركز الثقة,2
+/authors/,/,,2
+/authors/,/,الحلول,1
+/authors/,/,الرئيسية,1
+/authors/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/authors/,/about/,من نحن,1
+/authors/,/authors/brightai-team/,حالة ملف فريق التحرير القديم,1
+/authors/,/authors/yazeed-alshareef/,حالة ملف المؤلف الشخصي القديم,1
+/authors/,/compliance/,الامتثال,1
+/authors/,/compliance/,راجع نطاق المواد التوعوية المنشورة ومتى تحتاج مراجعة مختصة,1
+/authors/,/contact/,تواصل معنا,2
+/authors/,/docs/,مركز المعرفة,2
+/authors/,/governance-lab/,أدلة مختبر الحوكمة,1
+/authors/,/pillars/privacy/,الخصوصية,1
+/authors/,/pillars/safety/,السلامة,1
+/authors/,/pillars/transparency/,الشفافية,1
+/authors/,/pricing/,الأسعار,1
+/authors/,/pricing/,طلب عرض سعر,1
+/authors/,/privacy/,سياسة الخصوصية,1
+/authors/,/products/,Kernel والمنتجات,1
+/authors/,/products/,المنتجات,1
+/authors/,/services/,الخدمات,2
+/authors/,/terms/,الشروط والأحكام,1
+/authors/,/trust/,مركز الثقة,1
+/authors/,/trust/,منهج الثقة والأدلة,1
+/authors/brightai-team/,/,,2
+/authors/brightai-team/,/,الحلول,1
+/authors/brightai-team/,/,الرئيسية,1
+/authors/brightai-team/,/about/,من نحن,1
+/authors/brightai-team/,/about/,هوية الناشر وحدودها,1
+/authors/brightai-team/,/authors/,الناشر والمساهمون,1
+/authors/brightai-team/,/compliance/,الامتثال,1
+/authors/brightai-team/,/contact/,تواصل معنا,2
+/authors/brightai-team/,/docs/,الأدلة الحالية,1
+/authors/brightai-team/,/docs/,مركز المعرفة,2
+/authors/brightai-team/,/governance-lab/,أدلة مختبر الحوكمة,1
+/authors/brightai-team/,/knowledge/saudi-ai-ethics-principles/,اطّلع على طريقة الاستناد إلى وثائق سدايا في دليل الأخلاقيات,1
+/authors/brightai-team/,/pillars/privacy/,الخصوصية,1
+/authors/brightai-team/,/pillars/safety/,السلامة,1
+/authors/brightai-team/,/pillars/transparency/,الشفافية,1
+/authors/brightai-team/,/pricing/,الأسعار,1
+/authors/brightai-team/,/pricing/,طلب عرض سعر,1
+/authors/brightai-team/,/privacy/,سياسة الخصوصية,1
+/authors/brightai-team/,/products/,Kernel والمنتجات,1
+/authors/brightai-team/,/products/,المنتجات,1
+/authors/brightai-team/,/services/,الخدمات,2
+/authors/brightai-team/,/terms/,الشروط والأحكام,1
+/authors/brightai-team/,/trust/,الثقة والأدلة,1
+/authors/brightai-team/,/trust/,مركز الثقة,1
+/authors/yazeed-alshareef/,/,,2
+/authors/yazeed-alshareef/,/,الحلول,1
+/authors/yazeed-alshareef/,/,الرئيسية,1
+/authors/yazeed-alshareef/,/about/,من نحن,1
+/authors/yazeed-alshareef/,/about/,هوية الناشر وحدودها,1
+/authors/yazeed-alshareef/,/authors/,الناشر والمساهمون,1
+/authors/yazeed-alshareef/,/compliance/,الامتثال,1
+/authors/yazeed-alshareef/,/contact/,تواصل معنا,2
+/authors/yazeed-alshareef/,/docs/,الأدلة الحالية,1
+/authors/yazeed-alshareef/,/docs/,مركز المعرفة,2
+/authors/yazeed-alshareef/,/governance-lab/,أدلة مختبر الحوكمة,1
+/authors/yazeed-alshareef/,/pillars/privacy/,الخصوصية,1
+/authors/yazeed-alshareef/,/pillars/safety/,السلامة,1
+/authors/yazeed-alshareef/,/pillars/transparency/,الشفافية,1
+/authors/yazeed-alshareef/,/pricing/,الأسعار,1
+/authors/yazeed-alshareef/,/pricing/,طلب عرض سعر,1
+/authors/yazeed-alshareef/,/privacy/,سياسة الخصوصية,1
+/authors/yazeed-alshareef/,/products/,Kernel والمنتجات,1
+/authors/yazeed-alshareef/,/products/,المنتجات,1
+/authors/yazeed-alshareef/,/services/,الخدمات,2
+/authors/yazeed-alshareef/,/terms/,الشروط والأحكام,1
+/authors/yazeed-alshareef/,/trust/,الثقة والأدلة,1
+/authors/yazeed-alshareef/,/trust/,فرّق بين نسبة التأليف وحدود الأدلة التشغيلية المنشورة,1
+/authors/yazeed-alshareef/,/trust/,مركز الثقة,1
+/compliance/,/,,2
+/compliance/,/,الحلول,1
+/compliance/,/,الرئيسية,1
+/compliance/,/about/,من نحن,1
+/compliance/,/contact/,تواصل معنا,2
+/compliance/,/docs/,اقرأ أدلة مركز المعرفة,1
+/compliance/,/docs/,مركز المعرفة,2
+/compliance/,/governance-lab/,أدلة مختبر الحوكمة,1
+/compliance/,/knowledge/ai-governance-saudi/,دورة الحوكمة,1
+/compliance/,/knowledge/protect-company-data-chatgpt/,قائمة قرار حماية البيانات,1
+/compliance/,/knowledge/saudi-ai-regulators-map/,حدد الجهات والمتطلبات التي تحتاج إلى مراجعتها,1
+/compliance/,/pillars/privacy/,الخصوصية,1
+/compliance/,/pillars/safety/,السلامة,1
+/compliance/,/pillars/transparency/,الشفافية,1
+/compliance/,/pricing/,الأسعار,1
+/compliance/,/pricing/,طلب عرض سعر,1
+/compliance/,/privacy/,حالة المعالجة والإقامة,1
+/compliance/,/privacy/,سياسة الخصوصية,1
+/compliance/,/products/,Kernel والمنتجات,1
+/compliance/,/products/,المنتجات,1
+/compliance/,/services/,الخدمات,2
+/compliance/,/terms/,الشروط والأحكام,1
+/compliance/,/trust/,مركز الثقة,1
+/contact/,/,,2
+/contact/,/,الحلول,1
+/contact/,/,الرئيسية,1
+/contact/,/about/,من نحن,1
+/contact/,/compliance/,الامتثال,1
+/contact/,/docs/,مركز المعرفة,2
+/contact/,/governance-lab/,أدلة مختبر الحوكمة,1
+/contact/,/knowledge/ai-audit-trail/,سجل أدلة,1
+/contact/,/knowledge/choose-ai-governance-platform/,حوّل متطلبات مشروعك إلى معايير تقييم قبل التواصل,1
+/contact/,/pillars/privacy/,الخصوصية,1
+/contact/,/pillars/safety/,السلامة,1
+/contact/,/pillars/transparency/,الشفافية,1
+/contact/,/pricing/,الأسعار,1
+/contact/,/pricing/,طلب عرض سعر,1
+/contact/,/pricing/,ما يحدد عرض السعر,1
+/contact/,/privacy/,الخصوصية,1
+/contact/,/privacy/,سياسة الخصوصية,1
+/contact/,/products/,Kernel والمنتجات,1
+/contact/,/products/,استعرض المختبر ببيانات اصطناعية,1
+/contact/,/products/,المنتجات,1
+/contact/,/services/,الخدمات,2
+/contact/,/services/,موضوعات الدعم,1
+/contact/,/terms/,الشروط والأحكام,1
+/contact/,/trust/,مركز الثقة,1
+/data-handling/,/,,2
+/data-handling/,/,الحلول,1
+/data-handling/,/,الرئيسية,1
+/data-handling/,/about/,من نحن,1
+/data-handling/,/compliance/,الامتثال,1
+/data-handling/,/contact/,تواصل معنا,2
+/data-handling/,/docs/,مركز المعرفة,2
+/data-handling/,/governance-lab/,أدلة مختبر الحوكمة,1
+/data-handling/,/governance-lab/input-policy/,استخدم عينات اصطناعية في اختبار سياسة المدخلات,1
+/data-handling/,/pillars/privacy/,الخصوصية,1
+/data-handling/,/pillars/safety/,السلامة,1
+/data-handling/,/pillars/transparency/,الشفافية,1
+/data-handling/,/pricing/,الأسعار,1
+/data-handling/,/pricing/,طلب عرض سعر,1
+/data-handling/,/privacy/,سياسة الخصوصية,1
+/data-handling/,/products/,Kernel والمنتجات,1
+/data-handling/,/products/,المنتجات,1
+/data-handling/,/services/,الخدمات,2
+/data-handling/,/terms/,الشروط والأحكام,1
+/data-handling/,/trust/,مركز الثقة,1
+/docs/,/,,3
+/docs/,/,الحلول,1
+/docs/,/,الرئيسية,1
+/docs/,/about/,من نحن,1
+/docs/,/compliance/,الامتثال,1
+/docs/,/contact/,تواصل معنا,2
+/docs/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/docs/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/docs/,/docs/topics/ai-risk/,إدارة المخاطر,1
+/docs/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/docs/,/governance-lab/,أدلة مختبر الحوكمة,1
+/docs/,/governance-lab/risk-matrix/,جرّب مصفوفة الاحتمال والأثر بعد قراءة أدلة المخاطر,1
+/docs/,/knowledge/ai-audit-trail/,افتح المقال ←,1
+/docs/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/docs/,/knowledge/ai-bias-fairness/,افتح المقال ←,1
+/docs/,/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟,1
+/docs/,/knowledge/ai-contract-clauses/,افتح المقال ←,1
+/docs/,/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1
+/docs/,/knowledge/ai-cybersecurity-nca/,افتح المقال ←,1
+/docs/,/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل,1
+/docs/,/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟,1
+/docs/,/knowledge/ai-data-residency-saudi/,افتح المقال ←,1
+/docs/,/knowledge/ai-employee-training/,افتح المقال ←,1
+/docs/,/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك,1
+/docs/,/knowledge/ai-governance-committee-raci/,افتح المقال ←,1
+/docs/,/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1
+/docs/,/knowledge/ai-governance-financial-sector/,افتح المقال ←,1
+/docs/,/knowledge/ai-governance-financial-sector/,حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,1
+/docs/,/knowledge/ai-governance-healthcare/,افتح المقال ←,1
+/docs/,/knowledge/ai-governance-healthcare/,حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية,1
+/docs/,/knowledge/ai-governance-saudi/,افتح المقال ←,1
+/docs/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعودية,1
+/docs/,/knowledge/ai-hallucinations-controls/,افتح المقال ←,1
+/docs/,/knowledge/ai-hallucinations-controls/,هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات,1
+/docs/,/knowledge/ai-impact-assessment/,افتح المقال ←,1
+/docs/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/docs/,/knowledge/ai-inventory-register/,افتح المقال ←,1
+/docs/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1
+/docs/,/knowledge/ai-risk-assessment/,افتح المقال ←,1
+/docs/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1
+/docs/,/knowledge/ai-use-policy-employees/,افتح المقال ←,1
+/docs/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/docs/,/knowledge/ai-vendor-assessment/,افتح المقال ←,1
+/docs/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/docs/,/knowledge/choose-ai-governance-platform/,افتح المقال ←,1
+/docs/,/knowledge/choose-ai-governance-platform/,كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟,1
+/docs/,/knowledge/data-breach-72-hours-ai/,افتح المقال ←,1
+/docs/,/knowledge/data-breach-72-hours-ai/,تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟,1
+/docs/,/knowledge/data-classification-for-ai/,افتح المقال ←,1
+/docs/,/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,1
+/docs/,/knowledge/data-governance-vs-ai-governance/,افتح المقال ←,1
+/docs/,/knowledge/data-governance-vs-ai-governance/,حوكمة البيانات وحوكمة الذكاء الاصطناعي: الفرق والتكامل,1
+/docs/,/knowledge/deepfake-policy-organizations/,افتح المقال ←,1
+/docs/,/knowledge/deepfake-policy-organizations/,سياسة التزييف العميق للمنشآت: الصوت والصورة والتحقق,1
+/docs/,/knowledge/iso-42001-saudi/,ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟,1
+/docs/,/knowledge/iso-42001-saudi/,افتح المقال ←,1
+/docs/,/knowledge/nist-ai-rmf-saudi/,NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي في السعودية: دليل المنشآت,1
+/docs/,/knowledge/nist-ai-rmf-saudi/,افتح المقال ←,1
+/docs/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟,1
+/docs/,/knowledge/pdpl-and-ai/,افتح المقال ←,1
+/docs/,/knowledge/prompt-injection/,Prompt Injection وطبقات الحماية,1
+/docs/,/knowledge/prompt-injection/,افتح المقال ←,1
+/docs/,/knowledge/protect-company-data-chatgpt/,افتح المقال ←,1
+/docs/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,1
+/docs/,/knowledge/saudi-ai-ethics-principles/,افتح المقال ←,1
+/docs/,/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,1
+/docs/,/knowledge/saudi-ai-law-binding-vs-guidance/,افتح المقال ←,1
+/docs/,/knowledge/saudi-ai-law-binding-vs-guidance/,هل في السعودية قانون للذكاء الاصطناعي؟,1
+/docs/,/knowledge/saudi-ai-regulators-map/,افتح المقال ←,1
+/docs/,/knowledge/saudi-ai-regulators-map/,خريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية,1
+/docs/,/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا,1
+/docs/,/knowledge/sdaia-ai-adoption-framework/,افتح المقال ←,1
+/docs/,/knowledge/sdaia-ai-ethics-self-assessment/,أداة التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا,1
+/docs/,/knowledge/sdaia-ai-ethics-self-assessment/,افتح المقال ←,1
+/docs/,/knowledge/sdaia-generative-ai-guidelines/,افتح المقال ←,1
+/docs/,/knowledge/sdaia-generative-ai-guidelines/,مبادئ الذكاء الاصطناعي التوليدي من سدايا: نسختان,1
+/docs/,/knowledge/shadow-ai-detection/,افتح المقال ←,1
+/docs/,/knowledge/shadow-ai-detection/,اكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة,1
+/docs/,/pillars/privacy/,الخصوصية,1
+/docs/,/pillars/safety/,السلامة,1
+/docs/,/pillars/transparency/,الشفافية,1
+/docs/,/pricing/,الأسعار,1
+/docs/,/pricing/,طلب عرض سعر,1
+/docs/,/privacy/,سياسة الخصوصية,1
+/docs/,/products/,Kernel والمنتجات,1
+/docs/,/products/,المنتجات,1
+/docs/,/resources/,افتح مكتبة الأصول — دون بريد أو حساب,1
+/docs/,/resources/ai-risk-register/,سجل مخاطر,1
+/docs/,/services/,الخدمات,2
+/docs/,/terms/,الشروط والأحكام,1
+/docs/,/trust/,مركز الثقة,1
+/docs/topics/ai-data-security/,/,,2
+/docs/topics/ai-data-security/,/,الحلول,1
+/docs/topics/ai-data-security/,/,الرئيسية,1
+/docs/topics/ai-data-security/,/about/,من نحن,1
+/docs/topics/ai-data-security/,/compliance/,الامتثال,1
+/docs/topics/ai-data-security/,/contact/,تواصل معنا,2
+/docs/topics/ai-data-security/,/docs/,مركز المعرفة,3
+/docs/topics/ai-data-security/,/governance-lab/,أدلة مختبر الحوكمة,1
+/docs/topics/ai-data-security/,/governance-lab/input-policy/,اختبر أثر تصنيف المدخلات على قرار السماح أو التنقيح,1
+/docs/topics/ai-data-security/,/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC,1
+/docs/topics/ai-data-security/,/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,1
+/docs/topics/ai-data-security/,/knowledge/data-classification-for-ai/,تصنيف البيانات لاستخدامات الذكاء الاصطناعي,2
+/docs/topics/ai-data-security/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي,1
+/docs/topics/ai-data-security/,/knowledge/pdpl-and-ai/,حماية البيانات الشخصية واستخدامات الذكاء الاصطناعي,1
+/docs/topics/ai-data-security/,/knowledge/prompt-injection/,Prompt Injection وطبقات الحماية,1
+/docs/topics/ai-data-security/,/knowledge/prompt-injection/,حقن التعليمات وطبقات الدفاع,2
+/docs/topics/ai-data-security/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,1
+/docs/topics/ai-data-security/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام مساعدات المحادثة,1
+/docs/topics/ai-data-security/,/pillars/privacy/,الخصوصية,1
+/docs/topics/ai-data-security/,/pillars/safety/,السلامة,1
+/docs/topics/ai-data-security/,/pillars/transparency/,الشفافية,1
+/docs/topics/ai-data-security/,/pricing/,الأسعار,1
+/docs/topics/ai-data-security/,/pricing/,طلب عرض سعر,1
+/docs/topics/ai-data-security/,/privacy/,سياسة الخصوصية,1
+/docs/topics/ai-data-security/,/products/,Kernel والمنتجات,1
+/docs/topics/ai-data-security/,/products/,المنتجات,1
+/docs/topics/ai-data-security/,/products/firewall/,جدار حماية الذكاء الاصطناعي,1
+/docs/topics/ai-data-security/,/products/firewall/,مختبر Firewall,1
+/docs/topics/ai-data-security/,/products/secure-chat/,مختبر Secure Chat,1
+/docs/topics/ai-data-security/,/services/,الخدمات,2
+/docs/topics/ai-data-security/,/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات,1
+/docs/topics/ai-data-security/,/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف,1
+/docs/topics/ai-data-security/,/solutions/government/,حوكمة الذكاء الاصطناعي للحكومات,1
+/docs/topics/ai-data-security/,/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية,1
+/docs/topics/ai-data-security/,/solutions/manufacturing/,حوكمة الذكاء الاصطناعي في التصنيع,1
+/docs/topics/ai-data-security/,/terms/,الشروط والأحكام,1
+/docs/topics/ai-data-security/,/trust/,مركز الثقة,1
+/docs/topics/ai-governance/,/,,2
+/docs/topics/ai-governance/,/,الحلول,1
+/docs/topics/ai-governance/,/,الرئيسية,1
+/docs/topics/ai-governance/,/about/,من نحن,1
+/docs/topics/ai-governance/,/compliance/,الامتثال,1
+/docs/topics/ai-governance/,/contact/,تواصل معنا,2
+/docs/topics/ai-governance/,/docs/,مركز المعرفة,3
+/docs/topics/ai-governance/,/governance-lab/,أدلة مختبر الحوكمة,1
+/docs/topics/ai-governance/,/governance-lab/workspace-access/,طبّق فصل الأدوار على مساحة عمل اصطناعية,1
+/docs/topics/ai-governance/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي,2
+/docs/topics/ai-governance/,/knowledge/ai-bias-fairness/,العدالة والتحيز في الأنظمة,1
+/docs/topics/ai-governance/,/knowledge/ai-governance-committee-raci/,لجنة الحوكمة ومصفوفة RACI,1
+/docs/topics/ai-governance/,/knowledge/ai-governance-committee-raci/,لجنة الحوكمة ومصفوفة المسؤوليات,1
+/docs/topics/ai-governance/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعودية,1
+/docs/topics/ai-governance/,/knowledge/ai-governance-saudi/,دليل تنفيذ حوكمة الذكاء الاصطناعي في السعودية,1
+/docs/topics/ai-governance/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/docs/topics/ai-governance/,/knowledge/choose-ai-governance-platform/,كيف تختار منصة حوكمة ذكاء اصطناعي,1
+/docs/topics/ai-governance/,/knowledge/data-governance-vs-ai-governance/,حوكمة البيانات مقابل حوكمة الذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/knowledge/iso-42001-saudi/,ISO/IEC 42001 للمنشآت السعودية,1
+/docs/topics/ai-governance/,/knowledge/nist-ai-rmf-saudi/,NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي في السعودية,1
+/docs/topics/ai-governance/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/knowledge/prompt-injection/,حقن التعليمات وطبقات الدفاع,1
+/docs/topics/ai-governance/,/knowledge/saudi-ai-law-binding-vs-guidance/,ما الملزم وما الإرشادي في السعودية,1
+/docs/topics/ai-governance/,/knowledge/saudi-ai-regulators-map/,خريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/pillars/privacy/,الخصوصية,1
+/docs/topics/ai-governance/,/pillars/safety/,السلامة,1
+/docs/topics/ai-governance/,/pillars/transparency/,الشفافية,1
+/docs/topics/ai-governance/,/pricing/,الأسعار,1
+/docs/topics/ai-governance/,/pricing/,طلب عرض سعر,1
+/docs/topics/ai-governance/,/privacy/,سياسة الخصوصية,1
+/docs/topics/ai-governance/,/products/,Kernel والمنتجات,1
+/docs/topics/ai-governance/,/products/,المنتجات,1
+/docs/topics/ai-governance/,/products/human-gate/,الرقابة البشرية والموافقات,1
+/docs/topics/ai-governance/,/products/human-gate/,مختبر Human Gate,1
+/docs/topics/ai-governance/,/products/ledger/,سجل الأدلة التشغيلي,1
+/docs/topics/ai-governance/,/products/ledger/,مختبر Ledger,1
+/docs/topics/ai-governance/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة,1
+/docs/topics/ai-governance/,/services/,استشارات حوكمة الذكاء الاصطناعي,1
+/docs/topics/ai-governance/,/services/,الخدمات,2
+/docs/topics/ai-governance/,/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات,1
+/docs/topics/ai-governance/,/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف,1
+/docs/topics/ai-governance/,/solutions/government/,حوكمة الذكاء الاصطناعي للحكومات,2
+/docs/topics/ai-governance/,/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية,1
+/docs/topics/ai-governance/,/solutions/manufacturing/,حوكمة الذكاء الاصطناعي في التصنيع,1
+/docs/topics/ai-governance/,/terms/,الشروط والأحكام,1
+/docs/topics/ai-governance/,/trust/,مركز الثقة,1
+/docs/topics/ai-risk/,/,,2
+/docs/topics/ai-risk/,/,الحلول,1
+/docs/topics/ai-risk/,/,الرئيسية,1
+/docs/topics/ai-risk/,/about/,من نحن,1
+/docs/topics/ai-risk/,/compliance/,الامتثال,1
+/docs/topics/ai-risk/,/contact/,تواصل معنا,2
+/docs/topics/ai-risk/,/docs/,مركز المعرفة,3
+/docs/topics/ai-risk/,/governance-lab/,أدلة مختبر الحوكمة,1
+/docs/topics/ai-risk/,/governance-lab/risk-treatment/,قارن الخطر الأولي بالخطر المتبقي في المختبر,1
+/docs/topics/ai-risk/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,1
+/docs/topics/ai-risk/,/knowledge/ai-risk-assessment/,طريقة تقييم المخاطر,1
+/docs/topics/ai-risk/,/knowledge/ai-vendor-assessment/,تقييم مورّد الذكاء الاصطناعي,1
+/docs/topics/ai-risk/,/knowledge/nist-ai-rmf-saudi/,NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي,1
+/docs/topics/ai-risk/,/pillars/privacy/,الخصوصية,1
+/docs/topics/ai-risk/,/pillars/safety/,السلامة,1
+/docs/topics/ai-risk/,/pillars/transparency/,الشفافية,1
+/docs/topics/ai-risk/,/pricing/,الأسعار,1
+/docs/topics/ai-risk/,/pricing/,طلب عرض سعر,1
+/docs/topics/ai-risk/,/privacy/,سياسة الخصوصية,1
+/docs/topics/ai-risk/,/products/,Kernel والمنتجات,1
+/docs/topics/ai-risk/,/products/,المنتجات,1
+/docs/topics/ai-risk/,/products/risk-engine/,مختبر Risk Engine,1
+/docs/topics/ai-risk/,/services/,الخدمات,2
+/docs/topics/ai-risk/,/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات,1
+/docs/topics/ai-risk/,/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف,2
+/docs/topics/ai-risk/,/solutions/government/,حوكمة الذكاء الاصطناعي للحكومات,2
+/docs/topics/ai-risk/,/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية,2
+/docs/topics/ai-risk/,/solutions/manufacturing/,حوكمة الذكاء الاصطناعي في التصنيع,2
+/docs/topics/ai-risk/,/terms/,الشروط والأحكام,1
+/docs/topics/ai-risk/,/trust/,مركز الثقة,1
+/governance-lab/,/,,2
+/governance-lab/,/,الحلول,1
+/governance-lab/,/,الرئيسية,1
+/governance-lab/,/about/,من نحن,1
+/governance-lab/,/compliance/,الامتثال,1
+/governance-lab/,/contact/,تواصل معنا,2
+/governance-lab/,/data-handling/,طريقة معالجة بيانات التجربة,1
+/governance-lab/,/docs/,مركز المعرفة,2
+/governance-lab/,/governance-lab/approval-information/,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/approval-review/,فصل المهام في الموافقة على الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/chat-request-review/,مراجعة طلب المحادثة قبل الإرسال للنموذج,1
+/governance-lab/,/governance-lab/chat-response-review/,مراجعة إجابة النموذج في المحادثة المؤسسية,1
+/governance-lab/,/governance-lab/evidence-export/,تصدير أدلة تدقيق الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/evidence-verification/,التحقق من سجل قرارات الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/input-policy/,اختبار سياسة مدخلات الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/output-review/,تنقيح مخرجات الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/policy-versioning/,إدارة إصدارات سياسات الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/risk-matrix/,مصفوفة مخاطر الذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/risk-treatment/,تقييم الخطر المتبقي للذكاء الاصطناعي,1
+/governance-lab/,/governance-lab/workspace-access/,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي,1
+/governance-lab/,/kernel/,تعرّف على Kernel,1
+/governance-lab/,/knowledge/ai-governance-saudi/,ضع معيار قبول للتجربة ضمن خطة الحوكمة,1
+/governance-lab/,/knowledge/choose-ai-governance-platform/,معايير اختيار منصة الحوكمة,1
+/governance-lab/,/pillars/privacy/,الخصوصية,1
+/governance-lab/,/pillars/safety/,السلامة,1
+/governance-lab/,/pillars/transparency/,الشفافية,1
+/governance-lab/,/pricing/,الأسعار,1
+/governance-lab/,/pricing/,طلب عرض سعر,1
+/governance-lab/,/privacy/,سياسة الخصوصية,1
+/governance-lab/,/products/,Kernel والمنتجات,1
+/governance-lab/,/products/,المنتجات,1
+/governance-lab/,/products/firewall/,تعرّف على Firewall,1
+/governance-lab/,/products/human-gate/,تعرّف على Human Gate,1
+/governance-lab/,/products/ledger/,تعرّف على Ledger,1
+/governance-lab/,/products/risk-engine/,تعرّف على Risk Engine,1
+/governance-lab/,/products/secure-chat/,تعرّف على Secure Chat,1
+/governance-lab/,/services/,الخدمات,2
+/governance-lab/,/terms/,الشروط والأحكام,1
+/governance-lab/,/trust/,مركز الثقة,1
+/governance-lab/approval-information/,/,,2
+/governance-lab/approval-information/,/,الحلول,1
+/governance-lab/approval-information/,/,الرئيسية,1
+/governance-lab/approval-information/,/about/,من نحن,1
+/governance-lab/approval-information/,/compliance/,الامتثال,1
+/governance-lab/approval-information/,/contact/,تواصل معنا,2
+/governance-lab/approval-information/,/docs/,مركز المعرفة,2
+/governance-lab/approval-information/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/approval-information/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/approval-information/,/governance-lab/approval-review/,فصل المهام في الموافقة على الذكاء الاصطناعي,1
+/governance-lab/approval-information/,/governance-lab/evidence-verification/,تتبّع دليل الإجراء بعد استكمال سياق طلب المراجعة,1
+/governance-lab/approval-information/,/pillars/privacy/,الخصوصية,1
+/governance-lab/approval-information/,/pillars/safety/,السلامة,1
+/governance-lab/approval-information/,/pillars/transparency/,الشفافية,1
+/governance-lab/approval-information/,/pricing/,الأسعار,1
+/governance-lab/approval-information/,/pricing/,طلب عرض سعر,1
+/governance-lab/approval-information/,/privacy/,سياسة الخصوصية,1
+/governance-lab/approval-information/,/products/,Kernel والمنتجات,1
+/governance-lab/approval-information/,/products/,المنتجات,1
+/governance-lab/approval-information/,/products/human-gate/,قدرات Human Gate وخيارات الوصول,1
+/governance-lab/approval-information/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة,1
+/governance-lab/approval-information/,/services/,الخدمات,2
+/governance-lab/approval-information/,/terms/,الشروط والأحكام,1
+/governance-lab/approval-information/,/trust/,مركز الثقة,1
+/governance-lab/approval-review/,/,,2
+/governance-lab/approval-review/,/,الحلول,1
+/governance-lab/approval-review/,/,الرئيسية,1
+/governance-lab/approval-review/,/about/,من نحن,1
+/governance-lab/approval-review/,/compliance/,الامتثال,1
+/governance-lab/approval-review/,/contact/,تواصل معنا,2
+/governance-lab/approval-review/,/docs/,مركز المعرفة,2
+/governance-lab/approval-review/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/approval-review/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/approval-review/,/governance-lab/approval-information/,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,1
+/governance-lab/approval-review/,/governance-lab/evidence-verification/,تتبّع الحدث الذي يوثق قرار المراجع,1
+/governance-lab/approval-review/,/knowledge/ai-governance-saudi/,دليل تنفيذ حوكمة الذكاء الاصطناعي,1
+/governance-lab/approval-review/,/pillars/privacy/,الخصوصية,1
+/governance-lab/approval-review/,/pillars/safety/,السلامة,1
+/governance-lab/approval-review/,/pillars/transparency/,الشفافية,1
+/governance-lab/approval-review/,/pricing/,الأسعار,1
+/governance-lab/approval-review/,/pricing/,طلب عرض سعر,1
+/governance-lab/approval-review/,/privacy/,سياسة الخصوصية,1
+/governance-lab/approval-review/,/products/,Kernel والمنتجات,1
+/governance-lab/approval-review/,/products/,المنتجات,1
+/governance-lab/approval-review/,/products/human-gate/,قدرات Human Gate وخيارات الوصول,1
+/governance-lab/approval-review/,/services/,الخدمات,2
+/governance-lab/approval-review/,/terms/,الشروط والأحكام,1
+/governance-lab/approval-review/,/trust/,مركز الثقة,1
+/governance-lab/chat-request-review/,/,,2
+/governance-lab/chat-request-review/,/,الحلول,1
+/governance-lab/chat-request-review/,/,الرئيسية,1
+/governance-lab/chat-request-review/,/about/,من نحن,1
+/governance-lab/chat-request-review/,/compliance/,الامتثال,1
+/governance-lab/chat-request-review/,/contact/,تواصل معنا,2
+/governance-lab/chat-request-review/,/docs/,مركز المعرفة,2
+/governance-lab/chat-request-review/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/chat-request-review/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/chat-request-review/,/governance-lab/chat-response-review/,مراجعة إجابة النموذج في المحادثة المؤسسية,1
+/governance-lab/chat-request-review/,/governance-lab/input-policy/,وسّع اختبار الطلب إلى قواعد الفحص في Firewall,1
+/governance-lab/chat-request-review/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/governance-lab/chat-request-review/,/pillars/privacy/,الخصوصية,1
+/governance-lab/chat-request-review/,/pillars/safety/,السلامة,1
+/governance-lab/chat-request-review/,/pillars/transparency/,الشفافية,1
+/governance-lab/chat-request-review/,/pricing/,الأسعار,1
+/governance-lab/chat-request-review/,/pricing/,طلب عرض سعر,1
+/governance-lab/chat-request-review/,/privacy/,سياسة الخصوصية,1
+/governance-lab/chat-request-review/,/products/,Kernel والمنتجات,1
+/governance-lab/chat-request-review/,/products/,المنتجات,1
+/governance-lab/chat-request-review/,/products/secure-chat/,قدرات Secure Chat وخيارات الوصول,1
+/governance-lab/chat-request-review/,/services/,الخدمات,2
+/governance-lab/chat-request-review/,/terms/,الشروط والأحكام,1
+/governance-lab/chat-request-review/,/trust/,مركز الثقة,1
+/governance-lab/chat-response-review/,/,,2
+/governance-lab/chat-response-review/,/,الحلول,1
+/governance-lab/chat-response-review/,/,الرئيسية,1
+/governance-lab/chat-response-review/,/about/,من نحن,1
+/governance-lab/chat-response-review/,/compliance/,الامتثال,1
+/governance-lab/chat-response-review/,/contact/,تواصل معنا,2
+/governance-lab/chat-response-review/,/docs/,مركز المعرفة,2
+/governance-lab/chat-response-review/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/chat-response-review/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/chat-response-review/,/governance-lab/chat-request-review/,مراجعة طلب المحادثة قبل الإرسال للنموذج,1
+/governance-lab/chat-response-review/,/knowledge/ai-hallucinations-controls/,ضع معيارًا للتحقق من الادعاءات الواردة في الإجابة,1
+/governance-lab/chat-response-review/,/pillars/privacy/,الخصوصية,1
+/governance-lab/chat-response-review/,/pillars/safety/,السلامة,1
+/governance-lab/chat-response-review/,/pillars/transparency/,الشفافية,1
+/governance-lab/chat-response-review/,/pricing/,الأسعار,1
+/governance-lab/chat-response-review/,/pricing/,طلب عرض سعر,1
+/governance-lab/chat-response-review/,/privacy/,سياسة الخصوصية,1
+/governance-lab/chat-response-review/,/products/,Kernel والمنتجات,1
+/governance-lab/chat-response-review/,/products/,المنتجات,1
+/governance-lab/chat-response-review/,/products/human-gate/,مسار المراجعة البشرية للإجراءات الحساسة,1
+/governance-lab/chat-response-review/,/products/secure-chat/,قدرات Secure Chat وخيارات الوصول,1
+/governance-lab/chat-response-review/,/services/,الخدمات,2
+/governance-lab/chat-response-review/,/terms/,الشروط والأحكام,1
+/governance-lab/chat-response-review/,/trust/,مركز الثقة,1
+/governance-lab/evidence-export/,/,,2
+/governance-lab/evidence-export/,/,الحلول,1
+/governance-lab/evidence-export/,/,الرئيسية,1
+/governance-lab/evidence-export/,/about/,من نحن,1
+/governance-lab/evidence-export/,/compliance/,الامتثال,1
+/governance-lab/evidence-export/,/contact/,تواصل معنا,2
+/governance-lab/evidence-export/,/data-handling/,طابق إجراء تسليم الدليل مع حدود معالجة بيانات التجربة,1
+/governance-lab/evidence-export/,/docs/,مركز المعرفة,2
+/governance-lab/evidence-export/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/evidence-export/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/evidence-export/,/governance-lab/evidence-verification/,التحقق من سجل قرارات الذكاء الاصطناعي,1
+/governance-lab/evidence-export/,/pillars/privacy/,الخصوصية,1
+/governance-lab/evidence-export/,/pillars/safety/,السلامة,1
+/governance-lab/evidence-export/,/pillars/transparency/,الشفافية,1
+/governance-lab/evidence-export/,/pricing/,الأسعار,1
+/governance-lab/evidence-export/,/pricing/,طلب عرض سعر,1
+/governance-lab/evidence-export/,/privacy/,سياسة الخصوصية,1
+/governance-lab/evidence-export/,/products/,Kernel والمنتجات,1
+/governance-lab/evidence-export/,/products/,المنتجات,1
+/governance-lab/evidence-export/,/products/ledger/,قدرات Ledger وخيارات الوصول,1
+/governance-lab/evidence-export/,/resources/responsibility-evidence-matrix/,قالب مراجعة المسؤوليات والأدلة,1
+/governance-lab/evidence-export/,/services/,الخدمات,2
+/governance-lab/evidence-export/,/terms/,الشروط والأحكام,1
+/governance-lab/evidence-export/,/trust/,مركز الثقة,1
+/governance-lab/evidence-verification/,/,,2
+/governance-lab/evidence-verification/,/,الحلول,1
+/governance-lab/evidence-verification/,/,الرئيسية,1
+/governance-lab/evidence-verification/,/about/,من نحن,1
+/governance-lab/evidence-verification/,/compliance/,الامتثال,1
+/governance-lab/evidence-verification/,/contact/,تواصل معنا,2
+/governance-lab/evidence-verification/,/docs/,مركز المعرفة,2
+/governance-lab/evidence-verification/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/evidence-verification/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/evidence-verification/,/governance-lab/evidence-export/,تصدير أدلة تدقيق الذكاء الاصطناعي,1
+/governance-lab/evidence-verification/,/governance-lab/policy-versioning/,راجع مرجع السياسة عند تفسير حدث التدقيق,1
+/governance-lab/evidence-verification/,/knowledge/ai-audit-trail/,دليل سجل تدقيق الذكاء الاصطناعي,1
+/governance-lab/evidence-verification/,/pillars/privacy/,الخصوصية,1
+/governance-lab/evidence-verification/,/pillars/safety/,السلامة,1
+/governance-lab/evidence-verification/,/pillars/transparency/,الشفافية,1
+/governance-lab/evidence-verification/,/pricing/,الأسعار,1
+/governance-lab/evidence-verification/,/pricing/,طلب عرض سعر,1
+/governance-lab/evidence-verification/,/privacy/,سياسة الخصوصية,1
+/governance-lab/evidence-verification/,/products/,Kernel والمنتجات,1
+/governance-lab/evidence-verification/,/products/,المنتجات,1
+/governance-lab/evidence-verification/,/products/ledger/,قدرات Ledger وخيارات الوصول,1
+/governance-lab/evidence-verification/,/services/,الخدمات,2
+/governance-lab/evidence-verification/,/terms/,الشروط والأحكام,1
+/governance-lab/evidence-verification/,/trust/,مركز الثقة,1
+/governance-lab/input-policy/,/,,2
+/governance-lab/input-policy/,/,الحلول,1
+/governance-lab/input-policy/,/,الرئيسية,1
+/governance-lab/input-policy/,/about/,من نحن,1
+/governance-lab/input-policy/,/compliance/,الامتثال,1
+/governance-lab/input-policy/,/contact/,تواصل معنا,2
+/governance-lab/input-policy/,/docs/,مركز المعرفة,2
+/governance-lab/input-policy/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/input-policy/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/input-policy/,/governance-lab/output-review/,تنقيح مخرجات الذكاء الاصطناعي,1
+/governance-lab/input-policy/,/knowledge/data-classification-for-ai/,حدّد فئة البيانات التي ستستخدمها في تمرين الفحص,1
+/governance-lab/input-policy/,/knowledge/protect-company-data-chatgpt/,حماية بيانات الشركة عند استخدام أدوات المحادثة,1
+/governance-lab/input-policy/,/pillars/privacy/,الخصوصية,1
+/governance-lab/input-policy/,/pillars/safety/,السلامة,1
+/governance-lab/input-policy/,/pillars/transparency/,الشفافية,1
+/governance-lab/input-policy/,/pricing/,الأسعار,1
+/governance-lab/input-policy/,/pricing/,طلب عرض سعر,1
+/governance-lab/input-policy/,/privacy/,سياسة الخصوصية,1
+/governance-lab/input-policy/,/products/,Kernel والمنتجات,1
+/governance-lab/input-policy/,/products/,المنتجات,1
+/governance-lab/input-policy/,/products/firewall/,قدرات Firewall وخيارات الوصول,1
+/governance-lab/input-policy/,/services/,الخدمات,2
+/governance-lab/input-policy/,/terms/,الشروط والأحكام,1
+/governance-lab/input-policy/,/trust/,مركز الثقة,1
+/governance-lab/output-review/,/,,2
+/governance-lab/output-review/,/,الحلول,1
+/governance-lab/output-review/,/,الرئيسية,1
+/governance-lab/output-review/,/about/,من نحن,1
+/governance-lab/output-review/,/compliance/,الامتثال,1
+/governance-lab/output-review/,/contact/,تواصل معنا,2
+/governance-lab/output-review/,/docs/,مركز المعرفة,2
+/governance-lab/output-review/,/docs/topics/ai-data-security/,مسار أمن الذكاء الاصطناعي وحماية البيانات,1
+/governance-lab/output-review/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/output-review/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/output-review/,/governance-lab/chat-response-review/,تحقق من دقة الإجابة بعد مراجعة صلاحية مشاركتها,1
+/governance-lab/output-review/,/governance-lab/input-policy/,اختبار سياسة مدخلات الذكاء الاصطناعي,1
+/governance-lab/output-review/,/pillars/privacy/,الخصوصية,1
+/governance-lab/output-review/,/pillars/safety/,السلامة,1
+/governance-lab/output-review/,/pillars/transparency/,الشفافية,1
+/governance-lab/output-review/,/pricing/,الأسعار,1
+/governance-lab/output-review/,/pricing/,طلب عرض سعر,1
+/governance-lab/output-review/,/privacy/,سياسة الخصوصية,1
+/governance-lab/output-review/,/products/,Kernel والمنتجات,1
+/governance-lab/output-review/,/products/,المنتجات,1
+/governance-lab/output-review/,/products/firewall/,قدرات Firewall وخيارات الوصول,1
+/governance-lab/output-review/,/services/,الخدمات,2
+/governance-lab/output-review/,/terms/,الشروط والأحكام,1
+/governance-lab/output-review/,/trust/,مركز الثقة,1
+/governance-lab/policy-versioning/,/,,2
+/governance-lab/policy-versioning/,/,الحلول,1
+/governance-lab/policy-versioning/,/,الرئيسية,1
+/governance-lab/policy-versioning/,/about/,من نحن,1
+/governance-lab/policy-versioning/,/compliance/,الامتثال,1
+/governance-lab/policy-versioning/,/contact/,تواصل معنا,2
+/governance-lab/policy-versioning/,/docs/,مركز المعرفة,2
+/governance-lab/policy-versioning/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/policy-versioning/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/policy-versioning/,/governance-lab/evidence-export/,حدّد الحقول التي يحتاجها المراجع عند تصدير دليل القرار,1
+/governance-lab/policy-versioning/,/governance-lab/workspace-access/,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي,1
+/governance-lab/policy-versioning/,/kernel/,قدرات Kernel وخيارات الوصول,1
+/governance-lab/policy-versioning/,/knowledge/nist-ai-rmf-saudi/,دليل تطبيق NIST AI RMF في السعودية,1
+/governance-lab/policy-versioning/,/pillars/privacy/,الخصوصية,1
+/governance-lab/policy-versioning/,/pillars/safety/,السلامة,1
+/governance-lab/policy-versioning/,/pillars/transparency/,الشفافية,1
+/governance-lab/policy-versioning/,/pricing/,الأسعار,1
+/governance-lab/policy-versioning/,/pricing/,طلب عرض سعر,1
+/governance-lab/policy-versioning/,/privacy/,سياسة الخصوصية,1
+/governance-lab/policy-versioning/,/products/,Kernel والمنتجات,1
+/governance-lab/policy-versioning/,/products/,المنتجات,1
+/governance-lab/policy-versioning/,/services/,الخدمات,2
+/governance-lab/policy-versioning/,/terms/,الشروط والأحكام,1
+/governance-lab/policy-versioning/,/trust/,مركز الثقة,1
+/governance-lab/risk-matrix/,/,,2
+/governance-lab/risk-matrix/,/,الحلول,1
+/governance-lab/risk-matrix/,/,الرئيسية,1
+/governance-lab/risk-matrix/,/about/,من نحن,1
+/governance-lab/risk-matrix/,/compliance/,الامتثال,1
+/governance-lab/risk-matrix/,/contact/,تواصل معنا,2
+/governance-lab/risk-matrix/,/docs/,مركز المعرفة,2
+/governance-lab/risk-matrix/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/risk-matrix/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/risk-matrix/,/governance-lab/risk-treatment/,تقييم الخطر المتبقي للذكاء الاصطناعي,1
+/governance-lab/risk-matrix/,/knowledge/ai-impact-assessment/,وسّع تقييم المصفوفة إلى أثر القرار على المتأثرين,1
+/governance-lab/risk-matrix/,/knowledge/ai-risk-assessment/,دليل تقييم مخاطر الذكاء الاصطناعي,1
+/governance-lab/risk-matrix/,/pillars/privacy/,الخصوصية,1
+/governance-lab/risk-matrix/,/pillars/safety/,السلامة,1
+/governance-lab/risk-matrix/,/pillars/transparency/,الشفافية,1
+/governance-lab/risk-matrix/,/pricing/,الأسعار,1
+/governance-lab/risk-matrix/,/pricing/,طلب عرض سعر,1
+/governance-lab/risk-matrix/,/privacy/,سياسة الخصوصية,1
+/governance-lab/risk-matrix/,/products/,Kernel والمنتجات,1
+/governance-lab/risk-matrix/,/products/,المنتجات,1
+/governance-lab/risk-matrix/,/products/risk-engine/,قدرات Risk Engine وخيارات الوصول,1
+/governance-lab/risk-matrix/,/services/,الخدمات,2
+/governance-lab/risk-matrix/,/terms/,الشروط والأحكام,1
+/governance-lab/risk-matrix/,/trust/,مركز الثقة,1
+/governance-lab/risk-treatment/,/,,2
+/governance-lab/risk-treatment/,/,الحلول,1
+/governance-lab/risk-treatment/,/,الرئيسية,1
+/governance-lab/risk-treatment/,/about/,من نحن,1
+/governance-lab/risk-treatment/,/compliance/,الامتثال,1
+/governance-lab/risk-treatment/,/contact/,تواصل معنا,2
+/governance-lab/risk-treatment/,/docs/,مركز المعرفة,2
+/governance-lab/risk-treatment/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/risk-treatment/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/risk-treatment/,/governance-lab/risk-matrix/,مصفوفة مخاطر الذكاء الاصطناعي,1
+/governance-lab/risk-treatment/,/knowledge/nist-ai-rmf-saudi/,اربط معالجة الخطر بوظائف إطار NIST AI RMF,1
+/governance-lab/risk-treatment/,/pillars/privacy/,الخصوصية,1
+/governance-lab/risk-treatment/,/pillars/safety/,السلامة,1
+/governance-lab/risk-treatment/,/pillars/transparency/,الشفافية,1
+/governance-lab/risk-treatment/,/pricing/,الأسعار,1
+/governance-lab/risk-treatment/,/pricing/,طلب عرض سعر,1
+/governance-lab/risk-treatment/,/privacy/,سياسة الخصوصية,1
+/governance-lab/risk-treatment/,/products/,Kernel والمنتجات,1
+/governance-lab/risk-treatment/,/products/,المنتجات,1
+/governance-lab/risk-treatment/,/products/risk-engine/,قدرات Risk Engine وخيارات الوصول,1
+/governance-lab/risk-treatment/,/resources/ai-risk-register/,قالب سجل مخاطر الذكاء الاصطناعي,1
+/governance-lab/risk-treatment/,/services/,الخدمات,2
+/governance-lab/risk-treatment/,/terms/,الشروط والأحكام,1
+/governance-lab/risk-treatment/,/trust/,مركز الثقة,1
+/governance-lab/workspace-access/,/,,2
+/governance-lab/workspace-access/,/,الحلول,1
+/governance-lab/workspace-access/,/,الرئيسية,1
+/governance-lab/workspace-access/,/about/,من نحن,1
+/governance-lab/workspace-access/,/compliance/,الامتثال,1
+/governance-lab/workspace-access/,/contact/,تواصل معنا,2
+/governance-lab/workspace-access/,/docs/,مركز المعرفة,2
+/governance-lab/workspace-access/,/governance-lab/,أدلة مختبر الحوكمة,1
+/governance-lab/workspace-access/,/governance-lab/,مختبر الحوكمة,1
+/governance-lab/workspace-access/,/governance-lab/approval-review/,اختبر الفصل بين الطالب والمعتمد بعد تحديد الأدوار,1
+/governance-lab/workspace-access/,/governance-lab/policy-versioning/,إدارة إصدارات سياسات الذكاء الاصطناعي,1
+/governance-lab/workspace-access/,/kernel/,قدرات Kernel وخيارات الوصول,1
+/governance-lab/workspace-access/,/pillars/privacy/,الخصوصية,1
+/governance-lab/workspace-access/,/pillars/safety/,السلامة,1
+/governance-lab/workspace-access/,/pillars/transparency/,الشفافية,1
+/governance-lab/workspace-access/,/pricing/,الأسعار,1
+/governance-lab/workspace-access/,/pricing/,طلب عرض سعر,1
+/governance-lab/workspace-access/,/privacy/,سياسة الخصوصية,1
+/governance-lab/workspace-access/,/products/,Kernel والمنتجات,1
+/governance-lab/workspace-access/,/products/,المنتجات,1
+/governance-lab/workspace-access/,/resources/responsibility-evidence-matrix/,قالب توزيع المسؤوليات ومراجعة الأدلة,1
+/governance-lab/workspace-access/,/services/,الخدمات,2
+/governance-lab/workspace-access/,/terms/,الشروط والأحكام,1
+/governance-lab/workspace-access/,/trust/,مركز الثقة,1
+/kernel/,/,,2
+/kernel/,/,الحلول,1
+/kernel/,/,الرئيسية,1
+/kernel/,/about/,من نحن,1
+/kernel/,/compliance/,الامتثال,1
+/kernel/,/contact/,تواصل معنا,2
+/kernel/,/docs/,مركز المعرفة,2
+/kernel/,/governance-lab/,أدلة اختبار صلاحيات النواة وإصدارات السياسات,1
+/kernel/,/governance-lab/,أدلة مختبر الحوكمة,1
+/kernel/,/governance-lab/policy-versioning/,راجع أثر إصدار السياسة على القرار في تمرين النواة,1
+/kernel/,/pillars/privacy/,الخصوصية,1
+/kernel/,/pillars/safety/,السلامة,1
+/kernel/,/pillars/transparency/,الشفافية,1
+/kernel/,/pricing/,الأسعار,1
+/kernel/,/pricing/,طلب عرض سعر,1
+/kernel/,/privacy/,سياسة الخصوصية,1
+/kernel/,/products/,Kernel والمنتجات,1
+/kernel/,/products/,المنتجات,1
+/kernel/,/services/,الخدمات,2
+/kernel/,/terms/,الشروط والأحكام,1
+/kernel/,/trust/,مركز الثقة,1
+/knowledge/ai-audit-trail/,/,,2
+/knowledge/ai-audit-trail/,/,الحلول,1
+/knowledge/ai-audit-trail/,/,الرئيسية,1
+/knowledge/ai-audit-trail/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-audit-trail/,/about/,من نحن,1
+/knowledge/ai-audit-trail/,/compliance/,الامتثال,1
+/knowledge/ai-audit-trail/,/contact/,تواصل معنا,2
+/knowledge/ai-audit-trail/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-audit-trail/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-audit-trail/,/docs/,مركز المعرفة,3
+/knowledge/ai-audit-trail/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-audit-trail/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/knowledge/ai-audit-trail/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-audit-trail/,/governance-lab/evidence-export/,طبّق الحد الأدنى من حقول الدليل عند التصدير,1
+/knowledge/ai-audit-trail/,/governance-lab/evidence-verification/,التحقق من سجل قرارات الذكاء الاصطناعي,1
+/knowledge/ai-audit-trail/,/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1
+/knowledge/ai-audit-trail/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/ai-audit-trail/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1
+/knowledge/ai-audit-trail/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/ai-audit-trail/,/knowledge/data-breach-72-hours-ai/,تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟,1
+/knowledge/ai-audit-trail/,/knowledge/data-breach-72-hours-ai/,دليل استجابةتسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟←,1
+/knowledge/ai-audit-trail/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-audit-trail/,/pillars/safety/,السلامة,1
+/knowledge/ai-audit-trail/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-audit-trail/,/pricing/,الأسعار,1
+/knowledge/ai-audit-trail/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-audit-trail/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-audit-trail/,/products/,Kernel والمنتجات,1
+/knowledge/ai-audit-trail/,/products/,المنتجات,1
+/knowledge/ai-audit-trail/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-audit-trail/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-audit-trail/,/services/,الخدمات,2
+/knowledge/ai-audit-trail/,/terms/,الشروط والأحكام,1
+/knowledge/ai-audit-trail/,/trust/,مركز الثقة,1
+/knowledge/ai-bias-fairness/,/,,2
+/knowledge/ai-bias-fairness/,/,الحلول,1
+/knowledge/ai-bias-fairness/,/,الرئيسية,1
+/knowledge/ai-bias-fairness/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-bias-fairness/,/about/,من نحن,1
+/knowledge/ai-bias-fairness/,/compliance/,الامتثال,1
+/knowledge/ai-bias-fairness/,/contact/,تواصل معنا,2
+/knowledge/ai-bias-fairness/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-bias-fairness/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-bias-fairness/,/docs/,مركز المعرفة,3
+/knowledge/ai-bias-fairness/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-bias-fairness/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-bias-fairness/,/governance-lab/risk-matrix/,أدرج أثر التحيز ضمن تمرين تقييم المخاطر,1
+/knowledge/ai-bias-fairness/,/knowledge/ai-governance-financial-sector/,حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,1
+/knowledge/ai-bias-fairness/,/knowledge/ai-governance-financial-sector/,دليل قطاعيحوكمة الذكاء الاصطناعي في القطاع المالي السعودي←,1
+/knowledge/ai-bias-fairness/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/knowledge/ai-bias-fairness/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/ai-bias-fairness/,/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,1
+/knowledge/ai-bias-fairness/,/knowledge/saudi-ai-ethics-principles/,مصفوفة تعليميةمبادئ أخلاقيات الذكاء الاصطناعي في السعودية←,1
+/knowledge/ai-bias-fairness/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-bias-fairness/,/pillars/safety/,السلامة,1
+/knowledge/ai-bias-fairness/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-bias-fairness/,/pricing/,الأسعار,1
+/knowledge/ai-bias-fairness/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-bias-fairness/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-bias-fairness/,/products/,Kernel والمنتجات,1
+/knowledge/ai-bias-fairness/,/products/,المنتجات,1
+/knowledge/ai-bias-fairness/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-bias-fairness/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-bias-fairness/,/services/,الخدمات,2
+/knowledge/ai-bias-fairness/,/terms/,الشروط والأحكام,1
+/knowledge/ai-bias-fairness/,/trust/,مركز الثقة,1
+/knowledge/ai-contract-clauses/,/,,2
+/knowledge/ai-contract-clauses/,/,الحلول,1
+/knowledge/ai-contract-clauses/,/,الرئيسية,1
+/knowledge/ai-contract-clauses/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-contract-clauses/,/about/,من نحن,1
+/knowledge/ai-contract-clauses/,/compliance/,الامتثال,1
+/knowledge/ai-contract-clauses/,/contact/,تواصل معنا,2
+/knowledge/ai-contract-clauses/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-contract-clauses/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-contract-clauses/,/docs/,مركز المعرفة,3
+/knowledge/ai-contract-clauses/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-contract-clauses/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-contract-clauses/,/governance-lab/evidence-export/,طبّق اختبار تسليم الدليل ضمن مراجعة بند الخروج,1
+/knowledge/ai-contract-clauses/,/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟,1
+/knowledge/ai-contract-clauses/,/knowledge/ai-data-residency-saudi/,دليل معالجةإقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟←,1
+/knowledge/ai-contract-clauses/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/ai-contract-clauses/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/ai-contract-clauses/,/knowledge/data-breach-72-hours-ai/,تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟,1
+/knowledge/ai-contract-clauses/,/knowledge/data-breach-72-hours-ai/,دليل استجابةتسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟←,1
+/knowledge/ai-contract-clauses/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-contract-clauses/,/pillars/safety/,السلامة,1
+/knowledge/ai-contract-clauses/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-contract-clauses/,/pricing/,الأسعار,1
+/knowledge/ai-contract-clauses/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-contract-clauses/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-contract-clauses/,/products/,Kernel والمنتجات,1
+/knowledge/ai-contract-clauses/,/products/,المنتجات,1
+/knowledge/ai-contract-clauses/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-contract-clauses/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-contract-clauses/,/services/,الخدمات,2
+/knowledge/ai-contract-clauses/,/terms/,الشروط والأحكام,1
+/knowledge/ai-contract-clauses/,/trust/,مركز الثقة,1
+/knowledge/ai-cybersecurity-nca/,/,,2
+/knowledge/ai-cybersecurity-nca/,/,الحلول,1
+/knowledge/ai-cybersecurity-nca/,/,الرئيسية,1
+/knowledge/ai-cybersecurity-nca/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-cybersecurity-nca/,/about/,من نحن,1
+/knowledge/ai-cybersecurity-nca/,/compliance/,الامتثال,1
+/knowledge/ai-cybersecurity-nca/,/contact/,تواصل معنا,2
+/knowledge/ai-cybersecurity-nca/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-cybersecurity-nca/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-cybersecurity-nca/,/docs/,مركز المعرفة,3
+/knowledge/ai-cybersecurity-nca/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-cybersecurity-nca/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-cybersecurity-nca/,/governance-lab/input-policy/,حوّل ضابط المدخلات إلى اختبار قبول اصطناعي,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/prompt-injection/,Prompt Injection وطبقات الحماية,1
+/knowledge/ai-cybersecurity-nca/,/knowledge/prompt-injection/,شرح تقنيPrompt Injection وطبقات الحماية←,1
+/knowledge/ai-cybersecurity-nca/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-cybersecurity-nca/,/pillars/safety/,السلامة,1
+/knowledge/ai-cybersecurity-nca/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-cybersecurity-nca/,/pricing/,الأسعار,1
+/knowledge/ai-cybersecurity-nca/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-cybersecurity-nca/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-cybersecurity-nca/,/products/,Kernel والمنتجات,1
+/knowledge/ai-cybersecurity-nca/,/products/,المنتجات,1
+/knowledge/ai-cybersecurity-nca/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-cybersecurity-nca/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-cybersecurity-nca/,/services/,الخدمات,2
+/knowledge/ai-cybersecurity-nca/,/terms/,الشروط والأحكام,1
+/knowledge/ai-cybersecurity-nca/,/trust/,مركز الثقة,1
+/knowledge/ai-data-residency-saudi/,/,,2
+/knowledge/ai-data-residency-saudi/,/,الحلول,1
+/knowledge/ai-data-residency-saudi/,/,الرئيسية,1
+/knowledge/ai-data-residency-saudi/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-data-residency-saudi/,/about/,من نحن,1
+/knowledge/ai-data-residency-saudi/,/compliance/,الامتثال,1
+/knowledge/ai-data-residency-saudi/,/contact/,تواصل معنا,2
+/knowledge/ai-data-residency-saudi/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-data-residency-saudi/,/data-handling/,راجع مواقع المعالجة والحقول المتاحة في إفصاح التجربة,1
+/knowledge/ai-data-residency-saudi/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-data-residency-saudi/,/docs/,مركز المعرفة,3
+/knowledge/ai-data-residency-saudi/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-data-residency-saudi/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-data-residency-saudi/,/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1
+/knowledge/ai-data-residency-saudi/,/knowledge/ai-contract-clauses/,قائمة تعاقدبنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع←,1
+/knowledge/ai-data-residency-saudi/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/ai-data-residency-saudi/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/ai-data-residency-saudi/,/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,1
+/knowledge/ai-data-residency-saudi/,/knowledge/data-classification-for-ai/,دليل قرارتصنيف البيانات قبل استخدامها في الذكاء الاصطناعي←,1
+/knowledge/ai-data-residency-saudi/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-data-residency-saudi/,/pillars/safety/,السلامة,1
+/knowledge/ai-data-residency-saudi/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-data-residency-saudi/,/pricing/,الأسعار,1
+/knowledge/ai-data-residency-saudi/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-data-residency-saudi/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-data-residency-saudi/,/products/,Kernel والمنتجات,1
+/knowledge/ai-data-residency-saudi/,/products/,المنتجات,1
+/knowledge/ai-data-residency-saudi/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-data-residency-saudi/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-data-residency-saudi/,/services/,الخدمات,2
+/knowledge/ai-data-residency-saudi/,/terms/,الشروط والأحكام,1
+/knowledge/ai-data-residency-saudi/,/trust/,مركز الثقة,1
+/knowledge/ai-employee-training/,/,,2
+/knowledge/ai-employee-training/,/,الحلول,1
+/knowledge/ai-employee-training/,/,الرئيسية,1
+/knowledge/ai-employee-training/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-employee-training/,/about/,من نحن,1
+/knowledge/ai-employee-training/,/compliance/,الامتثال,1
+/knowledge/ai-employee-training/,/contact/,تواصل معنا,2
+/knowledge/ai-employee-training/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-employee-training/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-employee-training/,/docs/,مركز المعرفة,3
+/knowledge/ai-employee-training/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-employee-training/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-employee-training/,/governance-lab/chat-request-review/,أضف تمرينًا لمراجعة البيانات قبل إرسال طلب المحادثة,1
+/knowledge/ai-employee-training/,/knowledge/ai-hallucinations-controls/,قائمة تحققهلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات←,1
+/knowledge/ai-employee-training/,/knowledge/ai-hallucinations-controls/,هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات,1
+/knowledge/ai-employee-training/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/ai-employee-training/,/knowledge/ai-use-policy-employees/,سياسة داخليةسياسة استخدام الذكاء الاصطناعي للموظفين←,1
+/knowledge/ai-employee-training/,/knowledge/deepfake-policy-organizations/,دليل سياسةسياسة التزييف العميق للمنشآت: الصوت والصورة والتحقق←,1
+/knowledge/ai-employee-training/,/knowledge/deepfake-policy-organizations/,سياسة التزييف العميق للمنشآت: الصوت والصورة والتحقق,1
+/knowledge/ai-employee-training/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-employee-training/,/pillars/safety/,السلامة,1
+/knowledge/ai-employee-training/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-employee-training/,/pricing/,الأسعار,1
+/knowledge/ai-employee-training/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-employee-training/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-employee-training/,/products/,Kernel والمنتجات,1
+/knowledge/ai-employee-training/,/products/,المنتجات,1
+/knowledge/ai-employee-training/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-employee-training/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-employee-training/,/services/,الخدمات,2
+/knowledge/ai-employee-training/,/solutions/enterprise/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الشركاتراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/ai-employee-training/,/terms/,الشروط والأحكام,1
+/knowledge/ai-employee-training/,/trust/,مركز الثقة,1
+/knowledge/ai-governance-committee-raci/,/,,2
+/knowledge/ai-governance-committee-raci/,/,الحلول,1
+/knowledge/ai-governance-committee-raci/,/,الرئيسية,1
+/knowledge/ai-governance-committee-raci/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-governance-committee-raci/,/about/,من نحن,1
+/knowledge/ai-governance-committee-raci/,/compliance/,الامتثال,1
+/knowledge/ai-governance-committee-raci/,/contact/,تواصل معنا,2
+/knowledge/ai-governance-committee-raci/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-governance-committee-raci/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-governance-committee-raci/,/docs/,مركز المعرفة,3
+/knowledge/ai-governance-committee-raci/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-governance-committee-raci/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/knowledge/ai-governance-committee-raci/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-governance-committee-raci/,/governance-lab/workspace-access/,حوّل توزيع المسؤوليات إلى توقعات وصول تختبرها في النواة,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1
+/knowledge/ai-governance-committee-raci/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/ai-governance-committee-raci/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-governance-committee-raci/,/pillars/safety/,السلامة,1
+/knowledge/ai-governance-committee-raci/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-governance-committee-raci/,/pricing/,الأسعار,1
+/knowledge/ai-governance-committee-raci/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-governance-committee-raci/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-governance-committee-raci/,/products/,Kernel والمنتجات,1
+/knowledge/ai-governance-committee-raci/,/products/,المنتجات,1
+/knowledge/ai-governance-committee-raci/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-governance-committee-raci/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-governance-committee-raci/,/services/,الخدمات,2
+/knowledge/ai-governance-committee-raci/,/terms/,الشروط والأحكام,1
+/knowledge/ai-governance-committee-raci/,/trust/,مركز الثقة,1
+/knowledge/ai-governance-financial-sector/,/,,2
+/knowledge/ai-governance-financial-sector/,/,الحلول,1
+/knowledge/ai-governance-financial-sector/,/,الرئيسية,1
+/knowledge/ai-governance-financial-sector/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-governance-financial-sector/,/about/,من نحن,1
+/knowledge/ai-governance-financial-sector/,/compliance/,الامتثال,1
+/knowledge/ai-governance-financial-sector/,/contact/,تواصل معنا,2
+/knowledge/ai-governance-financial-sector/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-governance-financial-sector/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-governance-financial-sector/,/docs/,مركز المعرفة,3
+/knowledge/ai-governance-financial-sector/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-governance-financial-sector/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-governance-financial-sector/,/governance-lab/approval-review/,اختبر أثر فصل دور الطالب عن دور المعتمد على المعاملة,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-bias-fairness/,دليل اختبارالعدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟←,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/knowledge/ai-governance-financial-sector/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/ai-governance-financial-sector/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-governance-financial-sector/,/pillars/safety/,السلامة,1
+/knowledge/ai-governance-financial-sector/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-governance-financial-sector/,/pricing/,الأسعار,1
+/knowledge/ai-governance-financial-sector/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-governance-financial-sector/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-governance-financial-sector/,/products/,Kernel والمنتجات,1
+/knowledge/ai-governance-financial-sector/,/products/,المنتجات,1
+/knowledge/ai-governance-financial-sector/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-governance-financial-sector/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-governance-financial-sector/,/services/,الخدمات,2
+/knowledge/ai-governance-financial-sector/,/solutions/finance/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في القطاع الماليراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/ai-governance-financial-sector/,/terms/,الشروط والأحكام,1
+/knowledge/ai-governance-financial-sector/,/trust/,مركز الثقة,1
+/knowledge/ai-governance-healthcare/,/,,2
+/knowledge/ai-governance-healthcare/,/,الحلول,1
+/knowledge/ai-governance-healthcare/,/,الرئيسية,1
+/knowledge/ai-governance-healthcare/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-governance-healthcare/,/about/,من نحن,1
+/knowledge/ai-governance-healthcare/,/compliance/,الامتثال,1
+/knowledge/ai-governance-healthcare/,/contact/,تواصل معنا,2
+/knowledge/ai-governance-healthcare/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-governance-healthcare/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-governance-healthcare/,/docs/,مركز المعرفة,3
+/knowledge/ai-governance-healthcare/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-governance-healthcare/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-governance-healthcare/,/governance-lab/input-policy/,افحص ضابط المدخلات في مهمة إدارية صحية اصطناعية,1
+/knowledge/ai-governance-healthcare/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/knowledge/ai-governance-healthcare/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/ai-governance-healthcare/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/ai-governance-healthcare/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/ai-governance-healthcare/,/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,1
+/knowledge/ai-governance-healthcare/,/knowledge/data-classification-for-ai/,دليل قرارتصنيف البيانات قبل استخدامها في الذكاء الاصطناعي←,1
+/knowledge/ai-governance-healthcare/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-governance-healthcare/,/pillars/safety/,السلامة,1
+/knowledge/ai-governance-healthcare/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-governance-healthcare/,/pricing/,الأسعار,1
+/knowledge/ai-governance-healthcare/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-governance-healthcare/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-governance-healthcare/,/products/,Kernel والمنتجات,1
+/knowledge/ai-governance-healthcare/,/products/,المنتجات,1
+/knowledge/ai-governance-healthcare/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-governance-healthcare/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-governance-healthcare/,/services/,الخدمات,2
+/knowledge/ai-governance-healthcare/,/solutions/healthcare/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الرعاية الصحيةراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/ai-governance-healthcare/,/terms/,الشروط والأحكام,1
+/knowledge/ai-governance-healthcare/,/trust/,مركز الثقة,1
+/knowledge/ai-governance-saudi/,/,,2
+/knowledge/ai-governance-saudi/,/,الحلول,1
+/knowledge/ai-governance-saudi/,/,الرئيسية,1
+/knowledge/ai-governance-saudi/,/about/,BRIGHTAI,1
+/knowledge/ai-governance-saudi/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/ai-governance-saudi/,/about/,من نحن,1
+/knowledge/ai-governance-saudi/,/compliance/,الامتثال,1
+/knowledge/ai-governance-saudi/,/contact/,تواصل معنا,2
+/knowledge/ai-governance-saudi/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-governance-saudi/,/docs/,مركز المعرفة,3
+/knowledge/ai-governance-saudi/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-governance-saudi/,/docs/,← كل الأدلة,1
+/knowledge/ai-governance-saudi/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/knowledge/ai-governance-saudi/,/docs/topics/ai-governance/,مسار حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/knowledge/ai-governance-saudi/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-governance-saudi/,/governance-lab/approval-review/,فصل المهام في الموافقة على الذكاء الاصطناعي,1
+/knowledge/ai-governance-saudi/,/governance-lab/policy-versioning/,اختبر كيف تتبّع إصدار السياسة التي حكمت القرار,1
+/knowledge/ai-governance-saudi/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/ai-governance-saudi/,/knowledge/ai-governance-healthcare/,دليل حوكمة الذكاء الاصطناعي في الرعاية الصحية,1
+/knowledge/ai-governance-saudi/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/ai-governance-saudi/,/knowledge/ai-risk-assessment/,ورقة تقييم المخاطر,1
+/knowledge/ai-governance-saudi/,/knowledge/ai-use-policy-employees/,سياسة مفهومة للموظفين,1
+/knowledge/ai-governance-saudi/,/knowledge/choose-ai-governance-platform/,دليل اختياركيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟←,1
+/knowledge/ai-governance-saudi/,/knowledge/pdpl-and-ai/,نقاط فحص PDPL,1
+/knowledge/ai-governance-saudi/,/knowledge/saudi-ai-regulators-map/,الجهات والوثائق,1
+/knowledge/ai-governance-saudi/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-governance-saudi/,/pillars/safety/,السلامة,1
+/knowledge/ai-governance-saudi/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-governance-saudi/,/pricing/,الأسعار,1
+/knowledge/ai-governance-saudi/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-governance-saudi/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-governance-saudi/,/products/,Kernel والمنتجات,1
+/knowledge/ai-governance-saudi/,/products/,المنتجات,1
+/knowledge/ai-governance-saudi/,/resources/ai-risk-register/,بسجل المخاطر,1
+/knowledge/ai-governance-saudi/,/resources/ai-risk-register/,قالب سجل مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-governance-saudi/,/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,1
+/knowledge/ai-governance-saudi/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-governance-saudi/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة,1
+/knowledge/ai-governance-saudi/,/services/,الخدمات,2
+/knowledge/ai-governance-saudi/,/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات,1
+/knowledge/ai-governance-saudi/,/solutions/finance/,سيناريوهات حوكمة الذكاء الاصطناعي في القطاع المالي,1
+/knowledge/ai-governance-saudi/,/solutions/government/,سيناريوهات حوكمة الذكاء الاصطناعي للجهات الحكومية,1
+/knowledge/ai-governance-saudi/,/solutions/manufacturing/,حوكمة الذكاء الاصطناعي في التصنيع,1
+/knowledge/ai-governance-saudi/,/terms/,الشروط والأحكام,1
+/knowledge/ai-governance-saudi/,/trust/,مركز الثقة,1
+/knowledge/ai-hallucinations-controls/,/,,2
+/knowledge/ai-hallucinations-controls/,/,الحلول,1
+/knowledge/ai-hallucinations-controls/,/,الرئيسية,1
+/knowledge/ai-hallucinations-controls/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-hallucinations-controls/,/about/,من نحن,1
+/knowledge/ai-hallucinations-controls/,/compliance/,الامتثال,1
+/knowledge/ai-hallucinations-controls/,/contact/,تواصل معنا,2
+/knowledge/ai-hallucinations-controls/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-hallucinations-controls/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-hallucinations-controls/,/docs/,مركز المعرفة,3
+/knowledge/ai-hallucinations-controls/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-hallucinations-controls/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-hallucinations-controls/,/governance-lab/chat-response-review/,نفّذ مراجعة جواب اصطناعي بمقارنته بمرجع معروف,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-employee-training/,خطة تدريبتدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك←,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-hallucinations-controls/,/knowledge/ai-risk-assessment/,مصفوفة تعليميةتقييم مخاطر الذكاء الاصطناعي←,1
+/knowledge/ai-hallucinations-controls/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-hallucinations-controls/,/pillars/safety/,السلامة,1
+/knowledge/ai-hallucinations-controls/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-hallucinations-controls/,/pricing/,الأسعار,1
+/knowledge/ai-hallucinations-controls/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-hallucinations-controls/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-hallucinations-controls/,/products/,Kernel والمنتجات,1
+/knowledge/ai-hallucinations-controls/,/products/,المنتجات,1
+/knowledge/ai-hallucinations-controls/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-hallucinations-controls/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-hallucinations-controls/,/services/,الخدمات,2
+/knowledge/ai-hallucinations-controls/,/terms/,الشروط والأحكام,1
+/knowledge/ai-hallucinations-controls/,/trust/,مركز الثقة,1
+/knowledge/ai-impact-assessment/,/,,2
+/knowledge/ai-impact-assessment/,/,الحلول,1
+/knowledge/ai-impact-assessment/,/,الرئيسية,1
+/knowledge/ai-impact-assessment/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-impact-assessment/,/about/,من نحن,1
+/knowledge/ai-impact-assessment/,/compliance/,الامتثال,1
+/knowledge/ai-impact-assessment/,/contact/,تواصل معنا,2
+/knowledge/ai-impact-assessment/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-impact-assessment/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-impact-assessment/,/docs/,مركز المعرفة,3
+/knowledge/ai-impact-assessment/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-impact-assessment/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-impact-assessment/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-impact-assessment/,/governance-lab/risk-treatment/,حوّل أثر القرار إلى ضابط وخطر متبقٍ قابل للمراجعة,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-bias-fairness/,دليل اختبارالعدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟←,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-impact-assessment/,/knowledge/ai-risk-assessment/,مصفوفة تعليميةتقييم مخاطر الذكاء الاصطناعي←,1
+/knowledge/ai-impact-assessment/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-impact-assessment/,/pillars/safety/,السلامة,1
+/knowledge/ai-impact-assessment/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-impact-assessment/,/pricing/,الأسعار,1
+/knowledge/ai-impact-assessment/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-impact-assessment/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-impact-assessment/,/products/,Kernel والمنتجات,1
+/knowledge/ai-impact-assessment/,/products/,المنتجات,1
+/knowledge/ai-impact-assessment/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-impact-assessment/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-impact-assessment/,/services/,الخدمات,2
+/knowledge/ai-impact-assessment/,/terms/,الشروط والأحكام,1
+/knowledge/ai-impact-assessment/,/trust/,مركز الثقة,1
+/knowledge/ai-inventory-register/,/,,2
+/knowledge/ai-inventory-register/,/,الحلول,1
+/knowledge/ai-inventory-register/,/,الرئيسية,1
+/knowledge/ai-inventory-register/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-inventory-register/,/about/,من نحن,1
+/knowledge/ai-inventory-register/,/compliance/,الامتثال,1
+/knowledge/ai-inventory-register/,/contact/,تواصل معنا,2
+/knowledge/ai-inventory-register/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-inventory-register/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-inventory-register/,/docs/,مركز المعرفة,3
+/knowledge/ai-inventory-register/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-inventory-register/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-inventory-register/,/governance-lab/risk-matrix/,اختر أصلًا من الجرد وحوّله إلى سيناريو تقييم,1
+/knowledge/ai-inventory-register/,/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1
+/knowledge/ai-inventory-register/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/ai-inventory-register/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/ai-inventory-register/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/ai-inventory-register/,/knowledge/shadow-ai-detection/,اكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة,1
+/knowledge/ai-inventory-register/,/knowledge/shadow-ai-detection/,دليل تشغيلياكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة←,1
+/knowledge/ai-inventory-register/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-inventory-register/,/pillars/safety/,السلامة,1
+/knowledge/ai-inventory-register/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-inventory-register/,/pricing/,الأسعار,1
+/knowledge/ai-inventory-register/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-inventory-register/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-inventory-register/,/products/,Kernel والمنتجات,1
+/knowledge/ai-inventory-register/,/products/,المنتجات,1
+/knowledge/ai-inventory-register/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-inventory-register/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-inventory-register/,/services/,الخدمات,2
+/knowledge/ai-inventory-register/,/terms/,الشروط والأحكام,1
+/knowledge/ai-inventory-register/,/trust/,مركز الثقة,1
+/knowledge/ai-risk-assessment/,/,,2
+/knowledge/ai-risk-assessment/,/,الحلول,1
+/knowledge/ai-risk-assessment/,/,الرئيسية,1
+/knowledge/ai-risk-assessment/,/about/,BRIGHTAI,1
+/knowledge/ai-risk-assessment/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/ai-risk-assessment/,/about/,من نحن,1
+/knowledge/ai-risk-assessment/,/compliance/,الامتثال,1
+/knowledge/ai-risk-assessment/,/contact/,تواصل معنا,2
+/knowledge/ai-risk-assessment/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-risk-assessment/,/docs/,مركز المعرفة,3
+/knowledge/ai-risk-assessment/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-risk-assessment/,/docs/,← كل الأدلة,1
+/knowledge/ai-risk-assessment/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-risk-assessment/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-risk-assessment/,/governance-lab/risk-matrix/,مصفوفة مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-risk-assessment/,/governance-lab/risk-treatment/,انقل نتيجة التقييم إلى تمرين قياس الخطر المتبقي,1
+/knowledge/ai-risk-assessment/,/knowledge/ai-bias-fairness/,دليل اختبارالعدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟←,1
+/knowledge/ai-risk-assessment/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/ai-risk-assessment/,/knowledge/ai-governance-saudi/,مسار الحوكمة,1
+/knowledge/ai-risk-assessment/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/ai-risk-assessment/,/knowledge/pdpl-and-ai/,دليل PDPL,1
+/knowledge/ai-risk-assessment/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-risk-assessment/,/pillars/safety/,السلامة,1
+/knowledge/ai-risk-assessment/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-risk-assessment/,/pricing/,الأسعار,1
+/knowledge/ai-risk-assessment/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-risk-assessment/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-risk-assessment/,/products/,Kernel والمنتجات,1
+/knowledge/ai-risk-assessment/,/products/,المنتجات,1
+/knowledge/ai-risk-assessment/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-risk-assessment/,/resources/ai-risk-register/,افتح القالب العربي القابل للتحرير والمثال الاصطناعي — دون بريد,1
+/knowledge/ai-risk-assessment/,/resources/ai-risk-register/,سجل المخاطر,1
+/knowledge/ai-risk-assessment/,/services/,الخدمات,2
+/knowledge/ai-risk-assessment/,/terms/,الشروط والأحكام,1
+/knowledge/ai-risk-assessment/,/trust/,مركز الثقة,1
+/knowledge/ai-use-policy-employees/,/,,2
+/knowledge/ai-use-policy-employees/,/,الحلول,1
+/knowledge/ai-use-policy-employees/,/,الرئيسية,1
+/knowledge/ai-use-policy-employees/,/about/,BRIGHTAI,1
+/knowledge/ai-use-policy-employees/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/ai-use-policy-employees/,/about/,من نحن,1
+/knowledge/ai-use-policy-employees/,/compliance/,الامتثال,1
+/knowledge/ai-use-policy-employees/,/contact/,تواصل معنا,2
+/knowledge/ai-use-policy-employees/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-use-policy-employees/,/docs/,مركز المعرفة,3
+/knowledge/ai-use-policy-employees/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-use-policy-employees/,/docs/,← كل الأدلة,1
+/knowledge/ai-use-policy-employees/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/knowledge/ai-use-policy-employees/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-use-policy-employees/,/governance-lab/chat-request-review/,مراجعة طلب المحادثة قبل الإرسال للنموذج,1
+/knowledge/ai-use-policy-employees/,/governance-lab/policy-versioning/,اضبط مرجع نسخة سياسة الاستخدام عند تحديثها,1
+/knowledge/ai-use-policy-employees/,/knowledge/ai-employee-training/,خطة تدريبتدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك←,1
+/knowledge/ai-use-policy-employees/,/knowledge/ai-risk-assessment/,سجل المخاطر,1
+/knowledge/ai-use-policy-employees/,/knowledge/ai-vendor-assessment/,تقييم المورد,1
+/knowledge/ai-use-policy-employees/,/knowledge/data-breach-72-hours-ai/,مسار الحوادث,1
+/knowledge/ai-use-policy-employees/,/knowledge/data-classification-for-ai/,دليل قرارتصنيف البيانات قبل استخدامها في الذكاء الاصطناعي←,1
+/knowledge/ai-use-policy-employees/,/knowledge/pdpl-and-ai/,أسئلة PDPL,1
+/knowledge/ai-use-policy-employees/,/knowledge/shadow-ai-detection/,دليل تشغيلياكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة←,1
+/knowledge/ai-use-policy-employees/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-use-policy-employees/,/pillars/safety/,السلامة,1
+/knowledge/ai-use-policy-employees/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-use-policy-employees/,/pricing/,الأسعار,1
+/knowledge/ai-use-policy-employees/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-use-policy-employees/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-use-policy-employees/,/products/,Kernel والمنتجات,1
+/knowledge/ai-use-policy-employees/,/products/,المنتجات,1
+/knowledge/ai-use-policy-employees/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-use-policy-employees/,/resources/ai-use-policy/,افتح القالب العربي القابل للتحرير والمثال الاصطناعي — دون بريد,1
+/knowledge/ai-use-policy-employees/,/resources/ai-use-policy/,الأداة المعتمدة وفئة البيانات,1
+/knowledge/ai-use-policy-employees/,/services/,الخدمات,2
+/knowledge/ai-use-policy-employees/,/solutions/enterprise/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الشركاتراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/ai-use-policy-employees/,/terms/,الشروط والأحكام,1
+/knowledge/ai-use-policy-employees/,/trust/,مركز الثقة,1
+/knowledge/ai-vendor-assessment/,/,,2
+/knowledge/ai-vendor-assessment/,/,الحلول,1
+/knowledge/ai-vendor-assessment/,/,الرئيسية,1
+/knowledge/ai-vendor-assessment/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/ai-vendor-assessment/,/about/,من نحن,1
+/knowledge/ai-vendor-assessment/,/compliance/,الامتثال,1
+/knowledge/ai-vendor-assessment/,/contact/,تواصل معنا,2
+/knowledge/ai-vendor-assessment/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/ai-vendor-assessment/,/docs/,تصفح مركز المعرفة,1
+/knowledge/ai-vendor-assessment/,/docs/,مركز المعرفة,3
+/knowledge/ai-vendor-assessment/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/ai-vendor-assessment/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/ai-vendor-assessment/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/ai-vendor-assessment/,/governance-lab/evidence-export/,اختبر ما يمكن تسليمه للمراجع عند إنهاء تقييم المورد,1
+/knowledge/ai-vendor-assessment/,/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1
+/knowledge/ai-vendor-assessment/,/knowledge/ai-contract-clauses/,قائمة تعاقدبنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع←,1
+/knowledge/ai-vendor-assessment/,/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟,1
+/knowledge/ai-vendor-assessment/,/knowledge/ai-data-residency-saudi/,دليل معالجةإقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟←,1
+/knowledge/ai-vendor-assessment/,/knowledge/choose-ai-governance-platform/,دليل اختياركيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟←,1
+/knowledge/ai-vendor-assessment/,/knowledge/choose-ai-governance-platform/,كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟,1
+/knowledge/ai-vendor-assessment/,/pillars/privacy/,الخصوصية,1
+/knowledge/ai-vendor-assessment/,/pillars/safety/,السلامة,1
+/knowledge/ai-vendor-assessment/,/pillars/transparency/,الشفافية,1
+/knowledge/ai-vendor-assessment/,/pricing/,الأسعار,1
+/knowledge/ai-vendor-assessment/,/pricing/,طلب عرض سعر,1
+/knowledge/ai-vendor-assessment/,/privacy/,سياسة الخصوصية,1
+/knowledge/ai-vendor-assessment/,/products/,Kernel والمنتجات,1
+/knowledge/ai-vendor-assessment/,/products/,المنتجات,1
+/knowledge/ai-vendor-assessment/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/ai-vendor-assessment/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/ai-vendor-assessment/,/services/,الخدمات,2
+/knowledge/ai-vendor-assessment/,/terms/,الشروط والأحكام,1
+/knowledge/ai-vendor-assessment/,/trust/,مركز الثقة,1
+/knowledge/choose-ai-governance-platform/,/,,2
+/knowledge/choose-ai-governance-platform/,/,الحلول,1
+/knowledge/choose-ai-governance-platform/,/,الرئيسية,1
+/knowledge/choose-ai-governance-platform/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/choose-ai-governance-platform/,/about/,من نحن,1
+/knowledge/choose-ai-governance-platform/,/compliance/,الامتثال,1
+/knowledge/choose-ai-governance-platform/,/contact/,تواصل معنا,2
+/knowledge/choose-ai-governance-platform/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/choose-ai-governance-platform/,/docs/,تصفح مركز المعرفة,1
+/knowledge/choose-ai-governance-platform/,/docs/,مركز المعرفة,3
+/knowledge/choose-ai-governance-platform/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/choose-ai-governance-platform/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/choose-ai-governance-platform/,/governance-lab/evidence-export/,اختبر قابلية تصدير الدليل قبل قبول عرض المنصة,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-contract-clauses/,قائمة تعاقدبنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع←,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/choose-ai-governance-platform/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/choose-ai-governance-platform/,/pillars/privacy/,الخصوصية,1
+/knowledge/choose-ai-governance-platform/,/pillars/safety/,السلامة,1
+/knowledge/choose-ai-governance-platform/,/pillars/transparency/,الشفافية,1
+/knowledge/choose-ai-governance-platform/,/pricing/,الأسعار,1
+/knowledge/choose-ai-governance-platform/,/pricing/,طلب عرض سعر,1
+/knowledge/choose-ai-governance-platform/,/privacy/,سياسة الخصوصية,1
+/knowledge/choose-ai-governance-platform/,/products/,Kernel والمنتجات,1
+/knowledge/choose-ai-governance-platform/,/products/,المنتجات,1
+/knowledge/choose-ai-governance-platform/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/choose-ai-governance-platform/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/choose-ai-governance-platform/,/services/,الخدمات,2
+/knowledge/choose-ai-governance-platform/,/terms/,الشروط والأحكام,1
+/knowledge/choose-ai-governance-platform/,/trust/,مركز الثقة,1
+/knowledge/data-breach-72-hours-ai/,/,,2
+/knowledge/data-breach-72-hours-ai/,/,الحلول,1
+/knowledge/data-breach-72-hours-ai/,/,الرئيسية,1
+/knowledge/data-breach-72-hours-ai/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/data-breach-72-hours-ai/,/about/,من نحن,1
+/knowledge/data-breach-72-hours-ai/,/compliance/,الامتثال,1
+/knowledge/data-breach-72-hours-ai/,/contact/,تواصل معنا,2
+/knowledge/data-breach-72-hours-ai/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/data-breach-72-hours-ai/,/docs/,تصفح مركز المعرفة,1
+/knowledge/data-breach-72-hours-ai/,/docs/,مركز المعرفة,3
+/knowledge/data-breach-72-hours-ai/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/data-breach-72-hours-ai/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/data-breach-72-hours-ai/,/governance-lab/evidence-export/,جرّب تحديد حقول الدليل المطلوبة لتسليم سجل الحادثة,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/ai-contract-clauses/,قائمة تعاقدبنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع←,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟,1
+/knowledge/data-breach-72-hours-ai/,/knowledge/pdpl-and-ai/,شرح عمليPDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟←,1
+/knowledge/data-breach-72-hours-ai/,/pillars/privacy/,الخصوصية,1
+/knowledge/data-breach-72-hours-ai/,/pillars/safety/,السلامة,1
+/knowledge/data-breach-72-hours-ai/,/pillars/transparency/,الشفافية,1
+/knowledge/data-breach-72-hours-ai/,/pricing/,الأسعار,1
+/knowledge/data-breach-72-hours-ai/,/pricing/,طلب عرض سعر,1
+/knowledge/data-breach-72-hours-ai/,/privacy/,سياسة الخصوصية,1
+/knowledge/data-breach-72-hours-ai/,/products/,Kernel والمنتجات,1
+/knowledge/data-breach-72-hours-ai/,/products/,المنتجات,1
+/knowledge/data-breach-72-hours-ai/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/data-breach-72-hours-ai/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/data-breach-72-hours-ai/,/services/,الخدمات,2
+/knowledge/data-breach-72-hours-ai/,/terms/,الشروط والأحكام,1
+/knowledge/data-breach-72-hours-ai/,/trust/,مركز الثقة,1
+/knowledge/data-classification-for-ai/,/,,2
+/knowledge/data-classification-for-ai/,/,الحلول,1
+/knowledge/data-classification-for-ai/,/,الرئيسية,1
+/knowledge/data-classification-for-ai/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/data-classification-for-ai/,/about/,من نحن,1
+/knowledge/data-classification-for-ai/,/compliance/,الامتثال,1
+/knowledge/data-classification-for-ai/,/contact/,تواصل معنا,2
+/knowledge/data-classification-for-ai/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/data-classification-for-ai/,/docs/,تصفح مركز المعرفة,1
+/knowledge/data-classification-for-ai/,/docs/,مركز المعرفة,3
+/knowledge/data-classification-for-ai/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/data-classification-for-ai/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/knowledge/data-classification-for-ai/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/data-classification-for-ai/,/governance-lab/input-policy/,حوّل فئة البيانات إلى حالة اختبار للتمرير أو التنقيح,1
+/knowledge/data-classification-for-ai/,/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟,1
+/knowledge/data-classification-for-ai/,/knowledge/ai-data-residency-saudi/,دليل معالجةإقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟←,1
+/knowledge/data-classification-for-ai/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟,1
+/knowledge/data-classification-for-ai/,/knowledge/pdpl-and-ai/,شرح عمليPDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟←,1
+/knowledge/data-classification-for-ai/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,1
+/knowledge/data-classification-for-ai/,/knowledge/protect-company-data-chatgpt/,قائمة قرارحماية بيانات المنشأة عند استخدام ChatGPT←,1
+/knowledge/data-classification-for-ai/,/pillars/privacy/,الخصوصية,1
+/knowledge/data-classification-for-ai/,/pillars/safety/,السلامة,1
+/knowledge/data-classification-for-ai/,/pillars/transparency/,الشفافية,1
+/knowledge/data-classification-for-ai/,/pricing/,الأسعار,1
+/knowledge/data-classification-for-ai/,/pricing/,طلب عرض سعر,1
+/knowledge/data-classification-for-ai/,/privacy/,سياسة الخصوصية,1
+/knowledge/data-classification-for-ai/,/products/,Kernel والمنتجات,1
+/knowledge/data-classification-for-ai/,/products/,المنتجات,1
+/knowledge/data-classification-for-ai/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/data-classification-for-ai/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/data-classification-for-ai/,/services/,الخدمات,2
+/knowledge/data-classification-for-ai/,/terms/,الشروط والأحكام,1
+/knowledge/data-classification-for-ai/,/trust/,مركز الثقة,1
+/knowledge/data-governance-vs-ai-governance/,/,,2
+/knowledge/data-governance-vs-ai-governance/,/,الحلول,1
+/knowledge/data-governance-vs-ai-governance/,/,الرئيسية,1
+/knowledge/data-governance-vs-ai-governance/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/data-governance-vs-ai-governance/,/about/,من نحن,1
+/knowledge/data-governance-vs-ai-governance/,/compliance/,الامتثال,1
+/knowledge/data-governance-vs-ai-governance/,/contact/,تواصل معنا,2
+/knowledge/data-governance-vs-ai-governance/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/data-governance-vs-ai-governance/,/docs/,تصفح مركز المعرفة,1
+/knowledge/data-governance-vs-ai-governance/,/docs/,مركز المعرفة,3
+/knowledge/data-governance-vs-ai-governance/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/data-governance-vs-ai-governance/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/data-governance-vs-ai-governance/,/governance-lab/policy-versioning/,راجع دور إصدار السياسة في توثيق القرار المشترك,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1
+/knowledge/data-governance-vs-ai-governance/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/data-governance-vs-ai-governance/,/pillars/privacy/,الخصوصية,1
+/knowledge/data-governance-vs-ai-governance/,/pillars/safety/,السلامة,1
+/knowledge/data-governance-vs-ai-governance/,/pillars/transparency/,الشفافية,1
+/knowledge/data-governance-vs-ai-governance/,/pricing/,الأسعار,1
+/knowledge/data-governance-vs-ai-governance/,/pricing/,طلب عرض سعر,1
+/knowledge/data-governance-vs-ai-governance/,/privacy/,سياسة الخصوصية,1
+/knowledge/data-governance-vs-ai-governance/,/products/,Kernel والمنتجات,1
+/knowledge/data-governance-vs-ai-governance/,/products/,المنتجات,1
+/knowledge/data-governance-vs-ai-governance/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/data-governance-vs-ai-governance/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/data-governance-vs-ai-governance/,/services/,الخدمات,2
+/knowledge/data-governance-vs-ai-governance/,/terms/,الشروط والأحكام,1
+/knowledge/data-governance-vs-ai-governance/,/trust/,مركز الثقة,1
+/knowledge/deepfake-policy-organizations/,/,,2
+/knowledge/deepfake-policy-organizations/,/,الحلول,1
+/knowledge/deepfake-policy-organizations/,/,الرئيسية,1
+/knowledge/deepfake-policy-organizations/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/deepfake-policy-organizations/,/about/,من نحن,1
+/knowledge/deepfake-policy-organizations/,/compliance/,الامتثال,1
+/knowledge/deepfake-policy-organizations/,/contact/,تواصل معنا,2
+/knowledge/deepfake-policy-organizations/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/deepfake-policy-organizations/,/docs/,تصفح مركز المعرفة,1
+/knowledge/deepfake-policy-organizations/,/docs/,مركز المعرفة,3
+/knowledge/deepfake-policy-organizations/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/deepfake-policy-organizations/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/deepfake-policy-organizations/,/governance-lab/approval-information/,صمّم مسار استكمال الأدلة عند نقص التحقق من الطلب,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-employee-training/,خطة تدريبتدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك←,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-hallucinations-controls/,قائمة تحققهلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات←,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-hallucinations-controls/,هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/deepfake-policy-organizations/,/knowledge/ai-use-policy-employees/,سياسة داخليةسياسة استخدام الذكاء الاصطناعي للموظفين←,1
+/knowledge/deepfake-policy-organizations/,/pillars/privacy/,الخصوصية,1
+/knowledge/deepfake-policy-organizations/,/pillars/safety/,السلامة,1
+/knowledge/deepfake-policy-organizations/,/pillars/transparency/,الشفافية,1
+/knowledge/deepfake-policy-organizations/,/pricing/,الأسعار,1
+/knowledge/deepfake-policy-organizations/,/pricing/,طلب عرض سعر,1
+/knowledge/deepfake-policy-organizations/,/privacy/,سياسة الخصوصية,1
+/knowledge/deepfake-policy-organizations/,/products/,Kernel والمنتجات,1
+/knowledge/deepfake-policy-organizations/,/products/,المنتجات,1
+/knowledge/deepfake-policy-organizations/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/deepfake-policy-organizations/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/deepfake-policy-organizations/,/services/,الخدمات,2
+/knowledge/deepfake-policy-organizations/,/terms/,الشروط والأحكام,1
+/knowledge/deepfake-policy-organizations/,/trust/,مركز الثقة,1
+/knowledge/iso-42001-saudi/,/,,2
+/knowledge/iso-42001-saudi/,/,الحلول,1
+/knowledge/iso-42001-saudi/,/,الرئيسية,1
+/knowledge/iso-42001-saudi/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/iso-42001-saudi/,/about/,من نحن,1
+/knowledge/iso-42001-saudi/,/compliance/,الامتثال,1
+/knowledge/iso-42001-saudi/,/compliance/,حوكمة ومتطلبات الذكاء الاصطناعي في BRIGHTAI,1
+/knowledge/iso-42001-saudi/,/contact/,اطلب معلومات,1
+/knowledge/iso-42001-saudi/,/contact/,تواصل معنا,2
+/knowledge/iso-42001-saudi/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/iso-42001-saudi/,/docs/,مركز المعرفة,3
+/knowledge/iso-42001-saudi/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/iso-42001-saudi/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/iso-42001-saudi/,/governance-lab/policy-versioning/,أدرج مراجعة إصدار السياسة ضمن اختبار أدلة الإدارة,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-audit-trail/,دليل الأثر التدقيقي,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-governance-committee-raci/,مصفوفة لجنة الحوكمة ومسؤولياتها,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-governance-saudi/,إطار حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعوديةابدأ من دورة الاستخدام والمسؤوليات والمراجعة.,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعينظّم الخطر والضابط والمالك قبل تحديد المعالجة.,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-risk-assessment/,مصفوفة تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/iso-42001-saudi/,/knowledge/ai-use-policy-employees/,دليل سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/iso-42001-saudi/,/knowledge/choose-ai-governance-platform/,اختيار منصة لحوكمة الذكاء الاصطناعي,1
+/knowledge/iso-42001-saudi/,/knowledge/choose-ai-governance-platform/,دليل اختياركيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟←,1
+/knowledge/iso-42001-saudi/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعيراجع حدود البيانات الشخصية عند تشغيل الأدوات.,1
+/knowledge/iso-42001-saudi/,/knowledge/pdpl-and-ai/,دليل PDPL والذكاء الاصطناعي,1
+/knowledge/iso-42001-saudi/,/knowledge/saudi-ai-law-binding-vs-guidance/,دليل الفرق بين المتطلبات الملزمة والإرشادات,1
+/knowledge/iso-42001-saudi/,/knowledge/sdaia-ai-adoption-framework/,شرح إطار تبني الذكاء الاصطناعي من سدايا,1
+/knowledge/iso-42001-saudi/,/knowledge/sdaia-generative-ai-guidelines/,مبادئ الذكاء الاصطناعي التوليدي من سدايا,1
+/knowledge/iso-42001-saudi/,/pillars/privacy/,الخصوصية,1
+/knowledge/iso-42001-saudi/,/pillars/safety/,السلامة,1
+/knowledge/iso-42001-saudi/,/pillars/transparency/,الشفافية,1
+/knowledge/iso-42001-saudi/,/pillars/transparency/,ركن الشفافية والمساءلة في BRIGHTAI,1
+/knowledge/iso-42001-saudi/,/pricing/,الأسعار,1
+/knowledge/iso-42001-saudi/,/pricing/,طلب عرض سعر,1
+/knowledge/iso-42001-saudi/,/privacy/,سياسة الخصوصية,1
+/knowledge/iso-42001-saudi/,/products/,Kernel والمنتجات,1
+/knowledge/iso-42001-saudi/,/products/,المنتجات,1
+/knowledge/iso-42001-saudi/,/products/ledger/,تصور AIGAS Ledger,1
+/knowledge/iso-42001-saudi/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/iso-42001-saudi/,/services/,الخدمات,2
+/knowledge/iso-42001-saudi/,/services/,صفحة الخدمات,1
+/knowledge/iso-42001-saudi/,/terms/,الشروط والأحكام,1
+/knowledge/iso-42001-saudi/,/trust/,مركز الثقة,1
+/knowledge/nist-ai-rmf-saudi/,/,,2
+/knowledge/nist-ai-rmf-saudi/,/,الحلول,1
+/knowledge/nist-ai-rmf-saudi/,/,الرئيسية,1
+/knowledge/nist-ai-rmf-saudi/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/nist-ai-rmf-saudi/,/about/,من نحن,1
+/knowledge/nist-ai-rmf-saudi/,/compliance/,الامتثال,1
+/knowledge/nist-ai-rmf-saudi/,/contact/,تواصل معنا,2
+/knowledge/nist-ai-rmf-saudi/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/nist-ai-rmf-saudi/,/docs/,تصفح مركز المعرفة,1
+/knowledge/nist-ai-rmf-saudi/,/docs/,مركز المعرفة,3
+/knowledge/nist-ai-rmf-saudi/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/nist-ai-rmf-saudi/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/nist-ai-rmf-saudi/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/nist-ai-rmf-saudi/,/governance-lab/policy-versioning/,إدارة إصدارات سياسات الذكاء الاصطناعي,1
+/knowledge/nist-ai-rmf-saudi/,/governance-lab/risk-treatment/,جرّب وظيفة المعالجة على أصل اصطناعي,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/ai-governance-saudi/,إطار عملحوكمة الذكاء الاصطناعي في السعودية←,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/ai-risk-assessment/,مصفوفة تعليميةتقييم مخاطر الذكاء الاصطناعي←,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/iso-42001-saudi/,ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟,1
+/knowledge/nist-ai-rmf-saudi/,/knowledge/iso-42001-saudi/,شرح عمليISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟←,1
+/knowledge/nist-ai-rmf-saudi/,/pillars/privacy/,الخصوصية,1
+/knowledge/nist-ai-rmf-saudi/,/pillars/safety/,السلامة,1
+/knowledge/nist-ai-rmf-saudi/,/pillars/transparency/,الشفافية,1
+/knowledge/nist-ai-rmf-saudi/,/pricing/,الأسعار,1
+/knowledge/nist-ai-rmf-saudi/,/pricing/,طلب عرض سعر,1
+/knowledge/nist-ai-rmf-saudi/,/privacy/,سياسة الخصوصية,1
+/knowledge/nist-ai-rmf-saudi/,/products/,Kernel والمنتجات,1
+/knowledge/nist-ai-rmf-saudi/,/products/,المنتجات,1
+/knowledge/nist-ai-rmf-saudi/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/nist-ai-rmf-saudi/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/nist-ai-rmf-saudi/,/services/,الخدمات,2
+/knowledge/nist-ai-rmf-saudi/,/terms/,الشروط والأحكام,1
+/knowledge/nist-ai-rmf-saudi/,/trust/,مركز الثقة,1
+/knowledge/pdpl-and-ai/,/,,2
+/knowledge/pdpl-and-ai/,/,الحلول,1
+/knowledge/pdpl-and-ai/,/,الرئيسية,1
+/knowledge/pdpl-and-ai/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/pdpl-and-ai/,/about/,من نحن,1
+/knowledge/pdpl-and-ai/,/compliance/,الامتثال,1
+/knowledge/pdpl-and-ai/,/contact/,تواصل معنا,2
+/knowledge/pdpl-and-ai/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/pdpl-and-ai/,/docs/,مركز المعرفة,3
+/knowledge/pdpl-and-ai/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/pdpl-and-ai/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/knowledge/pdpl-and-ai/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/pdpl-and-ai/,/governance-lab/input-policy/,حوّل قرار مشاركة البيانات إلى تمرين اصطناعي قابل للفحص,1
+/knowledge/pdpl-and-ai/,/knowledge/ai-contract-clauses/,قائمة تعاقدبنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع←,1
+/knowledge/pdpl-and-ai/,/knowledge/ai-data-residency-saudi/,دليل إقامة البيانات,1
+/knowledge/pdpl-and-ai/,/knowledge/ai-data-residency-saudi/,دليل معالجةإقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟←,1
+/knowledge/pdpl-and-ai/,/knowledge/ai-risk-assessment/,سجل المخاطر والاختبار,1
+/knowledge/pdpl-and-ai/,/knowledge/ai-use-policy-employees/,تعليمات الموظف,1
+/knowledge/pdpl-and-ai/,/knowledge/data-classification-for-ai/,دليل قرارتصنيف البيانات قبل استخدامها في الذكاء الاصطناعي←,1
+/knowledge/pdpl-and-ai/,/pillars/privacy/,الخصوصية,1
+/knowledge/pdpl-and-ai/,/pillars/safety/,السلامة,1
+/knowledge/pdpl-and-ai/,/pillars/transparency/,الشفافية,1
+/knowledge/pdpl-and-ai/,/pricing/,الأسعار,1
+/knowledge/pdpl-and-ai/,/pricing/,طلب عرض سعر,1
+/knowledge/pdpl-and-ai/,/privacy/,سياسة الخصوصية,1
+/knowledge/pdpl-and-ai/,/products/,Kernel والمنتجات,1
+/knowledge/pdpl-and-ai/,/products/,المنتجات,1
+/knowledge/pdpl-and-ai/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/pdpl-and-ai/,/services/,الخدمات,2
+/knowledge/pdpl-and-ai/,/terms/,الشروط والأحكام,1
+/knowledge/pdpl-and-ai/,/trust/,مركز الثقة,1
+/knowledge/prompt-injection/,/,,2
+/knowledge/prompt-injection/,/,الحلول,1
+/knowledge/prompt-injection/,/,الرئيسية,1
+/knowledge/prompt-injection/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/prompt-injection/,/about/,من نحن,1
+/knowledge/prompt-injection/,/compliance/,الامتثال,1
+/knowledge/prompt-injection/,/contact/,تواصل معنا,2
+/knowledge/prompt-injection/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/prompt-injection/,/docs/,مركز المعرفة,3
+/knowledge/prompt-injection/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/prompt-injection/,/docs/,← كل الأدلة,1
+/knowledge/prompt-injection/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/knowledge/prompt-injection/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/prompt-injection/,/governance-lab/output-review/,راجع أين يدخل فحص المخرج ضمن ضوابط التطبيق,1
+/knowledge/prompt-injection/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/prompt-injection/,/knowledge/ai-cybersecurity-nca/,دليل مواءمةحوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل←,1
+/knowledge/prompt-injection/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/prompt-injection/,/pillars/privacy/,الخصوصية,1
+/knowledge/prompt-injection/,/pillars/safety/,السلامة,1
+/knowledge/prompt-injection/,/pillars/transparency/,الشفافية,1
+/knowledge/prompt-injection/,/pricing/,الأسعار,1
+/knowledge/prompt-injection/,/pricing/,طلب عرض سعر,1
+/knowledge/prompt-injection/,/privacy/,سياسة الخصوصية,1
+/knowledge/prompt-injection/,/products/,Kernel والمنتجات,1
+/knowledge/prompt-injection/,/products/,المنتجات,1
+/knowledge/prompt-injection/,/products/firewall/,نطاق AI Firewall المستهدف,1
+/knowledge/prompt-injection/,/products/human-gate/,دور Human Gate,1
+/knowledge/prompt-injection/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/prompt-injection/,/services/,الخدمات,2
+/knowledge/prompt-injection/,/terms/,الشروط والأحكام,1
+/knowledge/prompt-injection/,/trust/,مركز الثقة,1
+/knowledge/protect-company-data-chatgpt/,/,,2
+/knowledge/protect-company-data-chatgpt/,/,الحلول,1
+/knowledge/protect-company-data-chatgpt/,/,الرئيسية,1
+/knowledge/protect-company-data-chatgpt/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/protect-company-data-chatgpt/,/about/,من نحن,1
+/knowledge/protect-company-data-chatgpt/,/compliance/,الامتثال,1
+/knowledge/protect-company-data-chatgpt/,/contact/,تواصل معنا,2
+/knowledge/protect-company-data-chatgpt/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/protect-company-data-chatgpt/,/docs/,مركز المعرفة,3
+/knowledge/protect-company-data-chatgpt/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/protect-company-data-chatgpt/,/docs/,← كل الأدلة,1
+/knowledge/protect-company-data-chatgpt/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/knowledge/protect-company-data-chatgpt/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/protect-company-data-chatgpt/,/governance-lab/chat-request-review/,تدرّب على مراجعة طلب محادثة دون استخدام بيانات الشركة,1
+/knowledge/protect-company-data-chatgpt/,/governance-lab/input-policy/,اختبار سياسة مدخلات الذكاء الاصطناعي,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/ai-use-policy-employees/,سياسة الموظفين,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/ai-use-policy-employees/,سياسة داخليةسياسة استخدام الذكاء الاصطناعي للموظفين←,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/data-classification-for-ai/,دليل قرارتصنيف البيانات قبل استخدامها في الذكاء الاصطناعي←,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/pdpl-and-ai/,دليل PDPL والذكاء الاصطناعي,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/pdpl-and-ai/,شرح عمليPDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟←,1
+/knowledge/protect-company-data-chatgpt/,/knowledge/sdaia-generative-ai-guidelines/,إرشادات الذكاء الاصطناعي التوليدي من سدايا,1
+/knowledge/protect-company-data-chatgpt/,/pillars/privacy/,الخصوصية,1
+/knowledge/protect-company-data-chatgpt/,/pillars/privacy/,رحلة البيانات والخصوصية,1
+/knowledge/protect-company-data-chatgpt/,/pillars/safety/,السلامة,1
+/knowledge/protect-company-data-chatgpt/,/pillars/transparency/,الشفافية,1
+/knowledge/protect-company-data-chatgpt/,/pricing/,الأسعار,1
+/knowledge/protect-company-data-chatgpt/,/pricing/,طلب عرض سعر,1
+/knowledge/protect-company-data-chatgpt/,/privacy/,سياسة الخصوصية,1
+/knowledge/protect-company-data-chatgpt/,/products/,Kernel والمنتجات,1
+/knowledge/protect-company-data-chatgpt/,/products/,المنتجات,1
+/knowledge/protect-company-data-chatgpt/,/products/secure-chat/,AIGAS Secure Chat المخطط,1
+/knowledge/protect-company-data-chatgpt/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/protect-company-data-chatgpt/,/services/,الخدمات,2
+/knowledge/protect-company-data-chatgpt/,/terms/,الشروط والأحكام,1
+/knowledge/protect-company-data-chatgpt/,/trust/,مركز الثقة,1
+/knowledge/saudi-ai-ethics-principles/,/,,2
+/knowledge/saudi-ai-ethics-principles/,/,الحلول,1
+/knowledge/saudi-ai-ethics-principles/,/,الرئيسية,1
+/knowledge/saudi-ai-ethics-principles/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/saudi-ai-ethics-principles/,/about/,من نحن,1
+/knowledge/saudi-ai-ethics-principles/,/compliance/,الامتثال,1
+/knowledge/saudi-ai-ethics-principles/,/contact/,اطلب معلومات,1
+/knowledge/saudi-ai-ethics-principles/,/contact/,تواصل معنا,2
+/knowledge/saudi-ai-ethics-principles/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/saudi-ai-ethics-principles/,/docs/,مركز المعرفة,3
+/knowledge/saudi-ai-ethics-principles/,/docs/,مركز المعرفة في BRIGHTAI,1
+/knowledge/saudi-ai-ethics-principles/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/saudi-ai-ethics-principles/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/saudi-ai-ethics-principles/,/governance-lab/evidence-verification/,افحص كيف توثّق نتيجة المراجعة في السجل,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-audit-trail/,سجل التدقيق,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-bias-fairness/,دليل اختبارالعدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟←,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-employee-training/,خطة تدريب الموظفين على الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-governance-committee-raci/,مصفوفة المسؤوليات RACI,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-governance-saudi/,إطار عمل حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-impact-assessment/,دليل تقييم أثر الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-impact-assessment/,سجل تقييم الأثر,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-impact-assessment/,ورقة عملتقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات←,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-inventory-register/,سجل استخدامات الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-risk-assessment/,مصفوفة تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-use-policy-employees/,السياسةسياسة استخدام الذكاء الاصطناعي للموظفينكيف تحوّل قرار المبادئ إلى قواعد يومية مفهومة.,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/protect-company-data-chatgpt/,البياناتحماية بيانات المنشأة عند استخدام ChatGPTأسئلة عملية قبل إدخال معلومات المنشأة في أداة خارجية.,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/saudi-ai-law-binding-vs-guidance/,الفرق بين الملزم والإرشادي في ملف الذكاء الاصطناعي,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/sdaia-ai-ethics-self-assessment/,أداة التقييم الذاتي لمبادئ الأخلاقيات,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/sdaia-ai-ethics-self-assessment/,سؤال يمكن لفريقك الإجابة عنه بدليل,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/sdaia-ai-ethics-self-assessment/,مصفوفة تعليميةأداة التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا←,1
+/knowledge/saudi-ai-ethics-principles/,/knowledge/sdaia-generative-ai-guidelines/,الاستخدام التوليديإرشادات الذكاء الاصطناعي التوليديضوابط إضافية عند استخدام نموذج توليدي في العمل.,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/privacy/,الخصوصية,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/privacy/,ركن الخصوصية وحماية البيانات في BRIGHTAI,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/safety/,السلامة,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/safety/,ركن السلامة والموثوقية في BRIGHTAI,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/transparency/,الشفافية,1
+/knowledge/saudi-ai-ethics-principles/,/pillars/transparency/,ركن الشفافية والمساءلة في BRIGHTAI,1
+/knowledge/saudi-ai-ethics-principles/,/pricing/,الأسعار,1
+/knowledge/saudi-ai-ethics-principles/,/pricing/,طلب عرض سعر,1
+/knowledge/saudi-ai-ethics-principles/,/privacy/,سياسة الخصوصية,1
+/knowledge/saudi-ai-ethics-principles/,/products/,Kernel والمنتجات,1
+/knowledge/saudi-ai-ethics-principles/,/products/,المنتجات,1
+/knowledge/saudi-ai-ethics-principles/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/saudi-ai-ethics-principles/,/services/,الخدمات,2
+/knowledge/saudi-ai-ethics-principles/,/terms/,الشروط والأحكام,1
+/knowledge/saudi-ai-ethics-principles/,/trust/,مركز الثقة,1
+/knowledge/saudi-ai-ethics-principles/,/trust/,مركز الثقة في BRIGHTAI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/,,2
+/knowledge/saudi-ai-law-binding-vs-guidance/,/,الحلول,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/,الرئيسية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/about/,من نحن,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/compliance/,الامتثال,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/compliance/,الحوكمة والمتطلبات في BRIGHTAI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/compliance/,المتطلباتحوكمة ومتطلبات الذكاء الاصطناعيأسئلة لفرز الالتزامات بحسب الجهة والقطاع والاستخدام.,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/contact/,اطلب معلومات,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/contact/,تواصل معنا,2
+/knowledge/saudi-ai-law-binding-vs-guidance/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/docs/,مركز المعرفة,3
+/knowledge/saudi-ai-law-binding-vs-guidance/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/governance-lab/policy-versioning/,اربط إصدار السياسة الداخلية بالوثيقة التي استندت إليها المراجعة,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-cybersecurity-nca/,الأمن السيبراني للذكاء الاصطناعي وضوابط NCA,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-governance-financial-sector/,حوكمة القطاع المالي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-governance-healthcare/,حوكمة القطاع الصحي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-governance-saudi/,حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-risk-assessment/,مصفوفة تقييم المخاطر,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/data-classification-for-ai/,تصنيف البيانات للذكاء الاصطناعي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/iso-42001-saudi/,ISO/IEC 42001,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/iso-42001-saudi/,ISO/IEC 42001 في السياق السعودي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/iso-42001-saudi/,شرح عمليISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟←,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/pdpl-and-ai/,البياناتPDPL والذكاء الاصطناعيالنظام الملزم الأوضح: الأساس والغرض والنقل والحقوق.,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/pdpl-and-ai/,دليل PDPL والذكاء الاصطناعي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/pdpl-and-ai/,شرح عمليPDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟←,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/saudi-ai-ethics-principles/,الحوكمةمبادئ أخلاقيات الذكاء الاصطناعيسبعة مبادئ وأربع فئات مخاطر وضوابط دورة الحياة.,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/saudi-ai-ethics-principles/,دليل مبادئ أخلاقيات الذكاء الاصطناعي,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/saudi-ai-regulators-map/,خريطة الجهات المنظمة للذكاء الاصطناعي في السعودية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/saudi-ai-regulators-map/,خريطة مرجعيةخريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية←,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/knowledge/sdaia-generative-ai-guidelines/,مبادئ الذكاء الاصطناعي التوليدي من سدايا,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/pillars/privacy/,الخصوصية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/pillars/safety/,السلامة,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/pillars/transparency/,الشفافية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/pricing/,الأسعار,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/pricing/,طلب عرض سعر,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/privacy/,سياسة الخصوصية,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/products/,Kernel والمنتجات,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/products/,المنتجات,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/services/,الخدمات,2
+/knowledge/saudi-ai-law-binding-vs-guidance/,/services/,الخدمات في BRIGHTAI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/solutions/government/,حل الجهات الحكومية في BRIGHTAI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/terms/,الشروط والأحكام,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/trust/,الثقة في BRIGHTAI,1
+/knowledge/saudi-ai-law-binding-vs-guidance/,/trust/,مركز الثقة,1
+/knowledge/saudi-ai-regulators-map/,/,,2
+/knowledge/saudi-ai-regulators-map/,/,الحلول,1
+/knowledge/saudi-ai-regulators-map/,/,الرئيسية,1
+/knowledge/saudi-ai-regulators-map/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/saudi-ai-regulators-map/,/about/,من نحن,1
+/knowledge/saudi-ai-regulators-map/,/compliance/,الامتثال,1
+/knowledge/saudi-ai-regulators-map/,/contact/,تواصل معنا,2
+/knowledge/saudi-ai-regulators-map/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/saudi-ai-regulators-map/,/docs/,تصفح مركز المعرفة,1
+/knowledge/saudi-ai-regulators-map/,/docs/,مركز المعرفة,3
+/knowledge/saudi-ai-regulators-map/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/saudi-ai-regulators-map/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/saudi-ai-regulators-map/,/governance-lab/approval-information/,حدّد المعلومات اللازمة عندما يتوقف القرار على متطلب قطاعي,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/ai-cybersecurity-nca/,دليل مواءمةحوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل←,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/ai-governance-financial-sector/,حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/ai-governance-financial-sector/,دليل قطاعيحوكمة الذكاء الاصطناعي في القطاع المالي السعودي←,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/saudi-ai-law-binding-vs-guidance/,شرح عمليهل في السعودية قانون للذكاء الاصطناعي؟←,1
+/knowledge/saudi-ai-regulators-map/,/knowledge/saudi-ai-law-binding-vs-guidance/,هل في السعودية قانون للذكاء الاصطناعي؟,1
+/knowledge/saudi-ai-regulators-map/,/pillars/privacy/,الخصوصية,1
+/knowledge/saudi-ai-regulators-map/,/pillars/safety/,السلامة,1
+/knowledge/saudi-ai-regulators-map/,/pillars/transparency/,الشفافية,1
+/knowledge/saudi-ai-regulators-map/,/pricing/,الأسعار,1
+/knowledge/saudi-ai-regulators-map/,/pricing/,طلب عرض سعر,1
+/knowledge/saudi-ai-regulators-map/,/privacy/,سياسة الخصوصية,1
+/knowledge/saudi-ai-regulators-map/,/products/,Kernel والمنتجات,1
+/knowledge/saudi-ai-regulators-map/,/products/,المنتجات,1
+/knowledge/saudi-ai-regulators-map/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/saudi-ai-regulators-map/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/saudi-ai-regulators-map/,/services/,الخدمات,2
+/knowledge/saudi-ai-regulators-map/,/terms/,الشروط والأحكام,1
+/knowledge/saudi-ai-regulators-map/,/trust/,مركز الثقة,1
+/knowledge/sdaia-ai-adoption-framework/,/,,2
+/knowledge/sdaia-ai-adoption-framework/,/,الحلول,1
+/knowledge/sdaia-ai-adoption-framework/,/,الرئيسية,1
+/knowledge/sdaia-ai-adoption-framework/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/sdaia-ai-adoption-framework/,/about/,من نحن,1
+/knowledge/sdaia-ai-adoption-framework/,/compliance/,الامتثال,1
+/knowledge/sdaia-ai-adoption-framework/,/contact/,تواصل معنا,2
+/knowledge/sdaia-ai-adoption-framework/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/sdaia-ai-adoption-framework/,/contact/,صفحة التواصل,1
+/knowledge/sdaia-ai-adoption-framework/,/docs/,مركز المعرفة,3
+/knowledge/sdaia-ai-adoption-framework/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/sdaia-ai-adoption-framework/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/sdaia-ai-adoption-framework/,/governance-lab/workspace-access/,ابدأ اختبار جاهزية الأدوار من حدود الوصول في النواة,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-audit-trail/,سجل التدقيق,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-employee-training/,خطة تدريب الموظفين,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-governance-committee-raci/,مصفوفة المسؤوليات RACI,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-governance-committee-raci/,نموذج مسؤولياتلجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات←,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-governance-saudi/,إطار عمل حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-governance-saudi/,البدايةحوكمة الذكاء الاصطناعي في السعوديةدورة تبدأ بحصر الاستخدام والبيانات وتحديد المالك والضوابط.,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-inventory-register/,سجل استخدامات الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-risk-assessment/,تقييم المخاطر,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-risk-assessment/,مصفوفة تعليميةتقييم مخاطر الذكاء الاصطناعي←,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-risk-assessment/,مصفوفة تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-use-policy-employees/,السياسةسياسة استخدام الذكاء الاصطناعي للموظفينحدود الاستخدام والمسؤوليات ومسار المراجعة والتصعيد.,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/saudi-ai-ethics-principles/,دليل تحويل مبادئ أخلاقيات الذكاء الاصطناعي إلى ضوابط عملية,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/saudi-ai-law-binding-vs-guidance/,الفرق بين الملزم والإرشادي في ملف الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/saudi-ai-regulators-map/,من يطلب ماذا في تنظيم الذكاء الاصطناعي بالسعودية,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/sdaia-ai-ethics-self-assessment/,دليل التقييم الذاتي لأخلاقيات الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/sdaia-generative-ai-guidelines/,إرشادات الذكاء الاصطناعي التوليدي,1
+/knowledge/sdaia-ai-adoption-framework/,/knowledge/sdaia-generative-ai-guidelines/,ضوابط الاستخدامإرشادات الذكاء الاصطناعي التوليديوش يتغيّر لما يكون النموذج توليدياً.,1
+/knowledge/sdaia-ai-adoption-framework/,/pillars/privacy/,الخصوصية,1
+/knowledge/sdaia-ai-adoption-framework/,/pillars/safety/,السلامة,1
+/knowledge/sdaia-ai-adoption-framework/,/pillars/transparency/,الشفافية,1
+/knowledge/sdaia-ai-adoption-framework/,/pricing/,الأسعار,1
+/knowledge/sdaia-ai-adoption-framework/,/pricing/,طلب عرض سعر,1
+/knowledge/sdaia-ai-adoption-framework/,/privacy/,سياسة الخصوصية,1
+/knowledge/sdaia-ai-adoption-framework/,/products/,Kernel والمنتجات,1
+/knowledge/sdaia-ai-adoption-framework/,/products/,المنتجات,1
+/knowledge/sdaia-ai-adoption-framework/,/resources/responsibility-evidence-matrix/,اتخاذ قرار · أصل قابل للتعديلمصفوفة المسؤوليات والأدلةحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/sdaia-ai-adoption-framework/,/services/,الخدمات,2
+/knowledge/sdaia-ai-adoption-framework/,/solutions/government/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الجهات الحكوميةراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/sdaia-ai-adoption-framework/,/terms/,الشروط والأحكام,1
+/knowledge/sdaia-ai-adoption-framework/,/trust/,مركز الثقة,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/,,2
+/knowledge/sdaia-ai-ethics-self-assessment/,/,الحلول,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/,الرئيسية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/about/,من نحن,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/compliance/,الامتثال,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/contact/,تواصل معنا,2
+/knowledge/sdaia-ai-ethics-self-assessment/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/contact/,صفحة التواصل,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/docs/,مركز المعرفة,3
+/knowledge/sdaia-ai-ethics-self-assessment/,/docs/,مركز المعرفة في BRIGHTAI,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/governance-lab/risk-treatment/,اختبر إجراء معالجة لفجوة واحدة قبل اعتماد الخطة,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-audit-trail/,دليل أدلةسجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟←,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-audit-trail/,سجل التدقيق,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-employee-training/,خطة تدريب الموظفين على الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-governance-committee-raci/,مصفوفة المسؤوليات RACI,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-governance-saudi/,إطار عمل حوكمة الذكاء الاصطناعي في السعودية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-impact-assessment/,دليل تقييم أثر الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-inventory-register/,سجل استخدامات الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-risk-assessment/,دليل تقييم مخاطر الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-risk-assessment/,مصفوفة تعليميةتقييم مخاطر الذكاء الاصطناعي←,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/data-classification-for-ai/,تصنيف البيانات للذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/iso-42001-saudi/,دليل ISO/IEC 42001 للمنشآت السعودية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/pdpl-and-ai/,البياناتPDPL والذكاء الاصطناعيمتى يصبح إدخال البيانات معالجة خاضعة للنظام.,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/saudi-ai-ethics-principles/,الأخلاقياتمبادئ أخلاقيات الذكاء الاصطناعي في السعوديةالإنصاف والشفافية وبقية المبادئ: أسئلة وأدلة ومسؤوليات.,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/saudi-ai-law-binding-vs-guidance/,الفرق بين الملزم والإرشادي في ملف الذكاء الاصطناعي,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/knowledge/sdaia-generative-ai-guidelines/,الاستخدام التوليديإرشادات الذكاء الاصطناعي التوليدي من سداياضوابط إضافية عند تقييم أداة توليدية داخل المنشأة.,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pillars/privacy/,الخصوصية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pillars/safety/,السلامة,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pillars/transparency/,الشفافية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pillars/transparency/,ركن الشفافية والمساءلة في BRIGHTAI,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pricing/,الأسعار,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/pricing/,طلب عرض سعر,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/privacy/,سياسة الخصوصية,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/products/,Kernel والمنتجات,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/products/,المنتجات,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/products/risk-engine/,AIGAS Risk Engine,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/resources/ai-risk-register/,اتخاذ قرار · أصل قابل للتعديلقالب سجل مخاطر الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/services/,الخدمات,2
+/knowledge/sdaia-ai-ethics-self-assessment/,/services/,الخدمات في BRIGHTAI,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/terms/,الشروط والأحكام,1
+/knowledge/sdaia-ai-ethics-self-assessment/,/trust/,مركز الثقة,1
+/knowledge/sdaia-generative-ai-guidelines/,/,,2
+/knowledge/sdaia-generative-ai-guidelines/,/,الحلول,1
+/knowledge/sdaia-generative-ai-guidelines/,/,الرئيسية,1
+/knowledge/sdaia-generative-ai-guidelines/,/about/,مؤسسة مُشرقة BRIGHT AI,1
+/knowledge/sdaia-generative-ai-guidelines/,/about/,من نحن,1
+/knowledge/sdaia-generative-ai-guidelines/,/compliance/,الامتثال,1
+/knowledge/sdaia-generative-ai-guidelines/,/contact/,اطلب معلومات,1
+/knowledge/sdaia-generative-ai-guidelines/,/contact/,تواصل معنا,2
+/knowledge/sdaia-generative-ai-guidelines/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/sdaia-generative-ai-guidelines/,/docs/,مركز المعرفة,3
+/knowledge/sdaia-generative-ai-guidelines/,/docs/,مركز المعرفة في BRIGHTAI,1
+/knowledge/sdaia-generative-ai-guidelines/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/sdaia-generative-ai-guidelines/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/sdaia-generative-ai-guidelines/,/governance-lab/chat-request-review/,اختبر حدود مشاركة المدخلات التي اعتمدتها الجهة,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-employee-training/,خطة تدريب الموظفين على الذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-hallucinations-controls/,ضوابط التعامل مع هلوسة الذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-hallucinations-controls/,قائمة تحققهلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات←,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-inventory-register/,سجل استخدامات الذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-risk-assessment/,المخاطرتقييم مخاطر الذكاء الاصطناعيورقة عمل لتوثيق الخطر والأثر والضوابط والمالك.,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-use-policy-employees/,السياسةسياسة استخدام الذكاء الاصطناعي للموظفينكيف تحوّل الضوابط إلى قواعد يومية يفهمها الفريق.,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-use-policy-employees/,سياسة داخليةسياسة استخدام الذكاء الاصطناعي للموظفين←,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/data-classification-for-ai/,تصنيف البيانات للذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/deepfake-policy-organizations/,سياسة التعامل مع التزييف العميق في المنشآت,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/pdpl-and-ai/,دليل PDPL والذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/prompt-injection/,هجمات حقن الأوامر,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/protect-company-data-chatgpt/,قائمة قرار حماية بيانات المنشأة عند استخدام ChatGPT,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/protect-company-data-chatgpt/,قائمة قرارحماية بيانات المنشأة عند استخدام ChatGPT←,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/saudi-ai-law-binding-vs-guidance/,الفرق بين الملزم والإرشادي في ملف الذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/sdaia-ai-adoption-framework/,الإطارإطار تبني الذكاء الاصطناعي من سداياكيف تربط الإرشادات بمسار تبني ومستويات نضج داخل منشأتك.,1
+/knowledge/sdaia-generative-ai-guidelines/,/knowledge/shadow-ai-detection/,كشف الاستخدام غير المعتمد للذكاء الاصطناعي,1
+/knowledge/sdaia-generative-ai-guidelines/,/pillars/privacy/,الخصوصية,1
+/knowledge/sdaia-generative-ai-guidelines/,/pillars/privacy/,ركن الخصوصية وحماية البيانات في BRIGHTAI,1
+/knowledge/sdaia-generative-ai-guidelines/,/pillars/safety/,السلامة,1
+/knowledge/sdaia-generative-ai-guidelines/,/pillars/transparency/,الشفافية,1
+/knowledge/sdaia-generative-ai-guidelines/,/pricing/,الأسعار,1
+/knowledge/sdaia-generative-ai-guidelines/,/pricing/,طلب عرض سعر,1
+/knowledge/sdaia-generative-ai-guidelines/,/privacy/,سياسة الخصوصية,1
+/knowledge/sdaia-generative-ai-guidelines/,/products/,Kernel والمنتجات,1
+/knowledge/sdaia-generative-ai-guidelines/,/products/,المنتجات,1
+/knowledge/sdaia-generative-ai-guidelines/,/products/firewall/,AIGAS Firewall,1
+/knowledge/sdaia-generative-ai-guidelines/,/products/secure-chat/,AIGAS Secure Chat,1
+/knowledge/sdaia-generative-ai-guidelines/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/sdaia-generative-ai-guidelines/,/services/,الخدمات,2
+/knowledge/sdaia-generative-ai-guidelines/,/solutions/government/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الجهات الحكوميةراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/sdaia-generative-ai-guidelines/,/solutions/government/,صفحة حل الجهات الحكومية في BRIGHTAI,1
+/knowledge/sdaia-generative-ai-guidelines/,/terms/,الشروط والأحكام,1
+/knowledge/sdaia-generative-ai-guidelines/,/trust/,مركز الثقة,1
+/knowledge/shadow-ai-detection/,/,,2
+/knowledge/shadow-ai-detection/,/,الحلول,1
+/knowledge/shadow-ai-detection/,/,الرئيسية,1
+/knowledge/shadow-ai-detection/,/about/,مؤسسة مُشرقة BRIGHT AI,2
+/knowledge/shadow-ai-detection/,/about/,من نحن,1
+/knowledge/shadow-ai-detection/,/compliance/,الامتثال,1
+/knowledge/shadow-ai-detection/,/contact/,تواصل معنا,2
+/knowledge/shadow-ai-detection/,/contact/,تواصلتواصل لمناقشة نطاق الاستخدام والمراجعةحدّد الغرض والقطاع والقرار المطلوب قبل أي تفعيل.,1
+/knowledge/shadow-ai-detection/,/docs/,تصفح مركز المعرفة,1
+/knowledge/shadow-ai-detection/,/docs/,مركز المعرفة,3
+/knowledge/shadow-ai-detection/,/docs/,← عودة لمركز المعرفة,1
+/knowledge/shadow-ai-detection/,/governance-lab/,أدلة مختبر الحوكمة,1
+/knowledge/shadow-ai-detection/,/governance-lab/workspace-access/,حدّد من يملك صلاحية تقييم البديل المعتمد,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-inventory-register/,نموذج عمليسجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث←,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-use-policy-employees/,سياسة داخليةسياسة استخدام الذكاء الاصطناعي للموظفين←,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1
+/knowledge/shadow-ai-detection/,/knowledge/ai-vendor-assessment/,قائمة مشترياتتقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل←,1
+/knowledge/shadow-ai-detection/,/pillars/privacy/,الخصوصية,1
+/knowledge/shadow-ai-detection/,/pillars/safety/,السلامة,1
+/knowledge/shadow-ai-detection/,/pillars/transparency/,الشفافية,1
+/knowledge/shadow-ai-detection/,/pricing/,الأسعار,1
+/knowledge/shadow-ai-detection/,/pricing/,طلب عرض سعر,1
+/knowledge/shadow-ai-detection/,/privacy/,سياسة الخصوصية,1
+/knowledge/shadow-ai-detection/,/products/,Kernel والمنتجات,1
+/knowledge/shadow-ai-detection/,/products/,المنتجات,1
+/knowledge/shadow-ai-detection/,/products/,تعرّف على أدوار منتجات AIGAS,1
+/knowledge/shadow-ai-detection/,/resources/ai-use-policy/,اتخاذ قرار · أصل قابل للتعديلقالب سياسة استخدام الذكاء الاصطناعيحوّل أسئلة الدليل إلى حقول ومسؤوليات في نسخة عمل محلية.,1
+/knowledge/shadow-ai-detection/,/services/,الخدمات,2
+/knowledge/shadow-ai-detection/,/solutions/enterprise/,سياق القطاعأسئلة حوكمة الذكاء الاصطناعي في الشركاتراجع أسئلة القطاع قبل تخصيص السياسة أو اختيار الأداة.,1
+/knowledge/shadow-ai-detection/,/terms/,الشروط والأحكام,1
+/knowledge/shadow-ai-detection/,/trust/,مركز الثقة,1
+/pillars/privacy/,/,,2
+/pillars/privacy/,/,الأركان,1
+/pillars/privacy/,/,الحلول,1
+/pillars/privacy/,/,الرئيسية,1
+/pillars/privacy/,/about/,من نحن,1
+/pillars/privacy/,/compliance/,الامتثال,1
+/pillars/privacy/,/contact/,تواصل معنا,2
+/pillars/privacy/,/docs/,مركز المعرفة,3
+/pillars/privacy/,/governance-lab/,أدلة مختبر الحوكمة,1
+/pillars/privacy/,/governance-lab/chat-request-review/,قارن بيانات الطلب المسموحة والمقيّدة في تمرين محادثة,1
+/pillars/privacy/,/knowledge/protect-company-data-chatgpt/,راجع أسئلة حماية بيانات المنشأة,1
+/pillars/privacy/,/pillars/safety/,الركن التالي: السلامة والموثوقية ←,1
+/pillars/privacy/,/pillars/safety/,السلامة,1
+/pillars/privacy/,/pillars/transparency/,الشفافية,1
+/pillars/privacy/,/pricing/,الأسعار,1
+/pillars/privacy/,/pricing/,طلب عرض سعر,1
+/pillars/privacy/,/privacy/,سياسة الخصوصية,1
+/pillars/privacy/,/products/,Kernel والمنتجات,1
+/pillars/privacy/,/products/,المنتجات,1
+/pillars/privacy/,/products/firewall/,Firewall,1
+/pillars/privacy/,/products/secure-chat/,Secure Chat,1
+/pillars/privacy/,/services/,الخدمات,2
+/pillars/privacy/,/terms/,الشروط والأحكام,1
+/pillars/privacy/,/trust/,مركز الثقة,1
+/pillars/safety/,/,,2
+/pillars/safety/,/,الأركان,1
+/pillars/safety/,/,الحلول,1
+/pillars/safety/,/,الرئيسية,1
+/pillars/safety/,/about/,من نحن,1
+/pillars/safety/,/compliance/,الامتثال,1
+/pillars/safety/,/contact/,تواصل معنا,2
+/pillars/safety/,/docs/,مركز المعرفة,3
+/pillars/safety/,/governance-lab/,أدلة مختبر الحوكمة,1
+/pillars/safety/,/governance-lab/risk-treatment/,عرّف مع فريقك متى يكفي الضابط لمعالجة الخطر,1
+/pillars/safety/,/knowledge/ai-risk-assessment/,ابدأ بورقة عمل تقييم مخاطر الذكاء الاصطناعي,1
+/pillars/safety/,/pillars/privacy/,الخصوصية,1
+/pillars/safety/,/pillars/transparency/,الركن التالي: الشفافية والمساءلة ←,1
+/pillars/safety/,/pillars/transparency/,الشفافية,1
+/pillars/safety/,/pricing/,الأسعار,1
+/pillars/safety/,/pricing/,طلب عرض سعر,1
+/pillars/safety/,/privacy/,سياسة الخصوصية,1
+/pillars/safety/,/products/,Kernel والمنتجات,1
+/pillars/safety/,/products/,المنتجات,1
+/pillars/safety/,/products/human-gate/,Human Gate,1
+/pillars/safety/,/products/risk-engine/,Risk Engine,1
+/pillars/safety/,/services/,الخدمات,2
+/pillars/safety/,/terms/,الشروط والأحكام,1
+/pillars/safety/,/trust/,مركز الثقة,1
+/pillars/transparency/,/,,2
+/pillars/transparency/,/,الأركان,1
+/pillars/transparency/,/,الحلول,1
+/pillars/transparency/,/,الرئيسية,1
+/pillars/transparency/,/about/,من نحن,1
+/pillars/transparency/,/compliance/,الامتثال,1
+/pillars/transparency/,/contact/,تواصل معنا,2
+/pillars/transparency/,/docs/,مركز المعرفة,3
+/pillars/transparency/,/governance-lab/,أدلة مختبر الحوكمة,1
+/pillars/transparency/,/governance-lab/evidence-verification/,اقرأ نتيجة التحقق من حدث قرار داخل Ledger,1
+/pillars/transparency/,/pillars/privacy/,الخصوصية,1
+/pillars/transparency/,/pillars/privacy/,الركن التالي: الخصوصية وحماية البيانات ←,1
+/pillars/transparency/,/pillars/safety/,السلامة,1
+/pillars/transparency/,/pricing/,الأسعار,1
+/pillars/transparency/,/pricing/,طلب عرض سعر,1
+/pillars/transparency/,/privacy/,سياسة الخصوصية,1
+/pillars/transparency/,/products/,Kernel والمنتجات,1
+/pillars/transparency/,/products/,المنتجات,1
+/pillars/transparency/,/products/human-gate/,Human Gate,1
+/pillars/transparency/,/products/ledger/,Ledger,1
+/pillars/transparency/,/products/ledger/,تعرّف على نطاق AIGAS Ledger المستهدف,1
+/pillars/transparency/,/services/,الخدمات,2
+/pillars/transparency/,/terms/,الشروط والأحكام,1
+/pillars/transparency/,/trust/,مركز الثقة,1
+/pricing/,/,,2
+/pricing/,/,الحلول,1
+/pricing/,/,الرئيسية,1
+/pricing/,/about/,من نحن,1
+/pricing/,/compliance/,الامتثال,1
+/pricing/,/contact/,تواصل معنا,2
+/pricing/,/contact/,جهّز استفسارك واختر قناة التواصل ←,1
+/pricing/,/contact/,جهّز وصفًا,1
+/pricing/,/contact/,نطاق الاستخدام,1
+/pricing/,/docs/,مركز المعرفة,2
+/pricing/,/governance-lab/,أدلة مختبر الحوكمة,1
+/pricing/,/governance-lab/risk-matrix/,قيّم وظيفة واحدة لتضييق نطاق عرض السعر,1
+/pricing/,/pillars/privacy/,الخصوصية,1
+/pricing/,/pillars/safety/,السلامة,1
+/pricing/,/pillars/transparency/,الشفافية,1
+/pricing/,/privacy/,سياسة الخصوصية,1
+/pricing/,/products/,Kernel والمنتجات,1
+/pricing/,/products/,المنتجات,1
+/pricing/,/products/firewall/,Firewall,1
+/pricing/,/products/human-gate/,Human Gate,1
+/pricing/,/products/ledger/,Ledger,1
+/pricing/,/products/risk-engine/,Risk Engine,1
+/pricing/,/products/secure-chat/,Secure Chat,1
+/pricing/,/services/,اطّلع على ورشة الرد على الشكاوى وعينة التسليم,1
+/pricing/,/services/,الخدمات,2
+/pricing/,/terms/,الشروط والأحكام,1
+/pricing/,/trust/,مركز الثقة,1
+/privacy/,/,,2
+/privacy/,/,الحلول,1
+/privacy/,/,الرئيسية,1
+/privacy/,/about/,من نحن,1
+/privacy/,/compliance/,الامتثال,1
+/privacy/,/contact/,تواصل معنا,3
+/privacy/,/data-handling/,اقرأ تفاصيل معالجة البيانات داخل مساحة تجربة AIGAS,1
+/privacy/,/docs/,مركز المعرفة,2
+/privacy/,/governance-lab/,أدلة مختبر الحوكمة,1
+/privacy/,/knowledge/protect-company-data-chatgpt/,راجع قائمة الأسئلة التي تطرحها على أي مزود AI,1
+/privacy/,/pillars/privacy/,الخصوصية,1
+/privacy/,/pillars/safety/,السلامة,1
+/privacy/,/pillars/transparency/,الشفافية,1
+/privacy/,/pricing/,الأسعار,1
+/privacy/,/pricing/,طلب عرض سعر,1
+/privacy/,/products/,Kernel والمنتجات,1
+/privacy/,/products/,المنتجات,1
+/privacy/,/services/,الخدمات,2
+/privacy/,/terms/,الشروط والأحكام,1
+/privacy/,/trust/,بيان المعالجة,1
+/privacy/,/trust/,بيان المعالجة في مركز الثقة,1
+/privacy/,/trust/,مركز الثقة,1
+/products/,/,,2
+/products/,/,الحلول,1
+/products/,/,الرئيسية,1
+/products/,/about/,من نحن,1
+/products/,/compliance/,الامتثال,1
+/products/,/contact/,تواصل معنا,2
+/products/,/docs/,اقرأ مركز المعرفة,1
+/products/,/docs/,مركز المعرفة,2
+/products/,/docs/topics/ai-governance/,مسار حوكمة الذكاء الاصطناعي,1
+/products/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/,/governance-lab/,اختيار دليل وتجربة من مختبر الحوكمة,1
+/products/,/knowledge/choose-ai-governance-platform/,طابق المنتج مع متطلبات التكامل والقبول في منشأتك,1
+/products/,/pillars/privacy/,الخصوصية,1
+/products/,/pillars/safety/,السلامة,1
+/products/,/pillars/transparency/,الشفافية,1
+/products/,/pricing/,الأسعار,1
+/products/,/pricing/,راجع الفرق بين التجربة والعرض التجاري,1
+/products/,/pricing/,راجع حالة العرض التجاري,1
+/products/,/pricing/,طلب عرض سعر,1
+/products/,/privacy/,سياسة الخصوصية,1
+/products/,/products/firewall/,01فحص الطلب,1
+/products/,/products/firewall/,01فحص الطلبFirewall↖,1
+/products/,/products/firewall/,Firewall,3
+/products/,/products/human-gate/,03قرار بشري,1
+/products/,/products/human-gate/,03قرار بشريHuman Gate↖,1
+/products/,/products/human-gate/,Human Gate,3
+/products/,/products/ledger/,04أثر قابل للمراجعة,1
+/products/,/products/ledger/,04أثر قابل للمراجعةLedger↖,1
+/products/,/products/ledger/,Ledger,3
+/products/,/products/risk-engine/,02فهم المخاطر,1
+/products/,/products/risk-engine/,02فهم المخاطرRisk Engine↖,1
+/products/,/products/risk-engine/,Risk Engine,3
+/products/,/products/risk-engine/,تقييم الخطر,1
+/products/,/products/secure-chat/,05استخدام مسؤول,1
+/products/,/products/secure-chat/,05استخدام مسؤولSecure Chat↖,1
+/products/,/products/secure-chat/,Secure Chat,3
+/products/,/services/,الخدمات,2
+/products/,/terms/,الشروط والأحكام,1
+/products/,/trust/,مركز الثقة,1
+/products/firewall/,/,,2
+/products/firewall/,/,الحلول,1
+/products/firewall/,/,الرئيسية,1
+/products/firewall/,/about/,من نحن,1
+/products/firewall/,/compliance/,الامتثال,1
+/products/firewall/,/contact/,تواصل معنا,2
+/products/firewall/,/docs/,مركز المعرفة,2
+/products/firewall/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/products/firewall/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/firewall/,/governance-lab/chat-request-review/,قارن قرار الفحص بتجربة الموظف في المحادثة المؤسسية,1
+/products/firewall/,/governance-lab/input-policy/,اختبار سياسة مدخلات الذكاء الاصطناعي,1
+/products/firewall/,/governance-lab/output-review/,تنقيح مخرجات الذكاء الاصطناعي,1
+/products/firewall/,/knowledge/prompt-injection/,حقن التعليمات وطبقات الدفاع,1
+/products/firewall/,/knowledge/prompt-injection/,شرح حقن التعليمات وطبقات الدفاع,1
+/products/firewall/,/knowledge/protect-company-data-chatgpt/,قائمة حماية بيانات المنشأة,1
+/products/firewall/,/pillars/privacy/,الخصوصية,1
+/products/firewall/,/pillars/safety/,السلامة,1
+/products/firewall/,/pillars/transparency/,الشفافية,1
+/products/firewall/,/pricing/,الأسعار,1
+/products/firewall/,/pricing/,طلب عرض سعر,1
+/products/firewall/,/privacy/,سياسة الخصوصية,1
+/products/firewall/,/products/,Kernel والمنتجات,1
+/products/firewall/,/products/,المنتجات,2
+/products/firewall/,/products/,كل المنتجات ←,1
+/products/firewall/,/products/,مركز التجارب ↗,1
+/products/firewall/,/products/,← كل التجارب,1
+/products/firewall/,/products/risk-engine/,Risk Engine,1
+/products/firewall/,/services/,الخدمات,2
+/products/firewall/,/terms/,الشروط والأحكام,1
+/products/firewall/,/trust/,حالة الأدلة التشغيلية,1
+/products/firewall/,/trust/,مركز الثقة,1
+/products/human-gate/,/,,2
+/products/human-gate/,/,الحلول,1
+/products/human-gate/,/,الرئيسية,1
+/products/human-gate/,/about/,من نحن,1
+/products/human-gate/,/compliance/,الامتثال,1
+/products/human-gate/,/contact/,تواصل معنا,2
+/products/human-gate/,/docs/,مركز المعرفة,2
+/products/human-gate/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/products/human-gate/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/human-gate/,/governance-lab/approval-information/,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,1
+/products/human-gate/,/governance-lab/approval-review/,فصل المهام في الموافقة على الذكاء الاصطناعي,1
+/products/human-gate/,/governance-lab/evidence-verification/,اتبع قرار الاعتماد إلى أثره القابل للمراجعة,1
+/products/human-gate/,/knowledge/ai-governance-committee-raci/,لجنة الحوكمة ومصفوفة المسؤوليات,1
+/products/human-gate/,/knowledge/ai-use-policy-employees/,دليل سياسة الموظفين,1
+/products/human-gate/,/pillars/privacy/,الخصوصية,1
+/products/human-gate/,/pillars/safety/,السلامة,1
+/products/human-gate/,/pillars/transparency/,الشفافية,1
+/products/human-gate/,/pricing/,الأسعار,1
+/products/human-gate/,/pricing/,طلب عرض سعر,1
+/products/human-gate/,/privacy/,سياسة الخصوصية,1
+/products/human-gate/,/products/,Kernel والمنتجات,1
+/products/human-gate/,/products/,المنتجات,2
+/products/human-gate/,/products/,كل المنتجات ←,1
+/products/human-gate/,/products/,مركز التجارب ↗,1
+/products/human-gate/,/products/,← كل التجارب,1
+/products/human-gate/,/products/ledger/,Ledger,1
+/products/human-gate/,/services/,الخدمات,2
+/products/human-gate/,/terms/,الشروط والأحكام,1
+/products/human-gate/,/trust/,حالة الأدلة التشغيلية,1
+/products/human-gate/,/trust/,مركز الثقة,1
+/products/ledger/,/,,2
+/products/ledger/,/,الحلول,1
+/products/ledger/,/,الرئيسية,1
+/products/ledger/,/about/,من نحن,1
+/products/ledger/,/compliance/,الامتثال,1
+/products/ledger/,/contact/,تواصل معنا,2
+/products/ledger/,/docs/,مركز المعرفة,2
+/products/ledger/,/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/products/ledger/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/ledger/,/governance-lab/evidence-export/,تصدير أدلة تدقيق الذكاء الاصطناعي,1
+/products/ledger/,/governance-lab/evidence-verification/,التحقق من سجل قرارات الذكاء الاصطناعي,1
+/products/ledger/,/governance-lab/policy-versioning/,اربط حدث التدقيق بمرجع السياسة السارية,1
+/products/ledger/,/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي,1
+/products/ledger/,/pillars/privacy/,الخصوصية,1
+/products/ledger/,/pillars/safety/,السلامة,1
+/products/ledger/,/pillars/transparency/,الشفافية,1
+/products/ledger/,/pillars/transparency/,ركن الشفافية والمساءلة,1
+/products/ledger/,/pricing/,الأسعار,1
+/products/ledger/,/pricing/,طلب عرض سعر,1
+/products/ledger/,/privacy/,سياسة الخصوصية,1
+/products/ledger/,/products/,Kernel والمنتجات,1
+/products/ledger/,/products/,المنتجات,2
+/products/ledger/,/products/,كل المنتجات ←,1
+/products/ledger/,/products/,مركز التجارب ↗,1
+/products/ledger/,/products/,← كل التجارب,1
+/products/ledger/,/services/,الخدمات,2
+/products/ledger/,/terms/,الشروط والأحكام,1
+/products/ledger/,/trust/,حالة الأدلة التشغيلية,1
+/products/ledger/,/trust/,حالة الأدلة المعلنة,1
+/products/ledger/,/trust/,مركز الثقة,1
+/products/risk-engine/,/,,2
+/products/risk-engine/,/,الحلول,1
+/products/risk-engine/,/,الرئيسية,1
+/products/risk-engine/,/about/,من نحن,1
+/products/risk-engine/,/compliance/,الامتثال,1
+/products/risk-engine/,/contact/,تواصل معنا,2
+/products/risk-engine/,/docs/,مركز المعرفة,2
+/products/risk-engine/,/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1
+/products/risk-engine/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/risk-engine/,/governance-lab/approval-review/,حدّد نقطة التصعيد لمراجع بشري عند ارتفاع الخطر,1
+/products/risk-engine/,/governance-lab/risk-matrix/,مصفوفة مخاطر الذكاء الاصطناعي,1
+/products/risk-engine/,/governance-lab/risk-treatment/,تقييم الخطر المتبقي للذكاء الاصطناعي,1
+/products/risk-engine/,/knowledge/ai-risk-assessment/,استخدم ورقة عمل تقييم المخاطر التعليمية,1
+/products/risk-engine/,/knowledge/ai-risk-assessment/,طريقة تقييم مخاطر الذكاء الاصطناعي,1
+/products/risk-engine/,/pillars/privacy/,الخصوصية,1
+/products/risk-engine/,/pillars/safety/,السلامة,1
+/products/risk-engine/,/pillars/transparency/,الشفافية,1
+/products/risk-engine/,/pricing/,الأسعار,1
+/products/risk-engine/,/pricing/,طلب عرض سعر,1
+/products/risk-engine/,/privacy/,سياسة الخصوصية,1
+/products/risk-engine/,/products/,Kernel والمنتجات,1
+/products/risk-engine/,/products/,المنتجات,2
+/products/risk-engine/,/products/,كل المنتجات ←,1
+/products/risk-engine/,/products/,مركز التجارب ↗,1
+/products/risk-engine/,/products/,← كل التجارب,1
+/products/risk-engine/,/services/,الخدمات,2
+/products/risk-engine/,/terms/,الشروط والأحكام,1
+/products/risk-engine/,/trust/,حالة الأدلة التشغيلية,1
+/products/risk-engine/,/trust/,مركز الثقة,1
+/products/secure-chat/,/,,2
+/products/secure-chat/,/,الحلول,1
+/products/secure-chat/,/,الرئيسية,1
+/products/secure-chat/,/about/,من نحن,1
+/products/secure-chat/,/compliance/,الامتثال,1
+/products/secure-chat/,/contact/,تواصل معنا,2
+/products/secure-chat/,/docs/,مركز المعرفة,2
+/products/secure-chat/,/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1
+/products/secure-chat/,/governance-lab/,أدلة مختبر الحوكمة,1
+/products/secure-chat/,/governance-lab/chat-request-review/,مراجعة طلب المحادثة قبل الإرسال للنموذج,1
+/products/secure-chat/,/governance-lab/chat-response-review/,مراجعة إجابة النموذج في المحادثة المؤسسية,1
+/products/secure-chat/,/governance-lab/output-review/,قارن مراجعة المحادثة بفحص سياسة مخرجات النموذج,1
+/products/secure-chat/,/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام مساعدات المحادثة,1
+/products/secure-chat/,/knowledge/protect-company-data-chatgpt/,كيف تحمي بيانات منشأتك قبل إدخالها في مساعد AI,1
+/products/secure-chat/,/pillars/privacy/,الخصوصية,1
+/products/secure-chat/,/pillars/safety/,السلامة,1
+/products/secure-chat/,/pillars/transparency/,الشفافية,1
+/products/secure-chat/,/pricing/,الأسعار,1
+/products/secure-chat/,/pricing/,طلب عرض سعر,1
+/products/secure-chat/,/privacy/,حدود معلومات الخصوصية الحالية,1
+/products/secure-chat/,/privacy/,سياسة الخصوصية,1
+/products/secure-chat/,/products/,Kernel والمنتجات,1
+/products/secure-chat/,/products/,المنتجات,2
+/products/secure-chat/,/products/,كل المنتجات ←,1
+/products/secure-chat/,/products/,مركز التجارب ↗,1
+/products/secure-chat/,/products/,← كل التجارب,1
+/products/secure-chat/,/services/,الخدمات,2
+/products/secure-chat/,/terms/,الشروط والأحكام,1
+/products/secure-chat/,/trust/,حالة الأدلة التشغيلية,1
+/products/secure-chat/,/trust/,مركز الثقة,1
+/resources/,/,,2
+/resources/,/,الحلول,1
+/resources/,/,الرئيسية,1
+/resources/,/about/,من نحن,1
+/resources/,/compliance/,الامتثال,1
+/resources/,/contact/,تواصل معنا,2
+/resources/,/docs/,مركز المعرفة,2
+/resources/,/governance-lab/,أدلة مختبر الحوكمة,1
+/resources/,/governance-lab/policy-versioning/,جرّب توثيق النسخة المعتمدة بعد تعبئة القالب,1
+/resources/,/pillars/privacy/,الخصوصية,1
+/resources/,/pillars/safety/,السلامة,1
+/resources/,/pillars/transparency/,الشفافية,1
+/resources/,/pricing/,الأسعار,1
+/resources/,/pricing/,طلب عرض سعر,1
+/resources/,/privacy/,سياسة الخصوصية,1
+/resources/,/products/,Kernel والمنتجات,1
+/resources/,/products/,المنتجات,1
+/resources/,/resources/ai-risk-register/,افتح القالب والملفات ←,1
+/resources/,/resources/ai-risk-register/,سجل مخاطر الذكاء الاصطناعي,1
+/resources/,/resources/ai-risk-register/,قالب المخاطر,1
+/resources/,/resources/ai-use-policy/,افتح القالب والملفات ←,1
+/resources/,/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,1
+/resources/,/resources/responsibility-evidence-matrix/,افتح القالب والملفات ←,1
+/resources/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,1
+/resources/,/services/,الخدمات,2
+/resources/,/terms/,الشروط والأحكام,1
+/resources/,/trust/,مركز الثقة,1
+/resources/ai-risk-register/,/,,2
+/resources/ai-risk-register/,/,الحلول,1
+/resources/ai-risk-register/,/,الرئيسية,1
+/resources/ai-risk-register/,/about/,من نحن,1
+/resources/ai-risk-register/,/compliance/,الامتثال,1
+/resources/ai-risk-register/,/contact/,تواصل معنا,2
+/resources/ai-risk-register/,/docs/,مركز المعرفة,2
+/resources/ai-risk-register/,/governance-lab/,أدلة مختبر الحوكمة,1
+/resources/ai-risk-register/,/governance-lab/risk-treatment/,املأ سجل المخاطر باستخدام نتيجة تمرين معالجة,1
+/resources/ai-risk-register/,/knowledge/ai-audit-trail/,ما الذي تحفظه كدليل؟,1
+/resources/ai-risk-register/,/knowledge/ai-risk-assessment/,الدليل التفصيلي المرتبط بهذا الأصل,1
+/resources/ai-risk-register/,/knowledge/pdpl-and-ai/,الخصوصية والبيانات الشخصية: أسئلة التطبيق والمصادر,1
+/resources/ai-risk-register/,/pillars/privacy/,الخصوصية,1
+/resources/ai-risk-register/,/pillars/safety/,السلامة,1
+/resources/ai-risk-register/,/pillars/transparency/,الشفافية,1
+/resources/ai-risk-register/,/pricing/,الأسعار,1
+/resources/ai-risk-register/,/pricing/,طلب عرض سعر,1
+/resources/ai-risk-register/,/privacy/,سياسة الخصوصية,1
+/resources/ai-risk-register/,/products/,Kernel والمنتجات,1
+/resources/ai-risk-register/,/products/,المنتجات,1
+/resources/ai-risk-register/,/resources/,الأصول العملية,1
+/resources/ai-risk-register/,/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,1
+/resources/ai-risk-register/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,1
+/resources/ai-risk-register/,/services/,الخدمات,2
+/resources/ai-risk-register/,/solutions/enterprise/,الشركات: الأدوات والبيانات والتدريب,1
+/resources/ai-risk-register/,/solutions/finance/,المالية: بيانات العملاء والقرارات المؤثرة,1
+/resources/ai-risk-register/,/solutions/government/,الحكومة: صلاحية القرار وأثره على المستفيد,1
+/resources/ai-risk-register/,/solutions/healthcare/,الصحة: البيانات الصحية والمراجعة المهنية,1
+/resources/ai-risk-register/,/terms/,الشروط والأحكام,1
+/resources/ai-risk-register/,/trust/,مركز الثقة,1
+/resources/ai-use-policy/,/,,2
+/resources/ai-use-policy/,/,الحلول,1
+/resources/ai-use-policy/,/,الرئيسية,1
+/resources/ai-use-policy/,/about/,من نحن,1
+/resources/ai-use-policy/,/compliance/,الامتثال,1
+/resources/ai-use-policy/,/contact/,تواصل معنا,2
+/resources/ai-use-policy/,/docs/,مركز المعرفة,2
+/resources/ai-use-policy/,/governance-lab/,أدلة مختبر الحوكمة,1
+/resources/ai-use-policy/,/governance-lab/policy-versioning/,وثّق النسخة السارية من السياسة في تمرين النواة,1
+/resources/ai-use-policy/,/knowledge/ai-audit-trail/,ما الذي تحفظه كدليل؟,1
+/resources/ai-use-policy/,/knowledge/ai-use-policy-employees/,الدليل التفصيلي المرتبط بهذا الأصل,1
+/resources/ai-use-policy/,/knowledge/pdpl-and-ai/,الخصوصية والبيانات الشخصية: أسئلة التطبيق والمصادر,1
+/resources/ai-use-policy/,/pillars/privacy/,الخصوصية,1
+/resources/ai-use-policy/,/pillars/safety/,السلامة,1
+/resources/ai-use-policy/,/pillars/transparency/,الشفافية,1
+/resources/ai-use-policy/,/pricing/,الأسعار,1
+/resources/ai-use-policy/,/pricing/,طلب عرض سعر,1
+/resources/ai-use-policy/,/privacy/,سياسة الخصوصية,1
+/resources/ai-use-policy/,/products/,Kernel والمنتجات,1
+/resources/ai-use-policy/,/products/,المنتجات,1
+/resources/ai-use-policy/,/resources/,الأصول العملية,1
+/resources/ai-use-policy/,/resources/ai-risk-register/,سجل مخاطر الذكاء الاصطناعي,1
+/resources/ai-use-policy/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,1
+/resources/ai-use-policy/,/services/,الخدمات,2
+/resources/ai-use-policy/,/solutions/enterprise/,الشركات: الأدوات والبيانات والتدريب,1
+/resources/ai-use-policy/,/solutions/finance/,المالية: بيانات العملاء والقرارات المؤثرة,1
+/resources/ai-use-policy/,/solutions/government/,الحكومة: صلاحية القرار وأثره على المستفيد,1
+/resources/ai-use-policy/,/solutions/healthcare/,الصحة: البيانات الصحية والمراجعة المهنية,1
+/resources/ai-use-policy/,/terms/,الشروط والأحكام,1
+/resources/ai-use-policy/,/trust/,مركز الثقة,1
+/resources/responsibility-evidence-matrix/,/,,2
+/resources/responsibility-evidence-matrix/,/,الحلول,1
+/resources/responsibility-evidence-matrix/,/,الرئيسية,1
+/resources/responsibility-evidence-matrix/,/about/,من نحن,1
+/resources/responsibility-evidence-matrix/,/compliance/,الامتثال,1
+/resources/responsibility-evidence-matrix/,/contact/,تواصل معنا,2
+/resources/responsibility-evidence-matrix/,/docs/,مركز المعرفة,2
+/resources/responsibility-evidence-matrix/,/governance-lab/,أدلة مختبر الحوكمة,1
+/resources/responsibility-evidence-matrix/,/governance-lab/approval-review/,اختبر عمليًا فصل التنفيذ عن سلطة الاعتماد,1
+/resources/responsibility-evidence-matrix/,/knowledge/ai-audit-trail/,ما الذي تحفظه كدليل؟,1
+/resources/responsibility-evidence-matrix/,/knowledge/ai-governance-committee-raci/,الدليل التفصيلي المرتبط بهذا الأصل,1
+/resources/responsibility-evidence-matrix/,/knowledge/pdpl-and-ai/,الخصوصية والبيانات الشخصية: أسئلة التطبيق والمصادر,1
+/resources/responsibility-evidence-matrix/,/pillars/privacy/,الخصوصية,1
+/resources/responsibility-evidence-matrix/,/pillars/safety/,السلامة,1
+/resources/responsibility-evidence-matrix/,/pillars/transparency/,الشفافية,1
+/resources/responsibility-evidence-matrix/,/pricing/,الأسعار,1
+/resources/responsibility-evidence-matrix/,/pricing/,طلب عرض سعر,1
+/resources/responsibility-evidence-matrix/,/privacy/,سياسة الخصوصية,1
+/resources/responsibility-evidence-matrix/,/products/,Kernel والمنتجات,1
+/resources/responsibility-evidence-matrix/,/products/,المنتجات,1
+/resources/responsibility-evidence-matrix/,/resources/,الأصول العملية,1
+/resources/responsibility-evidence-matrix/,/resources/ai-risk-register/,سجل مخاطر الذكاء الاصطناعي,1
+/resources/responsibility-evidence-matrix/,/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,1
+/resources/responsibility-evidence-matrix/,/services/,الخدمات,2
+/resources/responsibility-evidence-matrix/,/solutions/enterprise/,الشركات: الأدوات والبيانات والتدريب,1
+/resources/responsibility-evidence-matrix/,/solutions/finance/,المالية: بيانات العملاء والقرارات المؤثرة,1
+/resources/responsibility-evidence-matrix/,/solutions/government/,الحكومة: صلاحية القرار وأثره على المستفيد,1
+/resources/responsibility-evidence-matrix/,/solutions/healthcare/,الصحة: البيانات الصحية والمراجعة المهنية,1
+/resources/responsibility-evidence-matrix/,/terms/,الشروط والأحكام,1
+/resources/responsibility-evidence-matrix/,/trust/,مركز الثقة,1
+/services/,/,,2
+/services/,/,الحلول,1
+/services/,/,الرئيسية,1
+/services/,/about/,من نحن,1
+/services/,/compliance/,الامتثال,1
+/services/,/contact/,استفسر عن نطاق الورشة,1
+/services/,/contact/,استفسر عن ورشة لفريقي,1
+/services/,/contact/,تواصل معنا,2
+/services/,/contact/,جهّز استفسارك واختر قناة التواصل,1
+/services/,/contact/,صفحة التواصل,1
+/services/,/docs/,مركز المعرفة,2
+/services/,/governance-lab/,أدلة مختبر الحوكمة,1
+/services/,/governance-lab/approval-review/,اطّلع على تمرين فصل المهام لتحديد هدف الورشة,1
+/services/,/knowledge/ai-governance-saudi/,خطوات تنفيذ حوكمة الذكاء الاصطناعي,1
+/services/,/knowledge/ai-risk-assessment/,ورقة عمل المخاطر,1
+/services/,/knowledge/ai-use-policy-employees/,دليل سياسة استخدام AI للموظفين,1
+/services/,/knowledge/ai-use-policy-employees/,دليل سياسة استخدام الذكاء الاصطناعي,1
+/services/,/pillars/privacy/,الخصوصية,1
+/services/,/pillars/safety/,السلامة,1
+/services/,/pillars/transparency/,الشفافية,1
+/services/,/pricing/,الأسعار,1
+/services/,/pricing/,طلب عرض سعر,1
+/services/,/privacy/,سياسة الخصوصية,1
+/services/,/products/,Kernel والمنتجات,1
+/services/,/products/,المنتجات,1
+/services/,/terms/,الشروط والأحكام,1
+/services/,/trust/,مركز الثقة,1
+/solutions/,/,,2
+/solutions/,/,الحلول,1
+/solutions/,/,الرئيسية,1
+/solutions/,/about/,من نحن,1
+/solutions/,/compliance/,الامتثال,1
+/solutions/,/contact/,أرسل استفساراً,1
+/solutions/,/contact/,تواصل معنا,2
+/solutions/,/docs/,مركز المعرفة,3
+/solutions/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/,/governance-lab/risk-matrix/,قارن احتياجات القطاعات بمصفوفة احتمال وأثر واحدة,1
+/solutions/,/pillars/privacy/,الخصوصية,1
+/solutions/,/pillars/safety/,السلامة,1
+/solutions/,/pillars/safety/,ركن السلامة والموثوقية,1
+/solutions/,/pillars/transparency/,الشفافية,1
+/solutions/,/pricing/,الأسعار,1
+/solutions/,/pricing/,طلب عرض سعر,1
+/solutions/,/privacy/,سياسة الخصوصية,1
+/solutions/,/products/,Kernel والمنتجات,1
+/solutions/,/products/,المنتجات,1
+/solutions/,/products/,تفاصيل المنتجات وحالتها ←,1
+/solutions/,/products/firewall/,AIGAS Firewall,1
+/solutions/,/products/human-gate/,AIGAS Human Gate,1
+/solutions/,/products/ledger/,AIGAS Ledger,1
+/solutions/,/products/risk-engine/,AIGAS Risk Engine,1
+/solutions/,/products/secure-chat/,AIGAS Secure Chat,1
+/solutions/,/services/,الخدمات,2
+/solutions/,/solutions/enterprise/,أسئلة المنشآت والشركات ←,1
+/solutions/,/solutions/finance/,أسئلة القطاع المالي ←,1
+/solutions/,/solutions/government/,أسئلة الجهات الحكومية ←,1
+/solutions/,/solutions/healthcare/,أسئلة الرعاية الصحية ←,1
+/solutions/,/solutions/manufacturing/,أسئلة التصنيع ←,1
+/solutions/,/terms/,الشروط والأحكام,1
+/solutions/,/trust/,حالة الأدلة المعلنة,1
+/solutions/,/trust/,مركز الثقة,1
+/solutions/enterprise/,/,,2
+/solutions/enterprise/,/,الحلول,1
+/solutions/enterprise/,/,الرئيسية,1
+/solutions/enterprise/,/about/,من نحن,1
+/solutions/enterprise/,/compliance/,الامتثال,1
+/solutions/enterprise/,/contact/,أرسل استفساراً,1
+/solutions/enterprise/,/contact/,تواصل معنا,2
+/solutions/enterprise/,/docs/,مركز المعرفة,2
+/solutions/enterprise/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/enterprise/,/governance-lab/chat-request-review/,خطوات التقييم في مختبر AIGAS,1
+/solutions/enterprise/,/governance-lab/workspace-access/,راجع من يحق له استخدام الأداة المعتمدة داخل المنشأة,1
+/solutions/enterprise/,/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي,1
+/solutions/enterprise/,/knowledge/ai-use-policy-employees/,دليل سياسة استخدام الموظفين,1
+/solutions/enterprise/,/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1
+/solutions/enterprise/,/knowledge/ai-use-policy-employees/,صِغ سياسة استخدام للموظفين,1
+/solutions/enterprise/,/knowledge/shadow-ai-detection/,اكتشاف Shadow AI في المنشآت,1
+/solutions/enterprise/,/pillars/privacy/,الخصوصية,1
+/solutions/enterprise/,/pillars/safety/,السلامة,1
+/solutions/enterprise/,/pillars/transparency/,الشفافية,1
+/solutions/enterprise/,/pricing/,الأسعار,1
+/solutions/enterprise/,/pricing/,طلب عرض سعر,1
+/solutions/enterprise/,/privacy/,سياسة الخصوصية,1
+/solutions/enterprise/,/products/,Kernel والمنتجات,1
+/solutions/enterprise/,/products/,المنتجات,1
+/solutions/enterprise/,/products/secure-chat/,AIGAS Secure Chat,1
+/solutions/enterprise/,/products/secure-chat/,محادثة ذكاء اصطناعي مؤسسية,1
+/solutions/enterprise/,/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,2
+/solutions/enterprise/,/services/,الخدمات,2
+/solutions/enterprise/,/solutions/,القطاعات,1
+/solutions/enterprise/,/solutions/manufacturing/,حوكمة الذكاء الاصطناعي في التصنيع,1
+/solutions/enterprise/,/terms/,الشروط والأحكام,1
+/solutions/enterprise/,/trust/,مركز الثقة,1
+/solutions/finance/,/,,2
+/solutions/finance/,/,الحلول,1
+/solutions/finance/,/,الرئيسية,1
+/solutions/finance/,/about/,من نحن,1
+/solutions/finance/,/compliance/,الامتثال,1
+/solutions/finance/,/contact/,أرسل استفساراً,1
+/solutions/finance/,/contact/,تواصل معنا,2
+/solutions/finance/,/docs/,مركز المعرفة,2
+/solutions/finance/,/docs/topics/ai-governance/,مسار حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/solutions/finance/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/finance/,/governance-lab/approval-review/,افحص فصل المهام في مراجعة توصية تمس معاملة مصرفية,1
+/solutions/finance/,/governance-lab/risk-matrix/,خطوات التقييم في مختبر AIGAS,1
+/solutions/finance/,/knowledge/ai-governance-financial-sector/,دليل حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,2
+/solutions/finance/,/knowledge/ai-governance-financial-sector/,دليل حوكمة القطاع المالي,1
+/solutions/finance/,/knowledge/data-governance-vs-ai-governance/,الفرق بين حوكمة البيانات وحوكمة الذكاء الاصطناعي,1
+/solutions/finance/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي: متى يخضع الإدخال؟,1
+/solutions/finance/,/pillars/privacy/,الخصوصية,1
+/solutions/finance/,/pillars/safety/,السلامة,1
+/solutions/finance/,/pillars/transparency/,الشفافية,1
+/solutions/finance/,/pricing/,الأسعار,1
+/solutions/finance/,/pricing/,طلب عرض سعر,1
+/solutions/finance/,/privacy/,سياسة الخصوصية,1
+/solutions/finance/,/products/,Kernel والمنتجات,1
+/solutions/finance/,/products/,المنتجات,1
+/solutions/finance/,/products/risk-engine/,AIGAS Risk Engine,1
+/solutions/finance/,/products/risk-engine/,تقييم مخاطر الذكاء الاصطناعي,1
+/solutions/finance/,/resources/ai-risk-register/,قالب سجل مخاطر الذكاء الاصطناعي,1
+/solutions/finance/,/services/,الخدمات,2
+/solutions/finance/,/solutions/,القطاعات,1
+/solutions/finance/,/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية,1
+/solutions/finance/,/terms/,الشروط والأحكام,1
+/solutions/finance/,/trust/,مركز الثقة,1
+/solutions/government/,/,,2
+/solutions/government/,/,الحلول,1
+/solutions/government/,/,الرئيسية,1
+/solutions/government/,/about/,من نحن,1
+/solutions/government/,/compliance/,الامتثال,1
+/solutions/government/,/contact/,أرسل استفساراً,1
+/solutions/government/,/contact/,تواصل معنا,2
+/solutions/government/,/docs/,مركز المعرفة,2
+/solutions/government/,/docs/topics/ai-governance/,مسار حوكمة الذكاء الاصطناعي والرقابة البشرية,1
+/solutions/government/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/government/,/governance-lab/approval-review/,خطوات التقييم في مختبر AIGAS,1
+/solutions/government/,/governance-lab/evidence-verification/,تتبّع الدليل الذي يحتاجه مراجع قرار الخدمة,1
+/solutions/government/,/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC,1
+/solutions/government/,/knowledge/ai-governance-saudi/,ابدأ بدليل الحوكمة السعودي,1
+/solutions/government/,/knowledge/ai-governance-saudi/,دليل الحوكمة السعودي,1
+/solutions/government/,/knowledge/ai-governance-saudi/,دليل تنفيذ حوكمة الذكاء الاصطناعي في السعودية,1
+/solutions/government/,/pillars/privacy/,الخصوصية,1
+/solutions/government/,/pillars/safety/,السلامة,1
+/solutions/government/,/pillars/transparency/,الشفافية,1
+/solutions/government/,/pricing/,الأسعار,1
+/solutions/government/,/pricing/,طلب عرض سعر,1
+/solutions/government/,/privacy/,سياسة الخصوصية,1
+/solutions/government/,/products/,Kernel والمنتجات,1
+/solutions/government/,/products/,المنتجات,1
+/solutions/government/,/products/human-gate/,AIGAS Human Gate,1
+/solutions/government/,/products/human-gate/,الرقابة البشرية والموافقات,1
+/solutions/government/,/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة,1
+/solutions/government/,/services/,استشارات وورش حوكمة الذكاء الاصطناعي,1
+/solutions/government/,/services/,الخدمات,2
+/solutions/government/,/solutions/,القطاعات,1
+/solutions/government/,/solutions/,بقية مسارات القطاعات,1
+/solutions/government/,/terms/,الشروط والأحكام,1
+/solutions/government/,/trust/,مركز الثقة,1
+/solutions/healthcare/,/,,2
+/solutions/healthcare/,/,الحلول,1
+/solutions/healthcare/,/,الرئيسية,1
+/solutions/healthcare/,/about/,من نحن,1
+/solutions/healthcare/,/compliance/,الامتثال,1
+/solutions/healthcare/,/contact/,أرسل استفساراً,1
+/solutions/healthcare/,/contact/,تواصل معنا,2
+/solutions/healthcare/,/docs/,مركز المعرفة,2
+/solutions/healthcare/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/healthcare/,/governance-lab/input-policy/,خطوات التقييم في مختبر AIGAS,1
+/solutions/healthcare/,/governance-lab/risk-matrix/,قارن أثر الحالة الإدارية والسريرية في تقييم المخاطر,1
+/solutions/healthcare/,/knowledge/ai-governance-healthcare/,دليل حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية,2
+/solutions/healthcare/,/knowledge/ai-governance-healthcare/,دليل حوكمة الرعاية الصحية,1
+/solutions/healthcare/,/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,1
+/solutions/healthcare/,/knowledge/pdpl-and-ai/,PDPL والذكاء الاصطناعي: متى يخضع الإدخال؟,1
+/solutions/healthcare/,/pillars/privacy/,الخصوصية,1
+/solutions/healthcare/,/pillars/safety/,السلامة,1
+/solutions/healthcare/,/pillars/transparency/,الشفافية,1
+/solutions/healthcare/,/pricing/,الأسعار,1
+/solutions/healthcare/,/pricing/,طلب عرض سعر,1
+/solutions/healthcare/,/privacy/,سياسة الخصوصية,1
+/solutions/healthcare/,/products/,Kernel والمنتجات,1
+/solutions/healthcare/,/products/,المنتجات,1
+/solutions/healthcare/,/products/firewall/,AIGAS Firewall,1
+/solutions/healthcare/,/products/firewall/,جدار حماية الذكاء الاصطناعي,1
+/solutions/healthcare/,/resources/ai-risk-register/,قالب سجل مخاطر الذكاء الاصطناعي,1
+/solutions/healthcare/,/services/,استشارات وورش حوكمة الذكاء الاصطناعي,1
+/solutions/healthcare/,/services/,الخدمات,2
+/solutions/healthcare/,/solutions/,القطاعات,1
+/solutions/healthcare/,/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف,1
+/solutions/healthcare/,/terms/,الشروط والأحكام,1
+/solutions/healthcare/,/trust/,مركز الثقة,1
+/solutions/manufacturing/,/,,2
+/solutions/manufacturing/,/,الحلول,1
+/solutions/manufacturing/,/,الرئيسية,1
+/solutions/manufacturing/,/about/,من نحن,1
+/solutions/manufacturing/,/compliance/,الامتثال,1
+/solutions/manufacturing/,/contact/,أرسل استفساراً,1
+/solutions/manufacturing/,/contact/,تواصل معنا,2
+/solutions/manufacturing/,/docs/,مركز المعرفة,2
+/solutions/manufacturing/,/governance-lab/,أدلة مختبر الحوكمة,1
+/solutions/manufacturing/,/governance-lab/approval-review/,حدّد متى تحتاج توصية الصيانة إلى اعتماد بشري,1
+/solutions/manufacturing/,/governance-lab/risk-treatment/,خطوات التقييم في مختبر AIGAS,1
+/solutions/manufacturing/,/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC,1
+/solutions/manufacturing/,/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي,1
+/solutions/manufacturing/,/knowledge/ai-risk-assessment/,ابدأ بدليل تقييم المخاطر,1
+/solutions/manufacturing/,/knowledge/ai-risk-assessment/,دليل تقييم مخاطر الذكاء الاصطناعي,1
+/solutions/manufacturing/,/knowledge/ai-risk-assessment/,طريقة تقييم مخاطر الذكاء الاصطناعي,1
+/solutions/manufacturing/,/pillars/privacy/,الخصوصية,1
+/solutions/manufacturing/,/pillars/safety/,السلامة,1
+/solutions/manufacturing/,/pillars/transparency/,الشفافية,1
+/solutions/manufacturing/,/pricing/,الأسعار,1
+/solutions/manufacturing/,/pricing/,طلب عرض سعر,1
+/solutions/manufacturing/,/privacy/,سياسة الخصوصية,1
+/solutions/manufacturing/,/products/,Kernel والمنتجات,1
+/solutions/manufacturing/,/products/,المنتجات,1
+/solutions/manufacturing/,/products/firewall/,جدار حماية الذكاء الاصطناعي,1
+/solutions/manufacturing/,/products/human-gate/,AIGAS Human Gate,1
+/solutions/manufacturing/,/products/human-gate/,الرقابة البشرية قبل التنفيذ,1
+/solutions/manufacturing/,/resources/ai-risk-register/,قالب سجل مخاطر الذكاء الاصطناعي,2
+/solutions/manufacturing/,/services/,الخدمات,2
+/solutions/manufacturing/,/solutions/,القطاعات,1
+/solutions/manufacturing/,/terms/,الشروط والأحكام,1
+/solutions/manufacturing/,/trust/,مركز الثقة,1
+/terms/,/,,2
+/terms/,/,الحلول,1
+/terms/,/,الرئيسية,1
+/terms/,/about/,من نحن,1
+/terms/,/compliance/,الامتثال,1
+/terms/,/contact/,تواصل معنا,2
+/terms/,/contact/,قنوات التواصل,1
+/terms/,/data-handling/,اطّلع على حدود معالجة البيانات في مساحة التجربة,1
+/terms/,/docs/,أدلة BRIGHTAI,1
+/terms/,/docs/,مركز المعرفة,2
+/terms/,/governance-lab/,أدلة مختبر الحوكمة,1
+/terms/,/pillars/privacy/,الخصوصية,1
+/terms/,/pillars/safety/,السلامة,1
+/terms/,/pillars/transparency/,الشفافية,1
+/terms/,/pricing/,الأسعار,1
+/terms/,/pricing/,طلب عرض سعر,1
+/terms/,/privacy/,سياسة الخصوصية,1
+/terms/,/privacy/,معلومات الخصوصية الأولية,1
+/terms/,/products/,Kernel والمنتجات,1
+/terms/,/products/,المنتجات,1
+/terms/,/services/,الخدمات,2
+/terms/,/trust/,راجع حالة الأدلة,1
+/terms/,/trust/,مركز الثقة,1
+/trust/,/,,2
+/trust/,/,https://brightai.live/,1
+/trust/,/,الحلول,1
+/trust/,/,الرئيسية,1
+/trust/,/about/,من نحن,1
+/trust/,/compliance/,الامتثال,1
+/trust/,/compliance/,تعرّف على الربط بين المتطلب والضابط والدليل,1
+/trust/,/contact/,أرسل استفساراً عاماً,1
+/trust/,/contact/,اطلب مستندات النطاق,1
+/trust/,/contact/,تواصل معنا,2
+/trust/,/contact/,جهّز استفساراً عن نطاق منتج,1
+/trust/,/data-handling/,راجع ما يُحفظ في مساحة تجربة الحوكمة وما لا يُتحقق منه,1
+/trust/,/docs/,مركز المعرفة,2
+/trust/,/governance-lab/,أدلة مختبر الحوكمة,1
+/trust/,/governance-lab/evidence-verification/,اطّلع على مثال عملي للتحقق من دليل داخل المختبر,1
+/trust/,/pillars/privacy/,الخصوصية,1
+/trust/,/pillars/safety/,السلامة,1
+/trust/,/pillars/transparency/,الشفافية,1
+/trust/,/pricing/,الأسعار,1
+/trust/,/pricing/,طلب عرض سعر,1
+/trust/,/privacy/,سياسة الخصوصية,1
+/trust/,/products/,Kernel والمنتجات,1
+/trust/,/products/,المنتجات,1
+/trust/,/services/,الخدمات,2
+/trust/,/terms/,الشروط والأحكام,1

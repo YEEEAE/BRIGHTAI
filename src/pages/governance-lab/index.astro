@@ -1,0 +1,33 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { labProducts, labOverviewPath, labSignInFor } from '../../shared/lab-routes.mjs';
+import { labGuides, labGuidePath } from '../../data/lab-guides.mjs';
+
+export const prerender = true;
+const heading = 'مختبر حوكمة الذكاء الاصطناعي';
+const description = 'أدلة عملية لمختبر AIGAS تغطي فحص الطلبات وتقييم المخاطر والموافقات البشرية وسجل الأدلة والمحادثة المؤسسية وصلاحيات النواة.';
+---
+<PageShell title={`${heading} | أدلة تجربة AIGAS — BRIGHTAI`} description={description} crumbs={[{ name: heading }]}>
+  <section class="block">
+    <h1>{heading}</h1>
+    <p class="lead">استخدم <bdi dir="ltr">AIGAS Governance Lab</bdi> لتقييم ضوابط الذكاء الاصطناعي على حالات اصطناعية. اختر دليلًا يوضح ما ينبغي فحصه وكيف تقرأ الدليل الناتج، ثم سجّل الدخول إلى مساحة العمل عند توفر الوصول.</p>
+    <p><a class="button" href={labSignInFor(labOverviewPath)}>سجّل الدخول إلى المختبر</a></p>
+    <p>ابدأ بحالة استخدام واحدة. حدّد من يملك الوصول، وما الذي يُفحص قبل الإرسال، وأي إجراء يتطلب مراجعة، وأين تجد دليل القرار.</p>
+  </section>
+  {labProducts.map(product => (
+    <section class="block" id={product.slug}>
+      <h2>{product.heading} <bdi dir="ltr">({product.name})</bdi></h2>
+      <p>{product.description}</p>
+      <ul>
+        {labGuides.filter(guide => guide.product === product.slug).map(guide => (
+          <li><a href={labGuidePath(guide.slug)}>{guide.heading}</a></li>
+        ))}
+      </ul>
+      <p><a href={product.slug === 'kernel' ? '/kernel/' : `/products/${product.slug}/`}>تعرّف على <bdi dir="ltr">{product.name}</bdi></a></p>
+    </section>
+  ))}
+  <section class="block">
+    <h2>تجهيز تجربة مؤسسية</h2>
+    <p>استخدم عينات اصطناعية في التمرين. راجع <a href="/data-handling/">طريقة معالجة بيانات التجربة</a> و<a href="/knowledge/choose-ai-governance-platform/">معايير اختيار منصة الحوكمة</a> عند تجهيز قرار الشراء.</p>
+  </section>
+</PageShell>

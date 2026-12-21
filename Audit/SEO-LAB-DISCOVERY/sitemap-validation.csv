@@ -1,0 +1,84 @@
+url,live_final_status,live_self_canonical,live_robots,expected_local,built_self_canonical
+https://brightai.live/,200,True,"index, follow",True,True
+https://brightai.live/about/,200,True,"index, follow",True,True
+https://brightai.live/authors/,200,True,"index, follow",True,True
+https://brightai.live/authors/brightai-team/,200,True,"index, follow",True,True
+https://brightai.live/authors/yazeed-alshareef/,200,True,"index, follow",True,True
+https://brightai.live/compliance/,200,True,"index, follow",True,True
+https://brightai.live/contact/,200,True,"index, follow",True,True
+https://brightai.live/data-handling/,200,True,"index, follow",True,True
+https://brightai.live/docs/,200,True,"index, follow",True,True
+https://brightai.live/docs/topics/ai-data-security/,200,True,"index, follow",True,True
+https://brightai.live/docs/topics/ai-governance/,200,True,"index, follow",True,True
+https://brightai.live/docs/topics/ai-risk/,200,True,"index, follow",True,True
+https://brightai.live/governance-lab/,404,False,"noindex, follow",True,True
+https://brightai.live/governance-lab/approval-information/,,,,True,True
+https://brightai.live/governance-lab/approval-review/,,,,True,True
+https://brightai.live/governance-lab/chat-request-review/,,,,True,True
+https://brightai.live/governance-lab/chat-response-review/,,,,True,True
+https://brightai.live/governance-lab/evidence-export/,,,,True,True
+https://brightai.live/governance-lab/evidence-verification/,,,,True,True
+https://brightai.live/governance-lab/input-policy/,,,,True,True
+https://brightai.live/governance-lab/output-review/,,,,True,True
+https://brightai.live/governance-lab/policy-versioning/,,,,True,True
+https://brightai.live/governance-lab/risk-matrix/,,,,True,True
+https://brightai.live/governance-lab/risk-treatment/,,,,True,True
+https://brightai.live/governance-lab/workspace-access/,,,,True,True
+https://brightai.live/kernel/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-audit-trail/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-bias-fairness/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-contract-clauses/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-cybersecurity-nca/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-data-residency-saudi/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-employee-training/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-governance-committee-raci/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-governance-financial-sector/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-governance-healthcare/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-governance-saudi/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-hallucinations-controls/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-impact-assessment/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-inventory-register/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-risk-assessment/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-use-policy-employees/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/ai-vendor-assessment/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/choose-ai-governance-platform/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/data-breach-72-hours-ai/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/data-classification-for-ai/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/deepfake-policy-organizations/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/iso-42001-saudi/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/pdpl-and-ai/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/prompt-injection/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/protect-company-data-chatgpt/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/saudi-ai-regulators-map/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,200,True,"index, follow",True,True
+https://brightai.live/knowledge/shadow-ai-detection/,200,True,"index, follow",True,True
+https://brightai.live/pillars/privacy/,200,True,"index, follow",True,True
+https://brightai.live/pillars/safety/,200,True,"index, follow",True,True
+https://brightai.live/pillars/transparency/,200,True,"index, follow",True,True
+https://brightai.live/pricing/,200,True,"index, follow",True,True
+https://brightai.live/privacy/,200,True,"index, follow",True,True
+https://brightai.live/products/,200,True,"index, follow",True,True
+https://brightai.live/products/firewall/,200,True,"index, follow",True,True
+https://brightai.live/products/human-gate/,200,True,"index, follow",True,True
+https://brightai.live/products/ledger/,200,True,"index, follow",True,True
+https://brightai.live/products/risk-engine/,200,True,"index, follow",True,True
+https://brightai.live/products/secure-chat/,200,True,"index, follow",True,True
+https://brightai.live/resources/,200,True,"index, follow",True,True
+https://brightai.live/resources/ai-risk-register/,200,True,"index, follow",True,True
+https://brightai.live/resources/ai-use-policy/,200,True,"index, follow",True,True
+https://brightai.live/resources/responsibility-evidence-matrix/,200,True,"index, follow",True,True
+https://brightai.live/services/,200,True,"index, follow",True,True
+https://brightai.live/solutions/,200,True,"index, follow",True,True
+https://brightai.live/solutions/enterprise/,200,True,"index, follow",True,True
+https://brightai.live/solutions/finance/,200,True,"index, follow",True,True
+https://brightai.live/solutions/government/,200,True,"index, follow",True,True
+https://brightai.live/solutions/healthcare/,200,True,"index, follow",True,True
+https://brightai.live/solutions/manufacturing/,200,True,"index, follow",True,True
+https://brightai.live/terms/,200,True,"index, follow",True,True
+https://brightai.live/trust/,200,True,"index, follow",True,True

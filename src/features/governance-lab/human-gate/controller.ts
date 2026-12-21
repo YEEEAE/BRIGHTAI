@@ -10,8 +10,12 @@ import type {
   Approval, Assessment, Asset, Decision, FirewallEvidence, ReviewStatus, WorkspaceServices,
 } from './types';
 import {
-  authorityView, executiveSummaryFacts, governanceIndicators, hasPendingInformation, sourceProductLabel,
+  advisoryIsStale, advisorySnapshotFor, authorityView, decisionAlternativesView, decisionIntelligenceFacts,
+  decisionReadinessView, evidenceSummaryView, executiveSummaryFacts, governanceIndicators,
+  hasPendingInformation, missingInformationView, policyContextView, riskContextView, sourceProductLabel,
 } from './presentation';
+import type { AdvisoryContextSnapshot, DecisionAlternativeId } from './presentation';
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 
 type HumanGateServices = WorkspaceServices & {
   prepareReview?: (assessment: Assessment) => void;
@@ -84,6 +88,17 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let requestedApproval = hasContextParam('approval');
   let unavailableApproval = false;
   let storedApproval = requestedApproval ? null : loadSelection('human-gate')?.approvalId;
+  // R12.8.2-G-D15: level + previewed alternative ride along with the approval
+  // selection (same namespaced store). Drafts/reasons are never persisted.
+  let level: 1 | 2 = (!requestedApproval && loadSelection('human-gate')?.level === '2') ? 2 : 1;
+  let selectedAlternative: DecisionAlternativeId | null = null;
+  let selectedRiskCell: string | null = null;
+  let advisoryContext: AdvisoryContextSnapshot | null = null;
+  const openImplications = new Set<DecisionAlternativeId>();
+  if (!requestedApproval) {
+    const alt = loadSelection('human-gate')?.alternative;
+    if (alt === 'approve' || alt === 'reject' || alt === 'information') selectedAlternative = alt;
+  }
   let deciding = false;
   let advisoryRequest: object | undefined;
   const asking = () => advisoryRequest !== undefined;
@@ -109,6 +124,61 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let pendingConfirmation: { approvalId: string; decision: Decision; reason: string } | null = null;
   const selected = () => approvals.find(item => item.id === selectedId) ?? null;
 
+  // --- R12.8.2-G-D15 Level-2 Decision Context -------------------------------
+  const levelView1 = root.querySelector<HTMLElement>('[data-hg-level-view="1"]');
+  const levelView2 = root.querySelector<HTMLElement>('[data-hg-level-view="2"]');
+  const dcIntelligence = root.querySelector<HTMLElement>('[data-hg-dc-intelligence]');
+  const dcInfoState = root.querySelector<HTMLElement>('[data-hg-dc-info-state]');
+  const dcInfoNotes = root.querySelector<HTMLElement>('[data-hg-dc-info-notes]');
+  const dcAuthState = root.querySelector<HTMLElement>('[data-hg-dc-auth-state]');
+  const dcAuthNote = root.querySelector<HTMLElement>('[data-hg-dc-auth-note]');
+  const dcRiskFacts = root.querySelector<HTMLElement>('[data-hg-dc-risk-facts]');
+  const dcRiskViz = root.querySelector<HTMLElement>('[data-hg-dc-risk-viz]');
+  const dcRiskMissing = root.querySelector<HTMLElement>('[data-hg-dc-risk-missing]');
+  const dcRiskLinkHost = root.querySelector<HTMLElement>('[data-hg-dc-risk-link-host]');
+  const dcMatrix = root.querySelector<HTMLElement>('[data-hg-dc-matrix]');
+  const dcBars = root.querySelector<HTMLElement>('[data-hg-dc-bars]');
+  const dcRiskInspector = root.querySelector<HTMLElement>('[data-hg-dc-risk-inspector]');
+  const dcRiskClear = root.querySelector<HTMLButtonElement>('[data-hg-dc-risk-clear]');
+  const dcPolicy = root.querySelector<HTMLElement>('[data-hg-dc-policy]');
+  const dcPolicyNote = root.querySelector<HTMLElement>('[data-hg-dc-policy-note]');
+  const dcAlternatives = root.querySelector<HTMLElement>('[data-hg-dc-alternatives]');
+  const dcCompareBody = root.querySelector<HTMLElement>('[data-hg-dc-compare-body]');
+  const dcImplications = root.querySelector<HTMLElement>('[data-hg-dc-implications]');
+  const dcMissing = root.querySelector<HTMLElement>('[data-hg-dc-missing]');
+  const dcEvidence = root.querySelector<HTMLElement>('[data-hg-dc-evidence]');
+  const dcAdvisoryButton = root.querySelector<HTMLButtonElement>('[data-hg-advisory-l2]');
+  const dcAdvisoryResult = root.querySelector<HTMLElement>('[data-hg-dc-advisory-result]');
+  const dcProvenance = root.querySelector<HTMLElement>('[data-hg-dc-provenance]');
+  const dcAdvisoryStale = root.querySelector<HTMLElement>('[data-hg-dc-advisory-stale]');
+  const dcHandoffSummary = root.querySelector<HTMLElement>('[data-hg-dc-handoff-summary]');
+  const dcSelectedAlt = root.querySelector<HTMLElement>('[data-hg-dc-selected-alt]');
+  const dcHeading = root.querySelector<HTMLElement>('[data-hg-dc-heading]');
+
+  function persistSelection() {
+    if (selectedId) saveSelection('human-gate', {
+      approvalId: selectedId, level: String(level), alternative: selectedAlternative ?? undefined,
+    });
+  }
+
+  function setLevel(next: 1 | 2, focus = true) {
+    level = next;
+    if (levelView1) levelView1.hidden = next !== 1;
+    if (levelView2) levelView2.hidden = next !== 2;
+    for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
+      const active = button.dataset.hgLevelBtn === String(next);
+      button.classList.toggle('hg-level-current', active);
+      if (active) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
+    }
+    persistSelection();
+    const surface = next === 2 ? levelView2 : levelView1;
+    if (surface) revealAigasSurface(surface);
+    if (focus) {
+      if (next === 2) dcHeading?.focus({ preventScroll: false });
+      else requestTitle.focus({ preventScroll: false });
+    }
+  }
+
   function showError(message = '') {
     error.textContent = message;
     delete error.dataset.presentationState;
@@ -131,6 +201,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     for (const input of decisionInputs) input.disabled = !canDecide;
     rationale.disabled = !approval || approval.derived_status !== 'PENDING' || !writable || deciding;
     advisoryButton.disabled = !writable || !approval || approval.derived_status !== 'PENDING' || busy;
+    if (dcAdvisoryButton) dcAdvisoryButton.disabled = advisoryButton.disabled;
     createForm.setAttribute('aria-busy', String(creating));
     for (const control of Array.from(createForm.elements)) {
       if (control instanceof HTMLButtonElement || control instanceof HTMLInputElement
@@ -143,16 +214,27 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   function clearAdvisory() {
     advisoryRequest = undefined;
+    advisoryContext = null;
     advisoryResult.removeAttribute('aria-busy');
     advisoryResult.textContent = 'لم تُطلب توصية بعد.';
+    if (dcAdvisoryResult) {
+      dcAdvisoryResult.removeAttribute('aria-busy');
+      dcAdvisoryResult.textContent = 'لم تُطلب توصية بعد.';
+    }
+    if (dcProvenance) dcProvenance.textContent = '';
+    if (dcAdvisoryStale) dcAdvisoryStale.hidden = true;
   }
 
   function setSelected(id: string, focus = false) {
     closeConfirmation();
     unavailableApproval = false;
-    saveSelection('human-gate', { approvalId: id });
-    if (selectedId !== id) clearAdvisory();
+    if (selectedId !== id) {
+      clearAdvisory();
+      selectedAlternative = null;
+    }
     selectedId = id;
+    selectedRiskCell = null;
+    persistSelection();
     deciding = false;
     showError(blockText(selected()));
     for (const input of decisionInputs) input.checked = false;
@@ -440,6 +522,250 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     setState('4', ledgerHref, ledgerHref ? 'فتح حدث إنشاء الطلب في سجل الأدلة' : 'لا يتوفر حدث إنشاء مرتبط.');
   }
 
+  const dcCategoryLabels: Record<string, string> = {
+    recorded: 'حقائق مسجّلة', deterministic: 'نتائج حتمية مسجّلة', missing: 'معلومات غير مسجّلة', unknown: 'غير معروف',
+  };
+
+  function renderDecisionContext(approval: Approval | null) {
+    if (!dcIntelligence) return;
+    const unknown = approval ? unconfirmedDecisions.has(approval.id) : false;
+    // Intelligence summary, categories never merged.
+    const groups = new Map<string, Array<{ label: string; value: string }>>();
+    for (const fact of decisionIntelligenceFacts(approval)) {
+      groups.set(fact.category, [...(groups.get(fact.category) ?? []), fact]);
+    }
+    dcIntelligence.replaceChildren(...[...groups.entries()].map(([category, facts]) => {
+      const group = element('div', 'hg-dc-cat');
+      group.append(element('h5', undefined, dcCategoryLabels[category] ?? category));
+      const list = element('dl', 'hg-dc-cat-facts');
+      list.replaceChildren(...facts.map(fact => factRow(fact.label, fact.value)));
+      group.append(list);
+      return group;
+    }));
+    // Readiness: information readiness separate from reviewer eligibility.
+    const readiness = decisionReadinessView(approval, writable, unknown);
+    if (dcInfoState) {
+      dcInfoState.textContent = readiness.informationState === 'available'
+        ? 'المعلومات الأساسية متاحة' : readiness.informationState === 'partial'
+          ? 'جزئية — توجد فجوات مسجّلة أدناه' : 'ناقصة في عناصر جوهرية';
+      dcInfoState.dataset.state = readiness.informationState;
+    }
+    dcInfoNotes?.replaceChildren(...readiness.informationNotes.map(note => element('li', undefined, note)));
+    if (dcAuthState) {
+      dcAuthState.textContent = readiness.authorityState === 'eligible'
+        ? 'مخول لاتخاذ القرار الآن' : readiness.authorityState === 'information-only'
+          ? 'القرار غير متاح؛ طلب المعلومات متاح' : 'غير مخول حاليًا';
+      dcAuthState.dataset.state = readiness.authorityState;
+    }
+    if (dcAuthNote) dcAuthNote.textContent = readiness.blockText ?? 'يمكنك استعمال مسار القرار في نظرة المراجعة عند الاستعداد.';
+    renderRiskContext(approval);
+    // Policy context.
+    const policy = policyContextView(approval);
+    dcPolicy?.replaceChildren(
+      factRow('مراجع السياسات/القواعد المسجّلة', policy.references.length ? policy.references.join(' · ') : 'لا مرجع مسجّل.'),
+      factRow('النتائج المسجّلة', policy.findings.length ? policy.findings.join(' · ') : 'لا نتيجة مسجّلة.'),
+      factRow('قيود مانعة حالية', policy.restrictions.length ? policy.restrictions.join(' · ') : 'لا قيد مسجّل.'),
+      factRow('متطلبات مراجعة مسجّلة', policy.requirements.length ? policy.requirements.join(' · ') : 'لا متطلب مسجّل إضافي.'),
+    );
+    if (dcPolicyNote) dcPolicyNote.textContent = policy.note;
+    renderAlternatives(approval, unknown);
+    // Missing information.
+    dcMissing?.replaceChildren(...missingInformationView(approval).map(item => {
+      const li = element('li');
+      const tag = element('span', 'hg-dc-tag', item.kind === 'required' ? 'مطلوبة' : item.kind === 'unavailable' ? 'غير مسجّلة' : 'داعمة اختيارية');
+      li.append(tag, document.createTextNode(item.text));
+      return li;
+    }));
+    // Evidence summary (approval id is never presented as a ledger event id).
+    dcEvidence?.replaceChildren(...evidenceSummaryView(approval).map(item => {
+      const li = element('li');
+      li.append(element('strong', undefined, item.title));
+      li.append(element('span', undefined, item.detail));
+      if (item.meta) li.append(element('span', 'hg-evidence-meta', item.meta));
+      if (item.kind === 'event' && approval) {
+        const event = approval.events.find(candidate => candidate.event_type === item.title);
+        const href = event ? ledgerEventLink(event.id) : null;
+        if (href) {
+          const link = element('a', 'hg-inline-link', 'فتح الحدث في سجل الأدلة');
+          link.href = href;
+          li.append(link);
+        }
+      }
+      return li;
+    }));
+    if (!evidenceSummaryView(approval).length) {
+      dcEvidence?.replaceChildren(element('li', 'hg-empty', 'اختر طلبًا لعرض الأدلة المرتبطة المسجّلة.'));
+    }
+    // Human authority handoff summary.
+    const view = authorityView(approval, writable, unknown);
+    if (dcHandoffSummary) {
+      dcHandoffSummary.textContent = !approval ? 'اختر طلبًا لعرض أهليتك.'
+        : view.canDecideNow ? 'أنت مخول بتسجيل اعتماد أو رفض عبر مسار القرار القائم بعد مراجعة هذا السياق.'
+          : view.canRequestInformation ? 'القرار غير متاح لك الآن، بينما يمكنك طلب معلومات إضافية عبر مسارها القائم.'
+            : `لا إجراء متاح لك الآن.${view.blockText ? ' ' + view.blockText : ''}`;
+    }
+    if (dcSelectedAlt) {
+      const alt = decisionAlternativesView(approval, writable, unknown)
+        .find(item => item.id === selectedAlternative);
+      dcSelectedAlt.textContent = alt ? alt.label : 'لا شيء محدد';
+    }
+    if (dcAdvisoryStale && advisoryContext && advisoryIsStale(advisoryContext, approval)) {
+      dcAdvisoryStale.hidden = false;
+    }
+  }
+
+  function renderRiskContext(approval: Approval | null) {
+    const risk = riskContextView(approval);
+    dcRiskFacts?.replaceChildren();
+    if (dcRiskLinkHost) dcRiskLinkHost.replaceChildren();
+    if (!risk.available) {
+      if (dcRiskViz) dcRiskViz.hidden = true;
+      if (dcRiskMissing) dcRiskMissing.textContent = risk.missingNotes.join(' ');
+      return;
+    }
+    if (dcRiskMissing) dcRiskMissing.textContent = risk.missingNotes.join(' ');
+    dcRiskFacts?.replaceChildren(
+      factRow('معرف التقييم', risk.assessmentId ?? '—'),
+      factRow('الأصل المرتبط', risk.assetLabel ?? 'غير مسجّل'),
+      factRow('الاحتمالية المسجّلة', String(risk.likelihood)),
+      factRow('الأثر المسجّل', String(risk.impact)),
+      factRow('الدرجة المسجّلة', `${risk.score}/9`),
+      factRow('المستوى المسجّل', risk.levelLabel ?? '—'),
+      factRow('منهجية التقييم', risk.methodVersion ?? '—'),
+      factRow('تاريخ التقييم', risk.createdAt ? shortTime(risk.createdAt) : '—'),
+      ...(risk.residual ? [factRow('الخطر المتبقي المسجّل', `${risk.residual.levelLabel} · ${risk.residual.score}/9 · الاحتمالية ${risk.residual.likelihood} · الأثر ${risk.residual.impact}`)] : []),
+      ...(risk.controls ? [factRow('الضوابط المسجّلة', risk.controls)] : []),
+      ...(risk.effectiveness ? [factRow('فعالية الضوابط المسجّلة', risk.effectiveness)] : []),
+      ...(risk.treatment ? [factRow('المعالجة المسجّلة', risk.treatment)] : []),
+    );
+    if (dcRiskLinkHost && risk.assessmentId) {
+      const href = assessmentLink(risk.assessmentId);
+      if (href) {
+        const link = element('a', 'hg-inline-link', 'فتح التقييم ومحاكاة E-RE-03 في محرك المخاطر');
+        link.href = href;
+        dcRiskLinkHost.append(link);
+      }
+    }
+    renderRiskViz(risk);
+  }
+
+  function renderRiskViz(risk: ReturnType<typeof riskContextView>) {
+    if (!dcRiskViz || !dcMatrix || !dcBars) return;
+    dcRiskViz.hidden = false;
+    const inherentKey = `${risk.likelihood}-${risk.impact}`;
+    const residualKey = risk.residual ? `${risk.residual.likelihood}-${risk.residual.impact}` : null;
+    const cells: HTMLElement[] = [];
+    for (let impact = 3; impact >= 1; impact -= 1) {
+      for (let likelihood = 1; likelihood <= 3; likelihood += 1) {
+        const key = `${likelihood}-${impact}`;
+        const marks: string[] = [];
+        if (key === inherentKey) marks.push('الخطر الكامن');
+        if (key === residualKey) marks.push('الخطر المتبقي');
+        const cell = element('button', 'hg-dc-cell');
+        cell.type = 'button';
+        cell.dataset.hgRiskCell = key;
+        cell.setAttribute('aria-pressed', String(selectedRiskCell === key));
+        if (key === inherentKey) cell.dataset.inherent = 'true';
+        if (key === residualKey) cell.dataset.residual = 'true';
+        cell.setAttribute('aria-label', `احتمالية ${likelihood} وأثر ${impact}`
+          + (marks.length ? ` — ${marks.join(' و')}` : ' — لا قيمة مسجلة'));
+        cell.textContent = marks.length ? marks.join(' + ') : `${likelihood}×${impact}`;
+        cells.push(cell);
+      }
+    }
+    dcMatrix.replaceChildren(...cells);
+    const bar = (label: string, score: number | null, levelLabel: string | null) => {
+      const row = element('div', 'hg-dc-bar-row');
+      row.append(element('span', 'hg-dc-bar-label', label));
+      const track = element('span', 'hg-dc-bar-track');
+      const fill = element('span', 'hg-dc-bar-fill');
+      fill.style.inlineSize = score == null ? '0%' : `${Math.round((score / 9) * 100)}%`;
+      track.append(fill);
+      row.append(track);
+      row.append(element('span', 'hg-dc-bar-value', score == null ? 'غير مسجل' : `${levelLabel ?? ''} · ${score}/9`));
+      return row;
+    };
+    dcBars.replaceChildren(
+      bar('الخطر الكامن', risk.score, risk.levelLabel),
+      bar('الخطر المتبقي', risk.residual?.score ?? null, risk.residual?.levelLabel ?? null),
+    );
+    if (dcRiskClear) dcRiskClear.hidden = !selectedRiskCell;
+    updateRiskInspector(risk);
+  }
+
+  function updateRiskInspector(risk: ReturnType<typeof riskContextView>) {
+    if (!dcRiskInspector) return;
+    if (!selectedRiskCell) {
+      dcRiskInspector.textContent = 'لم يُختر موضع بعد. القيم أعلاه مسجّلة في التقييم المرتبط.';
+      return;
+    }
+    const [likelihood, impact] = selectedRiskCell.split('-').map(Number);
+    const findings: string[] = [];
+    if (likelihood === risk.likelihood && impact === risk.impact) {
+      findings.push(`الخطر الكامن المسجّل: ${risk.levelLabel} · ${risk.score}/9 عند احتمالية ${risk.likelihood} وأثر ${risk.impact}`);
+    }
+    if (risk.residual && likelihood === risk.residual.likelihood && impact === risk.residual.impact) {
+      findings.push(`الخطر المتبقي المسجّل: ${risk.residual.levelLabel} · ${risk.residual.score}/9 عند احتمالية ${risk.residual.likelihood} وأثر ${risk.residual.impact}`);
+    }
+    dcRiskInspector.textContent = findings.length
+      ? findings.join(' — ') + ` · المصدر: التقييم ${risk.assessmentId ?? ''} (${risk.methodVersion ?? ''}).`
+      : `احتمالية ${likelihood} وأثر ${impact}: لا قيمة كامنة أو متبقية مسجّلة عند هذا الموضع في التقييم المرتبط.`;
+  }
+
+  function renderAlternatives(approval: Approval | null, unknown: boolean) {
+    const alternatives = decisionAlternativesView(approval, writable, unknown);
+    dcAlternatives?.replaceChildren(...alternatives.map(alternative => {
+      const article = element('article', 'hg-dc-alt');
+      article.dataset.hgAlt = alternative.id;
+      const toggle = element('button', 'hg-dc-alt-toggle');
+      toggle.type = 'button';
+      toggle.dataset.hgAltToggle = alternative.id;
+      toggle.setAttribute('aria-pressed', String(selectedAlternative === alternative.id));
+      toggle.append(element('strong', undefined, alternative.label));
+      toggle.append(element('span', 'hg-dc-alt-state',
+        alternative.eligible ? 'متاح الآن' : (alternative.unavailableReason ?? 'غير متاح الآن')));
+      article.append(toggle);
+      const details = element('details', 'hg-dc-alt-details');
+      details.open = openImplications.has(alternative.id);
+      details.addEventListener('toggle', () => {
+        if (details.open) openImplications.add(alternative.id);
+        else openImplications.delete(alternative.id);
+      });
+      const summary = element('summary', undefined, 'الشروط والآثار المؤكدة');
+      details.append(summary);
+      const condList = element('ul', 'hg-dc-list');
+      condList.replaceChildren(...alternative.conditions.map(text => element('li', undefined, text)));
+      const implList = element('ul', 'hg-dc-list');
+      implList.replaceChildren(...alternative.implications.map(item => element('li', undefined, item.text)));
+      details.append(element('p', 'hg-dc-note', 'الشروط اللازمة:'), condList);
+      details.append(element('p', 'hg-dc-note', 'الآثار المؤكدة من السلوك الخادمي:'), implList);
+      article.append(details);
+      return article;
+    }));
+    dcCompareBody?.replaceChildren(...alternatives.map(alternative => {
+      const row = element('tr');
+      row.append(element('th', undefined, alternative.label));
+      row.lastElementChild?.setAttribute('scope', 'row');
+      row.append(element('td', undefined, alternative.eligible ? 'متاح الآن' : (alternative.unavailableReason ?? 'غير متاح')));
+      row.append(element('td', undefined, alternative.implications.map(item => item.text).join(' ')));
+      return row;
+    }));
+    if (dcImplications) {
+      const chosen = alternatives.find(item => item.id === selectedAlternative);
+      dcImplications.replaceChildren();
+      if (chosen) {
+        const box = element('div', 'hg-dc-impl-box');
+        box.append(element('h5', undefined, `تبعات معاينة: ${chosen.label}`));
+        const list = element('ul', 'hg-dc-list');
+        list.replaceChildren(...chosen.implications.map(item => element('li', undefined, item.text)));
+        box.append(list);
+        box.append(element('p', 'hg-dc-note',
+          'هذه تبعات مؤكدة من عقد الخادم الحالي. أي أثر تشغيلي خارجي غير منصوص عليه هنا غير مُدّعى. الاختيار هنا لا يعبّئ قرارك النهائي.'));
+        dcImplications.append(box);
+      }
+    }
+  }
+
   function renderQueue() {
     const query = search.value.trim().toLowerCase();
     const status = statusFilter.value;
@@ -581,6 +907,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderSummary(approval);
     renderAuthority(approval);
     renderProgressCards(approval);
+    renderDecisionContext(approval);
     renderRequest(approval);
     renderOutcome(approval);
     renderEvents(approval);
@@ -735,14 +1062,22 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     requestTitle.focus({ preventScroll: true });
   });
 
-  advisoryButton.addEventListener('click', async () => {
+  // One governed advisory request, started only by an explicit click from
+  // either level. Local interaction with the rendered output never re-calls
+  // the model, and the response is bound to the approval it was asked for.
+  async function requestAdvisory(target: HTMLElement) {
     const approval = selected();
     if (!approval || !writable || approval.derived_status !== 'PENDING' || asking()) return;
     const request = {};
     advisoryRequest = request;
+    advisoryContext = advisorySnapshotFor(approval);
+    const requestedId = approval.id;
+    target.setAttribute('aria-busy', 'true');
     advisoryResult.setAttribute('aria-busy', 'true');
+    if (dcAdvisoryResult) dcAdvisoryResult.setAttribute('aria-busy', 'true');
+    if (dcAdvisoryStale) dcAdvisoryStale.hidden = true;
     syncControls();
-    advisoryResult.textContent = 'جارٍ طلب التوصية من النموذج…';
+    target.textContent = 'جارٍ طلب التوصية من النموذج…';
     try {
       const result = await services.post<{
         advisory: { recommendation: string; considerations: string };
@@ -751,12 +1086,14 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         generative_ui?: import('../../../scripts/ai-response-renderer').GenerativeUi;
       }>(`approvals/${approval.id}/advisory`, {});
       if (advisoryRequest !== request || !root.isConnected) return;
+      // A response for a previous selection is never shown under a new one.
+      if (selectedId !== requestedId) return;
       if (result.generative_ui) {
-        renderGenerativeUI(advisoryResult, result.generative_ui, { reveal: true, richFallback: result.intelligence?.rich_output });
+        renderGenerativeUI(target, result.generative_ui, { reveal: true, richFallback: result.intelligence?.rich_output });
       } else if (result.intelligence?.rich_output) {
-        renderRichResponse(advisoryResult, result.intelligence.rich_output, { reveal: true });
+        renderRichResponse(target, result.intelligence.rich_output, { reveal: true });
       } else {
-        advisoryResult.textContent = [
+        target.textContent = [
           `توصية استشارية (لا تمنح قرارًا): ${result.advisory.recommendation}`,
           `اعتبارات: ${result.advisory.considerations}`,
           `النموذج ${result.model} · المرجع ${result.inference_id}`,
@@ -764,16 +1101,78 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
           `السلطة ${result.authority}`,
         ].join('\n');
       }
+      if (dcProvenance) {
+        dcProvenance.textContent = advisoryContext
+          ? `سياق الاستشارة: الطلب REQ-${shortId(advisoryContext.approvalId).toUpperCase()}`
+            + ` · التقييم ${advisoryContext.assessmentId ? shortId(advisoryContext.assessmentId) : 'غير مرتبط'}`
+            + ` · النموذج ${result.model} · مرجع الاستدلال ${shortId(result.inference_id)} · سلطة استشارية فقط`
+          : '';
+      }
+      if (dcAdvisoryStale && advisoryIsStale(advisoryContext, selected())) dcAdvisoryStale.hidden = false;
       await services.refresh();
     } catch (cause) {
-      if (advisoryRequest === request) advisoryResult.textContent = (cause as Error).message;
+      if (advisoryRequest === request && selectedId === requestedId) {
+        target.textContent = (cause as Error).message;
+      }
     } finally {
       if (advisoryRequest === request) {
         advisoryRequest = undefined;
         advisoryResult.removeAttribute('aria-busy');
+        if (dcAdvisoryResult) dcAdvisoryResult.removeAttribute('aria-busy');
+        if (target !== advisoryResult && target !== dcAdvisoryResult) target.removeAttribute('aria-busy');
         syncControls();
       }
     }
+  }
+
+  advisoryButton.addEventListener('click', () => { void requestAdvisory(advisoryResult); });
+  dcAdvisoryButton?.addEventListener('click', () => {
+    if (dcAdvisoryResult) void requestAdvisory(dcAdvisoryResult);
+  });
+
+  // Level navigation (D15): levels 1-2 are in-place views of the same case;
+  // level 3 jumps to the existing information-request workspace in Level 1.
+  for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
+    button.addEventListener('click', () => setLevel(button.dataset.hgLevelBtn === '2' ? 2 : 1));
+  }
+  for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-goto-level]'))) {
+    button.addEventListener('click', () => {
+      const target = button.dataset.hgGotoLevel;
+      if (target === '2') setLevel(2);
+      else if (target === '1') setLevel(1);
+      else if (target === '3') {
+        setLevel(1, false);
+        const panel = root.querySelector<HTMLElement>('[data-info-request-panel]');
+        const select = root.querySelector<HTMLSelectElement>('[data-info-request-approval]');
+        panel?.scrollIntoView({ block: 'start' });
+        select?.focus({ preventScroll: true });
+      }
+    });
+  }
+  if (level === 2) setLevel(2, false);
+
+  // Alternative preview selection is local only: it never touches the
+  // decision radios, the rationale, or any server state.
+  dcAlternatives?.addEventListener('click', event => {
+    const toggle = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-hg-alt-toggle]');
+    if (!toggle) return;
+    const id = toggle.dataset.hgAltToggle as DecisionAlternativeId;
+    selectedAlternative = selectedAlternative === id ? null : id;
+    persistSelection();
+    renderDecisionContext(selected());
+    dcAlternatives?.querySelector<HTMLButtonElement>(`[data-hg-alt-toggle="${id}"]`)?.focus({ preventScroll: true });
+  });
+  dcMatrix?.addEventListener('click', event => {
+    const cell = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-hg-risk-cell]');
+    if (!cell?.dataset.hgRiskCell) return;
+    selectedRiskCell = selectedRiskCell === cell.dataset.hgRiskCell ? null : cell.dataset.hgRiskCell;
+    renderRiskContext(selected());
+    const refreshed = dcMatrix.querySelector<HTMLButtonElement>(`[data-hg-risk-cell="${selectedRiskCell ?? ''}"]`);
+    refreshed?.focus({ preventScroll: true });
+  });
+  dcRiskClear?.addEventListener('click', () => {
+    selectedRiskCell = null;
+    renderRiskContext(selected());
   });
 
   chips.forEach(chip => chip.addEventListener('click', () => {
@@ -928,7 +1327,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         || current.derived_status !== 'PENDING' || !current.can_decide)) {
         closeConfirmation();
       }
-      if (current) saveSelection('human-gate', { approvalId: current.id });
+      if (previous && current && previous.id !== current.id) selectedAlternative = null;
+      if (current) persistSelection();
       if (previousRole !== role || previous?.id !== current?.id
         || previous?.derived_status !== current?.derived_status || previous?.can_decide !== current?.can_decide) {
         clearAdvisory();

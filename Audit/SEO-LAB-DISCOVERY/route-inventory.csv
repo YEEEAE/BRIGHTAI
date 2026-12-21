@@ -1,0 +1,132 @@
+source,route_pattern,surface
+src/pages/404.astro,/404,public or excluded by registry
+src/pages/about.astro,/about,public or excluded by registry
+src/pages/api/enterprise-inquiry.ts,/api/enterprise-inquiry,operational/auth
+src/pages/api/measurement-status.ts,/api/measurement-status,operational/auth
+src/pages/api/observability.ts,/api/observability,operational/auth
+src/pages/api/public-demo/groq-sandbox.ts,/api/public-demo/groq-sandbox,operational/auth
+src/pages/api/security/csp-report.ts,/api/security/csp-report,operational/auth
+src/pages/api/trial-availability.ts,/api/trial-availability,operational/auth
+src/pages/app/api/account/deletion.ts,/app/api/account/deletion,operational/auth
+src/pages/app/api/account/export.ts,/app/api/account/export,operational/auth
+src/pages/app/api/agents/orchestrations.ts,/app/api/agents/orchestrations,operational/auth
+src/pages/app/api/agents/runs/[runId]/cancel.ts,/app/api/agents/runs/[runId]/cancel,operational/auth
+src/pages/app/api/agents/runs/[runId]/resume.ts,/app/api/agents/runs/[runId]/resume,operational/auth
+src/pages/app/api/agents/runs/[runId]/retry.ts,/app/api/agents/runs/[runId]/retry,operational/auth
+src/pages/app/api/agents/runs/[runId]/step.ts,/app/api/agents/runs/[runId]/step,operational/auth
+src/pages/app/api/agents/runs/[runId].ts,/app/api/agents/runs/[runId],operational/auth
+src/pages/app/api/agents/runs.ts,/app/api/agents/runs,operational/auth
+src/pages/app/api/firewall/agent.ts,/app/api/firewall/agent,operational/auth
+src/pages/app/api/firewall/evaluate.ts,/app/api/firewall/evaluate,operational/auth
+src/pages/app/api/firewall/guarded-executions.ts,/app/api/firewall/guarded-executions,operational/auth
+src/pages/app/api/firewall/rules.ts,/app/api/firewall/rules,operational/auth
+src/pages/app/api/human-gate/delegations/[delegationId]/revoke.ts,/app/api/human-gate/delegations/[delegationId]/revoke,operational/auth
+src/pages/app/api/human-gate/delegations/index.ts,/app/api/human-gate/delegations,operational/auth
+src/pages/app/api/human-gate/policy.ts,/app/api/human-gate/policy,operational/auth
+src/pages/app/api/human-gate/requests/[requestId]/cancel.ts,/app/api/human-gate/requests/[requestId]/cancel,operational/auth
+src/pages/app/api/human-gate/requests/[requestId]/decide.ts,/app/api/human-gate/requests/[requestId]/decide,operational/auth
+src/pages/app/api/human-gate/requests/[requestId]/execute.ts,/app/api/human-gate/requests/[requestId]/execute,operational/auth
+src/pages/app/api/human-gate/requests/index.ts,/app/api/human-gate/requests,operational/auth
+src/pages/app/api/kernel/health.ts,/app/api/kernel/health,operational/auth
+src/pages/app/api/kernel/invitations.ts,/app/api/kernel/invitations,operational/auth
+src/pages/app/api/kernel/members.ts,/app/api/kernel/members,operational/auth
+src/pages/app/api/kernel/pilot-report.ts,/app/api/kernel/pilot-report,operational/auth
+src/pages/app/api/kernel/policies.ts,/app/api/kernel/policies,operational/auth
+src/pages/app/api/kernel/products.ts,/app/api/kernel/products,operational/auth
+src/pages/app/api/kernel/registry.ts,/app/api/kernel/registry,operational/auth
+src/pages/app/api/kernel/trials/[trialId]/cancel.ts,/app/api/kernel/trials/[trialId]/cancel,operational/auth
+src/pages/app/api/kernel/trials/[trialId]/submit.ts,/app/api/kernel/trials/[trialId]/submit,operational/auth
+src/pages/app/api/kernel/trials/index.ts,/app/api/kernel/trials,operational/auth
+src/pages/app/api/kernel.ts,/app/api/kernel,operational/auth
+src/pages/app/api/ledger/events/[eventId]/export.ts,/app/api/ledger/events/[eventId]/export,operational/auth
+src/pages/app/api/ledger/events/[eventId]/index.ts,/app/api/ledger/events/[eventId],operational/auth
+src/pages/app/api/ledger/events/[eventId]/verify.ts,/app/api/ledger/events/[eventId]/verify,operational/auth
+src/pages/app/api/ledger/events/index.ts,/app/api/ledger/events,operational/auth
+src/pages/app/api/operator/contracts.ts,/app/api/operator/contracts,operational/auth
+src/pages/app/api/operator/trials/[trialId]/activate.ts,/app/api/operator/trials/[trialId]/activate,operational/auth
+src/pages/app/api/operator/trials/[trialId]/close.ts,/app/api/operator/trials/[trialId]/close,operational/auth
+src/pages/app/api/operator/trials/[trialId]/decide.ts,/app/api/operator/trials/[trialId]/decide,operational/auth
+src/pages/app/api/operator/trials/[trialId]/expire.ts,/app/api/operator/trials/[trialId]/expire,operational/auth
+src/pages/app/api/operator/trials/index.ts,/app/api/operator/trials,operational/auth
+src/pages/app/api/risk-engine/actions.ts,/app/api/risk-engine/actions,operational/auth
+src/pages/app/api/risk-engine/assets/[assetId]/assessments.ts,/app/api/risk-engine/assets/[assetId]/assessments,operational/auth
+src/pages/app/api/risk-engine/assets/[assetId]/index.ts,/app/api/risk-engine/assets/[assetId],operational/auth
+src/pages/app/api/risk-engine/assets/[assetId]/revisions.ts,/app/api/risk-engine/assets/[assetId]/revisions,operational/auth
+src/pages/app/api/risk-engine/assets/[assetId]/treatments.ts,/app/api/risk-engine/assets/[assetId]/treatments,operational/auth
+src/pages/app/api/risk-engine/assets/index.ts,/app/api/risk-engine/assets,operational/auth
+src/pages/app/api/risk-engine/assist.ts,/app/api/risk-engine/assist,operational/auth
+src/pages/app/api/risk-engine/export.ts,/app/api/risk-engine/export,operational/auth
+src/pages/app/api/secure-chat/messages.ts,/app/api/secure-chat/messages,operational/auth
+src/pages/app/api/secure-chat/models.ts,/app/api/secure-chat/models,operational/auth
+src/pages/app/api/trial/workspace/[...resource].ts,/app/api/trial/workspace/[...resource],operational/auth
+src/pages/app/api/trial.ts,/app/api/trial,operational/auth
+src/pages/app/firewall/index.astro,/app/firewall,operational/auth
+src/pages/app/human-gate/index.astro,/app/human-gate,operational/auth
+src/pages/app/index.astro,/app,operational/auth
+src/pages/app/kernel/index.astro,/app/kernel,operational/auth
+src/pages/app/lab/[section].astro,/app/lab/[section],operational/auth
+src/pages/app/lab/index.astro,/app/lab,operational/auth
+src/pages/app/lab/risk-engine/[assetId].astro,/app/lab/risk-engine/[assetId],operational/auth
+src/pages/app/ledger/index.astro,/app/ledger,operational/auth
+src/pages/app/operator/trials/index.astro,/app/operator/trials,operational/auth
+src/pages/app/profile/index.astro,/app/profile,operational/auth
+src/pages/app/risk-engine/[assetId].astro,/app/risk-engine/[assetId],operational/auth
+src/pages/app/risk-engine/index.astro,/app/risk-engine,operational/auth
+src/pages/app/secure-chat/index.astro,/app/secure-chat,operational/auth
+src/pages/app/settings/index.astro,/app/settings,operational/auth
+src/pages/app/trial/index.astro,/app/trial,operational/auth
+src/pages/app/trial/workspace.astro,/app/trial/workspace,operational/auth
+src/pages/auth/accept-invitation.astro,/auth/accept-invitation,operational/auth
+src/pages/auth/api/[...operation].ts,/auth/api/[...operation],operational/auth
+src/pages/auth/google/callback.ts,/auth/google/callback,operational/auth
+src/pages/auth/google/start.ts,/auth/google/start,operational/auth
+src/pages/auth/sign-in.astro,/auth/sign-in,operational/auth
+src/pages/auth/sign-up.astro,/auth/sign-up,operational/auth
+src/pages/auth/sso/callback.ts,/auth/sso/callback,operational/auth
+src/pages/auth/sso/start.ts,/auth/sso/start,operational/auth
+src/pages/auth/trial/api/[...operation].ts,/auth/trial/api/[...operation],operational/auth
+src/pages/auth/trial/index.astro,/auth/trial,operational/auth
+src/pages/authors/[author].astro,/authors/[author],public or excluded by registry
+src/pages/authors/index.astro,/authors,public or excluded by registry
+src/pages/compliance.astro,/compliance,public or excluded by registry
+src/pages/contact.astro,/contact,public or excluded by registry
+src/pages/data-handling.astro,/data-handling,public or excluded by registry
+src/pages/demo/workshop-preview/[view].astro,/demo/workshop-preview/[view],public or excluded by registry
+src/pages/docs/api-contract.astro,/docs/api-contract,public or excluded by registry
+src/pages/docs/design-system/index.astro,/docs/design-system,public or excluded by registry
+src/pages/docs/openapi.json.ts,/docs/openapi.json,public or excluded by registry
+src/pages/docs/topics/[topic].astro,/docs/topics/[topic],public or excluded by registry
+src/pages/docs.astro,/docs,public or excluded by registry
+src/pages/governance-lab/[guide].astro,/governance-lab/[guide],public or excluded by registry
+src/pages/governance-lab/index.astro,/governance-lab,public or excluded by registry
+src/pages/healthz.ts,/healthz,public or excluded by registry
+src/pages/index.astro,/,public or excluded by registry
+src/pages/kernel.astro,/kernel,public or excluded by registry
+src/pages/knowledge/[article].astro,/knowledge/[article],public or excluded by registry
+src/pages/knowledge/ai-governance-saudi.astro,/knowledge/ai-governance-saudi,public or excluded by registry
+src/pages/knowledge/ai-risk-assessment.astro,/knowledge/ai-risk-assessment,public or excluded by registry
+src/pages/knowledge/ai-use-policy-employees.astro,/knowledge/ai-use-policy-employees,public or excluded by registry
+src/pages/knowledge/iso-42001-saudi.astro,/knowledge/iso-42001-saudi,public or excluded by registry
+src/pages/knowledge/pdpl-and-ai.astro,/knowledge/pdpl-and-ai,public or excluded by registry
+src/pages/knowledge/prompt-injection.astro,/knowledge/prompt-injection,public or excluded by registry
+src/pages/knowledge/protect-company-data-chatgpt.astro,/knowledge/protect-company-data-chatgpt,public or excluded by registry
+src/pages/knowledge/saudi-ai-ethics-principles.astro,/knowledge/saudi-ai-ethics-principles,public or excluded by registry
+src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro,/knowledge/saudi-ai-law-binding-vs-guidance,public or excluded by registry
+src/pages/knowledge/sdaia-ai-adoption-framework.astro,/knowledge/sdaia-ai-adoption-framework,public or excluded by registry
+src/pages/knowledge/sdaia-ai-ethics-self-assessment.astro,/knowledge/sdaia-ai-ethics-self-assessment,public or excluded by registry
+src/pages/knowledge/sdaia-generative-ai-guidelines.astro,/knowledge/sdaia-generative-ai-guidelines,public or excluded by registry
+src/pages/pillars/[pillar].astro,/pillars/[pillar],public or excluded by registry
+src/pages/pricing.astro,/pricing,public or excluded by registry
+src/pages/privacy.astro,/privacy,public or excluded by registry
+src/pages/products/[product].astro,/products/[product],public or excluded by registry
+src/pages/products/index.astro,/products,public or excluded by registry
+src/pages/readyz.ts,/readyz,public or excluded by registry
+src/pages/request-access.astro,/request-access,public or excluded by registry
+src/pages/resources/[slug].astro,/resources/[slug],public or excluded by registry
+src/pages/resources/index.astro,/resources,public or excluded by registry
+src/pages/services.astro,/services,public or excluded by registry
+src/pages/solutions/[sector].astro,/solutions/[sector],public or excluded by registry
+src/pages/solutions/index.astro,/solutions,public or excluded by registry
+src/pages/status.astro,/status,public or excluded by registry
+src/pages/terms.astro,/terms,public or excluded by registry
+src/pages/trust.astro,/trust,public or excluded by registry
