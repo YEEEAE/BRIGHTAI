@@ -139,6 +139,7 @@ export type WorkspaceSnapshot = {
 
 export type WorkspaceServices = {
   post: <T>(path: string, body: object, signal?: AbortSignal) => Promise<T>;
+  read?: <T>(path: string, init?: RequestInit) => Promise<T>;
   refresh: () => Promise<void>;
   openEvidence: (reference: string) => void;
 };

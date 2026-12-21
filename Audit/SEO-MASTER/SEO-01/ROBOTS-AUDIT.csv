@@ -1,0 +1,11 @@
+﻿agent,root,private,api,assets,status,evidence
+Googlebot,True,True,True,True,200,evidence/robots.txt
+Googlebot-Image,True,True,True,True,200,evidence/robots.txt
+Bingbot,True,True,True,True,200,evidence/robots.txt
+OAI-SearchBot,True,True,True,True,200,evidence/robots.txt
+ChatGPT-User,True,True,True,True,200,evidence/robots.txt
+GPTBot,False,False,False,False,200,evidence/robots.txt
+PerplexityBot,True,True,True,True,200,evidence/robots.txt
+Claude-User,True,True,True,True,200,evidence/robots.txt
+ClaudeBot,False,False,False,False,200,evidence/robots.txt
+Google-Extended,False,False,False,False,200,evidence/robots.txt

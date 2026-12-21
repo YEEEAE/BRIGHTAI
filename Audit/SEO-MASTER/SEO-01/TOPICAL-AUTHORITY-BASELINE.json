@@ -1,0 +1,696 @@
+{
+  "source": "Source registry + live link graph + GSC",
+  "clusters": {
+    "brand": [
+      {
+        "url": "https://brightai.live/",
+        "type": "home",
+        "intent": "navigational",
+        "primary": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+        "inlinks": 107,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/about/",
+        "type": "about",
+        "intent": "navigational",
+        "primary": "عن BRIGHTAI",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/authors/",
+        "type": "editorial",
+        "intent": "navigational",
+        "primary": "الناشر والمساهمون",
+        "inlinks": 3,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/authors/brightai-team/",
+        "type": "editorial",
+        "intent": "navigational",
+        "primary": "فريق التحرير القديم",
+        "inlinks": 1,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/authors/yazeed-alshareef/",
+        "type": "editorial",
+        "intent": "navigational",
+        "primary": "ملف المؤلف الشخصي",
+        "inlinks": 1,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/trust/",
+        "type": "trust",
+        "intent": "informational",
+        "primary": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+        "inlinks": 105,
+        "inspected": "INDEXED"
+      }
+    ],
+    "privacy": [
+      {
+        "url": "https://brightai.live/data-handling/",
+        "type": "trust",
+        "intent": "informational",
+        "primary": "معالجة بيانات التجربة",
+        "inlinks": 7,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تسرب بيانات عبر AI",
+        "inlinks": 4,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+        "inlinks": 11,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "حماية بيانات المنشأة عند استخدام ChatGPT",
+        "inlinks": 14,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/pillars/privacy/",
+        "type": "pillar",
+        "intent": "informational",
+        "primary": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      }
+    ],
+    "governance": [
+      {
+        "url": "https://brightai.live/docs/",
+        "type": "docs-hub",
+        "intent": "informational",
+        "primary": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+        "inlinks": 105,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/docs/topics/ai-governance/",
+        "type": "topic",
+        "intent": "informational",
+        "primary": "حوكمة الذكاء الاصطناعي",
+        "inlinks": 16,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تنفيذ حوكمة الذكاء الاصطناعي",
+        "inlinks": 15,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-inventory-register/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "سجل جرد استخدامات الذكاء الاصطناعي",
+        "inlinks": 13,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+        "inlinks": 19,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-employee-training/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تدريب الموظفين على الذكاء الاصطناعي",
+        "inlinks": 9,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+        "inlinks": 3,
+        "inspected": "INDEXED"
+      }
+    ],
+    "risk": [
+      {
+        "url": "https://brightai.live/docs/topics/ai-risk/",
+        "type": "topic",
+        "intent": "informational",
+        "primary": "مسار تقييم مخاطر الذكاء الاصطناعي",
+        "inlinks": 10,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تقييم أثر الذكاء الاصطناعي",
+        "inlinks": 15,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "تقييم مخاطر الذكاء الاصطناعي",
+        "inlinks": 26,
+        "inspected": "INDEXED"
+      }
+    ],
+    "security": [
+      {
+        "url": "https://brightai.live/docs/topics/ai-data-security/",
+        "type": "topic",
+        "intent": "informational",
+        "primary": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+        "inlinks": 16,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "هلوسة الذكاء الاصطناعي",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "سياسة التزييف العميق للمنشآت",
+        "inlinks": 3,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/prompt-injection/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "Prompt Injection",
+        "inlinks": 11,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "اكتشاف Shadow AI",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/pillars/safety/",
+        "type": "pillar",
+        "intent": "informational",
+        "primary": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      }
+    ],
+    "commercial": [
+      {
+        "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+        "type": "article",
+        "intent": "commercial",
+        "primary": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+        "inlinks": 10,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+        "type": "article",
+        "intent": "commercial",
+        "primary": "بنود عقود الذكاء الاصطناعي",
+        "inlinks": 6,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+        "type": "article",
+        "intent": "commercial",
+        "primary": "تقييم موردي الذكاء الاصطناعي",
+        "inlinks": 14,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/pricing/",
+        "type": "pricing",
+        "intent": "commercial",
+        "primary": "أسعار حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/contact/",
+        "type": "contact",
+        "intent": "transactional",
+        "primary": "تواصل مع BRIGHTAI",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      }
+    ],
+    "audit": [
+      {
+        "url": "https://brightai.live/knowledge/ai-audit-trail/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+        "inlinks": 22,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/pillars/transparency/",
+        "type": "pillar",
+        "intent": "informational",
+        "primary": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      }
+    ],
+    "oversight": [
+      {
+        "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+        "inlinks": 17,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+        "inlinks": 6,
+        "inspected": "INDEXED"
+      }
+    ],
+    "standards": [
+      {
+        "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+        "inlinks": 7,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+        "inlinks": 18,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "ISO/IEC 42001 للمنشآت السعودية",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+        "inlinks": 10,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+        "inlinks": 7,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+        "inlinks": 3,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+        "inlinks": 7,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "إطار تبني الذكاء الاصطناعي من سدايا",
+        "inlinks": 6,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "قانون الذكاء الاصطناعي في السعودية",
+        "inlinks": 8,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+        "inlinks": 6,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/compliance/",
+        "type": "compliance",
+        "intent": "informational",
+        "primary": "حوكمة ومتطلبات الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      }
+    ],
+    "sector": [
+      {
+        "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+        "type": "article",
+        "intent": "informational",
+        "primary": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+        "inlinks": 4,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/",
+        "type": "sector-index",
+        "intent": "commercial",
+        "primary": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+        "inlinks": 5,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/government/",
+        "type": "sector",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي للحكومات",
+        "inlinks": 12,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/finance/",
+        "type": "sector",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي في المصارف",
+        "inlinks": 11,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/healthcare/",
+        "type": "sector",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+        "inlinks": 10,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/enterprise/",
+        "type": "sector",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي للشركات",
+        "inlinks": 12,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/solutions/manufacturing/",
+        "type": "sector",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي للتصنيع",
+        "inlinks": 6,
+        "inspected": "INDEXED"
+      }
+    ],
+    "product": [
+      {
+        "url": "https://brightai.live/products/",
+        "type": "product-index",
+        "intent": "commercial",
+        "primary": "منصة حوكمة الذكاء الاصطناعي",
+        "inlinks": 106,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/products/firewall/",
+        "type": "product",
+        "intent": "commercial",
+        "primary": "جدار حماية الذكاء الاصطناعي",
+        "inlinks": 43,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/products/risk-engine/",
+        "type": "product",
+        "intent": "commercial",
+        "primary": "إدارة مخاطر الذكاء الاصطناعي",
+        "inlinks": 46,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/products/human-gate/",
+        "type": "product",
+        "intent": "commercial",
+        "primary": "الرقابة البشرية",
+        "inlinks": 43,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/products/ledger/",
+        "type": "product",
+        "intent": "commercial",
+        "primary": "سجل تدقيق الذكاء الاصطناعي",
+        "inlinks": 42,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/products/secure-chat/",
+        "type": "product",
+        "intent": "commercial",
+        "primary": "محادثة ذكاء اصطناعي مؤسسية",
+        "inlinks": 39,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/kernel/",
+        "type": "lab",
+        "intent": "commercial",
+        "primary": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+        "inlinks": 4,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/",
+        "type": "lab",
+        "intent": "transactional",
+        "primary": "مختبر حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/input-policy/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+        "inlinks": 11,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/output-review/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "تنقيح مخرجات الذكاء الاصطناعي",
+        "inlinks": 7,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/risk-matrix/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "مصفوفة مخاطر الذكاء الاصطناعي",
+        "inlinks": 10,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/risk-treatment/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+        "inlinks": 10,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/approval-review/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+        "inlinks": 15,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/approval-information/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+        "inlinks": 4,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/evidence-verification/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "التحقق من سجل قرارات الذكاء الاصطناعي",
+        "inlinks": 13,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/evidence-export/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+        "inlinks": 8,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/chat-request-review/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+        "inlinks": 14,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/chat-response-review/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+        "inlinks": 4,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/workspace-access/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+        "inlinks": 7,
+        "inspected": "NOT INDEXED"
+      },
+      {
+        "url": "https://brightai.live/governance-lab/policy-versioning/",
+        "type": "lab",
+        "intent": "informational",
+        "primary": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+        "inlinks": 16,
+        "inspected": "NOT INDEXED"
+      }
+    ],
+    "editorial": [
+      {
+        "url": "https://brightai.live/services/",
+        "type": "services",
+        "intent": "commercial",
+        "primary": "استشارات حوكمة الذكاء الاصطناعي",
+        "inlinks": 104,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/resources/",
+        "type": "resource-index",
+        "intent": "commercial",
+        "primary": "أصول حوكمة الذكاء الاصطناعي العربية",
+        "inlinks": 4,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/resources/ai-use-policy/",
+        "type": "resource",
+        "intent": "commercial",
+        "primary": "قالب سياسة استخدام الذكاء الاصطناعي",
+        "inlinks": 16,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/resources/ai-risk-register/",
+        "type": "resource",
+        "intent": "commercial",
+        "primary": "سجل مخاطر الذكاء الاصطناعي",
+        "inlinks": 24,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+        "type": "resource",
+        "intent": "commercial",
+        "primary": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+        "inlinks": 23,
+        "inspected": "INDEXED"
+      }
+    ],
+    "legal": [
+      {
+        "url": "https://brightai.live/privacy/",
+        "type": "legal",
+        "intent": "navigational",
+        "primary": "الخصوصية",
+        "inlinks": 105,
+        "inspected": "INDEXED"
+      },
+      {
+        "url": "https://brightai.live/terms/",
+        "type": "legal",
+        "intent": "navigational",
+        "primary": "الشروط وحدود الاستخدام",
+        "inlinks": 106,
+        "inspected": "INDEXED"
+      }
+    ]
+  },
+  "external_authority": "NOT ASSESSED"
+}

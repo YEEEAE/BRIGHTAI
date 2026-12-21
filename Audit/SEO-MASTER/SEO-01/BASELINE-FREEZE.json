@@ -1,0 +1,79 @@
+{
+  "local": {
+    "branch": "main",
+    "sha": "a8d10b429feafa3ee3802d9523711723f8a020a2",
+    "initial_status": "clean"
+  },
+  "github": {
+    "sha": "a8d10b429feafa3ee3802d9523711723f8a020a2",
+    "method": "git ls-remote origin refs/heads/main"
+  },
+  "render_at_start": [
+    {
+      "commit": {
+        "createdAt": "2026-12-21T10:30:48Z",
+        "id": "a8d10b429feafa3ee3802d9523711723f8a020a2",
+        "message": "update site"
+      },
+      "createdAt": "2026-12-21T10:30:52.286957Z",
+      "id": "dep-dckfvn0n74is73a36m2g",
+      "startedAt": "2026-12-21T10:30:52.262181Z",
+      "status": "update_in_progress",
+      "trigger": "new_commit",
+      "updatedAt": "2026-12-21T10:31:35.245919Z"
+    },
+    {
+      "commit": {
+        "createdAt": "2026-12-21T10:24:59Z",
+        "id": "1dab3b4bc7f58f96573a42a025278420a5ec3ade",
+        "message": "update site"
+      },
+      "createdAt": "2026-12-21T10:25:20.233032Z",
+      "finishedAt": "2026-12-21T10:26:15.815006Z",
+      "id": "dep-dckft467bikc7384btag",
+      "startedAt": "2026-12-21T10:25:20.198498Z",
+      "status": "live",
+      "trigger": "new_commit",
+      "updatedAt": "2026-12-21T10:26:47.718147Z"
+    }
+  ],
+  "render_at_recheck": [
+    {
+      "commit": {
+        "createdAt": "2026-12-21T10:30:48Z",
+        "id": "a8d10b429feafa3ee3802d9523711723f8a020a2",
+        "message": "update site"
+      },
+      "createdAt": "2026-12-21T10:30:52.286957Z",
+      "finishedAt": "2026-12-21T10:31:56.948314Z",
+      "id": "dep-dckfvn0n74is73a36m2g",
+      "startedAt": "2026-12-21T10:30:52.262181Z",
+      "status": "live",
+      "trigger": "new_commit",
+      "updatedAt": "2026-12-21T10:32:24.846939Z"
+    },
+    {
+      "commit": {
+        "createdAt": "2026-12-21T10:24:59Z",
+        "id": "1dab3b4bc7f58f96573a42a025278420a5ec3ade",
+        "message": "update site"
+      },
+      "createdAt": "2026-12-21T10:25:20.233032Z",
+      "finishedAt": "2026-12-21T10:26:15.815006Z",
+      "id": "dep-dckft467bikc7384btag",
+      "startedAt": "2026-12-21T10:25:20.198498Z",
+      "status": "deactivated",
+      "trigger": "new_commit",
+      "updatedAt": "2026-12-21T10:31:56.947619Z"
+    }
+  ],
+  "production_caveat": "No per-response commit identifier; rollout observed near start and CDN freshness unverified.",
+  "source_delta": "evidence/deploy-source-delta.txt",
+  "first_crawl": "2026-12-21T10:33:25.832619+00:00",
+  "last_crawl": "2026-12-21T10:40:57.438704+00:00",
+  "historical_reports": [
+    "Audit/SEO-2026-12-20-GSC-BASELINE.md",
+    "Audit/PRODUCT-SEARCH-AUTHORITY",
+    "Audit/SEO-PHASE03"
+  ]
+}

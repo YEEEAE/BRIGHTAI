@@ -1,0 +1,8 @@
+﻿agent,public,private,scope,evidence
+OAI-SearchBot,True,True,Robots rules only; WAF not tested,evidence/robots.txt
+ChatGPT-User,True,True,Robots rules only; WAF not tested,evidence/robots.txt
+GPTBot,False,False,Robots rules only; WAF not tested,evidence/robots.txt
+PerplexityBot,True,True,Robots rules only; WAF not tested,evidence/robots.txt
+Claude-User,True,True,Robots rules only; WAF not tested,evidence/robots.txt
+ClaudeBot,False,False,Robots rules only; WAF not tested,evidence/robots.txt
+Google-Extended,False,False,Robots rules only; WAF not tested,evidence/robots.txt

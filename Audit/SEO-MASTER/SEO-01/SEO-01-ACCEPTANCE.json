@@ -1,0 +1,165 @@
+{
+  "status": "PARTIAL",
+  "criteria": [
+    {
+      "id": "S01-01",
+      "status": "PARTIAL",
+      "evidence": "GitHub and Render verified; per-response SHA/CDN freshness unavailable"
+    },
+    {
+      "id": "S01-02",
+      "status": "PARTIAL",
+      "evidence": "Local route files, build, registry, sitemap, redirects, GSC and HTML edges; logs and backlink discovery absent"
+    },
+    {
+      "id": "S01-03",
+      "status": "PARTIAL",
+      "evidence": "Inventory labels cover discovered URLs; ambiguous routes flagged for review"
+    },
+    {
+      "id": "S01-04",
+      "status": "PARTIAL",
+      "evidence": "Bounded public crawl with source and exception inventory"
+    },
+    {
+      "id": "S01-05",
+      "status": "PARTIAL",
+      "evidence": "HTTP redirect histories recorded; soft-404 at-scale review pending"
+    },
+    {
+      "id": "S01-06",
+      "status": "PASS",
+      "evidence": "Live XML and GSC registrations; see sitemap, crawl and canonical tables"
+    },
+    {
+      "id": "S01-07",
+      "status": "PARTIAL",
+      "evidence": "Live robots rules evaluated; WAF untested"
+    },
+    {
+      "id": "S01-08",
+      "status": "PARTIAL",
+      "evidence": "Observed canonicals and variants; parameter generation across all surfaces pending"
+    },
+    {
+      "id": "S01-09",
+      "status": "PARTIAL",
+      "evidence": "All sitemap URL inspections completed; Pages report unavailable"
+    },
+    {
+      "id": "S01-10",
+      "status": "PASS",
+      "evidence": "Five independent product inspections confirm indexed official canonical URLs"
+    },
+    {
+      "id": "S01-11",
+      "status": "PASS",
+      "evidence": "GSC historical replay and one new provisional window"
+    },
+    {
+      "id": "S01-12",
+      "status": "PARTIAL",
+      "evidence": "GSC query and source intents; market difficulty/volume absent"
+    },
+    {
+      "id": "S01-13",
+      "status": "PARTIAL",
+      "evidence": "Positions 4–20 screened with low sample warning"
+    },
+    {
+      "id": "S01-14",
+      "status": "PARTIAL",
+      "evidence": "Sampled direct query-page slices; temporal competition unverified"
+    },
+    {
+      "id": "S01-15",
+      "status": "PARTIAL",
+      "evidence": "HTML link graph; rendered graph sampled"
+    },
+    {
+      "id": "S01-16",
+      "status": "BLOCKED",
+      "evidence": "No backlink export; Ahrefs workspace 0 API units"
+    },
+    {
+      "id": "S01-17",
+      "status": "PARTIAL",
+      "evidence": "On-site topic clusters observed; external authority unmeasured"
+    },
+    {
+      "id": "S01-18",
+      "status": "PARTIAL",
+      "evidence": "Live JSON-LD and author inventory; external entity corroboration pending"
+    },
+    {
+      "id": "S01-19",
+      "status": "PARTIAL",
+      "evidence": "JSON-LD parse and GSC results, comprehensive schema semantics pending"
+    },
+    {
+      "id": "S01-20",
+      "status": "NOT RUN",
+      "evidence": "Independent cross-engine answer baseline pending"
+    },
+    {
+      "id": "S01-21",
+      "status": "PARTIAL",
+      "evidence": "Google AI surface GSC rows available; cross-engine tests pending"
+    },
+    {
+      "id": "S01-22",
+      "status": "PARTIAL",
+      "evidence": "HTTP timings and sample Chromium; no field CWV"
+    },
+    {
+      "id": "S01-23",
+      "status": "PARTIAL",
+      "evidence": "390 and 1440 Chromium smoke checks; full accessibility untested"
+    },
+    {
+      "id": "S01-24",
+      "status": "PARTIAL",
+      "evidence": "Source and HTML tracking evidence; no verified GA4 funnel export"
+    },
+    {
+      "id": "S01-25",
+      "status": "PARTIAL",
+      "evidence": "Public product and CTA paths; authenticated activation untested"
+    },
+    {
+      "id": "S01-26",
+      "status": "PARTIAL",
+      "evidence": "Saudi GSC, query intents and Arabic locale evidence; regulatory review incomplete"
+    },
+    {
+      "id": "S01-27",
+      "status": "PARTIAL",
+      "evidence": "Observed causes recorded; unresolved cases labelled"
+    },
+    {
+      "id": "S01-28",
+      "status": "PARTIAL",
+      "evidence": "Severity assigned; weighted values lack business and effort evidence"
+    },
+    {
+      "id": "S01-29",
+      "status": "PASS",
+      "evidence": "Observed issues and opportunities assigned to roadmap owners"
+    },
+    {
+      "id": "S01-30",
+      "status": "PARTIAL",
+      "evidence": "Interactive report and available evidence delivered; missing files documented"
+    },
+    {
+      "id": "S01-31",
+      "status": "PARTIAL",
+      "evidence": "Handoff based on observed evidence; other technical gaps still under review"
+    },
+    {
+      "id": "S01-32",
+      "status": "PASS",
+      "evidence": "Audit package only; no app, configuration or production mutation"
+    }
+  ]
+}

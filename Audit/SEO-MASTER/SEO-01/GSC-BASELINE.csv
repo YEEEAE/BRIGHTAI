@@ -1,0 +1,114 @@
+﻿segment,start_date,end_date,search_type,data_state,dimensions,row_limit,start_row,countries,estimated_data_finalized_through,clicks,impressions,ctr,position,keys,scope
+total,2026-11-20,2026-12-18,web,final,[],250,0,"[""sau""]",2026-12-18,3,582,0.005154639175257732,15.331615120274915,,
+recent,2026-11-21,2026-12-19,web,all,[],250,0,"[""sau""]",2026-12-18,3,589,0.0050933786078098476,15.208828522920204,,
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,3,0,16.333333333333336,"[""https://brightai.live/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,11,"[""https://brightai.live/answer/ai-firewall-saudi-ar/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,14,0,7.857142857142857,"[""https://brightai.live/blog/ai-vision-2030-saudi/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,10,"[""https://brightai.live/blog/sdaia-audit-checklist-preparedness/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,85,"[""https://brightai.live/contact/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,12,"[""https://brightai.live/docs/topics/ai-risk/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,5,0,16.4,"[""https://brightai.live/en/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,5.5,"[""https://brightai.live/kernel/compliance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,12,0,12.083333333333334,"[""https://brightai.live/knowledge/ai-governance-financial-sector/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,8,0,12.875,"[""https://brightai.live/knowledge/ai-governance-healthcare/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,31,"[""https://brightai.live/knowledge/ai-hallucinations-controls/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,65,"[""https://brightai.live/knowledge/ai-risk-assessment/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,5,0,22.4,"[""https://brightai.live/knowledge/data-classification-for-ai/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,3,0,27,"[""https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,28.5,"[""https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,1,"[""https://brightai.live/knowledge/protect-company-data-chatgpt/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,77,"[""https://brightai.live/pricing/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,19,"[""https://brightai.live/privacy/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,90,"[""https://brightai.live/products/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,5,"[""https://brightai.live/products/firewall/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,4,0,8,"[""https://brightai.live/products/ledger/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,62,"[""https://brightai.live/sitemap/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,7,"[""https://brightai.live/solutions/ai-audit-trail/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,9.5,"[""https://brightai.live/solutions/ai-firewall/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,4,0,32.25,"[""https://brightai.live/solutions/ai-governance-platform/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,10,0,45.1,"[""https://brightai.live/solutions/ai-risk-classification/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,35,0,16.6,"[""https://brightai.live/solutions/banking-ai-governance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,39,0,23,"[""https://brightai.live/solutions/banking-ai-governance/riyadh/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,76,"[""https://brightai.live/solutions/continuous-ai-governance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,30,0,5.666666666666667,"[""https://brightai.live/solutions/enterprise/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,30,"[""https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,30,0,9.766666666666667,"[""https://brightai.live/solutions/finance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,23,0,18.73913043478261,"[""https://brightai.live/solutions/government-ai-governance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,49,0,14.775510204081632,"[""https://brightai.live/solutions/government/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,6,0,27.666666666666668,"[""https://brightai.live/solutions/government/?from=%2Fdocs%2F""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,22,0,16.409090909090907,"[""https://brightai.live/solutions/healthcare-ai-governance/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,4,0,29.25,"[""https://brightai.live/solutions/healthcare-ai-governance/mecca/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,44,0,18.295454545454547,"[""https://brightai.live/solutions/healthcare/""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,6,0,17,"[""https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F""]",
+pages,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,51,0,28.54901960784314,"[""https://brightai.live/solutions/manufacturing-ai-governance/""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,6,0,45.5,"[""bright ai""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,5,"[""bright firewall""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,2.5,"[""brightai""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,40.5,"[""brightai.site""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,11,"[""firewall ia""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,7,0,5.571428571428571,"[""saudi vision 2030 ai""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,17,0,22.764705882352942,"[""استشارات حوكمة الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,1,"[""اعطي مثال""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,5.5,"[""الامتثال التنظيمي للذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,33.5,"[""الذكاء الاصطناعي السريري السعودية""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,66,"[""الذكاء الاصطناعي الصحي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,64,"[""الذكاء الاصطناعي المحادثة في المصارف""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,7,0,10.142857142857142,"[""الذكاء الاصطناعي في إكسبو 2030""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,31,"[""الظهور في إجابات الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,14,0,24.857142857142858,"[""تصنيف بيانات الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,7,0,62.57142857142857,"[""تقييم المخاطر بالذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,12,0,25.666666666666668,"[""تنفيذ حوكمة الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,9.5,"[""جدار حماية الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,59,"[""حلول ai للشركات""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,36,"[""حلول الذكاء الاصطناعي للمؤسسات mea""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,22,0,26.954545454545453,"[""حوكمة البيانات في المصارف""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,24,0,32.04166666666667,"[""حوكمة الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,3,0,10,"[""حوكمة الذكاء الاصطناعي الوكالي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,68,0,14.411764705882353,"[""حوكمة الذكاء الاصطناعي في المصارف""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,63,0,16.460317460317462,"[""حوكمة الذكاء الاصطناعي للحكومات""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,65,0,16.676923076923075,"[""حوكمة الذكاء الاصطناعي للرعاية الصحية""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,7,"[""سجل ai""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,4,0,8,"[""سجل الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,1,"[""عمل""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,2,0,10,"[""قائمة مراجعة حوكمة البيانات""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,1,0,11,"[""كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,23,0,2.5652173913043477,"[""كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,6,0,3,"[""كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,5,0,6.6,"[""مزايا حكم البيانات في الرعاية الصحية""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,3,0,10,"[""منصة حوكمة الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,8,0,25.375,"[""نموذج نضج حوكمة الذكاء الاصطناعي""]",
+queries,2026-11-20,2026-12-18,web,final,"[""query""]",250,0,"[""sau""]",2026-12-18,0,19,0,2.3684210526315788,"[""هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟""]",
+devices,2026-11-20,2026-12-18,web,final,"[""device""]",250,0,"[""sau""]",2026-12-18,2,292,0.00684931506849315,15.044520547945206,"[""MOBILE""]",
+devices,2026-11-20,2026-12-18,web,final,"[""device""]",250,0,"[""sau""]",2026-12-18,1,270,0.003703703703703704,16.433333333333334,"[""DESKTOP""]",
+devices,2026-11-20,2026-12-18,web,final,"[""device""]",250,0,"[""sau""]",2026-12-18,0,20,0,4.65,"[""TABLET""]",
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,1,1,1,,"[""https://brightai.live/blog/pdpl-employee-data-rights-saudi/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,1,1,1,,"[""https://brightai.live/blog/sdaia-seven-principles-practical-guide/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,1,1,1,,"[""https://brightai.live/data-processing-agreement/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/about/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,,"[""https://brightai.live/authors/yazeed-alshareef/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/ai-neom-smart-city/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,,"[""https://brightai.live/blog/ai-vision-2030-saudi/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,,"[""https://brightai.live/blog/ecc-vs-cscc-cybersecurity-controls/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/iso-42001-certification-cost-saudi/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/ndmo-data-governance-saudi/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,,"[""https://brightai.live/blog/ndmo-roles-requirements-guide/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/sama-ai-implementation/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/sdaia-allam-model-enterprise/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/blog/shadow-ai-discovery-saudi-company/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/kernel/compliance/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/knowledge/ai-data-residency-saudi/?from=%2Fdocs%2F""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/knowledge/ai-governance-committee-raci/?from=%2Fdocs%2F""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,6,0,,"[""https://brightai.live/knowledge/ai-governance-financial-sector/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/knowledge/ai-governance-healthcare/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,4,0,,"[""https://brightai.live/knowledge/ai-use-policy-employees/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,3,0,,"[""https://brightai.live/knowledge/protect-company-data-chatgpt/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/pdpl-statement/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/solutions/ai-firewall/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/solutions/ai-governance-platform/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/solutions/banking-ai-governance/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/solutions/banking-ai-governance/riyadh/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,19,0,,"[""https://brightai.live/solutions/enterprise/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,7,0,,"[""https://brightai.live/solutions/finance/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,2,0,,"[""https://brightai.live/solutions/government/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,4,0,,"[""https://brightai.live/solutions/healthcare-ai-governance/""]",generativeAi
+google_ai,2026-11-20,2026-12-18,web,final,"[""page""]",250,0,"[""sau""]",2026-12-18,0,1,0,,"[""https://brightai.live/solutions/manufacturing-ai-governance/""]",generativeAi

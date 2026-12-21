@@ -1,0 +1,124 @@
+{
+  "total": null,
+  "status": "NOT ASSESSED",
+  "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+  "axes": [
+    {
+      "axis": "Technical SEO",
+      "weight": 15,
+      "score": 15.0,
+      "coverage": 83,
+      "evidence": "Basic HTML title + description + H1 + viewport",
+      "confidence": "MEDIUM",
+      "status": "PARTIAL"
+    },
+    {
+      "axis": "Indexation & Crawlability",
+      "weight": 15,
+      "score": 12.47,
+      "coverage": 83,
+      "evidence": "Google indexed verdict among inspected sitemap URLs",
+      "confidence": "MEDIUM",
+      "status": "PARTIAL"
+    },
+    {
+      "axis": "URL Hygiene",
+      "weight": 8,
+      "score": 8.0,
+      "coverage": 83,
+      "evidence": "Direct 200 HTML and self-canonical without noindex among responding sitemap URLs",
+      "confidence": "MEDIUM",
+      "status": "PARTIAL"
+    },
+    {
+      "axis": "Content & Semantic SEO",
+      "weight": 12,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Keyword & Intent Alignment",
+      "weight": 10,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Internal Linking",
+      "weight": 8,
+      "score": 8.0,
+      "coverage": 82,
+      "evidence": "Observed direct HTML inlinks to sitemap members",
+      "confidence": "MEDIUM",
+      "status": "PARTIAL"
+    },
+    {
+      "axis": "Topical Authority",
+      "weight": 8,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Backlinks & External Authority",
+      "weight": 8,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "AEO",
+      "weight": 4,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "GEO",
+      "weight": 4,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Entity SEO & Trust",
+      "weight": 3,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Performance",
+      "weight": 3,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    },
+    {
+      "axis": "Analytics & Conversion",
+      "weight": 2,
+      "score": null,
+      "coverage": null,
+      "evidence": null,
+      "confidence": null,
+      "status": "NOT ASSESSED"
+    }
+  ]
+}

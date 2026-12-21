@@ -669,7 +669,7 @@ export const INTEGRITY_NOTES: Record<IntegrityState, string> = {
   UNAVAILABLE: 'لا توجد بصمة تشفيرية لهذا المورد في العقد الحالي؛ لا يُدّعى توثيقه تشفيريًا.',
 };
 
-function eventIntegrity(approval: Approval, event: ApprovalEvent | null): IntegrityState {
+export function eventIntegrity(approval: Approval, event: ApprovalEvent | null): IntegrityState {
   const integrity = approval.ledger_integrity;
   if (!event || !integrity || !event.id || !/^[0-9a-f]{64}$/.test(event.hash)
     || event.tenant_id !== approval.tenant_id || !Number.isSafeInteger(event.sequence_no)
@@ -974,5 +974,1077 @@ export function compareEvidence(first: EvidenceItem, second: EvidenceItem): Evid
       field('حالة التوفر', item => item.availability === 'available' ? 'متاح' : item.availability === 'restricted' ? 'مقيد الارتباط' : 'غير متاح'),
       field('حالة السلامة', item => integrityStateLabels[item.integrityState]),
     ],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// R12.8.2-G-D17 — Level-4 Technical Audit & Traceability derivations. Pure
+// functions over the recorded approval view only. Every identifier, timestamp,
+// policy version, hash and inference field is copied from a recorded server
+// field; absent values stay null/unavailable and relationships are emitted
+// only where a recorded field establishes the link. The sanitized metadata
+// view is allowlisted and never carries free text or secret-shaped values.
+
+export const AUDIT_SANITIZATION_VERSION = 'gd17-audit-metadata-v1';
+
+const AUDIT_SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const AUDIT_TOKEN = /^[\x21-\x7E]{1,160}$/;
+const AUDIT_SECRET_VALUE = /(?:bearer\s|sk-[A-Za-z0-9]|gsk_|pk_[A-Za-z0-9]|ghp_|xox[baprs]-|api[_-]?key|secret|password|passwd|token|authorization|cookie)/i;
+
+function auditString(value: unknown, max = 200): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && trimmed.length <= max ? trimmed : null;
+}
+
+function auditNumber(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function auditTimestamp(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(trimmed)) return null;
+  return Number.isFinite(Date.parse(trimmed)) ? trimmed : null;
+}
+
+function eventEnvelope(event: ApprovalEvent): Record<string, unknown> {
+  const env = event.payload?.event;
+  return env && typeof env === 'object' && !Array.isArray(env) ? env as Record<string, unknown> : {};
+}
+
+function eventPolicyVersion(event: ApprovalEvent): string | null {
+  return auditString(eventEnvelope(event).policy_version, 80) ?? auditString(event.payload?.policy_version, 80);
+}
+
+function isAdvisoryEvent(event: ApprovalEvent): boolean {
+  return event.event_type === 'approval.advisory.completed' || /\.advisory\.completed$/.test(event.event_type);
+}
+
+export type AuditIdentifierKind =
+  | 'approval' | 'tenant' | 'actor' | 'asset' | 'assessment'
+  | 'firewall' | 'event' | 'information-request' | 'inference' | 'workflow';
+
+export type AuditIdentifier = {
+  kind: AuditIdentifierKind;
+  label: string;
+  value: string;
+  source: string;
+};
+
+export function auditIdentifiers(approval: Approval | null): AuditIdentifier[] {
+  if (!approval) return [];
+  const rows: AuditIdentifier[] = [];
+  const seen = new Set<string>();
+  const add = (kind: AuditIdentifierKind, label: string, value: unknown, source: string) => {
+    const text = auditString(value, 128);
+    if (!text || !AUDIT_SAFE_ID.test(text)) return;
+    const key = `${kind}:${text}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    rows.push({ kind, label, value: text, source });
+  };
+  add('approval', 'معرّف طلب المراجعة', approval.id, 'approval.id');
+  add('tenant', 'معرّف المستأجر', approval.tenant_id, 'approval.tenant_id');
+  add('actor', 'مقدّم الطلب', approval.requested_by, 'approval.requested_by');
+  add('actor', 'الفاعل الذي سجّل القرار', approval.decided_by, 'approval.decided_by');
+  add('approval', 'معرّف السيناريو الاصطناعي', approval.scenario, 'approval.scenario');
+  add('asset', 'معرّف الأصل', approval.asset?.id, 'approval.asset.id');
+  add('assessment', 'معرّف التقييم', approval.assessment?.id, 'approval.assessment.id');
+  add('firewall', 'معرّف فحص جدار الحماية', approval.firewall?.check_id, 'approval.firewall.check_id');
+  add('event', 'حدث دليل جدار الحماية', approval.firewall?.evidence_event, 'approval.firewall.evidence_event');
+  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+    add('event', `حدث #${event.sequence_no} · ${event.event_type}`, event.id, 'approval.events[].id');
+    add('workflow', `مسار العمل في الحدث #${event.sequence_no}`,
+      event.payload?.workflow_id ?? eventEnvelope(event).workflow_id, 'payload.workflow_id');
+    if (isAdvisoryEvent(event)) {
+      add('inference', `مرجع الاستدلال في الحدث #${event.sequence_no}`,
+        event.payload?.inference_id, 'payload.inference_id');
+    }
+  }
+  const requests = approval.information_requests ?? (approval.information_request ? [approval.information_request] : []);
+  for (const request of requests) add('information-request', 'معرّف طلب المعلومات', request.id, 'information_requests[].id');
+  return rows;
+}
+
+export type AuditTimestamp = {
+  label: string;
+  iso: string;
+  source: string;
+};
+
+export function auditTimestamps(approval: Approval | null): AuditTimestamp[] {
+  if (!approval) return [];
+  const rows: AuditTimestamp[] = [];
+  const add = (label: string, value: unknown, source: string) => {
+    const iso = auditTimestamp(value);
+    if (!iso) return;
+    rows.push({ label, iso, source });
+  };
+  add('إنشاء الطلب', approval.created_at, 'approval.created_at');
+  add('تسجيل القرار البشري', approval.decided_at, 'approval.decided_at');
+  add('انتهاء صلاحية الطلب', approval.expires_at, 'approval.expires_at');
+  add('إنشاء تقييم المخاطر', approval.assessment?.created_at, 'approval.assessment.created_at');
+  add('تسجيل فحص جدار الحماية', approval.firewall?.checked_at, 'approval.firewall.checked_at');
+  const requests = approval.information_requests ?? (approval.information_request ? [approval.information_request] : []);
+  for (const request of requests) {
+    const short = request.id.slice(0, 8);
+    add(`إنشاء طلب معلومات ${short}`, request.requested_at, 'information_requests[].requested_at');
+    add(`مهلة طلب معلومات ${short}`, request.due_at, 'information_requests[].due_at');
+    add(`الرد على طلب معلومات ${short}`, request.responded_at, 'information_requests[].responded_at');
+  }
+  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+    add(`حدث #${event.sequence_no} · ${event.event_type}`, event.created_at, 'approval.events[].created_at');
+  }
+  return rows;
+}
+
+export type AuditPolicyVersion = {
+  label: string;
+  value: string | null;
+  recorded: boolean;
+  sources: string[];
+};
+
+export function auditPolicyVersions(approval: Approval | null): AuditPolicyVersion[] {
+  if (!approval) return [];
+  const group = (map: Map<string, string[]>, value: string | null, source: string) => {
+    if (!value) return;
+    map.set(value, [...(map.get(value) ?? []), source]);
+  };
+  const eventPolicies = new Map<string, string[]>();
+  const eventVersions = new Map<string, string[]>();
+  const promptVersions = new Map<string, string[]>();
+  const promptLibraries = new Map<string, string[]>();
+  for (const event of [...approval.events].sort((a, b) => a.sequence_no - b.sequence_no)) {
+    const source = `#${event.sequence_no} ${event.event_type}`;
+    group(eventPolicies, eventPolicyVersion(event), source);
+    group(eventVersions, auditString(eventEnvelope(event).event_version, 40), source);
+    if (isAdvisoryEvent(event)) {
+      group(promptVersions, auditString(event.payload?.prompt_version, 80), source);
+      group(promptLibraries, auditString(event.payload?.prompt_library_version, 80), source);
+    }
+  }
+  const rows: AuditPolicyVersion[] = [];
+  const pushGroup = (label: string, map: Map<string, string[]>) => {
+    if (!map.size) {
+      rows.push({ label, value: null, recorded: false, sources: [] });
+      return;
+    }
+    for (const [value, sources] of [...map.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+      rows.push({ label, value, recorded: true, sources });
+    }
+  };
+  pushGroup('إصدار سياسة الأحداث المسجّل', eventPolicies);
+  pushGroup('إصدار نموذج الحدث المسجّل', eventVersions);
+  rows.push({
+    label: 'منهجية تقييم المخاطر',
+    value: auditString(approval.assessment?.method_version, 80),
+    recorded: Boolean(approval.assessment?.method_version),
+    sources: approval.assessment ? [`تقييم ${approval.assessment.id.slice(0, 8)}`] : [],
+  });
+  const firewall = approval.firewall;
+  const firewallValue = firewall
+    ? [auditString(firewall.rule_id, 120),
+      firewall.rule_version != null ? `النسخة ${firewall.rule_version}` : null].filter(Boolean).join(' · ') || null
+    : null;
+  rows.push({
+    label: 'قاعدة جدار الحماية وإصدارها',
+    value: firewallValue,
+    recorded: Boolean(firewallValue),
+    sources: firewall ? [`فحص ${(firewall.check_id ?? firewall.evidence_event ?? '').slice(0, 8)}`] : [],
+  });
+  pushGroup('إصدار موجّه الاستدلال الاستشاري', promptVersions);
+  pushGroup('مكتبة الموجّهات الاستشارية', promptLibraries);
+  return rows;
+}
+
+export type AuditDecisionEvent = {
+  ref: string;
+  sequenceNo: number;
+  hash: string;
+  integrityState: IntegrityState;
+};
+
+export type AuditAccountability = {
+  status: string;
+  derivedStatus: string;
+  decision: string | null;
+  decisionLabel: string | null;
+  decidedBy: string | null;
+  requestedBy: string | null;
+  decidedAt: string | null;
+  reason: string | null;
+  deciderIsRequester: boolean | null;
+  reviewBlock: string | null;
+  blockText: string | null;
+  canDecide: boolean;
+  isRequester: boolean;
+  decisionEvent: AuditDecisionEvent | null;
+  recorded: boolean;
+};
+
+export function auditAccountability(approval: Approval | null): AuditAccountability | null {
+  if (!approval) return null;
+  const decision = approval.decision;
+  const decidedEvent = decision
+    ? [...approval.events]
+      .filter(event => event.event_type === 'approval.decided' && event.payload?.decision === decision)
+      .sort((a, b) => b.sequence_no - a.sequence_no)[0] ?? null
+    : null;
+  return {
+    status: approval.status,
+    derivedStatus: approval.derived_status,
+    decision: decision ?? null,
+    decisionLabel: decision ? decisionLabels[decision] ?? decision : null,
+    decidedBy: auditString(approval.decided_by, 128),
+    requestedBy: auditString(approval.requested_by, 128),
+    decidedAt: auditTimestamp(approval.decided_at),
+    reason: typeof approval.reason === 'string' && approval.reason.length > 0 ? approval.reason : null,
+    deciderIsRequester: approval.decided_by && approval.requested_by
+      ? approval.decided_by === approval.requested_by : null,
+    reviewBlock: approval.review_block,
+    blockText: approval.review_block ? blockLabels[approval.review_block] ?? approval.review_block : null,
+    canDecide: approval.can_decide,
+    isRequester: approval.is_requester,
+    decisionEvent: decidedEvent ? {
+      ref: `event:${decidedEvent.id}`,
+      sequenceNo: decidedEvent.sequence_no,
+      hash: decidedEvent.hash,
+      integrityState: eventIntegrity(approval, decidedEvent),
+    } : null,
+    recorded: Boolean(decision),
+  };
+}
+
+export type AuditFact = { label: string; value: string; ltr?: boolean };
+
+export type AuditNodeKind =
+  | 'approval' | 'asset' | 'assessment' | 'firewall' | 'event' | 'information-request' | 'workflow';
+
+export type AuditNode = {
+  ref: string;
+  kind: AuditNodeKind;
+  label: string;
+  detail: string;
+  recordedAt: string | null;
+  sequenceNo: number | null;
+  integrityState: IntegrityState | null;
+  facts: AuditFact[];
+};
+
+export type AuditEdge = { from: string; to: string; basis: string };
+export type AuditUnconfirmedRelation = { from: string; to: string; reason: string };
+
+export type AuditTimelineEntry = {
+  ref: string;
+  sequenceNo: number;
+  eventType: string;
+  label: string;
+  recordedAt: string;
+  chainLink: 'first' | 'matched' | 'mismatch' | 'unknown';
+  integrityState: IntegrityState;
+};
+
+export type AuditRelationships = {
+  nodes: AuditNode[];
+  edges: AuditEdge[];
+  unconfirmed: AuditUnconfirmedRelation[];
+  timeline: AuditTimelineEntry[];
+};
+
+export function auditRelationships(approval: Approval | null): AuditRelationships {
+  if (!approval) return { nodes: [], edges: [], unconfirmed: [], timeline: [] };
+  const nodes: AuditNode[] = [];
+  const edges: AuditEdge[] = [];
+  const unconfirmed: AuditUnconfirmedRelation[] = [];
+  const approvalRef = `approval:${approval.id}`;
+  nodes.push({
+    ref: approvalRef,
+    kind: 'approval',
+    label: 'طلب المراجعة',
+    detail: approval.title,
+    recordedAt: auditTimestamp(approval.created_at),
+    sequenceNo: null,
+    integrityState: null,
+    facts: [
+      { label: 'الحالة المسجّلة', value: statusLabels[approval.derived_status] ?? approval.derived_status },
+      { label: 'القرار المسجّل', value: approval.decision ? decisionLabels[approval.decision] ?? approval.decision : 'لم يُسجّل' },
+      { label: 'معرّف الطلب', value: approval.id, ltr: true },
+    ],
+  });
+
+  if (approval.asset) {
+    const assetRef = `asset:${approval.asset.id}`;
+    nodes.push({
+      ref: assetRef,
+      kind: 'asset',
+      label: 'الأصل المرتبط',
+      detail: approval.asset.name,
+      recordedAt: null,
+      sequenceNo: null,
+      integrityState: 'UNAVAILABLE',
+      facts: [
+        { label: 'معرّف الأصل', value: approval.asset.id, ltr: true },
+        { label: 'التصنيف', value: approval.asset.data_class },
+        { label: 'النسخة', value: String(approval.asset.version) },
+      ],
+    });
+    edges.push({ from: approvalRef, to: assetRef, basis: 'approval.asset_id' });
+  }
+
+  if (approval.assessment) {
+    const assessmentRef = `assessment:${approval.assessment.id}`;
+    nodes.push({
+      ref: assessmentRef,
+      kind: 'assessment',
+      label: 'تقييم المخاطر',
+      detail: `${riskLabels[approval.assessment.risk_level] ?? approval.assessment.risk_level} · ${approval.assessment.score}/9`,
+      recordedAt: auditTimestamp(approval.assessment.created_at),
+      sequenceNo: null,
+      integrityState: 'UNAVAILABLE',
+      facts: [
+        { label: 'معرّف التقييم', value: approval.assessment.id, ltr: true },
+        { label: 'معرّف الأصل في التقييم', value: approval.assessment.asset_id, ltr: true },
+        { label: 'المنهجية', value: approval.assessment.method_version },
+      ],
+    });
+    edges.push({ from: approvalRef, to: assessmentRef, basis: 'approval.assessment_id' });
+    if (approval.asset) {
+      if (approval.assessment.asset_id === approval.asset.id) {
+        edges.push({ from: assessmentRef, to: `asset:${approval.asset.id}`, basis: 'assessment.asset_id' });
+      } else {
+        unconfirmed.push({
+          from: assessmentRef,
+          to: `asset:${approval.asset.id}`,
+          reason: 'assessment.asset_id لا يطابق معرّف الأصل المرتبط بالطلب.',
+        });
+      }
+    }
+  }
+
+  const sortedEvents = [...approval.events]
+    .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at));
+
+  let firewallRef: string | null = null;
+  if (approval.firewall) {
+    const firewall = approval.firewall;
+    firewallRef = `firewall:${firewall.check_id ?? firewall.evidence_event}`;
+    const anchor = sortedEvents.find(event =>
+      Boolean(firewall.evidence_event && firewall.evidence_hash && firewall.check_id)
+      && event.id === firewall.evidence_event && event.hash === firewall.evidence_hash
+      && event.tenant_id === approval.tenant_id && event.event_type === 'firewall.checked'
+      && event.payload?.correlation_id === approval.id && event.payload?.check_id === firewall.check_id) ?? null;
+    nodes.push({
+      ref: firewallRef,
+      kind: 'firewall',
+      label: 'فحص جدار الحماية',
+      detail: firewallLabels[firewall.action] ?? firewall.action,
+      recordedAt: auditTimestamp(firewall.checked_at),
+      sequenceNo: anchor?.sequence_no ?? null,
+      integrityState: anchor ? eventIntegrity(approval, anchor) : 'NOT_VERIFIED',
+      facts: [
+        { label: 'معرّف الفحص', value: firewall.check_id ?? 'غير مسجّل', ltr: Boolean(firewall.check_id) },
+        { label: 'القاعدة', value: firewall.rule_id ?? 'غير مسجّلة', ltr: Boolean(firewall.rule_id) },
+        { label: 'بصمة الدليل', value: firewall.evidence_hash, ltr: true },
+      ],
+    });
+    if (anchor) {
+      edges.push({ from: approvalRef, to: firewallRef, basis: 'payload.correlation_id + payload.check_id' });
+      edges.push({ from: `event:${anchor.id}`, to: firewallRef, basis: 'event.id = firewall.evidence_event + hash' });
+    } else {
+      unconfirmed.push({
+        from: approvalRef,
+        to: firewallRef,
+        reason: 'تعذر إثبات ارتباط فحص جدار الحماية بحدث هذا الطلب عبر معرّف الفحص والارتباط والبصمة.',
+      });
+    }
+  }
+
+  const requests = approval.information_requests ?? (approval.information_request ? [approval.information_request] : []);
+  for (const request of requests) {
+    const infoRef = `info:${request.id}`;
+    nodes.push({
+      ref: infoRef,
+      kind: 'information-request',
+      label: 'طلب معلومات',
+      detail: request.effective_state ?? request.state ?? 'حالة غير معروفة',
+      recordedAt: auditTimestamp(request.requested_at),
+      sequenceNo: null,
+      integrityState: 'UNAVAILABLE',
+      facts: [
+        { label: 'معرّف الطلب', value: request.id, ltr: true },
+        { label: 'الحالة الفعلية', value: request.effective_state ?? request.state ?? 'غير معروفة' },
+      ],
+    });
+    if (request.approval_id === approval.id) {
+      edges.push({ from: approvalRef, to: infoRef, basis: 'information_requests[].approval_id' });
+    } else {
+      unconfirmed.push({
+        from: approvalRef,
+        to: infoRef,
+        reason: request.approval_id
+          ? 'information_requests[].approval_id لا يطابق معرّف الطلب.'
+          : 'لم يُسجّل approval_id في صف طلب المعلومات.',
+      });
+    }
+  }
+
+  const workflowRefs = new Map<string, string>();
+  for (const event of sortedEvents) {
+    const envelope = eventEnvelope(event);
+    const eventRef = `event:${event.id}`;
+    const state = eventIntegrity(approval, event);
+    const facts: AuditFact[] = [
+      { label: 'نوع الحدث', value: event.event_type },
+      { label: 'التسلسل', value: `#${event.sequence_no}` },
+      { label: 'البصمة', value: event.hash, ltr: true },
+      { label: 'بصمة الحدث السابق', value: event.previous_hash ?? 'لا توجد', ltr: Boolean(event.previous_hash) },
+    ];
+    const policy = eventPolicyVersion(event);
+    if (policy) facts.push({ label: 'إصدار السياسة', value: policy });
+    const actor = auditString(envelope.actor_ref, 128);
+    if (actor) facts.push({ label: 'الفاعل المسجّل', value: actor, ltr: true });
+    const tenant = auditString(event.tenant_id, 64);
+    if (tenant) facts.push({ label: 'المستأجر', value: tenant, ltr: true });
+    const origin = auditString(envelope.product_origin, 64);
+    if (origin) facts.push({ label: 'المنتج المصدر', value: origin });
+    if (isAdvisoryEvent(event)) {
+      const inference = auditString(event.payload?.inference_id, 128);
+      if (inference) facts.push({ label: 'مرجع الاستدلال', value: inference, ltr: true });
+      const model = auditString(event.payload?.model, 120);
+      if (model) facts.push({ label: 'النموذج المسجّل', value: model });
+    }
+    nodes.push({
+      ref: eventRef,
+      kind: 'event',
+      label: eventLabels[event.event_type] ?? event.event_type,
+      detail: event.event_type,
+      recordedAt: auditTimestamp(event.created_at),
+      sequenceNo: event.sequence_no,
+      integrityState: state,
+      facts,
+    });
+    if (event.payload?.approval_id === approval.id) {
+      edges.push({ from: eventRef, to: approvalRef, basis: 'payload.approval_id' });
+    } else if (event.payload?.correlation_id === approval.id) {
+      edges.push({ from: eventRef, to: approvalRef, basis: 'payload.correlation_id' });
+    }
+    if (approval.assessment && event.payload?.assessment_id === approval.assessment.id) {
+      edges.push({ from: eventRef, to: `assessment:${approval.assessment.id}`, basis: 'payload.assessment_id' });
+    }
+    const infoId = auditString(event.payload?.information_request_id, 128);
+    if (infoId && requests.some(request => request.id === infoId)) {
+      edges.push({ from: eventRef, to: `info:${infoId}`, basis: 'payload.information_request_id' });
+    }
+    const workflowId = auditString(event.payload?.workflow_id ?? envelope.workflow_id, 128);
+    if (workflowId && AUDIT_SAFE_ID.test(workflowId)) {
+      const workflowRef = `workflow:${workflowId}`;
+      if (!workflowRefs.has(workflowRef)) {
+        workflowRefs.set(workflowRef, workflowId);
+        nodes.push({
+          ref: workflowRef,
+          kind: 'workflow',
+          label: 'مسار عمل مرتبط',
+          detail: workflowId,
+          recordedAt: null,
+          sequenceNo: null,
+          integrityState: 'UNAVAILABLE',
+          facts: [{ label: 'معرّف مسار العمل', value: workflowId, ltr: true }],
+        });
+      }
+      edges.push({ from: eventRef, to: workflowRef, basis: 'payload.workflow_id' });
+    }
+  }
+
+  const timeline: AuditTimelineEntry[] = sortedEvents.map((event, index) => {
+    const previous = index > 0 ? sortedEvents[index - 1] : null;
+    let chainLink: AuditTimelineEntry['chainLink'] = 'unknown';
+    if (!event.previous_hash && event.sequence_no === 1) chainLink = 'first';
+    else if (previous && event.previous_hash && previous.hash === event.previous_hash
+      && previous.sequence_no === event.sequence_no - 1) chainLink = 'matched';
+    else if (previous && event.previous_hash) chainLink = 'mismatch';
+    if (chainLink === 'matched' && previous) {
+      edges.push({ from: `event:${previous.id}`, to: `event:${event.id}`, basis: 'previous_hash = بصمة الحدث السابق' });
+    }
+    if (chainLink === 'mismatch' && previous) {
+      unconfirmed.push({
+        from: `event:${previous.id}`,
+        to: `event:${event.id}`,
+        reason: 'قيمة previous_hash لا تطابق بصمة الحدث السابق ضمن أحداث هذا الطلب.',
+      });
+    }
+    return {
+      ref: `event:${event.id}`,
+      sequenceNo: event.sequence_no,
+      eventType: event.event_type,
+      label: eventLabels[event.event_type] ?? event.event_type,
+      recordedAt: event.created_at,
+      chainLink,
+      integrityState: eventIntegrity(approval, event),
+    };
+  });
+
+  return { nodes, edges, unconfirmed, timeline };
+}
+
+export type AuditVerificationFailure = {
+  index: number;
+  checked: number;
+  reason: string | null;
+  eventRef: string | null;
+};
+
+export type AuditVerificationSummary = {
+  state: IntegrityState;
+  ledgerState: string | null;
+  reason: string | null;
+  checked: number | null;
+  index: number | null;
+  head: string | null;
+  coveredEvents: number;
+  totalEvents: number;
+  failure: AuditVerificationFailure | null;
+  note: string;
+};
+
+export type AuditVerificationItem = {
+  ref: string;
+  eventId: string;
+  sequenceNo: number;
+  eventType: string;
+  label: string;
+  recordedAt: string;
+  hash: string;
+  previousHash: string | null;
+  tenantId: string | null;
+  actorRef: string | null;
+  policyVersion: string | null;
+  productOrigin: string | null;
+  integrityState: IntegrityState;
+  integrityNote: string;
+  coveragePosition: number | null;
+  covered: boolean;
+};
+
+export function auditVerificationItems(approval: Approval | null): AuditVerificationItem[] {
+  if (!approval) return [];
+  const integrity = approval.ledger_integrity;
+  return [...approval.events]
+    .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
+    .map(event => {
+      const envelope = eventEnvelope(event);
+      const state = eventIntegrity(approval, event);
+      const coverage = integrity?.event_coverage?.find(row =>
+        row.id === event.id && row.hash === event.hash && row.sequence_no === event.sequence_no
+        && row.tenant_id === approval.tenant_id) ?? null;
+      const coveragePosition = coverage && Number.isSafeInteger(coverage.position) && coverage.position >= 0
+        ? coverage.position : null;
+      return {
+        ref: `event:${event.id}`,
+        eventId: event.id,
+        sequenceNo: event.sequence_no,
+        eventType: event.event_type,
+        label: eventLabels[event.event_type] ?? event.event_type,
+        recordedAt: event.created_at,
+        hash: event.hash,
+        previousHash: event.previous_hash ?? null,
+        tenantId: auditString(event.tenant_id, 64),
+        actorRef: auditString(envelope.actor_ref, 128),
+        policyVersion: eventPolicyVersion(event),
+        productOrigin: auditString(envelope.product_origin, 64),
+        integrityState: state,
+        integrityNote: INTEGRITY_NOTES[state],
+        coveragePosition,
+        covered: state === 'VERIFIED',
+      };
+    });
+}
+
+export function auditVerificationSummary(approval: Approval | null): AuditVerificationSummary {
+  const base: AuditVerificationSummary = {
+    state: 'UNAVAILABLE', ledgerState: null, reason: null, checked: null, index: null, head: null,
+    coveredEvents: 0, totalEvents: 0, failure: null,
+    note: 'لم تتوفر نتيجة تحقق من سلسلة السجل لهذا الطلب؛ لا يُدّعى أي تحقق تشفيري.',
+  };
+  if (!approval) return base;
+  const items = auditVerificationItems(approval);
+  const coveredEvents = items.filter(item => item.integrityState === 'VERIFIED').length;
+  const integrity = approval.ledger_integrity;
+  if (!integrity) return { ...base, totalEvents: items.length, coveredEvents };
+  const checked = Number.isSafeInteger(integrity.checked) && integrity.checked >= 0 ? integrity.checked : null;
+  const index = Number.isSafeInteger(integrity.index) && integrity.index >= 0 ? integrity.index : null;
+  const head = auditString(integrity.head, 64);
+  const reason = auditString(integrity.reason, 120);
+  const ledgerState = auditString(integrity.state, 32);
+  if (integrity.state === 'VERIFIED') {
+    return {
+      state: 'VERIFIED', ledgerState, reason, checked, index, head, coveredEvents, totalEvents: items.length,
+      failure: null,
+      note: `تحقق محرك السجل من ${checked ?? 0} صفًا في سلسلة هذا المستأجر. يقتصر الادعاء على الصفوف المغطاة في نتيجة القراءة الحالية.`,
+    };
+  }
+  if (integrity.state === 'BLOCKED') {
+    const failed = items.find(item => item.integrityState === 'VERIFICATION_FAILED') ?? null;
+    return {
+      state: 'VERIFICATION_FAILED', ledgerState, reason, checked, index, head, coveredEvents, totalEvents: items.length,
+      failure: {
+        index: index ?? 0, checked: checked ?? 0, reason, eventRef: failed?.ref ?? null,
+      },
+      note: `أوقف محرك التحقق السلسلة عند الموضع ${index ?? '—'} (${reason ?? 'سبب غير مسجّل'}). `
+        + `الصفوف الواقعة ضمن البادئة المتحقق منها فقط (${checked ?? 0}) تحتفظ بحالة التحقق.`,
+    };
+  }
+  return {
+    state: 'NOT_VERIFIED', ledgerState, reason, checked, index, head, coveredEvents, totalEvents: items.length,
+    failure: null,
+    note: 'نتيجة التحقق الحالية لا تثبت تغطية أحداث هذا الطلب؛ لا يُدّعى أي تحقق تشفيري.',
+  };
+}
+
+export type AuditInferenceRecord = {
+  ref: string;
+  eventId: string;
+  sequenceNo: number;
+  recordedAt: string;
+  integrityState: IntegrityState;
+  inferenceId: string | null;
+  correlationId: string | null;
+  product: string | null;
+  operation: string | null;
+  promptVersion: string | null;
+  promptId: string | null;
+  promptLibraryVersion: string | null;
+  promptDigest: string | null;
+  systemDigest: string | null;
+  requestedModel: string | null;
+  model: string | null;
+  provider: string | null;
+  latencyMs: number | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  attempts: number | null;
+  gatewayId: string | null;
+  modelDigest: string | null;
+  schema: string | null;
+  validationResult: string | null;
+  decisionEffect: string | null;
+  authority: string | null;
+  outputDigest: string | null;
+  evidenceHash: string | null;
+  contextDigest: string | null;
+  contextTokens: number | null;
+  knowledgeSourceCount: number | null;
+  knowledgeDigest: string | null;
+  retrievalDurationMs: number | null;
+  toolCallCount: number | null;
+  advisoryOnly: boolean;
+};
+
+export function auditInferenceMetadata(approval: Approval | null): AuditInferenceRecord[] {
+  if (!approval) return [];
+  return [...approval.events]
+    .filter(isAdvisoryEvent)
+    .sort((a, b) => a.sequence_no - b.sequence_no)
+    .map(event => {
+      const payload = event.payload ?? {};
+      const text = (key: string, max = 160) => auditString(payload[key], max);
+      const num = (key: string) => auditNumber(payload[key]);
+      const schema = text('schema', 40);
+      const validationResult = text('validation_result', 40);
+      const decisionEffect = text('decision_effect', 40);
+      const authority = text('authority', 40);
+      return {
+        ref: `event:${event.id}`,
+        eventId: event.id,
+        sequenceNo: event.sequence_no,
+        recordedAt: event.created_at,
+        integrityState: eventIntegrity(approval, event),
+        inferenceId: text('inference_id', 128),
+        correlationId: text('correlation_id', 128),
+        product: text('product', 64),
+        operation: text('operation', 64),
+        promptVersion: text('prompt_version', 80) ?? eventPolicyVersion(event),
+        promptId: text('prompt_id', 128),
+        promptLibraryVersion: text('prompt_library_version', 80),
+        promptDigest: text('prompt_digest', 64),
+        systemDigest: text('system_digest', 64),
+        requestedModel: text('requested_model', 120),
+        model: text('model', 120),
+        provider: text('provider', 60),
+        latencyMs: num('latency_ms'),
+        inputTokens: num('input_tokens'),
+        outputTokens: num('output_tokens'),
+        attempts: num('attempts'),
+        gatewayId: text('gateway_id', 128),
+        modelDigest: text('model_digest', 64),
+        schema,
+        validationResult: validationResult ?? schema,
+        decisionEffect,
+        authority,
+        outputDigest: text('output_digest', 64),
+        evidenceHash: text('evidence_hash', 64),
+        contextDigest: text('context_digest', 64),
+        contextTokens: num('context_tokens'),
+        knowledgeSourceCount: num('knowledge_source_count'),
+        knowledgeDigest: text('knowledge_digest', 64),
+        retrievalDurationMs: num('retrieval_duration_ms'),
+        toolCallCount: num('tool_call_count'),
+        advisoryOnly: decisionEffect === 'NONE' || authority === 'ADVISORY_ONLY' || payload.requires_human_review === true,
+      };
+    });
+}
+
+export type AuditTraceabilityRefs = {
+  approvalId: string;
+  assessmentId: string | null;
+  firewallCheckId: string | null;
+  ledgerEventId: string | null;
+  eventIds: string[];
+  workflowIds: string[];
+};
+
+export function auditTraceabilityRefs(approval: Approval | null): AuditTraceabilityRefs {
+  if (!approval) {
+    return { approvalId: '', assessmentId: null, firewallCheckId: null, ledgerEventId: null, eventIds: [], workflowIds: [] };
+  }
+  const eventIds = [...new Set(approval.events.map(event => event.id).filter(id => AUDIT_SAFE_ID.test(id)))];
+  const workflowIds = [...new Set(approval.events.flatMap(event => {
+    const id = event.payload?.workflow_id ?? eventEnvelope(event).workflow_id;
+    return typeof id === 'string' && AUDIT_SAFE_ID.test(id) ? [id] : [];
+  }))];
+  const requested = approval.events.find(event =>
+    event.event_type === 'approval.requested'
+    && (event.payload?.approval_id === approval.id || event.payload?.correlation_id === approval.id));
+  return {
+    approvalId: approval.id,
+    assessmentId: approval.assessment?.id ?? null,
+    firewallCheckId: approval.firewall?.check_id ?? null,
+    ledgerEventId: requested?.id ?? null,
+    eventIds,
+    workflowIds,
+  };
+}
+
+// --- Sanitized metadata view ------------------------------------------------
+
+const AUDIT_ENVELOPE_ALLOWLIST = new Set([
+  'event_id', 'actor_ref', 'tenant_id', 'timestamp', 'data_class', 'event_type', 'workflow_id',
+  'causation_id', 'event_version', 'correlation_id', 'payload_digest', 'policy_version', 'product_origin',
+]);
+
+const AUDIT_PAYLOAD_ALLOWLIST = new Set([
+  'approval_id', 'assessment_id', 'asset_id', 'firewall_check_id', 'check_id', 'workflow_id',
+  'correlation_id', 'causation_id', 'event_id', 'inference_id', 'information_request_id',
+  'decision', 'status', 'action', 'rule_id', 'rule_version', 'data_class', 'event_type',
+  'event_version', 'policy_version', 'product_origin', 'synthetic', 'provenance', 'scenario',
+  'prompt_version', 'prompt_id', 'prompt_library_version', 'prompt_digest', 'system_digest',
+  'requested_model', 'model', 'provider', 'latency_ms', 'input_tokens', 'output_tokens',
+  'attempts', 'gateway_id', 'model_digest', 'schema', 'validation_result', 'decision_effect',
+  'output_digest', 'evidence_hash', 'authority', 'payload_digest', 'context_digest',
+  'context_tokens', 'knowledge_digest', 'knowledge_source_count', 'knowledge_source_ids',
+  'retrieval_duration_ms', 'tool_call_count', 'evidence_refs', 'severity',
+  'requires_human_review', 'consent_version',
+]);
+
+const AUDIT_ARRAY_KEYS = new Set(['knowledge_source_ids', 'evidence_refs']);
+type AuditRedactions = { count: number };
+
+function sanitizeAuditValue(
+  key: string,
+  value: unknown,
+  redactions: AuditRedactions,
+): string | number | boolean | null | string[] | undefined {
+  if (value === null) return null;
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number') {
+    if (Number.isFinite(value)) return value;
+    redactions.count += 1;
+    return undefined;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed || trimmed.length > 160 || !AUDIT_TOKEN.test(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
+      redactions.count += 1;
+      return undefined;
+    }
+    return trimmed;
+  }
+  if (Array.isArray(value)) {
+    if (!AUDIT_ARRAY_KEYS.has(key)) {
+      redactions.count += 1;
+      return undefined;
+    }
+    const kept: string[] = [];
+    for (const entry of value.slice(0, 32)) {
+      if (typeof entry !== 'string') {
+        redactions.count += 1;
+        continue;
+      }
+      const trimmed = entry.trim();
+      if (!trimmed || trimmed.length > 128 || !AUDIT_TOKEN.test(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
+        redactions.count += 1;
+        continue;
+      }
+      kept.push(trimmed);
+    }
+    if (value.length > 32) redactions.count += 1;
+    return kept;
+  }
+  redactions.count += 1;
+  return undefined;
+}
+
+function sanitizeAuditRecord(
+  source: Record<string, unknown>,
+  allowlist: Set<string>,
+  redactions: AuditRedactions,
+): Record<string, unknown> {
+  const output: Record<string, unknown> = {};
+  for (const key of [...Object.keys(source)].sort()) {
+    if (!allowlist.has(key)) {
+      redactions.count += 1;
+      continue;
+    }
+    const clean = sanitizeAuditValue(key, source[key], redactions);
+    if (clean !== undefined) output[key] = clean;
+  }
+  return output;
+}
+
+function auditTokenOrUndefined(value: string | number | boolean | null | undefined): string | number | boolean | undefined {
+  if (value === null || value === undefined) return undefined;
+  if (typeof value !== 'string') return value;
+  return AUDIT_TOKEN.test(value) && !AUDIT_SECRET_VALUE.test(value) ? value : undefined;
+}
+
+function compactRecord(record: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined));
+}
+
+export type SanitizedAuditMetadata = {
+  sanitization: { version: string; redacted_field_count: number; note: string };
+  case: {
+    approval_id: string;
+    tenant_id: string;
+    status: string;
+    derived_status: string;
+    decision: string | null;
+    created_at: string;
+    decided_at: string | null;
+    expires_at: string | null;
+  };
+  identifiers: Array<{ kind: AuditIdentifierKind; value: string; source: string }>;
+  policy_versions: {
+    event_policies: string[];
+    event_versions: string[];
+    assessment_method_version: string | null;
+    firewall_rule_id: string | null;
+    firewall_rule_version: number | null;
+    advisory_prompt_versions: string[];
+    advisory_prompt_library_versions: string[];
+  };
+  integrity: {
+    state: IntegrityState;
+    ledger_state: string | null;
+    checked: number | null;
+    index: number | null;
+    head: string | null;
+    reason: string | null;
+  };
+  resources: {
+    asset: { id: string; version: number; data_class: string } | null;
+    assessment: {
+      id: string; asset_id: string; asset_version: number; likelihood: number; impact: number;
+      score: number; risk_level: string; method_version: string;
+    } | null;
+    firewall: { check_id: string | null; rule_id: string | null; rule_version: number | null; action: string | null } | null;
+  };
+  events: Array<{
+    event_id: string;
+    sequence_no: number;
+    event_type: string;
+    created_at: string;
+    hash: string;
+    previous_hash: string | null;
+    tenant_id: string | null;
+    envelope: Record<string, unknown>;
+    payload: Record<string, unknown>;
+  }>;
+  inference: Array<Record<string, unknown>>;
+};
+
+export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAuditMetadata | null {
+  if (!approval) return null;
+  const redactions: AuditRedactions = { count: 0 };
+  const summary = auditVerificationSummary(approval);
+  const events = [...approval.events]
+    .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
+    .flatMap(event => {
+      if (event.tenant_id && event.tenant_id !== approval.tenant_id) {
+        redactions.count += 1;
+        return [];
+      }
+      const payload = event.payload ?? {};
+      const rawEnvelope = payload.event;
+      const envelopeSource = rawEnvelope && typeof rawEnvelope === 'object' && !Array.isArray(rawEnvelope)
+        ? rawEnvelope as Record<string, unknown> : {};
+      const business = Object.fromEntries(Object.entries(payload).filter(([key]) => key !== 'event'));
+      return [{
+        event_id: event.id,
+        sequence_no: event.sequence_no,
+        event_type: event.event_type,
+        created_at: event.created_at,
+        hash: event.hash,
+        previous_hash: event.previous_hash ?? null,
+        tenant_id: event.tenant_id ?? null,
+        envelope: sanitizeAuditRecord(envelopeSource, AUDIT_ENVELOPE_ALLOWLIST, redactions),
+        payload: sanitizeAuditRecord(business, AUDIT_PAYLOAD_ALLOWLIST, redactions),
+      }];
+    });
+  const advisoryEvents = [...approval.events].filter(isAdvisoryEvent);
+  const distinct = (values: Array<string | null>) => [...new Set(values.filter((value): value is string => Boolean(value)))].sort();
+  const inference = auditInferenceMetadata(approval).map(record => compactRecord({
+    inference_id: auditTokenOrUndefined(record.inferenceId),
+    event_ref: record.ref,
+    correlation_id: auditTokenOrUndefined(record.correlationId),
+    product: auditTokenOrUndefined(record.product),
+    operation: auditTokenOrUndefined(record.operation),
+    model: auditTokenOrUndefined(record.model),
+    requested_model: auditTokenOrUndefined(record.requestedModel),
+    provider: auditTokenOrUndefined(record.provider),
+    prompt_version: auditTokenOrUndefined(record.promptVersion),
+    prompt_id: auditTokenOrUndefined(record.promptId),
+    prompt_library_version: auditTokenOrUndefined(record.promptLibraryVersion),
+    prompt_digest: auditTokenOrUndefined(record.promptDigest),
+    system_digest: auditTokenOrUndefined(record.systemDigest),
+    latency_ms: auditTokenOrUndefined(record.latencyMs),
+    input_tokens: auditTokenOrUndefined(record.inputTokens),
+    output_tokens: auditTokenOrUndefined(record.outputTokens),
+    attempts: auditTokenOrUndefined(record.attempts),
+    gateway_id: auditTokenOrUndefined(record.gatewayId),
+    model_digest: auditTokenOrUndefined(record.modelDigest),
+    validation_result: auditTokenOrUndefined(record.validationResult),
+    decision_effect: auditTokenOrUndefined(record.decisionEffect),
+    output_digest: auditTokenOrUndefined(record.outputDigest),
+    evidence_hash: auditTokenOrUndefined(record.evidenceHash),
+    advisory_only: record.advisoryOnly,
+  }));
+  return {
+    sanitization: {
+      version: AUDIT_SANITIZATION_VERSION,
+      redacted_field_count: redactions.count,
+      note: 'عرض وصفي محكوم: حقول مسموحة فقط (معرّفات وبصمات وإصدارات وعدّادات وحالات). لا يتضمن نصوصًا حرة ولا قيمًا تشبه الأسرار ولا حقولًا خارج القائمة.',
+    },
+    case: {
+      approval_id: approval.id,
+      tenant_id: approval.tenant_id,
+      status: approval.status,
+      derived_status: approval.derived_status,
+      decision: approval.decision ?? null,
+      created_at: approval.created_at,
+      decided_at: approval.decided_at ?? null,
+      expires_at: approval.expires_at ?? null,
+    },
+    identifiers: auditIdentifiers(approval).map(item => ({ kind: item.kind, value: item.value, source: item.source })),
+    policy_versions: {
+      event_policies: distinct(approval.events.map(eventPolicyVersion)),
+      event_versions: distinct(approval.events.map(event => auditString(eventEnvelope(event).event_version, 40))),
+      assessment_method_version: auditTokenOrUndefined(approval.assessment?.method_version ?? null) as string ?? null,
+      firewall_rule_id: auditTokenOrUndefined(approval.firewall?.rule_id ?? null) as string ?? null,
+      firewall_rule_version: approval.firewall?.rule_version ?? null,
+      advisory_prompt_versions: distinct(advisoryEvents.map(event => auditString(event.payload?.prompt_version, 80))),
+      advisory_prompt_library_versions: distinct(advisoryEvents.map(event => auditString(event.payload?.prompt_library_version, 80))),
+    },
+    integrity: {
+      state: summary.state,
+      ledger_state: summary.ledgerState,
+      checked: summary.checked,
+      index: summary.index,
+      head: summary.head,
+      reason: summary.reason,
+    },
+    resources: {
+      asset: approval.asset ? {
+        id: approval.asset.id,
+        version: approval.asset.version,
+        data_class: approval.asset.data_class,
+      } : null,
+      assessment: approval.assessment ? {
+        id: approval.assessment.id,
+        asset_id: approval.assessment.asset_id,
+        asset_version: approval.assessment.asset_version,
+        likelihood: approval.assessment.likelihood,
+        impact: approval.assessment.impact,
+        score: approval.assessment.score,
+        risk_level: approval.assessment.risk_level,
+        method_version: approval.assessment.method_version,
+      } : null,
+      firewall: approval.firewall ? {
+        check_id: approval.firewall.check_id ?? null,
+        rule_id: approval.firewall.rule_id ?? null,
+        rule_version: approval.firewall.rule_version ?? null,
+        action: approval.firewall.action ?? null,
+      } : null,
+    },
+    events,
+    inference,
+  };
+}
+
+// --- Receipt inspection ------------------------------------------------------
+
+export const RECEIPT_KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function receiptKeyValid(value: string): boolean {
+  return RECEIPT_KEY_PATTERN.test(value.trim());
+}
+
+export const receiptOperationLabels: Record<string, string> = {
+  'trial.asset.create': 'إنشاء أصل',
+  'trial.approval.create': 'إنشاء طلب مراجعة',
+  'trial.assessment.create': 'إنشاء تقييم مخاطر',
+  'trial.information-request.create': 'إنشاء طلب معلومات',
+  'trial.workflow.create': 'إنشاء مسار عمل',
+};
+
+export type ReceiptView = {
+  state: 'COMMITTED' | 'UNCONFIRMED' | 'UNKNOWN';
+  operation: string | null;
+  operationLabel: string | null;
+  resourceId: string | null;
+  note: string;
+};
+
+export function receiptView(response: unknown): ReceiptView {
+  if (response && typeof response === 'object' && !Array.isArray(response)) {
+    const record = response as Record<string, unknown>;
+    if (record.state === 'UNCONFIRMED') {
+      return {
+        state: 'UNCONFIRMED', operation: null, operationLabel: null, resourceId: null,
+        note: 'لا يوجد إيصال مطابق لهذا الفاعل ومساحة العمل. الغياب غير قاطع أثناء تنفيذ العملية؛ '
+          + 'لا يُعد دليلًا على عدم الحفظ ولا يُستنتج منه مورد.',
+      };
+    }
+    if (record.state === 'COMMITTED') {
+      const operation = typeof record.operation === 'string'
+        && Object.prototype.hasOwnProperty.call(receiptOperationLabels, record.operation)
+        ? record.operation : null;
+      const resourceId = auditString(record.resource_id, 128);
+      if (operation && resourceId && AUDIT_SAFE_ID.test(resourceId)) {
+        return {
+          state: 'COMMITTED',
+          operation,
+          operationLabel: receiptOperationLabels[operation],
+          resourceId,
+          note: 'إيصال محفوظ لهذا الفاعل ومساحة العمل الحاليين. يثبت حفظ الأمر وربطه بالمورد المذكور فقط، '
+            + 'ولا يثبت أثرًا خارج نطاق الأمر المسجّل.',
+        };
+      }
+    }
+  }
+  return {
+    state: 'UNKNOWN', operation: null, operationLabel: null, resourceId: null,
+    note: 'استجابة إيصال غير معتمدة وفق العقد الحالي؛ لا يُعرض أي ادعاء حفظ أو مورد.',
   };
 }

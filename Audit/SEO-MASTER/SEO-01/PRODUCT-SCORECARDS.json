@@ -1,0 +1,583 @@
+[
+  {
+    "product": "firewall",
+    "url": "https://brightai.live/products/firewall/",
+    "title": "جدار حماية الذكاء الاصطناعي للمنشآت السعودية | AIGAS Firewall",
+    "google_index": "INDEXED",
+    "internal_inlinks": 43,
+    "depth": 1,
+    "gsc_page_row": {
+      "keys": [
+        "https://brightai.live/products/firewall/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    "total": null,
+    "status": "NOT ASSESSED",
+    "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+    "axes": [
+      {
+        "axis": "Technical SEO & Indexation",
+        "weight": 12,
+        "score": 12.0,
+        "coverage": 3,
+        "evidence": "HTML eligibility, GSC indexed verdict, title/description/H1 presence",
+        "confidence": "MEDIUM",
+        "status": "PARTIAL"
+      },
+      {
+        "axis": "Keyword Alignment",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Content Quality",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Topical Authority",
+        "weight": 15,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Internal Links",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Backlink Authority",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "AEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "GEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Entity Clarity",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Saudi Market Relevance",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Performance & Conversion",
+        "weight": 3,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      }
+    ]
+  },
+  {
+    "product": "risk-engine",
+    "url": "https://brightai.live/products/risk-engine/",
+    "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+    "google_index": "INDEXED",
+    "internal_inlinks": 46,
+    "depth": 1,
+    "gsc_page_row": null,
+    "total": null,
+    "status": "NOT ASSESSED",
+    "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+    "axes": [
+      {
+        "axis": "Technical SEO & Indexation",
+        "weight": 12,
+        "score": 12.0,
+        "coverage": 3,
+        "evidence": "HTML eligibility, GSC indexed verdict, title/description/H1 presence",
+        "confidence": "MEDIUM",
+        "status": "PARTIAL"
+      },
+      {
+        "axis": "Keyword Alignment",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Content Quality",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Topical Authority",
+        "weight": 15,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Internal Links",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Backlink Authority",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "AEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "GEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Entity Clarity",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Saudi Market Relevance",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Performance & Conversion",
+        "weight": 3,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      }
+    ]
+  },
+  {
+    "product": "human-gate",
+    "url": "https://brightai.live/products/human-gate/",
+    "title": "الموافقة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+    "google_index": "INDEXED",
+    "internal_inlinks": 43,
+    "depth": 1,
+    "gsc_page_row": null,
+    "total": null,
+    "status": "NOT ASSESSED",
+    "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+    "axes": [
+      {
+        "axis": "Technical SEO & Indexation",
+        "weight": 12,
+        "score": 12.0,
+        "coverage": 3,
+        "evidence": "HTML eligibility, GSC indexed verdict, title/description/H1 presence",
+        "confidence": "MEDIUM",
+        "status": "PARTIAL"
+      },
+      {
+        "axis": "Keyword Alignment",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Content Quality",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Topical Authority",
+        "weight": 15,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Internal Links",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Backlink Authority",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "AEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "GEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Entity Clarity",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Saudi Market Relevance",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Performance & Conversion",
+        "weight": 3,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      }
+    ]
+  },
+  {
+    "product": "ledger",
+    "url": "https://brightai.live/products/ledger/",
+    "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+    "google_index": "INDEXED",
+    "internal_inlinks": 42,
+    "depth": 1,
+    "gsc_page_row": {
+      "keys": [
+        "https://brightai.live/products/ledger/"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    "total": null,
+    "status": "NOT ASSESSED",
+    "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+    "axes": [
+      {
+        "axis": "Technical SEO & Indexation",
+        "weight": 12,
+        "score": 12.0,
+        "coverage": 3,
+        "evidence": "HTML eligibility, GSC indexed verdict, title/description/H1 presence",
+        "confidence": "MEDIUM",
+        "status": "PARTIAL"
+      },
+      {
+        "axis": "Keyword Alignment",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Content Quality",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Topical Authority",
+        "weight": 15,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Internal Links",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Backlink Authority",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "AEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "GEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Entity Clarity",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Saudi Market Relevance",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Performance & Conversion",
+        "weight": 3,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      }
+    ]
+  },
+  {
+    "product": "secure-chat",
+    "url": "https://brightai.live/products/secure-chat/",
+    "title": "محادثات الذكاء الاصطناعي المؤسسية | AIGAS Secure Chat",
+    "google_index": "INDEXED",
+    "internal_inlinks": 39,
+    "depth": 1,
+    "gsc_page_row": null,
+    "total": null,
+    "status": "NOT ASSESSED",
+    "method": "Subscores reflect only listed checklist checks. Unmeasured criteria prevent a weighted total.",
+    "axes": [
+      {
+        "axis": "Technical SEO & Indexation",
+        "weight": 12,
+        "score": 12.0,
+        "coverage": 3,
+        "evidence": "HTML eligibility, GSC indexed verdict, title/description/H1 presence",
+        "confidence": "MEDIUM",
+        "status": "PARTIAL"
+      },
+      {
+        "axis": "Keyword Alignment",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Content Quality",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Topical Authority",
+        "weight": 15,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Internal Links",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Backlink Authority",
+        "weight": 12,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "AEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "GEO",
+        "weight": 8,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Entity Clarity",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Saudi Market Relevance",
+        "weight": 5,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      },
+      {
+        "axis": "Performance & Conversion",
+        "weight": 3,
+        "score": null,
+        "coverage": null,
+        "evidence": null,
+        "confidence": null,
+        "status": "NOT ASSESSED"
+      }
+    ]
+  }
+]

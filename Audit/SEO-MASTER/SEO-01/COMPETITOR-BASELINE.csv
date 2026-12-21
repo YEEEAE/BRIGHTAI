@@ -1,0 +1,4 @@
+﻿url,provider,role,saudi_rank,evidence
+https://www.ibm.com/products/watsonx-governance,IBM watsonx.governance,Governance platform comparator,NOT ASSESSED,evidence/competitors.json
+https://www.credo.ai/,Credo AI,Governance platform comparator,NOT ASSESSED,evidence/competitors.json
+https://www.fiddler.ai/,Fiddler AI,AI monitoring and safety comparator,NOT ASSESSED,evidence/competitors.json

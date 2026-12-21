@@ -1,0 +1,15 @@
+﻿id,phase,priority,dependency
+SEO01-06,SEO-03,P1,INDEXATION-COVERAGE.csv
+SEO01-03,SEO-04,P2,src/scripts/knowledge-center.ts:120 + src/scripts/knowledge-context.ts:28 + src/layouts/BaseLayout.astro:25
+CTR-01,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-02,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-03,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-04,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-05,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-06,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-07,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-08,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-09,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-10,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-11,SEO-23,P2,GSC query-to-page sample and stable snippet
+CTR-12,SEO-23,P2,GSC query-to-page sample and stable snippet

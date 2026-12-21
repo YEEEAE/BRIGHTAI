@@ -15,6 +15,8 @@ type Selections = {
     evidenceRef?: string;
     eventRef?: string;
     evidenceKind?: string;
+    auditRef?: string;
+    metadataOpen?: boolean;
   };
   'risk-engine': {
     assessmentId: string;
@@ -124,14 +126,23 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
       const eventRef = id('eventRef') || undefined;
       const evidenceKind = ['asset', 'assessment', 'firewall', 'event', 'information-response']
         .includes(String(fields.evidenceKind)) ? String(fields.evidenceKind) : undefined;
+      // R12.8.2-G-D17: level-4 technical audit context. Opaque kind-prefixed
+      // reference only; the controller revalidates it against the selected
+      // approval before restoring, and receipt keys are never persisted.
+      const auditRef = typeof fields.auditRef === 'string'
+        && /^(event|approval|asset|assessment|firewall|info|workflow):[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(fields.auditRef)
+        ? fields.auditRef : undefined;
+      const metadataOpen = typeof fields.metadataOpen === 'boolean' ? fields.metadataOpen : undefined;
       return {
         approvalId,
-        level: fields.level === '2' || fields.level === '3' ? String(fields.level) : '1',
+        level: fields.level === '2' || fields.level === '3' || fields.level === '4' ? String(fields.level) : '1',
         alternative: ['approve', 'reject', 'information'].includes(String(fields.alternative))
           ? String(fields.alternative) : undefined,
         evidenceRef,
         eventRef,
         evidenceKind,
+        auditRef,
+        metadataOpen,
       };
     }
     case 'risk-engine': return cleanRisk(fields);

@@ -1,0 +1,87 @@
+{
+  "requirements": {
+    "legal_name": "BRIGHT AI — مؤسسة مُشرقة للخدمات التجارية",
+    "sellable_products": [
+      "firewall",
+      "risk-engine",
+      "human-gate",
+      "ledger",
+      "secure-chat"
+    ],
+    "shared_layer": "Kernel"
+  },
+  "home_jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://brightai.live/#organization",
+          "name": "مؤسسة مُشرقة BRIGHT AI",
+          "alternateName": [
+            "BRIGHT AI",
+            "BRIGHTAI"
+          ],
+          "description": "هوية متخصصة في حوكمة وأمان الذكاء الاصطناعي، ومنظومة AIGAS للمنتجات الموجهة للجهات الحكومية والقطاع الخاص السعودي.",
+          "url": "https://brightai.live/",
+          "logo": "https://brightai.live/images/brightai-logo.png",
+          "areaServed": {
+            "@type": "Country",
+            "name": "المملكة العربية السعودية"
+          },
+          "knowsLanguage": [
+            "ar-SA",
+            "en"
+          ],
+          "hasPart": [
+            {
+              "@id": "https://brightai.live/products/firewall/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/risk-engine/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/human-gate/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/ledger/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/secure-chat/#software"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://brightai.live/#website",
+          "publisher": {
+            "@id": "https://brightai.live/#organization"
+          },
+          "name": "BRIGHTAI",
+          "url": "https://brightai.live/",
+          "inLanguage": "ar-SA"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://brightai.live/",
+          "url": "https://brightai.live/",
+          "name": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI",
+          "description": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية عبر AIGAS. تعرّف على المنتجات الخمسة وقيّم ضوابطها في المختبر ببيانات اصطناعية بعد تسجيل الدخول.",
+          "inLanguage": "ar-SA",
+          "isPartOf": {
+            "@id": "https://brightai.live/#website"
+          },
+          "publisher": {
+            "@id": "https://brightai.live/#organization"
+          }
+        }
+      ]
+    }
+  ],
+  "author_pages": [
+    "https://brightai.live/authors/",
+    "https://brightai.live/authors/brightai-team/",
+    "https://brightai.live/authors/yazeed-alshareef/"
+  ],
+  "external_entity_verification": "NOT ASSESSED"
+}

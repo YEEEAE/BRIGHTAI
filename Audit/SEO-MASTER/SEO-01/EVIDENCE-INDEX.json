@@ -1,0 +1,72 @@
+[
+  {
+    "id": "EV-HTTP",
+    "source": "LIVE PRODUCTION",
+    "path": "evidence/crawl.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "530 requests",
+    "expected": "Public pages resolve and expose preferred HTML",
+    "confidence": "HIGH",
+    "status": "PARTIAL"
+  },
+  {
+    "id": "EV-GSC",
+    "source": "GOOGLE SEARCH CONSOLE",
+    "path": "evidence/url-inspection.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "69 indexed / 83 sitemap URLs",
+    "expected": "URL inspection verdict for every sitemap URL",
+    "confidence": "HIGH",
+    "status": "PASS"
+  },
+  {
+    "id": "EV-REG",
+    "source": "SOURCE CODE",
+    "path": "evidence/source-registry.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "83 declared policies",
+    "expected": "Canonical URL membership and intents",
+    "confidence": "HIGH",
+    "status": "PASS"
+  },
+  {
+    "id": "EV-DATA",
+    "source": "THIRD-PARTY TOOL",
+    "path": "evidence/connectors.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "GSC, Render and saved ChatSEO actions",
+    "expected": "Read-only result snapshots",
+    "confidence": "HIGH",
+    "status": "PASS"
+  },
+  {
+    "id": "EV-CHROME",
+    "source": "LIVE PRODUCTION",
+    "path": "evidence/chromium.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "18 page/viewport samples",
+    "expected": "Visible content and viewport smoke checks",
+    "confidence": "MEDIUM",
+    "status": "PARTIAL"
+  },
+  {
+    "id": "EV-GA-ACCESS",
+    "source": "ANALYTICS",
+    "path": "evidence/analytics-access.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "GA Admin 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+    "expected": "Identify matching GA4 property",
+    "confidence": "HIGH",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "EV-REPORT-QA",
+    "source": "LOCAL RUNTIME",
+    "path": "evidence/report-qa.json",
+    "timestamp": "2026-12-21T10:40:57.438704+00:00",
+    "observed": "Mobile view, priority/phase filter and CSV export passed",
+    "expected": "Usable interactive report",
+    "confidence": "HIGH",
+    "status": "PASS"
+  }
+]
