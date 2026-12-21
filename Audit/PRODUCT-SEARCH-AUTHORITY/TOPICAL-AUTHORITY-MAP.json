@@ -1,0 +1,547 @@
+{
+  "generated_at": "2026-12-21",
+  "site": "https://brightai.live",
+  "method": "Pillar mapping from canonical product URLs, ProductContext/guide-product-links mapping, built HTML, and GSC baseline; no search-volume data available.",
+  "clusters": [
+    {
+      "cluster_id": "CLUSTER-FIREWALL",
+      "pillar": {
+        "name": "AIGAS Firewall",
+        "url": "https://brightai.live/products/firewall/",
+        "primary_keyword_ar": "جدار حماية الذكاء الاصطناعي",
+        "arabic_words_main": 5756,
+        "index_status": "PASS — submitted and indexed (GSC URL Inspection)"
+      },
+      "supporting_pages": [
+        {
+          "slug": "shadow-ai-detection",
+          "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "data-classification-for-ai",
+          "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "choose-ai-governance-platform",
+          "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-cybersecurity-nca",
+          "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+          "anchor": "AIGAS Firewall",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-data-residency-saudi",
+          "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-governance-saudi",
+          "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "pdpl-and-ai",
+          "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "prompt-injection",
+          "url": "https://brightai.live/knowledge/prompt-injection/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "sdaia-generative-ai-guidelines",
+          "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+          "anchor": "جدار حماية الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        }
+      ],
+      "supporting_count": 9,
+      "entity_anchors": [
+        "AIGAS",
+        "AIGAS firewall",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/firewall/#software",
+        "https://brightai.live/#organization"
+      ],
+      "internal_link_status": "Contextual links implemented locally; post-deploy recrawl pending",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-01",
+          "topic": "Disambiguating AI firewall from network/device firewall",
+          "priority": "P0",
+          "status": "PARTIAL — existing page includes clarification; validate indexation after recrawl"
+        },
+        {
+          "gap_id": "GAP-02",
+          "topic": "Policy decision taxonomy explanation",
+          "priority": "P1",
+          "status": "EXISTING_PAGE — verify answer-unit extraction"
+        },
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ],
+      "measurement_status": {
+        "gsc_queries": "VERIFIED (baseline in GSC-BASELINE.csv)",
+        "search_volume": "UNAVAILABLE",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "authority_status": "PARTIAL — on-site entity/link improvements implemented locally; external authority not measurable in this session"
+    },
+    {
+      "cluster_id": "CLUSTER-RISK-ENGINE",
+      "pillar": {
+        "name": "AIGAS Risk Engine",
+        "url": "https://brightai.live/products/risk-engine/",
+        "primary_keyword_ar": "إدارة مخاطر الذكاء الاصطناعي",
+        "arabic_words_main": 5495,
+        "index_status": "PASS — submitted and indexed (GSC URL Inspection)"
+      },
+      "supporting_pages": [
+        {
+          "slug": "ai-hallucinations-controls",
+          "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+          "anchor": "تقييم مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-inventory-register",
+          "url": "https://brightai.live/knowledge/ai-inventory-register/",
+          "anchor": "AIGAS Risk Engine",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-vendor-assessment",
+          "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+          "anchor": "إدارة مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-impact-assessment",
+          "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+          "anchor": "إدارة مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-governance-financial-sector",
+          "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+          "anchor": "تقييم مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-bias-fairness",
+          "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+          "anchor": "تقييم مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "data-governance-vs-ai-governance",
+          "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+          "anchor": "إدارة مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "nist-ai-rmf-saudi",
+          "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+          "anchor": "تقييم مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-risk-assessment",
+          "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+          "anchor": "إدارة مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "sdaia-ai-adoption-framework",
+          "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+          "anchor": "تقييم مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "iso-42001-saudi",
+          "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+          "anchor": "إدارة مخاطر الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        }
+      ],
+      "supporting_count": 11,
+      "entity_anchors": [
+        "AIGAS",
+        "AIGAS risk-engine",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/risk-engine/#software",
+        "https://brightai.live/#organization"
+      ],
+      "internal_link_status": "Contextual links implemented locally; post-deploy recrawl pending",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-03",
+          "topic": "Arabic AI risk register templates",
+          "priority": "P0",
+          "status": "IMPLEMENTED_LOCALLY — internal links; external acquisition pending"
+        },
+        {
+          "gap_id": "GAP-04",
+          "topic": "Framework-to-practice mapping (NIST AI RMF, ISO 42001, 23894)",
+          "priority": "P1",
+          "status": "PARTIAL — guide exists and contextual link implemented; product page mapping may need editorial review"
+        },
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ],
+      "measurement_status": {
+        "gsc_queries": "VERIFIED (baseline in GSC-BASELINE.csv)",
+        "search_volume": "UNAVAILABLE",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "authority_status": "PARTIAL — on-site entity/link improvements implemented locally; external authority not measurable in this session"
+    },
+    {
+      "cluster_id": "CLUSTER-HUMAN-GATE",
+      "pillar": {
+        "name": "AIGAS Human Gate",
+        "url": "https://brightai.live/products/human-gate/",
+        "primary_keyword_ar": "الموافقة البشرية على قرارات الذكاء الاصطناعي",
+        "arabic_words_main": 5418,
+        "index_status": "PASS — submitted and indexed (GSC URL Inspection)"
+      },
+      "supporting_pages": [
+        {
+          "slug": "deepfake-policy-organizations",
+          "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+          "anchor": "بوابة الموافقة البشرية",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-governance-committee-raci",
+          "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+          "anchor": "الموافقة البشرية على قرارات الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-governance-healthcare",
+          "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+          "anchor": "الإشراف البشري على الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "saudi-ai-ethics-principles",
+          "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+          "anchor": "الموافقة البشرية قبل التنفيذ",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        }
+      ],
+      "supporting_count": 4,
+      "entity_anchors": [
+        "AIGAS",
+        "AIGAS human-gate",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/human-gate/#software",
+        "https://brightai.live/#organization"
+      ],
+      "internal_link_status": "Contextual links implemented locally; post-deploy recrawl pending",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-05",
+          "topic": "Commercial review: \"human approval\" SERP is academic/think-tank heavy",
+          "priority": "P1",
+          "status": "PARTIAL — existing page and guides; needs recrawl and AI-engine testing"
+        },
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ],
+      "measurement_status": {
+        "gsc_queries": "VERIFIED (baseline in GSC-BASELINE.csv)",
+        "search_volume": "UNAVAILABLE",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "authority_status": "PARTIAL — on-site entity/link improvements implemented locally; external authority not measurable in this session"
+    },
+    {
+      "cluster_id": "CLUSTER-LEDGER",
+      "pillar": {
+        "name": "AIGAS Ledger",
+        "url": "https://brightai.live/products/ledger/",
+        "primary_keyword_ar": "سجل تدقيق الذكاء الاصطناعي",
+        "arabic_words_main": 5591,
+        "index_status": "PASS — submitted and indexed (GSC URL Inspection)"
+      },
+      "supporting_pages": [
+        {
+          "slug": "ai-audit-trail",
+          "url": "https://brightai.live/knowledge/ai-audit-trail/",
+          "anchor": "AIGAS Ledger",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "saudi-ai-regulators-map",
+          "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+          "anchor": "سجل تدقيق الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-contract-clauses",
+          "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+          "anchor": "سجل تدقيق الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "data-breach-72-hours-ai",
+          "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+          "anchor": "AIGAS Ledger",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "saudi-ai-law-binding-vs-guidance",
+          "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+          "anchor": "سجل تدقيق الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "sdaia-ai-ethics-self-assessment",
+          "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+          "anchor": "سجل تدقيق الذكاء الاصطناعي",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        }
+      ],
+      "supporting_count": 6,
+      "entity_anchors": [
+        "AIGAS",
+        "AIGAS ledger",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/ledger/#software",
+        "https://brightai.live/#organization"
+      ],
+      "internal_link_status": "Contextual links implemented locally; post-deploy recrawl pending",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-06",
+          "topic": "English/Arabic glossary and audit-trail schema",
+          "priority": "P0",
+          "status": "EXISTING_PAGE + glossary guidance; not yet independently cited"
+        },
+        {
+          "gap_id": "GAP-07",
+          "topic": "Evidence export/verification explanation for auditors",
+          "priority": "P1",
+          "status": "PARTIAL — existing guides and links; product spec status limits"
+        },
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ],
+      "measurement_status": {
+        "gsc_queries": "VERIFIED (baseline in GSC-BASELINE.csv)",
+        "search_volume": "UNAVAILABLE",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "authority_status": "PARTIAL — on-site entity/link improvements implemented locally; external authority not measurable in this session"
+    },
+    {
+      "cluster_id": "CLUSTER-SECURE-CHAT",
+      "pillar": {
+        "name": "AIGAS Secure Chat",
+        "url": "https://brightai.live/products/secure-chat/",
+        "primary_keyword_ar": "محادثة ذكاء اصطناعي مؤسسية",
+        "arabic_words_main": 5612,
+        "index_status": "PASS — submitted and indexed (GSC URL Inspection)"
+      },
+      "supporting_pages": [
+        {
+          "slug": "ai-employee-training",
+          "url": "https://brightai.live/knowledge/ai-employee-training/",
+          "anchor": "محادثة ذكاء اصطناعي مؤسسية",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "ai-use-policy-employees",
+          "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+          "anchor": "محادثة ذكاء اصطناعي مؤسسية",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        },
+        {
+          "slug": "protect-company-data-chatgpt",
+          "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+          "anchor": "محادثة ذكاء اصطناعي مؤسسية",
+          "link_status": "IMPLEMENTED_LOCALLY"
+        }
+      ],
+      "supporting_count": 3,
+      "entity_anchors": [
+        "AIGAS",
+        "AIGAS secure-chat",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/secure-chat/#software",
+        "https://brightai.live/#organization"
+      ],
+      "internal_link_status": "Contextual links implemented locally; post-deploy recrawl pending",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-08",
+          "topic": "Arabic enterprise AI chat comparison content",
+          "priority": "P1",
+          "status": "PARTIAL — product page exists; no AI citation evidence"
+        },
+        {
+          "gap_id": "GAP-09",
+          "topic": "Shadow AI bridging content",
+          "priority": "P1",
+          "status": "RECOMMENDED — requires owner/editor approval to alter guide context"
+        },
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ],
+      "measurement_status": {
+        "gsc_queries": "VERIFIED (baseline in GSC-BASELINE.csv)",
+        "search_volume": "UNAVAILABLE",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "authority_status": "PARTIAL — on-site entity/link improvements implemented locally; external authority not measurable in this session"
+    },
+    {
+      "cluster_id": "CLUSTER-PLATFORM-AIGAS",
+      "pillar": {
+        "name": "AIGAS Platform / منصة حوكمة الذكاء الاصطناعي",
+        "url": "https://brightai.live/products/",
+        "primary_keyword_ar": "منصة حوكمة الذكاء الاصطناعي",
+        "index_status": "PASS — page exists; not inspected by GSC URL Inspection in this task"
+      },
+      "supporting_pages": [
+        {
+          "slug": "kernel",
+          "url": "https://brightai.live/kernel/",
+          "role": "shared platform layer"
+        },
+        {
+          "slug": "governance-lab",
+          "url": "https://brightai.live/governance-lab/",
+          "role": "synthetic lab surface"
+        }
+      ],
+      "entity_anchors": [
+        "https://brightai.live/#aigas",
+        "https://brightai.live/#organization"
+      ],
+      "notes": "AIGAS Kernel is a shared layer, not a sixth product; product index /products/ explains five products.",
+      "content_gaps": [
+        {
+          "gap_id": "GAP-10",
+          "topic": "Independent product capability verification",
+          "priority": "P0",
+          "status": "ONGOING GUARDRAIL"
+        },
+        {
+          "gap_id": "GAP-11",
+          "topic": "GEO/AI citation evidence",
+          "priority": "P0",
+          "status": "NOT RUN"
+        },
+        {
+          "gap_id": "GAP-12",
+          "topic": "Backlink and digital PR measurement",
+          "priority": "P1",
+          "status": "PREPARED — NOT SENT"
+        }
+      ]
+    }
+  ],
+  "updated_after_review": "2026-12-21",
+  "gsc_opportunities_note": "Additional GSC opportunity/cannibalization/CTR/question-query data collected on 2026-12-21; see GSC-BASELINE.csv and CRO-OPPORTUNITIES.csv."
+}

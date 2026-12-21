@@ -2,7 +2,7 @@ import { labProductForSlug, labRouteForSlug } from '../shared/lab-routes.mjs';
 
 export const labGuideRoot = '/governance-lab/';
 export const labGuidePath = slug => `${labGuideRoot}${slug}/`;
-export const labGuideTitle = heading => `${heading} | مختبر AIGAS — BRIGHTAI`;
+export const labGuideTitle = heading => `${heading} | BRIGHTAI`;
 
 const guide = (slug, product, heading, description, keywords, steps, evidence, reference) => ({
   slug, product, heading, description, keywords, steps, evidence, reference,

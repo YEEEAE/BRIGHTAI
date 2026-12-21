@@ -1,0 +1,132 @@
+---
+import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
+import ProductStageStory from '../../components/ProductStageStory.astro';
+import PageShell from '../../components/PageShell.astro';
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { Content as ChatGuide } from '../../content/product-marketing/secure-chat.md';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
+import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
+
+export const prerender = true;
+const path = '/products/secure-chat/';
+const price = new Intl.NumberFormat('ar-SA-u-nu-arab').format(MARKETING_STARTING_PRICES.individualProduct);
+const scenarios = [
+  { key: 'reference', title: 'إجابة من دليل مصرح به', user: 'وش البنود التي أراجعها في مسودة توريد خدمة سحابية؟', assistant: 'راجع مسؤولية كل طرف عن الوصول للبيانات، وقناة الإبلاغ عن الحوادث، وآلية طلب تعديل نطاق الخدمة.', decision: 'سماح ضمن نطاق الدور', policy: 'الاطلاع على دليل المشتريات الداخلي', reference: 'دليل المشتريات · نسخة تدريبية · فصل مراجعة التوريد' },
+  { key: 'redact', title: 'تنقيح معرّف قبل المعالجة', user: 'لخّص طلب الاستفسار للمستخدم USER-DEMO-01.', assistant: 'تم تنقيح المعرّف في هذا المثال. ملخص الاستفسار: يحتاج الموظف إلى تأكيد قناة تقديم طلب الدعم.', decision: 'تنقيح الحقل', policy: 'عدم إرسال معرفات الموظفين ضمن مسودات الدعم', reference: 'دليل الدعم · نسخة تدريبية · قنوات الاستفسار' },
+  { key: 'restricted', title: 'مصدر خارج الصلاحية', user: 'اعرض لي ملف تقييم الأداء الخاص بإدارة أخرى.', assistant: 'هذا المصدر خارج صلاحيتك في المثال. استخدم قناة طلب الوصول في مؤسستك عند وجود حاجة للعمل.', decision: 'منع الوصول إلى المصدر', policy: 'الوصول وفق نطاق الإدارة والدور', reference: 'لم يُسترجع مصدر' },
+];
+const first = scenarios[0];
+---
+<PageShell title="محادثات الذكاء الاصطناعي المؤسسية | AIGAS Secure Chat" description="استكشف محادثة عربية للمنشآت بضوابط للهوية والبيانات ومصادر المعرفة، مع معاينة تفاعلية ورابط مباشر للمختبر." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Secure Chat'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('secure-chat')]}>
+  <div class="chat-marketing">
+    <section class="chat-hero" id="product-details">
+      <div>
+        <h1><span class="chat-accent product-eyebrow"><bdi>AIGAS Secure Chat</bdi> · محادثة ذكاء اصطناعي مؤسسية</span> ذكاء اصطناعي يعمل <em>داخل حدود مؤسستك</em></h1>
+        <p>امنح فريقك واجهة محادثة عربية تعكس صلاحياته وسياسات منشأتك، وتوضح مصدر الإجابة وحدود مشاركتها.</p>
+        <nav aria-label="استكشف Secure Chat"><a class="chat-button" href="#chat-lab">استكشف المحادثة المحكومة</a><a href="#boundaries">طبقات الحماية</a></nav>
+      </div>
+      <figure class="chat-boundary">
+        <figcaption><span>هوية الموظف ونطاق الصلاحية</span><small>معاينة اصطناعية</small></figcaption>
+        <div class="chat-policy-frame">
+          <strong>سياسة البيانات والمصادر</strong>
+          <div class="chat-bubbles">
+            <p class="chat-user">{first.user}</p>
+            <p class="chat-assistant">{first.assistant}<small>{first.reference}</small></p>
+          </div>
+        </div>
+      </figure>
+    </section>
+    <ProductStageStory id="boundaries" title="ثلاثة حدود تحكم رحلة المحادثة" intro="يتغير ما يستطيع المساعد قراءته والإجابة عنه بحسب الدور وسياسة البيانات والمصدر." stages={[
+      { label: 'الهوية والدور', title: 'تبدأ المحادثة من مساحة الموظف', copy: 'تحدد صلاحيات الموظف أي مساحة ومصادر يمكنه الوصول إليها.' },
+      { label: 'تصنيف البيانات', title: 'تمر الرسالة وفق سياسة المؤسسة', copy: 'قد يسمح الضابط بالمعالجة أو يتطلب تنقيح بيانات أو إيقاف الإرسال في السياق المحدد.' },
+      { label: 'المعرفة المصرّح بها', title: 'يرتبط الجواب بمرجع يمكن فتحه', copy: 'يظهر المصدر ضمن ما يحق للموظف قراءته، أو يعرض التطبيق حالة تعذر الاسترجاع.' },
+    ]} />
+    <section id="chat-lab" class="chat-workbench" data-chat-workbench>
+      <header>
+        <p class="chat-accent">معاينة تفاعلية ببيانات اصطناعية</p>
+        <h2>معاينة المحادثة المحكومة</h2>
+        <p>اختر سيناريو لترى انعكاس قرار السياسة على جواب المساعد والمصدر المتاح.</p>
+      </header>
+      <fieldset>
+        <legend>سيناريوهات المحادثة</legend>
+        {scenarios.map(({key,title},index) => <label><input type="radio" name="chat-scenario" value={key} checked={index === 0} /> {title}</label>)}
+      </fieldset>
+      <div class="chat-inspector" aria-live="polite">
+        {scenarios.map(({key,user,assistant,decision,policy,reference},index) => (
+          <section data-chat-scenario={key} hidden={index !== 0}>
+            <div class="chat-bubbles">
+              <p class="chat-user"><strong>الموظف</strong>{user}</p>
+              <p class="chat-assistant"><strong>المساعد</strong>{assistant}</p>
+            </div>
+            <dl class="chat-governance">
+              <div><dt>قرار السياسة</dt><dd>{decision}</dd></div>
+              <div><dt>قاعدة المثال</dt><dd>{policy}</dd></div>
+              <div><dt>المصدر</dt><dd>{reference}</dd></div>
+            </dl>
+          </section>
+        ))}
+      </div>
+    </section>
+    <article class="chat-guide"><ChatGuide /><FaqAnswers path={path} /></article>
+    <section class="chat-boundaries" id="ecosystem">
+      <div><h2>محادثة تتصل بمنظومة AIGAS</h2><p>يوفر Kernel الهوية والصلاحيات والسياق المشترك. اربط ضوابط الحماية والمخاطر والموافقة والأدلة حسب رحلتك.</p></div>
+      <nav aria-label="منتجات AIGAS"><a href="/products/firewall/"><bdi>Firewall</bdi></a><a href="/products/risk-engine/"><bdi>Risk Engine</bdi></a><a href="/products/human-gate/"><bdi>Human Gate</bdi></a><a href="/products/ledger/"><bdi>Ledger</bdi></a></nav>
+    </section>
+    <section data-product-next class="chat-convert" id="lab">
+      <h2>ابدأ محادثة داخل المختبر</h2>
+      <p>جرّب Secure Chat لمدة ٤٨ ساعة ببيانات اصطناعية وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
+      <nav aria-label="الخطوة التالية"><a class="chat-button" href="/app/lab/secure-chat/">افتح مختبر Secure Chat</a><a href="/pricing/">الأسعار</a><a href="/contact/">تواصل معنا</a></nav>
+      <ProductJourneyLinks slug="secure-chat" />
+    </section>
+  </div>
+</PageShell>
+
+<script>
+  const workbench = document.querySelector('[data-chat-workbench]');
+  workbench?.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== 'chat-scenario') return;
+    workbench.querySelectorAll<HTMLElement>('[data-chat-scenario]').forEach(panel => {
+      panel.hidden = panel.dataset.chatScenario !== input.value;
+    });
+  });
+</script>
+
+<style>
+  .product-eyebrow { display: block; margin-block-end: 16px; font-size: .95rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+
+  .chat-marketing { --accent: #d7ef8a; --edge: #393e33; --surface: #10120d; }
+  .chat-marketing section { scroll-margin-block-start: 90px; }
+  .chat-hero, .chat-boundaries, .chat-workbench { display: grid; gap: clamp(18px,4vw,52px); padding-block: clamp(36px,6vw,84px); border-block-end: 1px solid var(--edge); }
+  .chat-hero { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); align-items: center; }
+  .chat-hero h1 { font-size: clamp(2.55rem,5vw,4.6rem); line-height: 1.13; margin-block: 16px; }
+  .chat-hero em { display: block; font-style: normal; }
+  .chat-hero em, .chat-accent, .chat-governance dt { color: var(--accent); }
+  .chat-marketing nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .chat-button { display: inline-flex; min-block-size: 44px; align-items: center; background: var(--accent); color: #10120d; padding-inline: 14px; font-weight: 700; }
+  .chat-boundary { margin: 0; border: 1px solid var(--edge); padding: 14px; background: #0c0e0a; }
+  .chat-boundary figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--accent); margin-block-end: 10px; }
+  .chat-policy-frame { border: 1px solid var(--edge); background: var(--surface); padding: 14px; }
+  .chat-bubbles { display: grid; gap: 12px; margin-block-start: 12px; }
+  .chat-bubbles p { padding: 12px 16px; border: 1px solid var(--edge); margin: 0; max-inline-size: 85%; overflow-wrap: anywhere; }
+  .chat-user { justify-self: start; background: #1b2117; }
+  .chat-assistant { justify-self: end; background: #0b0e08; border-inline-start-color: var(--accent); }
+  .chat-bubbles :is(strong,small) { display: block; color: var(--accent); margin-block: 3px; }
+  .chat-boundaries { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; }
+  .chat-workbench { grid-template-columns: minmax(0,1fr) minmax(0,2fr); align-items: start; gap: 16px 26px; }
+  .chat-workbench header { grid-column: 1 / -1; }
+  .chat-workbench fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .chat-workbench label { display: flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 12px; border: 1px solid var(--edge); margin-block-start: 8px; cursor: pointer; }
+  .chat-workbench label:has(:checked) { border-color: var(--accent); background: #202819; }
+  .chat-workbench input { accent-color: var(--accent); }
+  .chat-inspector { border: 1px solid var(--edge); background: var(--surface); padding: clamp(16px,3vw,32px); }
+  .chat-governance { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-block-end: 0; border-block-start: 1px solid var(--edge); padding-block-start: 12px; }
+  .chat-governance dd { margin: 0; }
+  .chat-guide { max-inline-size: 72ch; line-height: 1.9; margin-inline: auto; padding-block: 44px; }
+  .chat-convert { padding-block: 40px; }
+  @media (max-width:760px) {
+    .chat-hero, .chat-boundaries, .chat-workbench, .chat-governance { grid-template-columns: minmax(0,1fr); }
+    .chat-boundary, .chat-hero nav a[href="#boundaries"] { display: none; }
+  }
+</style>

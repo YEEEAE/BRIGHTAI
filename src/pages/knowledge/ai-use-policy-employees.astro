@@ -3,6 +3,7 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
+import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
 const description = 'سياسة استخدام الذكاء الاصطناعي للموظفين: خطوات وجدول قرار مع حدود البيانات والموافقات والاستثناءات والإبلاغ، ومثال اصطناعي وقالب قابل للتحرير.';
 const article = articleStructuredData('سياسة استخدام الذكاء الاصطناعي للموظفين', description, Astro.url.pathname);
@@ -25,6 +26,7 @@ const article = articleStructuredData('سياسة استخدام الذكاء ا
     <section class="block" id="example"><h2>مثال اصطناعي: رسالة عميل تحتاج صياغة أفضل</h2><p>موظف في منشأة خيالية يريد لصق رسالة تضم اسم عميل ورقم طلب. الأداة المعتمدة في سياسة المثال تسمح بالنصوص العامة فقط. التصرف: لا يلصق الرسالة؛ ينشئ موقفًا خياليًا بلا تفاصيل قابلة لربطها بالعميل، ويراجع الرد بنفسه. إذا لم يكفِ المثال، يطلب مراجعة استخدام جديد من الخصوصية ومالك الخدمة، ولا يكتفي بحذف الاسم.</p><p>للتدريب، اعرض الحالة على الفريق واطلب: ما البيانات؟ هل الفئة معتمدة؟ من نراجعه؟ ما البديل؟ المخرج المطلوب إجابة عملية متسقة، وليس نسبة نجاح مختلقة.</p></section>
     <section class="block" id="limits"><h2>الإبلاغ والحدود والخطوة التالية</h2>
       <p>ضمن سياسة استخدام الموظفين، وضّح كيف يبلغ الموظف عن إدخال بيانات لا يُسمح بمشاركتها. حدّد القناة الداخلية والمعلومات العامة المطلوبة، واترك بيانات الواقعة الحساسة ل<a href="/knowledge/data-breach-72-hours-ai/">مسار الحوادث</a> المعتمد.</p><p>عند مشاركة غير مقصودة، أوقف المشاركة الإضافية وأبلغ قناة الحوادث المعتمدة بمعلومات الواقعة ووقتها؛ لا تعيد توزيع الملف ولا تتلف الأدلة. يقيّم فريق الخصوصية والحوادث الإخطار الخارجي وفق <a href="#source-regulation">المادة 24 من اللائحة</a>؛ سياسة الموظفين لا تفوض الموظف بإصدار حكم نظامي أو إشعار خارجي.</p><p>يحتاج العقد والنقل ومسوغ المعالجة مختصي الخصوصية والقانوني؛ وتحتاج صلاحيات التكامل مختص الأمن. <strong>خطوتك الآن:</strong> اكتب لكل مهمة الأداة والفئة والمراجع والتصرف عند الخطأ، واعرضها للاعتماد ثم التدريب. استخدم <a href="/knowledge/pdpl-and-ai/">أسئلة PDPL</a> و<a href="/knowledge/ai-risk-assessment/">سجل المخاطر</a> لحسم ما بقي مجهولًا.</p></section>
+    <ProductContext slug="ai-use-policy-employees" />
     <GuideSources sources={["government", "law", "commencement", "regulation"]} />
     <p class="note">محتوى تعليمي من <a href="/about/">BRIGHTAI</a>؛ توثيق الإحالات لا يعني اعتمادًا قانونيًا أو أمنيًا لواقعتك، ولا يثبت إتاحة المنتجات تشغيلًا.</p>
   </article></div>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIGHTAI — تقرير برنامج سلطة البحث (AIGAS)</title>
+<style>
+:root{--bg:#08110f;--panel:#0e1a17;--panel2:#12231f;--line:#234038;--text:#eaf5ef;--muted:#9db8ad;--gold:#e2b75c;--mint:#59e0b0;--red:#ff7b72;--blue:#7cc4ff;--amber:#ffc857;--radius:16px}
+*{box-sizing:border-box} html,body{margin:0;padding:0} body{background:radial-gradient(1200px 700px at 85% -10%,#16382e 0%,transparent 55%),var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.65}
+a{color:var(--mint)} .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+header.hero{border:1px solid var(--line);border-radius:24px;padding:30px;background:linear-gradient(135deg,#10231d 0%,#0b1613 65%);position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;background:radial-gradient(circle,rgba(89,224,176,.18),transparent 65%)}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.3px} h1{font-size:clamp(26px,4vw,44px);margin:8px 0 10px;line-height:1.25}
+.sub{color:var(--muted);max-width:860px} .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{border:1px solid var(--line);background:#0b1512;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.ok{border-color:#2c6a52;color:var(--mint)} .badge.warn{border-color:#7a5a1f;color:var(--gold)} .badge.block{border-color:#7b3434;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.stat{background:#0b1512;border:1px solid var(--line);border-radius:14px;padding:14px} .stat b{font-size:26px;display:block;color:#fff} .stat span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}
+nav.tabs button{background:#0c1714;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+nav.tabs button.active{background:var(--mint);color:#052018;border-color:var(--mint)}
+section.tab{display:none} section.tab.active{display:block}
+h2{font-size:22px;margin:26px 0 10px} h3{font-size:17px;margin:0 0 8px} p{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card .muted{color:var(--muted);font-size:13.5px}
+.pcard{display:flex;flex-direction:column;gap:10px} .pcard .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.score{font-size:32px;font-weight:800;color:var(--gold);line-height:1} .score small{font-size:12px;color:var(--muted);font-weight:500}
+.bar{height:9px;background:#1b2f2a;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--mint));border-radius:99px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px} .mini div{background:#0b1512;border:1px solid #1c332c;border-radius:10px;padding:8px}
+.mini span{color:var(--muted);display:block;font-size:11.5px} .mini b{font-size:15px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0 10px}
+input[type=search],select{background:#0b1512;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;min-width:220px}
+table{width:100%;border-collapse:collapse;font-size:13.5px} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+th,td{padding:10px 12px;border-bottom:1px solid #1a2f29;vertical-align:top;text-align:right} th{background:#0b1512;color:var(--muted);font-size:12px;position:sticky;top:0}
+tr:last-child td{border-bottom:0} tr:hover td{background:#10211c}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.pill.P0{color:#ffd37a;border-color:#6e5420;background:#241b08} .pill.P1{color:#7cc4ff;border-color:#254d67;background:#0a1b26} .pill.P2{color:#b9c9c2;border-color:#2b443d;background:#0d1916}
+.pill.own{color:#052018;background:var(--mint);border-color:var(--mint)} .pill.blocked{color:#ffb4ae;border-color:#6a2f2f;background:#250d0c} .pill.notrun{color:#ffd37a;border-color:#6e5420;background:#241b08}
+.note{border-inline-start:3px solid var(--gold);background:#141a10;padding:10px 14px;border-radius:8px;color:#e9d7aa;font-size:13.5px;margin:12px 0}
+ul.clean{margin:8px 0;padding-inline-start:18px} ul.clean li{margin:5px 0}
+.filelist{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.filelist a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid #1a2f29;text-decoration:none;color:var(--text)}
+.filelist a:hover{background:#10211c} .filelist small{color:var(--muted)}
+.footer{margin-top:30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+@media print{body{background:#fff;color:#111} .card,.tablewrap,header.hero{background:#fff;border-color:#ccc} nav.tabs{display:none} section.tab{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">BRIGHTAI · AIGAS · SEARCH AUTHORITY PROGRAM</div>
+  <h1>تقرير برنامج سلطة البحث لمنتجات AIGAS</h1>
+  <p class="sub">خط أساس من Google Search Console، تحليل SERP عربي/إنجليزي، خريطة كيانات وروابط داخلية، وتنفيذ محلي لتحسينات SEO/AEO/GEO — مع تسجيل صريح لكل ما هو محجوب أو غير منفذ.</p>
+  <div class="badges">
+    <span class="badge warn">الحالة الإجمالية: PARTIAL</span>
+    <span class="badge ok">تنفيذ محلي PASS</span>
+    <span class="badge block">لا نشر / لا commit</span>
+    <span class="badge">التاريخ: 2026-12-21</span>
+    <span class="badge">5 صفحات منتجات</span>
+    <span class="badge">83 صفحة في sitemap</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>40</b><span>نقرة (180 يومًا)</span></div>
+    <div class="stat"><b>2,948</b><span>ظهورًا (180 يومًا)</span></div>
+    <div class="stat"><b>1.36%</b><span>CTR الموقع</span></div>
+    <div class="stat"><b>15.11</b><span>متوسط الترتيب</span></div>
+    <div class="stat"><b>13 / 1,719</b><span>نقرات/ظهور السعودية</span></div>
+    <div class="stat"><b>5/5</b><span>صفحات المنتجات مفهرسة</span></div>
+    <div class="stat"><b>180</b><span>سؤال GEO مسجل</span></div>
+    <div class="stat"><b>0</b><span>اختبارات AI منفذة</span></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="أقسام التقرير">
+  <button class="active" data-tab="overview">نظرة عامة</button>
+  <button data-tab="products">صفحات المنتجات</button>
+  <button data-tab="serp">SERP والمنافسون</button>
+  <button data-tab="opportunities">الفرص والأولويات</button>
+  <button data-tab="limits">القياس والحدود</button>
+  <button data-tab="files">الملفات (34 + التقرير)</button>
+</nav>
+
+<section class="tab active" id="overview">
+  <div class="grid">
+    <div class="card">
+      <h3>ما الذي تغيّر فعليًا؟</h3>
+      <ul class="clean">
+        <li>رسم كيانات JSON-LD: Organization.hasPart = 5 منتجات، ومنصة AIGAS، وSoftwareApplication لكل منتج.</li>
+        <li>روابط داخلية سياقية من <b>33 صفحة معرفة</b> و3 موارد و12 صفحة مختبر وصفحات trust/about/compliance/kernel/services.</li>
+        <li>181 صف رابط فريد إلى صفحات المنتجات (188 موضع &lt;a&gt;)، بأنكورات متنوعة.</li>
+        <li>توحيد سجل الكلمات والعناوين، والتحقق من H1/canonical/العناوين/الأوصاف.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>خط الأساس GSC — 180 يومًا</h3>
+      <p class="muted">2026-06-22 → 2026-12-18</p>
+      <div id="gscMini"></div>
+    </div>
+    <div class="card">
+      <h3>أعلى صفحة عضوية</h3>
+      <p><b>/knowledge/protect-company-data-chatgpt/</b></p>
+      <p class="muted">9 نقرات / 44 ظهورًا / CTR 20.45% / ترتيب 12.3 — مرتبطة الآن بمسار Secure Chat.</p>
+      <p class="note">تنبيه: عناوين <code>/solutions/ai-risk-classification/</code> و<code>/solutions/ai-audit-trail/</code> و<code>/solutions/healthcare-ai-governance/</code> و<code>/solutions/government-ai-governance/</code> محوّلة 301 لكن GSC لا يزال ينسب إليها بيانات قديمة.</p>
+    </div>
+  </div>
+
+  <h2>ملخص ما نُفذ وما لم يُنفذ</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>تم محليًا ✅</h3>
+      <ul class="clean">
+        <li>Entity graph داخل JSON-LD لكل صفحة منتج.</li>
+        <li>contextual internal links + إصلاح تعارضات/أخطاء بناء.</li>
+        <li>Build: 83 صفحة عامة؛ Typecheck: 0 أخطاء؛ SEO: 32/32؛ sitemap: 5/5؛ links: 9/9؛ product acceptance: 1/1.</li>
+        <li>34 ملف تسليم + هذا التقرير التفاعلي.</li>
+        <li>5 تحويلات 301 متحققة حيًا عبر curl -I (2026-12-21)، منها /answer/ai-firewall-saudi-ar/ → /products/firewall/.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>معلّق أو محجوب ⛔</h3>
+      <ul class="clean">
+        <li>النشر وإعادة الزحف (لا commit/push/deploy).</li>
+        <li>Backlinks (OpenSEO list_projects = []؛ لا Ahrefs/Semrush).</li>
+        <li>Core Web Vitals الميدانية (PageSpeed quota؛ CrUX بلا key)؛ يوجد قياس Lab محلي فقط.</li>
+        <li>اختبارات GEO/AI (180 سؤالًا مسجلًا، 0 منفذة).</li>
+        <li>أي Digital PR أو outreach (ممنوع دون موافقة المالك).</li>
+      </ul>
+    </div>
+  </div>
+  <h2>إشارات GSC إضافية (180 يومًا)</h2>
+  <div class="card"><p class="muted">فرص الظهور/الترتيب (نافذة 16.5 شهرًا)، تشويش الكلمات، فرص CTR، واستعلامات الأسئلة — كما أعادتها أداة GSC.</p><div id="gscExtra"></div></div>
+  <p class="note">لا توجد ادعاءات توفّر أو شهادة أو امتثال أو أداء أو استشهادات AI غير مثبتة. المواصفات تحدد الجاهزية التجارية بـ NOT_VERIFIED.</p>
+</section>
+
+<section class="tab" id="products">
+  <h2>بطاقات صفحات المنتجات الخمسة</h2>
+  <p class="muted">النتيجة من 100 لمكونات الموقع القابلة للقياس فقط (محتوى/تقني/كيانات/روابط داخلية/جاهزية إجابة). لا تشمل Backlinks أو CWV أو استشهادات AI.</p>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="tab" id="serp">
+  <h2>لقطة SERP عبر Firecrawl — 2026-12-21</h2>
+  <p class="muted">7 استعلامات × 8 نتائج. هذه لقطة بحث ويب (lane=instant) وليست ترتيب Google الرسمي ولا حجم بحث. BRIGHTAI يظهر #2 لاستعلام جدار حماية الذكاء الاصطناعي AI Firewall.</p>
+  <div class="toolbar">
+    <input type="search" id="serpSearch" placeholder="ابحث في الاستعلامات/العناوين/الروابط…">
+    <select id="serpOwn"><option value="">كل النتائج</option><option value="YES">نتائج BRIGHTAI فقط</option></select>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>الاستعلام</th><th>#</th><th>النتيجة</th><th>النوع</th><th>BRIGHTAI؟</th></tr></thead><tbody id="serpBody"></tbody></table></div>
+</section>
+
+<section class="tab" id="opportunities">
+  <h2>الفرص حسب SEO-Opportunity Score (100 نقطة)</h2>
+  <p class="muted">Impact 30 + Evidence confidence 20 + Authority fit 20 + Speed 15 + Readiness 15. P0 = 75+.</p>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th>الفرصة</th><th>النتيجة</th><th>الأولوية</th><th>الحالة</th><th>المبرر</th></tr></thead><tbody id="oppBody"></tbody></table></div>
+</section>
+
+<section class="tab" id="limits">
+  <h2>ما هو محجوب أو غير مقاس؟</h2>
+  <div class="grid" id="limitsGrid"></div>
+  <h2>قياس الأداء Lab المحلي (ليس CWV ميداني)</h2>
+  <div class="card">
+    <p class="muted">Chrome headless عبر Playwright على dist/client عبر localhost، منفذ 390×844، cache معطّل، بلا throttling — 2026-12-21. ليست Core Web Vitals ميدانية ولا بديلًا عن PageSpeed/CrUX.</p>
+    <div class="tablewrap"><table><thead><tr><th>الصفحة</th><th>FCP</th><th>LCP</th><th>CLS</th><th>TTFB</th><th>Load</th><th>Long tasks</th><th>أخطاء JS</th><th>نقل KB</th></tr></thead><tbody id="cwvBody"></tbody></table></div>
+  </div>
+  <h2>نظافة الروابط والفهرسة</h2>
+  <div class="card">
+    <ul class="clean">
+      <li>83 صفحة في sitemap + 86 صفحة HTML مبنية (منها 3 noindex).</li>
+      <li>5/5 صفحات منتجات: Submitted and indexed، canonical ذاتي، H1 واحد.</li>
+      <li><code>/docs/design-system/</code> orphan noindex مقصود وليس هدف بحث.</li>
+      <li>15 تحذير broken internal من الكاشط الثابت = false positives (مسارات خادمية وملفات موارد)؛ <code>test:links</code> 9/9.</li>
+      <li>GSC Rich Results لصفحات المنتجات: Breadcrumbs فقط حتى الآن؛ FAQ/SoftwareApplication تنتظر إعادة الزحف.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="files">
+  <h2>ملفات التسليم</h2>
+  <p class="muted">34 ملف تسليم + هذا التقرير التفاعلي (35 ملفًا في المجلد). انقر لفتح الملف من نفس المجلد.</p>
+  <div class="toolbar"><input type="search" id="fileSearch" placeholder="صفِّ الملفات بالاسم…"></div>
+  <div class="filelist" id="fileList"></div>
+</section>
+
+<div class="footer">
+  BRIGHTAI — AIGAS Search Authority · 2026-12-21 · تقرير محلي؛ لم يُنشر أي تغيير. القيم غير المتوفرة مسجلة كمحجوبة/غير متاحة وليست أصفارًا.
+</div>
+</div>
+
+<script>
+const PRODUCTS = [{"slug": "firewall", "en": "AIGAS Firewall", "ar": "جدار حماية الذكاء الاصطناعي", "url": "https://brightai.live/products/firewall/", "score": 90, "words": 5756, "inbound": 42, "anchors": 15, "faqs": 4, "indexed": "PASS", "notes": "Strongest inbound and SERP visibility (Firecrawl #2 for Arabic AI firewall query); title/body clarify AI request/response. External authority unmeasured."}, {"slug": "risk-engine", "en": "AIGAS Risk Engine", "ar": "إدارة مخاطر الذكاء الاصطناعي", "url": "https://brightai.live/products/risk-engine/", "score": 89, "words": 5495, "inbound": 39, "anchors": 13, "faqs": 3, "indexed": "PASS", "notes": "Redirect consolidation from /solutions/ai-risk-classification/ is key; risk register resource is linkable asset. External authority unmeasured."}, {"slug": "human-gate", "en": "AIGAS Human Gate", "ar": "الموافقة البشرية على قرارات الذكاء الاصطناعي", "url": "https://brightai.live/products/human-gate/", "score": 90, "words": 5418, "inbound": 39, "anchors": 21, "faqs": 2, "indexed": "PASS", "notes": "Highest anchor diversity (21); SERP intent currently academic/informational; no product clicks in GSC. External authority unmeasured."}, {"slug": "ledger", "en": "AIGAS Ledger", "ar": "سجل تدقيق الذكاء الاصطناعي", "url": "https://brightai.live/products/ledger/", "score": 89, "words": 5591, "inbound": 37, "anchors": 16, "faqs": 4, "indexed": "PASS", "notes": "Query \"سجل الذكاء الاصطناعي\" appears at pos 8 with zero clicks; disambiguation from financial ledger matters. External authority unmeasured."}, {"slug": "secure-chat", "en": "AIGAS Secure Chat", "ar": "محادثة ذكاء اصطناعي مؤسسية", "url": "https://brightai.live/products/secure-chat/", "score": 87, "words": 5612, "inbound": 31, "anchors": 14, "faqs": 3, "indexed": "PASS", "notes": "GSC demand captured more by /knowledge/protect-company-data-chatgpt/ (9 clicks/44 imps); contextual link added. External authority unmeasured."}];
+const OPPS = [{"id": "OPP-01", "opportunity": "Publish local entity + internal-link changes and request recrawl", "score": "92", "priority": "P0", "status": "PENDING_PUBLICATION", "rationale": "Highest-value local work is ready; requires owner publication (no commit/push/deploy by agent)"}, {"id": "OPP-03", "opportunity": "Run 180-question GEO/AI citation benchmark", "score": "88", "priority": "P0", "status": "NOT RUN", "rationale": "Benchmark ready; no AI engines executed; cannot claim AI citations"}, {"id": "OPP-02", "opportunity": "Consolidate legacy /solutions redirects in GSC and internal references", "score": "89", "priority": "P0", "status": "LIVE 301 VERIFIED — PENDING RECRAWL", "rationale": "All 4 legacy redirects live-verified HTTP 301 on 2026-12-21; remaining step is GSC recrawl consolidation"}, {"id": "OPP-07", "opportunity": "Guard product claim boundaries (availability/compliance)", "score": "85", "priority": "P0", "status": "ONGOING GUARDRAIL", "rationale": "Product specs mark implementation/availability not verified; prevents false claims and compliance risk"}, {"id": "OPP-05", "opportunity": "Pursue white-hat digital PR using CC BY templates", "score": "76", "priority": "P0", "status": "PREPARED — OWNER APPROVAL REQUIRED", "rationale": "Assets are ready; no outreach sent; must stay white-hat"}, {"id": "OPP-06", "opportunity": "Measure CWV field + lab data when API access restored", "score": "78", "priority": "P0", "status": "LOCAL LAB MEASURED; FIELD BLOCKED", "rationale": "Local lab measured with headless Chrome on localhost (FCP/LCP/CLS/longtasks), but field CrUX and PageSpeed API remain BLOCKED; local values not field CWV"}, {"id": "OPP-14", "opportunity": "Build Arabic answer blocks for audit-trail query gap", "score": "73", "priority": "P1", "status": "PARTIAL", "rationale": "Existing content strong (5,591 words) but no AI citations or product clicks measured"}, {"id": "OPP-04", "opportunity": "Connect backlink measurement source and set baseline", "score": "70", "priority": "P1", "status": "BLOCKED", "rationale": "No OpenSEO project/Ahrefs/Semrush; do not fabricate authority score"}, {"id": "OPP-09", "opportunity": "Add link from Shadow AI guide to Secure Chat alternative path", "score": "68", "priority": "P1", "status": "RECOMMENDED", "rationale": "Content gap; small editorial change; requires approval"}, {"id": "OPP-08", "opportunity": "Improve CTR of legacy/high-impression sector pages after redirect", "score": "67", "priority": "P1", "status": "PENDING_RECRAWL", "rationale": "GSC shows 375 impressions/2 clicks on legacy URL; fix after redirect consolidation"}, {"id": "OPP-12", "opportunity": "Refresh product page FAQ/answer units only after real query data", "score": "56", "priority": "P2", "status": "PENDING PERFORMANCE MEASUREMENT", "rationale": "GSC product query sample too small; avoid speculative edits"}, {"id": "OPP-13", "opportunity": "Test and document product-demo conversion pathway", "score": "54", "priority": "P2", "status": "PARTIAL", "rationale": "Demo/lab links exist; conversion measurement unavailable; no CRO claims"}, {"id": "OPP-10", "opportunity": "Verify external /answer/ route observed by search engine", "score": "53", "priority": "P2", "status": "CLOSED — LIVE 301 VERIFIED", "rationale": "Live /answer/ai-firewall-saudi-ar/ returns 301 to /products/firewall/; no content page needed; monitor equity"}, {"id": "OPP-11", "opportunity": "Keep orphan design-system docs noindex and out of campaign", "score": "51", "priority": "P2", "status": "VERIFIED_LOCAL", "rationale": "Intentional noindex orphan; no product SEO action needed"}];
+const SERP = [{"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "1", "title": "https://enb.gov.sa/go/CfDJ8HkIfRKMRb1EsVUpAmytILfe...", "url": "https://enb.gov.sa/go/CfDJ8HkIfRKMRb1EsVUpAmytILfe9Ps5ZeED9r09JHM-MDUK4Td048tP2A5GkRJg08VcwneTt3ePOllUAPO9Dpd756dx7pWN50MzqAfg8ZWxtv0Uv9Wsv3pPlt65sjFyrEC6Bz5dqmmr-JkkXjIgn413UjY", "own": "NO", "type": "official_portal", "note": "ENB government portal | official authority; not commercial competitor"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "2", "title": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2-1", "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2-1", "own": "NO", "type": "official_authority", "note": "SDAIA PDPL knowledge center | official authority; regulatory reference"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "3", "title": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx", "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx", "own": "NO", "type": "official_authority", "note": "SDAIA regulations and policies | official authority; regulatory reference"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "4", "title": "https://www.youtube.com/watch?v=5vOVlvdl4Xk", "url": "https://www.youtube.com/watch?v=5vOVlvdl4Xk", "own": "NO", "type": "media", "note": "SDAIA data governance video | media; non-commercial"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "5", "title": "https://rushdai.com/governance", "url": "https://rushdai.com/governance", "own": "NO", "type": "competitor", "note": "Rushd: AI governance and compliance (ISO 42001, NIST AI RMF, PDPL, SDAIA) | direct Arabic governance competitor"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "6", "title": "https://techmotivations.com/ar/sdaia-national-data-governance-platform/", "url": "https://techmotivations.com/ar/sdaia-national-data-governance-platform/", "own": "NO", "type": "media_blog", "note": "SDAIA national data governance platform article | news/explainer"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "7", "title": "https://novasyc.com/resources/guides", "url": "https://novasyc.com/resources/guides", "own": "NO", "type": "competitor_content", "note": "Nova: practical AI governance guides | content-led competitor; Shadow AI and procurement guides"}, {"query": "حوكمة الذكاء الاصطناعي في السعودية منصة حوكمة", "group": "ar-governance", "pos": "8", "title": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258", "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258", "own": "NO", "type": "training", "note": "Governance Academy: AI governance training program | training provider; not product"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "1", "title": "https://www.protectstar.com/ar/blog/brief-explanation-of-firewall-ai-and-its-benefits", "url": "https://www.protectstar.com/ar/blog/brief-explanation-of-firewall-ai-and-its-benefits", "own": "NO", "type": "competitor_content", "note": "Protectstar: Firewall AI for Android | consumer app; intent mismatch (network/device firewall)"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "2", "title": "https://brightai.live/products/firewall/", "url": "https://brightai.live/products/firewall/", "own": "YES", "type": "own_property", "note": "BRIGHTAI AIGAS Firewall product page | own property; observed in top 3"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "3", "title": "https://www.cisco.com/site/ae/ar/learn/topics/security/what-is-a-firewall.html", "url": "https://www.cisco.com/site/ae/ar/learn/topics/security/what-is-a-firewall.html", "own": "NO", "type": "explainer", "note": "Cisco: what is a firewall | network firewall explainer; clarifies disambiguation need"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "4", "title": "https://firewallsa.com/", "url": "https://firewallsa.com/", "own": "NO", "type": "competitor", "note": "شركة جدار الحماية: school/accounting/HR systems | name collision; not AI firewall"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "5", "title": "https://brightai.live/answer/ai-firewall-saudi-ar/", "url": "https://brightai.live/answer/ai-firewall-saudi-ar/", "own": "YES", "type": "own_property", "note": "BRIGHTAI answer page: what is an AI firewall? | own property seen in search index; not present in local dist build — verify production route"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "6", "title": "https://www.youtube.com/watch?v=2a4i75-2af0", "url": "https://www.youtube.com/watch?v=2a4i75-2af0", "own": "NO", "type": "media", "note": "YouTube: how a firewall works | network firewall explainer"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "7", "title": "https://www.akamai.com/products/firewall-for-ai", "url": "https://www.akamai.com/products/firewall-for-ai", "own": "NO", "type": "competitor", "note": "Akamai Firewall for AI | global AI security competitor"}, {"query": "جدار حماية الذكاء الاصطناعي AI Firewall", "group": "ar-firewall", "pos": "8", "title": "https://www.truefoundry.com/ar/blog/what-is-llm-firewall", "url": "https://www.truefoundry.com/ar/blog/what-is-llm-firewall", "own": "NO", "type": "competitor_content", "note": "TrueFoundry: what is an LLM firewall | Arabic explainer by global AI infrastructure vendor"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "1", "title": "https://ae.linkedin.com/pulse/ai-risk-register-every-organisation-needs-apoorva-jaiswal-pzzic?tl=ar", "url": "https://ae.linkedin.com/pulse/ai-risk-register-every-organisation-needs-apoorva-jaiswal-pzzic?tl=ar", "own": "NO", "type": "media_blog", "note": "LinkedIn Pulse: AI risk register every organisation needs | generic professional content"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "2", "title": "https://veriprajna.com/ar/services/ai-strategy-readiness-risk-assessment", "url": "https://veriprajna.com/ar/services/ai-strategy-readiness-risk-assessment", "own": "NO", "type": "competitor", "note": "Veriprajna: AI strategy readiness and risk assessment | services/consultancy"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "3", "title": "https://www.denetim.com/ar/testler/stratejik-risk-yonetimi/yapay-zeka-ve-risk-yonetimi/", "url": "https://www.denetim.com/ar/testler/stratejik-risk-yonetimi/yapay-zeka-ve-risk-yonetimi/", "own": "NO", "type": "media_blog", "note": "Denetim: AI and risk management | generic explainer"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "4", "title": "https://ae.linkedin.com/pulse/risk-assessment-ai-projects-sonu-singh?tl=ar", "url": "https://ae.linkedin.com/pulse/risk-assessment-ai-projects-sonu-singh?tl=ar", "own": "NO", "type": "media_blog", "note": "LinkedIn Pulse: risk assessment for AI projects | generic professional content"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "5", "title": "https://didit.me/ar/blog/ai-driven-risk-scoring-ar/", "url": "https://didit.me/ar/blog/ai-driven-risk-scoring-ar/", "own": "NO", "type": "competitor_content", "note": "Didit: AI-driven risk scoring guide | identity/fraud adjacent"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "6", "title": "https://ae.linkedin.com/pulse/risk-assessing-ai-bryan-whitefield-k3jmc?tl=ar", "url": "https://ae.linkedin.com/pulse/risk-assessing-ai-bryan-whitefield-k3jmc?tl=ar", "own": "NO", "type": "media_blog", "note": "LinkedIn Pulse: assessing AI risk | generic professional content"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "7", "title": "https://www.finatune.com/ar/ai/skills/risk-management-quant/risk-assessment", "url": "https://www.finatune.com/ar/ai/skills/risk-management-quant/risk-assessment", "own": "NO", "type": "competitor_content", "note": "Finatune: risk assessment AI skill | financial risk adjacent"}, {"query": "إدارة مخاطر الذكاء الاصطناعي تقييم مخاطر", "group": "ar-risk", "pos": "8", "title": "https://ae.linkedin.com/pulse/ai-risk-classification-aaisha-rani-bxotc?tl=ar", "url": "https://ae.linkedin.com/pulse/ai-risk-classification-aaisha-rani-bxotc?tl=ar", "own": "NO", "type": "media_blog", "note": "LinkedIn Pulse: AI risk classification | generic professional content"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "1", "title": "https://superdom.ai/glossary/ai-audit-trail", "url": "https://superdom.ai/glossary/ai-audit-trail", "own": "NO", "type": "competitor_content", "note": "SuperdomAI: what is an AI audit trail? | English glossary"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "2", "title": "https://porteden.com/blog/ai-audit-trail/", "url": "https://porteden.com/blog/ai-audit-trail/", "own": "NO", "type": "competitor_content", "note": "Porteden: AI Audit Trail 2026 Guide | English blog guide"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "3", "title": "https://medium.com/@aiunlearning/the-ai-audit-trail-is-moving-from-logs-to-evidence-daa875b55016", "url": "https://medium.com/@aiunlearning/the-ai-audit-trail-is-moving-from-logs-to-evidence-daa875b55016", "own": "NO", "type": "media_blog", "note": "Medium: AI audit trail moving from logs to evidence | opinion/explainer"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "4", "title": "https://www.contextgate.ai/articles/ai-audit-trail/", "url": "https://www.contextgate.ai/articles/ai-audit-trail/", "own": "NO", "type": "competitor_content", "note": "ContextGate: AI audit trail for agents | English technical guide"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "5", "title": "https://aisecurityandsafety.org/en/glossary/ai-audit-trail/", "url": "https://aisecurityandsafety.org/en/glossary/ai-audit-trail/", "own": "NO", "type": "reference", "note": "Directory of AI Security & Safety: AI Audit Trail | glossary/reference"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "6", "title": "https://www.linkedin.com/pulse/ai-audit-trails-can-you-reconstruct-every-consequential-dmytro-nasyrov-phd-s4b0f", "url": "https://www.linkedin.com/pulse/ai-audit-trails-can-you-reconstruct-every-consequential-dmytro-nasyrov-phd-s4b0f", "own": "NO", "type": "media_blog", "note": "LinkedIn Pulse: reconstruct every consequential action | professional content"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "7", "title": "https://www.kovrr.com/blog-post/ai-governance-tools-audit-trail-problem", "url": "https://www.kovrr.com/blog-post/ai-governance-tools-audit-trail-problem", "own": "NO", "type": "competitor_content", "note": "Kovrr: AI governance tools and the audit trail problem | cyber risk vendor blog"}, {"query": "سجل تدقيق الذكاء الاصطناعي audit trail", "group": "ar-ledger", "pos": "8", "title": "https://case-studies.ai/building-blocks/audit-trail/", "url": "https://case-studies.ai/building-blocks/audit-trail/", "own": "NO", "type": "reference", "note": "Enterprise AI case studies: audit trail | case study library"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "1", "title": "https://globalcyberairesearch.org.uk/ar/publications/ai-oversight-evidence/", "url": "https://globalcyberairesearch.org.uk/ar/publications/ai-oversight-evidence/", "own": "NO", "type": "research", "note": "GCAI: evidence on human oversight in AI adoption | research/think tank"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "2", "title": "https://af.net/ar/news/vote-should-ai-have-rights/", "url": "https://af.net/ar/news/vote-should-ai-have-rights/", "own": "NO", "type": "media_blog", "note": "AIFOD: should AI have rights? | off-topic public debate"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "3", "title": "https://istishraf.dohainstitute.org/ar/issue009/Pages/art09.aspx", "url": "https://istishraf.dohainstitute.org/ar/issue009/Pages/art09.aspx", "own": "NO", "type": "research", "note": "Doha Institute: human rights and AI errors | academic"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "4", "title": "https://www.unesco.org/en/articles/recommendation-ethics-artificial-intelligence?hub=66943", "url": "https://www.unesco.org/en/articles/recommendation-ethics-artificial-intelligence?hub=66943", "own": "NO", "type": "official_authority", "note": "UNESCO Recommendation on the Ethics of AI | international normative reference"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "5", "title": "https://istishraf.dohainstitute.org/ar/Pages/JournalEthics.aspx", "url": "https://istishraf.dohainstitute.org/ar/Pages/JournalEthics.aspx", "own": "NO", "type": "research", "note": "Doha Institute: publication ethics | off-topic"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "6", "title": "https://afaqb.co/files/0031.pdf", "url": "https://afaqb.co/files/0031.pdf", "own": "NO", "type": "research", "note": "Afaq: governing AI use deviations (PDF) | research/PDF"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "7", "title": "https://abu.edu.iq/sites/default/files/research/issue-40/24.pdf", "url": "https://abu.edu.iq/sites/default/files/research/issue-40/24.pdf", "own": "NO", "type": "research", "note": "Academic article on AI ethics (PDF) | academic PDF"}, {"query": "الإشراف البشري على الذكاء الاصطناعي الموافقة البشرية", "group": "ar-human", "pos": "8", "title": "https://www.youtube.com/watch?v=i2yGFbxTqf8", "url": "https://www.youtube.com/watch?v=i2yGFbxTqf8", "own": "NO", "type": "media", "note": "YouTube: human or algorithm? | podcast/opinion"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "1", "title": "https://sdaia.gov.sa/en/SDAIA/Pages/Default.aspx", "url": "https://sdaia.gov.sa/en/SDAIA/Pages/Default.aspx", "own": "NO", "type": "official_authority", "note": "SDAIA official website | official authority"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "2", "title": "https://catalyicsecurity.com/sdaia-compliance/", "url": "https://catalyicsecurity.com/sdaia-compliance/", "own": "NO", "type": "competitor_content", "note": "Catalyic Security: SDAIA compliance guide | English compliance guide"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "3", "title": "https://vision2030.ai/analysis/saudi-ai-data-digital-government-platforms/", "url": "https://vision2030.ai/analysis/saudi-ai-data-digital-government-platforms/", "own": "NO", "type": "media_blog", "note": "Vision2030.ai: Saudi AI and digital government platforms | analysis site"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "4", "title": "https://www.process.st/sdaia-compliance-software/", "url": "https://www.process.st/sdaia-compliance-software/", "own": "NO", "type": "competitor", "note": "Process.st: SDAIA compliance software | workflow/compliance software"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "5", "title": "https://vlolawfirm.com/trackers/ai-regulation-saudi-arabia", "url": "https://vlolawfirm.com/trackers/ai-regulation-saudi-arabia", "own": "NO", "type": "competitor_content", "note": "VLO Law Firm: AI regulation in Saudi Arabia 2026 update | legal tracker"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "6", "title": "https://www.spa.gov.sa/en/N2228701", "url": "https://www.spa.gov.sa/en/N2228701", "own": "NO", "type": "official_authority", "note": "Saudi Press Agency: AI ethics self-assessment | official news"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "7", "title": "https://o2devs.com/en/blog/pdpl-sdaia-ai-compliance-checklist-saudi-arabia", "url": "https://o2devs.com/en/blog/pdpl-sdaia-ai-compliance-checklist-saudi-arabia", "own": "NO", "type": "competitor_content", "note": "O2Devs: PDPL/SDAIA AI compliance checklist | English checklist content"}, {"query": "AI governance platform Saudi Arabia SDAIA compliance", "group": "en-platform", "pos": "8", "title": "https://shahin-ai.com/en/ksa-grc", "url": "https://shahin-ai.com/en/ksa-grc", "own": "NO", "type": "competitor", "note": "Shahin AI: Saudi governance, risk and compliance | GRC vendor content"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "1", "title": "https://www.lyzr.ai/blog/best-tools-for-enterprise-ai-governance/", "url": "https://www.lyzr.ai/blog/best-tools-for-enterprise-ai-governance/", "own": "NO", "type": "competitor_content", "note": "Lyzr: best tools for enterprise AI governance 2026 | listicle; commercial intent"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "2", "title": "https://www.lasso.security/blog/enterprise-ai-governance", "url": "https://www.lasso.security/blog/enterprise-ai-governance", "own": "NO", "type": "competitor_content", "note": "Lasso Security: enterprise AI governance | security vendor blog"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "3", "title": "https://mcpmanager.ai/blog/enterprise-ai-security/", "url": "https://mcpmanager.ai/blog/enterprise-ai-security/", "own": "NO", "type": "competitor_content", "note": "MCP Manager: enterprise AI security | security vendor blog"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "4", "title": "https://www.virtusa.com/ai-services/transform-your-enterprise/responsible-ai-governance/enterprise-ai-governance", "url": "https://www.virtusa.com/ai-services/transform-your-enterprise/responsible-ai-governance/enterprise-ai-governance", "own": "NO", "type": "competitor", "note": "Virtusa: enterprise AI governance services | consulting services"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "5", "title": "https://tldv.io/blog/enterprise-ai-governance/", "url": "https://tldv.io/blog/enterprise-ai-governance/", "own": "NO", "type": "competitor_content", "note": "tl;dv: complete guide to enterprise AI governance | content marketing"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "6", "title": "https://www.youtube.com/watch?v=Asq4kopkAiI", "url": "https://www.youtube.com/watch?v=Asq4kopkAiI", "own": "NO", "type": "media", "note": "YouTube: enterprise AI governance | video"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "7", "title": "https://redactsure.com/research/topic/enterprise-ai-governance/", "url": "https://redactsure.com/research/topic/enterprise-ai-governance/", "own": "NO", "type": "competitor_content", "note": "RedactSure: enterprise AI governance research | security vendor content"}, {"query": "enterprise secure AI chat governance", "group": "en-chat", "pos": "8", "title": "https://www.arcade.dev/blog/best-ai-governance-platforms/", "url": "https://www.arcade.dev/blog/best-ai-governance-platforms/", "own": "NO", "type": "competitor_content", "note": "Arcade.dev: 15 best AI governance platforms compared 2026 | listicle; commercial intent"}];
+const GSC = [{"section": "summary", "key": "site_total_180d", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "40", "impressions": "2948", "ctr": "1.36%", "position": "15.11", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Previous period 2025-12-24..2026-06-21: clicks 0, impressions 0; change not computable"}, {"section": "summary", "key": "previous_period", "start_date": "2025-12-24", "end_date": "2026-06-21", "clicks": "0", "impressions": "0", "ctr": "n/a", "position": "n/a", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "No impressions/clicks returned in snapshot"}, {"section": "device", "key": "MOBILE", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "22", "impressions": "1190", "ctr": "1.85%", "position": "14.74", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": ""}, {"section": "device", "key": "DESKTOP", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "18", "impressions": "1708", "ctr": "1.05%", "position": "15.63", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": ""}, {"section": "device", "key": "TABLET", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "50", "ctr": "0%", "position": "6.16", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": ""}, {"section": "country", "key": "SAU", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "13", "impressions": "1719", "ctr": "0.76%", "position": "17.72", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Primary market; CTR below site average"}, {"section": "country", "key": "USA", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "3", "impressions": "339", "ctr": "0.88%", "position": "10.54", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": ""}, {"section": "country", "key": "EGY", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "1", "impressions": "160", "ctr": "0.63%", "position": "12.76", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": ""}, {"section": "query", "key": "هل البيانات آمنة مع chatgpt", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "4", "impressions": "16", "ctr": "25.00%", "position": "16.13", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "High CTR, low volume; maps to /knowledge/protect-company-data-chatgpt/"}, {"section": "query", "key": "تصنيف مخاطر الذكاء الاصطناعي", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "2", "impressions": "4", "ctr": "50.00%", "position": "7", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Maps historically to /solutions/ai-risk-classification/ -> 301 /products/risk-engine/"}, {"section": "query", "key": "منصة حوكمة الذكاء الاصطناعي", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "1", "impressions": "7", "ctr": "14.29%", "position": "6.71", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Page-level pair not returned in top 25; verify mapping after recrawl"}, {"section": "query", "key": "bright ai", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "31", "ctr": "0%", "position": "36.39", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Brand query; weak position"}, {"section": "query", "key": "brightai", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "20", "ctr": "0%", "position": "17.5", "status": "VERIFIED", "source": "GSC API gsc_site_snapshot", "notes": "Brand query"}, {"section": "query", "key": "bright ai", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "1", "ctr": "0%", "position": "90", "status": "VERIFIED", "source": "GSC API query x page", "notes": "Page: https://brightai.live/products/"}];
+const GSC_EXTRA = [{"section": "opportunity", "key": "حوكمة الذكاء الاصطناعي للحكومات", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "124", "ctr": "0%", "position": "16.28", "status": "VERIFIED", "source": "GSC API gsc_opportunities (pos 4-30, min 5 imps)", "notes": "Page: /solutions/government-ai-governance/ (301 -> /solutions/government/); cannibalized with manufacturing-ai-governance (56) and government (30); see CRO"}, {"section": "opportunity", "key": "حوكمة الذكاء الاصطناعي في المصارف", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "120", "ctr": "0%", "position": "15.98", "status": "VERIFIED", "source": "GSC API gsc_opportunities", "notes": "Page: /solutions/banking-ai-governance/riyadh/; cannibalized with banking-ai-governance (30) and finance (17)"}, {"section": "opportunity", "key": "حوكمة الذكاء الاصطناعي للرعاية الصحية", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "103", "ctr": "0%", "position": "17.85", "status": "VERIFIED", "source": "GSC API gsc_opportunities", "notes": "Page: /solutions/healthcare-ai-governance/ (301 -> /solutions/healthcare/)"}, {"section": "opportunity", "key": "استشارات حوكمة الذكاء الاصطناعي", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "59", "ctr": "0%", "position": "24.69", "status": "VERIFIED", "source": "GSC API gsc_opportunities", "notes": "Page: /solutions/government-ai-governance/"}, {"section": "opportunity", "key": "سجل AI", "start_date": "2025-08-01", "end_date": "2026-12-18", "clicks": "0", "impressions": "41", "ctr": "0%", "position": "6.24", "status": "VERIFIED", "source": "GSC API gsc_opportunities", "notes": "Page: /solutions/ai-audit-trail/ (301 -> /products/ledger/); CTR opportunity benchmark 5% -> +2 expected clicks"}, {"section": "cannibalization", "key": "7 queries affected (180d)", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "", "ctr": "", "position": "", "status": "VERIFIED", "source": "GSC API gsc_cannibalization", "notes": "Top: government query 3 pages/210 imps; banking query 3/167; healthcare 2/144; generic حوكمة الذكاء الاصطناعي 6/137; implementation 4/111; consulting 3/85; payments consent question 2/29. All 0 clicks."}, {"section": "cannibalization", "key": "حوكمة الذكاء الاصطناعي للحكومات", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "210", "ctr": "0%", "position": "", "status": "VERIFIED", "source": "GSC API gsc_cannibalization", "notes": "3 pages: government-ai-governance 124; manufacturing-ai-governance 56; government 30"}, {"section": "ctr_opportunity", "key": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "35", "ctr": "0%", "position": "3.03", "status": "VERIFIED", "source": "GSC API gsc_ctr_opportunities (page)", "notes": "Page: /solutions/enterprise/; benchmark CTR 8%; +3 extra clicks if benchmark; question query"}, {"section": "ctr_opportunity", "key": "سجل ai", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "41", "ctr": "0%", "position": "6.24", "status": "VERIFIED", "source": "GSC API gsc_ctr_opportunities (page)", "notes": "Page: /solutions/ai-audit-trail/; benchmark 5%; +2 extra clicks"}, {"section": "ctr_opportunity", "key": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "0", "impressions": "19", "ctr": "0%", "position": "4.63", "status": "VERIFIED", "source": "GSC API gsc_ctr_opportunities (page)", "notes": "Page: /solutions/finance/; benchmark 7%; +1 click; question query"}, {"section": "question_queries", "key": "13 question queries / 10 pages (180d)", "start_date": "2026-06-22", "end_date": "2026-12-18", "clicks": "4", "impressions": "", "ctr": "", "position": "", "status": "VERIFIED", "source": "GSC API gsc_question_queries", "notes": "13 question queries; only /knowledge/protect-company-data-chatgpt/ has clicks (4). Enterprise sector + finance + financial-sector guide have question impressions at 0 clicks. No FAQ matched heading in tool output."}];
+const CWV = [{"url": "/", "fcp": "96", "lcp": "96", "cls": "0", "ttfb": "6.2", "load": "740.8", "longtasks": "0", "errors": "0", "transfer": "378.0", "field": "BLOCKED", "psi": "BLOCKED"}, {"url": "/products/firewall/", "fcp": "56", "lcp": "56", "cls": "0", "ttfb": "1.2", "load": "739.2", "longtasks": "0", "errors": "0", "transfer": "405.8", "field": "BLOCKED", "psi": "BLOCKED"}, {"url": "/products/risk-engine/", "fcp": "76", "lcp": "76", "cls": "0", "ttfb": "1.8", "load": "655.5", "longtasks": "0", "errors": "0", "transfer": "402.1", "field": "BLOCKED", "psi": "BLOCKED"}, {"url": "/products/human-gate/", "fcp": "56", "lcp": "56", "cls": "0", "ttfb": "2.2", "load": "731.3", "longtasks": "0", "errors": "0", "transfer": "400.6", "field": "BLOCKED", "psi": "BLOCKED"}, {"url": "/products/ledger/", "fcp": "40", "lcp": "40", "cls": "0", "ttfb": "1.2", "load": "719.8", "longtasks": "0", "errors": "0", "transfer": "403.5", "field": "BLOCKED", "psi": "BLOCKED"}, {"url": "/products/secure-chat/", "fcp": "40", "lcp": "40", "cls": "0", "ttfb": "1.4", "load": "656", "longtasks": "0", "errors": "0", "transfer": "403.3", "field": "BLOCKED", "psi": "BLOCKED"}];
+const LIMITS = [["Backlinks / Domain Authority", "BLOCKED", "OpenSEO list_projects أعاد []؛ لا Ahrefs/Semrush. لم تُسجّل قيم صفرية."], ["Core Web Vitals (field)", "BLOCKED", "PageSpeed API quota exceeded؛ CrUX بلا API key. قياس Lab محلي متاح فقط (بلا throttling) وليس CWV ميداني."], ["GEO / AI Citations", "NOT RUN", "180 سؤالًا مسجلة؛ 0 استعلامات محرك AI نُفذت."], ["Search Volume", "UNAVAILABLE", "لا أداة كلمات مدفوعة؛ ظهورات GSC ليست حجم بحث."], ["Publication / Recrawl", "PENDING PUBLICATION / PENDING RECRAWL", "التعديلات محلية؛ لم يحصل commit/push/deploy."], ["External /answer/ route", "LIVE 301 VERIFIED", "curl -I 2026-12-21: HTTP 301 → /products/firewall/؛ مسار على الخادم/الحافة وليس في البناء المحلي."]];
+const FILES = [{"name": "30-60-90-180-DAY-ROADMAP.md", "size": 7286}, {"name": "AEO-QUESTION-MAP.csv", "size": 73335}, {"name": "AI-CITATION-REGISTER.csv", "size": 9780}, {"name": "BACKLINK-ACQUISITION-REGISTER.csv", "size": 2439}, {"name": "BACKLINK-PROFILE.csv", "size": 1568}, {"name": "BACKLINK-PROSPECTS.csv", "size": 4321}, {"name": "BACKLINK-RECOVERY-REGISTER.csv", "size": 6066}, {"name": "COMPETITOR-INTELLIGENCE.csv", "size": 9639}, {"name": "CONTENT-GAP-REGISTER.csv", "size": 6456}, {"name": "CORE-WEB-VITALS-REPORT.csv", "size": 4543}, {"name": "CRO-OPPORTUNITIES.csv", "size": 7726}, {"name": "DIGITAL-PR-OPPORTUNITIES.csv", "size": 3129}, {"name": "ENTITY-KNOWLEDGE-GRAPH.json", "size": 24919}, {"name": "EXECUTIVE-SUMMARY.md", "size": 4833}, {"name": "FINAL-ACCEPTANCE.json", "size": 7818}, {"name": "GEO-QUERY-BENCHMARK.csv", "size": 136952}, {"name": "GSC-BASELINE.csv", "size": 8149}, {"name": "IMPLEMENTATION-CHANGELOG.md", "size": 10245}, {"name": "INDEXABILITY-REGISTER.csv", "size": 21341}, {"name": "INTERNAL-LINK-GRAPH.csv", "size": 32203}, {"name": "INTERNAL-LINK-IMPROVEMENTS.csv", "size": 4135}, {"name": "KEYWORD-MAPPING.csv", "size": 15369}, {"name": "LINKABLE-ASSETS-REGISTER.csv", "size": 5883}, {"name": "MASTER-SEARCH-AUTHORITY-REPORT.md", "size": 31825}, {"name": "PRODUCT-AUTHORITY-SCORECARD.json", "size": 9503}, {"name": "PRODUCT-KEYWORD-MASTER.csv", "size": 16968}, {"name": "REDIRECT-MIGRATION-REGISTER.csv", "size": 9241}, {"name": "REGULATORY-PRODUCT-MAPPING.csv", "size": 4435}, {"name": "SEARCH-INTENT-MATRIX.csv", "size": 8158}, {"name": "SEO-OPPORTUNITY-SCORE.csv", "size": 3279}, {"name": "SERP-ANALYSIS.csv", "size": 22982}, {"name": "STRUCTURED-DATA-AUDIT.csv", "size": 4687}, {"name": "TOPICAL-AUTHORITY-MAP.json", "size": 21218}, {"name": "URL-HYGIENE-REGISTER.csv", "size": 5356}, {"name": "REPORT.html", "size": 59459}];
+
+// tabs
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// GSC mini table
+document.getElementById('gscMini').innerHTML = '<div class="tablewrap"><table><thead><tr><th>القسم</th><th>المفتاح</th><th>نقرات</th><th>ظهور</th><th>CTR</th><th>ترتيب</th></tr></thead><tbody>' +
+  GSC.map(r => `<tr><td>${esc(r.section)}</td><td>${esc(r.key)}</td><td>${esc(r.clicks||'—')}</td><td>${esc(r.impressions||'—')}</td><td>${esc(r.ctr||'—')}</td><td>${esc(r.position||'—')}</td></tr>`).join('') + '</tbody></table></div>';
+
+document.getElementById('gscExtra').innerHTML = '<div class="tablewrap"><table><thead><tr><th>النوع</th><th>المفتاح</th><th>نقرات</th><th>ظهور</th><th>CTR</th><th>ترتيب</th><th>ملاحظة</th></tr></thead><tbody>' +
+  GSC_EXTRA.map(r => `<tr><td>${esc(r.section)}</td><td>${esc(r.key)}</td><td>${esc(r.clicks||'—')}</td><td>${esc(r.impressions||'—')}</td><td>${esc(r.ctr||'—')}</td><td>${esc(r.position||'—')}</td><td class="muted">${esc(r.notes)}</td></tr>`).join('') + '</tbody></table></div>';
+
+document.getElementById('cwvBody').innerHTML = CWV.map(r => `<tr><td>${esc(r.url)}</td><td>${esc(r.fcp)} ms</td><td>${esc(r.lcp)} ms</td><td>${esc(r.cls)}</td><td>${esc(r.ttfb)} ms</td><td>${esc(r.load)} ms</td><td>${esc(r.longtasks)}</td><td>${esc(r.errors)}</td><td>${esc(r.transfer)}</td></tr>`).join('');
+
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// product cards
+document.getElementById('productGrid').innerHTML = PRODUCTS.map(p => `
+  <div class="card pcard">
+    <div class="top">
+      <div><h3>${esc(p.en)}</h3><div class="muted">${esc(p.ar)}</div></div>
+      <div class="score">${p.score}<small>/100*</small></div>
+    </div>
+    <div class="bar"><i style="width:${p.score}%"></i></div>
+    <div class="mini">
+      <div><span>كلمات عربية في main</span><b>${p.words.toLocaleString('en')}</b></div>
+      <div><span>مواضع روابط واردة</span><b>${p.inbound}</b></div>
+      <div><span>أنكورات فريدة</span><b>${p.anchors}</b></div>
+      <div><span>أسئلة FAQ</span><b>${p.faqs}</b></div>
+      <div><span>الفهرسة GSC</span><b>${p.indexed}</b></div>
+      <div><span>الحالة</span><b>PARTIAL</b></div>
+    </div>
+    <div class="muted">${esc(p.notes)}</div>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>
+  </div>`).join('');
+
+// opportunities
+document.getElementById('oppBody').innerHTML = OPPS.map(o => `<tr>
+  <td>${esc(o.id)}</td><td>${esc(o.opportunity)}</td><td><b>${esc(o.score)}</b></td>
+  <td><span class="pill ${esc(o.priority)}">${esc(o.priority)}</span></td>
+  <td>${esc(o.status)}</td><td class="muted">${esc(o.rationale)}</td></tr>`).join('');
+
+// SERP
+function renderSerp(){
+  const q = document.getElementById('serpSearch').value.trim().toLowerCase();
+  const own = document.getElementById('serpOwn').value;
+  const rows = SERP.filter(r => (own === '' || r.own === own) && (!q || (r.query+' '+r.title+' '+r.url+' '+r.note).toLowerCase().includes(q)));
+  document.getElementById('serpBody').innerHTML = rows.map(r => `<tr>
+    <td>${esc(r.query)}<div class="muted">${esc(r.group)}</div></td>
+    <td>${esc(r.pos)}</td>
+    <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="muted">${esc(r.url)}</div></td>
+    <td>${esc(r.type)}</td>
+    <td>${r.own==='YES'?'<span class="pill own">BRIGHTAI</span>':'—'}</td></tr>`).join('') || '<tr><td colspan="5">لا نتائج مطابقة</td></tr>';
+}
+document.getElementById('serpSearch').addEventListener('input', renderSerp);
+document.getElementById('serpOwn').addEventListener('change', renderSerp);
+renderSerp();
+
+// limitations
+document.getElementById('limitsGrid').innerHTML = LIMITS.map(l => {
+  const cls = l[1].includes('BLOCKED') ? 'blocked' : (l[1].includes('PENDING') || l[1].includes('UNAVAILABLE') || l[1].includes('NOT RUN')) ? 'notrun' : 'own';
+  return `<div class="card"><h3>${esc(l[0])}</h3><span class="pill ${cls}">${esc(l[1])}</span><p class="muted">${esc(l[2])}</p></div>`;
+}).join('');
+
+// files
+function renderFiles(){
+  const q = document.getElementById('fileSearch').value.trim().toLowerCase();
+  const rows = FILES.filter(f => f.name.toLowerCase().includes(q));
+  document.getElementById('fileList').innerHTML = rows.map(f => `<a href="${encodeURI(f.name)}" target="_blank" rel="noopener"><span>${esc(f.name)}</span><small>${(f.size/1024).toFixed(1)} KB</small></a>`).join('') || '<div style="padding:12px">لا ملفات مطابقة</div>';
+}
+document.getElementById('fileSearch').addEventListener('input', renderFiles);
+renderFiles();
+</script>
+</body>
+</html>

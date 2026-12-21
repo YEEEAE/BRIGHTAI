@@ -1,0 +1,182 @@
+edge_id,source_url,source_type,target_url,target_slug,anchor_text,rel,edge_direction,is_product_source,build_version,captured_at,verification
+EDGE-0001,/about/,other_public_page,/products/firewall/,firewall,Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0002,/compliance/,other_public_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0003,/docs/topics/ai-data-security/,docs_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0004,/docs/topics/ai-data-security/,docs_page,/products/firewall/,firewall,مختبر Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0005,/governance-lab/,lab_guide,/products/firewall/,firewall,تعرّف على Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0006,/governance-lab/input-policy/,lab_guide,/products/firewall/,firewall,قدرات Firewall وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0007,/governance-lab/input-policy/,lab_guide,/products/firewall/,firewall,حدود Firewall وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0008,/governance-lab/output-review/,lab_guide,/products/firewall/,firewall,قدرات Firewall وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0009,/governance-lab/output-review/,lab_guide,/products/firewall/,firewall,حدود Firewall وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0010,/,home_page,/products/firewall/,firewall,اكتشف Firewall ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0011,/,home_page,/products/firewall/,firewall,تعرّف على Firewall ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0012,/,home_page,/products/firewall/,firewall,AIGAS Firewall فحص المدخلات والمخرجات وفق سياسة الجهة.,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0013,/kernel/,other_public_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0014,/knowledge/ai-cybersecurity-nca/,knowledge_page,/products/firewall/,firewall,AIGAS Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0015,/knowledge/ai-data-residency-saudi/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0016,/knowledge/ai-governance-saudi/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0017,/knowledge/choose-ai-governance-platform/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0018,/knowledge/data-classification-for-ai/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0019,/knowledge/pdpl-and-ai/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0020,/knowledge/prompt-injection/,knowledge_page,/products/firewall/,firewall,نطاق AI Firewall المستهدف,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0021,/knowledge/prompt-injection/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0022,/knowledge/sdaia-generative-ai-guidelines/,knowledge_page,/products/firewall/,firewall,AIGAS Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0023,/knowledge/sdaia-generative-ai-guidelines/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0024,/knowledge/shadow-ai-detection/,knowledge_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0025,/pillars/privacy/,other_public_page,/products/firewall/,firewall,Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0026,/pricing/,other_public_page,/products/firewall/,firewall,Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0027,/products/human-gate/,product_page,/products/firewall/,firewall,Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0028,/products/,product_page,/products/firewall/,firewall,Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0029,/products/,product_page,/products/firewall/,firewall,01 فحص الطلب Firewall ↖,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0030,/products/,product_page,/products/firewall/,firewall,01 فحص الطلب,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0031,/products/ledger/,product_page,/products/firewall/,firewall,Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0032,/products/risk-engine/,product_page,/products/firewall/,firewall,Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0033,/products/risk-engine/,product_page,/products/firewall/,firewall,AI Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0034,/products/secure-chat/,product_page,/products/firewall/,firewall,Firewall,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0035,/request-access/,other_public_page,/products/firewall/,firewall,شاهد الدور,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0036,/services/,other_public_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0037,/solutions/healthcare/,solution_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0038,/solutions/healthcare/,solution_page,/products/firewall/,firewall,AIGAS Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0039,/solutions/,solution_page,/products/firewall/,firewall,AIGAS Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0040,/solutions/manufacturing/,solution_page,/products/firewall/,firewall,جدار حماية الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0041,/trust/,other_public_page,/products/firewall/,firewall,Firewall,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0042,/about/,other_public_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0043,/docs/topics/ai-risk/,docs_page,/products/risk-engine/,risk-engine,مختبر Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0044,/governance-lab/,lab_guide,/products/risk-engine/,risk-engine,تعرّف على Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0045,/governance-lab/risk-matrix/,lab_guide,/products/risk-engine/,risk-engine,قدرات Risk Engine وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0046,/governance-lab/risk-matrix/,lab_guide,/products/risk-engine/,risk-engine,حدود Risk Engine وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0047,/governance-lab/risk-treatment/,lab_guide,/products/risk-engine/,risk-engine,قدرات Risk Engine وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0048,/governance-lab/risk-treatment/,lab_guide,/products/risk-engine/,risk-engine,حدود Risk Engine وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0049,/,home_page,/products/risk-engine/,risk-engine,AIGAS Risk Engine تقييم مخاطر حالات الاستخدام وربطها بالضوابط.,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0050,/kernel/,other_public_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0051,/knowledge/ai-bias-fairness/,knowledge_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0052,/knowledge/ai-governance-financial-sector/,knowledge_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0053,/knowledge/ai-hallucinations-controls/,knowledge_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0054,/knowledge/ai-impact-assessment/,knowledge_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0055,/knowledge/ai-inventory-register/,knowledge_page,/products/risk-engine/,risk-engine,AIGAS Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0056,/knowledge/ai-risk-assessment/,knowledge_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0057,/knowledge/ai-vendor-assessment/,knowledge_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0058,/knowledge/data-governance-vs-ai-governance/,knowledge_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0059,/knowledge/iso-42001-saudi/,knowledge_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0060,/knowledge/nist-ai-rmf-saudi/,knowledge_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0061,/knowledge/sdaia-ai-adoption-framework/,knowledge_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0062,/knowledge/sdaia-ai-ethics-self-assessment/,knowledge_page,/products/risk-engine/,risk-engine,AIGAS Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0063,/pillars/safety/,other_public_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0064,/pricing/,other_public_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0065,/products/firewall/,product_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0066,/products/human-gate/,product_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0067,/products/,product_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0068,/products/,product_page,/products/risk-engine/,risk-engine,02 فهم المخاطر Risk Engine ↖,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0069,/products/,product_page,/products/risk-engine/,risk-engine,02 فهم المخاطر,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0070,/products/,product_page,/products/risk-engine/,risk-engine,تقييم الخطر,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0071,/products/ledger/,product_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0072,/products/secure-chat/,product_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0073,/request-access/,other_public_page,/products/risk-engine/,risk-engine,شاهد الدور,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0074,/resources/ai-risk-register/,resource_asset,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0075,/services/,other_public_page,/products/risk-engine/,risk-engine,إدارة مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0076,/solutions/finance/,solution_page,/products/risk-engine/,risk-engine,تقييم مخاطر الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0077,/solutions/finance/,solution_page,/products/risk-engine/,risk-engine,AIGAS Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0078,/solutions/,solution_page,/products/risk-engine/,risk-engine,AIGAS Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0079,/trust/,other_public_page,/products/risk-engine/,risk-engine,Risk Engine,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0080,/about/,other_public_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0081,/compliance/,other_public_page,/products/human-gate/,human-gate,بوابة الموافقة البشرية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0082,/docs/topics/ai-governance/,docs_page,/products/human-gate/,human-gate,الرقابة البشرية والموافقات,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0083,/docs/topics/ai-governance/,docs_page,/products/human-gate/,human-gate,مختبر Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0084,/governance-lab/approval-information/,lab_guide,/products/human-gate/,human-gate,قدرات Human Gate وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0085,/governance-lab/approval-information/,lab_guide,/products/human-gate/,human-gate,حدود Human Gate وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0086,/governance-lab/approval-review/,lab_guide,/products/human-gate/,human-gate,قدرات Human Gate وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0087,/governance-lab/approval-review/,lab_guide,/products/human-gate/,human-gate,حدود Human Gate وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0088,/governance-lab/chat-response-review/,lab_guide,/products/human-gate/,human-gate,مسار المراجعة البشرية للإجراءات الحساسة,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0089,/governance-lab/,lab_guide,/products/human-gate/,human-gate,تعرّف على Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0090,/,home_page,/products/human-gate/,human-gate,اكتشف Risk Engine / Human Gate ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0091,/,home_page,/products/human-gate/,human-gate,تعرّف على Human Gate ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0092,/,home_page,/products/human-gate/,human-gate,AIGAS Human Gate مسارات المراجعة البشرية والاعتماد.,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0093,/kernel/,other_public_page,/products/human-gate/,human-gate,الموافقة البشرية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0094,/knowledge/ai-governance-committee-raci/,knowledge_page,/products/human-gate/,human-gate,الموافقة البشرية على قرارات الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0095,/knowledge/ai-governance-healthcare/,knowledge_page,/products/human-gate/,human-gate,الإشراف البشري على الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0096,/knowledge/deepfake-policy-organizations/,knowledge_page,/products/human-gate/,human-gate,بوابة الموافقة البشرية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0097,/knowledge/prompt-injection/,knowledge_page,/products/human-gate/,human-gate,دور Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0098,/knowledge/saudi-ai-ethics-principles/,knowledge_page,/products/human-gate/,human-gate,الموافقة البشرية قبل التنفيذ,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0099,/pillars/safety/,other_public_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0100,/pillars/transparency/,other_public_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0101,/pricing/,other_public_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0102,/products/firewall/,product_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0103,/products/,product_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0104,/products/,product_page,/products/human-gate/,human-gate,03 قرار بشري Human Gate ↖,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0105,/products/,product_page,/products/human-gate/,human-gate,03 قرار بشري,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0106,/products/ledger/,product_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0107,/products/risk-engine/,product_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0108,/products/secure-chat/,product_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0109,/request-access/,other_public_page,/products/human-gate/,human-gate,شاهد الدور,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0110,/services/,other_public_page,/products/human-gate/,human-gate,الموافقة البشرية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0111,/solutions/government/,solution_page,/products/human-gate/,human-gate,الرقابة البشرية والموافقات,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0112,/solutions/government/,solution_page,/products/human-gate/,human-gate,AIGAS Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0113,/solutions/,solution_page,/products/human-gate/,human-gate,AIGAS Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0114,/solutions/manufacturing/,solution_page,/products/human-gate/,human-gate,الرقابة البشرية قبل التنفيذ,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0115,/solutions/manufacturing/,solution_page,/products/human-gate/,human-gate,AIGAS Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0116,/trust/,other_public_page,/products/human-gate/,human-gate,Human Gate,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0117,/about/,other_public_page,/products/ledger/,ledger,Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0118,/compliance/,other_public_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0119,/docs/topics/ai-governance/,docs_page,/products/ledger/,ledger,سجل الأدلة التشغيلي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0120,/docs/topics/ai-governance/,docs_page,/products/ledger/,ledger,مختبر Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0121,/governance-lab/evidence-export/,lab_guide,/products/ledger/,ledger,قدرات Ledger وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0122,/governance-lab/evidence-export/,lab_guide,/products/ledger/,ledger,حدود Ledger وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0123,/governance-lab/evidence-verification/,lab_guide,/products/ledger/,ledger,قدرات Ledger وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0124,/governance-lab/evidence-verification/,lab_guide,/products/ledger/,ledger,حدود Ledger وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0125,/governance-lab/,lab_guide,/products/ledger/,ledger,تعرّف على Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0126,/,home_page,/products/ledger/,ledger,اكتشف Ledger ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0127,/,home_page,/products/ledger/,ledger,تعرّف على Ledger ←,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0128,/,home_page,/products/ledger/,ledger,AIGAS Ledger حوكمة الأدلة التشغيلية والوصول إليها.,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0129,/kernel/,other_public_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0130,/knowledge/ai-audit-trail/,knowledge_page,/products/ledger/,ledger,AIGAS Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0131,/knowledge/ai-contract-clauses/,knowledge_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0132,/knowledge/data-breach-72-hours-ai/,knowledge_page,/products/ledger/,ledger,AIGAS Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0133,/knowledge/iso-42001-saudi/,knowledge_page,/products/ledger/,ledger,تصور AIGAS Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0134,/knowledge/saudi-ai-law-binding-vs-guidance/,knowledge_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0135,/knowledge/saudi-ai-regulators-map/,knowledge_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0136,/knowledge/sdaia-ai-ethics-self-assessment/,knowledge_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0137,/pillars/transparency/,other_public_page,/products/ledger/,ledger,Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0138,/pillars/transparency/,other_public_page,/products/ledger/,ledger,تعرّف على نطاق AIGAS Ledger المستهدف,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0139,/pricing/,other_public_page,/products/ledger/,ledger,Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0140,/products/firewall/,product_page,/products/ledger/,ledger,Ledger,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0141,/products/human-gate/,product_page,/products/ledger/,ledger,Ledger,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0142,/products/,product_page,/products/ledger/,ledger,Ledger,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0143,/products/,product_page,/products/ledger/,ledger,04 أثر قابل للمراجعة Ledger ↖,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0144,/products/,product_page,/products/ledger/,ledger,04 أثر قابل للمراجعة,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0145,/products/risk-engine/,product_page,/products/ledger/,ledger,Ledger,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0146,/products/secure-chat/,product_page,/products/ledger/,ledger,Ledger,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0147,/request-access/,other_public_page,/products/ledger/,ledger,شاهد الدور,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0148,/resources/responsibility-evidence-matrix/,resource_asset,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0149,/services/,other_public_page,/products/ledger/,ledger,سجل تدقيق الذكاء الاصطناعي,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0150,/solutions/,solution_page,/products/ledger/,ledger,AIGAS Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0151,/trust/,other_public_page,/products/ledger/,ledger,Ledger,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0152,/about/,other_public_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0153,/docs/topics/ai-data-security/,docs_page,/products/secure-chat/,secure-chat,مختبر Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0154,/governance-lab/chat-request-review/,lab_guide,/products/secure-chat/,secure-chat,قدرات Secure Chat وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0155,/governance-lab/chat-request-review/,lab_guide,/products/secure-chat/,secure-chat,حدود Secure Chat وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0156,/governance-lab/chat-response-review/,lab_guide,/products/secure-chat/,secure-chat,قدرات Secure Chat وخيارات الوصول,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0157,/governance-lab/chat-response-review/,lab_guide,/products/secure-chat/,secure-chat,حدود Secure Chat وما يخرج عن نطاقه,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0158,/governance-lab/,lab_guide,/products/secure-chat/,secure-chat,تعرّف على Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0159,/,home_page,/products/secure-chat/,secure-chat,AIGAS Secure Chat واجهة مؤسسية لمساعدات الذكاء الاصطناعي.,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0160,/kernel/,other_public_page,/products/secure-chat/,secure-chat,المحادثة المؤسسية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0161,/knowledge/ai-employee-training/,knowledge_page,/products/secure-chat/,secure-chat,محادثة ذكاء اصطناعي مؤسسية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0162,/knowledge/ai-use-policy-employees/,knowledge_page,/products/secure-chat/,secure-chat,محادثة ذكاء اصطناعي مؤسسية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0163,/knowledge/protect-company-data-chatgpt/,knowledge_page,/products/secure-chat/,secure-chat,AIGAS Secure Chat المخطط,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0164,/knowledge/protect-company-data-chatgpt/,knowledge_page,/products/secure-chat/,secure-chat,محادثة ذكاء اصطناعي مؤسسية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0165,/knowledge/sdaia-generative-ai-guidelines/,knowledge_page,/products/secure-chat/,secure-chat,AIGAS Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0166,/pillars/privacy/,other_public_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0167,/pricing/,other_public_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0168,/products/firewall/,product_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0169,/products/human-gate/,product_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0170,/products/,product_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0171,/products/,product_page,/products/secure-chat/,secure-chat,05 استخدام مسؤول Secure Chat ↖,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0172,/products/,product_page,/products/secure-chat/,secure-chat,05 استخدام مسؤول,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0173,/products/ledger/,product_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0174,/products/risk-engine/,product_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,YES,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0175,/request-access/,other_public_page,/products/secure-chat/,secure-chat,شاهد الدور,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0176,/resources/ai-use-policy/,resource_asset,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0177,/services/,other_public_page,/products/secure-chat/,secure-chat,المحادثة المؤسسية المحكومة,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0178,/solutions/enterprise/,solution_page,/products/secure-chat/,secure-chat,محادثة ذكاء اصطناعي مؤسسية,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0179,/solutions/enterprise/,solution_page,/products/secure-chat/,secure-chat,AIGAS Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0180,/solutions/,solution_page,/products/secure-chat/,secure-chat,AIGAS Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML
+EDGE-0181,/trust/,other_public_page,/products/secure-chat/,secure-chat,Secure Chat,,inbound_to_product,NO,fbf46c191c78,2026-12-21,PARSED_BUILT_HTML

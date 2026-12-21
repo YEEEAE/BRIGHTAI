@@ -27,7 +27,7 @@ export const prerender = true;
     </ContentExtension>
   <section class="block"><h2>إتاحة المنتجات</h2>
     <p>{localModelClaim.claim}</p>
-    {productNavigation.map(product => <div><h3><bdi>{product.name}</bdi></h3><ProductReadiness slug={product.slug} /></div>)}
+    {productNavigation.map(product => <div><h3><a href={product.publicPath}><bdi>{product.name}</bdi></a></h3><ProductReadiness slug={product.slug} /></div>)}
   </section>
 </PageShell>
 <style>#trust-evidence { scroll-margin-block-start: 6rem; }</style>

@@ -1,0 +1,11 @@
+metric_id,metric,value,unit,status,source,checked_at,notes
+BL-01,open_seo_project,no project for brightai.live,n/a,UNAVAILABLE,"OpenSEO list_projects({domain:""brightai.live""}) returned []",2026-12-21,No project exists; creating one or spending credits not authorized
+BL-02,domain_rating,UNAVAILABLE,score,BLOCKED,Ahrefs/Semrush/OpenSEO not connected,2026-12-21,Do not record as zero
+BL-03,referring_domains,UNAVAILABLE,count,BLOCKED,No backlink export available,2026-12-21,Cannot assess authority
+BL-04,backlinks_total,UNAVAILABLE,count,BLOCKED,No backlink export available,2026-12-21,Cannot assess link volume
+BL-05,dofollow_backlinks,UNAVAILABLE,count,BLOCKED,No backlink export available,2026-12-21,Cannot assess follow ratio
+BL-06,anchor_text_profile,UNAVAILABLE,distribution,BLOCKED,No backlink export available,2026-12-21,Cannot assess over-optimization or brand anchors
+BL-07,top_linking_domains,UNAVAILABLE,list,BLOCKED,No backlink export available,2026-12-21,Prospects file is separate and not measured
+BL-08,lost_backlinks,UNAVAILABLE,count,BLOCKED,No historical backlink export,2026-12-21,Recovery register lists redirect aliases only
+BL-09,GSC_inspection_referring_urls,internal URLs only,list,NOT_BACKLINKS,GSC URL Inspection,2026-12-21,Referring URLs shown by GSC inspection were internal/query-param URLs; not external backlinks
+BL-10,owned_linkable_assets,3 resources + 33 knowledge pages + 5 product pillars,count,VERIFIED_LOCAL,Built HTML / sitemap,2026-12-21,Readiness for white-hat acquisition only; no inbound external links measured

@@ -17,7 +17,8 @@ interface Props {
   robots?: string;
   ogType?: 'website' | 'article';
   breadcrumbs?: Crumb[];
-  structuredData?: Record<string, unknown>;
+  /** One entity node, or several: the first non-collection node becomes the page's mainEntity, the rest are declared alongside it and referenced from `about`. */
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const { title, description: defaultDescription, robots: requestedRobots = 'index, follow', ogType = 'website', breadcrumbs, structuredData } = Astro.props;
@@ -50,9 +51,13 @@ const pageTypes: Record<string, string> = {
   '/resources/': 'CollectionPage',
   '/solutions/': 'CollectionPage',
 };
-const { '@context': _context, ...entity } = structuredData ?? {};
-const isCollection = entity['@type'] === 'CollectionPage';
-const mainEntity = structuredData && !isCollection ? { ...entity, '@id': entity['@id'] ?? `${canonical}#main` } : undefined;
+const declared = (Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [])
+  .map(({ '@context': _context, ...node }) => node);
+const collection = declared.find(node => node['@type'] === 'CollectionPage');
+const primary = declared.find(node => node['@type'] !== 'CollectionPage');
+const attached = declared.filter(node => node !== collection && node !== primary);
+const isCollection = Boolean(collection);
+const mainEntity = primary ? { ...primary, '@id': primary['@id'] ?? `${canonical}#main` } : undefined;
 const breadcrumb = breadcrumbs && breadcrumbs.length > 1 ? {
   '@type': 'BreadcrumbList',
   '@id': `${canonical}#breadcrumb`,
@@ -62,7 +67,7 @@ const breadcrumb = breadcrumbs && breadcrumbs.length > 1 ? {
   })),
 } : undefined;
 const webPage = {
-  ...(isCollection ? entity : {}),
+  ...(collection ?? {}),
   '@type': isCollection ? 'CollectionPage' : pageTypes[path] ?? 'WebPage',
   '@id': canonical,
   url: canonical,
@@ -73,10 +78,11 @@ const webPage = {
   publisher: { '@id': organization['@id'] },
   ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
   ...(mainEntity ? { mainEntity: { '@id': mainEntity['@id'] } } : {}),
+  ...(attached.length ? { about: attached.map((node, index) => ({ '@id': node['@id'] ?? `${canonical}#about-${index + 1}` })) } : {}),
 };
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [organization, websiteSchema, webPage, breadcrumb, mainEntity].filter(Boolean),
+  '@graph': [organization, websiteSchema, webPage, breadcrumb, mainEntity, ...attached].filter(Boolean),
 };
 ---
 

@@ -1,4 +1,5 @@
 import { brand } from './brand';
+import { productReferences } from './product-entities';
 // Owner naming baseline: docs/MASTER-PROJECT-BLUEPRINT.md §00.
 // This is a public identity, not proof of incorporation, address or certification.
 export const organization = {
@@ -11,5 +12,6 @@ export const organization = {
   logo: new URL(brand.logo, 'https://brightai.live').href,
   areaServed: { '@type': 'Country', name: 'المملكة العربية السعودية' },
   knowsLanguage: ['ar-SA', 'en'],
+  hasPart: productReferences,
 };
 export const identityLimit = 'الاسم المتداول وفق مرجع المالك؛ الصيغة القانونية ورقم السجل والعنوان والشهادات والروابط الخارجية للكيان غير مثبتة هنا.';

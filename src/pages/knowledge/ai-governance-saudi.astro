@@ -3,6 +3,7 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
+import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
 const description = 'تنفيذ حوكمة الذكاء الاصطناعي في السعودية للجهات والشركات: ست خطوات لحصر الاستخدامات وتقييم المخاطر وتوثيق الموافقات والأدلة، مع أسئلة شائعة وحدود واضحة.';
 const article = articleStructuredData('حوكمة الذكاء الاصطناعي في السعودية', description, Astro.url.pathname);
@@ -58,6 +59,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </ol>
       <p>بعد تعبئة القوالب، استكمل المراجعة حسب نوع القرار في <a href="/docs/topics/ai-governance/">مسار حوكمة الذكاء الاصطناعي والرقابة البشرية</a>.</p>
     </section>
+    <ProductContext slug="ai-governance-saudi" />
     <GuideSources sources={["law", "commencement", "government", "nist", "iso"]} />
     <section class="block" id="faq"><h2>أسئلة شائعة</h2>{faqs.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}</section>
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

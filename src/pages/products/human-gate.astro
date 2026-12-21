@@ -1,0 +1,134 @@
+---
+import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
+import PageShell from '../../components/PageShell.astro';
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { Content as HumanGateGuide } from '../../content/product-marketing/human-gate.md';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
+import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
+
+export const prerender = true;
+const path = '/products/human-gate/';
+const price = new Intl.NumberFormat('ar-SA-u-nu-arab').format(MARKETING_STARTING_PRICES.individualProduct);
+const decisions = [
+  { label: 'اعتماد النطاق المحدد', message: 'في هذا المثال يُستأنف الطلب ضمن النطاق الذي راجعه المخوّل، وتبقى أي زيادة خارج الموافقة.' },
+  { label: 'طلب معلومات إضافية', message: 'يبقى التنفيذ معلقًا ويُعاد الطلب لاستيفاء مستند تفويض المشاركة.' },
+  { label: 'رفض الطلب', message: 'ينتهي الطلب دون إرسال البيانات، ويسجل سبب الرفض في سياق المراجعة.' },
+];
+---
+<PageShell title="الموافقة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate" description="نظّم الإشراف البشري على إجراءات الذكاء الاصطناعي، واجمع سياق القرار وأدلته قبل أن يوافق المخوّل على التنفيذ." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Human Gate'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('human-gate')]}>
+  <div class="human-marketing">
+    <section class="human-hero" id="product-details">
+      <h1><span class="human-accent product-eyebrow"><bdi>AIGAS Human Gate</bdi> · الرقابة البشرية</span> عندما يصبح القرار مهمًا، <em>يتدخل الإنسان</em></h1>
+      <p>استفد من سرعة الذكاء الاصطناعي واحتفظ بالقرار لدى الشخص المخوّل. اربط الاقتراح والأدلة وحدود الصلاحية بالإجراء المطلوب قبل أن يستأنف التطبيق التنفيذ.</p>
+      <a class="human-button" href="#decision-workspace">استكشف تجربة القرار البشري</a>
+      <ol class="human-threshold" aria-label="الفصل بين التوصية والتنفيذ">
+        <li><h2>توصية النموذج</h2><p>يعرض التطبيق اقتراحًا مع سياقه ومصادره.</p></li>
+        <li class="human-stop"><strong>نقطة توقف</strong><span>الإجراء بانتظار قرار</span></li>
+        <li><h2>قرار المخوّل</h2><p>يراجع الشخص الأدلة ويحدد ما يمكن تنفيذه.</p></li>
+      </ol>
+    </section>
+    <section class="human-explain" id="threshold">
+      <h2>متى يتوقف التنفيذ؟</h2>
+      <div>
+        <details open><summary>التصعيد وفق سياسة الجهة</summary><p>عند طلب مشاركة مستند في قناة تحتاج استثناءً، ينتقل الإجراء إلى المراجعة قبل الإرسال.</p></details>
+        <details><summary>عرض السياق والأدلة</summary><p>يستلم المراجع الغرض والوجهة والوثائق المصرح له برؤيتها والبدائل المتاحة.</p></details>
+        <details><summary>إعادة القرار إلى مسار العمل</summary><p>يتصرف التطبيق وفق القرار الذي يخص هذا الطلب، ثم يربط الحدث بسجل العملية.</p></details>
+      </div>
+    </section>
+    <section class="human-workspace" id="decision-workspace" data-human-workspace>
+      <header>
+        <p class="human-accent">معاينة تفاعلية ببيانات اصطناعية</p>
+        <h2>مساحة المراجعة البشرية</h2>
+      </header>
+      <div class="human-case">
+        <h3>طلب مشاركة ملخص مشروع مع مورد</h3>
+        <p>يطلب فريق المشتريات إرسال ملخص يوضح نطاق خدمة إلى المورد. يتضمن الطلب الأصلي تفاصيل داخلية تحتاج إذنًا.</p>
+        <div class="human-brief">
+          <strong>توصية استشارية</strong>
+          <p>يستطيع الفريق إرسال نسخة تقتصر على نطاق الخدمة بعد التحقق من التفويض.</p>
+        </div>
+        <div class="human-evidence">
+          <div><h4>الأدلة</h4><ul><li>وصف نطاق الخدمة</li><li>تصنيف المستند الداخلي</li></ul></div>
+          <div><h4>البدائل</h4><ul><li>إرسال ملخص محدود</li><li>طلب تفويض المشاركة</li></ul></div>
+        </div>
+      </div>
+      <div class="human-review">
+        <fieldset>
+          <legend>استكشف نتيجة قرار المراجع</legend>
+          {decisions.map(({ label, message }, index) => (
+            <label><input type="radio" name="human-decision" value={index} data-message={message} /> {label}</label>
+          ))}
+        </fieldset>
+        <div class="human-state" role="status"><strong>حالة المثال</strong><p data-human-state>بانتظار المراجعة البشرية.</p></div>
+      </div>
+    </section>
+    <article class="human-guide"><HumanGateGuide /><FaqAnswers path={path} /></article>
+    <section class="human-explain" id="ecosystem">
+      <div><h2>الإشراف البشري ومنظومة AIGAS</h2><p>يوفر Kernel هوية المراجع وصلاحياته وسياق الطلب المشترك.</p></div>
+      <nav aria-label="منتجات AIGAS">
+        <a href="/products/firewall/"><bdi>Firewall</bdi></a>
+        <a href="/products/risk-engine/"><bdi>Risk Engine</bdi></a>
+        <a href="/products/ledger/"><bdi>Ledger</bdi></a>
+        <a href="/products/secure-chat/"><bdi>Secure Chat</bdi></a>
+      </nav>
+    </section>
+    <section data-product-next class="human-convert" id="lab">
+      <h2>جرّب مراجعة طلب داخل المختبر</h2>
+      <p>التجربة لمدة ٤٨ ساعة ببيانات اصطناعية وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
+      <nav aria-label="الخطوة التالية"><a class="human-button" href="/app/lab/human-gate/">افتح مختبر Human Gate</a><a href="/pricing/">الأسعار</a><a href="/contact/">تواصل معنا</a></nav>
+      <ProductJourneyLinks slug="human-gate" />
+    </section>
+  </div>
+</PageShell>
+
+<script>
+  const workspace = document.querySelector('[data-human-workspace]');
+  const state = workspace?.querySelector('[data-human-state]');
+  workspace?.addEventListener('change', event => {
+    const input = event.target;
+    if (state && input instanceof HTMLInputElement && input.name === 'human-decision') {
+      state.textContent = input.dataset.message ?? '';
+    }
+  });
+</script>
+
+<style>
+  .product-eyebrow { display: block; margin-block-end: 16px; font-size: .95rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+
+  .human-marketing { --edge: #383e31; --accent: #d7ef8a; --surface: #10120d; }
+  .human-marketing section { scroll-margin-block-start: 90px; }
+  .human-hero { padding-block: clamp(38px, 7vw, 100px); text-align: center; }
+  .human-hero > p { max-inline-size: 59ch; margin-inline: auto; }
+  .human-hero h1 { font-size: clamp(2.55rem, 7vw, 5.75rem); line-height: 1.15; margin-block: 12px 22px; }
+  .human-hero em, .human-accent { color: var(--accent); font-style: normal; }
+  .human-button { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 14px; background: var(--accent); color: #10120d; font-weight: 700; }
+  .human-threshold { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr); align-items: stretch; list-style: none; padding: 0; margin: 36px 0 0; }
+  .human-threshold li { display: grid; align-content: center; gap: 6px; padding: clamp(14px,3vw,32px); border: 1px solid var(--edge); background: var(--surface); }
+  .human-threshold h2 { font-size: clamp(1.1rem,2.5vw,1.8rem); margin: 0; }
+  .human-threshold p { margin: 0; }
+  .human-threshold .human-stop { border-block: 2px solid var(--accent); border-inline: 0; color: var(--accent); }
+  .human-explain, .human-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0,1.2fr); gap: clamp(14px,3vw,40px); padding-block: clamp(32px,6vw,72px); border-block-start: 1px solid var(--edge); }
+  .human-explain details { background: var(--surface); border: 1px solid var(--edge); padding: 12px 16px; margin-block-end: 8px; }
+  .human-explain summary { cursor: pointer; }
+  .human-workspace { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: start; }
+  .human-workspace > header { grid-column: 1 / -1; }
+  .human-case, .human-review { background: var(--surface); border: 1px solid var(--edge); padding: clamp(16px,3vw,32px); }
+  .human-brief { border-inline-start: 2px solid var(--accent); background: #1a2115; padding: 12px 14px; }
+  .human-evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-block-start: 18px; }
+  .human-review fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .human-review label { display: flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 8px; padding: 8px 12px; border: 1px solid var(--edge); }
+  .human-review label:has(:checked) { border-color: var(--accent); }
+  .human-review input { accent-color: var(--accent); }
+  .human-state { margin-block-start: 18px; border-block-start: 1px solid var(--edge); padding-block-start: 14px; }
+  .human-guide { max-inline-size: 72ch; margin-inline: auto; line-height: 1.9; padding-block: 44px; }
+  .human-convert { padding-block: 40px; border-block-start: 1px solid var(--edge); }
+  .human-marketing nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  @media (max-width: 760px) {
+    .human-hero { text-align: start; }
+    .human-hero > p { margin-inline: 0; }
+    .human-threshold, .human-explain, .human-workspace { grid-template-columns: minmax(0,1fr); }
+    .human-threshold { display: none; }
+    #threshold { display: none; }
+  }
+</style>

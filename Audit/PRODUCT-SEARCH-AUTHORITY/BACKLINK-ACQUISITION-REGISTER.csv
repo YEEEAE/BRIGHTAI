@@ -1,0 +1,12 @@
+action_id,tactic,asset_or_target,status,owner_approval,evidence_or_note,date,notes
+AQ-01,Owned asset readiness,"3 downloadable Arabic templates (risk register, AI use policy, responsibility-evidence matrix) under CC BY 4.0",READY_LOCAL,NOT REQUIRED — local asset creation already exists,"/resources/ai-risk-register/, /resources/ai-use-policy/, /resources/responsibility-evidence-matrix/",2026-12-21,Existing v1.0 assets dated 2026-11-17; not outreach
+AQ-02,Owned asset readiness,"5 product pillar pages with FAQs, interactive demos and entity JSON-LD",READY_LOCAL — PENDING PUBLICATION,Depends on owner publishing local edits,Build PASS; 83 public pages; entity verification local,2026-12-21,Local-only; no commit/push/deploy
+AQ-03,Owned asset readiness,33 knowledge pages with contextual product links,IMPLEMENTED_LOCALLY — PENDING RECRAWL,Depends on owner publication,ProductContext/guide-product-links build PASS,2026-12-21,No external outreach
+AQ-04,Digital PR angle,"Original Arabic explainers on Saudi AI governance regulations, NIST/ISO/PDPL",PREPARED_NOT_SENT,OWNER APPROVAL REQUIRED before contact,DIGITAL-PR-OPPORTUNITIES.csv,2026-12-21,No messages sent
+AQ-05,Academic/community outreach,Share CC BY resources with universities/professional communities,NOT RUN,OWNER APPROVAL REQUIRED,BACKLINK-PROSPECTS.csv,2026-12-21,No outreach; no paid placement
+AQ-06,Media commentary,Offer author commentary on AI governance/risk topics,NOT RUN,OWNER APPROVAL REQUIRED,DIGITAL-PR-OPPORTUNITIES.csv,2026-12-21,No pitches sent; no fabricated expertise claims
+AQ-07,Unlinked brand mention recovery,Monitor mentions of BRIGHTAI/AIGAS and request links,NOT RUN,OWNER APPROVAL REQUIRED; needs monitoring tool,BACKLINK-PROFILE.csv,2026-12-21,No mention data available
+AQ-08,Directory listings,Bulk directory submissions,REJECTED — POLICY,Not permitted,White-hat constraint,2026-12-21,No bulk directories
+AQ-09,Paid links / PBN / link exchange,Any paid or manipulative link acquisition,PROHIBITED,Not permitted,White-hat constraint,2026-12-21,No purchases
+AQ-10,Backlink measurement,Establish baseline after publication,BLOCKED,Requires tool connection/project authorization,OpenSEO list_projects empty; Ahrefs/Semrush unavailable,2026-12-21,Do not fabricate baseline
+AQ-11,Outreach tracking,Record only actually sent outreach and responses,NOT STARTED,OWNER APPROVAL REQUIRED,No outreach performed,2026-12-21,No outreach sent

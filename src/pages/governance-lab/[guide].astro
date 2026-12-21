@@ -31,5 +31,6 @@ const related = labGuides.filter(item => item.product === guide.product && item.
       <li><a href={guide.reference[0]}>{guide.reference[1]}</a></li>
       {related.map(item => <li><a href={labGuidePath(item.slug)}>{item.heading}</a></li>)}
     </ul>
+    <p>هذا التمرين على طبقة Kernel المشتركة؛ راجع <a href={guide.productPath}>حدود <bdi dir="ltr">{guide.productName}</bdi> وما يخرج عن نطاقه</a> قبل تطبيقه على حالة حقيقية.</p>
   </section>
 </PageShell>

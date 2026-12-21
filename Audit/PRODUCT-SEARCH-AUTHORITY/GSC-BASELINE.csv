@@ -1,0 +1,48 @@
+section,key,start_date,end_date,clicks,impressions,ctr,position,status,source,notes
+summary,site_total_180d,2026-06-22,2026-12-18,40,2948,1.36%,15.11,VERIFIED,GSC API gsc_site_snapshot,"Previous period 2025-12-24..2026-06-21: clicks 0, impressions 0; change not computable"
+summary,previous_period,2025-12-24,2026-06-21,0,0,n/a,n/a,VERIFIED,GSC API gsc_site_snapshot,No impressions/clicks returned in snapshot
+device,MOBILE,2026-06-22,2026-12-18,22,1190,1.85%,14.74,VERIFIED,GSC API gsc_site_snapshot,
+device,DESKTOP,2026-06-22,2026-12-18,18,1708,1.05%,15.63,VERIFIED,GSC API gsc_site_snapshot,
+device,TABLET,2026-06-22,2026-12-18,0,50,0%,6.16,VERIFIED,GSC API gsc_site_snapshot,
+country,SAU,2026-06-22,2026-12-18,13,1719,0.76%,17.72,VERIFIED,GSC API gsc_site_snapshot,Primary market; CTR below site average
+country,USA,2026-06-22,2026-12-18,3,339,0.88%,10.54,VERIFIED,GSC API gsc_site_snapshot,
+country,EGY,2026-06-22,2026-12-18,1,160,0.63%,12.76,VERIFIED,GSC API gsc_site_snapshot,
+query,هل البيانات آمنة مع chatgpt,2026-06-22,2026-12-18,4,16,25.00%,16.13,VERIFIED,GSC API gsc_site_snapshot,"High CTR, low volume; maps to /knowledge/protect-company-data-chatgpt/"
+query,تصنيف مخاطر الذكاء الاصطناعي,2026-06-22,2026-12-18,2,4,50.00%,7,VERIFIED,GSC API gsc_site_snapshot,Maps historically to /solutions/ai-risk-classification/ -> 301 /products/risk-engine/
+query,منصة حوكمة الذكاء الاصطناعي,2026-06-22,2026-12-18,1,7,14.29%,6.71,VERIFIED,GSC API gsc_site_snapshot,Page-level pair not returned in top 25; verify mapping after recrawl
+query,bright ai,2026-06-22,2026-12-18,0,31,0%,36.39,VERIFIED,GSC API gsc_site_snapshot,Brand query; weak position
+query,brightai,2026-06-22,2026-12-18,0,20,0%,17.5,VERIFIED,GSC API gsc_site_snapshot,Brand query
+query,ai firewall,2026-06-22,2026-12-18,0,2,0%,51,VERIFIED,GSC API gsc_site_snapshot,Low position; needs entity/clarity and links
+query,firewall ai,2026-06-22,2026-12-18,0,1,0%,10,VERIFIED,GSC API gsc_site_snapshot,
+query,bright firewall,2025-08-01,2026-12-18,0,1,0%,5,VERIFIED,GSC API query x page,Page: https://brightai.live/products/firewall/
+query,سجل الذكاء الاصطناعي,2025-08-01,2026-12-18,0,4,0%,8,VERIFIED,GSC API query x page,Page: https://brightai.live/products/ledger/; 0 clicks
+query,bright ai,2025-08-01,2026-12-18,0,1,0%,90,VERIFIED,GSC API query x page,Page: https://brightai.live/products/
+page,/knowledge/protect-company-data-chatgpt/,2026-06-22,2026-12-18,9,44,20.45%,12.3,VERIFIED,GSC API gsc_site_snapshot,
+page,/solutions/ai-risk-classification/,2026-06-22,2026-12-18,5,53,9.43%,17.6,VERIFIED,GSC API gsc_site_snapshot,Legacy URL configured 301 -> /products/risk-engine/; GSC still attributes historical clicks to old URL
+page,/solutions/healthcare-ai-governance/,2026-06-22,2026-12-18,3,142,2.11%,15.04,VERIFIED,GSC API gsc_site_snapshot,Legacy URL configured 301 -> /solutions/healthcare/
+page,/solutions/government-ai-governance/,2026-06-22,2026-12-18,2,375,0.53%,19.87,VERIFIED,GSC API gsc_site_snapshot,Legacy URL configured 301 -> /solutions/government/
+page,/solutions/ai-audit-trail/,2026-06-22,2026-12-18,1,93,1.08%,8.14,VERIFIED,GSC API query x page,Legacy URL configured 301 -> /products/ledger/
+page,/products/firewall/,2025-08-01,2026-12-18,0,3,0%,18.33,VERIFIED,GSC API page list,Product URL; 16.5-month window; 0 clicks
+page,/products/risk-engine/,2025-08-01,2026-12-18,0,2,0%,7,VERIFIED,GSC API page list,Product URL; 16.5-month window; 0 clicks
+page,/products/human-gate/,2025-08-01,2026-12-18,0,0,0%,n/a,NO_ROWS_RETURNED,GSC API page list,No row returned for this URL; not equivalent to a measured zero
+page,/products/ledger/,2025-08-01,2026-12-18,0,5,0%,7.8,VERIFIED,GSC API page list,Product URL; 0 clicks
+page,/products/secure-chat/,2025-08-01,2026-12-18,0,5,0%,16.2,VERIFIED,GSC API page list,Product URL; 0 clicks
+page,/products/,2025-08-01,2026-12-18,0,7,0%,27.43,VERIFIED,GSC API page list,Product index; 0 clicks
+index_status,/products/firewall/,2026-12-21,2026-12-21,,,,,PASS,GSC URL Inspection,Submitted and indexed; INDEXING_ALLOWED; robots ALLOWED; page fetch SUCCESSFUL; lastCrawl 2026-12-16T12:20:42Z; rich result: Breadcrumbs only
+index_status,/products/risk-engine/,2026-12-21,2026-12-21,,,,,PASS,GSC URL Inspection,Submitted and indexed; lastCrawl 2026-12-21T00:34:31Z; rich result: Breadcrumbs only
+index_status,/products/human-gate/,2026-12-21,2026-12-21,,,,,PASS,GSC URL Inspection,Submitted and indexed; lastCrawl 2026-12-16T22:57:13Z; rich result: Breadcrumbs only
+index_status,/products/ledger/,2026-12-21,2026-12-21,,,,,PASS,GSC URL Inspection,Submitted and indexed; lastCrawl 2026-12-18T16:03:12Z; rich result: Breadcrumbs only
+index_status,/products/secure-chat/,2026-12-21,2026-12-21,,,,,PASS,GSC URL Inspection,Submitted and indexed; lastCrawl 2026-12-16T08:02:59Z; rich result: Breadcrumbs only
+limitation,search_volume,,,,,,,UNAVAILABLE,No Ahrefs/Semrush/OpenSEO connection,GSC impressions are not monthly search volume and must not be converted into it
+limitation,backlinks,,,,,,,BLOCKED,OpenSEO list_projects returned [],No project for brightai.live; creating project or buying credits not authorized
+opportunity,حوكمة الذكاء الاصطناعي للحكومات,2025-08-01,2026-12-18,0,124,0%,16.28,VERIFIED,"GSC API gsc_opportunities (pos 4-30, min 5 imps)",Page: /solutions/government-ai-governance/ (301 -> /solutions/government/); cannibalized with manufacturing-ai-governance (56) and government (30); see CRO
+opportunity,حوكمة الذكاء الاصطناعي في المصارف,2025-08-01,2026-12-18,0,120,0%,15.98,VERIFIED,GSC API gsc_opportunities,Page: /solutions/banking-ai-governance/riyadh/; cannibalized with banking-ai-governance (30) and finance (17)
+opportunity,حوكمة الذكاء الاصطناعي للرعاية الصحية,2025-08-01,2026-12-18,0,103,0%,17.85,VERIFIED,GSC API gsc_opportunities,Page: /solutions/healthcare-ai-governance/ (301 -> /solutions/healthcare/)
+opportunity,استشارات حوكمة الذكاء الاصطناعي,2025-08-01,2026-12-18,0,59,0%,24.69,VERIFIED,GSC API gsc_opportunities,Page: /solutions/government-ai-governance/
+opportunity,سجل AI,2025-08-01,2026-12-18,0,41,0%,6.24,VERIFIED,GSC API gsc_opportunities,Page: /solutions/ai-audit-trail/ (301 -> /products/ledger/); CTR opportunity benchmark 5% -> +2 expected clicks
+cannibalization,7 queries affected (180d),2026-06-22,2026-12-18,0,,,,VERIFIED,GSC API gsc_cannibalization,Top: government query 3 pages/210 imps; banking query 3/167; healthcare 2/144; generic حوكمة الذكاء الاصطناعي 6/137; implementation 4/111; consulting 3/85; payments consent question 2/29. All 0 clicks.
+cannibalization,حوكمة الذكاء الاصطناعي للحكومات,2026-06-22,2026-12-18,0,210,0%,,VERIFIED,GSC API gsc_cannibalization,3 pages: government-ai-governance 124; manufacturing-ai-governance 56; government 30
+ctr_opportunity,كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,2026-06-22,2026-12-18,0,35,0%,3.03,VERIFIED,GSC API gsc_ctr_opportunities (page),Page: /solutions/enterprise/; benchmark CTR 8%; +3 extra clicks if benchmark; question query
+ctr_opportunity,سجل ai,2026-06-22,2026-12-18,0,41,0%,6.24,VERIFIED,GSC API gsc_ctr_opportunities (page),Page: /solutions/ai-audit-trail/; benchmark 5%; +2 extra clicks
+ctr_opportunity,هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,2026-06-22,2026-12-18,0,19,0%,4.63,VERIFIED,GSC API gsc_ctr_opportunities (page),Page: /solutions/finance/; benchmark 7%; +1 click; question query
+question_queries,13 question queries / 10 pages (180d),2026-06-22,2026-12-18,4,,,,VERIFIED,GSC API gsc_question_queries,13 question queries; only /knowledge/protect-company-data-chatgpt/ has clicks (4). Enterprise sector + finance + financial-sector guide have question impressions at 0 clicks. No FAQ matched heading in tool output.

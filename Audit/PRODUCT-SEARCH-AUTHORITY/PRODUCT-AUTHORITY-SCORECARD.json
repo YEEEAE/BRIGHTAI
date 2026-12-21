@@ -1,0 +1,243 @@
+{
+  "model": "100-point measurable on-site readiness score: content depth 20 + technical/indexability 20 + structured data/entity 20 + internal linking 20 + AI/GEO answer readiness 20. External authority/backlinks excluded and reported separately as BLOCKED.",
+  "generated_at": "2026-12-21",
+  "score_status": "PARTIAL — external authority and AI citation performance NOT MEASURED",
+  "score_limits": [
+    "Not a ranking prediction",
+    "Not an external authority/domain-rating proxy",
+    "AI/GEO readiness score reflects on-site structure only; no engine citations tested",
+    "Product capability availability is NOT_VERIFIED per product specs"
+  ],
+  "products": {
+    "firewall": {
+      "name": "firewall",
+      "url": "https://brightai.live/products/firewall/",
+      "score_100": 90,
+      "score_band": "measurable on-site readiness only",
+      "dimensions": {
+        "content_depth": {
+          "score": 19,
+          "max": 20,
+          "evidence": "5756 Arabic words in main; H1 present; FAQ 4"
+        },
+        "technical_indexability": {
+          "score": 20,
+          "max": 20,
+          "evidence": "title 61 chars; canonical self; GSC indexed; 1 H1; in sitemap"
+        },
+        "structured_data_entity": {
+          "score": 18,
+          "max": 20,
+          "evidence": "FAQPage + product SoftwareApplication + AIGAS platform node + Organization.hasPart=5; GSC rich result report only Breadcrumbs (recrawl pending)"
+        },
+        "internal_linking": {
+          "score": 19,
+          "max": 20,
+          "evidence": "42 inbound anchor instances; 15 unique anchor texts; contextual links added locally"
+        },
+        "ai_geo_answer_readiness": {
+          "score": 14,
+          "max": 20,
+          "evidence": "FAQ/answer units/entity clarity present; 180-question benchmark NOT RUN; no AI citations observed"
+        }
+      },
+      "external_authority": {
+        "status": "BLOCKED",
+        "score": null,
+        "notes": "No backlink export/tool connection; cannot score or rank authority"
+      },
+      "statuses": {
+        "indexability": "PASS",
+        "structured_data_local": "PASS",
+        "internal_links_local": "PASS",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "notes": "Strongest inbound and SERP visibility (Firecrawl #2 for Arabic AI firewall query); title/body clarify AI request/response. External authority unmeasured."
+    },
+    "risk-engine": {
+      "name": "risk-engine",
+      "url": "https://brightai.live/products/risk-engine/",
+      "score_100": 89,
+      "score_band": "measurable on-site readiness only",
+      "dimensions": {
+        "content_depth": {
+          "score": 19,
+          "max": 20,
+          "evidence": "5495 Arabic words in main; H1 present; FAQ 3"
+        },
+        "technical_indexability": {
+          "score": 20,
+          "max": 20,
+          "evidence": "title 60 chars; canonical self; GSC indexed; 1 H1; in sitemap"
+        },
+        "structured_data_entity": {
+          "score": 18,
+          "max": 20,
+          "evidence": "FAQPage + product SoftwareApplication + AIGAS platform node + Organization.hasPart=5; GSC rich result report only Breadcrumbs (recrawl pending)"
+        },
+        "internal_linking": {
+          "score": 18,
+          "max": 20,
+          "evidence": "39 inbound anchor instances; 13 unique anchor texts; contextual links added locally"
+        },
+        "ai_geo_answer_readiness": {
+          "score": 14,
+          "max": 20,
+          "evidence": "FAQ/answer units/entity clarity present; 180-question benchmark NOT RUN; no AI citations observed"
+        }
+      },
+      "external_authority": {
+        "status": "BLOCKED",
+        "score": null,
+        "notes": "No backlink export/tool connection; cannot score or rank authority"
+      },
+      "statuses": {
+        "indexability": "PASS",
+        "structured_data_local": "PASS",
+        "internal_links_local": "PASS",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "notes": "Redirect consolidation from /solutions/ai-risk-classification/ is key; risk register resource is linkable asset. External authority unmeasured."
+    },
+    "human-gate": {
+      "name": "human-gate",
+      "url": "https://brightai.live/products/human-gate/",
+      "score_100": 90,
+      "score_band": "measurable on-site readiness only",
+      "dimensions": {
+        "content_depth": {
+          "score": 18,
+          "max": 20,
+          "evidence": "5418 Arabic words in main; H1 present; FAQ 2"
+        },
+        "technical_indexability": {
+          "score": 20,
+          "max": 20,
+          "evidence": "title 63 chars; canonical self; GSC indexed; 1 H1; in sitemap"
+        },
+        "structured_data_entity": {
+          "score": 18,
+          "max": 20,
+          "evidence": "FAQPage + product SoftwareApplication + AIGAS platform node + Organization.hasPart=5; GSC rich result report only Breadcrumbs (recrawl pending)"
+        },
+        "internal_linking": {
+          "score": 20,
+          "max": 20,
+          "evidence": "39 inbound anchor instances; 21 unique anchor texts; contextual links added locally"
+        },
+        "ai_geo_answer_readiness": {
+          "score": 14,
+          "max": 20,
+          "evidence": "FAQ/answer units/entity clarity present; 180-question benchmark NOT RUN; no AI citations observed"
+        }
+      },
+      "external_authority": {
+        "status": "BLOCKED",
+        "score": null,
+        "notes": "No backlink export/tool connection; cannot score or rank authority"
+      },
+      "statuses": {
+        "indexability": "PASS",
+        "structured_data_local": "PASS",
+        "internal_links_local": "PASS",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "notes": "Highest anchor diversity (21); SERP intent currently academic/informational; no product clicks in GSC. External authority unmeasured."
+    },
+    "ledger": {
+      "name": "ledger",
+      "url": "https://brightai.live/products/ledger/",
+      "score_100": 89,
+      "score_band": "measurable on-site readiness only",
+      "dimensions": {
+        "content_depth": {
+          "score": 19,
+          "max": 20,
+          "evidence": "5591 Arabic words in main; H1 present; FAQ 4"
+        },
+        "technical_indexability": {
+          "score": 20,
+          "max": 20,
+          "evidence": "title 58 chars; canonical self; GSC indexed; 1 H1; in sitemap"
+        },
+        "structured_data_entity": {
+          "score": 18,
+          "max": 20,
+          "evidence": "FAQPage + product SoftwareApplication + AIGAS platform node + Organization.hasPart=5; GSC rich result report only Breadcrumbs (recrawl pending)"
+        },
+        "internal_linking": {
+          "score": 18,
+          "max": 20,
+          "evidence": "37 inbound anchor instances; 16 unique anchor texts; contextual links added locally"
+        },
+        "ai_geo_answer_readiness": {
+          "score": 14,
+          "max": 20,
+          "evidence": "FAQ/answer units/entity clarity present; 180-question benchmark NOT RUN; no AI citations observed"
+        }
+      },
+      "external_authority": {
+        "status": "BLOCKED",
+        "score": null,
+        "notes": "No backlink export/tool connection; cannot score or rank authority"
+      },
+      "statuses": {
+        "indexability": "PASS",
+        "structured_data_local": "PASS",
+        "internal_links_local": "PASS",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "notes": "Query \"سجل الذكاء الاصطناعي\" appears at pos 8 with zero clicks; disambiguation from financial ledger matters. External authority unmeasured."
+    },
+    "secure-chat": {
+      "name": "secure-chat",
+      "url": "https://brightai.live/products/secure-chat/",
+      "score_100": 87,
+      "score_band": "measurable on-site readiness only",
+      "dimensions": {
+        "content_depth": {
+          "score": 18,
+          "max": 20,
+          "evidence": "5612 Arabic words in main; H1 present; FAQ 3"
+        },
+        "technical_indexability": {
+          "score": 20,
+          "max": 20,
+          "evidence": "title 53 chars; canonical self; GSC indexed; 1 H1; in sitemap"
+        },
+        "structured_data_entity": {
+          "score": 18,
+          "max": 20,
+          "evidence": "FAQPage + product SoftwareApplication + AIGAS platform node + Organization.hasPart=5; GSC rich result report only Breadcrumbs (recrawl pending)"
+        },
+        "internal_linking": {
+          "score": 17,
+          "max": 20,
+          "evidence": "31 inbound anchor instances; 14 unique anchor texts; contextual links added locally"
+        },
+        "ai_geo_answer_readiness": {
+          "score": 14,
+          "max": 20,
+          "evidence": "FAQ/answer units/entity clarity present; 180-question benchmark NOT RUN; no AI citations observed"
+        }
+      },
+      "external_authority": {
+        "status": "BLOCKED",
+        "score": null,
+        "notes": "No backlink export/tool connection; cannot score or rank authority"
+      },
+      "statuses": {
+        "indexability": "PASS",
+        "structured_data_local": "PASS",
+        "internal_links_local": "PASS",
+        "ai_citations": "NOT RUN",
+        "backlinks": "BLOCKED"
+      },
+      "notes": "GSC demand captured more by /knowledge/protect-company-data-chatgpt/ (9 clicks/44 imps); contextual link added. External authority unmeasured."
+    }
+  }
+}

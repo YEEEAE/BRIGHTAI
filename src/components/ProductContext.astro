@@ -1,0 +1,10 @@
+---
+// Renders the page's single contextual link into the related AIGAS product.
+// The sentence is authored per page in `guide-product-links.ts`; nothing is
+// emitted when the page has no entry, so a missing mapping never adds filler.
+import { productContextLinks } from '../data/guide-product-links';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const context = productContextLinks[slug];
+---
+{context && <section class="block" data-product-context><p>{context.lead}<a href={context.path}>{context.anchor}</a>{context.tail}</p></section>}

@@ -1,0 +1,136 @@
+---
+import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
+import ProductStageStory from '../../components/ProductStageStory.astro';
+import PageShell from '../../components/PageShell.astro';
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { Content as LedgerGuide } from '../../content/product-marketing/ledger.md';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
+import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
+
+export const prerender = true;
+const path = '/products/ledger/';
+const price = new Intl.NumberFormat('ar-SA-u-nu-arab').format(MARKETING_STARTING_PRICES.individualProduct);
+const layers = [
+  ['الحدث التشغيلي','التقط الإجراء ووقته والخدمة التي بدأته.'],
+  ['القرار','اربط الحدث بالسماح أو التنقيح أو الاعتماد البشري.'],
+  ['السياق والسياسة','اعرف الإصدار المطبّق والفاعل وصلاحية الإجراء.'],
+  ['حزمة الدليل','اجمع المراجع وحالة فحص الدليل ضمن نطاق الطلب.'],
+  ['المراجعة','أعد ترتيب الأحداث لشرح ما حدث لمن يحق له الاطلاع.'],
+];
+const events = [
+  { id: 'DEMO-9014', time: '14:22:08', product: 'Firewall', title: 'تنقيح حقل تعريف في مسودة عقد', policy: 'تنقيح المعرّفات · النسخة ٣', action: 'REDACT', correlation: 'CASE-DEMO-021', access: 'مراجع سياسة العقود' },
+  { id: 'DEMO-9015', time: '14:24:31', product: 'Human Gate', title: 'اعتماد مشاركة ملخص العقد', policy: 'موافقة المشاركة · النسخة ٢', action: 'APPROVE', correlation: 'CASE-DEMO-021', access: 'مراجع الموافقات' },
+  { id: 'DEMO-9019', time: '14:30:12', product: 'Risk Engine', title: 'إعادة تقييم أثر مشاركة المستند', policy: 'مراجعة المخاطر · النسخة ٤', action: 'REASSESS', correlation: 'CASE-DEMO-021', access: 'مالك تقييم المخاطر' },
+];
+---
+<PageShell title="سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger" description="تتبّع قرارات الذكاء الاصطناعي وموافقاته، واربط السياق والسياسة والأدلة في سجل يمكن للمراجع المخول الرجوع إليه." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Ledger'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('ledger')]}>
+  <div class="ledger-marketing">
+    <section class="ledger-hero" id="product-details">
+      <div>
+        <h1><span class="ledger-accent product-eyebrow"><bdi>AIGAS Ledger</bdi> · سجل تدقيق الذكاء الاصطناعي</span> لا ينتهي القرار <em>عند تنفيذه</em></h1>
+        <p>ارجع إلى سياق القرار والسياسة والأدلة، من أول حدث إلى مراجعة النتيجة. اعرف وش صار ومتى ومن اتخذ الإجراء.</p>
+        <nav aria-label="استكشف Ledger"><a class="ledger-button" href="#evidence-explorer">استكشف سجل القرارات</a><a href="#anatomy">تشريح حزمة الدليل</a></nav>
+      </div>
+      <ol class="ledger-layers" aria-label="طبقات الدليل">
+        {layers.map(([title,copy]) => <li><strong>{title}</strong><span>{copy}</span></li>)}
+      </ol>
+    </section>
+    <ProductStageStory id="anatomy" title="من الحدث إلى ملف دليل قابل للمراجعة" intro="تتبّع كيف تجمع المؤسسة السياق والقرار دون تكرار محتوى الطلب." stages={[
+      { label: 'التقاط الحدث', title: 'يعرف المراجع من أين بدأت العملية', copy: 'يُربط حدث التنقيح بالوقت والمصدر وطلب تلخيص العقد قبل انتقال العمل إلى المرحلة التالية.' },
+      { label: 'ربط السياق', title: 'ترتبط الموافقة بالسياسة والعملية', copy: 'تجتمع الإشارات من سياق طلب المشاركة بمعرف ربط واحد، وتظل لكل واقعة هوية مستقلة.' },
+      { label: 'تجهيز الدليل', title: 'يصل المراجع إلى الحزمة المصرح بها', copy: 'تجمع الحزمة وقت الأحداث والقرارات ومراجع الأدلة التي يسمح نطاق المراجعة بقراءتها.' },
+    ]} />
+    <section id="evidence-explorer" class="ledger-explorer" data-ledger-explorer>
+      <header>
+        <p class="ledger-accent">معاينة تفاعلية ببيانات اصطناعية</p>
+        <h2>مستكشف الأدلة</h2>
+        <p>تنقّل بين ثلاثة أحداث مرتبطة بطلب واحد لتتبع القرار من التنقيح إلى المراجعة.</p>
+      </header>
+      <fieldset class="ledger-timeline">
+        <legend>خط الأحداث</legend>
+        {events.map(({id,time,product,title},index) => (
+          <label>
+            <input type="radio" name="ledger-event" value={id} checked={index === 0} />
+            <span><bdi>{time} · {product}</bdi><strong>{title}</strong></span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="ledger-inspector" aria-live="polite">
+        {events.map(({id,title,product,policy,action,correlation,access},index) => (
+          <section data-ledger-event={id} hidden={index !== 0}>
+            <div class="ledger-inspector-title"><h3>{title}</h3><bdi>{id}</bdi></div>
+            <dl>
+              <div><dt>المصدر</dt><dd><bdi>{product}</bdi></dd></div>
+              <div><dt>السياسة</dt><dd>{policy}</dd></div>
+              <div><dt>الدور المخوّل في المثال</dt><dd>{access}</dd></div>
+              <div><dt>معرّف الربط</dt><dd><bdi>{correlation}</bdi></dd></div>
+            </dl>
+            <pre dir="ltr"><code>{JSON.stringify({event_id:id,correlation_id:correlation,decision:action,record_type:'synthetic_example'},null,2)}</code></pre>
+          </section>
+        ))}
+      </div>
+    </section>
+    <article class="ledger-guide"><LedgerGuide /><FaqAnswers path={path} /></article>
+    <section class="ledger-anatomy" id="ecosystem">
+      <div><h2>أدلة تربط قرارات منظومة AIGAS</h2><p>يوفر Kernel سياق الجهة والصلاحيات المشتركة. يستقبل Ledger الأحداث من مسارات المنتجات التي تختار ربطها.</p></div>
+      <nav aria-label="منتجات AIGAS"><a href="/products/firewall/"><bdi>Firewall</bdi></a><a href="/products/risk-engine/"><bdi>Risk Engine</bdi></a><a href="/products/human-gate/"><bdi>Human Gate</bdi></a><a href="/products/secure-chat/"><bdi>Secure Chat</bdi></a></nav>
+    </section>
+    <section data-product-next class="ledger-convert" id="lab">
+      <h2>افتح سجل الأدلة في المختبر</h2>
+      <p>جرّب Ledger لمدة ٤٨ ساعة ببيانات اصطناعية وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
+      <nav aria-label="الخطوة التالية"><a class="ledger-button" href="/app/lab/ledger/">افتح مختبر Ledger</a><a href="/pricing/">الأسعار</a><a href="/contact/">تواصل معنا</a></nav>
+      <ProductJourneyLinks slug="ledger" />
+    </section>
+  </div>
+</PageShell>
+
+<script>
+  const explorer = document.querySelector('[data-ledger-explorer]');
+  explorer?.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== 'ledger-event') return;
+    explorer.querySelectorAll<HTMLElement>('[data-ledger-event]').forEach(panel => {
+      panel.hidden = panel.dataset.ledgerEvent !== input.value;
+    });
+  });
+</script>
+
+<style>
+  .product-eyebrow { display: block; margin-block-end: 16px; font-size: .95rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+
+  .ledger-marketing { --accent: #d7ef8a; --edge: #383e32; --surface: #10120d; }
+  .ledger-marketing section { scroll-margin-block-start: 88px; }
+  .ledger-hero, .ledger-anatomy, .ledger-explorer { display: grid; gap: clamp(18px, 4vw, 54px); padding-block: clamp(36px, 6vw, 84px); border-block-end: 1px solid var(--edge); }
+  .ledger-hero { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; }
+  .ledger-hero h1 { font-size: clamp(2.55rem, 7vw, 6rem); line-height: 1.08; margin-block: 16px 24px; }
+  .ledger-hero em { display: block; font-style: normal; }
+  .ledger-hero em, .ledger-accent, .ledger-inspector dt { color: var(--accent); }
+  .ledger-marketing nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .ledger-button { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 16px; background: var(--accent); color: #10120d; font-weight: 700; }
+  .ledger-layers { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .ledger-layers li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 15px; background: var(--surface); border: 1px solid var(--edge); }
+  .ledger-layers li:nth-child(2n) { margin-inline: 12px; }
+  .ledger-layers li:last-child { border-color: var(--accent); }
+  .ledger-layers span { color: #c9cbc3; font-size: .85rem; }
+  .ledger-anatomy { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; }
+  .ledger-explorer { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 16px 28px; align-items: start; }
+  .ledger-explorer header { grid-column: 1 / -1; }
+  .ledger-timeline { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .ledger-timeline label { display: flex; gap: 12px; align-items: center; min-block-size: 44px; padding: 12px; border: 1px solid var(--edge); margin-block-start: 8px; cursor: pointer; }
+  .ledger-timeline label:has(:checked) { border-color: var(--accent); background: #20281a; }
+  .ledger-timeline input { accent-color: var(--accent); }
+  .ledger-timeline label strong { display: block; }
+  .ledger-timeline bdi, .ledger-inspector-title bdi { color: var(--accent); font: .85rem monospace; }
+  .ledger-inspector { background: var(--surface); border: 1px solid var(--edge); padding: clamp(16px,3vw,32px); min-inline-size: 0; }
+  .ledger-inspector-title { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+  .ledger-inspector dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .ledger-inspector dd { margin: 0; overflow-wrap: anywhere; }
+  .ledger-inspector pre { background: #090b08; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--edge); }
+  .ledger-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 48px; line-height: 1.9; }
+  .ledger-convert { padding-block: 40px; }
+  @media (max-width:760px) {
+    .ledger-hero, .ledger-anatomy, .ledger-explorer { grid-template-columns: minmax(0,1fr); }
+    .ledger-layers, .ledger-hero nav a[href="#anatomy"] { display: none; }
+  }
+</style>

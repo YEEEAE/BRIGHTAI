@@ -3,6 +3,7 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import { articleStructuredData } from '../../data/structured-data';
 import { newGuides, type Guide } from '../../data/knowledge-guides';
+import { productContextLinks } from '../../data/guide-product-links';
 import { articles } from '../../data/knowledge';
 
 export const prerender = true;
@@ -34,8 +35,10 @@ const seoTitles: Record<string, string> = {
   'deepfake-policy-organizations': 'سياسة التزييف العميق للمنشآت | BRIGHTAI',
   'saudi-ai-regulators-map': 'الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي | BRIGHTAI',
   'shadow-ai-detection': 'اكتشاف Shadow AI: الاستخدامات غير المعتمدة | BRIGHTAI',
+  'nist-ai-rmf-saudi': 'NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي | BRIGHTAI',
 };
 const pageTitle = seoTitles[guide.slug] ?? `${guide.title} | BRIGHTAI`;
+const productContext = productContextLinks[guide.slug];
 ---
 <PageShell title={pageTitle} description={guide.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: guide.title }]} ogType="article" structuredData={article} editorial={guide.editorial}>
   <article class="practical-guide">
@@ -55,6 +58,7 @@ const pageTitle = seoTitles[guide.slug] ?? `${guide.title} | BRIGHTAI`;
           <tbody>{section.table.rows.map(row => <tr>{row.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>}
+      {index === guide.sections.length - 1 && productContext && <p>{productContext.lead}<a href={productContext.path}>{productContext.anchor}</a>{productContext.tail}</p>}
     </section>)}
     <section class="block"><h2>مثال تطبيقي افتراضي</h2><blockquote><p>{guide.example}</p></blockquote></section>
     <section class="block"><h2>قائمة تحقق للعمل</h2><ol class="list">{guide.checklist.map(item => <li>{item}</li>)}</ol></section>

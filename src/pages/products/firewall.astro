@@ -1,0 +1,304 @@
+---
+import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
+import PageShell from '../../components/PageShell.astro';
+import { Content as FirewallGuide } from '../../content/product-marketing/firewall.md';
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
+import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
+
+export const prerender = true;
+
+const path = '/products/firewall/';
+const lab = '/app/lab/firewall/';
+const price = new Intl.NumberFormat('ar-SA-u-nu-arab').format(MARKETING_STARTING_PRICES.individualProduct);
+const scenarios = [
+  { label: 'طلب ضمن السياسة', decision: 'ALLOW', signal: 'الغرض والبيانات ضمن النطاق المسموح', outcome: 'يمر الطلب إلى النموذج المعتمد وتخضع الإجابة لفحص المخرجات.' },
+  { label: 'بيانات تحتاج تنقيح', decision: 'REDACT', signal: 'حقل تعريف شخصي لا يحتاجه النموذج', outcome: 'يُستبدل الحقل بعلامة تنقيح ويستمر الطلب بالمعلومات اللازمة للمهمة.' },
+  { label: 'استخدام يحتاج تنبيه', decision: 'WARN', signal: 'المخرج يتطلب مراجعة قبل مشاركته', outcome: 'تسمح السياسة باستكمال العمل وتوضح للمستخدم قيد المشاركة.' },
+  { label: 'استثناء يحتاج اعتماد', decision: 'ESCALATE', signal: 'الإجراء يتجاوز حدود التفويض المعتاد', outcome: 'يبقى الإجراء معلقًا ويراجع المخوّل الاستثناء في Human Gate.' },
+  { label: 'وجهة غير معتمدة', decision: 'BLOCK', signal: 'النموذج خارج قائمة الوجهات المسموحة', outcome: 'يتوقف الطلب عند حد السياسة ولا يُرسل إلى تلك الوجهة.' },
+] as const;
+const journey = [
+  { title: 'استلام الطلب عند حدود التطبيق', note: 'تقرأ البوابة سياق تطبيق التمويل والوجهة المخصصة له.', payload: 'لخّص جدول السداد لصاحب المعرّف SA-DEMO-01 والحساب IBAN-DEMO-01.', state: 'استلام الطلب' },
+  { title: 'رصد الحقول الحساسة', note: 'تتعرف مرحلة الفحص على الحقلين المرفقين في المثال.', payload: 'الحقل الأول: معرّف شخصي. الحقل الثاني: بيانات مصرفية.', state: 'تصنيف الإشارات' },
+  { title: 'مطابقة سياسة الإرسال', note: 'يسمح المثال بإرسال وصف المهمة بعد إزالة الحقلين.', payload: 'سياسة التمويل التجريبية · تنقيح معرّف العميل والحساب.', state: 'تطبيق التنقيح' },
+  { title: 'تمرير الطلب المنقّح وتسجيل القرار', note: 'يُسجل سبب التنقيح ضمن أثر العملية في Ledger.', payload: 'لخّص جدول السداد لصاحب المعرّف [منقّح] والحساب [منقّح].', state: 'طلب منقّح' },
+];
+
+const examples = {
+  ALLOW: { input: 'اكتب مسودة عامة لشرح آلية طلب تمويل.', output: 'اكتب مسودة عامة لشرح آلية طلب تمويل.', policy: 'سياسة مسودات المحتوى العام' },
+  REDACT: { input: journey[0].payload, output: journey[3].payload, policy: 'سياسة تنقيح حقول التمويل' },
+  WARN: { input: 'أعد مسودة تقدير أولي لتكلفة الخدمة.', output: 'المسودة للاستخدام الداخلي، وتحمل تنبيه مراجعة قبل المشاركة.', policy: 'سياسة مراجعة التقديرات' },
+  ESCALATE: { input: 'أرسل ملخصًا مصنفًا إلى شريك المشروع.', output: 'الطلب معلق بانتظار قرار المخوّل.', policy: 'سياسة استثناءات المشاركة' },
+  BLOCK: { input: 'لخّص هذه المسودة عبر نموذج خارج القائمة المعتمدة.', output: 'توقف الإرسال عند البوابة.', policy: 'سياسة الوجهات المعتمدة' },
+};
+
+---
+<PageShell title="جدار حماية الذكاء الاصطناعي للمنشآت السعودية | AIGAS Firewall" description="تحكّم في الطلبات والمخرجات التي تمر عبر تطبيقات الذكاء الاصطناعي، واستكشف قرارات الحماية والتنقيح والتصعيد مع AIGAS Firewall." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Firewall' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('firewall')]}>
+  <div class="firewall-marketing">
+    <section class="firewall-intro" id="product-details">
+      <div>
+        <h1><span class="firewall-label product-eyebrow"><bdi>AIGAS Firewall</bdi> · جدار حماية الذكاء الاصطناعي</span> كل طلب يمر عبر <em>سياسة واضحة</em></h1>
+        <p>استخدم الذكاء الاصطناعي بثقة، وحافظ على السيطرة على بيانات مؤسستك وسياساتها. حدّد ما يمكن إرساله للنموذج، ومتى يحتاج الطلب إلى تنقيح أو قرار من شخص مخوّل.</p>
+        <div class="firewall-actions">
+          <a class="firewall-primary" href="#inspection">جرّب فاحص الطلبات</a>
+          <a href="#passage">استكشف رحلة الطلب</a>
+        </div>
+      </div>
+      <div class="firewall-gateway" data-firewall-gateway>
+        <header>
+          <strong>بوابة فحص الطلب</strong>
+          <p class="firewall-label">معاينة ببيانات اصطناعية</p>
+        </header>
+        <fieldset>
+          <legend>اختر نتيجة المسار</legend>
+          {scenarios.filter(({ decision }) => ['ALLOW', 'REDACT', 'BLOCK'].includes(decision)).map(({ decision, signal, outcome }) => (
+            <label><input type="radio" name="gateway-decision" value={decision} data-signal={signal} data-outcome={outcome} checked={decision === 'REDACT'} /> <bdi>{decision}</bdi></label>
+          ))}
+        </fieldset>
+        <ol class="firewall-flow" aria-label="رحلة الطلب">
+          <li><strong>الطلب<span class="firewall-flow-mobile"> ← التحليل</span></strong><span>السياق</span></li>
+          <li class="firewall-flow-desktop"><strong>التحليل</strong><span>الإشارات</span></li>
+          <li><strong>السياسة</strong><span>القواعد</span></li>
+          <li><strong>القرار</strong><span data-gateway-decision dir="ltr">REDACT</span></li>
+          <li class="firewall-flow-desktop"><strong>المخرج</strong><span>فحص وتوثيق</span></li>
+        </ol>
+        <div class="firewall-result" aria-live="polite">
+          <strong data-gateway-signal>{scenarios[1].signal}</strong>
+          <p data-gateway-outcome>{scenarios[1].outcome}</p>
+        </div>
+      </div>
+    </section>
+    <nav class="firewall-actions firewall-chapters" aria-label="فصول Firewall">
+      <a href="#inspection">فاحص القرارات</a><a href="#capabilities">قدرات الحماية</a><a href="#lab">التجربة والأسعار</a>
+    </nav>
+    <section id="passage" class="firewall-inspection firewall-passage" data-firewall-passage>
+      <div>
+        <header>
+          <h2>كيف يتحول الطلب إلى إجراء محكوم؟</h2>
+          <p>تابع رحلة مثال التمويل، أو اختر المرحلة التي تريد مراجعتها.</p>
+        </header>
+        <ol class="firewall-steps">
+          {journey.map(({ title, note }, index) => (
+            <li data-passage-step>
+              <button type="button" aria-controls="passage-state" aria-current={index === 0 ? 'step' : undefined}>
+                <strong>{title}</strong><span>{note}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figure id="passage-state" class="firewall-state">
+        <figcaption>تحوّل الطلب · بيانات اصطناعية</figcaption>
+        {journey.map(({ state, payload }, index) => (
+          <div data-passage-panel hidden={index !== 0}>
+            <strong>{state}</strong><p>{payload}</p>
+          </div>
+        ))}
+      </figure>
+    </section>
+    <section id="inspection" class="firewall-inspection firewall-scenario-inspection" data-firewall-inspector>
+      <header>
+        <p class="firewall-label">معاينة تفاعلية ببيانات اصطناعية</p>
+        <h2>فاحص الطلبات والسياسات التفاعلي</h2>
+        <p>اختر حالة لمراجعة المدخل والمؤشر والسياسة والمخرج.</p>
+      </header>
+      <fieldset class="firewall-scenarios">
+        <legend>حالات الفحص</legend>
+        {scenarios.map(({ label, decision }) => (
+          <label><input type="radio" name="firewall-scenario" value={decision} checked={decision === 'REDACT'} /> <span>{label}</span><bdi>{decision}</bdi></label>
+        ))}
+      </fieldset>
+      <div class="firewall-inspector-output" aria-live="polite">
+        {scenarios.map(({ label, decision, signal, outcome }) => (
+          <section data-inspection-panel={decision} hidden={decision !== 'REDACT'}>
+            <header><h3>{label}</h3><strong><bdi>{decision}</bdi></strong></header>
+            <dl>
+              <div><dt>الطلب الأصلي</dt><dd>{examples[decision].input}</dd></div>
+              <div><dt>مؤشر الفحص</dt><dd>{signal}</dd></div>
+              <div><dt>السياسة المطبقة</dt><dd>{examples[decision].policy}</dd></div>
+              <div><dt>تفسير القرار</dt><dd>{outcome}</dd></div>
+              <div><dt>المخرج المحكوم</dt><dd>{examples[decision].output}</dd></div>
+            </dl>
+          </section>
+        ))}
+      </div>
+    </section>
+    <article id="capabilities" class="firewall-guide">
+      <FirewallGuide />
+      <FaqAnswers path={path} />
+    </article>
+    <section class="firewall-inspection" id="ecosystem">
+      <div>
+        <h2>منظومة مترابطة تعمل منتجاتها باستقلالية</h2>
+        <p>يوفر AIGAS Kernel الهوية والصلاحيات وسياق السياسة المشترك. ابدأ بـFirewall واربط المنتجات التي تحتاجها رحلة عملك.</p>
+      </div>
+      <nav class="firewall-actions" aria-label="منتجات AIGAS">
+        <a href="/products/risk-engine/"><bdi>Risk Engine</bdi></a>
+        <a href="/products/human-gate/"><bdi>Human Gate</bdi></a>
+        <a href="/products/ledger/"><bdi>Ledger</bdi></a>
+        <a href="/products/secure-chat/"><bdi>Secure Chat</bdi></a>
+      </nav>
+    </section>
+    <section data-product-next class="firewall-inspection" id="lab">
+      <div>
+        <h2>ابدأ من تطبيق واحد</h2>
+        <p>جرّب Firewall لمدة ٤٨ ساعة ببيانات اصطناعية، وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
+      </div>
+      <div class="firewall-actions">
+        <a class="firewall-primary" href={lab}>افتح المختبر</a>
+        <a href="/pricing/">الأسعار</a>
+        <a href="/contact/">تواصل معنا</a>
+      </div>
+      <div class="firewall-journey-links"><ProductJourneyLinks slug="firewall" /></div>
+    </section>
+  </div>
+</PageShell>
+
+<script>
+  const gateway = document.querySelector('[data-firewall-gateway]');
+  gateway?.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== 'gateway-decision') return;
+    const decision = gateway.querySelector('[data-gateway-decision]');
+    const signal = gateway.querySelector('[data-gateway-signal]');
+    const outcome = gateway.querySelector('[data-gateway-outcome]');
+    if (decision) decision.textContent = input.value;
+    if (signal) signal.textContent = input.dataset.signal ?? '';
+    if (outcome) outcome.textContent = input.dataset.outcome ?? '';
+  });
+
+  const inspector = document.querySelector('[data-firewall-inspector]');
+  inspector?.addEventListener('change', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== 'firewall-scenario') return;
+    inspector.querySelectorAll<HTMLElement>('[data-inspection-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.inspectionPanel !== input.value;
+    });
+  });
+
+  const passage = document.querySelector('[data-firewall-passage]');
+  const steps = Array.from(passage?.querySelectorAll<HTMLElement>('[data-passage-step]') ?? []);
+  const panels = Array.from(passage?.querySelectorAll<HTMLElement>('[data-passage-panel]') ?? []);
+  const desktopMotion = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let activeStage = 0;
+  let scrollFrame = 0;
+
+  function showStage(index: number) {
+    if (index === activeStage) return;
+    steps[activeStage]?.querySelector('button')?.removeAttribute('aria-current');
+    panels[activeStage].hidden = true;
+    panels[index].hidden = false;
+    steps[index]?.querySelector('button')?.setAttribute('aria-current', 'step');
+    activeStage = index;
+  }
+
+  steps.forEach((step, index) => {
+    step.querySelector('button')?.addEventListener('click', () => {
+      if (desktopMotion.matches) step.scrollIntoView({ block: 'center' });
+      showStage(index);
+    });
+  });
+  window.addEventListener('scroll', () => {
+    if (!desktopMotion.matches || scrollFrame || !steps.length) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const threshold = innerHeight * .56;
+      const stage = steps.findLastIndex(step => step.getBoundingClientRect().top <= threshold);
+      showStage(Math.max(0, stage));
+    });
+  }, { passive: true });
+</script>
+
+<style>
+  .product-eyebrow { display: block; margin-block-end: 16px; font-size: .95rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+
+  .firewall-marketing { --accent: #d7ef8a; --edge: #393e32; --surface: #10120d; }
+  .firewall-intro, .firewall-inspection {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 6vw, 88px);
+    align-items: center;
+    padding-block: clamp(38px, 7vw, 100px);
+    border-block-end: 1px solid var(--edge);
+  }
+  .firewall-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    background-image: repeating-linear-gradient(90deg, transparent 0 79px, #292d2566 79px 80px);
+  }
+  .firewall-journey-links { grid-column: 1 / -1; }
+  .firewall-intro > div { max-inline-size: 65ch; }
+  .firewall-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 48px; line-height: 1.9; }
+  .firewall-guide :global(h2) { margin-block-start: 2em; }
+  .firewall-intro h1 { font-size: clamp(2.6rem, 5.4vw, 5.25rem); line-height: 1.15; margin-block: .25em; }
+  .firewall-intro em { display: block; color: var(--accent); font-style: normal; }
+  .firewall-label { color: var(--accent); font-size: .9rem; }
+  .firewall-gateway { background: var(--surface); border: 1px solid var(--edge); padding: clamp(14px, 2vw, 24px); }
+  .firewall-gateway header p { margin-block: 4px 12px; }
+  .firewall-gateway fieldset { display: flex; flex-wrap: wrap; gap: 8px 16px; border: 0; padding: 0; margin: 0 0 12px; }
+  .firewall-gateway label { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; font: .8rem monospace; }
+  .firewall-gateway input { accent-color: var(--accent); }
+  .firewall-gateway .firewall-result { padding: 12px 0 0; margin-block-start: 12px; }
+  .firewall-gateway .firewall-result p { margin-block: 8px 0; }
+  .firewall-gateway .firewall-result strong { font-family: inherit; }
+  .firewall-flow { margin: 0; padding: 0; list-style: none; }
+  .firewall-flow li { display: grid; gap: 4px; border-inline-start: 1px solid var(--accent); padding: 8px 10px; }
+  .firewall-flow li:last-child { padding-block-end: 0; }
+  .firewall-flow span { color: #c9cbc3; font-size: .9rem; }
+  .firewall-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-block-start: 20px; }
+  .firewall-actions a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .firewall-primary { padding-inline: 18px; background: var(--accent); color: #10120d; font-weight: 700; }
+  .firewall-chapters { border-block-end: 1px solid var(--edge); padding-block-end: 16px; }
+  .firewall-passage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; background: var(--surface); padding-inline: clamp(18px, 4vw, 52px); }
+  .firewall-steps { margin: 0; padding: 0; list-style: none; }
+  .firewall-steps button {
+    display: grid; gap: 6px; inline-size: 100%; text-align: start;
+    color: inherit; background: transparent; border: 1px solid var(--edge);
+    padding: 18px; font: inherit; cursor: pointer;
+  }
+  .firewall-steps button[aria-current] { border-color: var(--accent); background: #22291a; }
+  .firewall-state { margin: 0; padding: clamp(18px, 4vw, 42px); border: 1px solid var(--edge); background: #0a0c08; }
+  .firewall-state figcaption { color: var(--accent); margin-block-end: 20px; }
+  .firewall-state p { border-block-start: 1px solid var(--edge); padding-block-start: 16px; }
+  .firewall-scenario-inspection { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 18px 26px; }
+  .firewall-scenario-inspection > header { grid-column: 1 / -1; }
+  .firewall-scenarios { display: grid; gap: 8px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .firewall-scenarios legend { margin-block-end: 8px; }
+  .firewall-scenarios label { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--edge); cursor: pointer; }
+  .firewall-scenarios label:has(:checked) { border-color: var(--accent); background: #22291a; }
+  .firewall-scenarios bdi { margin-inline-start: auto; font-family: monospace; }
+  .firewall-scenarios input { accent-color: var(--accent); }
+  .firewall-inspector-output { background: var(--surface); border: 1px solid var(--edge); padding: clamp(16px, 3vw, 32px); }
+  .firewall-inspector-output header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .firewall-inspector-output header strong { color: var(--accent); font-family: monospace; }
+  .firewall-inspector-output dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .firewall-inspector-output dl > div { border-block-start: 1px solid var(--edge); padding-block-start: 8px; overflow-wrap: anywhere; }
+  .firewall-inspector-output dl > :is(:first-child, :last-child, :nth-child(4)) { grid-column: 1 / -1; }
+  .firewall-inspector-output dt { color: var(--accent); font-size: .88rem; }
+  .firewall-inspector-output dd { margin: 0; }
+  .firewall-flow-mobile { display: none; }
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .firewall-state { position: sticky; inset-block-start: 20vh; }
+    .firewall-state [data-passage-panel]:not([hidden]) { animation: show-payload .22s ease-out both; }
+    .firewall-steps li { padding-block: 4vh; }
+  }
+  @keyframes show-payload { from { opacity: .5; translate: 0 6px; } }
+  .firewall-result { border-block-start: 1px solid var(--edge); padding: 16px; }
+  .firewall-result strong { color: var(--accent); font-family: monospace; }
+  .firewall-marketing :is(a, summary):focus-visible { outline: 2px solid #92b642; outline-offset: 4px; }
+  @media (min-width: 761px) {
+    .firewall-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .firewall-flow li { padding-block-end: 0; }
+  }
+  @media (max-width: 760px) {
+    .firewall-intro, .firewall-inspection { grid-template-columns: minmax(0, 1fr); }
+    .firewall-flow li { grid-template-columns: 1fr auto; padding-block: 5px; }
+    .firewall-flow li.firewall-flow-desktop { display: none; }
+    .firewall-flow-mobile { display: inline; }
+    .firewall-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .firewall-scenarios label { flex-wrap: wrap; gap: 4px 8px; }
+    .firewall-scenarios bdi { flex-basis: 100%; }
+
+  }
+</style>

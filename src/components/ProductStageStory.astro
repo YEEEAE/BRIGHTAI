@@ -1,0 +1,105 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  intro: string;
+  stages: readonly { label: string; title: string; copy: string }[];
+}
+const { id, title, intro, stages } = Astro.props;
+---
+<section id={id} class="product-stage-story" data-product-story>
+  <div>
+    <h2>{title}</h2>
+    <p>{intro}</p>
+    <ol>
+      {stages.map((stage, index) => (
+        <li data-story-step>
+          <button type="button" aria-controls={`${id}-panel`} aria-current={index === 0 ? 'step' : undefined}>{stage.label}</button>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div id={`${id}-panel`} class="product-stage-panel">
+    {stages.map((stage, index) => (
+      <article data-story-panel hidden={index !== 0}>
+        <p class="product-stage-label">{stage.label}</p>
+        <h3>{stage.title}</h3>
+        <p>{stage.copy}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const desktopMotion = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+
+  for (const story of document.querySelectorAll('[data-product-story]')) {
+    const steps = Array.from(story.querySelectorAll('[data-story-step]'));
+    const buttons = steps.map(step => step.querySelector('button'));
+    const panels = Array.from(story.querySelectorAll<HTMLElement>('[data-story-panel]'));
+    let current = 0;
+    let frame = 0;
+
+    function show(index: number) {
+      if (index === current) return;
+      buttons[current]?.removeAttribute('aria-current');
+      panels[current].hidden = true;
+      buttons[index]?.setAttribute('aria-current', 'step');
+      panels[index].hidden = false;
+      current = index;
+    }
+
+    buttons.forEach((button, index) => {
+      button?.addEventListener('click', () => {
+        if (desktopMotion.matches) steps[index].scrollIntoView({ block: 'center' });
+        show(index);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (!desktopMotion.matches || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const cursor = innerHeight * .56;
+        const index = steps.findLastIndex(step => step.getBoundingClientRect().top <= cursor);
+        show(Math.max(0, index));
+      });
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .product-stage-story {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(20px, 5vw, 68px);
+    padding: clamp(28px, 5vw, 68px);
+    border-block-end: 1px solid var(--edge);
+    background: var(--surface);
+  }
+  .product-stage-story ol { list-style: none; padding: 0; margin: 0; }
+  .product-stage-story li { padding-block: 2vh; }
+  .product-stage-story button {
+    inline-size: 100%;
+    min-block-size: 50px;
+    padding: 14px;
+    border: 1px solid var(--edge);
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+  }
+  .product-stage-story button[aria-current] { background: #22291a; border-color: var(--accent); }
+  .product-stage-panel { padding: clamp(18px, 4vw, 40px); background: #0b0d09; border: 1px solid var(--edge); }
+  .product-stage-label { color: var(--accent); }
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .product-stage-panel { position: sticky; inset-block-start: 20vh; }
+    .product-stage-panel article:not([hidden]) { animation: reveal-stage .22s ease-out; }
+  }
+  @media (max-width: 760px) {
+    .product-stage-story { display: none; }
+  }
+  @keyframes reveal-stage { from { opacity: .5; translate: 0 5px; } }
+</style>

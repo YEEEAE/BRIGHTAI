@@ -1,0 +1,34 @@
+---
+import { knowledgeHubs, productGuides, guidePath, hubPath } from '../data/knowledge-hubs';
+import { accessPath } from '../shared/access-journey.mjs';
+
+interface Props {
+  slug: keyof typeof productGuides;
+}
+const { slug } = Astro.props;
+const [guideSlug, guideTitle] = productGuides[slug];
+const hub = knowledgeHubs.find(item => item.products.some(([id]) => id === slug));
+---
+<ul class="product-journey-links">
+  <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
+  {hub && <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>}
+  <li><a href={accessPath(slug, 'production')}>اطلب مراجعة للتشغيل المؤسسي</a></li>
+</ul>
+
+<style>
+  .product-journey-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-block: 20px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .product-journey-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

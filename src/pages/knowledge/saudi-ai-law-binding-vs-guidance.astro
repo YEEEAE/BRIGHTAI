@@ -2,6 +2,7 @@
 import { articleStructuredData } from '../../data/structured-data';
 import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
 
 const description = 'هل يوجد قانون للذكاء الاصطناعي في السعودية؟ دليل يفرز الأنظمة الملزمة عن وثائق سدايا الإرشادية والمسودات، مع جدول وطبقات وأسئلة عملية قبل القرار.';
@@ -226,6 +227,7 @@ const timeline = [
     </div>
 
     <article class="sl-body">
+      <ProductContext slug="saudi-ai-law-binding-vs-guidance" />
       <section class="sl-tldr" aria-labelledby="tldr-title">
         <h2 id="tldr-title">الزبدة</h2>
         <ul>

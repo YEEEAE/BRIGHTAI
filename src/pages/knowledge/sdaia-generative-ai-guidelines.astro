@@ -46,6 +46,7 @@ const faq = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
+import ProductContext from '../../components/ProductContext.astro';
 ---
 
 <PageShell
@@ -507,6 +508,7 @@ const faq = {
             </div>
           </section>
 
+          <ProductContext slug="sdaia-generative-ai-guidelines" />
           <section class="k3-next" aria-labelledby="next-title">
             <h2 id="next-title">اقرأ بعد هذا</h2>
             <div class="k3-next-grid">

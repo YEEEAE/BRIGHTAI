@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const temp = await mkdtemp(join(tmpdir(), 'brightai-editorial-'));
-for (const name of ['brand', 'organization', 'editorial', 'structured-data']) {
+for (const name of ['brand', 'organization', 'product-entities', 'editorial', 'structured-data']) {
   const code = stripTypeScriptTypes(await readFile(new URL(`../src/data/${name}.ts`, import.meta.url), 'utf8'))
     .replace(/from '(\.\/[^']+)'/g, "from '$1.mjs'");
   await writeFile(join(temp, `${name}.mjs`), code);

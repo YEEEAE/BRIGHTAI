@@ -45,6 +45,7 @@ const faq = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
+import ProductContext from '../../components/ProductContext.astro';
 ---
 <PageShell
   title="تقييم أخلاقيات الذكاء الاصطناعي سدايا: الاستعداد"
@@ -605,6 +606,7 @@ const faq = {
             <p class="sc-fine">الأجوبة أعلاه مطابقة للبيانات المنظمة في هذه الصفحة، وتُراجع عند تحديث المصدر الرسمي.</p>
           </section>
 
+          <ProductContext slug="sdaia-ai-ethics-self-assessment" />
           <section class="sc-next" aria-labelledby="next-title">
             <h2 id="next-title">اقرأ بعد هذا</h2>
             <div class="sc-next-grid">

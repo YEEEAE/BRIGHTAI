@@ -3,6 +3,7 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
+import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
 const description = 'ورقة عمل تعليمية تحول سيناريو الضرر إلى ضابط واختبار ومالك وقرار، وتفرق بين مخاطر AI وتقويم أثر الخصوصية.';
 const article = articleStructuredData('تقييم مخاطر الذكاء الاصطناعي', description, Astro.url.pathname);
@@ -29,6 +30,7 @@ const article = articleStructuredData('تقييم مخاطر الذكاء الا
     <section class="block" id="decision"><h2>شجرة القرار بعد التقييم</h2>
       <p>اجعل قبول الخطر المتبقي قرارًا صريحًا في <a href="/resources/ai-risk-register/">سجل المخاطر</a>. وثّق من اعتمده وما الذي يستدعي إعادة التقييم، مثل تغيّر البيانات أو إضافة إجراء جديد.</p><ol class="list"><li>هل يخالف الاستخدام متطلبًا ملزمًا أو حدود صلاحية؟ أوقف المسار وأحل المسألة للمختص؛ توقيع قبول مخاطر لا يرفع المخالفة.</li><li>هل المعلومات أو اختبار الضابط غير كافيين؟ اجمع الدليل أو اختبر ببيانات اصطناعية؛ لا تسجل «مقبول».</li><li>هل بقي أثر مرتفع أو أثر على الأفراد؟ اطلب صاحب الصلاحية والمختص القطاعي أو الخصوصية لتحديد البديل والنطاق.</li><li>هل صدر قرار محدد مع شروط وإيقاف وموعد مراجعة؟ سجله مع الأدلة؛ أي تغيير مؤثر يعيد فتح التقييم.</li></ol><p class="note">هذه الشجرة اقتراح تنظيمي داخلي، وليست عتبات إلزامية أو بديلًا لمنهج الجهة.</p></section>
     <section class="block" id="limits"><h2>متى تحتاج مختصًا وما الخطوة التالية؟</h2><p>تحتاج الأمن عند ربط أدوات أو صلاحيات تنفيذ، والخصوصية عند بيانات شخصية أو نقل أو تقويم أثر، ومختص المجال عند قرار سريري أو مالي أو أثر في حق أو خدمة. لا تصف نظامًا بأنه آمن أو عادل من عينة صغيرة أو مراجعة بشرية اسمية.</p><p><strong>خطوتك الآن:</strong> عبّئ سجلًا لحالة واحدة؛ كل بند غير معلوم يتحول إلى سؤال ومالك وموعد، ثم اعرضه على المخول. راجع <a href="/knowledge/pdpl-and-ai/">دليل PDPL</a> لنطاق المعالجة و<a href="/knowledge/ai-governance-saudi/">مسار الحوكمة</a> لتوزيع المسؤوليات.</p></section>
+    <ProductContext slug="ai-risk-assessment" />
     <GuideSources sources={["nist", "regulation"]} />
     <p class="note">محتوى تعليمي من <a href="/about/">BRIGHTAI</a>؛ توثيق الإحالات لا يعني اعتمادًا قانونيًا أو أمنيًا لواقعتك، ولا يثبت إتاحة المنتجات تشغيلًا.</p>
   </article></div>

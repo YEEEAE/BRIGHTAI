@@ -1,0 +1,202 @@
+---
+import FaqAnswers from '../../components/FaqAnswers.astro';
+import { faqsFor, faqSchema } from '../../data/paa-faqs';
+import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
+import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
+import PageShell from '../../components/PageShell.astro';
+import { Content as RiskGuide } from '../../content/product-marketing/risk-engine.md';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
+
+export const prerender = true;
+
+const path = '/products/risk-engine/';
+const levels = [1, 2, 3, 4, 5];
+const impacts = [...levels].reverse();
+const format = new Intl.NumberFormat('ar-SA-u-nu-arab');
+const price = format.format(MARKETING_STARTING_PRICES.individualProduct);
+const assessmentStages = [
+  { heading: 'توصيف الخطر الأولي', copy: 'يؤثر خطأ الفرز على وصول المتقدم إلى المقابلة. يحدد فريق التقييم احتمال الخطأ وحجم أثره قبل اختيار الضوابط.', value: 16 },
+  { heading: 'اختيار ضابط وتحديد أثره', copy: 'تضيف مراجعة عينات الفرز فرصة لاكتشاف الأخطاء المتكررة. يفترض المثال انخفاض الاحتمال درجة واحدة.', value: 12 },
+  { heading: 'مراجعة الخطر المتبقي', copy: 'تقلل المراجعة البشرية أثر الخطأ قبل الاستبعاد. يراجع المسؤول الأدلة والمتبقي قبل قبول الاستخدام.', value: 9 },
+];
+---
+<PageShell title="إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine" description="قيّم حالات استخدام الذكاء الاصطناعي، وقارن الخطر الأولي والمتبقي، واربط الضوابط ومسؤوليات المعالجة مع AIGAS Risk Engine." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Risk Engine' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('risk-engine')]}>
+  <div data-risk-marketing class="risk-marketing">
+    <section id="product-details" class="risk-intro">
+      <h1><span class="accent product-eyebrow"><bdi>AIGAS Risk Engine</bdi> · تقييم مخاطر الذكاء الاصطناعي</span> المخاطر ليست مجهولة عندما <em>تستطيع قياسها</em></h1>
+      <p>اربط كل حالة استخدام بأثرها المحتمل، وشوف كيف يتغير التقييم عندما تطبق ضابطًا وتراجع دليله.</p>
+      <nav aria-label="فصول Risk Engine"><a href="#risk-sim">محاكاة الضوابط</a><a href="#standards">المواءمة المعيارية</a><a href="#lab">المختبر والأسعار</a></nav>
+    </section>
+    <section id="risk-matrix" class="risk-panel">
+      <header>
+        <p class="accent">معاينة تفاعلية ببيانات اصطناعية</p>
+        <h2>مصفوفة الاحتمال والأثر</h2>
+        <p>اختر نقطة لتغيير افتراضات المثال. تبدأ المصفوفة من التقدير الأولي لفرز طلبات التوظيف.</p>
+      </header>
+      <div class="risk-landscape">
+        <fieldset>
+          <legend>الاحتمال أفقيًا والأثر عموديًا</legend>
+          <div class="risk-grid">
+            {impacts.flatMap(impact => levels.map(likelihood => (
+              <label class:list={[impact * likelihood >= 15 ? 'risk-high' : impact * likelihood >= 8 ? 'risk-middle' : 'risk-low']}>
+                <input type="radio" name="risk-cell" data-impact={impact} data-likelihood={likelihood} checked={impact === 4 && likelihood === 4} aria-label={`الأثر ${format.format(impact)}، الاحتمال ${format.format(likelihood)}`} />
+                <span aria-hidden="true">{format.format(impact * likelihood)}</span>
+              </label>
+            )))}
+          </div>
+        </fieldset>
+        <div class="risk-context" aria-live="polite">
+          <h3>فرز طلبات التوظيف</h3>
+          <dl>
+            <div><dt>الاحتمال</dt><dd data-risk-likelihood>٤</dd></div>
+            <div><dt>الأثر</dt><dd data-risk-impact>٤</dd></div>
+            <div><dt>التقييم الأولي</dt><dd data-risk-baseline>١٦</dd></div>
+          </dl>
+          <p>المثال يفترض أن خطأ الفرز يؤثر على وصول المتقدم إلى المقابلة. تُراجع الجهة هذا الافتراض والأدلة قبل اتخاذ قرارها.</p>
+        </div>
+      </div>
+    </section>
+    <section class="risk-panel risk-stages" id="assessment" data-risk-stages>
+      <div>
+        <h2>كيف يتغيّر التقييم بعد المعالجة؟</h2>
+        <fieldset>
+          <legend>مراحل تقييم المثال</legend>
+          {assessmentStages.map(({ heading }, index) => (
+            <label><input type="radio" name="assessment-stage" value={index} checked={index === 0} /> {heading}</label>
+          ))}
+        </fieldset>
+      </div>
+      <div class="risk-stage-panels" aria-live="polite">
+        {assessmentStages.map(({ heading, copy, value }, index) => (
+          <section data-risk-stage={index} hidden={index !== 0}>
+            <h3>{heading}</h3>
+            <meter min="0" max="25" value={value} aria-label={heading}>{format.format(value)}</meter>
+            <p><bdi>{format.format(value)} / ٢٥</bdi> · {copy}</p>
+          </section>
+        ))}
+      </div>
+    </section>
+    <section id="risk-sim" class="risk-panel risk-sim">
+      <header>
+        <p class="accent">محاكاة ببيانات اصطناعية</p>
+        <h2>من التقييم الأولي إلى الخطر المتبقي</h2>
+        <p>اختر ضوابط المثال لمقارنة أثرها على الاحتمال والأثر وفق مقياس توضيحي من ١ إلى ٥.</p>
+      </header>
+      <fieldset>
+        <legend>اختيار الضوابط</legend>
+        <label><input type="checkbox" name="risk-control" value="likelihood" /> مراجعة دورية لعينات الفرز <small>تخفض الاحتمال درجة واحدة في المثال.</small></label>
+        <label><input type="checkbox" name="risk-control" value="impact" /> مراجعة بشرية قبل الاستبعاد <small>تخفض الأثر درجة واحدة في المثال.</small></label>
+      </fieldset>
+      <dl class="risk-comparison" aria-live="polite">
+        <div><dt>أولي</dt><dd data-risk-baseline>١٦</dd><meter data-risk-meter="baseline" min="0" max="25" value="16" aria-label="درجة الخطر الأولي"></meter></div>
+        <div><dt>متبقٍ</dt><dd data-risk-residual>١٦</dd><meter data-risk-meter="residual" min="0" max="25" value="16" aria-label="درجة الخطر المتبقي"></meter></div>
+      </dl>
+    </section>
+    <article id="standards" class="risk-guide">
+      <RiskGuide />
+      <p><a href="/resources/ai-risk-register/">حمّل نموذج سجل مخاطر الذكاء الاصطناعي</a> لتسجيل حالات الاستخدام والضوابط وخطة المراجعة.</p>
+      <FaqAnswers path={path} />
+    </article>
+    <section class="risk-panel" id="ecosystem">
+      <h2>اربط التقييم بالسياسة والموافقة والدليل</h2>
+      <p>يوفر AIGAS Kernel سياق المؤسسة والصلاحيات المشتركة. اربط المنتجات التي تحتاجها خطة المعالجة.</p>
+      <nav aria-label="منتجات AIGAS المرتبطة">
+        <a href="/products/firewall/"><bdi>AI Firewall</bdi></a>
+        <a href="/products/human-gate/"><bdi>Human Gate</bdi></a>
+        <a href="/products/ledger/"><bdi>Ledger</bdi></a>
+        <a href="/products/secure-chat/"><bdi>Secure Chat</bdi></a>
+      </nav>
+    </section>
+    <section data-product-next id="lab" class="risk-panel">
+      <h2>ابدأ تقييم أول حالة استخدام</h2>
+      <p>جرّب المختبر لمدة ٤٨ ساعة ببيانات اصطناعية وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
+      <nav aria-label="الخطوة التالية"><a href="/app/lab/risk-engine/">افتح مختبر Risk Engine</a><a href="/pricing/">الأسعار</a><a href="/contact/">تواصل معنا</a></nav>
+      <ProductJourneyLinks slug="risk-engine" />
+    </section>
+  </div>
+</PageShell>
+
+<script>
+  const root = document.querySelector('[data-risk-marketing]');
+  if (root) {
+    const format = new Intl.NumberFormat('ar-SA-u-nu-arab');
+    root.addEventListener('change', event => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
+      if (input.name === 'assessment-stage') {
+        root.querySelectorAll<HTMLElement>('[data-risk-stage]').forEach(panel => {
+          panel.hidden = panel.dataset.riskStage !== input.value;
+        });
+        return;
+      }
+      if (!['risk-cell', 'risk-control'].includes(input.name)) return;
+      const cell = root.querySelector<HTMLInputElement>('[name="risk-cell"]:checked');
+      if (!cell) return;
+      const likelihood = Number(cell.dataset.likelihood);
+      const impact = Number(cell.dataset.impact);
+      const likelihoodControl = root.querySelector<HTMLInputElement>('[name="risk-control"][value="likelihood"]');
+      const impactControl = root.querySelector<HTMLInputElement>('[name="risk-control"][value="impact"]');
+      const residual = Math.max(1, likelihood - Number(Boolean(likelihoodControl?.checked))) *
+        Math.max(1, impact - Number(Boolean(impactControl?.checked)));
+      const values = { likelihood, impact, baseline: likelihood * impact, residual };
+      Object.entries(values).forEach(([key, value]) => {
+        root.querySelectorAll(`[data-risk-${key}]`).forEach(element => {
+          element.textContent = format.format(value);
+        });
+        const meter = root.querySelector<HTMLMeterElement>(`[data-risk-meter="${key}"]`);
+        if (meter) meter.value = value;
+      });
+    });
+  }
+</script>
+
+<style>
+  .product-eyebrow { display: block; margin-block-end: 16px; font-size: .95rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+
+  .risk-marketing { --accent: #d7ef8a; --edge: #3c4334; --surface: #10120d; }
+  .risk-marketing :is(section, article) { scroll-margin-block-start: 96px; }
+  .risk-intro {
+    padding-block: clamp(40px, 7vw, 88px);
+    background: repeating-radial-gradient(ellipse at 15% 110%, transparent 0 30px, #45553748 31px 32px, transparent 33px 47px);
+  }
+  .risk-intro h1 { max-inline-size: 18ch; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.12; margin-block: 12px 24px; }
+  .accent, .risk-intro em, .risk-comparison dd { color: var(--accent); font-style: normal; }
+  .risk-marketing nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .risk-marketing nav a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .risk-marketing nav a:first-child { color: #10120d; background: var(--accent); padding-inline: 14px; }
+  .risk-panel { padding: clamp(16px, 4vw, 44px); border: 1px solid var(--edge); background: var(--surface); margin-block-end: 26px; }
+  .risk-landscape { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: clamp(16px, 4vw, 52px); }
+  .risk-marketing fieldset { min-inline-size: 0; margin: 0; border: 0; padding: 0; }
+  .risk-marketing legend { margin-block-end: 8px; }
+  .risk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .risk-grid label { display: grid; place-items: center; min-block-size: 44px; cursor: pointer; position: relative; border: 1px solid transparent; }
+  .risk-grid label:has(:checked) { border-color: #fff; box-shadow: inset 0 0 0 2px #10120d; font-weight: 700; }
+  .risk-grid label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; z-index: 1; }
+  .risk-grid input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .risk-low { background: #263e2c; color: #efffed; }
+  .risk-middle { background: #504224; color: #fff0c7; }
+  .risk-high { background: #573028; color: #ffe4de; }
+  .risk-context { padding-inline-start: 20px; border-inline-start: 1px solid var(--edge); }
+  .risk-stages { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+  .risk-stages label { display: block; border: 1px solid var(--edge); padding: 12px; margin-block-end: 6px; }
+  .risk-stages label:has(:checked) { border-color: var(--accent); }
+  .risk-stages input { accent-color: var(--accent); }
+  .risk-stage-panels { align-self: center; border: 1px solid var(--edge); padding: 16px; }
+  .risk-marketing meter { width: 100%; accent-color: var(--accent); }
+  .risk-context dl, .risk-comparison { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+  .risk-marketing dd { margin: 0; font-size: 1.6rem; }
+  .risk-sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); gap: 16px; }
+  .risk-sim header { grid-column: 1 / -1; }
+  .risk-sim label { display: block; padding: 10px 0; }
+  .risk-sim small { display: block; }
+  .risk-sim input { accent-color: var(--accent); }
+  .risk-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: center; }
+  .risk-comparison > div { background: #171c12; border: 1px solid var(--edge); padding: 12px; }
+  .risk-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 24px 48px; line-height: 1.9; }
+  @media (max-width: 760px) {
+    .risk-landscape, .risk-sim, .risk-stages { grid-template-columns: minmax(0, 1fr); }
+    #risk-matrix, .risk-stages { display: none; }
+    .risk-comparison { grid-row: 2; margin-block: 0; }
+    .risk-context { border-inline-start: 0; border-block-start: 1px solid var(--edge); padding-inline-start: 0; }
+  }
+</style>

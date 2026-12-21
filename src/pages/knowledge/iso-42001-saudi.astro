@@ -21,6 +21,7 @@ const phases = [
   { label: 'تحقّق', latin: 'CHECK', detail: 'راقب النتائج والمؤشرات، واجمع أدلة مناسبة، ونفّذ التدقيق الداخلي ومراجعة الإدارة لتعرف هل النظام مطبق ويحقق ما خُطط له.' },
   { label: 'حسّن', latin: 'ACT', detail: 'عالج عدم المطابقة وأسبابها، وتعلّم من الحوادث والتغييرات، ثم حدّث الضوابط والنظام وأعد دورة التخطيط.' },
 ];
+import ProductContext from '../../components/ProductContext.astro';
 ---
 <PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: headline }]} ogType="article" structuredData={article}>
   <div class="iso-page">
@@ -133,6 +134,7 @@ const phases = [
         <section id="faq"><h2>الأسئلة الشائعة والمراجع</h2><div class="iso-faq">{faqItems.map((item) => <div><h3>{item.q}</h3><p>{item.a}</p></div>)}</div></section>
         <section class="iso-next"><h2>اقرأ بعد هذا</h2><div><a href="/knowledge/ai-risk-assessment/"><b>تقييم مخاطر الذكاء الاصطناعي</b><span>نظّم الخطر والضابط والمالك قبل تحديد المعالجة.</span></a><a href="/knowledge/pdpl-and-ai/"><b>PDPL والذكاء الاصطناعي</b><span>راجع حدود البيانات الشخصية عند تشغيل الأدوات.</span></a><a href="/knowledge/ai-governance-saudi/"><b>حوكمة الذكاء الاصطناعي في السعودية</b><span>ابدأ من دورة الاستخدام والمسؤوليات والمراجعة.</span></a></div>
           <p>وللاستفسار عن نطاق عام، <a href="/contact/">اطلب معلومات</a> عبر صفحة التواصل؛ النموذج يفتح رسالة بريد ولا يؤكد إرسالها أو استلامها.</p></section>
+        <ProductContext slug="iso-42001-saudi" />
         <section class="iso-references"><h2>المراجع الرسمية</h2><ul><li><a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener noreferrer">ISO: ISO/IEC 42001:2023 — AI management systems</a> — الاسم الرسمي والإصدار والنطاق العام.</li><li><a href="https://groupsiteppdmig.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2026/march/saso-leads-the-way-with-iso-42001-certification/" target="_blank" rel="noopener noreferrer">BSI: شهادة SASO وفق ISO/IEC 42001</a> — توضيح جهة المنح من المعلن.</li><li><a href="https://iaf.nu/en/faq/" target="_blank" rel="noopener noreferrer">IAF: الأسئلة الشائعة حول الاعتماد والتحقق من الشهادة</a> — دور جهة الاعتماد وطريقة التحقق.</li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST: AI Risk Management Framework</a> — طبيعة الإطار الطوعي ووظائفه وتحديثه.</li></ul>
           <p>التواريخ موضحة في بيانات التحرير أعلاه — يلزم اعتماد المراجع البشري المختص قبل النشر النهائي. هذا المقال مرجع للفهم والتحضير فقط، ولا يمثل استشارة قانونية ولا إثبات امتثال أو شهادة.</p></section>
       </article>

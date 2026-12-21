@@ -1,0 +1,714 @@
+{
+  "generated_at": "2026-12-21",
+  "site": "https://brightai.live",
+  "source_files": [
+    "src/data/product-entities.ts",
+    "src/data/organization.ts",
+    "src/layouts/BaseLayout.astro",
+    "src/pages/products/*.astro"
+  ],
+  "nodes": [
+    {
+      "@type": "Organization",
+      "@id": "https://brightai.live/#organization",
+      "name": "BRIGHTAI",
+      "url": "https://brightai.live/",
+      "hasPart": [
+        "https://brightai.live/products/firewall/#software",
+        "https://brightai.live/products/risk-engine/#software",
+        "https://brightai.live/products/human-gate/#software",
+        "https://brightai.live/products/ledger/#software",
+        "https://brightai.live/products/secure-chat/#software"
+      ],
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brightai.live/#website",
+      "name": "BRIGHTAI",
+      "url": "https://brightai.live/",
+      "inLanguage": "ar-SA",
+      "publisher": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/#aigas",
+      "name": "AIGAS",
+      "alternateName": [
+        "AIGAS Suite",
+        "منظومة AIGAS",
+        "منصة حوكمة الذكاء الاصطناعي AIGAS"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "url": "https://brightai.live/products/",
+      "isSharedPlatformLayer": true,
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#aigas-kernel",
+      "name": "AIGAS Kernel",
+      "description": "طبقة مشتركة للهوية والصلاحيات وسياق السياسة تعمل فوقها المنتجات الخمسة؛ ليست منتجًا سادسًا.",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/products/firewall/#software",
+      "name": "AIGAS Firewall",
+      "alternateName": [
+        "جدار حماية الذكاء الاصطناعي"
+      ],
+      "description": "منتج مستقل لفحص طلبات الذكاء الاصطناعي ومخرجاتها عند نقطة تكامل معتمدة، وتطبيق قرار السياسة (سماح أو تنبيه أو تنقيح أو تصعيد أو حجب) وفق هوية الفاعل والبيانات والوجهة.",
+      "applicationCategory": "SecurityApplication",
+      "url": "https://brightai.live/products/firewall/",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "provider": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/products/risk-engine/#software",
+      "name": "AIGAS Risk Engine",
+      "alternateName": [
+        "إدارة مخاطر الذكاء الاصطناعي"
+      ],
+      "description": "منتج مستقل لتسجيل حالات استخدام الذكاء الاصطناعي وأصولها، وتقدير الخطر الأولي والمتبقي في سياق محدد، وإنتاج نتائج مفسّرة قابلة للمراجعة وإعادة الاعتماد.",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://brightai.live/products/risk-engine/",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "provider": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/products/human-gate/#software",
+      "name": "AIGAS Human Gate",
+      "alternateName": [
+        "الإشراف البشري والموافقات"
+      ],
+      "description": "منتج مستقل يوقف الإجراء الحساس على الذكاء الاصطناعي حتى يراجعه مخوّل ويقرر، ويربط الإذن بالطلب والسياق والصلاحية والمهلة قبل التنفيذ.",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://brightai.live/products/human-gate/",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "provider": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/products/ledger/#software",
+      "name": "AIGAS Ledger",
+      "alternateName": [
+        "سجل تدقيق الذكاء الاصطناعي"
+      ],
+      "description": "منتج مستقل لتوثيق أحداث وقرارات حوكمة الذكاء الاصطناعي وربطها بسياقها ونسخة السياسة، وتجميع أدلة قابلة للتصدير والتحقق.",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://brightai.live/products/ledger/",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "provider": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brightai.live/products/secure-chat/#software",
+      "name": "AIGAS Secure Chat",
+      "alternateName": [
+        "محادثات الذكاء الاصطناعي المؤسسية"
+      ],
+      "description": "منتج مستقل لمحادثة ذكاء اصطناعي مؤسسية تجري ضمن حدود الهوية والصلاحيات وسياسة البيانات المعتمدة للمنشأة.",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://brightai.live/products/secure-chat/",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@id": "https://brightai.live/#aigas"
+      },
+      "provider": {
+        "@id": "https://brightai.live/#organization"
+      },
+      "verification": "VERIFIED_LOCAL_SOURCE"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-PDPL",
+      "name": "نظام حماية البيانات الشخصية",
+      "alternateName": [
+        "Saudi PDPL"
+      ],
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "official source page; legal text and implementing regulations must be verified before any compliance claim"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-SDAIA-AI-ETHICS",
+      "name": "مبادئ أخلاقيات الذكاء الاصطناعي",
+      "alternateName": [
+        "SDAIA AI Ethics Principles"
+      ],
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "guidance/ethics; not a certification"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-SDAIA-GENAI",
+      "name": "إرشادات الذكاء الاصطناعي التوليدي",
+      "alternateName": [
+        "SDAIA Generative AI Guidelines"
+      ],
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "verify current version/applicability from official source"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-NCA-ECC",
+      "name": "الضوابط الأساسية للأمن السيبراني",
+      "alternateName": [
+        "NCA Essential Cybersecurity Controls"
+      ],
+      "url": "https://nca.gov.sa/",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "official control framework; mapping is indicative only"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-ISO-42001",
+      "name": "ISO/IEC 42001:2023",
+      "alternateName": [
+        "AI management system"
+      ],
+      "url": "https://www.iso.org/standard/42001",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "international standard; certification is by accredited bodies, not self-claimed"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-ISO-23894",
+      "name": "ISO/IEC 23894:2023",
+      "alternateName": [
+        "AI risk management guidance"
+      ],
+      "url": "https://www.iso.org/",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "verify current standard page"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-ISO-27001",
+      "name": "ISO/IEC 27001:2022",
+      "alternateName": [
+        "Information security management"
+      ],
+      "url": "https://www.iso.org/",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "verify current standard page"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-ISO-27701",
+      "name": "ISO/IEC 27701",
+      "alternateName": [
+        "Privacy information management"
+      ],
+      "url": "https://www.iso.org/",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "verify current standard page"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-NIST-AI-RMF",
+      "name": "NIST AI Risk Management Framework",
+      "alternateName": [
+        "AI risk management framework"
+      ],
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "voluntary framework; not a Saudi law"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://brightai.live/#ref-OWASP-GENAI",
+      "name": "OWASP Top 10 for LLM Applications / GenAI",
+      "alternateName": [
+        "Application security guidance"
+      ],
+      "url": "https://genai.owasp.org/",
+      "verification": "OFFICIAL_REFERENCE_ONLY_NOT_LEGAL_ADVICE",
+      "claim_limit": "community security guidance; no guarantee of prevention"
+    }
+  ],
+  "edges": [
+    {
+      "from": "https://brightai.live/#organization",
+      "to": "https://brightai.live/products/firewall/#software",
+      "relation": "hasPart",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#aigas",
+      "relation": "isPartOf",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#organization",
+      "relation": "provider",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/#organization",
+      "to": "https://brightai.live/products/risk-engine/#software",
+      "relation": "hasPart",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#aigas",
+      "relation": "isPartOf",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#organization",
+      "relation": "provider",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/#organization",
+      "to": "https://brightai.live/products/human-gate/#software",
+      "relation": "hasPart",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#aigas",
+      "relation": "isPartOf",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#organization",
+      "relation": "provider",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/#organization",
+      "to": "https://brightai.live/products/ledger/#software",
+      "relation": "hasPart",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#aigas",
+      "relation": "isPartOf",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#organization",
+      "relation": "provider",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/#organization",
+      "to": "https://brightai.live/products/secure-chat/#software",
+      "relation": "hasPart",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#aigas",
+      "relation": "isPartOf",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#organization",
+      "relation": "provider",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-PDPL",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-PDPL",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-SDAIA-AI-ETHICS",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-SDAIA-AI-ETHICS",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-SDAIA-AI-ETHICS",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-SDAIA-GENAI",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-SDAIA-GENAI",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-NCA-ECC",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-NCA-ECC",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-ISO-42001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-ISO-42001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-ISO-42001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-ISO-23894",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-ISO-23894",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-ISO-23894",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-ISO-27001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-ISO-27001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-ISO-27001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-ISO-27001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-ISO-27001",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-ISO-27701",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-ISO-27701",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-ISO-27701",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-ISO-27701",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-ISO-27701",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/risk-engine/#software",
+      "to": "https://brightai.live/#ref-NIST-AI-RMF",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/human-gate/#software",
+      "to": "https://brightai.live/#ref-NIST-AI-RMF",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/ledger/#software",
+      "to": "https://brightai.live/#ref-NIST-AI-RMF",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/firewall/#software",
+      "to": "https://brightai.live/#ref-OWASP-GENAI",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    },
+    {
+      "from": "https://brightai.live/products/secure-chat/#software",
+      "to": "https://brightai.live/#ref-OWASP-GENAI",
+      "relation": "relatedTo",
+      "source": "INDICATIVE_MAPPING_ONLY"
+    }
+  ],
+  "claim_limits": [
+    "No availability, pricing, certification, performance, or third-party endorsement is asserted by these nodes.",
+    "Regulatory references are definitions/mappings only and are not legal advice or a compliance guarantee.",
+    "AIGAS Kernel is a shared layer, not a sixth product."
+  ],
+  "rendered_check": {
+    "verified_products": [
+      "firewall",
+      "risk-engine",
+      "human-gate",
+      "ledger",
+      "secure-chat"
+    ],
+    "per_product_nodes": {
+      "firewall": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "FAQPage",
+          "SoftwareApplication",
+          "SoftwareApplication"
+        ],
+        "faqQuestions": 4,
+        "softwareApps": [
+          {
+            "id": "https://brightai.live/#aigas",
+            "name": "AIGAS",
+            "alt": [
+              "AIGAS Suite",
+              "منظومة AIGAS",
+              "منصة حوكمة الذكاء الاصطناعي AIGAS"
+            ]
+          },
+          {
+            "id": "https://brightai.live/products/firewall/#software",
+            "name": "AIGAS Firewall",
+            "alt": [
+              "جدار حماية الذكاء الاصطناعي"
+            ],
+            "partOf": "https://brightai.live/#aigas"
+          }
+        ],
+        "organizationHasPartCount": 5
+      },
+      "risk-engine": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "FAQPage",
+          "SoftwareApplication",
+          "SoftwareApplication"
+        ],
+        "faqQuestions": 3,
+        "softwareApps": [
+          {
+            "id": "https://brightai.live/#aigas",
+            "name": "AIGAS",
+            "alt": [
+              "AIGAS Suite",
+              "منظومة AIGAS",
+              "منصة حوكمة الذكاء الاصطناعي AIGAS"
+            ]
+          },
+          {
+            "id": "https://brightai.live/products/risk-engine/#software",
+            "name": "AIGAS Risk Engine",
+            "alt": [
+              "إدارة مخاطر الذكاء الاصطناعي"
+            ],
+            "partOf": "https://brightai.live/#aigas"
+          }
+        ],
+        "organizationHasPartCount": 5
+      },
+      "human-gate": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "FAQPage",
+          "SoftwareApplication",
+          "SoftwareApplication"
+        ],
+        "faqQuestions": 2,
+        "softwareApps": [
+          {
+            "id": "https://brightai.live/#aigas",
+            "name": "AIGAS",
+            "alt": [
+              "AIGAS Suite",
+              "منظومة AIGAS",
+              "منصة حوكمة الذكاء الاصطناعي AIGAS"
+            ]
+          },
+          {
+            "id": "https://brightai.live/products/human-gate/#software",
+            "name": "AIGAS Human Gate",
+            "alt": [
+              "الإشراف البشري والموافقات"
+            ],
+            "partOf": "https://brightai.live/#aigas"
+          }
+        ],
+        "organizationHasPartCount": 5
+      },
+      "ledger": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "FAQPage",
+          "SoftwareApplication",
+          "SoftwareApplication"
+        ],
+        "faqQuestions": 4,
+        "softwareApps": [
+          {
+            "id": "https://brightai.live/#aigas",
+            "name": "AIGAS",
+            "alt": [
+              "AIGAS Suite",
+              "منظومة AIGAS",
+              "منصة حوكمة الذكاء الاصطناعي AIGAS"
+            ]
+          },
+          {
+            "id": "https://brightai.live/products/ledger/#software",
+            "name": "AIGAS Ledger",
+            "alt": [
+              "سجل تدقيق الذكاء الاصطناعي"
+            ],
+            "partOf": "https://brightai.live/#aigas"
+          }
+        ],
+        "organizationHasPartCount": 5
+      },
+      "secure-chat": {
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "BreadcrumbList",
+          "FAQPage",
+          "SoftwareApplication",
+          "SoftwareApplication"
+        ],
+        "faqQuestions": 3,
+        "softwareApps": [
+          {
+            "id": "https://brightai.live/#aigas",
+            "name": "AIGAS",
+            "alt": [
+              "AIGAS Suite",
+              "منظومة AIGAS",
+              "منصة حوكمة الذكاء الاصطناعي AIGAS"
+            ]
+          },
+          {
+            "id": "https://brightai.live/products/secure-chat/#software",
+            "name": "AIGAS Secure Chat",
+            "alt": [
+              "محادثات الذكاء الاصطناعي المؤسسية"
+            ],
+            "partOf": "https://brightai.live/#aigas"
+          }
+        ],
+        "organizationHasPartCount": 5
+      }
+    }
+  }
+}

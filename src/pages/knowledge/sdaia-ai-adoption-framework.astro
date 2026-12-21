@@ -2,6 +2,7 @@
 import { articleStructuredData } from '../../data/structured-data';
 import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
 const description = 'شرح عملي لإطار تبني الذكاء الاصطناعي من سدايا: لمن وُجّه، وما محاوره الثلاثة، ومستويات النضج، ومن وين تبدأ منشأتك، مع خطة 90 يوماً للمنشآت الصغيرة والكبيرة.';
 const path = Astro.url.pathname;
@@ -436,6 +437,7 @@ const faq = {
       </section>
     </article>
 
+    <ProductContext slug="sdaia-ai-adoption-framework" />
     <section class="k1-next" aria-labelledby="next-title">
       <h2 id="next-title">اقرأ بعد هذا</h2>
       <div class="k1-next-grid">
