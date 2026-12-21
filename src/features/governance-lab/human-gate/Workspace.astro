@@ -20,6 +20,7 @@ import './styles.css';
         <div class="section-heading">
           <div><h3 id="hg-queue-title">طلبات المراجعة</h3></div>
           <span data-hg-count class="hg-count">—</span>
+          <button type="button" class="btn-secondary hg-refresh-btn" data-hg-refresh>تحديث الطابور</button>
         </div>
         <div class="hg-filters">
           <label class="hg-filter" for="hg-search">بحث في الطلبات
@@ -54,6 +55,39 @@ import './styles.css';
       </div>
 
       <section class="exercise-panel" aria-label="تمرين بوابة القرار البشري">
+        <div class="hg-case-header" data-hg-case-header>
+          <div class="hg-case-header-main">
+            <span class="request-id" data-hg-case-id dir="ltr">—</span>
+            <h3 class="hg-case-title" data-hg-case-title>جارٍ تحميل طلبات المراجعة…</h3>
+            <span class="hg-status-pill" data-hg-case-status>—</span>
+          </div>
+          <dl class="hg-case-meta">
+            <div><dt>المنتج المصدر</dt><dd data-hg-case-source>—</dd></div>
+            <div><dt>أُنشئ</dt><dd data-hg-case-created>—</dd></div>
+            <div><dt>ينتهي</dt><dd data-hg-case-expires>—</dd></div>
+            <div><dt>حالة المراجعة</dt><dd data-hg-case-review>—</dd></div>
+          </dl>
+          <nav class="hg-levels" aria-label="مستويات التدرج المعرفي للمراجعة" data-hg-levels>
+            <span class="hg-level hg-level-current" aria-current="step"><span class="hg-level-num" dir="ltr">1/4</span> نظرة عامة للمراجعة</span>
+            <span class="hg-level-sep" aria-hidden="true">‹</span>
+            <span class="hg-level" data-hg-level-link="2"><span class="hg-level-num" dir="ltr">2/4</span> سياق القرار</span>
+            <span class="hg-level-sep" aria-hidden="true">‹</span>
+            <span class="hg-level" data-hg-level-link="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</span>
+            <span class="hg-level-sep" aria-hidden="true">‹</span>
+            <span class="hg-level" data-hg-level-link="4"><span class="hg-level-num" dir="ltr">4/4</span> التدقيق التقني</span>
+          </nav>
+        </div>
+
+        <section class="hg-indicators" aria-label="مؤشرات حوكمة الطلب" data-hg-indicators></section>
+
+        <section class="hg-summary" aria-labelledby="hg-summary-title" data-hg-summary>
+          <div class="hg-summary-head">
+            <h3 id="hg-summary-title">الملخص التنفيذي للطلب</h3>
+            <span class="hg-summary-kind">حقائق مسجّلة · المستوى 1 من 4</span>
+          </div>
+          <dl class="hg-summary-facts" data-hg-summary-facts></dl>
+        </section>
+
         <div class="split-grid">
           <div>
             <div class="col-heading">
@@ -113,7 +147,7 @@ import './styles.css';
 
             <div class="hg-advisory" data-hg-advisory-panel>
               <div class="hg-advisory-head">
-                <span>توصية استشارية من النموذج</span>
+                <span>توصية استشارية غير ملزمة</span>
                 <button type="button" class="btn-secondary hg-advisory-btn" data-hg-advisory disabled>اطلب التوصية</button>
               </div>
               <p class="hg-advisory-note">استشارية فقط؛ لا تمنح قرارًا ولا إذن تنفيذ. تُرسل رموز تصنيف محدودة عبر بوابة المعالجة المشتركة.</p>
@@ -121,6 +155,30 @@ import './styles.css';
             </div>
 
             <InformationRequestPanel />
+
+            <section class="hg-progress" aria-label="مستويات مراجعة متقدمة" data-hg-progress>
+              <h4 class="hg-progress-title">استكمال المراجعة في المستويات التالية</h4>
+              <div class="hg-progress-cards">
+                <div class="hg-progress-card" data-hg-level-card="2">
+                  <span class="hg-level-num" dir="ltr">2/4</span>
+                  <h5>سياق القرار</h5>
+                  <p>عوامل المخاطر والبدائل وفق البيانات المسجلة.</p>
+                  <span class="hg-progress-state" data-hg-level-state="2">—</span>
+                </div>
+                <div class="hg-progress-card" data-hg-level-card="3">
+                  <span class="hg-level-num" dir="ltr">3/4</span>
+                  <h5>التحقيق في الأدلة</h5>
+                  <p>فحص الأدلة المرتبطة وطلب المعلومات الناقصة.</p>
+                  <span class="hg-progress-state" data-hg-level-state="3">—</span>
+                </div>
+                <div class="hg-progress-card" data-hg-level-card="4">
+                  <span class="hg-level-num" dir="ltr">4/4</span>
+                  <h5>التدقيق التقني</h5>
+                  <p>أحداث السجل والمعرفات المرتبطة بهذا الطلب.</p>
+                  <span class="hg-progress-state" data-hg-level-state="4">—</span>
+                </div>
+              </div>
+            </section>
           </div>
 
           <div>
@@ -128,6 +186,12 @@ import './styles.css';
               <span>قرارك المسجّل</span>
               <span id="hg-state-tag" data-hg-state-tag>بانتظار التسجيل</span>
             </div>
+
+            <section class="hg-authority" aria-labelledby="hg-authority-title" data-hg-authority>
+              <h4 id="hg-authority-title">سلطة القرار البشري</h4>
+              <p class="hg-authority-note">القرار يملكه المراجع المخوّل وحده؛ التوصية الاستشارية لا تتخذ القرار ولا تمنح إذن تنفيذ.</p>
+              <dl class="hg-authority-facts" data-hg-authority-facts></dl>
+            </section>
 
             <div class="outcome-card" aria-live="polite">
               <ul id="hg-log" class="reason-list" data-hg-outcome>
@@ -197,4 +261,14 @@ import './styles.css';
       </section>
     </div>
   </div>
+
+  <dialog class="hg-confirm-dialog" data-hg-confirm-dialog aria-labelledby="hg-confirm-title">
+    <h3 id="hg-confirm-title">تأكيد تسجيل القرار</h3>
+    <p class="hg-confirm-note">سيُسجّل الخادم القرار التالي على الطلب الحالي. راجع المعرف والحالة قبل التأكيد.</p>
+    <dl class="hg-confirm-facts" data-hg-confirm-facts></dl>
+    <div class="hg-confirm-actions">
+      <button type="button" class="btn-primary" data-hg-confirm-ok>تأكيد تسجيل القرار</button>
+      <button type="button" class="btn-secondary" data-hg-confirm-cancel>إلغاء</button>
+    </div>
+  </dialog>
 </section>

@@ -400,6 +400,25 @@ try {
       await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'أكد الخادم حفظ العملية' }).waitFor();
       await googlePage.waitForFunction(() => !document.querySelector('[data-approval-form] [type=submit]')?.disabled);
       await googlePage.locator('[data-lab-manage] summary').click();
+      // G-D14 Level-1 overview: case header, governance indicators, executive
+      // summary and the human authority panel render from recorded data.
+      await googlePage.locator('[data-hg-indicators] .hg-indicator').first().waitFor({ state: 'visible' });
+      assert.equal(await googlePage.locator('[data-hg-indicators] .hg-indicator').count(), 4);
+      await googlePage.locator('[data-hg-summary-facts]').filter({ hasText: 'سبب المراجعة' }).waitFor();
+      await googlePage.locator('[data-hg-authority-facts]').filter({ hasText: 'سلطة القرار البشري' }).waitFor().catch(() => undefined);
+      assert.ok(await googlePage.locator('[data-hg-authority]').innerText().then(text => text.includes('سلطة القرار البشري')));
+      assert.ok(await googlePage.locator('[data-hg-case-header]').innerText().then(text => text.includes('نظرة عامة للمراجعة')));
+      // Decision confirmation dialog on a seeded, decidable approval: open,
+      // verify the summarized identity, then cancel (posts nothing).
+      await googlePage.locator('[data-hg-scenario="high-risk-review-v1"]').click();
+      await googlePage.locator('#hg-dec-approve').check();
+      await googlePage.locator('#hg-rationale').fill('مراجعة اصطناعية لاختبار حوار التأكيد.');
+      await googlePage.locator('#hg-submit').click();
+      await googlePage.locator('[data-hg-confirm-dialog]').waitFor({ state: 'visible' });
+      await audit('human-gate decision dialog');
+      if (images) await googlePage.screenshot({ path: join(images, 'human-gate-decision-dialog-390.png') });
+      await googlePage.locator('[data-hg-confirm-cancel]').click();
+      await googlePage.waitForFunction(() => document.activeElement?.id === 'hg-submit');
     }
     for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
       await googlePage.setViewportSize({ width, height: 900 });

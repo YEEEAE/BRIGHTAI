@@ -510,10 +510,19 @@ try {
   await probe('human-gate',page.locator('[data-hg-advisory]'));
   await page.locator('#hg-dec-approve').check();
   await page.locator('#hg-rationale').fill('اعتماد اصطناعي بعد مراجعة الأدلة عبر متصفح حقيقي.');
+  // G-D14 confirmation: submitting opens the dialog; cancelling posts nothing
+  // and restores focus to the submit control.
+  await page.locator('#hg-submit').click();
+  await page.locator('[data-hg-confirm-dialog]').waitFor({ state: 'visible' });
+  await page.locator('[data-hg-confirm-facts]').filter({ hasText: 'اعتماد ملخص دوائي' }).waitFor();
+  await page.locator('[data-hg-confirm-cancel]').click();
+  await page.waitForFunction(() => document.activeElement?.id === 'hg-submit');
   const approvalDecision = page.waitForResponse(response =>
     response.url().includes('/trial/workspace/approvals/') && response.url().endsWith('/decision/')
     && response.request().method() === 'POST');
   await page.locator('#hg-submit').click();
+  await page.locator('[data-hg-confirm-dialog]').waitFor({ state: 'visible' });
+  await page.locator('[data-hg-confirm-ok]').click();
   assert.equal((await approvalDecision).status(), 200);
   await page.locator('#hg-state-tag').filter({ hasText: 'مسجّل: اعتماد' }).waitFor();
   await capture?.(page,'human-approved');
@@ -604,7 +613,7 @@ try {
     // No approved provider in this local fixture: the UI must show the refusal
     // and must never fabricate an assistant response.
     assert.ok(['PROCESSING_ENVELOPE_NOT_APPROVED', 'NO_APPROVED_MODEL', 'PROVIDER_UNAVAILABLE',
-      'PROVIDER_TIMEOUT', 'TRIAL_READ_ONLY'].includes(chatPayload?.code), JSON.stringify(chatPayload));
+      'PROVIDER_TIMEOUT', 'PROVIDER_NOT_CONFIGURED', 'TRIAL_READ_ONLY'].includes(chatPayload?.code), JSON.stringify(chatPayload));
     assert.equal(await page.locator('#chatMessages .assistant-block').count(), 0);
     assert.equal(await page.locator('#composerInput').inputValue(), chatDraft);
     assert.match(await page.locator('#modelStatusPill').getAttribute('class'), /is-disconnected/);

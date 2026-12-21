@@ -72,6 +72,7 @@ export type Approval = {
   firewall: FirewallEvidence | null;
   review_reasons: string[];
   events: ApprovalEvent[];
+  information_request?: { id: string; questions: string[]; rationale?: string | null; status?: string | null } | null;
 };
 
 export type LedgerEntry = {

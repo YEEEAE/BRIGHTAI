@@ -9,6 +9,9 @@ import {
 import type {
   Approval, Assessment, Asset, Decision, FirewallEvidence, ReviewStatus, WorkspaceServices,
 } from './types';
+import {
+  authorityView, executiveSummaryFacts, governanceIndicators, hasPendingInformation, sourceProductLabel,
+} from './presentation';
 
 type HumanGateServices = WorkspaceServices & {
   prepareReview?: (assessment: Assessment) => void;
@@ -88,6 +91,22 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let supportingDataIssue = '';
 
   const loadState = get<HTMLElement>('[data-hg-load-state]');
+  const caseId = root.querySelector<HTMLElement>('[data-hg-case-id]');
+  const caseTitle = root.querySelector<HTMLElement>('[data-hg-case-title]');
+  const caseStatus = root.querySelector<HTMLElement>('[data-hg-case-status]');
+  const caseSource = root.querySelector<HTMLElement>('[data-hg-case-source]');
+  const caseCreated = root.querySelector<HTMLElement>('[data-hg-case-created]');
+  const caseExpires = root.querySelector<HTMLElement>('[data-hg-case-expires]');
+  const caseReview = root.querySelector<HTMLElement>('[data-hg-case-review]');
+  const indicatorsHost = root.querySelector<HTMLElement>('[data-hg-indicators]');
+  const summaryFacts = root.querySelector<HTMLElement>('[data-hg-summary-facts]');
+  const authorityFacts = root.querySelector<HTMLElement>('[data-hg-authority-facts]');
+  const refreshButton = root.querySelector<HTMLButtonElement>('[data-hg-refresh]');
+  const confirmDialog = root.querySelector<HTMLDialogElement>('[data-hg-confirm-dialog]');
+  const confirmFacts = root.querySelector<HTMLElement>('[data-hg-confirm-facts]');
+  const confirmOk = root.querySelector<HTMLButtonElement>('[data-hg-confirm-ok]');
+  const confirmCancel = root.querySelector<HTMLButtonElement>('[data-hg-confirm-cancel]');
+  let pendingConfirmation: { approvalId: string; decision: Decision; reason: string } | null = null;
   const selected = () => approvals.find(item => item.id === selectedId) ?? null;
 
   function showError(message = '') {
@@ -129,6 +148,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   }
 
   function setSelected(id: string, focus = false) {
+    closeConfirmation();
     unavailableApproval = false;
     saveSelection('human-gate', { approvalId: id });
     if (selectedId !== id) clearAdvisory();
@@ -317,6 +337,105 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     return item;
   }
 
+  function factRow(term: string, value: string) {
+    const row = element('div', 'hg-fact');
+    row.append(element('dt', undefined, term), element('dd', undefined, value));
+    return row;
+  }
+
+  function closeConfirmation() {
+    pendingConfirmation = null;
+    if (confirmDialog?.open) confirmDialog.close();
+  }
+
+  function renderCaseHeader(approval: Approval | null) {
+    if (!caseId) return;
+    if (!approval) {
+      caseId.textContent = '—';
+      if (caseTitle) caseTitle.textContent = 'اختر طلبًا من طابور المراجعات.';
+      if (caseStatus) caseStatus.textContent = '—';
+      if (caseSource) caseSource.textContent = '—';
+      if (caseCreated) caseCreated.textContent = '—';
+      if (caseExpires) caseExpires.textContent = '—';
+      if (caseReview) caseReview.textContent = '—';
+      return;
+    }
+    caseId.textContent = 'REQ-' + shortId(approval.id).toUpperCase();
+    if (caseTitle) caseTitle.textContent = approval.title;
+    if (caseStatus) {
+      caseStatus.textContent = statusLabels[approval.derived_status] ?? approval.derived_status;
+      caseStatus.dataset.status = approval.derived_status;
+    }
+    if (caseSource) caseSource.textContent = sourceProductLabel(approval);
+    if (caseCreated) caseCreated.textContent = shortTime(approval.created_at);
+    if (caseExpires) caseExpires.textContent = approval.expires_at ? shortTime(approval.expires_at) : 'غير مسجل';
+    if (caseReview) {
+      caseReview.textContent = approval.decision
+        ? 'محسوم: ' + (decisionLabels[approval.decision] ?? approval.decision)
+        : approval.derived_status === 'PENDING' ? 'قيد المراجعة البشرية' : (statusLabels[approval.derived_status] ?? approval.derived_status);
+    }
+  }
+
+  function renderIndicators(approval: Approval | null) {
+    if (!indicatorsHost) return;
+    indicatorsHost.replaceChildren(...governanceIndicators(approval).map(indicator => {
+      const cell = element('div', 'hg-indicator');
+      cell.append(element('span', 'hg-indicator-label', indicator.label));
+      const value = element('span', 'hg-indicator-value', indicator.value);
+      if (!indicator.available) value.dataset.unavailable = 'true';
+      cell.append(value);
+      if (indicator.code) {
+        const code = element('span', 'hg-indicator-code', indicator.code);
+        code.dir = 'ltr';
+        cell.append(code);
+      }
+      return cell;
+    }));
+  }
+
+  function renderSummary(approval: Approval | null) {
+    if (!summaryFacts) return;
+    summaryFacts.replaceChildren(...executiveSummaryFacts(approval).map(fact => factRow(fact.label, fact.value)));
+  }
+
+  function renderAuthority(approval: Approval | null) {
+    if (!authorityFacts) return;
+    const view = authorityView(approval, writable, approval ? unconfirmedDecisions.has(approval.id) : false);
+    const rows: Array<[string, string]> = [
+      ['هل أنت مخوّل بالمراجعة؟', view.canDecideNow ? 'نعم — يمكنك تسجيل قرار الآن.' : view.decided ? 'الطلب محسوم.' : 'لا — راجع سبب الإيقاف أدناه.'],
+      ['الإجراءات المسموح بها', view.allowedActions.length ? view.allowedActions.join(' · ') : 'لا إجراء متاح الآن.'],
+      ['هل الطلب قابل للقرار؟', approval?.derived_status === 'PENDING' && !view.decided ? 'نعم، ما زال معلقًا.' : 'لا.'],
+      ['معلومات ناقصة معلّقة؟', view.pendingInfo ? 'يوجد طلب معلومات مفتوح.' : 'لا يوجد طلب معلومات مفتوح مسجل.'],
+      ['عملية قيد التنفيذ أو غير مؤكدة؟', deciding ? 'جارٍ تسجيل قرار…' : view.unknownOutcome ? 'نتيجة محاولة سابقة غير مؤكدة.' : 'لا توجد.'],
+    ];
+    if (view.blockText && !view.canDecideNow) rows.push(['سبب عدم الإتاحة', view.blockText]);
+    authorityFacts.replaceChildren(...rows.map(([term, value]) => factRow(term, value)));
+  }
+
+  function renderProgressCards(approval: Approval | null) {
+    const setState = (level: string, href: string | null, label: string) => {
+      const host = root.querySelector<HTMLElement>(`[data-hg-level-state="${level}"]`);
+      if (!host) return;
+      host.replaceChildren();
+      if (href) {
+        const link = element('a', 'hg-inline-link', label);
+        link.href = href;
+        host.append(link);
+      } else host.textContent = label;
+    };
+    if (!approval) {
+      setState('2', null, 'اختر طلبًا أولًا.');
+      setState('3', null, 'اختر طلبًا أولًا.');
+      setState('4', null, 'اختر طلبًا أولًا.');
+      return;
+    }
+    const assessmentHref = approval.assessment ? assessmentLink(approval.assessment.id) : null;
+    setState('2', assessmentHref, assessmentHref ? 'فتح التقييم المرتبط في محرك المخاطر' : 'لا يوجد تقييم مرتبط بهذا الطلب.');
+    setState('3', '#hg-info-request', 'فتح طلب المعلومات في هذه المساحة');
+    const ledgerHref = approvalLedgerLink(approval);
+    setState('4', ledgerHref, ledgerHref ? 'فتح حدث إنشاء الطلب في سجل الأدلة' : 'لا يتوفر حدث إنشاء مرتبط.');
+  }
+
   function renderQueue() {
     const query = search.value.trim().toLowerCase();
     const status = statusFilter.value;
@@ -361,6 +480,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
     const reasons = reasonList(approval.review_reasons);
     if (reasons.length) item.append(element('p', 'hg-queue-meta', reasons.join(' · ')));
+    if (hasPendingInformation(approval)) {
+      const badge = element('span', 'hg-pending-info-badge', 'معلومات مطلوبة معلّقة');
+      item.append(badge);
+    }
 
     const timeline = element('ol', 'hg-review-timeline');
     timeline.setAttribute('aria-label', 'مراحل الطلب المسجلة');
@@ -449,6 +572,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   function render() {
     const approval = selected();
     syncChips(approval);
+    renderCaseHeader(approval);
+    renderIndicators(approval);
+    renderSummary(approval);
+    renderAuthority(approval);
+    renderProgressCards(approval);
     renderRequest(approval);
     renderOutcome(approval);
     renderEvents(approval);
@@ -511,7 +639,50 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       rationale.focus();
       return;
     }
-    const trigger = document.activeElement === rationale ? rationale : submit;
+    // Confirmation gate: the decision is summarized against the currently
+    // selected approval before anything is posted. Changing selection closes
+    // the dialog and drops the pending payload (see setSelected).
+    if (confirmDialog && confirmFacts && confirmOk) {
+      pendingConfirmation = { approvalId: approval.id, decision, reason };
+      confirmFacts.replaceChildren(
+        factRow('معرف الطلب', 'REQ-' + shortId(approval.id).toUpperCase()),
+        factRow('عنوان الطلب', approval.title),
+        factRow('حالة الطلب الآن', statusLabels[approval.derived_status] ?? approval.derived_status),
+        factRow('القرار المراد تسجيله', decisionLabels[decision] ?? decision),
+        factRow('المبرّر', reason),
+      );
+      if (!confirmDialog.open) confirmDialog.showModal();
+      confirmOk.focus();
+      return;
+    }
+    await executeDecision(approval, decision, reason);
+  });
+
+  confirmOk?.addEventListener('click', async () => {
+    const pending = pendingConfirmation;
+    closeConfirmation();
+    if (!pending) return;
+    const approval = selected();
+    if (!approval || approval.id !== pending.approvalId || approval.derived_status !== 'PENDING'
+      || !approval.can_decide || deciding || unconfirmedDecisions.has(approval.id)) {
+      showError('تغيّر الطلب أو حالته؛ أُلغي التأكيد القديم. راجع الطلب الحالي قبل تسجيل أي قرار.');
+      return;
+    }
+    await executeDecision(approval, pending.decision, pending.reason);
+  });
+
+  confirmCancel?.addEventListener('click', () => {
+    closeConfirmation();
+    submit.focus();
+  });
+
+  confirmDialog?.addEventListener('cancel', () => {
+    pendingConfirmation = null;
+    submit.focus();
+  });
+
+  async function executeDecision(approval: Approval, decision: Decision, reason: string) {
+    const trigger = submit;
     const restoreDecisionFocus = captureRecoveryFocus(trigger);
     deciding = true;
     form.dataset.presentationState = 'loading';
@@ -552,7 +723,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         restoreDecisionFocus();
       }
     }
-  });
+  }
 
   reset.addEventListener('click', () => {
     if (selectedId) setSelected(selectedId);
@@ -615,6 +786,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
   }));
 
+  refreshButton?.addEventListener('click', () => { void services.refresh(); });
   search.addEventListener('input', renderQueue);
   statusFilter.addEventListener('change', renderQueue);
   clear.addEventListener('click', () => {

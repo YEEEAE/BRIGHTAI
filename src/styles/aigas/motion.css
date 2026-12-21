@@ -163,6 +163,7 @@
   gap: var(--aigas-space-sm);
 }
 .risk-resource-recovery > div:has([role="status"]:empty):has(button[hidden]) { display: none; }
+.risk-resource-recovery .aigas-skeleton-group { flex: 1 1 180px; max-inline-size: 420px; min-inline-size: 0; }
 
 .lab-app [data-resource-reading] { cursor: progress; }
 .lab-app [role="status"][data-presentation-state="recovering"] { color: var(--aigas-primary); }
