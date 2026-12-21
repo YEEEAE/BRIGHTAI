@@ -1799,11 +1799,24 @@ export async function listApprovals(identity, requestedTenant) {
     const assets = (await db.query('SELECT * FROM public.aigas_trial_assets WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
     const assessments = (await db.query('SELECT * FROM public.aigas_trial_assessments WHERE tenant_id=$1 ORDER BY created_at', [workspace.tenant_id])).rows;
     const ledger = (await db.query('SELECT * FROM public.aigas_trial_ledger WHERE tenant_id=$1 ORDER BY sequence_no', [workspace.tenant_id])).rows;
+    // R12.8.2-G-D16: the OPEN row keeps its historical single-field contract
+    // (`information_request`), while `information_requests` exposes the full
+    // recorded lifecycle (OPEN / RESPONDED / CANCELLED, with EXPIRED derived
+    // by the view) for evidence investigation. Newest first.
     const infoRequestRows = (await db.query(
-      "SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND state='OPEN'",
+      "SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 ORDER BY requested_at DESC, id DESC",
       [workspace.tenant_id],
     )).rows;
-    const infoRequestByApproval = new Map(infoRequestRows.map(row => [row.approval_id, row]));
+    const infoRequestByApproval = new Map(
+      infoRequestRows.filter(row => row.state === 'OPEN').map(row => [row.approval_id, row]),
+    );
+    const infoRequestsByApproval = new Map();
+    for (const row of infoRequestRows) {
+      infoRequestsByApproval.set(row.approval_id, [...(infoRequestsByApproval.get(row.approval_id) ?? []), row]);
+    }
+    // Tenant chain integrity over the rows already fetched for this view.
+    // Presentation may only claim VERIFIED for sequences this result covers.
+    const ledgerIntegrity = verifyLedgerChain(ledger);
     const assetsById = new Map(assets.map(asset => [asset.id, asset]));
     const assessmentsById = new Map(assessments.map(assessment => [assessment.id, assessment]));
     const scenarioByApproval = new Map();
@@ -1842,7 +1855,8 @@ export async function listApprovals(identity, requestedTenant) {
           || (approval.assessment_id && payload.assessment_id === approval.assessment_id);
       }).map(entry => ({
         id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
-        hash: entry.hash, created_at: entry.created_at, payload: entry.payload,
+        hash: entry.hash, previous_hash: entry.previous_hash ?? null,
+        created_at: entry.created_at, payload: entry.payload,
       }));
       return {
         ...approval,
@@ -1861,6 +1875,8 @@ export async function listApprovals(identity, requestedTenant) {
         } : null,
         firewall,
         information_request: informationRequestView(infoRequestByApproval.get(approval.id), now),
+        information_requests: (infoRequestsByApproval.get(approval.id) ?? []).map(row => informationRequestView(row, now)),
+        ledger_integrity: ledgerIntegrity,
         review_reasons: reviewReasonCodes({ approval, assessment, firewall }),
         events,
       };

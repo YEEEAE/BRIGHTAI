@@ -55,6 +55,8 @@ export function informationRequestView(row, now = Date.now()) {
     effective_state: expired ? 'EXPIRED' : row.state,
     questions: Array.isArray(row.questions) ? row.questions : [],
     rationale: row.rationale,
+    requested_by: row.requested_by ?? null,
+    responded_by: row.responded_by ?? null,
     requested_at: row.requested_at ? new Date(row.requested_at).toISOString() : null,
     due_at: row.due_at ? new Date(row.due_at).toISOString() : null,
     responded_at: row.responded_at ? new Date(row.responded_at).toISOString() : null,

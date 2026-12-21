@@ -72,7 +72,7 @@ import './styles.css';
             <span class="hg-level-sep" aria-hidden="true">‹</span>
             <button type="button" class="hg-level" data-hg-level-btn="2"><span class="hg-level-num" dir="ltr">2/4</span> سياق القرار</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
-            <button type="button" class="hg-level" data-hg-goto-level="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</button>
+            <button type="button" class="hg-level" data-hg-level-btn="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
             <span class="hg-level" data-hg-level-link="4"><span class="hg-level-num" dir="ltr">4/4</span> التدقيق التقني</span>
           </nav>
@@ -172,6 +172,7 @@ import './styles.css';
                   <h5>التحقيق في الأدلة</h5>
                   <p>فحص الأدلة المرتبطة وطلب المعلومات الناقصة.</p>
                   <span class="hg-progress-state" data-hg-level-state="3">—</span>
+                  <button type="button" class="btn-secondary hg-dc-open" data-hg-goto-level="3">فتح التحقيق في الأدلة</button>
                 </div>
                 <div class="hg-progress-card" data-hg-level-card="4">
                   <span class="hg-level-num" dir="ltr">4/4</span>
@@ -324,6 +325,142 @@ import './styles.css';
             </section>
           </section>
         </div>
+
+        <div data-hg-level-view="3" hidden>
+          <section class="hg-ei" aria-labelledby="hg-ei-title" data-hg-investigation>
+            <div class="hg-ei-head">
+              <div>
+                <h3 id="hg-ei-title" tabindex="-1" data-hg-ei-heading>التحقيق في الأدلة وطلبات المعلومات</h3>
+                <p class="hg-dc-note">مساحة تحقيق داخل Human Gate على نفس الطلب: أدلة مرتبطة بمساراتها المسجلة، سلامة مشتقة من نتائج التحقق الفعلية فقط، وتبادل معلومات محكوم دون تغيير حالة الطلب.</p>
+              </div>
+              <div class="hg-ei-head-actions">
+                <button type="button" class="btn-secondary" data-hg-goto-level="2">العودة إلى سياق القرار</button>
+                <button type="button" class="btn-secondary" data-hg-goto-level="1">العودة إلى نظرة المراجعة</button>
+              </div>
+            </div>
+
+            <div class="hg-ei-grid">
+              <div class="hg-ei-main">
+                <section class="hg-dc-card" aria-labelledby="hg-ev-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-ev-title">قائمة الأدلة المرتبطة</h4>
+                    <span class="hg-count" data-hg-ev-count>—</span>
+                  </div>
+                  <p class="hg-dc-note">تُبنى القائمة من الموارد والأحداث التي ربطها الخادم بهذا الطلب فقط. اختيار دليل لا ينفّذ أي عملية كتابة.</p>
+                  <div class="hg-ei-controls">
+                    <label class="hg-filter" for="hg-ev-search">بحث في الأدلة
+                      <input id="hg-ev-search" type="search" maxlength="128" data-hg-ev-search />
+                    </label>
+                    <label class="hg-filter" for="hg-ev-kind">النوع
+                      <select id="hg-ev-kind" data-hg-ev-kind>
+                        <option value="">كل الأنواع</option>
+                      </select>
+                    </label>
+                    <label class="hg-filter" for="hg-ev-sort">الترتيب
+                      <select id="hg-ev-sort" data-hg-ev-sort>
+                        <option value="recent">الأحدث أولًا</option>
+                        <option value="oldest">الأقدم أولًا</option>
+                        <option value="kind">حسب النوع</option>
+                      </select>
+                    </label>
+                    <button type="button" class="btn-secondary" data-hg-ev-clear hidden>مسح التحديد والتصفية</button>
+                  </div>
+                  <p class="hg-empty" data-hg-ev-empty hidden>لا أدلة مطابقة للتصفية الحالية في هذا الطلب.</p>
+                  <ul class="hg-ev-list" data-hg-ev-list aria-label="الأدلة المرتبطة بالطلب"></ul>
+                  <div data-hg-ev-compare></div>
+                </section>
+
+                <section class="hg-dc-card" aria-labelledby="hg-timeline-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-timeline-title">الأحداث المرتبطة بالطلب</h4>
+                    <span class="hg-dc-note">ترتيب مسجّل زمنيًا؛ التسلسل الزمني لا يعني علاقة سببية مثبتة.</span>
+                  </div>
+                  <ol class="hg-timeline" data-hg-timeline aria-label="الخط الزمني للأحداث المرتبطة"></ol>
+                  <div data-hg-event-detail></div>
+                </section>
+
+                <section class="hg-dc-card" aria-labelledby="hg-ei-missing-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-ei-missing-title">المعلومات الناقصة</h4>
+                    <span class="hg-dc-note">تمييز بين المطلوبة تعاقديًا وغير المسجّلة والداعمة الاختيارية.</span>
+                  </div>
+                  <ul class="hg-dc-list" data-hg-ei-missing></ul>
+                </section>
+
+                <section class="hg-dc-card" aria-labelledby="hg-ei-requests-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-ei-requests-title">طلبات المعلومات المسجّلة</h4>
+                    <span class="hg-dc-note">الحالات والاستجابات كما سجّلها الخادم؛ الاستجابة معلومة مقدّمة لا توثيق تشفيري.</span>
+                  </div>
+                  <div data-hg-ei-requests></div>
+                </section>
+
+                <section class="hg-dc-card" aria-labelledby="hg-ei-form-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-ei-form-title">طلب معلومات محكوم</h4>
+                    <span class="hg-dc-note">يُسجّل الطلب داخليًا على الخادم دون تغيير حالة الطلب؛ لا إرسال خارجي.</span>
+                  </div>
+                  <p class="hg-dc-note" data-hg-ei-eligibility role="status">—</p>
+                  <p class="hg-dc-note" data-hg-ei-draft-note hidden>وُضعت مسودة سؤال من السياق أدناه لمراجعتها قبل الإرسال؛ لم يُرسل شيء تلقائيًا.</p>
+                  <div class="hg-ei-form">
+                    <label class="hg-field" for="hg-ei-questions">الأسئلة (سطر لكل سؤال، حتى 5)
+                      <textarea id="hg-ei-questions" maxlength="1500" rows="3" dir="auto" data-hg-ei-questions placeholder="اكتب المعلومة المطلوبة بدقة..."></textarea>
+                    </label>
+                    <label class="hg-field" for="hg-ei-rationale">مبرّر الطلب
+                      <input id="hg-ei-rationale" maxlength="500" dir="auto" data-hg-ei-rationale placeholder="سبب حاجة المراجعة إلى هذه المعلومة" />
+                    </label>
+                    <label class="hg-field" for="hg-ei-due">مهلة الرد المسجّلة (اختياري)
+                      <select id="hg-ei-due" data-hg-ei-due>
+                        <option value="">بدون مهلة مسجّلة</option>
+                        <option value="4">خلال 4 ساعات</option>
+                        <option value="24">خلال 24 ساعة</option>
+                        <option value="72">خلال 72 ساعة</option>
+                      </select>
+                    </label>
+                    <div class="error-note" role="alert" data-hg-ei-error></div>
+                    <p class="hg-dc-note" data-hg-ei-state role="status">لم يُرسل طلب بعد في هذه المساحة.</p>
+                    <div class="hg-actions">
+                      <button type="button" class="btn-primary" data-hg-ei-submit disabled>مراجعة طلب المعلومات وتأكيده</button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="hg-dc-card" aria-labelledby="hg-ei-advisory-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-ei-advisory-title">فهم استشاري للأدلة</h4>
+                    <button type="button" class="btn-secondary" data-hg-advisory-l3 disabled>اطلب شرحًا استشاريًا للأدلة</button>
+                  </div>
+                  <p class="hg-dc-note">شرح استشاري محكوم بطلب صريح فقط؛ لا يتحقق تشفيريًا من أي دليل ولا ينشئ مصدرًا ولا يرسل طلب معلومات. فتح الفاحص أو تغيير التحديد لا يستدعي النموذج.</p>
+                  <p class="hg-dc-proof" data-hg-ei-provenance></p>
+                  <p class="hg-dc-stale" data-hg-ei-advisory-stale hidden>تنبيه: تغيّر الدليل المحدد أو سياق الطلب بعد إنشاء هذا الشرح؛ النص أدناه مرتبط بسياق سابق ولا يعتمد كوصف للحالة الحالية.</p>
+                  <div class="hg-dc-advisory-result" data-hg-ei-advisory-result role="status">لم يُطلب شرح بعد.</div>
+                </section>
+              </div>
+
+              <div class="hg-insp-slot" data-hg-inspector-slot>
+                <aside class="hg-insp" data-hg-inspector aria-labelledby="hg-insp-title">
+                  <div class="hg-dc-card-head">
+                    <h4 id="hg-insp-title" tabindex="-1" data-hg-insp-heading>فاحص المصدر السياقي</h4>
+                    <button type="button" class="btn-secondary hg-insp-close" data-hg-insp-close hidden>إغلاق الفاحص</button>
+                  </div>
+                  <p class="hg-dc-note" data-hg-insp-empty>اختر دليلًا من القائمة لعرض مصدره وعلاقته بالطلب وحدود التحقق منه.</p>
+                  <div data-hg-insp-body hidden>
+                    <p class="hg-ev-ref" dir="ltr" data-hg-insp-ref>—</p>
+                    <dl class="hg-dc-facts" data-hg-insp-facts></dl>
+                    <div class="hg-insp-integrity" data-hg-insp-integrity></div>
+                    <h5 class="hg-insp-sub">علاقات مسجّلة</h5>
+                    <ul class="hg-dc-list" data-hg-insp-relations></ul>
+                    <div class="hg-insp-links" data-hg-insp-links></div>
+                    <div class="hg-actions hg-insp-actions">
+                      <button type="button" class="btn-secondary" data-hg-insp-ask>اطلب معلومات عن هذا الدليل</button>
+                      <button type="button" class="btn-secondary" data-hg-insp-compare>قارن بالدليل المحدد</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
       </section>
     </div>
 
@@ -380,4 +517,16 @@ import './styles.css';
       <button type="button" class="btn-secondary" data-hg-confirm-cancel>إلغاء</button>
     </div>
   </dialog>
+
+  <dialog class="hg-confirm-dialog" data-hg-info-confirm-dialog aria-labelledby="hg-info-confirm-title">
+    <h3 id="hg-info-confirm-title">تأكيد إرسال طلب المعلومات</h3>
+    <p class="hg-confirm-note">سيُسجّل الخادم طلب المعلومات التالي على الطلب الحالي دون تغيير حالته. راجع المعرف والأسئلة والمبرّر قبل التأكيد.</p>
+    <dl class="hg-confirm-facts" data-hg-info-confirm-facts></dl>
+    <div class="hg-confirm-actions">
+      <button type="button" class="btn-primary" data-hg-info-confirm-ok>تأكيد إرسال طلب المعلومات</button>
+      <button type="button" class="btn-secondary" data-hg-info-confirm-cancel>إلغاء</button>
+    </div>
+  </dialog>
+
+  <dialog class="hg-insp-dialog" data-hg-inspector-dialog aria-label="فاحص المصدر السياقي"></dialog>
 </section>

@@ -31,6 +31,7 @@ export type Assessment = {
 
 export type FirewallEvidence = {
   action: 'ALLOW' | 'WARN' | 'REDACT' | 'ESCALATE' | 'BLOCK';
+  check_id?: string | null;
   rule_id: string;
   rule_version: number;
   reason: string | null;
@@ -44,8 +45,34 @@ export type ApprovalEvent = {
   sequence_no: number;
   event_type: string;
   hash: string;
+  previous_hash?: string | null;
   created_at: string;
   payload?: Record<string, unknown>;
+};
+
+export type InformationRequestView = {
+  id: string;
+  approval_id?: string;
+  state?: string | null;
+  effective_state?: string | null;
+  status?: string | null;
+  questions: string[];
+  rationale?: string | null;
+  requested_by?: string | null;
+  responded_by?: string | null;
+  requested_at?: string | null;
+  due_at?: string | null;
+  responded_at?: string | null;
+  response?: string;
+  response_evidence?: string[];
+};
+
+export type LedgerIntegrityView = {
+  state: 'VERIFIED' | 'BLOCKED' | 'UNVERIFIED';
+  reason: string;
+  checked: number;
+  head?: string | null;
+  index?: number;
 };
 
 export type Approval = {
@@ -72,7 +99,9 @@ export type Approval = {
   firewall: FirewallEvidence | null;
   review_reasons: string[];
   events: ApprovalEvent[];
-  information_request?: { id: string; questions: string[]; rationale?: string | null; status?: string | null } | null;
+  information_request?: InformationRequestView | null;
+  information_requests?: InformationRequestView[];
+  ledger_integrity?: LedgerIntegrityView | null;
 };
 
 export type LedgerEntry = {

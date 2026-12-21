@@ -429,8 +429,37 @@ try {
       const gd15Perf = {};
       const caseIdBefore = await googlePage.locator('[data-hg-case-id]').innerText();
       let advisoryCalls = 0;
+      let advisoryStubSuccess = false;
       await googlePage.route('**/approvals/**/advisory**', async route => {
         advisoryCalls += 1;
+        if (advisoryStubSuccess) {
+          const rich = {
+            schema_version: 'aigas-rich-output-v2',
+            title: 'شرح استشاري اصطناعي',
+            summary: 'شرح استشاري اصطناعي لاختبار المستوى الثالث',
+            blocks: [
+              { type: 'summary', text: 'شرح استشاري اصطناعي لاختبار المستوى الثالث' },
+              { type: 'evidence_gap', gaps: ['معلومة اصطناعية ناقصة للاختبار'] },
+            ],
+            limitations: ['استشاري فقط؛ لا يتحقق تشفيريًا من الأدلة.'],
+          };
+          await route.fulfill({
+            status: 200, contentType: 'application/json',
+            body: JSON.stringify({
+              advisory: { recommendation: 'شرح استشاري اصطناعي لاختبار المستوى الثالث', considerations: 'اعتبارات اصطناعية للاختبار' },
+              inference_id: '99999999-8888-4777-8666-555555555555',
+              model: 'stub-model', evidence_hash: 'a'.repeat(64), authority: 'ADVISORY_ONLY',
+              intelligence: { rich_output: rich },
+              generative_ui: {
+                schema_version: 'aigas-generative-ui-v1', contract: 'aigas-generative-ui-v1',
+                capability_id: 'E-HG-02', status: 'COMPLETED',
+                presentation: { intent: 'advise', layout: 'single', components: ['summary'] },
+                rich_output: rich, evidence_refs: [], limitations: [],
+              },
+            }),
+          });
+          return;
+        }
         await route.continue();
       });
       const switchStart = await googlePage.evaluate(() => performance.now());
@@ -481,6 +510,163 @@ try {
       await googlePage.locator('[data-hg-alt-toggle="reject"]').click();
       assert.equal(advisoryCalls, 1, 'local interaction must not call the model again');
       if (images) await googlePage.screenshot({ path: join(images, 'gd15-advisory-unavailable-390-light.png'), fullPage: true });
+      // --- R12.8.2-G-D16 Level-3 Evidence Investigation journey --------------
+      const gd16Perf = {};
+      const gd16SwitchStart = await googlePage.evaluate(() => performance.now());
+      await googlePage.locator('[data-hg-level-btn="3"]').click();
+      await googlePage.locator('[data-hg-level-view="3"]').waitFor({ state: 'visible' });
+      gd16Perf.levelSwitchMs = Math.round((await googlePage.evaluate(() => performance.now())) - gd16SwitchStart);
+      assert.equal(await googlePage.locator('[data-hg-level-view="1"]').isHidden(), true);
+      assert.equal(await googlePage.locator('[data-hg-level-view="2"]').isHidden(), true);
+      assert.equal(await googlePage.locator('[data-hg-case-id]').innerText(), caseIdBefore);
+      const evidenceCount = await googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').count();
+      assert.ok(evidenceCount > 0, 'evidence inventory renders linked evidence');
+      assert.equal(advisoryCalls, 1, 'entering investigation must not call the model');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-390-light.png'), fullPage: true });
+      const firstEvidence = googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').first();
+      const firstEvidenceRef = await firstEvidence.getAttribute('data-hg-evidence-item');
+      await firstEvidence.click();
+      assert.equal(await googlePage.locator(`[data-hg-evidence-item="${firstEvidenceRef}"]`).getAttribute('aria-current'), 'true');
+      assert.equal(advisoryCalls, 1, 'evidence selection must not call the model');
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'visible' });
+      assert.ok(await googlePage.locator('[data-hg-inspector]').innerText()
+        .then(text => text.includes('حالة السلامة') && text.includes('تم التحقق من السلسلة')));
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-inspector-390-light.png'), fullPage: true });
+      // Evidence comparison: pick a base, then a second evidence to compare.
+      await googlePage.locator('[data-hg-insp-compare]').click();
+      console.log('GD16_COMPARE_DIAG', JSON.stringify(await googlePage.evaluate(() => ({
+        compare: document.querySelector('[data-hg-ev-compare]')?.textContent ?? null,
+        dialogOpen: document.querySelector('[data-hg-inspector-dialog]')?.open ?? null,
+        selected: document.querySelector('[data-hg-evidence-item][aria-current="true"]')?.getAttribute('data-hg-evidence-item') ?? null,
+        inner: document.querySelector('[data-hg-ev-compare]')?.innerText ?? null,
+      }))));
+      assert.ok(await googlePage.locator('[data-hg-ev-compare]').innerText()
+        .then(text => text.includes('أساس المقارنة محدد')));
+      await googlePage.locator('[data-hg-insp-close]').click();
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'hidden' });
+      await googlePage.waitForFunction(ref => {
+        const active = document.activeElement;
+        return active?.getAttribute?.('data-hg-evidence-item') === ref;
+      }, firstEvidenceRef);
+      await googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').nth(1).click();
+      await googlePage.locator('[data-hg-ev-compare] table tbody tr').first().waitFor();
+      assert.ok((await googlePage.locator('[data-hg-ev-compare] table tbody tr').count()) >= 6);
+      await googlePage.locator('[data-hg-insp-close]').click();
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'hidden' });
+      // Related event timeline: recorded order, selectable, no model call.
+      assert.ok((await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').count()) > 0);
+      await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').first().click();
+      assert.ok(await googlePage.locator('[data-hg-event-detail]').innerText()
+        .then(text => text.includes('التسلسل المسجل')));
+      assert.equal(advisoryCalls, 1);
+      assert.ok((await googlePage.locator('[data-hg-ei-missing] li').count()) > 0);
+      // Contextual prefill drafts a question for human review; nothing sends.
+      await googlePage.locator(`[data-hg-evidence-item="${firstEvidenceRef}"]`).click();
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-insp-ask]').click();
+      await googlePage.waitForFunction(() =>
+        (document.querySelector('[data-hg-ei-questions]')?.value?.trim().length ?? 0) > 2);
+      await googlePage.locator('[data-hg-ei-draft-note]').waitFor({ state: 'visible' });
+      assert.equal(advisoryCalls, 1);
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-info-form-390-light.png'), fullPage: true });
+      await googlePage.locator('[data-hg-ei-rationale]').fill('مبرر اصطناعي لاختبار طلب المعلومات في المستوى الثالث.');
+      await googlePage.locator('[data-hg-ei-submit]').click();
+      await googlePage.locator('[data-hg-info-confirm-dialog]').waitFor({ state: 'visible' });
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-info-confirm-390-light.png'), fullPage: true });
+      await googlePage.locator('[data-hg-info-confirm-cancel]').click();
+      await googlePage.waitForFunction(() =>
+        document.activeElement?.getAttribute?.('data-hg-ei-submit') !== null
+        || document.activeElement?.dataset?.hgEiSubmit === '' || document.activeElement === document.querySelector('[data-hg-ei-submit]'));
+      assert.ok(await googlePage.locator('[data-hg-ei-state]').innerText()
+        .then(text => text.includes('لم يُرسل طلب')));
+      // Confirmed governed submission, then a recorded human response.
+      await googlePage.locator('[data-hg-ei-submit]').click();
+      await googlePage.locator('[data-hg-info-confirm-dialog]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-info-confirm-ok]').click();
+      try {
+        await googlePage.locator('[data-hg-ei-requests]').filter({ hasText: 'مفتوح' }).waitFor();
+      } catch (error) {
+        console.log('GD16_INFO_DIAG', JSON.stringify(await googlePage.evaluate(() => ({
+          state: document.querySelector('[data-hg-ei-state]')?.textContent ?? null,
+          error: document.querySelector('[data-hg-ei-error]')?.textContent ?? null,
+          eligibility: document.querySelector('[data-hg-ei-eligibility]')?.textContent ?? null,
+          requests: document.querySelector('[data-hg-ei-requests]')?.textContent?.slice(0, 600) ?? null,
+          submitDisabled: document.querySelector('[data-hg-ei-submit]')?.disabled ?? null,
+          level3Hidden: document.querySelector('[data-hg-level-view="3"]')?.hidden ?? null,
+        }))));
+        if (images) await googlePage.screenshot({ path: join(images, 'gd16-after-submit-failure-390-light.png'), fullPage: true });
+        throw error;
+      }
+      assert.ok(await googlePage.locator('[data-hg-ei-state]').innerText()
+        .then(text => text.includes('تم إنشاء طلب المعلومات المسجل')));
+      const responseStatus = await googlePage.evaluate(async () => {
+        const token = (await (await fetch('/auth/api/token/', { headers: { 'X-Force-Fetch': 'true' } })).json()).token;
+        const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+        const caseText = document.querySelector('[data-hg-case-id]')?.textContent?.trim() ?? '';
+        const list = await (await fetch('/app/api/trial/workspace/approvals/', { cache: 'no-store', headers })).json();
+        const byCase = (list.approvals ?? []).find(item =>
+          `REQ-${item.id.slice(0, 8).toUpperCase()}` === caseText && item.information_request);
+        const pending = byCase
+          ?? (list.approvals ?? []).find(item => item.derived_status === 'PENDING' && item.information_request);
+        if (!pending) return 'NO_PENDING_REQUEST';
+        const response = await fetch(
+          `/app/api/trial/workspace/approvals/${pending.id}/information-requests/${pending.information_request.id}/response/`,
+          {
+            method: 'POST', cache: 'no-store', headers,
+            body: JSON.stringify({ response: 'رد اصطناعي مسجل لاختبار استجابة المستوى الثالث.' }),
+          },
+        );
+        return response.status;
+      });
+      assert.equal(responseStatus, 200);
+      await googlePage.locator('[data-hg-refresh]').click();
+      await googlePage.locator('[data-hg-ei-requests]').filter({ hasText: 'تم الرد' }).waitFor();
+      assert.ok(await googlePage.locator('[data-hg-ei-requests]').innerText()
+        .then(text => text.includes('رد اصطناعي مسجل لاختبار استجابة المستوى الثالث')));
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-responded-390-light.png'), fullPage: true });
+      // One explicit governed advisory via isolated stub; interaction never recalls.
+      advisoryStubSuccess = true;
+      await googlePage.locator('[data-hg-advisory-l3]').click();
+      await googlePage.waitForFunction(() => {
+        const el = document.querySelector('[data-hg-ei-advisory-result]');
+        return el && !el.getAttribute('aria-busy') && (el.textContent ?? '').includes('شرح استشاري اصطناعي');
+      });
+      assert.equal(advisoryCalls, 2);
+      await googlePage.locator(`[data-hg-evidence-item="${firstEvidenceRef}"]`).click();
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-insp-close]').click();
+      await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'hidden' });
+      await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').first().click();
+      assert.equal(advisoryCalls, 2, 'local interaction must not call the model again');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-advisory-stub-390-light.png'), fullPage: true });
+      await googlePage.setViewportSize({ width: 1440, height: 900 });
+      assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'level-3 at 1440px');
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-1440-light.png'), fullPage: true });
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      await googlePage.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+      await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'dark'; });
+      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-390-dark.png'), fullPage: true });
+      await googlePage.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+      await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'light'; });
+      // Reload: level, selection and responded lifecycle persist from records.
+      await googlePage.reload();
+      await googlePage.locator('[data-hg-case-header]').filter({ hasText: 'التحقيق في الأدلة' }).waitFor();
+      await googlePage.locator('[data-hg-level-view="3"]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-hg-ei-requests]').filter({ hasText: 'تم الرد' }).waitFor();
+      assert.ok(await googlePage.locator('[data-hg-ei-requests]').innerText()
+        .then(text => text.includes('رد اصطناعي مسجل لاختبار استجابة المستوى الثالث')));
+      gd16Perf.advisoryCalls = advisoryCalls;
+      gd16Perf.evidenceCount = evidenceCount;
+      console.log('GD16_PERF', JSON.stringify(gd16Perf));
+      // Reload resets the transient decision form; restore the GD15
+      // precondition (selected decision + rationale) through the UI itself,
+      // then return to Level 2 so the shared GD15 journey continues unchanged.
+      await googlePage.locator('[data-hg-level-btn="1"]').click();
+      await googlePage.locator('[data-hg-level-view="1"]').waitFor({ state: 'visible' });
+      await googlePage.locator('#hg-dec-approve').check();
+      await googlePage.locator('#hg-rationale').fill('مراجعة اصطناعية لاختبار حوار التأكيد.');
+      await googlePage.locator('[data-hg-level-btn="2"]').click();
+      await googlePage.locator('[data-hg-level-view="2"]').waitFor({ state: 'visible' });
       await googlePage.setViewportSize({ width: 1440, height: 900 });
       assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'level-2 at 1440px');
       if (images) await googlePage.screenshot({ path: join(images, 'gd15-decision-context-1440-light.png'), fullPage: true });

@@ -8,7 +8,14 @@ type Selections = {
   ledger: { eventId: string };
   kernel: { workflowId: string; eventId: string; source: 'workflow' | 'activity'; filter: string };
   firewall: { checkId: string; eventId?: string; evidenceIds?: string[]; inspectorScroll?: number };
-  'human-gate': { approvalId: string; level?: string; alternative?: string };
+  'human-gate': {
+    approvalId: string;
+    level?: string;
+    alternative?: string;
+    evidenceRef?: string;
+    eventRef?: string;
+    evidenceKind?: string;
+  };
   'risk-engine': {
     assessmentId: string;
     assetId: string;
@@ -108,11 +115,23 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
     case 'human-gate': {
       const approvalId = id('approvalId');
       if (!approvalId) return null;
+      // R12.8.2-G-D16: level-3 investigation context. References are opaque
+      // kind-prefixed ids only; the controller revalidates them against the
+      // selected approval before restoring, so a foreign reference is dropped.
+      const evidenceRef = typeof fields.evidenceRef === 'string'
+        && /^(asset|assessment|firewall|event|info-response):[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(fields.evidenceRef)
+        ? fields.evidenceRef : undefined;
+      const eventRef = id('eventRef') || undefined;
+      const evidenceKind = ['asset', 'assessment', 'firewall', 'event', 'information-response']
+        .includes(String(fields.evidenceKind)) ? String(fields.evidenceKind) : undefined;
       return {
         approvalId,
-        level: fields.level === '2' ? '2' : '1',
+        level: fields.level === '2' || fields.level === '3' ? String(fields.level) : '1',
         alternative: ['approve', 'reject', 'information'].includes(String(fields.alternative))
           ? String(fields.alternative) : undefined,
+        evidenceRef,
+        eventRef,
+        evidenceKind,
       };
     }
     case 'risk-engine': return cleanRisk(fields);

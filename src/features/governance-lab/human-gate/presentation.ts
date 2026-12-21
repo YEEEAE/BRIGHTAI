@@ -3,9 +3,9 @@
 // is inferred from prose, and a missing value stays explicitly unavailable
 // instead of becoming zero or a guessed label.
 import {
-  blockLabels, decisionLabels, firewallLabels, reviewReasonLabels, riskLabels, statusLabels,
+  blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels, riskLabels, statusLabels,
 } from './types.ts';
-import type { Approval } from './types.ts';
+import type { Approval, LedgerIntegrityView } from './types.ts';
 
 export type GovernanceIndicator = {
   key: 'status' | 'priority' | 'risk' | 'requester';
@@ -217,6 +217,9 @@ export type RiskContextView = {
 export type MissingInformationItem = {
   kind: 'required' | 'unavailable' | 'optional';
   text: string;
+  // Suggested question draft for the governed form (human must review it;
+  // empty means no contextual draft is offered for this item).
+  askDraft: string;
 };
 
 export type ReadinessView = {
@@ -441,15 +444,35 @@ export function decisionAlternativesView(
 }
 
 export function missingInformationView(approval: Approval | null): MissingInformationItem[] {
-  if (!approval) return [{ kind: 'unavailable', text: 'اختر طلبًا لعرض المعلومات الناقصة.' }];
+  if (!approval) return [{ kind: 'unavailable', text: 'اختر طلبًا لعرض المعلومات الناقصة.', askDraft: '' }];
   const items: MissingInformationItem[] = [];
-  if (!approval.asset) items.push({ kind: 'unavailable', text: 'الأصل المرتبط بالطلب غير مسجّل؛ لا يمكن ربط المخاطر بأصل محدد من البيانات الحالية.' });
-  if (!approval.assessment) items.push({ kind: 'unavailable', text: 'تقييم المخاطر المرتبط غير مسجّل؛ سياق المخاطر غير متاح لهذا الطلب.' });
+  if (!approval.asset) items.push({
+    kind: 'unavailable',
+    text: 'الأصل المرتبط بالطلب غير مسجّل؛ لا يمكن ربط المخاطر بأصل محدد من البيانات الحالية.',
+    askDraft: 'يرجى تزويدنا ببيانات الأصل المرتبط بهذا الطلب ونسخته الحالية.',
+  });
+  if (!approval.assessment) items.push({
+    kind: 'unavailable',
+    text: 'تقييم المخاطر المرتبط غير مسجّل؛ سياق المخاطر غير متاح لهذا الطلب.',
+    askDraft: 'يرجى تزويدنا بتقييم المخاطر المرتبط بهذا الطلب.',
+  });
   if (approval.assessment && !approval.assessment.details?.residual) {
-    items.push({ kind: 'unavailable', text: 'الخطر المتبقي غير مسجّل في تفاصيل التقييم المرتبط.' });
+    items.push({
+      kind: 'unavailable',
+      text: 'الخطر المتبقي غير مسجّل في تفاصيل التقييم المرتبط.',
+      askDraft: 'يرجى تزويدنا بالخطر المتبقي المسجل في تقييم المخاطر المرتبط.',
+    });
   }
-  if (!approval.description) items.push({ kind: 'optional', text: 'وصف إضافي للطلب غير مسجّل؛ العنوان والأدلة المرتبطة هما المتاحان.' });
-  if (!approval.firewall) items.push({ kind: 'optional', text: 'لا يوجد فحص جدار حماية مسجّل مرتبط بهذا الطلب.' });
+  if (!approval.description) items.push({
+    kind: 'optional',
+    text: 'وصف إضافي للطلب غير مسجّل؛ العنوان والأدلة المرتبطة هما المتاحان.',
+    askDraft: 'يرجى إضافة وصف أوضح لنطاق الطلب المطلوب مراجعته.',
+  });
+  if (!approval.firewall) items.push({
+    kind: 'optional',
+    text: 'لا يوجد فحص جدار حماية مسجّل مرتبط بهذا الطلب.',
+    askDraft: 'هل يوجد فحص جدار حماية مسجل مرتبط بهذا الطلب يمكن إرفاق نتيجته بالمراجعة؟',
+  });
   const info = approval.information_request as
     | { state?: string | null; effective_state?: string | null; status?: string | null; questions?: string[] }
     | null | undefined;
@@ -458,11 +481,16 @@ export function missingInformationView(approval: Approval | null): MissingInform
     items.push({
       kind: 'required',
       text: `طلب معلومات مفتوح بانتظار الرد: ${(info.questions ?? []).join(' · ') || 'أسئلة مسجّلة في مسار طلبات المعلومات.'}`,
+      askDraft: '',
     });
   } else if (info && state) {
-    items.push({ kind: 'optional', text: `آخر طلب معلومات مسجّل بحالة ${state}؛ هو تاريخ مكتمل لا تعليق قائم.` });
+    items.push({ kind: 'optional', text: `آخر طلب معلومات مسجّل بحالة ${state}؛ هو تاريخ مكتمل لا تعليق قائم.`, askDraft: '' });
   }
-  if (!items.length) items.push({ kind: 'optional', text: 'لا توجد معلومات أساسية ناقصة في البيانات المسجّلة الحالية.' });
+  if (!items.length) items.push({
+    kind: 'optional',
+    text: 'لا توجد معلومات أساسية ناقصة في البيانات المسجّلة الحالية.',
+    askDraft: '',
+  });
   return items;
 }
 
@@ -549,4 +577,368 @@ export function advisoryIsStale(
   return snapshot.approvalId !== approval.id
     || snapshot.derivedStatus !== approval.derived_status
     || snapshot.assessmentId !== (approval.assessment?.id ?? null);
+}
+
+// ---------------------------------------------------------------------------
+// R12.8.2-G-D16 — Level-3 Evidence Investigation derivations. Pure functions
+// over the recorded approval view only. An inventory item is built solely
+// from resources the server already linked to this approval (asset,
+// assessment, firewall evidence, ledger events, recorded information
+// responses). Integrity is claimed only where the tenant chain result
+// covers the item's sequence; a recorded hash alone never implies VERIFIED,
+// and resources without a hash in the contract stay UNAVAILABLE.
+
+export type EvidenceKind = 'asset' | 'assessment' | 'firewall' | 'event' | 'information-response';
+
+export const evidenceKindLabels: Record<EvidenceKind, string> = {
+  asset: 'أصل مرتبط',
+  assessment: 'تقييم مخاطر',
+  firewall: 'نتيجة فحص جدار حماية',
+  event: 'حدث سجل',
+  'information-response': 'استجابة معلومات',
+};
+
+export type IntegrityState = 'VERIFIED' | 'NOT_VERIFIED' | 'VERIFICATION_FAILED' | 'UNAVAILABLE';
+
+export const integrityStateLabels: Record<IntegrityState, string> = {
+  VERIFIED: 'تم التحقق من السلسلة',
+  NOT_VERIFIED: 'غير مُتحقق منه',
+  VERIFICATION_FAILED: 'فشل التحقق',
+  UNAVAILABLE: 'التحقق غير متاح',
+};
+
+export type EvidenceProvenance =
+  | 'recorded-resource' | 'deterministic' | 'recorded-event' | 'user-provided';
+
+export const provenanceLabels: Record<EvidenceProvenance, string> = {
+  'recorded-resource': 'مورد مسجّل في مساحة العمل (مرجع إلى مورد، لا حدث سجل بذاته)',
+  deterministic: 'نتيجة حتمية مسجّلة بمنهجية موثقة في البيانات',
+  'recorded-event': 'حدث سجل مسجّل ببصمة سلسلة',
+  'user-provided': 'معلومة مقدّمة من مستخدم؛ ليست موثقة تشفيريًا بذاتها',
+};
+
+export type EvidenceItem = {
+  ref: string;
+  kind: EvidenceKind;
+  title: string;
+  detail: string;
+  sourceLabel: string;
+  relatedLabel: string | null;
+  recordedAt: string | null;
+  recordedVersion: string | null;
+  sequenceNo: number | null;
+  availability: 'available' | 'unavailable' | 'restricted';
+  availabilityNote: string | null;
+  provenance: EvidenceProvenance;
+  integrityState: IntegrityState;
+  integrityHash: string | null;
+  integrityNote: string;
+  relationships: string[];
+  linkKind: 'assessment' | 'event' | 'firewall' | null;
+  linkId: string | null;
+};
+
+export type EvidenceFilter = {
+  query: string;
+  kind: '' | EvidenceKind;
+  sort: 'recent' | 'oldest' | 'kind';
+};
+
+export const INTEGRITY_NOTES: Record<IntegrityState, string> = {
+  VERIFIED: 'تطابقت بصمة الحدث مع سلسلة السجل المسجلة عند القراءة. لا يمتد هذا الادعاء إلى ما خارج السجل.',
+  NOT_VERIFIED: 'توجد بصمة مسجلة، لكن نتيجة تحقق السلسلة لا تغطي هذا الدليل.',
+  VERIFICATION_FAILED: 'بصمة الحدث لا تطابق إعادة الحساب عند موضع كسر السلسلة.',
+  UNAVAILABLE: 'لا توجد بصمة تشفيرية لهذا المورد في العقد الحالي؛ لا يُدّعى توثيقه تشفيريًا.',
+};
+
+function chainIntegrityForSequence(
+  integrity: LedgerIntegrityView | null | undefined,
+  sequenceNo: number | null,
+): IntegrityState {
+  if (!integrity || integrity.state === 'UNVERIFIED') return sequenceNo != null ? 'NOT_VERIFIED' : 'UNAVAILABLE';
+  if (integrity.state === 'VERIFIED') return 'VERIFIED';
+  // BLOCKED: verifyLedgerChain verified the prefix before `index` (0-based).
+  if (sequenceNo != null && sequenceNo <= integrity.checked) return 'VERIFIED';
+  if (sequenceNo != null && sequenceNo === integrity.checked + 1) return 'VERIFICATION_FAILED';
+  return 'NOT_VERIFIED';
+}
+
+function eventOutcomeText(event: Approval['events'][number]): string | null {
+  const status = event.payload?.status;
+  const decision = event.payload?.decision;
+  const parts = [
+    typeof status === 'string' ? `الحالة المسجلة ${status}` : null,
+    typeof decision === 'string' ? `القرار المسجل ${decision}` : null,
+  ].filter(Boolean);
+  return parts.length ? parts.join(' · ') : null;
+}
+
+export function evidenceInventory(approval: Approval | null): EvidenceItem[] {
+  if (!approval) return [];
+  const items: EvidenceItem[] = [];
+  const integrity = approval.ledger_integrity ?? null;
+
+  if (approval.asset) {
+    const asset = approval.asset;
+    items.push({
+      ref: `asset:${asset.id}`,
+      kind: 'asset',
+      title: 'الأصل المرتبط',
+      detail: asset.purpose,
+      sourceLabel: 'مساحة العمل · سجل الأصول',
+      relatedLabel: `${asset.name} · التصنيف ${asset.data_class}`,
+      recordedAt: null,
+      recordedVersion: `النسخة ${asset.version}`,
+      sequenceNo: null,
+      availability: 'available',
+      availabilityNote: null,
+      provenance: 'recorded-resource',
+      integrityState: 'UNAVAILABLE',
+      integrityHash: null,
+      integrityNote: INTEGRITY_NOTES.UNAVAILABLE,
+      relationships: [
+        approval.assessment?.asset_id === asset.id
+          ? 'مرتبط بتقييم المخاطر المسجّل'
+          : 'علاقة الطلب بالأصل مسجلة في بيانات الطلب',
+      ],
+      linkKind: null,
+      linkId: asset.id,
+    });
+  }
+
+  if (approval.assessment) {
+    const assessment = approval.assessment;
+    const bindingValid = assessmentBindingValid(approval);
+    items.push({
+      ref: `assessment:${assessment.id}`,
+      kind: 'assessment',
+      title: 'تقييم المخاطر المرتبط',
+      detail: `${riskLabels[assessment.risk_level] ?? assessment.risk_level} · ${assessment.score}/9 · الاحتمالية ${assessment.likelihood} · الأثر ${assessment.impact}`,
+      sourceLabel: 'محرك المخاطر · تقييم مسجّل',
+      relatedLabel: approval.asset ? `الأصل: ${approval.asset.name}` : 'لا أصل مرتبط مسجل',
+      recordedAt: assessment.created_at,
+      recordedVersion: assessment.method_version,
+      sequenceNo: null,
+      availability: bindingValid ? 'available' : 'restricted',
+      availabilityNote: bindingValid ? null : 'ارتباط التقييم بالأصل غير صالح في البيانات الحالية؛ يُعرض القيد ولا يُستخدم كدليل قرار سليم الارتباط.',
+      provenance: 'deterministic',
+      integrityState: 'UNAVAILABLE',
+      integrityHash: null,
+      integrityNote: INTEGRITY_NOTES.UNAVAILABLE,
+      relationships: [
+        approval.asset
+          ? (assessment.asset_id === approval.asset.id ? 'مرتبط بالأصل المسجّل' : 'معرّف الأصل في التقييم لا يطابق الأصل المرتبط بالطلب')
+          : 'لا أصل مرتبط مسجل بالطلب',
+      ],
+      linkKind: 'assessment',
+      linkId: assessment.id,
+    });
+  }
+
+  if (approval.firewall) {
+    const firewall = approval.firewall;
+    const anchor = approval.events.find(event => event.id === firewall.evidence_event || event.hash === firewall.evidence_hash) ?? null;
+    const state = chainIntegrityForSequence(integrity, anchor?.sequence_no ?? null);
+    items.push({
+      ref: `firewall:${firewall.evidence_event}`,
+      kind: 'firewall',
+      title: 'فحص جدار الحماية',
+      detail: [
+        `القرار ${firewallLabels[firewall.action] ?? firewall.action}`,
+        firewall.reason ? `السبب: ${firewall.reason}` : null,
+      ].filter(Boolean).join(' · '),
+      sourceLabel: 'AI Firewall · فحص مسجّل',
+      relatedLabel: `القاعدة ${firewall.rule_id}${firewall.rule_version != null ? ` · النسخة ${firewall.rule_version}` : ''}`,
+      recordedAt: firewall.checked_at,
+      recordedVersion: firewall.rule_version != null ? `النسخة ${firewall.rule_version}` : null,
+      sequenceNo: anchor?.sequence_no ?? null,
+      availability: 'available',
+      availabilityNote: null,
+      provenance: 'recorded-event',
+      integrityState: state,
+      integrityHash: firewall.evidence_hash,
+      integrityNote: INTEGRITY_NOTES[state],
+      relationships: [
+        anchor ? 'حدث السجل المرتبط ظاهر في الخط الزمني أدناه' : 'بصمة الدليل مسجلة دون حدث مقابل ظاهر في أحداث هذا الطلب',
+      ],
+      linkKind: 'firewall',
+      linkId: firewall.check_id ?? null,
+    });
+  }
+
+  for (const event of approval.events) {
+    const state = chainIntegrityForSequence(integrity, event.sequence_no);
+    const relationships: string[] = [];
+    if (event.payload?.approval_id === approval.id) relationships.push('مسجّل على الطلب مباشرة');
+    if (approval.assessment && event.payload?.assessment_id === approval.assessment.id) {
+      relationships.push('مرتبط بتقييم المخاطر المسجّل');
+    }
+    if (event.payload?.correlation_id === approval.id && event.payload?.approval_id !== approval.id) {
+      relationships.push('مرتبط عبر معرّف الارتباط المسجّل');
+    }
+    if (!relationships.length) relationships.push('ضمن أحداث الطلب المرتبطة المسجلة');
+    items.push({
+      ref: `event:${event.id}`,
+      kind: 'event',
+      title: eventLabels[event.event_type] ?? event.event_type,
+      detail: eventOutcomeText(event) ?? 'حدث مسجّل مرتبط بالطلب',
+      sourceLabel: 'سجل الأدلة · حدث مسجّل',
+      relatedLabel: event.event_type,
+      recordedAt: event.created_at,
+      recordedVersion: `#${event.sequence_no}`,
+      sequenceNo: event.sequence_no,
+      availability: 'available',
+      availabilityNote: null,
+      provenance: 'recorded-event',
+      integrityState: state,
+      integrityHash: event.hash,
+      integrityNote: INTEGRITY_NOTES[state],
+      relationships,
+      linkKind: 'event',
+      linkId: event.id,
+    });
+  }
+
+  for (const request of informationLifecycleView(approval)) {
+    if (request.effectiveState !== 'RESPONDED' || !request.responseText) continue;
+    items.push({
+      ref: `info-response:${request.id}`,
+      kind: 'information-response',
+      title: 'استجابة معلومات مسجّلة',
+      detail: request.responseText,
+      sourceLabel: 'تبادل معلومات محكوم · رد بشري مسجّل',
+      relatedLabel: `الطلب ${request.id.slice(0, 8)}`,
+      recordedAt: request.respondedAt,
+      recordedVersion: null,
+      sequenceNo: null,
+      availability: 'available',
+      availabilityNote: null,
+      provenance: 'user-provided',
+      integrityState: 'UNAVAILABLE',
+      integrityHash: null,
+      integrityNote: INTEGRITY_NOTES.UNAVAILABLE,
+      relationships: ['رد على طلب معلومات مسجّل لهذا الطلب'],
+      linkKind: null,
+      linkId: request.id,
+    });
+  }
+
+  return items;
+}
+
+export function filterEvidence(items: EvidenceItem[], filter: EvidenceFilter): EvidenceItem[] {
+  const query = filter.query.trim().toLowerCase();
+  const filtered = items.filter(item => {
+    if (filter.kind && item.kind !== filter.kind) return false;
+    if (!query) return true;
+    return [item.title, item.detail, item.sourceLabel, item.relatedLabel, item.ref]
+      .some(value => String(value ?? '').toLowerCase().includes(query));
+  });
+  const time = (item: EvidenceItem) => item.recordedAt ? Date.parse(item.recordedAt) || 0 : 0;
+  const sorted = [...filtered];
+  if (filter.sort === 'oldest') {
+    sorted.sort((a, b) => time(a) - time(b) || (a.sequenceNo ?? 0) - (b.sequenceNo ?? 0));
+  } else if (filter.sort === 'kind') {
+    sorted.sort((a, b) => a.kind.localeCompare(b.kind) || time(b) - time(a));
+  } else {
+    sorted.sort((a, b) => time(b) - time(a) || (b.sequenceNo ?? 0) - (a.sequenceNo ?? 0));
+  }
+  return sorted;
+}
+
+export type TimelineItem = {
+  ref: string;
+  sequenceNo: number;
+  eventType: string;
+  label: string;
+  recordedAt: string;
+  hash: string;
+  previousHash: string | null;
+  outcomeText: string | null;
+  direct: boolean;
+  integrityState: IntegrityState;
+};
+
+export function timelineView(approval: Approval | null): TimelineItem[] {
+  if (!approval) return [];
+  const integrity = approval.ledger_integrity ?? null;
+  return [...approval.events]
+    .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
+    .map(event => ({
+      ref: `event:${event.id}`,
+      sequenceNo: event.sequence_no,
+      eventType: event.event_type,
+      label: eventLabels[event.event_type] ?? event.event_type,
+      recordedAt: event.created_at,
+      hash: event.hash,
+      previousHash: event.previous_hash ?? null,
+      outcomeText: eventOutcomeText(event),
+      direct: event.payload?.approval_id === approval.id,
+      integrityState: chainIntegrityForSequence(integrity, event.sequence_no),
+    }));
+}
+
+export type InformationLifecycleItem = {
+  id: string;
+  effectiveState: string;
+  questions: string[];
+  rationale: string | null;
+  requestedAt: string | null;
+  dueAt: string | null;
+  respondedAt: string | null;
+  responseText: string | null;
+  responseEvidenceCount: number;
+};
+
+export function informationLifecycleView(approval: Approval | null): InformationLifecycleItem[] {
+  if (!approval) return [];
+  const rows = approval.information_requests
+    ?? (approval.information_request ? [approval.information_request] : []);
+  const time = (value: string | null | undefined) => value ? Date.parse(value) || 0 : 0;
+  return [...rows]
+    .sort((a, b) => time(a.requested_at) - time(b.requested_at))
+    .map(row => {
+      const state = (row as { state?: string | null }).state ?? row.status ?? null;
+      const effective = (row as { effective_state?: string | null }).effective_state ?? state ?? 'OPEN';
+      return {
+        id: row.id,
+        effectiveState: effective,
+        questions: row.questions ?? [],
+        rationale: row.rationale ?? null,
+        requestedAt: row.requested_at ?? null,
+        dueAt: row.due_at ?? null,
+        respondedAt: row.responded_at ?? null,
+        responseText: effective === 'RESPONDED' && typeof row.response === 'string' ? row.response : null,
+        responseEvidenceCount: Array.isArray(row.response_evidence) ? row.response_evidence.length : 0,
+      };
+    });
+}
+
+export type EvidenceComparison = {
+  comparable: boolean;
+  note: string;
+  rows: Array<{ field: string; first: string; second: string }>;
+};
+
+export function compareEvidence(first: EvidenceItem, second: EvidenceItem): EvidenceComparison {
+  const comparable = first.kind === second.kind;
+  const field = (label: string, pick: (item: EvidenceItem) => string | null) => ({
+    field: label,
+    first: pick(first) ?? 'غير مسجّل',
+    second: pick(second) ?? 'غير مسجّل',
+  });
+  return {
+    comparable,
+    note: comparable
+      ? 'نوعان متماثلان؛ تُعرض الحقول المسجلة جنبًا إلى جنب دون دمج أو استنتاج سببي.'
+      : 'نوعان مختلفان في السياق؛ لا يُدمجان كأنهما متكافئان، والعرض أدناه للاطلاع على الحقول فقط.',
+    rows: [
+      field('النوع', item => evidenceKindLabels[item.kind]),
+      field('المصدر', item => item.sourceLabel),
+      field('وقت التسجيل', item => item.recordedAt),
+      field('النسخة المسجلة', item => item.recordedVersion),
+      field('حالة التوفر', item => item.availability === 'available' ? 'متاح' : item.availability === 'restricted' ? 'مقيد الارتباط' : 'غير متاح'),
+      field('حالة السلامة', item => integrityStateLabels[item.integrityState]),
+    ],
+  };
 }

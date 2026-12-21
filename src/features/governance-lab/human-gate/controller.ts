@@ -1,7 +1,7 @@
 import { bindAnalyticalNavigation, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import { assessmentLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
+import { assessmentLink, firewallCheckLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -10,11 +10,16 @@ import type {
   Approval, Assessment, Asset, Decision, FirewallEvidence, ReviewStatus, WorkspaceServices,
 } from './types';
 import {
-  advisoryIsStale, advisorySnapshotFor, authorityView, decisionAlternativesView, decisionIntelligenceFacts,
-  decisionReadinessView, evidenceSummaryView, executiveSummaryFacts, governanceIndicators,
-  hasPendingInformation, missingInformationView, policyContextView, riskContextView, sourceProductLabel,
+  advisoryIsStale, advisorySnapshotFor, authorityView, compareEvidence, decisionAlternativesView,
+  decisionIntelligenceFacts, decisionReadinessView, evidenceInventory, evidenceKindLabels,
+  evidenceSummaryView, executiveSummaryFacts, filterEvidence, governanceIndicators,
+  hasPendingInformation, informationLifecycleView, INTEGRITY_NOTES, integrityStateLabels,
+  missingInformationView, policyContextView, provenanceLabels, riskContextView, sourceProductLabel,
+  timelineView,
 } from './presentation';
-import type { AdvisoryContextSnapshot, DecisionAlternativeId } from './presentation';
+import type {
+  AdvisoryContextSnapshot, DecisionAlternativeId, EvidenceItem, IntegrityState,
+} from './presentation';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 
 type HumanGateServices = WorkspaceServices & {
@@ -90,7 +95,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let storedApproval = requestedApproval ? null : loadSelection('human-gate')?.approvalId;
   // R12.8.2-G-D15: level + previewed alternative ride along with the approval
   // selection (same namespaced store). Drafts/reasons are never persisted.
-  let level: 1 | 2 = (!requestedApproval && loadSelection('human-gate')?.level === '2') ? 2 : 1;
+  // R12.8.2-G-D16: level 3 restores evidence/event references only; they are
+  // revalidated against the selected approval before any use.
+  const storedLevel = !requestedApproval ? loadSelection('human-gate')?.level : undefined;
+  let level: 1 | 2 | 3 = storedLevel === '3' ? 3 : storedLevel === '2' ? 2 : 1;
   let selectedAlternative: DecisionAlternativeId | null = null;
   let selectedRiskCell: string | null = null;
   let advisoryContext: AdvisoryContextSnapshot | null = null;
@@ -98,6 +106,24 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   if (!requestedApproval) {
     const alt = loadSelection('human-gate')?.alternative;
     if (alt === 'approve' || alt === 'reject' || alt === 'information') selectedAlternative = alt;
+  }
+  let selectedEvidenceRef: string | null = null;
+  let selectedEventRef: string | null = null;
+  let compareRef: string | null = null;
+  let evidenceQuery = '';
+  let evidenceKind = '';
+  let evidenceSort: 'recent' | 'oldest' | 'kind' = 'recent';
+  let inspectorOpen = false;
+  let infoSubmitting = false;
+  let eiStateText = 'لم يُرسل طلب بعد في هذه المساحة.';
+  let eiAdvisoryContext: { approvalId: string; evidenceRef: string | null; integrity: IntegrityState | null } | null = null;
+  const unconfirmedInfo = new Set<string>();
+  let pendingInfoConfirmation: { approvalId: string; questions: string[]; rationale: string; dueInHours: number | null } | null = null;
+  if (!requestedApproval) {
+    const stored = loadSelection('human-gate');
+    selectedEvidenceRef = stored?.evidenceRef ?? null;
+    selectedEventRef = stored?.eventRef ?? null;
+    evidenceKind = stored?.evidenceKind ?? '';
   }
   let deciding = false;
   let advisoryRequest: object | undefined;
@@ -155,28 +181,84 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const dcSelectedAlt = root.querySelector<HTMLElement>('[data-hg-dc-selected-alt]');
   const dcHeading = root.querySelector<HTMLElement>('[data-hg-dc-heading]');
 
+  // --- R12.8.2-G-D16 Level-3 Evidence Investigation hosts -------------------
+  const levelView3 = root.querySelector<HTMLElement>('[data-hg-level-view="3"]');
+  const eiHeading = root.querySelector<HTMLElement>('[data-hg-ei-heading]');
+  const eiEvCount = root.querySelector<HTMLElement>('[data-hg-ev-count]');
+  const eiEvSearch = root.querySelector<HTMLInputElement>('[data-hg-ev-search]');
+  const eiEvKind = root.querySelector<HTMLSelectElement>('[data-hg-ev-kind]');
+  const eiEvSort = root.querySelector<HTMLSelectElement>('[data-hg-ev-sort]');
+  const eiEvClear = root.querySelector<HTMLButtonElement>('[data-hg-ev-clear]');
+  const eiEvEmpty = root.querySelector<HTMLElement>('[data-hg-ev-empty]');
+  const eiEvList = root.querySelector<HTMLElement>('[data-hg-ev-list]');
+  const eiCompareHost = root.querySelector<HTMLElement>('[data-hg-ev-compare]');
+  const eiTimeline = root.querySelector<HTMLElement>('[data-hg-timeline]');
+  const eiEventDetail = root.querySelector<HTMLElement>('[data-hg-event-detail]');
+  const eiMissing = root.querySelector<HTMLElement>('[data-hg-ei-missing]');
+  const eiRequests = root.querySelector<HTMLElement>('[data-hg-ei-requests]');
+  const eiEligibility = root.querySelector<HTMLElement>('[data-hg-ei-eligibility]');
+  const eiDraftNote = root.querySelector<HTMLElement>('[data-hg-ei-draft-note]');
+  const eiQuestions = root.querySelector<HTMLTextAreaElement>('[data-hg-ei-questions]');
+  const eiRationale = root.querySelector<HTMLInputElement>('[data-hg-ei-rationale]');
+  const eiDue = root.querySelector<HTMLSelectElement>('[data-hg-ei-due]');
+  const eiError = root.querySelector<HTMLElement>('[data-hg-ei-error]');
+  const eiState = root.querySelector<HTMLElement>('[data-hg-ei-state]');
+  const eiSubmit = root.querySelector<HTMLButtonElement>('[data-hg-ei-submit]');
+  const eiAdvisoryButton = root.querySelector<HTMLButtonElement>('[data-hg-advisory-l3]');
+  const eiAdvisoryResult = root.querySelector<HTMLElement>('[data-hg-ei-advisory-result]');
+  const eiProvenance = root.querySelector<HTMLElement>('[data-hg-ei-provenance]');
+  const eiAdvisoryStale = root.querySelector<HTMLElement>('[data-hg-ei-advisory-stale]');
+  const eiInspectorSlot = root.querySelector<HTMLElement>('[data-hg-inspector-slot]');
+  const eiInspector = root.querySelector<HTMLElement>('[data-hg-inspector]');
+  const eiInspectorDialog = root.querySelector<HTMLDialogElement>('[data-hg-inspector-dialog]');
+  const eiInspHeading = root.querySelector<HTMLElement>('[data-hg-insp-heading]');
+  const eiInspEmpty = root.querySelector<HTMLElement>('[data-hg-insp-empty]');
+  const eiInspBody = root.querySelector<HTMLElement>('[data-hg-insp-body]');
+  const eiInspRef = root.querySelector<HTMLElement>('[data-hg-insp-ref]');
+  const eiInspFacts = root.querySelector<HTMLElement>('[data-hg-insp-facts]');
+  const eiInspIntegrity = root.querySelector<HTMLElement>('[data-hg-insp-integrity]');
+  const eiInspRelations = root.querySelector<HTMLElement>('[data-hg-insp-relations]');
+  const eiInspLinks = root.querySelector<HTMLElement>('[data-hg-insp-links]');
+  const eiInspAsk = root.querySelector<HTMLButtonElement>('[data-hg-insp-ask]');
+  const eiInspCompare = root.querySelector<HTMLButtonElement>('[data-hg-insp-compare]');
+  const eiInspClose = root.querySelector<HTMLButtonElement>('[data-hg-insp-close]');
+  const eiInfoConfirmDialog = root.querySelector<HTMLDialogElement>('[data-hg-info-confirm-dialog]');
+  const eiInfoConfirmFacts = root.querySelector<HTMLElement>('[data-hg-info-confirm-facts]');
+  const eiInfoConfirmOk = root.querySelector<HTMLButtonElement>('[data-hg-info-confirm-ok]');
+  const eiInfoConfirmCancel = root.querySelector<HTMLButtonElement>('[data-hg-info-confirm-cancel]');
+  const eiNarrow = typeof window !== 'undefined' ? window.matchMedia('(max-width: 1100px)') : null;
+  if (eiEvList) bindAnalyticalNavigation(eiEvList, '[data-hg-evidence-item]', 'vertical');
+  if (eiTimeline) bindAnalyticalNavigation(eiTimeline, '[data-hg-timeline-item]', 'vertical');
+
   function persistSelection() {
     if (selectedId) saveSelection('human-gate', {
       approvalId: selectedId, level: String(level), alternative: selectedAlternative ?? undefined,
+      evidenceRef: selectedEvidenceRef ?? undefined,
+      eventRef: selectedEventRef ?? undefined,
+      evidenceKind: evidenceKind || undefined,
     });
   }
 
-  function setLevel(next: 1 | 2, focus = true) {
+  function setLevel(next: 1 | 2 | 3, focus = true) {
     level = next;
     if (levelView1) levelView1.hidden = next !== 1;
     if (levelView2) levelView2.hidden = next !== 2;
+    if (levelView3) levelView3.hidden = next !== 3;
     for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
       const active = button.dataset.hgLevelBtn === String(next);
       button.classList.toggle('hg-level-current', active);
       if (active) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
     }
     persistSelection();
-    const surface = next === 2 ? levelView2 : levelView1;
+    const surface = next === 3 ? levelView3 : next === 2 ? levelView2 : levelView1;
     if (surface) revealAigasSurface(surface);
     if (focus) {
-      if (next === 2) dcHeading?.focus({ preventScroll: false });
+      if (next === 3) eiHeading?.focus({ preventScroll: false });
+      else if (next === 2) dcHeading?.focus({ preventScroll: false });
       else requestTitle.focus({ preventScroll: false });
     }
+    if (next !== 3 && eiInspectorDialog?.open) eiInspectorDialog.close();
+    if (next === 3) syncInspectorSurface();
   }
 
   function showError(message = '') {
@@ -202,6 +284,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     rationale.disabled = !approval || approval.derived_status !== 'PENDING' || !writable || deciding;
     advisoryButton.disabled = !writable || !approval || approval.derived_status !== 'PENDING' || busy;
     if (dcAdvisoryButton) dcAdvisoryButton.disabled = advisoryButton.disabled;
+    if (eiAdvisoryButton) eiAdvisoryButton.disabled = advisoryButton.disabled;
     createForm.setAttribute('aria-busy', String(creating));
     for (const control of Array.from(createForm.elements)) {
       if (control instanceof HTMLButtonElement || control instanceof HTMLInputElement
@@ -223,14 +306,29 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
     if (dcProvenance) dcProvenance.textContent = '';
     if (dcAdvisoryStale) dcAdvisoryStale.hidden = true;
+    eiAdvisoryContext = null;
+    if (eiAdvisoryResult) {
+      eiAdvisoryResult.removeAttribute('aria-busy');
+      eiAdvisoryResult.textContent = 'لم يُطلب شرح بعد.';
+    }
+    if (eiProvenance) eiProvenance.textContent = '';
+    if (eiAdvisoryStale) eiAdvisoryStale.hidden = true;
   }
 
   function setSelected(id: string, focus = false) {
     closeConfirmation();
+    closeInfoConfirmation();
     unavailableApproval = false;
     if (selectedId !== id) {
       clearAdvisory();
       selectedAlternative = null;
+      selectedEvidenceRef = null;
+      selectedEventRef = null;
+      compareRef = null;
+      inspectorOpen = false;
+      eiStateText = 'لم يُرسل طلب بعد في هذه المساحة.';
+      if (eiError) eiError.textContent = '';
+      if (eiDraftNote) eiDraftNote.hidden = true;
     }
     selectedId = id;
     selectedRiskCell = null;
@@ -430,6 +528,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     if (confirmDialog?.open) confirmDialog.close();
   }
 
+  function closeInfoConfirmation() {
+    pendingInfoConfirmation = null;
+    if (eiInfoConfirmDialog?.open) eiInfoConfirmDialog.close();
+  }
+
   function renderCaseHeader(approval: Approval | null) {
     if (!caseId) return;
     if (!approval) {
@@ -517,7 +620,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
     const assessmentHref = approval.assessment ? assessmentLink(approval.assessment.id) : null;
     setState('2', assessmentHref, assessmentHref ? 'فتح التقييم المرتبط في محرك المخاطر' : 'لا يوجد تقييم مرتبط بهذا الطلب.');
-    setState('3', '#hg-info-request', 'فتح طلب المعلومات في هذه المساحة');
+    setState('3', null, approval ? 'متاح في المستوى 3 داخل هذه المساحة.' : 'اختر طلبًا أولًا.');
     const ledgerHref = approvalLedgerLink(approval);
     setState('4', ledgerHref, ledgerHref ? 'فتح حدث إنشاء الطلب في سجل الأدلة' : 'لا يتوفر حدث إنشاء مرتبط.');
   }
@@ -766,6 +869,412 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
   }
 
+  // --- R12.8.2-G-D16 Level-3 Evidence Investigation -------------------------
+  // Everything renders from the recorded approval snapshot through
+  // textContent/createElement only; selection never posts, and integrity is
+  // shown exactly as the presentation derivations computed it.
+  function syncInspectorSurface() {
+    if (!eiInspector || !eiInspectorSlot || !eiInspectorDialog) return;
+    const narrow = Boolean(eiNarrow?.matches);
+    if (eiInspClose) eiInspClose.hidden = !narrow;
+    if (narrow && inspectorOpen && selectedEvidenceRef) {
+      if (eiInspector.parentElement !== eiInspectorDialog) eiInspectorDialog.append(eiInspector);
+      if (!eiInspectorDialog.open) eiInspectorDialog.showModal();
+    } else {
+      if (eiInspector.parentElement !== eiInspectorSlot) eiInspectorSlot.append(eiInspector);
+      if (eiInspectorDialog.open) eiInspectorDialog.close();
+    }
+  }
+
+  function focusSelectedEvidenceButton() {
+    if (!eiEvList || !selectedEvidenceRef) return;
+    for (const button of Array.from(eiEvList.querySelectorAll<HTMLButtonElement>('[data-hg-evidence-item]'))) {
+      if (button.dataset.hgEvidenceItem === selectedEvidenceRef) {
+        button.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  function closeInspector() {
+    inspectorOpen = false;
+    syncInspectorSurface();
+    focusSelectedEvidenceButton();
+  }
+
+  function validateEiRefs(approval: Approval, inventory: EvidenceItem[]) {
+    if (selectedEvidenceRef && !inventory.some(item => item.ref === selectedEvidenceRef)) {
+      selectedEvidenceRef = null;
+      inspectorOpen = false;
+    }
+    if (compareRef && compareRef === selectedEvidenceRef) compareRef = null;
+    if (compareRef && !inventory.some(item => item.ref === compareRef)) compareRef = null;
+    const timeline = timelineView(approval);
+    if (selectedEventRef && !timeline.some(item => item.ref === selectedEventRef)) selectedEventRef = null;
+  }
+
+  function hashSpan(hash: string) {
+    const span = element('span', 'hg-hash', hash);
+    span.dir = 'ltr';
+    return span;
+  }
+
+  function renderEvidenceList(inventory: EvidenceItem[]) {
+    if (!eiEvList) return;
+    const filtered = filterEvidence(inventory, {
+      query: evidenceQuery, kind: (evidenceKind || '') as '' | EvidenceItem['kind'], sort: evidenceSort,
+    });
+    if (eiEvCount) eiEvCount.textContent = `${filtered.length} / ${inventory.length}`;
+    if (eiEvEmpty) eiEvEmpty.hidden = filtered.length > 0;
+    if (eiEvClear) eiEvClear.hidden = !(selectedEvidenceRef || evidenceQuery || evidenceKind);
+    const restore = captureResourceView(eiEvList, 'data-hg-evidence-item');
+    eiEvList.replaceChildren(...filtered.map(item => {
+      const li = element('li', 'hg-ev-item');
+      const button = element('button', 'hg-ev-btn');
+      button.type = 'button';
+      button.dataset.hgEvidenceItem = item.ref;
+      if (item.ref === selectedEvidenceRef) button.setAttribute('aria-current', 'true');
+      button.append(element('span', 'hg-ev-btn-title', item.title));
+      button.append(element('span', 'hg-ev-btn-detail', item.detail));
+      const meta = element('span', 'hg-ev-meta');
+      meta.append(element('span', 'hg-tag', evidenceKindLabels[item.kind]));
+      meta.append(element('span', 'hg-tag', item.sourceLabel));
+      if (item.recordedAt) meta.append(element('span', 'hg-tag', shortTime(item.recordedAt)));
+      if (item.availability !== 'available') {
+        meta.append(element('span', 'hg-tag', item.availability === 'restricted' ? 'مقيد الارتباط' : 'غير متاح'));
+      }
+      const integrity = element('span', 'hg-tag', integrityStateLabels[item.integrityState]);
+      integrity.dataset.integrity = item.integrityState;
+      meta.append(integrity);
+      button.append(meta);
+      button.addEventListener('click', () => selectEvidence(item.ref));
+      li.append(button);
+      return li;
+    }));
+    restore();
+  }
+
+  function selectEvidence(ref: string) {
+    selectedEvidenceRef = ref;
+    inspectorOpen = true;
+    persistSelection();
+    renderInvestigation(selected());
+    syncInspectorSurface();
+    if (eiNarrow?.matches && eiInspectorDialog?.open) eiInspHeading?.focus({ preventScroll: true });
+    else focusSelectedEvidenceButton();
+  }
+
+  function renderInspector(item: EvidenceItem | null) {
+    if (!eiInspector) return;
+    const hasItem = Boolean(item);
+    if (eiInspEmpty) eiInspEmpty.hidden = hasItem;
+    if (eiInspBody) eiInspBody.hidden = !hasItem;
+    if (!item) return;
+    if (eiInspRef) eiInspRef.textContent = item.ref;
+    eiInspFacts?.replaceChildren(
+      factRow('النوع', evidenceKindLabels[item.kind]),
+      factRow('المصدر', item.sourceLabel),
+      factRow('المورد المرتبط', item.relatedLabel ?? 'غير مسجّل'),
+      factRow('الوصف المسجل', item.detail),
+      factRow('وقت التسجيل', item.recordedAt ? shortTime(item.recordedAt) : 'غير مسجّل في العقد'),
+      factRow('النسخة المسجلة', item.recordedVersion ?? 'غير مسجّلة'),
+      factRow('حالة التوفر', item.availability === 'available' ? 'متاح' : item.availability === 'restricted' ? 'مقيد الارتباط' : 'غير متاح'),
+      ...(item.availabilityNote ? [factRow('ملاحظة التوفر', item.availabilityNote)] : []),
+      factRow('المنشأ والمصدر الأصلي', provenanceLabels[item.provenance]),
+    );
+    if (eiInspIntegrity) {
+      eiInspIntegrity.replaceChildren();
+      const stateLine = element('span');
+      stateLine.append(element('strong', undefined, 'حالة السلامة: '), document.createTextNode(integrityStateLabels[item.integrityState]));
+      eiInspIntegrity.append(stateLine);
+      eiInspIntegrity.append(element('span', undefined, item.integrityNote));
+      if (item.integrityHash) {
+        const line = element('span');
+        line.append(document.createTextNode('البصمة المسجلة: '), hashSpan(item.integrityHash));
+        eiInspIntegrity.append(line);
+      }
+    }
+    eiInspRelations?.replaceChildren(...item.relationships.map(text => element('li', undefined, text)));
+    if (eiInspLinks) {
+      eiInspLinks.replaceChildren();
+      const addLink = (href: string | null, label: string) => {
+        if (!href) return;
+        const link = element('a', 'hg-inline-link', label);
+        link.href = href;
+        eiInspLinks.append(link);
+      };
+      if (item.linkKind === 'assessment') addLink(item.linkId ? assessmentLink(item.linkId) : null, 'فتح التقييم المرتبط في محرك المخاطر');
+      if (item.linkKind === 'event') addLink(item.linkId ? ledgerEventLink(item.linkId) : null, 'فتح الحدث في سجل الأدلة');
+      if (item.linkKind === 'firewall') addLink(item.linkId ? firewallCheckLink(item.linkId) : null, 'فتح فحص جدار الحماية المرتبط');
+    }
+  }
+
+  function renderCompare(inventory: EvidenceItem[]) {
+    if (!eiCompareHost) return;
+    eiCompareHost.replaceChildren();
+    const first = inventory.find(item => item.ref === compareRef) ?? null;
+    const second = inventory.find(item => item.ref === selectedEvidenceRef) ?? null;
+    if (!first) return;
+    if (!second || first.ref === second.ref) {
+      const hint = element('div', 'hg-compare-box');
+      hint.append(element('h5', undefined, 'مقارنة الأدلة'));
+      hint.append(element('p', 'hg-dc-note',
+        'أساس المقارنة محدد. اختر دليلًا آخر من القائمة لمقارنة الحقول والإصدارات والتواريخ جنبًا إلى جنب.'));
+      const clear = element('button', 'btn-secondary hg-compare-clear', 'مسح أساس المقارنة');
+      clear.type = 'button';
+      clear.addEventListener('click', () => {
+        compareRef = null;
+        persistSelection();
+        renderInvestigation(selected());
+        focusSelectedEvidenceButton();
+      });
+      hint.append(clear);
+      eiCompareHost.append(hint);
+      return;
+    }
+    const comparison = compareEvidence(first, second);
+    const box = element('div', 'hg-compare-box');
+    const heading = element('h5', undefined, 'مقارنة الأدلة المحددة');
+    const clear = element('button', 'btn-secondary hg-compare-clear', 'مسح المقارنة');
+    clear.type = 'button';
+    clear.addEventListener('click', () => {
+      compareRef = null;
+      persistSelection();
+      renderInvestigation(selected());
+      focusSelectedEvidenceButton();
+    });
+    box.append(heading);
+    box.append(element('p', 'hg-dc-note', comparison.note));
+    const wrap = element('div', 'hg-compare-wrap');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'جدول مقارنة الأدلة');
+    const table = element('table', 'hg-dc-table');
+    const thead = element('thead');
+    const headRow = element('tr');
+    for (const label of ['الحقل', first.title, second.title]) {
+      const th = element('th', undefined, label);
+      th.setAttribute('scope', 'col');
+      headRow.append(th);
+    }
+    thead.append(headRow);
+    const tbody = element('tbody');
+    for (const row of comparison.rows) {
+      const tr = element('tr');
+      const th = element('th', undefined, row.field);
+      th.setAttribute('scope', 'row');
+      tr.append(th, element('td', undefined, row.first), element('td', undefined, row.second));
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    wrap.append(table);
+    box.append(wrap, clear);
+    eiCompareHost.append(box);
+  }
+
+  function renderTimelineSection(approval: Approval) {
+    if (!eiTimeline) return;
+    const timeline = timelineView(approval);
+    const restore = captureResourceView(eiTimeline, 'data-hg-timeline-item');
+    eiTimeline.replaceChildren(...timeline.map(item => {
+      const li = element('li');
+      const button = element('button', 'hg-timeline-btn');
+      button.type = 'button';
+      button.dataset.hgTimelineItem = item.ref;
+      if (item.ref === selectedEventRef) button.setAttribute('aria-current', 'true');
+      const seq = element('span', 'hg-timeline-seq', `#${item.sequenceNo}`);
+      seq.dir = 'ltr';
+      button.append(seq);
+      button.append(element('span', undefined, item.label));
+      button.append(element('span', 'hg-ev-btn-detail', shortTime(item.recordedAt)));
+      const tag = element('span', 'hg-tag', integrityStateLabels[item.integrityState]);
+      tag.dataset.integrity = item.integrityState;
+      button.append(tag);
+      button.addEventListener('click', () => {
+        selectedEventRef = item.ref;
+        persistSelection();
+        renderInvestigation(selected());
+        const host = eiTimeline;
+        for (const candidate of Array.from(host.querySelectorAll<HTMLButtonElement>('[data-hg-timeline-item]'))) {
+          if (candidate.dataset.hgTimelineItem === item.ref) candidate.focus({ preventScroll: true });
+        }
+      });
+      li.append(button);
+      return li;
+    }));
+    restore();
+    if (!timeline.length) {
+      eiTimeline.replaceChildren(element('li', 'hg-empty', 'لا أحداث مسجّلة مرتبطة بهذا الطلب بعد.'));
+    }
+    renderEventDetail(approval);
+  }
+
+  function renderEventDetail(approval: Approval) {
+    if (!eiEventDetail) return;
+    eiEventDetail.replaceChildren();
+    const timeline = timelineView(approval);
+    const item = timeline.find(entry => entry.ref === selectedEventRef) ?? null;
+    if (!item) {
+      eiEventDetail.append(element('p', 'hg-dc-note', 'اختر حدثًا من الخط الزمني لعرض تفاصيله المسجلة.'));
+      return;
+    }
+    const event = approval.events.find(candidate => `event:${candidate.id}` === item.ref) ?? null;
+    const titleType = element('span', 'hg-event-detail-title');
+    titleType.append(element('strong', undefined, `${item.label} · `), document.createTextNode(item.eventType));
+    eiEventDetail.append(titleType);
+    eiEventDetail.append(
+      factRowLike('التسلسل المسجل', `#${item.sequenceNo}`),
+      factRowLike('وقت التسجيل', shortTime(item.recordedAt)),
+      factRowLike('العلاقة بالطلب', item.direct ? 'مسجّل على الطلب مباشرة وفق حمولة الحدث' : 'مرتبط ضمن أحداث الطلب'),
+      factRowLike('النتيجة المسجلة', item.outcomeText ?? 'غير مسجّلة في حمولة الحدث'),
+      factRowLike('حالة السلامة', integrityStateLabels[item.integrityState]),
+    );
+    const hashLine = element('p', 'hg-dc-note');
+    hashLine.append(document.createTextNode('بصمة الحدث: '), hashSpan(item.hash));
+    eiEventDetail.append(hashLine);
+    const prevLine = element('p', 'hg-dc-note');
+    prevLine.append(
+      document.createTextNode(item.previousHash ? 'بصمة الحدث السابق: ' : 'بصمة الحدث السابق: '),
+      item.previousHash ? hashSpan(item.previousHash) : document.createTextNode('لا توجد (أول حدث في السلسلة أو غير معروضة)'),
+    );
+    eiEventDetail.append(prevLine);
+    eiEventDetail.append(element('p', 'hg-dc-note', INTEGRITY_NOTES[item.integrityState]));
+    if (event) {
+      const href = ledgerEventLink(event.id);
+      if (href) {
+        const link = element('a', 'hg-inline-link', 'فتح الحدث في سجل الأدلة');
+        link.href = href;
+        eiEventDetail.append(link);
+      }
+    }
+  }
+
+  function factRowLike(term: string, value: string) {
+    const row = element('p', 'hg-dc-note', `${term}: ${value}`);
+    return row;
+  }
+
+  function renderMissingEi(approval: Approval) {
+    if (!eiMissing) return;
+    const items = missingInformationView(approval);
+    eiMissing.replaceChildren(...items.map(item => {
+      const li = element('li');
+      const tag = element('span', 'hg-dc-tag',
+        item.kind === 'required' ? 'مطلوبة' : item.kind === 'unavailable' ? 'غير مسجّلة' : 'داعمة اختيارية');
+      li.append(tag, document.createTextNode(item.text));
+      if (item.askDraft) {
+        const ask = element('button', 'btn-secondary hg-missing-ask', 'اطلب هذه المعلومة');
+        ask.type = 'button';
+        ask.addEventListener('click', () => prefillInfoRequest(item.askDraft));
+        li.append(ask);
+      }
+      return li;
+    }));
+  }
+
+  function renderLifecycleEi(approval: Approval) {
+    if (!eiRequests) return;
+    const rows = informationLifecycleView(approval);
+    eiRequests.replaceChildren();
+    if (!rows.length) {
+      eiRequests.append(element('p', 'hg-empty', 'لا طلبات معلومات مسجّلة لهذا الطلب بعد.'));
+      return;
+    }
+    const stateLabels: Record<string, string> = {
+      OPEN: 'مفتوح', RESPONDED: 'تم الرد', EXPIRED: 'منتهٍ', CANCELLED: 'ملغٍ',
+    };
+    for (const row of rows) {
+      const article = element('article', 'hg-request-item');
+      const heading = element('h5', undefined,
+        `طلب معلومات · ${stateLabels[row.effectiveState] ?? row.effectiveState}`);
+      article.append(heading);
+      if (row.questions.length) {
+        article.append(element('p', 'hg-dc-note', `الأسئلة: ${row.questions.join(' · ')}`));
+      }
+      if (row.rationale) article.append(element('p', 'hg-dc-note', `المبرّر المسجّل: ${row.rationale}`));
+      article.append(element('p', 'hg-dc-note', `أُنشئ: ${row.respondedAt || row.requestedAt ? shortTime(row.requestedAt) : 'غير مسجّل'}`));
+      if (row.dueAt) article.append(element('p', 'hg-dc-note', `المهلة المسجّلة: ${shortTime(row.dueAt)}`));
+      if (row.responseText) {
+        article.append(element('p', 'hg-dc-note', `الرد المسجّل في ${row.respondedAt ? shortTime(row.respondedAt) : 'وقت غير مسجّل'} (معلومة مقدّمة من مستخدم، ليست توثيقًا تشفيريًا):`));
+        const response = element('p', undefined, row.responseText);
+        response.dir = 'auto';
+        article.append(response);
+        if (row.responseEvidenceCount > 0) {
+          article.append(element('p', 'hg-dc-note', `مراجع أدلة مذكورة في الرد: ${row.responseEvidenceCount} — لا تُتحقق سلامتها في هذا العرض.`));
+        }
+      }
+      eiRequests.append(article);
+    }
+  }
+
+  function syncInfoForm(approval: Approval | null) {
+    const view = approval ? authorityView(approval, writable, unconfirmedInfo.has(approval.id)) : null;
+    const can = Boolean(view?.canRequestInformation);
+    if (eiEligibility) {
+      eiEligibility.textContent = !approval ? 'اختر طلبًا لعرض أهلية طلب المعلومات.'
+        : can ? 'أنت مخوّل بفتح طلب معلومات على هذا الطلب الآن؛ سيُسجّل الخادم الطلب دون تغيير حالة الطلب.'
+          : view?.pendingInfo ? 'يوجد طلب معلومات مفتوح؛ لا يمكن فتح طلب ثانٍ قبل اكتماله وفق العقد الحالي.'
+            : approval && unconfirmedInfo.has(approval.id)
+              ? 'نتيجة إرسال سابق غير مؤكدة؛ حدّث البيانات لمراجعة السجل قبل أي طلب جديد.'
+              : view?.blockText ?? 'طلب المعلومات غير متاح لهذا الحساب الآن.';
+    }
+    if (eiSubmit) eiSubmit.disabled = !can || infoSubmitting || deciding || asking();
+    for (const field of [eiQuestions, eiRationale, eiDue]) {
+      if (field) field.disabled = infoSubmitting;
+    }
+    if (eiState) eiState.textContent = eiStateText;
+  }
+
+  function prefillInfoRequest(draft: string) {
+    if (!eiQuestions) return;
+    closeInspector();
+    const current = eiQuestions.value.trim();
+    eiQuestions.value = current && !current.includes(draft) ? `${eiQuestions.value.replace(/\s+$/, '')}\n${draft}` : current || draft;
+    if (eiDraftNote) eiDraftNote.hidden = false;
+    eiQuestions.scrollIntoView({ block: 'center' });
+    eiQuestions.focus({ preventScroll: true });
+  }
+
+  function renderInvestigation(approval: Approval | null) {
+    if (!eiEvList) return;
+    const inventory = approval ? evidenceInventory(approval) : [];
+    if (approval) validateEiRefs(approval, inventory);
+    if (eiEvKind) {
+      const present = [...new Set(inventory.map(item => item.kind))];
+      eiEvKind.replaceChildren(
+        new Option('كل الأنواع', ''),
+        ...present.map(kind => new Option(evidenceKindLabels[kind], kind)),
+      );
+      eiEvKind.value = present.includes(evidenceKind as EvidenceItem['kind']) ? evidenceKind : '';
+      evidenceKind = eiEvKind.value;
+    }
+    if (eiEvSort) eiEvSort.value = evidenceSort;
+    renderEvidenceList(inventory);
+    const selectedItem = inventory.find(item => item.ref === selectedEvidenceRef) ?? null;
+    renderInspector(selectedItem);
+    renderCompare(inventory);
+    if (approval) {
+      renderTimelineSection(approval);
+      renderMissingEi(approval);
+      renderLifecycleEi(approval);
+    } else {
+      eiTimeline?.replaceChildren(element('li', 'hg-empty', 'اختر طلبًا لعرض أحداثه المرتبطة.'));
+      if (eiEventDetail) eiEventDetail.replaceChildren(element('p', 'hg-dc-note', 'اختر طلبًا أولًا.'));
+      eiMissing?.replaceChildren(element('li', 'hg-empty', 'اختر طلبًا لعرض المعلومات الناقصة.'));
+      eiRequests?.replaceChildren();
+      if (eiRequests) eiRequests.append(element('p', 'hg-empty', 'اختر طلبًا لعرض طلبات معلوماته.'));
+    }
+    syncInfoForm(approval);
+    if (eiAdvisoryStale) {
+      const stale = Boolean(eiAdvisoryContext && approval
+        && (eiAdvisoryContext.approvalId !== approval.id
+          || eiAdvisoryContext.evidenceRef !== selectedEvidenceRef
+          || eiAdvisoryContext.integrity !== (selectedItem?.integrityState ?? null)));
+      eiAdvisoryStale.hidden = !stale;
+    }
+    syncInspectorSurface();
+  }
+
   function renderQueue() {
     const query = search.value.trim().toLowerCase();
     const status = statusFilter.value;
@@ -908,6 +1417,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderAuthority(approval);
     renderProgressCards(approval);
     renderDecisionContext(approval);
+    renderInvestigation(approval);
     renderRequest(approval);
     renderOutcome(approval);
     renderEvents(approval);
@@ -1109,6 +1619,20 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
           : '';
       }
       if (dcAdvisoryStale && advisoryIsStale(advisoryContext, selected())) dcAdvisoryStale.hidden = false;
+      if (target === eiAdvisoryResult && eiAdvisoryResult) {
+        const item = evidenceInventory(selected()).find(entry => entry.ref === selectedEvidenceRef) ?? null;
+        eiAdvisoryContext = {
+          approvalId: requestedId, evidenceRef: selectedEvidenceRef,
+          integrity: item?.integrityState ?? null,
+        };
+        if (eiProvenance) {
+          eiProvenance.textContent = `سياق الشرح الاستشاري: الطلب REQ-${shortId(requestedId).toUpperCase()}`
+            + ` · الدليل ${selectedEvidenceRef ?? 'غير محدد'}`
+            + ` · حالة السلامة المعروضة ${item ? integrityStateLabels[item.integrityState] : 'غير متاحة'}`
+            + ` · النموذج ${result.model} · مرجع الاستدلال ${shortId(result.inference_id)} · سلطة استشارية فقط`;
+        }
+        if (eiAdvisoryStale) eiAdvisoryStale.hidden = true;
+      }
       await services.refresh();
     } catch (cause) {
       if (advisoryRequest === request && selectedId === requestedId) {
@@ -1130,26 +1654,24 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     if (dcAdvisoryResult) void requestAdvisory(dcAdvisoryResult);
   });
 
-  // Level navigation (D15): levels 1-2 are in-place views of the same case;
-  // level 3 jumps to the existing information-request workspace in Level 1.
+  // Level navigation (D15/D16): levels 1-3 are in-place views of the same
+  // case under the shared header; level 3 is the evidence investigation
+  // workspace itself, not a jump to another surface.
   for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
-    button.addEventListener('click', () => setLevel(button.dataset.hgLevelBtn === '2' ? 2 : 1));
+    button.addEventListener('click', () => {
+      const target = button.dataset.hgLevelBtn;
+      setLevel(target === '3' ? 3 : target === '2' ? 2 : 1);
+    });
   }
   for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-goto-level]'))) {
     button.addEventListener('click', () => {
       const target = button.dataset.hgGotoLevel;
-      if (target === '2') setLevel(2);
+      if (target === '3') setLevel(3);
+      else if (target === '2') setLevel(2);
       else if (target === '1') setLevel(1);
-      else if (target === '3') {
-        setLevel(1, false);
-        const panel = root.querySelector<HTMLElement>('[data-info-request-panel]');
-        const select = root.querySelector<HTMLSelectElement>('[data-info-request-approval]');
-        panel?.scrollIntoView({ block: 'start' });
-        select?.focus({ preventScroll: true });
-      }
     });
   }
-  if (level === 2) setLevel(2, false);
+  if (level !== 1) setLevel(level, false);
 
   // Alternative preview selection is local only: it never touches the
   // decision radios, the rationale, or any server state.
@@ -1173,6 +1695,180 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   dcRiskClear?.addEventListener('click', () => {
     selectedRiskCell = null;
     renderRiskContext(selected());
+  });
+
+  // --- R12.8.2-G-D16 Level-3 wiring -----------------------------------------
+  // Local only: searching, filtering, selecting and comparing never post.
+  // The information-request form is the single write path and always passes
+  // through its confirmation dialog with a fresh authority recheck.
+  eiEvSearch?.addEventListener('input', () => {
+    evidenceQuery = eiEvSearch.value;
+    renderInvestigation(selected());
+  });
+  eiEvKind?.addEventListener('change', () => {
+    evidenceKind = eiEvKind.value;
+    persistSelection();
+    renderInvestigation(selected());
+  });
+  eiEvSort?.addEventListener('change', () => {
+    const value = eiEvSort.value;
+    evidenceSort = value === 'oldest' || value === 'kind' ? value : 'recent';
+    renderInvestigation(selected());
+  });
+  eiEvClear?.addEventListener('click', () => {
+    evidenceQuery = '';
+    evidenceKind = '';
+    selectedEvidenceRef = null;
+    compareRef = null;
+    inspectorOpen = false;
+    if (eiEvSearch) eiEvSearch.value = '';
+    persistSelection();
+    renderInvestigation(selected());
+    eiEvSearch?.focus({ preventScroll: true });
+  });
+  eiInspClose?.addEventListener('click', () => closeInspector());
+  eiInspectorDialog?.addEventListener('close', () => {
+    if (!inspectorOpen) return;
+    inspectorOpen = false;
+    syncInspectorSurface();
+    focusSelectedEvidenceButton();
+  });
+  eiNarrow?.addEventListener?.('change', () => syncInspectorSurface());
+  eiInspAsk?.addEventListener('click', () => {
+    const item = evidenceInventory(selected()).find(entry => entry.ref === selectedEvidenceRef) ?? null;
+    if (!item) return;
+    const drafts: Record<EvidenceItem['kind'], string> = {
+      asset: 'ما بيانات الأصل المرتبط الموثقة حاليًا ونسخته الحالية؟',
+      assessment: 'ما أساس تقييم المخاطر المرتبط ومنهجيته ووقت تسجيله؟',
+      firewall: 'ما قاعدة فحص جدار الحماية ونسختها وسبب النتيجة المسجلة؟',
+      event: `ما تفاصيل الحدث المسجل ${item.relatedLabel ?? ''} المرتبط بهذا الطلب؟`,
+      'information-response': 'ما مصدر المعلومة المقدمة في الاستجابة المسجلة لهذا الطلب؟',
+    };
+    prefillInfoRequest(drafts[item.kind]);
+  });
+  eiInspCompare?.addEventListener('click', () => {
+    if (!selectedEvidenceRef) return;
+    compareRef = selectedEvidenceRef;
+    persistSelection();
+    renderInvestigation(selected());
+    focusSelectedEvidenceButton();
+  });
+  eiAdvisoryButton?.addEventListener('click', () => {
+    if (eiAdvisoryResult) void requestAdvisory(eiAdvisoryResult);
+  });
+
+  function setEiError(message: string) {
+    if (eiError) eiError.textContent = message;
+  }
+
+  async function executeInfoRequest(pending: NonNullable<typeof pendingInfoConfirmation>) {
+    const approval = selected();
+    if (!approval || approval.id !== pending.approvalId || infoSubmitting) return;
+    infoSubmitting = true;
+    eiStateText = 'جارٍ إرسال طلب المعلومات…';
+    setEiError('');
+    syncInfoForm(approval);
+    syncControls();
+    try {
+      await services.post(`approvals/${approval.id}/information-requests`, {
+        questions: pending.questions,
+        rationale: pending.rationale,
+        ...(pending.dueInHours ? { due_in_hours: pending.dueInHours } : {}),
+      });
+      eiStateText = 'تم إنشاء طلب المعلومات المسجل؛ راجع حالته في قائمة الطلبات المسجّلة.';
+      if (eiQuestions) eiQuestions.value = '';
+      if (eiRationale) eiRationale.value = '';
+      if (eiDue) eiDue.value = '';
+      if (eiDraftNote) eiDraftNote.hidden = true;
+      await services.refresh();
+    } catch (cause) {
+      if (cause instanceof LabRequestError && cause.unknownOutcome) {
+        unconfirmedInfo.add(approval.id);
+        eiStateText = 'نتيجة الإرسال غير مؤكدة؛ لا تُعد إرسالًا. حدّث البيانات لمراجعة السجل قبل أي طلب جديد.';
+      } else {
+        eiStateText = 'تعذر إنشاء الطلب.';
+      }
+      setEiError((cause as Error).message);
+      await services.refresh().catch(() => undefined);
+    } finally {
+      infoSubmitting = false;
+      renderInvestigation(selected());
+      syncControls();
+    }
+  }
+
+  eiSubmit?.addEventListener('click', () => {
+    const approval = selected();
+    if (!approval || infoSubmitting) return;
+    const view = authorityView(approval, writable, unconfirmedInfo.has(approval.id));
+    if (!view.canRequestInformation) {
+      setEiError(view.pendingInfo
+        ? 'يوجد طلب معلومات مفتوح لهذا الطلب؛ لا يمكن فتح طلب ثانٍ قبل اكتماله.'
+        : view.blockText ?? 'طلب المعلومات غير متاح لهذا الحساب الآن.');
+      return;
+    }
+    const questions = (eiQuestions?.value ?? '').split('\n').map(line => line.trim()).filter(line => line.length >= 2);
+    if (!questions.length) {
+      setEiError('اكتب سؤالًا واحدًا على الأقل (سطر لكل سؤال).');
+      eiQuestions?.focus();
+      return;
+    }
+    if (questions.length > 5) {
+      setEiError('يمكن إرسال حتى 5 أسئلة في الطلب الواحد.');
+      eiQuestions?.focus();
+      return;
+    }
+    if (questions.some(line => line.length > 300)) {
+      setEiError('كل سؤال بحد أقصى 300 حرف وفق العقد الحالي.');
+      eiQuestions?.focus();
+      return;
+    }
+    const rationale = eiRationale?.value.trim() ?? '';
+    if (rationale.length < 2) {
+      setEiError('اكتب مبرّر طلب المعلومات.');
+      eiRationale?.focus();
+      return;
+    }
+    const dueRaw = eiDue?.value ?? '';
+    const dueInHours = dueRaw ? Number(dueRaw) : null;
+    pendingInfoConfirmation = { approvalId: approval.id, questions, rationale, dueInHours };
+    setEiError('');
+    eiInfoConfirmFacts?.replaceChildren(
+      factRow('معرف الطلب', 'REQ-' + shortId(approval.id).toUpperCase()),
+      factRow('عنوان الطلب', approval.title),
+      factRow('الأسئلة', questions.join(' · ')),
+      factRow('المبرّر', rationale),
+      factRow('المهلة المسجّلة', dueInHours ? `خلال ${dueInHours} ساعة` : 'غير مسجّلة'),
+      factRow('حالة الطلب الآن', statusLabels[approval.derived_status] ?? approval.derived_status),
+    );
+    if (eiInfoConfirmDialog && !eiInfoConfirmDialog.open) eiInfoConfirmDialog.showModal();
+    eiInfoConfirmOk?.focus();
+  });
+
+  eiInfoConfirmOk?.addEventListener('click', async () => {
+    const pending = pendingInfoConfirmation;
+    closeInfoConfirmation();
+    if (!pending) return;
+    const approval = selected();
+    const view = approval ? authorityView(approval, writable, unconfirmedInfo.has(approval.id)) : null;
+    if (!approval || approval.id !== pending.approvalId || approval.derived_status !== 'PENDING'
+      || !view?.canRequestInformation || infoSubmitting) {
+      setEiError('تغيّر الطلب أو حالته أو صلاحيتك أثناء التأكيد؛ أُلغي التأكيد القديم. راجع الطلب الحالي قبل أي إرسال.');
+      renderInvestigation(selected());
+      eiSubmit?.focus({ preventScroll: true });
+      return;
+    }
+    await executeInfoRequest(pending);
+  });
+
+  eiInfoConfirmCancel?.addEventListener('click', () => {
+    closeInfoConfirmation();
+    eiSubmit?.focus({ preventScroll: true });
+  });
+
+  eiInfoConfirmDialog?.addEventListener('cancel', () => {
+    pendingInfoConfirmation = null;
+    eiSubmit?.focus({ preventScroll: true });
   });
 
   chips.forEach(chip => chip.addEventListener('click', () => {
@@ -1234,7 +1930,10 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   // D14.1: a session ending while the confirmation dialog is open must drop
   // the pending payload; the server remains the authority on any new attempt.
-  document.addEventListener('workspace-session-ended', () => closeConfirmation());
+  document.addEventListener('workspace-session-ended', () => {
+    closeConfirmation();
+    closeInfoConfirmation();
+  });
 
   document.addEventListener('workspace-write-reconciled', event => {
     const path = (event as CustomEvent<{ path: string }>).detail.path;
@@ -1244,6 +1943,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
     const decision = /^approvals\/([^/]+)\/decision$/.exec(path);
     if (decision) unconfirmedDecisions.delete(decision[1]);
+    const infoCreate = /^approvals\/([^/]+)\/information-requests$/.exec(path);
+    if (infoCreate) {
+      unconfirmedInfo.delete(infoCreate[1]);
+      eiStateText = 'أكد الخادم حفظ طلب المعلومات السابق.';
+    }
     syncControls();
   });
 
@@ -1271,6 +1975,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       approvals = [];
       selectedId = null;
       clearAdvisory();
+      closeInfoConfirmation();
       loadState.hidden = false;
       loadState.textContent = message;
       render();
@@ -1326,6 +2031,17 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       if (pendingConfirmation && (!current || current.id !== pendingConfirmation.approvalId
         || current.derived_status !== 'PENDING' || !current.can_decide)) {
         closeConfirmation();
+      }
+      if (pendingInfoConfirmation && (!current || current.id !== pendingInfoConfirmation.approvalId
+        || current.derived_status !== 'PENDING'
+        || !authorityView(current, writable, false).canRequestInformation)) {
+        closeInfoConfirmation();
+      }
+      if (current) {
+        validateEiRefs(current, evidenceInventory(current));
+        if (current.information_requests?.some(row => (row.effective_state ?? row.state ?? row.status) === 'OPEN')) {
+          unconfirmedInfo.delete(current.id);
+        }
       }
       if (previous && current && previous.id !== current.id) selectedAlternative = null;
       if (current) persistSelection();

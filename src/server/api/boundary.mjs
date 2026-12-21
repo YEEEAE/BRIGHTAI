@@ -3,7 +3,15 @@ import { errorSchema, firewallErrorEvidence, idempotencyKeySchema, queryMatches 
 import { queryShape, resolveRoute } from './routes.mjs';
 import { protectText } from '../secure-chat/policy.mjs';
 
-const keyedCreates = new Set(['/app/api/trial/workspace/assets', '/app/api/trial/workspace/assessments', '/app/api/trial/workspace/approvals', '/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel', '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist']);
+const keyedCreates = new Set([
+  '/app/api/trial/workspace/assets', '/app/api/trial/workspace/assessments', '/app/api/trial/workspace/approvals',
+  // R12.8.2-G-D16: E-HG-07 information-request creation is a receipted command
+  // (commandOperation -> 'trial.information-request.create'); the client's
+  // Idempotency-Key must reach the service instead of failing at the boundary.
+  '/app/api/trial/workspace/approvals/[approvalId]/information-requests',
+  '/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel',
+  '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist',
+]);
 
 const statusErrors = {
   400: ['INVALID_REQUEST', 'بيانات الطلب غير صالحة.'],

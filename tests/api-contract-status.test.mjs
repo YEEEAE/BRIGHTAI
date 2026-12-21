@@ -127,6 +127,30 @@ test('idempotency keys are only accepted where the contract declares them', asyn
   assert.equal((await assertEnvelope(malformed, 400)).code, 'INVALID_IDEMPOTENCY_KEY');
 });
 
+test('GD16: information-request creation accepts its receipt idempotency key at the boundary', async () => {
+  // E-HG-07 is a receipted command (trial.information-request.create); the
+  // client always sends Idempotency-Key. The boundary must pass it through.
+  const path = `/app/api/trial/workspace/approvals/${uuid}/information-requests`;
+  const request = new Request('https://brightai.live' + path + '/', {
+    method: 'POST', headers: { 'Idempotency-Key': uuid, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ questions: ['سؤال اصطناعي؟'], rationale: 'مبرر اصطناعي' }),
+  });
+  let reached = 0;
+  const response = await apiBoundary(request, path, () => {
+    reached += 1;
+    return Response.json({ information_request: { id: uuid, state: 'OPEN' } }, { status: 200 });
+  });
+  assert.equal(response.status, 200);
+  assert.equal(reached, 1);
+  // A malformed key on the same route is still refused before any write.
+  const malformed = await apiBoundary(new Request('https://brightai.live' + path + '/', {
+    method: 'POST', headers: { 'Idempotency-Key': 'contains space' },
+  }), path, () => { reached += 1; return Response.json({}, { status: 200 }); });
+  assert.equal(malformed.status, 400);
+  assert.equal((await malformed.json()).code, 'INVALID_IDEMPOTENCY_KEY');
+  assert.equal(reached, 1);
+});
+
 test('boundary maps stored-state 409 and validation 422 without inventing success', async () => {
   const request = new Request('https://brightai.live/app/api/risk-engine/assets/' + uuid + '/', { method: 'PATCH' });
   const conflict = await apiBoundary(request, '/app/api/risk-engine/assets/' + uuid, () => Response.json({
