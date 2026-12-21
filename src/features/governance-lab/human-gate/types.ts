@@ -42,6 +42,7 @@ export type FirewallEvidence = {
 
 export type ApprovalEvent = {
   id: string;
+  tenant_id?: string;
   sequence_no: number;
   event_type: string;
   hash: string;
@@ -73,6 +74,10 @@ export type LedgerIntegrityView = {
   checked: number;
   head?: string | null;
   index?: number;
+  event_coverage?: Array<Pick<ApprovalEvent, 'id' | 'hash' | 'sequence_no'> & {
+    tenant_id: string;
+    position: number;
+  }>;
 };
 
 export type Approval = {

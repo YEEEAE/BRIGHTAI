@@ -177,7 +177,7 @@ test('DC: evidence summary never presents the approval id as a ledger event', ()
 
 test('DC: advisory snapshot goes stale when identity, state or assessment changes', () => {
   const snapshot = advisorySnapshotFor(base);
-  assert.deepEqual(snapshot, { approvalId: base.id, derivedStatus: 'PENDING', assessmentId: assessment.id });
+  assert.deepEqual({ ...snapshot, context: undefined }, { context: undefined, approvalId: base.id, derivedStatus: 'PENDING', assessmentId: assessment.id });
   assert.equal(advisoryIsStale(snapshot, base), false);
   assert.equal(advisoryIsStale(snapshot, { ...base, id: 'eeeeeee5-5555-4555-8555-555555555555' }), true);
   assert.equal(advisoryIsStale(snapshot, { ...base, derived_status: 'APPROVED' }), true);

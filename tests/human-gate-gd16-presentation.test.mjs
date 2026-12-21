@@ -26,7 +26,7 @@ const assessment = {
 };
 const hash = n => String(n).padStart(64, '0');
 const event = (n, type, payload = {}) => ({
-  id: `eeeeeee${n}-2222-4222-8222-22222222222${n}`, sequence_no: n, event_type: type,
+  tenant_id: 't1', id: `eeeeeee${n}-2222-4222-8222-22222222222${n}`, sequence_no: n, event_type: type,
   hash: hash(n), previous_hash: n > 1 ? hash(n - 1) : null,
   created_at: `2026-12-21T0${n}:00:00.000Z`, payload,
 });
@@ -45,7 +45,7 @@ const base = {
   review_reasons: ['HIGH_RISK_ASSESSMENT'],
   events: [
     event(1, 'approval.requested', { approval_id: '11111111-2222-3333-4444-555555555555', status: 'PENDING' }),
-    event(2, 'firewall.checked', { correlation_id: '11111111-2222-3333-4444-555555555555' }),
+    event(2, 'firewall.checked', { correlation_id: '11111111-2222-3333-4444-555555555555', check_id: 'ccccccc3-3333-4333-8333-333333333333' }),
     event(3, 'assessment.created', { assessment_id: assessment.id, approval_id: '11111111-2222-3333-4444-555555555555' }),
   ],
   information_request: null,
@@ -57,7 +57,9 @@ const base = {
       response: 'النطاق الاصطناعي محدد في الوصف.', response_evidence: [],
     },
   ],
-  ledger_integrity: { state: 'VERIFIED', reason: 'CHAIN_MATCH', checked: 3, head: hash(3) },
+  ledger_integrity: { state: 'VERIFIED', reason: 'CHAIN_MATCH', checked: 3, head: hash(3),
+    event_coverage: [1, 2, 3].map(n => ({ ...event(n, ''), position: n - 1 })),
+  },
 };
 
 test('EI: inventory classifies only server-linked resources with stable refs', () => {
@@ -95,7 +97,7 @@ test('EI: VERIFIED requires chain coverage; hash presence alone never verifies',
 
 test('EI: a blocked chain verifies only the covered prefix and fails the break point', () => {
   const blocked = evidenceInventory({
-    ...base, ledger_integrity: { state: 'BLOCKED', reason: 'EVENT_HASH_MISMATCH', index: 1, checked: 1 },
+    ...base, ledger_integrity: { state: 'BLOCKED', reason: 'EVENT_HASH_MISMATCH', index: 1, checked: 1, event_coverage: base.ledger_integrity.event_coverage.slice(0, 2) },
   });
   const events = blocked.filter(item => item.kind === 'event');
   assert.equal(events.find(item => item.sequenceNo === 1).integrityState, 'VERIFIED');
@@ -198,11 +200,11 @@ test('EI: comparison refuses to merge different kinds and compares same kinds fi
   const assetItem = items.find(item => item.kind === 'asset');
   const eventItems = items.filter(item => item.kind === 'event');
   const same = compareEvidence(eventItems[0], eventItems[1]);
-  assert.equal(same.comparable, true);
+  assert.equal(same.mode, 'fieldwise');
   assert.equal(same.rows.length, 6);
   const mixed = compareEvidence(assetItem, eventItems[0]);
   assert.equal(mixed.comparable, false);
-  assert.match(mixed.note, /لا يُدمج|لا يُدمجان/);
+  assert.equal(mixed.mode, 'non-comparable');
 });
 
 test('EI: missing-information drafts are contextual but never auto-sent', () => {
@@ -239,4 +241,65 @@ test('EI: selection store sanitizes level-3 references and drops malformed value
   const legacy = loadSelection('human-gate');
   assert.equal(legacy.level, '1');
   assert.equal(legacy.evidenceRef, undefined);
+});
+
+test('EI-F01: full-chain success requires exact, current event coverage', () => {
+  const eventState = (entry, integrity = base.ledger_integrity) =>
+    evidenceInventory({ ...base, events: [entry], ledger_integrity: integrity })
+      .find(item => item.kind === 'event').integrityState;
+  for (const sequence_no of [null, 0, -1, 1.5, NaN, 4]) {
+    assert.equal(eventState({ ...base.events[0], sequence_no }), 'NOT_VERIFIED');
+  }
+  assert.equal(eventState({ ...base.events[0], hash: hash(8) }), 'NOT_VERIFIED');
+  assert.equal(eventState({ ...base.events[0], id: 'unrecorded' }), 'NOT_VERIFIED');
+  assert.equal(eventState(base.events[0], { ...base.ledger_integrity, event_coverage: [] }), 'NOT_VERIFIED');
+});
+
+test('EI-F02: a Firewall event must match both anchors and its recorded relationship', () => {
+  for (const firewall of [
+    { evidence_event: 'unrelated' }, { evidence_hash: hash(9) },
+    { evidence_hash: null }, { evidence_event: null }, { check_id: 'unrelated' },
+  ]) {
+    assert.equal(evidenceInventory({ ...base, firewall: { ...base.firewall, ...firewall } })
+      .find(item => item.kind === 'firewall').integrityState, 'NOT_VERIFIED');
+  }
+  const events = base.events.map(entry => ({ ...entry, tenant_id: 'another-tenant' }));
+  assert.equal(evidenceInventory({ ...base, events }).find(item => item.kind === 'firewall').integrityState, 'NOT_VERIFIED');
+});
+
+test('EI-F03: advisory becomes stale when recorded context changes under the same IDs', async () => {
+  const { advisoryIsStale, advisorySnapshotFor } = await import('../src/features/governance-lab/human-gate/presentation.ts');
+  const snapshot = advisorySnapshotFor(base);
+  assert.equal(advisoryIsStale(snapshot, structuredClone(base)), false);
+  for (const change of [
+    { asset: { ...asset, version: 4 } },
+    { assessment: { ...assessment, details: { ...assessment.details, controls: 'Updated' } } },
+    { information_requests: [{ ...base.information_requests[0], response: 'Updated' }] },
+    { events: [...base.events, event(4, 'human_gate.information_requested')] },
+    { events: base.events.map(entry => ({ ...entry, payload: { ...entry.payload, policy_version: 'v2' } })) },
+    { review_block: 'BINDING_INVALID' },
+  ]) {
+    assert.equal(advisoryIsStale(snapshot, { ...base, ...change }), true);
+  }
+  assert.equal(advisoryIsStale(snapshot, {
+    ...base, events: [...base.events, event(4, 'approval.advisory.completed')],
+  }), false);
+});
+
+test('EI-F04: distinct events of the same kind support field inspection only', () => {
+  const events = evidenceInventory(base).filter(item => item.kind === 'event');
+  assert.equal(compareEvidence(events[0], events[1]).mode, 'fieldwise');
+  assert.equal(compareEvidence(events[0], events[1]).comparable, false);
+});
+
+test('EI-F05: missing, unknown and conflicting request state cannot enable submission', async () => {
+  const { authorityView, informationRequestIsOpen } = await import('../src/features/governance-lab/human-gate/presentation.ts');
+  for (const states of [{}, { state: 'INVALID' }, { state: 'OPEN', effective_state: 'RESPONDED' }]) {
+    const approval = { ...base, information_requests: undefined,
+      information_request: { id: 'info', questions: [], response: 'Synthetic', ...states } };
+    assert.equal(informationLifecycleView(approval)[0].effectiveState, 'UNKNOWN');
+    assert.equal(informationLifecycleView(approval)[0].responseText, null);
+    assert.equal(informationRequestIsOpen(approval), false);
+    assert.equal(authorityView(approval, true, false).canRequestInformation, false);
+  }
 });

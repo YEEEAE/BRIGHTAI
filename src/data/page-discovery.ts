@@ -263,23 +263,23 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/knowledge/choose-ai-governance-platform/", label: "طابق المنتج مع متطلبات التكامل والقبول في منشأتك" },
   },
   "/products/firewall/": {
-    description: "قيّم جدار حماية الذكاء الاصطناعي AIGAS Firewall بفحص مدخلات ومخرجات اصطناعية. راجع متى تنقّح السياسة المحتوى أو تحجبه أو تحيله للمراجعة.",
+    description: "تعرّف على جدار حماية الذكاء الاصطناعي AIGAS Firewall للجهات السعودية، وحدود فحص الطلبات ضمن تكامل محدد. ادخل المختبر ببيانات اصطناعية وراجع سعر البداية.",
     next: { href: "/governance-lab/chat-request-review/", label: "قارن قرار الفحص بتجربة الموظف في المحادثة المؤسسية" },
   },
   "/products/human-gate/": {
-    description: "قيّم الموافقات البشرية على قرارات AI في AIGAS Human Gate. افحص من يملك الاعتماد وما يراه قبل القرار وكيف يُربط السبب بطلب التنفيذ.",
+    description: "تعرّف على المراجعة البشرية والموافقة قبل إجراء الذكاء الاصطناعي في AIGAS Human Gate. افحص الصلاحية والسياق وحدود الجاهزية، وادخل المختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/evidence-verification/", label: "اتبع قرار الاعتماد إلى أثره القابل للمراجعة" },
   },
   "/products/ledger/": {
-    description: "قيّم سجل AI للذكاء الاصطناعي في AIGAS Ledger. تتبّع الحدث ونسخة السياسة وقرار المراجع، وراجع خيارات التحقق وتصدير الدليل بصلاحيتك.",
+    description: "تعرّف على سجل تدقيق الذكاء الاصطناعي AIGAS Ledger ومبادئ ربط القرار بالدليل. راجع حدود الاحتفاظ والوصول، وادخل المختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/policy-versioning/", label: "اربط حدث التدقيق بمرجع السياسة السارية" },
   },
   "/products/risk-engine/": {
-    description: "قيّم مخاطر الذكاء الاصطناعي في AIGAS Risk Engine. جرّب تقدير الاحتمال والأثر لأصل اصطناعي ووثّق الضوابط والخطر المتبقي.",
+    description: "تعرّف على تقييم مخاطر الذكاء الاصطناعي في AIGAS Risk Engine: حالة الاستخدام والضرر والضوابط والمراجعة. ادخل المختبر ببيانات اصطناعية، دون ادعاء منهج معتمد.",
     next: { href: "/governance-lab/approval-review/", label: "حدّد نقطة التصعيد لمراجع بشري عند ارتفاع الخطر" },
   },
   "/products/secure-chat/": {
-    description: "قيّم محادثة ذكاء اصطناعي مؤسسية في AIGAS Secure Chat. جرّب كيف تؤثر فئة المدخلات وحدود الأداة والمراجعة على استخدام الموظف.",
+    description: "تعرّف على محادثة الذكاء الاصطناعي المؤسسية AIGAS Secure Chat وحدود اعتماد النموذج والبيانات والمورد. ادخل المختبر ببيانات اصطناعية وراجع سعر البداية.",
     next: { href: "/governance-lab/output-review/", label: "قارن مراجعة المحادثة بفحص سياسة مخرجات النموذج" },
   },
   "/resources/": {

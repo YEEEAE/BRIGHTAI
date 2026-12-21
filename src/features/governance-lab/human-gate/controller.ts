@@ -101,7 +101,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   let level: 1 | 2 | 3 = storedLevel === '3' ? 3 : storedLevel === '2' ? 2 : 1;
   let selectedAlternative: DecisionAlternativeId | null = null;
   let selectedRiskCell: string | null = null;
-  let advisoryContext: AdvisoryContextSnapshot | null = null;
+  const advisoryContexts = new Map<HTMLElement, AdvisoryContextSnapshot>();
   const openImplications = new Set<DecisionAlternativeId>();
   if (!requestedApproval) {
     const alt = loadSelection('human-gate')?.alternative;
@@ -176,6 +176,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const dcAdvisoryButton = root.querySelector<HTMLButtonElement>('[data-hg-advisory-l2]');
   const dcAdvisoryResult = root.querySelector<HTMLElement>('[data-hg-dc-advisory-result]');
   const dcProvenance = root.querySelector<HTMLElement>('[data-hg-dc-provenance]');
+  const advisoryStale = root.querySelector<HTMLElement>('[data-hg-advisory-stale]');
   const dcAdvisoryStale = root.querySelector<HTMLElement>('[data-hg-dc-advisory-stale]');
   const dcHandoffSummary = root.querySelector<HTMLElement>('[data-hg-dc-handoff-summary]');
   const dcSelectedAlt = root.querySelector<HTMLElement>('[data-hg-dc-selected-alt]');
@@ -297,7 +298,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   function clearAdvisory() {
     advisoryRequest = undefined;
-    advisoryContext = null;
+    advisoryContexts.clear();
+    if (advisoryStale) advisoryStale.hidden = true;
     advisoryResult.removeAttribute('aria-busy');
     advisoryResult.textContent = 'لم تُطلب توصية بعد.';
     if (dcAdvisoryResult) {
@@ -328,6 +330,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       inspectorOpen = false;
       eiStateText = 'لم يُرسل طلب بعد في هذه المساحة.';
       if (eiError) eiError.textContent = '';
+      if (eiQuestions) eiQuestions.value = '';
+      if (eiRationale) eiRationale.value = '';
+      if (eiDue) eiDue.value = '';
       if (eiDraftNote) eiDraftNote.hidden = true;
     }
     selectedId = id;
@@ -712,8 +717,9 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         .find(item => item.id === selectedAlternative);
       dcSelectedAlt.textContent = alt ? alt.label : 'لا شيء محدد';
     }
-    if (dcAdvisoryStale && advisoryContext && advisoryIsStale(advisoryContext, approval)) {
-      dcAdvisoryStale.hidden = false;
+    if (advisoryStale) advisoryStale.hidden = !advisoryIsStale(advisoryContexts.get(advisoryResult) ?? null, approval);
+    if (dcAdvisoryStale && dcAdvisoryResult) {
+      dcAdvisoryStale.hidden = !advisoryIsStale(advisoryContexts.get(dcAdvisoryResult) ?? null, approval);
     }
   }
 
@@ -907,7 +913,6 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       selectedEvidenceRef = null;
       inspectorOpen = false;
     }
-    if (compareRef && compareRef === selectedEvidenceRef) compareRef = null;
     if (compareRef && !inventory.some(item => item.ref === compareRef)) compareRef = null;
     const timeline = timelineView(approval);
     if (selectedEventRef && !timeline.some(item => item.ref === selectedEventRef)) selectedEventRef = null;
@@ -1181,7 +1186,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       return;
     }
     const stateLabels: Record<string, string> = {
-      OPEN: 'مفتوح', RESPONDED: 'تم الرد', EXPIRED: 'منتهٍ', CANCELLED: 'ملغٍ',
+      OPEN: 'مفتوح', RESPONDED: 'تم الرد', EXPIRED: 'منتهٍ', CANCELLED: 'ملغٍ', UNKNOWN: 'الحالة غير معروفة',
     };
     for (const row of rows) {
       const article = element('article', 'hg-request-item');
@@ -1209,7 +1214,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
 
   function syncInfoForm(approval: Approval | null) {
     const view = approval ? authorityView(approval, writable, unconfirmedInfo.has(approval.id)) : null;
-    const can = Boolean(view?.canRequestInformation);
+    const can = Boolean(view?.canRequestInformation && approval && !unconfirmedInfo.has(approval.id) && !staleQueue);
     if (eiEligibility) {
       eiEligibility.textContent = !approval ? 'اختر طلبًا لعرض أهلية طلب المعلومات.'
         : can ? 'أنت مخوّل بفتح طلب معلومات على هذا الطلب الآن؛ سيُسجّل الخادم الطلب دون تغيير حالة الطلب.'
@@ -1267,7 +1272,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     syncInfoForm(approval);
     if (eiAdvisoryStale) {
       const stale = Boolean(eiAdvisoryContext && approval
-        && (eiAdvisoryContext.approvalId !== approval.id
+        && (advisoryIsStale(eiAdvisoryResult ? advisoryContexts.get(eiAdvisoryResult) ?? null : null, approval)
+          || eiAdvisoryContext.approvalId !== approval.id
           || eiAdvisoryContext.evidenceRef !== selectedEvidenceRef
           || eiAdvisoryContext.integrity !== (selectedItem?.integrityState ?? null)));
       eiAdvisoryStale.hidden = !stale;
@@ -1580,12 +1586,19 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     if (!approval || !writable || approval.derived_status !== 'PENDING' || asking()) return;
     const request = {};
     advisoryRequest = request;
-    advisoryContext = advisorySnapshotFor(approval);
+    const advisoryContext = advisorySnapshotFor(approval);
+    advisoryContexts.delete(target);
     const requestedId = approval.id;
+    const requestedEvidenceRef = selectedEvidenceRef;
+    const requestedEvidence = target === eiAdvisoryResult
+      ? evidenceInventory(approval).find(entry => entry.ref === requestedEvidenceRef) ?? null
+      : null;
     target.setAttribute('aria-busy', 'true');
     advisoryResult.setAttribute('aria-busy', 'true');
     if (dcAdvisoryResult) dcAdvisoryResult.setAttribute('aria-busy', 'true');
-    if (dcAdvisoryStale) dcAdvisoryStale.hidden = true;
+    if (advisoryStale && target === advisoryResult) advisoryStale.hidden = true;
+    if (dcAdvisoryStale && target === dcAdvisoryResult) dcAdvisoryStale.hidden = true;
+    if (eiAdvisoryStale && target === eiAdvisoryResult) eiAdvisoryStale.hidden = true;
     syncControls();
     target.textContent = 'جارٍ طلب التوصية من النموذج…';
     try {
@@ -1611,27 +1624,31 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
           `السلطة ${result.authority}`,
         ].join('\n');
       }
-      if (dcProvenance) {
+      if (advisoryContext) advisoryContexts.set(target, advisoryContext);
+      if (dcProvenance && target === dcAdvisoryResult) {
         dcProvenance.textContent = advisoryContext
           ? `سياق الاستشارة: الطلب REQ-${shortId(advisoryContext.approvalId).toUpperCase()}`
             + ` · التقييم ${advisoryContext.assessmentId ? shortId(advisoryContext.assessmentId) : 'غير مرتبط'}`
             + ` · النموذج ${result.model} · مرجع الاستدلال ${shortId(result.inference_id)} · سلطة استشارية فقط`
           : '';
       }
-      if (dcAdvisoryStale && advisoryIsStale(advisoryContext, selected())) dcAdvisoryStale.hidden = false;
+      const stale = advisoryIsStale(advisoryContext, selected());
+      if (advisoryStale && target === advisoryResult) advisoryStale.hidden = !stale;
+      if (dcAdvisoryStale && target === dcAdvisoryResult) dcAdvisoryStale.hidden = !stale;
       if (target === eiAdvisoryResult && eiAdvisoryResult) {
-        const item = evidenceInventory(selected()).find(entry => entry.ref === selectedEvidenceRef) ?? null;
+        const item = requestedEvidence;
         eiAdvisoryContext = {
-          approvalId: requestedId, evidenceRef: selectedEvidenceRef,
+          approvalId: requestedId, evidenceRef: requestedEvidenceRef,
           integrity: item?.integrityState ?? null,
         };
         if (eiProvenance) {
-          eiProvenance.textContent = `سياق الشرح الاستشاري: الطلب REQ-${shortId(requestedId).toUpperCase()}`
-            + ` · الدليل ${selectedEvidenceRef ?? 'غير محدد'}`
+          eiProvenance.textContent = `الاستشارة تخص الطلب REQ-${shortId(requestedId).toUpperCase()}`
+            + ` · الدليل المحدد عند الطلب ${requestedEvidenceRef ?? 'غير محدد'}`
             + ` · حالة السلامة المعروضة ${item ? integrityStateLabels[item.integrityState] : 'غير متاحة'}`
             + ` · النموذج ${result.model} · مرجع الاستدلال ${shortId(result.inference_id)} · سلطة استشارية فقط`;
         }
-        if (eiAdvisoryStale) eiAdvisoryStale.hidden = true;
+        if (eiAdvisoryStale) eiAdvisoryStale.hidden = !advisoryIsStale(advisoryContext, selected())
+          && requestedEvidenceRef === selectedEvidenceRef;
       }
       await services.refresh();
     } catch (cause) {
@@ -1775,20 +1792,22 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
         rationale: pending.rationale,
         ...(pending.dueInHours ? { due_in_hours: pending.dueInHours } : {}),
       });
-      eiStateText = 'تم إنشاء طلب المعلومات المسجل؛ راجع حالته في قائمة الطلبات المسجّلة.';
-      if (eiQuestions) eiQuestions.value = '';
-      if (eiRationale) eiRationale.value = '';
-      if (eiDue) eiDue.value = '';
-      if (eiDraftNote) eiDraftNote.hidden = true;
+      if (selectedId === approval.id) {
+        eiStateText = 'تم إنشاء طلب المعلومات المسجل؛ راجع حالته في قائمة الطلبات المسجّلة.';
+        if (eiQuestions) eiQuestions.value = '';
+        if (eiRationale) eiRationale.value = '';
+        if (eiDue) eiDue.value = '';
+        if (eiDraftNote) eiDraftNote.hidden = true;
+      }
       await services.refresh();
     } catch (cause) {
       if (cause instanceof LabRequestError && cause.unknownOutcome) {
         unconfirmedInfo.add(approval.id);
-        eiStateText = 'نتيجة الإرسال غير مؤكدة؛ لا تُعد إرسالًا. حدّث البيانات لمراجعة السجل قبل أي طلب جديد.';
-      } else {
+        if (selectedId === approval.id) eiStateText = 'نتيجة الإرسال غير مؤكدة؛ لا تُعد إرسالًا. حدّث البيانات لمراجعة السجل قبل أي طلب جديد.';
+      } else if (selectedId === approval.id) {
         eiStateText = 'تعذر إنشاء الطلب.';
       }
-      setEiError((cause as Error).message);
+      if (selectedId === approval.id) setEiError((cause as Error).message);
       await services.refresh().catch(() => undefined);
     } finally {
       infoSubmitting = false;
@@ -1801,7 +1820,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const approval = selected();
     if (!approval || infoSubmitting) return;
     const view = authorityView(approval, writable, unconfirmedInfo.has(approval.id));
-    if (!view.canRequestInformation) {
+    if (!view.canRequestInformation || unconfirmedInfo.has(approval.id) || staleQueue) {
       setEiError(view.pendingInfo
         ? 'يوجد طلب معلومات مفتوح لهذا الطلب؛ لا يمكن فتح طلب ثانٍ قبل اكتماله.'
         : view.blockText ?? 'طلب المعلومات غير متاح لهذا الحساب الآن.');
@@ -1852,7 +1871,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const approval = selected();
     const view = approval ? authorityView(approval, writable, unconfirmedInfo.has(approval.id)) : null;
     if (!approval || approval.id !== pending.approvalId || approval.derived_status !== 'PENDING'
-      || !view?.canRequestInformation || infoSubmitting) {
+      || !view?.canRequestInformation || unconfirmedInfo.has(approval.id) || staleQueue || infoSubmitting) {
       setEiError('تغيّر الطلب أو حالته أو صلاحيتك أثناء التأكيد؛ أُلغي التأكيد القديم. راجع الطلب الحالي قبل أي إرسال.');
       renderInvestigation(selected());
       eiSubmit?.focus({ preventScroll: true });
@@ -1946,7 +1965,8 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const infoCreate = /^approvals\/([^/]+)\/information-requests$/.exec(path);
     if (infoCreate) {
       unconfirmedInfo.delete(infoCreate[1]);
-      eiStateText = 'أكد الخادم حفظ طلب المعلومات السابق.';
+      if (selectedId === infoCreate[1]) eiStateText = 'أكد الخادم حفظ طلب المعلومات السابق.';
+      syncInfoForm(selected());
     }
     syncControls();
   });
@@ -2045,8 +2065,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       }
       if (previous && current && previous.id !== current.id) selectedAlternative = null;
       if (current) persistSelection();
-      if (previousRole !== role || previous?.id !== current?.id
-        || previous?.derived_status !== current?.derived_status || previous?.can_decide !== current?.can_decide) {
+      if (previousRole !== role || previous?.id !== current?.id) {
         clearAdvisory();
       }
       render();

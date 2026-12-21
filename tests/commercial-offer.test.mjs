@@ -5,10 +5,19 @@ import {
   commercialOfferFor, offerIsApproved, priceForDisplay, validateCommercialOffer,
 } from '../src/data/commercial-offer.mjs';
 
-test('the suite starts at SAR 500 per month and individual prices and SLA remain gated', () => {
+test('marketing starting prices are separate from individual licence and SLA approval gates', async () => {
+  const { MARKETING_STARTING_PRICES } = await import('../src/data/marketing-prices.mjs');
+  assert.deepEqual(MARKETING_STARTING_PRICES, {
+    currency: 'SAR',
+    billingPeriod: 'MONTHLY',
+    individualProduct: 488,
+    completeSuite: 1999,
+    finalPriceNote: 'السعر النهائي يتحدد بعد فهم نطاق الاستخدام والبنية التحتية والتكاملات ومتطلبات التشغيل، ويثبت في عرض مكتوب.',
+    source: 'Explicit owner instruction received 2026-12-21',
+  });
   const { amount, currency, billingPeriod, ownerDecisionRef } = COMMERCIAL_OFFER.suiteStartingPrice;
-  assert.deepEqual({ amount, currency, billingPeriod }, { amount: 500, currency: 'SAR', billingPeriod: 'MONTHLY' });
-  assert.match(ownerDecisionRef, /BUSINESS-BRIEF/);
+  assert.deepEqual({ amount, currency, billingPeriod }, { amount: 1999, currency: 'SAR', billingPeriod: 'MONTHLY' });
+  assert.match(ownerDecisionRef, /marketing starting price only/);
   assert.equal(COMMERCIAL_OFFER.state, 'NOT_APPROVED');
   assert.equal(offerIsApproved(), false);
   for (const slug of PRODUCT_SLUGS) {

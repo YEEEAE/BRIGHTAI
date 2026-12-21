@@ -1,79 +1,101 @@
 ---
-import { labGuides, labGuidePath } from '../../data/lab-guides.mjs';
 import ProductContentExtension from '../../components/ProductContentExtension.astro';
 import PageShell from '../../components/PageShell.astro';
-import ProductIcon from '../../components/ProductIcon.astro';
-import LabShell from '../../components/LabShell.astro';
 import { knowledgeHubs, productGuides, guidePath, hubPath } from '../../data/knowledge-hubs';
 import FaqAnswers from '../../components/FaqAnswers.astro';
 import { faqsFor, faqSchema } from '../../data/paa-faqs';
 import ProductReadiness from '../../components/ProductReadiness.astro';
 import { productReadiness, readinessFaq } from '../../server/product-readiness.mjs';
-import { accessPath } from '../../shared/access-journey.mjs';
-import { commercialOfferFor } from '../../data/commercial-offer.mjs';
+import { trialPath } from '../../shared/access-journey.mjs';
+import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
 export const prerender = true;
 export const products = [
-  { slug: 'firewall', name: 'AIGAS Firewall', purpose: 'تصور منتج لفحص مدخلات ومخرجات الذكاء الاصطناعي بحثاً عن معلومات أو تعليمات قد تتطلب معالجة وفق سياسة المنشأة.', evaluation: "لتقييم جدار حماية الذكاء الاصطناعي، اختر طلبًا اصطناعيًا في مختبر Firewall وقارن القرار بالسياسة التي أدت إليه. اسأل أي فئات البيانات الحساسة تحتاج إلى حجب وأي نتائج تحتاج مراجعة قبل إرسال الطلب.", labFocus: "في تجربة Firewall، راقب كيف يوضح القرار التعامل مع البيانات الحساسة وسبب الإحالة للمراجعة. اختبر ذلك على طلب اصطناعي قبل صياغة متطلبات النشر.", questions: ['ما فئات المعلومات التي تحتاج إلى ضوابط؟', 'كيف تُراجع نتيجة الفحص وحدودها؟', 'ما الإجراء عند اكتشاف مادة حساسة؟'] },
-  { slug: 'risk-engine', name: 'AIGAS Risk Engine', purpose: 'تصور لتقييم مخاطر حالة الاستخدام وربطها بضوابط ومراجعات يحددها مالك المنشأة.', evaluation: "قيّم أداة تقييم مخاطر الذكاء الاصطناعي على حالة واضحة. اختر أصلًا في المثال الاصطناعي، وغيّر الاحتمال أو الأثر ولاحظ كيف يتغير التصنيف، ثم اختر ضابطًا يستطيع فريقك التحقق منه.", labFocus: "عند تقييم أداة إدارة مخاطر الذكاء الاصطناعي، قارن ما تحتاج إلى تسجيله عن الخطر الأولي والضوابط والخطر المتبقي. راجع كيف يفسر المثال التصنيف المعروض.", questions: ['من يحدد منهج التقييم ومعاييره؟', 'كيف تُوثق أسباب القرار؟', 'متى يُعاد التقييم؟'] },
-  { slug: 'human-gate', name: 'AIGAS Human Gate', purpose: 'تصور لمسار مراجعة بشرية قبل اعتماد مخرجات محددة وفق سياسة الجهة، مع تحديد صاحب الصلاحية ومسار التصعيد.', evaluation: "توضح بوابة الموافقة البشرية للذكاء الاصطناعي كيف يراجع صاحب الصلاحية الإجراء المحدد وسياقه. في المثال الاصطناعي، افحص ما يراه المراجع وكيف يرتبط قرار الموافقة أو الرفض بطلب التنفيذ.", labFocus: "حدد إجراءً يحتاج إلى موافقة بشرية في العينة. راجع المعلومات التي يراها المعتمد قبل القرار وكيف تظهر حدود صلاحياته في المثال.", questions: ['أي قرارات تتطلب مراجعة؟', 'من المخول بالاعتماد أو الرفض؟', 'كيف تسجل المراجعة والاعتراض؟'] },
-  { slug: 'ledger', name: 'AIGAS Ledger', purpose: 'تصور لحفظ أدلة تشغيلية مرتبطة بالاستخدام والقرارات وفق ضوابط وصول واحتفاظ تعتمدها الجهة.', evaluation: "لتقييم سجل تدقيق قرارات الذكاء الاصطناعي، افتح حدثًا في تسلسل المثال الاصطناعي لـAIGAS Ledger. افحص معرّف القرار وحالته والدليل المرتبط به، وحدّد ما يحتاجه المراجع لتتبّع الأثر.", labFocus: "قبل تقييم AIGAS Ledger، حدّد دليل التدقيق الذي تبحث عنه، مثل وقت الموافقة أو نسخة السياسة. يوضح التسلسل الاصطناعي أين يقرأ المراجع هذه المعلومات.", questions: ['ما الحد الأدنى اللازم من الأدلة؟', 'من يستطيع الاطلاع عليها؟', 'ما أساس ومدة الاحتفاظ المعتمدة؟'] },
-  { slug: 'secure-chat', name: 'AIGAS Secure Chat', purpose: 'تصور لواجهة محادثة مؤسسية يمكن أن تخضع لسياسات اختيار الأدوات والمراجعة بعد إثبات البنية والتكاملات.', evaluation: "لتقييم محادثة آمنة مع الذكاء الاصطناعي للمنشآت، جرّب سيناريو Secure Chat ببيانات اصطناعية. راجع ما يحتويه الطلب وما يظهر من ضوابط قبل الإرسال الاختياري، ثم سجّل متطلبات منشأتك للاستخدام الفعلي.", labFocus: "ابدأ بتحديد نموذج مؤسسي يرغب فريقك في تقييمه، وما البيانات المسموح بمشاركتها معه. استخدم مثال Secure Chat لفهم كيف تظهر ضوابط المحادثة قبل الإرسال.", questions: ['ما الخدمات والنماذج التي ستُعتمد؟', 'ما إعدادات الحساب والعقد؟', 'كيف يتحقق الموظف من الإجابة؟'] },
+  { slug: 'firewall', name: 'AIGAS Firewall', heading: 'جدار حماية الذكاء الاصطناعي', role: 'حدود أوضح للطلب قبل ما يوصل للنموذج', purpose: 'طبقة حوكمة مستهدفة لفحص الطلبات والمخرجات التي تمر عبر تكامل محدد، وربط قرار السماح أو التنقيح أو الإحالة لسياسة تعتمدها المنشأة.', evaluation: 'ابدأ من نقطة مرور واحدة: وش يرسل التطبيق؟ لمين؟ وبأي صلاحية؟ قارن تصميم الضابط بحالة اصطناعية، ثم حدّد الحالات اللي لازم توقف أو تتصعّد بدل ما تمر تلقائيًا.', questions: ['وش البيانات المسموح إرسالها؟', 'هل كل المرور يمر من نقطة الفحص فعلًا؟', 'مين يراجع الحالات اللي ما لها قرار واضح؟'] },
+  { slug: 'risk-engine', name: 'AIGAS Risk Engine', heading: 'إدارة مخاطر الذكاء الاصطناعي', role: 'من اسم النموذج إلى مخاطر حالة الاستخدام', purpose: 'تصور عمل لتسجيل حالة استخدام الذكاء الاصطناعي، وربط الضرر المحتمل واحتماله وأثره بالضوابط ومالك المراجعة والدليل المطلوب.', evaluation: 'لا تبدأ بدرجة جاهزة. اكتب الغرض والبيانات ومن ممكن يتأثر، ثم ناقش كيف يتغير الخطر إذا تغيرت الضوابط أو المورد أو طريقة الاستخدام. أي منهج وعتبة يحتاجون اعتماد الجهة قبل الاعتماد عليهم.', questions: ['من يملك منهج التقييم؟', 'وش الدليل اللي يثبت فاعلية الضابط؟', 'متى يلزم إعادة التقييم؟'] },
+  { slug: 'human-gate', name: 'AIGAS Human Gate', heading: 'الرقابة البشرية والموافقة قبل الإجراء', role: 'قرار بشري واضح قبل الخطوة الحساسة', purpose: 'تصور لمسار يربط مهمة محددة بمراجع مخول وسياق وسبب، قبل إجراء تحدده المنشأة بأنه يحتاج مراجعة بشرية.', evaluation: 'اختبر حدود القرار، مو شكل زر الموافقة: هل يتوقف التنفيذ فعلًا؟ وش يشوف المراجع؟ وش يصير إذا انتهت المهلة أو تغير الطلب أو ما كانت عنده الصلاحية؟', questions: ['أي إجراء يحتاج موافقة؟', 'كيف ترتبط الموافقة بنسخة الطلب؟', 'وش مسار الرفض والتصعيد؟'] },
+  { slug: 'ledger', name: 'AIGAS Ledger', heading: 'سجل تدقيق الذكاء الاصطناعي والأدلة', role: 'أثر يساعد المراجع يفهم وش صار', purpose: 'تصور لسجل أحداث وأدلة يربط القرار بوقته وفاعله ونسخة السياسة، مع فصل مقصود بين دليل التدقيق ونص المحادثة الكامل.', evaluation: 'حدد سؤال المراجعة أولًا: من اعتمد؟ أي سياسة كانت سارية؟ وهل تغيّر الدليل؟ بعدها اطلب أقل حقول تكفي للإجابة، وحدد من يطلع عليها ومدة الاحتفاظ المعتمدة.', questions: ['وش الحد الأدنى من الدليل؟', 'هل يقدر طرف مخول يتحقق من سلامته؟', 'من يحدد الاحتفاظ والوصول؟'] },
+  { slug: 'secure-chat', name: 'AIGAS Secure Chat', heading: 'محادثة ذكاء اصطناعي مؤسسية', role: 'استخدام مؤسسي ضمن سياسة واضحة', purpose: 'تصور لواجهة محادثة للمنشآت، يخضع اعتمادها لمراجعة النموذج والمورد والحساب والبيانات والتكاملات قبل أي استخدام تشغيلي.', evaluation: 'ابدأ بالسؤال عن القناة والحساب والنموذج المعتمد، مو بكلمة «آمن». راجع وش البيانات اللي يسمح بها فريقك، وكيف يتحقق الموظف من المخرج، وشروط المورد والاحتفاظ قبل الربط.', questions: ['أي نموذج ومورد اعتمدتهم؟', 'وش تصنيف البيانات المسموح؟', 'كيف تُراجع الإجابة قبل مشاركتها؟'] },
 ];
 export function getStaticPaths() { return products.map(({ slug, ...props }) => ({ params: { product: slug }, props: { ...props, slug } })); }
-const { name, purpose, evaluation, labFocus, questions, slug } = Astro.props;
-const roles: Record<string,string> = { firewall: 'من الطلب إلى القرار', 'risk-engine': 'المخاطر في سياقها', 'human-gate': 'مراجعة لها صاحب صلاحية', ledger: 'لكل قرار أثر', 'secure-chat': 'محادثة ضمن حدود واضحة' };
-const searchTopics: Record<string, string> = {
+const { name, heading, role, purpose, evaluation, questions } = Astro.props;
+const slug = Astro.props.slug as (typeof products)[number]['slug'];
+const searchTopics: Record<(typeof products)[number]['slug'], string> = {
   firewall: 'جدار حماية الذكاء الاصطناعي',
   'risk-engine': 'تقييم مخاطر الذكاء الاصطناعي',
-  'human-gate': 'الموافقات البشرية على قرارات AI',
-  ledger: 'سجل AI للذكاء الاصطناعي',
+  'human-gate': 'الموافقة البشرية على قرارات الذكاء الاصطناعي',
+  ledger: 'سجل تدقيق الذكاء الاصطناعي',
   'secure-chat': 'محادثة ذكاء اصطناعي مؤسسية',
 };
-const headings: Record<string, string> = {
-  firewall: 'جدار حماية الذكاء الاصطناعي',
-  'risk-engine': 'إدارة مخاطر الذكاء الاصطناعي',
-  'human-gate': 'الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي',
-  ledger: 'سجل تدقيق الذكاء الاصطناعي',
-  'secure-chat': 'محادثة ذكاء اصطناعي مؤسسية آمنة',
-};
-const directAnswers: Record<string, string> = {
-  firewall: 'جدار حماية الذكاء الاصطناعي طبقة قرار بين تطبيق المنشأة والنموذج أو المورد: تفحص المدخلات والمخرجات وفق سياسة، ثم تسمح أو تنقح أو تطلب مراجعة أو تحظر. يختلف عن جدار حماية الشبكة لأنه يتعامل مع سياق الطلب والمحتوى، ويحتاج هوية وصلاحية وسجلًا.',
-  'risk-engine': 'تقييم مخاطر الذكاء الاصطناعي هو توثيق حالة استخدام وبياناتها والضرر المحتمل واحتماله وأثره، ثم ربط الخطر بضابط ومالك واختبار وقرار معالجة. لا يبدأ التقييم من اسم النموذج، بل من الغرض والمتأثرين والبيانات.',
-  'human-gate': 'الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي تعني وجود شخص مخول يراجع المخرج أو الإجراء قبل تنفيذه، مع صلاحية رفض واضحة. يُخزن القرار ويُربط بالمهمة والنسخة والمدة، ويرفض النظام التنفيذ عند غياب القرار أو انتهاء صلاحيته.',
-  ledger: 'سجل AI للذكاء الاصطناعي (AI Audit Trail) هو الحد الأدنى من الأدلة الذي يربط القرار بوقته وسياسة العمل والفاعل المخول. ليس نسخة كاملة من كل محادثة، ولا يثبت صحة القرار وحده؛ قيمته في قابلية الفحص والتصدير والتحقق من سلامة الدليل.',
-  'secure-chat': 'محادثة الذكاء الاصطناعي المؤسسية هي واجهة محكومة لاستخدام الموظف مع نموذج معتمد، ضمن بيانات وصلاحيات وقناة ومراجعة محددة. الأمان يأتي من السياسة والتحكم فيما يُرسل ومن يصل، لا من اسم المنتج.',
-};
-const description = `${searchTopics[slug]} للمنشآت السعودية: ${purpose}`;
+const description = `${searchTopics[slug]} للجهات الحكومية والخاصة وشبه الخاصة في السعودية. تعرّف على النطاق والحدود، وابدأ من مختبر ${name} ببيانات اصطناعية.`;
 const [guideSlug, guideTitle] = productGuides[slug as keyof typeof productGuides];
 const hub = knowledgeHubs.find(item => item.products.some(([id]) => id === slug));
 const readiness = productReadiness(slug);
 const faq = readinessFaq(readiness);
-const offer = commercialOfferFor(slug);
+const price = new Intl.NumberFormat('ar-SA-u-nu-arab').format(MARKETING_STARTING_PRICES.individualProduct);
 const pagePath = `/products/${slug}/`;
 const pageFaqs = faqsFor(pagePath);
-const faqPage = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer: faq.answer }]);
-
+const pageFaq = faqSchema(pagePath, pageFaqs, [{ question: faq.question, answer: faq.answer }]);
+const lab = trialPath(slug);
 ---
-<PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} structuredData={faqPage} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
-  <LabShell kind={slug} heading={headings[slug]}><p>تحتفظ مساحة الحساب بنتائج تجربتك ببيانات اصطناعية خلال نافذة التجربة.</p></LabShell>
-  <section class="product-intro" id="product-details">
-    <div><p class="eyebrow"><bdi dir="ltr">AIGAS</bdi> / جرّب إمكانيات المنتج</p><h2><bdi dir="ltr">{name}</bdi></h2><p class="product-role">{roles[slug]}</p><p class="lead">{purpose}</p><p>{directAnswers[slug]}</p><p>{labFocus}</p></div>
-    <aside class="product-meta"><span class="product-mark"><ProductIcon kind={slug}/></span><div><p>منتج مستقل ضمن المنظومة</p><a class="ghost" href="/products/">كل المنتجات ←</a></div></aside>
+<PageShell title={`${searchTopics[slug]} | ${name} — BRIGHTAI`} description={description} structuredData={pageFaq} crumbs={[{ name: 'المنتجات', href: '/products/' }, { name }]}>
+  <section class="marketing-hero" id="product-details" aria-labelledby="product-title">
+    <div class="marketing-copy">
+      <p class="eyebrow"><bdi dir="ltr">AIGAS / PRODUCT</bdi> <span>· منتج مستقل ضمن المنظومة</span></p>
+      <h1 id="product-title">{heading}<br/><span>{role}</span></h1>
+      <p class="lead">{purpose}</p>
+      <p class="marketing-context">للجهات الحكومية والخاصة وشبه الخاصة: ابدأ بتحديد حالة الاستخدام والبيانات والقرار والمسؤول عنه، وبعدها قيّم إذا المنتج يناسب سياقكم. الصفحة تشرح الاتجاه والنطاق المستهدف؛ ما تعتبر إثبات تشغيل إنتاجي أو اعتماد امتثال.</p>
+      <div class="marketing-actions" aria-label="خيارات الوصول">
+        <a class="button" href={lab}>ادخل مختبر {name} <span aria-hidden="true">←</span></a>
+        <a class="ghost" href="/pricing/">شوف أسعار البداية</a>
+        <a class="ghost" href="https://wa.me/966538229013" target="_blank" rel="noopener noreferrer">اسألنا على واتساب</a>
+      </div>
+      <p class="trial-note" id="lab">سجّل دخولك للمختبر وابدأ التجربة المجانية لمدة ٤٨ ساعة ببيانات اصطناعية. لا تدخل بيانات عملاء أو معلومات حساسة.</p>
+    </div>
+    <aside class="marketing-art" aria-label={`رسم توضيحي ثابت لدور ${name}`}>
+      <div class="art-top"><span>مسار توضيحي</span><span class="art-dot" aria-hidden="true"></span></div>
+      <div class="art-node"><small>01 / السياق</small><strong>{slug === 'firewall' ? 'طلب + بيانات' : slug === 'risk-engine' ? 'حالة استخدام' : slug === 'human-gate' ? 'إجراء حساس' : slug === 'ledger' ? 'قرار + أثر' : 'مستخدم + قناة'}</strong></div>
+      <div class="art-link" aria-hidden="true"></div>
+      <div class="art-node art-node-accent"><small>02 / مراجعة السياسة</small><strong>{slug === 'firewall' ? 'فحص النطاق' : slug === 'risk-engine' ? 'تقدير ومراجعة' : slug === 'human-gate' ? 'قرار مخول' : slug === 'ledger' ? 'دليل قابل للفحص' : 'حدود الاستخدام'}</strong></div>
+      <div class="art-link" aria-hidden="true"></div>
+      <div class="art-node"><small>03 / الخطوة التالية</small><strong>تحقق قبل الاعتماد</strong></div>
+      <p class="art-caption">رسم ثابت يشرح الفكرة، مو شاشة تشغيل ولا نتيجة اختبار.</p>
+    </aside>
   </section>
-  <p class="note">استخدم بيانات اصطناعية في المختبر. راجع <a href="/trust/">حالة الأدلة التشغيلية</a> قبل مشاركة بيانات فعلية أو اعتماد المنتج.</p>
-  <section class="block review-questions"><div><p class="eyebrow">قبل أي استخدام فعلي</p><h2>ثلاثة أسئلة<br/>تستحق المراجعة.</h2></div><div><p>{evaluation}</p><ol>{questions.map((question: string) => <li>{question}</li>)}</ol></div></section>
-  <section class="block"><h2>مكان المنتج في التصور</h2><p><bdi dir="ltr">AIGAS Kernel</bdi> مكوّن مشترك يوفر الحد الأدنى اللازم للمنتجات، ولا يُباع كمنتج مرخص مستقل. أما المنتجات الخمسة فتُصمم كوحدات مستقلة وظيفياً وتجارياً وفق الـBlueprint.</p></section>
+
+  <section class="price-strip" aria-label="سعر البداية التسويقي">
+    <div><p class="eyebrow">سعر بداية معلن</p><p class="price-number"><bdi>{price}</bdi> <span>ريال / شهر</span></p></div>
+    <p>لكل منتج بشكل مستقل. السعر النهائي يتحدد بعد معرفة البنية التحتية ونطاق الاستخدام والتكاملات ومتطلبات التشغيل، ويثبت في عرض مكتوب. سعر البداية مو عرضًا تعاقديًا نهائيًا، وشروط الترخيص والخدمة لها مراجعتها المستقلة.</p>
+    <a href="/pricing/">تفاصيل الأسعار <span aria-hidden="true">←</span></a>
+  </section>
+
+  <section class="block review-questions"><div><p class="eyebrow">قبل أي استخدام فعلي</p><h2>أسئلة تستاهل<br/>تنحسم من البداية.</h2></div><div><p>{evaluation}</p><ol>{questions.map(question => <li>{question}</li>)}</ol></div></section>
+  <section class="block product-boundaries"><h2>وش نقدر نقول اليوم، ووش يحتاج إثبات؟</h2><p>صفحة المنتج تشرح المشكلة والنطاق المقصود ومعايير تقييمه. وجود مختبر أو تصميم أو كود محلي ما يكفي لحاله عشان نقول إن كل وظيفة جاهزة للإنتاج أو إن جهة حققت امتثالًا. استخدم التجربة ببيانات اصطناعية، وراجع <a href="/trust/">حالة الأدلة المنشورة</a>، واطلب إثباتًا محددًا للنطاق اللي يهم منشأتك.</p><p>قرار التفعيل الفعلي يعتمد على الحساب والصلاحية وجاهزية الخدمة، والتجربة ما تنشئ عقدًا أو اشتراكًا أو موافقة على استخدام بيانات حقيقية.</p></section>
   <section class="block" data-product-next>
-    <h2>الدليل وخيارات الوصول المؤسسي</h2>
+    <h2>وش تسوي بعد ما تفهم الفكرة؟</h2>
     <ProductReadiness slug={slug} faq />
-    <p><a class="ghost" href={accessPath(slug, 'production')}>اطلب مراجعة متطلبات التشغيل المؤسسي</a></p>
-    <p class="note">يصمم المنتج كوحدة مستقلة، مع <bdi dir="ltr">AIGAS Kernel</bdi> كأساس مشترك. العرض التجاري: {offer.allowed ? 'معتمد' : 'قيد الاستكمال — تُعلن الأسعار وشروط الخدمة في عرض مكتوب'}.</p>
+    <div class="marketing-actions"><a class="button" href={lab}>تسجيل الدخول للمختبر</a><a class="ghost" href="/pricing/">مقارنة أسعار البداية</a><a class="ghost" href="https://wa.me/966538229013" target="_blank" rel="noopener noreferrer">تواصل واتساب</a></div>
+    <p class="note">AIGAS Kernel طبقة مشتركة بين المنتجات، مو منتج سادس ولا يباع بترخيص مستقل.</p>
     <ul>
-      {labGuides.filter(guide => guide.product === slug).map(guide => <li><a href={labGuidePath(guide.slug)}>{guide.heading}</a></li>)}
-      <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
       {hub && <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>}
+      {slug === 'risk-engine' && <li><a href="/resources/ai-risk-register/">حمّل سجل مخاطر الذكاء الاصطناعي</a></li>}
+      {slug === 'ledger' && <li><a href="/knowledge/ai-audit-trail/">اقرأ دليل سجل التدقيق</a></li>}
+      {slug === 'firewall' && <li><a href="/knowledge/prompt-injection/">افهم حقن التعليمات وحدود الدفاع</a></li>}
+      {slug === 'human-gate' && <li><a href="/knowledge/ai-use-policy-employees/">راجع سياسة استخدام الموظفين</a></li>}
+      {slug === 'secure-chat' && <li><a href="/knowledge/protect-company-data-chatgpt/">راجع حماية بيانات المنشأة</a></li>}
+      <li><a href={guidePath(guideSlug)}>{guideTitle}</a></li>
     </ul>
   </section>
   <ProductContentExtension kind={slug}/>
   <FaqAnswers path={pagePath} />
+  <a class="whatsapp-float" href="https://wa.me/966538229013" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب">واتساب <span aria-hidden="true">↗</span></a>
 </PageShell>
+
+<style>
+  .marketing-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(28px,6vw,84px);align-items:center;padding-block:clamp(44px,8vw,100px);border-block-end:1px solid #33372a}
+  .marketing-copy{max-width:760px}.marketing-hero h1{font-size:clamp(38px,6vw,76px);line-height:1.22;letter-spacing:-.035em;margin:.4em 0}.marketing-hero h1 span{color:#d7ef8a;font-size:.54em;letter-spacing:0}.marketing-hero .eyebrow{color:#d7ef8a}.marketing-context,.trial-note{line-height:1.9;color:#c2c3b9}.trial-note{font-size:.9rem;border-inline-start:2px solid #d7ef8a;padding-inline-start:14px;margin-block-start:20px}
+  .marketing-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px}.marketing-art{border:1px solid #303426;background:radial-gradient(ellipse at 50% 0,#405a222d,transparent 70%),#10120d;padding:clamp(20px,4vw,34px);border-radius:4px;min-width:0}.art-top{display:flex;align-items:center;justify-content:space-between;color:#b6b9aa;font:12px var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}.art-dot{width:8px;height:8px;background:#d7ef8a;border-radius:50%;box-shadow:0 0 18px #d7ef8a66}.art-node{border:1px solid #35392c;padding:16px 18px;background:#10120d}.art-node small{display:block;color:#a3a693;font:11px var(--font-mono,monospace);margin-block-end:8px}.art-node strong{font-size:1rem;color:#f4f5ed}.art-node-accent{border-color:#6b8140;background:linear-gradient(110deg,#405a2238,#10120d)}.art-link{height:24px;margin-inline-start:24px;border-inline-start:1px solid #71814b}.art-caption{font-size:.78rem;color:#9ea291;margin:16px 0 0}
+  .price-strip{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1.4fr) auto;gap:24px;align-items:center;margin-block:30px;padding:22px clamp(18px,4vw,34px);border:1px solid #3d4930;background:#11140c}.price-strip p{margin:0;line-height:1.8}.price-strip .eyebrow{color:#d7ef8a;font-size:.8rem}.price-number{font-size:clamp(24px,3vw,38px);font-weight:600;color:#f4f5ed}.price-number span{font-size:.46em;color:#c3c7b7}.price-strip>a{white-space:nowrap;color:#d7ef8a;text-decoration:underline;text-underline-offset:5px}.product-boundaries{border-inline-start:2px solid #71814b;padding-inline-start:clamp(16px,3vw,30px)}.product-boundaries p{line-height:1.95}
+  .whatsapp-float{position:fixed;z-index:10;inset-inline-end:max(18px,env(safe-area-inset-right));inset-block-end:max(20px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid #8fb257;border-radius:999px;background:#172216;color:#f3ffe5;text-decoration:none;box-shadow:0 8px 30px #0008}.whatsapp-float:focus-visible,.marketing-actions a:focus-visible{outline:3px solid #d7ef8a;outline-offset:4px}.whatsapp-float:hover{background:#263821}
+  @media(max-width:760px){.marketing-hero{grid-template-columns:1fr;padding-block:38px}.marketing-art{max-width:none}.price-strip{grid-template-columns:1fr;gap:10px}.price-strip>a{justify-self:start}.whatsapp-float{inset-inline-end:14px;inset-block-end:max(14px,env(safe-area-inset-bottom));padding:11px 15px}}
+  @media(prefers-reduced-motion:reduce){.whatsapp-float,.marketing-actions a{scroll-behavior:auto;transition:none}}
+</style>

@@ -267,6 +267,8 @@ try {
   const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
   const googlePage = await googleContext.newPage();
   const images = process.env.AUTH_EVIDENCE_DIR;
+  const gd16Images = process.env.GD16_EVIDENCE_DIR ?? images;
+  if (gd16Images) await mkdir(gd16Images, { recursive: true });
   if (images) await mkdir(images, { recursive: true });
   const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
   const accessibilityFailures = [];
@@ -522,24 +524,49 @@ try {
       const evidenceCount = await googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').count();
       assert.ok(evidenceCount > 0, 'evidence inventory renders linked evidence');
       assert.equal(advisoryCalls, 1, 'entering investigation must not call the model');
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-390-light.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-investigation-390-light.png'), fullPage: true });
+      if (gd16Images) {
+        for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
+          await googlePage.setViewportSize({ width, height: 900 });
+          for (const theme of ['light', 'dark']) {
+            await googlePage.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+            await googlePage.evaluate(value => { document.body.dataset.aigasTheme = value; }, theme);
+            assert.equal(await googlePage.evaluate(() =>
+              document.documentElement.scrollWidth <= innerWidth), true, `investigation ${width} ${theme}`);
+            await googlePage.screenshot({ path: join(gd16Images, `gd16-overview-${width}-${theme}.png`) });
+          }
+        }
+        await googlePage.setViewportSize({ width: 390, height: 844 });
+        await googlePage.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+        await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'light'; });
+      }
+      const investigationAxe = await new AxeBuilder({ page: googlePage })
+        .include('[data-hg-level-view="3"]').analyze();
+      assert.deepEqual(investigationAxe.violations.map(({ id }) => id), []);
+      console.log('PASS axe Human Gate investigation');
+      const searchEvidence = googlePage.locator('[data-hg-ev-search]');
+      await searchEvidence.fill('G-D16 fixture with no matching result');
+      assert.equal(await googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').count(), 0);
+      await searchEvidence.clear();
+      const kindFilter = googlePage.locator('[data-hg-ev-kind]');
+      await kindFilter.selectOption('event');
+      const filteredEvidence = await googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]')
+        .evaluateAll(buttons => buttons.map(button => button.getAttribute('data-hg-evidence-item')));
+      assert.ok(filteredEvidence.length && filteredEvidence.every(ref => ref?.startsWith('event:')));
+      await kindFilter.selectOption('');
       const firstEvidence = googlePage.locator('[data-hg-ev-list] [data-hg-evidence-item]').first();
       const firstEvidenceRef = await firstEvidence.getAttribute('data-hg-evidence-item');
+      const inspectorStart = await googlePage.evaluate(() => performance.now());
       await firstEvidence.click();
       assert.equal(await googlePage.locator(`[data-hg-evidence-item="${firstEvidenceRef}"]`).getAttribute('aria-current'), 'true');
       assert.equal(advisoryCalls, 1, 'evidence selection must not call the model');
       await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'visible' });
+      gd16Perf.selectionAndInspectorMs = Math.round(await googlePage.evaluate(() => performance.now()) - inspectorStart);
       assert.ok(await googlePage.locator('[data-hg-inspector]').innerText()
-        .then(text => text.includes('حالة السلامة') && text.includes('تم التحقق من السلسلة')));
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-inspector-390-light.png'), fullPage: true });
+        .then(text => text.includes('حالة السلامة') && text.includes('حدث ضمن نطاق التحقق')));
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-inspector-390-light.png'), fullPage: true });
       // Evidence comparison: pick a base, then a second evidence to compare.
       await googlePage.locator('[data-hg-insp-compare]').click();
-      console.log('GD16_COMPARE_DIAG', JSON.stringify(await googlePage.evaluate(() => ({
-        compare: document.querySelector('[data-hg-ev-compare]')?.textContent ?? null,
-        dialogOpen: document.querySelector('[data-hg-inspector-dialog]')?.open ?? null,
-        selected: document.querySelector('[data-hg-evidence-item][aria-current="true"]')?.getAttribute('data-hg-evidence-item') ?? null,
-        inner: document.querySelector('[data-hg-ev-compare]')?.innerText ?? null,
-      }))));
       assert.ok(await googlePage.locator('[data-hg-ev-compare]').innerText()
         .then(text => text.includes('أساس المقارنة محدد')));
       await googlePage.locator('[data-hg-insp-close]').click();
@@ -553,6 +580,7 @@ try {
       assert.ok((await googlePage.locator('[data-hg-ev-compare] table tbody tr').count()) >= 6);
       await googlePage.locator('[data-hg-insp-close]').click();
       await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'hidden' });
+      if (gd16Images) await googlePage.locator('[data-hg-ev-compare]').screenshot({ path: join(gd16Images, 'gd16-comparison-390-light.png') });
       // Related event timeline: recorded order, selectable, no model call.
       assert.ok((await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').count()) > 0);
       await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').first().click();
@@ -568,11 +596,11 @@ try {
         (document.querySelector('[data-hg-ei-questions]')?.value?.trim().length ?? 0) > 2);
       await googlePage.locator('[data-hg-ei-draft-note]').waitFor({ state: 'visible' });
       assert.equal(advisoryCalls, 1);
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-info-form-390-light.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-info-form-390-light.png'), fullPage: true });
       await googlePage.locator('[data-hg-ei-rationale]').fill('مبرر اصطناعي لاختبار طلب المعلومات في المستوى الثالث.');
       await googlePage.locator('[data-hg-ei-submit]').click();
       await googlePage.locator('[data-hg-info-confirm-dialog]').waitFor({ state: 'visible' });
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-info-confirm-390-light.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-info-confirm-390-light.png'), fullPage: true });
       await googlePage.locator('[data-hg-info-confirm-cancel]').click();
       await googlePage.waitForFunction(() =>
         document.activeElement?.getAttribute?.('data-hg-ei-submit') !== null
@@ -582,6 +610,7 @@ try {
       // Confirmed governed submission, then a recorded human response.
       await googlePage.locator('[data-hg-ei-submit]').click();
       await googlePage.locator('[data-hg-info-confirm-dialog]').waitFor({ state: 'visible' });
+      const submissionStart = await googlePage.evaluate(() => performance.now());
       await googlePage.locator('[data-hg-info-confirm-ok]').click();
       try {
         await googlePage.locator('[data-hg-ei-requests]').filter({ hasText: 'مفتوح' }).waitFor();
@@ -594,11 +623,13 @@ try {
           submitDisabled: document.querySelector('[data-hg-ei-submit]')?.disabled ?? null,
           level3Hidden: document.querySelector('[data-hg-level-view="3"]')?.hidden ?? null,
         }))));
-        if (images) await googlePage.screenshot({ path: join(images, 'gd16-after-submit-failure-390-light.png'), fullPage: true });
+        if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-after-submit-failure-390-light.png'), fullPage: true });
         throw error;
       }
+      gd16Perf.submissionMs = Math.round(await googlePage.evaluate(() => performance.now()) - submissionStart);
       assert.ok(await googlePage.locator('[data-hg-ei-state]').innerText()
         .then(text => text.includes('تم إنشاء طلب المعلومات المسجل')));
+      if (gd16Images) await googlePage.locator('[data-hg-ei-requests]').screenshot({ path: join(gd16Images, 'gd16-open-390-light.png') });
       const responseStatus = await googlePage.evaluate(async () => {
         const token = (await (await fetch('/auth/api/token/', { headers: { 'X-Force-Fetch': 'true' } })).json()).token;
         const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
@@ -623,7 +654,7 @@ try {
       await googlePage.locator('[data-hg-ei-requests]').filter({ hasText: 'تم الرد' }).waitFor();
       assert.ok(await googlePage.locator('[data-hg-ei-requests]').innerText()
         .then(text => text.includes('رد اصطناعي مسجل لاختبار استجابة المستوى الثالث')));
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-responded-390-light.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-responded-390-light.png'), fullPage: true });
       // One explicit governed advisory via isolated stub; interaction never recalls.
       advisoryStubSuccess = true;
       await googlePage.locator('[data-hg-advisory-l3]').click();
@@ -632,20 +663,22 @@ try {
         return el && !el.getAttribute('aria-busy') && (el.textContent ?? '').includes('شرح استشاري اصطناعي');
       });
       assert.equal(advisoryCalls, 2);
-      await googlePage.locator(`[data-hg-evidence-item="${firstEvidenceRef}"]`).click();
+      await googlePage.locator('[data-hg-evidence-item]:not([aria-current="true"])').first().click();
       await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'visible' });
       await googlePage.locator('[data-hg-insp-close]').click();
       await googlePage.locator('[data-hg-inspector-dialog]').waitFor({ state: 'hidden' });
       await googlePage.locator('[data-hg-timeline] [data-hg-timeline-item]').first().click();
       assert.equal(advisoryCalls, 2, 'local interaction must not call the model again');
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-advisory-stub-390-light.png'), fullPage: true });
+      await googlePage.locator('[data-hg-ei-advisory-stale]').waitFor({ state: 'visible' });
+      if (gd16Images) await googlePage.locator('[data-hg-ei-advisory-stale]').screenshot({ path: join(gd16Images, 'gd16-stale-advisory-390-light.png') });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-advisory-stub-390-light.png'), fullPage: true });
       await googlePage.setViewportSize({ width: 1440, height: 900 });
       assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'level-3 at 1440px');
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-1440-light.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-investigation-1440-light.png'), fullPage: true });
       await googlePage.setViewportSize({ width: 390, height: 844 });
       await googlePage.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
       await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'dark'; });
-      if (images) await googlePage.screenshot({ path: join(images, 'gd16-investigation-390-dark.png'), fullPage: true });
+      if (gd16Images) await googlePage.screenshot({ path: join(gd16Images, 'gd16-investigation-390-dark.png'), fullPage: true });
       await googlePage.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
       await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'light'; });
       // Reload: level, selection and responded lifecycle persist from records.
@@ -812,8 +845,10 @@ try {
     if (images) await googlePage.screenshot({ path: join(images, (path.replace('/', '') || 'kernel') + '.png'), fullPage: true });
     console.log('PASS workspace', path || 'kernel');
   }
-  await googlePage.goto(newInstance + '/app/profile/');
-  const requestSignOut = googlePage.locator('[data-profile] [data-request-sign-out]');
+  await googlePage.goto(newInstance + '/app/lab/human-gate/');
+  const accountMenu = googlePage.locator('[data-workspace-account]:visible').first();
+  await accountMenu.locator('summary').click();
+  const requestSignOut = accountMenu.locator('[data-account-sign-out]');
   await requestSignOut.click();
   const dialog = googlePage.getByRole('dialog', { name: 'تسجيل الخروج' });
   await dialog.getByRole('button', { name: 'إلغاء' }).click();

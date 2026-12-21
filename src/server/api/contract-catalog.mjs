@@ -34,6 +34,7 @@ const PUBLIC_AUTH_OPERATIONS = new Set([
 ]);
 const KEYED_CREATES = new Set([
   '/app/api/trial/workspace/assets', '/app/api/trial/workspace/assessments', '/app/api/trial/workspace/approvals',
+  '/app/api/trial/workspace/approvals/[approvalId]/information-requests',
   '/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel',
   '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist',
 ]);
@@ -140,6 +141,12 @@ function errorsFor(path, method) {
   if (['POST', 'PATCH', 'DELETE'].includes(method)) list.push('413', '415', '422');
   if (path.startsWith('/app/api/secure-chat/')) list.push('410', '429');
   if (path.startsWith('/app/api/human-gate/')) list.push('410');
+  if (path.startsWith('/app/api/trial/workspace/approvals/[approvalId]/information-requests')) {
+    list.push('404');
+    // An expired approval blocks creation (410). A closed or expired
+    // information request rejects a response with a conflict (409).
+    if (!path.endsWith('/response')) list.push('410');
+  }
   if (path.startsWith('/app/api/operator/')) list.push('429');
   return [...new Set(list)];
 }

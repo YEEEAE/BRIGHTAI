@@ -1,7 +1,7 @@
 // Owner decision register for the commercial display of AIGAS products.
 //
-// The suite's starting price is approved separately from individual prices,
-// licence models and service terms.
+// The owner supplied a non-binding marketing starting price for the suite.
+// Licence approval, individual licence decisions and service terms remain gated.
 //
 // Kernel is the shared foundation. It is never a product row here, never a
 // separately licensed line and never a billable item. The five products are
@@ -34,10 +34,10 @@ export const COMMERCIAL_OFFER = Object.freeze({
   approvedBy: null,
   approvedAt: null,
   suiteStartingPrice: Object.freeze({
-    amount: 500,
+    amount: 1999,
     currency: 'SAR',
     billingPeriod: 'MONTHLY',
-    ownerDecisionRef: '2026-12-02 owner instruction; SEO/BUSINESS-BRIEF—BRIGHT-AI.txt',
+    ownerDecisionRef: '2026-12-21 explicit owner instruction; marketing starting price only',
   }),
   products: Object.freeze(Object.fromEntries(PRODUCT_SLUGS.map(slug => [slug, notApproved(slug)]))),
   kernel: Object.freeze({

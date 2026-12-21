@@ -1817,6 +1817,13 @@ export async function listApprovals(identity, requestedTenant) {
     // Tenant chain integrity over the rows already fetched for this view.
     // Presentation may only claim VERIFIED for sequences this result covers.
     const ledgerIntegrity = verifyLedgerChain(ledger);
+    // Index the exact rows from the verification input. The break row may
+    // itself have an invalid sequence, so its identity comes from the index.
+    const coverageById = new Map(ledger.slice(0, ledgerIntegrity.checked + (ledgerIntegrity.state === 'BLOCKED' ? 1 : 0))
+      .map((entry, index) => [entry.id, {
+        id: entry.id, hash: entry.hash, sequence_no: entry.sequence_no,
+        position: index, tenant_id: entry.tenant_id,
+      }]));
     const assetsById = new Map(assets.map(asset => [asset.id, asset]));
     const assessmentsById = new Map(assessments.map(assessment => [assessment.id, assessment]));
     const scenarioByApproval = new Map();
@@ -1854,7 +1861,7 @@ export async function listApprovals(identity, requestedTenant) {
           || payload.correlation_id === approval.id
           || (approval.assessment_id && payload.assessment_id === approval.assessment_id);
       }).map(entry => ({
-        id: entry.id, sequence_no: entry.sequence_no, event_type: entry.event_type,
+        id: entry.id, tenant_id: entry.tenant_id, sequence_no: entry.sequence_no, event_type: entry.event_type,
         hash: entry.hash, previous_hash: entry.previous_hash ?? null,
         created_at: entry.created_at, payload: entry.payload,
       }));
@@ -1876,7 +1883,7 @@ export async function listApprovals(identity, requestedTenant) {
         firewall,
         information_request: informationRequestView(infoRequestByApproval.get(approval.id), now),
         information_requests: (infoRequestsByApproval.get(approval.id) ?? []).map(row => informationRequestView(row, now)),
-        ledger_integrity: ledgerIntegrity,
+        ledger_integrity: { ...ledgerIntegrity, event_coverage: events.flatMap(event => coverageById.get(event.id) ?? []) },
         review_reasons: reviewReasonCodes({ approval, assessment, firewall }),
         events,
       };

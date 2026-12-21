@@ -602,6 +602,7 @@
   #human-gate .hg-progress-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  #human-gate .hg-case-meta { grid-template-columns: minmax(0, 1fr); }
   #human-gate .hg-summary-facts { grid-template-columns: 1fr; }
   #human-gate .hg-indicators { grid-template-columns: 1fr 1fr; }
   #human-gate .hg-confirm-actions .btn-primary, #human-gate .hg-confirm-actions .btn-secondary { flex: 1 1 100%; justify-content: center; }

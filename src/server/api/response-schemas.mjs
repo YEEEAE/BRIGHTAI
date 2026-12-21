@@ -290,8 +290,11 @@ export const responseSchemas = {
     advisory: z.strictObject({ recommendation: z.string(), considerations: z.string() }),
     inference_id: id, model: z.string(), evidence_hash: z.string().regex(/^[0-9a-f]{64}$/),
     authority: z.literal('ADVISORY_ONLY'), workflow_id: id.optional(), intelligence: record.optional(),
+    generative_ui: record.optional(),
   }),
-  'POST /app/api/trial/workspace/approvals/[approvalId]/information-requests': z.strictObject({ information_request: record }),
+  'POST /app/api/trial/workspace/approvals/[approvalId]/information-requests': z.strictObject({
+    information_request: record, replayed: z.boolean().optional(),
+  }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/information-requests/[requestId]/response': z.strictObject({ information_request: record }),
   'GET /app/api/trial/workspace/capabilities': z.strictObject({ capabilities: rows }),
   'POST /app/api/trial/workspace/capabilities': z.record(z.string(), z.json()),

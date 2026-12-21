@@ -5,7 +5,7 @@
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels, riskLabels, statusLabels,
 } from './types.ts';
-import type { Approval, LedgerIntegrityView } from './types.ts';
+import type { Approval, ApprovalEvent, InformationRequestView } from './types.ts';
 
 export type GovernanceIndicator = {
   key: 'status' | 'priority' | 'risk' | 'requester';
@@ -29,19 +29,17 @@ export type AuthorityView = {
 // The server keeps a second, separate row for information requests. An OPEN
 // (not expired) request is the pending-information state; a RESPONDED or
 // EXPIRED row is history, not a pending block.
-export function informationRequestIsOpen(approval: Approval | null): boolean {
-  const info = approval?.information_request;
-  if (!info) return false;
-  const effective = (info as { effective_state?: string | null }).effective_state;
-  if (effective) return effective === 'OPEN';
-  return info.status ? info.status === 'OPEN' : true;
+function informationState(row: InformationRequestView): string {
+  const state = row.state ?? row.status;
+  if (row.state != null && row.status != null && row.state !== row.status) return 'UNKNOWN';
+  if (state !== 'OPEN' && state !== 'RESPONDED' && state !== 'CANCELLED') return 'UNKNOWN';
+  const effective = row.effective_state ?? state;
+  return effective === state || (state === 'OPEN' && effective === 'EXPIRED') ? effective : 'UNKNOWN';
 }
 
-export function informationRequestRowIsOpen(approval: Approval | null): boolean {
+export function informationRequestIsOpen(approval: Approval | null): boolean {
   const info = approval?.information_request;
-  if (!info) return false;
-  const state = (info as { state?: string | null }).state ?? info.status;
-  return state ? state === 'OPEN' : informationRequestIsOpen(approval);
+  return Boolean(info && informationState(info) === 'OPEN');
 }
 
 export function sourceProductLabel(approval: Approval): string {
@@ -144,7 +142,8 @@ export function authorityView(
     writable
     && approval.derived_status === 'PENDING'
     && !approval.is_requester
-    && !informationRequestRowIsOpen(approval)
+    && ![approval.information_request, ...(approval.information_requests ?? [])].some(info =>
+      info && ['OPEN', 'EXPIRED', 'UNKNOWN'].includes(informationState(info)))
     && !roleOrBindingAloneBlocksInfo,
   );
   const allowedActions = [
@@ -557,6 +556,7 @@ export type AdvisoryContextSnapshot = {
   approvalId: string;
   derivedStatus: string;
   assessmentId: string | null;
+  context: string;
 };
 
 export function advisorySnapshotFor(approval: Approval | null): AdvisoryContextSnapshot | null {
@@ -565,6 +565,24 @@ export function advisorySnapshotFor(approval: Approval | null): AdvisoryContextS
     approvalId: approval.id,
     derivedStatus: approval.derived_status,
     assessmentId: approval.assessment?.id ?? null,
+    context: JSON.stringify({
+      tenant: approval.tenant_id,
+      title: approval.title,
+      description: approval.description,
+      asset: approval.asset,
+      assessment: approval.assessment,
+      firewall: approval.firewall,
+      binding: approval.review_block,
+      reasons: approval.review_reasons,
+      expiresAt: approval.expires_at,
+      informationRequest: approval.information_request,
+      informationRequests: approval.information_requests,
+      events: approval.events.filter(event => event.event_type !== 'approval.advisory.completed')
+        .map(event => ({ ...event, integrity: eventIntegrity(approval, event) })),
+    }, (_key, value: unknown) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+      return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+    }),
   };
 }
 
@@ -576,7 +594,7 @@ export function advisoryIsStale(
   if (!approval) return true;
   return snapshot.approvalId !== approval.id
     || snapshot.derivedStatus !== approval.derived_status
-    || snapshot.assessmentId !== (approval.assessment?.id ?? null);
+    || snapshot.context !== advisorySnapshotFor(approval)?.context;
 }
 
 // ---------------------------------------------------------------------------
@@ -601,7 +619,7 @@ export const evidenceKindLabels: Record<EvidenceKind, string> = {
 export type IntegrityState = 'VERIFIED' | 'NOT_VERIFIED' | 'VERIFICATION_FAILED' | 'UNAVAILABLE';
 
 export const integrityStateLabels: Record<IntegrityState, string> = {
-  VERIFIED: 'تم التحقق من السلسلة',
+  VERIFIED: 'حدث ضمن نطاق التحقق',
   NOT_VERIFIED: 'غير مُتحقق منه',
   VERIFICATION_FAILED: 'فشل التحقق',
   UNAVAILABLE: 'التحقق غير متاح',
@@ -646,20 +664,26 @@ export type EvidenceFilter = {
 
 export const INTEGRITY_NOTES: Record<IntegrityState, string> = {
   VERIFIED: 'تطابقت بصمة الحدث مع سلسلة السجل المسجلة عند القراءة. لا يمتد هذا الادعاء إلى ما خارج السجل.',
-  NOT_VERIFIED: 'توجد بصمة مسجلة، لكن نتيجة تحقق السلسلة لا تغطي هذا الدليل.',
-  VERIFICATION_FAILED: 'بصمة الحدث لا تطابق إعادة الحساب عند موضع كسر السلسلة.',
+  NOT_VERIFIED: 'لا يوجد تحقق يثبت تغطية هذا الدليل في قراءة السجل الحالية.',
+  VERIFICATION_FAILED: 'أوقف محرك التحقق فحص السلسلة عند هذا الحدث.',
   UNAVAILABLE: 'لا توجد بصمة تشفيرية لهذا المورد في العقد الحالي؛ لا يُدّعى توثيقه تشفيريًا.',
 };
 
-function chainIntegrityForSequence(
-  integrity: LedgerIntegrityView | null | undefined,
-  sequenceNo: number | null,
-): IntegrityState {
-  if (!integrity || integrity.state === 'UNVERIFIED') return sequenceNo != null ? 'NOT_VERIFIED' : 'UNAVAILABLE';
-  if (integrity.state === 'VERIFIED') return 'VERIFIED';
-  // BLOCKED: verifyLedgerChain verified the prefix before `index` (0-based).
-  if (sequenceNo != null && sequenceNo <= integrity.checked) return 'VERIFIED';
-  if (sequenceNo != null && sequenceNo === integrity.checked + 1) return 'VERIFICATION_FAILED';
+function eventIntegrity(approval: Approval, event: ApprovalEvent | null): IntegrityState {
+  const integrity = approval.ledger_integrity;
+  if (!event || !integrity || !event.id || !/^[0-9a-f]{64}$/.test(event.hash)
+    || event.tenant_id !== approval.tenant_id || !Number.isSafeInteger(event.sequence_no)
+    || event.sequence_no < 1 || !Number.isSafeInteger(integrity.checked) || integrity.checked < 0) {
+    return 'NOT_VERIFIED';
+  }
+  const anchor = integrity.event_coverage?.find(row =>
+    row.id === event.id && row.hash === event.hash && row.sequence_no === event.sequence_no
+    && row.tenant_id === approval.tenant_id);
+  if (!anchor || !Number.isSafeInteger(anchor.position) || anchor.position < 0) return 'NOT_VERIFIED';
+  if (integrity.state === 'BLOCKED' && anchor.position === integrity.index
+    && anchor.position === integrity.checked) return 'VERIFICATION_FAILED';
+  if ((integrity.state === 'VERIFIED' || integrity.state === 'BLOCKED')
+    && anchor.position < integrity.checked && event.sequence_no === anchor.position + 1) return 'VERIFIED';
   return 'NOT_VERIFIED';
 }
 
@@ -676,7 +700,6 @@ function eventOutcomeText(event: Approval['events'][number]): string | null {
 export function evidenceInventory(approval: Approval | null): EvidenceItem[] {
   if (!approval) return [];
   const items: EvidenceItem[] = [];
-  const integrity = approval.ledger_integrity ?? null;
 
   if (approval.asset) {
     const asset = approval.asset;
@@ -737,8 +760,12 @@ export function evidenceInventory(approval: Approval | null): EvidenceItem[] {
 
   if (approval.firewall) {
     const firewall = approval.firewall;
-    const anchor = approval.events.find(event => event.id === firewall.evidence_event || event.hash === firewall.evidence_hash) ?? null;
-    const state = chainIntegrityForSequence(integrity, anchor?.sequence_no ?? null);
+    const anchor = approval.events.find(event =>
+      Boolean(firewall.evidence_event && firewall.evidence_hash && firewall.check_id)
+      && event.id === firewall.evidence_event && event.hash === firewall.evidence_hash
+      && event.tenant_id === approval.tenant_id && event.event_type === 'firewall.checked'
+      && event.payload?.correlation_id === approval.id && event.payload?.check_id === firewall.check_id) ?? null;
+    const state = eventIntegrity(approval, anchor);
     items.push({
       ref: `firewall:${firewall.evidence_event}`,
       kind: 'firewall',
@@ -752,8 +779,8 @@ export function evidenceInventory(approval: Approval | null): EvidenceItem[] {
       recordedAt: firewall.checked_at,
       recordedVersion: firewall.rule_version != null ? `النسخة ${firewall.rule_version}` : null,
       sequenceNo: anchor?.sequence_no ?? null,
-      availability: 'available',
-      availabilityNote: null,
+      availability: anchor ? 'available' : 'restricted',
+      availabilityNote: anchor ? null : 'تعذر إثبات ارتباط فحص جدار الحماية بحدث هذا الطلب.',
       provenance: 'recorded-event',
       integrityState: state,
       integrityHash: firewall.evidence_hash,
@@ -761,13 +788,13 @@ export function evidenceInventory(approval: Approval | null): EvidenceItem[] {
       relationships: [
         anchor ? 'حدث السجل المرتبط ظاهر في الخط الزمني أدناه' : 'بصمة الدليل مسجلة دون حدث مقابل ظاهر في أحداث هذا الطلب',
       ],
-      linkKind: 'firewall',
-      linkId: firewall.check_id ?? null,
+      linkKind: anchor ? 'firewall' : null,
+      linkId: anchor ? firewall.check_id ?? null : null,
     });
   }
 
   for (const event of approval.events) {
-    const state = chainIntegrityForSequence(integrity, event.sequence_no);
+    const state = eventIntegrity(approval, event);
     const relationships: string[] = [];
     if (event.payload?.approval_id === approval.id) relationships.push('مسجّل على الطلب مباشرة');
     if (approval.assessment && event.payload?.assessment_id === approval.assessment.id) {
@@ -861,7 +888,6 @@ export type TimelineItem = {
 
 export function timelineView(approval: Approval | null): TimelineItem[] {
   if (!approval) return [];
-  const integrity = approval.ledger_integrity ?? null;
   return [...approval.events]
     .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
     .map(event => ({
@@ -874,7 +900,7 @@ export function timelineView(approval: Approval | null): TimelineItem[] {
       previousHash: event.previous_hash ?? null,
       outcomeText: eventOutcomeText(event),
       direct: event.payload?.approval_id === approval.id,
-      integrityState: chainIntegrityForSequence(integrity, event.sequence_no),
+      integrityState: eventIntegrity(approval, event),
     }));
 }
 
@@ -898,8 +924,7 @@ export function informationLifecycleView(approval: Approval | null): Information
   return [...rows]
     .sort((a, b) => time(a.requested_at) - time(b.requested_at))
     .map(row => {
-      const state = (row as { state?: string | null }).state ?? row.status ?? null;
-      const effective = (row as { effective_state?: string | null }).effective_state ?? state ?? 'OPEN';
+      const effective = informationState(row);
       return {
         id: row.id,
         effectiveState: effective,
@@ -915,13 +940,19 @@ export function informationLifecycleView(approval: Approval | null): Information
 }
 
 export type EvidenceComparison = {
+  mode: 'comparable' | 'fieldwise' | 'non-comparable';
   comparable: boolean;
   note: string;
   rows: Array<{ field: string; first: string; second: string }>;
 };
 
 export function compareEvidence(first: EvidenceItem, second: EvidenceItem): EvidenceComparison {
-  const comparable = first.kind === second.kind;
+  const sameKind = first.kind === second.kind;
+  const available = first.availability === 'available' && second.availability === 'available';
+  const comparable = available && sameKind && first.ref === second.ref && first.sourceLabel === second.sourceLabel
+    && first.relatedLabel === second.relatedLabel && first.recordedVersion != null
+    && first.recordedVersion === second.recordedVersion && first.detail === second.detail;
+  const mode = comparable ? 'comparable' : available && sameKind ? 'fieldwise' : 'non-comparable';
   const field = (label: string, pick: (item: EvidenceItem) => string | null) => ({
     field: label,
     first: pick(first) ?? 'غير مسجّل',
@@ -929,9 +960,12 @@ export function compareEvidence(first: EvidenceItem, second: EvidenceItem): Evid
   });
   return {
     comparable,
-    note: comparable
-      ? 'نوعان متماثلان؛ تُعرض الحقول المسجلة جنبًا إلى جنب دون دمج أو استنتاج سببي.'
-      : 'نوعان مختلفان في السياق؛ لا يُدمجان كأنهما متكافئان، والعرض أدناه للاطلاع على الحقول فقط.',
+    mode,
+    note: {
+      comparable: 'الحقول تخص المرجع والنسخة المسجّلين نفسيهما.',
+      fieldwise: 'الحقول المعروضة للاطلاع. لا تتوفر علاقة مسجّلة تثبت تكافؤ السياق.',
+      'non-comparable': 'المصدران غير قابلين للمقارنة الموضوعية في هذا السياق.',
+    }[mode],
     rows: [
       field('النوع', item => evidenceKindLabels[item.kind]),
       field('المصدر', item => item.sourceLabel),

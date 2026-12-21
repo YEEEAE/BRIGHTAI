@@ -74,7 +74,7 @@ test('executive summary distinguishes recorded facts and missing reasons', () =>
 });
 
 test('summary surfaces pending information questions without inventing a legal conclusion', () => {
-  const approval = { ...base, information_request: { id: 'r1', questions: ['ما نطاق البيانات؟'], rationale: 'x' } };
+  const approval = { ...base, information_request: { id: 'r1', state: 'OPEN', questions: ['ما نطاق البيانات؟'], rationale: 'x' } };
   assert.equal(hasPendingInformation(approval), true);
   assert.equal(hasPendingInformation(base), false);
   const facts = executiveSummaryFacts(approval);

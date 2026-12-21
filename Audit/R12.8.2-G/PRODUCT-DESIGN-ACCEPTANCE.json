@@ -3295,5 +3295,1377 @@
         "limits": "G-D16 handoff recorded; not started."
       }
     }
+  },
+  "G-D16": {
+    "status": "PARTIAL",
+    "baseline": "a51f0a323f1e154c05ea57453b75eeeef6c07295",
+    "design_reference": "stitch_bright_ai_design_system/human_gate_3_4/code.html",
+    "requirements": {
+      "EI-01": {
+        "requirement": "Foundation preflight",
+        "source_files": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "بيئة PostgreSQL 18 اصطناعية وOAuth محلي",
+        "contract": "معاملات RLS وmigrations المحلية",
+        "test_commands": [
+          "npm run typecheck && npm run build",
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BUILD",
+            "result": "Build PASS (83 public pages). Typecheck PASS (0 errors, 0 warnings, 20 hints)."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "package.json",
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "بوابات القبول التشغيلي لها نتائج منفصلة.",
+        "status": "PARTIAL"
+      },
+      "EI-02": {
+        "requirement": "Authoritative design reference",
+        "source_files": [
+          "stitch_bright_ai_design_system/human_gate_3_4/code.html",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/styles.css"
+        ],
+        "implemented_behavior": "هيكل التحقيق ورأس الطلب والفاحص والنموذج مبنية على مرجع Stitch",
+        "contract": "مرجع التصميم المعتمد",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "مراجعة بصرية جزئية للحالات.",
+        "status": "PARTIAL"
+      },
+      "EI-03": {
+        "requirement": "Level-3 investigation workspace",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "التحقيق داخل Human Gate تحت رأس الطلب المشترك",
+        "contract": "GET approvals",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "—",
+        "status": "PARTIAL"
+      },
+      "EI-04": {
+        "requirement": "Shared case context",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "هوية الطلب ثابتة عبر الانتقال بين المستويات",
+        "contract": "Approval وapprovalAccess",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-05": {
+        "requirement": "Evidence inventory",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "جرد موارد وأحداث وردود مسجّلة من الطلب النشط",
+        "contract": "Approval.events وinformation_requests",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "حالة الدليل المقيد تحتاج قبولًا بصريًا.",
+        "status": "PARTIAL"
+      },
+      "EI-06": {
+        "requirement": "Evidence classification",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "تصنيف الأصل والتقييم والفحص والحدث والاستجابة حسب المصدر",
+        "contract": "EvidenceItem",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-07": {
+        "requirement": "Evidence list interaction",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "بحث وتصفية وترتيب وتحديد محلي",
+        "contract": "EvidenceFilter وselection-store",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "تغطية لوحة المفاتيح لكل العناصر جزئية.",
+        "status": "PARTIAL"
+      },
+      "EI-08": {
+        "requirement": "Contextual source inspector",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/contextual-navigation.ts"
+        ],
+        "implemented_behavior": "فاحص داخل التخطيط وحوار على الشاشات الضيقة وروابط مصدر مقيدة",
+        "contract": "EvidenceItem.linkKind وlinkId",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "العودة من كل مصدر لم تُثبت.",
+        "status": "PARTIAL"
+      },
+      "EI-09": {
+        "requirement": "Evidence provenance",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "المصدر محفوظ ومتميز لكل مورد أو حدث أو استجابة",
+        "contract": "EvidenceProvenance",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-10": {
+        "requirement": "Cryptographic integrity presentation",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/server/trial/service.mjs",
+          "src/engines/governance/index.mjs",
+          "src/features/governance-lab/human-gate/types.ts"
+        ],
+        "implemented_behavior": "إثبات تطابق حدود التغطية والمرساة وحالة نقطة الانقطاع",
+        "contract": "verifyLedgerChain وLedgerIntegrityView",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "سلامة سجل محلي كما قُرئ. لا حالة توقيع متاحة في العقد.",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-11": {
+        "requirement": "Evidence relationships",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "ربط Firewall بمعرّف الحدث والبصمة ومعرّف الفحص والطلب والمستأجر",
+        "contract": "firewall.checked وApproval.events",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-12": {
+        "requirement": "Related event timeline",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "ترتيب الأحداث المسجلة وفحص تفاصيل الحدث",
+        "contract": "Approval.events",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-13": {
+        "requirement": "Evidence availability",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "حالات متاحة ومقيّدة وغير متاحة",
+        "contract": "EvidenceItem.availability",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "بعض حالات الفشل البصري لم تُلتقط.",
+        "status": "PARTIAL"
+      },
+      "EI-14": {
+        "requirement": "Evidence comparison",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "الاختلاف في السياق يمنع ادعاء التكافؤ وتبقى الحقول قابلة للفحص",
+        "contract": "EvidenceComparison",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "لا نسختان لمورد واحد في بيانات الاختبار.",
+        "status": "PARTIAL"
+      },
+      "EI-15": {
+        "requirement": "Evidence content safety",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/contextual-navigation.ts",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "implemented_behavior": "عرض محتوى الأدلة كنص وروابط مسارات داخلية من معرّفات معتمدة",
+        "contract": "الروابط السياقية وعزل tenant",
+        "test_commands": [
+          "npm run test:security:smoke",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "SECURITY",
+            "result": "npm run test:security:smoke PASS on 87 built documents and local API smoke. Evidence-specific negative matrix incomplete."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "tests/security-headers-smoke.mjs",
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "تغطية فشل المحتوى في المتصفح جزئية.",
+        "status": "PARTIAL"
+      },
+      "EI-16": {
+        "requirement": "Missing information workspace",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "مسودات من النقص المسجّل ومراجعة بشرية",
+        "contract": "MissingInformationItem",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-17": {
+        "requirement": "Information request lifecycle",
+        "source_files": [
+          "src/server/trial/information-requests.mjs",
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "OPEN وRESPONDED وEXPIRED وحالة عرض UNKNOWN",
+        "contract": "informationRequestView",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "الهوية التفصيلية لأطراف التبادل غير معروضة لكل الصفوف.",
+        "status": "PARTIAL"
+      },
+      "EI-18": {
+        "requirement": "Governed information request form",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/trial/information-requests.mjs"
+        ],
+        "implemented_behavior": "حقول معتمدة وإرسال بعد تأكيد بشري",
+        "contract": "E-HG-07 وPOST information-requests",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-19": {
+        "requirement": "Contextual information requests",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "اقتراح محتوى في مسودة ومراجعة قبل الإرسال",
+        "contract": "نموذج الطلب القائم",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "—",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-20": {
+        "requirement": "Information request authority",
+        "source_files": [
+          "src/server/trial/information-requests.mjs",
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "الصلاحية منفصلة عن القرار ومقفلة عند الحالة المجهولة",
+        "contract": "approvalAccess وinformationRequestAllowed",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "فقد الصلاحية أثناء كتابة الطلب يحتاج اختبارًا طرفيًا مخصصًا.",
+        "status": "PARTIAL"
+      },
+      "EI-21": {
+        "requirement": "Information request confirmation",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "مراجعة وإلغاء واستعادة التركيز وإعادة فحص الإذن",
+        "contract": "الجلسة وهوية الطلب النشط",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "تبديل الطلب أثناء كل مرحلة من الحوار لم يُغطّ بالكامل.",
+        "status": "PARTIAL"
+      },
+      "EI-22": {
+        "requirement": "Durable information exchange",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/shared/interaction.ts",
+          "src/server/api/response-schemas.mjs"
+        ],
+        "implemented_behavior": "إيصال ومعاملة وسجل مرتبط وإعادة مطابقة المحتوى",
+        "contract": "0071 وlockIdempotentCreate",
+        "test_commands": [
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "node --test tests/api-contract-status.test.mjs tests/api-contract-catalog.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "API",
+            "result": "19 PASS / 0 FAIL / 0 SKIP for status and catalog."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-db.test.mjs",
+          "tests/api-contract-status.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "فقد الاستجابة بعد الالتزام والتراجع وتحديث الصفحة يحتاج دليلًا طرفيًا إضافيًا.",
+        "status": "PARTIAL"
+      },
+      "EI-23": {
+        "requirement": "Information response review",
+        "source_files": [
+          "src/server/trial/information-requests.mjs",
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "رد بشري مسجّل ووقته وفصل عرض سلامته عن حالة الحدث",
+        "contract": "informationRequestView",
+        "test_commands": [
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "مراجع الرد تعرض عددًا. التحقق من المصادر التفصيلية للرد غير مثبت.",
+        "status": "PARTIAL"
+      },
+      "EI-24": {
+        "requirement": "Investigation continuity",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/selection-store.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "تحديث الحالة وإبقاء المعرّف والمستوى ووضع تنبيه للاستشارة السابقة",
+        "contract": "selection-store وAdvisoryContextSnapshot",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "استعادة التمرير والتركيز بعد كل تحديث لم تُثبت.",
+        "status": "PARTIAL"
+      },
+      "EI-25": {
+        "requirement": "AI-assisted evidence understanding",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "implemented_behavior": "إعادة استخدام استشارة Human Gate المحكومة",
+        "contract": "E-HG-02 وADVISORY_ONLY",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "استشارة الطلب الاصطناعي. لا تحليل خادمي مستقل لمحتوى الدليل المحدد.",
+        "status": "PARTIAL"
+      },
+      "EI-26": {
+        "requirement": "Structured evidence intelligence",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/api/response-schemas.mjs",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "implemented_behavior": "عرض عقد Generative UI أو Rich Output",
+        "contract": "aigas-generative-ui-v1",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/api-contract-status.test.mjs tests/api-contract-catalog.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "API",
+            "result": "19 PASS / 0 FAIL / 0 SKIP for status and catalog."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/api-contract-status.test.mjs"
+        ],
+        "remaining_limitations": "Stub على HTTP يتجاوز المزود والخادم. لا يغطي مصفوفة الاستشهادات.",
+        "status": "PARTIAL"
+      },
+      "EI-27": {
+        "requirement": "Previous advisory regression closure",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "tests/workspace-authenticated.e2e.mjs",
+          "src/scripts/ai-response-renderer.ts"
+        ],
+        "implemented_behavior": "استشارة Stub وإبطال سياق ومراقبة عدد الاستدعاءات",
+        "contract": "DC-16 وDC-17 وDC-18 وDC-21 وDC-22 وDC-33",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "فشل المزود والحصص والاستشهادات تحتاج تحققًا طرفيًا إضافيًا.",
+        "status": "PARTIAL"
+      },
+      "EI-28": {
+        "requirement": "AI runtime contract",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "استخدام المسار الخادمي عند ضغط المستخدم",
+        "contract": "GROQ_MODEL وtrial-advisory",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "Groq الحي غير مُختبر. لا مفتاح اختبار وميزانية مصرح بهما.",
+        "status": "PARTIAL"
+      },
+      "EI-29": {
+        "requirement": "Evidence advisory security",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/scripts/ai-response-renderer.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "العزل وعقد السلطة الاستشارية والسياق القديم",
+        "contract": "ADVISORY_ONLY وإسقاطات الأدلة",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:security:smoke",
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "SECURITY",
+            "result": "npm run test:security:smoke PASS on 87 built documents and local API smoke. Evidence-specific negative matrix incomplete."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/security-headers-smoke.mjs",
+          "tests/human-gate-gd16-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "التغطية المشتركة جزئية للأدوات ومراجع النموذج.",
+        "status": "PARTIAL"
+      },
+      "EI-30": {
+        "requirement": "Context persistence",
+        "source_files": [
+          "src/features/governance-lab/shared/selection-store.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "حفظ معرّفات الطلب والمستوى والتحديد والتصفية المحددة",
+        "contract": "selection-store",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "ترميم الفاحص والتمرير والتركيز عبر إعادة التحميل غير مثبت بالكامل.",
+        "status": "PARTIAL"
+      },
+      "EI-31": {
+        "requirement": "Independent loading and recovery",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "عرض الطلب وأدلته من قراءة واحدة والاستشارة مستقلة",
+        "contract": "GET approvals وGET receipts",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "لا تجزئة تحميل مستقلة لكل دليل بالعقد الحالي.",
+        "status": "PARTIAL"
+      },
+      "EI-32": {
+        "requirement": "Contextual navigation",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/contextual-navigation.ts"
+        ],
+        "implemented_behavior": "تنقل داخل Human Gate وروابط مسارات المصادر",
+        "contract": "contextual-navigation",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "لم تُثبت جولة العودة من كل منتج.",
+        "status": "PARTIAL"
+      },
+      "EI-33": {
+        "requirement": "Functional motion",
+        "source_files": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/scripts/aigas-motion.ts"
+        ],
+        "implemented_behavior": "استخدام الحركة المعتمدة وتفضيل خفض الحركة في المتصفح",
+        "contract": "revealAigasSurface وcancelAigasReveal",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "تنظيف المستمعات وقياسات كل انتقال غير مثبتة.",
+        "status": "PARTIAL"
+      },
+      "EI-34": {
+        "requirement": "Responsive experience",
+        "source_files": [
+          "src/features/governance-lab/human-gate/styles.css",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "implemented_behavior": "مصفوفة 8 مقاسات وثيمين دون تجاوز أفقي في النظرة العامة",
+        "contract": "RTL ومعايير التخطيط الحالية",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "الحالات التفصيلية لا تغطي المقاسات كافة.",
+        "status": "PARTIAL"
+      },
+      "EI-35": {
+        "requirement": "Accessibility",
+        "source_files": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/styles.css"
+        ],
+        "implemented_behavior": "axe في التحقيق والحوار وفحص استعادة التركيز",
+        "contract": "دلالات الحوار والنموذج",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "npm run test:accessibility:smoke"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "A11Y",
+            "result": "npm run test:accessibility:smoke PASS; authenticated Human Gate axe PASS. Manual matrix incomplete."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/accessibility-performance-smoke.mjs"
+        ],
+        "remaining_limitations": "الفحص اليدوي واللمس والتكبير غير مكتملة.",
+        "status": "PARTIAL"
+      },
+      "EI-36": {
+        "requirement": "Unit test acceptance",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ],
+        "implemented_behavior": "انحدارات للملاحظات الخمس وسلوك الحقول والحالات",
+        "contract": "واجهات العرض النقية",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "حالات DOM غير مغطاة كلها بوحدات الاختبار.",
+        "status": "PARTIAL"
+      },
+      "EI-37": {
+        "requirement": "API and database acceptance",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/server/api/response-schemas.mjs",
+          "src/features/governance-lab/shared/interaction.ts"
+        ],
+        "implemented_behavior": "قاعدة حقيقية وعزل وعقود الحالة والإيصال",
+        "contract": "RLS و0071 وGET approvals",
+        "test_commands": [
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "node --test tests/api-contract-status.test.mjs tests/api-contract-catalog.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "API",
+            "result": "19 PASS / 0 FAIL / 0 SKIP for status and catalog."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-db.test.mjs",
+          "tests/api-contract-status.test.mjs"
+        ],
+        "remaining_limitations": "تغطية إخفاقات المعاملة وسحب الجلسة أثناء العملية جزئية.",
+        "status": "PARTIAL"
+      },
+      "EI-38": {
+        "requirement": "Authenticated browser acceptance",
+        "source_files": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "رحلة فعلية حتى الرد المسجّل والاستشارة ومستويات المراجعة",
+        "contract": "OAuth fixture وPostgreSQL 18",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "انظر نتيجة التشغيل الكاملة أدناه للرحلات السلبية والخروج.",
+        "status": "PARTIAL"
+      },
+      "EI-39": {
+        "requirement": "Failure injection acceptance",
+        "source_files": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/server/trial/service.mjs"
+        ],
+        "implemented_behavior": "تغطية حالة الجهل وانكسار السجل وتعارض الطلب والسياق",
+        "contract": "ledger state وreceipt contract",
+        "test_commands": [
+          "npm run test:auth:e2e",
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/",
+          "tests/human-gate-gd16-db.test.mjs",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "بقية مصفوفة أعطال الشبكة لم تُستكمل.",
+        "status": "PARTIAL"
+      },
+      "EI-40": {
+        "requirement": "Security and evidence integrity regression",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/engines/governance/index.mjs",
+          "src/server/api/response-schemas.mjs",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ],
+        "implemented_behavior": "اختبار الدليل المرتبط والعزل وتوافق حالة السلسلة وفحص الرؤوس",
+        "contract": "verifyLedgerChain وRLS وCSP",
+        "test_commands": [
+          "npm run test:security:smoke",
+          "node --test tests/human-gate-gd16-db.test.mjs",
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "SECURITY",
+            "result": "npm run test:security:smoke PASS on 87 built documents and local API smoke. Evidence-specific negative matrix incomplete."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          },
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          }
+        ],
+        "evidence_paths": [
+          "tests/security-headers-smoke.mjs",
+          "tests/human-gate-gd16-db.test.mjs",
+          "tests/human-gate-gd16-presentation.test.mjs"
+        ],
+        "remaining_limitations": "تغطية مجموعة حالات الدليل والذكاء ليست شاملة.",
+        "status": "PARTIAL"
+      },
+      "EI-41": {
+        "requirement": "Visual and performance acceptance",
+        "source_files": [
+          "src/features/governance-lab/human-gate/styles.css",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "implemented_behavior": "لقطات متصفح حقيقية وقياسات محلية لرحلة التحقيق",
+        "contract": "GD16_PERF",
+        "test_commands": [
+          "npm run test:auth:e2e"
+        ],
+        "test_results": [
+          {
+            "run": "BROWSER",
+            "result": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only."
+          }
+        ],
+        "evidence_paths": [
+          "Audit/R12.8.2-G/evidence/gd16/"
+        ],
+        "remaining_limitations": "الحالات السلبية الناقصة وقياسات الاستقرار والذاكرة والمستمعات مفتوحة.",
+        "status": "PARTIAL"
+      },
+      "EI-42": {
+        "requirement": "Full regression",
+        "source_files": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "src/server/trial/service.mjs",
+          "src/server/api/response-schemas.mjs"
+        ],
+        "implemented_behavior": "تشغيل مجموعة الاختبارات الكاملة مع قواعد محلية",
+        "contract": "حزمة npm وfixture guards",
+        "test_commands": [
+          "node --test --test-concurrency=1 tests/*.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "FULL",
+            "result": "1,225 tests: 1,217 PASS / 4 FAIL / 4 SKIP. PostgreSQL 18.6 and local no-egress; targeted recovery below."
+          }
+        ],
+        "evidence_paths": [
+          "tests/"
+        ],
+        "remaining_limitations": "النتيجة النهائية موثقة في جدول التشغيل.",
+        "status": "PARTIAL"
+      },
+      "EI-43": {
+        "requirement": "Documentation and handoff",
+        "source_files": [
+          "src/server/trial/service.mjs",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/shared/selection-store.ts",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ],
+        "implemented_behavior": "تحديث السجلين وربط الأدلة والأحداث والإيصالات للمستوى الرابع",
+        "contract": "GET approvals وGET receipts وLedger",
+        "test_commands": [
+          "node --test tests/human-gate-gd{14,15,16}-presentation.test.mjs tests/local-harness.test.mjs",
+          "node --test tests/human-gate-gd16-db.test.mjs"
+        ],
+        "test_results": [
+          {
+            "run": "PRESENTATION",
+            "result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after."
+          },
+          {
+            "run": "DB",
+            "result": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain."
+          }
+        ],
+        "evidence_paths": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd16-db.test.mjs"
+        ],
+        "remaining_limitations": "G-D17 لم تبدأ.",
+        "status": "VERIFIED CLOSED"
+      }
+    }
+  },
+  "G-D16.1": {
+    "status": "PARTIAL",
+    "reviewed_baseline": "a51f0a323f1e154c05ea57453b75eeeef6c07295",
+    "previous_baseline": "697f9c591a2626367bc31439e872112b27e9bfe5",
+    "tested_revision": "a51f0a323f1e154c05ea57453b75eeeef6c07295 + local working tree",
+    "requirements_ref": "G-D16.requirements",
+    "test_runs": {
+      "PRESENTATION": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+      "DB": "1 PASS / 0 FAIL / 0 SKIP. PostgreSQL 18.6. Includes open, replay, conflict, concurrency, response, expiry, actor-scoped receipt, rollback, separate tenant and broken chain.",
+      "API": "19 PASS / 0 FAIL / 0 SKIP for status and catalog.",
+      "BUILD": "Build PASS (83 public pages). Typecheck PASS (0 errors, 0 warnings, 20 hints).",
+      "BROWSER": "npm run test:auth:e2e PASS on Chromium and local OAuth fixture with PostgreSQL 18.6. L1–L3, comparison, submissions, response, reload and logout. HTTP advisory response fixture only.",
+      "A11Y": "npm run test:accessibility:smoke PASS; authenticated Human Gate axe PASS. Manual matrix incomplete.",
+      "SECURITY": "npm run test:security:smoke PASS on 87 built documents and local API smoke. Evidence-specific negative matrix incomplete.",
+      "FULL": "1,225 tests: 1,217 PASS / 4 FAIL / 4 SKIP. PostgreSQL 18.6 and local no-egress; targeted recovery below.",
+      "LAB": "14 PASS / 0 FAIL / 0 SKIP.",
+      "WORKSPACE_UNIT": "25 PASS / 0 FAIL / 0 SKIP.",
+      "WORKSPACE": "Final rerun PASS: 25 unit, 2 database tests and the full shared browser journey. An earlier attempt reached a workspace visibility timeout.",
+      "TRIAL_HTTP": "PASS on rerun. An unpublished disposable cluster lacked managed Auth roles and answered readiness 503. Provisioned local NOLOGIN roles for authenticated, anonymous, authenticator and neondb_owner; reran migrations and the unchanged Trial HTTP E2E.",
+      "HEALTHZ": "20 PASS / 0 FAIL / 0 SKIP on a populated local fixture.",
+      "SEO_RECHECK": "13 PASS / 2 FAIL / 0 SKIP. Human Gate product keyword and Firewall product journey link.",
+      "RESTORE_RECHECK": "1 PASS / 0 FAIL / 0 SKIP with PostgreSQL 18 pg_dump/pg_restore.",
+      "CHAT_RECHECK": "1 PASS / 0 FAIL / 0 SKIP with local fixture password."
+    },
+    "fixes": {
+      "EI-F01": {
+        "requirement": "EI-10",
+        "behavior": "تغطية الحدث نفسه من صفوف السجل التي تحقق منها الخادم. توقف السلسلة يبقي نتيجة البادئة محصورة في حدودها.",
+        "test_result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+        "evidence": "tests/human-gate-gd16-presentation.test.mjs",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-F02": {
+        "requirement": "EI-11",
+        "behavior": "مطابقة معرّف الحدث وبصمته ونوعه ومعرّف الفحص والطلب والمستأجر. الربط غير المثبت مقيّد.",
+        "test_result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+        "evidence": "tests/human-gate-gd16-presentation.test.mjs",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-F03": {
+        "requirement": "EI-24",
+        "behavior": "بصمة حتمية في ذاكرة الصفحة، مستقلة لكل نتيجة ومعزولة عن أحداث إتمام الاستشارة نفسها.",
+        "test_result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+        "evidence": "tests/human-gate-gd16-presentation.test.mjs",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-F04": {
+        "requirement": "EI-14",
+        "behavior": "عرض الحقول عند تشابه النوع فقط مع تقييم المورد والسياق والنسخة قبل إثبات المقارنة.",
+        "test_result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+        "evidence": "tests/human-gate-gd16-presentation.test.mjs",
+        "status": "VERIFIED CLOSED"
+      },
+      "EI-F05": {
+        "requirement": "EI-17",
+        "behavior": "الحالة الغائبة أو المتعارضة تعرض UNKNOWN، وتمنع إنشاء الطلب من واجهة التحقيق.",
+        "test_result": "49 PASS / 0 FAIL / 0 SKIP. EI-F01–EI-F05 failed before their fixes and passed after.",
+        "evidence": "tests/human-gate-gd16-presentation.test.mjs",
+        "status": "VERIFIED CLOSED"
+      }
+    },
+    "gd15": {
+      "DC-16": "PARTIAL",
+      "DC-17": "PARTIAL",
+      "DC-18": "PARTIAL",
+      "DC-21": "PARTIAL",
+      "DC-22": "PARTIAL",
+      "DC-33": "PARTIAL"
+    },
+    "source_status": "SOURCE VERIFIED for EI-F01 through EI-F05",
+    "local_operational_status": "PARTIAL",
+    "cryptographic_scope": "Local chain verification for the exact observed rows",
+    "stub_ai_status": "PARTIAL — browser HTTP response stub only",
+    "live_groq_status": "NOT RUN",
+    "production_readiness": "NOT VERIFIED",
+    "handoff": "G-D17 can consume exact event coverage, governed receipts and scoped contextual links after outstanding acceptance gates close.",
+    "performance": {
+      "source": "GD16_PERF",
+      "level_switch_ms": 72,
+      "selection_and_inspector_ms": 165,
+      "submit_to_open_ms": 876,
+      "advisory_requests": 2,
+      "evidence_count": 10
+    },
+    "visual_evidence": [
+      "Audit/R12.8.2-G/evidence/gd16/gd16-advisory-stub-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-comparison-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-info-confirm-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-info-form-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-inspector-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-investigation-1440-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-investigation-390-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-investigation-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-open-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1024-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1024-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1440-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1440-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1920-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-1920-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-320-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-320-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-360-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-360-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-375-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-375-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-390-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-768-dark.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-overview-768-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-responded-390-light.png",
+      "Audit/R12.8.2-G/evidence/gd16/gd16-stale-advisory-390-light.png"
+    ],
+    "api_changes": [
+      "approval ledger_integrity.event_coverage scoped to the returned approval and tenant",
+      "information-request replay projection",
+      "idempotency and failure statuses in API catalog",
+      "advisory Generative UI projection schema"
+    ],
+    "database_changes": "No schema migration. Reused tenant-scoped Ledger, information request lifecycle and command receipts; exercised in disposable local fixtures.",
+    "remaining_limitations": [
+      "Full regression remains failed with two SEO assertions that persist after rerun.",
+      "Trial HTTP readiness requires the managed Auth role catalog in the disposable PostgreSQL fixture.",
+      "Negative visual states, provider-level advisory and failure matrix, refresh during lost response, performance and accessibility coverage are incomplete."
+    ],
+    "tested_scope_diff_sha256": "5d7ab9c991f23c0e6a824e5a4e4b7ec28b6bec2dc45a426d8b5284144d93d966"
   }
 }

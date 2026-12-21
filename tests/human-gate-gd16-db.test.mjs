@@ -130,6 +130,19 @@ test('GD16: lifecycle history, chain integrity, governed exchange, tenant isolat
     }, createKey);
     assert.equal(replayed.information_request.id, created.information_request.id);
     assert.equal(replayed.replayed, true);
+    assert.deepEqual(await service.readCommandReceipt(reviewerIdentity, tenantA, createKey), {
+      state: 'COMMITTED', operation: 'trial.information-request.create',
+      resource_id: created.information_request.id,
+    });
+    assert.deepEqual(await service.readCommandReceipt(outsiderIdentity, null, createKey), { state: 'UNCONFIRMED' });
+    const counts = (await owner.query(
+      `SELECT
+        (SELECT count(*)::int FROM aigas_trial_approval_info_requests WHERE tenant_id=$1 AND approval_id=$2) AS requests,
+        (SELECT count(*)::int FROM aigas_trial_ledger WHERE tenant_id=$1
+          AND event_type='human_gate.information_requested' AND payload->>'approval_id'=$2::text) AS events`,
+      [tenantA, approval.id],
+    )).rows[0];
+    assert.deepEqual(counts, { requests: 1, events: 1 });
     await assert.rejects(
       service.requestApprovalInformation(reviewerIdentity, null, approval.id, {
         questions: ['سؤال مختلف؟'], rationale: 'مبرر مختلف',
@@ -147,6 +160,31 @@ test('GD16: lifecycle history, chain integrity, governed exchange, tenant isolat
     const secondApproval = (await service.addApproval(ownerIdentity, null, {
       title: 'طلب ثانٍ اصطناعي GD16', asset_id: asset.id, assessment_id: assessment.id,
     }, randomUUID())).approval;
+    const rollbackKey = randomUUID();
+    const rollbackBody = { questions: ['سؤال مع اختبار التراجع؟'], rationale: 'مبرر اصطناعي' };
+    await owner.query(`CREATE FUNCTION public.gd16_fixture_fail_information_event()
+      RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN
+        RAISE EXCEPTION 'GD16_FIXTURE_ROLLBACK';
+      END $$;
+      CREATE TRIGGER gd16_fixture_fail_information_event
+      BEFORE INSERT ON public.aigas_trial_ledger FOR EACH ROW
+      WHEN (NEW.event_type = 'human_gate.information_requested')
+      EXECUTE FUNCTION public.gd16_fixture_fail_information_event()`);
+    try {
+      await assert.rejects(service.requestApprovalInformation(
+        reviewerIdentity, tenantA, secondApproval.id, rollbackBody, rollbackKey,
+      ));
+    } finally {
+      await owner.query('DROP TRIGGER gd16_fixture_fail_information_event ON public.aigas_trial_ledger');
+      await owner.query('DROP FUNCTION public.gd16_fixture_fail_information_event()');
+    }
+    const rolledBack = (await service.listApprovals(reviewerIdentity, tenantA))
+      .approvals.find(item => item.id === secondApproval.id);
+    assert.deepEqual(rolledBack.information_requests, []);
+    assert.ok(!rolledBack.events.some(entry => entry.event_type === 'human_gate.information_requested'));
+    assert.deepEqual(await service.readCommandReceipt(reviewerIdentity, tenantA, rollbackKey), { state: 'UNCONFIRMED' });
+
     const attempts = await Promise.allSettled([
       service.requestApprovalInformation(reviewerIdentity, null, secondApproval.id, {
         questions: ['سؤال متزامن أ؟'], rationale: 'مبرر متزامن',
@@ -157,6 +195,21 @@ test('GD16: lifecycle history, chain integrity, governed exchange, tenant isolat
     ]);
     assert.equal(attempts.filter(item => item.status === 'fulfilled').length, 1);
     assert.equal(attempts.filter(item => item.status === 'rejected').length, 1);
+    const secondRequest = attempts.find(item => item.status === 'fulfilled').value.information_request;
+    await owner.query(
+      `UPDATE aigas_trial_approval_info_requests SET due_at = now() - interval '1 minute'
+        WHERE tenant_id=$1 AND id=$2`, [tenantA, secondRequest.id],
+    );
+    const expired = (await service.listApprovals(reviewerIdentity, tenantA))
+      .approvals.find(item => item.id === secondApproval.id).information_request;
+    assert.equal(expired.state, 'OPEN');
+    assert.equal(expired.effective_state, 'EXPIRED');
+    await assert.rejects(
+      service.respondApprovalInformation(ownerIdentity, tenantA, secondApproval.id, secondRequest.id, {
+        response: 'رد اصطناعي بعد انتهاء المهلة.',
+      }),
+      { status: 409, code: 'INFORMATION_REQUEST_EXPIRED' },
+    );
 
     // Human response: lifecycle history now carries RESPONDED with the text,
     // while the legacy single field returns to null (no OPEN row remains).
@@ -207,6 +260,9 @@ test('GD16: lifecycle history, chain integrity, governed exchange, tenant isolat
     const tamperedInventory = evidenceInventory(tampered);
     const victimItem = tamperedInventory.find(item => item.ref === `event:${victim.id}`);
     assert.equal(victimItem.integrityState, 'VERIFICATION_FAILED');
+    assert.ok(tamperedInventory
+      .filter(item => item.kind === 'event' && item.sequenceNo > victim.sequence_no)
+      .every(item => item.integrityState === 'NOT_VERIFIED'));
     assert.ok(tamperedInventory
       .filter(item => item.kind === 'event' && item.sequenceNo < victim.sequence_no)
       .every(item => item.integrityState === 'VERIFIED'));
