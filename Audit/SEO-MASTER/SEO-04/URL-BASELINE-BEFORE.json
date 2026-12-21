@@ -1,0 +1,65 @@
+{
+  "phase": "SEO-04",
+  "capturedAt": "2026-12-21T12:32:41Z",
+  "captureSource": "local HEAD 200258d9a + Render deploy dep-dckhd1ks728c73cuif7g (2026-12-21T12:08:23Z) + SEO-03 evidence",
+  "counts": {
+    "localHead": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+    "productionCommit": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+    "productionDeployId": "dep-dckhd1ks728c73cuif7g",
+    "productionLiveAt": "2026-12-21T12:08:23Z",
+    "redirects": 364,
+    "gone": 0,
+    "publicPages": 83,
+    "sitemapUrls": 83,
+    "seoVerifyRedirectCases": 374,
+    "legacyCrawler404Googlebot": 682,
+    "legacyUncoveredContent": 189
+  },
+  "productionState": {
+    "commit": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+    "deployId": "dep-dckhd1ks728c73cuif7g",
+    "deployedAt": "2026-12-21T12:08:23Z",
+    "source": "Render MCP list_deploys/list_events (read-only)"
+  },
+  "edgeEvidence": {
+    "window": {
+      "from": "2026-12-14T00:00:00Z",
+      "to": "2026-12-21T23:59:59Z"
+    },
+    "declaredUserAgent404": {
+      "Googlebot": 682,
+      "bingbot": 117,
+      "PerplexityBot": 75,
+      "OAI-SearchBot": 14,
+      "ChatGPT-User": 68,
+      "GPTBot": 6,
+      "DuckDuckBot": 2,
+      "ClaudeBot": null,
+      "AhrefsSiteAudit": 46,
+      "SemrushBot": 270
+    },
+    "googlebot503": 18,
+    "identityVerification": {
+      "status": "PARTIAL",
+      "detail": "botManagement (verifiedBot/botScore) is not exposed for this zone/plan; firewallEventsAdaptive is not accessible. Counts below are by declared User-Agent over edge logs and are NOT identity proof."
+    }
+  },
+  "graph": {
+    "exactDuplicateSources": 0,
+    "trailingSlashVariantSources": 17,
+    "chains": 0,
+    "loops": 0,
+    "selfRedirects": 0,
+    "destinationNotPublicOrPrivate": 0,
+    "note": "SEO-03 baseline redirects.json checked with the new validator on the pre-change manifest via git show HEAD."
+  },
+  "tools": {
+    "gsc": "BLOCKED — no Search Console connector in session; SEO-03 baseline reused",
+    "ahrefs": "CONNECTED but BLOCKED — Insufficient plan",
+    "semrush": "NOT CONNECTED",
+    "open_seo": "BLOCKED — list_projects returned []",
+    "cloudflare": "CONNECTED — adaptive groups sampling unstable; saved SEO-03 evidence (2026-12-21T12:00:19Z) reused",
+    "render": "CONNECTED — deploy SHA verified live",
+    "posthog": "CONNECTED (not queried for URL baseline)"
+  }
+}

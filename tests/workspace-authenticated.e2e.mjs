@@ -727,7 +727,8 @@ try {
         await googlePage.keyboard.press('Home');
         assert.equal(await verifyButtons.first().evaluate(el => el === document.activeElement), true);
       }
-      await verifyButtons.first().click();
+      await verifyButtons.first().focus();
+      await googlePage.keyboard.press('Enter');
       await googlePage.locator('[data-hg-ta-detail]').waitFor({ state: 'visible' });
       const selectedAuditRef = await googlePage.locator('[data-hg-ta-detail-ref]').innerText();
       assert.ok(/^event:/.test(selectedAuditRef));
@@ -736,6 +737,16 @@ try {
       await googlePage.locator('[data-hg-ta-copy-hash]').click();
       await googlePage.waitForFunction(() => (document.querySelector('[data-hg-ta-copy-status]')?.textContent ?? '').length > 0);
       assert.equal(advisoryCalls, 2, 'copy must not call the model');
+      if (gd17Images) {
+        for (const [name, selector] of [
+          ['identifiers', '[data-hg-ta-identifiers]'],
+          ['policy-versions', '[data-hg-ta-policies]'],
+          ['accountability', '[data-hg-ta-accountability]'],
+          ['event-inspector', '[data-hg-ta-detail]'],
+          ['verification', '[data-hg-ta-integrity]'],
+          ['inference', '[data-hg-ta-inference]'],
+        ]) await googlePage.locator(selector).screenshot({ path: join(gd17Images, `gd171-${name}.png`) });
+      }
       const timelineButtons = googlePage.locator('[data-hg-ta-timeline] [data-hg-ta-node]');
       assert.ok(await timelineButtons.count() > 0, 'timeline renders recorded events');
       assert.ok((await googlePage.locator('[data-hg-ta-nodes] [data-hg-ta-node]').count()) > 0);
@@ -754,16 +765,33 @@ try {
       await metadataSearch.fill('approval_id');
       assert.match(await googlePage.locator('[data-hg-ta-metadata-status]').innerText(), /الحقول المطابقة/);
       assert.ok(await googlePage.locator('[data-hg-ta-metadata-groups] details[open]').count() > 0);
+      if (gd17Images) await googlePage.locator('[data-hg-ta-metadata-explorer]').screenshot({ path: join(gd17Images, 'gd171-metadata-search.png') });
       await metadataSearch.fill('no-such-recorded-field');
       assert.equal(await googlePage.locator('[data-hg-ta-metadata-groups] details').count(), 0);
       await metadataSearch.fill('');
       const metadataStart = await googlePage.evaluate(() => performance.now());
-      await metadataToggle.click();
+      await metadataToggle.focus();
+      await googlePage.keyboard.press('Space');
       assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'false');
       assert.equal(await metadataBody.isHidden(), true);
       gd17Perf.metadataToggleMs = Math.round((await googlePage.evaluate(() => performance.now())) - metadataStart);
-      await metadataToggle.click();
+      await metadataToggle.focus();
+      await googlePage.keyboard.press('Enter');
       assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'true');
+      const switching = await googlePage.evaluate(() => {
+        const samples = [];
+        const level3 = document.querySelector('[data-hg-level-btn="3"]');
+        const level4 = document.querySelector('[data-hg-level-btn="4"]');
+        for (let i = 0; i < 5; i++) {
+          const start = performance.now();
+          level3.click();
+          level4.click();
+          samples.push(performance.now() - start);
+        }
+        return samples;
+      });
+      assert.equal(switching.length, 5);
+      console.log('GD171_SWITCH_CYCLE_MS', JSON.stringify(switching));
       assert.equal(await metadataBody.isVisible(), true);
       // Receipt inspector: invalid key sends no request; committed receipt
       // resolves; a lost response stays unknown without automatic retry.
@@ -824,7 +852,7 @@ try {
           await googlePage.evaluate(value => { document.body.dataset.aigasTheme = value; }, theme);
           assert.equal(await googlePage.evaluate(() =>
             document.documentElement.scrollWidth <= innerWidth), true, `technical audit ${width} ${theme}`);
-          if (gd17Images && [320, 390, 1024, 1440, 1920].includes(width)) {
+          if (gd17Images) {
             await googlePage.screenshot({ path: join(gd17Images, `gd17-technical-audit-${width}-${theme}.png`), fullPage: true });
           }
         }
@@ -887,6 +915,7 @@ try {
       await googlePage.route('**/approvals/**/decision**', async route => {
         decisionIntercepts += 1;
         const response = await route.fetch();
+        assert.equal(response.status(), 200, 'decision committed before response loss');
         console.log('GD15_DECISION_INTERCEPT', response.status());
         await route.abort('failed'); // Decision commits; the browser loses the response.
       }, { times: 1 });
@@ -913,6 +942,7 @@ try {
       }
       if (images) await googlePage.screenshot({ path: join(images, 'human-gate-unknown-outcome-390.png'), fullPage: true });
       await googlePage.locator('[data-hg-outcome]').filter({ hasText: 'القرار المسجّل' }).waitFor();
+      assert.equal(decisionIntercepts, 1, 'lost response must not replay the decision');
       if (images) await googlePage.screenshot({ path: join(images, 'human-gate-recorded-decision-390.png'), fullPage: true });
       await googlePage.reload();
       await googlePage.locator('[data-hg-case-header]').filter({ hasText: 'نظرة عامة للمراجعة' }).waitFor();
@@ -921,6 +951,24 @@ try {
       await googlePage.locator('[data-hg-outcome]').filter({ hasText: 'القرار المسجّل' }).waitFor();
       assert.ok(await googlePage.evaluate(() =>
         document.querySelector('[data-hg-outcome]')?.textContent.includes('القرار المسجّل')));
+      // A request lost before dispatch stays unconfirmed across a reload.
+      // No server write is made by this interception.
+      await googlePage.locator('[data-hg-level-btn="4"]').click();
+      let uncommittedAttempts = 0;
+      await googlePage.route('**/app/api/trial/workspace/approvals/', async route => {
+        if (route.request().method() !== 'POST') return route.continue();
+        uncommittedAttempts += 1;
+        await route.abort('failed');
+      });
+      await googlePage.locator('[data-lab-manage] summary').click();
+      await googlePage.locator('[data-approval-form] [name=title]').fill('طلب اصطناعي لم يصل للخادم');
+      await googlePage.locator('[data-approval-form] [type=submit]').click();
+      await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'غير مؤكدة' }).waitFor();
+      await googlePage.reload();
+      await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'غير مؤكدة' }).waitFor();
+      assert.equal(uncommittedAttempts, 1, 'reload must not replay an uncommitted write');
+      await googlePage.unroute('**/app/api/trial/workspace/approvals/');
       gd15Perf.advisoryCalls = advisoryCalls;
       gd15Perf.riskVizVisible = riskVizVisible;
       console.log('GD15_PERF', JSON.stringify(gd15Perf));

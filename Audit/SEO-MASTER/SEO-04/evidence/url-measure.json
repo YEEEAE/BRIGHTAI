@@ -1,0 +1,407 @@
+{
+ "measuredAt": "2026-12-21T12:31:26Z",
+ "local": {
+  "/kernel/chat/": {
+   "status": 301,
+   "location": "/products/secure-chat/"
+  },
+  "/kernel/reports/": {
+   "status": 301,
+   "location": "/kernel/"
+  },
+  "/docs/kernel-audit-evidence/": {
+   "status": 301,
+   "location": "/products/ledger/"
+  },
+  "/docs/kernel-nvidia-proxy/": {
+   "status": 301,
+   "location": "/kernel/"
+  },
+  "/docs/kernel-policies/": {
+   "status": 301,
+   "location": "/docs/topics/ai-governance/"
+  },
+  "/docs/kernel-production-vs-demo/": {
+   "status": 301,
+   "location": "/kernel/"
+  },
+  "/docs/human-approval-layer/": {
+   "status": 301,
+   "location": "/products/human-gate/"
+  },
+  "/docs/ai-governance-platform/": {
+   "status": 301,
+   "location": "/knowledge/choose-ai-governance-platform/"
+  },
+  "/docs/sdaia-ai-risk-management-framework/": {
+   "status": 301,
+   "location": "/knowledge/sdaia-ai-adoption-framework/"
+  },
+  "/answer/ai-safety-platform-enterprise/": {
+   "status": 301,
+   "location": "/products/"
+  },
+  "/answer/nca-ecc-controls/": {
+   "status": 301,
+   "location": "/knowledge/ai-cybersecurity-nca/"
+  },
+  "/answer/pdpl-ai-compliance/": {
+   "status": 301,
+   "location": "/knowledge/pdpl-and-ai/"
+  },
+  "/blog/": {
+   "status": 301,
+   "location": "/docs/"
+  },
+  "/blog/ai-vs-machine-learning-explained/": {
+   "status": 301,
+   "location": "/knowledge/ai-governance-saudi/"
+  },
+  "/blog/sdaia-allam-model-enterprise/": {
+   "status": 301,
+   "location": "/knowledge/sdaia-generative-ai-guidelines/"
+  },
+  "/blog/ai-implementation-cost-saudi/": {
+   "status": 301,
+   "location": "/pricing/"
+  },
+  "/blog/ai-firewall-why-you-need-it/": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/blog/pdpl-impact/": {
+   "status": 301,
+   "location": "/knowledge/pdpl-and-ai/"
+  },
+  "/tools/ai-governance-controls/": {
+   "status": 301,
+   "location": "/compliance/"
+  },
+  "/cookie-policy/": {
+   "status": 301,
+   "location": "/privacy/"
+  },
+  "/privacy-policy/": {
+   "status": 301,
+   "location": "/privacy/"
+  },
+  "/authors/compliance-officer/": {
+   "status": 301,
+   "location": "/authors/"
+  },
+  "/hub/": {
+   "status": 301,
+   "location": "/docs/"
+  },
+  "/hub/sdaia-ai-risk-management/": {
+   "status": 301,
+   "location": "/docs/topics/ai-risk/"
+  },
+  "/en/sales-deck/": {
+   "status": 301,
+   "location": "/products/"
+  },
+  "/en/": {
+   "status": 301,
+   "location": "/"
+  },
+  "/design/buttons/": {
+   "status": 410,
+   "location": null
+  },
+  "/offline/": {
+   "status": 410,
+   "location": null
+  },
+  "/demo/workshop-preview/": {
+   "status": 410,
+   "location": null
+  },
+  "/api/measurement-status/": {
+   "status": 200,
+   "location": null
+  },
+  "/privacy/": {
+   "status": 200,
+   "location": null
+  },
+  "/pricing/": {
+   "status": 200,
+   "location": null
+  },
+  "/docs/": {
+   "status": 200,
+   "location": null
+  },
+  "/pillars/safety/": {
+   "status": 200,
+   "location": null
+  },
+  "/authors/brightai-team/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/firewall/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/risk-engine/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/human-gate/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/ledger/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/secure-chat/": {
+   "status": 200,
+   "location": null
+  },
+  "/kernel/": {
+   "status": 200,
+   "location": null
+  },
+  "/knowledge/ai-cybersecurity-nca/": {
+   "status": 200,
+   "location": null
+  },
+  "/knowledge/pdpl-and-ai/": {
+   "status": 200,
+   "location": null
+  },
+  "/solutions/finance/": {
+   "status": 200,
+   "location": null
+  },
+  "/PRODUCTS/FIREWALL/": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/products/firewall": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/about.html": {
+   "status": 301,
+   "location": "/about/"
+  },
+  "/about/index.html": {
+   "status": 301,
+   "location": "/about/"
+  },
+  "/sitemap-index.xml": {
+   "status": 200,
+   "location": null
+  },
+  "/robots.txt": {
+   "status": 200,
+   "location": null
+  }
+ },
+ "production": {
+  "/kernel/chat/": {
+   "status": 301,
+   "location": "/products/secure-chat/"
+  },
+  "/kernel/reports/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/kernel-audit-evidence/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/kernel-nvidia-proxy/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/kernel-policies/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/kernel-production-vs-demo/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/human-approval-layer/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/ai-governance-platform/": {
+   "status": 404,
+   "location": null
+  },
+  "/docs/sdaia-ai-risk-management-framework/": {
+   "status": 301,
+   "location": "/knowledge/sdaia-ai-adoption-framework/"
+  },
+  "/answer/ai-safety-platform-enterprise/": {
+   "status": 404,
+   "location": null
+  },
+  "/answer/nca-ecc-controls/": {
+   "status": 404,
+   "location": null
+  },
+  "/answer/pdpl-ai-compliance/": {
+   "status": 301,
+   "location": "/knowledge/pdpl-and-ai/"
+  },
+  "/blog/": {
+   "status": 301,
+   "location": "/docs/"
+  },
+  "/blog/ai-vs-machine-learning-explained/": {
+   "status": 404,
+   "location": null
+  },
+  "/blog/sdaia-allam-model-enterprise/": {
+   "status": 301,
+   "location": "/knowledge/sdaia-generative-ai-guidelines/"
+  },
+  "/blog/ai-implementation-cost-saudi/": {
+   "status": 404,
+   "location": null
+  },
+  "/blog/ai-firewall-why-you-need-it/": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/blog/pdpl-impact/": {
+   "status": 301,
+   "location": "/knowledge/pdpl-and-ai/"
+  },
+  "/tools/ai-governance-controls/": {
+   "status": 404,
+   "location": null
+  },
+  "/cookie-policy/": {
+   "status": 404,
+   "location": null
+  },
+  "/privacy-policy/": {
+   "status": 404,
+   "location": null
+  },
+  "/authors/compliance-officer/": {
+   "status": 301,
+   "location": "/authors/"
+  },
+  "/hub/": {
+   "status": 301,
+   "location": "/docs/"
+  },
+  "/hub/sdaia-ai-risk-management/": {
+   "status": 301,
+   "location": "/docs/topics/ai-risk/"
+  },
+  "/en/sales-deck/": {
+   "status": 301,
+   "location": "/products/"
+  },
+  "/en/": {
+   "status": 301,
+   "location": "/"
+  },
+  "/design/buttons/": {
+   "status": 404,
+   "location": null
+  },
+  "/offline/": {
+   "status": 404,
+   "location": null
+  },
+  "/demo/workshop-preview/": {
+   "status": 404,
+   "location": null
+  },
+  "/api/measurement-status/": {
+   "status": 200,
+   "location": null
+  },
+  "/privacy/": {
+   "status": 200,
+   "location": null
+  },
+  "/pricing/": {
+   "status": 200,
+   "location": null
+  },
+  "/docs/": {
+   "status": 200,
+   "location": null
+  },
+  "/pillars/safety/": {
+   "status": 200,
+   "location": null
+  },
+  "/authors/brightai-team/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/firewall/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/risk-engine/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/human-gate/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/ledger/": {
+   "status": 200,
+   "location": null
+  },
+  "/products/secure-chat/": {
+   "status": 200,
+   "location": null
+  },
+  "/kernel/": {
+   "status": 200,
+   "location": null
+  },
+  "/knowledge/ai-cybersecurity-nca/": {
+   "status": 200,
+   "location": null
+  },
+  "/knowledge/pdpl-and-ai/": {
+   "status": 200,
+   "location": null
+  },
+  "/solutions/finance/": {
+   "status": 200,
+   "location": null
+  },
+  "/PRODUCTS/FIREWALL/": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/products/firewall": {
+   "status": 301,
+   "location": "/products/firewall/"
+  },
+  "/about.html": {
+   "status": 301,
+   "location": "/about/"
+  },
+  "/about/index.html": {
+   "status": 301,
+   "location": "/about/"
+  },
+  "/sitemap-index.xml": {
+   "status": 200,
+   "location": null
+  },
+  "/robots.txt": {
+   "status": 200,
+   "location": null
+  }
+ }
+}

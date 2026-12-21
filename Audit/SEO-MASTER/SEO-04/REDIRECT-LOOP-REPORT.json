@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "algorithm": "exact-source graph walk with cycle detection (validateRedirectGraph) + HTTP follow in seo:verify",
+  "redirectsChecked": 499,
+  "loopsFound": 0,
+  "loops": [],
+  "goneChecked": 7,
+  "selfRedirectGuard": "publicRedirectForRequest returns undefined when destination equals request pathname/normalizedPath",
+  "status": "PASS"
+}

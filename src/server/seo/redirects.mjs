@@ -1,8 +1,17 @@
-import { productForReturnTo } from '../../shared/product-navigation.mjs';
 import manifest from '../../../redirects.json' with { type: 'json' };
 import { pageFor } from './indexability.mjs';
+import { isCampaignParameter, isWorkspaceSelector } from './parameter-policy.mjs';
 
 const destinations = new Map(manifest.redirects.map(({ source, destination }) => [source, destination]));
+const gone = new Set((manifest.gone ?? []).map(({ source }) => source));
+const trimSlash = value => (value.length > 1 ? value.replace(/\/+$/, '') : value);
+
+function knownPublicDestination(destination) {
+  // The redirect table is server-controlled. Still fail closed on anything that
+  // is not an internal path, so a bad manifest row can never become an open
+  // redirect or a protocol-relative Location.
+  return typeof destination === 'string' && destination.startsWith('/') && !destination.startsWith('//');
+}
 
 export function publicRedirect(pathname) {
   let decoded = pathname;
@@ -21,23 +30,23 @@ export function publicRedirect(pathname) {
   return publicPage?.index && publicPage.sitemap ? publicPage.path : undefined;
 }
 
+function isGonePath(pathname) {
+  if (!gone.size) return false;
+  let decoded = pathname;
+  try { decoded = decodeURIComponent(pathname); } catch { return false; }
+  return gone.has(pathname) || gone.has(decoded) || gone.has(trimSlash(decoded));
+}
+
 export function publicRedirectForRequest(method, pathname, search = '', normalizedPath = pathname) {
   if (!['GET', 'HEAD'].includes(method)) return undefined;
+  if (isGonePath(pathname) || isGonePath(normalizedPath)) return { status: 410 };
   const destination = publicRedirect(pathname) ?? publicRedirect(normalizedPath);
+  if (!knownPublicDestination(destination)) return undefined;
   if (destination?.startsWith('/app/lab/') || /^\/(demo|lab)\//i.test(pathname)) {
     // Keep only selectors consumed by the workspace. They never grant access.
-    const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
     const campaign = new URLSearchParams();
     for (const [key, value] of new URLSearchParams(search)) {
-      if (destination?.startsWith('/app/lab/') && ((key === 'workspace' && uuid.test(value))
-        || (destination === '/app/lab/kernel/' && key === 'returnTo' && productForReturnTo(value))
-        || (destination === '/app/lab/human-gate/' && key === 'request' && uuid.test(value))
-        || (destination === '/app/lab/ledger/' && key === 'event' && /^[a-zA-Z0-9:_-]{1,128}$/.test(value)))) {
-        campaign.set(key, value);
-      }
-      if (/^(utm_(source|medium|campaign|content|term|id)|gclid|fbclid|msclkid)$/.test(key) && value && value.length <= 256) {
-        campaign.set(key, value);
-      }
+      if (isWorkspaceSelector(destination, key, value) || isCampaignParameter(key, value)) campaign.set(key, value);
     }
     const clean = campaign.size ? '?' + campaign : '';
     if (destination && (destination !== pathname || search !== clean)) {

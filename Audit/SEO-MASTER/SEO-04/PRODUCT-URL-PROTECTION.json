@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "officialProducts": [
+    "/products/firewall/",
+    "/products/risk-engine/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/secure-chat/"
+  ],
+  "validatorIssues": [],
+  "products": [
+    {
+      "path": "/products/firewall/",
+      "words": 5710,
+      "contentDigest": "36f5860ac08f483432c8c61d8119426d10df7f25e9aa36c51652f665e9691ce5",
+      "contentUnchanged": true,
+      "legacyAliases": 9
+    },
+    {
+      "path": "/products/risk-engine/",
+      "words": 5468,
+      "contentDigest": "93f79d45eed0490e46cfc6b16086adc489ecd764e2cd0d84511fc7e260c1eac0",
+      "contentUnchanged": true,
+      "legacyAliases": 6
+    },
+    {
+      "path": "/products/human-gate/",
+      "words": 5422,
+      "contentDigest": "c0a75b82ea9eed19dd374f0f0974ad0b0ce0f56406c881fb33d07bb1c722c64c",
+      "contentUnchanged": true,
+      "legacyAliases": 8
+    },
+    {
+      "path": "/products/ledger/",
+      "words": 5612,
+      "contentDigest": "75c6ad068b0f94327025369e79e4e5cc9e80c460dabb98e3cff77525953b189d",
+      "contentUnchanged": true,
+      "legacyAliases": 12
+    },
+    {
+      "path": "/products/secure-chat/",
+      "words": 5588,
+      "contentDigest": "803a72fbca9e2c607f07fef0be6b3a2a1b728dfd2791e6c1c0574e630bfd87d1",
+      "contentUnchanged": true,
+      "legacyAliases": 7
+    }
+  ],
+  "kernel": {
+    "path": "/kernel/",
+    "role": "shared AIGAS Kernel layer, not a sixth product",
+    "status": "PRESERVED"
+  },
+  "verification": "seo:verify product-contract + product-canonical checks PASS; product content digests identical to SEO-03",
+  "status": "PASS — LOCAL"
+}

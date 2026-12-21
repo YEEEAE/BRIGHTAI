@@ -1,0 +1,39 @@
+{
+  "phase": "SEO-04",
+  "capturedAt": "2026-12-21T12:32:41Z",
+  "source": "local working tree (not committed/deployed)",
+  "localHead": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+  "workingTree": "SEO-04 changes present, uncommitted",
+  "counts": {
+    "redirects": 499,
+    "gone": 7,
+    "addedRedirects": 135,
+    "publicPages": 83,
+    "sitemapUrls": 83,
+    "internalLinksChecked": 1147,
+    "seoVerifyRedirectCases": 509,
+    "seoVerifyGoneCases": 7,
+    "seoVerifyBlocking": 0,
+    "productPages": 5
+  },
+  "graph": {
+    "rows": 499,
+    "gone": 7,
+    "chains": 0,
+    "loops": 0,
+    "duplicateExactSources": 0,
+    "slashVariantAliases": 17,
+    "validatorIssues": []
+  },
+  "tests": {
+    "testSeo": "36 PASS / 0 FAIL",
+    "typecheck": "0 errors",
+    "build": "PASS 83 pages",
+    "seoVerify": "0 blocking",
+    "unit": "tests/seo-url-governance.test.mjs PASS"
+  },
+  "production": {
+    "state": "UNCHANGED",
+    "note": "No push, no deploy, no DNS/Cloudflare/Render changes were made. Local fixes await owner approval to deploy."
+  }
+}

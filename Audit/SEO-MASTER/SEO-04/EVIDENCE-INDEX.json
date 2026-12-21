@@ -1,0 +1,26 @@
+{
+  "phase": "SEO-04",
+  "generatedAt": "2026-12-21T12:39:25Z",
+  "primaryEvidence": {
+    "localSource": "git HEAD 200258d9a524b48ee82651dd3ca93c2db4e7dc88 + working tree changes",
+    "production": "Render deploy dep-dckhd1ks728c73cuif7g — commit 200258d9a — 2026-12-21T12:08:23Z",
+    "seoVerify": "evidence/seo-verify-after.json + .log",
+    "tests": "evidence/test-seo.log",
+    "urlMeasurements": "evidence/url-measure.json (local vs production statuses at 2026-12-21T12:31:26Z)",
+    "crawlerEvidence": "../SEO-03/CRAWLER-ACCESS-EVIDENCE.json (Cloudflare, 2026-12-14..21, declared UA only)",
+    "previousBaseline": "../SEO-03/ + ../SEO-02/ + ../SEO-01/ (read, not modified)"
+  },
+  "evidenceFiles": [
+    "seo-verify-after.json",
+    "seo-verify-after.log",
+    "test-seo.log",
+    "url-measure.json"
+  ],
+  "limitations": [
+    "Google Search Console not connected — no fresh indexation/clicks/impression data",
+    "Ahrefs Insufficient plan; Semrush not connected; no backlink dataset",
+    "Cloudflare adaptive groups sampling unstable — SEO-03 saved evidence reused",
+    "Bot identity not verified (User-Agent only)",
+    "Production not updated with SEO-04 changes; all after-state is local"
+  ]
+}

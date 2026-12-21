@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "redirectsChecked": 499,
+  "chainsFound": 0,
+  "multiHopChains": [],
+  "trailingSlashVariants": 17,
+  "note": "Trailing-slash canonicalization rows (/x -> /x/) are single-hop and guarded at runtime against self-redirects.",
+  "status": "PASS"
+}

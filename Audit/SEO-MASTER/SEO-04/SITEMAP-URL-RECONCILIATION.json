@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "sitemapUrls": 83,
+  "registryPages": 83,
+  "redirectSourcesInSitemap": 0,
+  "goneInSitemap": 0,
+  "parameterizedUrlsInSitemap": 0,
+  "privateUrlsInSitemap": 0,
+  "redirectSourcesCount": 499,
+  "goneCount": 7,
+  "validation": "seo:verify sitemap walk PASS (83/83) + validateSitemapMembership unit tests PASS",
+  "status": "PASS — LOCAL"
+}

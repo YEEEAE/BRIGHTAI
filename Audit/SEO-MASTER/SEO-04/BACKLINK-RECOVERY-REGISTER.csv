@@ -1,0 +1,54 @@
+﻿source_tool,query,status,detail,data_returned
+Ahrefs MCP (connected),site-explorer-all-backlinks brightai.live,BLOCKED,Provider error: Insufficient plan,none
+Semrush connector,backlinks,NOT CONNECTED,connector connected=false,none
+OpenSEO,list_projects,BLOCKED,returned [] in SEO-03,none
+Google Search Console,links report,BLOCKED,no Search Console connector in session,none
+ChatSEO MCP,backlinks,NOT USED,no backlink endpoint verified for brightai.live in this session,none
+Cloudflare edge logs (indirect signal only),/kernel/chat/,NOT A BACKLINK,declared Googlebot 404 requests=18; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/kernel/chat/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/answer/ai-safety-platform-enterprise/,NOT A BACKLINK,declared Googlebot 404 requests=14; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/answer/ai-safety-platform-enterprise/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/blog/ai-implementation-cost-saudi/,NOT A BACKLINK,declared Googlebot 404 requests=13; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/blog/ai-implementation-cost-saudi/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/answer/nca-ecc-controls/,NOT A BACKLINK,declared Googlebot 404 requests=12; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/answer/nca-ecc-controls/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/blog/,NOT A BACKLINK,declared Googlebot 404 requests=12; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/blog/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/blog/ai-vs-machine-learning-explained/,NOT A BACKLINK,declared Googlebot 404 requests=12; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/blog/ai-vs-machine-learning-explained/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/kernel-audit-evidence/,NOT A BACKLINK,declared Googlebot 404 requests=12; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/kernel-audit-evidence/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/blog/sdaia-allam-model-enterprise/,NOT A BACKLINK,declared Googlebot 404 requests=12; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/blog/sdaia-allam-model-enterprise/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/api/measurement-status/,NOT A BACKLINK,declared Googlebot 404 requests=10; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/api/measurement-status/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/cookie-policy/,NOT A BACKLINK,declared Googlebot 404 requests=10; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/cookie-policy/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/tools/ai-governance-controls/,NOT A BACKLINK,declared Googlebot 404 requests=10; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/tools/ai-governance-controls/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/human-approval-layer/,NOT A BACKLINK,declared Googlebot 404 requests=10; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/human-approval-layer/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/kernel/reports/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/kernel/reports/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/kernel-nvidia-proxy/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/kernel-nvidia-proxy/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/kernel-policies/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/kernel-policies/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/kernel-production-vs-demo/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/kernel-production-vs-demo/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/ai-governance-platform/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/ai-governance-platform/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/docs/sdaia-ai-risk-management-framework/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/docs/sdaia-ai-risk-management-framework/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/answer/pdpl-ai-compliance/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/answer/pdpl-ai-compliance/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/authors/compliance-officer/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/authors/compliance-officer/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/hub/sdaia-ai-risk-management/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/hub/sdaia-ai-risk-management/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/en/sales-deck/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/en/sales-deck/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/offline/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/offline/,NOT AVAILABLE,no backlink provider access,UNKNOWN
+Cloudflare edge logs (indirect signal only),/design/buttons/,NOT A BACKLINK,declared Googlebot 404 requests=NOT AVAILABLE; crawl interest is not proof of an external link,0 confirmed backlinks
+External backlinks,/design/buttons/,NOT AVAILABLE,no backlink provider access,UNKNOWN

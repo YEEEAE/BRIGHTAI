@@ -1,0 +1,9 @@
+﻿id,phase,severity,description,status,evidence
+SEO04-EXT-01,Owner/Deploy,P1,Deploy SEO-04 local changes and verify 301/410/200 on production,PENDING PRODUCTION VERIFICATION,URL-BASELINE-AFTER.json; CRAWLER-404-RECOVERY.csv
+SEO04-EXT-02,Owner/GSC,P2,Google Search Console connector / index export not available in session,BLOCKED,PREVIOUS-STAGE-GAP-CLOSURE.json
+SEO04-EXT-03,Owner/Ahrefs-Semrush,P2,External backlink data (broken/lost backlinks) unavailable — Ahrefs Insufficient plan; Semrush not connected,BLOCKED,BACKLINK-RECOVERY-REGISTER.csv
+SEO04-EXT-04,SEO-05,P2,18 declared Googlebot 503 responses on 6 public paths — infra root cause unproven,OPEN — HANDOFF,CRAWLER-5XX-INVESTIGATION.json
+SEO04-EXT-05,Owner/Cloudflare,P2,Verified-bot identity and WAF/firewall events not available on zone plan,BLOCKED,CRAWLER-ACCESS-EVIDENCE.json
+SEO04-EXT-06,SEO-04 follow-up,P3,Legacy 404-KEEP paths /events/ and /calculator/roi/ need content/owner decision,OPEN,LEGACY-URL-RECOVERY.csv
+SEO04-EXT-07,SEO-04 follow-up,P3,Scenario interactive preview selection not exercised in a real browser this pass,PARTIAL,WORKSPACE-JOURNEY-REGRESSION.json
+SEO04-EXT-08,SEO-05,P2,Field Core Web Vitals and performance baselines not measured,NOT RUN,SEO-05-EXECUTION-HANDOFF.md

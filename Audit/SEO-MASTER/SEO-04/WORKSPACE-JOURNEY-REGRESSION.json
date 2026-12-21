@@ -1,0 +1,260 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "contextReturn": {
+    "docsQuery": "/docs/?q=حوكمة",
+    "contextLink": "/knowledge/ai-governance-saudi/?from=%2Fdocs%2F%3Fq%3D%25D8%25AD%25D9%2588%25D9%2583%25D9%2585%25D8%25A9",
+    "returnPath": "/docs/?q=%D8%AD%D9%88%D9%83%D9%85%D8%A9",
+    "returnHref": "/docs/?q=%D8%AD%D9%88%D9%83%D9%85%D8%A9",
+    "passed": true
+  },
+  "privateBoundaryChecks": [
+    {
+      "path": "/app/lab/firewall/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+      "journey": [
+        {
+          "path": "/app/lab/firewall/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/lab/ledger/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F",
+      "journey": [
+        {
+          "path": "/app/lab/ledger/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fledger%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fledger%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/lab/human-gate/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+      "journey": [
+        {
+          "path": "/app/lab/human-gate/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fhuman-gate%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fhuman-gate%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/lab/risk-engine/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+      "journey": [
+        {
+          "path": "/app/lab/risk-engine/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Frisk-engine%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Frisk-engine%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/lab/secure-chat/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+      "journey": [
+        {
+          "path": "/app/lab/secure-chat/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fsecure-chat%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fsecure-chat%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/",
+      "status": 302,
+      "location": "/app/lab/kernel/",
+      "journey": [
+        {
+          "path": "/app/",
+          "status": 302,
+          "location": "/app/lab/kernel/"
+        },
+        {
+          "path": "/app/lab/kernel/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fkernel%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fkernel%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/lab/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+      "journey": [
+        {
+          "path": "/app/lab/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/trial/",
+      "status": 302,
+      "location": "/app/lab/",
+      "journey": [
+        {
+          "path": "/app/trial/",
+          "status": 302,
+          "location": "/app/lab/"
+        },
+        {
+          "path": "/app/lab/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/settings/",
+      "status": 302,
+      "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+      "journey": [
+        {
+          "path": "/app/settings/",
+          "status": 302,
+          "location": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F"
+        },
+        {
+          "path": "/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F",
+          "status": 302,
+          "location": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fsettings%2F"
+        },
+        {
+          "path": "/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fsettings%2F",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/app/api/trial/",
+      "status": 401,
+      "journey": [],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    },
+    {
+      "path": "/auth/sign-up/",
+      "status": 200,
+      "journey": [],
+      "robots": "noindex, nofollow",
+      "cache": "private, no-store, max-age=0"
+    }
+  ],
+  "privateBoundaryCount": 11,
+  "parameterVariants": {
+    "tested": 22,
+    "passed": 22
+  },
+  "labEntry": "sitemap-regression test: all lab entries require auth and preserve destination (PASS)",
+  "browserInteraction": "NOT RUN — scenario selection UI interaction not exercised in browser this pass; canonical/status behavior verified over HTTP",
+  "status": "PASS (HTTP/contract) — PARTIAL (interactive UI)"
+}

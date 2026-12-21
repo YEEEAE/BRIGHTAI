@@ -83,6 +83,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const createResult = get('[data-approval-result]');
 
   const unconfirmedDecisions = new Set<string>();
+  let restoredWriteJournal = false;
   let unconfirmedCreation = false;
   let staleQueue = false;
   let approvals: Approval[] = [];
@@ -300,6 +301,13 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   }
 
   function setLevel(next: 1 | 2 | 3 | 4, focus = true) {
+    if (level !== next) {
+      receiptSeq += 1;
+      receiptBusy = false;
+      receiptState = { state: 'IDLE', key: null, view: null, message: null };
+      if (taReceiptKey) taReceiptKey.value = '';
+      renderReceipt();
+    }
     level = next;
     if (levelView1) levelView1.hidden = next !== 1;
     if (levelView2) levelView2.hidden = next !== 2;
@@ -2715,6 +2723,18 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       const previous = selected();
       const previousRole = role;
       approvals = nextApprovals;
+      // Restore uncertainty from the actor/tenant-scoped write journal after reload.
+      // The journal contains paths only for these operations, never decision text.
+      if (!restoredWriteJournal) {
+        restoredWriteJournal = true;
+        const pendingWrites = loadSelection('writes') ?? {};
+        for (const path of Object.keys(pendingWrites)) {
+          const decision = /^approvals\/([^/]+)\/decision$/.exec(path);
+          const information = /^approvals\/([^/]+)\/information-requests(?:\/[^/]+\/response)?$/.exec(path);
+          if (decision) unconfirmedDecisions.add(decision[1]);
+          if (information) unconfirmedInfo.add(information[1]);
+        }
+      }
       assets = nextAssets;
       assessments = nextAssessments;
       role = nextRole;
@@ -2759,9 +2779,6 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       }
       if (current) {
         validateEiRefs(current, evidenceInventory(current));
-        if (current.information_requests?.some(row => (row.effective_state ?? row.state ?? row.status) === 'OPEN')) {
-          unconfirmedInfo.delete(current.id);
-        }
       }
       if (previous && current && previous.id !== current.id) selectedAlternative = null;
       if (current) persistSelection();

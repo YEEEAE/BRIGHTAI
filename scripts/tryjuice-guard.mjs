@@ -293,7 +293,7 @@ function collectUnpushedEntries() {
 }
 
 function defaultFixTargets() {
-  return walk('Design').filter((file) => /juice/iu.test(basename(file)) && TEXT_EXTENSIONS.has(extname(file).toLowerCase()));
+  return walk('stitch_bright_ai_design_system').filter((file) => /juice/iu.test(basename(file)) && TEXT_EXTENSIONS.has(extname(file).toLowerCase()));
 }
 
 function sanitizeFiles(targets) {
@@ -382,7 +382,7 @@ function main() {
       }
     }
   } else {
-    entries = collectPathEntries(paths.length ? paths : ['Design']);
+    entries = collectPathEntries(paths.length ? paths : ['stitch_bright_ai_design_system', 'Audit']);
   }
 
   if (!entries.length) {

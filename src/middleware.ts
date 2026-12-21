@@ -85,7 +85,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // or a 404. API surfaces and non-GET/HEAD requests are excluded by the helper.
   const earlySearch = new URL(context.request.url).search;
   const earlyRedirect = publicRedirectForRequest(context.request.method, path, earlySearch, normalizedPath);
-  if (earlyRedirect) {
+  if (earlyRedirect?.status === 410) {
+    return harden(new Response('Gone', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' } }),
+      { portal: false, secureTransport });
+  }
+  if (earlyRedirect?.location) {
     return harden(new Response(null, { status: earlyRedirect.status, headers: { Location: earlyRedirect.location } }),
       { portal: false, secureTransport });
   }

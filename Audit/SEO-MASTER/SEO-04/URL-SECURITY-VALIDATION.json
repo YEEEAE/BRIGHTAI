@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "redirectGraphIssues": [],
+  "securityNegatives": [
+    {
+      "path": "/PRODUCTS/FIREWALL/?next=https://evil.example/",
+      "status": 301,
+      "location": "/products/firewall/?next=https://evil.example/"
+    },
+    {
+      "path": "/demo/governance/?returnTo=https://evil.example&token=secret",
+      "status": 301,
+      "location": "/app/lab/"
+    },
+    {
+      "path": "/%2F%2Fevil.example/",
+      "status": 400,
+      "location": null
+    }
+  ],
+  "unitTests": [
+    "redirect graph rejects self/loop/chain/unsafe destination/sitemap leak/gone conflicts",
+    "redirect resolution blocks external, protocol-relative and malformed paths",
+    "lab alias redirect drops token and external returnTo",
+    "parameter policy bounds campaign values and validates workspace selectors"
+  ],
+  "controls": {
+    "destinationAllowlist": "manifest + isSafeInternalLocation",
+    "knownCaseNormalization": "only registered public pages via pageFor()",
+    "encodedPathGuard": "server.mjs encodedPathRejection + backslash rejection (pre-existing)",
+    "labQueryAllowlist": "parameter-policy.mjs"
+  },
+  "openRedirectProven": false,
+  "status": "PASS — LOCAL NEGATIVE TESTS"
+}

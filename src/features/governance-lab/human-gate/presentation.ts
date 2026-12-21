@@ -1018,7 +1018,7 @@ function eventPolicyVersion(event: ApprovalEvent): string | null {
 }
 
 function scopedAuditEvents(approval: Approval): ApprovalEvent[] {
-  return approval.events.filter(event => !event.tenant_id || event.tenant_id === approval.tenant_id);
+  return approval.events.filter(event => Boolean(approval.tenant_id) && event.tenant_id === approval.tenant_id);
 }
 
 function isAdvisoryEvent(event: ApprovalEvent): boolean {
@@ -1779,7 +1779,7 @@ function sanitizeAuditValue(
   }
   if (typeof value === 'string') {
     const trimmed = value.trim();
-    if (!trimmed || trimmed.length > 160 || !AUDIT_TOKEN.test(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
+    if (!trimmed || !safeAuditScalar(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
       redactions.count += 1;
       return undefined;
     }
@@ -1797,7 +1797,7 @@ function sanitizeAuditValue(
         continue;
       }
       const trimmed = entry.trim();
-      if (!trimmed || trimmed.length > 128 || !AUDIT_TOKEN.test(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
+      if (!trimmed || trimmed.length > 128 || !safeAuditScalar(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
         redactions.count += 1;
         continue;
       }
@@ -1827,10 +1827,15 @@ function sanitizeAuditRecord(
   return output;
 }
 
+function safeAuditScalar(value: string): boolean {
+  return value.length <= 160 && (/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(value) || /^firewall:[A-Za-z0-9_-]+@[0-9]+$/.test(value))
+    && !value.includes('://') && !AUDIT_SECRET_VALUE.test(value);
+}
+
 function auditTokenOrUndefined(value: string | number | boolean | null | undefined): string | number | boolean | undefined {
   if (value === null || value === undefined) return undefined;
   if (typeof value !== 'string') return value;
-  return AUDIT_TOKEN.test(value) && !AUDIT_SECRET_VALUE.test(value) ? value : undefined;
+  return safeAuditScalar(value) ? value : undefined;
 }
 
 function compactRecord(record: Record<string, unknown>): Record<string, unknown> {
@@ -1890,7 +1895,8 @@ export type SanitizedAuditMetadata = {
 };
 
 export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAuditMetadata | null {
-  if (!approval) return null;
+  if (!approval || typeof approval.id !== 'string' || !safeAuditScalar(approval.id)
+    || typeof approval.tenant_id !== 'string' || !safeAuditScalar(approval.tenant_id)) return null;
   const redactions: AuditRedactions = { count: 0 };
   const summary = auditVerificationSummary(approval);
   const events = [...scopedAuditEvents(approval)]
@@ -1904,6 +1910,23 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
       const rawEnvelope = payload.event;
       const envelopeSource = rawEnvelope && typeof rawEnvelope === 'object' && !Array.isArray(rawEnvelope)
         ? rawEnvelope as Record<string, unknown> : {};
+      if (typeof event.id !== 'string' || !AUDIT_SAFE_ID.test(event.id)
+        || typeof event.event_type !== 'string' || !safeAuditScalar(event.event_type)
+        || !Number.isSafeInteger(event.sequence_no) || event.sequence_no < 1
+        || typeof event.hash !== 'string' || !/^[a-f0-9]{64}$/i.test(event.hash)
+        || (event.previous_hash != null && !/^[a-f0-9]{64}$/i.test(event.previous_hash))
+        || !auditTimestamp(event.created_at)
+        || (envelopeSource.tenant_id != null && envelopeSource.tenant_id !== approval.tenant_id)) {
+        redactions.count += 1;
+        return [];
+      }
+      // The ledger row and the embedded event envelope use different IDs.
+      // Omit an unbound envelope ID rather than presenting it as the ledger ID.
+      const boundEnvelope = { ...envelopeSource };
+      if (boundEnvelope.event_id != null && boundEnvelope.event_id !== event.id) {
+        delete boundEnvelope.event_id;
+        redactions.count += 1;
+      }
       const business = Object.fromEntries(Object.entries(payload).filter(([key]) => key !== 'event'));
       return [{
         event_id: event.id,
@@ -1913,12 +1936,12 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
         hash: event.hash,
         previous_hash: event.previous_hash ?? null,
         tenant_id: event.tenant_id ?? null,
-        envelope: sanitizeAuditRecord(envelopeSource, AUDIT_ENVELOPE_ALLOWLIST, redactions),
+        envelope: sanitizeAuditRecord(boundEnvelope, AUDIT_ENVELOPE_ALLOWLIST, redactions),
         payload: sanitizeAuditRecord(business, AUDIT_PAYLOAD_ALLOWLIST, redactions),
       }];
     });
   const advisoryEvents = [...scopedAuditEvents(approval)].filter(isAdvisoryEvent);
-  const distinct = (values: Array<string | null>) => [...new Set(values.filter((value): value is string => Boolean(value)))].sort();
+  const distinct = (values: Array<string | null>) => [...new Set(values.filter((value): value is string => Boolean(value) && safeAuditScalar(value!)))].sort();
   const inference = auditInferenceMetadata(approval).map(record => compactRecord({
     inference_id: auditTokenOrUndefined(record.inferenceId),
     event_ref: record.ref,
@@ -1945,7 +1968,7 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
     evidence_hash: auditTokenOrUndefined(record.evidenceHash),
     advisory_only: record.advisoryOnly,
   }));
-  return {
+  const result: SanitizedAuditMetadata = {
     sanitization: {
       version: AUDIT_SANITIZATION_VERSION,
       redacted_field_count: redactions.count,
@@ -2005,6 +2028,18 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
     events,
     inference,
   };
+  // Fail closed on malformed values in directly projected fields as well.
+  // The explanatory note is generated locally and is not source metadata.
+  const valid = (value: unknown): boolean => {
+    if (value === undefined || value === null || typeof value === 'boolean') return true;
+    if (typeof value === 'number') return Number.isFinite(value);
+    if (typeof value === 'string') return safeAuditScalar(value) || /^(approval\.events|information_requests)\[\]\.id$/.test(value);
+    if (Array.isArray(value)) return value.every(valid);
+    if (typeof value === 'object' && value) return Object.values(value).every(valid);
+    return false;
+  };
+  const { sanitization, ...metadata } = result;
+  return valid(metadata) ? result : null;
 }
 
 // --- Receipt inspection ------------------------------------------------------

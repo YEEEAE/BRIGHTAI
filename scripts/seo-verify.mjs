@@ -5,7 +5,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { chromium } from 'playwright';
 import manifest from '../redirects.json' with { type: 'json' };
-import { declaredNoindex, gatedSurfaces, publicSite, sitemapPaths } from '../src/server/seo/indexability.mjs';
+import { declaredNoindex, gatedSurfaces, publicPages, publicSite, sitemapPaths } from '../src/server/seo/indexability.mjs';
+import { validateRedirectGraph, validateProductCanonicalProtection, PRODUCT_CANONICAL_PATHS } from '../src/server/seo/url-governance.mjs';
 import { productNavigation } from '../src/shared/product-navigation.mjs';
 import { indexStaticFiles } from './internal-link-graph.mjs';
 
@@ -405,6 +406,38 @@ try {
     [publicPath.toUpperCase().slice(0, -1) + '?utm_source=fixture&from=%2Fdocs%2F', publicPath],
   ]);
   const expectedRedirects = new Map([...manifest.redirects.map(({ source, destination }) => [new URL(source, publicSite).pathname, destination]), ...productCases]);
+  const redirectGraphIssues = validateRedirectGraph({
+    redirects: manifest.redirects,
+    gone: manifest.gone ?? [],
+    sitemapPaths: sitemapPaths(),
+    publicPaths: publicPages.map(page => page.path),
+    allowedTargets: gatedSurfaces.map(surface => surface.path.replace(':product', 'firewall'))
+      .concat(['/sitemap-index.xml', '/request-access/', '/docs/design-system/', '/docs/api-contract/']),
+  });
+  for (const issue of redirectGraphIssues) report('redirect-graph', issue.source, issue);
+  const productProtectionIssues = validateProductCanonicalProtection(publicPages);
+  for (const issue of productProtectionIssues) report('product-canonical', issue.path, issue);
+  const goneResults = await pool((manifest.gone ?? []).map(row => new URL(row.source, publicSite).pathname), async path => {
+    const [get, head] = await Promise.all([request(path), request(path, 'HEAD')]);
+    if (get.status !== 410 || head.status !== 410) report('gone-status', path, { get: get.status, head: head.status });
+    return { path, get: get.status, head: head.status };
+  });
+  const securityNegatives = await pool([
+    '/PRODUCTS/FIREWALL/?next=https://evil.example/',
+    '/demo/governance/?returnTo=https://evil.example&token=secret',
+    '/%2F%2Fevil.example/',
+  ], async path => {
+    const response = await request(path);
+    const location = response.headers.location;
+    const expected = path.startsWith('/PRODUCTS/FIREWALL/') ? '/products/firewall/' : path.startsWith('/demo/governance/') ? '/app/lab/' : null;
+    const parsed = location ? new URL(location, origin) : null;
+    const safe = expected
+      ? response.status === 301 && parsed?.origin === origin && parsed.pathname === expected
+        && !(path.startsWith('/demo/') && /returnTo=|token=/.test(location))
+      : !redirectCodes.includes(response.status) || (parsed?.origin === origin && location?.startsWith('/') && !location.startsWith('//'));
+    if (!safe) report('url-security', path, { status: response.status, location });
+    return { path, status: response.status, location: location ?? null };
+  });
   const historical404s = ['/404', '/404/', '/404.html', '/products/seo-verify-missing/',
     '/knowledge/seo-verify-missing/', '/governance-lab/seo-verify-missing/',
     '/governance-lab/%D8%BA%D9%8A%D8%B1-%D9%85%D9%88%D8%AC%D9%88%D8%AF/'];
@@ -427,11 +460,12 @@ try {
       report('redirect-contract', source, { expected: destination, chain });
     return { source, destination, chain };
   });
-  const variants = await pool(productNavigation.flatMap(({ publicPath }) => [
+  const variants = await pool([...productNavigation.flatMap(({ publicPath }) => [
     `${publicPath}?from=%2Fdocs%2F&scenario=demo-v1-summary-redact`,
     `${publicPath}?scenario=demo-v1-summary-redact&from=%2Fdocs%2F`,
     `${publicPath}?utm_source=fixture&utm_medium=referral&utm_campaign=seo`,
-  ]), async path => {
+    `${publicPath}?scenario=unknown-value-xyz&ref=unknown`,
+  ]), '/docs/?q=' + encodeURIComponent('حوكمة'), '/products/risk-engine/?scenario=legacy-scenario'], async path => {
     const response = await request(path);
     const canonical = await parser.evaluate(html => [...new DOMParser().parseFromString(html, 'text/html')
       .querySelectorAll('link[rel="canonical"]')].map(link => link.getAttribute('href')), response.body);
@@ -537,10 +571,12 @@ try {
 
   const result = { checkedAt: new Date().toISOString(), origin, issues,
     summary: { routes: canonicalPaths.size, served200: [...pages.values()].filter(row => row.eligible && row.status === 200).length,
-      sitemap: sitemap.length, robots: robots.length, links: links.size, redirects: redirects.length,
+      sitemap: sitemap.length, robots: robots.length, links: links.size, redirects: redirects.length, gone: goneResults.length,
       rendered: render.length, products: products.size, blocking: issues.filter(issue => issue.severity === 'Blocking Error').length },
     notAssessed: ['Actual crawler passage through production WAF', 'Google soft 404 verdicts and indexation', 'External links and field CWV', 'Authenticated product operations'],
-    sitemap, robots, contextCheck, sitemapDocuments: [...sitemapDocuments], privateChecks, negatives, redirects, variants,
+    sitemap, robots, contextCheck, sitemapDocuments: [...sitemapDocuments], privateChecks, negatives, redirects, gone: goneResults,
+    redirectGraph: { rows: manifest.redirects.length, gone: goneResults.length, issues: redirectGraphIssues },
+    productCanonical: { products: PRODUCT_CANONICAL_PATHS, issues: productProtectionIssues }, securityNegatives, variants,
     routes: [...pages].map(([path, { text, hrefs, ids, names, mainHrefs, schema, ...facts }]) =>
       ({ path, ...facts, words: text.split(/\s+/).filter(Boolean).length, hrefCount: hrefs.length, schemaCount: schema.length })),
     links: checkedLinks, render,

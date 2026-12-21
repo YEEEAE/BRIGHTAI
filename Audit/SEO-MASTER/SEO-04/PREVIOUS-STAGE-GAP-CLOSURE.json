@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "gaps": [
+    {
+      "id": "SEO03-EXT-01",
+      "priority": "P2",
+      "description": "Full Google Page Indexing report export",
+      "status": "BLOCKED",
+      "detail": "No Search Console connector in session; owner export required"
+    },
+    {
+      "id": "SEO03-EXT-02",
+      "priority": "P1",
+      "description": "Google crawl discovery of the 14 new URLs after deployment",
+      "status": "PENDING PRODUCTION VERIFICATION",
+      "detail": "Needs deploy + re-crawl"
+    },
+    {
+      "id": "SEO03-EXT-03",
+      "priority": "P2",
+      "description": "Verified-bot identity check (botManagement) and Cloudflare firewall events dataset",
+      "status": "BLOCKED",
+      "detail": "Not exposed on zone plan"
+    },
+    {
+      "id": "SEO03-EXT-04",
+      "priority": "P2",
+      "description": "Googlebot legacy 404 paths (blog/, answer/, docs/kernel-*, hub/) observed in edge logs",
+      "status": "PARTIAL — LOCAL FIXED",
+      "detail": "134 new legacy redirects + 7 gone added locally; production verification pending on deploy"
+    },
+    {
+      "id": "SEO03-EXT-05",
+      "priority": "P2",
+      "description": "Seven SEO-01 raw evidence files missing",
+      "status": "BLOCKED",
+      "detail": "evidence/missing-seo01-evidence.json; never existed in git"
+    },
+    {
+      "id": "SEO03-EXT-06",
+      "priority": "P2",
+      "description": "External backlinks and GSC performance export",
+      "status": "BLOCKED",
+      "detail": "Ahrefs Insufficient plan; Semrush not connected"
+    },
+    {
+      "id": "SEO03-EXT-07",
+      "priority": "P2",
+      "description": "Field Core Web Vitals",
+      "status": "NOT RUN",
+      "detail": "SEO-05 scope"
+    },
+    {
+      "id": "SEO03-EXT-08",
+      "priority": "P2",
+      "description": "AI search / GEO measurement",
+      "status": "NOT RUN",
+      "detail": "SEO-21/22 scope"
+    },
+    {
+      "id": "SEO03-EXT-09",
+      "priority": "P2",
+      "description": "IndexNow/Bing integration",
+      "status": "NOT RUN — NOT ADDED",
+      "detail": "No key/integration exists; no notification sent"
+    },
+    {
+      "id": "SEO02-S02-17",
+      "priority": "P2",
+      "description": "scenario query parameter functional verification",
+      "status": "PARTIAL — LOCAL",
+      "detail": "Canonical clean for valid/legacy/unknown scenario (HTTP 22/22); interactive preview selection not browser-tested"
+    }
+  ]
+}

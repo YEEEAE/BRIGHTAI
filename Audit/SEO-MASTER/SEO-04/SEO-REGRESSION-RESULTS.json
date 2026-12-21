@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "localHead": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+  "typecheck": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0
+  },
+  "build": {
+    "status": "PASS",
+    "pages": 83
+  },
+  "testSeo": {
+    "status": "PASS",
+    "tests": 36,
+    "fail": 0,
+    "log": "evidence/test-seo.log",
+    "includes": [
+      "sitemap-regression",
+      "seo-build",
+      "seo-redirects",
+      "seo-url-governance",
+      "editorial-schema",
+      "seo-keyword-coverage"
+    ]
+  },
+  "seoVerify": {
+    "routes": 83,
+    "served200": 83,
+    "sitemap": 83,
+    "robots": 12,
+    "links": 1147,
+    "redirects": 509,
+    "gone": 7,
+    "rendered": 83,
+    "products": 5,
+    "blocking": 0
+  },
+  "seoVerifyLog": "evidence/seo-verify-after.log",
+  "seoVerifyEvidence": "evidence/seo-verify-after.json",
+  "newUnitTest": "tests/seo-url-governance.test.mjs",
+  "negativeTests": "12 negative/security assertions PASS",
+  "beforeAfter": {
+    "routes": [
+      83,
+      83
+    ],
+    "sitemap": [
+      83,
+      83
+    ],
+    "links": [
+      1147,
+      1147
+    ],
+    "redirects": [
+      364,
+      499
+    ],
+    "gone": [
+      0,
+      7
+    ],
+    "redirectTestCases": [
+      374,
+      509
+    ],
+    "internalBroken": [
+      0,
+      0
+    ],
+    "chains": [
+      0,
+      0
+    ],
+    "loops": [
+      0,
+      0
+    ],
+    "blocking": [
+      0,
+      0
+    ]
+  },
+  "external": "PENDING PRODUCTION VERIFICATION (not deployed)"
+}

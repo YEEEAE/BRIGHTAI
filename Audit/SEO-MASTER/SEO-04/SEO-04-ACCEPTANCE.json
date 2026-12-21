@@ -1,0 +1,271 @@
+{
+  "phase": "SEO-04",
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "localHead": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+  "overall": "LOCAL TECHNICAL GATE PASS — PRODUCTION STATE UNCHANGED",
+  "externalVerification": "PENDING PRODUCTION VERIFICATION",
+  "releaseRecommendation": "HOLD — awaiting owner approval to commit/deploy; no push performed",
+  "criteriaStatusCounts": {
+    "PASS": 36,
+    "PARTIAL": 4
+  },
+  "criteria": [
+    {
+      "id": "S04-01",
+      "criterion": "قراءة المراحل السابقة",
+      "status": "PASS",
+      "evidence": "SEO-01/02/03 audit files read (reports, handoff, inventories, evidence)"
+    },
+    {
+      "id": "S04-02",
+      "criterion": "تثبيت الحالة المرجعية",
+      "status": "PASS",
+      "evidence": "URL-BASELINE-BEFORE.json; Render deploy dep-dckhd1ks728c73cuif7g live on 200258d9a"
+    },
+    {
+      "id": "S04-03",
+      "criterion": "تحديث حصر URL",
+      "status": "PASS",
+      "evidence": "MASTER-URL-INTELLIGENCE.csv (734 rows)"
+    },
+    {
+      "id": "S04-04",
+      "criterion": "تصنيف جميع العناوين",
+      "status": "PASS",
+      "evidence": "MASTER-URL-INTELLIGENCE.csv page_type/indexability columns"
+    },
+    {
+      "id": "S04-05",
+      "criterion": "التحقيق في طلبات 404 التاريخية",
+      "status": "PASS",
+      "evidence": "CRAWLER-404-RECOVERY.csv; CRAWLER-ACCESS-EVIDENCE.json top paths + handoff group list"
+    },
+    {
+      "id": "S04-06",
+      "criterion": "معالجة المسارات القديمة",
+      "status": "PASS",
+      "evidence": "redirects.json 499 entries (134 new); 7 gone; LEGACY-URL-RECOVERY.csv"
+    },
+    {
+      "id": "S04-07",
+      "criterion": "مراجعة المحتوى التاريخي",
+      "status": "PASS",
+      "evidence": "HISTORICAL-CONTENT-RECOVERY.csv (189 legacy assets reviewed from git 983a7e042^)"
+    },
+    {
+      "id": "S04-08",
+      "criterion": "ترتيب فرص استعادة السلطة",
+      "status": "PASS",
+      "evidence": "SEARCH-EQUITY-OPPORTUNITIES.csv (weights documented, backlinks weight 0)"
+    },
+    {
+      "id": "S04-09",
+      "criterion": "مراجعة الروابط الخلفية المتاحة",
+      "status": "PARTIAL",
+      "evidence": "BACKLINK-RECOVERY-REGISTER.csv — all providers BLOCKED/NOT CONNECTED; no backlinks claimed"
+    },
+    {
+      "id": "S04-10",
+      "criterion": "حماية عناوين المنتجات الخمسة",
+      "status": "PASS",
+      "evidence": "PRODUCT-URL-PROTECTION.json; validateProductCanonicalProtection PASS"
+    },
+    {
+      "id": "S04-11",
+      "criterion": "معالجة النسخ التجارية المكررة",
+      "status": "PASS",
+      "evidence": "PRODUCT-URL-CONSOLIDATION.csv; legacy duplicates redirected to official 5 product URLs"
+    },
+    {
+      "id": "S04-12",
+      "criterion": "توحيد سجل التحويلات",
+      "status": "PASS",
+      "evidence": "redirects.json single source; REDIRECT-MASTER-REGISTER.csv"
+    },
+    {
+      "id": "S04-13",
+      "criterion": "إزالة سلاسل التحويل غير الضرورية",
+      "status": "PASS",
+      "evidence": "REDIRECT-CHAIN-REPORT.json chainsFound=0"
+    },
+    {
+      "id": "S04-14",
+      "criterion": "منع حلقات التحويل",
+      "status": "PASS",
+      "evidence": "REDIRECT-LOOP-REPORT.json loopsFound=0; validator + unit tests"
+    },
+    {
+      "id": "S04-15",
+      "criterion": "معالجة تحويلات HTML وindex.html",
+      "status": "PASS",
+      "evidence": "seo:verify redirect-contract PASS for all HTML/index.html aliases"
+    },
+    {
+      "id": "S04-16",
+      "criterion": "توحيد حالة الأحرف",
+      "status": "PASS",
+      "evidence": "seo-redirects tests case variants; only registered public pages normalized"
+    },
+    {
+      "id": "S04-17",
+      "criterion": "توحيد Trailing Slash",
+      "status": "PASS",
+      "evidence": "seo:verify product cases and /products/firewall -> trailing slash 301"
+    },
+    {
+      "id": "S04-18",
+      "criterion": "مراجعة النطاق والبروتوكول",
+      "status": "PARTIAL",
+      "evidence": "Live production checks (https, www domain, HSTS headers observed via HTTPS); edge rules not modified — owner review"
+    },
+    {
+      "id": "S04-19",
+      "criterion": "سلامة الروابط العربية والترميز",
+      "status": "PASS",
+      "evidence": "seo:verify encoded Arabic 404 + knowledge-return; malformed path returns 400; unit tests"
+    },
+    {
+      "id": "S04-20",
+      "criterion": "إنشاء سياسة المعلمات",
+      "status": "PASS",
+      "evidence": "src/server/seo/parameter-policy.mjs + PARAMETER-POLICY-REGISTER.csv"
+    },
+    {
+      "id": "S04-21",
+      "criterion": "حماية from",
+      "status": "PASS",
+      "evidence": "knowledge-return PASS; canonical clean; parameter-canonical PASS"
+    },
+    {
+      "id": "S04-22",
+      "criterion": "التحقق من scenario",
+      "status": "PARTIAL",
+      "evidence": "Canonical/HTTP verified for valid, legacy and unknown values; interactive preview UI not browser-tested"
+    },
+    {
+      "id": "S04-23",
+      "criterion": "حماية UTM والتحليلات",
+      "status": "PASS",
+      "evidence": "variant canonical PASS; UTM preserved on redirects; not in sitemap; no live events sent"
+    },
+    {
+      "id": "S04-24",
+      "criterion": "حماية رحلة المصادقة والمختبر",
+      "status": "PASS",
+      "evidence": "WORKSPACE-JOURNEY-REGRESSION.json: 11 private checks PASS, 22 variants PASS, lab entries require auth"
+    },
+    {
+      "id": "S04-25",
+      "criterion": "اختبارات أمان URL",
+      "status": "PASS",
+      "evidence": "URL-SECURITY-VALIDATION.json; negative tests PASS"
+    },
+    {
+      "id": "S04-26",
+      "criterion": "تنظيف الروابط الداخلية",
+      "status": "PASS",
+      "evidence": "INTERNAL-LINK-CLEANUP.csv: 0 legacy-redirect internal links; 15 functional auth hops remain"
+    },
+    {
+      "id": "S04-27",
+      "criterion": "توحيد روابط الكيانات والمصادر",
+      "status": "PASS",
+      "evidence": "seo:verify schema references PASS; llms.txt 83 links PASS; legacy paths redirect to canonical entities"
+    },
+    {
+      "id": "S04-28",
+      "criterion": "التحقيق في استجابات 503",
+      "status": "PARTIAL",
+      "evidence": "CRAWLER-5XX-INVESTIGATION.json — no routing cause; handed to SEO-05, root cause unproven"
+    },
+    {
+      "id": "S04-29",
+      "criterion": "تطبيق سياسة 404 و410",
+      "status": "PASS",
+      "evidence": "7 gone entries return 410 GET/HEAD; untouched missing routes still 404; no blanket homepage redirects"
+    },
+    {
+      "id": "S04-30",
+      "criterion": "حماية Sitemap",
+      "status": "PASS",
+      "evidence": "SITEMAP-URL-RECONCILIATION.json 83/83; 0 redirect/gone/param/private entries"
+    },
+    {
+      "id": "S04-31",
+      "criterion": "حماية محتوى وتصميم المنتجات",
+      "status": "PASS",
+      "evidence": "PRODUCT-URL-PROTECTION.json — content digests identical to SEO-03; build PASS"
+    },
+    {
+      "id": "S04-32",
+      "criterion": "إنشاء حوكمة دورة حياة URL",
+      "status": "PASS",
+      "evidence": "URL-LIFECYCLE-GOVERNANCE.md + url-governance.mjs validator + parameter-policy.mjs"
+    },
+    {
+      "id": "S04-33",
+      "criterion": "تطوير بوابة SEO",
+      "status": "PASS",
+      "evidence": "seo:verify extended with redirect-graph, gone-status, url-security, parameter tests"
+    },
+    {
+      "id": "S04-34",
+      "criterion": "نجاح الاختبارات الهندسية",
+      "status": "PASS",
+      "evidence": "typecheck 0 errors; build PASS; test:seo 36 PASS; seo:verify 0 blocking"
+    },
+    {
+      "id": "S04-35",
+      "criterion": "نجاح الاختبارات السلبية",
+      "status": "PASS",
+      "evidence": "tests/seo-url-governance.test.mjs negative cases; seo:verify url-security negatives"
+    },
+    {
+      "id": "S04-36",
+      "criterion": "المقارنة قبل وبعد",
+      "status": "PASS",
+      "evidence": "URL-BASELINE-BEFORE.json vs URL-BASELINE-AFTER.json; SEO-04-R… report section"
+    },
+    {
+      "id": "S04-37",
+      "criterion": "خطة المراقبة بعد النشر",
+      "status": "PASS",
+      "evidence": "POST-DEPLOYMENT-MONITORING-PLAN.md"
+    },
+    {
+      "id": "S04-38",
+      "criterion": "تسليم التقرير والأدلة",
+      "status": "PASS",
+      "evidence": "all files in Audit/SEO-MASTER/SEO-04/"
+    },
+    {
+      "id": "S04-39",
+      "criterion": "تسليم SEO-05",
+      "status": "PASS",
+      "evidence": "SEO-05-EXECUTION-HANDOFF.md"
+    },
+    {
+      "id": "S04-40",
+      "criterion": "عدم إجراء تغييرات خارجية غير مصرح بها",
+      "status": "PASS",
+      "evidence": "no git push/commit/deploy/Cloudflare/Render/DNS changes; external tools read-only"
+    }
+  ],
+  "keyMetrics": {
+    "analyzedUrls": 734,
+    "legacyAssetsReviewed": 200,
+    "redirectsBefore": 364,
+    "redirectsAfter": 499,
+    "newRedirects": 135,
+    "goneAdded": 7,
+    "chainsRemoved": 0,
+    "chainsRemaining": 0,
+    "loops": 0,
+    "brokenInternalLinks": 0,
+    "internalLegacyRedirectLinks": 0,
+    "sitemapRedirectSources": 0,
+    "legacyPathsRedirected": 135,
+    "kept404": 2,
+    "blockingSeoErrors": 0
+  }
+}

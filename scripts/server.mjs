@@ -175,6 +175,15 @@ const listener = (request, response) => {
     return;
   }
   const redirect = publicRedirectForRequest(request.method, url.pathname, url.search);
+  if (redirect?.status === 410) {
+    response.writeHead(410, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+    });
+    response.end(request.method === 'HEAD' ? undefined : 'Gone');
+    return;
+  }
   if (redirect) {
     response.writeHead(redirect.status, { Location: redirect.location, 'X-Content-Type-Options': 'nosniff' });
     response.end();

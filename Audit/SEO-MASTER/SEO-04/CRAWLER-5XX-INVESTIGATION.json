@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-21T12:32:41Z",
+  "window": {
+    "from": "2026-12-14T00:00:00Z",
+    "to": "2026-12-21T23:59:59Z"
+  },
+  "totalDeclaredGooglebot503": 18,
+  "paths": [
+    {
+      "path": "/privacy-policy/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 404,
+      "local_status": 301,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 200,
+      "local_status": 200,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    },
+    {
+      "path": "/pillars/safety/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 200,
+      "local_status": 200,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    },
+    {
+      "path": "/pricing/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 200,
+      "local_status": 200,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    },
+    {
+      "path": "/docs/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 200,
+      "local_status": 200,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    },
+    {
+      "path": "/blog/ai-vs-machine-learning-explained/",
+      "declared_googlebot_requests": 2,
+      "production_status_now": 404,
+      "local_status": 301,
+      "cause": "UNPROVEN — transient origin/edge 5xx; no correlation id available in edge evidence",
+      "handoff_to": "SEO-05"
+    }
+  ],
+  "renderEvents": {
+    "source": "Render MCP list_events (read-only)",
+    "recentDeployStatus": "succeeded",
+    "recentFailures": "none returned in latest page",
+    "deploysOnWindow": [
+      "200258d9a 12:08Z live",
+      "eda0ecc697f7 11:40Z deactivated",
+      "1f9c480de 10:50Z deactivated",
+      "a8d10b429 10:31Z deactivated"
+    ]
+  },
+  "cloudflareWaf": "NOT AVAILABLE on this zone/plan (firewallEventsAdaptive inaccessible)",
+  "conclusion": "No routing/redirect cause found. The paths are real public pages and return 200 now. 2 requests per path suggests a transient edge/origin incident; request IDs, origin logs and instance availability are needed to attribute it. No infrastructure change made; handed to SEO-05.",
+  "status": "OPEN — INFRASTRUCTURE HANDOFF"
+}

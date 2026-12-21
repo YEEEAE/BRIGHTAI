@@ -6384,5 +6384,865 @@
       "accessibility_smoke": "PASS, failures=[]",
       "limitations": "Manual accessibility and visual sign-off, live Groq, exhaustive failure matrix and controlled memory/performance comparison remain unverified."
     }
+  },
+  "G-D17.1": {
+    "status": "PARTIAL",
+    "baseline": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+    "revision": "working tree",
+    "regression": {
+      "pass": 1246,
+      "fail": 0,
+      "skip": 5,
+      "total": 1251
+    },
+    "skip_register": "G-D17.1/SKIP-RECONCILIATION.csv",
+    "limitations": [
+      "Live Groq not run",
+      "Full security matrix, visual states and repeated performance acceptance incomplete",
+      "Concurrent SEO changes included in working tree"
+    ],
+    "handoff": "G-D18 not started",
+    "requirements": {
+      "TA-01": {
+        "requirement": "Foundation preflight",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-02": {
+        "requirement": "Historical evidence preservation",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "Audit/R12.8.2-G/HISTORICAL-EVIDENCE-PRESERVATION-REGISTER.md"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-03": {
+        "requirement": "Authoritative design reference",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "stitch_bright_ai_design_system/human_gate_4_4/code.html"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-04": {
+        "requirement": "Technical traceability contract map",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-05": {
+        "requirement": "Level-4 audit workspace",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-06": {
+        "requirement": "Technical audit summary",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-07": {
+        "requirement": "Authorized resource identifiers",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-08": {
+        "requirement": "Resource relationship inspector",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ]
+      },
+      "TA-09": {
+        "requirement": "Precise recorded timestamps",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-10": {
+        "requirement": "Policy version traceability",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/server/trial/ledger-store.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-11": {
+        "requirement": "Human decision traceability",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-12": {
+        "requirement": "Human accountability",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-13": {
+        "requirement": "Technical event timeline",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-14": {
+        "requirement": "Event relationship visualization",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ]
+      },
+      "TA-15": {
+        "requirement": "EI-F01 regression preservation",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/presentation.ts"
+        ]
+      },
+      "TA-16": {
+        "requirement": "EI-F02 regression preservation",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-17": {
+        "requirement": "Ledger integrity references",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-18": {
+        "requirement": "Technical verification inspector",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-19": {
+        "requirement": "Cryptographic failure experience",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-20": {
+        "requirement": "Command receipt inspection",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/server/trial/service.mjs",
+          "src/scripts/lab-app.ts",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-21": {
+        "requirement": "Unknown operation outcome",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-22": {
+        "requirement": "AI inference traceability",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-23": {
+        "requirement": "Advisory context integrity",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-24": {
+        "requirement": "AI-assisted audit understanding",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/workspace-authenticated.e2e.mjs"
+        ]
+      },
+      "TA-25": {
+        "requirement": "Structured audit intelligence",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/workspace-authenticated.e2e.mjs"
+        ]
+      },
+      "TA-26": {
+        "requirement": "AI runtime contract",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "git diff -- src/server/ai",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-27": {
+        "requirement": "Technical metadata inspector",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-28": {
+        "requirement": "Governed technical data view",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-29": {
+        "requirement": "Audit artifact presentation",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-30": {
+        "requirement": "Cross-product traceability",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/shared/contextual-navigation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-31": {
+        "requirement": "Four-level Human Gate integration",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/shared/selection-store.ts"
+        ]
+      },
+      "TA-32": {
+        "requirement": "Context persistence",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/shared/selection-store.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/controller.ts"
+        ]
+      },
+      "TA-33": {
+        "requirement": "Independent loading and recovery",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-34": {
+        "requirement": "Functional motion",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-35": {
+        "requirement": "Responsive technical experience",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-36": {
+        "requirement": "Accessibility",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-37": {
+        "requirement": "Technical data security",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      },
+      "TA-38": {
+        "requirement": "Unit test acceptance",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "tests/human-gate-gd16-presentation.test.mjs",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-39": {
+        "requirement": "API and database acceptance",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "tests/human-gate-gd17-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-40": {
+        "requirement": "Authenticated browser acceptance",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/controller.ts",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-41": {
+        "requirement": "Failure injection acceptance",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "tests/human-gate-gd17-db.test.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-42": {
+        "requirement": "Evidence security regression",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      },
+      "TA-43": {
+        "requirement": "AI regression acceptance",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "tests/workspace-authenticated.e2e.mjs",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-44": {
+        "requirement": "Visual acceptance",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/gd17-technical-audit-*.png",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-45": {
+        "requirement": "Performance acceptance",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/"
+        ]
+      },
+      "TA-46": {
+        "requirement": "Full regression",
+        "previous_status": "PARTIAL",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      },
+      "TA-47": {
+        "requirement": "Documentation and handoff",
+        "previous_status": "VERIFIED CLOSED",
+        "source_files": [
+          "src/features/governance-lab/human-gate/presentation.ts",
+          "src/features/governance-lab/human-gate/controller.ts",
+          "src/features/governance-lab/human-gate/Workspace.astro",
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs",
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "contract": "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "status": "PARTIAL",
+        "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "historical_evidence": [
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+          "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json",
+          "Audit/R12.8.2-G/evidence/gd17/",
+          "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+        ]
+      }
+    },
+    "verification": {
+      "typecheck": "PASS",
+      "build": "PASS",
+      "authenticated_browser": "PASS before final metadata guard change",
+      "workspace_e2e": "PASS before final metadata guard change",
+      "seo_registry_sitemap": "15 PASS",
+      "final_regression": "1246 PASS / 0 FAIL / 5 SKIP",
+      "visual_evidence": "evidence/gd17-closure/ — captured before final metadata guard change"
+    }
   }
 }

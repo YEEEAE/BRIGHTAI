@@ -73,8 +73,8 @@ test('the scanner CLI blocks an unquoted secret in a config file', () => {
 });
 
 test('repository Design assets pass the hardened scanner', () => {
-  const result = spawnSync(process.execPath, [script, '--check', 'Design'], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [script, '--check', 'stitch_bright_ai_design_system'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr.slice(0, 500));
-  assert.equal(existsSync('Design'), true);
+  assert.equal(existsSync('stitch_bright_ai_design_system'), true);
   assert.ok(readFileSync('scripts/tryjuice-guard.mjs', 'utf8').includes('isCodeLikeFile'));
 });

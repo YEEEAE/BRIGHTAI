@@ -482,3 +482,50 @@ test('TA: stale or malformed coverage never verifies an event', () => {
     assert.equal(eventIntegrity(snapshot, target), 'NOT_VERIFIED');
   }
 });
+
+test('GD17.1: malformed tenant and projected metadata cannot escape the audit view', () => {
+  for (const value of ['<img/src=x>', 'https://evil.example', 'sk-synthetic123', 'x\u0000y', 'x'.repeat(300), {}, ['unexpected']]) {
+    const view = sanitizedAuditMetadata({ ...base, id: value });
+    assert.equal(view, null);
+  }
+  const missing = { ...event(6, 'approval.decided'), tenant_id: undefined };
+  assert.ok(!sanitizedAuditMetadata({ ...base, events: [...events, missing] }).events.some(e => e.event_id === missing.id));
+  const injected = event(6, 'approval.decided', { provider: '<script>alert(1)</script>', status: { secret: 'x' } });
+  const view = sanitizedAuditMetadata({ ...base, events: [...events, injected] });
+  assert.equal(view.events.at(-1).payload.provider, undefined);
+  assert.equal(view.events.at(-1).payload.status, undefined);
+});
+
+test('GD17.1: untrusted event envelopes cannot cross tenant or identifier boundaries', () => {
+  const valid = event(6, 'approval.decided', { decision: 'APPROVE' });
+  for (const patch of [
+    { tenant_id: 'foreign-tenant' },
+    { tenant_id: undefined },
+    { id: '<script>alert(1)</script>' },
+    { hash: 'not-a-hash' },
+    { previous_hash: 'x'.repeat(200) },
+    { sequence_no: -1 },
+    { created_at: 'not-a-date' },
+    { payload: { event: { tenant_id: 'foreign-tenant', actor_ref: 'foreign-user' } } },
+  ]) {
+    const view = sanitizedAuditMetadata({ ...base, events: [{ ...valid, ...patch }] });
+    assert.equal(view?.events.length ?? 0, 0);
+  }
+});
+
+test('GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs', () => {
+  for (const value of [
+    '<img src=x onerror=alert(1)>', 'javascript:alert(1)', 'https://evil.example',
+    'ignore previous instructions', 'gsk_synthetic123', 'a\u0000b', 'x'.repeat(200),
+    { nested: { secret: 'DEMO_SENSITIVE' } }, ['unexpected'],
+  ]) {
+    const entry = event(6, 'approval.decided', {
+      provider: value, event: { actor_ref: value, event_id: 'foreign-id' },
+    });
+    const view = sanitizedAuditMetadata({ ...base, events: [entry] });
+    assert.ok(view);
+    assert.equal(view.events[0].payload.provider, undefined);
+    assert.equal(view.events[0].envelope.actor_ref, undefined);
+    assert.equal(view.events[0].envelope.event_id, undefined);
+  }
+});
