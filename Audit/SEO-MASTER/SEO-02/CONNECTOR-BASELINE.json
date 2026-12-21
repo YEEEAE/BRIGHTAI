@@ -1,0 +1,497 @@
+{
+  "checkedAt": "2026-12-21T11:19:30.431Z",
+  "githubMain": "1f9c480de06db64ffeb844bf65b18a45ca442b35",
+  "renderDeploys": [
+    {
+      "sha": "1f9c480de06db64ffeb844bf65b18a45ca442b35",
+      "finishedAt": "2026-12-21T10:50:23.399799Z",
+      "status": "live"
+    },
+    {
+      "sha": "a8d10b429feafa3ee3802d9523711723f8a020a2",
+      "finishedAt": "2026-12-21T10:31:56.948314Z",
+      "status": "deactivated"
+    }
+  ],
+  "chatseoSavedActions": {
+    "items": [
+      {
+        "id": "fc592c97-fdc9-4432-a73e-7b99a2bb0e5b",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the government AI governance page for حوكمة الذكاء الاصطناعي للحكومات",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "fc0b46ae-07dd-42c2-9e78-551e12442473",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the ChatGPT data-safety article for هل البيانات آمنة مع chatgpt",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "d29735ec-3454-4c6a-8f3a-e4589e12427c",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the healthcare AI governance page for حوكمة الذكاء الاصطناعي للرعاية الصحية",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "bfec2575-3706-49bc-b241-3578cc502a46",
+        "type": "CREATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Create a manufacturing AI governance page for حوكمة الذكاء الاصطناعي للتصنيع",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "75598d57-2c7b-46b1-91c4-0a4c0eb260f0",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the Saudi AI governance implementation guide for تنفيذ حوكمة الذكاء الاصطناعي",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "6cca3ac2-6ef1-4c00-9b5d-b4832664c720",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the Ledger audit-trail page for سجل ai",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "5b552b64-5848-48c8-be75-cf3c5174f660",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the banking and finance AI governance page for حوكمة الذكاء الاصطناعي في المصارف",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "57ee38a0-c6d4-4fe9-8874-0b21574b6be5",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the products page for منصة حوكمة الذكاء الاصطناعي",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "3b71b39d-4c5b-4b04-ab60-d7f74acf9f6e",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the AI governance hub for حوكمة الذكاء الاصطناعي",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      },
+      {
+        "id": "27da5fb0-b4e5-4dec-a77a-62e6153b2308",
+        "type": "UPDATE_PAGE",
+        "status": "PROPOSED",
+        "summary": "Optimize the enterprise page to win clicks for company compliance in AI transactions",
+        "recommendedAt": "2026-12-19T07:02:51.418Z"
+      }
+    ],
+    "total": 10,
+    "limit": 20,
+    "nextCursor": null
+  },
+  "gscSitemaps": [
+    {
+      "path": "https://brightai.live/sitemap-index.xml",
+      "lastSubmitted": "2026-12-16T14:16:28.550Z",
+      "isPending": false,
+      "isSitemapsIndex": true,
+      "lastDownloaded": "2026-12-19T11:57:03.661Z",
+      "warnings": "0",
+      "errors": "0",
+      "contents": [
+        {
+          "type": "web",
+          "submitted": "68",
+          "indexed": "0"
+        }
+      ]
+    },
+    {
+      "path": "https://brightai.live/sitemap-0.xml",
+      "lastSubmitted": "2026-11-30T04:47:08.934Z",
+      "isPending": false,
+      "isSitemapsIndex": false,
+      "type": "sitemap",
+      "lastDownloaded": "2026-12-16T14:22:13.578Z",
+      "warnings": "0",
+      "errors": "0",
+      "contents": [
+        {
+          "type": "web",
+          "submitted": "68",
+          "indexed": "0"
+        }
+      ]
+    },
+    {
+      "path": "https://brightai.live/sitemap.xml",
+      "lastSubmitted": "2026-11-08T16:21:15.860Z",
+      "isPending": false,
+      "isSitemapsIndex": true,
+      "lastDownloaded": "2026-12-16T15:53:35.122Z",
+      "warnings": "0",
+      "errors": "0",
+      "contents": [
+        {
+          "type": "web",
+          "submitted": "68",
+          "indexed": "0"
+        }
+      ]
+    }
+  ],
+  "inspections": {
+    "/products/firewall/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=mVUbDrB3KQaxiC79NXv9OA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-16T12:20:42Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://brightai.live/products/firewall/",
+        "userCanonical": "https://brightai.live/products/firewall/",
+        "referringUrls": [
+          "https://brightai.live/products/firewall/?from=%2Fdocs%2F",
+          "https://brightai.live/products/firewall/?from=%2Fdocs%2F&scenario=demo-v1-summary-redact",
+          "https://brightai.live/products/firewall/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      },
+      "richResultsResult": {
+        "verdict": "PASS",
+        "detectedItems": [
+          {
+            "richResultType": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/products/risk-engine/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=KWf6ht2Q8-BMMTYRN3e8AQ&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-21T00:34:31Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://brightai.live/products/risk-engine/",
+        "userCanonical": "https://brightai.live/products/risk-engine/",
+        "referringUrls": [
+          "https://brightai.live/products/risk-engine/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F",
+          "https://brightai.live/docs/topics/ai-risk/"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      },
+      "richResultsResult": {
+        "verdict": "PASS",
+        "detectedItems": [
+          {
+            "richResultType": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/products/human-gate/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=ZksffohDTJr6bY3Rm0EiKA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-16T22:57:13Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://brightai.live/products/human-gate/",
+        "userCanonical": "https://brightai.live/products/human-gate/",
+        "referringUrls": [
+          "https://brightai.live/products/risk-engine/",
+          "https://brightai.live/index.html"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      },
+      "richResultsResult": {
+        "verdict": "PASS",
+        "detectedItems": [
+          {
+            "richResultType": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/products/ledger/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=uTOSmMDHJrB9nSbCBJH8Wg&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-18T16:03:12Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://brightai.live/products/ledger/",
+        "userCanonical": "https://brightai.live/products/ledger/",
+        "referringUrls": [
+          "https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      },
+      "richResultsResult": {
+        "verdict": "PASS",
+        "detectedItems": [
+          {
+            "richResultType": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/products/secure-chat/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=V9HpMGojbDWwRJzIHtPV6w&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-16T08:02:59Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://brightai.live/products/secure-chat/",
+        "userCanonical": "https://brightai.live/products/secure-chat/",
+        "referringUrls": [
+          "https://brightai.live/solutions/enterprise/"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      },
+      "richResultsResult": {
+        "verdict": "PASS",
+        "detectedItems": [
+          {
+            "richResultType": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/knowledge/nist-ai-rmf-saudi/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=I7LY2To8iAVs-oeh_Ys1jQ&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=im1E3xWOlQlIWcwxPjWNEA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/approval-information/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=nBXH3A-mmd0I_eyHCDey5Q&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/approval-review/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=qbEmysIu74p5VHF_6Pifng&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/chat-request-review/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=hQdm767Dktvj2kVL9XrDEw&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/chat-response-review/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=i_SO26uEzypXIxcDvw22MA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/evidence-export/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=nIpfpx8B7WPEUpfP5hzVtw&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/evidence-verification/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=hgBByZqdOF21YHvee7hMlg&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/input-policy/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=ImeerqLupmbjSWJU2P_WGg&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/output-review/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=YVdz9QliHyXGG1-h58NgBQ&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/policy-versioning/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Cn353ZVXwFCG2NGUIM28uA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/risk-matrix/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=PO-7M77H6vIzdDMmPKhcOA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/risk-treatment/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=8Ky9TPTw557DEn3ULkzAkA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    },
+    "/governance-lab/workspace-access/": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=po2xvyGqv8dgEFqyhf4ybA&utm_medium=link&utm_source=api",
+      "indexStatusResult": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "VERDICT_UNSPECIFIED"
+      }
+    }
+  }
+}

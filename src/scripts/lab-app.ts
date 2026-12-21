@@ -408,7 +408,7 @@ function start(root: HTMLElement) {
       });
     } else if (section === 'human-gate') {
       const element = root.querySelector<HTMLElement>('#human-gate');
-      if (element) humanGate = mountHumanGate(element, { post, openEvidence, refresh: load });
+      if (element) humanGate = mountHumanGate(element, { post, openEvidence, refresh: load, read: call });
     } else if (section === 'ledger') {
       const element = root.querySelector<HTMLElement>('#ledger');
       if (element) ledger = mountLedger(element, { call, post });

@@ -8,6 +8,7 @@
 export {
   publicSite,
   clusters,
+  declaredNoindex,
   publicPages,
   gatedSurfaces,
   isPublicIndexPath,

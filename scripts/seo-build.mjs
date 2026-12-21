@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
-import { publicSite as site, isPublicIndexPath, publicPages, serverRenderedIndexablePaths } from '../src/server/seo/indexability.mjs';
+import { declaredNoindex, gatedSurfaces, publicSite as site, isPublicIndexPath, publicPages, serverRenderedIndexablePaths, sitemapPaths } from '../src/server/seo/indexability.mjs';
 export function validateDiscoveryPage({ url, title, description }) {
   assert(url?.startsWith(site + '/') && isPublicIndexPath(new URL(url).pathname), 'Invalid discovery URL');
   assert(title?.trim() && description?.trim(), `Missing search metadata: ${url}`);
@@ -54,6 +54,19 @@ export default function seoBuild() {
     name: 'brightai-seo-coverage',
     hooks: {
       'astro:config:done': ({ config }) => { client = config.build.client; },
+      'astro:build:setup': ({ pages, target }) => {
+        if (target !== 'server') return;
+        for (const { route } of pages.values()) {
+          if (route.type !== 'page' || route.prerender) continue;
+          const path = route.pathname ?? route.route;
+          if (/^\/(app|auth)(?:\/|$)/.test(path)) continue; // Their own server authorization boundary.
+          const routePrefix = path.replace(/\[.*$/, '');
+          const covered = [...serverRenderedIndexablePaths].some(entry => route.pattern.test(entry))
+            || Boolean(declaredNoindex(path))
+            || gatedSurfaces.some(surface => routePrefix === surface.path && !surface.robots);
+          assert(covered, `Declare the SSR page policy in the SEO registry: ${path}`);
+        }
+      },
       'astro:build:done': async ({ logger }) => {
         const index = await readFile(new URL('sitemap-index.xml', client), 'utf8');
         const sitemapUrls = [];
@@ -64,7 +77,11 @@ export default function seoBuild() {
         const pages = [];
         for (const file of await htmlFiles(client)) {
           const html = await readFile(file, 'utf8');
-          if (!verifyBuiltHtmlMetadata(html, file.pathname).indexable) continue;
+          const route = '/' + file.pathname.slice(client.pathname.length).replace(/index\.html$/, '');
+          const { indexable } = verifyBuiltHtmlMetadata(html, file.pathname);
+          assert(indexable ? isPublicIndexPath(route) : declaredNoindex(route),
+            `Built HTML disagrees with the SEO registry: ${route}`);
+          if (!indexable) continue;
           const url = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
           assert(url, `Missing canonical: ${file.pathname}`);
           const canonical = new URL(url);
@@ -87,6 +104,8 @@ export default function seoBuild() {
         const expectedSitemap = [...new Set([...pages.map(page => page.url), ...ssr])];
         assert.deepEqual(sitemapUrls.sort(), expectedSitemap.sort(),
           'Sitemap must contain every indexable public page exactly once');
+        assert.deepEqual(sitemapUrls, sitemapPaths().map(path => site + path).sort(),
+          'Every indexable registry entry must exist in the built sitemap');
         const { redirects } = JSON.parse(await readFile(new URL('../redirects.json', import.meta.url), 'utf8'));
         assert.equal(new Set(redirects.map(item => item.source)).size, redirects.length, 'Duplicate redirect sources');
         const allPages = [...pages, ...ssr.map(url => {

@@ -8,7 +8,7 @@ import { createServer as httpsServer } from 'node:https';
 import { readFileSync } from 'node:fs';
 import { applySecurityPolicy } from '../src/server/observability/security-policy.mjs';
 import { publicRedirectForRequest } from '../src/server/seo/redirects.mjs';
-import { publicSite } from '../src/server/seo/indexability.mjs';
+import { declaredNoindex, publicSite } from '../src/server/seo/indexability.mjs';
 import { liveResponse } from '../src/server/kernel/liveness.mjs';
 import { probeResponse } from '../src/server/kernel/probe-response.mjs';
 import { readyResponse, failureReport } from '../src/server/kernel/health-endpoint.mjs';
@@ -163,6 +163,9 @@ const listener = (request, response) => {
   }
   if (!PUBLIC_HOSTS.has(requestHostname(request.headers.host))) {
     response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  } else if (!privateSurface) {
+    const robots = declaredNoindex(url.pathname);
+    if (robots) response.setHeader('X-Robots-Tag', robots);
   }
   // The adapter serves prerendered 404.html as a normal file on explicit access.
   // Serve that artifact with its real status, including the directory-style URL.

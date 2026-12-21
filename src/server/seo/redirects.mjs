@@ -1,5 +1,6 @@
 import { productForReturnTo } from '../../shared/product-navigation.mjs';
 import manifest from '../../../redirects.json' with { type: 'json' };
+import { pageFor } from './indexability.mjs';
 
 const destinations = new Map(manifest.redirects.map(({ source, destination }) => [source, destination]));
 
@@ -11,7 +12,13 @@ export function publicRedirect(pathname) {
     const alias = lower.replace(/\/+$/, '');
     return destinations.get(alias) ?? destinations.get(alias.replace(/^\/lab\/(governance|developer-workbench)\b/, '/demo/$1'));
   }
-  return destinations.get(pathname) ?? destinations.get(decoded) ?? destinations.get(decoded.replace(/\/$/, ''));
+  const alias = destinations.get(pathname) ?? destinations.get(decoded) ?? destinations.get(decoded.replace(/\/$/, ''));
+  if (alias || decoded === lower) return alias;
+  // Route matching for prerendered files can be case-insensitive on the host.
+  // Normalize only known public pages so unknown and private paths retain
+  // their normal routing and authorization semantics.
+  const publicPage = pageFor(lower);
+  return publicPage?.index && publicPage.sitemap ? publicPage.path : undefined;
 }
 
 export function publicRedirectForRequest(method, pathname, search = '', normalizedPath = pathname) {

@@ -1,0 +1,5 @@
+﻿id,cause,before,after,status,evidence
+S02-RC01,تطبيع حالة الأحرف لعناوين عامة مسجلة,10 عينات منتجات لم تتحول إلى الوجهة الرسمية في خطوة واحدة. Firewall يعيد 404 في الإنتاج,10 تحويلات 301 إلى الوجهة الرسمية. الحفاظ على المعلمات,CLOSED LOCAL,HTTP-VALIDATION.csv
+S02-RC02,تعريف WebPage داخل Article بجانب تعريفه في @graph,33 صفحة تستخدم التعريف المكرر,تعريف WebPage واحد والإشارة إليه عبر @id مع نقل بيانات المراجعة الموثقة,CLOSED LOCAL,STRUCTURED-DATA-VALIDATION.csv
+S02-RC03,طبقة Node لم ترسل noindex لبعض مسارات HTML المستبعدة,4 صفحات تحمل noindex في HTML فقط,4 صفحات ترسل التوجيه نفسه في GET وHEAD من السياسة المسجلة,CLOSED LOCAL,ROBOTS-VALIDATION.csv
+S02-RC04,بوابة البناء كانت تعتمد أساسًا على HTML المفهرس والخريطة,تعريف SSR غير مسجل يمكن أن يتجاوز فحص artifacts,البناء يرفض SSR وSSG بلا سياسة، ويقارن السجل والخريطة. أمر قبول يفحص HTTP والمتصفح,CLOSED LOCAL,SEO-REGRESSION-RESULTS.json

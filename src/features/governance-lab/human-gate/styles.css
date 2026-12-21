@@ -587,7 +587,7 @@
 #human-gate .hg-pending-info-badge { justify-self: start; font-size: 11px; font-weight: 600; border: 1px dashed var(--hg-panel-line); border-radius: 999px; padding: 2px 9px; color: var(--hg-warning); }
 #human-gate .hg-progress { margin-block-start: 18px; }
 #human-gate .hg-progress-title { font-size: 14px; margin: 0 0 10px; }
-#human-gate .hg-progress-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#human-gate .hg-progress-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 #human-gate .hg-progress-card { border: 1px solid var(--hg-line); border-radius: var(--hg-row-radius); padding: 12px; background: var(--hg-surface); display: grid; gap: 4px; min-inline-size: 0; }
 #human-gate .hg-progress-card h5 { margin: 0; font-size: 14px; }
 #human-gate .hg-progress-card p { margin: 0; font-size: 12px; color: var(--hg-muted); }
@@ -600,6 +600,9 @@
   #human-gate .hg-case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #human-gate .hg-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #human-gate .hg-progress-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 1100px) {
+  #human-gate .hg-progress-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   #human-gate .hg-case-meta { grid-template-columns: minmax(0, 1fr); }
@@ -754,4 +757,75 @@
 @media (max-width: 560px) {
   #human-gate .hg-ei-head-actions .btn-secondary { inline-size: 100%; justify-content: center; }
   #human-gate .hg-ev-btn { padding: 10px; }
+}
+
+/* R12.8.2-G-D17 — Level 4 Technical Audit & Traceability. Read-only workspace
+   inside the same case shell: identifiers, precise timestamps, policy versions,
+   accountability, verification inspector, timeline/relations, advisory
+   inference metadata, actor-scoped receipt inspector and the governed metadata
+   pack. Same thin borders and text-first hierarchy as Levels 2/3; every state
+   carries a text label, never colour alone. */
+#human-gate .hg-ta { display: grid; gap: 16px; min-inline-size: 0; }
+#human-gate .hg-ta-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#human-gate .hg-ta-head h3 { margin: 0; font-size: 18px; }
+#human-gate .hg-ta-head h3:focus-visible { outline: 2px solid var(--hg-ink); outline-offset: 3px; }
+#human-gate .hg-ta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-inline-size: 0; }
+#human-gate .hg-ta-card { min-inline-size: 0; }
+#human-gate .hg-ta-facts { grid-template-columns: 1fr; }
+#human-gate .hg-ta-source { color: var(--hg-muted); font-size: 11px; }
+#human-gate .hg-ta-state { margin: 8px 0 0; font-size: 13px; }
+#human-gate .hg-ta-alert {
+  font-size: 13px; font-weight: 600; color: var(--hg-error); border: 1px solid var(--hg-error);
+  border-radius: var(--hg-row-radius); padding: 10px 12px; margin-block-start: 10px;
+}
+#human-gate .hg-ta-unknown {
+  border: 1px dashed var(--hg-warning); border-radius: var(--hg-row-radius); padding: 10px 12px; margin-block-start: 12px;
+}
+#human-gate .hg-ta-verify-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; margin-block-start: 12px; min-inline-size: 0; }
+#human-gate .hg-ta-verify-list, #human-gate .hg-ta-nodes { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; min-inline-size: 0; }
+#human-gate .hg-ta-verify-btn { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+#human-gate .hg-ta-verify-btn .hg-ev-btn-title { grid-column: 1; }
+#human-gate .hg-ta-verify-btn .hg-ev-btn-detail { grid-column: 1; }
+#human-gate .hg-ta-verify-btn .hg-tag { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+#human-gate .hg-ta-detail {
+  border: 1px solid var(--hg-line); border-radius: var(--hg-panel-radius); padding: 16px;
+  background: var(--hg-surface); display: grid; gap: 8px; position: sticky; inset-block-start: 12px; min-inline-size: 0;
+}
+#human-gate .hg-ta-copy-row { margin-block-start: 4px; }
+#human-gate .hg-ta-timeline { list-style: none; display: grid; gap: 6px; margin: 12px 0 0; padding: 0; }
+#human-gate .hg-ta-rel-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block-start: 14px; min-inline-size: 0; }
+#human-gate .hg-ta-rel-wrap h5 { margin: 0 0 8px; font-size: 13px; }
+#human-gate .hg-ta-edges li { overflow-wrap: anywhere; }
+#human-gate .hg-ta-unconfirmed {
+  border: 1px dashed var(--hg-warning); border-radius: var(--hg-row-radius); padding: 10px 12px; margin-block-start: 12px; font-size: 13px;
+}
+#human-gate .hg-ta-unconfirmed h5 { margin: 0 0 6px; font-size: 13px; }
+#human-gate .hg-ta-receipt { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block-start: 10px; }
+#human-gate .hg-ta-receipt .hg-field { flex: 1 1 260px; display: grid; gap: 4px; font-size: 13px; }
+#human-gate .hg-ta-receipt input {
+  inline-size: 100%; min-block-size: 44px; background: var(--hg-surface); border: 1px solid var(--hg-panel-line);
+  border-radius: var(--hg-sm); padding: 8px 10px; font-family: var(--hg-font-en); font-size: 13px; color: var(--hg-ink);
+}
+#human-gate .hg-ta-receipt input:focus { outline: 2px solid var(--hg-ink); outline-offset: 1px; }
+#human-gate .hg-ta-receipt .btn-secondary { min-block-size: 44px; }
+#human-gate .hg-ta-receipt-result { font-size: 13px; margin-block-start: 10px; overflow-wrap: anywhere; }
+#human-gate .hg-ta-receipt-result[data-state="INVALID"], #human-gate .hg-ta-receipt-result[data-state="ERROR"] { color: var(--hg-error); font-weight: 600; }
+#human-gate .hg-ta-json {
+  background: var(--hg-soft); border: 1px solid var(--hg-line); border-radius: var(--hg-row-radius);
+  padding: 12px; font-family: var(--hg-font-en); font-size: 12px; overflow: auto;
+  max-block-size: 420px; margin-block-start: 10px; white-space: pre; direction: ltr; text-align: left;
+}
+#human-gate .hg-ta-json[hidden] { display: none; }
+#human-gate .hg-ta-inference-card .hg-dc-facts { grid-template-columns: 1fr; }
+@media (max-width: 1100px) {
+  #human-gate .hg-ta-grid { grid-template-columns: 1fr; }
+  #human-gate .hg-ta-verify-grid { grid-template-columns: 1fr; }
+  #human-gate .hg-ta-detail { position: static; }
+}
+@media (max-width: 900px) {
+  #human-gate .hg-ta-rel-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #human-gate .hg-ta-head .btn-secondary, #human-gate .hg-ta-receipt .btn-secondary { inline-size: 100%; justify-content: center; }
+  #human-gate .hg-ta-receipt .hg-field { flex: 1 1 100%; }
 }

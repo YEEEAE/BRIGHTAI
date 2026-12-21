@@ -74,7 +74,7 @@ import './styles.css';
             <span class="hg-level-sep" aria-hidden="true">‹</span>
             <button type="button" class="hg-level" data-hg-level-btn="3"><span class="hg-level-num" dir="ltr">3/4</span> التحقيق في الأدلة</button>
             <span class="hg-level-sep" aria-hidden="true">‹</span>
-            <span class="hg-level" data-hg-level-link="4"><span class="hg-level-num" dir="ltr">4/4</span> التدقيق التقني</span>
+            <button type="button" class="hg-level" data-hg-level-btn="4"><span class="hg-level-num" dir="ltr">4/4</span> التدقيق التقني</button>
           </nav>
         </div>
 
@@ -178,8 +178,9 @@ import './styles.css';
                 <div class="hg-progress-card" data-hg-level-card="4">
                   <span class="hg-level-num" dir="ltr">4/4</span>
                   <h5>التدقيق التقني</h5>
-                  <p>أحداث السجل والمعرفات المرتبطة بهذا الطلب.</p>
+                  <p>المعرّفات والطوابع الزمنية والسياسات وفاحص التحقق والإيصال.</p>
                   <span class="hg-progress-state" data-hg-level-state="4">—</span>
+                  <button type="button" class="btn-secondary hg-dc-open" data-hg-goto-level="4">فتح التدقيق التقني</button>
                 </div>
               </div>
             </section>
@@ -460,6 +461,127 @@ import './styles.css';
                 </aside>
               </div>
             </div>
+          </section>
+        </div>
+
+        <div data-hg-level-view="4" hidden>
+          <section class="hg-ta" aria-labelledby="hg-ta-title" data-hg-audit>
+            <div class="hg-ta-head">
+              <div>
+                <h3 id="hg-ta-title" tabindex="-1" data-hg-ta-heading>التدقيق التقني والتتبع</h3>
+                <p class="hg-dc-note">مساحة تدقيق داخل Human Gate على الطلب نفسه: معرّفات مصرّح بها، طوابع زمنية مسجّلة بدقة، إصدارات سياسات، قرار بشري ومساءلة، مراجع سلامة السجل، وفاحص تحقق وإيصال وبيانات وصفية محكومة. تُقرأ الحقول المسجّلة فقط؛ الفتح والتنقل والنسخ والفحص لا يستدعي أي نموذج ولا يسجّل أي قرار.</p>
+              </div>
+              <div class="hg-ei-head-actions">
+                <button type="button" class="btn-secondary" data-hg-goto-level="3">العودة إلى التحقيق في الأدلة</button>
+                <button type="button" class="btn-secondary" data-hg-goto-level="1">العودة إلى نظرة المراجعة</button>
+              </div>
+            </div>
+
+            <div class="hg-ta-grid">
+              <section class="hg-dc-card hg-ta-card" aria-labelledby="hg-ta-ids-title">
+                <h4 id="hg-ta-ids-title">معرفات الموارد المصرّح بها</h4>
+                <p class="hg-dc-note">معرّفات مسجّلة في عرض الطلب فقط؛ لا تُولّد أو تُخمّن معرّفات.</p>
+                <dl class="hg-dc-facts hg-ta-facts" data-hg-ta-identifiers></dl>
+              </section>
+
+              <section class="hg-dc-card hg-ta-card" aria-labelledby="hg-ta-times-title">
+                <h4 id="hg-ta-times-title">الطوابع الزمنية الدقيقة</h4>
+                <p class="hg-dc-note">قيم ISO 8601 كما سجّلها الخادم دون إعادة صياغة.</p>
+                <dl class="hg-dc-facts hg-ta-facts" data-hg-ta-timestamps></dl>
+              </section>
+
+              <section class="hg-dc-card hg-ta-card" aria-labelledby="hg-ta-policy-title">
+                <h4 id="hg-ta-policy-title">إصدارات السياسات المطبقة</h4>
+                <p class="hg-dc-note">إصدارات مسجّلة في أحداث الطلب والتقييم والفحص والاستشارة.</p>
+                <dl class="hg-dc-facts hg-ta-facts" data-hg-ta-policies></dl>
+              </section>
+
+              <section class="hg-dc-card hg-ta-card" aria-labelledby="hg-ta-integrity-title">
+                <h4 id="hg-ta-integrity-title">مراجع السلامة والتوثيق</h4>
+                <p class="hg-dc-note">حالة التحقق من سلسلة السجل كما أعادها الخادم لهذا المستأجر؛ لا يُدّعى تحقق خارج الصفوف المغطاة.</p>
+                <div class="hg-ta-verify-summary" data-hg-ta-integrity role="status"></div>
+              </section>
+            </div>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-account-title">
+              <h4 id="hg-ta-account-title">القرار البشري والمساءلة</h4>
+              <p class="hg-dc-note">الفاعل البشري المسؤول والقرار المسجّل ومبرّره؛ التوصية الاستشارية لا تُسجّل قرارًا ولا تُنسب إلى أي فاعل.</p>
+              <dl class="hg-dc-facts hg-ta-facts" data-hg-ta-accountability></dl>
+              <p class="hg-dc-note hg-ta-unknown" data-hg-ta-unknown-outcome role="status" hidden></p>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-verify-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-ta-verify-title">فاحص التحقق من السلسلة</h4>
+                <span class="hg-count" data-hg-ta-verify-count>—</span>
+              </div>
+              <p class="hg-dc-note">اختر حدثًا من الأحداث المسجّلة لعرض بصمته وموضعه في نتيجة التحقق وسبب حالته.</p>
+              <p class="hg-ta-alert" data-hg-ta-verify-failure hidden></p>
+              <div class="hg-ta-verify-grid">
+                <ul class="hg-ta-verify-list" data-hg-ta-verify-list aria-label="أحداث الطلب للتحقق"></ul>
+                <aside class="hg-ta-detail" aria-label="تفاصيل الحدث أو العقدة المحددة">
+                  <p class="hg-dc-note" data-hg-ta-detail-empty>لم يُحدَّد حدث أو مورد بعد.</p>
+                  <div data-hg-ta-detail hidden>
+                    <p class="hg-ev-ref" dir="ltr" data-hg-ta-detail-ref>—</p>
+                    <dl class="hg-dc-facts" data-hg-ta-detail-facts></dl>
+                    <div class="hg-insp-integrity" data-hg-ta-detail-integrity></div>
+                    <div class="hg-actions hg-ta-copy-row">
+                      <button type="button" class="btn-secondary" data-hg-ta-copy-hash>نسخ البصمة</button>
+                      <button type="button" class="btn-secondary" data-hg-ta-copy-id>نسخ المعرّف</button>
+                    </div>
+                    <div class="hg-insp-links" data-hg-ta-detail-links></div>
+                  </div>
+                </aside>
+              </div>
+              <p class="hg-dc-note" data-hg-ta-copy-status role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-rel-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-ta-rel-title">الخط الزمني والعلاقات المسجّلة</h4>
+                <span class="hg-dc-note">العلاقات تُعرض فقط عند وجود حقل مسجّل يثبتها؛ التسلسل الزمني لا يعني علاقة سببية.</span>
+              </div>
+              <ol class="hg-ta-timeline" data-hg-ta-timeline aria-label="الخط الزمني لأحداث الطلب"></ol>
+              <div class="hg-ta-rel-wrap">
+                <div>
+                  <h5>العقد المسجّلة</h5>
+                  <ul class="hg-ta-nodes" data-hg-ta-nodes></ul>
+                </div>
+                <div>
+                  <h5>العلاقات المثبتة</h5>
+                  <ul class="hg-dc-list hg-ta-edges" data-hg-ta-edges></ul>
+                  <div data-hg-ta-unconfirmed></div>
+                </div>
+              </div>
+              <div class="hg-insp-links" data-hg-ta-links></div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-inference-title">
+              <h4 id="hg-ta-inference-title">بيانات الاستدلال الاصطناعي الاستشاري</h4>
+              <p class="hg-dc-note">تُعرض من أحداث الاستشارة المسجّلة فقط. الاستدلال استشاري لا يملك القرار ولا يمنح إذنًا؛ فتح هذا المستوى أو التحديد أو النسخ أو البيانات الوصفية لا يستدعي النموذج.</p>
+              <div data-hg-ta-inference></div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-receipt-title">
+              <h4 id="hg-ta-receipt-title">فاحص الإيصال</h4>
+              <p class="hg-dc-note">تحقق من إيصال أمر بمعرّفه الدقيق فقط. القراءة محصورة بالفاعل ومساحة العمل الحاليين، ولا توجد قائمة أو استكشاف لإيصالات الآخرين. عدم وجود إيصال غير قاطع أثناء تنفيذ العملية.</p>
+              <form class="hg-ta-receipt" data-hg-ta-receipt-form novalidate>
+                <label class="hg-field" for="hg-ta-receipt-key">معرّف الإيصال (UUID)
+                  <input id="hg-ta-receipt-key" name="receipt-key" dir="ltr" maxlength="64" autocomplete="off" spellcheck="false" placeholder="00000000-0000-4000-8000-000000000000" data-hg-ta-receipt-key />
+                </label>
+                <button type="submit" class="btn-secondary" data-hg-ta-receipt-check>تحقق من الإيصال</button>
+              </form>
+              <div class="hg-ta-receipt-result" data-hg-ta-receipt-result role="status" aria-live="polite">لم يُفحص إيصال بعد.</div>
+            </section>
+
+            <section class="hg-dc-card" aria-labelledby="hg-ta-meta-title">
+              <div class="hg-dc-card-head">
+                <h4 id="hg-ta-meta-title">البيانات الوصفية للتدقيق التقني (Audit Metadata)</h4>
+                <button type="button" class="btn-secondary" data-hg-ta-metadata-toggle aria-expanded="true" aria-controls="hg-ta-metadata-body">طي / توسيع الحزمة التقنية</button>
+              </div>
+              <p class="hg-dc-note" data-hg-ta-metadata-note>عرض وصفي محكوم بحقول مسموحة فقط؛ لا يتضمن نصوصًا حرة أو أسرارًا.</p>
+              <pre id="hg-ta-metadata-body" class="hg-ta-json" dir="ltr" tabindex="0" aria-label="حزمة البيانات الوصفية للتدقيق التقني" data-hg-ta-metadata-body></pre>
+            </section>
           </section>
         </div>
       </section>

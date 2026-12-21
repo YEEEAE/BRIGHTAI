@@ -218,10 +218,11 @@ export const gatedSurfaces = [
   { path: '/api/', reason: 'واجهات API عامة غير قابلة للفهرسة', protection: 'api-boundary' },
   { path: '/demo/', reason: 'أُلغيت المحاكاة القديمة كتجربة مستقلة؛ كل روابطها تُحوَّل 301 إلى /app/lab/*', protection: '301 redirect table' },
   { path: '/demo/workshop-preview/', reason: 'معاينة تطوير أُزيلت نهائيًا دون بديل', protection: '410 Gone + X-Robots-Tag' },
-  { path: '/status/', reason: 'حالة تشغيلية متغيرة — لا قيمة بحثية', protection: 'noindex, follow' },
-  { path: '/request-access/', reason: 'صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/', protection: 'noindex, follow' },
-  { path: '/docs/design-system/', reason: 'مرجع داخلي للتصميم', protection: 'noindex, follow' },
-  { path: '/docs/api-contract/', reason: 'مرجع تقني داخلي مولّد', protection: 'noindex, follow' },
+  { path: '/status/', reason: 'حالة تشغيلية متغيرة — لا قيمة بحثية', protection: 'noindex, follow', robots: 'noindex, follow' },
+  { path: '/request-access/', reason: 'صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/', protection: 'noindex, follow', robots: 'noindex, follow' },
+  { path: '/docs/design-system/', reason: 'مرجع داخلي للتصميم', protection: 'noindex, follow', robots: 'noindex, follow' },
+  { path: '/docs/api-contract/', reason: 'مرجع تقني داخلي مولّد', protection: 'noindex, follow', robots: 'noindex, follow' },
+  { path: '/404/', reason: 'استجابة خطأ — لا تمثل صفحة بحث', protection: 'HTTP 404 + noindex', robots: 'noindex, follow' },
   { path: '/products/:product/complaint/', reason: 'أُلغيت رحلة الشكوى المحاكاة محلياً؛ كل مساراتها تُحوَّل 301 إلى صفحة المنتج', protection: '301 redirect table' },
   { path: '/healthz/', reason: 'فحص صحة الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
   { path: '/readyz/', reason: 'فحص جاهزية الخدمة — واجهة تشغيلية غير عامة', protection: 'API contract' },
@@ -238,6 +239,13 @@ const byPath = new Map(publicPages.map(entry => [normalizePathname(entry.path), 
 
 /** The registry entry for a public route, or undefined for an unregistered one. */
 export const pageFor = pathname => byPath.get(normalizePathname(pathname));
+
+/** Explicit noindex policy for public HTML and auth layouts. */
+export function declaredNoindex(pathname) {
+  if (/^\/auth(?:\/|$)/.test(pathname)) return 'noindex, nofollow';
+  const path = normalizePathname(pathname === '/404.html' ? '/404/' : pathname);
+  return gatedSurfaces.find(surface => normalizePathname(surface.path) === path)?.robots;
+}
 
 /** True only when a registered public page is both indexable and sitemap-listed. */
 export const isPublicIndexPath = pathname => {

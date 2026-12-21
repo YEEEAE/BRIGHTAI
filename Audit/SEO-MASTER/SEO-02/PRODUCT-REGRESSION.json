@@ -1,0 +1,302 @@
+[
+  {
+    "product": "firewall",
+    "path": "/products/firewall/",
+    "http": 200,
+    "canonical": "https://brightai.live/products/firewall/",
+    "inSitemap": true,
+    "google": "Submitted and indexed",
+    "googleCanonical": "https://brightai.live/products/firewall/",
+    "browser": [
+      {
+        "js": true,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "rtl": true,
+        "h1": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة",
+        "h1Visible": true,
+        "words": 5734,
+        "motion": true
+      },
+      {
+        "js": true,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة",
+        "h1Visible": true,
+        "words": 5730,
+        "motion": false
+      },
+      {
+        "js": false,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة",
+        "h1Visible": true,
+        "words": 5730,
+        "motion": true
+      }
+    ],
+    "schema": [
+      "Organization",
+      "Country",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer",
+      "SoftwareApplication"
+    ],
+    "faqQuestions": 4,
+    "cta": [
+      "/app/lab/firewall/",
+      "/contact/"
+    ],
+    "contentPreserved": true,
+    "status": "PASS"
+  },
+  {
+    "product": "human-gate",
+    "path": "/products/human-gate/",
+    "http": 200,
+    "canonical": "https://brightai.live/products/human-gate/",
+    "inSitemap": true,
+    "google": "Submitted and indexed",
+    "googleCanonical": "https://brightai.live/products/human-gate/",
+    "browser": [
+      {
+        "js": true,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "rtl": true,
+        "h1": "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان",
+        "h1Visible": true,
+        "words": 5531,
+        "motion": true
+      },
+      {
+        "js": true,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان",
+        "h1Visible": true,
+        "words": 5478,
+        "motion": false
+      },
+      {
+        "js": false,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان",
+        "h1Visible": true,
+        "words": 5478,
+        "motion": true
+      }
+    ],
+    "schema": [
+      "Organization",
+      "Country",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer",
+      "SoftwareApplication"
+    ],
+    "faqQuestions": 2,
+    "cta": [
+      "/app/lab/human-gate/",
+      "/contact/"
+    ],
+    "contentPreserved": true,
+    "status": "PASS"
+  },
+  {
+    "product": "ledger",
+    "path": "/products/ledger/",
+    "http": 200,
+    "canonical": "https://brightai.live/products/ledger/",
+    "inSitemap": true,
+    "google": "Submitted and indexed",
+    "googleCanonical": "https://brightai.live/products/ledger/",
+    "browser": [
+      {
+        "js": true,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "rtl": true,
+        "h1": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه",
+        "h1Visible": true,
+        "words": 5655,
+        "motion": true
+      },
+      {
+        "js": true,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه",
+        "h1Visible": true,
+        "words": 5558,
+        "motion": false
+      },
+      {
+        "js": false,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه",
+        "h1Visible": true,
+        "words": 5558,
+        "motion": true
+      }
+    ],
+    "schema": [
+      "Organization",
+      "Country",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer",
+      "SoftwareApplication"
+    ],
+    "faqQuestions": 4,
+    "cta": [
+      "/app/lab/ledger/",
+      "/contact/"
+    ],
+    "contentPreserved": true,
+    "status": "PASS"
+  },
+  {
+    "product": "risk-engine",
+    "path": "/products/risk-engine/",
+    "http": 200,
+    "canonical": "https://brightai.live/products/risk-engine/",
+    "inSitemap": true,
+    "google": "Submitted and indexed",
+    "googleCanonical": "https://brightai.live/products/risk-engine/",
+    "browser": [
+      {
+        "js": true,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "rtl": true,
+        "h1": "AIGAS Risk Engine · تقييم مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها",
+        "h1Visible": true,
+        "words": 5613,
+        "motion": true
+      },
+      {
+        "js": true,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Risk Engine · تقييم مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها",
+        "h1Visible": true,
+        "words": 5490,
+        "motion": false
+      },
+      {
+        "js": false,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Risk Engine · تقييم مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها",
+        "h1Visible": true,
+        "words": 5490,
+        "motion": true
+      }
+    ],
+    "schema": [
+      "Organization",
+      "Country",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer",
+      "SoftwareApplication"
+    ],
+    "faqQuestions": 3,
+    "cta": [
+      "/app/lab/risk-engine/",
+      "/contact/"
+    ],
+    "contentPreserved": true,
+    "status": "PASS"
+  },
+  {
+    "product": "secure-chat",
+    "path": "/products/secure-chat/",
+    "http": 200,
+    "canonical": "https://brightai.live/products/secure-chat/",
+    "inSitemap": true,
+    "google": "Submitted and indexed",
+    "googleCanonical": "https://brightai.live/products/secure-chat/",
+    "browser": [
+      {
+        "js": true,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "rtl": true,
+        "h1": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك",
+        "h1Visible": true,
+        "words": 5617,
+        "motion": true
+      },
+      {
+        "js": true,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك",
+        "h1Visible": true,
+        "words": 5533,
+        "motion": false
+      },
+      {
+        "js": false,
+        "width": 390,
+        "scrollWidth": 390,
+        "rtl": true,
+        "h1": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك",
+        "h1Visible": true,
+        "words": 5533,
+        "motion": true
+      }
+    ],
+    "schema": [
+      "Organization",
+      "Country",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer",
+      "SoftwareApplication"
+    ],
+    "faqQuestions": 3,
+    "cta": [
+      "/app/lab/secure-chat/",
+      "/contact/"
+    ],
+    "contentPreserved": true,
+    "status": "PASS"
+  }
+]

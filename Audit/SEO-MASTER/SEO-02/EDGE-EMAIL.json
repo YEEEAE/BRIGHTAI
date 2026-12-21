@@ -1,0 +1,46 @@
+{
+  "source": "Cloudflare settings/email_obfuscation, SEO-01 link graph, public GET",
+  "emailObfuscation": "on",
+  "historicalEdges": [
+    {
+      "source": "https://brightai.live/contact/",
+      "target": "https://brightai.live/cdn-cgi/l/email-protection",
+      "anchor": "[email protected]"
+    },
+    {
+      "source": "https://brightai.live/contact/",
+      "target": "https://brightai.live/cdn-cgi/l/email-protection",
+      "anchor": "افتح تطبيق البريد"
+    },
+    {
+      "source": "https://brightai.live/contact/",
+      "target": "https://brightai.live/cdn-cgi/l/email-protection",
+      "anchor": "[email protected]"
+    },
+    {
+      "source": "https://brightai.live/docs/design-system/",
+      "target": "https://brightai.live/cdn-cgi/l/email-protection",
+      "anchor": "[email protected]"
+    }
+  ],
+  "intermediary": {
+    "url": "https://brightai.live/cdn-cgi/l/email-protection",
+    "requestUrl": "https://brightai.live/cdn-cgi/l/email-protection",
+    "agent": "BRIGHTAI-SEO02/1.0",
+    "status": 404,
+    "location": null,
+    "type": "text/html",
+    "robots": null,
+    "challenge": null
+  },
+  "additionalHtmlProbe": {
+    "path": "/contact/",
+    "status": 403,
+    "agent": "Python urllib default",
+    "assessment": "Response varies by request context. Decoded production email interaction not established by this probe."
+  },
+  "localSource": "src/pages/contact.astro emits native mailto links",
+  "verifiedBrowserOutcome": "NOT ASSESSED for Cloudflare-transformed contact HTML",
+  "ownerAction": "Verify the email CTA in production with JavaScript enabled and disabled. If no-JS email must remain a native link, review a page-scoped Cloudflare configuration after validating the existing spam-protection policy.",
+  "documentation": "https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/"
+}

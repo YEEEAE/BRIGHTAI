@@ -1,0 +1,193 @@
+{
+  "files": [
+    {
+      "path": "AI-CRAWLER-AUDIT.csv",
+      "sha256": "e907f8015e87815723940a3aa71a9c70c0a04c1d8ee17846609f068d0af116ea",
+      "bytes": 587
+    },
+    {
+      "path": "ANALYTICS-AUDIT.csv",
+      "sha256": "319e03527b1458f8974b3ca05acbd9e5acbba630a9d7e8656d88be332811dca1",
+      "bytes": 18956
+    },
+    {
+      "path": "BASELINE-FREEZE.json",
+      "sha256": "8893d8665dfab4a3641aa4d065d019c7f4909fdea0a4521894f1b622df350021",
+      "bytes": 2579
+    },
+    {
+      "path": "CANNIBALIZATION-REGISTER.csv",
+      "sha256": "4bdb2e48823d64fe51baadeb22b813c194e59fcd976a11959adf15ed370024e2",
+      "bytes": 7874
+    },
+    {
+      "path": "CANONICAL-AUDIT.csv",
+      "sha256": "49afa57a2c8f24fa69007fa2fa328474f31ad7b541347958c2f6716f7ae53927",
+      "bytes": 106934
+    },
+    {
+      "path": "COMPETITOR-BASELINE.csv",
+      "sha256": "a232dcbd5704165708bc8631c71dc297bfa187c58d7f22f7f0fec8e925428b34",
+      "bytes": 397
+    },
+    {
+      "path": "CONTENT-AUDIT.csv",
+      "sha256": "41d2b6c72a2bc90a5c1cdd62ca9468e592b982555807d96c076b1f1ea00e0a84",
+      "bytes": 218100
+    },
+    {
+      "path": "CONVERSION-JOURNEY-AUDIT.csv",
+      "sha256": "ea83b20fd072b053f371019f1a1492588d5fde2a304cb2a3e1c9bcbaef0271e2",
+      "bytes": 4304
+    },
+    {
+      "path": "CRAWL-RESULTS.csv",
+      "sha256": "d29b1b164230f5d76c9dfb0677f873ad01d02031d6f69802277b7464c1cea67f",
+      "bytes": 3995241
+    },
+    {
+      "path": "CTR-OPPORTUNITIES.csv",
+      "sha256": "ac2d1d6e3b087f160041451b2e549952af1ee0a80c90971fed57955e1d054269",
+      "bytes": 4477
+    },
+    {
+      "path": "ENTITY-AUDIT.json",
+      "sha256": "36f694f47cb923e59d5a2dbd63df2d6bd40b8dd0748e16034bafb2ceed872f17",
+      "bytes": 3029
+    },
+    {
+      "path": "EVIDENCE-INDEX.json",
+      "sha256": "defc85f9ce7c5b26c56ec09bded9d836c0dc8ac771bd1c95fd323fe7085c7e36",
+      "bytes": 2195
+    },
+    {
+      "path": "EXECUTIVE-SUMMARY.md",
+      "sha256": "d32e86d4b17c5e6744daa2ab7e4004bb6546858657982db58de4069a2ec14eb7",
+      "bytes": 1466
+    },
+    {
+      "path": "GROWTH-OPPORTUNITIES.csv",
+      "sha256": "ac2d1d6e3b087f160041451b2e549952af1ee0a80c90971fed57955e1d054269",
+      "bytes": 4477
+    },
+    {
+      "path": "GSC-BASELINE.csv",
+      "sha256": "69f7eb586a1908408734f0402de89bc4cb62b1195f45e232187e97e4104fd8e5",
+      "bytes": 18187
+    },
+    {
+      "path": "HTTP-ERRORS.csv",
+      "sha256": "d43216b6814fed5e2e55341eb96107b6887429aaae7a0bfb39e4628facd8e353",
+      "bytes": 15476
+    },
+    {
+      "path": "INDEXATION-COVERAGE.csv",
+      "sha256": "a15ea744277f7097d667c9a94bbdb8fdf12f8161c8dd8d3286e92bcaafe93a1f",
+      "bytes": 83110
+    },
+    {
+      "path": "INTERNAL-LINK-GRAPH.csv",
+      "sha256": "c235c2f99abf20db3a762cfe8a355a0c70dcc123d78ff98a12f463f512f47890",
+      "bytes": 2480753
+    },
+    {
+      "path": "KEYWORD-BASELINE.csv",
+      "sha256": "a624cc8d862cc2e5a66d81696d036c21456f09010cb074a4f05d4b76a8863287",
+      "bytes": 9290
+    },
+    {
+      "path": "MASTER-ISSUE-REGISTER.csv",
+      "sha256": "18cd6f4dc3bdb1c9a9f93a7aace4046fa0d6858609295e70065d6f4ee7759a8c",
+      "bytes": 3734
+    },
+    {
+      "path": "MASTER-URL-INVENTORY.csv",
+      "sha256": "bb2635bc2723d90a06d3d2079acdabac87563fdb809aeb3cd70ab9dd624fe435",
+      "bytes": 774720
+    },
+    {
+      "path": "PERFORMANCE-BASELINE.csv",
+      "sha256": "0d10055b8cc7ba1ce22bf75198f78ad15119e0fbb65fd74b48db6fe55f7d0b35",
+      "bytes": 17516
+    },
+    {
+      "path": "PHASE-RESPONSIBILITY-MATRIX.csv",
+      "sha256": "3002832e26e7720af13c81b5410a437ef65c0273c09487c3fec136c16d978a20",
+      "bytes": 949
+    },
+    {
+      "path": "PRODUCT-SCORECARDS.json",
+      "sha256": "cc1a1917f0d701b14eb991f2e4ecdf1c5cc3e284025ce9d224d74506bbd9f46f",
+      "bytes": 14614
+    },
+    {
+      "path": "REDIRECT-AUDIT.csv",
+      "sha256": "51f9fa7313f9cb4098ef910694b660d23d499d21858b0286d91e9741f3386634",
+      "bytes": 97465
+    },
+    {
+      "path": "ROBOTS-AUDIT.csv",
+      "sha256": "8850d3e7d3cd802f21cb20fd05a086cc8dc3e3efa72e6bfc7e5014ed603a689c",
+      "bytes": 632
+    },
+    {
+      "path": "ROOT-CAUSE-REGISTER.csv",
+      "sha256": "18cd6f4dc3bdb1c9a9f93a7aace4046fa0d6858609295e70065d6f4ee7759a8c",
+      "bytes": 3734
+    },
+    {
+      "path": "SEO-01-ACCEPTANCE.json",
+      "sha256": "880b762b92cd63232290f947092b0af9d1933c3979edb30e6f4b7d86581651e9",
+      "bytes": 4737
+    },
+    {
+      "path": "SEO-01-INTERACTIVE-REPORT.html",
+      "sha256": "57ef769a699cfa6e7afd34af9f66b2e040dd4ee4942bf82e78ba532ff0b99035",
+      "bytes": 1107998
+    },
+    {
+      "path": "SEO-01-MASTER-FORENSIC-REPORT.md",
+      "sha256": "14b01f7891f8fade7e5081be2312be79e102e49456a8fbabba92cfd28982c950",
+      "bytes": 10720
+    },
+    {
+      "path": "SEO-02-EXECUTION-HANDOFF.md",
+      "sha256": "7dc8eb3af5621adc7ea52933276eedbee8d0b6e1e712289ea3f97f1d05669e2d",
+      "bytes": 2034
+    },
+    {
+      "path": "SITEMAP-AUDIT.csv",
+      "sha256": "1cf5d229ae6744ee6281eef04c6bb4ca05b9e2549b267f28dd3a1822e41b1234",
+      "bytes": 5535
+    },
+    {
+      "path": "SITEWIDE-SCORECARD.json",
+      "sha256": "0c11bbe60fdad9451ffc7fc4227a0e47ff993e2750db42e51aeec20442d1a332",
+      "bytes": 2884
+    },
+    {
+      "path": "STRUCTURED-DATA-AUDIT.csv",
+      "sha256": "ae3f2daedb8c3c9bd6735949d30f6de7fea9b1b603ad59568506c5c561491153",
+      "bytes": 536238
+    },
+    {
+      "path": "TOPICAL-AUTHORITY-BASELINE.json",
+      "sha256": "343f0cc39e79298b7c25ab935bbbcc7a4adf3fa89fbb01dd1637f19cfe73cf92",
+      "bytes": 23939
+    },
+    {
+      "path": "URL-PARAMETER-AUDIT.csv",
+      "sha256": "f5241800d55b1af2232a61377753d6ddf890b631d520ac613ff5f822825366a5",
+      "bytes": 80641
+    }
+  ],
+  "missingRawReferencedEvidence": [
+    "evidence/crawl.json",
+    "evidence/url-inspection.json",
+    "evidence/source-registry.json",
+    "evidence/connectors.json",
+    "evidence/chromium.json",
+    "evidence/analytics-access.json",
+    "evidence/report-qa.json"
+  ]
+}

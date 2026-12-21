@@ -1,0 +1,1789 @@
+{
+  "checkedAt": "2026-12-21T11:15:53.495328+00:00",
+  "scope": "read-only; manual redirects; no private requests; named agents are simulations",
+  "urls": [
+    {
+      "url": "https://brightai.live/",
+      "requestUrl": "https://brightai.live/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/PRODUCTS/FIREWALL/",
+      "requestUrl": "https://brightai.live/PRODUCTS/FIREWALL/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/about/",
+      "requestUrl": "https://brightai.live/about/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/blog/category/ذكاء اصطناعي/",
+      "requestUrl": "https://brightai.live/blog/category/%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/docs/topics/ai-data-security/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/compliance/",
+      "requestUrl": "https://brightai.live/compliance/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/",
+      "requestUrl": "https://brightai.live/contact/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/data-handling/",
+      "requestUrl": "https://brightai.live/data-handling/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/docs/",
+      "requestUrl": "https://brightai.live/docs/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-data-security/",
+      "requestUrl": "https://brightai.live/docs/topics/ai-data-security/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-governance/",
+      "requestUrl": "https://brightai.live/docs/topics/ai-governance/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-risk/",
+      "requestUrl": "https://brightai.live/docs/topics/ai-risk/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/docs/حوكمة الذكاء الاصطناعي في السعودية",
+      "requestUrl": "https://brightai.live/docs/%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/knowledge/ai-governance-saudi/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/",
+      "requestUrl": "https://brightai.live/governance-lab/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-information/",
+      "requestUrl": "https://brightai.live/governance-lab/approval-information/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-review/",
+      "requestUrl": "https://brightai.live/governance-lab/approval-review/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review.html",
+      "requestUrl": "https://brightai.live/governance-lab/chat-request-review.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/chat-request-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review/",
+      "requestUrl": "https://brightai.live/governance-lab/chat-request-review/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/chat-request-review/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/chat-request-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review.html",
+      "requestUrl": "https://brightai.live/governance-lab/chat-response-review.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/chat-response-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review/",
+      "requestUrl": "https://brightai.live/governance-lab/chat-response-review/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/chat-response-review/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/chat-response-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export.html",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-export.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/evidence-export/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export/",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-export/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-export/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/evidence-export/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification.html",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-verification.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/evidence-verification/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification/",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-verification/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/evidence-verification/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/evidence-verification/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy.html",
+      "requestUrl": "https://brightai.live/governance-lab/input-policy.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/input-policy/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy/",
+      "requestUrl": "https://brightai.live/governance-lab/input-policy/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/input-policy/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/input-policy/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review.html",
+      "requestUrl": "https://brightai.live/governance-lab/output-review.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/output-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review/",
+      "requestUrl": "https://brightai.live/governance-lab/output-review/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/output-review/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/output-review/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning.html",
+      "requestUrl": "https://brightai.live/governance-lab/policy-versioning.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/policy-versioning/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning/",
+      "requestUrl": "https://brightai.live/governance-lab/policy-versioning/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/policy-versioning/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/policy-versioning/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix.html",
+      "requestUrl": "https://brightai.live/governance-lab/risk-matrix.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/risk-matrix/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix/",
+      "requestUrl": "https://brightai.live/governance-lab/risk-matrix/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/risk-matrix/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/risk-matrix/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment.html",
+      "requestUrl": "https://brightai.live/governance-lab/risk-treatment.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/risk-treatment/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment/",
+      "requestUrl": "https://brightai.live/governance-lab/risk-treatment/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/risk-treatment/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/risk-treatment/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access.html",
+      "requestUrl": "https://brightai.live/governance-lab/workspace-access.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/workspace-access/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access/",
+      "requestUrl": "https://brightai.live/governance-lab/workspace-access/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access/index.html",
+      "requestUrl": "https://brightai.live/governance-lab/workspace-access/index.html",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 301,
+      "location": "/governance-lab/workspace-access/",
+      "type": null,
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/kernel/",
+      "requestUrl": "https://brightai.live/kernel/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-audit-trail/",
+      "requestUrl": "https://brightai.live/knowledge/ai-audit-trail/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "requestUrl": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "requestUrl": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "requestUrl": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "requestUrl": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-employee-training/",
+      "requestUrl": "https://brightai.live/knowledge/ai-employee-training/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "requestUrl": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "requestUrl": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "requestUrl": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "requestUrl": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "requestUrl": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "requestUrl": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-inventory-register/",
+      "requestUrl": "https://brightai.live/knowledge/ai-inventory-register/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "requestUrl": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "requestUrl": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "requestUrl": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "requestUrl": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "requestUrl": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "requestUrl": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "requestUrl": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "requestUrl": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "requestUrl": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "requestUrl": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "requestUrl": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/prompt-injection/",
+      "requestUrl": "https://brightai.live/knowledge/prompt-injection/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "requestUrl": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "requestUrl": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "requestUrl": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "requestUrl": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "requestUrl": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "requestUrl": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "requestUrl": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "requestUrl": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/pillars/privacy/",
+      "requestUrl": "https://brightai.live/pillars/privacy/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/pillars/safety/",
+      "requestUrl": "https://brightai.live/pillars/safety/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/pillars/transparency/",
+      "requestUrl": "https://brightai.live/pillars/transparency/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "requestUrl": "https://brightai.live/pricing/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/privacy/",
+      "requestUrl": "https://brightai.live/privacy/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "requestUrl": "https://brightai.live/products/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/human-gate/",
+      "requestUrl": "https://brightai.live/products/human-gate/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/ledger/",
+      "requestUrl": "https://brightai.live/products/ledger/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/risk-engine/",
+      "requestUrl": "https://brightai.live/products/risk-engine/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/secure-chat/",
+      "requestUrl": "https://brightai.live/products/secure-chat/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/",
+      "requestUrl": "https://brightai.live/resources/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-register/",
+      "requestUrl": "https://brightai.live/resources/ai-risk-register/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy/",
+      "requestUrl": "https://brightai.live/resources/ai-use-policy/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "requestUrl": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-README.txt",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-README.txt",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/plain; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-example.csv",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-example.csv",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/csv; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-template.csv",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-template.csv",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/csv; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-README.txt",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-README.txt",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/plain; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-example.md",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-example.md",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/markdown; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-template.md",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-template.md",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/markdown; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-README.txt",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-README.txt",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/plain; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/csv; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv",
+      "requestUrl": "https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/csv; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/services/",
+      "requestUrl": "https://brightai.live/services/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "requestUrl": "https://brightai.live/solutions/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/enterprise/",
+      "requestUrl": "https://brightai.live/solutions/enterprise/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/finance/",
+      "requestUrl": "https://brightai.live/solutions/finance/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "requestUrl": "https://brightai.live/solutions/government/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/healthcare/",
+      "requestUrl": "https://brightai.live/solutions/healthcare/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/manufacturing/",
+      "requestUrl": "https://brightai.live/solutions/manufacturing/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/terms/",
+      "requestUrl": "https://brightai.live/terms/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/trust/",
+      "requestUrl": "https://brightai.live/trust/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/cdn-cgi/l/email-protection",
+      "requestUrl": "https://brightai.live/cdn-cgi/l/email-protection",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 404,
+      "location": null,
+      "type": "text/html",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?access=production",
+      "requestUrl": "https://brightai.live/contact/?access=production",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A",
+      "requestUrl": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA",
+      "requestUrl": "https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%20%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%20%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D8%B7%D8%A7%D8%B1%20%D8%AA%D8%A8%D9%86%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D8%B7%D8%A7%D8%B1%20%D8%AA%D8%A8%D9%86%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%D9%87%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%D9%87%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20Shadow%20AI%3A%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20Shadow%20AI%3A%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%84%D8%B9%D8%AF%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%AE%D8%AA%D8%A8%D8%B1%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%84%D8%B9%D8%AF%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%AE%D8%AA%D8%A8%D8%B1%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A8%D9%86%D9%88%D8%AF%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%8A%D8%B9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A8%D9%86%D9%88%D8%AF%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%8A%D8%B9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B3%D8%B1%D9%91%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20AI%3A%20%D9%85%D8%AA%D9%89%20%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%87%D9%84%D8%A9%2072%20%D8%B3%D8%A7%D8%B9%D8%A9%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B3%D8%B1%D9%91%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20AI%3A%20%D9%85%D8%AA%D9%89%20%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%87%D9%84%D8%A9%2072%20%D8%B3%D8%A7%D8%B9%D8%A9%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D9%87%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D9%87%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%20%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%20%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D9%88%D8%B1%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D9%88%D8%B1%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D8%B9%D9%86%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20ChatGPT",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D8%B9%D9%86%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20ChatGPT",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20NCA%20ECC%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%A1%D9%85%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20NCA%20ECC%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%A1%D9%85%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AD%D9%81%D8%B8%D9%87%20%D9%83%D8%AF%D9%84%D9%8A%D9%84%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AD%D9%81%D8%B8%D9%87%20%D9%83%D8%AF%D9%84%D9%8A%D9%84%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AC%D8%B1%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%84%20%D9%88%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AC%D8%B1%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%84%20%D9%88%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%3A%20%D8%A7%D9%84%D8%B5%D9%88%D8%AA%20%D9%88%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%3A%20%D8%A7%D9%84%D8%B5%D9%88%D8%AA%20%D9%88%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%B5%D9%81%D9%88%D9%81%D8%A9%20RACI%20%D9%84%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%B5%D9%81%D9%88%D9%81%D8%A9%20RACI%20%D9%84%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D9%84%D9%8A%D8%AF%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7%3A%20%D9%86%D8%B3%D8%AE%D8%AA%D8%A7%D9%86",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D9%84%D9%8A%D8%AF%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7%3A%20%D9%86%D8%B3%D8%AE%D8%AA%D8%A7%D9%86",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%D9%88%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%D9%88%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20ISO%2FIEC%2042001%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D9%87%D9%88%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%AA%D9%89%20%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20ISO%2FIEC%2042001%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D9%87%D9%88%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%AA%D9%89%20%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20NIST%20AI%20RMF%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20NIST%20AI%20RMF%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20PDPL%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%AA%D9%89%20%D9%8A%D8%AE%D8%B6%D8%B9%20%D8%A5%D8%AF%D8%AE%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D8%9F",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20PDPL%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%AA%D9%89%20%D9%8A%D8%AE%D8%B6%D8%B9%20%D8%A5%D8%AF%D8%AE%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D8%9F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20Prompt%20Injection%20%D9%88%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9",
+      "requestUrl": "https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20Prompt%20Injection%20%D9%88%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+      "requestUrl": "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+      "requestUrl": "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?product=firewall",
+      "requestUrl": "https://brightai.live/request-access/?product=firewall",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?product=human-gate",
+      "requestUrl": "https://brightai.live/request-access/?product=human-gate",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?product=ledger",
+      "requestUrl": "https://brightai.live/request-access/?product=ledger",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?product=risk-engine",
+      "requestUrl": "https://brightai.live/request-access/?product=risk-engine",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?product=secure-chat",
+      "requestUrl": "https://brightai.live/request-access/?product=secure-chat",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=beta",
+      "requestUrl": "https://brightai.live/request-access/?track=beta",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production",
+      "requestUrl": "https://brightai.live/request-access/?track=production",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production&product=firewall",
+      "requestUrl": "https://brightai.live/request-access/?track=production&product=firewall",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production&product=human-gate",
+      "requestUrl": "https://brightai.live/request-access/?track=production&product=human-gate",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production&product=ledger",
+      "requestUrl": "https://brightai.live/request-access/?track=production&product=ledger",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production&product=risk-engine",
+      "requestUrl": "https://brightai.live/request-access/?track=production&product=risk-engine",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/request-access/?track=production&product=secure-chat",
+      "requestUrl": "https://brightai.live/request-access/?track=production&product=secure-chat",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+      "requestUrl": "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "requestUrl": "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+      "requestUrl": "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/authors/",
+      "requestUrl": "https://brightai.live/authors/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/authors/brightai-team/",
+      "requestUrl": "https://brightai.live/authors/brightai-team/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/authors/yazeed-alshareef/",
+      "requestUrl": "https://brightai.live/authors/yazeed-alshareef/",
+      "agent": "BRIGHTAI-SEO02/1.0",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    }
+  ],
+  "crawlerUserAgentSamples": [
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "Googlebot",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "Bingbot",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "OAI-SearchBot",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "GPTBot",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "ChatGPT-User",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "requestUrl": "https://brightai.live/products/firewall/",
+      "agent": "PerplexityBot",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "robots": null,
+      "challenge": null
+    }
+  ],
+  "followupAt": "2026-12-21T11:20:38.282756+00:00"
+}

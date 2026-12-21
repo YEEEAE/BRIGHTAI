@@ -51,7 +51,7 @@ a:hover .product-icon { transform: translateY(-3px); }
 .page blockquote { margin-inline: 0; padding: 28px; border-inline-start: 2px solid var(--icon-accent); background: var(--surface-panel); color: #dce1cf; line-height: var(--leading-ar-lead); }
 /* The catalogue is an index, rather than a stack of feature cards. */
 .catalog { border-top: 1px solid var(--line-soft); margin-top: 40px; }
-.catalog-row { display: grid; grid-template-columns: 56px 1fr 1fr 32px; align-items: center; gap: 28px; padding-block: 32px; border-bottom: 1px solid var(--line-soft); transition: background var(--motion-normal), padding var(--motion-normal); }
+.catalog-row { display: grid; grid-template-columns: 56px 1fr 1fr 32px; align-items: center; gap: 28px; padding-block: 32px; border-bottom: 1px solid var(--line-soft); transition: background var(--motion-normal); }
 .catalog-row:hover { background: #0e0f08; padding-inline: 16px; }
 .catalog-row h3 { font-size: clamp(22px,2.2vw,32px); margin-block: 6px; }
 .catalog-row p { color: var(--text-secondary); font-size: 16px; }

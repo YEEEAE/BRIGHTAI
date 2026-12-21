@@ -1,0 +1,224 @@
+{
+  "status": "PARTIAL",
+  "localTechnicalGate": "PASS",
+  "release": "HOLD_PENDING_WORKSPACE_E2E",
+  "counts": {
+    "PARTIAL": 5,
+    "PASS": 25
+  },
+  "criteria": [
+    {
+      "id": "S02-01",
+      "criterion": "قراءة SEO-01 وأدلتها",
+      "status": "PARTIAL",
+      "evidence": "SEO-01-PRESERVATION.json",
+      "detail": "ملفات الجدولة والـCSV المتاحة محفوظة. 7 ملفات أدلة خام المشار إليها غير موجودة."
+    },
+    {
+      "id": "S02-02",
+      "criterion": "تثبيت HEAD وخط الأساس",
+      "status": "PASS",
+      "evidence": "CONNECTOR-BASELINE.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-03",
+      "criterion": "إغلاق فجوات الزحف العام",
+      "status": "PASS",
+      "evidence": "ROUTE-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-04",
+      "criterion": "سلامة عنواني URL العربيين",
+      "status": "PASS",
+      "evidence": "HTTP-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-05",
+      "criterion": "أخطاء HTTP المؤكدة",
+      "status": "PASS",
+      "evidence": "HTTP-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-06",
+      "criterion": "فحص Soft 404",
+      "status": "PARTIAL",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": "قالب 404 وحالات slug و83 صفحة فُحصت محليًا. حكم Google Soft 404 خارج هذا الدليل."
+    },
+    {
+      "id": "S02-07",
+      "criterion": "Canonical",
+      "status": "PASS",
+      "evidence": "CANONICAL-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-08",
+      "criterion": "Robots Directives",
+      "status": "PASS",
+      "evidence": "ROBOTS-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-09",
+      "criterion": "Sitemap",
+      "status": "PASS",
+      "evidence": "SITEMAP-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-10",
+      "criterion": "الروابط الداخلية",
+      "status": "PASS",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-11",
+      "criterion": "الاكتشاف من HTML",
+      "status": "PASS",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-12",
+      "criterion": "المحتوى في HTML الأولي",
+      "status": "PASS",
+      "evidence": "PRODUCT-REGRESSION.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-13",
+      "criterion": "Metadata",
+      "status": "PASS",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-14",
+      "criterion": "البنية الدلالية",
+      "status": "PASS",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-15",
+      "criterion": "Structured Data",
+      "status": "PASS",
+      "evidence": "STRUCTURED-DATA-VALIDATION.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-16",
+      "criterion": "جاهزية زواحف البحث",
+      "status": "PARTIAL",
+      "evidence": "CLOUDFLARE-READONLY.json",
+      "detail": "قواعد الزحف والعينات وقراءة Cloudflare متاحة. مرور زاحف موثق غير مثبت."
+    },
+    {
+      "id": "S02-17",
+      "criterion": "المعلمات الوظيفية",
+      "status": "PARTIAL",
+      "evidence": "BASELINE-AFTER.json",
+      "detail": "عودة البحث والتحويلات وcanonical اجتازت. اختيار scenario من رابط قديم غير مثبت."
+    },
+    {
+      "id": "S02-18",
+      "criterion": "المسارات الخاصة",
+      "status": "PASS",
+      "evidence": "SEO-REGRESSION-RESULTS.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-19",
+      "criterion": "المحتوى التسويقي",
+      "status": "PASS",
+      "evidence": "CONTENT-PRESERVATION.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-20",
+      "criterion": "التصميم والحركة",
+      "status": "PASS",
+      "evidence": "PRODUCT-REGRESSION.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-21",
+      "criterion": "المنتجات الخمسة",
+      "status": "PASS",
+      "evidence": "PRODUCT-REGRESSION.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-22",
+      "criterion": "نظام Regression",
+      "status": "PASS",
+      "evidence": "SEO-REGRESSION-RESULTS.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-23",
+      "criterion": "اكتشاف الصفحات المستقبلية",
+      "status": "PASS",
+      "evidence": "SEO-REGRESSION-RESULTS.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-24",
+      "criterion": "اختبار القبول الهندسي",
+      "status": "PARTIAL",
+      "evidence": "SEO-REGRESSION-RESULTS.json",
+      "detail": "اجتازت إعادة التشغيل بعد تعثر فحص ظهور القرار في الجولة السابقة. المقارنة دون تغييرات SEO اجتازت أيضًا. اتساق التحقق المصادق ما زال جزئيًا."
+    },
+    {
+      "id": "S02-25",
+      "criterion": "المقارنة قبل وبعد",
+      "status": "PASS",
+      "evidence": "SEO-REGRESSION-RESULTS.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-26",
+      "criterion": "جرد الملفات",
+      "status": "PASS",
+      "evidence": "CHANGED-FILES.md",
+      "detail": ""
+    },
+    {
+      "id": "S02-27",
+      "criterion": "الفجوات المؤجلة",
+      "status": "PASS",
+      "evidence": "DEFERRED-GAPS-REGISTER.csv",
+      "detail": ""
+    },
+    {
+      "id": "S02-28",
+      "criterion": "حفظ SEO-01",
+      "status": "PASS",
+      "evidence": "SEO-01-PRESERVATION.json",
+      "detail": ""
+    },
+    {
+      "id": "S02-29",
+      "criterion": "تسليم SEO-03",
+      "status": "PASS",
+      "evidence": "SEO-03-EXECUTION-HANDOFF.md",
+      "detail": ""
+    },
+    {
+      "id": "S02-30",
+      "criterion": "بقاء العمل محليًا",
+      "status": "PASS",
+      "evidence": "CHANGED-FILES.md",
+      "detail": ""
+    }
+  ],
+  "closedRootCauses": 4,
+  "reproducibleBlockingLocalIssues": 0,
+  "deferredGaps": 13
+}

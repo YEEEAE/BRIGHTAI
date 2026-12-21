@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "viewport": 390,
+  "direction": "rtl",
+  "rowCount": 130,
+  "filters": [
+    "URL",
+    "Product",
+    "Issue Type",
+    "Severity",
+    "Closure Status",
+    "Evidence"
+  ],
+  "scriptErrors": []
+}

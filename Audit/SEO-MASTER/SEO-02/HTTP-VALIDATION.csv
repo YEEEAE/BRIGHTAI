@@ -1,0 +1,652 @@
+﻿scope,path,get,head,detail
+Production / fresh,https://brightai.live/,200,,
+Production / fresh,https://brightai.live/PRODUCTS/FIREWALL/,404,,
+Production / fresh,https://brightai.live/about/,200,,
+Production / fresh,https://brightai.live/blog/category/ذكاء اصطناعي/,301,,/docs/topics/ai-data-security/
+Production / fresh,https://brightai.live/compliance/,200,,
+Production / fresh,https://brightai.live/contact/,200,,
+Production / fresh,https://brightai.live/data-handling/,200,,
+Production / fresh,https://brightai.live/docs/,200,,
+Production / fresh,https://brightai.live/docs/topics/ai-data-security/,200,,
+Production / fresh,https://brightai.live/docs/topics/ai-governance/,200,,
+Production / fresh,https://brightai.live/docs/topics/ai-risk/,200,,
+Production / fresh,https://brightai.live/docs/حوكمة الذكاء الاصطناعي في السعودية,301,,/knowledge/ai-governance-saudi/
+Production / fresh,https://brightai.live/governance-lab/,200,,
+Production / fresh,https://brightai.live/governance-lab/approval-information/,200,,
+Production / fresh,https://brightai.live/governance-lab/approval-review/,200,,
+Production / fresh,https://brightai.live/governance-lab/chat-request-review.html,301,,/governance-lab/chat-request-review/
+Production / fresh,https://brightai.live/governance-lab/chat-request-review/,200,,
+Production / fresh,https://brightai.live/governance-lab/chat-request-review/index.html,301,,/governance-lab/chat-request-review/
+Production / fresh,https://brightai.live/governance-lab/chat-response-review.html,301,,/governance-lab/chat-response-review/
+Production / fresh,https://brightai.live/governance-lab/chat-response-review/,200,,
+Production / fresh,https://brightai.live/governance-lab/chat-response-review/index.html,301,,/governance-lab/chat-response-review/
+Production / fresh,https://brightai.live/governance-lab/evidence-export.html,301,,/governance-lab/evidence-export/
+Production / fresh,https://brightai.live/governance-lab/evidence-export/,200,,
+Production / fresh,https://brightai.live/governance-lab/evidence-export/index.html,301,,/governance-lab/evidence-export/
+Production / fresh,https://brightai.live/governance-lab/evidence-verification.html,301,,/governance-lab/evidence-verification/
+Production / fresh,https://brightai.live/governance-lab/evidence-verification/,200,,
+Production / fresh,https://brightai.live/governance-lab/evidence-verification/index.html,301,,/governance-lab/evidence-verification/
+Production / fresh,https://brightai.live/governance-lab/input-policy.html,301,,/governance-lab/input-policy/
+Production / fresh,https://brightai.live/governance-lab/input-policy/,200,,
+Production / fresh,https://brightai.live/governance-lab/input-policy/index.html,301,,/governance-lab/input-policy/
+Production / fresh,https://brightai.live/governance-lab/output-review.html,301,,/governance-lab/output-review/
+Production / fresh,https://brightai.live/governance-lab/output-review/,200,,
+Production / fresh,https://brightai.live/governance-lab/output-review/index.html,301,,/governance-lab/output-review/
+Production / fresh,https://brightai.live/governance-lab/policy-versioning.html,301,,/governance-lab/policy-versioning/
+Production / fresh,https://brightai.live/governance-lab/policy-versioning/,200,,
+Production / fresh,https://brightai.live/governance-lab/policy-versioning/index.html,301,,/governance-lab/policy-versioning/
+Production / fresh,https://brightai.live/governance-lab/risk-matrix.html,301,,/governance-lab/risk-matrix/
+Production / fresh,https://brightai.live/governance-lab/risk-matrix/,200,,
+Production / fresh,https://brightai.live/governance-lab/risk-matrix/index.html,301,,/governance-lab/risk-matrix/
+Production / fresh,https://brightai.live/governance-lab/risk-treatment.html,301,,/governance-lab/risk-treatment/
+Production / fresh,https://brightai.live/governance-lab/risk-treatment/,200,,
+Production / fresh,https://brightai.live/governance-lab/risk-treatment/index.html,301,,/governance-lab/risk-treatment/
+Production / fresh,https://brightai.live/governance-lab/workspace-access.html,301,,/governance-lab/workspace-access/
+Production / fresh,https://brightai.live/governance-lab/workspace-access/,200,,
+Production / fresh,https://brightai.live/governance-lab/workspace-access/index.html,301,,/governance-lab/workspace-access/
+Production / fresh,https://brightai.live/kernel/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-audit-trail/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-bias-fairness/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-contract-clauses/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-cybersecurity-nca/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-data-residency-saudi/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-employee-training/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-governance-committee-raci/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-governance-financial-sector/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-governance-healthcare/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-governance-saudi/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-hallucinations-controls/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-impact-assessment/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-inventory-register/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-risk-assessment/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-use-policy-employees/,200,,
+Production / fresh,https://brightai.live/knowledge/ai-vendor-assessment/,200,,
+Production / fresh,https://brightai.live/knowledge/choose-ai-governance-platform/,200,,
+Production / fresh,https://brightai.live/knowledge/data-breach-72-hours-ai/,200,,
+Production / fresh,https://brightai.live/knowledge/data-classification-for-ai/,200,,
+Production / fresh,https://brightai.live/knowledge/data-governance-vs-ai-governance/,200,,
+Production / fresh,https://brightai.live/knowledge/deepfake-policy-organizations/,200,,
+Production / fresh,https://brightai.live/knowledge/iso-42001-saudi/,200,,
+Production / fresh,https://brightai.live/knowledge/nist-ai-rmf-saudi/,200,,
+Production / fresh,https://brightai.live/knowledge/pdpl-and-ai/,200,,
+Production / fresh,https://brightai.live/knowledge/prompt-injection/,200,,
+Production / fresh,https://brightai.live/knowledge/protect-company-data-chatgpt/,200,,
+Production / fresh,https://brightai.live/knowledge/saudi-ai-ethics-principles/,200,,
+Production / fresh,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,200,,
+Production / fresh,https://brightai.live/knowledge/saudi-ai-regulators-map/,200,,
+Production / fresh,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,200,,
+Production / fresh,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,200,,
+Production / fresh,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,200,,
+Production / fresh,https://brightai.live/knowledge/shadow-ai-detection/,200,,
+Production / fresh,https://brightai.live/pillars/privacy/,200,,
+Production / fresh,https://brightai.live/pillars/safety/,200,,
+Production / fresh,https://brightai.live/pillars/transparency/,200,,
+Production / fresh,https://brightai.live/pricing/,200,,
+Production / fresh,https://brightai.live/privacy/,200,,
+Production / fresh,https://brightai.live/products/,200,,
+Production / fresh,https://brightai.live/products/firewall/,200,,
+Production / fresh,https://brightai.live/products/human-gate/,200,,
+Production / fresh,https://brightai.live/products/ledger/,200,,
+Production / fresh,https://brightai.live/products/risk-engine/,200,,
+Production / fresh,https://brightai.live/products/secure-chat/,200,,
+Production / fresh,https://brightai.live/resources/,200,,
+Production / fresh,https://brightai.live/resources/ai-risk-register/,200,,
+Production / fresh,https://brightai.live/resources/ai-use-policy/,200,,
+Production / fresh,https://brightai.live/resources/responsibility-evidence-matrix/,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-README.txt,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-example.csv,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-template.csv,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-README.txt,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-example.md,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-template.md,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-README.txt,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv,200,,
+Production / fresh,https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv,200,,
+Production / fresh,https://brightai.live/services/,200,,
+Production / fresh,https://brightai.live/solutions/,200,,
+Production / fresh,https://brightai.live/solutions/enterprise/,200,,
+Production / fresh,https://brightai.live/solutions/finance/,200,,
+Production / fresh,https://brightai.live/solutions/government/,200,,
+Production / fresh,https://brightai.live/solutions/healthcare/,200,,
+Production / fresh,https://brightai.live/solutions/manufacturing/,200,,
+Production / fresh,https://brightai.live/terms/,200,,
+Production / fresh,https://brightai.live/trust/,200,,
+Production / fresh,https://brightai.live/cdn-cgi/l/email-protection,404,,
+Production / fresh,https://brightai.live/contact/?access=production,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%20%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D8%B7%D8%A7%D8%B1%20%D8%AA%D8%A8%D9%86%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%D9%87%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20Shadow%20AI%3A%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%84%D8%B9%D8%AF%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%AE%D8%AA%D8%A8%D8%B1%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A8%D9%86%D9%88%D8%AF%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%8A%D8%B9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B3%D8%B1%D9%91%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20AI%3A%20%D9%85%D8%AA%D9%89%20%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%87%D9%84%D8%A9%2072%20%D8%B3%D8%A7%D8%B9%D8%A9%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D9%87%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%20%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D9%88%D8%B1%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D8%B9%D9%86%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20ChatGPT,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20NCA%20ECC%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%A1%D9%85%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AD%D9%81%D8%B8%D9%87%20%D9%83%D8%AF%D9%84%D9%8A%D9%84%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AC%D8%B1%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%84%20%D9%88%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%3A%20%D8%A7%D9%84%D8%B5%D9%88%D8%AA%20%D9%88%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%B5%D9%81%D9%88%D9%81%D8%A9%20RACI%20%D9%84%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D9%84%D9%8A%D8%AF%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7%3A%20%D9%86%D8%B3%D8%AE%D8%AA%D8%A7%D9%86,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%D9%88%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20ISO%2FIEC%2042001%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D9%87%D9%88%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%AA%D9%89%20%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20NIST%20AI%20RMF%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20PDPL%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%AA%D9%89%20%D9%8A%D8%AE%D8%B6%D8%B9%20%D8%A5%D8%AF%D8%AE%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D8%9F,200,,
+Production / fresh,https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20Prompt%20Injection%20%D9%88%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9,200,,
+Production / fresh,https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F,200,,
+Production / fresh,https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F,200,,
+Production / fresh,https://brightai.live/request-access/?product=firewall,200,,
+Production / fresh,https://brightai.live/request-access/?product=human-gate,200,,
+Production / fresh,https://brightai.live/request-access/?product=ledger,200,,
+Production / fresh,https://brightai.live/request-access/?product=risk-engine,200,,
+Production / fresh,https://brightai.live/request-access/?product=secure-chat,200,,
+Production / fresh,https://brightai.live/request-access/?track=beta,200,,
+Production / fresh,https://brightai.live/request-access/?track=production,200,,
+Production / fresh,https://brightai.live/request-access/?track=production&product=firewall,200,,
+Production / fresh,https://brightai.live/request-access/?track=production&product=human-gate,200,,
+Production / fresh,https://brightai.live/request-access/?track=production&product=ledger,200,,
+Production / fresh,https://brightai.live/request-access/?track=production&product=risk-engine,200,,
+Production / fresh,https://brightai.live/request-access/?track=production&product=secure-chat,200,,
+Production / fresh,https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F,200,,
+Production / fresh,https://brightai.live/solutions/government/?from=%2Fdocs%2F,200,,
+Production / fresh,https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F,200,,
+Production / fresh,https://brightai.live/authors/,200,,
+Production / fresh,https://brightai.live/authors/brightai-team/,200,,
+Production / fresh,https://brightai.live/authors/yazeed-alshareef/,200,,
+Local route,/,200,200,text/html; charset=utf-8
+Local route,/about/,200,200,text/html; charset=utf-8
+Local route,/authors/,200,200,text/html; charset=utf-8
+Local route,/authors/brightai-team/,200,200,text/html; charset=utf-8
+Local route,/authors/yazeed-alshareef/,200,200,text/html; charset=utf-8
+Local route,/compliance/,200,200,text/html; charset=utf-8
+Local route,/contact/,200,200,text/html; charset=utf-8
+Local route,/data-handling/,200,200,text/html; charset=utf-8
+Local route,/docs/,200,200,text/html; charset=utf-8
+Local route,/docs/topics/ai-data-security/,200,200,text/html; charset=utf-8
+Local route,/docs/topics/ai-governance/,200,200,text/html; charset=utf-8
+Local route,/docs/topics/ai-risk/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/approval-information/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/approval-review/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/chat-request-review/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/chat-response-review/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/evidence-export/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/evidence-verification/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/input-policy/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/output-review/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/policy-versioning/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/risk-matrix/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/risk-treatment/,200,200,text/html; charset=utf-8
+Local route,/governance-lab/workspace-access/,200,200,text/html; charset=utf-8
+Local route,/kernel/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-audit-trail/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-bias-fairness/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-contract-clauses/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-cybersecurity-nca/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-data-residency-saudi/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-employee-training/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-governance-committee-raci/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-governance-financial-sector/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-governance-healthcare/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-governance-saudi/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-hallucinations-controls/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-impact-assessment/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-inventory-register/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-risk-assessment/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-use-policy-employees/,200,200,text/html; charset=utf-8
+Local route,/knowledge/ai-vendor-assessment/,200,200,text/html; charset=utf-8
+Local route,/knowledge/choose-ai-governance-platform/,200,200,text/html; charset=utf-8
+Local route,/knowledge/data-breach-72-hours-ai/,200,200,text/html; charset=utf-8
+Local route,/knowledge/data-classification-for-ai/,200,200,text/html; charset=utf-8
+Local route,/knowledge/data-governance-vs-ai-governance/,200,200,text/html; charset=utf-8
+Local route,/knowledge/deepfake-policy-organizations/,200,200,text/html; charset=utf-8
+Local route,/knowledge/iso-42001-saudi/,200,200,text/html; charset=utf-8
+Local route,/knowledge/nist-ai-rmf-saudi/,200,200,text/html; charset=utf-8
+Local route,/knowledge/pdpl-and-ai/,200,200,text/html; charset=utf-8
+Local route,/knowledge/prompt-injection/,200,200,text/html; charset=utf-8
+Local route,/knowledge/protect-company-data-chatgpt/,200,200,text/html; charset=utf-8
+Local route,/knowledge/saudi-ai-ethics-principles/,200,200,text/html; charset=utf-8
+Local route,/knowledge/saudi-ai-law-binding-vs-guidance/,200,200,text/html; charset=utf-8
+Local route,/knowledge/saudi-ai-regulators-map/,200,200,text/html; charset=utf-8
+Local route,/knowledge/sdaia-ai-adoption-framework/,200,200,text/html; charset=utf-8
+Local route,/knowledge/sdaia-ai-ethics-self-assessment/,200,200,text/html; charset=utf-8
+Local route,/knowledge/sdaia-generative-ai-guidelines/,200,200,text/html; charset=utf-8
+Local route,/knowledge/shadow-ai-detection/,200,200,text/html; charset=utf-8
+Local route,/pillars/privacy/,200,200,text/html; charset=utf-8
+Local route,/pillars/safety/,200,200,text/html; charset=utf-8
+Local route,/pillars/transparency/,200,200,text/html; charset=utf-8
+Local route,/pricing/,200,200,text/html; charset=utf-8
+Local route,/privacy/,200,200,text/html; charset=utf-8
+Local route,/products/,200,200,text/html; charset=utf-8
+Local route,/products/firewall/,200,200,text/html; charset=utf-8
+Local route,/products/human-gate/,200,200,text/html; charset=utf-8
+Local route,/products/ledger/,200,200,text/html; charset=utf-8
+Local route,/products/risk-engine/,200,200,text/html; charset=utf-8
+Local route,/products/secure-chat/,200,200,text/html; charset=utf-8
+Local route,/resources/,200,200,text/html; charset=utf-8
+Local route,/resources/ai-risk-register/,200,200,text/html; charset=utf-8
+Local route,/resources/ai-use-policy/,200,200,text/html; charset=utf-8
+Local route,/resources/responsibility-evidence-matrix/,200,200,text/html; charset=utf-8
+Local route,/services/,200,200,text/html; charset=utf-8
+Local route,/solutions/,200,200,text/html; charset=utf-8
+Local route,/solutions/enterprise/,200,200,text/html; charset=utf-8
+Local route,/solutions/finance/,200,200,text/html; charset=utf-8
+Local route,/solutions/government/,200,200,text/html; charset=utf-8
+Local route,/solutions/healthcare/,200,200,text/html; charset=utf-8
+Local route,/solutions/manufacturing/,200,200,text/html; charset=utf-8
+Local route,/terms/,200,200,text/html; charset=utf-8
+Local route,/trust/,200,200,text/html; charset=utf-8
+Local route,/docs/api-contract/,200,200,text/html; charset=utf-8
+Local route,/docs/design-system/,200,200,text/html; charset=utf-8
+Local route,/request-access/,200,200,text/html; charset=utf-8
+Local route,/status/,200,200,text/html
+Local negative,/404,404,404,Expected HTTP 404
+Local negative,/404/,404,404,Expected HTTP 404
+Local negative,/404.html,404,404,Expected HTTP 404
+Local negative,/products/seo-verify-missing/,404,404,Expected HTTP 404
+Local negative,/knowledge/seo-verify-missing/,404,404,Expected HTTP 404
+Local negative,/governance-lab/seo-verify-missing/,404,404,Expected HTTP 404
+Local negative,/governance-lab/%D8%BA%D9%8A%D8%B1-%D9%85%D9%88%D8%AC%D9%88%D8%AF/,404,404,Expected HTTP 404
+Local redirect,/about.html,301,,"[{""path"": ""/about.html"", ""status"": 301, ""location"": ""/about/""}, {""path"": ""/about/"", ""status"": 200, ""location"": null}]"
+Local redirect,/about/index.html,301,,"[{""path"": ""/about/index.html"", ""status"": 301, ""location"": ""/about/""}, {""path"": ""/about/"", ""status"": 200, ""location"": null}]"
+Local redirect,/answer/ai-firewall-saudi-ar/,301,,"[{""path"": ""/answer/ai-firewall-saudi-ar/"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/answer/pdpl-ai-compliance/,301,,"[{""path"": ""/answer/pdpl-ai-compliance/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/app/lab,301,,"[{""path"": ""/app/lab"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/app/lab.html,301,,"[{""path"": ""/app/lab.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/app/lab/firewall,301,,"[{""path"": ""/app/lab/firewall"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/app/lab/firewall.html,301,,"[{""path"": ""/app/lab/firewall.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/app/lab/firewall/index.html,301,,"[{""path"": ""/app/lab/firewall/index.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/app/lab/human-gate,301,,"[{""path"": ""/app/lab/human-gate"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/app/lab/human-gate.html,301,,"[{""path"": ""/app/lab/human-gate.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/app/lab/human-gate/index.html,301,,"[{""path"": ""/app/lab/human-gate/index.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/app/lab/index.html,301,,"[{""path"": ""/app/lab/index.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/app/lab/kernel,301,,"[{""path"": ""/app/lab/kernel"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/app/lab/kernel.html,301,,"[{""path"": ""/app/lab/kernel.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/app/lab/kernel/index.html,301,,"[{""path"": ""/app/lab/kernel/index.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/app/lab/ledger,301,,"[{""path"": ""/app/lab/ledger"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/app/lab/ledger.html,301,,"[{""path"": ""/app/lab/ledger.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/app/lab/ledger/index.html,301,,"[{""path"": ""/app/lab/ledger/index.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/app/lab/risk-engine,301,,"[{""path"": ""/app/lab/risk-engine"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/app/lab/risk-engine.html,301,,"[{""path"": ""/app/lab/risk-engine.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/app/lab/risk-engine/index.html,301,,"[{""path"": ""/app/lab/risk-engine/index.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/app/lab/secure-chat,301,,"[{""path"": ""/app/lab/secure-chat"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/app/lab/secure-chat.html,301,,"[{""path"": ""/app/lab/secure-chat.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/app/lab/secure-chat/index.html,301,,"[{""path"": ""/app/lab/secure-chat/index.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/authors.html,301,,"[{""path"": ""/authors.html"", ""status"": 301, ""location"": ""/authors/""}, {""path"": ""/authors/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/brightai-team.html,301,,"[{""path"": ""/authors/brightai-team.html"", ""status"": 301, ""location"": ""/authors/brightai-team/""}, {""path"": ""/authors/brightai-team/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/brightai-team/index.html,301,,"[{""path"": ""/authors/brightai-team/index.html"", ""status"": 301, ""location"": ""/authors/brightai-team/""}, {""path"": ""/authors/brightai-team/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/index.html,301,,"[{""path"": ""/authors/index.html"", ""status"": 301, ""location"": ""/authors/""}, {""path"": ""/authors/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/yazeed-alshareef.html,301,,"[{""path"": ""/authors/yazeed-alshareef.html"", ""status"": 301, ""location"": ""/authors/yazeed-alshareef/""}, {""path"": ""/authors/yazeed-alshareef/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/yazeed-alshareef/index.html,301,,"[{""path"": ""/authors/yazeed-alshareef/index.html"", ""status"": 301, ""location"": ""/authors/yazeed-alshareef/""}, {""path"": ""/authors/yazeed-alshareef/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-governance-framework-saudi-model/,301,,"[{""path"": ""/blog/ai-governance-framework-saudi-model/"", ""status"": 301, ""location"": ""/knowledge/ai-governance-saudi/""}, {""path"": ""/knowledge/ai-governance-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-healthcare-saudi/,301,,"[{""path"": ""/blog/ai-healthcare-saudi/"", ""status"": 301, ""location"": ""/knowledge/ai-governance-healthcare/""}, {""path"": ""/knowledge/ai-governance-healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-vision-2030-saudi/,301,,"[{""path"": ""/blog/ai-vision-2030-saudi/"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-adoption-framework/""}, {""path"": ""/knowledge/sdaia-ai-adoption-framework/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-audit/,301,,"[{""path"": ""/blog/pdpl-audit/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-data/,301,,"[{""path"": ""/blog/pdpl-data/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-90-day-implementation-plan/,301,,"[{""path"": ""/blog/sdaia-90-day-implementation-plan/"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-adoption-framework/""}, {""path"": ""/knowledge/sdaia-ai-adoption-framework/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-seven-principles-practical-guide/,301,,"[{""path"": ""/blog/sdaia-seven-principles-practical-guide/"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-ethics-principles/""}, {""path"": ""/knowledge/saudi-ai-ethics-principles/"", ""status"": 200, ""location"": null}]"
+Local redirect,/compliance.html,301,,"[{""path"": ""/compliance.html"", ""status"": 301, ""location"": ""/compliance/""}, {""path"": ""/compliance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/compliance/index.html,301,,"[{""path"": ""/compliance/index.html"", ""status"": 301, ""location"": ""/compliance/""}, {""path"": ""/compliance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/contact.html,301,,"[{""path"": ""/contact.html"", ""status"": 301, ""location"": ""/contact/""}, {""path"": ""/contact/"", ""status"": 200, ""location"": null}]"
+Local redirect,/contact/index.html,301,,"[{""path"": ""/contact/index.html"", ""status"": 301, ""location"": ""/contact/""}, {""path"": ""/contact/"", ""status"": 200, ""location"": null}]"
+Local redirect,/data-handling.html,301,,"[{""path"": ""/data-handling.html"", ""status"": 301, ""location"": ""/data-handling/""}, {""path"": ""/data-handling/"", ""status"": 200, ""location"": null}]"
+Local redirect,/data-handling/index.html,301,,"[{""path"": ""/data-handling/index.html"", ""status"": 301, ""location"": ""/data-handling/""}, {""path"": ""/data-handling/"", ""status"": 200, ""location"": null}]"
+Local redirect,/demo,301,,"[{""path"": ""/demo"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo.html,301,,"[{""path"": ""/demo.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/,301,,"[{""path"": ""/demo/"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/developer-workbench,301,,"[{""path"": ""/demo/developer-workbench"", ""status"": 301, ""location"": ""/docs/api-contract/""}, {""path"": ""/docs/api-contract/"", ""status"": 200, ""location"": null}]"
+Local redirect,/demo/developer-workbench.html,301,,"[{""path"": ""/demo/developer-workbench.html"", ""status"": 301, ""location"": ""/docs/api-contract/""}, {""path"": ""/docs/api-contract/"", ""status"": 200, ""location"": null}]"
+Local redirect,/demo/developer-workbench/,301,,"[{""path"": ""/demo/developer-workbench/"", ""status"": 301, ""location"": ""/docs/api-contract/""}, {""path"": ""/docs/api-contract/"", ""status"": 200, ""location"": null}]"
+Local redirect,/demo/developer-workbench/index.html,301,,"[{""path"": ""/demo/developer-workbench/index.html"", ""status"": 301, ""location"": ""/docs/api-contract/""}, {""path"": ""/docs/api-contract/"", ""status"": 200, ""location"": null}]"
+Local redirect,/demo/firewall,301,,"[{""path"": ""/demo/firewall"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/demo/firewall.html,301,,"[{""path"": ""/demo/firewall.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/demo/firewall/,301,,"[{""path"": ""/demo/firewall/"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/demo/firewall/index.html,301,,"[{""path"": ""/demo/firewall/index.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/demo/governance,301,,"[{""path"": ""/demo/governance"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/governance.html,301,,"[{""path"": ""/demo/governance.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/governance/,301,,"[{""path"": ""/demo/governance/"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/governance/index.html,301,,"[{""path"": ""/demo/governance/index.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/human-gate,301,,"[{""path"": ""/demo/human-gate"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/demo/human-gate.html,301,,"[{""path"": ""/demo/human-gate.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/demo/human-gate/,301,,"[{""path"": ""/demo/human-gate/"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/demo/human-gate/index.html,301,,"[{""path"": ""/demo/human-gate/index.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/demo/index.html,301,,"[{""path"": ""/demo/index.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/demo/kernel,301,,"[{""path"": ""/demo/kernel"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/demo/kernel.html,301,,"[{""path"": ""/demo/kernel.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/demo/kernel/,301,,"[{""path"": ""/demo/kernel/"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/demo/kernel/index.html,301,,"[{""path"": ""/demo/kernel/index.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/demo/ledger,301,,"[{""path"": ""/demo/ledger"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/demo/ledger.html,301,,"[{""path"": ""/demo/ledger.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/demo/ledger/,301,,"[{""path"": ""/demo/ledger/"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/demo/ledger/index.html,301,,"[{""path"": ""/demo/ledger/index.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/demo/risk-engine,301,,"[{""path"": ""/demo/risk-engine"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/demo/risk-engine.html,301,,"[{""path"": ""/demo/risk-engine.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/demo/risk-engine/,301,,"[{""path"": ""/demo/risk-engine/"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/demo/risk-engine/index.html,301,,"[{""path"": ""/demo/risk-engine/index.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/demo/secure-chat,301,,"[{""path"": ""/demo/secure-chat"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/demo/secure-chat.html,301,,"[{""path"": ""/demo/secure-chat.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/demo/secure-chat/,301,,"[{""path"": ""/demo/secure-chat/"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/demo/secure-chat/index.html,301,,"[{""path"": ""/demo/secure-chat/index.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/docs.html,301,,"[{""path"": ""/docs.html"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/ai-governance-saudi-arabia,301,,"[{""path"": ""/docs/ai-governance-saudi-arabia"", ""status"": 301, ""location"": ""/knowledge/ai-governance-saudi/""}, {""path"": ""/knowledge/ai-governance-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/ai-risk-management/,301,,"[{""path"": ""/docs/ai-risk-management/"", ""status"": 301, ""location"": ""/knowledge/ai-risk-assessment/""}, {""path"": ""/knowledge/ai-risk-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/index.html,301,,"[{""path"": ""/docs/index.html"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/pdpl-ai-complete-guide,301,,"[{""path"": ""/docs/pdpl-ai-complete-guide"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/sdaia-ai-risk-management-framework/,301,,"[{""path"": ""/docs/sdaia-ai-risk-management-framework/"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-adoption-framework/""}, {""path"": ""/knowledge/sdaia-ai-adoption-framework/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-data-security.html,301,,"[{""path"": ""/docs/topics/ai-data-security.html"", ""status"": 301, ""location"": ""/docs/topics/ai-data-security/""}, {""path"": ""/docs/topics/ai-data-security/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-data-security/index.html,301,,"[{""path"": ""/docs/topics/ai-data-security/index.html"", ""status"": 301, ""location"": ""/docs/topics/ai-data-security/""}, {""path"": ""/docs/topics/ai-data-security/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-governance.html,301,,"[{""path"": ""/docs/topics/ai-governance.html"", ""status"": 301, ""location"": ""/docs/topics/ai-governance/""}, {""path"": ""/docs/topics/ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-governance/index.html,301,,"[{""path"": ""/docs/topics/ai-governance/index.html"", ""status"": 301, ""location"": ""/docs/topics/ai-governance/""}, {""path"": ""/docs/topics/ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-risk.html,301,,"[{""path"": ""/docs/topics/ai-risk.html"", ""status"": 301, ""location"": ""/docs/topics/ai-risk/""}, {""path"": ""/docs/topics/ai-risk/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/topics/ai-risk/index.html,301,,"[{""path"": ""/docs/topics/ai-risk/index.html"", ""status"": 301, ""location"": ""/docs/topics/ai-risk/""}, {""path"": ""/docs/topics/ai-risk/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,301,,"[{""path"": ""/docs/%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"", ""status"": 301, ""location"": ""/knowledge/ai-governance-saudi/""}, {""path"": ""/knowledge/ai-governance-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/en/,301,,"[{""path"": ""/en/"", ""status"": 301, ""location"": ""/""}, {""path"": ""/"", ""status"": 200, ""location"": null}]"
+Local redirect,/en/sales-deck/,301,,"[{""path"": ""/en/sales-deck/"", ""status"": 301, ""location"": ""/products/""}, {""path"": ""/products/"", ""status"": 200, ""location"": null}]"
+Local redirect,/hub/ai-governance,301,,"[{""path"": ""/hub/ai-governance"", ""status"": 301, ""location"": ""/docs/topics/ai-governance/""}, {""path"": ""/docs/topics/ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/index.html,301,,"[{""path"": ""/index.html"", ""status"": 301, ""location"": ""/""}, {""path"": ""/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel.html,301,,"[{""path"": ""/kernel.html"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/compliance/,301,,"[{""path"": ""/kernel/compliance/"", ""status"": 301, ""location"": ""/compliance/""}, {""path"": ""/compliance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/connectors/,301,,"[{""path"": ""/kernel/connectors/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/index.html,301,,"[{""path"": ""/kernel/index.html"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/scenarios/,301,,"[{""path"": ""/kernel/scenarios/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge,301,,"[{""path"": ""/knowledge"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge.html,301,,"[{""path"": ""/knowledge.html"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/,301,,"[{""path"": ""/knowledge/"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-audit-trail.html,301,,"[{""path"": ""/knowledge/ai-audit-trail.html"", ""status"": 301, ""location"": ""/knowledge/ai-audit-trail/""}, {""path"": ""/knowledge/ai-audit-trail/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-audit-trail/index.html,301,,"[{""path"": ""/knowledge/ai-audit-trail/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-audit-trail/""}, {""path"": ""/knowledge/ai-audit-trail/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-bias-fairness.html,301,,"[{""path"": ""/knowledge/ai-bias-fairness.html"", ""status"": 301, ""location"": ""/knowledge/ai-bias-fairness/""}, {""path"": ""/knowledge/ai-bias-fairness/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-bias-fairness/index.html,301,,"[{""path"": ""/knowledge/ai-bias-fairness/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-bias-fairness/""}, {""path"": ""/knowledge/ai-bias-fairness/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-contract-clauses.html,301,,"[{""path"": ""/knowledge/ai-contract-clauses.html"", ""status"": 301, ""location"": ""/knowledge/ai-contract-clauses/""}, {""path"": ""/knowledge/ai-contract-clauses/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-contract-clauses/index.html,301,,"[{""path"": ""/knowledge/ai-contract-clauses/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-contract-clauses/""}, {""path"": ""/knowledge/ai-contract-clauses/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-cybersecurity-nca.html,301,,"[{""path"": ""/knowledge/ai-cybersecurity-nca.html"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-cybersecurity-nca/index.html,301,,"[{""path"": ""/knowledge/ai-cybersecurity-nca/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-data-residency-saudi.html,301,,"[{""path"": ""/knowledge/ai-data-residency-saudi.html"", ""status"": 301, ""location"": ""/knowledge/ai-data-residency-saudi/""}, {""path"": ""/knowledge/ai-data-residency-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-data-residency-saudi/index.html,301,,"[{""path"": ""/knowledge/ai-data-residency-saudi/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-data-residency-saudi/""}, {""path"": ""/knowledge/ai-data-residency-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-employee-training.html,301,,"[{""path"": ""/knowledge/ai-employee-training.html"", ""status"": 301, ""location"": ""/knowledge/ai-employee-training/""}, {""path"": ""/knowledge/ai-employee-training/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-employee-training/index.html,301,,"[{""path"": ""/knowledge/ai-employee-training/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-employee-training/""}, {""path"": ""/knowledge/ai-employee-training/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-committee-raci.html,301,,"[{""path"": ""/knowledge/ai-governance-committee-raci.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-committee-raci/""}, {""path"": ""/knowledge/ai-governance-committee-raci/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-committee-raci/index.html,301,,"[{""path"": ""/knowledge/ai-governance-committee-raci/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-committee-raci/""}, {""path"": ""/knowledge/ai-governance-committee-raci/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-financial-sector.html,301,,"[{""path"": ""/knowledge/ai-governance-financial-sector.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-financial-sector/""}, {""path"": ""/knowledge/ai-governance-financial-sector/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-financial-sector/index.html,301,,"[{""path"": ""/knowledge/ai-governance-financial-sector/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-financial-sector/""}, {""path"": ""/knowledge/ai-governance-financial-sector/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-healthcare.html,301,,"[{""path"": ""/knowledge/ai-governance-healthcare.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-healthcare/""}, {""path"": ""/knowledge/ai-governance-healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-healthcare/index.html,301,,"[{""path"": ""/knowledge/ai-governance-healthcare/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-healthcare/""}, {""path"": ""/knowledge/ai-governance-healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-saudi.html,301,,"[{""path"": ""/knowledge/ai-governance-saudi.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-saudi/""}, {""path"": ""/knowledge/ai-governance-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-governance-saudi/index.html,301,,"[{""path"": ""/knowledge/ai-governance-saudi/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-governance-saudi/""}, {""path"": ""/knowledge/ai-governance-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-hallucinations-controls.html,301,,"[{""path"": ""/knowledge/ai-hallucinations-controls.html"", ""status"": 301, ""location"": ""/knowledge/ai-hallucinations-controls/""}, {""path"": ""/knowledge/ai-hallucinations-controls/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-hallucinations-controls/index.html,301,,"[{""path"": ""/knowledge/ai-hallucinations-controls/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-hallucinations-controls/""}, {""path"": ""/knowledge/ai-hallucinations-controls/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-impact-assessment.html,301,,"[{""path"": ""/knowledge/ai-impact-assessment.html"", ""status"": 301, ""location"": ""/knowledge/ai-impact-assessment/""}, {""path"": ""/knowledge/ai-impact-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-impact-assessment/index.html,301,,"[{""path"": ""/knowledge/ai-impact-assessment/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-impact-assessment/""}, {""path"": ""/knowledge/ai-impact-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-inventory-register.html,301,,"[{""path"": ""/knowledge/ai-inventory-register.html"", ""status"": 301, ""location"": ""/knowledge/ai-inventory-register/""}, {""path"": ""/knowledge/ai-inventory-register/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-inventory-register/index.html,301,,"[{""path"": ""/knowledge/ai-inventory-register/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-inventory-register/""}, {""path"": ""/knowledge/ai-inventory-register/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-risk-assessment.html,301,,"[{""path"": ""/knowledge/ai-risk-assessment.html"", ""status"": 301, ""location"": ""/knowledge/ai-risk-assessment/""}, {""path"": ""/knowledge/ai-risk-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-risk-assessment/index.html,301,,"[{""path"": ""/knowledge/ai-risk-assessment/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-risk-assessment/""}, {""path"": ""/knowledge/ai-risk-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-use-policy-employees.html,301,,"[{""path"": ""/knowledge/ai-use-policy-employees.html"", ""status"": 301, ""location"": ""/knowledge/ai-use-policy-employees/""}, {""path"": ""/knowledge/ai-use-policy-employees/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-use-policy-employees/index.html,301,,"[{""path"": ""/knowledge/ai-use-policy-employees/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-use-policy-employees/""}, {""path"": ""/knowledge/ai-use-policy-employees/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-vendor-assessment.html,301,,"[{""path"": ""/knowledge/ai-vendor-assessment.html"", ""status"": 301, ""location"": ""/knowledge/ai-vendor-assessment/""}, {""path"": ""/knowledge/ai-vendor-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/ai-vendor-assessment/index.html,301,,"[{""path"": ""/knowledge/ai-vendor-assessment/index.html"", ""status"": 301, ""location"": ""/knowledge/ai-vendor-assessment/""}, {""path"": ""/knowledge/ai-vendor-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/choose-ai-governance-platform.html,301,,"[{""path"": ""/knowledge/choose-ai-governance-platform.html"", ""status"": 301, ""location"": ""/knowledge/choose-ai-governance-platform/""}, {""path"": ""/knowledge/choose-ai-governance-platform/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/choose-ai-governance-platform/index.html,301,,"[{""path"": ""/knowledge/choose-ai-governance-platform/index.html"", ""status"": 301, ""location"": ""/knowledge/choose-ai-governance-platform/""}, {""path"": ""/knowledge/choose-ai-governance-platform/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-breach-72-hours-ai.html,301,,"[{""path"": ""/knowledge/data-breach-72-hours-ai.html"", ""status"": 301, ""location"": ""/knowledge/data-breach-72-hours-ai/""}, {""path"": ""/knowledge/data-breach-72-hours-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-breach-72-hours-ai/index.html,301,,"[{""path"": ""/knowledge/data-breach-72-hours-ai/index.html"", ""status"": 301, ""location"": ""/knowledge/data-breach-72-hours-ai/""}, {""path"": ""/knowledge/data-breach-72-hours-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-classification-for-ai.html,301,,"[{""path"": ""/knowledge/data-classification-for-ai.html"", ""status"": 301, ""location"": ""/knowledge/data-classification-for-ai/""}, {""path"": ""/knowledge/data-classification-for-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-classification-for-ai/index.html,301,,"[{""path"": ""/knowledge/data-classification-for-ai/index.html"", ""status"": 301, ""location"": ""/knowledge/data-classification-for-ai/""}, {""path"": ""/knowledge/data-classification-for-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-governance-vs-ai-governance.html,301,,"[{""path"": ""/knowledge/data-governance-vs-ai-governance.html"", ""status"": 301, ""location"": ""/knowledge/data-governance-vs-ai-governance/""}, {""path"": ""/knowledge/data-governance-vs-ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/data-governance-vs-ai-governance/index.html,301,,"[{""path"": ""/knowledge/data-governance-vs-ai-governance/index.html"", ""status"": 301, ""location"": ""/knowledge/data-governance-vs-ai-governance/""}, {""path"": ""/knowledge/data-governance-vs-ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/deepfake-policy-organizations.html,301,,"[{""path"": ""/knowledge/deepfake-policy-organizations.html"", ""status"": 301, ""location"": ""/knowledge/deepfake-policy-organizations/""}, {""path"": ""/knowledge/deepfake-policy-organizations/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/deepfake-policy-organizations/index.html,301,,"[{""path"": ""/knowledge/deepfake-policy-organizations/index.html"", ""status"": 301, ""location"": ""/knowledge/deepfake-policy-organizations/""}, {""path"": ""/knowledge/deepfake-policy-organizations/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/index.html,301,,"[{""path"": ""/knowledge/index.html"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/iso-42001-saudi.html,301,,"[{""path"": ""/knowledge/iso-42001-saudi.html"", ""status"": 301, ""location"": ""/knowledge/iso-42001-saudi/""}, {""path"": ""/knowledge/iso-42001-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/iso-42001-saudi/index.html,301,,"[{""path"": ""/knowledge/iso-42001-saudi/index.html"", ""status"": 301, ""location"": ""/knowledge/iso-42001-saudi/""}, {""path"": ""/knowledge/iso-42001-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/pdpl-and-ai.html,301,,"[{""path"": ""/knowledge/pdpl-and-ai.html"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/pdpl-and-ai/index.html,301,,"[{""path"": ""/knowledge/pdpl-and-ai/index.html"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/prompt-injection.html,301,,"[{""path"": ""/knowledge/prompt-injection.html"", ""status"": 301, ""location"": ""/knowledge/prompt-injection/""}, {""path"": ""/knowledge/prompt-injection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/prompt-injection/index.html,301,,"[{""path"": ""/knowledge/prompt-injection/index.html"", ""status"": 301, ""location"": ""/knowledge/prompt-injection/""}, {""path"": ""/knowledge/prompt-injection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/protect-company-data-chatgpt.html,301,,"[{""path"": ""/knowledge/protect-company-data-chatgpt.html"", ""status"": 301, ""location"": ""/knowledge/protect-company-data-chatgpt/""}, {""path"": ""/knowledge/protect-company-data-chatgpt/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/protect-company-data-chatgpt/index.html,301,,"[{""path"": ""/knowledge/protect-company-data-chatgpt/index.html"", ""status"": 301, ""location"": ""/knowledge/protect-company-data-chatgpt/""}, {""path"": ""/knowledge/protect-company-data-chatgpt/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-ethics-principles.html,301,,"[{""path"": ""/knowledge/saudi-ai-ethics-principles.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-ethics-principles/""}, {""path"": ""/knowledge/saudi-ai-ethics-principles/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-ethics-principles/index.html,301,,"[{""path"": ""/knowledge/saudi-ai-ethics-principles/index.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-ethics-principles/""}, {""path"": ""/knowledge/saudi-ai-ethics-principles/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-law-binding-vs-guidance.html,301,,"[{""path"": ""/knowledge/saudi-ai-law-binding-vs-guidance.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-law-binding-vs-guidance/""}, {""path"": ""/knowledge/saudi-ai-law-binding-vs-guidance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-law-binding-vs-guidance/index.html,301,,"[{""path"": ""/knowledge/saudi-ai-law-binding-vs-guidance/index.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-law-binding-vs-guidance/""}, {""path"": ""/knowledge/saudi-ai-law-binding-vs-guidance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-regulators-map.html,301,,"[{""path"": ""/knowledge/saudi-ai-regulators-map.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-regulators-map/""}, {""path"": ""/knowledge/saudi-ai-regulators-map/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/saudi-ai-regulators-map/index.html,301,,"[{""path"": ""/knowledge/saudi-ai-regulators-map/index.html"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-regulators-map/""}, {""path"": ""/knowledge/saudi-ai-regulators-map/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-ai-adoption-framework.html,301,,"[{""path"": ""/knowledge/sdaia-ai-adoption-framework.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-adoption-framework/""}, {""path"": ""/knowledge/sdaia-ai-adoption-framework/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-ai-adoption-framework/index.html,301,,"[{""path"": ""/knowledge/sdaia-ai-adoption-framework/index.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-adoption-framework/""}, {""path"": ""/knowledge/sdaia-ai-adoption-framework/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-ai-ethics-self-assessment.html,301,,"[{""path"": ""/knowledge/sdaia-ai-ethics-self-assessment.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-ethics-self-assessment/""}, {""path"": ""/knowledge/sdaia-ai-ethics-self-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-ai-ethics-self-assessment/index.html,301,,"[{""path"": ""/knowledge/sdaia-ai-ethics-self-assessment/index.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-ethics-self-assessment/""}, {""path"": ""/knowledge/sdaia-ai-ethics-self-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-generative-ai-guidelines.html,301,,"[{""path"": ""/knowledge/sdaia-generative-ai-guidelines.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-generative-ai-guidelines/""}, {""path"": ""/knowledge/sdaia-generative-ai-guidelines/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/sdaia-generative-ai-guidelines/index.html,301,,"[{""path"": ""/knowledge/sdaia-generative-ai-guidelines/index.html"", ""status"": 301, ""location"": ""/knowledge/sdaia-generative-ai-guidelines/""}, {""path"": ""/knowledge/sdaia-generative-ai-guidelines/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/shadow-ai-detection.html,301,,"[{""path"": ""/knowledge/shadow-ai-detection.html"", ""status"": 301, ""location"": ""/knowledge/shadow-ai-detection/""}, {""path"": ""/knowledge/shadow-ai-detection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/shadow-ai-detection/index.html,301,,"[{""path"": ""/knowledge/shadow-ai-detection/index.html"", ""status"": 301, ""location"": ""/knowledge/shadow-ai-detection/""}, {""path"": ""/knowledge/shadow-ai-detection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/lab,301,,"[{""path"": ""/lab"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/lab.html,301,,"[{""path"": ""/lab.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/lab/,301,,"[{""path"": ""/lab/"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/lab/firewall,301,,"[{""path"": ""/lab/firewall"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/lab/firewall.html,301,,"[{""path"": ""/lab/firewall.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/lab/firewall/,301,,"[{""path"": ""/lab/firewall/"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/lab/firewall/index.html,301,,"[{""path"": ""/lab/firewall/index.html"", ""status"": 301, ""location"": ""/app/lab/firewall/""}]"
+Local redirect,/lab/human-gate,301,,"[{""path"": ""/lab/human-gate"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/lab/human-gate.html,301,,"[{""path"": ""/lab/human-gate.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/lab/human-gate/,301,,"[{""path"": ""/lab/human-gate/"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/lab/human-gate/index.html,301,,"[{""path"": ""/lab/human-gate/index.html"", ""status"": 301, ""location"": ""/app/lab/human-gate/""}]"
+Local redirect,/lab/index.html,301,,"[{""path"": ""/lab/index.html"", ""status"": 301, ""location"": ""/app/lab/""}]"
+Local redirect,/lab/kernel,301,,"[{""path"": ""/lab/kernel"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/lab/kernel.html,301,,"[{""path"": ""/lab/kernel.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/lab/kernel/,301,,"[{""path"": ""/lab/kernel/"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/lab/kernel/index.html,301,,"[{""path"": ""/lab/kernel/index.html"", ""status"": 301, ""location"": ""/app/lab/kernel/""}]"
+Local redirect,/lab/ledger,301,,"[{""path"": ""/lab/ledger"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/lab/ledger.html,301,,"[{""path"": ""/lab/ledger.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/lab/ledger/,301,,"[{""path"": ""/lab/ledger/"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/lab/ledger/index.html,301,,"[{""path"": ""/lab/ledger/index.html"", ""status"": 301, ""location"": ""/app/lab/ledger/""}]"
+Local redirect,/lab/risk-engine,301,,"[{""path"": ""/lab/risk-engine"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/lab/risk-engine.html,301,,"[{""path"": ""/lab/risk-engine.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/lab/risk-engine/,301,,"[{""path"": ""/lab/risk-engine/"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/lab/risk-engine/index.html,301,,"[{""path"": ""/lab/risk-engine/index.html"", ""status"": 301, ""location"": ""/app/lab/risk-engine/""}]"
+Local redirect,/lab/secure-chat,301,,"[{""path"": ""/lab/secure-chat"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/lab/secure-chat.html,301,,"[{""path"": ""/lab/secure-chat.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/lab/secure-chat/,301,,"[{""path"": ""/lab/secure-chat/"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/lab/secure-chat/index.html,301,,"[{""path"": ""/lab/secure-chat/index.html"", ""status"": 301, ""location"": ""/app/lab/secure-chat/""}]"
+Local redirect,/lp/ecc/,301,,"[{""path"": ""/lp/ecc/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pdpl-statement/,301,,"[{""path"": ""/pdpl-statement/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/privacy.html,301,,"[{""path"": ""/pillars/privacy.html"", ""status"": 301, ""location"": ""/pillars/privacy/""}, {""path"": ""/pillars/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/privacy/index.html,301,,"[{""path"": ""/pillars/privacy/index.html"", ""status"": 301, ""location"": ""/pillars/privacy/""}, {""path"": ""/pillars/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/safety.html,301,,"[{""path"": ""/pillars/safety.html"", ""status"": 301, ""location"": ""/pillars/safety/""}, {""path"": ""/pillars/safety/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/safety/index.html,301,,"[{""path"": ""/pillars/safety/index.html"", ""status"": 301, ""location"": ""/pillars/safety/""}, {""path"": ""/pillars/safety/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/transparency.html,301,,"[{""path"": ""/pillars/transparency.html"", ""status"": 301, ""location"": ""/pillars/transparency/""}, {""path"": ""/pillars/transparency/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pillars/transparency/index.html,301,,"[{""path"": ""/pillars/transparency/index.html"", ""status"": 301, ""location"": ""/pillars/transparency/""}, {""path"": ""/pillars/transparency/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pricing.html,301,,"[{""path"": ""/pricing.html"", ""status"": 301, ""location"": ""/pricing/""}, {""path"": ""/pricing/"", ""status"": 200, ""location"": null}]"
+Local redirect,/pricing/index.html,301,,"[{""path"": ""/pricing/index.html"", ""status"": 301, ""location"": ""/pricing/""}, {""path"": ""/pricing/"", ""status"": 200, ""location"": null}]"
+Local redirect,/privacy.html,301,,"[{""path"": ""/privacy.html"", ""status"": 301, ""location"": ""/privacy/""}, {""path"": ""/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/privacy/index.html,301,,"[{""path"": ""/privacy/index.html"", ""status"": 301, ""location"": ""/privacy/""}, {""path"": ""/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products.html,301,,"[{""path"": ""/products.html"", ""status"": 301, ""location"": ""/products/""}, {""path"": ""/products/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/firewall.html,301,,"[{""path"": ""/products/firewall.html"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/firewall/complaint/,301,,"[{""path"": ""/products/firewall/complaint/"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/firewall/complaint/index.html,301,,"[{""path"": ""/products/firewall/complaint/index.html"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/firewall/index.html,301,,"[{""path"": ""/products/firewall/index.html"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/human-gate.html,301,,"[{""path"": ""/products/human-gate.html"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/human-gate/complaint/,301,,"[{""path"": ""/products/human-gate/complaint/"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/human-gate/complaint/index.html,301,,"[{""path"": ""/products/human-gate/complaint/index.html"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/human-gate/index.html,301,,"[{""path"": ""/products/human-gate/index.html"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/index.html,301,,"[{""path"": ""/products/index.html"", ""status"": 301, ""location"": ""/products/""}, {""path"": ""/products/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/ledger.html,301,,"[{""path"": ""/products/ledger.html"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/ledger/complaint/,301,,"[{""path"": ""/products/ledger/complaint/"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/ledger/complaint/index.html,301,,"[{""path"": ""/products/ledger/complaint/index.html"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/ledger/index.html,301,,"[{""path"": ""/products/ledger/index.html"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/risk-engine.html,301,,"[{""path"": ""/products/risk-engine.html"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/risk-engine/complaint/,301,,"[{""path"": ""/products/risk-engine/complaint/"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/risk-engine/complaint/index.html,301,,"[{""path"": ""/products/risk-engine/complaint/index.html"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/risk-engine/index.html,301,,"[{""path"": ""/products/risk-engine/index.html"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/secure-chat.html,301,,"[{""path"": ""/products/secure-chat.html"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/secure-chat/complaint/,301,,"[{""path"": ""/products/secure-chat/complaint/"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/secure-chat/complaint/index.html,301,,"[{""path"": ""/products/secure-chat/complaint/index.html"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/products/secure-chat/index.html,301,,"[{""path"": ""/products/secure-chat/index.html"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/request-access/index.html,301,,"[{""path"": ""/request-access/index.html"", ""status"": 301, ""location"": ""/request-access/""}, {""path"": ""/request-access/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources.html,301,,"[{""path"": ""/resources.html"", ""status"": 301, ""location"": ""/resources/""}, {""path"": ""/resources/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/ai-risk-register.html,301,,"[{""path"": ""/resources/ai-risk-register.html"", ""status"": 301, ""location"": ""/resources/ai-risk-register/""}, {""path"": ""/resources/ai-risk-register/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/ai-risk-register/index.html,301,,"[{""path"": ""/resources/ai-risk-register/index.html"", ""status"": 301, ""location"": ""/resources/ai-risk-register/""}, {""path"": ""/resources/ai-risk-register/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/ai-use-policy.html,301,,"[{""path"": ""/resources/ai-use-policy.html"", ""status"": 301, ""location"": ""/resources/ai-use-policy/""}, {""path"": ""/resources/ai-use-policy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/ai-use-policy/index.html,301,,"[{""path"": ""/resources/ai-use-policy/index.html"", ""status"": 301, ""location"": ""/resources/ai-use-policy/""}, {""path"": ""/resources/ai-use-policy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/index.html,301,,"[{""path"": ""/resources/index.html"", ""status"": 301, ""location"": ""/resources/""}, {""path"": ""/resources/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/responsibility-evidence-matrix.html,301,,"[{""path"": ""/resources/responsibility-evidence-matrix.html"", ""status"": 301, ""location"": ""/resources/responsibility-evidence-matrix/""}, {""path"": ""/resources/responsibility-evidence-matrix/"", ""status"": 200, ""location"": null}]"
+Local redirect,/resources/responsibility-evidence-matrix/index.html,301,,"[{""path"": ""/resources/responsibility-evidence-matrix/index.html"", ""status"": 301, ""location"": ""/resources/responsibility-evidence-matrix/""}, {""path"": ""/resources/responsibility-evidence-matrix/"", ""status"": 200, ""location"": null}]"
+Local redirect,/services.html,301,,"[{""path"": ""/services.html"", ""status"": 301, ""location"": ""/services/""}, {""path"": ""/services/"", ""status"": 200, ""location"": null}]"
+Local redirect,/services/index.html,301,,"[{""path"": ""/services/index.html"", ""status"": 301, ""location"": ""/services/""}, {""path"": ""/services/"", ""status"": 200, ""location"": null}]"
+Local redirect,/sitemap.xml,301,,"[{""path"": ""/sitemap.xml"", ""status"": 301, ""location"": ""/sitemap-index.xml""}, {""path"": ""/sitemap-index.xml"", ""status"": 200, ""location"": null}]"
+Local redirect,/sitemap/,301,,"[{""path"": ""/sitemap/"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions.html,301,,"[{""path"": ""/solutions.html"", ""status"": 301, ""location"": ""/solutions/""}, {""path"": ""/solutions/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-audit-trail/,301,,"[{""path"": ""/solutions/ai-audit-trail/"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-evidence-file/,301,,"[{""path"": ""/solutions/ai-evidence-file/"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-firewall/,301,,"[{""path"": ""/solutions/ai-firewall/"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-governance-platform/,301,,"[{""path"": ""/solutions/ai-governance-platform/"", ""status"": 301, ""location"": ""/products/""}, {""path"": ""/products/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-risk-classification/,301,,"[{""path"": ""/solutions/ai-risk-classification/"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/ai-use-case-discovery/,301,,"[{""path"": ""/solutions/ai-use-case-discovery/"", ""status"": 301, ""location"": ""/products/""}, {""path"": ""/products/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/banking-ai-governance/,301,,"[{""path"": ""/solutions/banking-ai-governance/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/banking-ai-governance/khobar/,301,,"[{""path"": ""/solutions/banking-ai-governance/khobar/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/banking-ai-governance/riyadh/,301,,"[{""path"": ""/solutions/banking-ai-governance/riyadh/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/continuous-ai-governance/,301,,"[{""path"": ""/solutions/continuous-ai-governance/"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/enterprise.html,301,,"[{""path"": ""/solutions/enterprise.html"", ""status"": 301, ""location"": ""/solutions/enterprise/""}, {""path"": ""/solutions/enterprise/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/enterprise/index.html,301,,"[{""path"": ""/solutions/enterprise/index.html"", ""status"": 301, ""location"": ""/solutions/enterprise/""}, {""path"": ""/solutions/enterprise/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/finance.html,301,,"[{""path"": ""/solutions/finance.html"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/finance/index.html,301,,"[{""path"": ""/solutions/finance/index.html"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/government-ai-governance/,301,,"[{""path"": ""/solutions/government-ai-governance/"", ""status"": 301, ""location"": ""/solutions/government/""}, {""path"": ""/solutions/government/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/government-ai-governance/dammam/,301,,"[{""path"": ""/solutions/government-ai-governance/dammam/"", ""status"": 301, ""location"": ""/solutions/government/""}, {""path"": ""/solutions/government/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/government-ai-governance/madinah/,301,,"[{""path"": ""/solutions/government-ai-governance/madinah/"", ""status"": 301, ""location"": ""/solutions/government/""}, {""path"": ""/solutions/government/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/government.html,301,,"[{""path"": ""/solutions/government.html"", ""status"": 301, ""location"": ""/solutions/government/""}, {""path"": ""/solutions/government/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/government/index.html,301,,"[{""path"": ""/solutions/government/index.html"", ""status"": 301, ""location"": ""/solutions/government/""}, {""path"": ""/solutions/government/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/healthcare-ai-governance/,301,,"[{""path"": ""/solutions/healthcare-ai-governance/"", ""status"": 301, ""location"": ""/solutions/healthcare/""}, {""path"": ""/solutions/healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/healthcare-ai-governance/jeddah/,301,,"[{""path"": ""/solutions/healthcare-ai-governance/jeddah/"", ""status"": 301, ""location"": ""/solutions/healthcare/""}, {""path"": ""/solutions/healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/healthcare-ai-governance/mecca/,301,,"[{""path"": ""/solutions/healthcare-ai-governance/mecca/"", ""status"": 301, ""location"": ""/solutions/healthcare/""}, {""path"": ""/solutions/healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/healthcare.html,301,,"[{""path"": ""/solutions/healthcare.html"", ""status"": 301, ""location"": ""/solutions/healthcare/""}, {""path"": ""/solutions/healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/healthcare/index.html,301,,"[{""path"": ""/solutions/healthcare/index.html"", ""status"": 301, ""location"": ""/solutions/healthcare/""}, {""path"": ""/solutions/healthcare/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/human-approval-layer/,301,,"[{""path"": ""/solutions/human-approval-layer/"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/index.html,301,,"[{""path"": ""/solutions/index.html"", ""status"": 301, ""location"": ""/solutions/""}, {""path"": ""/solutions/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/manufacturing-ai-governance/,301,,"[{""path"": ""/solutions/manufacturing-ai-governance/"", ""status"": 301, ""location"": ""/solutions/manufacturing/""}, {""path"": ""/solutions/manufacturing/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/manufacturing.html,301,,"[{""path"": ""/solutions/manufacturing.html"", ""status"": 301, ""location"": ""/solutions/manufacturing/""}, {""path"": ""/solutions/manufacturing/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/manufacturing/index.html,301,,"[{""path"": ""/solutions/manufacturing/index.html"", ""status"": 301, ""location"": ""/solutions/manufacturing/""}, {""path"": ""/solutions/manufacturing/"", ""status"": 200, ""location"": null}]"
+Local redirect,/solutions/policy-to-control-mapping/,301,,"[{""path"": ""/solutions/policy-to-control-mapping/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/terms.html,301,,"[{""path"": ""/terms.html"", ""status"": 301, ""location"": ""/terms/""}, {""path"": ""/terms/"", ""status"": 200, ""location"": null}]"
+Local redirect,/terms/index.html,301,,"[{""path"": ""/terms/index.html"", ""status"": 301, ""location"": ""/terms/""}, {""path"": ""/terms/"", ""status"": 200, ""location"": null}]"
+Local redirect,/tools/ai-risk-register/,301,,"[{""path"": ""/tools/ai-risk-register/"", ""status"": 301, ""location"": ""/resources/ai-risk-register/""}, {""path"": ""/resources/ai-risk-register/"", ""status"": 200, ""location"": null}]"
+Local redirect,/trust.html,301,,"[{""path"": ""/trust.html"", ""status"": 301, ""location"": ""/trust/""}, {""path"": ""/trust/"", ""status"": 200, ""location"": null}]"
+Local redirect,/trust/index.html,301,,"[{""path"": ""/trust/index.html"", ""status"": 301, ""location"": ""/trust/""}, {""path"": ""/trust/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ndmo-roles-requirements-guide/,301,,"[{""path"": ""/blog/ndmo-roles-requirements-guide/"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-regulators-map/""}, {""path"": ""/knowledge/saudi-ai-regulators-map/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/nca-cybersecurity-requirements-saudi/,301,,"[{""path"": ""/blog/nca-cybersecurity-requirements-saudi/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-audit-checklist-preparedness/,301,,"[{""path"": ""/blog/sdaia-audit-checklist-preparedness/"", ""status"": 301, ""location"": ""/knowledge/sdaia-ai-ethics-self-assessment/""}, {""path"": ""/knowledge/sdaia-ai-ethics-self-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-firewall-why-you-need-it/,301,,"[{""path"": ""/blog/ai-firewall-why-you-need-it/"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sama-ai/,301,,"[{""path"": ""/blog/sama-ai/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sama-ai-risk/,301,,"[{""path"": ""/blog/sama-ai-risk/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sama-ai-implementation/,301,,"[{""path"": ""/blog/sama-ai-implementation/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/answer/sama-ai/,301,,"[{""path"": ""/answer/sama-ai/"", ""status"": 301, ""location"": ""/solutions/finance/""}, {""path"": ""/solutions/finance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-impact/,301,,"[{""path"": ""/blog/pdpl-impact/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-ai-safety/,301,,"[{""path"": ""/blog/pdpl-ai-safety/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-ai-compliance-guide/,301,,"[{""path"": ""/blog/pdpl-ai-compliance-guide/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-and-ai-saudi/,301,,"[{""path"": ""/blog/pdpl-and-ai-saudi/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-employee-data-rights-saudi/,301,,"[{""path"": ""/blog/pdpl-employee-data-rights-saudi/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/appointing-dpo-saudi-data-protection/,301,,"[{""path"": ""/blog/appointing-dpo-saudi-data-protection/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/data-processing-agreement/,301,,"[{""path"": ""/data-processing-agreement/"", ""status"": 301, ""location"": ""/knowledge/pdpl-and-ai/""}, {""path"": ""/knowledge/pdpl-and-ai/"", ""status"": 200, ""location"": null}]"
+Local redirect,/hub/,301,,"[{""path"": ""/hub/"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/,301,,"[{""path"": ""/blog/"", ""status"": 301, ""location"": ""/docs/""}, {""path"": ""/docs/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/audit/,301,,"[{""path"": ""/kernel/audit/"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/chat/,301,,"[{""path"": ""/kernel/chat/"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/approvals/,301,,"[{""path"": ""/kernel/approvals/"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/stats/,301,,"[{""path"": ""/kernel/stats/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/eval/,301,,"[{""path"": ""/kernel/eval/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/kernel/datasets/,301,,"[{""path"": ""/kernel/datasets/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/kernel-redteam/,301,,"[{""path"": ""/docs/kernel-redteam/"", ""status"": 301, ""location"": ""/knowledge/prompt-injection/""}, {""path"": ""/knowledge/prompt-injection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/kernel-playground/,301,,"[{""path"": ""/docs/kernel-playground/"", ""status"": 301, ""location"": ""/kernel/""}, {""path"": ""/kernel/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/nca-ecc-ai-controls/,301,,"[{""path"": ""/docs/nca-ecc-ai-controls/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/nca-ecc-ai-guide/,301,,"[{""path"": ""/docs/nca-ecc-ai-guide/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/docs/sdaia-generative-ai-guidelines/,301,,"[{""path"": ""/docs/sdaia-generative-ai-guidelines/"", ""status"": 301, ""location"": ""/knowledge/sdaia-generative-ai-guidelines/""}, {""path"": ""/knowledge/sdaia-generative-ai-guidelines/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ecc-audit/,301,,"[{""path"": ""/blog/ecc-audit/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ecc-vs-cscc-cybersecurity-controls/,301,,"[{""path"": ""/blog/ecc-vs-cscc-cybersecurity-controls/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/nca-ecc-ai-controls-guide/,301,,"[{""path"": ""/blog/nca-ecc-ai-controls-guide/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/cloud-cybersecurity-controls-ccc-saudi/,301,,"[{""path"": ""/blog/cloud-cybersecurity-controls-ccc-saudi/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/answer/nca-compliance/,301,,"[{""path"": ""/answer/nca-compliance/"", ""status"": 301, ""location"": ""/knowledge/ai-cybersecurity-nca/""}, {""path"": ""/knowledge/ai-cybersecurity-nca/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/best-ai-companies-saudi-2026/,301,,"[{""path"": ""/blog/best-ai-companies-saudi-2026/"", ""status"": 301, ""location"": ""/knowledge/choose-ai-governance-platform/""}, {""path"": ""/knowledge/choose-ai-governance-platform/"", ""status"": 200, ""location"": null}]"
+Local redirect,/assessment/ai-governance-readiness/,301,,"[{""path"": ""/assessment/ai-governance-readiness/"", ""status"": 301, ""location"": ""/docs/topics/ai-governance/""}, {""path"": ""/docs/topics/ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/en/cookie-policy/,301,,"[{""path"": ""/en/cookie-policy/"", ""status"": 301, ""location"": ""/privacy/""}, {""path"": ""/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/privacy-cookies/,301,,"[{""path"": ""/privacy-cookies/"", ""status"": 301, ""location"": ""/privacy/""}, {""path"": ""/privacy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-allam-model-enterprise/,301,,"[{""path"": ""/blog/sdaia-allam-model-enterprise/"", ""status"": 301, ""location"": ""/knowledge/sdaia-generative-ai-guidelines/""}, {""path"": ""/knowledge/sdaia-generative-ai-guidelines/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-ecommerce-saudi/,301,,"[{""path"": ""/blog/ai-ecommerce-saudi/"", ""status"": 301, ""location"": ""/solutions/enterprise/""}, {""path"": ""/solutions/enterprise/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/hidden-ai-risks-saudi-organizations/,301,,"[{""path"": ""/blog/hidden-ai-risks-saudi-organizations/"", ""status"": 301, ""location"": ""/knowledge/ai-risk-assessment/""}, {""path"": ""/knowledge/ai-risk-assessment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/shadow-ai-discovery-saudi-company/,301,,"[{""path"": ""/blog/shadow-ai-discovery-saudi-company/"", ""status"": 301, ""location"": ""/knowledge/shadow-ai-detection/""}, {""path"": ""/knowledge/shadow-ai-detection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ai-red-teaming-security-testing/,301,,"[{""path"": ""/blog/ai-red-teaming-security-testing/"", ""status"": 301, ""location"": ""/knowledge/prompt-injection/""}, {""path"": ""/knowledge/prompt-injection/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/ndmo-data-governance-saudi/,301,,"[{""path"": ""/blog/ndmo-data-governance-saudi/"", ""status"": 301, ""location"": ""/knowledge/data-governance-vs-ai-governance/""}, {""path"": ""/knowledge/data-governance-vs-ai-governance/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/iso-27001-vs-iso-42001-ai-governance/,301,,"[{""path"": ""/blog/iso-27001-vs-iso-42001-ai-governance/"", ""status"": 301, ""location"": ""/knowledge/iso-42001-saudi/""}, {""path"": ""/knowledge/iso-42001-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/iso-42001-certification-cost-saudi/,301,,"[{""path"": ""/blog/iso-42001-certification-cost-saudi/"", ""status"": 301, ""location"": ""/knowledge/iso-42001-saudi/""}, {""path"": ""/knowledge/iso-42001-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/iso-42001-sdaia-alignment-saudi/,301,,"[{""path"": ""/blog/iso-42001-sdaia-alignment-saudi/"", ""status"": 301, ""location"": ""/knowledge/iso-42001-saudi/""}, {""path"": ""/knowledge/iso-42001-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-international-standards-unesco-oecd/,301,,"[{""path"": ""/blog/sdaia-international-standards-unesco-oecd/"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-ethics-principles/""}, {""path"": ""/knowledge/saudi-ai-ethics-principles/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/saudi-ai-landscape-sdaia-humain-allam-scai/,301,,"[{""path"": ""/blog/saudi-ai-landscape-sdaia-humain-allam-scai/"", ""status"": 301, ""location"": ""/knowledge/saudi-ai-regulators-map/""}, {""path"": ""/knowledge/saudi-ai-regulators-map/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/arabic-chatbot-customer-service-saudi/,301,,"[{""path"": ""/blog/arabic-chatbot-customer-service-saudi/"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/category/data-security/,301,,"[{""path"": ""/blog/category/data-security/"", ""status"": 301, ""location"": ""/docs/topics/ai-data-security/""}, {""path"": ""/docs/topics/ai-data-security/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/category/%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/,301,,"[{""path"": ""/blog/category/%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/"", ""status"": 301, ""location"": ""/docs/topics/ai-data-security/""}, {""path"": ""/docs/topics/ai-data-security/"", ""status"": 200, ""location"": null}]"
+Local redirect,/hub/sdaia-ai-risk-management/,301,,"[{""path"": ""/hub/sdaia-ai-risk-management/"", ""status"": 301, ""location"": ""/docs/topics/ai-risk/""}, {""path"": ""/docs/topics/ai-risk/"", ""status"": 200, ""location"": null}]"
+Local redirect,/authors/compliance-officer/,301,,"[{""path"": ""/authors/compliance-officer/"", ""status"": 301, ""location"": ""/authors/""}, {""path"": ""/authors/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/pdpl-cross-border-data-transfer-ai/,301,,"[{""path"": ""/blog/pdpl-cross-border-data-transfer-ai/"", ""status"": 301, ""location"": ""/knowledge/ai-data-residency-saudi/""}, {""path"": ""/knowledge/ai-data-residency-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/blog/sdaia-generative-ai-guidelines-practical-compliance/,301,,"[{""path"": ""/blog/sdaia-generative-ai-guidelines-practical-compliance/"", ""status"": 301, ""location"": ""/knowledge/sdaia-generative-ai-guidelines/""}, {""path"": ""/knowledge/sdaia-generative-ai-guidelines/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/nist-ai-rmf-saudi.html,301,,"[{""path"": ""/knowledge/nist-ai-rmf-saudi.html"", ""status"": 301, ""location"": ""/knowledge/nist-ai-rmf-saudi/""}, {""path"": ""/knowledge/nist-ai-rmf-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/knowledge/nist-ai-rmf-saudi/index.html,301,,"[{""path"": ""/knowledge/nist-ai-rmf-saudi/index.html"", ""status"": 301, ""location"": ""/knowledge/nist-ai-rmf-saudi/""}, {""path"": ""/knowledge/nist-ai-rmf-saudi/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab.html,301,,"[{""path"": ""/governance-lab.html"", ""status"": 301, ""location"": ""/governance-lab/""}, {""path"": ""/governance-lab/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/index.html,301,,"[{""path"": ""/governance-lab/index.html"", ""status"": 301, ""location"": ""/governance-lab/""}, {""path"": ""/governance-lab/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/approval-information.html,301,,"[{""path"": ""/governance-lab/approval-information.html"", ""status"": 301, ""location"": ""/governance-lab/approval-information/""}, {""path"": ""/governance-lab/approval-information/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/approval-information/index.html,301,,"[{""path"": ""/governance-lab/approval-information/index.html"", ""status"": 301, ""location"": ""/governance-lab/approval-information/""}, {""path"": ""/governance-lab/approval-information/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/approval-review.html,301,,"[{""path"": ""/governance-lab/approval-review.html"", ""status"": 301, ""location"": ""/governance-lab/approval-review/""}, {""path"": ""/governance-lab/approval-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/approval-review/index.html,301,,"[{""path"": ""/governance-lab/approval-review/index.html"", ""status"": 301, ""location"": ""/governance-lab/approval-review/""}, {""path"": ""/governance-lab/approval-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/chat-request-review.html,301,,"[{""path"": ""/governance-lab/chat-request-review.html"", ""status"": 301, ""location"": ""/governance-lab/chat-request-review/""}, {""path"": ""/governance-lab/chat-request-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/chat-request-review/index.html,301,,"[{""path"": ""/governance-lab/chat-request-review/index.html"", ""status"": 301, ""location"": ""/governance-lab/chat-request-review/""}, {""path"": ""/governance-lab/chat-request-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/chat-response-review.html,301,,"[{""path"": ""/governance-lab/chat-response-review.html"", ""status"": 301, ""location"": ""/governance-lab/chat-response-review/""}, {""path"": ""/governance-lab/chat-response-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/chat-response-review/index.html,301,,"[{""path"": ""/governance-lab/chat-response-review/index.html"", ""status"": 301, ""location"": ""/governance-lab/chat-response-review/""}, {""path"": ""/governance-lab/chat-response-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/evidence-export.html,301,,"[{""path"": ""/governance-lab/evidence-export.html"", ""status"": 301, ""location"": ""/governance-lab/evidence-export/""}, {""path"": ""/governance-lab/evidence-export/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/evidence-export/index.html,301,,"[{""path"": ""/governance-lab/evidence-export/index.html"", ""status"": 301, ""location"": ""/governance-lab/evidence-export/""}, {""path"": ""/governance-lab/evidence-export/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/evidence-verification.html,301,,"[{""path"": ""/governance-lab/evidence-verification.html"", ""status"": 301, ""location"": ""/governance-lab/evidence-verification/""}, {""path"": ""/governance-lab/evidence-verification/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/evidence-verification/index.html,301,,"[{""path"": ""/governance-lab/evidence-verification/index.html"", ""status"": 301, ""location"": ""/governance-lab/evidence-verification/""}, {""path"": ""/governance-lab/evidence-verification/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/input-policy.html,301,,"[{""path"": ""/governance-lab/input-policy.html"", ""status"": 301, ""location"": ""/governance-lab/input-policy/""}, {""path"": ""/governance-lab/input-policy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/input-policy/index.html,301,,"[{""path"": ""/governance-lab/input-policy/index.html"", ""status"": 301, ""location"": ""/governance-lab/input-policy/""}, {""path"": ""/governance-lab/input-policy/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/output-review.html,301,,"[{""path"": ""/governance-lab/output-review.html"", ""status"": 301, ""location"": ""/governance-lab/output-review/""}, {""path"": ""/governance-lab/output-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/output-review/index.html,301,,"[{""path"": ""/governance-lab/output-review/index.html"", ""status"": 301, ""location"": ""/governance-lab/output-review/""}, {""path"": ""/governance-lab/output-review/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/policy-versioning.html,301,,"[{""path"": ""/governance-lab/policy-versioning.html"", ""status"": 301, ""location"": ""/governance-lab/policy-versioning/""}, {""path"": ""/governance-lab/policy-versioning/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/policy-versioning/index.html,301,,"[{""path"": ""/governance-lab/policy-versioning/index.html"", ""status"": 301, ""location"": ""/governance-lab/policy-versioning/""}, {""path"": ""/governance-lab/policy-versioning/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/risk-matrix.html,301,,"[{""path"": ""/governance-lab/risk-matrix.html"", ""status"": 301, ""location"": ""/governance-lab/risk-matrix/""}, {""path"": ""/governance-lab/risk-matrix/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/risk-matrix/index.html,301,,"[{""path"": ""/governance-lab/risk-matrix/index.html"", ""status"": 301, ""location"": ""/governance-lab/risk-matrix/""}, {""path"": ""/governance-lab/risk-matrix/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/risk-treatment.html,301,,"[{""path"": ""/governance-lab/risk-treatment.html"", ""status"": 301, ""location"": ""/governance-lab/risk-treatment/""}, {""path"": ""/governance-lab/risk-treatment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/risk-treatment/index.html,301,,"[{""path"": ""/governance-lab/risk-treatment/index.html"", ""status"": 301, ""location"": ""/governance-lab/risk-treatment/""}, {""path"": ""/governance-lab/risk-treatment/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/workspace-access.html,301,,"[{""path"": ""/governance-lab/workspace-access.html"", ""status"": 301, ""location"": ""/governance-lab/workspace-access/""}, {""path"": ""/governance-lab/workspace-access/"", ""status"": 200, ""location"": null}]"
+Local redirect,/governance-lab/workspace-access/index.html,301,,"[{""path"": ""/governance-lab/workspace-access/index.html"", ""status"": 301, ""location"": ""/governance-lab/workspace-access/""}, {""path"": ""/governance-lab/workspace-access/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/FIREWALL/,301,,"[{""path"": ""/PRODUCTS/FIREWALL/"", ""status"": 301, ""location"": ""/products/firewall/""}, {""path"": ""/products/firewall/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/FIREWALL?utm_source=fixture&from=%2Fdocs%2F,301,,"[{""path"": ""/PRODUCTS/FIREWALL?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 301, ""location"": ""/products/firewall/?utm_source=fixture&from=%2Fdocs%2F""}, {""path"": ""/products/firewall/?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/LEDGER/,301,,"[{""path"": ""/PRODUCTS/LEDGER/"", ""status"": 301, ""location"": ""/products/ledger/""}, {""path"": ""/products/ledger/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/LEDGER?utm_source=fixture&from=%2Fdocs%2F,301,,"[{""path"": ""/PRODUCTS/LEDGER?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 301, ""location"": ""/products/ledger/?utm_source=fixture&from=%2Fdocs%2F""}, {""path"": ""/products/ledger/?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/HUMAN-GATE/,301,,"[{""path"": ""/PRODUCTS/HUMAN-GATE/"", ""status"": 301, ""location"": ""/products/human-gate/""}, {""path"": ""/products/human-gate/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/HUMAN-GATE?utm_source=fixture&from=%2Fdocs%2F,301,,"[{""path"": ""/PRODUCTS/HUMAN-GATE?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 301, ""location"": ""/products/human-gate/?utm_source=fixture&from=%2Fdocs%2F""}, {""path"": ""/products/human-gate/?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/RISK-ENGINE/,301,,"[{""path"": ""/PRODUCTS/RISK-ENGINE/"", ""status"": 301, ""location"": ""/products/risk-engine/""}, {""path"": ""/products/risk-engine/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/RISK-ENGINE?utm_source=fixture&from=%2Fdocs%2F,301,,"[{""path"": ""/PRODUCTS/RISK-ENGINE?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 301, ""location"": ""/products/risk-engine/?utm_source=fixture&from=%2Fdocs%2F""}, {""path"": ""/products/risk-engine/?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/SECURE-CHAT/,301,,"[{""path"": ""/PRODUCTS/SECURE-CHAT/"", ""status"": 301, ""location"": ""/products/secure-chat/""}, {""path"": ""/products/secure-chat/"", ""status"": 200, ""location"": null}]"
+Local redirect,/PRODUCTS/SECURE-CHAT?utm_source=fixture&from=%2Fdocs%2F,301,,"[{""path"": ""/PRODUCTS/SECURE-CHAT?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 301, ""location"": ""/products/secure-chat/?utm_source=fixture&from=%2Fdocs%2F""}, {""path"": ""/products/secure-chat/?utm_source=fixture&from=%2Fdocs%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/firewall/,302,,"[{""path"": ""/app/lab/firewall/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/ledger/,302,,"[{""path"": ""/app/lab/ledger/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fledger%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fledger%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/human-gate/,302,,"[{""path"": ""/app/lab/human-gate/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fhuman-gate%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fhuman-gate%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/risk-engine/,302,,"[{""path"": ""/app/lab/risk-engine/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Frisk-engine%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Frisk-engine%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/secure-chat/,302,,"[{""path"": ""/app/lab/secure-chat/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fsecure-chat%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fsecure-chat%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/,302,,"[{""path"": ""/app/"", ""status"": 302, ""location"": ""/app/lab/kernel/""}, {""path"": ""/app/lab/kernel/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fkernel%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fkernel%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/lab/,302,,"[{""path"": ""/app/lab/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/trial/,302,,"[{""path"": ""/app/trial/"", ""status"": 302, ""location"": ""/app/lab/""}, {""path"": ""/app/lab/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/settings/,302,,"[{""path"": ""/app/settings/"", ""status"": 302, ""location"": ""/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F""}, {""path"": ""/auth/sign-in/?returnTo=%2Fapp%2Fsettings%2F"", ""status"": 302, ""location"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fsettings%2F""}, {""path"": ""/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fsettings%2F"", ""status"": 200, ""location"": null}]"
+Local guest,/app/api/trial/,401,,[]
+Local guest,/auth/sign-up/,200,,[]

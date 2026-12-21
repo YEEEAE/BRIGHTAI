@@ -1,0 +1,14 @@
+﻿id,phase,severity,description,status,evidence
+EXT-01,SEO-03,P1,تقرير Page Indexing وتوقيت الاكتشاف للصفحات الـ14 وتاريخ آخر جلب للخريطة,PARTIAL,SEO-03-EXECUTION-HANDOFF.md
+EXT-02,SEO-04,P2,انتشار from وscenario. تم التحقق من عودة البحث وcanonical ومرور UTM. مولّد scenario واختبار اختيار السيناريو ما زالا مفتوحين,PARTIAL,BASELINE-AFTER.json
+EXT-03,SEO-05,P2,Core Web Vitals الميدانية. Lighthouse وPageSpeed خارج الدليل المحلي لهذه المرحلة,NOT RUN,SEO-02-TECHNICAL-RECOVERY-REPORT.md
+EXT-04,SEO-06,P2,Keyword Intelligence,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-05,SEO-07,P2,Keyword Cannibalization,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-06,SEO-17 / SEO-18,P2,External Backlinks,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-07,SEO-20,P2,Independent AEO Benchmark,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-08,SEO-21 / SEO-22,P2,Independent GEO Benchmark,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-09,SEO-24,P2,GA4 OAuth وConversion Attribution خارج التحقق المحلي,NOT RUN,../SEO-01/PHASE-RESPONSIBILITY-MATRIX.csv
+EXT-10,Owner / SEO-03,P2,مرور زواحف موثقة عبر Cloudflare وفحص حكم Google Soft 404,PARTIAL,CLOUDFLARE-READONLY.json
+EXT-11,Owner,P2,سبعة ملفات أدلة خام مفهرسة في SEO-01 غير موجودة في نسخة العمل,BLOCKED,SEO-01-PRESERVATION.json
+EXT-12,Owner / Cloudflare,P2,وسيط البريد على Cloudflare يعيد 404 في الطلب المباشر. سلوك رابط البريد في المتصفح مع HTML الحافة يحتاج تأكيدًا,PARTIAL,EDGE-EMAIL.json
+EXT-13,Human Gate / Owner,P1,اختبار إعادة تحميل القرار المسجل فشل في إحدى الجولات المصادقة. نتائج الإعادة والمقارنة المعزولة في دليل الاختبارات,PARTIAL,SEO-REGRESSION-RESULTS.json

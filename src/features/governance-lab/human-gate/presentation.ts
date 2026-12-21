@@ -989,7 +989,7 @@ export const AUDIT_SANITIZATION_VERSION = 'gd17-audit-metadata-v1';
 
 const AUDIT_SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const AUDIT_TOKEN = /^[\x21-\x7E]{1,160}$/;
-const AUDIT_SECRET_VALUE = /(?:bearer\s|sk-[A-Za-z0-9]|gsk_|pk_[A-Za-z0-9]|ghp_|xox[baprs]-|api[_-]?key|secret|password|passwd|token|authorization|cookie)/i;
+const AUDIT_SECRET_VALUE = /(?:^|[^A-Za-z0-9])(?:bearer\s|sk-[A-Za-z0-9]|gsk_|pk_[A-Za-z0-9]|ghp_|xox[baprs]-)|(?:^|[^A-Za-z0-9])(?:api[_-]?key|secret|password|passwd|token|authorization|cookie)(?:$|[^A-Za-z0-9])/i;
 
 function auditString(value: unknown, max = 200): string | null {
   if (typeof value !== 'string') return null;
@@ -1461,9 +1461,9 @@ export function auditRelationships(approval: Approval | null): AuditRelationship
     const previous = index > 0 ? sortedEvents[index - 1] : null;
     let chainLink: AuditTimelineEntry['chainLink'] = 'unknown';
     if (!event.previous_hash && event.sequence_no === 1) chainLink = 'first';
-    else if (previous && event.previous_hash && previous.hash === event.previous_hash
-      && previous.sequence_no === event.sequence_no - 1) chainLink = 'matched';
-    else if (previous && event.previous_hash) chainLink = 'mismatch';
+    else if (previous && event.previous_hash && previous.sequence_no === event.sequence_no - 1) {
+      chainLink = previous.hash === event.previous_hash ? 'matched' : 'mismatch';
+    }
     if (chainLink === 'matched' && previous) {
       edges.push({ from: `event:${previous.id}`, to: `event:${event.id}`, basis: 'previous_hash = بصمة الحدث السابق' });
     }
@@ -1472,6 +1472,15 @@ export function auditRelationships(approval: Approval | null): AuditRelationship
         from: `event:${previous.id}`,
         to: `event:${event.id}`,
         reason: 'قيمة previous_hash لا تطابق بصمة الحدث السابق ضمن أحداث هذا الطلب.',
+      });
+    }
+    if (chainLink === 'unknown' && event.sequence_no > 1) {
+      unconfirmed.push({
+        from: previous ? `event:${previous.id}` : approvalRef,
+        to: `event:${event.id}`,
+        reason: previous && previous.sequence_no !== event.sequence_no - 1
+          ? 'الحدث غير متجاور مع الحدث السابق ضمن أحداث هذا الطلب؛ لا يمكن إثبات الرابط من هذه المجموعة.'
+          : 'لم تتوفر بصمة الحدث السابق ضمن أحداث هذا الطلب؛ لا يمكن إثبات الرابط.',
       });
     }
     return {
@@ -1572,8 +1581,10 @@ export function auditVerificationSummary(approval: Approval | null): AuditVerifi
   const coveredEvents = items.filter(item => item.integrityState === 'VERIFIED').length;
   const integrity = approval.ledger_integrity;
   if (!integrity) return { ...base, totalEvents: items.length, coveredEvents };
-  const checked = Number.isSafeInteger(integrity.checked) && integrity.checked >= 0 ? integrity.checked : null;
-  const index = Number.isSafeInteger(integrity.index) && integrity.index >= 0 ? integrity.index : null;
+  const checked = typeof integrity.checked === 'number'
+    && Number.isSafeInteger(integrity.checked) && integrity.checked >= 0 ? integrity.checked : null;
+  const index = typeof integrity.index === 'number'
+    && Number.isSafeInteger(integrity.index) && integrity.index >= 0 ? integrity.index : null;
   const head = auditString(integrity.head, 64);
   const reason = auditString(integrity.reason, 120);
   const ledgerState = auditString(integrity.state, 32);
@@ -1996,8 +2007,8 @@ export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAudi
 
 export const RECEIPT_KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export function receiptKeyValid(value: string): boolean {
-  return RECEIPT_KEY_PATTERN.test(value.trim());
+export function receiptKeyValid(value: unknown): boolean {
+  return typeof value === 'string' && RECEIPT_KEY_PATTERN.test(value.trim());
 }
 
 export const receiptOperationLabels: Record<string, string> = {

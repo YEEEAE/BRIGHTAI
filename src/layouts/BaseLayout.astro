@@ -8,7 +8,7 @@ import MotionController from '../components/MotionController.astro';
 import { organization } from '../data/organization';
 import { pageDiscovery } from '../data/page-discovery';
 import { brand } from '../data/brand';
-import { isPublicIndexPath, publicSite } from '../server/seo/indexability.mjs';
+import { declaredNoindex, isPublicIndexPath, publicSite } from '../server/seo/indexability.mjs';
 
 interface Crumb { name: string; href?: string }
 interface Props {
@@ -22,12 +22,10 @@ interface Props {
 }
 
 const { title, description: defaultDescription, robots: requestedRobots = 'index, follow', ogType = 'website', breadcrumbs, structuredData } = Astro.props;
-// Public content is always indexable, including parameterized URLs; the clean
-// canonical below consolidates them. Only the account surface stays private.
-const isPrivateRoute = Astro.url.pathname.startsWith('/auth/');
-const robots = isPrivateRoute ? 'noindex, nofollow' : requestedRobots;
 const path = Astro.url.pathname;
-const hasPublicSchema = isPublicIndexPath(path) && !/\bnoindex\b/i.test(robots);
+const canIndex = isPublicIndexPath(path);
+const robots = declaredNoindex(path) ?? (canIndex ? requestedRobots : 'noindex, nofollow');
+const hasPublicSchema = canIndex && !/\bnoindex\b/i.test(robots);
 const description = (hasPublicSchema ? pageDiscovery[path]?.description : undefined) ?? defaultDescription;
 const canonical = new URL(path, publicSite).href;
 const isErrorPage = ['/404', '/404/', '/404.html'].includes(path);
@@ -57,7 +55,21 @@ const collection = declared.find(node => node['@type'] === 'CollectionPage');
 const primary = declared.find(node => node['@type'] !== 'CollectionPage');
 const attached = declared.filter(node => node !== collection && node !== primary);
 const isCollection = Boolean(collection);
-const mainEntity = primary ? { ...primary, '@id': primary['@id'] ?? `${canonical}#main` } : undefined;
+const articlePage = primary?.['@type'] === 'Article'
+  ? primary.mainEntityOfPage as Record<string, unknown> | undefined
+  : undefined;
+const describesCurrentPage = articlePage?.['@id'] === canonical;
+const editorialReview = describesCurrentPage && articlePage?.reviewedBy ? {
+  reviewedBy: articlePage.reviewedBy,
+  lastReviewed: articlePage.lastReviewed,
+  disambiguatingDescription: articlePage.description,
+  citation: articlePage.citation,
+} : {};
+const mainEntity = primary ? {
+  ...primary,
+  '@id': primary['@id'] ?? `${canonical}#main`,
+  ...(describesCurrentPage ? { mainEntityOfPage: { '@id': canonical } } : {}),
+} : undefined;
 const breadcrumb = breadcrumbs && breadcrumbs.length > 1 ? {
   '@type': 'BreadcrumbList',
   '@id': `${canonical}#breadcrumb`,
@@ -76,6 +88,7 @@ const webPage = {
   inLanguage: 'ar-SA',
   isPartOf: { '@id': websiteId },
   publisher: { '@id': organization['@id'] },
+  ...editorialReview,
   ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
   ...(mainEntity ? { mainEntity: { '@id': mainEntity['@id'] } } : {}),
   ...(attached.length ? { about: attached.map((node, index) => ({ '@id': node['@id'] ?? `${canonical}#about-${index + 1}` })) } : {}),

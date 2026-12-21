@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "viewport": 390,
+  "method": "Click a visible preview option. Navigate to the visible CTA href and inspect the guest sign-in landing.",
+  "results": [
+    {
+      "product": "firewall",
+      "path": "/products/firewall/",
+      "previewSelection": "ALLOW",
+      "ctaDestination": "/app/lab/firewall/",
+      "guestLanding": "/auth/sign-up/",
+      "guestReturn": "/app/lab/firewall/",
+      "status": "PASS"
+    },
+    {
+      "product": "risk-engine",
+      "path": "/products/risk-engine/",
+      "previewSelection": "likelihood",
+      "ctaDestination": "/app/lab/risk-engine/",
+      "guestLanding": "/auth/sign-up/",
+      "guestReturn": "/app/lab/risk-engine/",
+      "status": "PASS"
+    },
+    {
+      "product": "human-gate",
+      "path": "/products/human-gate/",
+      "previewSelection": "0",
+      "ctaDestination": "/app/lab/human-gate/",
+      "guestLanding": "/auth/sign-up/",
+      "guestReturn": "/app/lab/human-gate/",
+      "status": "PASS"
+    },
+    {
+      "product": "ledger",
+      "path": "/products/ledger/",
+      "previewSelection": "DEMO-9015",
+      "ctaDestination": "/app/lab/ledger/",
+      "guestLanding": "/auth/sign-up/",
+      "guestReturn": "/app/lab/ledger/",
+      "status": "PASS"
+    },
+    {
+      "product": "secure-chat",
+      "path": "/products/secure-chat/",
+      "previewSelection": "redact",
+      "ctaDestination": "/app/lab/secure-chat/",
+      "guestLanding": "/auth/sign-up/",
+      "guestReturn": "/app/lab/secure-chat/",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

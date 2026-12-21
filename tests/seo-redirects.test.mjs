@@ -80,6 +80,21 @@ test('unsupported methods and unknown paths do not receive public redirects', ()
   assert.equal(publicRedirectForRequest('GET', '/not-an-alias', '?audit=1'), undefined);
 });
 
+test('known case variants use the official public URL without losing context', () => {
+  for (const method of ['GET', 'HEAD']) {
+    for (const source of ['/PRODUCTS/FIREWALL/', '/Products/Firewall']) {
+      assert.deepEqual(publicRedirectForRequest(method, source, query), {
+        status: 301, location: '/products/firewall/' + query,
+      });
+    }
+  }
+  for (const source of ['/PRODUCTS/NOT-A-PRODUCT/', '/APP/LAB/NOT-A-PRODUCT/', '/AUTH/SIGN-UP/'])
+    assert.equal(publicRedirectForRequest('GET', source), undefined);
+  assert.deepEqual(publicRedirectForRequest('GET', '/APP/LAB/FIREWALL/'), {
+    status: 301, location: '/app/lab/firewall/',
+  });
+});
+
 test('lab aliases normalize in one hop and discard unrelated parameters', () => {
   for (const path of ['/DEMO.html', '/APP/LAB/index.HTML', '/Lab/Governance/']) {
     assert.deepEqual(publicRedirectForRequest('GET', path, '?utm_source=test&token=x'),

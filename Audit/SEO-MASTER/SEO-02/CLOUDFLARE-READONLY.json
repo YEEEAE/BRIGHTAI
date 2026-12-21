@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-21T11:21:22.074Z",
+  "domain": "brightai.live",
+  "reads": [
+    {
+      "endpoint": "rulesets",
+      "value": [
+        {
+          "kind": "managed",
+          "phase": "http_request_sanitize"
+        },
+        {
+          "kind": "managed",
+          "phase": "http_response_firewall_custom"
+        },
+        {
+          "kind": "managed",
+          "phase": "http_request_firewall_managed"
+        },
+        {
+          "kind": "managed",
+          "phase": "ddos_l7"
+        },
+        {
+          "kind": "zone",
+          "phase": "http_request_cache_settings"
+        }
+      ]
+    },
+    {
+      "endpoint": "bot_management",
+      "value": {
+        "enable_js": false,
+        "fight_mode": false,
+        "ai_bots_protection": "disabled"
+      }
+    }
+  ],
+  "entrypoints": {
+    "http_request_firewall_custom": "HTTP 404, entrypoint absent",
+    "http_request_firewall_managed": "HTTP 404, entrypoint absent",
+    "http_request_sbfm": "HTTP 400, phase unavailable",
+    "http_request_ratelimit": "HTTP 400, phase unavailable"
+  },
+  "verifiedCrawlerTraffic": "NOT ASSESSED"
+}

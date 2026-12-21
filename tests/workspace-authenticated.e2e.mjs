@@ -268,7 +268,9 @@ try {
   const googlePage = await googleContext.newPage();
   const images = process.env.AUTH_EVIDENCE_DIR;
   const gd16Images = process.env.GD16_EVIDENCE_DIR ?? images;
+  const gd17Images = process.env.GD17_EVIDENCE_DIR ?? join(process.cwd(), 'Audit/R12.8.2-G/evidence/gd17');
   if (gd16Images) await mkdir(gd16Images, { recursive: true });
+  if (gd17Images) await mkdir(gd17Images, { recursive: true });
   if (images) await mkdir(images, { recursive: true });
   const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
   const accessibilityFailures = [];
@@ -691,6 +693,155 @@ try {
       gd16Perf.advisoryCalls = advisoryCalls;
       gd16Perf.evidenceCount = evidenceCount;
       console.log('GD16_PERF', JSON.stringify(gd16Perf));
+      // --- R12.8.2-G-D17 Level-4 Technical Audit & Traceability journey ------
+      const gd17Perf = {};
+      let receiptRequests = 0;
+      googlePage.on('request', request => {
+        if (request.url().includes('/app/api/trial/workspace/receipts/')) receiptRequests += 1;
+      });
+      const gd17SwitchStart = await googlePage.evaluate(() => performance.now());
+      await googlePage.locator('[data-hg-level-btn="4"]').click();
+      await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
+      gd17Perf.levelSwitchMs = Math.round((await googlePage.evaluate(() => performance.now())) - gd17SwitchStart);
+      assert.equal(await googlePage.evaluate(() => document.activeElement?.hasAttribute('data-hg-ta-heading')), true);
+      assert.equal(await googlePage.locator('[data-hg-level-view="1"]').isHidden(), true);
+      assert.equal(await googlePage.locator('[data-hg-level-view="2"]').isHidden(), true);
+      assert.equal(await googlePage.locator('[data-hg-level-view="3"]').isHidden(), true);
+      assert.equal(await googlePage.locator('[data-hg-case-id]').innerText(), caseIdBefore);
+      assert.equal(advisoryCalls, 2, 'opening technical audit must not call the model');
+      const identifiersText = await googlePage.locator('[data-hg-ta-identifiers]').innerText();
+      assert.match(identifiersText, /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
+      assert.ok(identifiersText.includes(caseIdBefore.replace('REQ-', '').toLowerCase()));
+      assert.ok(await googlePage.locator('[data-hg-ta-timestamps]').innerText().then(text => /\d{4}-\d{2}-\d{2}T/.test(text)));
+      assert.ok((await googlePage.locator('[data-hg-ta-policies]').innerText()).length > 0);
+      assert.equal(await googlePage.locator('[data-hg-ta-integrity]').getAttribute('data-integrity'), 'VERIFIED');
+      assert.ok(await googlePage.locator('[data-hg-ta-accountability]').innerText().then(text => text.includes('القرار البشري')));
+      const verifyButtons = googlePage.locator('[data-hg-ta-verify-list] [data-hg-ta-event]');
+      const verifyCount = await verifyButtons.count();
+      assert.ok(verifyCount > 0, 'verification inspector lists recorded events');
+      await verifyButtons.first().focus();
+      await googlePage.keyboard.press('ArrowDown');
+      assert.equal(await googlePage.evaluate(() =>
+        document.activeElement?.hasAttribute('data-hg-ta-event')), true, 'verification list supports arrow navigation');
+      await verifyButtons.first().click();
+      await googlePage.locator('[data-hg-ta-detail]').waitFor({ state: 'visible' });
+      const selectedAuditRef = await googlePage.locator('[data-hg-ta-detail-ref]').innerText();
+      assert.ok(/^event:/.test(selectedAuditRef));
+      assert.ok(await googlePage.locator('[data-hg-ta-detail-facts]').innerText().then(text => text.includes('معرّف الحدث')));
+      assert.equal(await googlePage.locator('[data-hg-ta-copy-hash]').isDisabled(), false);
+      await googlePage.locator('[data-hg-ta-copy-hash]').click();
+      await googlePage.waitForFunction(() => (document.querySelector('[data-hg-ta-copy-status]')?.textContent ?? '').length > 0);
+      assert.equal(advisoryCalls, 2, 'copy must not call the model');
+      const timelineButtons = googlePage.locator('[data-hg-ta-timeline] [data-hg-ta-node]');
+      assert.ok(await timelineButtons.count() > 0, 'timeline renders recorded events');
+      assert.ok((await googlePage.locator('[data-hg-ta-nodes] [data-hg-ta-node]').count()) > 0);
+      assert.ok((await googlePage.locator('[data-hg-ta-edges] li').count()) > 0);
+      assert.ok(await googlePage.locator('[data-hg-ta-inference]').innerText()
+        .then(text => text.includes('لا استدلال اصطناعي مسجّل')));
+      // Governed metadata disclosure: allowlisted JSON, persisted state.
+      const metadataBody = googlePage.locator('[data-hg-ta-metadata-body]');
+      const metadataToggle = googlePage.locator('[data-hg-ta-metadata-toggle]');
+      assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'true');
+      const metadataParsed = JSON.parse(await metadataBody.innerText());
+      assert.equal(metadataParsed.sanitization.version, 'gd17-audit-metadata-v1');
+      assert.ok(!('title' in metadataParsed.case) && !('description' in metadataParsed.case));
+      assert.ok(metadataParsed.sanitization.redacted_field_count > 0);
+      const metadataStart = await googlePage.evaluate(() => performance.now());
+      await metadataToggle.click();
+      assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'false');
+      assert.equal(await metadataBody.isHidden(), true);
+      gd17Perf.metadataToggleMs = Math.round((await googlePage.evaluate(() => performance.now())) - metadataStart);
+      await metadataToggle.click();
+      assert.equal(await metadataToggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(await metadataBody.isVisible(), true);
+      // Receipt inspector: invalid key sends no request; committed receipt
+      // resolves; a lost response stays unknown without automatic retry.
+      const receiptInput = googlePage.locator('[data-hg-ta-receipt-key]');
+      const receiptResult = googlePage.locator('[data-hg-ta-receipt-result]');
+      await receiptInput.fill('not-a-uuid');
+      await googlePage.locator('[data-hg-ta-receipt-check]').click();
+      await googlePage.waitForFunction(() => (document.querySelector('[data-hg-ta-receipt-result]')?.textContent ?? '').includes('UUID'));
+      assert.equal(receiptRequests, 0, 'invalid receipt key must not hit the server');
+      const receiptKey = await googlePage.evaluate(async () => {
+        const tokenResponse = await fetch('/auth/api/token/', { headers: { 'X-Force-Fetch': 'true' } });
+        const token = (await tokenResponse.json()).token;
+        const key = crypto.randomUUID();
+        const response = await fetch('/app/api/trial/workspace/assets/', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'Idempotency-Key': key },
+          body: JSON.stringify({ name: 'أصل إيصال GD17', purpose: 'تحقق من الإيصال في المستوى الرابع.' }),
+        });
+        return { key, status: response.status, body: await response.json() };
+      });
+      assert.equal(receiptKey.status, 200);
+      await receiptInput.fill(receiptKey.key);
+      const receiptStart = await googlePage.evaluate(() => performance.now());
+      await googlePage.locator('[data-hg-ta-receipt-check]').click();
+      await googlePage.waitForFunction(() => (document.querySelector('[data-hg-ta-receipt-result]')?.textContent ?? '').includes('COMMITTED'));
+      gd17Perf.receiptCheckMs = Math.round((await googlePage.evaluate(() => performance.now())) - receiptStart);
+      const receiptText = await receiptResult.innerText();
+      assert.ok(receiptText.includes('إنشاء أصل'));
+      assert.ok(receiptText.includes(receiptKey.body.asset.id));
+      assert.equal(receiptRequests, 1);
+      const failedReceiptKey = randomUUID();
+      let failedReceiptRequests = 0;
+      await googlePage.route('**/app/api/trial/workspace/receipts/**', async route => {
+        failedReceiptRequests += 1;
+        await route.abort('failed');
+      }, { times: 1 });
+      await receiptInput.fill(failedReceiptKey);
+      await googlePage.locator('[data-hg-ta-receipt-check]').click();
+      await googlePage.waitForFunction(() => /غير مؤكدة|تعذر قراءة الإيصال|تعذر الاتصال/.test(
+        document.querySelector('[data-hg-ta-receipt-result]')?.textContent ?? ''));
+      assert.equal(await receiptResult.getAttribute('data-state'), 'ERROR');
+      assert.equal(failedReceiptRequests, 1);
+      await delay(400);
+      assert.equal(failedReceiptRequests, 1, 'receipt read is not retried automatically');
+      assert.ok(!(await receiptResult.innerText()).includes('COMMITTED'));
+      assert.equal(advisoryCalls, 2, 'receipt inspection must not call the model');
+      // Visual evidence + responsive + axe for Level 4.
+      if (gd17Images) await googlePage.screenshot({ path: join(gd17Images, 'gd17-technical-audit-390-light.png'), fullPage: true });
+      const auditAxe = await new AxeBuilder({ page: googlePage })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .include('[data-hg-level-view="4"]').analyze();
+      assert.deepEqual(auditAxe.violations.map(({ id }) => id), []);
+      console.log('PASS axe Human Gate technical audit');
+      for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
+        await googlePage.setViewportSize({ width, height: 900 });
+        for (const theme of ['light', 'dark']) {
+          await googlePage.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+          await googlePage.evaluate(value => { document.body.dataset.aigasTheme = value; }, theme);
+          assert.equal(await googlePage.evaluate(() =>
+            document.documentElement.scrollWidth <= innerWidth), true, `technical audit ${width} ${theme}`);
+          if (gd17Images && [320, 390, 1024, 1440, 1920].includes(width)) {
+            await googlePage.screenshot({ path: join(gd17Images, `gd17-technical-audit-${width}-${theme}.png`), fullPage: true });
+          }
+        }
+      }
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      await googlePage.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+      await googlePage.evaluate(() => { document.body.dataset.aigasTheme = 'light'; });
+      // Context persistence: level, selected audit reference and metadata state.
+      await googlePage.locator('[data-hg-ta-metadata-toggle]').click();
+      await googlePage.locator('[data-hg-ta-verify-list] [data-hg-ta-event]').first().click();
+      const persistedAuditRef = await googlePage.locator('[data-hg-ta-detail-ref]').innerText();
+      await googlePage.reload();
+      await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
+      await googlePage.waitForFunction(expected =>
+        document.querySelector('[data-hg-case-id]')?.textContent !== '—'
+        && document.querySelector('[data-hg-ta-detail-ref]')?.textContent === expected, persistedAuditRef);
+      assert.equal(await googlePage.locator('[data-hg-case-id]').innerText(), caseIdBefore);
+      assert.equal(await googlePage.locator('[data-hg-ta-detail-ref]').innerText(), persistedAuditRef);
+      await googlePage.waitForFunction(() =>
+        document.querySelector('[data-hg-ta-metadata-toggle]')?.getAttribute('aria-expanded') === 'false');
+      assert.equal(await googlePage.locator('[data-hg-ta-metadata-toggle]').getAttribute('aria-expanded'), 'false');
+      assert.equal(advisoryCalls, 2, 'reload restores Level 4 without calling the model');
+      await googlePage.locator('[data-hg-ta-metadata-toggle]').click();
+      assert.equal(await googlePage.locator('[data-hg-ta-metadata-toggle]').getAttribute('aria-expanded'), 'true');
+      gd17Perf.receiptRequests = receiptRequests;
+      gd17Perf.advisoryCalls = advisoryCalls;
+      gd17Perf.verifyCount = verifyCount;
+      console.log('GD17_PERF', JSON.stringify(gd17Perf));
       // Reload resets the transient decision form; restore the GD15
       // precondition (selected decision + rationale) through the UI itself,
       // then return to Level 2 so the shared GD15 journey continues unchanged.

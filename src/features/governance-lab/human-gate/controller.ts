@@ -1,7 +1,7 @@
 import { bindAnalyticalNavigation, captureRecoveryFocus, captureResourceView, LabRequestError } from '../shared/interaction';
 import { loadSelection, saveSelection } from '../shared/selection-store';
 import { renderGenerativeUI, renderRichResponse } from '../../../scripts/ai-response-renderer';
-import { assessmentLink, firewallCheckLink, hasContextParam, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
+import { assessmentLink, firewallCheckLink, hasContextParam, kernelWorkflowLink, ledgerEventLink, readContextParam, recordedApprovalId } from '../shared/contextual-navigation';
 import {
   blockLabels, decisionLabels, eventLabels, firewallLabels, reviewReasonLabels,
   riskLabels, statusLabels,
@@ -10,15 +10,17 @@ import type {
   Approval, Assessment, Asset, Decision, FirewallEvidence, ReviewStatus, WorkspaceServices,
 } from './types';
 import {
-  advisoryIsStale, advisorySnapshotFor, authorityView, compareEvidence, decisionAlternativesView,
+  advisoryIsStale, advisorySnapshotFor, auditAccountability, auditIdentifiers, auditInferenceMetadata,
+  auditPolicyVersions, auditRelationships, auditTimestamps, auditTraceabilityRefs, auditVerificationItems,
+  auditVerificationSummary, authorityView, compareEvidence, decisionAlternativesView,
   decisionIntelligenceFacts, decisionReadinessView, evidenceInventory, evidenceKindLabels,
   evidenceSummaryView, executiveSummaryFacts, filterEvidence, governanceIndicators,
   hasPendingInformation, informationLifecycleView, INTEGRITY_NOTES, integrityStateLabels,
-  missingInformationView, policyContextView, provenanceLabels, riskContextView, sourceProductLabel,
-  timelineView,
+  missingInformationView, policyContextView, provenanceLabels, receiptKeyValid, receiptView,
+  riskContextView, sanitizedAuditMetadata, sourceProductLabel, timelineView,
 } from './presentation';
 import type {
-  AdvisoryContextSnapshot, DecisionAlternativeId, EvidenceItem, IntegrityState,
+  AdvisoryContextSnapshot, AuditNode, DecisionAlternativeId, EvidenceItem, IntegrityState, ReceiptView,
 } from './presentation';
 import { revealAigasSurface } from '../../../scripts/aigas-motion';
 
@@ -92,13 +94,16 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   const linkedApproval = readContextParam('human-gate', 'approval');
   let requestedApproval = hasContextParam('approval');
   let unavailableApproval = false;
-  let storedApproval = requestedApproval ? null : loadSelection('human-gate')?.approvalId;
+  const storedSelection = requestedApproval ? null : loadSelection('human-gate');
+  let storedApproval: string | null = storedSelection?.approvalId ?? null;
   // R12.8.2-G-D15: level + previewed alternative ride along with the approval
   // selection (same namespaced store). Drafts/reasons are never persisted.
   // R12.8.2-G-D16: level 3 restores evidence/event references only; they are
   // revalidated against the selected approval before any use.
-  const storedLevel = !requestedApproval ? loadSelection('human-gate')?.level : undefined;
-  let level: 1 | 2 | 3 = storedLevel === '3' ? 3 : storedLevel === '2' ? 2 : 1;
+  // R12.8.2-G-D17: level 4 restores one opaque audit reference and the
+  // metadata disclosure state only; receipt keys are never persisted.
+  const storedLevel = storedSelection?.level;
+  let level: 1 | 2 | 3 | 4 = storedLevel === '4' ? 4 : storedLevel === '3' ? 3 : storedLevel === '2' ? 2 : 1;
   let selectedAlternative: DecisionAlternativeId | null = null;
   let selectedRiskCell: string | null = null;
   const advisoryContexts = new Map<HTMLElement, AdvisoryContextSnapshot>();
@@ -125,6 +130,15 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     selectedEventRef = stored?.eventRef ?? null;
     evidenceKind = stored?.evidenceKind ?? '';
   }
+  let selectedAuditRef: string | null = storedSelection?.auditRef ?? null;
+  let metadataOpen = storedSelection?.metadataOpen !== false;
+  let receiptBusy = false;
+  let receiptSeq = 0;
+  let receiptState: { state: 'IDLE' | 'CHECKING' | 'INVALID' | 'ERROR' | 'DONE'; key: string | null; view: ReceiptView | null; message: string | null } = {
+    state: 'IDLE', key: null, view: null, message: null,
+  };
+  let detailCopyHash: string | null = null;
+  let detailCopyId: string | null = null;
   let deciding = false;
   let advisoryRequest: object | undefined;
   const asking = () => advisoryRequest !== undefined;
@@ -231,35 +245,78 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   if (eiEvList) bindAnalyticalNavigation(eiEvList, '[data-hg-evidence-item]', 'vertical');
   if (eiTimeline) bindAnalyticalNavigation(eiTimeline, '[data-hg-timeline-item]', 'vertical');
 
+  // --- R12.8.2-G-D17 Level-4 Technical Audit & Traceability hosts ----------
+  const levelView4 = root.querySelector<HTMLElement>('[data-hg-level-view="4"]');
+  const taHeading = root.querySelector<HTMLElement>('[data-hg-ta-heading]');
+  const taIdentifiers = root.querySelector<HTMLElement>('[data-hg-ta-identifiers]');
+  const taTimestamps = root.querySelector<HTMLElement>('[data-hg-ta-timestamps]');
+  const taPolicies = root.querySelector<HTMLElement>('[data-hg-ta-policies]');
+  const taIntegrity = root.querySelector<HTMLElement>('[data-hg-ta-integrity]');
+  const taAccountability = root.querySelector<HTMLElement>('[data-hg-ta-accountability]');
+  const taUnknownOutcome = root.querySelector<HTMLElement>('[data-hg-ta-unknown-outcome]');
+  const taVerifyCount = root.querySelector<HTMLElement>('[data-hg-ta-verify-count]');
+  const taVerifyFailure = root.querySelector<HTMLElement>('[data-hg-ta-verify-failure]');
+  const taVerifyList = root.querySelector<HTMLElement>('[data-hg-ta-verify-list]');
+  const taDetailEmpty = root.querySelector<HTMLElement>('[data-hg-ta-detail-empty]');
+  const taDetail = root.querySelector<HTMLElement>('[data-hg-ta-detail]');
+  const taDetailRef = root.querySelector<HTMLElement>('[data-hg-ta-detail-ref]');
+  const taDetailFacts = root.querySelector<HTMLElement>('[data-hg-ta-detail-facts]');
+  const taDetailIntegrity = root.querySelector<HTMLElement>('[data-hg-ta-detail-integrity]');
+  const taDetailLinks = root.querySelector<HTMLElement>('[data-hg-ta-detail-links]');
+  const taCopyHash = root.querySelector<HTMLButtonElement>('[data-hg-ta-copy-hash]');
+  const taCopyId = root.querySelector<HTMLButtonElement>('[data-hg-ta-copy-id]');
+  const taCopyStatus = root.querySelector<HTMLElement>('[data-hg-ta-copy-status]');
+  const taTimeline = root.querySelector<HTMLElement>('[data-hg-ta-timeline]');
+  const taNodes = root.querySelector<HTMLElement>('[data-hg-ta-nodes]');
+  const taEdges = root.querySelector<HTMLElement>('[data-hg-ta-edges]');
+  const taUnconfirmed = root.querySelector<HTMLElement>('[data-hg-ta-unconfirmed]');
+  const taLinks = root.querySelector<HTMLElement>('[data-hg-ta-links]');
+  const taInference = root.querySelector<HTMLElement>('[data-hg-ta-inference]');
+  const taReceiptForm = root.querySelector<HTMLFormElement>('[data-hg-ta-receipt-form]');
+  const taReceiptKey = root.querySelector<HTMLInputElement>('[data-hg-ta-receipt-key]');
+  const taReceiptCheck = root.querySelector<HTMLButtonElement>('[data-hg-ta-receipt-check]');
+  const taReceiptResult = root.querySelector<HTMLElement>('[data-hg-ta-receipt-result]');
+  const taMetadataToggle = root.querySelector<HTMLButtonElement>('[data-hg-ta-metadata-toggle]');
+  const taMetadataBody = root.querySelector<HTMLElement>('[data-hg-ta-metadata-body]');
+  const taMetadataNote = root.querySelector<HTMLElement>('[data-hg-ta-metadata-note]');
+  if (taVerifyList) bindAnalyticalNavigation(taVerifyList, '[data-hg-ta-event]', 'vertical');
+  if (taTimeline) bindAnalyticalNavigation(taTimeline, '[data-hg-ta-node]', 'vertical');
+  if (taNodes) bindAnalyticalNavigation(taNodes, '[data-hg-ta-node]', 'vertical');
+
   function persistSelection() {
     if (selectedId) saveSelection('human-gate', {
       approvalId: selectedId, level: String(level), alternative: selectedAlternative ?? undefined,
       evidenceRef: selectedEvidenceRef ?? undefined,
       eventRef: selectedEventRef ?? undefined,
       evidenceKind: evidenceKind || undefined,
+      auditRef: selectedAuditRef ?? undefined,
+      metadataOpen,
     });
   }
 
-  function setLevel(next: 1 | 2 | 3, focus = true) {
+  function setLevel(next: 1 | 2 | 3 | 4, focus = true) {
     level = next;
     if (levelView1) levelView1.hidden = next !== 1;
     if (levelView2) levelView2.hidden = next !== 2;
     if (levelView3) levelView3.hidden = next !== 3;
+    if (levelView4) levelView4.hidden = next !== 4;
     for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
       const active = button.dataset.hgLevelBtn === String(next);
       button.classList.toggle('hg-level-current', active);
       if (active) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
     }
     persistSelection();
-    const surface = next === 3 ? levelView3 : next === 2 ? levelView2 : levelView1;
+    const surface = next === 4 ? levelView4 : next === 3 ? levelView3 : next === 2 ? levelView2 : levelView1;
     if (surface) revealAigasSurface(surface);
     if (focus) {
-      if (next === 3) eiHeading?.focus({ preventScroll: false });
+      if (next === 4) taHeading?.focus({ preventScroll: false });
+      else if (next === 3) eiHeading?.focus({ preventScroll: false });
       else if (next === 2) dcHeading?.focus({ preventScroll: false });
       else requestTitle.focus({ preventScroll: false });
     }
     if (next !== 3 && eiInspectorDialog?.open) eiInspectorDialog.close();
     if (next === 3) syncInspectorSurface();
+    if (next === 4) renderAudit(selected());
   }
 
   function showError(message = '') {
@@ -326,8 +383,14 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
       selectedAlternative = null;
       selectedEvidenceRef = null;
       selectedEventRef = null;
+      selectedAuditRef = null;
       compareRef = null;
       inspectorOpen = false;
+      receiptSeq += 1;
+      receiptBusy = false;
+      receiptState = { state: 'IDLE', key: null, view: null, message: null };
+      if (taReceiptKey) taReceiptKey.value = '';
+      if (taCopyStatus) taCopyStatus.textContent = '';
       eiStateText = 'لم يُرسل طلب بعد في هذه المساحة.';
       if (eiError) eiError.textContent = '';
       if (eiQuestions) eiQuestions.value = '';
@@ -626,8 +689,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     const assessmentHref = approval.assessment ? assessmentLink(approval.assessment.id) : null;
     setState('2', assessmentHref, assessmentHref ? 'فتح التقييم المرتبط في محرك المخاطر' : 'لا يوجد تقييم مرتبط بهذا الطلب.');
     setState('3', null, approval ? 'متاح في المستوى 3 داخل هذه المساحة.' : 'اختر طلبًا أولًا.');
-    const ledgerHref = approvalLedgerLink(approval);
-    setState('4', ledgerHref, ledgerHref ? 'فتح حدث إنشاء الطلب في سجل الأدلة' : 'لا يتوفر حدث إنشاء مرتبط.');
+    setState('4', null, approval ? 'متاح في المستوى 4 داخل هذه المساحة.' : 'اختر طلبًا أولًا.');
   }
 
   const dcCategoryLabels: Record<string, string> = {
@@ -1281,6 +1343,544 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     syncInspectorSurface();
   }
 
+  // --- R12.8.2-G-D17 Level-4 Technical Audit & Traceability -----------------
+  // Everything renders from the recorded approval view through pure
+  // derivations; opening, selecting, copying, metadata and the receipt
+  // inspector never post a write and never call the advisory model.
+  const auditKindLabels: Record<AuditNode['kind'], string> = {
+    approval: 'طلب المراجعة',
+    asset: 'أصل',
+    assessment: 'تقييم مخاطر',
+    firewall: 'فحص جدار حماية',
+    event: 'حدث سجل',
+    'information-request': 'طلب معلومات',
+    workflow: 'مسار عمل',
+  };
+  const chainLinkLabels: Record<string, string> = {
+    first: 'أول حدث في السلسلة',
+    matched: 'مرتبط ببصمة الحدث السابق',
+    mismatch: 'previous_hash لا يطابق السابق',
+    unknown: 'الرابط غير متاح',
+  };
+
+  function taFact(label: string, value: string, options: { ltr?: boolean; source?: string } = {}) {
+    const row = factRow(label, value);
+    const dd = row.querySelector('dd');
+    if (dd && options.ltr) dd.dir = 'ltr';
+    if (dd && options.source) dd.append(element('span', 'hg-ta-source', ` · المصدر: ${options.source}`));
+    return row;
+  }
+
+  function integrityTag(state: IntegrityState) {
+    const tag = element('span', 'hg-tag', integrityStateLabels[state]);
+    tag.dataset.integrity = state;
+    return tag;
+  }
+
+  function renderAuditDetail(
+    approval: Approval | null,
+    relationships: ReturnType<typeof auditRelationships>,
+    verificationItems: ReturnType<typeof auditVerificationItems>,
+  ) {
+    if (!taDetail || !taDetailEmpty) return;
+    const node = selectedAuditRef ? relationships.nodes.find(item => item.ref === selectedAuditRef) ?? null : null;
+    const item = selectedAuditRef ? verificationItems.find(entry => entry.ref === selectedAuditRef) ?? null : null;
+    if (!node) {
+      taDetail.hidden = true;
+      taDetailEmpty.hidden = false;
+      detailCopyHash = null;
+      detailCopyId = null;
+      if (taCopyHash) { taCopyHash.disabled = true; taCopyHash.dataset.hgTaCopyValue = ''; }
+      if (taCopyId) { taCopyId.disabled = true; taCopyId.dataset.hgTaCopyValue = ''; }
+      return;
+    }
+    taDetailEmpty.hidden = true;
+    taDetail.hidden = false;
+    if (taDetailRef) taDetailRef.textContent = node.ref;
+    const facts: HTMLElement[] = [
+      taFact('نوع العقدة', auditKindLabels[node.kind]),
+      taFact('العنوان المسجّل', node.label),
+      taFact('الوصف المسجّل', node.detail),
+      taFact('وقت التسجيل', node.recordedAt ?? 'غير مسجّل', { ltr: Boolean(node.recordedAt) }),
+    ];
+    if (node.sequenceNo != null) facts.push(taFact('التسلسل المسجّل', `#${node.sequenceNo}`));
+    for (const fact of node.facts) facts.push(taFact(fact.label, fact.value, { ltr: fact.ltr }));
+    if (item) {
+      facts.push(
+        taFact('معرّف الحدث', item.eventId, { ltr: true }),
+        taFact('المستأجر', item.tenantId ?? 'غير مسجّل', { ltr: Boolean(item.tenantId) }),
+        taFact('الفاعل المسجّل', item.actorRef ?? 'غير مسجّل', { ltr: Boolean(item.actorRef) }),
+        taFact('إصدار السياسة', item.policyVersion ?? 'غير مسجّل'),
+        taFact('المنتج المصدر', item.productOrigin ?? 'غير مسجّل'),
+        taFact('موضع التغطية في نتيجة التحقق', item.coveragePosition == null ? 'غير متاح' : String(item.coveragePosition)),
+        taFact('حالة السلامة', integrityStateLabels[item.integrityState]),
+      );
+    }
+    taDetailFacts?.replaceChildren(...facts);
+    if (taDetailIntegrity) {
+      taDetailIntegrity.replaceChildren();
+      const state = item?.integrityState ?? node.integrityState;
+      if (state) {
+        const line = element('span');
+        line.append(element('strong', undefined, 'حالة السلامة: '), document.createTextNode(integrityStateLabels[state]));
+        taDetailIntegrity.append(line);
+        taDetailIntegrity.append(element('span', undefined, item ? item.integrityNote : INTEGRITY_NOTES[state]));
+      } else {
+        taDetailIntegrity.append(element('span', undefined, 'لا يوجد ادعاء تحقق تشفيري لهذا المورد في العقد الحالي.'));
+      }
+      if (item) {
+        const hashLine = element('span');
+        hashLine.append(document.createTextNode('البصمة المسجلة: '), hashSpan(item.hash));
+        taDetailIntegrity.append(hashLine);
+        const prevLine = element('span');
+        prevLine.append(document.createTextNode('بصمة الحدث السابق: '),
+          item.previousHash ? hashSpan(item.previousHash) : document.createTextNode('لا توجد'));
+        taDetailIntegrity.append(prevLine);
+      }
+    }
+    detailCopyHash = item?.hash ?? null;
+    detailCopyId = item?.eventId ?? (node.kind === 'approval' ? approval?.id ?? null
+      : node.kind === 'asset' ? approval?.asset?.id ?? null
+        : node.kind === 'assessment' ? approval?.assessment?.id ?? null
+          : node.kind === 'firewall' ? approval?.firewall?.check_id ?? approval?.firewall?.evidence_event ?? null
+            : node.kind === 'workflow' ? node.detail
+              : node.ref.split(':').slice(1).join(':') || null);
+    if (taCopyHash) {
+      taCopyHash.disabled = !detailCopyHash;
+      taCopyHash.dataset.hgTaCopyValue = detailCopyHash ?? '';
+    }
+    if (taCopyId) {
+      taCopyId.disabled = !detailCopyId;
+      taCopyId.dataset.hgTaCopyValue = detailCopyId ?? '';
+    }
+    if (taDetailLinks) {
+      taDetailLinks.replaceChildren();
+      const addLink = (href: string | null, label: string) => {
+        if (!href) return;
+        const link = element('a', 'hg-inline-link', label);
+        link.href = href;
+        taDetailLinks.append(link);
+      };
+      if (node.kind === 'event' && item) addLink(ledgerEventLink(item.eventId), 'فتح الحدث في سجل الأدلة');
+      if (node.kind === 'assessment' && approval?.assessment) {
+        addLink(assessmentLink(approval.assessment.id), 'فتح التقييم المرتبط في محرك المخاطر');
+      }
+      if (node.kind === 'firewall' && approval?.firewall?.check_id) {
+        addLink(firewallCheckLink(approval.firewall.check_id), 'فتح فحص جدار الحماية المرتبط');
+      }
+      if (node.kind === 'workflow') addLink(kernelWorkflowLink(node.detail), 'فتح مسار العمل المرتبط في Kernel');
+      if (node.kind === 'approval' && approval) addLink(approvalLedgerLink(approval), 'فتح حدث إنشاء الطلب في سجل الأدلة');
+    }
+  }
+
+  function renderReceipt() {
+    if (!taReceiptResult) return;
+    if (taReceiptCheck) taReceiptCheck.disabled = receiptBusy;
+    if (taReceiptForm) taReceiptForm.setAttribute('aria-busy', String(receiptBusy));
+    taReceiptResult.dataset.state = receiptState.state;
+    taReceiptResult.removeAttribute('aria-busy');
+    if (receiptState.state === 'CHECKING') {
+      taReceiptResult.setAttribute('aria-busy', 'true');
+      taReceiptResult.textContent = 'جارٍ قراءة الإيصال…';
+      return;
+    }
+    if (receiptState.state === 'IDLE') {
+      taReceiptResult.textContent = 'لم يُفحص إيصال بعد.';
+      return;
+    }
+    if (receiptState.state === 'INVALID') {
+      taReceiptResult.textContent = receiptState.message ?? 'معرّف الإيصال غير صالح.';
+      return;
+    }
+    if (receiptState.state === 'ERROR') {
+      taReceiptResult.textContent = receiptState.message ?? 'تعذر قراءة الإيصال.';
+      return;
+    }
+    const view = receiptState.view;
+    if (!view) return;
+    const lines: string[] = [];
+    if (view.state === 'COMMITTED') {
+      lines.push(`الإيصال محفوظ (COMMITTED) · العملية: ${view.operationLabel ?? view.operation} (${view.operation}) · المورد: ${view.resourceId}`);
+    } else if (view.state === 'UNCONFIRMED') {
+      lines.push('لا يوجد إيصال مطابق (UNCONFIRMED)');
+    } else {
+      lines.push('استجابة إيصال غير معتمدة');
+    }
+    lines.push(view.note);
+    taReceiptResult.textContent = lines.join(' — ');
+  }
+
+  function renderAuditMetadata(approval: Approval | null) {
+    if (!taMetadataBody) return;
+    if (taMetadataToggle) {
+      taMetadataToggle.setAttribute('aria-expanded', String(metadataOpen));
+      taMetadataToggle.textContent = metadataOpen ? 'طي الحزمة التقنية' : 'توسيع الحزمة التقنية';
+    }
+    taMetadataBody.hidden = !metadataOpen;
+    if (!approval) {
+      taMetadataBody.textContent = '';
+      if (taMetadataNote) taMetadataNote.textContent = 'اختر طلبًا لعرض البيانات الوصفية المحكومة.';
+      return;
+    }
+    const view = sanitizedAuditMetadata(approval);
+    taMetadataBody.textContent = view ? JSON.stringify(view, null, 2) : '';
+    if (taMetadataNote) {
+      taMetadataNote.textContent = view
+        ? `عرض وصفي محكوم (${view.sanitization.version}) — حقول محجوبة أو محذوفة: ${view.sanitization.redacted_field_count}. ${view.sanitization.note}`
+        : '';
+    }
+  }
+
+  function renderAudit(approval: Approval | null) {
+    if (!levelView4) return;
+    const relationships = auditRelationships(approval);
+    if (approval) {
+      const validRefs = new Set(relationships.nodes.map(node => node.ref));
+      if (selectedAuditRef && !validRefs.has(selectedAuditRef)) {
+        selectedAuditRef = null;
+        detailCopyHash = null;
+        detailCopyId = null;
+      }
+    }
+    const verificationItems = auditVerificationItems(approval);
+    const verificationSummary = auditVerificationSummary(approval);
+
+    if (taIdentifiers) {
+      const rows = auditIdentifiers(approval);
+      taIdentifiers.replaceChildren(...(rows.length
+        ? rows.map(item => taFact(item.label, item.value, { ltr: true, source: item.source }))
+        : [factRow('المعرّفات', approval ? 'لا معرّفات مسجّلة في عرض الطلب.' : 'اختر طلبًا لعرض المعرّفات المصرّح بها.')]));
+    }
+    if (taTimestamps) {
+      const rows = auditTimestamps(approval);
+      taTimestamps.replaceChildren(...(rows.length
+        ? rows.map(item => taFact(item.label, item.iso, { ltr: true, source: item.source }))
+        : [factRow('الطوابع الزمنية', approval ? 'لا طوابع زمنية مسجّلة.' : 'اختر طلبًا لعرض الطوابع الزمنية.')]));
+    }
+    if (taPolicies) {
+      const rows = auditPolicyVersions(approval);
+      taPolicies.replaceChildren(...(rows.length
+        ? rows.map(item => taFact(item.label, item.value ?? 'غير مسجّل', {
+          ltr: Boolean(item.value), source: item.sources.join(' · ') || undefined,
+        }))
+        : [factRow('السياسات', 'اختر طلبًا لعرض إصدارات السياسات المسجّلة.')]));
+    }
+    if (taIntegrity) {
+      taIntegrity.replaceChildren();
+      taIntegrity.dataset.integrity = verificationSummary.state;
+      if (!approval) {
+        taIntegrity.append(element('p', 'hg-dc-note', 'اختر طلبًا لعرض مراجع سلامة السجل.'));
+      } else {
+        const stateLine = element('p', 'hg-ta-state');
+        stateLine.append(element('strong', undefined, 'حالة التحقق: '),
+          document.createTextNode(integrityStateLabels[verificationSummary.state]));
+        taIntegrity.append(stateLine);
+        taIntegrity.append(element('p', 'hg-dc-note', verificationSummary.note));
+        const facts = element('dl', 'hg-dc-facts hg-ta-facts');
+        facts.append(
+          taFact('نتيجة محرك السجل', verificationSummary.ledgerState ?? 'غير متاحة'),
+          taFact('الصفوف التي تحقق منها المحرك',
+            verificationSummary.checked == null ? 'غير متاح' : String(verificationSummary.checked)),
+          taFact('موضع التوقف (index)',
+            verificationSummary.index == null ? 'لا يوجد' : String(verificationSummary.index)),
+          taFact('رأس السلسلة (head)', verificationSummary.head ?? 'غير متاح', { ltr: Boolean(verificationSummary.head) }),
+          taFact('أحداث هذا الطلب المغطاة بالتحقق',
+            `${verificationSummary.coveredEvents} / ${verificationSummary.totalEvents}`),
+          taFact('سبب النتيجة', verificationSummary.reason ?? 'غير مسجّل'),
+        );
+        if (verificationSummary.failure) {
+          facts.append(
+            taFact('موضع الكسر', String(verificationSummary.failure.index)),
+            taFact('الحدث المكسور', verificationSummary.failure.eventRef ?? 'ليس ضمن أحداث هذا الطلب'),
+          );
+        }
+        taIntegrity.append(facts);
+      }
+    }
+    if (taAccountability) {
+      const account = auditAccountability(approval);
+      if (!account) {
+        taAccountability.replaceChildren(factRow('القرار البشري', 'اختر طلبًا لعرض المساءلة المسجّلة.'));
+      } else {
+        taAccountability.replaceChildren(
+          taFact('حالة الطلب المسجّلة (status)', account.status),
+          taFact('الحالة المشتقة المعروضة', statusLabels[account.derivedStatus as ReviewStatus] ?? account.derivedStatus),
+          taFact('القرار البشري المسجّل', account.decisionLabel ?? 'لم يُسجّل قرار بشري بعد'),
+          taFact('الفاعل الذي سجّل القرار', account.decidedBy ?? 'غير مسجّل', { ltr: Boolean(account.decidedBy) }),
+          taFact('مقدّم الطلب', account.requestedBy ?? 'طلب نظامي اصطناعي', { ltr: Boolean(account.requestedBy) }),
+          taFact('هل الفاعل هو مقدّم الطلب؟', account.deciderIsRequester == null
+            ? 'غير محدد من الحقول المسجّلة'
+            : account.deciderIsRequester ? 'نعم — نفس المعرّف المسجّل' : 'لا — فاعل مستقل'),
+          taFact('وقت تسجيل القرار', account.decidedAt ?? 'غير مسجّل', { ltr: Boolean(account.decidedAt) }),
+          taFact('مبرّر القرار المسجّل', account.reason ?? 'غير مسجّل'),
+          taFact('قيد مانع من القرار', account.blockText ?? 'لا قيد مسجّل'),
+          taFact('أهلية القرار للحساب الحالي', account.canDecide ? 'متاحة الآن' : 'غير متاحة الآن'),
+          taFact('حدث القرار المرتبط', account.decisionEvent
+            ? `#${account.decisionEvent.sequenceNo} · ${account.decisionEvent.hash.slice(0, 16)}… · ${integrityStateLabels[account.decisionEvent.integrityState]}`
+            : 'لا حدث قرار مسجّل', { ltr: Boolean(account.decisionEvent) }),
+        );
+      }
+    }
+    if (taUnknownOutcome) {
+      const unknown = Boolean(approval && (unconfirmedDecisions.has(approval.id) || unconfirmedInfo.has(approval.id)))
+        || unconfirmedCreation;
+      taUnknownOutcome.hidden = !unknown;
+      taUnknownOutcome.textContent = unknown
+        ? 'توجد محاولة كتابة سابقة بنتيجة غير مؤكدة في هذا التبويب. لا يُعاد الإرسال تلقائيًا؛ يمكن فحص إيصال بمعرّفه الدقيق أدناه أو تحديث البيانات لمراجعة السجل.'
+        : '';
+    }
+    if (taVerifyCount) {
+      taVerifyCount.textContent = approval
+        ? `${verificationSummary.coveredEvents} / ${verificationItems.length} مغطى`
+        : '—';
+    }
+    if (taVerifyFailure) {
+      const failed = verificationSummary.state === 'VERIFICATION_FAILED';
+      taVerifyFailure.hidden = !failed;
+      taVerifyFailure.textContent = failed ? `فشل التحقق: ${verificationSummary.note}` : '';
+    }
+    if (taVerifyList) {
+      const restore = captureResourceView(taVerifyList, 'data-hg-ta-event');
+      taVerifyList.replaceChildren(...(verificationItems.length ? verificationItems.map(item => {
+        const li = element('li');
+        const button = element('button', 'hg-ev-btn hg-ta-verify-btn');
+        button.type = 'button';
+        button.dataset.hgTaEvent = item.ref;
+        if (item.ref === selectedAuditRef) button.setAttribute('aria-current', 'true');
+        const head = element('span', 'hg-ev-btn-title');
+        const seq = element('span', 'hg-timeline-seq', `#${item.sequenceNo}`);
+        seq.dir = 'ltr';
+        head.append(seq, document.createTextNode(` ${item.label}`));
+        button.append(head);
+        button.append(element('span', 'hg-ev-btn-detail', item.recordedAt));
+        button.append(integrityTag(item.integrityState));
+        li.append(button);
+        return li;
+      }) : [element('li', 'hg-empty', approval ? 'لا أحداث مسجّلة لهذا الطلب.' : 'اختر طلبًا لعرض أحداثه للتحقق.')]));
+      restore();
+    }
+
+    const nodeByRef = new Map(relationships.nodes.map(node => [node.ref, node]));
+    if (taTimeline) {
+      const restore = captureResourceView(taTimeline, 'data-hg-ta-node');
+      taTimeline.replaceChildren(...(relationships.timeline.length ? relationships.timeline.map(entry => {
+        const li = element('li');
+        const button = element('button', 'hg-timeline-btn hg-ta-timeline-btn');
+        button.type = 'button';
+        button.dataset.hgTaNode = entry.ref;
+        if (entry.ref === selectedAuditRef) button.setAttribute('aria-current', 'true');
+        const seq = element('span', 'hg-timeline-seq', `#${entry.sequenceNo}`);
+        seq.dir = 'ltr';
+        button.append(seq);
+        button.append(element('span', undefined, entry.label));
+        button.append(element('span', 'hg-ev-btn-detail', shortTime(entry.recordedAt)));
+        button.append(element('span', 'hg-tag', chainLinkLabels[entry.chainLink] ?? entry.chainLink));
+        button.append(integrityTag(entry.integrityState));
+        li.append(button);
+        return li;
+      }) : [element('li', 'hg-empty', approval ? 'لا أحداث مسجّلة لهذا الطلب.' : 'اختر طلبًا لعرض الخط الزمني.')]));
+      restore();
+    }
+    if (taNodes) {
+      const restore = captureResourceView(taNodes, 'data-hg-ta-node');
+      taNodes.replaceChildren(...(relationships.nodes.length ? relationships.nodes.map(node => {
+        const li = element('li');
+        const button = element('button', 'hg-ev-btn hg-ta-node-btn');
+        button.type = 'button';
+        button.dataset.hgTaNode = node.ref;
+        if (node.ref === selectedAuditRef) button.setAttribute('aria-current', 'true');
+        button.append(element('span', 'hg-ev-btn-title', `${auditKindLabels[node.kind]} · ${node.label}`));
+        button.append(element('span', 'hg-ev-btn-detail', node.detail));
+        const meta = element('span', 'hg-ev-meta');
+        if (node.recordedAt) meta.append(element('span', 'hg-tag', shortTime(node.recordedAt)));
+        if (node.integrityState) meta.append(integrityTag(node.integrityState));
+        button.append(meta);
+        li.append(button);
+        return li;
+      }) : [element('li', 'hg-empty', approval ? 'لا عقد مسجّلة.' : 'اختر طلبًا.')]));
+      restore();
+    }
+    if (taEdges) {
+      taEdges.replaceChildren(...(relationships.edges.length ? relationships.edges.map(edge => {
+        const from = nodeByRef.get(edge.from)?.label ?? edge.from;
+        const to = nodeByRef.get(edge.to)?.label ?? edge.to;
+        const li = element('li');
+        li.append(element('span', 'hg-dc-tag', edge.basis));
+        li.append(document.createTextNode(` ${from} ← ${to}`));
+        return li;
+      }) : [element('li', 'hg-empty', 'لا علاقات مثبتة مسجّلة في بيانات الطلب.')]));
+    }
+    if (taUnconfirmed) {
+      taUnconfirmed.replaceChildren();
+      if (relationships.unconfirmed.length) {
+        const box = element('div', 'hg-ta-unconfirmed');
+        box.append(element('h5', undefined, 'علاقات غير مثبتة (لا تُعرض كعلاقة)'));
+        const list = element('ul', 'hg-dc-list');
+        list.replaceChildren(...relationships.unconfirmed.map(item => {
+          const from = nodeByRef.get(item.from)?.label ?? item.from;
+          const to = nodeByRef.get(item.to)?.label ?? item.to;
+          return element('li', undefined, `${from} ↔ ${to}: ${item.reason}`);
+        }));
+        box.append(list);
+        taUnconfirmed.append(box);
+      }
+    }
+    if (taLinks) {
+      taLinks.replaceChildren();
+      if (approval) {
+        const refs = auditTraceabilityRefs(approval);
+        const seen = new Set<string>();
+        const addLink = (href: string | null, label: string) => {
+          if (!href || seen.has(href)) return;
+          seen.add(href);
+          const link = element('a', 'hg-inline-link', label);
+          link.href = href;
+          taLinks.append(link);
+        };
+        addLink(assessmentLink(refs.assessmentId), 'فتح التقييم المرتبط في محرك المخاطر');
+        addLink(firewallCheckLink(refs.firewallCheckId), 'فتح فحص جدار الحماية المرتبط');
+        addLink(ledgerEventLink(refs.ledgerEventId), 'فتح حدث إنشاء الطلب في سجل الأدلة');
+        for (const workflowId of refs.workflowIds.slice(0, 8)) {
+          addLink(kernelWorkflowLink(workflowId), 'فتح مسار العمل المرتبط في Kernel');
+        }
+        for (const eventId of refs.eventIds.slice(0, 12)) {
+          addLink(ledgerEventLink(eventId), `فتح الحدث ${eventId.slice(0, 8)} في سجل الأدلة`);
+        }
+      }
+    }
+    if (taInference) {
+      const records = auditInferenceMetadata(approval);
+      if (!records.length) {
+        taInference.replaceChildren(element('p', 'hg-empty',
+          approval ? 'لا استدلال اصطناعي مسجّل لهذا الطلب.' : 'اختر طلبًا لعرض بيانات الاستدلال المسجّلة.'));
+      } else {
+        taInference.replaceChildren(...records.map(record => {
+          const card = element('article', 'hg-request-item hg-ta-inference-card');
+          const head = element('div', 'hg-dc-card-head');
+          head.append(element('h5', undefined, `استدلال استشاري · الحدث #${record.sequenceNo}`));
+          head.append(integrityTag(record.integrityState));
+          card.append(head);
+          const facts = element('dl', 'hg-dc-facts hg-ta-facts');
+          const add = (label: string, value: string | number | null, ltr = false) => {
+            if (value === null || value === '') return;
+            facts.append(taFact(label, String(value), { ltr }));
+          };
+          add('مرجع الاستدلال', record.inferenceId, true);
+          add('النموذج المخدوم', record.model);
+          add('النموذج المطلوب', record.requestedModel);
+          add('المزوّد', record.provider);
+          add('المنتج / العملية', record.product && record.operation
+            ? `${record.product} / ${record.operation}` : record.product ?? record.operation);
+          add('إصدار الموجّه', record.promptVersion);
+          add('معرّف الموجّه', record.promptId, true);
+          add('مكتبة الموجّهات', record.promptLibraryVersion);
+          add('بصمة الموجّه', record.promptDigest, true);
+          add('بصمة النظام', record.systemDigest, true);
+          add('زمن الاستجابة (ms)', record.latencyMs);
+          add('رموز الإدخال', record.inputTokens);
+          add('رموز الإخراج', record.outputTokens);
+          add('المحاولات', record.attempts);
+          add('معرّف البوابة', record.gatewayId, true);
+          add('بصمة النموذج', record.modelDigest, true);
+          add('نتيجة التحقق من المخطط', record.validationResult);
+          add('أثر القرار المسجّل', record.decisionEffect);
+          add('سلطة الاستدلال المسجّلة', record.authority
+            ?? (record.advisoryOnly ? 'استشاري فقط (decision_effect = NONE)' : null));
+          add('بصمة المخرجات', record.outputDigest, true);
+          add('بصمة الدليل', record.evidenceHash, true);
+          add('بصمة السياق', record.contextDigest, true);
+          add('رموز السياق', record.contextTokens);
+          add('عدد مصادر المعرفة', record.knowledgeSourceCount);
+          add('بصمة المعرفة', record.knowledgeDigest, true);
+          add('زمن الاسترجاع (ms)', record.retrievalDurationMs);
+          add('عدد استدعاءات الأدوات', record.toolCallCount);
+          card.append(facts);
+          card.append(element('p', 'hg-dc-note', record.advisoryOnly
+            ? 'استدلال استشاري فقط: أثر القرار المسجّل لا شيء ولا يمنح إذنًا. لا استدعاء جديد للنموذج من هذا العرض.'
+            : 'بيانات مسجّلة من حدث استشارة؛ لا يُستنتج منها أثر قرار غير مسجّل. لا استدعاء جديد للنموذج من هذا العرض.'));
+          return card;
+        }));
+      }
+    }
+    renderAuditDetail(approval, relationships, verificationItems);
+    renderReceipt();
+    renderAuditMetadata(approval);
+  }
+
+  function selectAuditNode(ref: string) {
+    selectedAuditRef = ref;
+    if (taCopyStatus) taCopyStatus.textContent = '';
+    persistSelection();
+    renderAudit(selected());
+    const host = root.querySelector<HTMLElement>('[data-hg-level-view="4"]');
+    if (!host) return;
+    for (const button of Array.from(host.querySelectorAll<HTMLButtonElement>('[data-hg-ta-node], [data-hg-ta-event]'))) {
+      if ((button.dataset.hgTaNode ?? button.dataset.hgTaEvent) === ref) {
+        button.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  async function copyAuditValue(button: HTMLButtonElement) {
+    const value = button.dataset.hgTaCopyValue ?? '';
+    if (!value) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(value);
+      if (taCopyStatus) taCopyStatus.textContent = 'نُسخت القيمة إلى الحافظة دون أي استدعاء خارجي.';
+    } catch {
+      if (taCopyStatus) taCopyStatus.textContent = 'تعذر النسخ من المتصفح؛ يمكن تحديد القيمة يدويًا.';
+    }
+  }
+
+  async function checkReceipt() {
+    if (!taReceiptKey || receiptBusy) return;
+    const raw = taReceiptKey.value.trim();
+    if (!receiptKeyValid(raw)) {
+      receiptState = {
+        state: 'INVALID', key: raw || null, view: null,
+        message: 'أدخل معرّف إيصال بصيغة UUID صحيحة (8-4-4-4-12). لم يُرسل أي طلب إلى الخادم.',
+      };
+      renderReceipt();
+      taReceiptKey.focus();
+      return;
+    }
+    if (!services.read) {
+      receiptState = {
+        state: 'ERROR', key: raw, view: null,
+        message: 'قراءة الإيصالات غير متاحة في هذه المساحة؛ لم يُنفّذ أي طلب.',
+      };
+      renderReceipt();
+      return;
+    }
+    receiptBusy = true;
+    const seq = ++receiptSeq;
+    receiptState = { state: 'CHECKING', key: raw, view: null, message: null };
+    renderReceipt();
+    try {
+      const response = await services.read<unknown>(`receipts/${raw}`);
+      if (seq !== receiptSeq || !root.isConnected) return;
+      receiptState = { state: 'DONE', key: raw, view: receiptView(response), message: null };
+    } catch (cause) {
+      if (seq !== receiptSeq || !root.isConnected) return;
+      const message = cause instanceof LabRequestError
+        ? cause.unknownOutcome
+          ? 'نتيجة قراءة الإيصال غير مؤكدة. لا يُعتبر غياب الاستجابة إثباتًا لعدم الحفظ.'
+          : cause.message
+        : 'تعذر قراءة الإيصال الآن.';
+      receiptState = {
+        state: 'ERROR', key: raw, view: null,
+        message: `${message} لم يُنفّذ أي إرسال متكرر تلقائيًا.`,
+      };
+    } finally {
+      if (seq === receiptSeq) {
+        receiptBusy = false;
+        renderReceipt();
+      }
+    }
+  }
+
   function renderQueue() {
     const query = search.value.trim().toLowerCase();
     const status = statusFilter.value;
@@ -1424,6 +2024,7 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     renderProgressCards(approval);
     renderDecisionContext(approval);
     renderInvestigation(approval);
+    renderAudit(approval);
     renderRequest(approval);
     renderOutcome(approval);
     renderEvents(approval);
@@ -1671,24 +2272,58 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     if (dcAdvisoryResult) void requestAdvisory(dcAdvisoryResult);
   });
 
-  // Level navigation (D15/D16): levels 1-3 are in-place views of the same
+  // Level navigation (D15/D16/D17): levels 1-4 are in-place views of the same
   // case under the shared header; level 3 is the evidence investigation
-  // workspace itself, not a jump to another surface.
+  // workspace and level 4 is the technical audit workspace, not jumps to
+  // another surface.
   for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-level-btn]'))) {
     button.addEventListener('click', () => {
       const target = button.dataset.hgLevelBtn;
-      setLevel(target === '3' ? 3 : target === '2' ? 2 : 1);
+      setLevel(target === '4' ? 4 : target === '3' ? 3 : target === '2' ? 2 : 1);
     });
   }
   for (const button of Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hg-goto-level]'))) {
     button.addEventListener('click', () => {
       const target = button.dataset.hgGotoLevel;
-      if (target === '3') setLevel(3);
+      if (target === '4') setLevel(4);
+      else if (target === '3') setLevel(3);
       else if (target === '2') setLevel(2);
       else if (target === '1') setLevel(1);
     });
   }
   if (level !== 1) setLevel(level, false);
+
+  // Level-4 event delegation: selection, copy, receipt inspection and the
+  // governed metadata disclosure. None of these handlers post a write or call
+  // the advisory model.
+  const auditView = levelView4;
+  auditView?.addEventListener('click', event => {
+    const target = event.target as HTMLElement;
+    const nodeButton = target.closest<HTMLButtonElement>('[data-hg-ta-node]');
+    if (nodeButton?.dataset.hgTaNode) {
+      selectAuditNode(nodeButton.dataset.hgTaNode);
+      return;
+    }
+    const eventButton = target.closest<HTMLButtonElement>('[data-hg-ta-event]');
+    if (eventButton?.dataset.hgTaEvent) {
+      selectAuditNode(eventButton.dataset.hgTaEvent);
+      return;
+    }
+    const copyButton = target.closest<HTMLButtonElement>('[data-hg-ta-copy-hash], [data-hg-ta-copy-id]');
+    if (copyButton) {
+      void copyAuditValue(copyButton);
+    }
+  });
+  taReceiptForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    void checkReceipt();
+  });
+  taMetadataToggle?.addEventListener('click', () => {
+    metadataOpen = !metadataOpen;
+    persistSelection();
+    renderAuditMetadata(selected());
+    taMetadataToggle.focus({ preventScroll: true });
+  });
 
   // Alternative preview selection is local only: it never touches the
   // decision radios, the rationale, or any server state.

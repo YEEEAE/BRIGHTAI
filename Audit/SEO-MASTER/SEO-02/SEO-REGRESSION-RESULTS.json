@@ -1,0 +1,297 @@
+{
+  "seoBuild": {
+    "status": "PASS",
+    "publicPages": 83,
+    "ssrIndexablePages": 0
+  },
+  "typecheck": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "hints": 20
+  },
+  "relevantNodeTests": {
+    "total": 66,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 1
+  },
+  "skipped": [
+    "deployed target without an explicitly configured live target for measurement-status-contract"
+  ],
+  "authenticatedSynthetic": {
+    "status": "PARTIAL",
+    "initialPass": {
+      "status": "PASS",
+      "coverage": [
+        "PASS axe Google entry",
+        "PASS axe workspace kernel light",
+        "PASS axe workspace kernel dark",
+        "PASS workspace kernel",
+        "PASS axe workspace kernel/ light",
+        "PASS axe workspace kernel/ dark",
+        "PASS axe dialog kernel/ light",
+        "PASS axe dialog kernel/ dark",
+        "PASS workspace kernel/",
+        "PASS axe workspace firewall/ light",
+        "PASS axe workspace firewall/ dark",
+        "PASS axe dialog firewall/ light",
+        "PASS axe dialog firewall/ dark",
+        "PASS workspace firewall/",
+        "PASS axe workspace risk-engine/ light",
+        "PASS axe workspace risk-engine/ dark",
+        "PASS workspace risk-engine/",
+        "PASS axe human-gate decision dialog",
+        "PASS axe Human Gate investigation",
+        "GD16_PERF {\"levelSwitchMs\":35,\"selectionAndInspectorMs\":160,\"submissionMs\":876,\"advisoryCalls\":2,\"evidenceCount\":10}",
+        "PASS axe Human Gate technical audit",
+        "GD17_PERF {\"levelSwitchMs\":47,\"metadataToggleMs\":27,\"receiptCheckMs\":60,\"receiptRequests\":2,\"advisoryCalls\":2,\"verifyCount\":9}",
+        "GD15_PERF {\"levelSwitchMs\":49,\"advisoryCalls\":2,\"riskVizVisible\":true}",
+        "PASS axe workspace human-gate/ light",
+        "PASS axe workspace human-gate/ dark",
+        "PASS workspace human-gate/",
+        "PASS axe workspace ledger/ light",
+        "PASS axe workspace ledger/ dark",
+        "PASS axe dialog ledger/ light",
+        "PASS axe dialog ledger/ dark",
+        "PASS workspace ledger/",
+        "PASS axe workspace secure-chat/ light",
+        "PASS axe workspace secure-chat/ dark",
+        "PASS axe dialog secure-chat/ light",
+        "PASS axe dialog secure-chat/ dark",
+        "PASS workspace secure-chat/"
+      ]
+    },
+    "failedRun": {
+      "status": "FAIL",
+      "assertion": "Workspace Human Gate recorded decision visible immediately after reload and switching to level 1",
+      "file": "tests/workspace-authenticated.e2e.mjs:910",
+      "selectedLogLines": [
+        "PASS axe Google entry",
+        "PASS axe workspace kernel light",
+        "PASS axe workspace kernel dark",
+        "PASS workspace kernel",
+        "PASS axe workspace kernel/ light",
+        "PASS axe workspace kernel/ dark",
+        "PASS axe dialog kernel/ light",
+        "PASS axe dialog kernel/ dark",
+        "PASS workspace kernel/",
+        "PASS axe workspace firewall/ light",
+        "PASS axe workspace firewall/ dark",
+        "PASS axe dialog firewall/ light",
+        "PASS axe dialog firewall/ dark",
+        "PASS workspace firewall/",
+        "PASS axe workspace risk-engine/ light",
+        "PASS axe workspace risk-engine/ dark",
+        "PASS workspace risk-engine/",
+        "PASS axe human-gate decision dialog",
+        "PASS axe Human Gate investigation",
+        "PASS axe Human Gate technical audit",
+        "GD15_DECISION_INTERCEPT 200",
+        "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+        "    at file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/workspace-authenticated.e2e.mjs:910:14 {"
+      ]
+    },
+    "repeatAfterSeoChanges": {
+      "status": "PASS",
+      "selectedLogLines": [
+        "PASS axe Google entry",
+        "PASS axe workspace kernel light",
+        "PASS axe workspace kernel dark",
+        "PASS workspace kernel",
+        "PASS axe workspace kernel/ light",
+        "PASS axe workspace kernel/ dark",
+        "PASS axe dialog kernel/ light",
+        "PASS axe dialog kernel/ dark",
+        "PASS workspace kernel/",
+        "PASS axe workspace firewall/ light",
+        "PASS axe workspace firewall/ dark",
+        "PASS axe dialog firewall/ light",
+        "PASS axe dialog firewall/ dark",
+        "PASS workspace firewall/",
+        "PASS axe workspace risk-engine/ light",
+        "PASS axe workspace risk-engine/ dark",
+        "PASS workspace risk-engine/",
+        "PASS axe human-gate decision dialog",
+        "PASS axe Human Gate investigation",
+        "PASS axe Human Gate technical audit",
+        "GD15_DECISION_INTERCEPT 200",
+        "PASS axe workspace human-gate/ light",
+        "PASS axe workspace human-gate/ dark",
+        "PASS workspace human-gate/",
+        "PASS axe workspace ledger/ light",
+        "PASS axe workspace ledger/ dark",
+        "PASS axe dialog ledger/ light",
+        "PASS axe dialog ledger/ dark",
+        "PASS workspace ledger/",
+        "PASS axe workspace secure-chat/ light",
+        "PASS axe workspace secure-chat/ dark",
+        "PASS axe dialog secure-chat/ light",
+        "PASS axe dialog secure-chat/ dark",
+        "PASS workspace secure-chat/"
+      ]
+    },
+    "controlWithoutSeoChanges": {
+      "status": "PASS",
+      "method": "Copied current application and tests into a disposable directory and restored only SEO-02 application source files from HEAD",
+      "selectedLogLines": [
+        "PASS axe Google entry",
+        "PASS axe workspace kernel light",
+        "PASS axe workspace kernel dark",
+        "PASS workspace kernel",
+        "PASS axe workspace kernel/ light",
+        "PASS axe workspace kernel/ dark",
+        "PASS axe dialog kernel/ light",
+        "PASS axe dialog kernel/ dark",
+        "PASS workspace kernel/",
+        "PASS axe workspace firewall/ light",
+        "PASS axe workspace firewall/ dark",
+        "PASS axe dialog firewall/ light",
+        "PASS axe dialog firewall/ dark",
+        "PASS workspace firewall/",
+        "PASS axe workspace risk-engine/ light",
+        "PASS axe workspace risk-engine/ dark",
+        "PASS workspace risk-engine/",
+        "PASS axe human-gate decision dialog",
+        "PASS axe Human Gate investigation",
+        "PASS axe Human Gate technical audit",
+        "GD15_DECISION_INTERCEPT 200",
+        "PASS axe workspace human-gate/ light",
+        "PASS axe workspace human-gate/ dark",
+        "PASS workspace human-gate/",
+        "PASS axe workspace ledger/ light",
+        "PASS axe workspace ledger/ dark",
+        "PASS axe dialog ledger/ light",
+        "PASS axe dialog ledger/ dark",
+        "PASS workspace ledger/",
+        "PASS axe workspace secure-chat/ light",
+        "PASS axe workspace secure-chat/ dark",
+        "PASS axe dialog secure-chat/ light",
+        "PASS axe dialog secure-chat/ dark",
+        "PASS workspace secure-chat/"
+      ]
+    },
+    "environment": "Disposable PostgreSQL 18, localhost HTTPS, synthetic Neon Auth, Chromium"
+  },
+  "newRouteNegativeControls": [
+    "Built HTML disagrees with the SEO registry: /seo-discovery-fixture/",
+    "PASS unregistered route refused: prerender=true",
+    "Declare the SSR page policy in the SEO registry: /seo-discovery-fixture",
+    "PASS unregistered route refused: prerender=false"
+  ],
+  "runtimeGate": {
+    "routes": 83,
+    "served200": 83,
+    "sitemap": 83,
+    "robots": 12,
+    "links": 1147,
+    "redirects": 374,
+    "rendered": 83,
+    "products": 5,
+    "blocking": 0
+  },
+  "beforeAfter": [
+    {
+      "metric": "المسارات العامة في السجل",
+      "before": 83,
+      "after": 83,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "GET وHEAD 200 للصفحات المؤهلة",
+      "before": 83,
+      "after": 83,
+      "evidence": "HTTP-VALIDATION.csv"
+    },
+    {
+      "metric": "HTML أولي وعرض فعلي في Chrome",
+      "before": 83,
+      "after": 83,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "روابط ووجهات داخلية فريدة مفحوصة",
+      "before": 1147,
+      "after": 1147,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "روابط داخلية مكسورة أو مراسي غير صالحة",
+      "before": 0,
+      "after": 0,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "404 أو 5xx لمسار رسمي مؤهل",
+      "before": 0,
+      "after": 0,
+      "evidence": "HTTP-VALIDATION.csv"
+    },
+    {
+      "metric": "صفحات 200 تطابق قالب 404 المحلي",
+      "before": 0,
+      "after": 0,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "Canonical مفقود أو غير مطابق",
+      "before": 0,
+      "after": 0,
+      "evidence": "CANONICAL-VALIDATION.csv"
+    },
+    {
+      "metric": "صفحات Sitemap غير صالحة أو خاصة",
+      "before": 0,
+      "after": 0,
+      "evidence": "SITEMAP-VALIDATION.csv"
+    },
+    {
+      "metric": "صفحات مؤهلة عليها noindex",
+      "before": 0,
+      "after": 0,
+      "evidence": "ROBOTS-VALIDATION.csv"
+    },
+    {
+      "metric": "صفحات مستبعدة بلا X-Robots-Tag مطابق",
+      "before": 4,
+      "after": 0,
+      "evidence": "ROBOTS-VALIDATION.csv"
+    },
+    {
+      "metric": "أخطاء صياغة JSON-LD",
+      "before": 0,
+      "after": 0,
+      "evidence": "STRUCTURED-DATA-VALIDATION.csv"
+    },
+    {
+      "metric": "تعريفات WebPage المتعددة على ID واحد",
+      "before": 33,
+      "after": 0,
+      "evidence": "STRUCTURED-DATA-VALIDATION.csv"
+    },
+    {
+      "metric": "عينات أحرف كبيرة بلا 301 إلى الوجهة",
+      "before": 10,
+      "after": 0,
+      "evidence": "HTTP-VALIDATION.csv"
+    },
+    {
+      "metric": "صفحات Metadata غير متناسقة",
+      "before": 0,
+      "after": 0,
+      "evidence": "BASELINE-AFTER.json"
+    },
+    {
+      "metric": "المنتجات التي احتفظت بنص main وروابطه وعناوينه",
+      "before": 5,
+      "after": 5,
+      "evidence": "CONTENT-PRESERVATION.json"
+    },
+    {
+      "metric": "الأخطاء المانعة في تشغيل أمر القبول",
+      "before": 43,
+      "after": 0,
+      "evidence": "SEO-REGRESSION-RESULTS.json"
+    }
+  ]
+}

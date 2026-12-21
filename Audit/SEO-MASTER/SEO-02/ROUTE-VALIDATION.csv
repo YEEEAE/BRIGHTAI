@@ -1,0 +1,638 @@
+﻿url,product,type,policy,liveSitemap,currentProductionStatus,priorProductionStatus,location,localCanonicalRouteStatus,assessment
+http://brightai.live/,,Homepage,INDEX,False,,200,,200,SEO-01 HTTP
+http://www.brightai.live/,,Homepage,INDEX,False,,200,,200,SEO-01 HTTP
+https://brightai.live/,,home,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/404.html,,Error Page,NOINDEX,False,,404,,,SEO-01 HTTP
+https://brightai.live/404/,,Error Page,NOINDEX,False,,404,,,SEO-01 HTTP
+https://brightai.live/PRODUCTS/FIREWALL/,,Public route,REVIEW REQUIRED,False,404,404,,,LIVE HTTP
+https://brightai.live/about.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/about/,,about,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/about/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/answer/ai-firewall-saudi-ar/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/answer/nca-compliance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/answer/pdpl-ai-compliance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/answer/sama-ai/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/api/enterprise-inquiry,,API,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/api/measurement-status,,API,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/api/observability,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/api/public-demo/groq-sandbox,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/api/security/csp-report,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/api/trial-availability,,API,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/api/account/deletion,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/account/export,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/agents/orchestrations,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/agents/runs,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/firewall/agent,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/firewall/evaluate,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/firewall/guarded-executions,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/firewall/rules,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/human-gate/delegations,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/human-gate/policy,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/human-gate/requests,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/health,,API,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/invitations,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/members,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/pilot-report,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/policies,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/products,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/registry,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/kernel/trials,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/ledger/events,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/operator/contracts,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/operator/trials,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/risk-engine/actions,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/risk-engine/assets,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/risk-engine/assist,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/risk-engine/export,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/secure-chat/messages,,API,AUTHENTICATION REQUIRED,False,,405,,,SEO-01 HTTP
+https://brightai.live/app/api/secure-chat/models,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/api/trial,,API,AUTHENTICATION REQUIRED,False,,401,,,SEO-01 HTTP
+https://brightai.live/app/firewall/,firewall,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/human-gate/,human-gate,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/kernel/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/firewall,firewall,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/firewall.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/firewall/,firewall,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/firewall/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/human-gate,human-gate,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/human-gate.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/human-gate/,human-gate,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/human-gate/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/kernel,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/kernel.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/kernel/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/kernel/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/ledger,ledger,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/ledger.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/ledger/,ledger,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/ledger/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/risk-engine,risk-engine,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/risk-engine.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/risk-engine/,risk-engine,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/risk-engine/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/secure-chat,secure-chat,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/secure-chat.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/secure-chat/,secure-chat,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/lab/secure-chat/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/ledger/,ledger,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/operator/trials/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/profile/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/risk-engine/,risk-engine,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/secure-chat/,secure-chat,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/settings/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/trial/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/app/trial/workspace/,,Private Application,AUTHENTICATION REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/assessment/ai-governance-readiness/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/auth/accept-invitation/,,Authentication,NOINDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/auth/google/callback,,Authentication,NOINDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/auth/google/start,,Authentication,NOINDEX,False,,404,,,SEO-01 HTTP
+https://brightai.live/auth/sign-in/,,Authentication,NOINDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Ffirewall%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fhuman-gate%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fkernel%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fledger%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Frisk-engine%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2Fsecure-chat%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Fprofile%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?returnTo=%2Fauth%2Faccept-invitation%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?trial=48h,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-in/?trial=onboarding,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/,,Authentication,NOINDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/auth/sign-up/?mode=sign-in,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Ffirewall%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fhuman-gate%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fkernel%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fledger%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Frisk-engine%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Flab%2Fsecure-chat%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fprofile%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sign-up/?mode=sign-in&returnTo=%2Fapp%2Fsettings%2F,,Authentication,NOINDEX,False,,,,,"NOT ASSESSED — authentication route, no live request"
+https://brightai.live/auth/sso/callback,,Authentication,NOINDEX,False,,403,,,SEO-01 HTTP
+https://brightai.live/auth/sso/start,,Authentication,NOINDEX,False,,403,,,SEO-01 HTTP
+https://brightai.live/auth/trial/,,Authentication,NOINDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/,,editorial,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/authors/brightai-team.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/brightai-team/,,editorial,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/authors/brightai-team/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/compliance-officer/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/yazeed-alshareef.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/authors/yazeed-alshareef/,,editorial,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/authors/yazeed-alshareef/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-ecommerce-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-firewall-why-you-need-it/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-governance-framework-saudi-model/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-healthcare-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-red-teaming-security-testing/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ai-vision-2030-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/appointing-dpo-saudi-data-protection/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/arabic-chatbot-customer-service-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/best-ai-companies-saudi-2026/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/category/data-security/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/category/ذكاء اصطناعي/,,Redirect,REDIRECT,False,301,0,/docs/topics/ai-data-security/,,LIVE HTTP
+https://brightai.live/blog/cloud-cybersecurity-controls-ccc-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ecc-audit/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ecc-vs-cscc-cybersecurity-controls/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/hidden-ai-risks-saudi-organizations/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/iso-27001-vs-iso-42001-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/iso-42001-certification-cost-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/iso-42001-sdaia-alignment-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/nca-cybersecurity-requirements-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/nca-ecc-ai-controls-guide/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ndmo-data-governance-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/ndmo-roles-requirements-guide/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-ai-compliance-guide/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-ai-safety/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-and-ai-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-audit/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-cross-border-data-transfer-ai/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-data/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-employee-data-rights-saudi/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/pdpl-impact/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sama-ai-implementation/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sama-ai-risk/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sama-ai/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/saudi-ai-landscape-sdaia-humain-allam-scai/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-90-day-implementation-plan/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-allam-model-enterprise/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-audit-checklist-preparedness/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-generative-ai-guidelines-practical-compliance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-international-standards-unesco-oecd/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/sdaia-seven-principles-practical-guide/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/blog/shadow-ai-discovery-saudi-company/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/cdn-cgi/l/email-protection,,Public route,REVIEW REQUIRED,False,404,,,,LIVE HTTP
+https://brightai.live/compliance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/compliance/,,compliance,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/compliance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/contact.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/contact/,,contact,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/contact/?access=production,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%20%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D8%B7%D8%A7%D8%B1%20%D8%AA%D8%A8%D9%86%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%D9%87%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81%20Shadow%20AI%3A%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A7%D9%84%D8%B9%D8%AF%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%8A%D8%B2%20%D9%81%D9%8A%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AA%D8%AE%D8%AA%D8%A8%D8%B1%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%A8%D9%86%D9%88%D8%AF%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%8A%D8%B9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B3%D8%B1%D9%91%D8%A8%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A8%D8%B1%20AI%3A%20%D9%85%D8%AA%D9%89%20%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%87%D9%84%D8%A9%2072%20%D8%B3%D8%A7%D8%B9%D8%A9%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D9%87%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%20%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D9%88%D8%B1%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D8%B9%D9%86%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20ChatGPT,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20NCA%20ECC%3A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%A1%D9%85%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D8%AA%D8%AD%D9%81%D8%B8%D9%87%20%D9%83%D8%AF%D9%84%D9%8A%D9%84%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D8%AC%D9%84%20%D8%AC%D8%B1%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%84%20%D9%88%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%3A%20%D8%A7%D9%84%D8%B5%D9%88%D8%AA%20%D9%88%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AE%D8%AA%D8%A7%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%B5%D9%81%D9%88%D9%81%D8%A9%20RACI%20%D9%84%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D9%84%D9%8A%D8%AF%D9%8A%20%D9%85%D9%86%20%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7%3A%20%D9%86%D8%B3%D8%AE%D8%AA%D8%A7%D9%86,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20%D9%87%D9%84%D9%88%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20ISO%2FIEC%2042001%20%D9%84%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D9%85%D8%A7%20%D9%87%D9%88%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D9%85%D8%AA%D9%89%20%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20NIST%20AI%20RMF%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%3A%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20PDPL%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%3A%20%D9%85%D8%AA%D9%89%20%D9%8A%D8%AE%D8%B6%D8%B9%20%D8%A5%D8%AF%D8%AE%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D8%9F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/?topic=%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20Prompt%20Injection%20%D9%88%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/contact/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/data-handling.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/data-handling/,,trust,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/data-handling/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/data-processing-agreement/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/developer-workbench,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/developer-workbench.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/developer-workbench/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/developer-workbench/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/firewall,firewall,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/firewall.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/firewall/,firewall,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/firewall/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/governance,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/governance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/governance/,,Redirect,REDIRECT,False,,302,,,SEO-01 HTTP
+https://brightai.live/demo/governance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/human-gate,human-gate,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/human-gate.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/human-gate/,human-gate,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/human-gate/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/kernel,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/kernel.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/kernel/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/kernel/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/ledger,ledger,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/ledger.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/ledger/,ledger,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/ledger/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/risk-engine,risk-engine,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/risk-engine.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/risk-engine/,risk-engine,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/risk-engine/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/secure-chat,secure-chat,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/secure-chat.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/secure-chat/,secure-chat,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/demo/secure-chat/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/,,docs-hub,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/docs/ai-governance-saudi-arabia,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/ai-risk-management/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/api-contract/,,Documentation,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/design-system/,,Documentation,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/kernel-playground/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/kernel-redteam/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/nca-ecc-ai-controls/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/nca-ecc-ai-guide/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/openapi.json,,Asset / Legacy,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/pdpl-ai-complete-guide,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/sdaia-ai-risk-management-framework/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/sdaia-generative-ai-guidelines/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-data-security.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-data-security/,,topic,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/docs/topics/ai-data-security/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-governance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-governance/,,topic,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/docs/topics/ai-governance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-risk.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/topics/ai-risk/,,topic,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/docs/topics/ai-risk/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/docs/حوكمة الذكاء الاصطناعي في السعودية,,Redirect,REDIRECT,False,301,0,/knowledge/ai-governance-saudi/,,LIVE HTTP
+https://brightai.live/en/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/en/cookie-policy/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/en/sales-deck/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/approval-information.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/approval-information/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/approval-information/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/approval-review.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/approval-review/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/approval-review/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/chat-request-review.html,,Redirect,REDIRECT,False,301,,/governance-lab/chat-request-review/,,LIVE HTTP
+https://brightai.live/governance-lab/chat-request-review/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/chat-request-review/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/chat-request-review/,,LIVE HTTP
+https://brightai.live/governance-lab/chat-response-review.html,,Redirect,REDIRECT,False,301,,/governance-lab/chat-response-review/,,LIVE HTTP
+https://brightai.live/governance-lab/chat-response-review/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/chat-response-review/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/chat-response-review/,,LIVE HTTP
+https://brightai.live/governance-lab/evidence-export.html,,Redirect,REDIRECT,False,301,,/governance-lab/evidence-export/,,LIVE HTTP
+https://brightai.live/governance-lab/evidence-export/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/evidence-export/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/evidence-export/,,LIVE HTTP
+https://brightai.live/governance-lab/evidence-verification.html,,Redirect,REDIRECT,False,301,,/governance-lab/evidence-verification/,,LIVE HTTP
+https://brightai.live/governance-lab/evidence-verification/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/evidence-verification/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/evidence-verification/,,LIVE HTTP
+https://brightai.live/governance-lab/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/governance-lab/input-policy.html,,Redirect,REDIRECT,False,301,,/governance-lab/input-policy/,,LIVE HTTP
+https://brightai.live/governance-lab/input-policy/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/input-policy/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/input-policy/,,LIVE HTTP
+https://brightai.live/governance-lab/output-review.html,,Redirect,REDIRECT,False,301,,/governance-lab/output-review/,,LIVE HTTP
+https://brightai.live/governance-lab/output-review/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/output-review/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/output-review/,,LIVE HTTP
+https://brightai.live/governance-lab/policy-versioning.html,,Redirect,REDIRECT,False,301,,/governance-lab/policy-versioning/,,LIVE HTTP
+https://brightai.live/governance-lab/policy-versioning/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/policy-versioning/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/policy-versioning/,,LIVE HTTP
+https://brightai.live/governance-lab/risk-matrix.html,,Redirect,REDIRECT,False,301,,/governance-lab/risk-matrix/,,LIVE HTTP
+https://brightai.live/governance-lab/risk-matrix/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/risk-matrix/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/risk-matrix/,,LIVE HTTP
+https://brightai.live/governance-lab/risk-treatment.html,,Redirect,REDIRECT,False,301,,/governance-lab/risk-treatment/,,LIVE HTTP
+https://brightai.live/governance-lab/risk-treatment/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/risk-treatment/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/risk-treatment/,,LIVE HTTP
+https://brightai.live/governance-lab/workspace-access.html,,Redirect,REDIRECT,False,301,,/governance-lab/workspace-access/,,LIVE HTTP
+https://brightai.live/governance-lab/workspace-access/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/governance-lab/workspace-access/index.html,,Redirect,REDIRECT,False,301,,/governance-lab/workspace-access/,,LIVE HTTP
+https://brightai.live/healthz,,Public route,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/hub/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/hub/ai-governance,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/hub/sdaia-ai-risk-management/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/,,lab,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/kernel/approvals/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/audit/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/chat/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/compliance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/connectors/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/datasets/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/eval/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/scenarios/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/kernel/stats/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-audit-trail.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-audit-trail/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-audit-trail/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-bias-fairness.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-bias-fairness/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-bias-fairness/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-contract-clauses.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-contract-clauses/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-contract-clauses/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-cybersecurity-nca.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-cybersecurity-nca/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-cybersecurity-nca/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-data-residency-saudi.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-data-residency-saudi/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-data-residency-saudi/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-employee-training.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-employee-training/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-employee-training/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-committee-raci.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-committee-raci/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-governance-committee-raci/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-financial-sector.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-financial-sector/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-governance-financial-sector/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-healthcare.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-healthcare/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-governance-healthcare/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-saudi.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-governance-saudi/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-governance-saudi/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-hallucinations-controls.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-hallucinations-controls/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-hallucinations-controls/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-impact-assessment.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-impact-assessment/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-impact-assessment/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-inventory-register.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-inventory-register/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-inventory-register/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-risk-assessment.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-risk-assessment/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-risk-assessment/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-use-policy-employees.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-use-policy-employees/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-use-policy-employees/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-vendor-assessment.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/ai-vendor-assessment/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/ai-vendor-assessment/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/choose-ai-governance-platform.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/choose-ai-governance-platform/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/choose-ai-governance-platform/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-breach-72-hours-ai.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-breach-72-hours-ai/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/data-breach-72-hours-ai/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-classification-for-ai.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-classification-for-ai/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/knowledge/data-classification-for-ai/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-governance-vs-ai-governance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/knowledge/data-governance-vs-ai-governance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/deepfake-policy-organizations.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/deepfake-policy-organizations/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/deepfake-policy-organizations/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/iso-42001-saudi.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/iso-42001-saudi/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/iso-42001-saudi/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/nist-ai-rmf-saudi.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/nist-ai-rmf-saudi/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/pdpl-and-ai.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/pdpl-and-ai/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/pdpl-and-ai/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/prompt-injection.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/prompt-injection/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/prompt-injection/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/protect-company-data-chatgpt.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/protect-company-data-chatgpt/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/protect-company-data-chatgpt/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-ethics-principles.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/saudi-ai-ethics-principles/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-regulators-map.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/saudi-ai-regulators-map/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/saudi-ai-regulators-map/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-ai-adoption-framework.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/shadow-ai-detection.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/knowledge/shadow-ai-detection/,,article,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/knowledge/shadow-ai-detection/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/firewall,firewall,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/firewall.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/firewall/,firewall,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/firewall/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/human-gate,human-gate,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/human-gate.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/human-gate/,human-gate,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/human-gate/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/kernel,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/kernel.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/kernel/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/kernel/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/ledger,ledger,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/ledger.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/ledger/,ledger,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/ledger/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/risk-engine,risk-engine,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/risk-engine.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/risk-engine/,risk-engine,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/risk-engine/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/secure-chat,secure-chat,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/secure-chat.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/lab/secure-chat/,secure-chat,Redirect,REDIRECT,False,,301,,,SEO-01 HTTP
+https://brightai.live/lab/secure-chat/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/llms.txt,,Asset / Legacy,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/lp/ecc/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pdpl-statement/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/privacy.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/privacy/,,pillar,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/pillars/privacy/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/safety.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/safety/,,pillar,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/pillars/safety/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/transparency.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pillars/transparency/,,pillar,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/pillars/transparency/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pricing.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/pricing/,,pricing,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/pricing/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/privacy-cookies/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/privacy.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/privacy/,,legal,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/privacy/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/,,product-index,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/firewall,firewall,Product,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/firewall.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/firewall/,firewall,product,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/firewall/?from=%2Fdocs%2F,firewall,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/firewall/?from=%2Fdocs%2F&scenario=demo-v1-summary-redact,firewall,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/firewall/?scenario=demo-v1-summary-redact,firewall,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/firewall/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F,firewall,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/firewall/?utm_source=seo-audit,firewall,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/firewall/complaint/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/firewall/complaint/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/firewall/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/human-gate,human-gate,Product,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/human-gate.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/human-gate/,human-gate,product,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/human-gate/?from=%2Fdocs%2F,human-gate,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/human-gate/?scenario=demo-v1-summary-redact,human-gate,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/human-gate/?utm_source=seo-audit,human-gate,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/human-gate/complaint/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/human-gate/complaint/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/human-gate/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/ledger,ledger,Product,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/ledger.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/ledger/,ledger,product,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/ledger/?from=%2Fdocs%2F,ledger,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact,ledger,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/ledger/?utm_source=seo-audit,ledger,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/ledger/complaint/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/ledger/complaint/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/ledger/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/risk-engine,risk-engine,Product,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/risk-engine.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/risk-engine/,risk-engine,product,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/risk-engine/?from=%2Fdocs%2F,risk-engine,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/risk-engine/?scenario=demo-v1-summary-redact,risk-engine,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/risk-engine/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F,risk-engine,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/risk-engine/?utm_source=seo-audit,risk-engine,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/risk-engine/complaint/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/risk-engine/complaint/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/risk-engine/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/secure-chat,secure-chat,Product,INDEX,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/secure-chat.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/secure-chat/,secure-chat,product,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/products/secure-chat/?from=%2Fdocs%2F,secure-chat,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/secure-chat/?scenario=demo-v1-summary-redact,secure-chat,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/secure-chat/?utm_source=seo-audit,secure-chat,Parameter Variant,CANONICALIZE,False,,200,,200,SEO-01 HTTP
+https://brightai.live/products/secure-chat/complaint/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/secure-chat/complaint/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/products/secure-chat/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/readyz,,Public route,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/request-access/,,Public route,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/request-access/?product=firewall,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?product=human-gate,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?product=ledger,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?product=risk-engine,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?product=secure-chat,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=beta,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production&product=firewall,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production&product=human-gate,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production&product=ledger,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production&product=risk-engine,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/?track=production&product=secure-chat,,Parameter Variant,CANONICALIZE,False,200,,,,LIVE HTTP
+https://brightai.live/request-access/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/,,resource-index,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/resources/ai-risk-register.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/ai-risk-register/,,resource,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/resources/ai-risk-register/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/ai-use-policy.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/ai-use-policy/,,resource,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/resources/ai-use-policy/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/responsibility-evidence-matrix.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/responsibility-evidence-matrix/,,resource,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/resources/responsibility-evidence-matrix/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-README.txt,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-example.csv,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-risk-register-template.csv,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-README.txt,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-example.md,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/ai-use-policy-template.md,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-README.txt,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv,,Asset / Legacy,REVIEW REQUIRED,False,200,,,,LIVE HTTP
+https://brightai.live/robots.txt,,Asset / Legacy,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/services.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/services/,,services,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/services/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/sitemap-0.xml,,Asset / Legacy,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/sitemap-index.xml,,Asset / Legacy,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/sitemap.xml,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/sitemap/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/,,sector-index,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/ai-audit-trail/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/ai-evidence-file/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/ai-firewall/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/ai-governance-platform/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/ai-risk-classification/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/ai-use-case-discovery/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/banking-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/banking-ai-governance/khobar/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/banking-ai-governance/riyadh/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/continuous-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/enterprise.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/enterprise/,,sector,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/solutions/enterprise/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/finance.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/finance/,,sector,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/finance/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/government-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/government-ai-governance/dammam/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/government-ai-governance/madinah/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/government.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/government/,,sector,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/government/?from=%2Fdocs%2F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/solutions/government/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/healthcare-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/healthcare-ai-governance/jeddah/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/healthcare-ai-governance/mecca/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/healthcare.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/healthcare/,,sector,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F,,Parameter Variant,CANONICALIZE,False,200,,,200,LIVE HTTP
+https://brightai.live/solutions/healthcare/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/human-approval-layer/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/manufacturing-ai-governance/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/manufacturing.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/manufacturing/,,sector,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/solutions/manufacturing/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/solutions/policy-to-control-mapping/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/status/,,Public route,REVIEW REQUIRED,False,,200,,,SEO-01 HTTP
+https://brightai.live/terms.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/terms/,,legal,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/terms/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/tools/ai-risk-register/,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/trust.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://brightai.live/trust/,,trust,INDEX,True,200,200,,200,LIVE HTTP
+https://brightai.live/trust/index.html,,Redirect,REDIRECT,False,,200,,,SEO-01 HTTP
+https://www.brightai.live/,,Homepage,INDEX,False,,200,,200,SEO-01 HTTP

@@ -1,0 +1,107 @@
+[
+  {
+    "path": "BASELINE-BEFORE.json",
+    "scope": "القياس المحلي قبل تعديل المصدر",
+    "exists": true
+  },
+  {
+    "path": "BASELINE-AFTER.json",
+    "scope": "القياس المحلي بعد التعديل",
+    "exists": true
+  },
+  {
+    "path": "PRODUCTION-HTTP.json",
+    "scope": "HTTP الإنتاج للقراءة فقط",
+    "exists": true
+  },
+  {
+    "path": "CONNECTOR-BASELINE.json",
+    "scope": "نتائج Google Search Console وChatSEO وGitHub وRender",
+    "exists": true
+  },
+  {
+    "path": "CLOUDFLARE-READONLY.json",
+    "scope": "قراءة Cloudflare",
+    "exists": true
+  },
+  {
+    "path": "EDGE-EMAIL.json",
+    "scope": "تحليل روابط البريد على الحافة",
+    "exists": true
+  },
+  {
+    "path": "REPORT-QA.json",
+    "scope": "فحص تقرير RTL والفلاتر في Chrome",
+    "exists": true
+  },
+  {
+    "path": "PRODUCT-INTERACTIONS.json",
+    "scope": "معاينات الصفحات الخمس ومقاصد CTA في Chrome",
+    "exists": true
+  },
+  {
+    "path": "CANONICAL-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "CHANGED-FILES.md",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "CONTENT-PRESERVATION.json",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "DEFERRED-GAPS-REGISTER.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "HTTP-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "PRODUCT-REGRESSION.json",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "ROBOTS-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "ROUTE-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "SEO-01-PRESERVATION.json",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "SEO-03-EXECUTION-HANDOFF.md",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "SEO-REGRESSION-RESULTS.json",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "SITEMAP-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  },
+  {
+    "path": "STRUCTURED-DATA-VALIDATION.csv",
+    "scope": "مخرجات قبول SEO-02",
+    "exists": true
+  }
+]
