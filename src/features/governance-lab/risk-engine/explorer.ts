@@ -481,17 +481,23 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
       next.focus({ preventScroll: true });
     });
   }
-  toggle.addEventListener('click', () => {
+  let restoreDrawerOnNarrow = false;
+  function openDrawer() {
     if (desktop.matches || drawer.open) return;
+    restoreDrawerOnNarrow = true;
     const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     drawerBody.append(inspector);
     drawer.showModal();
     restore();
     toggle.setAttribute('aria-expanded', 'true');
     revealAigasSurface(inspector);
-  });
+  }
+  toggle.addEventListener('click', openDrawer);
+  drawer.addEventListener('cancel', () => { restoreDrawerOnNarrow = false; });
+  drawer.querySelector('form[method="dialog"]')?.addEventListener('submit', () => { restoreDrawerOnNarrow = false; });
   drawer.addEventListener('close', () => {
     if (drawer.open) return;
+    if (!desktop.matches) restoreDrawerOnNarrow = false;
     cancelAigasReveal(inspector);
     const restore = captureResourceView(inspector, ['data-view-key', 'href']);
     dock.append(inspector);
@@ -502,6 +508,10 @@ export function mountExplorer(root: HTMLElement, onSelect: (record?: Assessment)
   desktop.addEventListener('change', () => {
     const active = document.activeElement;
     if (!desktop.matches) {
+      if (restoreDrawerOnNarrow) {
+        openDrawer();
+        return;
+      }
       if (inspector.contains(active) && toggle.getClientRects().length) toggle.focus({ preventScroll: true });
       return;
     }

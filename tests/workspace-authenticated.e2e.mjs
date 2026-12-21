@@ -1,0 +1,506 @@
+// Run after npm run build. BRIGHTAI_PLAYWRIGHT_MODULE can point to a local Playwright installation.
+import assert from 'node:assert/strict';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer, get as httpsGet } from 'node:https';
+import { createServer as createTcpServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { decodeJwt, exportJWK, generateKeyPair, SignJWT } from 'jose';
+import pg from 'pg';
+import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
+
+const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
+const { default: AxeBuilder } = await import('@axe-core/playwright');
+const dbUrl = localDatabaseUrl('KERNEL_AUTH_E2E_DATABASE_URL');
+assert.ok(dbUrl, 'Set KERNEL_AUTH_E2E_DATABASE_URL to a fresh, disposable PostgreSQL 18 database on localhost.');
+const db = new pg.Pool({ connectionString: dbUrl });
+// The application never authenticates as the table owner. Migration 0047 provisions
+// this least-privilege login with SET ROLE aigas_runtime and no direct grants; the
+// owner connection above only prepares fixtures. A pre-provisioned credential can be
+// supplied when the disposable cluster does not use trust authentication.
+const appUrl = new URL(process.env.KERNEL_AUTH_E2E_APP_DATABASE_URL ?? dbUrl);
+if (!process.env.KERNEL_AUTH_E2E_APP_DATABASE_URL) {
+  appUrl.username = 'aigas_app_login';
+  appUrl.password = '';
+}
+const { privateKey, publicKey } = await generateKeyPair('EdDSA');
+const otherPrivateKey = (await generateKeyPair('EdDSA')).privateKey;
+const jwks = { keys: [{ ...await exportJWK(publicKey), kid: 'fixture-key', alg: 'EdDSA' }] };
+const jwtIssuer = () => `https://127.0.0.1:${upstream.address().port}`;
+const mintJwt = (userId, { key = privateKey, issuer = jwtIssuer(), audience = issuer, exp = '10m', iat } = {}) =>
+  new SignJWT({}).setProtectedHeader({ alg: 'EdDSA', kid: 'fixture-key' })
+    .setIssuer(issuer).setAudience(audience).setSubject(userId).setIssuedAt(iat).setExpirationTime(exp).sign(key);
+const directory = await mkdtemp(join(tmpdir(), 'brightai-auth-browser-'));
+const appProcesses = [];
+const cookie = '__Secure-neon-auth.session_token';
+const browserCookie = '__Host-brightai-auth.session_token';
+const email = 'journey@example.test';
+const password = randomBytes(24).toString('base64url');
+const ownerEmail = 'owner@example.test';
+const outsiderEmail = 'outsider@example.test';
+const ownerPassword = randomBytes(24).toString('base64url');
+const outsiderPassword = randomBytes(24).toString('base64url');
+const id = '11111111-1111-4111-8111-111111111111';
+const invitation = '22222222-2222-4222-8222-222222222222';
+const workspace = '33333333-3333-4333-8333-333333333333';
+const cookieHeader = `${cookie}=fixture-session; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
+const sessionHeader = token => `${cookie}=${token}; Path=/upstream; Domain=127.0.0.1; Max-Age=600; Secure; SameSite=None; Partitioned`;
+const extraAccounts = new Map([[ownerEmail, { id: null, password: ownerPassword }], [outsiderEmail, { id: null, password: outsiderPassword }]]);
+const sessions = new Map();
+const sessionCreated = new Map();
+const lastSignedOutSecond = new Map();
+let created = false, verified = false, allowUnverified = false, expiresAt = 0, otpUses = 0, signupCalls = 0, nativeAccepts = 0;
+const organization = randomUUID();
+const inviter = randomUUID();
+const outsider = randomUUID();
+const googleId = randomUUID();
+const googleEmail = 'google-journey@example.test';
+const foreignWorkspace = randomUUID();
+const jwts = new Map();
+const googleFlows = new Map();
+extraAccounts.get(ownerEmail).id = inviter;
+extraAccounts.get(outsiderEmail).id = outsider;
+let reloads = 0, upstreamOrigin, jwt, malformedSession = false;
+const memberCount = async () => (await db.query('SELECT count(*)::int AS count FROM aigas_memberships WHERE user_id=$1 AND tenant_id=$2', [id, workspace])).rows[0].count;
+
+async function seedInvitation() {
+  await installSchema(db);
+  await db.query('INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified") VALUES($1,$2,$3,false,false),($4,$5,$6,false,true),($7,$8,$9,false,true)', [id, 'Synthetic User', email, inviter, 'Synthetic Owner', ownerEmail, outsider, 'Synthetic Outsider', outsiderEmail]);
+  await db.query('INSERT INTO aigas_tenants(id,name) VALUES($1,$2),($3,$4)', [workspace, 'Synthetic Workspace', foreignWorkspace, 'Foreign Workspace']);
+  await db.query("INSERT INTO aigas_memberships(tenant_id,user_id,role) VALUES($1,$2,'OWNER'),($3,$4,'OWNER')", [workspace, inviter, foreignWorkspace, outsider]);
+  await db.query('INSERT INTO neon_auth.organization(id,name) VALUES($1,$2)', [organization, 'Synthetic Workspace']);
+  await db.query("INSERT INTO neon_auth.member(id,\"organizationId\",\"userId\",role) VALUES($1,$2,$3,'owner')", [randomUUID(), organization, inviter]);
+  await db.query('INSERT INTO aigas_auth_organizations(tenant_id,organization_id,linked_by) VALUES($1,$2,$3)', [workspace, organization, inviter]);
+  await db.query(`INSERT INTO neon_auth.invitation(id,email,status,"expiresAt","organizationId","inviterId",role)
+    VALUES($1,$2,'pending',now()+interval '1 day',$3,$4,'member')`, [invitation, email, organization, inviter]);
+  await db.query('INSERT INTO aigas_member_invitations(invitation_id,tenant_id,invited_by) VALUES($1,$2,$3)', [invitation, workspace, inviter]);
+}
+let browser, upstream;
+const firstSignup = Promise.withResolvers();
+
+const respond = (res, data, status = 200, headers = {}) => {
+  res.writeHead(status, { 'Content-Type': 'application/json', ...headers });
+  res.end(JSON.stringify(data));
+};
+const emailForId = new Map([[id, email], [inviter, ownerEmail], [outsider, outsiderEmail], [googleId, googleEmail]]);
+const userFor = (userId, isVerified = verified) => ({ id: userId, email: emailForId.get(userId) ?? email, emailVerified: isVerified, name: 'Synthetic User' });
+const user = () => userFor(id);
+const issue = async (res, userId = id) => {
+  const token = userId === id ? 'fixture-session' : randomBytes(16).toString('base64url');
+  // JWT iat has second-level precision. The Kernel rejects tokens issued
+  // within the revocation second, so fixture re-login starts after that boundary.
+  const revokedAt = lastSignedOutSecond.get(userId);
+  if (revokedAt !== undefined) {
+    const remaining = (revokedAt + 1) * 1000 - Date.now();
+    if (remaining > 0) await delay(remaining + 1);
+  }
+  sessions.set(token, userId);
+  sessionCreated.set(token, new Date().toISOString());
+  jwts.set(userId, await mintJwt(userId));
+  if (userId === id) expiresAt = Date.now() + 600000;
+  respond(res, { user: userFor(userId, userId === id ? verified : true), token: 'raw-fixture-session-token' }, 200, { 'Set-Cookie': sessionHeader(token) });
+};
+
+async function provider(req, res) {
+  const url = new URL(req.url, 'https://fixture.invalid');
+  if (url.pathname === '/branch/auth/jwks') return respond(res, jwks);
+  if (url.pathname === '/branch/auth/.well-known/jwks.json') return respond(res, jwks);
+  assert.equal(req.headers.origin, upstreamOrigin);
+  assert.equal(req.headers['x-neon-auth-middleware'], 'true');
+  assert.ok(!req.headers.cookie || /^__Secure-neon-auth\.(session_token|session_challenge)=[A-Za-z0-9_-]+$/.test(req.headers.cookie));
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  const body = raw ? JSON.parse(raw) : {};
+  const sessionToken = req.headers.cookie?.split(';').map(x => x.trim()).find(x => x.startsWith(cookie + '='))?.slice(cookie.length + 1);
+  const sessionUserId = sessionToken ? sessions.get(sessionToken) : null;
+  const signedIn = Boolean(sessionUserId) && (sessionUserId !== id || expiresAt > Date.now());
+
+  switch (url.pathname) {
+    case '/branch/auth/sign-in/social': {
+      assert.equal(body.provider, 'google');
+      assert.equal(req.headers.cookie, undefined);
+      assert.equal(new URL(body.callbackURL).origin, upstreamOrigin);
+      const state = randomUUID();
+      googleFlows.set(state, { callback: body.callbackURL });
+      const query = new URLSearchParams({
+        state, response_type: 'code', redirect_uri: jwtIssuer() + '/branch/auth/callback/google',
+        code_challenge_method: 'S256', code_challenge: 'F'.repeat(43),
+      });
+      return respond(res, { url: `https://accounts.google.com/o/oauth2/v2/auth?${query}`, redirect: true }, 200,
+        { 'Set-Cookie': `__Secure-neon-auth.session_challenge=${state}; Max-Age=600; Secure; HttpOnly` });
+    }
+    case '/branch/auth/sign-up/email':
+      signupCalls++;
+      if (created) return respond(res, { code: 'USER_ALREADY_EXISTS', message: 'Email exists' }, 422);
+      assert.equal(body.email, email);
+      created = true;
+      await firstSignup.promise;
+      return respond(res, { user: user(), token: 'raw-fixture-token' });
+    case '/branch/auth/email-otp/send-verification-otp':
+      otpUses++;
+      return body.email === email ? respond(res, { success: true }) : respond(res, { code: 'USER_NOT_FOUND' }, 400);
+    case '/branch/auth/email-otp/verify-email':
+      if (body.email !== email || body.otp !== '123456') return respond(res, { code: 'INVALID_OTP' }, 400);
+      verified = true;
+      await db.query('UPDATE neon_auth."user" SET "emailVerified"=true WHERE id=$1', [id]);
+      return respond(res, { status: true, user: user() });
+    case '/branch/auth/sign-in/email':
+      if (body.email === 'mfa@example.test') return respond(res, { twoFactorRedirect: true }, 200, { 'Set-Cookie': sessionHeader('mfa-pending') });
+      const extra = [...extraAccounts.entries()].find(([address]) => address === body.email);
+      if (extra) {
+        if (body.password !== extra[1].password) return respond(res, { code: 'INVALID_USER' }, 400);
+        return issue(res, extra[1].id);
+      }
+      if (body.email !== email || body.password !== password) return respond(res, { code: 'INVALID_USER' }, 400);
+      if (!verified && !allowUnverified) return respond(res, { code: 'EMAIL_NOT_VERIFIED' }, 403);
+      return issue(res);
+    case '/branch/auth/sign-in/email-otp':
+      if (body.email !== email || body.otp !== '654321') return respond(res, { code: 'INVALID_OTP' }, 400);
+      return issue(res);
+    case '/branch/auth/get-session':
+      if (url.searchParams.has('neon_auth_session_verifier')) {
+        const state = req.headers.cookie?.split('=')[1];
+        const flow = googleFlows.get(state);
+        if (!flow || flow.verifier !== url.searchParams.get('neon_auth_session_verifier')) return respond(res, null, 401);
+        googleFlows.delete(state);
+        await db.query(`INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified")
+          VALUES($1,'Synthetic Google User',$2,false,true) ON CONFLICT (id) DO NOTHING`, [googleId, googleEmail]);
+        const token = randomBytes(20).toString('base64url');
+        sessions.set(token, googleId);
+        sessionCreated.set(token, new Date().toISOString());
+        jwts.set(googleId, await mintJwt(googleId));
+        return respond(res, {
+          user: userFor(googleId, true),
+          session: { id: randomUUID(), userId: googleId, expiresAt: new Date(Date.now() + 600000) },
+        }, 200, { 'Set-Cookie': sessionHeader(token) });
+      }
+      assert.equal(url.searchParams.get('disableCookieCache'), 'true');
+      reloads++;
+      if (malformedSession) {
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        return res.end('<html>fixture outage</html>');
+      }
+      return respond(res, signedIn ? { user: userFor(sessionUserId, sessionUserId === id ? verified : true), session: { id: sessionUserId, userId: sessionUserId, createdAt: sessionCreated.get(sessionToken), expiresAt: new Date(expiresAt || Date.now() + 600000), token: 'raw-fixture-token' } } : null);
+    case '/branch/auth/list-sessions':
+      if (!signedIn) return respond(res, { code: 'NO_SESSION' }, 401);
+      assert.equal(url.searchParams.has('view'), false);
+      return respond(res, [{
+        id: sessionUserId, userId: sessionUserId, createdAt: sessionCreated.get(sessionToken),
+        expiresAt: new Date(Date.now() + 600000), token: 'raw-fixture-list-token',
+      }]);
+    case '/branch/auth/sign-out':
+      if (sessionUserId === googleId) await delay(400);
+      if (signedIn) lastSignedOutSecond.set(sessionUserId, Math.floor(Date.now() / 1000));
+      if (sessionToken) {
+        sessions.delete(sessionToken);
+        sessionCreated.delete(sessionToken);
+      }
+      if (sessionUserId === id) expiresAt = 0;
+      return respond(res, { success: true }, signedIn ? 200 : 401);
+    case '/branch/auth/token':
+      return signedIn ? respond(res, { token: jwts.get(sessionUserId) }) : respond(res, { code: 'NO_SESSION' }, 401);
+    case '/branch/auth/organization/accept-invitation':
+      assert.equal(body.invitationId, invitation);
+      assert.ok(signedIn && verified);
+      nativeAccepts++;
+      // Model a request accepted by Neon whose response was lost.
+      await db.query("UPDATE neon_auth.invitation SET status='accepted' WHERE id=$1", [invitation]);
+      await db.query("INSERT INTO neon_auth.member(id,\"organizationId\",\"userId\",role) VALUES($1,$2,$3,'member')", [randomUUID(), organization, id]);
+      return respond(res, { code: 'UPSTREAM_UNAVAILABLE' }, 503);
+    default: return respond(res, { code: 'UNKNOWN_FIXTURE_ROUTE' }, 404);
+  }
+}
+
+async function startApp({ enabled, configured, cert, key }) {
+  const probe = createTcpServer().listen(0, '127.0.0.1');
+  await once(probe, 'listening');
+  const { port } = probe.address();
+  await new Promise(resolve => probe.close(resolve));
+  const origin = `${key ? 'https' : 'http'}://127.0.0.1:${port}`;
+  const endpoint = `https://127.0.0.1:${upstream.address().port}/branch/auth`;
+  const ca = key ? await readFile(cert) : null;
+  const proc = spawn(process.execPath, ['scripts/server.mjs'], {
+    env: {
+      PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
+      AIGAS_APP_ENABLED: String(enabled), NODE_EXTRA_CA_CERTS: cert,
+      ...(key ? { SERVER_CERT_PATH: cert, SERVER_KEY_PATH: key, AIGAS_GOOGLE_OAUTH_ENABLED: 'true' } : {}),
+      DATABASE_URL: appUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+      NEON_AUTH_BASE_URL: configured ? endpoint : '', NEON_AUTH_JWKS_URL: configured ? `${endpoint}/jwks` : '',
+    },
+    stdio: ['ignore', 'ignore', 'inherit'],
+  });
+  appProcesses.push(proc);
+  for (let attempt = 0; attempt < 100; attempt++) {
+    if (proc.exitCode !== null) throw new Error('BRIGHTAI server exited');
+    if (key) {
+      const ready = await new Promise(resolve => {
+        httpsGet(origin + '/auth/sign-up/', { ca }, response => { response.resume(); resolve(true); })
+          .on('error', () => resolve(false));
+      });
+      if (ready) return origin;
+    } else if (await fetch(`${origin}/auth/sign-up/`).catch(() => null)) return origin;
+    await delay(50);
+  }
+  throw new Error('BRIGHTAI server did not start');
+}
+
+try {
+  await seedInvitation();
+  const key = join(directory, 'localhost.key');
+  const cert = join(directory, 'localhost.crt');
+  execFileSync('openssl', ['req', '-x509', '-nodes', '-newkey', 'rsa:2048', '-days', '1', '-keyout', key, '-out', cert,
+    '-subj', '/CN=127.0.0.1', '-addext', 'subjectAltName=IP:127.0.0.1'], { stdio: 'ignore' });
+  upstream = createServer({ key: await readFile(key), cert: await readFile(cert) }, (req, res) => {
+    provider(req, res).catch(error => { process.stderr.write(`${error.stack}\n`); respond(res, { code: 'FIXTURE_ERROR' }, 500); });
+  }).listen(0, '127.0.0.1');
+  await once(upstream, 'listening');
+  const issuer = jwtIssuer();
+  for (const userId of [id, inviter, outsider]) jwts.set(userId, await mintJwt(userId));
+  jwt = jwts.get(id);
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const newInstance = await startApp({ enabled: true, configured: true, cert, key });
+  upstreamOrigin = newInstance;
+  const googleContext = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+  const googlePage = await googleContext.newPage();
+  const images = process.env.AUTH_EVIDENCE_DIR;
+  if (images) await mkdir(images, { recursive: true });
+  const screenshot = name => images && googlePage.screenshot({ path: join(images, `${name}.png`), fullPage: true });
+  const accessibilityFailures = [];
+  const audit = async name => {
+    const result = await new AxeBuilder({ page: googlePage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    if (result.violations.length) {
+      console.error('Axe', name, JSON.stringify(result.violations.map(({ id, nodes }) => ({
+        id, nodes: nodes.map(node => ({ target: node.target, summary: node.failureSummary })),
+      }))));
+      accessibilityFailures.push({ name, violations: result.violations.map(({ id, nodes }) => ({
+        id, nodes: nodes.map(node => ({ target: node.target, summary: node.failureSummary })),
+      })) });
+    } else console.log('PASS axe', name);
+  };
+  let cancelGoogle = false;
+  await googleContext.route('https://accounts.google.com/o/oauth2/v2/auth?**', async route => {
+    const state = new URL(route.request().url()).searchParams.get('state');
+    const flow = googleFlows.get(state);
+    assert.ok(flow);
+    const callback = new URL(flow.callback);
+    if (cancelGoogle) callback.searchParams.set('error', 'access_denied');
+    else {
+      flow.verifier = randomUUID();
+      callback.searchParams.set('neon_auth_session_verifier', flow.verifier);
+    }
+    await route.fulfill({ status: 302, headers: { location: callback.href } });
+  });
+  const entry = newInstance + '/auth/sign-up/?trial=48h&product=ledger';
+  const googleButton = googlePage.getByRole('button', { name: 'المتابعة باستخدام Google' });
+  await googlePage.goto(entry);
+  await googleButton.waitFor();
+  await audit('Google entry');
+  await screenshot('sign-in-390');
+  for (const width of [360, 768, 1024, 1440, 1920]) {
+    await googlePage.setViewportSize({ width, height: 900 });
+    assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `sign-in at ${width}px`);
+    if (width === 1440) await screenshot('sign-in-1440');
+  }
+  await googlePage.setViewportSize({ width: 390, height: 844 });
+  const exchanged = googlePage.waitForResponse(response => new URL(response.url()).pathname === '/auth/google/callback/');
+  await googleButton.click();
+  const returned = await exchanged;
+  assert.equal(returned.status(), 303);
+  assert.match(await returned.headerValue('cache-control'), /no-store/);
+  assert.equal(await returned.headerValue('referrer-policy'), 'no-referrer');
+  assert.equal(await returned.headerValue('location'), '/app/lab/ledger/');
+  await googlePage.goto(newInstance + '/app/trial/?product=ledger');
+  await googlePage.locator('[data-lab-consent]').waitFor();
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM public.aigas_trial_workspaces WHERE owner_user_id=$1', [googleId])).rows[0].n, 0);
+  await screenshot('trial-before-activation');
+  const googleToken = jwts.get(googleId);
+  await googlePage.locator('[data-lab-consent-check]').check();
+  await googlePage.locator('[data-lab-consent-accept]').click();
+  await googlePage.locator('[data-lab-workspace]').waitFor();
+
+  // Exercise the actual HTTP boundary and durable receipt after a simulated
+  // lost response. Replaying the same key must preserve the resource identity.
+  const commandResults = await googlePage.evaluate(async () => {
+    const tokenResponse = await fetch('/auth/api/token/', { headers: { 'X-Force-Fetch': 'true' } });
+    const token = (await tokenResponse.json()).token;
+    const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+    const key = crypto.randomUUID();
+    const body = JSON.stringify({ name: 'أصل اختبار المتصفح', purpose: 'تقييم اصطناعي محلي.' });
+    const post = async payload => {
+      const response = await fetch('/app/api/trial/workspace/assets/', {
+        method: 'POST', headers: { ...headers, 'Idempotency-Key': key }, body: payload,
+      });
+      return { status: response.status, body: await response.json() };
+    };
+    const first = await post(body);
+    const replay = await post(body);
+    const receiptResponse = await fetch(`/app/api/trial/workspace/receipts/${key}/`, { headers });
+    const conflict = await post(JSON.stringify({ name: 'أصل مختلف', purpose: 'تقييم اصطناعي محلي.' }));
+    return { first, replay, receipt: { status: receiptResponse.status, body: await receiptResponse.json() }, conflict };
+  });
+  assert.equal(commandResults.first.status, 200);
+  assert.equal(commandResults.replay.status, 200);
+  assert.equal(commandResults.first.body.asset.id, commandResults.replay.body.asset.id);
+  assert.equal(commandResults.receipt.status, 200);
+  assert.equal(commandResults.receipt.body.state, 'COMMITTED');
+  assert.equal(commandResults.receipt.body.resource_id, commandResults.first.body.asset.id);
+  assert.equal(commandResults.conflict.status, 409);
+
+  const paths = ['', 'kernel/', 'firewall/', 'risk-engine/', 'human-gate/', 'ledger/', 'secure-chat/'];
+  for (const path of paths) {
+    const assetRead = Promise.withResolvers();
+    if (path === 'risk-engine/') {
+      await googlePage.route('**/app/api/trial/workspace/assets/', async route => {
+        await assetRead.promise;
+        await route.abort();
+      }, { times: 1 });
+    }
+    await googlePage.goto(newInstance + '/app/lab/' + path);
+    await googlePage.locator('[data-lab-app]').waitFor();
+    try { await googlePage.locator('[data-lab-workspace]').waitFor(); }
+    catch (error) {
+      console.error('Workspace state', path, googlePage.url(), await googlePage.locator('[data-lab-app]').innerText());
+      throw error;
+    }
+    if (path === 'risk-engine/') {
+      await googlePage.locator('[data-risk-resource-recovery] .aigas-skeleton-group:not([hidden])').first().waitFor({ state: 'visible' });
+      assetRead.resolve();
+      const retryAssets = googlePage.getByRole('button', { name: 'أعد قراءة الأصول' });
+      await retryAssets.waitFor();
+      await retryAssets.click();
+      await retryAssets.waitFor({ state: 'hidden' });
+      await googlePage.locator('[data-risk-register] button[data-assessment-id]').first().click();
+      await googlePage.locator('[data-sim-toggle]').click();
+      await googlePage.locator('[data-sim-form] select[name=likelihood]').selectOption('2');
+      await googlePage.locator('[data-sim-form] select[name=impact]').selectOption('3');
+      await googlePage.locator('[data-sim-form] [type=submit]').click();
+      await googlePage.locator('[data-sim-results]').waitFor({ state: 'visible' });
+      assert.ok(await googlePage.locator('[data-sim-comparison] table').count());
+      await googlePage.locator('[data-sim-form] select[name=likelihood]').selectOption('1');
+      await googlePage.locator('[data-sim-status][data-presentation-state=stale]').waitFor();
+      await googlePage.locator('[data-sim-reset]').click();
+    }
+    if (path === 'human-gate/') {
+      const form = googlePage.locator('[data-approval-form]');
+      const submit = form.locator('[type=submit]');
+      await form.locator('[name=title]').fill('مراجعة اصطناعية لاختبار التسوية');
+      await googlePage.route('**/app/api/trial/workspace/approvals/', async route => {
+        const response = await route.fetch();
+        assert.equal(response.status(), 200);
+        await route.abort('failed'); // Commit succeeds, but the browser loses the response.
+      }, { times: 1 });
+      await submit.click();
+      await googlePage.locator('[data-lab-write-recovery]').waitFor({ state: 'visible' });
+      await googlePage.locator('[data-lab-manage] summary').click();
+      await googlePage.locator('[data-lab-refresh]').click();
+      await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'أكد الخادم حفظ العملية' }).waitFor();
+      await googlePage.waitForFunction(() => !document.querySelector('[data-approval-form] [type=submit]')?.disabled);
+      await googlePage.locator('[data-lab-manage] summary').click();
+    }
+    for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
+      await googlePage.setViewportSize({ width, height: 900 });
+      for (const colorScheme of ['light', 'dark']) {
+        await googlePage.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await googlePage.evaluate(theme => {
+          document.body.dataset.aigasTheme = theme;
+        }, colorScheme);
+        assert.equal(await googlePage.evaluate(() => document.documentElement.dir), 'rtl');
+        assert.equal(await googlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, path + width + colorScheme);
+        if (images && path) {
+          await googlePage.evaluate(() => window.scrollTo(0, 0));
+          await googlePage.screenshot({
+            path: join(images, `${path.replace('/', '')}-${width}-${colorScheme}-viewport.png`),
+            animations: 'disabled',
+          });
+        }
+      }
+    }
+    await googlePage.setViewportSize({ width: 390, height: 844 });
+    for (const theme of ['light', 'dark']) {
+      await googlePage.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await googlePage.evaluate(value => { document.body.dataset.aigasTheme = value; }, theme);
+      await audit('workspace ' + (path || 'kernel') + ' ' + theme);
+      if (images) await googlePage.screenshot({ path: join(images, (path.replace('/', '') || 'kernel') + '-390-' + theme + '.png'), fullPage: true });
+    }
+    const dialogControls = {
+      'kernel/': ['[data-ops-palette-open]', '[data-ops-palette]'],
+      'firewall/': ['[data-fwi-inspector-open]', '#fwi-inspector-dialog'],
+      'ledger/': ['[data-export-report]', '[data-export-dialog]'],
+      'secure-chat/': ['#toggleEvidenceBtn', '#evidenceDrawer'],
+    };
+    const dialogControl = dialogControls[path];
+    if (dialogControl) {
+      const opener = googlePage.locator(dialogControl[0]);
+      const dialog = googlePage.locator(dialogControl[1]);
+      for (const theme of ['light', 'dark']) {
+        await googlePage.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+        await googlePage.evaluate(value => { document.body.dataset.aigasTheme = value; }, theme);
+        await opener.click();
+        await dialog.waitFor({ state: 'visible' });
+        await audit('dialog ' + (path || 'kernel') + ' ' + theme);
+        await googlePage.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        await googlePage.waitForFunction(selector => document.activeElement === document.querySelector(selector), dialogControl[0]);
+      }
+    }
+    if (path === 'risk-engine/') {
+      const cell = googlePage.locator('[data-risk-choice]').first();
+      await cell.click();
+      assert.equal(await cell.getAttribute('aria-pressed'), 'true');
+      const toggle = googlePage.locator('[data-risk-inspector-toggle]');
+      if (await toggle.isVisible()) {
+        await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        const drawer = googlePage.locator('[data-risk-drawer]');
+        await googlePage.setViewportSize({ width: 1440, height: 900 });
+        await drawer.waitFor({ state: 'hidden' });
+        assert.equal(await googlePage.locator('[data-risk-register] [aria-current="true"]').count(), 1);
+        await googlePage.setViewportSize({ width: 390, height: 844 });
+        await drawer.waitFor({ state: 'visible' });
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        await googlePage.keyboard.press('Escape');
+        await googlePage.waitForFunction(() => document.querySelector('[data-risk-inspector-toggle]')?.getAttribute('aria-expanded') === 'false');
+      }
+    }
+    if (path === 'firewall/') {
+      const toggle = googlePage.locator('[data-fwi-inspector-open]');
+      const drawer = googlePage.locator('#fwi-inspector-dialog');
+      await toggle.click();
+      await drawer.waitFor({ state: 'visible' });
+      await googlePage.setViewportSize({ width: 1440, height: 900 });
+      await drawer.waitFor({ state: 'hidden' });
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      await drawer.waitFor({ state: 'visible' });
+      await googlePage.keyboard.press('Escape');
+      await drawer.waitFor({ state: 'hidden' });
+      await googlePage.setViewportSize({ width: 1440, height: 900 });
+      await googlePage.setViewportSize({ width: 390, height: 844 });
+      assert.equal(await drawer.isVisible(), false);
+    }
+    if (images) await googlePage.screenshot({ path: join(images, (path.replace('/', '') || 'kernel') + '.png'), fullPage: true });
+    console.log('PASS workspace', path || 'kernel');
+  }
+  await googlePage.goto(newInstance + '/app/profile/');
+  const requestSignOut = googlePage.locator('[data-profile] [data-request-sign-out]');
+  await requestSignOut.click();
+  const dialog = googlePage.getByRole('dialog', { name: 'تسجيل الخروج' });
+  await dialog.getByRole('button', { name: 'إلغاء' }).click();
+  assert.ok(await requestSignOut.evaluate(button => button === document.activeElement));
+  await requestSignOut.click();
+  await dialog.getByRole('button', { name: 'تأكيد تسجيل الخروج' }).click();
+  await googlePage.waitForURL(newInstance + '/products/#lab');
+  assert.equal((await googleContext.cookies()).some(item => item.name === browserCookie), false);
+  assert.deepEqual(accessibilityFailures, []);
+  await googleContext.close();
+} finally {
+  firstSignup.resolve();
+  await browser?.close();
+  for (const proc of appProcesses) proc.kill();
+  await new Promise(resolve => upstream ? upstream.close(resolve) : resolve());
+  await db.end();
+  await rm(directory, { recursive: true, force: true });
+}

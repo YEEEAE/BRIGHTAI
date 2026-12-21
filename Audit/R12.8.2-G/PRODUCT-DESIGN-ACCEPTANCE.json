@@ -2345,5 +2345,55 @@
       "MI-15 — لم تُستكمل التفاعلات الخاصة بكل نوع عرض جزئي.",
       "MI-19 — تبقى المكونات المخصصة خارج قاعدة الحوار بحاجة إلى مراجعة مصدرية تفصيلية."
     ]
+  },
+  "G-D13.1-R1-recovery": {
+    "status": "PARTIAL",
+    "decision": "NO-GO",
+    "suite": {
+      "pass": 1167,
+      "fail": 0,
+      "skip": 5
+    },
+    "typecheck": "PASS",
+    "build": "PASS",
+    "securitySmoke": "PASS",
+    "authenticatedAcceptance": "BLOCKED — stale OTP selectors",
+    "requirements": "G-D13.1-REQUIREMENTS.json",
+    "report": "R12.8.2-G-D13.1-CLOSURE-REPORT.md"
+  },
+  "G-D13.1-local-acceptance": {
+    "date": "2026-12-20",
+    "status": "PARTIAL",
+    "decision": "NO-GO",
+    "nextPackageStarted": false,
+    "typecheck": "PASS — 0 errors, 364 files",
+    "build": "PASS — 70 public pages",
+    "regression": {
+      "pass": 1170,
+      "fail": 0,
+      "skip": 5,
+      "total": 1175,
+      "scope": "Final source after responsive continuity changes; 1170 PASS / 0 FAIL / 5 SKIP"
+    },
+    "separateChecks": {
+      "postgresRestore": "PASS — separate disposable local databases",
+      "healthReady": "PASS — local database",
+      "securitySmoke": "PASS",
+      "accessibilityPerformanceSmoke": "PASS",
+      "authenticatedBrowser": "PASS — local synthetic Google, PostgreSQL 18 and Chromium; six workspaces, seven widths, light/dark, RTL, reduced motion, axe and recovery"
+    },
+    "visualEvidence": "evidence/gd13-recovery/ — six workspaces, 7 widths, 2 themes and reduced motion",
+    "serverReconciliation": "Atomic actor/workspace-scoped receipts for asset, assessment, approval, information request and workflow creation; conflicting input rejected. Decision and cancellation reconcile from resource state.",
+    "remaining": "Full per-requirement acceptance across all secondary surfaces and all capability outcomes is not established. Live Groq and deployed target unverified. Two legacy Ollama tests intentionally not enabled; Groq remains sole runtime provider.",
+    "requirements": "G-D13.1-REQUIREMENTS.json contains historical unique IDs; historical statuses are not current acceptance.",
+    "responsiveContinuity": "PASS — Firewall and Risk Engine restore previously open inspectors after wide/narrow transitions; explicit dismissal remains closed.",
+    "latestAttempt": {
+      "typecheck": "PASS",
+      "build": "PASS",
+      "authenticatedBrowser": "FAIL — risk resource skeleton visibility timeout after latest loading change",
+      "regression": "NOT RUN on latest source; previous source 1170 PASS / 0 FAIL / 5 SKIP",
+      "status": "PARTIAL — NO-GO",
+      "next": "Diagnose hidden loading skeleton, rerun authenticated acceptance and full regression."
+    }
   }
 }

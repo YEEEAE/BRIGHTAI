@@ -1123,6 +1123,234 @@
     {
       "source": "/trust/index.html",
       "destination": "/trust/"
+    },
+    {
+      "source": "/blog/ndmo-roles-requirements-guide/",
+      "destination": "/knowledge/saudi-ai-regulators-map/"
+    },
+    {
+      "source": "/blog/nca-cybersecurity-requirements-saudi/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/blog/sdaia-audit-checklist-preparedness/",
+      "destination": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    },
+    {
+      "source": "/blog/ai-firewall-why-you-need-it/",
+      "destination": "/products/firewall/"
+    },
+    {
+      "source": "/blog/sama-ai/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/blog/sama-ai-risk/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/blog/sama-ai-implementation/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/answer/sama-ai/",
+      "destination": "/solutions/finance/"
+    },
+    {
+      "source": "/blog/pdpl-impact/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/pdpl-ai-safety/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/pdpl-ai-compliance-guide/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/pdpl-and-ai-saudi/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/pdpl-employee-data-rights-saudi/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/blog/appointing-dpo-saudi-data-protection/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/data-processing-agreement/",
+      "destination": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "source": "/hub/",
+      "destination": "/docs/"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/docs/"
+    },
+    {
+      "source": "/kernel/audit/",
+      "destination": "/products/ledger/"
+    },
+    {
+      "source": "/kernel/chat/",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/kernel/approvals/",
+      "destination": "/products/human-gate/"
+    },
+    {
+      "source": "/kernel/stats/",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/kernel/eval/",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/kernel/datasets/",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/docs/kernel-redteam/",
+      "destination": "/knowledge/prompt-injection/"
+    },
+    {
+      "source": "/docs/kernel-playground/",
+      "destination": "/kernel/"
+    },
+    {
+      "source": "/docs/nca-ecc-ai-controls/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/docs/nca-ecc-ai-guide/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/docs/sdaia-generative-ai-guidelines/",
+      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "source": "/blog/ecc-audit/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/blog/ecc-vs-cscc-cybersecurity-controls/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/blog/nca-ecc-ai-controls-guide/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/blog/cloud-cybersecurity-controls-ccc-saudi/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/answer/nca-compliance/",
+      "destination": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "source": "/blog/best-ai-companies-saudi-2026/",
+      "destination": "/knowledge/choose-ai-governance-platform/"
+    },
+    {
+      "source": "/assessment/ai-governance-readiness/",
+      "destination": "/docs/topics/ai-governance/"
+    },
+    {
+      "source": "/en/cookie-policy/",
+      "destination": "/privacy/"
+    },
+    {
+      "source": "/privacy-cookies/",
+      "destination": "/privacy/"
+    },
+    {
+      "source": "/blog/sdaia-allam-model-enterprise/",
+      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "source": "/blog/ai-ecommerce-saudi/",
+      "destination": "/solutions/enterprise/"
+    },
+    {
+      "source": "/blog/hidden-ai-risks-saudi-organizations/",
+      "destination": "/knowledge/ai-risk-assessment/"
+    },
+    {
+      "source": "/blog/shadow-ai-discovery-saudi-company/",
+      "destination": "/knowledge/shadow-ai-detection/"
+    },
+    {
+      "source": "/blog/ai-red-teaming-security-testing/",
+      "destination": "/knowledge/prompt-injection/"
+    },
+    {
+      "source": "/blog/ndmo-data-governance-saudi/",
+      "destination": "/knowledge/data-governance-vs-ai-governance/"
+    },
+    {
+      "source": "/blog/iso-27001-vs-iso-42001-ai-governance/",
+      "destination": "/knowledge/iso-42001-saudi/"
+    },
+    {
+      "source": "/blog/iso-42001-certification-cost-saudi/",
+      "destination": "/knowledge/iso-42001-saudi/"
+    },
+    {
+      "source": "/blog/iso-42001-sdaia-alignment-saudi/",
+      "destination": "/knowledge/iso-42001-saudi/"
+    },
+    {
+      "source": "/blog/sdaia-international-standards-unesco-oecd/",
+      "destination": "/knowledge/saudi-ai-ethics-principles/"
+    },
+    {
+      "source": "/blog/saudi-ai-landscape-sdaia-humain-allam-scai/",
+      "destination": "/knowledge/saudi-ai-regulators-map/"
+    },
+    {
+      "source": "/blog/arabic-chatbot-customer-service-saudi/",
+      "destination": "/products/secure-chat/"
+    },
+    {
+      "source": "/blog/category/data-security/",
+      "destination": "/docs/topics/ai-data-security/"
+    },
+    {
+      "source": "/blog/category/ذكاء اصطناعي/",
+      "destination": "/docs/topics/ai-data-security/"
+    },
+    {
+      "source": "/hub/sdaia-ai-risk-management/",
+      "destination": "/docs/topics/ai-risk/"
+    },
+    {
+      "source": "/authors/compliance-officer/",
+      "destination": "/authors/"
+    },
+    {
+      "source": "/blog/pdpl-cross-border-data-transfer-ai/",
+      "destination": "/knowledge/ai-data-residency-saudi/"
+    },
+    {
+      "source": "/blog/sdaia-generative-ai-guidelines-practical-compliance/",
+      "destination": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "source": "/knowledge/nist-ai-rmf-saudi.html",
+      "destination": "/knowledge/nist-ai-rmf-saudi/"
+    },
+    {
+      "source": "/knowledge/nist-ai-rmf-saudi/index.html",
+      "destination": "/knowledge/nist-ai-rmf-saudi/"
     }
   ]
 }

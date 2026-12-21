@@ -3,7 +3,7 @@ import { errorSchema, firewallErrorEvidence, idempotencyKeySchema, queryMatches 
 import { queryShape, resolveRoute } from './routes.mjs';
 import { protectText } from '../secure-chat/policy.mjs';
 
-const keyedCreates = new Set(['/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel', '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist']);
+const keyedCreates = new Set(['/app/api/trial/workspace/assets', '/app/api/trial/workspace/assessments', '/app/api/trial/workspace/approvals', '/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel', '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist']);
 
 const statusErrors = {
   400: ['INVALID_REQUEST', 'بيانات الطلب غير صالحة.'],

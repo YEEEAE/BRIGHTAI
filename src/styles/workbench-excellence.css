@@ -232,3 +232,185 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep governed capability controls readable and independently tappable. */
+.lab-app-theme .capability-panel {
+  min-inline-size: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--aigas-line);
+  border-radius: var(--aigas-radius-lg, 0.75rem);
+  background: var(--aigas-surface);
+}
+.lab-app-theme [data-capability-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lab-app-theme [data-capability-actions] :is(button, a) {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.lab-app-theme .capability-inputs:not([hidden]) {
+  margin-block-start: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--aigas-line);
+  border-radius: 0.75rem;
+}
+
+/* The workspace uses its own paper palette. Map it to the dark design tokens
+   when the AIGAS dark theme is explicitly selected. */
+body.lab-app-theme[data-aigas-theme="dark"] {
+  color-scheme: dark;
+  --workbench-ground: var(--aigas-bg);
+  --workbench-surface: var(--aigas-surface);
+  --workbench-soft: var(--aigas-surface-low);
+  --workbench-bar: var(--aigas-surface-low);
+  --workbench-panel: var(--aigas-surface-container);
+  --workbench-card: var(--aigas-surface-low);
+  --workbench-text: var(--aigas-ink);
+  --workbench-strong: var(--aigas-ink);
+  --workbench-muted: var(--aigas-ink-muted);
+  --workbench-rule: var(--aigas-line);
+  --workbench-line: var(--aigas-line);
+  --workbench-panel-line: var(--aigas-line);
+  --workbench-control-line: var(--aigas-line-strong);
+  --bg-page: var(--aigas-bg);
+  --bg-panel: var(--aigas-surface-container);
+  --bg-surface: var(--aigas-surface-low);
+  --bg-subtle: var(--aigas-surface-high);
+  --bg-hover: var(--aigas-surface-highest);
+  --ink-primary: var(--aigas-ink);
+  --ink-secondary: var(--aigas-ink-muted);
+  --ink-muted: var(--aigas-ink-subtle);
+  --border-default: var(--aigas-line);
+  --border-subtle: var(--aigas-line);
+  --green-600: var(--aigas-success);
+  --blue-700: var(--aigas-primary);
+}
+body.lab-app-theme[data-aigas-theme="dark"] :is(.lab-app-top, .lab-overview-card) {
+  background: var(--aigas-surface-low);
+  color: var(--aigas-ink);
+}
+body.lab-app-theme[data-aigas-theme="dark"] :is(.lab-toggle, .lab-close) {
+  background: var(--aigas-primary-container);
+  color: var(--aigas-on-primary-container);
+}
+
+body.lab-app-theme[data-aigas-theme="dark"] {
+  --aigas-ink-muted: #dedbd2;
+  --aigas-ink-subtle: #c4c1b8;
+}
+body.lab-app-theme[data-aigas-theme="dark"] .lab-app-workspace :is(#firewall, #risk-engine, #human-gate, #ledger, #secure-chat) {
+  --bg-page: var(--aigas-bg);
+  --bg-window: var(--aigas-surface);
+  --bg-input: var(--aigas-surface-container);
+  --bg-output: var(--aigas-surface-low);
+  --bg-strip: var(--aigas-surface-low);
+  --bg-hover: var(--aigas-surface-high);
+  --ink-primary: var(--aigas-ink);
+  --ink-secondary: var(--aigas-ink);
+  --ink-muted: var(--aigas-ink-muted);
+  --ink-subtle: var(--aigas-ink-muted);
+  --ink-placeholder: var(--aigas-ink-muted);
+  --border-thin: var(--aigas-line);
+  --border-focus: var(--aigas-line-strong);
+  --action-primary: var(--aigas-primary-container);
+  --action-primary-hover: var(--aigas-primary-container);
+}
+body.lab-app-theme[data-aigas-theme="dark"] :is(.aigas-btn, .ds-button, .btn, .capability-action, .action-chip)[data-variant="primary"] {
+  background: var(--aigas-primary-container);
+  color: var(--aigas-on-primary-container);
+}
+body.lab-app-theme[data-aigas-theme="dark"] :is(.fwi, .fwi-inspector-dialog) {
+  --fwi-subtle: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #risk-engine {
+  --surface: var(--aigas-surface);
+  --surface-low: var(--aigas-surface-low);
+  --surface-container: var(--aigas-surface-container);
+  --surface-high: var(--aigas-surface-high);
+  --ink: var(--aigas-ink);
+  --ink-strong: var(--aigas-ink);
+  --ink-muted: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #risk-engine {
+  --surface-soft: var(--aigas-surface-low);
+  --surface-bar: var(--aigas-surface-low);
+  --surface-panel: var(--aigas-surface-container);
+  --surface-btn-sec: var(--aigas-surface-high);
+  --surface-card: var(--aigas-surface-low);
+  --ink-tab: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] .capability-action,
+body.lab-app-theme[data-aigas-theme="dark"] #human-gate :is(#hg-submit, .btn-primary),
+body.lab-app-theme[data-aigas-theme="dark"] #ledger .ledger-event-select[aria-pressed="true"] {
+  background: var(--aigas-primary-container);
+  color: var(--aigas-on-primary-container);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #human-gate {
+  --hg-tab: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #human-gate :is(label, .col-heading, [data-info-request-state]) {
+  color: var(--aigas-ink);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #risk-engine :is(.matrix-axis, .strip-meta, .col-heading, .field-label) {
+  color: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #risk-engine .risk-explorer > header {
+  background: var(--aigas-surface);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #risk-engine {
+  --amber-700: #ffedd5;
+  --amber-50: #7c2d12;
+}
+@scope (#ledger) {
+  :scope:is(body[data-aigas-theme="dark"] *) {
+    --ink: var(--aigas-ink);
+    --ink-strong: var(--aigas-ink);
+    --ink-muted: var(--aigas-ink-muted);
+    --ink-tab: var(--aigas-ink-muted);
+    --surface: var(--aigas-surface);
+    --surface-soft: var(--aigas-surface-low);
+    --surface-bar: var(--aigas-surface-low);
+    --surface-panel: var(--aigas-surface-container);
+    --surface-card: var(--aigas-surface-low);
+  }
+}
+body.lab-app-theme[data-aigas-theme="dark"] .lab-app-workspace :is(#firewall,#human-gate,#risk-engine,#ledger,#secure-chat) :is(.lab-window,.workbench-window,.app-window,.hg-panel-card,.panel-card,.decision-card,.lab-panel) {
+  background: var(--aigas-surface);
+}
+body.lab-app-theme[data-aigas-theme="dark"] .lab-app-workspace #risk-engine .matrix-cell[data-tier="MEDIUM"] {
+  color: #ffedd5;
+}
+body.lab-app-theme[data-aigas-theme="dark"] .lab-app-workspace #risk-engine .matrix-cell[data-tier="HIGH"] {
+  color: #fee2e2;
+}
+body.lab-app-theme[data-aigas-theme="dark"] #ledger button[aria-controls^="event-"] {
+  color: var(--aigas-bg);
+}
+body.lab-app-theme[data-aigas-theme="dark"] #ledger #btn-reset-lab {
+  background: var(--aigas-surface-high);
+  color: var(--aigas-ink);
+}
+body.lab-app-theme[data-aigas-theme="dark"] .ai-rich-matrix-cell-btn {
+  background: var(--aigas-primary-container);
+  color: var(--aigas-on-primary-container);
+}
+
+body.lab-app-theme[data-aigas-theme="dark"] #kernel .health-summary { color: var(--aigas-ink-muted); }
+body.lab-app-theme[data-aigas-theme="dark"] [data-kernel] .health-summary {
+  color: var(--aigas-ink-muted);
+}
+body.lab-app-theme[data-aigas-theme="dark"] .fwi-inspector-dialog {
+  background: var(--aigas-bg);
+  color: var(--aigas-ink);
+}
+body.lab-app-theme.aigas-ds[data-aigas-theme="dark"] dialog.fwi-inspector-dialog {
+  background: var(--aigas-bg);
+  color: var(--aigas-ink);
+}
+body.lab-app-theme.aigas-ds[data-aigas-theme="dark"] [data-kernel] .health-list li.health-summary {
+  color: var(--aigas-ink-muted);
+}

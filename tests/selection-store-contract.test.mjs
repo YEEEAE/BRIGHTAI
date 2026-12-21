@@ -49,6 +49,7 @@ const uuid = value => `${String(value).padStart(8, '0')}-0000-4000-8000-${String
     'firewall-checks': checkId,
     consent: '',
     [approvalPath]: '',
+    assets: checkId,
   });
 });
 

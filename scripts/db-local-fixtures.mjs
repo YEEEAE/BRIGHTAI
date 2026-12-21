@@ -114,7 +114,7 @@ async function prepareCatalog(client) {
 
   if (SINGLE_DATABASE) {
     if (!PASSWORD) throw new Error('AIGAS_TEST_DB_PASSWORD is required for single-database runtime-role authentication');
-    const statement = await client.query("SELECT format('ALTER ROLE %I PASSWORD %L', 'aigas_app_login', $1) AS sql", [PASSWORD]);
+    const statement = await client.query("SELECT format('ALTER ROLE %I PASSWORD %L', 'aigas_app_login', $1::text) AS sql", [PASSWORD]);
     await client.query(statement.rows[0].sql);
   }
 

@@ -122,6 +122,15 @@ export function recordsOperation(path: string, capabilityId?: string) {
   return ['idempotent-write', 'governed-workflow', 'human-decision', 'write'].includes(operationClass(path, 'post', capabilityId));
 }
 
+export function commandOperation(path: string): string | undefined {
+  if (path === 'assets') return 'trial.asset.create';
+  if (path === 'assessments') return 'trial.assessment.create';
+  if (path === 'approvals') return 'trial.approval.create';
+  if (path === 'workflows') return 'trial.workflow.create';
+  if (new RegExp(`^approvals/${UUID}/information-requests$`, 'i').test(path)) return 'trial.information-request.create';
+  return undefined;
+}
+
 // Recovery owns focus only while the user stays with its initiating control.
 export function captureRecoveryFocus(trigger: HTMLElement) {
   const startedFocused = document.activeElement === trigger;

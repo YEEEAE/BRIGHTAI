@@ -1,4 +1,4 @@
-import { recordsOperation } from './interaction.ts';
+import { commandOperation, recordsOperation } from './interaction.ts';
 import { safeResourceId } from './contextual-navigation.ts';
 
 export const MAX_PENDING_WRITES = 12;
@@ -86,7 +86,7 @@ function cleanSelection(product: keyof Selections, value: unknown): Selections[k
     case 'writes': {
       const writes: Selections['writes'] = {};
       for (const [path, reference] of Object.entries(fields)) {
-        const allowedReference = reference === '' || (path === 'firewall-checks' && typeof reference === 'string'
+        const allowedReference = reference === '' || ((path === 'firewall-checks' || commandOperation(path)) && typeof reference === 'string'
           && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(reference));
         if (!/^[a-z0-9/-]{1,125}$/.test(path) || !recordsOperation(path) || !allowedReference) continue;
         writes[path] = reference;

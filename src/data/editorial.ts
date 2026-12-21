@@ -62,6 +62,9 @@ export const editorialRecords: Record<string, EditorialRecord> = {
 export const guideEditorial: EditorialRecord = {
   published: '2026-11-08', sourcesAccessed: '2026-11-08',
 };
+export const nistGuideEditorial: EditorialRecord = {
+  published: '2026-12-21', sourcesAccessed: '2026-12-21',
+};
 export function editorialFor(pathname: string): EditorialRecord {
   return editorialRecords[pathname.split('/').filter(Boolean).at(-1) ?? ''] ?? {};
 }

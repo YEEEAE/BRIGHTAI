@@ -1,4 +1,5 @@
 import { captureResourceView, LabRequestError } from '../shared/interaction';
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 import type { Approval } from '../human-gate/types';
 import type { LedgerEntry } from '../ledger/types';
 import { ledgerEventDisplay } from '../ledger/event-labels';
@@ -362,6 +363,13 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   });
   get('risk-review').addEventListener('click', () => { if (current) services.prepareReview(current); });
 
+  document.addEventListener('workspace-write-reconciled', event => {
+    if ((event as CustomEvent<{ path: string }>).detail.path !== 'assessments') return;
+    saveOutcomeUnknown = false;
+    write('risk-save-status', 'أكد الخادم حفظ التقييم السابق.');
+    syncControls();
+  });
+
   return {
     setUnavailable(restricted: boolean) {
       const state = restricted ? 'restricted' : 'unavailable';
@@ -369,6 +377,8 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
     },
     setWritable(value: boolean) { writable = value; syncControls(); },
     update(nextAssets: Asset[], nextAssessments: Assessment[], nextApprovals: Approval[], nextLedger: LedgerEntry[], states: typeof resourceStates) {
+      const firstRegisterContent = resourceStates.assessments !== 'available' && resourceStates.assessments !== 'stale'
+        && states.assessments === 'available';
       const assetsChanged = assets !== nextAssets;
       const collectionChanged = assetsChanged || assessments !== nextAssessments
         || resourceStates.assets !== states.assets || resourceStates.assessments !== states.assessments;
@@ -392,6 +402,7 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
           states.assessments === 'available' || states.assessments === 'empty' || states.assessments === 'stale'
             ? '' : resourceMessages[states.assessments],
           states.assets !== 'restricted', states.assessments === 'stale' ? resourceMessages.stale : '');
+        if (firstRegisterContent) revealAigasSurface(root.querySelector<HTMLElement>('[data-risk-register]'));
       } else if (evidenceChanged) {
         renderEvidence();
       }

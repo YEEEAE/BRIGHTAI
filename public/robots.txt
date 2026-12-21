@@ -1,4 +1,59 @@
+# BRIGHTAI crawler policy (2026-12-21)
+# Search / retrieval / citation crawlers may read the public site so the
+# content can be indexed and cited. Training-only crawlers are refused:
+# public pages are documentation, and customer data is never public or
+# crawlable in any case (private surfaces below stay behind authentication).
+# Blocking GPTBot does not block ChatGPT-User, and blocking Google-Extended
+# does not affect Google Search indexing (Googlebot).
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /demo/workshop-preview/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /demo/workshop-preview/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /demo/workshop-preview/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /demo/workshop-preview/
+
 User-agent: *
 Allow: /
+Disallow: /app/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /demo/workshop-preview/
 
 Sitemap: https://brightai.live/sitemap-index.xml

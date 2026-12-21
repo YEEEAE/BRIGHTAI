@@ -1,0 +1,455 @@
+{
+  "source": "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+  "scope": "Unique requirement IDs in closure tables; reported statuses are historical and require acceptance evidence.",
+  "count": 63,
+  "requirements": [
+    {
+      "id": "CI-01",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 408,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-02",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 409,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-03",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 410,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-04",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 411,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-05",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 412,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-06",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 413,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-07",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 414,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-08",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 415,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "CI-09",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 416,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-01",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 534,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-02",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 535,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-03",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 536,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-04",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 537,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-05",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 538,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-06",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 539,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-07",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 540,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-08",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 541,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-09",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 542,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-10",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 543,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-11",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 544,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-12",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 545,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-13",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 546,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-14",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 547,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "GC-15",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 548,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-01",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 598,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-02",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 599,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-03",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 600,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-04",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 601,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-05",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 602,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "Chromium authenticated local acceptance; evidence/gd13-recovery/ and tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "MI-06",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 603,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-07",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 658,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-08",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 605,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-09",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 659,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-10",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 660,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-11",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 608,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-12",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 609,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-13",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 610,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-14",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 661,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-15",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 662,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-16",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 663,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-17",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 614,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-18",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 664,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-19",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 665,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MI-20",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 617,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-01",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 370,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-02",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 371,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-03",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 372,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-04",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 373,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-05",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 374,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-06",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 375,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-07",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 376,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-08",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 377,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-09",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 378,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-10",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 379,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "MT-11",
+      "reportedStatus": "UNRESOLVED",
+      "sourceLine": 380,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "Chromium authenticated local acceptance; evidence/gd13-recovery/ and tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "MT-12",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 381,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-01",
+      "reportedStatus": "BLOCKED",
+      "sourceLine": 331,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "Chromium authenticated local acceptance; evidence/gd13-recovery/ and tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "RE-02",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 332,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-03",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 333,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-04",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 334,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-05",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 335,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-06",
+      "reportedStatus": "PARTIAL",
+      "sourceLine": 336,
+      "documentedSourceStatus": "PARTIAL",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    },
+    {
+      "id": "RE-07",
+      "reportedStatus": "CLOSED",
+      "sourceLine": 337,
+      "documentedSourceStatus": "CLOSED",
+      "localAcceptanceEvidence": "See local browser suite; full per-requirement acceptance not independently established"
+    }
+  ],
+  "assessment": {
+    "basis": "Latest closure tables plus explicit later source closures and local verification for MI-05, MT-11 and RE-01. Source status does not certify complete operational acceptance.",
+    "uniqueIds": 63,
+    "documentedOpen": 15,
+    "documentedClosed": 48,
+    "fullAcceptanceOpenCount": "NOT VERIFIED — remaining secondary paths and capability outcomes require individual evidence"
+  }
+}

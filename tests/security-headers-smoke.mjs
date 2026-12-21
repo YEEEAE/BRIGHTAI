@@ -137,7 +137,21 @@ async function runLocal() {
     await context.route(/^https:\/\//, async route => {
       const url = new URL(route.request().url());
       if (url.origin === browserOrigin) {
-        const response = await route.fetch({ url: origin + url.pathname + url.search, maxRedirects: 0 });
+        // Playwright does not invoke a route handler again for redirected requests.
+        // Resolve same-origin redirects against the local server so the browser
+        // never follows a relative redirect to the public host.
+        let target = new URL(url.pathname + url.search, origin);
+        let response;
+        for (let hop = 0; hop < 10; hop++) {
+          response = await route.fetch({ url: target.href, maxRedirects: 0 });
+          if (![301, 302, 303, 307, 308].includes(response.status())) break;
+          const location = response.headers().location;
+          assert.ok(location, 'Redirect must have a location');
+          const next = new URL(location, target);
+          assert.ok([origin, browserOrigin].includes(next.origin), 'External redirect forbidden');
+          target = new URL(next.pathname + next.search, origin);
+        }
+        assert.ok(response && ![301, 302, 303, 307, 308].includes(response.status()), 'Redirect limit exceeded');
         return route.fulfill({ response });
       }
       if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js') {

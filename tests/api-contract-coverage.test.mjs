@@ -4,7 +4,7 @@
 // method → handler → request schema → authorization → service → DB layer is
 // present in source. Runtime behaviour (status codes, envelopes, HEAD, 405) is
 // proven by tests/api-contract.test.mjs and tests/api-contract-status.test.mjs;
-// this file proves the wiring covers all 134 behaviours and that a route cannot
+// this file proves the wiring covers all 135 behaviours and that a route cannot
 // be registered without its handler, schemas and authorization class.
 import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
@@ -82,14 +82,14 @@ async function reachesAuthorization(relative, depth, seen = new Set()) {
   return false;
 }
 
-test('registry, published catalog and coverage register agree on 108 paths / 177 methods / 134 operations', () => {
+test('registry, published catalog and coverage register agree on 109 paths / 179 methods / 135 operations', () => {
   const summary = coverageSummary();
-  assert.equal(summary.registry.paths, 108);
-  assert.equal(summary.registry.methods, 177);
-  assert.equal(summary.published.operations, 134);
-  assert.equal(summary.published.paths, 108);
-  assert.equal(summary.register.length, 177);
-  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 177);
+  assert.equal(summary.registry.paths, 109);
+  assert.equal(summary.registry.methods, 179);
+  assert.equal(summary.published.operations, 135);
+  assert.equal(summary.published.paths, 109);
+  assert.equal(summary.register.length, 179);
+  assert.equal(new Set(summary.register.map(entry => `${entry.method} ${entry.path}`)).size, 179);
 
   const published = contractCatalog.operations.map(operation => `${operation.method} ${operation.path}`).sort();
   const nonHead = summary.register.filter(entry => entry.method !== 'HEAD').map(entry => `${entry.method} ${entry.path}`).sort();
@@ -197,7 +197,7 @@ test('every /app/api handler reaches an authorization-aware service and the DB l
   }
 });
 
-test('browser authentication and the prerendered OpenAPI document are covered outside the 134 denominator', async () => {
+test('browser authentication and the prerendered OpenAPI document are covered outside the 135 denominator', async () => {
   assert.deepEqual(OUTSIDE_SCOPE_SURFACES.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/auth/trial/api/request', '/auth/trial/api/verify', '/docs/openapi.json']);
   for (const surface of OUTSIDE_SCOPE_SURFACES) {
@@ -261,10 +261,10 @@ test('409 and 422 are published for writes and produced by a real source path', 
 test('the published OpenAPI document carries the registry coverage block', async () => {
   const { buildOpenApi } = await import('../src/server/api/openapi.mjs');
   const coverage = buildOpenApi()['x-aigas-coverage'];
-  assert.equal(coverage.registryPaths, 108);
-  assert.equal(coverage.methodBehaviours, 177);
-  assert.equal(coverage.publishedOperations, 134);
-  assert.equal(coverage.headProjections, 43);
+  assert.equal(coverage.registryPaths, 109);
+  assert.equal(coverage.methodBehaviours, 179);
+  assert.equal(coverage.publishedOperations, 135);
+  assert.equal(coverage.headProjections, 44);
   assert.deepEqual(coverage.outsideScope.map(item => item.path).sort(),
     ['/auth/google/callback', '/auth/google/start', '/auth/sso/callback', '/auth/sso/start', '/auth/trial/api/request', '/auth/trial/api/verify', '/docs/openapi.json']);
   assert.ok(coverage.outsideScope.every(item => item.reason && item.verification));

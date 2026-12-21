@@ -300,4 +300,6 @@ html[data-density='compact'] :is(.lab-overview,.lab-activity,.profile .account-g
 body.account-page .lab-sidebar { background: var(--bg-panel); border-color: var(--border-default); }
 body.account-page .lab-sidebar nav a[aria-current=page] { background: var(--bg-inverse); color: white; }
 body.lab-app-theme :is(button,summary,input,a,textarea,select,[tabindex]) { scroll-margin-block: 100px 16px; }
+body.lab-app-theme .ds-skip:not(:focus) { clip-path: inset(50%); }
+body.lab-app-theme .aigas-skeleton-group[hidden] { display: none; }
 body:has(#evidenceDrawer[open]) { overflow: hidden; }

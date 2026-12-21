@@ -227,9 +227,13 @@ export const responseSchemas = {
     limits: z.strictObject({ activeHours: z.number(), expiringHours: z.number(), readOnlyDays: z.number() }),
   }),
   'GET /app/api/trial/workspace/lifecycle': record,
+  'GET /app/api/trial/workspace/receipts/[receiptId]': z.discriminatedUnion('state', [
+    z.strictObject({ state: z.literal('UNCONFIRMED') }),
+    z.strictObject({ state: z.literal('COMMITTED'), operation: z.enum(['trial.asset.create', 'trial.approval.create']), resource_id: id }),
+  ]),
   'POST /app/api/trial/workspace/consent': z.strictObject({ tenant_id: id, state: z.string(), consent_version: z.string() }),
   'GET /app/api/trial/workspace/assets': z.strictObject({ assets: rows }),
-  'POST /app/api/trial/workspace/assets': z.strictObject({ blocked: z.boolean(), check: record, asset: record.nullable() }),
+  'POST /app/api/trial/workspace/assets': z.strictObject({ blocked: z.boolean(), check: record.optional(), asset: record.nullable(), replayed: z.boolean().optional() }),
   'GET /app/api/trial/workspace/assessments': z.strictObject({ assessments: rows }),
   'POST /app/api/trial/workspace/assessments': z.strictObject({ assessment: record }),
   'GET /app/api/trial/workspace/firewall-checks': z.strictObject({ checks: rows }),
@@ -280,7 +284,7 @@ export const responseSchemas = {
   'GET /app/api/trial/workspace/approvals': z.strictObject({
     approvals: rows, lifecycle: record, server_time: instant,
   }),
-  'POST /app/api/trial/workspace/approvals': z.strictObject({ approval: record }),
+  'POST /app/api/trial/workspace/approvals': z.strictObject({ approval: record, replayed: z.boolean().optional() }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/decision': z.strictObject({ approval: record }),
   'POST /app/api/trial/workspace/approvals/[approvalId]/advisory': z.strictObject({
     advisory: z.strictObject({ recommendation: z.string(), considerations: z.string() }),

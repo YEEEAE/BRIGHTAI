@@ -657,6 +657,17 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
     }
   });
 
+  document.addEventListener('workspace-write-reconciled', event => {
+    const path = (event as CustomEvent<{ path: string }>).detail.path;
+    if (path === 'approvals') {
+      unconfirmedCreation = false;
+      createResult.textContent = 'أكد الخادم حفظ طلب المراجعة السابق.';
+    }
+    const decision = /^approvals\/([^/]+)\/decision$/.exec(path);
+    if (decision) unconfirmedDecisions.delete(decision[1]);
+    syncControls();
+  });
+
   return {
     showStaleQueue() {
       staleQueue = true;

@@ -34,7 +34,7 @@ const assignments: Record<string, keyof typeof profiles> = {};
 for (const [profile, slugs] of Object.entries({
   policy: ['ai-use-policy-employees', 'ai-employee-training', 'sdaia-generative-ai-guidelines', 'shadow-ai-detection'],
   protection: ['protect-company-data-chatgpt', 'pdpl-and-ai', 'prompt-injection', 'data-classification-for-ai', 'ai-cybersecurity-nca', 'data-breach-72-hours-ai'],
-  risk: ['ai-risk-assessment', 'ai-impact-assessment', 'ai-bias-fairness', 'sdaia-ai-ethics-self-assessment', 'ai-vendor-assessment', 'ai-data-residency-saudi', 'ai-governance-financial-sector', 'ai-governance-healthcare'],
+  risk: ['ai-risk-assessment', 'nist-ai-rmf-saudi', 'ai-impact-assessment', 'ai-bias-fairness', 'sdaia-ai-ethics-self-assessment', 'ai-vendor-assessment', 'ai-data-residency-saudi', 'ai-governance-financial-sector', 'ai-governance-healthcare'],
   evidence: ['ai-audit-trail', 'iso-42001-saudi', 'ai-contract-clauses'],
   responsibility: ['ai-governance-saudi', 'ai-governance-committee-raci', 'ai-inventory-register', 'sdaia-ai-adoption-framework', 'saudi-ai-ethics-principles', 'saudi-ai-law-binding-vs-guidance', 'saudi-ai-regulators-map', 'choose-ai-governance-platform', 'data-governance-vs-ai-governance', 'deepfake-policy-organizations', 'ai-hallucinations-controls'],
 })) for (const slug of slugs) assignments[slug] = profile as keyof typeof profiles;

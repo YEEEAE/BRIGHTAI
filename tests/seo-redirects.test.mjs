@@ -41,6 +41,17 @@ test('legacy search and GSC sector URLs resolve to their current equivalents', (
     ['/solutions/manufacturing-ai-governance/', '/solutions/manufacturing/'],
     ['/solutions/banking-ai-governance/riyadh/', '/solutions/finance/'],
     ['/kernel/scenarios/', '/kernel/'],
+    // 2026-12-21 closure of the historical GSC 404/unmapped URLs: each maps
+    // to its nearest semantic owner, never blanket to the homepage.
+    ['/blog/pdpl-impact/', '/knowledge/pdpl-and-ai/'],
+    ['/blog/ai-firewall-why-you-need-it/', '/products/firewall/'],
+    ['/kernel/audit/', '/products/ledger/'],
+    ['/kernel/chat/', '/products/secure-chat/'],
+    ['/docs/nca-ecc-ai-controls/', '/knowledge/ai-cybersecurity-nca/'],
+    ['/blog/sama-ai/', '/solutions/finance/'],
+    ['/hub/', '/docs/'],
+    ['/blog/', '/docs/'],
+    ['/data-processing-agreement/', '/knowledge/pdpl-and-ai/'],
   ]) {
     assert.deepEqual(publicRedirectForRequest('GET', source, query), {
       status: 301,

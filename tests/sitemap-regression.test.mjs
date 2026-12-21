@@ -56,8 +56,33 @@ describe('published sitemap contract on the production Node entry point', {
     const robots = await request('/robots.txt');
     assert.equal(robots.status, 200);
     const robotsText = await robots.text();
-    assert.match(robotsText, /^User-agent: \*\s*\nAllow: \/\s*$/m);
-    assert.doesNotMatch(robotsText, /^\s*Disallow:\s*\S/im);
+    assert.match(robotsText, /^User-agent: \*\s*\nAllow: \/$/m);
+    // 2026-12-21 (Phase 03): training-only crawlers are refused wholesale;
+    // search/retrieval crawlers may read public pages but never the private
+    // surfaces that are also protected server-side. No other Disallow rule
+    // may target a public path.
+    const groups = robotsText.split(/(?=^User-agent:)/m).filter(block => block.startsWith('User-agent:'));
+    const trainingBots = new Set(['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider']);
+    const searchBots = new Set(['ChatGPT-User', 'OAI-SearchBot', 'PerplexityBot', 'Claude-User', '*']);
+    for (const group of groups) {
+      const agent = group.match(/^User-agent:\s*(\S+)/m)?.[1];
+      if (!agent) continue;
+      const disallowed = [...group.matchAll(/^\s*Disallow:\s*(\S+)/gim)].map(([, path]) => path);
+      if (trainingBots.has(agent)) {
+        assert.deepEqual(disallowed, ['/'], `${agent} is training-only and must be refused wholesale`);
+        continue;
+      }
+      assert(searchBots.has(agent), `Unclassified crawler group in robots.txt: ${agent}`);
+      assert.match(group, /^Allow:\s*\/$/m, `${agent} must allow public pages`);
+      for (const path of disallowed) {
+        assert(/^(\/app\/|\/auth\/|\/api\/|\/demo\/workshop-preview\/)$/.test(path),
+          `robots.txt must not disallow a public path (${agent}): ${path}`);
+      }
+      for (const privatePath of ['/app/', '/auth/', '/api/']) {
+        assert(disallowed.includes(privatePath), `${agent} must disallow ${privatePath}`);
+      }
+    }
+    for (const bot of trainingBots) assert(groups.some(g => g.startsWith(`User-agent: ${bot}`)), `Missing training-bot group: ${bot}`);
     assert.deepEqual([...robotsText.matchAll(/^Sitemap:\s*(\S+)\s*$/gim)].map(([, url]) => url),
       [`${publicSite}/sitemap-index.xml`]);
 

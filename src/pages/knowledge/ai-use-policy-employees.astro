@@ -4,7 +4,7 @@ import PageShell from '../../components/PageShell.astro';
 import GuideSources from '../../components/GuideSources.astro';
 import { articleStructuredData } from '../../data/structured-data';
 export const prerender = true;
-const description = 'خطوات وجدول قرار لصياغة سياسة استخدام AI للموظفين، مع حدود البيانات والموافقات والاستثناءات والإبلاغ ومثال اصطناعي.';
+const description = 'سياسة استخدام الذكاء الاصطناعي للموظفين: خطوات وجدول قرار مع حدود البيانات والموافقات والاستثناءات والإبلاغ، ومثال اصطناعي وقالب قابل للتحرير.';
 const article = articleStructuredData('سياسة استخدام الذكاء الاصطناعي للموظفين', description, Astro.url.pathname);
 ---
 <PageShell title="سياسة استخدام الذكاء الاصطناعي للموظفين | BRIGHTAI" description={description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'سياسة استخدام الذكاء الاصطناعي للموظفين' }]} ogType="article" structuredData={article}>

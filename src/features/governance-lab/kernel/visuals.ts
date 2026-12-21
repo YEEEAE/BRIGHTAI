@@ -5,6 +5,7 @@
 import {
   stateText, productText, formatDate, type WorkflowDetail, type WorkflowStep,
 } from './model';
+import { revealAigasSurface } from '../../../scripts/aigas-motion';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -169,6 +170,7 @@ export function renderDistribution(
   const stateNode = host.querySelector<HTMLElement>('[data-viz-state]');
   const list = host.querySelector<HTMLElement>('[data-viz-list]');
   if (!list) return;
+  const firstContent = host.dataset.state === 'loading';
   list.replaceChildren();
 
   if (rows === null) {
@@ -198,6 +200,7 @@ export function renderDistribution(
     item.append(el('span', 'kops-bar__value', String(row.count)));
     list.append(item);
   }
+  if (firstContent) revealAigasSurface(list);
 }
 
 export function renderEmptyState(host: HTMLElement | null, text: string, state = 'empty') {

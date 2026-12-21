@@ -709,3 +709,11 @@ GC-01 وGC-11 بقيا PARTIAL بعد توسيع التغطية إلى المت�
 - Visual verification: NOT PERFORMED.
 - Operational acceptance: NOT VERIFIED.
 - Production readiness: NOT CERTIFIED.
+
+### D13.1 — استعادة التنفيذ
+
+Security Smoke وTypecheck وBuild ناجحة محليًا. المجموعة الكاملة 1167 PASS / 5 SKIP / 0 FAIL. قبول المتصفح المصادق غير مكتمل بسبب محددات OTP القديمة. القرار PARTIAL / NO-GO. التفاصيل في تقرير D13.1 ومصفوفة المعرفات الفريدة.
+
+### متابعة القبول المحلي — G-D13.1
+
+أثبتت معاينة Chromium المصادقة المحلية في MT-11 وRE-01، وأُصلحت استمرارية فاحصي Firewall وRisk Engine في MI-05 عند تبديل المقاس. يبقى GC-11 مغلقًا مصدرًا وفق سجل G-D13. المصفوفة الفريدة في G-D13.1-REQUIREMENTS.json تفصل الحالة المصدرية عن حدود القبول. الصور في evidence/gd13-recovery/.

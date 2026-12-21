@@ -1,0 +1,70 @@
+path,primary,secondary_and_semantic,intent,goal,cluster
+/,حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية,حوكمة وأمان الذكاء الاصطناعي | BRIGHTAI | bright ai | brightai official website | حوكمة الذكاء الاصطناعي في السعودية | أمن الذكاء الاصطناعي | سلامة الذكاء الاصطناعي | حوكمة الذكاء الاصطناعي,navigational,product_exploration,brand
+/about/,عن BRIGHTAI,حوكمة وأمان الذكاء الاصطناعي | مؤسسة,navigational,,brand
+/authors/,الناشر والمساهمون,فريق التحرير | المراجعة التخصصية,navigational,,brand
+/authors/brightai-team/,فريق التحرير القديم,فريق التحرير | نسبة التأليف | حدود الأدلة,navigational,,brand
+/authors/yazeed-alshareef/,ملف المؤلف الشخصي,المؤلف | التأليف | المراجعة,navigational,,brand
+/trust/,الثقة والشفافية في حوكمة الذكاء الاصطناعي,الثقة | الشفافية | الأدلة المعلنة | حدود التحقق,informational,contact,brand
+/data-handling/,معالجة بيانات التجربة,الاحتفاظ | المعالجون الفرعيون,informational,,privacy
+/docs/,أدلة حوكمة الذكاء الاصطناعي في السعودية,أدلة حوكمة الذكاء الاصطناعي | حوكمة الذكاء الاصطناعي | دليل عملي,informational,guide_read,governance
+/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي,الرقابة البشرية | نموذج نضج حوكمة الذكاء الاصطناعي | الامتثال التنظيمي للذكاء الاصطناعي | حوكمة الذكاء الاصطناعي الوكالي | وتحويل الذكاء الاصطناعي إلى مشكلة حوكمة | حوكمة الذكاء الاصطناعي والتعلم الآلي | قائمة مراجعة حكم وأمن ذكاء اصطناعي LLM | مسؤوليات المراجعة,informational,guide_read,governance
+/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,تقييم المخاطر | مخاطر المورد,informational,guide_read,risk
+/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,أمان الذكاء الاصطناعي | تصنيف البيانات | حقن التعليمات,informational,guide_read,security
+/knowledge/ai-governance-saudi/,تنفيذ حوكمة الذكاء الاصطناعي,حوكمة الذكاء الاصطناعي في السعودية | دليل التنفيذ | الجهات والشركات | حوكمة الذكاء الاصطناعي في تجارب المؤسسات,informational,guide_read,governance
+/knowledge/choose-ai-governance-platform/,كيف تختار منصة حوكمة ذكاء اصطناعي,منصة حوكمة ذكاء اصطناعي | مقارنة منصات حوكمة AI | نطاق التكامل | إنفاذ السياسات,commercial,contact,commercial
+/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل,سجل تدقيق الذكاء الاصطناعي | تقليل البيانات | ضبط الوصول | سلامة السجل,informational,guide_read,audit
+/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي,الأشخاص والقرارات | بدائل الاستخدام,informational,guide_read,risk
+/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,ورقة عمل المخاطر | الضابط والمالك,informational,guide_read,risk
+/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي,حصر الاستخدامات | المالك والبيانات,informational,template_download,governance
+/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,سياسة استخدام الذكاء الاصطناعي | الموظفون | الاستخدام المسموح,informational,template_download,governance
+/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI,لجنة حوكمة الذكاء الاصطناعي | مصفوفة RACI | المسؤوليات,informational,template_download,oversight
+/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي,السياسة إلى السلوك | التصعيد والإبلاغ,informational,guide_read,governance
+/knowledge/ai-hallucinations-controls/,هلوسة الذكاء الاصطناعي,التحقق من الإجابات | المراجعة البشرية,informational,guide_read,security
+/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي,التحيز في الذكاء الاصطناعي | الإنصاف | أخطاء القرار,informational,guide_read,oversight
+/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC,ضوابط NCA ECC | الأمن السيبراني | المواءمة والأدلة,informational,guide_read,standards
+/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي,قائمة مراجعة العقد | المعالجون الفرعيون,commercial,contact,commercial
+/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي,أسئلة المورد | المناطق والمعالجون,commercial,contact,commercial
+/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية,إقامة بيانات الذكاء الاصطناعي | منطقة المعالجة | نقل البيانات,informational,guide_read,privacy
+/knowledge/data-breach-72-hours-ai/,تسرب بيانات عبر AI,تسرب البيانات | مهلة 72 ساعة | الإشعار النظامي,informational,guide_read,privacy
+/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,تصنيف البيانات | البيانات الشخصية | القناة والصلاحيات,informational,guide_read,privacy
+/knowledge/data-governance-vs-ai-governance/,حوكمة البيانات وحوكمة الذكاء الاصطناعي,حوكمة البيانات | حوكمة الذكاء الاصطناعي | الفرق والتكامل,informational,guide_read,governance
+/knowledge/deepfake-policy-organizations/,سياسة التزييف العميق للمنشآت,التزييف العميق | الصوت والصورة المولدة | التحقق من الطلبات,informational,guide_read,security
+/knowledge/pdpl-and-ai/,نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي,PDPL | حماية البيانات الشخصية | المتحكم والمعالج,informational,guide_read,standards
+/knowledge/iso-42001-saudi/,ISO/IEC 42001 للمنشآت السعودية,ISO 42001 | نظام إدارة الذكاء الاصطناعي | AIMS,informational,guide_read,standards
+/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,أخلاقيات الذكاء الاصطناعي | سدايا | المبادئ السبعة,informational,guide_read,standards
+/knowledge/sdaia-ai-ethics-self-assessment/,التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا,التقييم الذاتي لأخلاقيات الذكاء الاصطناعي | سدايا | معالجة الفجوات,informational,guide_read,standards
+/knowledge/sdaia-generative-ai-guidelines/,مبادئ الذكاء الاصطناعي التوليدي من سدايا,الذكاء الاصطناعي التوليدي | سدايا | نسخة الجهات الحكومية,informational,guide_read,standards
+/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا,إطار تبني الذكاء الاصطناعي | سدايا | مستويات النضج,informational,guide_read,standards
+/knowledge/saudi-ai-law-binding-vs-guidance/,قانون الذكاء الاصطناعي في السعودية,قانون الذكاء الاصطناعي | الملزم والإرشادي | سدايا,informational,guide_read,standards
+/knowledge/saudi-ai-regulators-map/,الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية,الجهات التنظيمية | المتطلبات المنطبقة | سجل الجهات,informational,guide_read,standards
+/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,حماية بيانات المنشأة | الإدخال الآمن | هل البيانات آمنة مع ChatGPT | هل البيانات آمنة مع chatgpt | بيانات المنشأة,informational,guide_read,privacy
+/knowledge/prompt-injection/,Prompt Injection,حقن التعليمات | طبقات الحماية,informational,guide_read,security
+/knowledge/shadow-ai-detection/,اكتشاف Shadow AI,Shadow AI | الاستخدامات غير المعتمدة | حصر الأدوات,informational,guide_read,security
+/knowledge/ai-governance-financial-sector/,حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,حوكمة الذكاء الاصطناعي في القطاع المالي | المخاطر والتوصيات | مسؤولية القرار,informational,guide_read,sector
+/knowledge/ai-governance-healthcare/,حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية,حوكمة الذكاء الاصطناعي في الرعاية الصحية | القرار السريري | المراجعة المهنية,informational,guide_read,sector
+/pillars/privacy/,الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي,الخصوصية وحماية البيانات | الغرض والقناة | المستلمون,informational,guide_read,privacy
+/pillars/safety/,السلامة والموثوقية في حوكمة الذكاء الاصطناعي,السلامة والموثوقية | حدود النظام | التحقق والإيقاف,informational,guide_read,security
+/pillars/transparency/,الشفافية والمساءلة في حوكمة الذكاء الاصطناعي,الشفافية والمساءلة | توثيق القرار | الملكية,informational,guide_read,audit
+/products/,منصة حوكمة الذكاء الاصطناعي,منتجات حوكمة الذكاء الاصطناعي | AIGAS | منتجات حوكمة وأمان الذكاء الاصطناعي | منتجات أمان الذكاء الاصطناعي,commercial,product_exploration,product
+/products/firewall/,جدار حماية الذكاء الاصطناعي,AI Firewall | فحص مدخلات ومخرجات الذكاء الاصطناعي | حماية المدخلات والمخرجات,commercial,enterprise_trial,product
+/products/risk-engine/,إدارة مخاطر الذكاء الاصطناعي,Risk Engine | مصفوفة المخاطر,commercial,enterprise_trial,product
+/products/human-gate/,الرقابة البشرية والموافقات على قرارات الذكاء الاصطناعي,الرقابة البشرية | Human Gate | الموافقات البشرية,commercial,enterprise_trial,product
+/products/ledger/,سجل AI للذكاء الاصطناعي,سجل تدقيق الذكاء الاصطناعي | سجل AI | سجل الذكاء الاصطناعي | تحليل سجلات الذكاء الاصطناعي | Ledger | الأدلة والتتبع,commercial,enterprise_trial,product
+/products/secure-chat/,محادثة ذكاء اصطناعي مؤسسية,Secure Chat | دردشة مؤسسية آمنة,commercial,enterprise_trial,product
+/solutions/,حلول حوكمة الذكاء الاصطناعي حسب القطاع,حوكمة الذكاء الاصطناعي حسب القطاع | مسارات القطاعات | الجهات الحكومية والمالية | الرعاية الصحية والتصنيع,commercial,contact,sector
+/solutions/government/,حوكمة الذكاء الاصطناعي للحكومات,حوكمة الذكاء الاصطناعي في الجهات الحكومية | استشارات حوكمة الذكاء الاصطناعي | الأمن السيبراني بالذكاء الاصطناعي للحكومات | حلول حوكمة الذكاء الاصطناعي في الجهات الحكومية | الخدمة والبيانات | الموافقات والتصعيد,commercial,contact,sector
+/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف,حوكمة الذكاء الاصطناعي في القطاع المالي | حوكمة البيانات في المصارف | حوكمة الذكاء الاصطناعي في القطاع المالي السعودي | هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟ | بيانات العملاء | المراجعة البشرية,commercial,contact,sector
+/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية,حوكمة الذكاء الاصطناعي في الرعاية الصحية | الذكاء الاصطناعي الصحي | الذكاء الاصطناعي السريري | بيانات المرضى | المراجعة المهنية,commercial,contact,sector
+/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات,كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟ | كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟ | الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي | سياسة استخدام الموظفين | الأدوات المعتمدة,commercial,contact,sector
+/solutions/manufacturing/,حوكمة الذكاء الاصطناعي للتصنيع,حوكمة الذكاء الاصطناعي في التصنيع | حوكمة الذكاء الاصطناعي للتصنيع في السعودية | بيانات التشغيل | مسؤولية القرار البشري | المراجعة قبل التشغيل,commercial,contact,sector
+/pricing/,أسعار حوكمة الذكاء الاصطناعي,كم تبدأ أسعار منظومة AIGAS المتكاملة؟ | تكلفة منصة الحوكمة | عرض سعر,commercial,pricing_inquiry,commercial
+/compliance/,حوكمة ومتطلبات الذكاء الاصطناعي,متطلبات الذكاء الاصطناعي | حوكمة | الالتزامات حسب القطاع,informational,contact,standards
+/services/,استشارات حوكمة الذكاء الاصطناعي,ورش وخدمات حوكمة الذكاء الاصطناعي | ورشة عربية | سياسة استخدام الذكاء الاصطناعي | تقييم المخاطر,commercial,contact,editorial
+/contact/,تواصل مع BRIGHTAI,تواصل | استفسار | طلب عرض سعر,transactional,contact,commercial
+/resources/,أصول حوكمة الذكاء الاصطناعي العربية,أصول حوكمة الذكاء الاصطناعي | قوالب عربية | أدوات العمل,commercial,template_download,editorial
+/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,تنزيل القالب القابل للتحرير | مسودة تعليمية,commercial,template_download,editorial
+/resources/ai-risk-register/,سجل مخاطر الذكاء الاصطناعي,قالب سجل مخاطر الذكاء الاصطناعي | قالب عربي قابل للتحرير,commercial,template_download,editorial
+/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,مصفوفة المسؤوليات والأدلة | من ينفذ ومن يعتمد | الدليل,commercial,template_download,editorial
+/kernel/,حوكمة الذكاء الاصطناعي من السياسة إلى الدليل,AIGAS Kernel | مختبر حوكمة الذكاء الاصطناعي | حوكمة الذكاء الاصطناعي | من السياسة إلى الدليل,commercial,lab_open,product
+/privacy/,الخصوصية,Google Analytics | ملفات الارتباط,navigational,,legal
+/terms/,الشروط وحدود الاستخدام,الشروط | حدود الاستخدام | العقد,navigational,,legal

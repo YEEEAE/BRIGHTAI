@@ -1,4 +1,5 @@
 ---
+import Skeleton from '../../../components/design-system/Skeleton.astro';
 // R12.8.2-G-D02 — Operational overview. Every metric value is written by the
 // kernel controller from tenant-scoped API responses; unknown data is shown as
 // an explicit loading/unavailable/restricted state, never as zero.
@@ -49,16 +50,19 @@ const { locale } = Astro.props;
     <section class="kops-viz" data-ops-viz="workflow_states" data-state="loading" aria-labelledby="kops-viz-workflows">
       <h3 id="kops-viz-workflows" class="kops-subhead">توزيع حالات مسارات العمل</h3>
       <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <Skeleton class="aigas-resource-placeholder" variant="matrix" lines={3} />
       <ul class="kops-bars" data-viz-list aria-label="عدد مسارات العمل لكل حالة"></ul>
     </section>
     <section class="kops-viz" data-ops-viz="risk_distribution" data-state="loading" aria-labelledby="kops-viz-risk">
       <h3 id="kops-viz-risk" class="kops-subhead">توزيع مستويات المخاطر</h3>
       <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <Skeleton class="aigas-resource-placeholder" variant="matrix" lines={3} />
       <ul class="kops-bars" data-viz-list aria-label="عدد التقييمات لكل مستوى مخاطر"></ul>
     </section>
     <section class="kops-viz" data-ops-viz="approval_status" data-state="loading" aria-labelledby="kops-viz-approvals">
       <h3 id="kops-viz-approvals" class="kops-subhead">توزيع طلبات المراجعة</h3>
       <p class="kops-state" data-viz-state data-state="loading" role="status" aria-live="polite">جارٍ تحميل التوزيع…</p>
+      <Skeleton class="aigas-resource-placeholder" variant="matrix" lines={3} />
       <ul class="kops-bars" data-viz-list aria-label="عدد طلبات المراجعة لكل حالة"></ul>
     </section>
   </div>

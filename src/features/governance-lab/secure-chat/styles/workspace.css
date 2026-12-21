@@ -282,7 +282,7 @@
   font-weight: 500;
   color: var(--aigas-ink-subtle);
 }
-#secure-chat .nav-section-label .sc-mono { color: var(--aigas-ink-subtle); font-size: 10px; }
+#secure-chat .nav-section-label .sc-mono { color: var(--aigas-ink-muted); font-size: 10px; }
 
 #secure-chat .conv-list {
   flex: 1 1 auto;

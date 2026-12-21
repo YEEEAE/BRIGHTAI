@@ -5,7 +5,8 @@
    Scope: .fwi* only — no shared component rules live here.
    ========================================================================== */
 
-.fwi {
+.fwi,
+.fwi-inspector-dialog {
   --fwi-surface: var(--aigas-surface, #ffffff);
   --fwi-surface-low: var(--aigas-surface-low, #f5f2eb);
   --fwi-line: var(--aigas-line, #d8d3c8);
@@ -29,6 +30,9 @@
   --fwi-dur-state: var(--aigas-dur-state, 120ms);
   --fwi-dur-enter: var(--aigas-dur-enter, 180ms);
   --fwi-ease: var(--aigas-ease-enter, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.fwi {
   display: grid;
   gap: var(--aigas-space-lg, 16px);
   min-inline-size: 0;

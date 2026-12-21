@@ -456,6 +456,19 @@
   .hg-field input:focus,
   .hg-field textarea:focus { outline: 2px solid var(--hg-ink); outline-offset: 1px; }
   .hg-field textarea { min-block-size: 76px; resize: vertical; }
+  [data-info-request-panel] :is(input, select, textarea) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    background: var(--hg-surface);
+    border: 1px solid var(--hg-panel-line);
+    border-radius: var(--hg-sm);
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--hg-ink);
+  }
+  [data-info-request-panel] textarea { min-block-size: 76px; resize: vertical; }
 
   .hg-empty { font-size: 13px; color: var(--hg-muted); margin: 8px 0; }
 

@@ -197,11 +197,6 @@ export async function loadGroqRuntimeModel({
   const selection = providerSelection({ env });
   if (!selection.valid) return Object.freeze({ model: null, error: 'PROVIDER_SELECTION_INVALID' });
 
-  const rawModel = typeof env.GROQ_MODEL === 'string' ? normalizeConfigValue(env.GROQ_MODEL) : '';
-  if (!rawModel) return Object.freeze({ model: null, error: 'GROQ_MODEL_NOT_CONFIGURED' });
-  const modelId = configuredGroqModelId(env);
-  if (!modelId) return Object.freeze({ model: null, error: 'GROQ_MODEL_INVALID' });
-
   let credential;
   try {
     credential = resolveGroqCredentialSelection(env);
@@ -213,6 +208,11 @@ export async function loadGroqRuntimeModel({
         : 'PROVIDER_SECRET_UNAVAILABLE';
     return Object.freeze({ model: null, error: code });
   }
+
+  const rawModel = typeof env.GROQ_MODEL === 'string' ? normalizeConfigValue(env.GROQ_MODEL) : '';
+  if (!rawModel) return Object.freeze({ model: null, error: 'GROQ_MODEL_NOT_CONFIGURED' });
+  const modelId = configuredGroqModelId(env);
+  if (!modelId) return Object.freeze({ model: null, error: 'GROQ_MODEL_INVALID' });
 
   const cacheKey = `${modelId}:${credential.keyDigest}`;
   const cached = runtimeCache.get(cacheKey);

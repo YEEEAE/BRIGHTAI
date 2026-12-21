@@ -33,6 +33,7 @@ const PUBLIC_AUTH_OPERATIONS = new Set([
   'organization/accept-invitation', 'organization/cancel-invitation',
 ]);
 const KEYED_CREATES = new Set([
+  '/app/api/trial/workspace/assets', '/app/api/trial/workspace/assessments', '/app/api/trial/workspace/approvals',
   '/app/api/agents/orchestrations', '/app/api/agents/runs', '/app/api/kernel',
   '/app/api/human-gate/requests', '/app/api/risk-engine/assets', '/app/api/risk-engine/assist',
 ]);

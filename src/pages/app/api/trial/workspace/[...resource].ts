@@ -4,6 +4,7 @@ import { KernelError } from '../../../../../server/kernel/core.mjs';
 import { env } from '../../../../../server/kernel/env.mjs';
 import { clientIp, hashIp } from '../../../../../server/trial/policy.mjs';
 import {
+  readCommandReceipt,
   acceptConsent,
   addApproval,
   addAssessment,
@@ -74,6 +75,8 @@ async function readResource(identity: TrialIdentity, workspace: string | null, r
   if (resource === '' || resource === '/summary' || resource === '/lifecycle') {
     return resource === '/lifecycle' ? lifecycle(identity, workspace) : summary(identity, workspace);
   }
+  const receipt = /^\/receipts\/([^/]+)$/.exec(resource);
+  if (receipt && uuid(receipt[1])) return readCommandReceipt(identity, workspace, receipt[1]);
   if (resource === '/assets') return listAssets(identity, workspace);
   if (resource === '/provisioning') return provisioning(identity, workspace, request);
   if (resource === '/assessments') return listAssessments(identity, workspace);
@@ -119,8 +122,8 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
     const ipHash = hashIp(clientIp(request), env('AIGAS_TRIAL_IP_HASH_SECRET'));
     return acceptConsent(identity, request, { version: body.version, ipHash });
   }
-  if (resource === '/assets') return addAsset(identity, workspace, body);
-  if (resource === '/assessments') return addAssessment(identity, workspace, body);
+  if (resource === '/assets') return addAsset(identity, workspace, body, request.headers.get('Idempotency-Key'));
+  if (resource === '/assessments') return addAssessment(identity, workspace, body, request.headers.get('Idempotency-Key'));
   if (resource === '/firewall-checks') return addCheck(identity, workspace, body);
   const recheckSession = async () => {
     const current = await touchSessionForRequest(identity, request, true);
@@ -130,12 +133,12 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   if (resource === '/ledger/advisory') return explainTrialLedger(identity, workspace, body as { event_id: string }, request.signal, recheckSession);
   if (resource === '/risk-advisory') return explainTrialRisk(identity, workspace, body, request.signal, recheckSession);
   if (resource === '/firewall-advisory') return explainTrialFirewall(identity, workspace, body, request.signal, recheckSession);
-  if (resource === '/approvals') return addApproval(identity, workspace, body);
+  if (resource === '/approvals') return addApproval(identity, workspace, body, request.headers.get('Idempotency-Key'));
   if (resource === '/capabilities') return runTrialCapability(identity, workspace, body, request.signal, recheckSession);
   const infoRequest = /^\/approvals\/([^/]+)\/information-requests$/.exec(resource);
   if (infoRequest) {
     if (!uuid(infoRequest[1])) throw new KernelError(400, 'INVALID_ID', 'معرّف الطلب غير صالح.');
-    return requestApprovalInformation(identity, workspace, infoRequest[1], body);
+    return requestApprovalInformation(identity, workspace, infoRequest[1], body, request.headers.get('Idempotency-Key'));
   }
   const infoResponse = /^\/approvals\/([^/]+)\/information-requests\/([^/]+)\/response$/.exec(resource);
   if (infoResponse) {
@@ -155,7 +158,7 @@ async function writeResource(identity: TrialIdentity, workspace: string | null, 
   if (resource === '/secure-chat') {
     return completeTrialChat(identity, workspace, body, request.signal, session, recheckSession);
   }
-  if (resource === '/workflows') return createWorkflow(identity, workspace, body);
+  if (resource === '/workflows') return createWorkflow(identity, workspace, body, request.headers.get('Idempotency-Key'));
   const workflowSummary = /^\/workflows\/([^/]+)\/summary$/.exec(resource);
   if (workflowSummary) return summarizeWorkflow(identity, workspace, workflowSummary[1], body, request.signal, recheckSession);
   const cancel = /^\/workflows\/([^/]+)\/cancel$/.exec(resource);

@@ -528,6 +528,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
 
   // ── Inspector drawer ─────────────────────────────────────────────────────
   const narrowQuery = window.matchMedia('(max-width: 1239px)');
+  let restoreInspectorOnNarrow = false;
 
   function syncInspectorMode() {
     const open = narrowQuery.matches;
@@ -547,12 +548,17 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     } else if (!open && inspector.parentElement !== inspectorSlot) {
       inspectorSlot.append(inspector);
     }
+    if (open && restoreInspectorOnNarrow && !inspectorDialog.open) {
+      openInspector();
+      return;
+    }
     inspectorOpen.setAttribute('aria-expanded', String(inspectorDialog.open));
     inspectorClose.hidden = !inspectorDialog.open;
   }
 
   function openInspector() {
     if (!narrowQuery.matches || inspectorDialog.open) return;
+    restoreInspectorOnNarrow = true;
     const scroll = inspector.scrollTop;
     if (inspector.parentElement !== inspectorDialog) inspectorDialog.append(inspector);
     if (!inspectorDialog.open) inspectorDialog.showModal();
@@ -562,12 +568,15 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
   }
 
   function closeInspector() {
+    restoreInspectorOnNarrow = false;
     if (inspectorDialog.open) inspectorDialog.close();
     syncInspectorMode();
   }
 
+  inspectorDialog.addEventListener('cancel', () => { restoreInspectorOnNarrow = false; });
   inspectorDialog.addEventListener('close', () => {
     if (inspectorDialog.open) return;
+    if (narrowQuery.matches) restoreInspectorOnNarrow = false;
     if (inspector.parentElement !== inspectorSlot) {
       const scroll = inspectorDialog.scrollTop;
       inspectorSlot.append(inspector);

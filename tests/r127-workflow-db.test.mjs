@@ -109,27 +109,72 @@ test('durable workflow projected from the ledger enforces transitions and tenant
     assert.deepEqual(workflowEvents.map(row => row.payload.state), ['CREATED', 'BLOCKED']);
 
     // A second workflow walks firewall -> risk assessment -> approval -> authorized.
-    const flow = await service.createWorkflow(identityA, null, { kind: 'firewall-risk-review', title: 'تقييم مخاطر مرتبط' });
+    const workflowKey = randomUUID();
+    const workflowInput = { kind: 'firewall-risk-review', title: 'تقييم مخاطر مرتبط' };
+    const [flow, replayedFlow] = await Promise.all([
+      service.createWorkflow(identityA, null, workflowInput, workflowKey),
+      service.createWorkflow(identityA, null, workflowInput, workflowKey),
+    ]);
+    assert.equal(flow.workflow.id ?? flow.workflow.workflow_id, replayedFlow.workflow.id ?? replayedFlow.workflow.workflow_id);
+    assert.equal((await service.readCommandReceipt(identityA, null, workflowKey)).operation, 'trial.workflow.create');
+    await assert.rejects(service.createWorkflow(identityA, null, { ...workflowInput, title: 'مسار مختلف' }, workflowKey),
+      { code: 'IDEMPOTENCY_CONFLICT' });
     const flowId = flow.workflow.id;
     const check = await service.addCheck(identityA, null, {
       text: 'لخّص تقريرًا عامًا عن كفاءة الطاقة.', request_id: randomUUID(), workflow_id: flowId,
     });
     assert.equal(check.workflow_state, 'INSPECTING');
-    const createdAsset = await service.addAsset(identityA, null, {
+    const assetKey = randomUUID();
+    const assetInput = {
       name: 'أصل اصطناعي للاختبار', purpose: 'تقييم مخاطر اصطناعي مرتبط بفحص جدار الحماية.',
-    });
+    };
+    const [createdAsset, repeatedAsset] = await Promise.all([
+      service.addAsset(identityA, null, assetInput, assetKey),
+      service.addAsset(identityA, null, assetInput, assetKey),
+    ]);
+    assert.equal(createdAsset.asset.id, repeatedAsset.asset.id);
+    assert.equal((await service.readCommandReceipt(identityA, null, assetKey)).state, 'COMMITTED');
+    assert.equal((await service.readCommandReceipt(identityB, null, assetKey)).state, 'UNCONFIRMED');
+    await assert.rejects(service.addAsset(identityA, null, { ...assetInput, name: 'Different synthetic asset' }, assetKey),
+      { code: 'IDEMPOTENCY_CONFLICT' });
     assert.equal(createdAsset.blocked, false);
     const asset = createdAsset.asset;
-    const assessment = await service.addAssessment(identityA, null, {
+    const assessmentInput = {
       asset_id: asset.id, likelihood: 3, impact: 3, workflow_id: flowId, firewall_check_id: check.operation_id,
       details: { description: 'حالة اصطناعية مرتبطة بفحص جدار الحماية.' },
-    });
+    };
+    const assessmentKey = randomUUID();
+    const [assessment, repeatedAssessment] = await Promise.all([
+      service.addAssessment(identityA, null, assessmentInput, assessmentKey),
+      service.addAssessment(identityA, null, assessmentInput, assessmentKey),
+    ]);
+    assert.equal(assessment.assessment.id, repeatedAssessment.assessment.id);
+    assert.equal((await service.readCommandReceipt(identityA, null, assessmentKey)).operation, 'trial.assessment.create');
+    await assert.rejects(service.addAssessment(identityA, null, { ...assessmentInput, impact: 2 }, assessmentKey),
+      { code: 'IDEMPOTENCY_CONFLICT' });
     assert.equal(assessment.assessment.details.firewall.action, check.check.action);
     const assessmentId = assessment.assessment.id;
-    const approval = await service.addApproval(identityA, null, {
-      title: 'مراجعة خطر مرتفع', assessment_id: assessmentId, workflow_id: flowId,
-    });
+    const approvalKey = randomUUID();
+    const approvalInput = { title: 'مراجعة خطر مرتفع', assessment_id: assessmentId, workflow_id: flowId };
+    const [approval, repeatedApproval] = await Promise.all([
+      service.addApproval(identityA, null, approvalInput, approvalKey),
+      service.addApproval(identityA, null, approvalInput, approvalKey),
+    ]);
+    assert.equal(approval.approval.id, repeatedApproval.approval.id);
+    assert.equal((await service.readCommandReceipt(identityA, null, approvalKey)).operation, 'trial.approval.create');
+    assert.equal((await service.readCommandReceipt(identityB, null, approvalKey)).state, 'UNCONFIRMED');
     const approvalId = approval.approval.id;
+    const informationKey = randomUUID();
+    const informationInput = { questions: ['ما الأدلة الإضافية؟'], rationale: 'توضيح تقييم المخاطر' };
+    const [information, replayedInformation] = await Promise.all([
+      service.requestApprovalInformation(identityReviewer, tenantA, approvalId, informationInput, informationKey),
+      service.requestApprovalInformation(identityReviewer, tenantA, approvalId, informationInput, informationKey),
+    ]);
+    assert.equal(information.information_request.id, replayedInformation.information_request.id);
+    assert.equal((await service.readCommandReceipt(identityReviewer, tenantA, informationKey)).operation, 'trial.information-request.create');
+    assert.equal((await service.readCommandReceipt(identityA, null, informationKey)).state, 'UNCONFIRMED');
+    await assert.rejects(service.requestApprovalInformation(identityReviewer, tenantA, approvalId,
+      { ...informationInput, rationale: 'مبرر مختلف' }, informationKey), { code: 'IDEMPOTENCY_CONFLICT' });
     let state = await service.getWorkflow(identityA, null, flowId);
     assert.equal(state.workflow.state, 'WAITING_FOR_APPROVAL');
     assert.equal(state.approvals.length, 1);

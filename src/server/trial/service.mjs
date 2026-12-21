@@ -1,3 +1,4 @@
+import { lockIdempotentCreate } from '../api/idempotency.mjs';
 import { decideMatches, normalizeText, scanAll, scanEncoded, scanTyped } from '../../shared/firewall-policy.mjs';
 import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { contextReceipt, requireOwnedContext } from '../secure-chat/context.mjs';
@@ -277,6 +278,7 @@ export async function withTrial(identity, requestedTenant, operation, work, { al
       // a plain MEMBER is an ANALYST and never inherits ADMIN authority.
       const role = labRoleForKernelRole(membershipRole);
       if (!role) throw trialError('FORBIDDEN', 'العضوية غير سارية.', 403);
+      await setTenantScope(db, workspace.tenant_id, identity.userId);
       if (!can(role, permissionFor(operation))) {
         throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بهذه العملية.', 403);
       }
@@ -878,7 +880,25 @@ async function storeCheck(db, { tenantId, userId, now, check, id = randomUUID() 
   );
 }
 
-export async function addAsset(identity, requestedTenant, body) {
+// Receipts are scoped to the current actor and workspace. Absence is inconclusive
+// while a transaction may still be in flight.
+export async function readCommandReceipt(identity, requestedTenant, key) {
+  if (!isUuid(key)) throw trialError('INVALID_RECEIPT', 'معرّف العملية غير صالح.', 400);
+  return withTrial(identity, requestedTenant, 'read', async (db, { workspace, products }) => {
+    const row = (await db.query(
+      "SELECT operation,resource_id FROM public.aigas_command_idempotency WHERE tenant_id=$1 AND actor_id=$2 AND request_key=$3 AND operation IN ('trial.asset.create','trial.approval.create','trial.assessment.create','trial.information-request.create','trial.workflow.create')",
+      [workspace.tenant_id, identity.userId, key],
+    )).rows[0];
+    if (!row) return { state: 'UNCONFIRMED' };
+    const product = row.operation.startsWith('trial.information-request') || row.operation === 'trial.approval.create'
+      ? 'human-gate' : row.operation === 'trial.workflow.create' ? null : 'risk-engine';
+    if (product && !productEntitled(products, product)) throw trialError('PRODUCT_NOT_ENABLED', 'المنتج غير متاح.', 403);
+    return { state: 'COMMITTED', operation: row.operation, resource_id: row.resource_id };
+  }, { withProducts: true });
+}
+
+/** @param {string|null} [key] */
+export async function addAsset(identity, requestedTenant, body, key = null) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإضافة أصل.', 403);
     const name = assertText(body.name, { min: 2, max: 160, field: 'اسم الأصل' });
@@ -886,6 +906,14 @@ export async function addAsset(identity, requestedTenant, body) {
     const dataClass = body.data_class ?? 'SYNTHETIC';
     if (dataClass !== 'SYNTHETIC') throw trialError('INVALID_CLASS', 'مساحة التجربة تقبل أصولًا اصطناعية فقط.');
     const workflowId = optionalWorkflowId(body.workflow_id);
+    const receipt = await lockIdempotentCreate(db, { identity, tenantId: workspace.tenant_id,
+      operation: 'trial.asset.create', key, input: [name, purpose, dataClass, workflowId ?? null] });
+    if (receipt?.resourceId) {
+      const asset = (await db.query('SELECT id,name,purpose,data_class,created_at FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+        [workspace.tenant_id, receipt.resourceId, identity.userId])).rows[0];
+      if (!asset) throw trialError('RECEIPT_UNAVAILABLE', 'نتيجة العملية السابقة غير متاحة.', 409);
+      return { blocked: false, asset, replayed: true };
+    }
     if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId, { kind: 'firewall-risk-review' });
     const check = firewallCheckValue(`${name}\n${purpose}`);
     await storeCheck(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, check });
@@ -901,17 +929,18 @@ export async function addAsset(identity, requestedTenant, body) {
       [id, workspace.tenant_id, name, purpose, dataClass, identity.userId, now],
     );
     await ledgerAppend(db, { tenantId: workspace.tenant_id, userId: identity.userId, now, eventType: 'asset.created', payload: { asset_id: id, data_class: dataClass } });
+    await receipt?.save(id);
     return { blocked: false, check, asset: { id, name, purpose, data_class: dataClass, created_at: now } };
   }, { product: 'risk-engine' });
 }
 
-export async function addAssessment(identity, requestedTenant, body) {
+/** @param {string|null} [key] */
+export async function addAssessment(identity, requestedTenant, body, key = null) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإضافة تقييم.', 403);
     const assetId = body.asset_id;
     if (typeof assetId !== 'string') throw trialError('INVALID_ASSET', 'اختر أصلًا.');
     const workflowId = optionalWorkflowId(body.workflow_id);
-    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     const asset = (await db.query('SELECT id, version FROM public.aigas_trial_assets WHERE tenant_id=$1 AND id=$2', [workspace.tenant_id, assetId])).rows[0];
     if (!asset) throw trialError('ASSET_NOT_FOUND', 'الأصل غير موجود في مساحة التجربة.', 404);
     // R12.7 cross-product link: a firewall check in the same tenant can be
@@ -968,6 +997,18 @@ export async function addAssessment(identity, requestedTenant, body) {
         ? { ...details, firewall }
         : { description: null, controls: null, effectiveness: null, treatment: null, residual: null, firewall };
     }
+    const receipt = await lockIdempotentCreate(db, { identity, tenantId: workspace.tenant_id,
+      operation: 'trial.assessment.create', key,
+      input: [assetId, body.likelihood, body.impact, details, body.firewall_check_id ?? null, workflowId ?? null] });
+    if (receipt?.resourceId) {
+      const assessment = (await db.query(
+        'SELECT id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,details,created_at FROM public.aigas_trial_assessments WHERE tenant_id=$1 AND id=$2 AND created_by=$3',
+        [workspace.tenant_id, receipt.resourceId, identity.userId],
+      )).rows[0];
+      if (!assessment) throw trialError('RECEIPT_UNAVAILABLE', 'نتيجة العملية السابقة غير متاحة.', 409);
+      return { assessment, replayed: true };
+    }
+    if (workflowId) await requireWorkflowProjection(db, workspace.tenant_id, workflowId);
     const id = randomUUID();
     await db.query(
       `INSERT INTO public.aigas_trial_assessments(id,tenant_id,asset_id,asset_version,likelihood,impact,score,risk_level,method_version,created_by,created_at,details)
@@ -987,6 +1028,7 @@ export async function addAssessment(identity, requestedTenant, body) {
         extra: { assessment_id: id, ...(firewall ? { check_id: firewall.check_id } : {}), risk_level: risk.risk_level },
       });
     }
+    await receipt?.save(id);
     return { assessment: { id, asset_id: assetId, asset_version: asset.version, ...risk, details, created_at: now, ...(workflowId ? { workflow_id: workflowId } : {}) } };
   }, { product: 'risk-engine' });
 }
@@ -1385,12 +1427,21 @@ export async function explainTrialRisk(identity, requestedTenant, body, signal, 
   }, { product: 'risk-engine' });
 }
 
-export async function addApproval(identity, requestedTenant, body) {
+/** @param {string|null} [key] */
+export async function addApproval(identity, requestedTenant, body, key = null) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بطلب مراجعة.', 403);
     const title = assertText(body.title, { min: 2, max: 200, field: 'عنوان الطلب' });
     const description = body.description == null || body.description === ''
       ? null : assertText(body.description, { min: 2, max: 500, field: 'وصف الطلب' });
+    const receipt = await lockIdempotentCreate(db, { identity, tenantId: workspace.tenant_id,
+      operation: 'trial.approval.create', key, input: [title, description, body.asset_id ?? null, body.assessment_id ?? null, body.workflow_id ?? null] });
+    if (receipt?.resourceId) {
+      const approval = (await db.query('SELECT id,title,description,status,requested_by,created_at,expires_at FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2 AND requested_by=$3',
+        [workspace.tenant_id, receipt.resourceId, identity.userId])).rows[0];
+      if (!approval) throw trialError('RECEIPT_UNAVAILABLE', 'نتيجة العملية السابقة غير متاحة.', 409);
+      return { approval, replayed: true };
+    }
     let assetId = null;
     let assessmentId = null;
     if (body.asset_id != null) {
@@ -1426,6 +1477,7 @@ export async function addApproval(identity, requestedTenant, body) {
         extra: { approval_id: id, ...(assessmentId ? { assessment_id: assessmentId } : {}) },
       });
     }
+    await receipt?.save(id);
     return { approval: { id, title, description, status: 'PENDING', requested_by: identity.userId, created_at: now, expires_at: workspace.expires_at,
       ...(workflowId ? { workflow_id: workflowId } : {}) } };
   }, { product: 'human-gate' });
@@ -1605,7 +1657,8 @@ export async function capabilityResourceOptions(identity, requestedTenant) {
 // request is blocked (partial unique index) and repeated submissions with the
 // same idempotency key return the original record. Only a human submits the
 // response, which moves the request to RESPONDED and records ledger evidence.
-export async function requestApprovalInformation(identity, requestedTenant, approvalId, body = {}) {
+/** @param {string|null} [commandKey] */
+export async function requestApprovalInformation(identity, requestedTenant, approvalId, body = {}, commandKey = null) {
   if (!isUuid(approvalId)) throw trialError('INVALID_ID', 'معرّف الطلب غير صالح.');
   const questions = Array.isArray(body.questions)
     ? body.questions.map(question => assertText(question, { min: 2, max: 300, field: 'السؤال' }))
@@ -1617,16 +1670,33 @@ export async function requestApprovalInformation(identity, requestedTenant, appr
   const idempotencyKey = typeof body.idempotency_key === 'string' ? body.idempotency_key : null;
   return withTrial(identity, requestedTenant, 'decide', async (db, { workspace, role, now, state, access }) => {
     const approval = (await db.query(
-      'SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2',
+      'SELECT * FROM public.aigas_trial_approvals WHERE tenant_id=$1 AND id=$2 FOR UPDATE',
       [workspace.tenant_id, approvalId],
     )).rows[0];
     if (!approval) throw trialError('APPROVAL_NOT_FOUND', 'طلب الموافقة غير موجود.', 404);
+    const receipt = await lockIdempotentCreate(db, { identity, tenantId: workspace.tenant_id,
+      operation: 'trial.information-request.create', key: commandKey,
+      input: [approvalId, questions, rationale, body.due_in_hours ?? null] });
+    if (receipt?.resourceId) {
+      const row = (await db.query(
+        'SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND approval_id=$2 AND id=$3 AND requested_by=$4',
+        [workspace.tenant_id, approvalId, receipt.resourceId, identity.userId],
+      )).rows[0];
+      if (!row) throw trialError('RECEIPT_UNAVAILABLE', 'نتيجة العملية السابقة غير متاحة.', 409);
+      return { information_request: informationRequestView(row, now), replayed: true };
+    }
     if (idempotencyKey) {
       const existing = (await db.query(
         'SELECT * FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND idempotency_key=$2',
         [workspace.tenant_id, idempotencyKey],
       )).rows[0];
-      if (existing) return { information_request: informationRequestView(existing, now) };
+      if (existing) {
+        if (existing.approval_id !== approvalId || existing.requested_by !== identity.userId
+          || JSON.stringify(existing.questions) !== JSON.stringify(questions) || existing.rationale !== rationale) {
+          throw trialError('IDEMPOTENCY_CONFLICT', 'المفتاح مستخدم لطلب مختلف.', 409);
+        }
+        return { information_request: informationRequestView(existing, now), replayed: true };
+      }
     }
     const open = (await db.query(
       "SELECT id FROM public.aigas_trial_approval_info_requests WHERE tenant_id=$1 AND approval_id=$2 AND state='OPEN'",
@@ -1673,6 +1743,7 @@ export async function requestApprovalInformation(identity, requestedTenant, appr
       payload: { request_id: id, approval_id: approvalId, question_count: questions.length, state: 'OPEN' },
       event: { correlationId: approvalId, idempotencyKey: `information_request:${id}` },
     });
+    await receipt?.save(id);
     return { information_request: informationRequestView(row, now) };
   }, { product: 'human-gate' });
 }
@@ -2182,9 +2253,20 @@ function chatSyntheticRequest(body) {
 // R12.7 — workflow endpoints (durable state projected from the tenant ledger).
 const WORKFLOW_KIND_LIST = ['governed-chat', 'firewall-risk-review', 'risk-approval', 'ledger-investigation'];
 
-export async function createWorkflow(identity, requestedTenant, body = {}) {
+/** @param {string|null} [commandKey] */
+export async function createWorkflow(identity, requestedTenant, body = {}, commandKey = null) {
   return withTrial(identity, requestedTenant, 'write', async (db, { workspace, role, now }) => {
     if (!can(role, 'write')) throw trialError('FORBIDDEN', 'صلاحياتك لا تسمح بإنشاء مسار عمل.', 403);
+    const receipt = await lockIdempotentCreate(db, { identity, tenantId: workspace.tenant_id,
+      operation: 'trial.workflow.create', key: commandKey,
+      input: [body.scenario_id ?? null, body.kind ?? null, body.assessment_id ?? null, body.correlation_id ?? null, body.title ?? null] });
+    if (receipt?.resourceId) {
+      const record = await getWorkflowRecord(db, { tenantId: workspace.tenant_id, workflowId: receipt.resourceId });
+      if (!record) {
+        throw trialError('RECEIPT_UNAVAILABLE', 'نتيجة العملية السابقة غير متاحة.', 409);
+      }
+      return { workflow: record.workflow, replayed: true };
+    }
     if (body?.scenario_id !== undefined) {
       if (!isSeedScenarioId(body.scenario_id)) {
         throw trialError('INVALID_SYNTHETIC_SCENARIO', 'معرّف السيناريو الاصطناعي غير مصرح به.', 422);
@@ -2203,6 +2285,7 @@ export async function createWorkflow(identity, requestedTenant, body = {}) {
         tenantId: workspace.tenant_id, userId: identity.userId, now, seed, expiresAt,
         kind: body.kind ?? 'firewall-risk-review',
       });
+      await receipt?.save(materialized.workflowId);
       return {
         workflow: {
           id: materialized.workflowId, kind: materialized.kind, state: materialized.state, terminal: false,
@@ -2232,6 +2315,7 @@ export async function createWorkflow(identity, requestedTenant, body = {}) {
       correlationId: body.correlation_id ?? null, assessmentId, title,
       entryProduct: kind === 'governed-chat' ? 'secure-chat' : kind === 'firewall-risk-review' ? 'firewall' : 'kernel',
     });
+    await receipt?.save(started.workflow_id);
     return {
       workflow: {
         id: started.workflow_id, kind, state: started.state, terminal: false,

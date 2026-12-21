@@ -76,7 +76,7 @@ test('Chat policy, durable metadata, refusal and conservative cancellation on re
       END IF;
     END $$`);
     assert.ok(process.env.PGPASSWORD, 'Local database password is required for the runtime fixture role');
-    const rolePassword = await db.query("SELECT format('ALTER ROLE %I PASSWORD %L', 'secure_chat_fixture_login', $1) AS sql", [process.env.PGPASSWORD]);
+    const rolePassword = await db.query("SELECT format('ALTER ROLE %I PASSWORD %L', 'secure_chat_fixture_login', $1::text) AS sql", [process.env.PGPASSWORD]);
     await db.query(rolePassword.rows[0].sql);
     await db.query('GRANT aigas_runtime TO secure_chat_fixture_login');
     const runtimeUrl = new URL(connectionString);

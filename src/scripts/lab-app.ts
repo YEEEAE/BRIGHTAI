@@ -1,4 +1,4 @@
-import { canRetryRead, captureRecoveryFocus, captureResourceView, LabRequestError, mayHaveRecordedWrite, recordsOperation, responseFailure } from '../features/governance-lab/shared/interaction';
+import { canRetryRead, captureRecoveryFocus, captureResourceView, commandOperation, LabRequestError, mayHaveRecordedWrite, recordsOperation, responseFailure } from '../features/governance-lab/shared/interaction';
 import { cancelAigasReveal, revealAigasSurface } from './aigas-motion';
 import { loadSelection, MAX_PENDING_WRITES, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
 import type { ResourceState } from '../features/governance-lab/risk-engine/types';
@@ -133,6 +133,7 @@ function start(root: HTMLElement) {
     }
   }
   let riskData = { assets: [] as Asset[], assessments: [] as Assessment[], approvals: [] as Approval[], ledger: [] as LedgerEntry[] };
+  const riskKnown = new Set<keyof typeof riskData>();
 
   function setStatus(text: string, state: 'pending' | 'complete' | 'error' = 'complete') {
     status.textContent = text;
@@ -235,6 +236,7 @@ function start(root: HTMLElement) {
     const capability = 'capability_id' in body && typeof body.capability_id === 'string' ? body.capability_id : undefined;
     const governed = recordsOperation(normalized, capability);
     const owner = Symbol(normalized);
+    let commandKey: string | undefined;
     if (pendingOperations.has(normalized)) throw new LabRequestError('الطلب قيد التنفيذ.');
     if (governed) {
       const writes = loadSelection('writes') ?? {};
@@ -242,15 +244,17 @@ function start(root: HTMLElement) {
       if (Object.keys(writes).length >= MAX_PENDING_WRITES) {
         throw new LabRequestError('توجد عمليات سابقة تحتاج مراجعة سجلاتها قبل إرسال عملية جديدة.');
       }
-      const requestId = normalized === 'firewall-checks' && 'request_id' in body && typeof body.request_id === 'string'
-        ? body.request_id : '';
+      const requestId = commandOperation(normalized) ? crypto.randomUUID()
+        : normalized === 'firewall-checks' && 'request_id' in body && typeof body.request_id === 'string'
+          ? body.request_id : '';
       // Write before dispatch: navigation can stop the client before a response or catch handler runs.
+      if (commandOperation(normalized)) commandKey = requestId;
       saveSelection('writes', { ...writes, [normalized]: requestId });
       pendingOperations.set(normalized, owner);
       writeOwners.set(normalized, owner);
     }
     try {
-      const result = await call<T>(normalized, { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const result = await call<T>(normalized, { signal, method: 'POST', headers: { 'Content-Type': 'application/json', ...(commandKey ? { 'Idempotency-Key': commandKey } : {}) }, body: JSON.stringify(body) });
       if (pendingOperations.get(normalized) === owner && !scopeEnded) clearPendingWrite(normalized);
       return result;
     } catch (error) {
@@ -297,6 +301,14 @@ function start(root: HTMLElement) {
             ? `نتيجة الفحص المسجلة والمطابقة لمعرّف الطلب هي ${action}.`
             : 'عُثر على نتيجة الفحص المطابقة لمعرّف الطلب في سجل الأدلة.';
         }
+      } else if (commandOperation(path) && reference) {
+        const receipt = await readPanel<{ state: string; operation?: string }>(`receipts/${reference}`, 'إيصال العملية');
+        const expected = commandOperation(path);
+        if (version !== requestVersion || pendingOperations.has(path) || writeOwners.get(path) !== owners.get(path)
+          || (loadSelection('writes') ?? {})[path] !== reference) continue;
+        if (receipt.data?.state === 'COMMITTED' && receipt.data.operation === expected) {
+          outcome = 'أكد الخادم حفظ العملية المطابقة لإيصال الطلب.';
+        }
       } else if (path === 'consent' && summary.consent?.accepted_at && summary.consent.version === consentVersion) {
         outcome = 'تُظهر حالة المساحة أن الموافقة المطلوبة مسجلة.';
       } else if (path.startsWith('workflows/') && path.endsWith('/cancel')) {
@@ -319,6 +331,7 @@ function start(root: HTMLElement) {
       }
       if (!outcome) continue;
       clearPendingWrite(path);
+      document.dispatchEvent(new CustomEvent('workspace-write-reconciled', { detail: { path } }));
       if (!recordedOutcomes.includes(outcome)) recordedOutcomes.push(outcome);
     }
     updateWriteRecovery();
@@ -689,10 +702,11 @@ function start(root: HTMLElement) {
       if (risk) {
         const target = risk;
         const data = { ...riskData };
-        const pendingState = (rows: unknown[]): ResourceState => rows.length ? 'available' : 'loading';
+        const pendingState = (key: keyof typeof data): ResourceState =>
+          riskKnown.has(key) ? (data[key].length ? 'available' : 'empty') : 'loading';
         const states: Record<keyof typeof data, ResourceState> = {
-          assets: pendingState(data.assets), assessments: pendingState(data.assessments),
-          approvals: pendingState(data.approvals), ledger: pendingState(data.ledger),
+          assets: pendingState('assets'), assessments: pendingState('assessments'),
+          approvals: pendingState('approvals'), ledger: pendingState('ledger'),
         };
         const publish = () => {
           riskData = data;
@@ -706,18 +720,30 @@ function start(root: HTMLElement) {
           const row = document.createElement('div');
           const message = document.createElement('span');
           message.setAttribute('role', 'status');
+          const placeholder = document.createElement('div');
+          placeholder.className = 'aigas-skeleton-group';
+          placeholder.dataset.skeletonVariant = key === 'ledger' ? 'timeline' : key === 'assessments' ? 'matrix' : 'queue';
+          placeholder.setAttribute('aria-hidden', 'true');
+          for (const width of ['100', '72', '48']) {
+            const line = document.createElement('span');
+            line.className = 'aigas-skeleton';
+            line.dataset.width = width;
+            placeholder.append(line);
+          }
+          placeholder.hidden = true;
           const reread = document.createElement('button');
           reread.type = 'button';
           reread.className = 'btn-secondary';
           reread.textContent = `أعد قراءة ${label}`;
           reread.hidden = true;
-          row.append(message, reread);
+          row.append(message, placeholder, reread);
           recoveries?.append(row);
           let retryAt = 0;
           let reading = false;
           async function run(recovering = false) {
             if (reading || version !== requestVersion || scopeEnded) return;
             reading = true;
+            placeholder.hidden = recovering || riskKnown.has(key);
             // Keep the activated control focused while a local read is in flight.
             reread.setAttribute('aria-disabled', 'true');
             message.dataset.presentationState = recovering ? 'recovering' : data[key].length ? 'refreshing' : 'loading';
@@ -728,6 +754,7 @@ function start(root: HTMLElement) {
                 if (version !== requestVersion || scopeEnded) return;
                 if (!Array.isArray(rows)) throw new LabRequestError('تعذر قراءة قائمة المورد من الاستجابة.', undefined, 'INVALID_RESPONSE', false, 'invalid-response');
                 data[key] = rows;
+                riskKnown.add(key);
                 states[key] = rows.length ? 'available' : 'empty';
                 message.dataset.presentationState = 'ready';
                 message.textContent = recovering ? `اكتملت إعادة قراءة ${label}.` : '';
@@ -741,9 +768,10 @@ function start(root: HTMLElement) {
                 }
                 const retryable = canRetryRead(error);
                 retryAt = error instanceof LabRequestError ? error.retryAt ?? 0 : 0;
-                if (retryable && data[key].length) {
+                if (retryable && riskKnown.has(key)) {
                   states[key] = 'stale';
                 } else {
+                  riskKnown.delete(key);
                   data[key] = [] as (typeof data)[K];
                   states[key] = statusCode === 403 ? 'restricted' : statusCode === 404 ? 'unavailable' : 'failed';
                 }
@@ -755,6 +783,7 @@ function start(root: HTMLElement) {
                 reread.hidden = !retryable;
               } finally {
                 reading = false;
+                placeholder.hidden = true;
                 reread.removeAttribute('aria-disabled');
               }
               if (version === requestVersion && !scopeEnded) publish();
@@ -1060,6 +1089,7 @@ function start(root: HTMLElement) {
     kernelApprovals = undefined;
     kernelAssessments = undefined;
     riskData = { assets: [], assessments: [], approvals: [], ledger: [] };
+    riskKnown.clear();
     delete document.documentElement.dataset.labAuthorizedWorkspace;
     requestVersion += 1;
     clearInterval(tick);

@@ -60,6 +60,7 @@ const endpoints = {
   '/app/api/secure-chat/messages': 'POST DELETE',
   '/app/api/secure-chat/models': 'GET',
   '/app/api/trial': 'GET POST',
+  '/app/api/trial/workspace/receipts/[receiptId]': 'GET',
   '/app/api/trial/workspace/summary': 'GET',
   '/app/api/trial/workspace/provisioning': 'GET',
   '/app/api/trial/workspace/lifecycle': 'GET',
