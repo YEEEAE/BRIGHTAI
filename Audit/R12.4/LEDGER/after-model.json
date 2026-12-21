@@ -1,1 +1,0 @@
-{"time":"2026-12-15T18:39:07.666Z","ms":16449,"http":200,"model":"qwen3.5:4b","evidence":"63fa2057fcd71c7312d21729de87c66d7164fce8f4fed5b991b956d5fabcc586","inference":"357f4236-d59f-4f63-a149-232a322a02d1","authority":"ADVISORY_ONLY","ledger":{"event_type":"ledger.advisory.completed","model":"qwen3.5:4b","latency":"4856","validation":"PASSED"}}

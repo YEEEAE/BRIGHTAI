@@ -1,2 +1,0 @@
-https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2F 404
-https://brightai.live/contact/ 200

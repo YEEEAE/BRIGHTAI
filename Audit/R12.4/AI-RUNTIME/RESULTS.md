@@ -1,1 +1,0 @@
-Loopback http://127.0.0.1:11434/v1 · ollama qwen3.5:4b · test process only. See product receipts and REGRESSION/live.json. Six browser completions across five products. No customer processing or production approval.

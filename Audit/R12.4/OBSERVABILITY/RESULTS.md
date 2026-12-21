@@ -1,1 +1,0 @@
-No vendor event delivery established. public/measurement-core.mjs allows trial_page_opened and lab_started; scenario_completed is demo_client. These do not prove OAuth success or product completion. No private events sent. Provider, schema, latency and correlations in EVIDENCE/ledger.json.

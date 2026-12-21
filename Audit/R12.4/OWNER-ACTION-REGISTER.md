@@ -1,1 +1,0 @@
-Authorize a pinned release and a production Node origin, database backup and reviewed migration plan, then domain routing after readiness. Confirm Google client and callback on that origin. Provide separate approval for real data processing and commercial risk methodology. No infrastructure actions performed.
