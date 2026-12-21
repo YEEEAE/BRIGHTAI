@@ -12,6 +12,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { decodeJwt, exportJWK, generateKeyPair, SignJWT } from 'jose';
 import pg from 'pg';
 import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
+import { measureHumanGate, inspectHumanGateAccessibility } from './helpers/human-gate-performance.mjs';
 
 const { chromium } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
 const { default: AxeBuilder } = await import('@axe-core/playwright');
@@ -838,6 +839,14 @@ try {
       assert.equal(failedReceiptRequests, 1, 'receipt read is not retried automatically');
       assert.ok(!(await receiptResult.innerText()).includes('COMMITTED'));
       assert.equal(advisoryCalls, 2, 'receipt inspection must not call the model');
+      if (process.env.HG_PERFORMANCE_JSON) {
+        const measurements = await measureHumanGate(googlePage, receiptKey.key);
+        measurements.accessibility = await inspectHumanGateAccessibility(googlePage);
+        assert.equal(measurements.receiptRequests, 5, 'one read per explicit lookup');
+        assert.equal(advisoryCalls, 2, 'inspection must not invoke a model');
+        const { writeFile } = await import('node:fs/promises');
+        await writeFile(process.env.HG_PERFORMANCE_JSON, JSON.stringify(measurements, null, 2));
+      }
       // Visual evidence + responsive + axe for Level 4.
       if (gd17Images) await googlePage.screenshot({ path: join(gd17Images, 'gd17-technical-audit-390-light.png'), fullPage: true });
       const auditAxe = await new AxeBuilder({ page: googlePage })
@@ -845,7 +854,7 @@ try {
         .include('[data-hg-level-view="4"]').analyze();
       assert.deepEqual(auditAxe.violations.map(({ id }) => id), []);
       console.log('PASS axe Human Gate technical audit');
-      for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
+      for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
         await googlePage.setViewportSize({ width, height: 900 });
         for (const theme of ['light', 'dark']) {
           await googlePage.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
@@ -941,9 +950,11 @@ try {
         throw new Error('unknown-outcome state not presented');
       }
       if (images) await googlePage.screenshot({ path: join(images, 'human-gate-unknown-outcome-390.png'), fullPage: true });
+      if (gd17Images) await googlePage.screenshot({ path: join(gd17Images, 'gd171-unknown-outcome.png'), fullPage: true });
       await googlePage.locator('[data-hg-outcome]').filter({ hasText: 'القرار المسجّل' }).waitFor();
       assert.equal(decisionIntercepts, 1, 'lost response must not replay the decision');
       if (images) await googlePage.screenshot({ path: join(images, 'human-gate-recorded-decision-390.png'), fullPage: true });
+      if (gd17Images) await googlePage.screenshot({ path: join(gd17Images, 'gd171-recorded-decision.png'), fullPage: true });
       await googlePage.reload();
       await googlePage.locator('[data-hg-case-header]').filter({ hasText: 'نظرة عامة للمراجعة' }).waitFor();
       await googlePage.locator('[data-hg-level-btn="1"]').click();
@@ -964,6 +975,7 @@ try {
       await googlePage.locator('[data-approval-form] [name=title]').fill('طلب اصطناعي لم يصل للخادم');
       await googlePage.locator('[data-approval-form] [type=submit]').click();
       await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'غير مؤكدة' }).waitFor();
+      if (gd17Images) await googlePage.screenshot({ path: join(gd17Images, 'gd171-unconfirmed-operation.png'), fullPage: true });
       await googlePage.reload();
       await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
       await googlePage.locator('[data-lab-write-recovery]').filter({ hasText: 'غير مؤكدة' }).waitFor();
@@ -1056,7 +1068,41 @@ try {
     if (images) await googlePage.screenshot({ path: join(images, (path.replace('/', '') || 'kernel') + '.png'), fullPage: true });
     console.log('PASS workspace', path || 'kernel');
   }
+  // Inject an untrusted stored event into the local response. The governed
+  // inspector must discard its values and must never execute markup.
+  let injectedEvents = 0;
+  const attack = '<img src=x onerror="window.__hgInjected=true">';
+  const approvalsRoute = /\/app\/api\/trial\/workspace\/approvals\/(?:\?|$)/;
+  await googlePage.route(approvalsRoute, async route => {
+    if (route.request().method() !== 'GET') return route.continue();
+    const response = await route.fetch();
+    const body = await response.json();
+    for (const approval of body.approvals ?? []) {
+      for (const event of approval.events ?? []) {
+        event.payload = { ...event.payload, provider: attack,
+          event: { ...event.payload?.event, actor_ref: attack } };
+        injectedEvents++;
+      }
+    }
+    await route.fulfill({ response, json: body });
+  });
+  const injectedResponse = googlePage.waitForResponse(response =>
+    approvalsRoute.test(response.url()) && response.request().method() === 'GET');
   await googlePage.goto(newInstance + '/app/lab/human-gate/');
+  await injectedResponse;
+  await googlePage.locator('[data-hg-level-btn="4"]').click();
+  await googlePage.locator('[data-hg-level-view="4"]').waitFor({ state: 'visible' });
+  assert.ok(injectedEvents > 0, 'stored metadata injection must reach the browser');
+  const metadataDisclosure = googlePage.locator('[data-hg-ta-metadata-toggle]');
+  if (await metadataDisclosure.getAttribute('aria-expanded') === 'false') await metadataDisclosure.click();
+  await googlePage.locator('[data-hg-ta-metadata-body]').waitFor({ state: 'visible' });
+  await googlePage.waitForFunction(() =>
+    (document.querySelector('[data-hg-ta-metadata-body]')?.textContent ?? '').includes('"sanitization"'));
+  const governed = await googlePage.locator('[data-hg-ta-metadata-body]').innerText();
+  assert.ok(JSON.parse(governed).events.length > 0, 'governed event projection is present');
+  assert.ok(!governed.includes(attack), 'governed JSON must exclude injected markup');
+  assert.equal(await googlePage.evaluate(() => window.__hgInjected === true), false);
+  await googlePage.unroute(approvalsRoute);
   const accountMenu = googlePage.locator('[data-workspace-account]:visible').first();
   await accountMenu.locator('summary').click();
   const requestSignOut = accountMenu.locator('[data-account-sign-out]');

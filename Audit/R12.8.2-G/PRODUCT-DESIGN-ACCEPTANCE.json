@@ -6387,19 +6387,20 @@
   },
   "G-D17.1": {
     "status": "PARTIAL",
-    "baseline": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
-    "revision": "working tree",
+    "baseline": "3932ed4dfd27aec89fc66607b10e674a27f797c6",
+    "revision": "working tree on baseline; local source changes",
     "regression": {
-      "pass": 1246,
+      "pass": 1252,
       "fail": 0,
       "skip": 5,
-      "total": 1251
+      "total": 1257
     },
-    "skip_register": "G-D17.1/SKIP-RECONCILIATION.csv",
+    "skip_register": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
     "limitations": [
       "Live Groq not run",
-      "Full security matrix, visual states and repeated performance acceptance incomplete",
-      "Concurrent SEO changes included in working tree"
+      "Human screen-reader review and exhaustive visual acceptance outstanding",
+      "Persistent attack paths, comprehensive indirect prompt injection and live citation behavior remain unverified",
+      "Local synthetic performance does not establish field performance or absence of memory leaks"
     ],
     "handoff": "G-D18 not started",
     "requirements": {
@@ -6416,7 +6417,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-02": {
         "requirement": "Historical evidence preservation",
@@ -6429,7 +6438,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-03": {
         "requirement": "Authoritative design reference",
@@ -6442,7 +6459,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-04": {
         "requirement": "Technical traceability contract map",
@@ -6455,7 +6480,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-05": {
         "requirement": "Level-4 audit workspace",
@@ -6473,7 +6506,15 @@
           "src/features/governance-lab/human-gate/controller.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-06": {
         "requirement": "Technical audit summary",
@@ -6488,7 +6529,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-07": {
         "requirement": "Authorized resource identifiers",
@@ -6506,7 +6555,15 @@
           "tests/human-gate-gd17-presentation.test.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-08": {
         "requirement": "Resource relationship inspector",
@@ -6524,7 +6581,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/Workspace.astro"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-09": {
         "requirement": "Precise recorded timestamps",
@@ -6541,7 +6606,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-10": {
         "requirement": "Policy version traceability",
@@ -6559,7 +6632,15 @@
           "src/server/trial/ledger-store.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-11": {
         "requirement": "Human decision traceability",
@@ -6576,7 +6657,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-12": {
         "requirement": "Human accountability",
@@ -6593,7 +6682,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-13": {
         "requirement": "Technical event timeline",
@@ -6610,7 +6707,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-14": {
         "requirement": "Event relationship visualization",
@@ -6628,7 +6733,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/Workspace.astro"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-15": {
         "requirement": "EI-F01 regression preservation",
@@ -6647,7 +6760,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/presentation.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-16": {
         "requirement": "EI-F02 regression preservation",
@@ -6664,7 +6785,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-17": {
         "requirement": "Ledger integrity references",
@@ -6681,7 +6810,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-18": {
         "requirement": "Technical verification inspector",
@@ -6699,7 +6836,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-19": {
         "requirement": "Cryptographic failure experience",
@@ -6716,7 +6861,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest 64cf25ee2500595bf249b1e3fa04740282477a8ede42765023729baa26a5fe71",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "tests/human-gate-gd17-presentation.test.mjs",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --test tests/human-gate-gd17-presentation.test.mjs",
+        "actual_result": "23 PASS. Real ledger verifier and presentation agree on prefix, failure point and uncovered suffix. Invalid coverage is rejected without throwing.",
+        "remaining_limitations": "The new coverage guard has targeted regression evidence. Final browser verification of every failure state remains open."
       },
       "TA-20": {
         "requirement": "Command receipt inspection",
@@ -6736,7 +6889,15 @@
           "src/server/trial/service.mjs",
           "src/scripts/lab-app.ts",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-21": {
         "requirement": "Unknown operation outcome",
@@ -6753,7 +6914,15 @@
           "src/features/governance-lab/human-gate/controller.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-22": {
         "requirement": "AI inference traceability",
@@ -6771,7 +6940,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-23": {
         "requirement": "Advisory context integrity",
@@ -6789,7 +6966,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-24": {
         "requirement": "AI-assisted audit understanding",
@@ -6807,7 +6992,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "tests/workspace-authenticated.e2e.mjs"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-25": {
         "requirement": "Structured audit intelligence",
@@ -6825,7 +7018,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "tests/workspace-authenticated.e2e.mjs"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-26": {
         "requirement": "AI runtime contract",
@@ -6842,7 +7043,15 @@
           "git diff -- src/server/ai",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-27": {
         "requirement": "Technical metadata inspector",
@@ -6861,7 +7070,15 @@
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/Workspace.astro",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-28": {
         "requirement": "Governed technical data view",
@@ -6878,7 +7095,15 @@
           "src/features/governance-lab/human-gate/presentation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-29": {
         "requirement": "Audit artifact presentation",
@@ -6893,7 +7118,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-30": {
         "requirement": "Cross-product traceability",
@@ -6910,7 +7143,15 @@
           "src/features/governance-lab/shared/contextual-navigation.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-31": {
         "requirement": "Four-level Human Gate integration",
@@ -6929,7 +7170,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/shared/selection-store.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-32": {
         "requirement": "Context persistence",
@@ -6947,7 +7196,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/controller.ts"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-33": {
         "requirement": "Independent loading and recovery",
@@ -6964,7 +7221,15 @@
           "src/features/governance-lab/human-gate/controller.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-34": {
         "requirement": "Functional motion",
@@ -6981,7 +7246,15 @@
           "src/features/governance-lab/human-gate/controller.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-35": {
         "requirement": "Responsive technical experience",
@@ -6997,7 +7270,15 @@
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-36": {
         "requirement": "Accessibility",
@@ -7013,7 +7294,15 @@
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-37": {
         "requirement": "Technical data security",
@@ -7032,7 +7321,15 @@
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "src/features/governance-lab/human-gate/Workspace.astro",
           "tests/human-gate-gd17-db.test.mjs"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-38": {
         "requirement": "Unit test acceptance",
@@ -7053,7 +7350,15 @@
           "tests/human-gate-gd17-presentation.test.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-39": {
         "requirement": "API and database acceptance",
@@ -7073,7 +7378,15 @@
           "tests/human-gate-gd17-db.test.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/SECURITY-ISOLATION.json",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-40": {
         "requirement": "Authenticated browser acceptance",
@@ -7093,7 +7406,15 @@
           "src/features/governance-lab/human-gate/controller.ts",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-41": {
         "requirement": "Failure injection acceptance",
@@ -7113,7 +7434,15 @@
           "tests/human-gate-gd17-db.test.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-42": {
         "requirement": "Evidence security regression",
@@ -7134,7 +7463,15 @@
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
           "tests/human-gate-gd17-db.test.mjs"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-43": {
         "requirement": "AI regression acceptance",
@@ -7154,7 +7491,15 @@
           "tests/workspace-authenticated.e2e.mjs",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-44": {
         "requirement": "Visual acceptance",
@@ -7174,7 +7519,15 @@
           "Audit/R12.8.2-G/evidence/gd17/gd17-technical-audit-*.png",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-45": {
         "requirement": "Performance acceptance",
@@ -7192,7 +7545,15 @@
         "reason": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-46": {
         "requirement": "Full regression",
@@ -7211,7 +7572,15 @@
         "historical_evidence": [
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "PARTIAL",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-47": {
         "requirement": "Documentation and handoff",
@@ -7232,17 +7601,127 @@
           "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json",
           "Audit/R12.8.2-G/evidence/gd17/",
           "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
-        ]
+        ],
+        "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+        "historical_status": "VERIFIED CLOSED",
+        "final_review": "Partial: shared regression does not establish every acceptance criterion; see G-D17.1 final review in closure report.",
+        "evidence_reference": "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "root_cause": "Final per-requirement acceptance evidence has not been independently reconciled for this working tree.",
+        "test_command": "node --import ./tests/helpers/no-egress.mjs --test --test-concurrency=1 tests/*.test.mjs",
+        "actual_result": "1252 PASS / 0 FAIL / 5 SKIP in shared regression; criterion-specific proof remains partial",
+        "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       }
     },
     "verification": {
       "typecheck": "PASS",
       "build": "PASS",
-      "authenticated_browser": "PASS before final metadata guard change",
-      "workspace_e2e": "PASS before final metadata guard change",
-      "seo_registry_sitemap": "15 PASS",
-      "final_regression": "1246 PASS / 0 FAIL / 5 SKIP",
-      "visual_evidence": "evidence/gd17-closure/ — captured before final metadata guard change"
+      "presentation": "22 PASS",
+      "secret_scan": "PASS: 664 files",
+      "chromium": "PASS: authenticated local Chromium, axe, keyboard, reflow, AX tree and response-injection sentinel",
+      "trial_workspace": "PASS: npm run test:trial:workspace with disposable PostgreSQL 18",
+      "ledger_restore": "PASS: separate PostgreSQL 18 databases",
+      "health_ready": "PASS",
+      "trial_http": "PASS after adding missing local Managed Auth role fixtures; initial run failed availability",
+      "live_groq": "NOT RUN",
+      "security_isolation": "15 PASS: PostgreSQL 18 synthetic tenants",
+      "performance": "Five samples per operation, local Chromium; see G-D17.1/HUMAN-GATE-PERFORMANCE.json"
+    },
+    "previous_local_run": {
+      "baseline": "200258d9a524b48ee82651dd3ca93c2db4e7dc88",
+      "revision": "working tree",
+      "regression": {
+        "pass": 1246,
+        "fail": 0,
+        "skip": 5,
+        "total": 1251
+      },
+      "limitations": [
+        "Live Groq not run",
+        "Full security matrix, visual states and repeated performance acceptance incomplete",
+        "Concurrent SEO changes included in working tree"
+      ],
+      "continuation_previous_regression": {
+        "pass": 1250,
+        "fail": 0,
+        "skip": 5,
+        "total": 1255
+      }
+    },
+    "source_diff_sha256": "a1191d928a701951db4a4c8ea6f0224f0f6e1189014cee8d18e394e57b8fd9ee",
+    "source_diff_paths": [
+      "package.json",
+      "src/features/governance-lab/human-gate/controller.ts",
+      "src/features/governance-lab/human-gate/presentation.ts",
+      "tests/human-gate-gd17-presentation.test.mjs",
+      "tests/workspace-authenticated.e2e.mjs",
+      "tests/trial-http.e2e.mjs",
+      "tests/helpers/human-gate-performance.mjs"
+    ],
+    "performance": {
+      "evidence": "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+      "scope": "Local Chromium synthetic fixture; five samples per operation"
+    },
+    "source_manifest_sha256": {
+      "package.json": "606e47c547fba5d43bc0b126478f826c5302f980de711db65541b178f191eb0a",
+      "src/features/governance-lab/human-gate/controller.ts": "7a65e697e64df534343e174d6eeeee1a947714524603bb2d4658e53b811f94e4",
+      "src/features/governance-lab/human-gate/presentation.ts": "071792412e7f46b97ff1dade37294a1b199d2da4ef4dc2dac72858c1a5efeb67",
+      "tests/human-gate-gd17-presentation.test.mjs": "c86e2902bdbf976e1d71d350ccc203242e13122ded07b1e2fce4f5312cd7a4b1",
+      "tests/workspace-authenticated.e2e.mjs": "f3827cef331697afd8dcb434706f8474e93c8ae3799621e6f47fbe36598b9582",
+      "tests/trial-http.e2e.mjs": "19b1815af17d88c77c06f1568893cdbcfec9fa887cae3f8335508ee67db902d1",
+      "tests/helpers/human-gate-performance.mjs": "c3635eb832c072eb4f6286173bbdeb864f770ab297bb037f9edd3603b0f69509"
+    },
+    "source_digest_method": "SHA256 of JSON-serialized source_manifest_sha256 in listed path order",
+    "follow_up": {
+      "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest 64cf25ee2500595bf249b1e3fa04740282477a8ede42765023729baa26a5fe71",
+      "source_manifest_sha256": {
+        "package.json": "606e47c547fba5d43bc0b126478f826c5302f980de711db65541b178f191eb0a",
+        "src/features/governance-lab/human-gate/controller.ts": "7a65e697e64df534343e174d6eeeee1a947714524603bb2d4658e53b811f94e4",
+        "src/features/governance-lab/human-gate/presentation.ts": "cc9d6a6ed50a874343d5a01aa7b67dd54792dbffd133010049ac688af950af08",
+        "tests/human-gate-gd17-presentation.test.mjs": "cf2a716432cb431e9acda3494260dbc7acc8ef9c7e2550e3bf961c0a98508cf5",
+        "tests/workspace-authenticated.e2e.mjs": "f3827cef331697afd8dcb434706f8474e93c8ae3799621e6f47fbe36598b9582",
+        "tests/trial-http.e2e.mjs": "19b1815af17d88c77c06f1568893cdbcfec9fa887cae3f8335508ee67db902d1",
+        "tests/helpers/human-gate-performance.mjs": "c3635eb832c072eb4f6286173bbdeb864f770ab297bb037f9edd3603b0f69509"
+      },
+      "targeted_regression": {
+        "pass": 97,
+        "fail": 0,
+        "skip": 0
+      },
+      "previous_evidence_scope": "Full regression, authenticated browser and performance measurements precede the malformed coverage guard."
+    },
+    "reacceptance": {
+      "tested_revision": "3932ed4dfd27aec89fc66607b10e674a27f797c6 + source manifest 64cf25ee2500595bf249b1e3fa04740282477a8ede42765023729baa26a5fe71",
+      "regression": {
+        "pass": 1253,
+        "fail": 0,
+        "skip": 5,
+        "total": 1258
+      },
+      "separate_db_checks": {
+        "readiness": "4 PASS",
+        "ledger_restore": "1 PASS"
+      },
+      "security_isolation": {
+        "pass": 15,
+        "fail": 0
+      },
+      "evidence": "evidence/gd17-closure/post-coverage-guard/",
+      "final_style_change": {
+        "file": "src/features/governance-lab/human-gate/styles.css",
+        "sha256": "be1817bf7e4aac1b0d265a95613969a4b480edb7c391d74e1a3f657fed9dc4de",
+        "build": "PASS",
+        "chromium": "PASS",
+        "security_smoke": "PASS",
+        "accessibility_smoke": "PASS",
+        "visual": "26 captured; level labels visually confirmed after contrast fix",
+        "evidence": "evidence/gd17-closure/post-coverage-guard/contrast-fix/"
+      },
+      "remaining": [
+        "Manual screen reader validation",
+        "Uncaptured mandatory visual states",
+        "Persisted content and comprehensive indirect prompt-injection coverage",
+        "Live Groq deferred by owner"
+      ]
     }
   }
 }

@@ -2658,6 +2658,11 @@ export function mountHumanGate(root: HTMLElement, services: HumanGateServices) {
   // D14.1: a session ending while the confirmation dialog is open must drop
   // the pending payload; the server remains the authority on any new attempt.
   document.addEventListener('workspace-session-ended', () => {
+    receiptSeq += 1;
+    receiptBusy = false;
+    receiptState = { state: 'IDLE', key: null, view: null, message: null };
+    if (taReceiptKey) taReceiptKey.value = '';
+    renderReceipt();
     closeConfirmation();
     closeInfoConfirmation();
   });

@@ -135,6 +135,31 @@ const eventCount = async (tenant, as = 'owner') => (await ok(`/app/api/kernel/tr
 
 async function main() {
 try {
+  // The readiness catalog checks the managed Auth roles even on a standalone
+  // fixture cluster. Mirror the local fixture roles before applying migrations.
+  await owner.query(`DO $$
+    BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'neondb_owner') THEN
+        CREATE ROLE neondb_owner LOGIN NOSUPERUSER INHERIT CREATEROLE CREATEDB REPLICATION BYPASSRLS;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'neon_superuser') THEN
+        CREATE ROLE neon_superuser NOLOGIN NOSUPERUSER INHERIT CREATEROLE CREATEDB REPLICATION BYPASSRLS;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'neon_auth') THEN
+        CREATE ROLE neon_auth LOGIN NOSUPERUSER NOINHERIT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+        CREATE ROLE authenticated NOLOGIN NOSUPERUSER INHERIT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anonymous') THEN
+        CREATE ROLE anonymous NOLOGIN NOSUPERUSER INHERIT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticator') THEN
+        CREATE ROLE authenticator LOGIN NOSUPERUSER NOINHERIT;
+      END IF;
+    END $$;
+    GRANT neon_superuser, authenticated, anonymous, neon_auth TO neondb_owner;
+    GRANT authenticated, anonymous TO authenticator;`);
   await installSchema(owner);
   for (const [key, id] of Object.entries(ids)) {
     await owner.query('INSERT INTO neon_auth."user"(id,name,email,banned,"emailVerified") VALUES($1,$2,$3,false,true)',

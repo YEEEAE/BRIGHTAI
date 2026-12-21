@@ -1,0 +1,175 @@
+{
+  "uiMs": {
+    "levelSwitch": {
+      "samples": [
+        32,
+        39.89999999990687,
+        32.200000000186265,
+        34.1999999997206,
+        33.3000000002794
+      ],
+      "min": 32,
+      "median": 33.3000000002794,
+      "max": 39.89999999990687
+    },
+    "metadataDisclosure": {
+      "samples": [
+        33.39999999990687,
+        33.299999999813735,
+        33.3000000002794,
+        33.299999999813735,
+        33.39999999990687
+      ],
+      "min": 33.299999999813735,
+      "median": 33.3000000002794,
+      "max": 33.39999999990687
+    },
+    "metadataSearch": {
+      "samples": [
+        33.5,
+        33.200000000186265,
+        33.299999999813735,
+        33.3000000002794,
+        33.5
+      ],
+      "min": 33.200000000186265,
+      "median": 33.3000000002794,
+      "max": 33.5
+    },
+    "eventSelection": {
+      "samples": [
+        33.09999999962747,
+        33.40000000037253,
+        33.1999999997206,
+        33,
+        33.700000000186265
+      ],
+      "min": 33,
+      "median": 33.1999999997206,
+      "max": 33.700000000186265
+    },
+    "inspectorCycle": {
+      "samples": [
+        33.39999999990687,
+        33.299999999813735,
+        33.3000000002794,
+        33.39999999990687,
+        33.299999999813735
+      ],
+      "min": 33.299999999813735,
+      "median": 33.3000000002794,
+      "max": 33.39999999990687
+    }
+  },
+  "receiptMs": {
+    "samples": [
+      65.64266700000007,
+      61.398332999997365,
+      63.85558299999684,
+      65.38341699999728,
+      65.06037500000093
+    ],
+    "min": 61.398332999997365,
+    "median": 65.06037500000093,
+    "max": 65.64266700000007
+  },
+  "receiptRequests": 5,
+  "ledgerNavigationMs": {
+    "samples": [
+      382.0761659999989,
+      318.1999169999981,
+      312.7383750000008,
+      313.55883399999584,
+      329.2482080000045
+    ],
+    "min": 312.7383750000008,
+    "median": 318.1999169999981,
+    "max": 382.0761659999989
+  },
+  "before": {
+    "heapBytes": 5679192,
+    "nodes": 5766,
+    "listeners": 162
+  },
+  "checkpoints": [
+    {
+      "heapBytes": 5701404,
+      "nodes": 3757,
+      "listeners": 162
+    },
+    {
+      "heapBytes": 5702356,
+      "nodes": 3757,
+      "listeners": 162
+    },
+    {
+      "heapBytes": 5702816,
+      "nodes": 3757,
+      "listeners": 162
+    }
+  ],
+  "after": {
+    "heapBytes": 5729296,
+    "nodes": 5767,
+    "listeners": 162
+  },
+  "longTasks": [
+    418,
+    203,
+    202,
+    202
+  ],
+  "layoutShifts": [],
+  "scope": "Local Chromium fixture, five samples per operation. Heap and listener counts include the whole page.",
+  "accessibility": {
+    "semantics": [
+      {
+        "selector": "[data-hg-ta-heading]",
+        "role": "heading",
+        "name": "التدقيق التقني والتتبع"
+      },
+      {
+        "selector": "[data-hg-ta-metadata-toggle]",
+        "role": "button",
+        "name": "طي الحزمة التقنية"
+      },
+      {
+        "selector": "[data-hg-ta-metadata-search]",
+        "role": "searchbox",
+        "name": "البحث في الحقول المسجلة"
+      },
+      {
+        "selector": "[data-hg-ta-receipt-key]",
+        "role": "textbox",
+        "name": "معرّف الإيصال (UUID)"
+      },
+      {
+        "selector": "[data-hg-ta-copy-status]",
+        "role": "status",
+        "name": ""
+      }
+    ],
+    "reflow": [
+      {
+        "width": 320,
+        "rtl": true,
+        "reducedMotion": true,
+        "noOverflow": true
+      },
+      {
+        "width": 375,
+        "rtl": true,
+        "reducedMotion": true,
+        "noOverflow": true
+      },
+      {
+        "width": 640,
+        "rtl": true,
+        "reducedMotion": true,
+        "noOverflow": true
+      }
+    ],
+    "keyboard": "PASS",
+    "screenReader": "AX tree inspected, human screen reader session not run"
+  }
+}

@@ -1,0 +1,1375 @@
+{
+  "scope": "Handoff inventory only; G-D18 not started",
+  "records": [
+    {
+      "product": "firewall",
+      "capability": "E-FW-01",
+      "operation": "threat-analysis",
+      "title": "تحليل التهديد الدلالي",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "firewall",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "action",
+          "categories",
+          "finding_count",
+          "policy_bound",
+          "evidence_present"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "threat_class",
+          "intent_assessment",
+          "interpretation",
+          "potential_impact",
+          "mitigation",
+          "confidence_limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "firewall-threat-analysis-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "firewall",
+      "capability": "E-FW-02",
+      "operation": "policy-draft",
+      "title": "مساعد السياسات المحكوم",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "firewall",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "requirement_topic",
+          "strictness",
+          "existing_rule_bucket",
+          "conflict_flag"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "policy_name",
+          "effect",
+          "conditions",
+          "obligations",
+          "rationale",
+          "conflicts",
+          "coverage_gaps",
+          "assumptions",
+          "rule_preview",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "firewall-policy-draft-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "firewall",
+      "capability": "E-FW-03",
+      "operation": "safe-rewrite",
+      "title": "إعادة الصياغة الآمنة",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "firewall",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "action",
+          "categories",
+          "restriction_reason"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "safe_rewrite",
+          "changes",
+          "limitation",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "firewall-safe-rewrite-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "firewall",
+      "capability": "E-FW-04",
+      "operation": "threat-investigation",
+      "title": "التحقيق في التهديد",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "firewall",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "action",
+          "finding_count",
+          "related_event_bucket",
+          "policy_involved",
+          "workflow_linked",
+          "chronology_span"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "finding_summary",
+          "chronology",
+          "hypotheses",
+          "confirmed_facts",
+          "missing_evidence",
+          "next_steps",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "firewall-threat-investigation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "firewall",
+      "capability": "E-FW-05",
+      "operation": "policy-simulation",
+      "title": "محاكاة السياسات",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "firewall",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "DETERMINISTIC",
+        "permission": "read",
+        "version": "firewall-policy-simulation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-01",
+      "operation": "risk-discovery",
+      "title": "اكتشاف المخاطر بالذكاء الاصطناعي",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "ai_system",
+          "personal_data",
+          "automated_decision",
+          "external_vendor",
+          "human_oversight",
+          "data_sensitivity"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "candidate_risks",
+          "assumptions",
+          "evidence_requirements",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "risk-discovery-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-02",
+      "operation": "control-recommendations",
+      "title": "توصيات الضوابط الذكية",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "likelihood",
+          "impact",
+          "inherent_level",
+          "residual_level",
+          "category"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "objectives",
+          "preventive",
+          "detective",
+          "corrective",
+          "verification_requirements",
+          "dependencies",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "risk-control-recommendations-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-03",
+      "operation": "whatif-simulation",
+      "title": "محاكاة السيناريوهات (What-If)",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "DETERMINISTIC",
+        "permission": "read",
+        "version": "risk-whatif-simulation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-04",
+      "operation": "framework-mapping",
+      "title": "ربط الأطر والأنظمة",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "inherent_level",
+          "categories",
+          "framework_refs"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "mappings",
+          "uncertainty",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "risk-framework-mapping-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-05",
+      "operation": "treatment-plan",
+      "title": "تخطيط معالجة المخاطر",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "inherent_level",
+          "residual_level",
+          "categories",
+          "options"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "treatment_options",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "risk-treatment-plan-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "risk-engine",
+      "capability": "E-RE-06",
+      "operation": "executive-intelligence",
+      "title": "ذكاء المخاطر التنفيذي",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "risk-engine",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "total_bucket",
+          "low_bucket",
+          "medium_bucket",
+          "high_bucket",
+          "control_gap_bucket",
+          "top_category"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "portfolio_summary",
+          "priority_risks",
+          "control_gaps",
+          "concentrations",
+          "recommendations",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "risk-executive-intelligence-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-01",
+      "operation": "reviewer-copilot",
+      "title": "مساعد المراجع",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "risk_level",
+          "score",
+          "residual_level",
+          "seeded",
+          "has_asset",
+          "has_assessment",
+          "evidence_bucket",
+          "workflow_linked"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "request_understanding",
+          "considerations",
+          "suggested_questions",
+          "next_steps",
+          "policy_notes",
+          "missing_information",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "human-gate-reviewer-copilot-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-02",
+      "operation": "decision-brief",
+      "title": "الملخص القرارى الذكي",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "risk_level",
+          "score",
+          "residual_level",
+          "seeded",
+          "has_asset",
+          "has_assessment",
+          "evidence_bucket",
+          "workflow_linked"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "executive_summary",
+          "requested_action",
+          "confirmed_facts",
+          "risk_implications",
+          "policy_implications",
+          "supporting_evidence",
+          "missing_evidence",
+          "alternatives",
+          "limitations",
+          "review_focus",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "human-gate-decision-brief-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-03",
+      "operation": "evidence-analysis",
+      "title": "تحليل الأدلة",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "evidence_bucket",
+          "chain_state",
+          "has_firewall",
+          "has_assessment",
+          "has_asset"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "evidence_inventory",
+          "relevance",
+          "completeness",
+          "contradictions",
+          "missing_evidence",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "human-gate-evidence-analysis-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-04",
+      "operation": "decision-comparison",
+      "title": "مقارنة خيارات القرار",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "DETERMINISTIC",
+        "permission": "read",
+        "version": "human-gate-decision-comparison-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-05",
+      "operation": "decision-impact",
+      "title": "تحليل أثر القرار",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "workflow_state",
+          "pending_approval_bucket",
+          "dependent_workflows_bucket",
+          "evidence_bucket"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "affected_workflows",
+          "operational_effects",
+          "risk_considerations",
+          "evidence_implications",
+          "downstream_actions",
+          "uncertainty",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "human-gate-decision-impact-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-06",
+      "operation": "missing-evidence",
+      "title": "ذكاء الأدلة الناقصة",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "has_description",
+          "has_asset",
+          "has_assessment",
+          "has_firewall_check",
+          "has_ledger_evidence",
+          "has_reviewer_rationale",
+          "info_request_open"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "missing_categories",
+          "missing_information",
+          "incomplete_verification",
+          "suggested_questions",
+          "recommended_documents",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "human-gate-missing-evidence-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "human-gate",
+      "capability": "E-HG-07",
+      "operation": "information-request",
+      "title": "سير عمل طلب المعلومات",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/approvals/[approvalId]/information-requests",
+        "ui": "human-gate",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "WORKFLOW",
+        "permission": "decide",
+        "version": "human-gate-information-request-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "ledger",
+      "capability": "E-LG-02",
+      "operation": "evidence-intelligence",
+      "title": "ذكاء الأدلة",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "ledger",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "category",
+          "event_class",
+          "related_bucket",
+          "chain_state"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "summary",
+          "significance",
+          "relationships",
+          "missing_context",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "ledger-evidence-intelligence-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "ledger",
+      "capability": "E-LG-03",
+      "operation": "incident-reconstruction",
+      "title": "إعادة بناء الحادث",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "ledger",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "event_bucket",
+          "products",
+          "correlation_present",
+          "approval_present",
+          "firewall_present",
+          "gap_detected"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "reconstruction_summary",
+          "confirmed_sequence",
+          "uncertainties",
+          "missing_chronology",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "ledger-incident-reconstruction-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "ledger",
+      "capability": "E-LG-04",
+      "operation": "event-correlation",
+      "title": "ذكاء ترابط الأحداث",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "ledger",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "DETERMINISTIC",
+        "permission": "read",
+        "version": "ledger-event-correlation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "ledger",
+      "capability": "E-LG-05",
+      "operation": "compliance-gap",
+      "title": "تحليل فجوات الأدلة والامتثال",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "ledger",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "expected_families",
+          "present_count_bucket",
+          "gap_bucket",
+          "chain_state"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "gaps",
+          "significance",
+          "remediation",
+          "verification_requirements",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "ledger-compliance-gap-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "ledger",
+      "capability": "E-LG-06",
+      "operation": "audit-report",
+      "title": "تقارير التدقيق الذكية",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "ledger",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "event_bucket",
+          "product_coverage",
+          "chain_state",
+          "gap_bucket",
+          "period"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "report_scope",
+          "executive_summary",
+          "confirmed_findings",
+          "potential_gaps",
+          "recommendations",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "ledger-audit-report-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-01",
+      "operation": "knowledge-assistant",
+      "title": "مساعد المعرفة المتخصص",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "topic",
+          "depth"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "answer",
+          "key_points",
+          "recommendations",
+          "uncertainty",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-knowledge-assistant-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-02",
+      "operation": "document-analysis",
+      "title": "ذكاء المستندات المحكوم",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "format",
+          "size_bucket",
+          "section_bucket",
+          "clause_bucket",
+          "has_headings",
+          "has_tables"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "summary",
+          "key_requirements",
+          "risks",
+          "controls",
+          "evidence",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-document-analysis-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-03",
+      "operation": "dynamic-tool-synthesis",
+      "title": "استدعاء الأدوات الديناميكي المحكوم",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "tool_ids",
+          "outcome",
+          "evidence_present",
+          "intent"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "answer",
+          "key_findings",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-dynamic-tool-synthesis-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-04",
+      "operation": "conversation-summary",
+      "title": "ذكاء المحادثة المحكوم",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "turn_bucket",
+          "topic",
+          "detail",
+          "memory_items_bucket",
+          "consent"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "continuity_summary",
+          "active_context_notes",
+          "preferences",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-conversation-summary-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-05",
+      "operation": "report-generation",
+      "title": "توليد التقارير الذكية",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "report_type",
+          "event_bucket",
+          "assessment_bucket",
+          "pending_approval_bucket",
+          "chain_state"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "title",
+          "executive_summary",
+          "sections",
+          "recommendations",
+          "references",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-report-generation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-06",
+      "operation": "agentic-synthesis",
+      "title": "سير العمل الوكيلي المحكوم",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "template",
+          "step_bucket",
+          "tool_ids",
+          "outcome"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "summary",
+          "findings",
+          "evidence_refs",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-agentic-synthesis-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "secure-chat",
+      "capability": "E-SC-07",
+      "operation": "cross-product-assistant",
+      "title": "المساعد الحوكمي العابر للمنتجات",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "secure-chat",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "products_enabled",
+          "finding_bucket",
+          "highest_risk_level",
+          "pending_approval_bucket",
+          "workflow_state_class",
+          "event_bucket"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "cross_product_summary",
+          "findings",
+          "recommendations",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "secure-chat-cross-product-assistant-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "kernel",
+      "capability": "E-KR-01",
+      "operation": "workflow-intelligence",
+      "title": "ذكاء مسار العمل",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "kernel",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "workflow_state",
+          "workflow_kind",
+          "step_bucket",
+          "pending_step_bucket",
+          "blocker_count",
+          "product_origins",
+          "evidence_availability"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "state_interpretation",
+          "completed_summary",
+          "pending_summary",
+          "blockers",
+          "dependencies",
+          "advisory_notes",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "kernel-workflow-intelligence-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "kernel",
+      "capability": "E-KR-02",
+      "operation": "cross-product-investigation",
+      "title": "التحقيق العابر للمنتجات",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "kernel",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "workflow_state",
+          "product_origins",
+          "firewall_action",
+          "highest_risk_level",
+          "approval_state_class",
+          "ledger_event_bucket"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "relationships",
+          "confirmed_relationships",
+          "missing_context",
+          "recommendations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "kernel-cross-product-investigation-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "kernel",
+      "capability": "E-KR-03",
+      "operation": "governance-copilot",
+      "title": "مساعد الحوكمة الموحد",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "kernel",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "workflow_state",
+          "role",
+          "products_available",
+          "pending_approval_bucket",
+          "governance_objective"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "situation_summary",
+          "pending_actions",
+          "governance_considerations",
+          "next_step",
+          "limitations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "kernel-governance-copilot-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "kernel",
+      "capability": "E-KR-04",
+      "operation": "workflow-recommendations",
+      "title": "توصيات مسار العمل",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "kernel",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "workflow_state",
+          "pending_approval_bucket",
+          "blocker_count",
+          "firewall_action",
+          "highest_risk_level"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "recommendations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "kernel-workflow-recommendations-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    },
+    {
+      "product": "kernel",
+      "capability": "E-KR-05",
+      "operation": "shared-operational-intelligence",
+      "title": "الذكاء التشغيلي المشترك",
+      "interaction": "Explicit capability panel invocation",
+      "surface": {
+        "api": "POST /app/api/trial/workspace/capabilities",
+        "ui": "kernel",
+        "test": "tests/r1282e1-capabilities.test.mjs"
+      },
+      "recorded_input": {
+        "schema_fields": [
+          "products_used",
+          "open_blocker_bucket",
+          "governance_dependencies"
+        ],
+        "observed": null
+      },
+      "actual_output": {
+        "schema_fields": [
+          "shared_context_summary",
+          "blockers",
+          "dependencies",
+          "recommendations",
+          "knowledge_references"
+        ],
+        "observed": null
+      },
+      "governance_boundary": {
+        "mode": "AI",
+        "permission": "read",
+        "version": "kernel-shared-operational-intelligence-v1"
+      },
+      "evidence_reference": "src/server/ai/capability-catalog.mjs",
+      "acceptance_status": "SOURCE CONTRACT ONLY",
+      "known_limitations": "Individual runtime interaction and output not verified in this inventory; live provider not run."
+    }
+  ]
+}

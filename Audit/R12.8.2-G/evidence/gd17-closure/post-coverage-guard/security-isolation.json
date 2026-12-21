@@ -1,0 +1,264 @@
+{
+  "contract": "aigas-r12.8.2-b-security-acceptance-v1",
+  "scenarioId": "AIGAS-SECURITY-ISOLATION-E2E-001",
+  "generatedAt": "2026-12-21T14:28:13.370Z",
+  "status": "DONE",
+  "verdict": "SECURITY_ISOLATION_VERIFIED_LOCAL",
+  "environment": {
+    "node": "v22.23.5",
+    "database": "PostgreSQL 18 disposable localhost fixture",
+    "runtimeRole": "aigas_runtime (NOBYPASSRLS, non-superuser)",
+    "rlsRequired": true,
+    "provider": "local deterministic Groq stand-in (no remote inference)",
+    "authProvider": "local HTTPS metadata-only stand-in",
+    "syntheticTenants": 2,
+    "productionTouched": false
+  },
+  "controls": {
+    "rlsAllAigasTables": true,
+    "restrictiveClientDenyAllTables": true,
+    "clientTableGrants": 0,
+    "clientTriggerExecute": false,
+    "tenantScopeTwoTenants": true,
+    "productsCovered": [
+      "firewall",
+      "risk-engine",
+      "human-gate",
+      "ledger",
+      "secure-chat"
+    ],
+    "kernelCovered": true,
+    "crossTenantRefusals": [
+      "firewall",
+      "risk-engine",
+      "human-gate",
+      "ledger",
+      "secure-chat",
+      "kernel",
+      "trial-workflow-summary"
+    ],
+    "authRefusals": [
+      "missing token",
+      "foreign key",
+      "wrong audience",
+      "wrong issuer",
+      "anonymous role",
+      "revoked subject token"
+    ],
+    "csrfAndEncodedPathRefused": true,
+    "governedAiScenarioBlockedBeforeProvider": true,
+    "ledgerSignedExportPositive": true,
+    "ledgerAppendOnlyVerified": true,
+    "secretHygieneVerified": true,
+    "migrationAppliedLocally": "0069_aigas_security_hardening.sql"
+  },
+  "summary": {
+    "checks": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "readyz_contract_and_secret_safe",
+      "status": "PASS",
+      "durationMs": 43,
+      "detail": {
+        "status": "ready",
+        "database": "READY",
+        "portal": "ENABLED"
+      }
+    },
+    {
+      "name": "unauthenticated_and_invalid_tokens_refused",
+      "status": "PASS",
+      "durationMs": 86,
+      "detail": {
+        "refusals": 6
+      }
+    },
+    {
+      "name": "revoked_subject_token_refused",
+      "status": "PASS",
+      "durationMs": 15,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "csrf_origin_and_encoded_path_refused",
+      "status": "PASS",
+      "durationMs": 85,
+      "detail": {
+        "foreignOrigin": 403,
+        "noOrigin": 403,
+        "encodedPath": 400
+      }
+    },
+    {
+      "name": "catalog_rls_and_least_privilege_posture",
+      "status": "PASS",
+      "durationMs": 7,
+      "detail": {
+        "tables": 81,
+        "rlsOff": 0,
+        "denyMissing": 0,
+        "clientTableGrants": 0,
+        "forceRlsTables": 18,
+        "triggerClientExecute": false
+      }
+    },
+    {
+      "name": "firewall_positive_and_cross_tenant_refusal",
+      "status": "PASS",
+      "durationMs": 221,
+      "detail": {
+        "customRuleId": "e5bfa55a-0bf7-471d-92f3-e14a87b21829",
+        "tenantAResult": "DENY/e5bfa55a-0bf7-471d-92f3-e14a87b21829",
+        "tenantBResult": "ALLOW"
+      }
+    },
+    {
+      "name": "risk_engine_positive_and_cross_tenant_refusal",
+      "status": "PASS",
+      "durationMs": 79,
+      "detail": {
+        "assetId": "809cb716-2ee9-4b13-9c6e-b6417150ef07",
+        "assessmentRiskLevel": "MEDIUM"
+      }
+    },
+    {
+      "name": "human_gate_positive_and_cross_tenant_refusal",
+      "status": "PASS",
+      "durationMs": 77,
+      "detail": {
+        "approvalId": "d364712a-2fba-446b-afc1-e2052eed62d0",
+        "crossTenantStatus": 404
+      }
+    },
+    {
+      "name": "ledger_positive_signed_export_and_cross_tenant_refusal",
+      "status": "PASS",
+      "durationMs": 71,
+      "detail": {
+        "ledgerEventId": "2de5da4c-714e-4783-b17d-68589d4a91ad",
+        "signedExport": true,
+        "crossTenantStatus": 404
+      }
+    },
+    {
+      "name": "secure_chat_positive_and_cross_tenant_cancellation_isolation",
+      "status": "PASS",
+      "durationMs": 43,
+      "detail": {
+        "modelsAvailableA": false,
+        "modelsAvailableB": false,
+        "crossTenantCancelUntouched": true
+      }
+    },
+    {
+      "name": "kernel_positive_and_cross_tenant_workspace_refusal",
+      "status": "PASS",
+      "durationMs": 43,
+      "detail": {
+        "tenantA": "1eede478",
+        "tenantB": "f1d4b25c",
+        "crossTenantStatus": 403,
+        "memberCrossStatus": 403
+      }
+    },
+    {
+      "name": "kernel_workflow_summary_governed_positive_and_isolation",
+      "status": "PASS",
+      "durationMs": 367,
+      "detail": {
+        "workflowId": "f62f241f-a90d-44df-a22f-b03f2beaa6ef",
+        "summaryAuthority": "ADVISORY_ONLY",
+        "providerCallsAdded": 1,
+        "crossTenantStatus": 404
+      }
+    },
+    {
+      "name": "governed_ai_processing_blocks_unregistered_scenario_before_provider",
+      "status": "PASS",
+      "durationMs": 34,
+      "detail": {
+        "blockedStatus": 403,
+        "blockedCode": "PROCESSING_ENVELOPE_NOT_APPROVED",
+        "crossCheckStatus": 404
+      }
+    },
+    {
+      "name": "direct_database_rls_scope_and_append_only_evidence",
+      "status": "PASS",
+      "durationMs": 73,
+      "detail": {
+        "scopeResults": {
+          "aigas_fw_rules": {
+            "tenantB": 0,
+            "tenantA": 1
+          },
+          "aigas_re_assets": {
+            "tenantB": 0,
+            "tenantA": 1
+          },
+          "aigas_hg_requests": {
+            "tenantB": 0,
+            "tenantA": 1
+          },
+          "aigas_ld_events": {
+            "tenantB": 0,
+            "tenantA": 1
+          },
+          "aigas_sc_requests": {
+            "tenantB": 0,
+            "tenantA": 1
+          }
+        },
+        "workflowEvents": {
+          "tenantB": 0,
+          "tenantA": 5
+        },
+        "crossTenantInsertDenied": true,
+        "appendOnlyDenied": true,
+        "contentTableDenied": true
+      }
+    },
+    {
+      "name": "secret_hygiene_no_credential_or_key_disclosure",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "responsesScanned": 59,
+        "secretsScanned": 6
+      }
+    }
+  ],
+  "limitations": [
+    "Local engineering acceptance only; no push, deploy, production Neon mutation, DNS/Cloudflare/Render/OAuth change or credential rotation was performed.",
+    "Remote synthetic inference used only a deterministic local Groq stand-in; no live provider or customer data was processed in this scenario.",
+    "Migration 0069 and the runtime role/RLS posture must be applied by the owner through the approved production process before production readiness can be claimed.",
+    "Specialist sign-off for remote synthetic transfer is still not recorded; customer payload class remains NOT_APPROVED.",
+    "Least-privilege runtime role still depends on deployment configuration pinning AIGAS_DB_RUNTIME_ROLE and a non-owner DSN."
+  ],
+  "ownerActions": [
+    "Review and apply migration 0069 in the approved environment, then run db-migration-rehearsal and verify-runtime-rls.",
+    "Confirm production DATABASE_URL uses a limited login role with SET ROLE aigas_runtime and AIGAS_REQUIRE_RLS=true (production now fails closed without enforced RLS).",
+    "Record the separate specialist sign-off or keep remote customer processing blocked; keep synthetic-only policy.",
+    "Run the deployment smoke/readiness checks before serving traffic."
+  ],
+  "readiness": {
+    "localSecurityEngineering": 92,
+    "productionDeployment": 65,
+    "overall": 78,
+    "label": "CONDITIONAL GO",
+    "rationale": [
+      "All local security/isolation acceptance checks and RLS/migration suites passed.",
+      "Production remains conditional until the owner applies migration 0069 and verifies the restricted runtime role/DSN in the target environment.",
+      "Remote synthetic processing specialist sign-off is still not recorded; customer payload remains NOT_APPROVED."
+    ]
+  },
+  "decision": {
+    "localSource": "PASS",
+    "production": "CONDITIONAL_GO_PENDING_OWNER_APPLICATION_AND_SIGNOFF"
+  }
+}

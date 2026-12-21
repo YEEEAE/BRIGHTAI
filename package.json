@@ -40,7 +40,7 @@
     "db:parity": "node ./scripts/db-parity-diff.mjs",
     "db:catalog": "node ./scripts/capture-catalog.mjs",
     "db:fixtures": "node ./scripts/db-local-fixtures.mjs",
-    "design:check": "node scripts/tryjuice-guard.mjs --check Design",
+    "design:check": "node scripts/tryjuice-guard.mjs --check",
     "design:sanitize": "node scripts/tryjuice-guard.mjs --fix",
     "design:unpushed": "node scripts/tryjuice-guard.mjs --check --unpushed",
     "test:tryjuice": "node --test tests/tryjuice-guard.test.mjs",

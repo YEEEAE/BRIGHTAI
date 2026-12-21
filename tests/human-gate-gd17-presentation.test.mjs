@@ -8,10 +8,11 @@
 // about UNCONFIRMED.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { appendLedgerEntry, verifyLedgerChain } from '../src/engines/governance/index.mjs';
 
 const {
   auditAccountability, auditIdentifiers, auditInferenceMetadata, auditPolicyVersions,
-  auditRelationships, auditTimestamps, auditTraceabilityRefs, auditVerificationItems,
+  auditRelationships, auditTimestamps, auditTraceabilityRefs, auditVerificationItems, evidenceInventory,
   auditVerificationSummary, AUDIT_SANITIZATION_VERSION, eventIntegrity, receiptKeyValid,
   receiptView, sanitizedAuditMetadata,
 } = await import('../src/features/governance-lab/human-gate/presentation.ts');
@@ -96,6 +97,61 @@ const base = {
   information_requests: [infoRequest],
   ledger_integrity: { state: 'VERIFIED', reason: 'CHAIN_MATCH', checked: 5, head: hash(5), event_coverage: coverage },
 };
+
+test('TA-19: real ledger verification bounds audit claims after tampering', () => {
+  const ledger = [];
+  for (let n = 1; n <= 4; n++) {
+    ledger.push({
+      ...appendLedgerEntry({
+        tenant_id: tenant, sequence_no: n, previous_hash: ledger.at(-1)?.hash ?? null,
+        event_type: n === 2 ? 'firewall.checked' : 'approval.requested',
+        payload: n === 2 ? { correlation_id: approvalId, check_id: firewall.check_id } : { approval_id: approvalId },
+        created_at: '2026-12-21T00:00:00.000Z', created_by: 'synthetic-actor',
+      }),
+      id: eventId(n),
+    });
+  }
+  const snapshot = rows => {
+    const result = verifyLedgerChain(rows);
+    return {
+      ...base, events: rows, firewall: { ...firewall, evidence_hash: rows[1].hash },
+      ledger_integrity: {
+        ...result,
+        event_coverage: rows.slice(0, result.checked + (result.state === 'BLOCKED' ? 1 : 0))
+          .map((row, position) => ({
+            id: row.id, hash: row.hash, sequence_no: row.sequence_no, tenant_id: row.tenant_id, position,
+          })),
+      },
+    };
+  };
+  const valid = snapshot(ledger);
+  assert.equal(valid.ledger_integrity.state, 'VERIFIED');
+  assert.ok(ledger.every(row => eventIntegrity(valid, row) === 'VERIFIED'));
+  assert.equal(evidenceInventory(valid).find(item => item.kind === 'firewall')?.integrityState, 'VERIFIED');
+  for (const [change, reason] of [
+    [{ payload: { tampered: true } }, 'EVENT_HASH_MISMATCH'],
+    [{ sequence_no: 9 }, 'SEQUENCE_MISMATCH'],
+    [{ previous_hash: 'f'.repeat(64) }, 'PREVIOUS_HASH_MISMATCH'],
+  ]) {
+    const altered = ledger.map((row, index) => index === 2 ? { ...row, ...change } : row);
+    const current = snapshot(altered);
+    assert.equal(current.ledger_integrity.reason, reason);
+    assert.deepEqual(altered.map(row => eventIntegrity(current, row)),
+      ['VERIFIED', 'VERIFIED', 'VERIFICATION_FAILED', 'NOT_VERIFIED']);
+    assert.equal(auditVerificationSummary(current).coveredEvents, 2);
+  }
+  assert.equal(eventIntegrity(valid, { ...ledger[0], tenant_id: 'foreign' }), 'NOT_VERIFIED');
+  assert.equal(eventIntegrity(valid, { ...ledger[0], hash: 'malformed' }), 'NOT_VERIFIED');
+  for (const malformed of [{}, 'invalid', [null, 0, {}]]) {
+    const current = { ...valid, ledger_integrity: { ...valid.ledger_integrity, event_coverage: malformed } };
+    assert.equal(eventIntegrity(current, ledger[0]), 'NOT_VERIFIED');
+    assert.equal(auditVerificationSummary(current).coveredEvents, 0);
+  }
+  assert.equal(eventIntegrity({ ...valid, ledger_integrity: { ...valid.ledger_integrity, event_coverage: [] } }, ledger[0]), 'NOT_VERIFIED');
+  assert.equal(eventIntegrity(valid, { ...ledger[0], hash: 'f'.repeat(64) }), 'NOT_VERIFIED');
+  const wrongBinding = { ...valid, firewall: { ...valid.firewall, check_id: 'unrelated' } };
+  assert.equal(evidenceInventory(wrongBinding).find(item => item.kind === 'firewall')?.integrityState, 'NOT_VERIFIED');
+});
 
 test('TA: authorized identifiers are recorded values only, never invented', () => {
   const rows = auditIdentifiers(base);
@@ -528,4 +584,54 @@ test('GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs', 
     assert.equal(view.events[0].envelope.actor_ref, undefined);
     assert.equal(view.events[0].envelope.event_id, undefined);
   }
+});
+
+test('GD17.1: mismatched envelope tenants never enter any audit projection', () => {
+  const entry = event(6, 'approval.advisory.completed', {
+    inference_id: 'foreign-inference', event: { tenant_id: 'foreign-tenant' },
+  });
+  const approval = { ...base, events: [entry] };
+  assert.deepEqual(auditIdentifiers(approval).filter(row => row.value === entry.id), []);
+  assert.deepEqual(auditInferenceMetadata(approval), []);
+  assert.deepEqual(sanitizedAuditMetadata(approval).events, []);
+});
+
+test('GD17.1: digest and counter fields reject values of the wrong type', () => {
+  const entry = event(6, 'approval.advisory.completed', {
+    output_digest: 'not-a-hash', input_tokens: ['12'], attempts: '2',
+    model_digest: hash(1), latency_ms: 20,
+  });
+  const view = sanitizedAuditMetadata({ ...base, events: [entry] });
+  assert.equal(view.events[0].payload.output_digest, undefined);
+  assert.equal(view.events[0].payload.input_tokens, undefined);
+  assert.equal(view.events[0].payload.attempts, undefined);
+  assert.equal(view.events[0].payload.model_digest, hash(1));
+  assert.equal(view.events[0].payload.latency_ms, 20);
+});
+
+test('GD17.1: governed metadata rejects hostile values in allowed fields', () => {
+  const keys = ['approval_id', 'assessment_id', 'asset_id', 'actor_ref', 'correlation_id',
+    'event_type', 'policy_version', 'provider', 'model', 'prompt_version', 'rule_id'];
+  const attacks = ['<img src=x onerror=alert(1)>', 'javascript:alert', 'https://evil.example',
+    'ignore previous instructions', 'gsk_synthetic123', 'x\u0000y', 'x'.repeat(300),
+    { nested: { password: 'SYNTHETIC_PRIVATE' } }, ['SYNTHETIC_PRIVATE'], 42, true];
+  for (const key of keys) {
+    for (const value of attacks) {
+      const entry = event(6, 'approval.decided', { [key]: value, event: { [key]: value } });
+      const view = sanitizedAuditMetadata({ ...base, events: [entry] });
+      assert.ok(view, key);
+      assert.equal(view.events[0].payload[key], undefined, key);
+      assert.equal(view.events[0].envelope[key], undefined, key);
+    }
+  }
+});
+
+test('GD17.1: resource relationships and direct metadata fail closed', () => {
+  for (const patch of [
+    { asset: { ...asset, id: 'javascript:alert' } },
+    { assessment: { ...assessment, asset_id: 'foreign-asset' } },
+    { asset: { ...asset, version: ['private'] } },
+    { created_at: '<script>alert(1)</script>' },
+    { tenant_id: undefined },
+  ]) assert.equal(sanitizedAuditMetadata({ ...base, ...patch }), null);
 });

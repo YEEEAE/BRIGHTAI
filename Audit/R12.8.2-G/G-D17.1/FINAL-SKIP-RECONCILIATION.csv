@@ -1,0 +1,6 @@
+Test ID,Test file,Previous status,Current status,Skip condition,Required environment,Root cause,Recovery action,Final result
+SK-F01,tests/healthz-integration.test.mjs,Not reconciled individually,SKIP,HEALTHZ_READY_DATABASE_URL absent,Disposable ready database and auth fixture,Environment not supplied,Run dedicated ready probe,OPEN
+SK-F02,tests/ledger-anchor-restore.test.mjs,Not reconciled individually,SKIP,Single DB mode excludes distinct restore targets,Two isolated PostgreSQL 18 databases and pg_dump/pg_restore,Separate source and target required,Run dedicated restore test with separate databases,OPEN
+SK-F03,tests/local-intelligence-live.test.mjs,Not reconciled individually,SKIP,Ollama disabled or unavailable,Explicit local Ollama fixture,Live model not enabled,No paid inference authorized,NOT RUN
+SK-F04,tests/measurement-status-contract.test.mjs,Not reconciled individually,SKIP,MEASUREMENT_STATUS_LIVE_URL absent,Deployed target,Production access outside local scope,Keep live check separate,NOT RUN
+SK-F05,tests/secure-chat-t16-live-synthetic.test.mjs,Not reconciled individually,SKIP,AIGAS_T16_LIVE_SYNTHETIC absent,Loopback Ollama synthetic model,Local model not enabled,Keep live inference separate,NOT RUN

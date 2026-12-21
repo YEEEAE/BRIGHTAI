@@ -566,7 +566,7 @@
 #human-gate .hg-case-meta .hg-fact dd, #human-gate .hg-summary-facts .hg-fact dd,
 #human-gate .hg-authority-facts .hg-fact dd, #human-gate .hg-confirm-facts .hg-fact dd { margin: 0; font-size: 13px; }
 #human-gate .hg-levels { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-block-start: 14px; }
-#human-gate .hg-level { padding: 6px 12px; border: 1px solid var(--hg-line); border-radius: var(--hg-sm); font-size: 13px; }
+#human-gate .hg-level { padding: 6px 12px; border: 1px solid var(--hg-line); border-radius: var(--hg-sm); font-size: 13px; color: var(--hg-ink); }
 #human-gate .hg-level-current { background: var(--hg-panel); border-color: var(--hg-ink); color: var(--hg-ink); font-weight: 600; }
 #human-gate .hg-level-num { font-family: var(--hg-font-en); font-size: 12px; }
 #human-gate .hg-indicators { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-block-end: 16px; }

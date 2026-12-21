@@ -669,6 +669,13 @@ export const INTEGRITY_NOTES: Record<IntegrityState, string> = {
   UNAVAILABLE: 'لا توجد بصمة تشفيرية لهذا المورد في العقد الحالي؛ لا يُدّعى توثيقه تشفيريًا.',
 };
 
+function matchingEventCoverage(approval: Approval, event: ApprovalEvent) {
+  const coverage = approval.ledger_integrity?.event_coverage;
+  if (!Array.isArray(coverage)) return undefined;
+  return coverage.find(row => row != null && row.id === event.id && row.hash === event.hash
+    && row.sequence_no === event.sequence_no && row.tenant_id === approval.tenant_id);
+}
+
 export function eventIntegrity(approval: Approval, event: ApprovalEvent | null): IntegrityState {
   const integrity = approval.ledger_integrity;
   if (!event || !integrity || !event.id || !/^[0-9a-f]{64}$/.test(event.hash)
@@ -676,9 +683,7 @@ export function eventIntegrity(approval: Approval, event: ApprovalEvent | null):
     || event.sequence_no < 1 || !Number.isSafeInteger(integrity.checked) || integrity.checked < 0) {
     return 'NOT_VERIFIED';
   }
-  const anchor = integrity.event_coverage?.find(row =>
-    row.id === event.id && row.hash === event.hash && row.sequence_no === event.sequence_no
-    && row.tenant_id === approval.tenant_id);
+  const anchor = matchingEventCoverage(approval, event);
   if (!anchor || !Number.isSafeInteger(anchor.position) || anchor.position < 0) return 'NOT_VERIFIED';
   if (integrity.state === 'BLOCKED' && anchor.position === integrity.index
     && anchor.position === integrity.checked) return 'VERIFICATION_FAILED';
@@ -993,6 +998,7 @@ const AUDIT_SECRET_VALUE = /(?:^|[^A-Za-z0-9])(?:bearer\s|sk-[A-Za-z0-9]|gsk_|pk
 
 function auditString(value: unknown, max = 200): string | null {
   if (typeof value !== 'string') return null;
+  if (/[\x00-\x1f\x7f]/.test(value)) return null;
   const trimmed = value.trim();
   return trimmed.length > 0 && trimmed.length <= max ? trimmed : null;
 }
@@ -1018,7 +1024,11 @@ function eventPolicyVersion(event: ApprovalEvent): string | null {
 }
 
 function scopedAuditEvents(approval: Approval): ApprovalEvent[] {
-  return approval.events.filter(event => Boolean(approval.tenant_id) && event.tenant_id === approval.tenant_id);
+  return approval.events.filter(event => Boolean(approval.tenant_id)
+    && event.tenant_id === approval.tenant_id
+    && typeof event.id === 'string' && AUDIT_SAFE_ID.test(event.id) && safeAuditScalar(event.id)
+    && typeof event.event_type === 'string' && safeAuditScalar(event.event_type)
+    && (eventEnvelope(event).tenant_id == null || eventEnvelope(event).tenant_id === approval.tenant_id));
 }
 
 function isAdvisoryEvent(event: ApprovalEvent): boolean {
@@ -1042,7 +1052,7 @@ export function auditIdentifiers(approval: Approval | null): AuditIdentifier[] {
   const seen = new Set<string>();
   const add = (kind: AuditIdentifierKind, label: string, value: unknown, source: string) => {
     const text = auditString(value, 128);
-    if (!text || !AUDIT_SAFE_ID.test(text)) return;
+    if (!text || !AUDIT_SAFE_ID.test(text) || !safeAuditScalar(text)) return;
     const key = `${kind}:${text}`;
     if (seen.has(key)) return;
     seen.add(key);
@@ -1542,15 +1552,12 @@ export type AuditVerificationItem = {
 
 export function auditVerificationItems(approval: Approval | null): AuditVerificationItem[] {
   if (!approval) return [];
-  const integrity = approval.ledger_integrity;
   return [...scopedAuditEvents(approval)]
     .sort((a, b) => a.sequence_no - b.sequence_no || Date.parse(a.created_at) - Date.parse(b.created_at))
     .map(event => {
       const envelope = eventEnvelope(event);
       const state = eventIntegrity(approval, event);
-      const coverage = integrity?.event_coverage?.find(row =>
-        row.id === event.id && row.hash === event.hash && row.sequence_no === event.sequence_no
-        && row.tenant_id === approval.tenant_id) ?? null;
+      const coverage = matchingEventCoverage(approval, event);
       const coveragePosition = coverage && Number.isSafeInteger(coverage.position) && coverage.position >= 0
         ? coverage.position : null;
       return {
@@ -1663,8 +1670,16 @@ export function auditInferenceMetadata(approval: Approval | null): AuditInferenc
     .sort((a, b) => a.sequence_no - b.sequence_no)
     .map(event => {
       const payload = event.payload ?? {};
-      const text = (key: string, max = 160) => auditString(payload[key], max);
-      const num = (key: string) => auditNumber(payload[key]);
+      const text = (key: string, max = 160) => {
+        const value = auditString(payload[key], max);
+        if (!value || !safeAuditScalar(value)) return null;
+        if (/(?:_digest|_hash)$/.test(key) && !/^[a-f0-9]{64}$/i.test(value)) return null;
+        return value;
+      };
+      const num = (key: string) => {
+        const value = auditNumber(payload[key]);
+        return value !== null && Number.isSafeInteger(value) && value >= 0 ? value : null;
+      };
       const schema = text('schema', 40);
       const validationResult = text('validation_result', 40);
       const decisionEffect = text('decision_effect', 40);
@@ -1763,6 +1778,11 @@ const AUDIT_PAYLOAD_ALLOWLIST = new Set([
 ]);
 
 const AUDIT_ARRAY_KEYS = new Set(['knowledge_source_ids', 'evidence_refs']);
+const AUDIT_COUNTER_KEYS = new Set([
+  'latency_ms', 'input_tokens', 'output_tokens', 'attempts', 'context_tokens',
+  'knowledge_source_count', 'retrieval_duration_ms', 'tool_call_count', 'rule_version',
+]);
+const AUDIT_BOOLEAN_KEYS = new Set(['synthetic', 'requires_human_review']);
 type AuditRedactions = { count: number };
 
 function sanitizeAuditValue(
@@ -1771,13 +1791,31 @@ function sanitizeAuditValue(
   redactions: AuditRedactions,
 ): string | number | boolean | null | string[] | undefined {
   if (value === null) return null;
-  if (typeof value === 'boolean') return value;
-  if (typeof value === 'number') {
-    if (Number.isFinite(value)) return value;
+  // Hashes and counters have different contracts from opaque identifiers.
+  if (/(?:_digest|_hash)$/.test(key) && (typeof value !== 'string' || !/^[a-f0-9]{64}$/i.test(value))) {
+    redactions.count += 1;
+    return undefined;
+  }
+  if (AUDIT_COUNTER_KEYS.has(key)
+    && (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)) {
+    redactions.count += 1;
+    return undefined;
+  }
+  if (AUDIT_BOOLEAN_KEYS.has(key)) {
+    if (typeof value === 'boolean') return value;
+    redactions.count += 1;
+    return undefined;
+  }
+  if (typeof value === 'boolean' || typeof value === 'number') {
+    if (typeof value === 'number' && AUDIT_COUNTER_KEYS.has(key)) return value;
     redactions.count += 1;
     return undefined;
   }
   if (typeof value === 'string') {
+    if (/[\x00-\x1f\x7f]/.test(value) || AUDIT_ARRAY_KEYS.has(key)) {
+      redactions.count += 1;
+      return undefined;
+    }
     const trimmed = value.trim();
     if (!trimmed || !safeAuditScalar(trimmed) || AUDIT_SECRET_VALUE.test(trimmed)) {
       redactions.count += 1;
@@ -1792,7 +1830,7 @@ function sanitizeAuditValue(
     }
     const kept: string[] = [];
     for (const entry of value.slice(0, 32)) {
-      if (typeof entry !== 'string') {
+      if (typeof entry !== 'string' || /[\x00-\x1f\x7f]/.test(entry)) {
         redactions.count += 1;
         continue;
       }
@@ -1828,7 +1866,8 @@ function sanitizeAuditRecord(
 }
 
 function safeAuditScalar(value: string): boolean {
-  return value.length <= 160 && (/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(value) || /^firewall:[A-Za-z0-9_-]+@[0-9]+$/.test(value))
+  return typeof value === 'string' && value.length <= 160 && !/^(?:javascript|data|vbscript|file|https?):/i.test(value)
+    && (/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(value) || /^firewall:[A-Za-z0-9_-]+@[0-9]+$/.test(value))
     && !value.includes('://') && !AUDIT_SECRET_VALUE.test(value);
 }
 
@@ -1897,6 +1936,19 @@ export type SanitizedAuditMetadata = {
 export function sanitizedAuditMetadata(approval: Approval | null): SanitizedAuditMetadata | null {
   if (!approval || typeof approval.id !== 'string' || !safeAuditScalar(approval.id)
     || typeof approval.tenant_id !== 'string' || !safeAuditScalar(approval.tenant_id)) return null;
+  // Direct projections must satisfy their own field contracts as well.
+  if (!AUDIT_SAFE_ID.test(approval.id) || !AUDIT_SAFE_ID.test(approval.tenant_id)
+    || !auditTimestamp(approval.created_at)
+    || (approval.decided_at != null && !auditTimestamp(approval.decided_at))
+    || (approval.expires_at != null && !auditTimestamp(approval.expires_at))) return null;
+  const resourceId = (value: unknown) => typeof value === 'string'
+    && AUDIT_SAFE_ID.test(value) && safeAuditScalar(value);
+  const counter = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+  if (approval.asset && (!resourceId(approval.asset.id) || !counter(approval.asset.version))) return null;
+  if (approval.assessment && (!resourceId(approval.assessment.id) || !resourceId(approval.assessment.asset_id)
+    || !counter(approval.assessment.asset_version)
+    || (approval.asset && approval.assessment.asset_id !== approval.asset.id))) return null;
+  if (approval.firewall?.check_id != null && !resourceId(approval.firewall.check_id)) return null;
   const redactions: AuditRedactions = { count: 0 };
   const summary = auditVerificationSummary(approval);
   const events = [...scopedAuditEvents(approval)]
