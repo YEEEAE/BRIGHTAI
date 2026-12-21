@@ -88,8 +88,8 @@ const assessmentStages = [
         <label><input type="checkbox" name="risk-control" value="impact" /> مراجعة بشرية قبل الاستبعاد <small>تخفض الأثر درجة واحدة في المثال.</small></label>
       </fieldset>
       <dl class="risk-comparison" aria-live="polite">
-        <div><dt>أولي</dt><dd data-risk-baseline>١٦</dd><meter data-risk-meter="baseline" min="0" max="25" value="16" aria-label="درجة الخطر الأولي"></meter></div>
-        <div><dt>متبقٍ</dt><dd data-risk-residual>١٦</dd><meter data-risk-meter="residual" min="0" max="25" value="16" aria-label="درجة الخطر المتبقي"></meter></div>
+        <div><dt>أولي</dt><dd data-risk-baseline>١٦</dd><dd class="risk-comparison-meter"><meter data-risk-meter="baseline" min="0" max="25" value="16" aria-label="درجة الخطر الأولي"></meter></dd></div>
+        <div><dt>متبقٍ</dt><dd data-risk-residual>١٦</dd><dd class="risk-comparison-meter"><meter data-risk-meter="residual" min="0" max="25" value="16" aria-label="درجة الخطر المتبقي"></meter></dd></div>
       </dl>
     </section>
     <article id="standards" class="risk-guide">
@@ -192,6 +192,7 @@ const assessmentStages = [
   .risk-sim input { accent-color: var(--accent); }
   .risk-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: center; }
   .risk-comparison > div { background: #171c12; border: 1px solid var(--edge); padding: 12px; }
+  .risk-comparison > div > .risk-comparison-meter { margin-block-start: 6px; }
   .risk-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 24px 48px; line-height: 1.9; }
   @media (max-width: 760px) {
     .risk-landscape, .risk-sim, .risk-stages { grid-template-columns: minmax(0, 1fr); }
