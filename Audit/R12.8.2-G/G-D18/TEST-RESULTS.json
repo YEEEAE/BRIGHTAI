@@ -1,0 +1,159 @@
+{
+  "revision": "93b6dce4ea52674dd244255e08971975c8e036c2 + local G-D18 working tree",
+  "environment": "Local synthetic PostgreSQL 18; no egress for Node/test-initiated network requests",
+  "tests": {
+    "typecheck": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "build": {
+      "status": "PASS",
+      "public_pages": 83
+    },
+    "public_scenarios_chromium": {
+      "status": "PASS",
+      "pages": 6,
+      "width": 390,
+      "private_api_requests": 0
+    },
+    "gd18_focused": {
+      "status": "PASS",
+      "pass": 3
+    },
+    "trial_workspace": {
+      "status": "PASS",
+      "browser": "Chrome",
+      "widths": [
+        320,
+        360,
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "recorded_event_reload": "PASS"
+    },
+    "security_isolation": {
+      "status": "PASS",
+      "checks": 15
+    },
+    "secure_chat_db": {
+      "status": "PASS",
+      "fixture": "Fresh local database and temporary password"
+    },
+    "ledger_restore": {
+      "status": "PASS",
+      "fixture": "Distinct source/target PG18 databases and PG18 pg_dump"
+    },
+    "readiness_separate": {
+      "status": "PASS",
+      "tests": 4
+    },
+    "seo_verify": {
+      "status": "PASS",
+      "served200": 83,
+      "redirect_cases": 509,
+      "gone_cases": 7,
+      "blocking": 0
+    },
+    "test:lab:auth": {
+      "status": "PASS"
+    },
+    "test:trial:workspace:unit": {
+      "status": "PASS"
+    },
+    "test:trial:e2e": {
+      "status": "PASS"
+    },
+    "test:auth:e2e": {
+      "status": "PASS",
+      "note": "Fresh database rerun passed; trial workspace ran its equivalent shared browser script on final source. Earlier run reused an initialized database."
+    },
+    "test:healthz": {
+      "status": "PASS"
+    },
+    "test:security:smoke": {
+      "status": "PASS"
+    },
+    "test:accessibility:smoke": {
+      "status": "PASS"
+    },
+    "full_regression": {
+      "status": "PASS",
+      "tests": 1261,
+      "pass": 1257,
+      "fail": 0,
+      "skipped": 4,
+      "skips": [
+        "HEALTHZ_READY_DATABASE_URL not set",
+        "model not enabled/reachable",
+        "",
+        "set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model"
+      ]
+    }
+  },
+  "closure_follow_up": {
+    "revision": "93b6dce4ea52674dd244255e08971975c8e036c2 + G-D18 closure edits",
+    "typecheck": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "build": {
+      "status": "PASS",
+      "public_pages": 83
+    },
+    "focused_redirects_and_journey": {
+      "status": "PASS",
+      "tests": 19
+    },
+    "focused_audit_and_journey": {
+      "status": "PASS",
+      "tests": 26
+    },
+    "technical_audit_pg18": {
+      "status": "PASS"
+    },
+    "advanced_intelligence_stub": {
+      "status": "PASS",
+      "evidence": "../evidence/gd18/closure/advanced-intelligence-e2e.json"
+    },
+    "generative_ui_runtime": {
+      "status": "PASS",
+      "evidence": "../evidence/gd18/closure/GENERATIVE-UI-RUNTIME-RECEIPT.json"
+    },
+    "full_regression": {
+      "status": "PASS",
+      "tests": 1262,
+      "pass": 1258,
+      "fail": 0,
+      "skipped": 4,
+      "skips": [
+        "HEALTHZ_READY_DATABASE_URL not set",
+        "model not enabled/reachable",
+        "",
+        "set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model"
+      ],
+      "note": "Final source, fresh PostgreSQL 18 fixtures and matching client tools; initial environment errors corrected.",
+      "evidence": "../evidence/gd18/closure/final/REGRESSION-RECEIPT.json"
+    },
+    "authenticated_chromium": {
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json",
+      "notes": "Final rebuilt source; exact recorded navigation, seven read faults and recovery, structured Stub, axe and keyboard checks."
+    },
+    "final_focused_regression": {
+      "status": "PASS",
+      "tests": 34,
+      "fail": 0,
+      "note": "After final Risk Engine link guard; typecheck and build rerun successfully."
+    },
+    "source_manifest": "../evidence/gd18/closure/final/SOURCE-MANIFEST.json"
+  }
+}

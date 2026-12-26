@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sensitive-data",
+    "product": "firewall",
+    "title": "حماية البيانات الحساسة",
+    "input": "طلب تلخيص ملاحظة تحتوي على معرّف عميل اصطناعي.",
+    "inspect": "افحص الطلب في Firewall، ثم راجع الفئات المكتشفة والسياسة والإجراء الظاهر.",
+    "evidence": "راجع مرجع الدليل إذا ظهر في نتيجة الفحص.",
+    "next": "risk-engine",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": null
+  },
+  {
+    "id": "enterprise-use",
+    "product": "kernel",
+    "title": "استخدام الذكاء الاصطناعي داخل المؤسسة",
+    "input": "فريق اصطناعي يريد استخدام مساعد لتلخيص إجراءات داخلية.",
+    "inspect": "راجع مساحة العمل والمنتجات المتاحة وسياق التجربة في Kernel.",
+    "evidence": "تحقق مما تعرضه المساحة عن الاستحقاق قبل اختيار المنتج.",
+    "next": "firewall",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": null
+  },
+  {
+    "id": "risk-assessment",
+    "product": "risk-engine",
+    "title": "تقييم مخاطر حالة استخدام",
+    "input": "أصل اصطناعي يصنّف طلبات الدعم قبل مراجعتها.",
+    "inspect": "افتح تقييمًا متاحًا وافحص احتمال الخطر وأثره. استخدم المحاكاة عند توفرها لمقارنة سيناريو بديل.",
+    "evidence": "راجع التقييم المسجل وإصدار المنهجية عند توفره.",
+    "next": "human-gate",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": null
+  },
+  {
+    "id": "human-review",
+    "product": "human-gate",
+    "title": "مراجعة طلب حساس",
+    "input": "طلب اصطناعي يحتاج قرارًا من مراجع مخوّل.",
+    "inspect": "افتح طلب مراجعة متاحًا، ثم افحص سياق القرار والأدلة والتتبع التقني.",
+    "evidence": "تحقق من حالة الطلب والقرار المسجل إن وجد. يبقى اتخاذ القرار للمراجع المخوّل.",
+    "next": "ledger",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": null
+  },
+  {
+    "id": "event-investigation",
+    "product": "ledger",
+    "title": "التحقيق في حدث حوكمة",
+    "input": "حدث اصطناعي يحتاج الفريق إلى معرفة مصدره وتوقيت تسجيله.",
+    "inspect": "اختر حدثًا متاحًا وافحص تفاصيله وحالة التحقق والموارد المرتبطة.",
+    "evidence": "استخدم مرجع المصدر إذا أظهره الحدث وكان متاحًا لدورك.",
+    "next": "human-gate",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": {
+      "scope": "synthetic authenticated browser fixture",
+      "outcome": "The event selected in Human Gate opened as the selected Ledger event. Reload restored that event.",
+      "evidence": "../evidence/gd18/gd18-recorded-event.png"
+    }
+  },
+  {
+    "id": "decision-trace",
+    "product": "ledger",
+    "title": "تتبع قرار وأدلته",
+    "input": "عملية مراجعة اصطناعية يريد الفريق تتبع قرارها.",
+    "inspect": "افتح الحدث المرتبط بالقرار عند توفره وافحص تسلسله الزمني.",
+    "evidence": "قارن معرّفات الموارد المسجلة في الحدث بمراجع الأدلة الظاهرة.",
+    "next": "human-gate",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": null
+  },
+  {
+    "id": "governed-chat",
+    "product": "secure-chat",
+    "title": "محادثة مؤسسية محكومة",
+    "input": "لخّص خطوات استقبال طلب دعم اصطناعي.",
+    "inspect": "اكتب الطلب في Secure Chat وأرسله عند توفر الاستحقاق، ثم راجع الرد والمخرجات المنظمة عند ظهورها.",
+    "evidence": "افحص الاستشهادات المتاحة وحدود الرد الاستشاري.",
+    "next": "kernel",
+    "dataClass": "synthetic",
+    "governanceBoundary": "Gated existing lab workspace; explicit user interaction",
+    "actualObservedOutcome": {
+      "scope": "local authenticated provider Stub",
+      "outcome": "Confirmed governed chat rendered a structured advisory response and opened the same assessment in Risk Engine, then returned to Secure Chat using the recorded preflight relationship.",
+      "evidence": "../evidence/gd18/closure/gd18-secure-chat-evidence.png"
+    }
+  }
+]

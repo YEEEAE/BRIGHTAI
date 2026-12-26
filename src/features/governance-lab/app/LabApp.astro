@@ -8,6 +8,8 @@ import "../../../styles/ai-response.css";
 // verified the session before this component renders, so it never branches to
 // a public or introductory variant.
 import Skeleton from '../../../components/design-system/Skeleton.astro';
+import GovernanceScenarios from '../../../components/GovernanceScenarios.astro';
+import { governanceProducts } from '../../../data/governance-scenarios.mjs';
 import BrandIcons from '../../../components/BrandIcons.astro';
 import { brand } from '../../../data/brand';
 import WorkspaceAccount from '../../../components/WorkspaceAccount.astro';
@@ -168,6 +170,7 @@ const navIcons: Record<string, string> = {
       </section>
 
       <div class="lab-app-workspace" data-lab-workspace hidden>
+        {current && <GovernanceScenarios product={current.slug as keyof typeof governanceProducts} inWorkspace />}
         <details class="lab-period-details" open={!section}>
           <summary>تفاصيل إتاحة المساحة</summary>
           <div class="lab-app-lifecycle" aria-label="دورة حياة التجربة">

@@ -1,0 +1,1431 @@
+{
+  "status": "PARTIAL — documentary and technical criteria reconciled where criterion-specific evidence exists",
+  "requirements": [
+    {
+      "id": "TA-01",
+      "requirement": "Foundation preflight",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/evidence/gd17/"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Baseline HEAD, working tree, build and local fixture boundaries were checked. The complete original foundation preflight requires its own evidence audit.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-05",
+      "requirement": "Level-4 audit workspace",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Chromium reached technical audit in the existing Human Gate workspace.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-06",
+      "requirement": "Technical audit summary",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/evidence/gd17/"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The technical audit summary is present in the authenticated view. Field-level completeness and all empty states remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-07",
+      "requirement": "Authorized resource identifiers",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "Resource identifiers must remain scoped to the authorized workspace.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Identifier projection returns recorded values and excludes foreign-tenant events.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-08",
+      "requirement": "Resource relationship inspector",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Linked records can disclose information if destination access checks are bypassed.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Recorded resource links were exercised in the browser. The complete inspector contract and unavailable resources require further criterion coverage.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-09",
+      "requirement": "Precise recorded timestamps",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Exact ISO timestamps survive projection and invalid times are omitted.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-10",
+      "requirement": "Policy version traceability",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/server/trial/ledger-store.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Recorded policy versions are grouped and missing versions remain explicit.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-11",
+      "requirement": "Human decision traceability",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "A decision must remain attributable to the authorized human actor.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Browser decision flow and technical audit use recorded decisions. All decision lifecycle variants remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-12",
+      "requirement": "Human accountability",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Recorded actor and reason pass presentation tests. Role and identity scenarios beyond the current fixtures remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-13",
+      "requirement": "Technical event timeline",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The authenticated audit displayed selectable recorded timeline entries. Exhaustive filtering and missing-state coverage remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-14",
+      "requirement": "Event relationship visualization",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The authenticated audit displayed nodes and edges from the fixture. Full visualization review across every condition remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-15",
+      "requirement": "EI-F01 regression preservation",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "tests/human-gate-gd16-presentation.test.mjs",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/presentation.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "An incomplete verification result can misrepresent evidence coverage.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Missing, stale and malformed coverage cannot verify a row.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-16",
+      "requirement": "EI-F02 regression preservation",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "A mismatched Firewall reference can misattribute evidence.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "The relationship projection fails closed for an invalid Firewall link.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-17",
+      "requirement": "Ledger integrity references",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Ledger integrity references use recorded event identifiers and verified coverage.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-18",
+      "requirement": "Technical verification inspector",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Inspector derivation verifies covered rows only and fails closed at the chain break.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-19",
+      "requirement": "Cryptographic failure experience",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "The new coverage guard has targeted regression evidence. Final browser verification of every failure state remains open.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Unsupported verification outcomes must fail closed.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Unit and PG18 tests cover bounded verification failure after tampering. The full browser failure presentation remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-20",
+      "requirement": "Command receipt inspection",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/server/trial/service.mjs",
+        "src/scripts/lab-app.ts",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "Receipt lookup must remain actor and workspace scoped.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Exact UUID receipt lookup preserves actor and workspace scope and reports unconfirmed state.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-21",
+      "requirement": "Unknown operation outcome",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Unknown write outcomes must not trigger automatic replay.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The browser suite exercises lost responses and non-replay on reload. Additional unknown-write operation paths remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-22",
+      "requirement": "AI inference traceability",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Presentation tests cover metadata from recorded advisory events and the browser exposes the read-only audit section.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-23",
+      "requirement": "Advisory context integrity",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Stale advisory context must not be presented as current.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The generated-UI browser test discards a stale response. Separate Human Gate advisory-context race coverage remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-24",
+      "requirement": "AI-assisted audit understanding",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The local provider runtime passed the six-surface advanced intelligence exercise. Dedicated Human Gate technical-audit UI proof remains open.",
+        "evidence": [
+          "tests/advanced-intelligence.e2e.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-25",
+      "requirement": "Structured audit intelligence",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Provider-backed responses passed advanced intelligence integration. The independent generated-action browser test still times out.",
+        "evidence": [
+          "tests/advanced-intelligence.e2e.mjs",
+          "tests/generative-ui-runtime.e2e.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-26",
+      "requirement": "AI runtime contract",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "git diff -- src/server/ai",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "AI execution requires explicit invocation and applicable entitlement.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The local deterministic provider exercised the configured model and rejected unverified references. Live provider evidence remains open.",
+        "evidence": [
+          "tests/advanced-intelligence.e2e.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-27",
+      "requirement": "Technical metadata inspector",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "Governed metadata rejects foreign records, unsafe values and unbound envelope identifiers.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs",
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-28",
+      "requirement": "Governed technical data view",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The audit metadata projection is allowlisted and tested. Every governed data-view state has not been inspected in the browser.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-29",
+      "requirement": "Audit artifact presentation",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/evidence/gd17/"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Identifiers, policy versions, the event inspector and the receipt view have visual samples. Full artifact acceptance remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-30",
+      "requirement": "Cross-product traceability",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/shared/contextual-navigation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Deep links require validated identifiers and destination authorization.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Chromium followed the recorded Firewall links to Risk and Kernel and the recorded assessment to Human Gate. Remaining path coverage is tracked in G-D18.",
+        "evidence": [
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-31",
+      "requirement": "Four-level Human Gate integration",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/shared/selection-store.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The four Human Gate levels are exercised in the authenticated fixture. This evidence is from the local synthetic journey.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-32",
+      "requirement": "Context persistence",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/shared/selection-store.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/controller.ts"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Selection restoration must be scoped to the current workspace.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The selected Human Gate event survives navigation to Ledger and reload. Browser coverage of every selection key remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-33",
+      "requirement": "Independent loading and recovery",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Chromium verified seven Risk Engine read failures, absent links, and restoration after reload. Full Human Gate recovery coverage is open.",
+        "evidence": [
+          "tests/workspace-authenticated.e2e.mjs"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-34",
+      "requirement": "Functional motion",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Existing reduced-motion and keyboard interaction smoke coverage is available. Full manual motion review remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-35",
+      "requirement": "Responsive technical experience",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The authenticated browser loop checks width and RTL across the eight configured sizes and two schemes. Failure-state reflow review remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-36",
+      "requirement": "Accessibility",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "axe and keyboard checks ran in the authenticated fixture. Human screen-reader review remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-37",
+      "requirement": "Technical data security",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-db.test.mjs"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Untrusted output and recorded data must stay within the rendering boundary.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Local presentation and isolation tests exercise unauthorized and unsafe data. Complete persistent data and prompt injection coverage remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-38",
+      "requirement": "Unit test acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "tests/human-gate-gd16-presentation.test.mjs",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Closed for the tested local contract",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "VERIFIED CLOSED",
+        "scope": "Local recorded evidence and contract verification",
+        "observed": "The 23 technical audit presentation tests passed on the closure working tree.",
+        "evidence": [
+          "tests/human-gate-gd17-presentation.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-39",
+      "requirement": "API and database acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/SECURITY-ISOLATION.json",
+        "tests/human-gate-gd17-db.test.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "API authorization and row ownership require runtime proof.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The PG18 technical-audit test passed. The remaining API coverage listed in the contract is open.",
+        "evidence": [
+          "tests/human-gate-gd17-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-40",
+      "requirement": "Authenticated browser acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Chromium exercised authenticated routing and evidence navigation. Final G-D18 browser run is tracked in the test results.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-41",
+      "requirement": "Failure injection acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "tests/human-gate-gd17-db.test.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Seven read failures were injected in Risk Engine, and the browser suite exercises selected Human Gate failure states. The full injection matrix remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-42",
+      "requirement": "Evidence security regression",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-SECURITY-MATRIX.md",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "tests/human-gate-gd17-db.test.mjs"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Unauthorized evidence reads or forged references may expose data.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Provider integration rejected an unverified knowledge reference and cross-tenant access. Remaining browser injection scope stays open.",
+        "evidence": [
+          "tests/advanced-intelligence.e2e.mjs"
+        ]
+      }
+    },
+    {
+      "id": "TA-43",
+      "requirement": "AI regression acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "tests/workspace-authenticated.e2e.mjs",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "G-D18 for affected interactions and verification",
+      "blocking_status": "Blocking for acceptance of the affected authenticated behavior",
+      "security_impact": "Untrusted AI output or indirect injection can influence the advisory surface.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The advanced-intelligence integration exercised local Stub responses, one configured model and rejected unverified knowledge references. Broader regression remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-44",
+      "requirement": "Visual acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/evidence/gd17/gd17-technical-audit-*.png",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Selected success and failure screenshots are indexed. Complete visual and manual review remain open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    },
+    {
+      "id": "TA-45",
+      "requirement": "Performance acceptance",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/HUMAN-GATE-PERFORMANCE.json",
+        "Audit/R12.8.2-G/evidence/gd17/"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "Human Gate sample timings were captured. A controlled comparable D18 performance baseline remains open.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "TA-46",
+      "requirement": "Full regression",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "PARTIAL",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The earlier 1253/1258 and 1257/1261 runs are recorded. The current closure regression is tracked separately.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json",
+          "evidence/gd18/closure/final/REGRESSION-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0",
+        "final_regression": "1258 passed, 0 failed, 4 skipped of 1262; readiness passed separately. Live Ollama and deployed target remain unverified."
+      }
+    },
+    {
+      "id": "TA-47",
+      "requirement": "Documentation and handoff",
+      "implementation": [
+        "src/features/governance-lab/human-gate/presentation.ts",
+        "src/features/governance-lab/human-gate/controller.ts",
+        "src/features/governance-lab/human-gate/Workspace.astro",
+        "tests/human-gate-gd17-presentation.test.mjs",
+        "tests/human-gate-gd17-db.test.mjs",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "prior_status": "VERIFIED CLOSED",
+      "available_evidence": [
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md",
+        "G-D17.1/FINAL-SKIP-RECONCILIATION.csv",
+        "Audit/R12.8.2-G/PRODUCT-DESIGN-CLOSURE.md",
+        "Audit/R12.8.2-G/PRODUCT-DESIGN-ACCEPTANCE.json",
+        "Audit/R12.8.2-G/evidence/gd17/",
+        "Audit/R12.8.2-G/TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "missing_evidence": "See final review and historical status; shared regression alone does not close this requirement.",
+      "dependency": "Criterion-specific verification on the relevant revision",
+      "assigned_closure_phase": "Existing G-D17.1 closure backlog",
+      "blocking_status": "Open acceptance evidence",
+      "security_impact": "No direct impact identified in the static scenario disclosure. Review the existing product surface under its criterion.",
+      "reconciliation": {
+        "status": "PARTIAL",
+        "observed": "The closure matrix and handoff are present. Criteria with incomplete evidence remain in this register.",
+        "evidence": [
+          "G-D18/TEST-RESULTS.json",
+          "G-D18/INTERACTION-ACCEPTANCE.json"
+        ],
+        "final_evidence": [
+          "evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+        ],
+        "final_browser_result": "PASS — final rebuilt local Chromium fixture, exit 0"
+      }
+    }
+  ],
+  "verified_documentary_criteria": [
+    "TA-02",
+    "TA-03",
+    "TA-04"
+  ],
+  "verified_technical_criteria": [
+    "TA-07",
+    "TA-09",
+    "TA-10",
+    "TA-15",
+    "TA-16",
+    "TA-17",
+    "TA-18",
+    "TA-20",
+    "TA-27",
+    "TA-38"
+  ]
+}

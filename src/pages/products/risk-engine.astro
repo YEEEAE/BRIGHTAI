@@ -1,4 +1,5 @@
 ---
+import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import FaqAnswers from '../../components/FaqAnswers.astro';
 import { faqsFor, faqSchema } from '../../data/paa-faqs';
 import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
@@ -114,6 +115,7 @@ const assessmentStages = [
       <ProductJourneyLinks slug="risk-engine" />
     </section>
   </div>
+  <GovernanceScenarios product="risk-engine" />
 </PageShell>
 
 <script>

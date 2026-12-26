@@ -1,0 +1,144 @@
+{
+  "revision": "93b6dce4ea52674dd244255e08971975c8e036c2 + local G-D18 working tree",
+  "capture": "Chromium, synthetic authorized PostgreSQL workspace",
+  "files": [
+    {
+      "path": "evidence/gd18/firewall-768-dark-viewport.png",
+      "review": "Captured; manual review pending"
+    },
+    {
+      "path": "evidence/gd18/gd18-firewall-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/gd18-human-gate-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/gd18-kernel-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/gd18-ledger-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/gd18-recorded-event.png",
+      "review": "Opened for visual spot-check"
+    },
+    {
+      "path": "evidence/gd18/gd18-risk-engine-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/gd18-secure-chat-scenario.png",
+      "review": "Visually reviewed at reduced scale for RTL, disclosure hierarchy and link visibility"
+    },
+    {
+      "path": "evidence/gd18/kernel-390-light-viewport.png",
+      "review": "Captured; manual review pending"
+    },
+    {
+      "path": "evidence/gd18/ledger-390-light-viewport.png",
+      "review": "Captured; manual review pending"
+    },
+    {
+      "path": "evidence/gd18/risk-engine-1440-light-viewport.png",
+      "review": "Captured; manual review pending"
+    },
+    {
+      "path": "evidence/gd18/gd18-public-ledger-scenario.png",
+      "review": "Opened for visual spot-check"
+    },
+    {
+      "path": "evidence/gd18/closure/gd18-firewall-recorded-context.png",
+      "review": "Captured in local Chromium"
+    },
+    {
+      "path": "evidence/gd18/closure/gd18-risk-human-gate.png",
+      "review": "Captured in local Chromium"
+    },
+    {
+      "path": "evidence/gd18/closure/gd18-risk-recovery-503.png",
+      "review": "Opened for visual spot-check"
+    },
+    {
+      "path": "evidence/gd18/closure/gd18-secure-chat-evidence.png",
+      "review": "Opened for visual spot-check"
+    },
+    {
+      "path": "evidence/gd18/closure/gd18-secure-chat-stub.png",
+      "review": "Captured in local Chromium"
+    },
+    {
+      "path": "evidence/gd18/closure/generative-ui-capability-browser.png",
+      "review": "Opened for visual spot-check"
+    },
+    {
+      "path": "evidence/gd18/closure/final/firewall-768-dark-viewport.png",
+      "review": "Visually reviewed at reduced scale for RTL, hierarchy and visible controls"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-firewall-recorded-context.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-firewall-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-human-gate-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-kernel-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-ledger-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-recorded-event.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-risk-engine-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-risk-human-gate.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-risk-recovery-503.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-secure-chat-evidence.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-secure-chat-scenario.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/gd18-secure-chat-stub.png",
+      "review": "Captured in final authenticated Chromium run"
+    },
+    {
+      "path": "evidence/gd18/closure/final/kernel-390-light-viewport.png",
+      "review": "Visually reviewed at reduced scale for RTL, hierarchy and visible controls"
+    },
+    {
+      "path": "evidence/gd18/closure/final/ledger-390-light-viewport.png",
+      "review": "Visually reviewed at reduced scale for RTL, hierarchy and visible controls"
+    },
+    {
+      "path": "evidence/gd18/closure/final/risk-engine-1440-light-viewport.png",
+      "review": "Visually reviewed at reduced scale for RTL, hierarchy and visible controls"
+    }
+  ],
+  "limitations": "Selected public and authenticated states captured. Complete failure-state and cross-product visual review pending.",
+  "closure_scope": "Recorded links, structured response, assessment evidence drawer and HTTP 503 recovery. Authenticated viewport checks use 320–1920 px in light and dark."
+}

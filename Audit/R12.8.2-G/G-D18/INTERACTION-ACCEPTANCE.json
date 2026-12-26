@@ -1,0 +1,604 @@
+{
+  "status": "PARTIAL",
+  "requirements": [
+    {
+      "id": "PS-01",
+      "requirement": "Foundation preflight.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §01; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 working tree",
+      "test_result": "Direct inspection",
+      "evidence": [
+        "git status / git rev-parse"
+      ],
+      "limitations": "Baseline HEAD and working tree inspected; production baseline preserved",
+      "contract": "Git baseline",
+      "test_or_review": "git status / git rev-parse"
+    },
+    {
+      "id": "PS-02",
+      "requirement": "Previous acceptance reconciliation.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §03; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "../DEFERRED-ACCEPTANCE-REGISTER.json"
+      ],
+      "limitations": "Recorded later regression and reconfirmed three documentary criteria; remaining criteria require per-item proof",
+      "contract": "Prior TA reconciliation",
+      "test_or_review": "DEFERRED-ACCEPTANCE-REGISTER.json"
+    },
+    {
+      "id": "PS-03",
+      "requirement": "Authoritative design references.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §02; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "../TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+      ],
+      "limitations": "Existing Stitch and traceability references identified; detailed six-product comparison pending",
+      "contract": "Approved design references",
+      "test_or_review": "TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"
+    },
+    {
+      "id": "PS-04",
+      "requirement": "Capability inventory.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §04; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "PRODUCT-CAPABILITY-EXPERIENCE-MATRIX.json"
+      ],
+      "limitations": "Handoff source contracts mapped to scenario IDs; individual runtime observations pending",
+      "contract": "Capability registry",
+      "test_or_review": "PRODUCT-CAPABILITY-EXPERIENCE-MATRIX.json"
+    },
+    {
+      "id": "PS-05",
+      "requirement": "Experience architecture.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §05; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "STORYTELLING-ARCHITECTURE.md"
+      ],
+      "limitations": "Public and gated UI share the scenario module; authenticated behavior reuses lab shell",
+      "contract": "Existing lab shell",
+      "test_or_review": "src/features/governance-lab/app/LabApp.astro"
+    },
+    {
+      "id": "PS-06",
+      "requirement": "Unified governance narrative.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §06; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "SCENARIO-REGISTRY.json"
+      ],
+      "limitations": "Public discovery and workspace scenario prompts connected; full unified observed narrative pending",
+      "contract": "Shared scenario catalogue",
+      "test_or_review": "tests/gd18-public-scenarios.test.mjs"
+    },
+    {
+      "id": "PS-07",
+      "requirement": "Shared storytelling framework.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §07; acceptance §36",
+      "tested_revision": null,
+      "test_result": "Scenario catalogue and route-source assertions passed; runtime coverage incomplete",
+      "evidence": [
+        "src/components/GovernanceScenarios.astro"
+      ],
+      "limitations": "Native shared disclosure component integrated across six surfaces",
+      "contract": "Native disclosure",
+      "test_or_review": "tests/gd18-public-scenarios.test.mjs"
+    },
+    {
+      "id": "PS-08",
+      "requirement": "Firewall storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §08; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "SCENARIO-REGISTRY.json"
+      ],
+      "limitations": "Firewall guidance present; authorized scenario outcomes and per-capability invocation pending",
+      "contract": "Firewall recorded check",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-09",
+      "requirement": "Risk Engine storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §09; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "limitations": "Risk guidance and existing browser risk UI verified; scenario comparison journey pending",
+      "contract": "Risk assessment references",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-10",
+      "requirement": "Human Gate storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §10; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "limitations": "Human Gate scenario and existing four-level browser journey exercised",
+      "contract": "Human Gate decision levels",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-11",
+      "requirement": "Ledger storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §11; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "../evidence/gd18/gd18-recorded-event.png"
+      ],
+      "limitations": "Ledger scenarios and exact event restoration verified with recorded Human Gate event",
+      "contract": "Ledger event selection",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-12",
+      "requirement": "Secure Chat storytelling.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §12; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS on the local authenticated journey",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs",
+        "../evidence/gd18/closure/"
+      ],
+      "limitations": "Secure Chat rendered an authorized structured advisory response, exposed its recorded assessment in the evidence drawer, and preserved it through the return link from Risk Engine. The test counted one completion and no added model dispatch during resource navigation.",
+      "contract": "Secure Chat advisory response",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-13",
+      "requirement": "Kernel storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §13; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "SCENARIO-REGISTRY.json"
+      ],
+      "limitations": "Kernel scenario and operating surface linked; complete Kernel relation coverage pending",
+      "contract": "Kernel workflow context",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-14",
+      "requirement": "Cross-product journey.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §14; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS on the local authenticated journey",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs",
+        "../evidence/gd18/closure/",
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+      ],
+      "limitations": "Chromium verified Firewall → Risk and Kernel, Risk → Human Gate, Ledger → Firewall, Human Gate → Ledger, and Secure Chat ↔ Risk using the exact recorded resources.",
+      "contract": "Typed navigation and destination authorization",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-15",
+      "requirement": "Scenario library.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §15; acceptance §36",
+      "tested_revision": null,
+      "test_result": "Scenario catalogue and route-source assertions passed; runtime coverage incomplete",
+      "evidence": [
+        "SCENARIO-REGISTRY.json"
+      ],
+      "limitations": "Seven scenario definitions and route source coverage checked; observed outcomes incomplete",
+      "contract": "Seven scenario definitions",
+      "test_or_review": "tests/gd18-public-scenarios.test.mjs"
+    },
+    {
+      "id": "PS-16",
+      "requirement": "Guided discovery.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §16; acceptance §36",
+      "tested_revision": null,
+      "test_result": "Scenario catalogue and route-source assertions passed; runtime coverage incomplete",
+      "evidence": [
+        "src/components/GovernanceScenarios.astro"
+      ],
+      "limitations": "Self-directed disclosure and native keyboard interaction; explicit progress and resets incomplete",
+      "contract": "Disclosure keyboard interaction",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-17",
+      "requirement": "Progressive result explanation.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §17; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "STORYTELLING-ARCHITECTURE.md"
+      ],
+      "limitations": "Existing result controllers reused; dedicated progressive explanation incomplete",
+      "contract": "Recorded result explanation",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-18",
+      "requirement": "Generative UI.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §18; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "../evidence/gd18/closure/GENERATIVE-UI-RUNTIME-RECEIPT.json"
+      ],
+      "limitations": "Secure Chat returned and rendered the structured contract after explicit confirmation. The dedicated generated-UI browser test verified matrix interaction, confirmation and stale-response protection.",
+      "contract": "Existing generative UI confirmation",
+      "test_or_review": "tests/generative-ui-runtime.e2e.mjs"
+    },
+    {
+      "id": "PS-19",
+      "requirement": "Interactive visualization.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §19; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "STORYTELLING-ARCHITECTURE.md"
+      ],
+      "limitations": "Existing visualizations retained; dedicated D18 chart acceptance pending",
+      "contract": "Existing visualization interactions",
+      "test_or_review": "tests/generative-ui-runtime.e2e.mjs"
+    },
+    {
+      "id": "PS-20",
+      "requirement": "Functional motion.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §19; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "src/components/GovernanceScenarios.astro"
+      ],
+      "limitations": "Native disclosure adds no scripted animation; complete motion review pending",
+      "contract": "Native disclosure and reduced motion",
+      "test_or_review": "tests/human-gate-gd16-presentation.test.mjs"
+    },
+    {
+      "id": "PS-21",
+      "requirement": "Visual identity.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §20; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "VISUAL-EVIDENCE-INDEX.json"
+      ],
+      "limitations": "Existing design retained; comprehensive visual sign-off pending",
+      "contract": "Existing design identity",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-22",
+      "requirement": "Public product storytelling.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §21; acceptance §36",
+      "tested_revision": null,
+      "test_result": "Scenario catalogue and route-source assertions passed; runtime coverage incomplete",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "limitations": "Public product pages and Kernel expose scenario disclosures; public Ledger entry verified",
+      "contract": "Public disclosure and gated entry",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-23",
+      "requirement": "SEO and indexability protection.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §22; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 working tree",
+      "test_result": "PASS — local scope",
+      "evidence": [
+        "TEST-RESULTS.json"
+      ],
+      "limitations": "Build sitemap coverage and SEO regression present; production indexing unverified",
+      "contract": "Canonical selectors and public indexability",
+      "test_or_review": "tests/seo-redirects.test.mjs"
+    },
+    {
+      "id": "PS-24",
+      "requirement": "Authentication journey.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §23; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS on the local authenticated journey",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs",
+        "../evidence/gd18/closure/",
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+      ],
+      "limitations": "The browser verified public Ledger entry gating, Google fixture callback return, authenticated access, expiry and sign-out.",
+      "contract": "OAuth return and session",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-25",
+      "requirement": "Trial and entitlements.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §23; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "TEST-RESULTS.json"
+      ],
+      "limitations": "Existing entitlement and tenant tests exercised; every scenario state not yet covered",
+      "contract": "Trial entitlement enforcement",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-26",
+      "requirement": "AI runtime governance.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §24; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "../evidence/gd18/closure/advanced-intelligence-e2e.json"
+      ],
+      "limitations": "Stub dispatch was zero during review and one after explicit confirmation. Advanced intelligence integration also checked model restriction and tenant isolation. Live provider remains unrun.",
+      "contract": "Provider dispatch and advisory authority",
+      "test_or_review": "tests/advanced-intelligence.e2e.mjs"
+    },
+    {
+      "id": "PS-27",
+      "requirement": "Security boundaries.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §25; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "SECURITY-REGRESSION.md"
+      ],
+      "limitations": "Existing isolation suite 15/15; D18 failure and injection matrix incomplete",
+      "contract": "Tenant trust boundaries",
+      "test_or_review": "tests/security-isolation.e2e.mjs"
+    },
+    {
+      "id": "PS-28",
+      "requirement": "Context continuity.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §26; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS on the local authenticated journey",
+      "evidence": [
+        "tests/workspace-authenticated.e2e.mjs",
+        "../evidence/gd18/closure/",
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+      ],
+      "limitations": "Exact resource references survived cross-product navigation and Ledger reload. UUID selectors are preserved on their authorized destination paths.",
+      "contract": "Exact resource identifiers",
+      "test_or_review": "tests/gd18-recorded-journey.test.mjs"
+    },
+    {
+      "id": "PS-29",
+      "requirement": "State and recovery.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §26; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "STORYTELLING-ARCHITECTURE.md"
+      ],
+      "limitations": "Existing workspace state handling retained; full D18 recovery matrix pending",
+      "contract": "Failure and authorized recovery",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-30",
+      "requirement": "Responsive foundation.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §27; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "VISUAL-EVIDENCE-INDEX.json"
+      ],
+      "limitations": "Authenticated Chromium ran the eight viewport widths and light and dark schemes. Scenario-specific error screenshots are sampled.",
+      "contract": "Responsive RTL layouts",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-31",
+      "requirement": "Accessibility.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §28; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "TEST-RESULTS.json"
+      ],
+      "limitations": "axe smoke and keyboard disclosure exercised; human assistive-technology testing outstanding",
+      "contract": "Keyboard and accessibility tree",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-32",
+      "requirement": "Performance.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §29; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "PERFORMANCE-RESULTS.json"
+      ],
+      "limitations": "Human Gate timing recorded; no comparable D18 full performance baseline",
+      "contract": "Comparable interaction timing",
+      "test_or_review": "PERFORMANCE-RESULTS.json"
+    },
+    {
+      "id": "PS-33",
+      "requirement": "Unit tests.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §30; acceptance §36",
+      "tested_revision": null,
+      "test_result": "Scenario catalogue and route-source assertions passed; runtime coverage incomplete",
+      "evidence": [
+        "tests/gd18-recorded-journey.test.mjs"
+      ],
+      "limitations": "Focused catalogue and recorded relationship tests pass; full requested unit coverage pending",
+      "contract": "Scenario and typed-link contracts",
+      "test_or_review": "tests/gd18-recorded-journey.test.mjs"
+    },
+    {
+      "id": "PS-34",
+      "requirement": "API and database tests.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §31; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "TEST-RESULTS.json"
+      ],
+      "limitations": "Existing PG18 suites and isolation exercised; per-scenario DB matrix pending",
+      "contract": "API and PostgreSQL contracts",
+      "test_or_review": "tests/human-gate-gd17-db.test.mjs"
+    },
+    {
+      "id": "PS-35",
+      "requirement": "Authenticated browser journey.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §32; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS — final authenticated Chromium exit 0",
+      "evidence": [
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json",
+        "tests/workspace-authenticated.e2e.mjs"
+      ],
+      "limitations": "Synthetic OAuth, PostgreSQL and Stub transport; live identity and production unverified.",
+      "contract": "Authenticated workspace journey",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-36",
+      "requirement": "Failure injection.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §33; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "../evidence/gd18/closure/gd18-risk-recovery-503.png",
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+      ],
+      "limitations": "Final browser passed 403/404/429/500/503, network abort and invalid schema; existing tests cover unknown writes and session expiry. Full per-scenario delayed/out-of-order, revocation and provider-failure matrix remains open.",
+      "contract": "Failure injection and recovery",
+      "test_or_review": "tests/workspace-authenticated.e2e.mjs"
+    },
+    {
+      "id": "PS-37",
+      "requirement": "AI security regression.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §25; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "../evidence/gd18/closure/advanced-intelligence-e2e.json"
+      ],
+      "limitations": "Local provider integration rejected unverified citations, disallowed operations and unapproved customer processing. Comprehensive indirect-injection coverage remains open.",
+      "contract": "Untrusted provider data",
+      "test_or_review": "tests/advanced-intelligence.e2e.mjs"
+    },
+    {
+      "id": "PS-38",
+      "requirement": "Human authority regression.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §10; acceptance §36",
+      "tested_revision": null,
+      "test_result": "NOT RUN for complete criterion",
+      "evidence": [
+        "SECURITY-REGRESSION.md"
+      ],
+      "limitations": "Existing Human Gate authority tests exercised; no storytelling decision action added",
+      "contract": "Human-only decision authority",
+      "test_or_review": "tests/human-gate-authority.test.mjs"
+    },
+    {
+      "id": "PS-39",
+      "requirement": "Visual evidence.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §34; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 closure working tree",
+      "test_result": "PASS for the exercised local paths",
+      "evidence": [
+        "VISUAL-EVIDENCE-INDEX.json",
+        "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json"
+      ],
+      "limitations": "Captured new recorded navigation, structured Stub and HTTP 503 evidence. Comprehensive visual and human assistive-technology review remain open.",
+      "contract": "Versioned screenshot evidence",
+      "test_or_review": "VISUAL-EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "PS-40",
+      "requirement": "Full regression.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §35; acceptance §36",
+      "tested_revision": "93b6dce4ea52674dd244255e08971975c8e036c2 + source manifest d23cccbd06b53cb28f5d974b9cc27bcccf35fd14aa163cd57346eb5fcdb2dbf1",
+      "test_result": "PASS — 1258 passed, 0 failed, 4 skipped",
+      "evidence": [
+        "TEST-RESULTS.json",
+        "../evidence/gd18/closure/final/REGRESSION-RECEIPT.json"
+      ],
+      "limitations": "Readiness passed in a separate run. Two live Ollama cases and the deployed-target check were not exercised.",
+      "contract": "Regression commands",
+      "test_or_review": "TEST-RESULTS.json"
+    },
+    {
+      "id": "PS-41",
+      "requirement": "Documentation.",
+      "status": "PARTIAL",
+      "source": "G-D18 specification §37; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 final edits",
+      "test_result": "Deliverables inspected; open acceptance criteria retained",
+      "evidence": [
+        "G-D18-CLOSURE-REPORT.md"
+      ],
+      "limitations": "Documents and PS/TA mappings present. Outstanding acceptance evidence remains in the deferred register.",
+      "contract": "Required deliverables",
+      "test_or_review": "G-D18-CLOSURE-REPORT.md"
+    },
+    {
+      "id": "PS-42",
+      "requirement": "G-D19 handoff.",
+      "status": "VERIFIED CLOSED",
+      "source": "G-D18 specification §42; acceptance §36",
+      "tested_revision": "93b6dce4ea52 + local G-D18 working tree",
+      "test_result": "Direct inspection",
+      "evidence": [
+        "G-D19-HANDOFF.md"
+      ],
+      "limitations": "Desktop phase handoff prepared; phase not started",
+      "contract": "Handoff scope",
+      "test_or_review": "G-D19-HANDOFF.md"
+    }
+  ]
+}

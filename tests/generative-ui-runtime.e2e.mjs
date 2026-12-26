@@ -432,9 +432,11 @@ try {
   await actionRow.locator('.ai-gu-action-confirm').waitFor({ state: 'visible' });
   assert.equal(capabilityPostCount, postsBeforeAction, 'clicking the action never executes without confirmation');
   await actionRow.locator('.ai-gu-action-confirm-run').click();
-  await actionRow.locator('.ai-gu-action-result').waitFor();
-  assert.equal(capabilityPostCount, postsBeforeAction, 'governed action routes through the capability form, not an invented endpoint');
+  // Switching capabilities replaces the old result and opens the registered form.
+  await actionRow.waitFor({ state: 'detached' });
+  await page.locator('[data-capability-state]').filter({ hasText: 'فُتح نموذج اكتشاف المخاطر' }).waitFor();
   await page.locator('[data-capability-inputs] form.capability-form').waitFor();
+  assert.equal(capabilityPostCount, postsBeforeAction, 'governed action opened the registered form without making a request');
   assert.equal(
     await page.locator('[data-capability-actions] button[data-capability-id="E-RE-01"]').getAttribute('aria-pressed'),
     'true',

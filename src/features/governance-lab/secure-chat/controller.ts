@@ -603,9 +603,12 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
       actions.append(button(result.safe_text ? 'متابعة بالمحتوى الآمن' : 'إرسال بعد المراجعة', () => void submit('send'), 'sc-btn sc-btn--primary'));
     } else if (result.approval_id) {
       if (result.approval_status === 'PENDING') actions.append(button('تحقق من قرار المراجعة', () => void submit('review')));
-      const gate = node('a', 'sc-btn sc-btn--quiet', 'افتح Human Gate');
-      gate.href = '#human-gate';
-      actions.append(gate);
+      const href = humanGateApprovalLink(result.approval_id);
+      if (href) {
+        const gate = node('a', 'sc-btn sc-btn--quiet', 'افتح Human Gate');
+        gate.href = href;
+        actions.append(gate);
+      }
     }
     actions.append(button('عرض الدليل', () => showDrawer(result)), button('إغلاق المراجعة', () => {
       clearReview();

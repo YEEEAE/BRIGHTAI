@@ -1,0 +1,24 @@
+{
+  "head": "93b6dce4ea52674dd244255e08971975c8e036c2",
+  "scope": "Changed and untracked src/ and tests/ files only",
+  "sha256": "d23cccbd06b53cb28f5d974b9cc27bcccf35fd14aa163cd57346eb5fcdb2dbf1",
+  "files": {
+    "src/components/GovernanceScenarios.astro": "0bced72086698600b8d33e83fa957b12d87ea1e9af911131f600ea2fb01f8c95",
+    "src/data/governance-scenarios.mjs": "11de678c8c7930b1eb9a37e76959646d788870f25ebda446add426ce7978a696",
+    "src/features/governance-lab/app/LabApp.astro": "7bed14a32a664e7dcfbc815b0a736053137a01810cd0cbb7b109c61c0b038b5c",
+    "src/features/governance-lab/risk-engine/controller.ts": "b0782dab0fe2b1d1eaaa6594b8c3554fb2bc0dcd52448e8463beb22d2b1b6a23",
+    "src/features/governance-lab/secure-chat/controller.ts": "44f43a0dea7906a5ae59f967dca3c4cd0999e37f2d16858299130d689e2fb2fa",
+    "src/pages/kernel.astro": "a786b6a80ad245fce6b854b36bddb3ee27f594c37b71b60a7a2d0701b94f3b1c",
+    "src/pages/products/firewall.astro": "88e47dfb70b087a5ebdc3b705db9b1dba867f0a8d849c6bed9639cc12d3404fc",
+    "src/pages/products/human-gate.astro": "264e45a28a39474afd334fcf1c1c9d4f95f7739043a6ce907e8888e01a0d8701",
+    "src/pages/products/ledger.astro": "397f08bc1bae6fb62e2e6cc3e2bdc5c01bedd6773636894b6393451dd7337c9b",
+    "src/pages/products/risk-engine.astro": "91848978c7490ae0cec8a390593aaeb1419f219a08657c1cb645fa63ccc8e2b6",
+    "src/pages/products/secure-chat.astro": "aaf4b6d9c655a9ed223e84b0adcd0844e737cbc6ad4000af4622acedf576aa1a",
+    "src/server/seo/parameter-policy.mjs": "8c953a111a66eb04dcaf651c2fd59cf64f13a9a3a3e088d9c1e45a12f1b5fd50",
+    "tests/gd18-public-scenarios.test.mjs": "e66b01cb00a474f8dbc89f4082822aed5b931520a70efcadbfd81aaf3b0dbc1b",
+    "tests/gd18-recorded-journey.test.mjs": "a670d0b8a9a1e292414bf0c133d864355f259a06ba364cae496bb0e9a19e5352",
+    "tests/generative-ui-runtime.e2e.mjs": "294a2410bb6ccd2cff9578a7ce81fca9e8b75b84937169c7d99973e61e7b4288",
+    "tests/seo-redirects.test.mjs": "51ae5a34eb63aa4c5d314b66dec3a8606fe0c70c272761a23bcf7bf5ff69dac1",
+    "tests/workspace-authenticated.e2e.mjs": "2e94324f3ce7c14d4552002dd496895548d55771a541b5005c6d0bcd43472ba4"
+  }
+}

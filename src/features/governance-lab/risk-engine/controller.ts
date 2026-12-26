@@ -89,6 +89,15 @@ export function mountRisk(root: HTMLElement, services: WorkspaceServices) {
   }
 
   function renderEvidence() {
+    // Related links require a resolved assessment. Clear them while its
+    // resource is unavailable, including during an authorization change.
+    if (resourceStates.assessments !== 'available') {
+      get('risk-product-links').replaceChildren();
+      get('risk-evidence').textContent = `أدلة التقييم · ${resourceMessages[resourceStates.assessments]}`;
+      evidenceType.replaceChildren();
+      evidenceType.disabled = true;
+      return;
+    }
     const assessmentId = current?.id;
     const direct = assessmentId ? ledger.filter(entry => recordedAssessmentId(entry.event_type, entry.payload) === assessmentId) : [];
     const firewallHashes = new Set(direct.filter(entry => entry.event_type === 'assessment.created')

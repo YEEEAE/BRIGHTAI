@@ -1,0 +1,69 @@
+---
+import { governanceProducts, governanceScenarios } from '../data/governance-scenarios.mjs';
+
+interface Props {
+  product: keyof typeof governanceProducts;
+  inWorkspace?: boolean;
+}
+const { product, inWorkspace = false } = Astro.props;
+const scenarios = governanceScenarios.filter(scenario => scenario.product === product);
+---
+<section class="governance-scenarios" dir="rtl" aria-labelledby="governance-scenarios-heading">
+  <h2 id="governance-scenarios-heading">استكشف رحلة الحوكمة</h2>
+  {!inWorkspace && <p>اختر مثالًا اصطناعيًا لتعرف ما يمكنك فحصه داخل المختبر. تظهر نتيجة التشغيل بعد استخدام الأداة في مساحة العمل.</p>}
+  {scenarios.map(scenario => (
+    <details>
+      <summary>{scenario.title}</summary>
+      <dl>
+        <dt>المثال الاصطناعي</dt>
+        <dd>{scenario.input}</dd>
+        <dt>ما تفحصه في المختبر</dt>
+        <dd>{scenario.inspect}</dd>
+        <dt>ما تبحث عنه في الأدلة</dt>
+        <dd>{scenario.evidence}</dd>
+      </dl>
+      {inWorkspace && <p>اتبع رابط المورد المرتبط من نتيجة الأداة عند ظهوره. يعتمد ظهوره على العلاقة المسجّلة وصلاحية الوصول.</p>}
+      <div class="scenario-links">
+        {inWorkspace
+          ? <a href={product === 'kernel' ? '#health-title' : `#${product}`}>انتقل إلى مساحة المنتج</a>
+          : <a href={`/app/lab/${product}/`}>افتح مختبر <bdi>{governanceProducts[product]}</bdi></a>}
+        {!inWorkspace && <a href={scenario.next === 'kernel' ? '/kernel/' : `/products/${scenario.next}/`}>
+          استكشف <bdi>{governanceProducts[scenario.next]}</bdi>
+        </a>}
+      </div>
+    </details>
+  ))}
+</section>
+
+<style>
+  .governance-scenarios {
+    grid-column: 1 / -1;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  details { border-block-start: 1px solid currentColor; }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-block-size: 44px;
+    padding-block: .65rem;
+    box-sizing: border-box;
+  }
+  dl {
+    border-inline-start: 2px solid currentColor;
+    padding-inline-start: 1rem;
+    max-inline-size: 65ch;
+  }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 .75rem; }
+  .scenario-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  a {
+    display: inline-block;
+    min-block-size: 44px;
+    padding-block: .55rem;
+    box-sizing: border-box;
+    text-decoration: underline;
+  }
+  :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

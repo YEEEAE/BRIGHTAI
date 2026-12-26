@@ -112,3 +112,19 @@ test('workspace selectors survive canonical navigation without entering analytic
     assert.equal(publicRedirectForRequest('GET', '/app/lab/' + section + '/', query), undefined);
   }
 });
+
+test('lab redirects retain valid resource context for the destination product only', () => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  for (const [product, key] of [
+    ['kernel', 'workflow'], ['firewall', 'check'], ['risk-engine', 'assessment'],
+    ['human-gate', 'approval'], ['human-gate', 'review-assessment'],
+    ['ledger', 'assessment'], ['secure-chat', 'assessment'],
+  ]) {
+    const canonical = `/app/lab/${product}/`;
+    assert.equal(publicRedirectForRequest('GET', canonical, `?${key}=${id}&workspace=${id}`), undefined);
+    assert.deepEqual(publicRedirectForRequest('GET', canonical, `?${key}=invalid&workspace=${id}`),
+      { status: 301, location: `${canonical}?workspace=${id}` });
+  }
+  assert.deepEqual(publicRedirectForRequest('GET', '/app/lab/firewall/', `?approval=${id}&workspace=${id}`),
+    { status: 301, location: `/app/lab/firewall/?workspace=${id}` });
+});

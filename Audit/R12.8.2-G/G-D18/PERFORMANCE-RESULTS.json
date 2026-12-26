@@ -1,0 +1,70 @@
+{
+  "revision": "93b6dce4ea52674dd244255e08971975c8e036c2 + local G-D18 working tree",
+  "scope": "Synthetic, localhost PostgreSQL 18 and Chromium",
+  "measurements": {
+    "GD16_PERF": {
+      "levelSwitchMs": 55,
+      "selectionAndInspectorMs": 73,
+      "submissionMs": 245,
+      "advisoryCalls": 2,
+      "evidenceCount": 10
+    },
+    "GD171_SWITCH_CYCLE_MS": [
+      38,
+      36.5,
+      37.40000000002328,
+      36.699999999953434,
+      36.90000000002328
+    ],
+    "GD17_PERF": {
+      "levelSwitchMs": 119,
+      "metadataToggleMs": 14,
+      "receiptCheckMs": 110,
+      "receiptRequests": 2,
+      "advisoryCalls": 2,
+      "verifyCount": 9
+    },
+    "GD15_PERF": {
+      "levelSwitchMs": 66,
+      "advisoryCalls": 2,
+      "riskVizVisible": true
+    }
+  },
+  "limitations": [
+    "Existing Human Gate measures from the workspace browser test",
+    "No D18 scenario performance comparison or field performance claim"
+  ],
+  "final_authenticated_replay": {
+    "evidence": "../evidence/gd18/closure/final/CHROMIUM-RECEIPT.json",
+    "measurements": {
+      "GD16_PERF": {
+        "levelSwitchMs": 67,
+        "selectionAndInspectorMs": 83,
+        "submissionMs": 246,
+        "advisoryCalls": 2,
+        "evidenceCount": 11
+      },
+      "GD171_SWITCH_CYCLE_MS": [
+        40.3000000002794,
+        39.10000000009313,
+        39,
+        38.799999999813735,
+        38.799999999813735
+      ],
+      "GD17_PERF": {
+        "levelSwitchMs": 120,
+        "metadataToggleMs": 12,
+        "receiptCheckMs": 135,
+        "receiptRequests": 2,
+        "advisoryCalls": 2,
+        "verifyCount": 10
+      },
+      "GD15_PERF": {
+        "levelSwitchMs": 64,
+        "advisoryCalls": 2,
+        "riskVizVisible": true
+      }
+    },
+    "limitations": "Single synthetic local replay. No controlled before/after scenario benchmark or production field measurement."
+  }
+}

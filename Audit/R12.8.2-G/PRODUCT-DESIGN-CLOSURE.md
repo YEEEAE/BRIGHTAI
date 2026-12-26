@@ -997,3 +997,15 @@ Security Smoke وTypecheck وBuild ناجحة محليًا. المجموعة ا�
 - نجح عزل الأمن 15/15، ورحلة Chromium المصادقة مع axe وفحوص لوحة المفاتيح وشجرة الوصول وRTL. حُفظت نتائج الأداء وسجل التشغيل في `evidence/gd17-closure/post-coverage-guard/`.
 - أظهرت الصور اختفاء عناوين أزرار المستويات غير المحددة في الوضع الفاتح. رُبط لونها برمز النص، ثم نجح البناء ورحلة Chromium وفحوص الأمان وإمكانية الوصول مرة أخرى. حُفظت 26 لقطة جديدة في `contrast-fix/` وتأكد ظهور العناوين بالمراجعة البصرية. الانحدار الشامل سبق تعديل CSS.
 - القبول المحلي يبقى جزئيًا. لم يكتمل اختبار قارئ الشاشة البشري وتصوير جميع حالات الفشل واختبار جميع مسارات المحتوى المخزّن والحقن غير المباشر. Groq الحي مؤجل إلى موافقة المالك على الميزانية.
+
+## G-D18 — PARTIAL
+
+The public and gated workspace scenario disclosures share seven synthetic scenarios. The authenticated browser fixture confirmed the Ledger sign-in return and exact Human Gate event selection in Ledger, including after reload. The local closure report, PS-01–PS-42 matrix and deferred TA register capture current evidence and remaining acceptance. G-D19 implementation has not started.
+
+- [G-D18 closure report](G-D18/G-D18-CLOSURE-REPORT.md)
+- [PS-01–PS-42 matrix](G-D18/INTERACTION-ACCEPTANCE.json)
+- [G-D17.1 deferred acceptance](DEFERRED-ACCEPTANCE-REGISTER.json)
+
+### G-D18 final local replay
+
+The final rebuilt authenticated Chromium journey passed, including exact recorded cross-product links, structured Secure Chat Stub confirmation, seven assessment read failures and recovery, axe and keyboard checks. The Risk Engine suppresses related links while its assessment resource is unavailable. The PS matrix has 10 verified closed and 32 partial criteria. The TA register accounts for all 47 criteria with 13 verified closed and 34 partial. Visual spot-checks cover the six scenario disclosures and selected mobile, tablet and desktop views. Full visual, assistive-technology, performance and failure-matrix acceptance remains open. See [final receipt](evidence/gd18/closure/final/CHROMIUM-RECEIPT.json) and [closure report](G-D18/G-D18-CLOSURE-REPORT.md). G-D19 has not started.

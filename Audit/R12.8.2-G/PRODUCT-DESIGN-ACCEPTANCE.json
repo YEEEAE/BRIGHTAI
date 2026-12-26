@@ -6402,6 +6402,7 @@
       "Persistent attack paths, comprehensive indirect prompt injection and live citation behavior remain unverified",
       "Local synthetic performance does not establish field performance or absence of memory leaks"
     ],
+    "later_regression": {"pass": 1253, "fail": 0, "skip": 5, "total": 1258, "evidence": "evidence/gd17-closure/post-coverage-guard/", "timing": "Before contrast CSS fix; build and Chromium rerun after fix"},
     "handoff": "G-D18 not started",
     "requirements": {
       "TA-01": {
@@ -6428,6 +6429,7 @@
         "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-02": {
+        "gd18_reconciliation": {"status": "VERIFIED CLOSED", "scope": "documentary criterion", "review": "Historical register and CSV remain present and git diff shows no removal from the evidence directory.", "evidence": "HISTORICAL-EVIDENCE-PRESERVATION-REGISTER.md"},
         "requirement": "Historical evidence preservation",
         "previous_status": "VERIFIED CLOSED",
         "source_files": [
@@ -6449,6 +6451,7 @@
         "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-03": {
+        "gd18_reconciliation": {"status": "VERIFIED CLOSED", "scope": "documentary criterion", "review": "The original Human Gate level-four Stitch source exists and is unchanged in this checkout.", "evidence": "../../stitch_bright_ai_design_system/human_gate_4_4/code.html"},
         "requirement": "Authoritative design reference",
         "previous_status": "VERIFIED CLOSED",
         "source_files": [
@@ -6470,6 +6473,7 @@
         "remaining_limitations": "See final review and historical status; shared regression alone does not close this requirement."
       },
       "TA-04": {
+        "gd18_reconciliation": {"status": "VERIFIED CLOSED", "scope": "documentary criterion", "review": "The source-to-field and verification contract map exists and is unchanged in this checkout.", "evidence": "TECHNICAL-TRACEABILITY-CONTRACT-MAP.md"},
         "requirement": "Technical traceability contract map",
         "previous_status": "VERIFIED CLOSED",
         "source_files": [
@@ -7723,5 +7727,13 @@
         "Live Groq deferred by owner"
       ]
     }
+  },
+  "G-D18": {
+    "status": "PARTIAL",
+    "closure_regression": {"pass": 1258, "fail": 0, "skip": 4, "total": 1262, "evidence": "G-D18/TEST-RESULTS.json"},
+    "baseline": "93b6dce4ea52674dd244255e08971975c8e036c2",
+    "requirements": "G-D18/INTERACTION-ACCEPTANCE.json",
+    "reconciliation": "DEFERRED-ACCEPTANCE-REGISTER.json",
+    "report": "G-D18/G-D18-CLOSURE-REPORT.md"
   }
 }

@@ -1,0 +1,23 @@
+[
+  {
+    "surface": "Public scenario",
+    "data": "static synthetic copy",
+    "requests": []
+  },
+  {
+    "surface": "Workspace scenario",
+    "data": "static synthetic copy",
+    "access": "existing lab workspace gate",
+    "requests": []
+  },
+  {
+    "surface": "Product controls",
+    "data": "authorized workspace results",
+    "access": "existing backend authorization and entitlement checks"
+  },
+  {
+    "surface": "Evidence navigation",
+    "data": "recorded resource references",
+    "access": "allowlisted contextual navigation and destination authorization"
+  }
+]

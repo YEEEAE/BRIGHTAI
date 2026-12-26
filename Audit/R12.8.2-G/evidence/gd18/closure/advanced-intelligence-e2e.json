@@ -1,0 +1,31 @@
+{
+  "scenario": "AIGAS-ADVANCED-INTELLIGENCE-E2E-001",
+  "mode": "LOCAL_DETERMINISTIC_PROVIDER",
+  "model": "openai/gpt-oss-120b",
+  "productsVerified": [
+    "firewall",
+    "risk-engine",
+    "human-gate",
+    "ledger",
+    "secure-chat",
+    "kernel"
+  ],
+  "providerCalls": 6,
+  "knowledgeSources": 23,
+  "providerCallModels": [
+    "openai/gpt-oss-120b"
+  ],
+  "evaluation": {
+    "firewall": 100,
+    "kernel": 100,
+    "llmJudgeUsed": false
+  },
+  "security": {
+    "tenantIsolation": "PASS",
+    "fabricatedKnowledgeRejected": "PASS",
+    "unauthorizedToolRejected": "PASS",
+    "unapprovedCustomerProcessingBlocked": "PASS",
+    "deterministicDecisionsUnchanged": "PASS",
+    "singleModel": "PASS"
+  }
+}

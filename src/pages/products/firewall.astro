@@ -1,4 +1,5 @@
 ---
+import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import PageShell from '../../components/PageShell.astro';
 import { Content as FirewallGuide } from '../../content/product-marketing/firewall.md';
@@ -154,6 +155,7 @@ const examples = {
       <div class="firewall-journey-links"><ProductJourneyLinks slug="firewall" /></div>
     </section>
   </div>
+  <GovernanceScenarios product="firewall" />
 </PageShell>
 
 <script>

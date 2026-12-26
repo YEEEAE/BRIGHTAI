@@ -16,6 +16,16 @@ export const PARAMETER_CLASSES = Object.freeze([
 
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
+// Keep these destinations aligned with the lab contextual navigation helpers.
+const workspaceResourceRoutes = new Map([
+  ['workflow', ['/app/lab/kernel/']],
+  ['check', ['/app/lab/firewall/']],
+  ['assessment', ['/app/lab/risk-engine/', '/app/lab/ledger/', '/app/lab/secure-chat/']],
+  ['request', ['/app/lab/human-gate/']],
+  ['approval', ['/app/lab/human-gate/']],
+  ['review-assessment', ['/app/lab/human-gate/']],
+]);
+
 export const parameterPolicy = Object.freeze([
   {
     name: 'from', class: 'CONTEXTUAL',
@@ -123,16 +133,18 @@ export const parameterPolicy = Object.freeze([
     analyticsPolicy: 'never recorded', securityPolicy: 'selector only, never grants access; UUID-bounded',
     testCoverage: 'seo-redirects tests; trial-workspace e2e',
   },
-  {
-    name: 'request', class: 'SECURITY-SENSITIVE',
-    purpose: 'Selects a human-gate request inside the lab.',
-    allowedRoutes: ['/app/lab/human-gate/'],
-    allowedValues: 'UUID only.', generator: 'src/scripts/risk-engine.ts, firewall.ts',
-    consumer: 'Human Gate workspace',
-    canonicalPolicy: 'private route — never indexable', redirectPolicy: 'preserved on /app/lab/human-gate/ alias redirects only (UUID)',
-    analyticsPolicy: 'never recorded', securityPolicy: 'selector only; server-side tenant and role checks still apply',
-    testCoverage: 'seo-redirects tests; human-gate e2e',
-  },
+  ...Array.from(workspaceResourceRoutes, ([name, allowedRoutes]) => ({
+    name, class: 'SECURITY-SENSITIVE',
+    purpose: 'Selects a recorded resource or review context inside the lab.',
+    allowedRoutes, allowedValues: 'UUID only.',
+    generator: 'governance-lab/shared/contextual-navigation.ts',
+    consumer: 'Lab product controllers',
+    canonicalPolicy: 'private route — never indexable',
+    redirectPolicy: 'preserved only for the matching destination product',
+    analyticsPolicy: 'never recorded',
+    securityPolicy: 'selector only; destination authorization still applies',
+    testCoverage: 'seo-redirects tests; trial-workspace e2e',
+  })),
   {
     name: 'event', class: 'SECURITY-SENSITIVE',
     purpose: 'Selects a ledger event inside the lab.',
@@ -197,7 +209,7 @@ export function isWorkspaceSelector(destination, key, value) {
   if (!destination?.startsWith('/app/lab/')) return false;
   if (key === 'workspace' && uuid.test(value)) return true;
   if (destination === '/app/lab/kernel/' && key === 'returnTo' && productForReturnTo(value)) return true;
-  if (destination === '/app/lab/human-gate/' && key === 'request' && uuid.test(value)) return true;
+  if (workspaceResourceRoutes.get(key)?.includes(destination) && uuid.test(value)) return true;
   if (destination === '/app/lab/ledger/' && key === 'event' && /^[a-zA-Z0-9:_-]{1,128}$/.test(value)) return true;
   return false;
 }

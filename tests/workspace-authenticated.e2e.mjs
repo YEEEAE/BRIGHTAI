@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer, get as httpsGet } from 'node:https';
 import { createServer as createTcpServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -37,6 +37,12 @@ const mintJwt = (userId, { key = privateKey, issuer = jwtIssuer(), audience = is
     .setIssuer(issuer).setAudience(audience).setSubject(userId).setIssuedAt(iat).setExpirationTime(exp).sign(key);
 const directory = await mkdtemp(join(tmpdir(), 'brightai-auth-browser-'));
 const appProcesses = [];
+const providerLog = join(directory, 'gd18-provider.ndjson');
+const providerBudget = join(directory, 'gd18-budget.json');
+await writeFile(providerLog, '');
+await writeFile(providerBudget, JSON.stringify({ days: {}, months: {}, active: 0, failures: 0, openUntil: 0 }));
+const providerCalls = async () => (await readFile(providerLog, 'utf8')).trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+
 const cookie = '__Secure-neon-auth.session_token';
 const browserCookie = '__Host-brightai-auth.session_token';
 const email = 'journey@example.test';
@@ -226,6 +232,15 @@ async function startApp({ enabled, configured, cert, key }) {
   const ca = key ? await readFile(cert) : null;
   const proc = spawn(process.execPath, ['scripts/server.mjs'], {
     env: {
+      NODE_OPTIONS: `--import=${new URL('./helpers/no-egress.mjs', import.meta.url).href} --import=${new URL('./helpers/fake-groq-advanced.mjs', import.meta.url).href}`,
+      FAKE_GROQ_ADVANCED_LOG: providerLog,
+      GROQ_API_KEY: 'synthetic-gd18-fixture-key', GROQ_MODEL: 'openai/gpt-oss-120b',
+      AIGAS_ENVIRONMENT: 'local', AIGAS_SC_PROVIDER: 'groq', AIGAS_SC_GROQ_PROCESSING: 'approved-synthetic',
+      AIGAS_TRIAL_INFERENCE_LIMIT: '20',
+      AIGAS_TRIAL_IP_HASH_SECRET: 'synthetic-gd18-ip-binding-0123456789abcdef0123456789abcdef',
+      AIGAS_SC_CONTEXT_KEY: 'synthetic-gd18-context-0123456789abcdef0123456789abcdef',
+      AIGAS_GROQ_DAILY_BUDGET_USD: '5', AIGAS_GROQ_MONTHLY_BUDGET_USD: '50',
+      AIGAS_GROQ_BUDGET_FILE: providerBudget,
       PATH: process.env.PATH, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port),
       AIGAS_APP_ENABLED: String(enabled), NODE_EXTRA_CA_CERTS: cert,
       ...(key ? { SERVER_CERT_PATH: cert, SERVER_KEY_PATH: key, AIGAS_GOOGLE_OAUTH_ENABLED: 'true' } : {}),
@@ -301,6 +316,13 @@ try {
   });
   const entry = newInstance + '/auth/sign-up/?trial=48h&product=ledger';
   const googleButton = googlePage.getByRole('button', { name: 'المتابعة باستخدام Google' });
+  await googlePage.goto(newInstance + '/products/ledger/');
+  const publicStory = googlePage.getByRole('region', { name: 'استكشف رحلة الحوكمة' });
+  await publicStory.locator('summary').first().click();
+  const publicHref = await publicStory.getByRole('link', { name: 'افتح مختبر Ledger' }).first().getAttribute('href');
+  const gated = await googlePage.request.get(new URL(publicHref, newInstance).href, { maxRedirects: 0 });
+  assert.equal(gated.status(), 302);
+  assert.equal(new URL(gated.headers().location, newInstance).searchParams.get('returnTo'), '/app/lab/ledger/');
   await googlePage.goto(entry);
   await googleButton.waitFor();
   await audit('Google entry');
@@ -733,6 +755,22 @@ try {
       await googlePage.locator('[data-hg-ta-detail]').waitFor({ state: 'visible' });
       const selectedAuditRef = await googlePage.locator('[data-hg-ta-detail-ref]').innerText();
       assert.ok(/^event:/.test(selectedAuditRef));
+      const eventHref = await googlePage.locator('[data-hg-ta-detail-links] a[href*="/ledger/?event="]').getAttribute('href');
+      const eventUrl = new URL(eventHref, newInstance);
+      const eventId = selectedAuditRef.slice('event:'.length);
+      assert.equal(eventUrl.searchParams.get('event'), eventId);
+      const evidencePage = await googleContext.newPage();
+      try {
+        await evidencePage.goto(eventUrl.href);
+        const selected = evidencePage.locator(`[data-ledger-event="${eventId}"][aria-pressed="true"]`);
+        await selected.waitFor({ state: 'visible' });
+        await evidencePage.reload();
+        await selected.waitFor({ state: 'visible' });
+        if (images) await evidencePage.screenshot({ path: join(images, 'gd18-recorded-event.png'), fullPage: true });
+        console.log('PASS GD18 recorded Human Gate event opens in Ledger and survives reload');
+      } finally {
+        await evidencePage.close();
+      }
       assert.ok(await googlePage.locator('[data-hg-ta-detail-facts]').innerText().then(text => text.includes('معرّف الحدث')));
       assert.equal(await googlePage.locator('[data-hg-ta-copy-hash]').isDisabled(), false);
       await googlePage.locator('[data-hg-ta-copy-hash]').click();
@@ -752,8 +790,24 @@ try {
       assert.ok(await timelineButtons.count() > 0, 'timeline renders recorded events');
       assert.ok((await googlePage.locator('[data-hg-ta-nodes] [data-hg-ta-node]').count()) > 0);
       assert.ok((await googlePage.locator('[data-hg-ta-edges] li').count()) > 0);
-      assert.ok(await googlePage.locator('[data-hg-ta-inference]').innerText()
-        .then(text => text.includes('لا استدلال اصطناعي مسجّل')));
+      // The configured provider may have recorded the earlier explicit level-2
+      // request. Compare the audit panel with the selected approval's events.
+      const recordedAdvisories = await googlePage.evaluate(async caseLabel => {
+        const token = (await (await fetch('/auth/api/token/', { headers: { 'X-Force-Fetch': 'true' } })).json()).token;
+        const response = await fetch('/app/api/trial/workspace/approvals/', {
+          cache: 'no-store', headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!response.ok) throw new Error('Could not read approval audit events');
+        const { approvals } = await response.json();
+        const approval = approvals.find(item => `REQ-${item.id.slice(0, 8).toUpperCase()}` === caseLabel);
+        if (!approval) throw new Error('Selected approval missing from authorized list');
+        return (approval.events ?? []).filter(event => event.tenant_id === approval.tenant_id
+          && (event.event_type === 'approval.advisory.completed' || /\.advisory\.completed$/.test(event.event_type))).length;
+      }, caseIdBefore.trim());
+      assert.equal(await googlePage.locator('[data-hg-ta-inference] .hg-ta-inference-card').count(), recordedAdvisories);
+      if (!recordedAdvisories) {
+        assert.match(await googlePage.locator('[data-hg-ta-inference]').innerText(), /لا استدلال اصطناعي مسجّل/);
+      }
       // Governed metadata disclosure: allowlisted JSON, persisted state.
       const metadataBody = googlePage.locator('[data-hg-ta-metadata-body]');
       const metadataToggle = googlePage.locator('[data-hg-ta-metadata-toggle]');
@@ -985,6 +1039,18 @@ try {
       gd15Perf.riskVizVisible = riskVizVisible;
       console.log('GD15_PERF', JSON.stringify(gd15Perf));
     }
+    if (path) {
+      const scenario = googlePage.getByRole('region', { name: 'استكشف رحلة الحوكمة' }).locator('details').first();
+      await scenario.locator('summary').focus();
+      await googlePage.keyboard.press('Enter');
+      assert.notEqual(await scenario.getAttribute('open'), null);
+      const target = await scenario.getByRole('link', { name: 'انتقل إلى مساحة المنتج' }).getAttribute('href');
+      assert.equal(target, path === 'kernel/' ? '#health-title' : `#${path.slice(0, -1)}`);
+      await googlePage.locator(target).waitFor({ state: 'visible' });
+      if (images) await scenario.screenshot({ path: join(images, `gd18-${path.slice(0, -1)}-scenario.png`) });
+      await googlePage.keyboard.press('Enter');
+      assert.equal(await scenario.getAttribute('open'), null);
+    }
     for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
       await googlePage.setViewportSize({ width, height: 900 });
       for (const colorScheme of ['light', 'dark']) {
@@ -1103,6 +1169,166 @@ try {
   assert.ok(!governed.includes(attack), 'governed JSON must exclude injected markup');
   assert.equal(await googlePage.evaluate(() => window.__hgInjected === true), false);
   await googlePage.unroute(approvalsRoute);
+  async function createJourneyResource(resource, body) {
+    const response = await googlePage.request.post(newInstance + '/app/api/trial/workspace/' + resource + '/', {
+      headers: { Authorization: `Bearer ${googleToken}`, Origin: newInstance },
+      data: body,
+    });
+    assert.equal(response.status(), 200, await response.text());
+    return response.json();
+  }
+  const chatAssessment = (await createJourneyResource('assessments', {
+    asset_id: commandResults.first.body.asset.id, likelihood: 1, impact: 1,
+  })).assessment;
+  assert.equal(chatAssessment.risk_level, 'LOW');
+
+  const journeyWorkflow = (await createJourneyResource('workflows', {
+    kind: 'firewall-risk-review', title: 'رحلة أدلة اصطناعية G-D18', scenario_id: 'synthetic-clinical-review-v1',
+  })).workflow;
+  assert.equal(journeyWorkflow.state, 'WAITING_FOR_APPROVAL');
+  const journeyResponse = await googlePage.request.get(newInstance + '/app/api/trial/workspace/workflows/' + journeyWorkflow.id + '/', {
+    headers: { Authorization: `Bearer ${googleToken}` },
+  });
+  assert.equal(journeyResponse.status(), 200);
+  const journey = await journeyResponse.json();
+  const journeyAssessment = journey.assessments[0].id;
+  const journeyApproval = journey.approvals[0].id;
+
+  const journeyWorkspace = await googlePage.locator('html').getAttribute('data-lab-authorized-workspace');
+  assert.ok(journeyWorkspace);
+  const riskJourneyUrl = new URL('/app/lab/risk-engine/', newInstance);
+  riskJourneyUrl.search = new URLSearchParams({ assessment: journeyAssessment, workspace: journeyWorkspace }).toString();
+  const journeyPage = await googleContext.newPage();
+  try {
+    await journeyPage.goto(riskJourneyUrl.href);
+    const reviewLink = journeyPage.locator(`#risk-product-links a[href*="approval=${journeyApproval}"]`);
+    const assessmentRow = journeyPage.locator(`[data-risk-register] button[data-assessment-id="${journeyAssessment}"]`);
+    await assessmentRow.click();
+    const inspector = journeyPage.locator('[data-risk-inspector-toggle]');
+    if (await inspector.isVisible()) await inspector.click();
+    await reviewLink.click();
+    await journeyPage.locator('[data-hg-case-id]').filter({ hasText: journeyApproval.slice(0, 8).toUpperCase() }).waitFor();
+    if (images) await journeyPage.screenshot({ path: join(images, 'gd18-risk-human-gate.png'), fullPage: true });
+    console.log('PASS GD18 recorded Risk Engine assessment links to its exact Human Gate approval');
+
+    const firewallCheck = journey.workflow.links.check_ids[0];
+    const firewallUrl = new URL('/app/lab/firewall/', newInstance);
+    firewallUrl.search = new URLSearchParams({ check: firewallCheck, workspace: journeyWorkspace }).toString();
+    await journeyPage.goto(firewallUrl.href);
+    const kernelLink = journeyPage.locator(`[data-fwi-context-workflow] a[href*="workflow=${journeyWorkflow.id}"]`);
+    const riskLink = journeyPage.locator(`[data-fwi-context-risk] a[href*="assessment=${journeyAssessment}"]`);
+    await kernelLink.waitFor();
+    await riskLink.waitFor();
+    if (images) await journeyPage.screenshot({ path: join(images, 'gd18-firewall-recorded-context.png'), fullPage: true });
+    await kernelLink.click();
+    await journeyPage.locator(`[data-workflow-id="${journeyWorkflow.id}"][aria-pressed="true"]`).waitFor({ state: 'attached' });
+    await journeyPage.goto(firewallUrl.href);
+    await Promise.all([
+      journeyPage.waitForURL(url => url.pathname === '/app/lab/risk-engine/' && url.searchParams.get('assessment') === journeyAssessment),
+      riskLink.click(),
+    ]);
+    await reviewLink.waitFor({ state: 'attached' });
+    console.log('PASS GD18 recorded Firewall check links to its Risk assessment and Kernel workflow');
+
+    const ledgerResponse = await googlePage.request.get(
+      newInstance + '/app/api/trial/workspace/ledger/?workspace=' + journeyWorkspace,
+      { headers: { Authorization: `Bearer ${googleToken}` } },
+    );
+    assert.equal(ledgerResponse.status(), 200);
+    const { entries } = await ledgerResponse.json();
+    const firewallEvent = entries.find(event => event.event_type === 'firewall.checked' && event.payload?.check_id === firewallCheck);
+    assert.ok(firewallEvent?.id);
+    const ledgerUrl = new URL('/app/lab/ledger/', newInstance);
+    ledgerUrl.search = new URLSearchParams({ event: firewallEvent.id, workspace: journeyWorkspace }).toString();
+    await journeyPage.goto(ledgerUrl.href);
+    const ledgerContext = journeyPage.locator(`[data-ledger-context-body][data-event-id="${firewallEvent.id}"]`);
+    const recordedCheckLink = ledgerContext.locator(`a[href*="check=${firewallCheck}"]`);
+    await Promise.all([
+      journeyPage.waitForURL(url => url.pathname === '/app/lab/firewall/' && url.searchParams.get('check') === firewallCheck),
+      recordedCheckLink.click(),
+    ]);
+    await kernelLink.waitFor();
+    console.log('PASS GD18 recorded Ledger event opens its source Firewall check');
+
+    for (const failure of [403, 404, 429, 500, 503, 'offline', 'invalid-schema']) {
+      const endpoint = /\/app\/api\/trial\/workspace\/assessments\/?(?:\?|$)/;
+      const failRead = route => failure === 'offline' ? route.abort('internetdisconnected')
+        : failure === 'invalid-schema' ? route.fulfill({ status: 200, json: { assessments: null } })
+        : route.fulfill({ status: failure, json: { error: 'GD18_FIXTURE_FAILURE' } });
+      await journeyPage.route(endpoint, failRead);
+      const injectedRead = journeyPage.waitForRequest(request => endpoint.test(request.url()));
+      await journeyPage.goto(riskJourneyUrl.href);
+      await injectedRead;
+      await journeyPage.locator('[data-risk-resource-recovery] [data-presentation-state="restricted"], [data-risk-resource-recovery] [data-presentation-state="failed"]').filter({ hasText: 'التقييمات' }).first().waitFor();
+      await journeyPage.locator('[data-risk-register-status][data-state="restricted"], [data-risk-register-status][data-state="unavailable"], [data-risk-register-status][data-state="failed"]').waitFor({ state: 'attached' });
+      await journeyPage.locator('#risk-product-links a').first().waitFor({ state: 'detached' });
+      assert.equal(await journeyPage.locator('#risk-product-links a').count(), 0);
+      if (images && failure === 503) await journeyPage.screenshot({ path: join(images, 'gd18-risk-recovery-503.png'), fullPage: true });
+      await journeyPage.unroute(endpoint, failRead);
+      await journeyPage.reload();
+      await reviewLink.waitFor({ state: 'attached' });
+      console.log('PASS GD18 assessment recovery', failure);
+    }
+    console.log('PASS GD18 risk evidence read failure suppresses links and reload restores the recorded assessment');
+  } finally {
+    await journeyPage.close();
+  }
+
+  const callsBefore = (await providerCalls()).length;
+  await googlePage.goto(newInstance + '/app/lab/secure-chat/?assessment=' + chatAssessment.id);
+  await googlePage.locator('#chatAssessmentContext').filter({ hasText: 'التقييم المرتبط:' }).waitFor();
+  await googlePage.locator('#chatAssessment').selectOption(chatAssessment.id);
+  const catalog = JSON.parse(await googlePage.locator('#chatComposer').getAttribute('data-chat-scenario-catalog'));
+  await googlePage.locator('#chatTopic').selectOption('governance');
+  await googlePage.locator('#chatDetail').selectOption('standard');
+  await googlePage.locator('#composerInput').fill(catalog.messages.governance.standard);
+  const preflight = googlePage.waitForResponse(response => {
+    return new URL(response.url()).pathname.endsWith('/workspace/secure-chat/')
+      && response.request().method() === 'POST' && response.request().postDataJSON()?.phase === 'review';
+  }, { timeout: 15000 });
+  await googlePage.locator('#sendBtn').click();
+  const reviewed = await preflight;
+  assert.equal(reviewed.status(), 200, await reviewed.text());
+  assert.equal((await reviewed.json()).mode, 'PREFLIGHT');
+  const send = googlePage.getByRole('button', { name: /إرسال بعد المراجعة|متابعة بالمحتوى الآمن/ });
+  await send.waitFor();
+  assert.equal((await providerCalls()).length, callsBefore);
+  const completion = googlePage.waitForResponse(response => {
+    if (!new URL(response.url()).pathname.includes('/workspace/secure-chat')) return false;
+    return response.request().postDataJSON()?.phase === 'send';
+  });
+  await send.click();
+  const reply = await completion;
+  assert.equal(reply.status(), 200, await reply.text());
+  const result = await reply.json();
+  assert.equal(result.intelligence.authority, 'ADVISORY_ONLY');
+  assert.equal(result.generative_ui.contract, 'aigas-generative-ui-v1');
+  await googlePage.getByText('هذه إجابة استشارية محكومة.', { exact: false }).first().waitFor();
+  await googlePage.locator('.sc-structured').first().waitFor();
+  const dispatched = (await providerCalls()).slice(callsBefore);
+  assert.equal(dispatched.length, 1);
+  assert.equal(dispatched[0].operation, 'secure-chat/trial-completion');
+  await googlePage.locator('#toggleEvidenceBtn').click();
+  const contextLink = googlePage.locator(`#evidenceDrawer a[href*="assessment=${chatAssessment.id}"]`);
+  await contextLink.waitFor();
+  assert.equal(new URL(await contextLink.getAttribute('href'), newInstance).pathname, '/app/lab/risk-engine/');
+  if (images) await googlePage.screenshot({ path: join(images, 'gd18-secure-chat-evidence.png') });
+  await googlePage.keyboard.press('Escape');
+  if (images) await googlePage.screenshot({ path: join(images, 'gd18-secure-chat-stub.png'), fullPage: true });
+  await googlePage.locator('#toggleEvidenceBtn').click();
+  await contextLink.click();
+  const connectedAssessment = googlePage.locator(`[data-risk-register] [data-assessment-id="${chatAssessment.id}"][aria-current="true"]`);
+  await connectedAssessment.waitFor();
+  const riskInspector = googlePage.locator('[data-risk-inspector-toggle]');
+  if (await riskInspector.isVisible()) await riskInspector.click();
+  const chatReturn = googlePage.locator(`#risk-product-links a[href*="/app/lab/secure-chat/?assessment=${chatAssessment.id}"]`);
+  await chatReturn.click();
+  await googlePage.locator('#chatAssessmentContext').filter({ hasText: 'التقييم المرتبط:' }).waitFor();
+  assert.equal((await providerCalls()).length, callsBefore + 1);
+  console.log('PASS GD18 structured Secure Chat provider stub after explicit review');
+  console.log('PASS GD18 Secure Chat and Risk Engine preserve the recorded assessment in both directions');
+
+
   const accountMenu = googlePage.locator('[data-workspace-account]:visible').first();
   await accountMenu.locator('summary').click();
   const requestSignOut = accountMenu.locator('[data-account-sign-out]');
