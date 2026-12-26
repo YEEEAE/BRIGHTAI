@@ -1,0 +1,11 @@
+{
+  "home": { "htmlGzipBytes": 25000, "referencedJsGzipBytes": 45000, "referencedCssGzipBytes": 55000 },
+  "product": { "htmlGzipBytes": 45000, "referencedJsGzipBytes": 45000, "referencedCssGzipBytes": 55000 },
+  "knowledge": { "htmlGzipBytes": 40000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 },
+  "sector": { "htmlGzipBytes": 40000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 },
+  "docs": { "htmlGzipBytes": 55000, "referencedJsGzipBytes": 12000, "referencedCssGzipBytes": 62000 },
+  "lab-guide": { "htmlGzipBytes": 40000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 },
+  "pricing": { "htmlGzipBytes": 30000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 },
+  "contact": { "htmlGzipBytes": 30000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 },
+  "other": { "htmlGzipBytes": 40000, "referencedJsGzipBytes": 65000, "referencedCssGzipBytes": 55000 }
+}

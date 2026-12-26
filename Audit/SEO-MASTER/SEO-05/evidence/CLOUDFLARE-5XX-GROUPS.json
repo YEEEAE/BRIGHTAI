@@ -1,0 +1,713 @@
+{
+  "data": {
+    "viewer": {
+      "zones": [
+        {
+          "httpRequestsAdaptiveGroups": [
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/authors/brightai-team",
+                "edgeResponseStatus": 503
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/data-governance-vs-ai-governance.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/products/firewall",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/readyz",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/compliance/",
+                "edgeResponseStatus": 503
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/customers/bank/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-good.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/solutions/banking-ai-governance/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/en/terms/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 13,
+              "dimensions": {
+                "clientRequestPath": "/governance-lab/evidence-export/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/files/index.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/blog/sdaia-nca-pdpl-regulatory-map/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/pricing/index.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/wp-files.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/blog/iso-42001-pdpl-data-protection-saudi/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/baxa1.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/saudi-ai-regulators-map.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/kernel/evidence/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/data-handling/index.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/test2.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/kernel/pilot-report/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/risk-engine/assets",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/iso-42001-saudi.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/governance-lab/approval-information/index.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/products/risk-engine.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/kernel/scenarios/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/account/deletion",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/kernel/audit/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/blog/nca-cybersecurity-requirements-saudi/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/docs/ai-firewall/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/blog/pdpl-compliance-guide-saudi-companies/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/demo/secure-chat.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/about.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/zxz.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/sdaia-ai-ethics-self-assessment/index.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/saudi-ai-ethics-principles.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/.well-known/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 21,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/nist-ai-rmf-saudi/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/answer/ai-banking/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/big-data-analytics-saudi-companies/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/demo/firewall",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/firewall/guarded-executions",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 24,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-use-policy-employees/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/events/webinar/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/docs/ai-audit-trail/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 16,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-employee-training/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 25,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/iso-42001-saudi/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/mini.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "clientRequestPath": "/admin/list-users",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/xpw.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/shadow-ai-detection.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/fi2.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/db.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 11,
+              "dimensions": {
+                "clientRequestPath": "/governance-lab/workspace-access/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/vv.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/pages.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 16,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/data-breach-72-hours-ai/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 18,
+              "dimensions": {
+                "clientRequestPath": "/pillars/transparency/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/settings/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/blog/computer-vision-saudi-factories/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/prompt-injection.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/data-breach-72-hours-ai/index.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/docs/kernel-evidence/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 34,
+              "dimensions": {
+                "clientRequestPath": "/app/lab/firewall/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 9,
+              "dimensions": {
+                "clientRequestPath": "/ok.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 19,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-inventory-register/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/lab/kernel",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/admin/impersonate-user",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/rpa-automation-saudi-savings/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/js/tinymce/plugins/compat3x/css/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/sdaia-generative-ai-guidelines.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/ai-usage-policy-template-saudi/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/resources/ai-use-policy/",
+                "edgeResponseStatus": 503
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/upload.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/makeasmtp.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/docs/kernel-reports/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/kernel/trials",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 4,
+              "dimensions": {
+                "clientRequestPath": "/en/privacy-policy/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "clientRequestPath": "/solutions/enterprise/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/products/secure-chat.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/blog/sama-ai-risk/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/docs/kernel-policies/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/blog/pdpl-executive-regulations-explained/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-governance-saudi.html",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 5,
+              "dimensions": {
+                "clientRequestPath": "/b374k.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 8,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 502
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/human-gate/requests",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 5,
+              "dimensions": {
+                "clientRequestPath": "/solutions/government-ai-governance/dammam/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/answer/pdpl-ai-compliance/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/wp-login.php",
+                "edgeResponseStatus": 503
+              }
+            },
+            {
+              "count": 3,
+              "dimensions": {
+                "clientRequestPath": "/link.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/sets.php",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 24,
+              "dimensions": {
+                "clientRequestPath": "/pricing/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 7,
+              "dimensions": {
+                "clientRequestPath": "/tools/ai-governance-controls/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/sdaia-ai-ethics-self-assessment/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/answer/ai-governance-framework/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/lab/kernel/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 13,
+              "dimensions": {
+                "clientRequestPath": "/status/",
+                "edgeResponseStatus": 504
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-governance-healthcare/index.html",
+                "edgeResponseStatus": 504
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

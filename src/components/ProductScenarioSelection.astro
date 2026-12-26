@@ -1,0 +1,59 @@
+<script>
+  // Query values select only existing synthetic controls. They never enter an API
+  // request or a selector string, and the canonical URL stays unchanged.
+  const choices: Record<string, Record<string, [string, string]>> = {
+    firewall: {
+      allow: ['firewall-scenario', 'ALLOW'],
+      redact: ['firewall-scenario', 'REDACT'],
+      warn: ['firewall-scenario', 'WARN'],
+      escalate: ['firewall-scenario', 'ESCALATE'],
+      block: ['firewall-scenario', 'BLOCK'],
+      'demo-v1-summary-redact': ['firewall-scenario', 'REDACT'],
+    },
+    'risk-engine': {
+      'risk-low': ['risk-cell', '2-2'],
+      'risk-high': ['risk-cell', '4-4'],
+      'risk-critical': ['risk-cell', '5-5'],
+    },
+    'human-gate': {
+      approve: ['human-decision', '0'],
+      'request-information': ['human-decision', '1'],
+      reject: ['human-decision', '2'],
+    },
+    ledger: {
+      redact: ['ledger-event', 'DEMO-9014'],
+      approve: ['ledger-event', 'DEMO-9015'],
+      reassess: ['ledger-event', 'DEMO-9019'],
+      'demo-v1-summary-redact': ['ledger-event', 'DEMO-9014'],
+    },
+    'secure-chat': {
+      reference: ['chat-scenario', 'reference'],
+      redact: ['chat-scenario', 'redact'],
+      restricted: ['chat-scenario', 'restricted'],
+      'demo-v1-summary-redact': ['chat-scenario', 'redact'],
+    },
+  };
+
+  function selectScenario() {
+    const product = location.pathname.split('/')[2];
+    const value = new URLSearchParams(location.search).get('scenario');
+    if (!value || !Object.hasOwn(choices, product)) return;
+    const choice = Object.hasOwn(choices[product], value) ? choices[product][value] : undefined;
+    if (choice) {
+      const input = [...document.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+        .find(item => item.name === choice[0] && item.value === choice[1]);
+      if (input && !input.checked) {
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return;
+    }
+    const details = [...document.querySelectorAll<HTMLDetailsElement>('[data-governance-scenario]')]
+      .find(item => item.dataset.governanceScenario === value);
+    if (details) details.open = true;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selectScenario, { once: true });
+  else selectScenario();
+  addEventListener('popstate', selectScenario);
+</script>

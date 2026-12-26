@@ -12,7 +12,7 @@ const scenarios = governanceScenarios.filter(scenario => scenario.product === pr
   <h2 id="governance-scenarios-heading">استكشف رحلة الحوكمة</h2>
   {!inWorkspace && <p>اختر مثالًا اصطناعيًا لتعرف ما يمكنك فحصه داخل المختبر. تظهر نتيجة التشغيل بعد استخدام الأداة في مساحة العمل.</p>}
   {scenarios.map(scenario => (
-    <details>
+    <details data-governance-scenario={scenario.id}>
       <summary>{scenario.title}</summary>
       <dl>
         <dt>المثال الاصطناعي</dt>

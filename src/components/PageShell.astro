@@ -12,6 +12,7 @@ import Header from './Header.astro';
 import PageNextLink from './PageNextLink.astro';
 import Footer from './Footer.astro';
 import KnowledgeReader from './KnowledgeReader.astro';
+import ProductScenarioSelection from './ProductScenarioSelection.astro';
 interface Crumb { name: string; href?: string }
 interface Props { title: string; description: string; crumbs: Crumb[]; robots?: string; ogType?: 'website' | 'article'; editorial?: EditorialRecord; structuredData?: Record<string, unknown> | Record<string, unknown>[] }
 const { title, description, crumbs, robots = 'index, follow', ogType = 'website', structuredData, editorial } = Astro.props;
@@ -58,5 +59,6 @@ const minutes = Math.max(1, Math.ceil(words / 180));
   </main>
   {includesMotionStudy && <><InteriorController /><InteriorMotion /></>}
   <script>import '../scripts/knowledge-context';</script>
+  {family === 'products' && ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'].includes(segment) && <ProductScenarioSelection />}
   <Footer />
 </BaseLayout>

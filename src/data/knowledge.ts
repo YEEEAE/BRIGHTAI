@@ -1,4 +1,5 @@
 import { newGuides } from './knowledge-guides';
+export { topics, products } from './knowledge-filters';
 
 export const articles = [
   { href: '/knowledge/ai-governance-saudi/', topic: 'governance', tag: 'إطار عمل', title: 'حوكمة الذكاء الاصطناعي في السعودية', text: 'مسار عملي يبدأ بتحديد الاستخدام والمسؤوليات، ويمر بتقييم المخاطر والمعالجة، وينتهي بالمراجعة والتحسين.' },
@@ -15,12 +16,3 @@ export const articles = [
   { href: '/knowledge/iso-42001-saudi/', topic: 'governance', tag: 'شرح عملي', title: 'ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟', text: 'شرح عملي لمتطلبات AIMS وAnnex A ورحلة الشهادة، مع مقارنة ISO 27001 وNIST AI RMF وحدود الإلزام في السعودية.' },
   ...newGuides.map(guide => ({ href: `/knowledge/${guide.slug}/`, topic: guide.topic, tag: guide.tag, title: guide.title, text: guide.description })),
 ];
-export const topics = [
-  ['governance', 'حوكمة الذكاء الاصطناعي'], ['safety', 'السلامة والموثوقية'],
-  ['transparency', 'الشفافية والمساءلة'], ['privacy', 'الخصوصية وحماية البيانات'],
-  ['technical', 'الأدلة والإرشادات التقنية'], ['policy', 'السياسات'], ['faq', 'الأسئلة الشائعة'],
-] as const;
-export const products = [
-  ['kernel', 'Kernel'], ['firewall', 'Firewall'], ['ledger', 'Ledger'],
-  ['human-gate', 'Human Gate'], ['risk-engine', 'Risk Engine'], ['secure-chat', 'Secure Chat'],
-] as const;

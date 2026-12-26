@@ -9,6 +9,10 @@ import { readFileSync } from 'node:fs';
 import { applySecurityPolicy } from '../src/server/observability/security-policy.mjs';
 import { publicRedirectForRequest } from '../src/server/seo/redirects.mjs';
 import { declaredNoindex, publicSite } from '../src/server/seo/indexability.mjs';
+import { pageFor } from '../src/server/seo/indexability.mjs';
+import { publicPerformanceEvent } from '../src/server/observability/public-performance.mjs';
+import { randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
 import { liveResponse } from '../src/server/kernel/liveness.mjs';
 import { probeResponse } from '../src/server/kernel/probe-response.mjs';
 import { readyResponse, failureReport } from '../src/server/kernel/health-endpoint.mjs';
@@ -106,6 +110,19 @@ const listener = (request, response) => {
   } catch {
     badRequest(response);
     return;
+  }
+  const publicPage = pageFor(url.pathname);
+  if (publicPage?.index && publicPage.sitemap && ['GET', 'HEAD'].includes(request.method)) {
+    const started = performance.now();
+    const requestId = randomUUID();
+    response.setHeader('X-Request-ID', requestId);
+    response.once('finish', () => {
+      const event = publicPerformanceEvent({
+        path: publicPage.path, status: response.statusCode,
+        durationMs: performance.now() - started, requestId, rayId: request.headers['cf-ray'],
+      });
+      if (event) console.warn(JSON.stringify(event));
+    });
   }
   // The adapter answers its trailing-slash redirect before Astro middleware, so
   // an encoded traversal under a private surface would get a 301 carrying no

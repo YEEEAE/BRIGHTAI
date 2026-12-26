@@ -1,3 +1,5 @@
+import { performanceProfile } from './performance-profile';
+
 // Native, interior-only progressive enhancement. Essential HTML is never armed/hidden.
 export function initializeMotion() {
   const root = document.querySelector<HTMLElement>('.interior-page');
@@ -5,6 +7,7 @@ export function initializeMotion() {
   const lifetime = new AbortController();
   const { signal } = lifetime;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const profile = performanceProfile();
   const animations = new Set<Animation>();
   const observers: IntersectionObserver[] = [];
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -23,6 +26,12 @@ export function initializeMotion() {
   };
   const draw = (element: Element) => {
     const shapes = element.matches('path,line,circle,rect,polyline,ellipse') ? [element] : [...element.querySelectorAll('path,line,circle,rect,polyline,ellipse')];
+    // Bound geometry reads and animation instances on dense diagrams.
+    const limit = profile === 'full' ? 120 : profile === 'balanced' ? 48 : 16;
+    if (shapes.length > limit && !element.matches('path,line,circle,rect,polyline,ellipse')) {
+      play(element, [{ opacity: .8 }, { opacity: 1 }], 420);
+      return;
+    }
     shapes.forEach((shape, i) => {
       if (!(shape instanceof SVGGeometryElement)) return;
       const length = shape.hasAttribute('pathLength') ? Number(shape.getAttribute('pathLength')) : shape.getTotalLength();
@@ -239,6 +248,9 @@ export function initializeMotion() {
     update();
   };
   reduced.addEventListener('change', preference, { signal });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) animations.forEach(animation => animation.cancel());
+  }, { signal });
   root.dataset.motionReady = 'true';
   return () => {
     lifetime.abort(); timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame);

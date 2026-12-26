@@ -1,0 +1,670 @@
+{
+  "source": "build artifacts; gzip estimates for directly referenced assets only",
+  "rows": [
+    {
+      "path": "/",
+      "type": "home",
+      "htmlBytes": 39692,
+      "htmlGzipBytes": 8907,
+      "referencedJsGzipBytes": 3351,
+      "referencedCssGzipBytes": 13282
+    },
+    {
+      "path": "/about/",
+      "type": "other",
+      "htmlBytes": 21726,
+      "htmlGzipBytes": 6621,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/authors/",
+      "type": "other",
+      "htmlBytes": 17395,
+      "htmlGzipBytes": 5270,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "type": "other",
+      "htmlBytes": 17586,
+      "htmlGzipBytes": 5314,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "type": "other",
+      "htmlBytes": 17638,
+      "htmlGzipBytes": 5282,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/compliance/",
+      "type": "other",
+      "htmlBytes": 23291,
+      "htmlGzipBytes": 7039,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/contact/",
+      "type": "contact",
+      "htmlBytes": 24196,
+      "htmlGzipBytes": 7217,
+      "referencedJsGzipBytes": 9715,
+      "referencedCssGzipBytes": 24894
+    },
+    {
+      "path": "/data-handling/",
+      "type": "other",
+      "htmlBytes": 19087,
+      "htmlGzipBytes": 5956,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/docs/",
+      "type": "docs",
+      "htmlBytes": 129285,
+      "htmlGzipBytes": 22546,
+      "referencedJsGzipBytes": 5526,
+      "referencedCssGzipBytes": 57655
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "type": "docs",
+      "htmlBytes": 22861,
+      "htmlGzipBytes": 6453,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "type": "docs",
+      "htmlBytes": 31377,
+      "htmlGzipBytes": 8273,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/docs/topics/ai-risk/",
+      "type": "docs",
+      "htmlBytes": 20157,
+      "htmlGzipBytes": 5729,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/",
+      "type": "lab-guide",
+      "htmlBytes": 22665,
+      "htmlGzipBytes": 6494,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/approval-information/",
+      "type": "lab-guide",
+      "htmlBytes": 22288,
+      "htmlGzipBytes": 6430,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/approval-review/",
+      "type": "lab-guide",
+      "htmlBytes": 21835,
+      "htmlGzipBytes": 6359,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/chat-request-review/",
+      "type": "lab-guide",
+      "htmlBytes": 22077,
+      "htmlGzipBytes": 6440,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/chat-response-review/",
+      "type": "lab-guide",
+      "htmlBytes": 22024,
+      "htmlGzipBytes": 6421,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/evidence-export/",
+      "type": "lab-guide",
+      "htmlBytes": 21682,
+      "htmlGzipBytes": 6277,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/evidence-verification/",
+      "type": "lab-guide",
+      "htmlBytes": 21746,
+      "htmlGzipBytes": 6317,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/input-policy/",
+      "type": "lab-guide",
+      "htmlBytes": 23220,
+      "htmlGzipBytes": 6713,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/output-review/",
+      "type": "lab-guide",
+      "htmlBytes": 22038,
+      "htmlGzipBytes": 6481,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/policy-versioning/",
+      "type": "lab-guide",
+      "htmlBytes": 21908,
+      "htmlGzipBytes": 6334,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/risk-matrix/",
+      "type": "lab-guide",
+      "htmlBytes": 21772,
+      "htmlGzipBytes": 6350,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/risk-treatment/",
+      "type": "lab-guide",
+      "htmlBytes": 21921,
+      "htmlGzipBytes": 6361,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/governance-lab/workspace-access/",
+      "type": "lab-guide",
+      "htmlBytes": 21632,
+      "htmlGzipBytes": 6339,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/kernel/",
+      "type": "other",
+      "htmlBytes": 20264,
+      "htmlGzipBytes": 5882,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26718
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "type": "knowledge",
+      "htmlBytes": 40529,
+      "htmlGzipBytes": 10428,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "type": "knowledge",
+      "htmlBytes": 35296,
+      "htmlGzipBytes": 9229,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "type": "knowledge",
+      "htmlBytes": 36213,
+      "htmlGzipBytes": 9398,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "type": "knowledge",
+      "htmlBytes": 35608,
+      "htmlGzipBytes": 9266,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "type": "knowledge",
+      "htmlBytes": 37841,
+      "htmlGzipBytes": 9654,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "type": "knowledge",
+      "htmlBytes": 35678,
+      "htmlGzipBytes": 9331,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "type": "knowledge",
+      "htmlBytes": 40785,
+      "htmlGzipBytes": 10403,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "type": "knowledge",
+      "htmlBytes": 38409,
+      "htmlGzipBytes": 9887,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "type": "knowledge",
+      "htmlBytes": 38435,
+      "htmlGzipBytes": 9881,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "type": "knowledge",
+      "htmlBytes": 53093,
+      "htmlGzipBytes": 13568,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24693
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "type": "knowledge",
+      "htmlBytes": 37137,
+      "htmlGzipBytes": 9597,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "type": "knowledge",
+      "htmlBytes": 36185,
+      "htmlGzipBytes": 9338,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "type": "knowledge",
+      "htmlBytes": 35788,
+      "htmlGzipBytes": 9284,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "type": "knowledge",
+      "htmlBytes": 40880,
+      "htmlGzipBytes": 11057,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24693
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "type": "knowledge",
+      "htmlBytes": 42099,
+      "htmlGzipBytes": 11287,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24693
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "type": "knowledge",
+      "htmlBytes": 35606,
+      "htmlGzipBytes": 9172,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "type": "knowledge",
+      "htmlBytes": 39193,
+      "htmlGzipBytes": 10091,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "type": "knowledge",
+      "htmlBytes": 35808,
+      "htmlGzipBytes": 9371,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "type": "knowledge",
+      "htmlBytes": 36133,
+      "htmlGzipBytes": 9311,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "type": "knowledge",
+      "htmlBytes": 41041,
+      "htmlGzipBytes": 10224,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "type": "knowledge",
+      "htmlBytes": 35556,
+      "htmlGzipBytes": 9292,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "type": "knowledge",
+      "htmlBytes": 78378,
+      "htmlGzipBytes": 19686,
+      "referencedJsGzipBytes": 3457,
+      "referencedCssGzipBytes": 26795
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "type": "knowledge",
+      "htmlBytes": 43997,
+      "htmlGzipBytes": 10830,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "type": "knowledge",
+      "htmlBytes": 70641,
+      "htmlGzipBytes": 16458,
+      "referencedJsGzipBytes": 4974,
+      "referencedCssGzipBytes": 28738
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "type": "knowledge",
+      "htmlBytes": 35439,
+      "htmlGzipBytes": 9340,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 25529
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "type": "knowledge",
+      "htmlBytes": 38046,
+      "htmlGzipBytes": 10044,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 25244
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "type": "knowledge",
+      "htmlBytes": 95389,
+      "htmlGzipBytes": 21261,
+      "referencedJsGzipBytes": 3640,
+      "referencedCssGzipBytes": 28667
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "type": "knowledge",
+      "htmlBytes": 92981,
+      "htmlGzipBytes": 20784,
+      "referencedJsGzipBytes": 3854,
+      "referencedCssGzipBytes": 28674
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "type": "knowledge",
+      "htmlBytes": 36828,
+      "htmlGzipBytes": 9359,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "type": "knowledge",
+      "htmlBytes": 87108,
+      "htmlGzipBytes": 20510,
+      "referencedJsGzipBytes": 3453,
+      "referencedCssGzipBytes": 28518
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "type": "knowledge",
+      "htmlBytes": 99945,
+      "htmlGzipBytes": 21674,
+      "referencedJsGzipBytes": 4526,
+      "referencedCssGzipBytes": 29497
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "type": "knowledge",
+      "htmlBytes": 94322,
+      "htmlGzipBytes": 20543,
+      "referencedJsGzipBytes": 3217,
+      "referencedCssGzipBytes": 29065
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "type": "knowledge",
+      "htmlBytes": 36227,
+      "htmlGzipBytes": 9488,
+      "referencedJsGzipBytes": 2674,
+      "referencedCssGzipBytes": 24848
+    },
+    {
+      "path": "/pillars/privacy/",
+      "type": "sector",
+      "htmlBytes": 20736,
+      "htmlGzipBytes": 6372,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/pillars/safety/",
+      "type": "sector",
+      "htmlBytes": 19977,
+      "htmlGzipBytes": 6176,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/pillars/transparency/",
+      "type": "sector",
+      "htmlBytes": 19906,
+      "htmlGzipBytes": 6099,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/pricing/",
+      "type": "pricing",
+      "htmlBytes": 31434,
+      "htmlGzipBytes": 8194,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25870
+    },
+    {
+      "path": "/privacy/",
+      "type": "other",
+      "htmlBytes": 33253,
+      "htmlGzipBytes": 9682,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/products/",
+      "type": "other",
+      "htmlBytes": 47400,
+      "htmlGzipBytes": 11174,
+      "referencedJsGzipBytes": 1835,
+      "referencedCssGzipBytes": 28753
+    },
+    {
+      "path": "/products/firewall/",
+      "type": "product",
+      "htmlBytes": 103181,
+      "htmlGzipBytes": 26299,
+      "referencedJsGzipBytes": 3215,
+      "referencedCssGzipBytes": 26903
+    },
+    {
+      "path": "/products/human-gate/",
+      "type": "product",
+      "htmlBytes": 88324,
+      "htmlGzipBytes": 23876,
+      "referencedJsGzipBytes": 2725,
+      "referencedCssGzipBytes": 26204
+    },
+    {
+      "path": "/products/ledger/",
+      "type": "product",
+      "htmlBytes": 96342,
+      "htmlGzipBytes": 25089,
+      "referencedJsGzipBytes": 3196,
+      "referencedCssGzipBytes": 26777
+    },
+    {
+      "path": "/products/risk-engine/",
+      "type": "product",
+      "htmlBytes": 98586,
+      "htmlGzipBytes": 25321,
+      "referencedJsGzipBytes": 3010,
+      "referencedCssGzipBytes": 26413
+    },
+    {
+      "path": "/products/secure-chat/",
+      "type": "product",
+      "htmlBytes": 92812,
+      "htmlGzipBytes": 24423,
+      "referencedJsGzipBytes": 3200,
+      "referencedCssGzipBytes": 26778
+    },
+    {
+      "path": "/resources/",
+      "type": "other",
+      "htmlBytes": 20001,
+      "htmlGzipBytes": 6000,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25246
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "type": "other",
+      "htmlBytes": 28654,
+      "htmlGzipBytes": 8165,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25246
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "type": "other",
+      "htmlBytes": 28928,
+      "htmlGzipBytes": 8466,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25246
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "type": "other",
+      "htmlBytes": 29488,
+      "htmlGzipBytes": 8338,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25246
+    },
+    {
+      "path": "/services/",
+      "type": "other",
+      "htmlBytes": 26222,
+      "htmlGzipBytes": 7402,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25304
+    },
+    {
+      "path": "/solutions/",
+      "type": "sector",
+      "htmlBytes": 22966,
+      "htmlGzipBytes": 6782,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 24392
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "type": "sector",
+      "htmlBytes": 32342,
+      "htmlGzipBytes": 8405,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26576
+    },
+    {
+      "path": "/solutions/finance/",
+      "type": "sector",
+      "htmlBytes": 35966,
+      "htmlGzipBytes": 8851,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26576
+    },
+    {
+      "path": "/solutions/government/",
+      "type": "sector",
+      "htmlBytes": 34307,
+      "htmlGzipBytes": 8640,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26576
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "type": "sector",
+      "htmlBytes": 32691,
+      "htmlGzipBytes": 8385,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26576
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "type": "sector",
+      "htmlBytes": 32008,
+      "htmlGzipBytes": 8390,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 26576
+    },
+    {
+      "path": "/terms/",
+      "type": "other",
+      "htmlBytes": 20350,
+      "htmlGzipBytes": 6228,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25079
+    },
+    {
+      "path": "/trust/",
+      "type": "other",
+      "htmlBytes": 33576,
+      "htmlGzipBytes": 8447,
+      "referencedJsGzipBytes": 7190,
+      "referencedCssGzipBytes": 25171
+    }
+  ],
+  "failures": []
+}

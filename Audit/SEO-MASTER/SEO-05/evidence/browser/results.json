@@ -1,0 +1,294 @@
+[
+  {
+    "slug": "firewall",
+    "scenario": "redact",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "slug": "risk-engine",
+    "scenario": "risk-critical",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "slug": "human-gate",
+    "scenario": "request-information",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "slug": "ledger",
+    "scenario": "approve",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "slug": "secure-chat",
+    "scenario": "restricted",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "slug": "home",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 320,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 360,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 390,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 768,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 1024,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 1440,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "home",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "firewall",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "risk-engine",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "human-gate",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "ledger",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "slug": "secure-chat",
+    "width": 1920,
+    "reducedMotion": true,
+    "status": "PASS"
+  },
+  {
+    "path": "/app/lab/firewall/",
+    "cache": "private, no-store, max-age=0",
+    "status": "PASS"
+  },
+  {
+    "path": "/auth/sign-in/",
+    "cache": "private, no-store, max-age=0",
+    "status": "PASS"
+  }
+]

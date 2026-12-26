@@ -1,4 +1,4 @@
-import { topics, products } from '../data/knowledge';
+import { topics, products } from '../data/knowledge-filters';
 import { matches } from './knowledge-search.mjs';
 
 type Entry = {

@@ -1,7 +1,7 @@
 <section class="cinematic-hero" aria-labelledby="hero-title">
   <div class="cinematic-hero__background" aria-hidden="true">
     <img class="cinematic-hero__poster" src="/media/brightai-hero-poster.jpg" width="1280" height="960" alt="" fetchpriority="high" />
-    <video class="cinematic-hero__video" data-hero-video data-src="/media/brightai-hero.mp4" muted playsinline preload="none" tabindex="-1"></video>
+    <video class="cinematic-hero__video" data-hero-video data-src="/media/brightai-hero.webm" data-fallback="/media/brightai-hero.mp4" muted playsinline preload="none" tabindex="-1"></video>
   </div>
   <div class="cinematic-hero__shade" aria-hidden="true"></div>
   <div class="cinematic-hero__content">
@@ -11,6 +11,7 @@
 </section>
 
 <script>
+  import { performanceProfile } from '../scripts/performance-profile';
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -30,10 +31,12 @@
       if (motion.matches) pause();
     });
     addEventListener('pagehide', pause);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
     const startVideo = () => {
-      if (motion.matches || !matchMedia('(min-width: 768px)').matches || !video.dataset.src) return;
+      if (document.hidden || motion.matches || performanceProfile() === 'lightweight'
+        || !matchMedia('(min-width: 768px)').matches || !video.dataset.src) return;
       if (video.getBoundingClientRect().bottom <= 0) return;
-      video.src = video.dataset.src;
+      video.src = video.canPlayType('video/webm; codecs="vp9"') ? video.dataset.src : video.dataset.fallback ?? '';
       void video.play().catch(() => { video.hidden = true; });
     };
     // The poster and text get the initial network and rendering budget.

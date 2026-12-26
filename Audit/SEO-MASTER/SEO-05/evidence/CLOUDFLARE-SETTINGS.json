@@ -1,0 +1,40 @@
+[
+  {
+    "id": "brotli",
+    "value": "on",
+    "modified_on": null,
+    "editable": true
+  },
+  {
+    "id": "browser_cache_ttl",
+    "value": 14400,
+    "modified_on": null,
+    "editable": true
+  },
+  {
+    "id": "cache_level",
+    "value": "aggressive",
+    "modified_on": null,
+    "editable": true
+  },
+  {
+    "id": "http2",
+    "value": "on",
+    "modified_on": null,
+    "editable": false
+  },
+  {
+    "id": "http3",
+    "value": "on",
+    "modified_on": null,
+    "editable": true
+  },
+  {
+    "id": "ssl",
+    "value": "strict",
+    "modified_on": "2026-12-15T22:53:10.173050Z",
+    "certificate_status": "active",
+    "validation_errors": [],
+    "editable": true
+  }
+]

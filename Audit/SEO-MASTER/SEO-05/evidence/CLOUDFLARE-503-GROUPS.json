@@ -1,0 +1,841 @@
+{
+  "data": {
+    "viewer": {
+      "zones": [
+        {
+          "httpRequestsAdaptiveGroups": [
+            {
+              "count": 6,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/approvals/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "ChromeMobile"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/docs/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/iso-42001-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "ChromeMobile"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/css/dashicons.css",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/firewall-advisory/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/pricing/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/js/jquery/jquery.js",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/sdaia-ai-ethics-self-assessment/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/option.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/prompt-injection/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/risk-advisory/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-content/themes/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/privacy-policy/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/admin-ajax.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/posts",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/post.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/firewall-advisory/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-content/plugins/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/oembed/1.0/embed",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/sitemap-0.xml",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/pages",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/option.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/en/sales-deck/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/pdpl-employee-data-rights-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/sitemap-0.xml",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 6,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/ai-real-estate-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/css/dashicons.css",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/docs/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/pdpl-employee-data-rights-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/functions.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/authors/brightai-team/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/load-scripts.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/authors/brightai-team/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/functions.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 11,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/posts",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/load-scripts.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "MobileSafari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/answer/ai-banking/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/class-wp.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/en/sales-deck/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-bias-fairness/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/version.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/authors/brightai-team/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/class-wp.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/lab/human-gate/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/wp/v2/pages",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/privacy/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/ads.txt",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-content/plugins/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/ai-real-estate-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/post.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/ai-vs-machine-learning-explained/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/answer/ai-banking/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/user.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-login.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/blog/ai-vs-machine-learning-explained/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/authors/brightai-team/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/sdaia-ai-ethics-self-assessment/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/pillars/safety/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/lab/human-gate/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-content/themes/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/pricing/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 8,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/approvals/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "ChromeMobile"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/ads.txt",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/sitemap-0.xml",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/ai-bias-fairness/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/iso-42001-saudi/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "ChromeMobile"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/pillars/safety/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 2,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "MobileSafari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-includes/version.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/load-styles.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/firewall-advisory/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/privacy/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 11,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Unknown"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/app/api/trial/workspace/firewall-advisory/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/admin-ajax.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/privacy-policy/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "GoogleBot"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-login.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Safari"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Firefox"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/knowledge/prompt-injection/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 5,
+              "dimensions": {
+                "clientRequestPath": "/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/load-styles.php",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/sitemap-0.xml",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-json/oembed/1.0/embed",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 0,
+                "userAgentBrowser": "Chrome"
+              }
+            },
+            {
+              "count": 1,
+              "dimensions": {
+                "clientRequestPath": "/wp-admin/",
+                "edgeResponseStatus": 503,
+                "originResponseStatus": 503,
+                "userAgentBrowser": "Chrome"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

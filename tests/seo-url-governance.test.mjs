@@ -84,7 +84,7 @@ test('legacy content recovery redirects stay one hop and preserve campaign queri
     ['/blog/ai-implementation-cost-saudi/', '/pricing/'],
     ['/cookie-policy/', '/privacy/'],
     ['/privacy-policy/', '/privacy/'],
-    ['/tools/ai-governance-controls/', '/compliance/'],
+    ['/tools/ai-governance-controls/', '/resources/responsibility-evidence-matrix/'],
   ]) {
     assert(manifest.redirects.some(row => row.source === source), source);
     for (const method of ['GET', 'HEAD']) {

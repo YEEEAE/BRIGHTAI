@@ -40,7 +40,7 @@ const assessmentStages = [
           <div class="risk-grid">
             {impacts.flatMap(impact => levels.map(likelihood => (
               <label class:list={[impact * likelihood >= 15 ? 'risk-high' : impact * likelihood >= 8 ? 'risk-middle' : 'risk-low']}>
-                <input type="radio" name="risk-cell" data-impact={impact} data-likelihood={likelihood} checked={impact === 4 && likelihood === 4} aria-label={`الأثر ${format.format(impact)}، الاحتمال ${format.format(likelihood)}`} />
+                <input type="radio" name="risk-cell" value={`${impact}-${likelihood}`} data-impact={impact} data-likelihood={likelihood} checked={impact === 4 && likelihood === 4} aria-label={`الأثر ${format.format(impact)}، الاحتمال ${format.format(likelihood)}`} />
                 <span aria-hidden="true">{format.format(impact * likelihood)}</span>
               </label>
             )))}
@@ -198,7 +198,6 @@ const assessmentStages = [
   .risk-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 24px 48px; line-height: 1.9; }
   @media (max-width: 760px) {
     .risk-landscape, .risk-sim, .risk-stages { grid-template-columns: minmax(0, 1fr); }
-    #risk-matrix, .risk-stages { display: none; }
     .risk-comparison { grid-row: 2; margin-block: 0; }
     .risk-context { border-inline-start: 0; border-block-start: 1px solid var(--edge); padding-inline-start: 0; }
   }
