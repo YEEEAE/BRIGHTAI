@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:seo"
+    ],
+    "exitCode": 1,
+    "log": "evidence/test-seo.log"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/seo-verify.mjs"
+    ],
+    "exitCode": 1,
+    "log": "evidence/seo-verify.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:links"
+    ],
+    "exitCode": 0,
+    "log": "evidence/test-links.log"
+  }
+]

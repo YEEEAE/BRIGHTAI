@@ -1,0 +1,7 @@
+capability,classification,evidence,limit
+فحص المدخل والمخرج,IMPLEMENTED AND VERIFIED,core.mjs، tests/firewall.test.mjs، tests/firewall-output.test.mjs,تحقق محلي، الحركة المدمجة فقط
+ربط القرار بمرجع السياسة,IMPLEMENTED AND VERIFIED,binding.mjs، tests/firewall-governance.test.mjs,حسب سياق التقييم المحلي
+التصعيد إلى Human Gate,CONFIGURATION DEPENDENT,escalation.mjs، tests/firewall-governance.test.mjs,إعداد وصلاحية وتكامل
+فرض قرار التقييم عبر تطبيق خارجي,INTEGRATION DEPENDENT,guarded-executions.ts,التطبيق يجب أن يمر عبر نقطة التكامل
+تشغيل مع بيانات مؤسسة,IMPLEMENTED BUT NOT VERIFIED,product-readiness.mjs,لا دليل قبول حي أو إتاحة إنتاجية
+عزل الشبكة أو منع جميع الهجمات,UNSUPPORTED,حدود المنتج المرئية,خارج نطاق طبقة فحص التطبيق

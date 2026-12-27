@@ -1,0 +1,3 @@
+source,destination,reason
+/docs/topics/ai-data-security/,/governance-lab/input-policy/,حالة تقييم المدخل
+/docs/topics/ai-data-security/,/governance-lab/output-review/,مراجعة أثر التنقيح

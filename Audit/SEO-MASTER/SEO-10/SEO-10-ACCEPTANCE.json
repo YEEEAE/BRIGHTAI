@@ -1,0 +1,291 @@
+{
+  "status": "PARTIAL",
+  "head": "4bf646d875d2759cf917d7b9567947230d3555ae",
+  "counts": {
+    "PASS": 13,
+    "PARTIAL": 22,
+    "NOT RUN": 5
+  },
+  "criteria": [
+    {
+      "id": "S10-01",
+      "criterion": "مراجعة المرجعية السابقة.",
+      "status": "PASS",
+      "evidence": "SEO-09-DEFERRED-GAP-CLOSURE.json",
+      "finding": "مراجعة تسليم SEO-09.1 وسجلاته وإعادة المحاكاة"
+    },
+    {
+      "id": "S10-02",
+      "criterion": "إغلاق النواقص المحلية المؤثرة.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "finding": "أضيف مسار التقييم، وحصة Firewall السياقية تراجعت"
+    },
+    {
+      "id": "S10-03",
+      "criterion": "التحقق من قدرات المنتج.",
+      "status": "PASS",
+      "evidence": "FIREWALL-PRODUCT-CAPABILITY-MATRIX.csv",
+      "finding": "32 اختبارًا محليًا وقيود الإتاحة مذكورة"
+    },
+    {
+      "id": "S10-04",
+      "criterion": "تحديد التموضع التجاري.",
+      "status": "PASS",
+      "evidence": "FIREWALL-KEYWORD-OWNERSHIP.csv",
+      "finding": "طبقة تطبيق السياسة على الحركة المتكاملة"
+    },
+    {
+      "id": "S10-05",
+      "criterion": "استخراج بيانات البحث السعودية.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-GSC-BASELINE.json",
+      "finding": "قياس GSC؛ حجم البحث وCPC وصعوبة الكلمات غير مقاسة"
+    },
+    {
+      "id": "S10-06",
+      "criterion": "بناء خط أساس GSC.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-GSC-BASELINE.json",
+      "finding": "الفترات والتقسيمات منفذة ولم ترجع تقسيمات العلامة صفوفًا"
+    },
+    {
+      "id": "S10-07",
+      "criterion": "تحليل المنافسين الفعليين.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-COMPETITOR-INTELLIGENCE.csv",
+      "finding": "عينة عامة بإشارات سعودية دون ضبط المكان والجهاز"
+    },
+    {
+      "id": "S10-08",
+      "criterion": "بناء Keyword Universe.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-KEYWORD-UNIVERSE.csv",
+      "finding": "قاموس مرشحات مع صفوف GSC المتاحة؛ حجم الطلب مفقود"
+    },
+    {
+      "id": "S10-09",
+      "criterion": "حماية ملكية الكلمات.",
+      "status": "PASS",
+      "evidence": "FIREWALL-RANKING-PROTECTION.json",
+      "finding": "الوجهة التجارية محفوظة"
+    },
+    {
+      "id": "S10-10",
+      "criterion": "حماية الترتيب الحالي.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-RANKING-PROTECTION.json",
+      "finding": "29/29 تحققت محليًا؛ مراتب الإنتاج غير مقاسة"
+    },
+    {
+      "id": "S10-11",
+      "criterion": "بناء Topical Authority Map.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-TOPICAL-AUTHORITY-MAP.json",
+      "finding": "ملاك موضوعات محليون؛ فرص الاستشهاد غير كاملة"
+    },
+    {
+      "id": "S10-12",
+      "criterion": "تحسين صفحة المنتج.",
+      "status": "PARTIAL",
+      "evidence": "evidence/marketing.log",
+      "finding": "تحقق 5011 كلمة وصفحة المنتج موروثة؛ التعديل الجديد في الدليل الداعم"
+    },
+    {
+      "id": "S10-13",
+      "criterion": "تحسين Search Snippets.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-CTR-OPTIMIZATION.csv",
+      "finding": "الإبقاء على العنوان المحمي؛ لا دليل CTR كافٍ للتعديل"
+    },
+    {
+      "id": "S10-14",
+      "criterion": "تحسين المحتوى التقني.",
+      "status": "PASS",
+      "evidence": "CHANGED-FILES.md",
+      "finding": "أضيفت خطوات تقييم التكامل واختبار القرار في الدليل"
+    },
+    {
+      "id": "S10-15",
+      "criterion": "توثيق التهديدات والضوابط.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-PRODUCT-CAPABILITY-MATRIX.csv",
+      "finding": "قدرات وحدود؛ مصفوفة ربط تهديدات كاملة غير موجودة"
+    },
+    {
+      "id": "S10-16",
+      "criterion": "دقة السياق التنظيمي السعودي.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-REGULATORY-MAPPING.csv",
+      "finding": "تصنيف أولي؛ بعض المصادر تحيل إلى بوابة الجهة"
+    },
+    {
+      "id": "S10-17",
+      "criterion": "تحسين الاستهداف القطاعي.",
+      "status": "NOT RUN",
+      "evidence": "SEO-10-EXECUTIVE-SUMMARY.md",
+      "finding": "لم تُعدّل الصفحات القطاعية"
+    },
+    {
+      "id": "S10-18",
+      "criterion": "تحسين السلطة الداخلية.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "finding": "تراجعت حصة السياق في المحاكاة"
+    },
+    {
+      "id": "S10-19",
+      "criterion": "إغلاق فجوات المحتوى المهمة.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-CONTENT-GAP-REGISTER.csv",
+      "finding": "فجوة التقييم مغلقة؛ بحث الفجوات الخارجي غير كامل"
+    },
+    {
+      "id": "S10-20",
+      "criterion": "إعداد الأصول القابلة للاستشهاد.",
+      "status": "PASS",
+      "evidence": "FIREWALL-LINKABLE-ASSETS-REGISTER.csv",
+      "finding": "قائمة عامة منشورة محليًا داخل دليل قائم"
+    },
+    {
+      "id": "S10-21",
+      "criterion": "تحليل الروابط الخلفية المتاحة.",
+      "status": "NOT RUN",
+      "evidence": "DEFERRED-GAPS-REGISTER.csv",
+      "finding": "لم يُستخرج جرد backlinks"
+    },
+    {
+      "id": "S10-22",
+      "criterion": "تحديد فرص الروابط الخارجية.",
+      "status": "NOT RUN",
+      "evidence": "DEFERRED-GAPS-REGISTER.csv",
+      "finding": "لا فرص تواصل مراجعة"
+    },
+    {
+      "id": "S10-23",
+      "criterion": "تحسين AEO.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-AEO-QUESTION-BANK.csv",
+      "finding": "40 سؤالًا بين مرئي ومرشح"
+    },
+    {
+      "id": "S10-24",
+      "criterion": "إجراء اختبارات GEO المتاحة.",
+      "status": "NOT RUN",
+      "evidence": "FIREWALL-GEO-BENCHMARK.json",
+      "finding": "الاختبارات المستقلة لم تنفذ"
+    },
+    {
+      "id": "S10-25",
+      "criterion": "تحسين قابلية الاستشهاد.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-LINKABLE-ASSETS-REGISTER.csv",
+      "finding": "قائمة مرئية، مع أدلة الاستشهاد خارجية مؤجلة"
+    },
+    {
+      "id": "S10-26",
+      "criterion": "تحسين Entity SEO.",
+      "status": "PASS",
+      "evidence": "FIREWALL-ENTITY-GRAPH.json",
+      "finding": "الكيانات الموروثة مستخرجة من HTML"
+    },
+    {
+      "id": "S10-27",
+      "criterion": "التحقق من Structured Data.",
+      "status": "PASS",
+      "evidence": "FIREWALL-STRUCTURED-DATA-VALIDATION.json",
+      "finding": "تحليل JSON-LD والتحقق التشغيلي"
+    },
+    {
+      "id": "S10-28",
+      "criterion": "تحسين المصداقية والأدلة.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-PRODUCT-CAPABILITY-MATRIX.csv",
+      "finding": "أدلة محلية وحدود معروفة؛ لا إثبات قبول إنتاجي"
+    },
+    {
+      "id": "S10-29",
+      "criterion": "تحسين رحلة التحويل.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-CONVERSION-AUDIT.json",
+      "finding": "مسار الاستخدام وCTA ناجحان محليًا"
+    },
+    {
+      "id": "S10-30",
+      "criterion": "التحقق من القياس والتحليلات.",
+      "status": "NOT RUN",
+      "evidence": "DEFERRED-GAPS-REGISTER.csv",
+      "finding": "لم تُراجع أحداث التحويل فعليًا"
+    },
+    {
+      "id": "S10-31",
+      "criterion": "المحافظة على Technical SEO.",
+      "status": "PASS",
+      "evidence": "evidence/verify.log",
+      "finding": "83 صفحة و509 تحويلات وصفر مانع"
+    },
+    {
+      "id": "S10-32",
+      "criterion": "المحافظة على التصميم والأداء.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-VISUAL-REGRESSION.json",
+      "finding": "فحوص متصفح وأداء محلي؛ مقارنة بكسلية ومقاييس حقل غائبة"
+    },
+    {
+      "id": "S10-33",
+      "criterion": "تنفيذ الفرص الأعلى أولوية.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-OPPORTUNITY-PRIORITIES.csv",
+      "finding": "ترتيب تحريري؛ بيانات صيغة 100 غير كافية"
+    },
+    {
+      "id": "S10-34",
+      "criterion": "إعداد Authority Scorecard.",
+      "status": "PARTIAL",
+      "evidence": "FIREWALL-AUTHORITY-SCORECARD.json",
+      "finding": "الأوزان مسجلة والتقييمات غير المثبتة فارغة"
+    },
+    {
+      "id": "S10-35",
+      "criterion": "التنفيذ البرمجي الفعلي.",
+      "status": "PASS",
+      "evidence": "CHANGED-FILES.md",
+      "finding": "تنفيذ في دليل منشور ضمن Astro"
+    },
+    {
+      "id": "S10-36",
+      "criterion": "نجاح اختبارات الانحدار.",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "finding": "التسع حزم المنفذة خرجت بصفر؛ المقارنة البصرية منفصلة"
+    },
+    {
+      "id": "S10-37",
+      "criterion": "اكتمال المخرجات.",
+      "status": "PARTIAL",
+      "evidence": "EVIDENCE-INDEX.json",
+      "finding": "جرد الروابط الخارجية وسجل الفرص الخارجية غير مكتملين"
+    },
+    {
+      "id": "S10-38",
+      "criterion": "سلامة الأدلة.",
+      "status": "PASS",
+      "evidence": "EVIDENCE-INDEX.json",
+      "finding": "بصمات الملفات المرفقة"
+    },
+    {
+      "id": "S10-39",
+      "criterion": "حماية المختبر والمسارات الخاصة.",
+      "status": "PASS",
+      "evidence": "evidence/security.log",
+      "finding": "حماية المختبر والمصادقة والمسارات الخاصة محليًا"
+    },
+    {
+      "id": "S10-40",
+      "criterion": "تسليم المرحلة التالية.",
+      "status": "PARTIAL",
+      "evidence": "SEO-11-EXECUTION-HANDOFF.md",
+      "finding": "تسليم مشروط ببوابة الإغلاق"
+    }
+  ]
+}

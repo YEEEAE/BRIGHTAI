@@ -1,0 +1,41 @@
+question,destination,status
+كيف يفحص جدار حماية الذكاء الاصطناعي الطلب قبل وبعد النموذج؟,/products/firewall/,VISIBLE
+ما معايير اختيار أداة حماية مدخلات ومخرجات الذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+ما الأدلة التي ينبغي طلبها عند تقييم Firewall قبل التعاقد؟,/products/firewall/,VISIBLE
+كيف يرتبط Firewall بحوكمة البيانات في السعودية؟,/products/firewall/,VISIBLE
+ما حدود حلول حماية مدخلات ومخرجات الذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+كيف يقارن المشتري بين حلول جدار حماية الذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+كيف يختبر الفريق Firewall قبل التعاقد؟,/products/firewall/,VISIBLE
+من يوافق على سياسات Firewall وكيف تُراجع؟,/products/firewall/,VISIBLE
+ما هو جدار حماية الذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+هل يوجد جدار حماية مخصص للذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+كيف تحمي الملكية الفكرية عند استخدام الذكاء الاصطناعي؟,/products/firewall/,VISIBLE
+ما الفرق بين حماية الطلب وحماية الشبكة؟,/products/firewall/,VISIBLE
+كيف أختار تطبيقًا واحدًا لبدء تقييم Firewall؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+أين يوضع فحص الطلب في بنية التطبيق؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+أين يُفحص الرد قبل عرضه؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+ما الإجراء عند توقف خدمة الفحص؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+من يملك السياسة عند الربط؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+متى أحتاج إلى تحذير بدل الحجب؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+متى يكون التنقيح مناسبًا؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+كيف أعرف أن التنقيح أبقى المعنى؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+كيف يُختبر طلب اصطناعي مسموح؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+متى يُحال الطلب إلى مراجع؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+كيف أتحقق من صلاحيات المراجع؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+ما دليل اختبار قرار الحجب؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+أين أدوّن سبب القرار؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+كيف أسجل نسخة السياسة مع العينة؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+كيف أعالج نتيجة تختلف عن التوقع؟,/docs/topics/ai-data-security/,EDITORIAL CANDIDATE
+هل يحمي حسابات عامة خارج تكاملي؟,/products/firewall/,EDITORIAL CANDIDATE
+هل يغني عن جدار حماية الشبكة؟,/products/firewall/,EDITORIAL CANDIDATE
+ما الفرق بين WAF وFirewall للنموذج؟,/products/firewall/,EDITORIAL CANDIDATE
+كيف يكمل أدوات DLP؟,/products/firewall/,EDITORIAL CANDIDATE
+ما الفرق بينه وبين Secure Chat؟,/products/firewall/,EDITORIAL CANDIDATE
+كيف يرتبط بتقييم المخاطر؟,/products/firewall/,EDITORIAL CANDIDATE
+هل تجربة المختبر تستخدم بيانات حقيقية؟,/products/firewall/,EDITORIAL CANDIDATE
+ما سعر البداية المعروض للمنتج؟,/products/firewall/,EDITORIAL CANDIDATE
+هل العرض يشمل تكلفة الدمج؟,/products/firewall/,EDITORIAL CANDIDATE
+كيف أطلب تقييمًا مؤسسيًا؟,/products/firewall/,EDITORIAL CANDIDATE
+هل يمكن الجزم بالامتثال قبل مراجعة نطاق الاستخدام؟,/products/firewall/,EDITORIAL CANDIDATE
+ماذا تعني ضوابط NCA ضمن نطاقي؟,/products/firewall/,EDITORIAL CANDIDATE
+كيف أخطط لفحص بيانات وهمية في خدمة عملاء؟,/products/firewall/,EDITORIAL CANDIDATE

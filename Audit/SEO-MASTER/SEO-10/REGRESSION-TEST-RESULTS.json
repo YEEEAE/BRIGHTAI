@@ -1,0 +1,92 @@
+[
+  {
+    "id": "seo",
+    "command": [
+      "npm",
+      "run",
+      "test:seo"
+    ],
+    "exitCode": 0,
+    "log": "evidence/seo.log"
+  },
+  {
+    "id": "verify",
+    "command": [
+      "node",
+      "scripts/seo-verify.mjs"
+    ],
+    "exitCode": 0,
+    "log": "evidence/verify.log"
+  },
+  {
+    "id": "links",
+    "command": [
+      "npm",
+      "run",
+      "test:links"
+    ],
+    "exitCode": 0,
+    "log": "evidence/links.log"
+  },
+  {
+    "id": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "log": "evidence/typecheck.log"
+  },
+  {
+    "id": "firewall",
+    "command": [
+      "node",
+      "--test",
+      "tests/firewall.test.mjs",
+      "tests/firewall-output.test.mjs",
+      "tests/firewall-governance.test.mjs"
+    ],
+    "exitCode": 0,
+    "log": "evidence/firewall.log"
+  },
+  {
+    "id": "marketing",
+    "command": [
+      "node",
+      "tests/product-marketing-acceptance.mjs"
+    ],
+    "exitCode": 0,
+    "log": "evidence/marketing.log"
+  },
+  {
+    "id": "security",
+    "command": [
+      "npm",
+      "run",
+      "test:security:smoke"
+    ],
+    "exitCode": 0,
+    "log": "evidence/security.log"
+  },
+  {
+    "id": "accessibility",
+    "command": [
+      "npm",
+      "run",
+      "test:accessibility:smoke"
+    ],
+    "exitCode": 0,
+    "log": "evidence/accessibility.log"
+  },
+  {
+    "id": "performance",
+    "command": [
+      "npm",
+      "run",
+      "seo:performance:verify"
+    ],
+    "exitCode": 0,
+    "log": "evidence/performance.log"
+  }
+]

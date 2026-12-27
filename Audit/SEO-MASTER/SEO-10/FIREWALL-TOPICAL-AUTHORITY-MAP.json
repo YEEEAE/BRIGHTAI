@@ -1,0 +1,47 @@
+[
+  {
+    "topic": "الشراء",
+    "owner": "/products/firewall/",
+    "content": "عرض المنتج وتجربة اصطناعية"
+  },
+  {
+    "topic": "تقنية الفحص",
+    "owner": "/docs/topics/ai-data-security/",
+    "content": "قائمة تقييم قبل الربط"
+  },
+  {
+    "topic": "تهديدات التطبيقات",
+    "owner": "/knowledge/prompt-injection/",
+    "content": "حقن التعليمات والدفاع متعدد الطبقات"
+  },
+  {
+    "topic": "حماية البيانات",
+    "owner": "/knowledge/data-classification-for-ai/",
+    "content": "اقرأ سياسة الفئة قبل اختيار الأداة"
+  },
+  {
+    "topic": "تطبيق السياسة",
+    "owner": "/governance-lab/input-policy/",
+    "content": "أمثلة اختبار المدخل"
+  },
+  {
+    "topic": "مراجعة الرد",
+    "owner": "/governance-lab/output-review/",
+    "content": "أمثلة تنقيح المخرج"
+  },
+  {
+    "topic": "القطاع المالي",
+    "owner": "/solutions/finance/",
+    "content": "صلاحية الوجهة وأثر القرار"
+  },
+  {
+    "topic": "السياق التنظيمي",
+    "owner": "/knowledge/ai-cybersecurity-nca/",
+    "content": "ضوابط الجهة وفق نطاقها"
+  },
+  {
+    "topic": "الاستجابة للحوادث",
+    "owner": "/knowledge/data-breach-72-hours-ai/",
+    "content": "يبقى مالكًا للاحتواء والإخطار"
+  }
+]

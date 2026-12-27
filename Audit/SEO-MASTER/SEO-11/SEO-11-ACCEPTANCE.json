@@ -1,0 +1,341 @@
+{
+  "status": "BLOCKED",
+  "criteria": [
+    {
+      "id": "S11-01",
+      "criterion": "التحقق من SEO-10.",
+      "status": "PASS",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-02",
+      "criterion": "إغلاق النواقص السابقة المؤثرة.",
+      "status": "BLOCKED",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-03",
+      "criterion": "التحقق من قدرات Risk Engine.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-04",
+      "criterion": "تحديد التموضع التجاري.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-05",
+      "criterion": "استخراج بيانات البحث السعودية.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-06",
+      "criterion": "إنشاء GSC Baseline.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-07",
+      "criterion": "تحليل المنافسين الفعليين.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-08",
+      "criterion": "بناء Keyword Universe.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-09",
+      "criterion": "حماية ملكية الكلمات.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-10",
+      "criterion": "حماية الترتيب الحالي.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-11",
+      "criterion": "بناء Topical Authority Map.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-12",
+      "criterion": "تحسين صفحة المنتج.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-13",
+      "criterion": "المحافظة على 5000 كلمة مفيدة.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-14",
+      "criterion": "دقة منهجية المخاطر.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-15",
+      "criterion": "بناء Risk Taxonomy.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-16",
+      "criterion": "التحقق من السياق التنظيمي.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-17",
+      "criterion": "تحسين الاستهداف القطاعي.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-18",
+      "criterion": "تحسين السلطة الداخلية.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-19",
+      "criterion": "إغلاق فجوات المحتوى.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-20",
+      "criterion": "إعداد Linkable Assets.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-21",
+      "criterion": "تحليل الروابط الخلفية المتاحة.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-22",
+      "criterion": "تحديد فرص الروابط الخارجية.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-23",
+      "criterion": "تحسين AEO.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-24",
+      "criterion": "إجراء اختبارات GEO المتاحة.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-25",
+      "criterion": "تحسين قابلية الاستشهاد.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-26",
+      "criterion": "تحسين Entity SEO.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-27",
+      "criterion": "صحة Structured Data.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-28",
+      "criterion": "تعزيز المصداقية.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-29",
+      "criterion": "تحسين CTR Readiness.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-30",
+      "criterion": "تحسين رحلة التحويل.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-31",
+      "criterion": "التحقق من التحليلات.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-32",
+      "criterion": "حماية Technical SEO.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-33",
+      "criterion": "حماية التصميم والأداء.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-34",
+      "criterion": "ترتيب الفرص وتنفيذها.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-35",
+      "criterion": "إعداد Authority Scorecard.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-36",
+      "criterion": "التنفيذ البرمجي الفعلي.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-37",
+      "criterion": "نجاح اختبارات الانحدار.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-38",
+      "criterion": "اكتمال المخرجات.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-39",
+      "criterion": "سلامة الأدلة.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-40",
+      "criterion": "حماية محرك المخاطر.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-41",
+      "criterion": "حماية المختبر والمسارات الخاصة.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    },
+    {
+      "id": "S11-42",
+      "criterion": "التسليم إلى SEO-12.",
+      "status": "NOT RUN",
+      "evidence": [
+        "SEO-10-VERIFICATION-GATE.json"
+      ]
+    }
+  ]
+}

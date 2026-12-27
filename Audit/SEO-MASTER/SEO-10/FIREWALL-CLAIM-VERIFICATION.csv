@@ -1,0 +1,5 @@
+product,claim,claim_location,source_evidence,test_evidence,availability,notes
+firewall,يفحص Firewall المدخل والمخرج ويعيد ALLOW/WARN/REDACT/ESCALATE/DENY,/products/firewall/,"src/server/firewall/core.mjs actions=[ALLOW,WARN,REDACT,ESCALATE,DENY]؛ service/guard/escalation","tests/firewall.test.mjs, firewall-output.test.mjs, firewall-governance.test.mjs ضمن 111/111 PASS",VERIFIED AVAILABLE,التحقق مخبري/وحدوي؛ الإتاحة للمؤسسة غير مثبتة
+firewall,قرار الحماية مرتبط بالسياسة ونسختها,/products/firewall/,src/server/firewall/binding.mjs policyReference/decisionFingerprint؛ governance,tests/firewall-governance.test.mjs PASS,VERIFIED AVAILABLE,يعمل ضمن إعداد التكامل والسياسة
+firewall,تصعيد الاستثناء إلى مراجعة بشرية عبر Human Gate,/products/firewall/,src/server/firewall/escalation.mjs; binding reviewCommitment/reviewGrant,tests/firewall-governance.test.mjs PASS,CONFIGURATION DEPENDENT,يتطلب سياسة وربط مفاتيح/صلاحيات المراجعة
+firewall,يمنع كل هجمات حقن التعليمات أو يعزل الشبكة,ليست claim على الصفحة,حدود الصفحة تنص على عدم كفاية طبقة واحدة وعزل الصلاحيات؛ لا وحدة شبكة في firewall,لا يوجد اختبار يدعي المنع المطلق,UNSUPPORTED,لا يجوز تسويقه كذلك

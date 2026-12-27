@@ -1,0 +1,36 @@
+query,cluster,editorial_owner,intent,gsc_impressions,gsc_clicks,gsc_position,evidence_type
+جدار حماية الذكاء الاصطناعي,Commercial,/products/firewall/,commercial,2,0,9.5,cross-URL GSC
+AI Firewall,Commercial,/products/firewall/,commercial,2,0,51,cross-URL GSC
+LLM Firewall,Commercial,/products/firewall/,commercial,,,,editorial candidate
+Enterprise AI Firewall,Commercial,/products/firewall/,commercial,,,,editorial candidate
+AI Security Gateway,Commercial,/products/firewall/,commercial,,,,editorial candidate
+حلول حماية الذكاء الاصطناعي للشركات,Commercial,/products/firewall/,commercial,,,,editorial candidate
+أمن الذكاء الاصطناعي,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+حماية النماذج اللغوية,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+LLM Security,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+Generative AI Security,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+AI Guardrails,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+AI Application Security,AI Security,/docs/topics/ai-data-security/,informational,,,,editorial candidate
+Prompt Injection,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+حقن التعليمات,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+حقن البرومبت,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+Jailbreak Protection,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+System Prompt Leakage,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+AI Data Leakage,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+Sensitive Data Exposure,Threat Protection,/knowledge/prompt-injection/,informational,,,,editorial candidate
+منع تسرب البيانات عبر الذكاء الاصطناعي,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+حماية البيانات الشخصية,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+PII Detection,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+AI Data Loss Prevention,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+تصنيف البيانات,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+تنقيح البيانات الحساسة,Data Governance,/knowledge/data-classification-for-ai/,informational,,,,editorial candidate
+حماية استخدام ChatGPT في الشركات,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational,,,,editorial candidate
+سياسات استخدام الذكاء الاصطناعي,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational,,,,editorial candidate
+Shadow AI,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational,,,,editorial candidate
+حماية التطبيقات المعتمدة على النماذج اللغوية,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational,,,,editorial candidate
+ضوابط استخدام الذكاء الاصطناعي للمؤسسات,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational,,,,editorial candidate
+جدار حماية الذكاء الاصطناعي في السعودية,Saudi Market,/products/firewall/,commercial,,,,editorial candidate
+أمن الذكاء الاصطناعي للشركات السعودية,Saudi Market,/products/firewall/,commercial,,,,editorial candidate
+حلول حماية الذكاء الاصطناعي للجهات الحكومية,Saudi Market,/products/firewall/,commercial,,,,editorial candidate
+حماية الذكاء الاصطناعي للمصارف,Saudi Market,/products/firewall/,commercial,,,,editorial candidate
+حماية البيانات في تطبيقات الذكاء الاصطناعي الصحية,Saudi Market,/products/firewall/,commercial,,,,editorial candidate

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "SEO-10-VERIFICATION-GATE.json",
+    "sha256": "24e903c8e3a387df274247373660f37cc82db326f870d58024ffbddd73decf53"
+  },
+  {
+    "path": "SEO-11-ACCEPTANCE.json",
+    "sha256": "c63bd3b743bd304a47a981758b57a993ed439993542b1f709ae53e258dbfee99"
+  },
+  {
+    "path": "SEO-11-EXECUTIVE-SUMMARY.md",
+    "sha256": "71a4014c3a7bd3fe8396d22a049d91254210fc4e45cae17027527452b125141a"
+  },
+  {
+    "path": "evidence/local-checks.json",
+    "sha256": "732891e1bdef2a4c430a3669c9c75c171b57c5cd58c4ac9fb8b560e385fad01b"
+  },
+  {
+    "path": "evidence/loopback-exit-codes.txt",
+    "sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262"
+  },
+  {
+    "path": "evidence/seo-verify-loopback.log",
+    "sha256": "80f2be47fa8550803b7bcae72d18c7af1867781726126f19382d1a4049efae5d"
+  },
+  {
+    "path": "evidence/seo-verify.log",
+    "sha256": "27a2a6aaab208a199ab19c068fa31fdc61cf5522cc3da04e36a27213f3ab9a32"
+  },
+  {
+    "path": "evidence/sitemap-loopback.log",
+    "sha256": "1ccf37e5209b832af47ec31d1e2c335b059430235574b50210545b2e94d15c9a"
+  },
+  {
+    "path": "evidence/test-links.log",
+    "sha256": "566f2a0f1d1804ec8222e1c376cbf65abeb70eeb0085a36f6d105f94d6bcb5ad"
+  },
+  {
+    "path": "evidence/test-seo.log",
+    "sha256": "06dd290844db7ba561d850f41e62bd49da14447cf76cfed3cf93b0d2555ad12b"
+  }
+]

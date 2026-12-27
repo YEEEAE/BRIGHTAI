@@ -1,0 +1,1189 @@
+[
+  {
+    "label": "7d",
+    "args": {
+      "start_date": "2026-12-18",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "7d",
+    "args": {
+      "start_date": "2026-12-18",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "7d",
+    "args": {
+      "start_date": "2026-12-18",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "28d",
+    "args": {
+      "start_date": "2026-11-27",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "28d",
+    "args": {
+      "start_date": "2026-11-27",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "28d",
+    "args": {
+      "start_date": "2026-11-27",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9.5
+        }
+      ],
+      "row_count": 3,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "90d",
+    "args": {
+      "start_date": "2026-09-26",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "egy"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 8.333333333333332
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "90d",
+    "args": {
+      "start_date": "2026-09-26",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "90d",
+    "args": {
+      "start_date": "2026-09-26",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 9
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "6m",
+    "args": {
+      "start_date": "2026-06-25",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 9
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "6m",
+    "args": {
+      "start_date": "2026-06-25",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "egy"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 8.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "tha"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 96
+        }
+      ],
+      "row_count": 5,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "6m",
+    "args": {
+      "start_date": "2026-06-25",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "12m",
+    "args": {
+      "start_date": "2025-12-25",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "egy"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 8.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "tha"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 96
+        }
+      ],
+      "row_count": 5,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "12m",
+    "args": {
+      "start_date": "2025-12-25",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 9
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "12m",
+    "args": {
+      "start_date": "2025-12-25",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "16m",
+    "args": {
+      "start_date": "2025-08-28",
+      "dimensions": [
+        "page",
+        "country"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "egy"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 8.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "tha"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 96
+        }
+      ],
+      "row_count": 5,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-08-28",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "16m",
+    "args": {
+      "start_date": "2025-08-28",
+      "dimensions": [
+        "page",
+        "device"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 9
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-08-28",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      }
+    },
+    "error": false
+  },
+  {
+    "label": "16m",
+    "args": {
+      "start_date": "2025-08-28",
+      "dimensions": [
+        "page",
+        "brandedClassification"
+      ]
+    },
+    "result": {
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-08-28",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "brandedClassification"
+        ],
+        "row_limit": 200,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+    },
+    "error": false
+  },
+  {
+    "label": "90d-AI",
+    "args": {
+      "start_date": "2026-09-26",
+      "dimensions": [
+        "page",
+        "country"
+      ],
+      "scope": "generativeAi"
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "egy"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "irq"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "jor"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "omn"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "qat"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "syr"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0
+        }
+      ],
+      "row_count": 7,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "row_limit": 200,
+        "scope": "generativeAi",
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "/(products/firewall|solutions/ai-firewall|answer/ai-firewall-saudi-ar)/?$"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-24"
+      },
+      "generative_ai_note": "Generative AI performance only: AI Overviews and AI Mode in Search, or Discover's generative AI features. Google has this data from 2026-05-18. Rows carry no average position, and a period without AI impressions has no rows."
+    },
+    "error": false
+  }
+]

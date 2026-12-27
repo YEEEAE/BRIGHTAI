@@ -1,0 +1,6 @@
+entity,role,source,observed_scope
+Check Point AI Guardrails,تجاري مباشر محتمل,https://docs.lakera.ai/guard,فحص وقت التشغيل عبر Guard API
+Cisco AI Defense,تجاري أوسع,https://www.cisco.com/c/ar_ae/products/collateral/security/ai-defense/ai-defense-so.html,حواجز وقت التشغيل وإدارة مخاطر دورة الحياة
+Radware LLM Firewall,تجاري مباشر محتمل,https://www.radware.com/products/llm-firewall/,ضوابط على مستوى طلبات النموذج
+Azure Firewall Prompt Threat Protection,تجاري مجاور,https://learn.microsoft.com/en-us/azure/firewall/prompt-threat-protection,حماية عند مسار الشبكة، معاينة
+Zscaler,مرجع معرفي في عينة البحث,https://www.zscaler.com/zpedia/ai-firewall,صفحة تعريف وتقارن NGFW وWAF وDLP

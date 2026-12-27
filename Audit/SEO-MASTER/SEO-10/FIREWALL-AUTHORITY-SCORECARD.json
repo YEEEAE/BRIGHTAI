@@ -1,0 +1,75 @@
+{
+  "status": "PARTIAL",
+  "maximum": 100,
+  "localReadinessScore": null,
+  "externalAuthorityScore": null,
+  "axes": [
+    {
+      "name": "Technical SEO",
+      "weight": 12,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Keyword Targeting",
+      "weight": 12,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Content Quality",
+      "weight": 12,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Topical Authority",
+      "weight": 15,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Internal Authority",
+      "weight": 8,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Backlink Authority",
+      "weight": 12,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "AEO",
+      "weight": 8,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "GEO",
+      "weight": 8,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Entity SEO",
+      "weight": 5,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Saudi Relevance",
+      "weight": 5,
+      "before": null,
+      "after": null
+    },
+    {
+      "name": "Performance and CRO",
+      "weight": 3,
+      "before": null,
+      "after": null
+    }
+  ],
+  "reason": "لا يوجد مقياس عددي متسق مع أدلة لكل المحاور؛ تعرض المقارنة الرقمية للسلطة الداخلية في ملف مستقل."
+}

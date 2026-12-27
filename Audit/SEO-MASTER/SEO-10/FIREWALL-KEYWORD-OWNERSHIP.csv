@@ -1,0 +1,36 @@
+query,cluster,owner,intent
+جدار حماية الذكاء الاصطناعي,Commercial,/products/firewall/,commercial
+AI Firewall,Commercial,/products/firewall/,commercial
+LLM Firewall,Commercial,/products/firewall/,commercial
+Enterprise AI Firewall,Commercial,/products/firewall/,commercial
+AI Security Gateway,Commercial,/products/firewall/,commercial
+حلول حماية الذكاء الاصطناعي للشركات,Commercial,/products/firewall/,commercial
+أمن الذكاء الاصطناعي,AI Security,/docs/topics/ai-data-security/,informational
+حماية النماذج اللغوية,AI Security,/docs/topics/ai-data-security/,informational
+LLM Security,AI Security,/docs/topics/ai-data-security/,informational
+Generative AI Security,AI Security,/docs/topics/ai-data-security/,informational
+AI Guardrails,AI Security,/docs/topics/ai-data-security/,informational
+AI Application Security,AI Security,/docs/topics/ai-data-security/,informational
+Prompt Injection,Threat Protection,/knowledge/prompt-injection/,informational
+حقن التعليمات,Threat Protection,/knowledge/prompt-injection/,informational
+حقن البرومبت,Threat Protection,/knowledge/prompt-injection/,informational
+Jailbreak Protection,Threat Protection,/knowledge/prompt-injection/,informational
+System Prompt Leakage,Threat Protection,/knowledge/prompt-injection/,informational
+AI Data Leakage,Threat Protection,/knowledge/prompt-injection/,informational
+Sensitive Data Exposure,Threat Protection,/knowledge/prompt-injection/,informational
+منع تسرب البيانات عبر الذكاء الاصطناعي,Data Governance,/knowledge/data-classification-for-ai/,informational
+حماية البيانات الشخصية,Data Governance,/knowledge/data-classification-for-ai/,informational
+PII Detection,Data Governance,/knowledge/data-classification-for-ai/,informational
+AI Data Loss Prevention,Data Governance,/knowledge/data-classification-for-ai/,informational
+تصنيف البيانات,Data Governance,/knowledge/data-classification-for-ai/,informational
+تنقيح البيانات الحساسة,Data Governance,/knowledge/data-classification-for-ai/,informational
+حماية استخدام ChatGPT في الشركات,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational
+سياسات استخدام الذكاء الاصطناعي,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational
+Shadow AI,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational
+حماية التطبيقات المعتمدة على النماذج اللغوية,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational
+ضوابط استخدام الذكاء الاصطناعي للمؤسسات,Enterprise Adoption,/knowledge/protect-company-data-chatgpt/,informational
+جدار حماية الذكاء الاصطناعي في السعودية,Saudi Market,/products/firewall/,commercial
+أمن الذكاء الاصطناعي للشركات السعودية,Saudi Market,/products/firewall/,commercial
+حلول حماية الذكاء الاصطناعي للجهات الحكومية,Saudi Market,/products/firewall/,commercial
+حماية الذكاء الاصطناعي للمصارف,Saudi Market,/products/firewall/,commercial
+حماية البيانات في تطبيقات الذكاء الاصطناعي الصحية,Saudi Market,/products/firewall/,commercial

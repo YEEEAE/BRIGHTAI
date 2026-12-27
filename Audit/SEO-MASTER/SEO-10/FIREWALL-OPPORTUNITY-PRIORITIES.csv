@@ -1,0 +1,4 @@
+opportunity,status,editorial_priority,confidence,demand,weighted_score,evidence
+قائمة جاهزية الربط,IMPLEMENTED,high,medium,,,/docs/topics/ai-data-security/
+تغيير عنوان محمي,KEEP,low,low,,,FIREWALL-RANKING-PROTECTION.json
+مسح الروابط العميقة,DEFERRED,medium,unmeasured,,,requires backlink data

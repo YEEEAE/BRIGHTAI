@@ -1,0 +1,13 @@
+{
+  "liveTests": "NOT RUN",
+  "providerSlice": "FIREWALL-GSC-BASELINE.json",
+  "note": "ظهور generativeAi في GSC لا يثبت الاستشهاد أو نص الإجابة",
+  "engines": [
+    "ChatGPT Search",
+    "Google AI Overviews",
+    "Google AI Mode",
+    "Gemini",
+    "Perplexity",
+    "Copilot"
+  ]
+}

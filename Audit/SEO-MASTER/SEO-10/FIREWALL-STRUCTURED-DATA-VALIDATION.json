@@ -1,0 +1,187 @@
+{
+  "status": "PASS LOCAL HTML parsing and SEO checks",
+  "documents": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://brightai.live/#organization",
+          "name": "مؤسسة مُشرقة BRIGHT AI",
+          "alternateName": [
+            "BRIGHT AI",
+            "BRIGHTAI"
+          ],
+          "description": "هوية متخصصة في حوكمة وأمان الذكاء الاصطناعي، ومنظومة AIGAS للمنتجات الموجهة للجهات الحكومية والقطاع الخاص السعودي.",
+          "url": "https://brightai.live/",
+          "logo": "https://brightai.live/images/brightai-logo.png",
+          "areaServed": {
+            "@type": "Country",
+            "name": "المملكة العربية السعودية"
+          },
+          "knowsLanguage": [
+            "ar-SA",
+            "en"
+          ],
+          "hasPart": [
+            {
+              "@id": "https://brightai.live/products/firewall/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/risk-engine/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/human-gate/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/ledger/#software"
+            },
+            {
+              "@id": "https://brightai.live/products/secure-chat/#software"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://brightai.live/#website",
+          "publisher": {
+            "@id": "https://brightai.live/#organization"
+          },
+          "name": "BRIGHTAI",
+          "url": "https://brightai.live/",
+          "inLanguage": "ar-SA"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://brightai.live/products/firewall/",
+          "url": "https://brightai.live/products/firewall/",
+          "name": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+          "description": "AIGAS Firewall جدار حماية الذكاء الاصطناعي: يفحص طلبات ومخرجات النماذج وفق سياسة منشأتك ويسجّل قرار الحماية. جرّب المختبر ببيانات اصطناعية وراجع سعر البداية.",
+          "inLanguage": "ar-SA",
+          "isPartOf": {
+            "@id": "https://brightai.live/#website"
+          },
+          "publisher": {
+            "@id": "https://brightai.live/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://brightai.live/products/firewall/#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://brightai.live/products/firewall/#faq"
+          },
+          "about": [
+            {
+              "@id": "https://brightai.live/#aigas"
+            },
+            {
+              "@id": "https://brightai.live/products/firewall/#software"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://brightai.live/products/firewall/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "الرئيسية",
+              "item": "https://brightai.live/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "المنتجات",
+              "item": "https://brightai.live/products/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AIGAS Firewall",
+              "item": "https://brightai.live/products/firewall/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://brightai.live/products/firewall/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "ما هو جدار حماية الذكاء الاصطناعي؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "جدار حماية الذكاء الاصطناعي طبقة قرار بين تطبيق المنشأة والنموذج أو المورد: تفحص المدخلات والمخرجات وفق سياسة، ثم تسمح أو تنقح أو تطلب مراجعة أو تحظر. يختلف عن جدار حماية الشبكة لأنه يتعامل مع سياق الطلب والمحتوى، ويحتاج هوية وصلاحية وسجلًا. لا توجد طبقة تضمن اكتشاف كل هجوم أو تسريب."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "هل يوجد جدار حماية مخصص للذكاء الاصطناعي؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "نعم، ظهرت فئة أدوات تعمل عند نقطة تكامل الطلب أو عبر وكيل، وتتفاوت في نطاق الفحص وسهولة التجاوز وجودة السجل. تجربة AIGAS Firewall متاحة الآن ببيانات اصطناعية. عند التقييم اطلب سيناريوهات اختبار للسماح والحظر والتنقيح والتصعيد، وحدود الحالات التي لا تمر عبر الأداة."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "كيف تحمي الملكية الفكرية عند استخدام الذكاء الاصطناعي؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ابدأ بتصنيف ما يجوز إدخاله: كود خاص، أسرار تجارية، بيانات عملاء وعقود لا تُرسل إلى أداة غير معتمدة. راجع شروط المورد وحقوق الاستخدام والاحتفاظ، وقلل المحتوى إلى الحد اللازم، ووثق القنوات والحسابات المعتمدة. الضابط التنظيمي لا يغني عن مراجعة قانونية لحقوق الملكية وشروط الترخيص."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ما الفرق بين حماية الطلب وحماية الشبكة؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "حماية الشبكة تضبط الاتصالات والبنية والمنافذ، بينما حماية طلب AI تفحص المحتوى والسياق والوجهة وسلوك الأدوات. قد يمر طلب مشروع عبر الشبكة ثم يحمل بيانات غير مسموحة؛ لذلك تحتاج المنشأة إلى طبقتين بمسؤوليات وسجلات واضحة، لا إلى استبدال إحداهما بالأخرى."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://brightai.live/#aigas",
+          "name": "AIGAS",
+          "alternateName": [
+            "AIGAS Suite",
+            "منظومة AIGAS",
+            "منصة حوكمة الذكاء الاصطناعي AIGAS"
+          ],
+          "description": "منظومة حوكمة وأمان الذكاء الاصطناعي من BRIGHTAI: خمسة منتجات مستقلة وظيفيًا فوق طبقة مشتركة للهوية والصلاحيات والسياسة تُعرف باسم AIGAS Kernel.",
+          "applicationCategory": "BusinessApplication",
+          "url": "https://brightai.live/products/",
+          "inLanguage": [
+            "ar-SA",
+            "ar",
+            "en"
+          ],
+          "provider": {
+            "@id": "https://brightai.live/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://brightai.live/products/firewall/#software",
+          "name": "AIGAS Firewall",
+          "alternateName": [
+            "جدار حماية الذكاء الاصطناعي"
+          ],
+          "description": "منتج مستقل لفحص طلبات الذكاء الاصطناعي ومخرجاتها عند نقطة تكامل معتمدة، وتطبيق قرار السياسة (سماح أو تنبيه أو تنقيح أو تصعيد أو حجب) وفق هوية الفاعل والبيانات والوجهة.",
+          "applicationCategory": "SecurityApplication",
+          "url": "https://brightai.live/products/firewall/",
+          "inLanguage": "ar-SA",
+          "isPartOf": {
+            "@id": "https://brightai.live/#aigas"
+          },
+          "provider": {
+            "@id": "https://brightai.live/#organization"
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": "evidence/verify.log"
+}
