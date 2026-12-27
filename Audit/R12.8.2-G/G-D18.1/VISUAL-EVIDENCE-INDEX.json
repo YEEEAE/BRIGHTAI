@@ -1,0 +1,153 @@
+{
+  "revision": {
+    "head": "cfa0d1680da534bee47b6c0748e64930af1425e9",
+    "working_tree_sha256": {
+      "src/components/GovernanceScenarios.astro": "99d3e35f273af31187cd55bc6549fc1d6c33d50fc8bb85ac8da11bf75067a2bd",
+      "src/scripts/governance-stories.ts": "b3183236b58d84384bd363dc3505b762d56837422a3a16afbf57b4eaa8b07a0d",
+      "src/features/governance-lab/firewall/controller.ts": "2576659689e33b5ba7286c2d6f4f6befedf75b8328bd7af947570afadf72b1c5",
+      "src/features/governance-lab/ledger/controller.ts": "5887cff7074bf4046ce3d4c9e39269b526be9778e151442ec012b84abba543bd",
+      "src/features/governance-lab/workspace/KernelMap.astro": "2160ae9e9b315f2ae3ddc1cb55cbee6065a8e181cc34a7d9fcdbd0df3b57f3ce",
+      "src/features/governance-lab/workspace/KernelWorkspace.astro": "81ca6b81c2659b1c68298024356fde41dd93e7a25f7c9de95408c6980fa1e3c4",
+      "src/data/governance-story-steps.mjs": "57bb830f9509c98d5b10c134c7c3a17b558cc50e6f08edddbe2bdd2eb8b03b45",
+      "tests/gd181-public-story.e2e.mjs": "fe06e05c3d1eb5a12077c6dc4bab821c380de3aa4fe1b061aefafec38decd724",
+      "tests/workspace-authenticated.e2e.mjs": "9961cddab102d8fc5dc125c4bf6ccaa9813d3f74bf59d6e6a697fb7471837518"
+    }
+  },
+  "captures": [
+    {
+      "file": "evidence/gd18-closure/gd18-firewall-recorded-context.png",
+      "sha256": "a158420afc0943cbba814553734a0bc5e571d8b7d61078964eac2f3c61489751",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd18-risk-recovery-503.png",
+      "sha256": "b09dc8e5ec966fca141c4baea8cf7cdce4930a93d71ebe6ab4bc7325e8917a3a",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd18-secure-chat-evidence.png",
+      "sha256": "7cef0474ad6e9febaad6be0cd81c3577264d7d77f53bf97fa8fe4b71964e0506",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd18-secure-chat-stub.png",
+      "sha256": "caa91fadcd5f8d34e397dbad27ac06ac6680f6fff7441d61b2e8744e1796095b",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-firewall-normal-result.png",
+      "sha256": "d7d15e3b3e969cbc2a30b20cda0219ea00d706ed14b7b076605da850f554f650",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-firewall-pii-result.png",
+      "sha256": "dce4a7af69125f6027ea2165241913b6f7fa55aad852efded0f7ba6008323979",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-firewall-policy-result.png",
+      "sha256": "8c7814defda18c3d4715c4092f6cee640fc6c1b383c8f08e0a5e0f1ac343c4c8",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-firewall-progress.png",
+      "sha256": "eefed9bfa05b5a0196f1843c27c45758ac25eff898fea3927267a89cc638876d",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-firewall-review-result.png",
+      "sha256": "751c3ae01c981c0876b5428a9b47d1a371558cabf99f7a6dac95cc444438853a",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-human-gate-audit.png",
+      "sha256": "1a70a1ee0e527c142640e8a4d7fd3522e6b13264eda4ad713ef2a18cb2010a29",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-human-gate-progress.png",
+      "sha256": "5be5d5834cd8e9829a89577bb6ecd0eddf8b25a3fb1013be5c3ec187668c15ef",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-kernel-progress.png",
+      "sha256": "18536b8c6110887145a612b1afca90c4433889d47aa9d92481af2f232e058260",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-kernel-relationships.png",
+      "sha256": "1af0a833d48bc75ba4879e1c150ce8a8eaec266f9993368b4a90d5703670f5c5",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-ledger-decision.png",
+      "sha256": "afabcac898e1b16491969804aa7ab65267b54759600f9d99c0074bf61a82bcba",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-ledger-investigation.png",
+      "sha256": "521f043e621bcdb10df90d4efe119c47ebef6ade6c3b9e0c43cbe94b84236a40",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-ledger-progress.png",
+      "sha256": "50fb78b30252223c5c65fcc52c37b304880cd4b4a466d8ecbcfbd5587d72cec5",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-risk-comparison.png",
+      "sha256": "5c58b5e07c7822842407c352c5f8c8d07dd3220b368a6a9e53b8a486a906efa9",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-risk-engine-progress.png",
+      "sha256": "46f19d49ad0bcaa6871ebb5cb3e0b000da18db7820f5f31f9b06d0469784d41d",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-secure-chat-progress.png",
+      "sha256": "9000fa9b4d51abd68ad1a515b35132cf39126b3c184e0525d84890c393335bbb",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/gd181-secure-chat-structured.png",
+      "sha256": "374e92ee52175e419132862f30812289104f08740467f6df5f9fa0f463dce3aa",
+      "evidence_scope": "Authenticated synthetic fixture"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-1440-dark.png",
+      "sha256": "d9b7c1a72189349c8d8ca536e2f2a012225735f2558890fe6a51811913a0a9a8",
+      "evidence_scope": "Public education"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-1440-light.png",
+      "sha256": "d9b7c1a72189349c8d8ca536e2f2a012225735f2558890fe6a51811913a0a9a8",
+      "evidence_scope": "Public education"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-390-dark.png",
+      "sha256": "5294243d093438bfb03b8fd9e99a4d0055e2d209cd6bce43e92e2d7e6d25ebd8",
+      "evidence_scope": "Public education"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-390-light.png",
+      "sha256": "5294243d093438bfb03b8fd9e99a4d0055e2d209cd6bce43e92e2d7e6d25ebd8",
+      "evidence_scope": "Public education"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-768-dark.png",
+      "sha256": "fe6beb196a835329e76a9f77fec9af5577ad2e5073e245391fdd9e2e122a623e",
+      "evidence_scope": "Public education"
+    },
+    {
+      "file": "evidence/gd18-closure/public-firewall-768-light.png",
+      "sha256": "82bdee87f89c9443b07f0fc0aec3a6376c5f5c096d70398de8917b5d52969619",
+      "evidence_scope": "Public education"
+    }
+  ],
+  "gaps": [
+    "All required state and viewport combinations",
+    "Human screen-reader review",
+    "Public color-scheme emulation did not establish distinct route-level themes"
+  ]
+}

@@ -1009,3 +1009,7 @@ The public and gated workspace scenario disclosures share seven synthetic scenar
 ### G-D18 final local replay
 
 The final rebuilt authenticated Chromium journey passed, including exact recorded cross-product links, structured Secure Chat Stub confirmation, seven assessment read failures and recovery, axe and keyboard checks. The Risk Engine suppresses related links while its assessment resource is unavailable. The PS matrix has 10 verified closed and 32 partial criteria. The TA register accounts for all 47 criteria with 13 verified closed and 34 partial. Visual spot-checks cover the six scenario disclosures and selected mobile, tablet and desktop views. Full visual, assistive-technology, performance and failure-matrix acceptance remains open. See [final receipt](evidence/gd18/closure/final/CHROMIUM-RECEIPT.json) and [closure report](G-D18/G-D18-CLOSURE-REPORT.md). G-D19 has not started.
+
+## G-D18.1 — PARTIAL
+
+Guided discovery is interactive across all seven scenarios. Firewall binds an explicit deterministic check to its recorded result. Risk Engine, Human Gate, Ledger, Secure Chat and Kernel guides reuse current authorized controls and evidence surfaces. The per-scenario authenticated and failure matrices remain open. [G-D18.1 closure](G-D18.1/G-D18.1-CLOSURE-REPORT.md)

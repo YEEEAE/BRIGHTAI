@@ -7735,5 +7735,12 @@
     "requirements": "G-D18/INTERACTION-ACCEPTANCE.json",
     "reconciliation": "DEFERRED-ACCEPTANCE-REGISTER.json",
     "report": "G-D18/G-D18-CLOSURE-REPORT.md"
+  },
+  "G-D18.1": {
+    "status": "PARTIAL",
+    "baseline": "cfa0d1680da534bee47b6c0748e64930af1425e9",
+    "requirements": "G-D18.1/SCENARIO-RUNTIME-ACCEPTANCE.json",
+    "reconciliation": "DEFERRED-ACCEPTANCE-REGISTER.json",
+    "report": "G-D18.1/G-D18.1-CLOSURE-REPORT.md"
   }
 }

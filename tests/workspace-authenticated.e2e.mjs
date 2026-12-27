@@ -377,6 +377,19 @@ try {
   assert.equal(commandResults.receipt.body.resource_id, commandResults.first.body.asset.id);
   assert.equal(commandResults.conflict.status, 409);
 
+  async function openStory(page, id) {
+    const story = page.locator(`[data-governance-scenario="${id}"]`);
+    await story.locator('summary').click();
+    await story.locator('[data-story-start]').click();
+    await story.locator('[data-story-next]').click();
+    return story;
+  }
+  async function storyEvidence(story, expected) {
+    await story.locator('[data-story-next]').click();
+    assert.match(await story.locator('[data-story-status]').innerText(), /3 من 4/);
+    assert.match(await story.locator('[data-story-status]').innerText(), expected);
+  }
+
   const paths = ['', 'kernel/', 'firewall/', 'risk-engine/', 'human-gate/', 'ledger/', 'secure-chat/'];
   for (const path of paths) {
     const assetRead = Promise.withResolvers();
@@ -401,7 +414,9 @@ try {
       await retryAssets.click();
       await retryAssets.waitFor({ state: 'hidden' });
       await googlePage.locator('[data-risk-register] button[data-assessment-id]').first().click();
-      await googlePage.locator('[data-sim-toggle]').click();
+      const story = await openStory(googlePage, 'risk-assessment');
+      const beforeSimulation = (await providerCalls()).length;
+      await story.locator('[data-story-risk]').click();
       await googlePage.locator('[data-sim-form] select[name=likelihood]').selectOption('2');
       await googlePage.locator('[data-sim-form] select[name=impact]').selectOption('3');
       await googlePage.locator('[data-sim-form] [type=submit]').click();
@@ -409,7 +424,15 @@ try {
       assert.ok(await googlePage.locator('[data-sim-comparison] table').count());
       await googlePage.locator('[data-sim-form] select[name=likelihood]').selectOption('1');
       await googlePage.locator('[data-sim-status][data-presentation-state=stale]').waitFor();
+      await story.locator('[data-story-next]').click();
+      assert.match(await story.locator('[data-story-status]').innerText(), /2 من 4/);
+      await googlePage.locator('[data-sim-form] select[name=likelihood]').selectOption('2');
+      await storyEvidence(story, /المحاكاة الحتمية/);
+      assert.equal((await providerCalls()).length, beforeSimulation);
+      if (images) await googlePage.locator('[data-sim-results]').screenshot({ path: join(images, 'gd181-risk-comparison.png') });
+      await story.locator('[data-story-exit]').click();
       await googlePage.locator('[data-sim-reset]').click();
+      console.log('PASS GD181 guided Risk Engine comparison rejects stale draft and uses no inference');
     }
     if (path === 'human-gate/') {
       const form = googlePage.locator('[data-approval-form]');
@@ -766,6 +789,11 @@ try {
         await selected.waitFor({ state: 'visible' });
         await evidencePage.reload();
         await selected.waitFor({ state: 'visible' });
+        const investigation = await openStory(evidencePage, 'event-investigation');
+        await storyEvidence(investigation, /نوع الحدث المسجل/);
+        if (images) await evidencePage.locator('[data-ledger-context]').screenshot({ path: join(images, 'gd181-ledger-investigation.png') });
+        await investigation.locator('[data-story-exit]').click();
+        console.log('PASS GD181 guided Ledger event investigation');
         if (images) await evidencePage.screenshot({ path: join(images, 'gd18-recorded-event.png'), fullPage: true });
         console.log('PASS GD18 recorded Human Gate event opens in Ledger and survives reload');
       } finally {
@@ -906,7 +934,7 @@ try {
       const auditAxe = await new AxeBuilder({ page: googlePage })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
         .include('[data-hg-level-view="4"]').analyze();
-      assert.deepEqual(auditAxe.violations.map(({ id }) => id), []);
+      assert.deepEqual(auditAxe.violations.flatMap(({ id, nodes }) => nodes.map(({ target }) => [id, target])), []);
       console.log('PASS axe Human Gate technical audit');
       for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
         await googlePage.setViewportSize({ width, height: 900 });
@@ -1039,6 +1067,68 @@ try {
       gd15Perf.riskVizVisible = riskVizVisible;
       console.log('GD15_PERF', JSON.stringify(gd15Perf));
     }
+    if (path === 'ledger/') {
+      const decisions = await openStory(googlePage, 'decision-trace');
+      await decisions.locator('[data-story-decisions]').click();
+      await googlePage.locator('[data-ledger-type]').evaluate(el => {
+        if (el.value !== 'approval.decided') throw new Error('Decision fixture is missing from Ledger');
+      });
+      await googlePage.locator('[data-ledger-list] [data-ledger-event]').first().click();
+      await storyEvidence(decisions, /نوع الحدث المسجل/);
+      if (images) await googlePage.locator('[data-ledger-context]').screenshot({ path: join(images, 'gd181-ledger-decision.png') });
+      console.log('PASS GD181 guided Ledger recorded decision trace');
+      await decisions.locator('[data-story-exit]').click();
+    }
+    if (path === 'kernel/') {
+      const story = await openStory(googlePage, 'enterprise-use');
+      const map = googlePage.locator('[data-kernel-map]');
+      await map.locator('button[aria-controls="relation-risk-engine"]').click();
+      await map.locator('[data-kernel-map-access="risk-engine"]').click();
+      const product = googlePage.locator('[data-kernel-admin] [data-product="risk-engine"]');
+      assert.equal(await product.evaluate(el => el === document.activeElement), true);
+      await storyEvidence(story, /علاقة المنتج المحدد/);
+      if (images) await map.screenshot({ path: join(images, 'gd181-kernel-relationships.png') });
+      await story.locator('[data-story-exit]').click();
+      await googlePage.locator('[data-kernel-admin] > summary').click();
+      console.log('PASS GD181 guided Kernel relationship opens the selected entitlement card');
+    }
+    if (path === 'firewall/') {
+      const storyPage = await googlePage.context().newPage();
+      try {
+        await storyPage.goto(googlePage.url());
+        const story = storyPage.locator('[data-governance-scenario="sensitive-data"]');
+        await story.locator('summary').click();
+        await story.locator('[data-story-start]').click();
+        const callsBefore = (await providerCalls()).length;
+        let inspections = 0;
+        storyPage.on('request', request => {
+          if (request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/firewall-checks/')) inspections++;
+        });
+        for (const [index, example] of ['normal', 'pii', 'policy', 'review'].entries()) {
+          await story.locator(`input[value="${example}"]`).check();
+          await story.locator('[data-story-next]').click();
+          await story.locator('[data-story-transfer]').click();
+          if (index === 0) assert.match(await storyPage.locator('#check-text').inputValue(), /تقرير الأداء/);
+          assert.equal(inspections, index, 'transfer must not dispatch a check');
+          assert.equal(await story.locator('[data-story-next]').isDisabled(), true);
+          await storyPage.locator('#inspectBtn').click();
+          const result = story.locator('[data-story-firewall-result]');
+          await result.waitFor();
+          assert.match(await result.getAttribute('href'), /^\/app\/lab\/firewall\/\?check=[0-9a-f-]{36}/);
+          assert.match(await story.locator('[data-story-status]').innerText(), /القرار المسجل/);
+          assert.equal(inspections, index + 1);
+          if (images) await story.screenshot({ path: join(images, `gd181-firewall-${example}-result.png`) });
+          await story.locator('[data-story-next]').click();
+          await story.locator('[data-story-reset]').click();
+          assert.equal(await result.isVisible(), false);
+        }
+        assert.equal((await providerCalls()).length, callsBefore);
+        console.log('PASS GD181 Firewall transfers a fixture and records an explicit engine outcome without inference');
+      } finally {
+        await storyPage.close();
+      }
+
+    }
     if (path) {
       const scenario = googlePage.getByRole('region', { name: 'استكشف رحلة الحوكمة' }).locator('details').first();
       await scenario.locator('summary').focus();
@@ -1047,6 +1137,16 @@ try {
       const target = await scenario.getByRole('link', { name: 'انتقل إلى مساحة المنتج' }).getAttribute('href');
       assert.equal(target, path === 'kernel/' ? '#health-title' : `#${path.slice(0, -1)}`);
       await googlePage.locator(target).waitFor({ state: 'visible' });
+      await scenario.locator('[data-story-start]').click();
+      await scenario.locator('[data-story-next]').click();
+      assert.match(await scenario.locator('[data-story-status]').innerText(), /2 من 4/);
+      await scenario.locator('[data-story-back]').click();
+      assert.match(await scenario.locator('[data-story-status]').innerText(), /1 من 4/);
+      if (images) await scenario.screenshot({ path: join(images, `gd181-${path.slice(0, -1)}-progress.png`) });
+      await scenario.locator('[data-story-exit]').click();
+      assert.equal(await scenario.getAttribute('open'), null);
+      await scenario.locator('summary').focus();
+      await googlePage.keyboard.press('Enter');
       if (images) await scenario.screenshot({ path: join(images, `gd18-${path.slice(0, -1)}-scenario.png`) });
       await googlePage.keyboard.press('Enter');
       assert.equal(await scenario.getAttribute('open'), null);
@@ -1208,6 +1308,16 @@ try {
     if (await inspector.isVisible()) await inspector.click();
     await reviewLink.click();
     await journeyPage.locator('[data-hg-case-id]').filter({ hasText: journeyApproval.slice(0, 8).toUpperCase() }).waitFor();
+    const reviewStory = await openStory(journeyPage, 'human-review');
+    const reviewId = await journeyPage.locator('[data-hg-case-id]').innerText();
+    for (const level of [1, 2, 3, 4]) {
+      await reviewStory.locator(`[data-story-review="${level}"]`).click();
+      await journeyPage.locator(`[data-hg-level-view="${level}"]`).waitFor({ state: 'visible' });
+      assert.equal(await journeyPage.locator('[data-hg-case-id]').innerText(), reviewId);
+    }
+    await storyEvidence(reviewStory, /التدقيق التقني مفتوح/);
+    if (images) await reviewStory.screenshot({ path: join(images, 'gd181-human-gate-audit.png') });
+    console.log('PASS GD181 guided Human Gate traverses all four views of the same recorded request');
     if (images) await journeyPage.screenshot({ path: join(images, 'gd18-risk-human-gate.png'), fullPage: true });
     console.log('PASS GD18 recorded Risk Engine assessment links to its exact Human Gate approval');
 
@@ -1277,6 +1387,9 @@ try {
   const callsBefore = (await providerCalls()).length;
   await googlePage.goto(newInstance + '/app/lab/secure-chat/?assessment=' + chatAssessment.id);
   await googlePage.locator('#chatAssessmentContext').filter({ hasText: 'التقييم المرتبط:' }).waitFor();
+  const chatStory = await openStory(googlePage, 'governed-chat');
+  await chatStory.locator('[data-story-next]').click();
+  assert.match(await chatStory.locator('[data-story-status]').innerText(), /2 من 4/);
   await googlePage.locator('#chatAssessment').selectOption(chatAssessment.id);
   const catalog = JSON.parse(await googlePage.locator('#chatComposer').getAttribute('data-chat-scenario-catalog'));
   await googlePage.locator('#chatTopic').selectOption('governance');
@@ -1305,6 +1418,9 @@ try {
   assert.equal(result.generative_ui.contract, 'aigas-generative-ui-v1');
   await googlePage.getByText('هذه إجابة استشارية محكومة.', { exact: false }).first().waitFor();
   await googlePage.locator('.sc-structured').first().waitFor();
+  await storyEvidence(chatStory, /ردًا استشاريًا منظمًا/);
+  if (images) await chatStory.screenshot({ path: join(images, 'gd181-secure-chat-structured.png') });
+  console.log('PASS GD181 guided Secure Chat advances after structured Stub output');
   const dispatched = (await providerCalls()).slice(callsBefore);
   assert.equal(dispatched.length, 1);
   assert.equal(dispatched[0].operation, 'secure-chat/trial-completion');

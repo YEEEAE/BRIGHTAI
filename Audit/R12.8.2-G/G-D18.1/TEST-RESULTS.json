@@ -1,0 +1,197 @@
+{
+  "revision": {
+    "head": "cfa0d1680da534bee47b6c0748e64930af1425e9",
+    "working_tree_sha256": {
+      "src/components/GovernanceScenarios.astro": "99d3e35f273af31187cd55bc6549fc1d6c33d50fc8bb85ac8da11bf75067a2bd",
+      "src/scripts/governance-stories.ts": "b3183236b58d84384bd363dc3505b762d56837422a3a16afbf57b4eaa8b07a0d",
+      "src/features/governance-lab/firewall/controller.ts": "2576659689e33b5ba7286c2d6f4f6befedf75b8328bd7af947570afadf72b1c5",
+      "src/features/governance-lab/ledger/controller.ts": "5887cff7074bf4046ce3d4c9e39269b526be9778e151442ec012b84abba543bd",
+      "src/features/governance-lab/workspace/KernelMap.astro": "2160ae9e9b315f2ae3ddc1cb55cbee6065a8e181cc34a7d9fcdbd0df3b57f3ce",
+      "src/features/governance-lab/workspace/KernelWorkspace.astro": "81ca6b81c2659b1c68298024356fde41dd93e7a25f7c9de95408c6980fa1e3c4",
+      "src/data/governance-story-steps.mjs": "57bb830f9509c98d5b10c134c7c3a17b558cc50e6f08edddbe2bdd2eb8b03b45",
+      "tests/gd181-public-story.e2e.mjs": "fe06e05c3d1eb5a12077c6dc4bab821c380de3aa4fe1b061aefafec38decd724",
+      "tests/workspace-authenticated.e2e.mjs": "9961cddab102d8fc5dc125c4bf6ccaa9813d3f74bf59d6e6a697fb7471837518"
+    }
+  },
+  "historical_baseline": {
+    "pass": 1258,
+    "fail": 0,
+    "skipped": 4
+  },
+  "build": "PASS, 83 sitemap and llms.txt pages",
+  "typecheck": "PASS, 0 errors and 0 warnings",
+  "public_story_chromium": {
+    "status": "PASS",
+    "scenarios": 7,
+    "responsiveChecks": 112,
+    "privateRequests": 0,
+    "axeViolations": 0
+  },
+  "authenticated_chromium": {
+    "status": "PASS",
+    "firewall_four_fixtures": "PASS",
+    "observations": [
+      "PASS axe Google entry",
+      "PASS axe workspace kernel light",
+      "PASS axe workspace kernel dark",
+      "PASS workspace kernel",
+      "PASS GD181 guided Kernel relationship opens the selected entitlement card",
+      "PASS axe workspace kernel/ light",
+      "PASS axe workspace kernel/ dark",
+      "PASS axe dialog kernel/ light",
+      "PASS axe dialog kernel/ dark",
+      "PASS workspace kernel/",
+      "PASS GD181 Firewall transfers a fixture and records an explicit engine outcome without inference",
+      "PASS axe workspace firewall/ light",
+      "PASS axe workspace firewall/ dark",
+      "PASS axe dialog firewall/ light",
+      "PASS axe dialog firewall/ dark",
+      "PASS workspace firewall/",
+      "PASS GD181 guided Risk Engine comparison rejects stale draft and uses no inference",
+      "PASS axe workspace risk-engine/ light",
+      "PASS axe workspace risk-engine/ dark",
+      "PASS workspace risk-engine/",
+      "PASS axe human-gate decision dialog",
+      "PASS axe Human Gate investigation",
+      "PASS GD181 guided Ledger event investigation",
+      "PASS GD18 recorded Human Gate event opens in Ledger and survives reload",
+      "PASS axe Human Gate technical audit",
+      "PASS axe workspace human-gate/ light",
+      "PASS axe workspace human-gate/ dark",
+      "PASS workspace human-gate/",
+      "PASS GD181 guided Ledger recorded decision trace",
+      "PASS axe workspace ledger/ light",
+      "PASS axe workspace ledger/ dark",
+      "PASS axe dialog ledger/ light",
+      "PASS axe dialog ledger/ dark",
+      "PASS workspace ledger/",
+      "PASS axe workspace secure-chat/ light",
+      "PASS axe workspace secure-chat/ dark",
+      "PASS axe dialog secure-chat/ light",
+      "PASS axe dialog secure-chat/ dark",
+      "PASS workspace secure-chat/",
+      "PASS GD181 guided Human Gate traverses all four views of the same recorded request",
+      "PASS GD18 recorded Risk Engine assessment links to its exact Human Gate approval",
+      "PASS GD18 recorded Firewall check links to its Risk assessment and Kernel workflow",
+      "PASS GD18 recorded Ledger event opens its source Firewall check",
+      "PASS GD18 assessment recovery 403",
+      "PASS GD18 assessment recovery 404",
+      "PASS GD18 assessment recovery 429",
+      "PASS GD18 assessment recovery 500",
+      "PASS GD18 assessment recovery 503",
+      "PASS GD18 assessment recovery offline",
+      "PASS GD18 assessment recovery invalid-schema",
+      "PASS GD18 risk evidence read failure suppresses links and reload restores the recorded assessment",
+      "PASS GD181 guided Secure Chat advances after structured Stub output",
+      "PASS GD18 structured Secure Chat provider stub after explicit review",
+      "PASS GD18 Secure Chat and Risk Engine preserve the recorded assessment in both directions"
+    ]
+  },
+  "full_initial": {
+    "status": "FAIL",
+    "tests": 1275,
+    "pass": 1269,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 4,
+    "failures": [
+      "dist removed during concurrent rebuild",
+      "PGPASSWORD absent for runtime role"
+    ]
+  },
+  "full_first_replay": {
+    "status": "FAIL",
+    "tests": 1275,
+    "pass": 1270,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 4
+  },
+  "full_final": {
+    "status": "PASS",
+    "tests": 1275,
+    "pass": 1271,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 4
+  },
+  "workspace_command": "PASS",
+  "targeted_recovery": {
+    "status": "PASS",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "focus": {
+    "status": "PASS",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "lab_auth": {
+    "status": "PASS",
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "trial_workspace_unit": {
+    "status": "PASS",
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "trial_http": "PASS",
+  "healthz": {
+    "status": "PASS",
+    "tests": 20,
+    "pass": 19,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "accessibility_smoke": "PASS",
+  "security_smoke": "PASS",
+  "security_isolation": {
+    "status": "PASS",
+    "checks": 15
+  },
+  "generative_ui_runtime_stub": "PASS",
+  "ledger_restore": "PASS in final PG18 regression",
+  "secret_scanner": "PASS in final regression",
+  "skip_reasons": [
+    "ok 629 - a ready database and configured auth answer 200 # SKIP HEALTHZ_READY_DATABASE_URL not set",
+    "ok 811 - live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable",
+    "ok 825 - a deployed target answers the same contract # SKIP",
+    "ok 1115 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model"
+  ],
+  "validation_notes": [
+    "The final authenticated application build removed duplicate markup for the already mounted Kernel map.",
+    "The final full suite includes the source fix; its first 690 tests began before the build was refreshed. Both the built internal link test and remaining build-dependent checks ran after that refresh."
+  ],
+  "seo": {
+    "routes": 83,
+    "served200": 83,
+    "sitemap": 83,
+    "robots": 12,
+    "links": 1186,
+    "redirects": 509,
+    "gone": 7,
+    "rendered": 83,
+    "products": 5,
+    "blocking": 0,
+    "issueTypes": {}
+  },
+  "product_readiness_browser": {
+    "status": "FAIL",
+    "reason": "Homepage main text lacks the required launch description. Current homepage source passes the text into metadata and was outside this diff."
+  },
+  "live_groq": "NOT RUN"
+}

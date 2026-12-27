@@ -116,6 +116,7 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     const disclosureOpen = sameEvent && previousDisclosure?.open;
     const restoreContext = sameEvent ? captureResourceView(contextBody, ['data-view-key', 'href']) : null;
     contextBody.dataset.eventId = entry.id;
+    contextBody.dataset.eventType = entry.event_type;
     contextBody.replaceChildren();
 
     const identity = document.createElement('div');

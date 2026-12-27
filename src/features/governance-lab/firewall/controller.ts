@@ -256,6 +256,12 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       retry = { request_id: crypto.randomUUID(), text, scenario };
     }
     const request = retry;
+    const publishStoryUpdate = (phase: 'pending' | 'result' | 'error', result?: Inspection) => {
+      if (text !== scenarios[request.scenario].text) return;
+      root.dispatchEvent(new CustomEvent('governance:inspection', {
+        detail: { scenario: request.scenario, requestId: request.request_id, phase, action: result?.check.action, checkId: result?.operation_id },
+      }));
+    };
     state.checkPending = true;
     state.attempt = { state: 'pending' };
     state.selectedId = null;
@@ -263,6 +269,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
     state.activeFinding = null;
     updateEditorState('الحالة: جارٍ الفحص');
     renderAll();
+    publishStoryUpdate('pending');
     try {
       const result = await api.createCheck(
         { text, request_id: request.request_id, workflow_id: undefined, scenario },
@@ -277,6 +284,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       rebuildEvents(result.operation_id);
       updateEditorState('الحالة: اكتمل الفحص');
       renderAll();
+      publishStoryUpdate('result', result);
       try { await services.refresh(); } catch { /* parent refresh is best-effort */ }
     } catch (error) {
       const failure = requestFailure(error);
@@ -291,6 +299,7 @@ export function mountFirewall(root: HTMLElement, services: WorkspaceServices) {
       if (!checkOutcomeUnknown && !['NETWORK', 'TIMEOUT', 'ERROR', 'RATE_LIMITED'].includes(failure.code)) retry = null;
       updateEditorState('الحالة: بقي النص في المحرر');
       renderAll();
+      publishStoryUpdate('error');
     }
   }
 

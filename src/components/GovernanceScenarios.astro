@@ -1,6 +1,8 @@
 ---
 import { governanceProducts, governanceScenarios } from '../data/governance-scenarios.mjs';
 
+import { firewallExamples, governanceStorySteps } from '../data/governance-story-steps.mjs';
+
 interface Props {
   product: keyof typeof governanceProducts;
   inWorkspace?: boolean;
@@ -8,21 +10,68 @@ interface Props {
 const { product, inWorkspace = false } = Astro.props;
 const scenarios = governanceScenarios.filter(scenario => scenario.product === product);
 ---
-<section class="governance-scenarios" dir="rtl" aria-labelledby="governance-scenarios-heading">
+<section class="governance-scenarios" dir="rtl" aria-labelledby="governance-scenarios-heading" data-governance-stories data-workspace-story={inWorkspace ? 'true' : undefined}>
   <h2 id="governance-scenarios-heading">استكشف رحلة الحوكمة</h2>
   {!inWorkspace && <p>اختر مثالًا اصطناعيًا لتعرف ما يمكنك فحصه داخل المختبر. تظهر نتيجة التشغيل بعد استخدام الأداة في مساحة العمل.</p>}
-  {scenarios.map(scenario => (
-    <details data-governance-scenario={scenario.id}>
+  {scenarios.map(scenario => {
+    const guide = governanceStorySteps[scenario.id as keyof typeof governanceStorySteps];
+    return (
+    <details name={`governance-story-${product}`} data-governance-scenario={scenario.id}>
       <summary>{scenario.title}</summary>
-      <dl>
-        <dt>المثال الاصطناعي</dt>
-        <dd>{scenario.input}</dd>
-        <dt>ما تفحصه في المختبر</dt>
-        <dd>{scenario.inspect}</dd>
-        <dt>ما تبحث عنه في الأدلة</dt>
-        <dd>{scenario.evidence}</dd>
-      </dl>
-      {inWorkspace && <p>اتبع رابط المورد المرتبط من نتيجة الأداة عند ظهوره. يعتمد ظهوره على العلاقة المسجّلة وصلاحية الوصول.</p>}
+      <div data-story-intro>
+        <p>{scenario.input}</p>
+        {!inWorkspace && <p>مثال تعليمي اصطناعي — ليس نتيجة تشغيل فعلية.</p>}
+        <button type="button" data-story-start hidden>ابدأ الاستكشاف</button>
+      </div>
+      <div class="story-panel" data-story-progress hidden>
+        <p role="status" data-story-status></p>
+        <div data-story-step tabindex="-1">
+          <h3>هدف السيناريو</h3>
+          <p>{scenario.inspect}</p>
+          {product === 'firewall' && <fieldset>
+            <legend>نوع الطلب الاصطناعي</legend>
+            {firewallExamples.map((example, index) => <label>
+              <input type="radio" name="firewall-story-example" value={example.id} checked={index === 0} />
+              {example.label}
+            </label>)}
+          </fieldset>}
+        </div>
+        <div data-story-step tabindex="-1" hidden>
+          <h3>{inWorkspace ? 'الإجراء في مساحة العمل' : 'كيف تفحص المثال؟'}</h3>
+          <p>{inWorkspace ? guide.action : scenario.inspect}</p>
+          {product === 'firewall' && firewallExamples.map((example, index) =>
+            <p data-story-branch={example.id} hidden={index !== 0}>{example.explanation}</p>
+          )}
+          {inWorkspace && product === 'firewall' && <button type="button" data-story-transfer>انقل المثال إلى محرر الفحص</button>}
+          {inWorkspace && product !== 'firewall' && <a href={guide.target}>افتح أداة المنتج</a>}
+          {inWorkspace && product === 'risk-engine' && <button type="button" data-story-risk>افتح محاكاة التقييم المحدد</button>}
+          {inWorkspace && product === 'human-gate' && <div class="scenario-links" role="group" aria-label="مستويات المراجعة">
+            {['نظرة عامة', 'سياق القرار', 'الأدلة', 'التدقيق التقني'].map((label, index) =>
+              <button type="button" data-story-review={index + 1}>{label}</button>
+            )}
+          </div>}
+          {inWorkspace && scenario.id === 'decision-trace' && <button type="button" data-story-decisions>صفّ السجل إلى قرارات المراجعة</button>}
+          {inWorkspace && product === 'secure-chat' && <a href="#chatTopic">افتح محدد السيناريو الاصطناعي</a>}
+          {inWorkspace && product === 'kernel' && <a href="#health-title">راجع الحالة التشغيلية للمساحة</a>}
+          {inWorkspace && product === 'firewall' && <p><a data-story-firewall-result hidden>افحص القرار المسجل وتفاصيله</a></p>}
+        </div>
+        <div data-story-step tabindex="-1" hidden>
+          <h3>قراءة الأدلة</h3>
+          <p>{inWorkspace ? guide.evidence : scenario.evidence}</p>
+          {inWorkspace && <a href={guide.target}>راجع الأدلة في أداة المنتج</a>}
+        </div>
+        <div data-story-step tabindex="-1" hidden>
+          <h3>اكتمل الدليل الإرشادي</h3>
+          <p>{inWorkspace ? 'تظهر حالة العملية والأدلة المرتبطة بها في أداة المنتج.' : 'افتح المختبر لتطبيق الخطوات باستخدام الأدوات المتاحة لمساحتك.'}</p>
+        </div>
+        <div class="scenario-links">
+          <button type="button" data-story-back>السابق</button>
+          <button type="button" data-story-next>التالي</button>
+          {inWorkspace && <button type="button" data-story-skip hidden>تخطَّ هذا الإجراء</button>}
+          <button type="button" data-story-reset>إعادة البدء</button>
+          <button type="button" data-story-exit>خروج</button>
+        </div>
+      </div>
       <div class="scenario-links">
         {inWorkspace
           ? <a href={product === 'kernel' ? '#health-title' : `#${product}`}>انتقل إلى مساحة المنتج</a>
@@ -32,10 +81,31 @@ const scenarios = governanceScenarios.filter(scenario => scenario.product === pr
         </a>}
       </div>
     </details>
-  ))}
+  ); })}
 </section>
 
+<script>
+  import '../scripts/governance-stories';
+</script>
+
 <style>
+  .story-panel { border-inline-start: 2px solid currentColor; padding-inline-start: 1rem; margin-block: 1rem; }
+  .story-panel [hidden], [data-story-start][hidden] { display: none; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1rem; min-inline-size: 0; }
+  fieldset label { display: inline-flex; align-items: center; min-block-size: 44px; }
+  button {
+    min-block-size: 44px;
+    padding: .35rem .7rem;
+    border: 1px solid currentColor;
+    border-radius: .35rem;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .65; cursor: default; }
+  :is(button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
   .governance-scenarios {
     grid-column: 1 / -1;
     inline-size: 100%;
@@ -50,13 +120,6 @@ const scenarios = governanceScenarios.filter(scenario => scenario.product === pr
     padding-block: .65rem;
     box-sizing: border-box;
   }
-  dl {
-    border-inline-start: 2px solid currentColor;
-    padding-inline-start: 1rem;
-    max-inline-size: 65ch;
-  }
-  dt { font-weight: 700; }
-  dd { margin: 0 0 .75rem; }
   .scenario-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
   a {
     display: inline-block;
