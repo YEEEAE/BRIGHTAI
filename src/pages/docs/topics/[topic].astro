@@ -74,7 +74,7 @@ const faqSchema = faqs.length ? {
   <section class="block">
     <h2>مختبرات تعليمية مرتبطة</h2>
     <p>{hub.labCheck}</p>
-    <ul class="list">{hub.products.map(([slug, name]) => <li><a href={`/products/${slug}/`}>مختبر <bdi lang="en">{name}</bdi></a></li>)}</ul>
+    <ul class="list">{hub.products.map(([slug, name]) => <li><a href={`/products/${slug}/#lab`}>مختبر <bdi lang="en">{name}</bdi></a></li>)}</ul>
   </section>
   <section class="block">
     <h2>حوكمة الذكاء الاصطناعي حسب القطاع</h2>

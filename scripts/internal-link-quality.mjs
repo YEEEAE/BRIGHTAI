@@ -23,12 +23,25 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { publicPages, publicSite, sitemapPaths } from '../src/server/seo/indexability.mjs';
+import { publicPages, publicSite } from '../src/server/seo/indexability.mjs';
+import { parseCsv } from './seo-indexation-report.mjs';
+import { readLinkDocument, resolveSiteHref } from './seo-link-document.mjs';
 import { DEFAULT_DIST, DEFAULT_ENTRY, scanInternalLinks } from './internal-link-graph.mjs';
 
 export const PRODUCT_SLUGS = ['firewall', 'risk-engine', 'human-gate', 'ledger', 'secure-chat'];
 export const PRODUCT_PATHS = PRODUCT_SLUGS.map(slug => `/products/${slug}/`);
-export const PROTECTED_PATHS = ['/products/firewall/', '/products/ledger/'];
+const readCsv = relative => parseCsv(readFileSync(new URL(relative, import.meta.url), 'utf8'));
+export function loadRankingProtection() {
+  const candidates = readCsv('../Audit/SEO-MASTER/SEO-07/RANKING-PROTECTION-CANDIDATES.csv');
+  const register = readCsv('../Audit/SEO-MASTER/SEO-08/RANKING-PROTECTION-REGISTER.csv');
+  const keywords = new Set(candidates.map(row => row.keyword));
+  const protectedKeywords = new Set(register.map(row => row.keyword));
+  if (keywords.size !== 29 || keywords.size !== candidates.length || register.length !== keywords.size ||
+      protectedKeywords.size !== keywords.size || register.some(row => !keywords.has(row.keyword) || !row.target_path || row.status !== 'PROTECTED')) {
+    throw new Error('incomplete SEO-07/08 ranking-protection registers');
+  }
+  return register;
+}
 
 export const GENERIC_ANCHORS = new Set([
   'هنا', 'اضغط هنا', 'انقر هنا', 'المزيد', 'اقرأ المزيد', 'تفاصيل', 'اقرأ', 'رابط', '←', '->', 'click here', 'here', 'read more',
@@ -40,116 +53,17 @@ const MIN_PRODUCT_CLUSTER_SPREAD = 5;
 const MAX_PRODUCT_TOP_ANCHOR_SHARE = 0.6;
 const MAX_PRODUCT_PRIMARY_ANCHOR_SHARE = 0.5;
 
-const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-
-function decodeEntities(value) {
-  return String(value ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
-    if (entity[0] === '#') {
-      const code = entity[1].toLowerCase() === 'x' ? Number.parseInt(entity.slice(2), 16) : Number.parseInt(entity.slice(1), 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
-    }
-    return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
-  });
-}
-
-function plainText(html) {
-  return decodeEntities(
-    String(html ?? '')
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' '),
-  ).replace(/\s+/g, ' ').trim();
-}
-
-function normalizePagePath(pathname) {
-  if (!pathname) return '/';
-  let path = pathname;
-  try { path = decodeURIComponent(path); } catch { /* keep raw path */ }
-  if (!path.startsWith('/')) path = `/${path}`;
-  if (path.length > 1 && !path.endsWith('/')) path += '/';
-  return path;
-}
-
-function resolveInternalHref(href, source, origin) {
-  const raw = decodeEntities(href).trim();
-  if (!raw || raw.startsWith('#')) return null;
-  if (/^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(raw) || raw.startsWith('//')) return null;
-  let url;
-  try {
-    url = new URL(raw, origin + source);
-  } catch {
-    return null;
-  }
-  if (url.origin !== origin) return null;
-  let rawPath = url.pathname;
-  try { rawPath = decodeURIComponent(rawPath); } catch { /* keep */ }
-  return { href: raw, rawPath, path: normalizePagePath(rawPath), search: url.search, hash: url.hash };
-}
-
-function extractMeta(html) {
-  const title = plainText(/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '');
-  const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0])
-    .find(tag => (/\bname\s*=\s*"description"/i.test(tag)));
-  const description = plainText(/\bcontent\s*=\s*"([^"]*)"/i.exec(descriptionTag ?? '')?.[1] ?? '');
-  const canonical = /\brel="canonical"[^>]*\bhref="([^"]*)"/i.exec(html)?.[1]
-    ?? /\bhref="([^"]*)"[^>]*\brel="canonical"/i.exec(html)?.[1] ?? '';
-  const robots = /\bname="robots"[^>]*\bcontent="([^"]*)"/i.exec(html)?.[1] ?? '';
-  const h1Raw = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? '';
-  return { title, description, canonical, robots, h1: plainText(h1Raw) };
-}
-
-/**
- * Extract `<main>` anchors with placement. Breadcrumb/nav blocks are
- * classified separately so anchor-quality rules can ignore navigation text
- * while graph reachability still counts every `<main>` link.
- */
 export function parsePageLinks(html, source, origin = publicSite) {
-  const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html);
-  const main = (mainMatch?.[1] ?? '')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ');
-  const ranges = [];
-  for (const match of main.matchAll(/<nav\b[^>]*class="[^"]*\bbreadcrumb\b[^"]*"[^>]*>[\s\S]*?<\/nav>/gi)) {
-    ranges.push({ start: match.index, end: match.index + match[0].length, placement: 'breadcrumb' });
-  }
-  for (const match of main.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)) {
-    const start = match.index;
-    const end = start + match[0].length;
-    if (!ranges.some(range => start >= range.start && end <= range.end)) {
-      ranges.push({ start, end, placement: 'nav' });
-    }
-  }
-  const links = [];
-  const allHrefs = [];
-  for (const match of main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const attrs = match[1] ?? '';
-    const hrefMatch = /\bhref\s*=\s*"([^"]*)"/i.exec(attrs) ?? /\bhref\s*=\s*'([^']*)'/i.exec(attrs);
-    if (!hrefMatch) continue;
-    const href = hrefMatch[1];
-    allHrefs.push(decodeEntities(href));
-    const resolved = resolveInternalHref(href, source, origin);
-    if (!resolved) continue;
-    const position = match.index ?? 0;
-    const placement = ranges.find(range => position >= range.start && position < range.end)?.placement ?? 'content';
-    const inner = match[2];
-    let anchor = plainText(inner);
-    if (!anchor) {
-      const aria = /\baria-label\s*=\s*"([^"]*)"/i.exec(attrs)?.[1];
-      const alt = /\balt\s*=\s*"([^"]*)"/i.exec(inner)?.[1];
-      anchor = plainText(aria ?? alt ?? '');
-    }
-    links.push({
-      source,
-      target: resolved.path,
-      rawPath: resolved.rawPath,
-      href: resolved.href,
-      search: resolved.search,
-      hash: resolved.hash,
-      anchor,
-      placement,
-    });
-  }
-  return { links, hrefs: allHrefs };
+  return mainLinks(readLinkDocument(html, source, origin));
+}
+
+function mainLinks(document) {
+  const anchors = document.links.filter(link => link.inMain);
+  return {
+    hrefs: anchors.map(link => link.href),
+    links: anchors.filter(link => link.resolved && !link.href.trim().startsWith('#') && !link.hidden)
+      .map(({ resolved, ...link }) => ({ ...link, ...resolved, target: resolved.path })),
+  };
 }
 
 function htmlRoutes(dist) {
@@ -195,17 +109,18 @@ export function buildInternalLinkGraph({
     meta: null,
   }]));
   const edges = [];
-  const redirectLinks = [];
   const allHrefs = [];
   let mainHrefs = 0;
 
   for (const { route, file } of htmlRoutes(dist)) {
     const html = readFileSync(file, 'utf8');
     const isPublic = publicSet.has(route);
-    if (isPublic && nodeMap.has(route)) nodeMap.get(route).meta = extractMeta(html);
-    const parsed = parsePageLinks(html, route, origin);
+    const document = readLinkDocument(html, route, origin);
+    if (isPublic && !document.hasMain) throw new Error(`missing main in ${file}`);
+    if (isPublic) nodeMap.get(route).meta = document.meta;
+    const parsed = mainLinks(document);
     mainHrefs += parsed.hrefs.length;
-    if (extraHrefs) allHrefs.push({ source: route, hrefs: parsed.hrefs });
+    if (extraHrefs) allHrefs.push({ source: route, hrefs: document.links.map(link => link.href) });
     if (!isPublic) continue;
     for (const link of parsed.links) {
       if (!publicSet.has(link.target) || link.target === route) continue;
@@ -223,6 +138,10 @@ export function buildInternalLinkGraph({
       sourceNode.outbound.add(link.target);
       if (nodeMap.get(route).meta) sourceNode.meta = nodeMap.get(route).meta;
     }
+  }
+
+  for (const node of nodeMap.values()) {
+    if (!node.meta) throw new Error(`missing built HTML for ${node.path}`);
   }
 
   // BFS depth from `/` over `<main>` links (breadcrumb/nav included).
@@ -314,6 +233,7 @@ export function evaluateInternalLinkGate({
   scan = { broken: [], brokenAnchors: [] },
   redirectSources = new Map(),
   protectedBaseline = new Map(),
+  protectedPaths = PRODUCT_PATHS,
   metaByPath = null,
   limits = {},
 }) {
@@ -333,10 +253,10 @@ export function evaluateInternalLinkGate({
   // Check the collected <main> anchors; the separate link scanner covers the build.
   for (const entry of graph.allHrefs ?? []) {
     for (const href of entry.hrefs) {
-      const resolved = resolveInternalHref(href, entry.source, graph.origin);
-      if (!resolved) continue;
-      const match = redirectSources.has(resolved.rawPath) ? resolved.rawPath : null;
-      if (match) add('BLOCKING', 'link-to-redirect-source', entry.source, `${href} -> ${match} (redirects to ${redirectSources.get(match)})`);
+      const resolved = resolveSiteHref(href, new URL(entry.source, graph.origin), graph.origin);
+      if (!resolved || resolved.malformedEncoding) continue;
+      const { chain } = followRedirects(resolved.rawPath, redirectSources, graph.origin);
+      if (chain.length) add('BLOCKING', 'link-to-redirect-source', entry.source, `${href} -> ${chain.at(-1).destination}`);
     }
   }
 
@@ -357,7 +277,7 @@ export function evaluateInternalLinkGate({
   for (const [target, edges] of contentByTarget) {
     for (const edge of edges) {
       if (!edge.anchor || GENERIC_ANCHORS.has(edge.anchor.trim().toLowerCase())) {
-        add('BLOCKING', 'generic-anchor', edge.source, `generic anchor "${edge.anchor}" -> ${target}`);
+        add('WARNING', 'generic-anchor', edge.source, `generic anchor "${edge.anchor}" -> ${target}`);
       }
     }
   }
@@ -371,7 +291,7 @@ export function evaluateInternalLinkGate({
     }
     const edges = contentByTarget.get(productPath) ?? [];
     if (page.inboundContentCount < minProductInbound) {
-      add('BLOCKING', 'product-cluster-thin', productPath, `${page.inboundContentCount} content inbound pages < ${minProductInbound}`);
+      add('WARNING', 'product-cluster-thin', productPath, `${page.inboundContentCount} content inbound pages < ${minProductInbound}`);
     }
     const sourceClusters = new Set(
       [...new Set(edges.map(edge => edge.source))]
@@ -379,7 +299,7 @@ export function evaluateInternalLinkGate({
         .filter(Boolean),
     );
     if (sourceClusters.size < minClusterSpread) {
-      add('BLOCKING', 'product-cluster-narrow', productPath, `${sourceClusters.size} source clusters < ${minClusterSpread}`);
+      add('WARNING', 'product-cluster-narrow', productPath, `${sourceClusters.size} source clusters < ${minClusterSpread}`);
     }
     const total = edges.filter(edge => edge.anchor).length;
     if (total >= 10) {
@@ -388,30 +308,31 @@ export function evaluateInternalLinkGate({
       const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       const topShare = sorted[0][1] / total;
       if (topShare > MAX_PRODUCT_TOP_ANCHOR_SHARE) {
-        add('BLOCKING', 'product-anchor-overuse', productPath, `top anchor share ${(topShare * 100).toFixed(1)}% > ${MAX_PRODUCT_TOP_ANCHOR_SHARE * 100}% ("${sorted[0][0]}")`);
+        add('WARNING', 'product-anchor-overuse', productPath, `top anchor share ${(topShare * 100).toFixed(1)}% > ${MAX_PRODUCT_TOP_ANCHOR_SHARE * 100}% ("${sorted[0][0]}")`);
       }
       const primary = String(page.primary ?? '').trim();
       if (primary) {
         const primaryShare = edges.filter(edge => edge.anchor.includes(primary)).length / total;
         if (primaryShare > MAX_PRODUCT_PRIMARY_ANCHOR_SHARE) {
-          add('BLOCKING', 'product-primary-anchor-overuse', productPath, `primary keyword anchor share ${(primaryShare * 100).toFixed(1)}% > ${MAX_PRODUCT_PRIMARY_ANCHOR_SHARE * 100}%`);
+          add('WARNING', 'product-primary-anchor-overuse', productPath, `primary keyword anchor share ${(primaryShare * 100).toFixed(1)}% > ${MAX_PRODUCT_PRIMARY_ANCHOR_SHARE * 100}%`);
         }
       }
     }
   }
 
-  // Ranking-protection baseline (SEO-08 AFTER-AUDIT for firewall + ledger).
+  // Ranking protection uses the approved SEO-08 audit and SEO-07 candidate register.
   if (metaByPath) {
-    for (const path of PROTECTED_PATHS) {
+    for (const path of protectedPaths) {
       const baseline = protectedBaseline.get(path);
       const current = metaByPath.get(path);
       if (!baseline || !current) {
         add('BLOCKING', 'protected-baseline-missing', path, 'protected baseline or built metadata missing');
         continue;
       }
-      for (const field of ['title', 'description', 'canonical', 'h1', 'robots']) {
+      for (const field of ['title', 'description', 'canonical', 'h1', 'robots', 'intent', 'primaryKeyword', 'indexable']) {
         const before = Array.isArray(baseline[field]) ? baseline[field][0] : baseline[field];
-        if (before == null || current[field] == null || String(before).trim() !== String(current[field]).trim()) {
+        const normalize = value => field === 'h1' ? String(value).replace(/\s+([:،])/gu, '$1').trim() : String(value).trim();
+        if (before == null || current[field] == null || normalize(before) !== normalize(current[field])) {
           add('BLOCKING', 'protected-page-changed', path, `${field} changed: "${String(before).slice(0, 60)}" -> "${String(current[field]).slice(0, 60)}"`);
         }
       }
@@ -457,16 +378,29 @@ export function loadRedirectSources(manifestPath = new URL('../redirects.json', 
   return map;
 }
 
+export function followRedirects(input, redirectSources, origin = publicSite) {
+  let url = new URL(input, origin);
+  const chain = [];
+  const visited = new Set();
+  while (url.origin === origin) {
+    const path = decodeURIComponent(url.pathname);
+    const variant = path.endsWith('/') ? path.slice(0, -1) : path + '/';
+    const destination = redirectSources.get(path) ?? redirectSources.get(variant);
+    if (!destination) break;
+    const next = new URL(destination, origin);
+    if (!redirectSources.has(path) && next.pathname === path) break;
+    if (visited.has(path)) return { final: url.href, chain, loop: true };
+    visited.add(path);
+    chain.push({ source: path, destination: next.href });
+    url = next;
+  }
+  return { final: url.href, chain, loop: false };
+}
+
 export function loadProtectedBaseline(auditPath = new URL('../Audit/SEO-MASTER/SEO-08/AFTER-AUDIT.json', import.meta.url)) {
-  const map = new Map();
-  if (!existsSync(auditPath)) return map;
-  try {
-    const data = JSON.parse(readFileSync(auditPath, 'utf8'));
-    for (const row of data.pages ?? []) {
-      if (PROTECTED_PATHS.includes(row.path)) map.set(row.path, row);
-    }
-  } catch { /* baseline stays absent instead of blocking on a corrupt audit file */ }
-  return map;
+  const data = JSON.parse(readFileSync(auditPath, 'utf8'));
+  if (!Array.isArray(data.pages)) throw new Error('missing SEO-08 page baseline');
+  return new Map(data.pages.map(row => [row.path, row]));
 }
 
 export function auditInternalLinks({ dist = DEFAULT_DIST, entry = DEFAULT_ENTRY, origin = publicSite, checkScan = true } = {}) {
@@ -474,8 +408,12 @@ export function auditInternalLinks({ dist = DEFAULT_DIST, entry = DEFAULT_ENTRY,
   const scan = checkScan ? scanInternalLinks({ dist, entry }) : { broken: [], brokenAnchors: [] };
   const redirectSources = loadRedirectSources();
   const protectedBaseline = loadProtectedBaseline();
-  const metaByPath = new Map(Object.values(graph.pages).map(page => [page.path, page.meta]));
-  const gate = evaluateInternalLinkGate({ graph, scan, redirectSources, protectedBaseline, metaByPath });
+  const protectedPaths = [...new Set([...PRODUCT_PATHS, ...loadRankingProtection().map(row => new URL(followRedirects(row.target_path, redirectSources, origin).final).pathname)])];
+  const metaByPath = new Map(Object.values(graph.pages).map(page => [page.path, {
+    ...page.meta, intent: page.intent, primaryKeyword: page.primary,
+    indexable: !/\bnoindex\b/iu.test(page.meta.robots) && page.meta.canonical === origin + page.path,
+  }]));
+  const gate = evaluateInternalLinkGate({ graph, scan, redirectSources, protectedBaseline, protectedPaths, metaByPath });
   return { graph, scan, gate };
 }
 

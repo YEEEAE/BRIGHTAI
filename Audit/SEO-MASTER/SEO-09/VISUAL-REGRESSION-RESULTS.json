@@ -1,0 +1,744 @@
+{
+  "status": "PASS",
+  "browser": "159.0.8154.113",
+  "baselineCapturedAt": "2026-12-27T03:28:14.664Z",
+  "currentCapturedAt": "2026-12-27T03:28:51.046Z",
+  "browserSnapshotsBefore": 166,
+  "browserSnapshotsAfter": 166,
+  "interactionStates": [
+    "initial",
+    "mobile menu and Escape",
+    "main details disclosures",
+    "new link clicks and return"
+  ],
+  "limitation": "لقطات حديثة بعد التغيير، ومقارنة DOM رقمية مع baseline. بيانات توقيت التنقل عينة محلية؛ لا يوجد pixel-diff أو فحص بصري بشري شامل.",
+  "pages": [
+    {
+      "path": "/trust/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 248.69999999925494
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/trust-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 239.39999999850988
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/data-handling/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 311.40000000037253
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/data-handling-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 67.69999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/docs/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 142.10000000149012
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/docs-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 264.40000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 50.5
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/knowledge--ai-hallucinations-controls-390.png",
+      "newLinksClicked": 2,
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 69.40000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/privacy/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 102
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--privacy-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 198.5
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/safety/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 263.7999999988824
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--safety-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 217.19999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/transparency/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 113.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--transparency-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 280.40000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/government/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 113.30000000074506
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--government-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 93.09999999962747
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/finance/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 44.30000000074506
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--finance-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 86.80000000074506
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 120.90000000037253
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--healthcare-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 92.20000000111759
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 54.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--enterprise-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 73.19999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 68.29999999888241
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--manufacturing-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 69.20000000111759
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/contact/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 69.29999999888241
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/contact-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 56.19999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 99.90000000037253
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 149.89999999850988
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 160
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--ai-use-policy-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 156.5
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 65.70000000111759
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--ai-risk-register-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 71.59999999962747
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 235.2999999988824
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--responsibility-evidence-matrix-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 125.59999999962747
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/privacy/",
+      "width": 390,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 124.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/privacy-390.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 50.399999998509884
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/trust/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 194.2999999988824
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/trust-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 157.39999999850988
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/data-handling/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 317.7000000011176
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/data-handling-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 42.19999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/docs/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 295.3999999985099
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/docs-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 81.80000000074506
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 73.59999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/knowledge--ai-hallucinations-controls-1440.png",
+      "newLinksClicked": 2,
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 58.30000000074506
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/privacy/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 129.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--privacy-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 134.7999999988824
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/safety/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 92.69999999925494
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--safety-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 108.90000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/pillars/transparency/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 313.80000000074506
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/pillars--transparency-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 89
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/government/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 208.30000000074506
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--government-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 100.90000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/finance/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 272.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--finance-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 146.30000000074506
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 64.19999999925494
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--healthcare-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 263.90000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 62.70000000111759
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--enterprise-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 314.59999999962747
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 73.40000000037253
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/solutions--manufacturing-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 433.40000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/contact/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 75.19999999925494
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/contact-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 148.59999999962747
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 54.90000000037253
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 125.30000000074506
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 55.09999999962747
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--ai-use-policy-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 98.89999999850988
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 46.600000001490116
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--ai-risk-register-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 77.40000000037253
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 44
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/resources--responsibility-evidence-matrix-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 153.19999999925494
+      },
+      "status": "PASS"
+    },
+    {
+      "path": "/privacy/",
+      "width": 1440,
+      "layout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 78
+      },
+      "errors": [],
+      "accessibility": [],
+      "screenshot": "evidence/seo-09.1/browser/privacy-1440.png",
+      "baselineLayout": {
+        "direction": "rtl",
+        "overflow": 0,
+        "domContentLoadedMs": 144.19999999925494
+      },
+      "status": "PASS"
+    }
+  ],
+  "report": {
+    "status": "PASS",
+    "results": [
+      {
+        "width": 390,
+        "overflow": false,
+        "direction": "rtl",
+        "rows": 4,
+        "status": "PASS"
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "direction": "rtl",
+        "rows": 4,
+        "status": "PASS"
+      }
+    ]
+  },
+  "closure": {
+    "status": "PASS",
+    "browser": "159.0.8154.113",
+    "capturedAt": "2026-12-27T03:58:15.123Z",
+    "renderedStates": 166,
+    "pageViewportScreenshots": 44,
+    "riskTopicExtraScreenshots": 2,
+    "visuallyExaminedPages": 23,
+    "linkActivations": 22,
+    "priorViewportComparisons": 36,
+    "comparisonsWithoutVisiblePixelDifference": 36,
+    "browserWarnings": [
+      {
+        "path": "/knowledge/ai-hallucinations-controls/",
+        "width": 390,
+        "errors": [
+          "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+          "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+        ]
+      },
+      {
+        "path": "/knowledge/ai-hallucinations-controls/",
+        "width": 1440,
+        "errors": [
+          "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+          "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+        ]
+      }
+    ],
+    "visualReview": "فُحصت لقطات المقاسين للأجزاء المرئية، بما فيها مواضع الروابط المعدلة. ظهور أرقام الأركان عموديًا عند 1440 موجود في دليل الجولة السابقة.",
+    "limitations": "لقطات نافذة وأقسام محددة على Chrome. عتبة المقارنة 17 مستوى لكل قناة. مراجعة بشرية مستقلة ومتصفحات أخرى خارج الإثبات. تنبيه ViewTransition الملغى ظهر عند العودة من روابط دليل الهلوسة؛ النقر والوصول اجتازا الفحص.",
+    "evidence": [
+      "evidence/seo-09.1-closure/browser/current.json",
+      "evidence/seo-09.1-closure/browser/link-activation.json",
+      "evidence/seo-09.1-closure/browser/risk-link-activation.json",
+      "evidence/seo-09.1-closure/viewport-pixel-comparison.json"
+    ],
+    "report": {
+      "browser": "159.0.8154.113",
+      "capturedAt": "2026-12-27T04:01:29.035Z",
+      "results": [
+        {
+          "width": 390,
+          "overflow": false,
+          "direction": "rtl",
+          "rows": 4,
+          "status": "PASS"
+        },
+        {
+          "width": 1440,
+          "overflow": false,
+          "direction": "rtl",
+          "rows": 4,
+          "status": "PASS"
+        }
+      ]
+    }
+  }
+}

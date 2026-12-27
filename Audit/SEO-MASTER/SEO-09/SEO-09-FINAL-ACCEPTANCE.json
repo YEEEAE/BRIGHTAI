@@ -1,0 +1,306 @@
+{
+  "status": "PARTIAL",
+  "schemaVersion": 1,
+  "baseline": "c9ac03771",
+  "reference": "681b07bdd",
+  "scope": "معايير مشتقة من SEO-09.1 وتسليم SEO-08. يلزم نص SEO-09 الأصلي لمطابقة القائمة التاريخية.",
+  "before": {
+    "pages": 83,
+    "edges": 3076,
+    "contextual": 587
+  },
+  "after": {
+    "pages": 83,
+    "edges": 3101,
+    "contextual": 606
+  },
+  "main": {
+    "pages": 83,
+    "edges": 1380,
+    "contentEdges": 1184,
+    "navigationEdges": 196,
+    "uniqueTargets": 83,
+    "orphans": 0,
+    "weakPages": 0,
+    "pagesAtDepth3Plus": 2,
+    "overMaxDepth": 0,
+    "unreachable": 0,
+    "maxDepth": 3,
+    "mainHrefs": 2327
+  },
+  "criteria": [
+    {
+      "id": "S09.1-01",
+      "status": "PASS",
+      "requirement": "نطاق الصفحات العامة محفوظ",
+      "responsibleFile": "scripts/internal-link-quality.mjs",
+      "evidence": "INTERNAL-LINK-GRAPH-AFTER.json",
+      "gap": "مجموعة المسارات من السجل تطابق المجموعة المعتمدة تاريخيًا",
+      "correctiveAction": "قارن مسارات البناء مع لقطة المسارات المعتمدة عند كل تشغيل للبوابة.",
+      "acceptanceTest": "مقارنة مفاتيح صفحات البناء ضمن test:links"
+    },
+    {
+      "id": "S09.1-02",
+      "status": "BLOCKED",
+      "requirement": "المطابقة مع البرومبت الأصلي لـ SEO-09",
+      "responsibleFile": "SEO-08/SEO-09-EXECUTION-HANDOFF.md",
+      "evidence": "SEO-09-EXECUTIVE-SUMMARY.md",
+      "gap": "النص الأصلي الكامل، أسماء مخرجاته الـ24 ومعايير قبوله الـ26 غير متاحة في المصادر المفحوصة",
+      "correctiveAction": "طابق الطلب الأصلي مع مصفوفة القبول عند إتاحة نصه الكامل.",
+      "acceptanceTest": "مطابقة سطرية عند توفر الأصل"
+    },
+    {
+      "id": "S09.1-03",
+      "status": "PASS",
+      "requirement": "الترويسة والتذييل والتنقل والمحتوى في شبكة شاملة",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "FULL-SITE-LINK-GRAPH-AFTER.json",
+      "gap": "سجل روابط خارج عقد الرسم العام مع وسم الموضع؛ تحليل السلطة بين العام فقط",
+      "correctiveAction": "استخرج الحواف من parse5 ثم اربط كل ظهور بمشاهدات Chrome.",
+      "acceptanceTest": "مقارنة التغطية 83 صفحة × مقاسين لكل نسخة"
+    },
+    {
+      "id": "S09.1-04",
+      "status": "PASS",
+      "requirement": "الشبكتان السياقية والقالبية",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "CONTEXTUAL-LINK-GRAPH.json / NAVIGATION-LINK-GRAPH.json",
+      "gap": "بصمة السياق والموضع والوجهة تفصل التكرار، والوزن يحتسب المصدر والوجهة مرة",
+      "correctiveAction": "عرّف تكرار القالب ببصمة ثابتة وصدّر الشبكتين.",
+      "acceptanceTest": "مراجعة تصنيف الشبكتين ومجموع الحواف"
+    },
+    {
+      "id": "S09.1-05",
+      "status": "PARTIAL",
+      "requirement": "روابط العرض الفعلي والتفاعلات",
+      "responsibleFile": "scripts/seo-link-browser.mjs",
+      "evidence": "evidence/seo-09.1-closure/browser/current.json",
+      "gap": "فُحصت القائمة والإفصاحات. سجل Chrome إلغاء ViewTransition أثناء الرجوع من روابط دليل الهلوسة. اكتملت الملاحة. التفاعلات المخصصة لم تُحصر في كل تسلسل ممكن.",
+      "correctiveAction": "أضف تسلسلات التفاعل المخصصة المراد إثباتها إلى مصفوفة خطوات المتصفح.",
+      "acceptanceTest": "Playwright على مقاسين، وحفظ رسائل pageerror مع المسار والمقاس"
+    },
+    {
+      "id": "S09.1-06",
+      "status": "PASS",
+      "requirement": "محلل HTML وURL واختبارات إدخال عيوب",
+      "responsibleFile": "scripts/seo-link-document.mjs",
+      "evidence": "evidence/seo-09.1/links-final.txt",
+      "gap": "الأسماء الميسرة تقدير ثابت من aria-label/labelledby والمرساة؛ لا تدقيق كامل لخوارزمية اسم الوصول",
+      "correctiveAction": "استخدم المحلل البنيوي واختبارات تمرير مدخلات معطوبة ومختلفة.",
+      "acceptanceTest": "اختبارات HTML غير القياسي والأسماء والروابط الخفية ومصادر مفقودة وترميز وفراغ"
+    },
+    {
+      "id": "S09.1-07",
+      "status": "PASS",
+      "requirement": "الأهداف النهائية والتحويلات وFragments",
+      "responsibleFile": "scripts/internal-link-graph.mjs",
+      "evidence": "evidence/seo-09.1/seo-verify.txt",
+      "gap": "الأجزاء على مسارات SSR خارج فحص ملفات HTML الثابتة",
+      "correctiveAction": "حل كل مسار إلى canonical مع الاحتفاظ بسلسلة التحويل وفحص أجزاء URL.",
+      "acceptanceTest": "اختبار حلقات وسلاسل اصطناعية و509 تحويلات فعلية محلية"
+    },
+    {
+      "id": "S09.1-08",
+      "status": "PASS",
+      "requirement": "حفظ مؤشرات بنية Main",
+      "responsibleFile": "scripts/internal-link-quality.mjs",
+      "evidence": "evidence/seo-09.1/link-gate-final.txt",
+      "gap": "فارق العد ناتج عن 5 روابط داخل حالات مخفية أصلًا؛ أضيف رابطان مرئيان",
+      "correctiveAction": "حافظ على العمق والوارد ضمن البوابة وسجّل فرق منهج العد.",
+      "acceptanceTest": "صفر معزولة وضعيفة وعمق 3 دون مسار محذوف"
+    },
+    {
+      "id": "S09.1-09",
+      "status": "PASS",
+      "requirement": "محاكاة السلطة قبل وبعد",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "INTERNAL-PAGERANK-SIMULATION.csv",
+      "gap": "درجات محلية؛ عمود referringSourceAuthority يجمع درجات المصادر المميزة دون قسمتها",
+      "correctiveAction": "شغّل محاكاة موحدة على النسختين وثبّت اختبار حفظ الكتلة.",
+      "acceptanceTest": "حفظ الكتلة وعقد بلا مخارج وإزالة أثر نسخ الحافة"
+    },
+    {
+      "id": "S09.1-10",
+      "status": "PASS",
+      "requirement": "ملاءمة الروابط السياقية وتحرير الحالات القوية",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "SEO-09.1-MANUAL-LINK-REVIEW.csv",
+      "gap": "رُوجعت 589 حالة منخفضة الثقة من المصدر والمرساة والوجهة. أصلحت عشر حالات، ووُحّد رابط Risk Engine الإضافي في القالب المشترك.",
+      "correctiveAction": "راجع يدويًا حالات الصلة المحدودة والمتعارضة قبل تصحيح وجهة أو مرساة.",
+      "acceptanceTest": "مطابقة سجل المراجعة بالمدخلات وإثبات تفعيل 11 رابطًا بالمقاسين"
+    },
+    {
+      "id": "S09.1-11",
+      "status": "PASS",
+      "requirement": "محرك فرص يغطي سجل الصفحات",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "LINK-OPPORTUNITIES-ENGINE-RESULTS.json",
+      "gap": "الأولوية استدلالية مع GSC تاريخي على مستوى الصفحة؛ الأثر التجاري غير مقاس",
+      "correctiveAction": "رتّب مصادر كل صفحة وامنع توصية تكرر وجهة قائمة.",
+      "acceptanceTest": "مقارنة الأزواج الموجودة وتوثيق القرار"
+    },
+    {
+      "id": "S09.1-12",
+      "status": "PARTIAL",
+      "requirement": "مصفوفة دعم المنتجات الخمسة",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "PRODUCT-SUPPORT-MATRIX.csv",
+      "gap": "قاعدة وظيفية على العنوان والوصف مع أدلة الروابط؛ يحتاج تدقيق العلاقات ضعيفة الثقة",
+      "correctiveAction": "راجع الصفوف الموسومة linked; verify editorial fit مقابل نص المصدر ووظيفة المنتج.",
+      "acceptanceTest": "صفوف المصادر بحسب نوع الصفحة والمرساة والوظيفة"
+    },
+    {
+      "id": "S09.1-13",
+      "status": "PASS",
+      "requirement": "دعم Secure Chat ومراقبة المراسي",
+      "responsibleFile": "src/pages/knowledge/[article].astro",
+      "evidence": "VISUAL-REGRESSION-RESULTS.json",
+      "gap": "إضافة رابط منتج ورابط تمرين في قسم مراجعة الإجابة دون عتبة مرساة اصطناعية",
+      "correctiveAction": "أضف الرابطين في فقرة المراجعة واختبر الوصول إلى الصفحتين.",
+      "acceptanceTest": "النقر على الرابطين على مقاسي 390 و1440"
+    },
+    {
+      "id": "S09.1-14",
+      "status": "PASS",
+      "requirement": "حماية 29 كلمة مرشحة",
+      "responsibleFile": "scripts/internal-link-quality.mjs",
+      "evidence": "RANKING-PROTECTION-VALIDATION.json",
+      "gap": "إحدى الكلمات كانت تشير لعنوان hub قديم؛ حماية الوجهة الحالية",
+      "correctiveAction": "وحّد سجل الحماية حول الوجهة النهائية وقارن بصمات نص Main.",
+      "acceptanceTest": "مقارنة SEO-08 للحقول وSHA-256 لنص Main مع البناء السابق"
+    },
+    {
+      "id": "S09.1-15",
+      "status": "PARTIAL",
+      "requirement": "مراجعة 30 حالة تنافس كلمات",
+      "responsibleFile": "scripts/seo-link-authority.mjs",
+      "evidence": "RANKING-PROTECTION-VALIDATION.json",
+      "gap": "سجل SEO-08 يوسم أربع حالات MONITOR صراحة؛ لم يثبت تعيين الخامسة في الطلب. أداء Google لكل حالة غير موثق",
+      "correctiveAction": "صحح ضجيج التحويلات وثبّت حالات الرصد حتى توفر نافذة GSC لكل استعلام.",
+      "acceptanceTest": "إعادة حل URLs وتحديد الوجهات النهائية وتصحيح حالات الضجيج وإبراز تعارض القطاع"
+    },
+    {
+      "id": "S09.1-16",
+      "status": "PASS",
+      "requirement": "فصل التنبيهات التحريرية عن الحواجز التقنية",
+      "responsibleFile": "scripts/internal-link-quality.mjs",
+      "evidence": "evidence/seo-09.1/link-gate-final.txt",
+      "gap": "عتبات 10 و5 وتكرار المراسي تنبيهات. تتبع عمق 3 ومعزولة وضعيفة كعقد المشروع",
+      "correctiveAction": "اجعل نقص بيانات الحماية وHTML وحواجز الروابط أخطاء، ونبّه على الكثافة والتنوع.",
+      "acceptanceTest": "اختبارات رفض فقدان HTML والبيانات وتغير حقول الحماية"
+    },
+    {
+      "id": "S09.1-17",
+      "status": "PARTIAL",
+      "requirement": "استعادة أدلة SEO-08",
+      "responsibleFile": "Audit/SEO-MASTER/SEO-08/EVIDENCE-INDEX.json",
+      "evidence": "EVIDENCE-RECOVERY-REGISTER.csv",
+      "gap": "استعيدت 9 من 56 بالبصمة؛ 47 أصلًا تاريخيًا لم يُعثر على مطابق لها. الأدلة الحديثة تحمل تاريخًا مستقلًا",
+      "correctiveAction": "حافظ على النسخ المطابقة وابحث عن الـ47 الباقية في نسخة الأدلة الأصلية إن أتيحت.",
+      "acceptanceTest": "مطابقة SHA-256 والحجم والبحث في Audit والتاريخ للمسار"
+    },
+    {
+      "id": "S09.1-18",
+      "status": "PASS",
+      "requirement": "إصلاح توزيع أدلة SEO-09 المحلية",
+      "responsibleFile": "Audit/SEO-MASTER/SEO-09/EVIDENCE-INDEX.json",
+      "evidence": "EVIDENCE-RECOVERY-REGISTER.csv",
+      "gap": "حفظ 9 سجلات تاريخية مطابقة لـ SHA-256 بامتداد txt؛ قابلية الوصول بعد رفعها مرتبطة بتفويض الرفع",
+      "correctiveAction": "أدرج السجلات المطابقة بامتداد txt وأعد الفهرسة بالبصمات.",
+      "acceptanceTest": "فهرس SHA-256 وGit check-ignore"
+    },
+    {
+      "id": "S09.1-19",
+      "status": "PASS",
+      "requirement": "قبول مرئي ووظيفي لجميع الصفحات المعدلة",
+      "responsibleFile": "scripts/seo-link-browser.mjs",
+      "evidence": "VISUAL-REGRESSION-RESULTS.json",
+      "gap": "مراجعة الوكيل للقطات على Chrome وعرض الروابط على المقاسين. المراجعة البشرية المستقلة والمتصفحات الأخرى خارج الإثبات.",
+      "correctiveAction": "التقط كل الصفحات المعدلة على المقاسين. المقارنة البصرية البشرية تبقى مفتوحة.",
+      "acceptanceTest": "صور النوافذ ومواضع الروابط ومقارنة اللقطات السابقة وفحص RTL وAxe وEnter"
+    },
+    {
+      "id": "S09.1-20",
+      "status": "PASS",
+      "requirement": "ميزانية الأداء المحلية",
+      "responsibleFile": "scripts/seo-performance-verify.mjs",
+      "evidence": "evidence/seo-09.1/performance.txt",
+      "gap": "83 صفحة دون تجاوز في البناءين؛ لا يكفي لإثبات CWV أو فروق المللي ثانية",
+      "correctiveAction": "قارن مخرجات بوابة الميزانية على البناءين واستبق القياس الميداني بعد النشر.",
+      "acceptanceTest": "مقارنة تشغيل الميزانية نفسها قبل وبعد"
+    },
+    {
+      "id": "S09.1-21",
+      "status": "PASS",
+      "requirement": "التقرير التفاعلي العربي",
+      "responsibleFile": "scripts/seo-link-report.py",
+      "evidence": "SEO-09-INTERACTIVE-REPORT.html",
+      "gap": "تصفية الروابط والفرص والشبكة على مقاسين",
+      "correctiveAction": "ولّد HTML مستقلًا واختبر البحث والأولوية والمرشحات بالمقاسين.",
+      "acceptanceTest": "Playwright واختبار البحث والمنتج والأولوية وغياب التجاوز"
+    },
+    {
+      "id": "S09.1-22",
+      "status": "PASS",
+      "requirement": "الاختبارات الموحدة",
+      "responsibleFile": "package.json",
+      "evidence": "evidence/seo-09.1-closure/exits.tsv",
+      "gap": "نجح البناء وSEO ‏48/48 والروابط 20/20 وseo:verify وtypecheck. بقية الفحوص العامة موثقة في التنفيذ السابق.",
+      "correctiveAction": "أعد تشغيل التحقق الكامل بعد إنهاء تعديل المحلل وسجّل رموز الخروج.",
+      "acceptanceTest": "رموز خروج الفحوص على البناء المحلي"
+    },
+    {
+      "id": "S09.1-23",
+      "status": "PASS",
+      "requirement": "GSC الحقيقي المتاح لـFirewall",
+      "responsibleFile": "Google Search Console by HYPD",
+      "evidence": "GSC-FIREWALL-2026-12-24.json",
+      "gap": "نافذة web نهائية؛ الصفوف المجهولة مخفية",
+      "correctiveAction": "احفظ صفوف GSC الفعلية مع مرشح الصفحة والنافذة والسطح.",
+      "acceptanceTest": "استعلام صفحة المنتج النهائي والاحتفاظ بمعاملاته"
+    },
+    {
+      "id": "S09.1-24",
+      "status": "PARTIAL",
+      "requirement": "تسليم Firewall إلى SEO-10",
+      "responsibleFile": "SEO-10-EXECUTION-HANDOFF.md",
+      "evidence": "PRODUCT-SUPPORT-MATRIX.csv",
+      "gap": "بيانات GSC وسلطة داخلية وحدود القدرات أولويات؛ دليل منافسين حديث غير متاح في هذا التسليم",
+      "correctiveAction": "اربط صفحات الدعم والملكية والفرص وحدود القدرات في تسليم واحد.",
+      "acceptanceTest": "مطابقة سجل الملكية والأدلة مع أقسام التسليم"
+    },
+    {
+      "id": "S09.1-25",
+      "status": "NOT RUN",
+      "requirement": "نتائج الترتيب والإحالات بعد إعادة الزحف",
+      "responsibleFile": "Google Search Console / CWV / التحليلات",
+      "evidence": "GSC-FIREWALL-2026-12-24.json",
+      "gap": "البناء محلي وأثره بعد النشر وإعادة الزحف غير مقاس",
+      "correctiveAction": "ثبّت نافذة القياس بعد النشر المصرح وإعادة الزحف.",
+      "acceptanceTest": "قياسات ميدانية بعد النشر المعتمد"
+    },
+    {
+      "id": "S09.1-26",
+      "status": "PASS",
+      "requirement": "ضوابط التنفيذ وحماية الوظائف والمسارات الخاصة",
+      "responsibleFile": "src/pages/knowledge/[article].astro",
+      "evidence": "evidence/seo-09.1/security.txt",
+      "gap": "تغيير نصي ورابطان داخل دليل المعرفة، دون تعديل المنتج أو المختبر أو التسعير أو ضبط الإنتاج",
+      "correctiveAction": "حصر تعديل الموقع في دليل المعرفة مع اختبار العقود العامة والخاصة.",
+      "acceptanceTest": "مراجعة diff وفحوص أمن ووصول وفهرسة وقبول المنتجات"
+    }
+  ],
+  "closure": {
+    "reviewedLowConfidence": 589,
+    "fixedLowConfidence": 10,
+    "additionalTemplateLinkFixes": 1,
+    "passScope": "المراجعة التحريرية والبصرية المحلية لهذه الجولة",
+    "unavailable": [
+      "النص الأصلي لـSEO-09",
+      "47 أصلًا تاريخيًا",
+      "تعيين حالة MONITOR الخامسة",
+      "أثر البحث بعد النشر وإعادة الزحف",
+      "مراجعة بشرية مستقلة ومتصفحات أخرى"
+    ]
+  }
+}

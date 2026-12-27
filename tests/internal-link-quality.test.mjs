@@ -6,7 +6,7 @@
 // generic anchors, thin/narrow product clusters, anchor overuse, or changed
 // protected ranking pages.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -15,9 +15,11 @@ import {
   auditInternalLinks,
   buildInternalLinkGraph,
   evaluateInternalLinkGate,
+  followRedirects,
   loadProtectedBaseline,
   parsePageLinks,
 } from '../scripts/internal-link-quality.mjs';
+import { pageRank } from '../scripts/seo-link-authority.mjs';
 import { DEFAULT_DIST, DEFAULT_ENTRY } from '../scripts/internal-link-graph.mjs';
 
 function fixture(files, pages, meta = new Map()) {
@@ -111,7 +113,8 @@ test('built site passes the internal link quality gate with zero blocking issues
   const { graph, gate } = auditInternalLinks();
   const detail = JSON.stringify(gate.issues.slice(0, 20), null, 2);
   assert.equal(gate.summary.blocking, 0, detail);
-  assert.equal(graph.summary.pages, 83);
+  const approved = JSON.parse(readFileSync(new URL('../Audit/SEO-MASTER/SEO-09/INTERNAL-LINK-GRAPH-AFTER.json', import.meta.url)));
+  assert.deepEqual(Object.keys(graph.pages).sort(), Object.keys(approved.pages).sort());
   assert.equal(graph.summary.orphans, 0);
   assert.equal(graph.summary.weakPages, 0);
   assert.ok(graph.summary.maxDepth <= 3, `max depth ${graph.summary.maxDepth}`);
@@ -126,4 +129,38 @@ test('built site passes the internal link quality gate with zero blocking issues
   assert.ok(loadProtectedBaseline().has('/products/firewall/'));
   assert.ok(loadProtectedBaseline().has('/products/ledger/'));
   console.log(`internal link quality: ${graph.summary.pages} pages, ${graph.summary.edges} main edges, 0 blocking; max depth ${graph.summary.maxDepth}`);
+});
+
+test('missing registry HTML fails closed', () => {
+  assert.throws(() => fixture({ 'index.html': '<main></main>' }, ['/', '/missing/']), /missing built HTML/);
+});
+
+test('HTML recovery handles unquoted relative URLs, entities, nested names, and hidden links', () => {
+  const html = `<MAIN><p id=reference>اسم &amp; وصف
+    <p><a HREF=../%61bout?x=1&amp;y=2#%D8%B9 aria-labelledby=reference><img alt=بديل></a>
+    <a href='//brightai.live/path'>صفحة <strong>داخلية</strong></a>
+    <div hidden><a href=/hidden/>مخفي</a></div></main>`;
+  const links = parsePageLinks(html, '/docs/').links;
+  assert.deepEqual(links.map(({ target, search, anchor }) => [target, search, anchor]), [
+    ['/about/', '?x=1&y=2', 'اسم & وصف'],
+    ['/path/', '', 'صفحة داخلية'],
+  ]);
+});
+
+test('redirect chain resolves the final canonical path and detects cycles', () => {
+  const redirects = new Map([['/old', '/other/'], ['/other/', '/docs/']]);
+  assert.equal(new URL(followRedirects('/old/', redirects).final).pathname, '/docs/');
+  assert.equal(followRedirects('/old/', redirects).chain.length, 2);
+  redirects.set('/docs/', '/old/');
+  assert.equal(followRedirects('/old/', redirects).loop, true);
+});
+
+test('simulated authority conserves mass with dangling pages and deduplicates repeated edges', () => {
+  const pages = ['/', '/guide/', '/product/'];
+  const edge = { source: '/', target: '/product/', template: true };
+  const contextual = { source: '/', target: '/guide/', template: false };
+  const scores = pageRank(pages, [edge, contextual], { navigationWeight: 0.2 });
+  assert.deepEqual(scores, pageRank(pages, [edge, edge, contextual], { navigationWeight: 0.2 }));
+  assert.ok(scores.get('/guide/') > scores.get('/product/'));
+  assert.ok(Math.abs([...scores.values()].reduce((sum, score) => sum + score, 0) - 1) < 1e-12);
 });

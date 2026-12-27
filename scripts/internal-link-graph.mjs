@@ -9,18 +9,14 @@
 // HTML file in `dist/client` by design. Treating them as missing is a scanner
 // bug, not a broken link: the production origin serves them from the Node app.
 //
-// External schemes (https:, mailto:, tel:, …) and protocol-relative URLs are
-// out of scope and never counted.
+// Same-origin URLs are resolved against the document base.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { publicSite } from '../src/server/seo/indexability.mjs';
+import { readLinkDocument } from './seo-link-document.mjs';
 
 export const DEFAULT_DIST = 'dist/client';
 export const DEFAULT_ENTRY = 'dist/server/entry.mjs';
-
-const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu;
-const ANCHOR = /<(?:a|area)\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/giu;
-const ID = /\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/giu;
-const ANCHOR_NAME = /<a\b[^>]*?\bname\s*=\s*(?:"([^"]+)"|'([^']+)')/giu;
 
 // Vite can emit a duplicate asset whose name carries a Finder-style " 2"
 // suffix. Those are not routes and must never be scanned as pages.
@@ -37,13 +33,6 @@ function walk(directory, prefix = '') {
   return out;
 }
 
-function collectIds(html) {
-  const ids = new Set();
-  for (const match of html.matchAll(ID)) ids.add(match[1] ?? match[2]);
-  for (const match of html.matchAll(ANCHOR_NAME)) ids.add(match[1] ?? match[2]);
-  return ids;
-}
-
 /**
  * Index the built client output once so resolution is identical on
  * case-sensitive (Linux CI) and case-insensitive (macOS) file systems.
@@ -55,7 +44,8 @@ export function indexStaticFiles(dist = DEFAULT_DIST) {
     if (!file.endsWith('.html')) continue;
     const route = `/${file.replace(/index\.html$/u, '')}`;
     const html = readFileSync(join(dist, file), 'utf8');
-    pages.set(route, { file, ids: collectIds(html) });
+    const document = readLinkDocument(html, route, publicSite);
+    pages.set(route, { file, ids: document.ids, links: document.links });
   }
   return { files, pages };
 }
@@ -96,14 +86,6 @@ export function isServerRoute(server, pathname) {
   return server.patterns.some(pattern => variants.some(variant => pattern.test(variant)));
 }
 
-function splitHref(href) {
-  const fragment = href.includes('#') ? href.slice(href.indexOf('#') + 1) : '';
-  const withoutFragment = href.split('#')[0];
-  const query = withoutFragment.includes('?') ? withoutFragment.slice(withoutFragment.indexOf('?') + 1) : '';
-  const pathname = withoutFragment.split('?')[0];
-  return { pathname, query, fragment };
-}
-
 /**
  * Scan every internal link target. `broken` holds targets with no static file
  * and no server route; `brokenAnchors` holds `#fragments` absent from the
@@ -118,30 +100,24 @@ export function scanInternalLinks({ dist = DEFAULT_DIST, entry = DEFAULT_ENTRY }
   const targets = new Map();
 
   for (const [route, page] of index.pages) {
-    const html = readFileSync(join(dist, page.file), 'utf8')
-      .replace(/<!--[\s\S]*?-->/gu, '')
-      .replace(/<(script|style)\b[\s\S]*?<\/\1>/giu, '');
-    for (const match of html.matchAll(ANCHOR)) {
-      const href = (match[1] ?? match[2] ?? '').trim();
-      if (!href || href.startsWith('#')) continue;
-      if (EXTERNAL.test(href)) continue;
-      if (!href.startsWith('/')) continue; // relative links are resolved by the browser per page
-      const target = splitHref(href);
-      if (!targets.has(href)) targets.set(href, { ...target, sources: new Set() });
-      targets.get(href).sources.add(route);
+    for (const { href, resolved, hidden } of page.links) {
+      if (!resolved || hidden || !href.trim()) continue;
+      const { rawPath: pathname, hash, search, malformedEncoding } = resolved;
+      const key = pathname + search + hash;
+      if (!targets.has(key)) targets.set(key, { href, pathname, fragment: hash.slice(1), malformedEncoding, sources: new Set() });
+      targets.get(key).sources.add(route);
     }
   }
 
   const broken = [];
   const brokenAnchors = [];
-  for (const [href, target] of targets) {
-    let decoded;
-    try {
-      decoded = decodeURIComponent(target.pathname);
-    } catch {
+  for (const target of targets.values()) {
+    const { href } = target;
+    if (target.malformedEncoding) {
       broken.push({ href, reason: 'malformed-encoding', sources: [...target.sources] });
       continue;
     }
+    const decoded = target.pathname;
     const file = resolveStaticPath(index, decoded);
     if (!file) {
       if (!isServerRoute(server, decoded)) {
@@ -158,7 +134,7 @@ export function scanInternalLinks({ dist = DEFAULT_DIST, entry = DEFAULT_ENTRY }
         brokenAnchors.push({ href, reason: 'malformed-fragment', sources: [...target.sources] });
         continue;
       }
-      if (page && !page.ids.has(fragment)) {
+      if (page && fragment.toLowerCase() !== 'top' && !fragment.startsWith(':~:text=') && !page.ids.has(fragment.split(':~:')[0])) {
         brokenAnchors.push({ href, reason: 'missing-anchor', sources: [...target.sources] });
       }
     }

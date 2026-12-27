@@ -58,6 +58,7 @@ const productContext = productContextLinks[guide.slug];
           <tbody>{section.table.rows.map(row => <tr>{row.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>}
+      {guide.slug === 'ai-hallucinations-controls' && index === 1 && <p>إذا كان فريقك يقيّم مساعدًا داخليًا، راجع <a href="/products/secure-chat/">مسار مراجعة الإجابات في Secure Chat</a> للتعرّف على حدود فحص المخرجات. ولتدريب المراجع على مطابقة الادعاء بالمصدر، استخدم <a href="/governance-lab/chat-response-review/">تمرين التحقق من إجابة محادثة اصطناعية</a>.</p>}
       {index === guide.sections.length - 1 && productContext && <p>{productContext.lead}<a href={productContext.path}>{productContext.anchor}</a>{productContext.tail}</p>}
     </section>)}
     <section class="block"><h2>مثال تطبيقي افتراضي</h2><blockquote><p>{guide.example}</p></blockquote></section>

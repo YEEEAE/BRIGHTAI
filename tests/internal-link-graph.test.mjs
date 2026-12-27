@@ -58,7 +58,7 @@ test('server-rendered routes without an HTML file are not broken', () => {
   assert.equal(graph.uniqueTargets, 3);
 });
 
-test('external, protocol-relative, non-navigable and same-page links are out of scope', () => {
+test('same-origin fragments are checked while external and non-navigable URLs are ignored', () => {
   const { dist, entry } = fixture({
     'index.html': [
       '<a href="https://example.org/x">External</a>',
@@ -69,7 +69,9 @@ test('external, protocol-relative, non-navigable and same-page links are out of 
       '<a href="#section">Same page</a>',
     ].join(''),
   });
-  assert.equal(scanInternalLinks({ dist, entry }).uniqueTargets, 0);
+  assert.deepEqual(scanInternalLinks({ dist, entry }).brokenAnchors, [
+    { href: '#section', reason: 'missing-anchor', sources: ['/'] },
+  ]);
 });
 
 test('a fragment must exist on its static destination', () => {
@@ -144,4 +146,14 @@ test('public navigation keeps the lab CTA on the direct Google sign-in entry', (
     assert(products.includes(`href="/app/lab/${slug}/"`), `catalog links to /app/lab/${slug}/`);
   }
   assert.doesNotMatch(products, /href="\/lab\//, 'catalog must not link to the retired /lab/ tree');
+});
+
+test('reports malformed URL encoding and broken same-origin hrefs across landmarks', () => {
+  const { dist, entry } = fixture({
+    'index.html': `<header><a href=//brightai.live/missing>غياب</a></header>
+      <footer><a href=/%zz>مسار</a></footer>`,
+  });
+  assert.deepEqual(scanInternalLinks({ dist, entry }).broken.map(issue => issue.reason), [
+    'no-static-file-and-no-server-route', 'malformed-encoding',
+  ]);
 });
